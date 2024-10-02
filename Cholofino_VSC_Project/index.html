@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cholofino - Noticias de Cuenca y más</title>
+    <link rel="stylesheet" href="styles/index.css">
+    <script src="utilitarios.js"></script>
+</head>
+<body>
+    <header>
+        <img src="ruta/del/logo.png" alt="Logo de Cholofino" id="logo">
+        <h1>Cholofino - Noticias de Cuenca y más</h1>
+    </header>
+    <nav>
+        <a href="actualidad.html">Actualidad</a>
+        <a href="politica.html">Política</a>
+        <a href="negocios.html">Negocios</a>
+        <a href="deportes.html">Deportes</a>
+        <a href="cultura.html">Cultura</a>
+    </nav>
+
+    <div class="main-news">
+        <img id="noticiaImagen" src="noticia_principal.jpg" alt="Noticia Principal">
+        <h2 id="tituloNoticia">Irán ataca con misiles a Israel en venganza por la muerte de aliados</h2>
+        <p id="textoNoticia">En un ataque sorpresa, Irán ha lanzado misiles contra Israel tras la muerte de varios de sus aliados en un ataque previo...</p>
+    </div>
+
+    <!-- Carrusel de patrocinadores -->
+    <section class="carousel-container">
+        <div class="carousel-images">
+            <img src="empresa1.png" alt="Patrocinador 1">
+            <img src="empresa2.png" alt="Patrocinador 2">
+            <img src="empresa3.png" alt="Patrocinador 3">
+            <img src="empresa4.png" alt="Patrocinador 4">
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-section">
+            <div class="footer-column">
+                <h3>Cholofino</h3>
+                <ul>
+                    <li><a href="#">Sobre nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Enlaces</h3>
+                <ul>
+                    <li><a href="#">Parques de Cuenca</a></li>
+                    <li><a href="#">Historia</a></li>
+                    <li><a href="#">Galería</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>Email: contacto@cholofino.com</li>
+                    <li>Teléfono: (593-7) 1234567</li>
+                    <li>Dirección: Calle Falsa 123, Cuenca, Ecuador</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Cambiar el título de la noticia usando la función de utilitarios.js
+        cambiarTexto("tituloNoticia", "Nuevo título de la noticia");
+        cambiarImagen("noticiaImagen", "nueva_imagen.jpg");
+
+        // Detectar el scroll y reducir el tamaño del encabezado
+        window.onscroll = function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('small');
+            } else {
+                header.classList.remove('small');
+            }
+        };
+    </script>
+</body>
+</html>

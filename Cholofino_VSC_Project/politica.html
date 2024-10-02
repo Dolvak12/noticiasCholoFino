@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política - Cholofino Noticias</title>
+    <link rel="stylesheet" href="styles/politica.css">
+    <script src="utilitarios.js"></script>
+</head>
+<body>
+    <header>
+        <img src="ruta/del/logo.png" alt="Logo de Cholofino" id="logo">
+        <h1>Cholofino - Noticias de Cuenca y más</h1>
+        <h1> </h1>
+        <h2>Política</h2>
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="actualidad.html">Actualidad</a>
+        <a href="negocios.html">Negocios</a>
+        <a href="deportes.html">Deportes</a>
+        <a href="cultura.html">Cultura</a>
+    </nav>
+
+    <div class="main-news">
+        <h2>Noticias de Política</h2>
+        <p>Mantente al tanto de los últimos desarrollos en la política ecuatoriana e internacional...</p>
+    </div>
+
+    <footer>
+        <div class="footer-section">
+            <div class="footer-column">
+                <h3>Cholofino</h3>
+                <ul>
+                    <li><a href="#">Sobre nosotros</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Enlaces</h3>
+                <ul>
+                    <li><a href="#">Parques de Cuenca</a></li>
+                    <li><a href="#">Historia</a></li>
+                    <li><a href="#">Galería</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>Email: contacto@cholofino.com</li>
+                    <li>Teléfono: (593-7) 1234567</li>
+                    <li>Dirección: Calle Falsa 123, Cuenca, Ecuador</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Detectar el scroll y reducir el tamaño del encabezado
+        window.onscroll = function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('small');
+            } else {
+                header.classList.remove('small');
+            }
+        };
+    </script>
+</body>
+</html>
