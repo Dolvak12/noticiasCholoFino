@@ -56,11 +56,33 @@ mostrarTextoEnCaja = function (idComponente, mensaje) {
     componente.value = mensaje;
 }
 
-window.onscroll = function() {
-    const header = document.querySelector('header');
-    if (window.scrollY > 50) {
-        header.classList.add('small');
+window.onload = function() {
+    // Asignar evento de clic a la imagen para mostrar el pop-up
+    const noticiaImagen = document.getElementById('noticiaImagen');
+    const closePopup = document.getElementById('closePopup');
+    
+    if (noticiaImagen && closePopup) {
+        noticiaImagen.addEventListener('click', mostrarPopup);
+        closePopup.addEventListener('click', cerrarPopup);
     } else {
-        header.classList.remove('small');
+        console.error("No se encontraron los elementos necesarios para el pop-up.");
     }
+};
+
+// Función para mostrar el pop-up
+function mostrarPopup() {
+    const popup = document.getElementById('popup');
+    popup.style.display = 'block'; // Muestra el pop-up
 }
+
+// Función para cerrar el pop-up
+function cerrarPopup() {
+    const popup = document.getElementById('popup');
+    popup.style.display = 'none'; // Oculta el pop-up
+}
+
+// Asignar evento de clic a la imagen para mostrar el pop-up
+document.getElementById('noticiaImagen').addEventListener('click', mostrarPopup);
+
+// Asignar evento de clic al botón de cerrar para ocultar el pop-up
+document.getElementById('closePopup').addEventListener('click', cerrarPopup);
