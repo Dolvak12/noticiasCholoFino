@@ -23,7 +23,8 @@ header {
     flex-direction: column; /* Coloca los elementos uno debajo del otro */
 }
 #logo {
-    height: 50px; /* Ajusta el tamaño del logo */
+    height: 150px; /* Ajusta la altura del logo */
+    width: auto;
     margin-bottom: 10px; /* Espacio entre el logo y el texto */
 }
 

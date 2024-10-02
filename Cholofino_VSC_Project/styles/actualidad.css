@@ -39,7 +39,8 @@ header h2 {
 }
 
 #logo {
-    height: 50px; /* Ajusta la altura del logo */
+    height: 150px; /* Ajusta la altura del logo */
+    width: auto;
     margin-right: 10px; /* Añade espacio entre el logo y el título */
 }
 
