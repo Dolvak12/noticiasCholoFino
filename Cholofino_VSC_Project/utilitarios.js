@@ -57,15 +57,21 @@ mostrarTextoEnCaja = function (idComponente, mensaje) {
 }
 
 window.onload = function() {
-    // Asignar evento de clic a la imagen para mostrar el pop-up
+    // Intentar encontrar el elemento con ID 'noticiaImagen'
     const noticiaImagen = document.getElementById('noticiaImagen');
     const closePopup = document.getElementById('closePopup');
     
-    if (noticiaImagen && closePopup) {
+    // Solo asignar el evento si el elemento existe
+    if (noticiaImagen !== null) {
         noticiaImagen.addEventListener('click', mostrarPopup);
+    } else {
+        console.error("Elemento con ID 'noticiaImagen' no encontrado.");
+    }
+
+    if (closePopup !== null) {
         closePopup.addEventListener('click', cerrarPopup);
     } else {
-        console.error("No se encontraron los elementos necesarios para el pop-up.");
+        console.error("Elemento con ID 'closePopup' no encontrado.");
     }
 };
 
@@ -84,17 +90,37 @@ document.addEventListener('DOMContentLoaded', function() {
 // Función para mostrar el pop-up
 function mostrarPopup() {
     const popup = document.getElementById('popup');
-    popup.style.display = 'block'; // Muestra el pop-up
+    if (popup !== null) {
+        popup.style.display = 'block'; // Muestra el pop-up
+    } else {
+        console.error("El pop-up no fue encontrado.");
+    }
+}
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Función para cerrar el pop-up
 function cerrarPopup() {
     const popup = document.getElementById('popup');
-    popup.style.display = 'none'; // Oculta el pop-up
+    if (popup !== null) {
+        popup.style.display = 'none'; // Oculta el pop-up
+    } else {
+        console.error("El pop-up no fue encontrado.");
+    }
 }
-
 // Asignar evento de clic a la imagen para mostrar el pop-up
 document.getElementById('noticiaImagen').addEventListener('click', mostrarPopup);
 
 // Asignar evento de clic al botón de cerrar para ocultar el pop-up
 document.getElementById('closePopup').addEventListener('click', cerrarPopup);
+
+window.onscroll = function() {
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+        scrollTopBtn.style.display = "block";
+    } else {
+        scrollTopBtn.style.display = "none";
+    }
+};

@@ -55,9 +55,12 @@ nav a {
     color: white;
     font-weight: bold;
     transition: color 0.3s;
+    transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+
 }
 
 nav a:hover {
+    transform: scale(1.05);
     color: #FFC312;
 }
 /*se modifica esta parte*/
@@ -65,6 +68,7 @@ nav a:hover {
 .main-news {
     width: 80%;
     margin: 20px auto;
+    padding: 10px; 
     flex-grow: 1; /* Esto hace que esta sección ocupe todo el espacio disponible */
 }
 /*se modifica esta parte*/
@@ -80,6 +84,7 @@ nav a:hover {
 .main-news img:hover {
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4); /* Añade un sombreado */
     opacity: 0.8; /* Reduce la opacidad al pasar el mouse */
+    transform: scale(1.03); /* Crece ligeramente */
 }
 /*se Agrega esta parte*/
 
@@ -218,8 +223,10 @@ footer a:hover {
 }
 
 .popup-video {
-    width: 50%; /* Video ocupa la mitad */
+    width: 40%; /* Video ocupa la mitad */
     flex-shrink: 0; /* Evita que se reduzca demasiado en pantallas pequeñas */
+    margin-top: 110px; /* Añade margen superior para bajar el video */
+
 }
 
 .popup-text {
@@ -244,8 +251,14 @@ footer .footer-section {
     display: flex;
     justify-content: space-between;
     padding-top: 20px;
+    border-top: 1px solid #444;
+    display: flex;
 }
 
+footer .footer-column {
+    flex: 1;
+    padding: 10px;
+}
 footer .footer-section div {
     flex: 1;
     padding: 10px;
@@ -263,8 +276,7 @@ footer .footer-section div {
 
 .carousel-images {
     display: flex;
-    animation: slide 20s infinite;
-    animation-delay: 15s;
+    animation: slide 20s infinite; /* Duración total de la animación */
 }
 
 .carousel-images img {
@@ -273,21 +285,19 @@ footer .footer-section div {
     margin-right: 20px;
 }
 
+
 @keyframes slide {
     0% {
-        transform: translateX(0);
+        transform: translateX(0); /* Inicio de la animación */
     }
-    25% {
-        transform: translateX(-25%);
+    45% {
+        transform: translateX(-100%); /* Las imágenes se deslizan hacia la izquierda */
     }
-    50% {
-        transform: translateX(-50%);
-    }
-    75% {
-        transform: translateX(-75%);
+    55% {
+        transform: translateX(-100%); /* Pausa las imágenes por 10 segundos */
     }
     100% {
-        transform: translateX(-100%);
+        transform: translateX(0); /* Vuelven al estado inicial */
     }
 }
 
@@ -317,4 +327,33 @@ footer .footer-section div {
 
 .footer-column ul li {
     color: white;
+}
+
+
+#scrollTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none; /* Se mostrará solo cuando el usuario haga scroll */
+    background-color: #0A3D62;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1000; /* Asegura que se muestre encima de otros elementos */
+}
+
+#scrollTopBtn:hover {
+    background-color: #FFC312;
+}
+
+.social-icons a img {
+    width: 32px;
+    margin: 0 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.social-icons a img:hover {
+    transform: scale(1.2); /* Crece al hacer hover */
 }
