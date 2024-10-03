@@ -175,33 +175,38 @@ footer a:hover {
 
 /* Pop-up */
 .popup {
-    display: none; /* Oculta el pop-up inicialmente */
     position: fixed;
-    width: 300px;
-    height: 200px;
-    top: 20%;
+    width: 60%; /* Ajusta el tamaño del pop-up */
+    max-height: 80%; /* Máximo tamaño vertical */
+    top: 10%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, 0);
     background-color: white;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
     border-radius: 8px;
     z-index: 1000;
+    overflow: hidden; /* Para que el contenido se quede dentro del pop-up */
+    display: none; /* El pop-up estará oculto inicialmente */
+    flex-direction: column; /* Apilar contenido de manera vertical */
 }
 
 .popup-content {
+    display: flex;
+    flex: 1; /* Hace que el contenido ocupe el espacio disponible */
     padding: 20px;
-    text-align: center;
+    gap: 20px; /* Añade espacio entre el video y el texto */
 }
 
 .popup-content h2 {
     font-size: 1.5em;
     color: #0A3D62;
+    margin-bottom: 10px;
 }
 
 .popup-content p {
     color: #666;
+    margin-bottom: 20px;
 }
-
 .popup button {
     margin-top: 20px;
     padding: 10px 20px;
@@ -209,6 +214,26 @@ footer a:hover {
     color: white;
     border: none;
     border-radius: 5px;
+    cursor: pointer;
+}
+
+.popup-video {
+    width: 50%; /* Video ocupa la mitad */
+    flex-shrink: 0; /* Evita que se reduzca demasiado en pantallas pequeñas */
+}
+
+.popup-text {
+    width: 50%; /* Texto ocupa la otra mitad */
+    max-height: 400px; /* Ajusta el tamaño máximo del contenedor del texto */
+    overflow-y: auto; /* Añade scroll si el texto es muy largo */
+    flex-grow: 1; /* Permite que el área del texto crezca si es necesario */
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 1.5em;
     cursor: pointer;
 }
 

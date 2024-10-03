@@ -69,6 +69,18 @@ window.onload = function() {
     }
 };
 
+document.addEventListener('DOMContentLoaded', function() {
+    const noticiaImagen = document.getElementById('noticiaImagen');
+    const closePopup = document.getElementById('closePopup');
+    
+    if (noticiaImagen && closePopup) {
+        noticiaImagen.addEventListener('click', mostrarPopup);
+        closePopup.addEventListener('click', cerrarPopup);
+    } else {
+        console.error("No se encontraron los elementos necesarios para el pop-up.");
+    }
+});
+
 // Función para mostrar el pop-up
 function mostrarPopup() {
     const popup = document.getElementById('popup');
