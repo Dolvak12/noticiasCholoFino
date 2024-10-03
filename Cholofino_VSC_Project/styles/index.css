@@ -56,6 +56,7 @@ nav a {
     font-weight: bold;
     transition: color 0.3s;
     transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+    
 
 }
 
@@ -66,35 +67,53 @@ nav a:hover {
 /*se modifica esta parte*/
 
 .main-news {
-    width: 80%;
+    display: flex;
+    justify-content: space-between; /* Alinea imagen y texto en la misma fila */
     margin: 20px auto;
-    padding: 10px; 
-    flex-grow: 1; /* Esto hace que esta sección ocupe todo el espacio disponible */
+    width: 80%;
+    padding: 10px;
 }
+
+
 /*se modifica esta parte*/
 
 .main-news img {
     width: 100%;
     height: auto;
     transition: all 0.3s ease;
-    cursor: pointer; 
 }
 /*se Agrega esta parte*/
 
 .main-news img:hover {
-    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4); /* Añade un sombreado */
-    opacity: 0.8; /* Reduce la opacidad al pasar el mouse */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.4);
+    opacity: 0.9;
     transform: scale(1.03); /* Crece ligeramente */
 }
 /*se Agrega esta parte*/
 
 .image-container {
-    position: relative; /* Necesario para colocar el texto flotante */
-    display: inline-block;
+    position: relative;/* Necesario para colocar el texto flotante */
+    width: 40%;
+}
+
+.text-container {
+    width: 60%; /* El texto ocupará el 60% del ancho del contenedor */
+    display: flex;
+    flex-direction: column; /* Coloca el título arriba y el texto debajo */
+}
+.text-container h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #0A3D62;
+}
+.text-container p {
+    color: #444;
+    text-align: justify;
 }
 /*se Agrega esta parte*/
 .hover-text {
     position: absolute;
+    bottom: 500%;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -103,8 +122,8 @@ nav a:hover {
     background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
     padding: 10px;
     border-radius: 5px;
-    opacity: 0; /* El texto estará oculto inicialmente */
-    transition: opacity 0.3s ease; /* Transición suave para mostrar el texto */
+    opacity: 0; /* Oculta el texto inicialmente */
+    transition: opacity 0.3s ease;  /* Transición suave para mostrar el texto */
 }
 
 /*se Agrega esta parte*/
@@ -114,14 +133,14 @@ nav a:hover {
 }
 
 .main-news h2 {
+    margin-bottom: 10px;
+    font-size: 1.8em;
     color: #0A3D62;
-    font-size: 2em;
-    margin-top: 15px;
 }
 
 .main-news p {
-    color: #444;
-    text-align: justify;
+    font-size: 1em;
+    color: #666;
 }
 
 .side-news, .latest-news {
@@ -223,19 +242,24 @@ footer a:hover {
 }
 
 .popup-video {
-    width: 40%; /* Video ocupa la mitad */
+    width: 55%; /* Video ocupa la mitad */
     flex-shrink: 0; /* Evita que se reduzca demasiado en pantallas pequeñas */
-    margin-top: 110px; /* Añade margen superior para bajar el video */
+    margin-top: 100px; /* Añade margen superior para bajar el video */
 
 }
 
 .popup-text {
-    width: 50%; /* Texto ocupa la otra mitad */
+        width: 50%; /* Texto ocupa la otra mitad */
     max-height: 400px; /* Ajusta el tamaño máximo del contenedor del texto */
     overflow-y: auto; /* Añade scroll si el texto es muy largo */
     flex-grow: 1; /* Permite que el área del texto crezca si es necesario */
 }
-
+.news-content {
+    width: 55%; /* Ajusta el tamaño del contenedor de texto */
+    padding-left: 20px; /* Espacio entre imagen y texto */
+    display: flex;
+    flex-direction: column; /* Alinea el título y el texto verticalmente */
+}
 .close {
     position: absolute;
     top: 10px;
@@ -327,25 +351,6 @@ footer .footer-section div {
 
 .footer-column ul li {
     color: white;
-}
-
-
-#scrollTopBtn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    display: none; /* Se mostrará solo cuando el usuario haga scroll */
-    background-color: #0A3D62;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    padding: 10px;
-    cursor: pointer;
-    z-index: 1000; /* Asegura que se muestre encima de otros elementos */
-}
-
-#scrollTopBtn:hover {
-    background-color: #FFC312;
 }
 
 .social-icons a img {

@@ -1,126 +1,98 @@
-recuperarTexto=function(idComponente){
-    let cmpTexto;
-    let valor;
-    cmpTexto=document.getElementById(idComponente);
-    if (cmpTexto === null) {
+// Funciones de utilidad para manipular texto, números e imágenes
+const recuperarTexto = function(idComponente) {
+    const cmpTexto = document.getElementById(idComponente);
+    if (!cmpTexto) {
         console.error(`No se encontró el elemento con id ${idComponente}.`);
         return null;
     }
-    valor=cmpTexto.value;
-    return valor;
-}
+    return cmpTexto.value;
+};
 
-recuperarEntero=function(idComponente){
-    let valor;
-    let valorEntero;
-    valor=recuperarTexto(idComponente);
-    valorEntero=parseInt(valor);
-    return valorEntero;
-}
+const recuperarEntero = function(idComponente) {
+    return parseInt(recuperarTexto(idComponente));
+};
 
-recuperarFlotante=function(idComponente){
-    let valor;
-    let valorFloat;
-    valor=recuperarTexto(idComponente);
-    valorFloat=parseFloat(valor);
-    return valorFloat;
-}
+const recuperarFlotante = function(idComponente) {
+    return parseFloat(recuperarTexto(idComponente));
+};
 
-cambiarTexto=function(idComponente,mensaje){
-    let componente;
-    componente=document.getElementById(idComponente);
-    componente.innerText=mensaje;
-}
+const cambiarTexto = function(idComponente, mensaje) {
+    const componente = document.getElementById(idComponente);
+    if (componente) {
+        componente.innerText = mensaje;
+    } else {
+        console.error(`No se encontró el elemento con id ${idComponente}.`);
+    }
+};
 
-cambiarImagen=function(idComponente,imagen){
-    let componente;
-    componente=document.getElementById(idComponente);
-    componente.src=imagen;
-}
+const cambiarImagen = function(idComponente, imagen) {
+    const componente = document.getElementById(idComponente);
+    if (componente) {
+        componente.src = imagen;
+    } else {
+        console.error(`No se encontró el elemento con id ${idComponente}.`);
+    }
+};
 
-mostrarImagen = function (idComponente, rutaImagen) {
-    let componente;
-    componente = document.getElementById(idComponente);
-    componente.src = rutaImagen;
-}
+const mostrarTexto = function(idComponente, mensaje) {
+    const componente = document.getElementById(idComponente);
+    if (componente) {
+        componente.innerText = mensaje;
+    } else {
+        console.error(`No se encontró el elemento con id ${idComponente}.`);
+    }
+};
 
-mostrarTexto = function (idComponente, mensaje) {
-    let componente;
-    componente = document.getElementById(idComponente);
-    componente.innerText = mensaje;
-}
+const mostrarTextoEnCaja = function(idComponente, mensaje) {
+    const componente = document.getElementById(idComponente);
+    if (componente) {
+        componente.value = mensaje;
+    } else {
+        console.error(`No se encontró el elemento con id ${idComponente}.`);
+    }
+};
 
-mostrarTextoEnCaja = function (idComponente, mensaje) {
-    let componente;
-    componente = document.getElementById(idComponente);
-    componente.value = mensaje;
-}
-
+// Manejo de pop-ups para múltiples noticias
 window.onload = function() {
-    // Intentar encontrar el elemento con ID 'noticiaImagen'
-    const noticiaImagen = document.getElementById('noticiaImagen');
-    const closePopup = document.getElementById('closePopup');
+    const noticias = document.querySelectorAll('.image-container img');
+    const popups = document.querySelectorAll('.popup');
     
-    // Solo asignar el evento si el elemento existe
-    if (noticiaImagen !== null) {
-        noticiaImagen.addEventListener('click', mostrarPopup);
-    } else {
-        console.error("Elemento con ID 'noticiaImagen' no encontrado.");
-    }
+    // Asignar eventos de clic a todas las imágenes de noticias
+    noticias.forEach(noticia => {
+        noticia.addEventListener('click', function() {
+            const popupId = noticia.getAttribute('data-id');
+            mostrarPopup(popupId);
+        });
+    });
 
-    if (closePopup !== null) {
-        closePopup.addEventListener('click', cerrarPopup);
-    } else {
-        console.error("Elemento con ID 'closePopup' no encontrado.");
-    }
+    // Asignar eventos de clic a todos los botones de cierre
+    popups.forEach(popup => {
+        const closeBtn = popup.querySelector('.close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                const popupId = popup.id;
+                cerrarPopup(popupId);
+            });
+        }
+    });
 };
 
-document.addEventListener('DOMContentLoaded', function() {
-    const noticiaImagen = document.getElementById('noticiaImagen');
-    const closePopup = document.getElementById('closePopup');
-    
-    if (noticiaImagen && closePopup) {
-        noticiaImagen.addEventListener('click', mostrarPopup);
-        closePopup.addEventListener('click', cerrarPopup);
+// Función para mostrar el pop-up correspondiente
+function mostrarPopup(popupId) {
+    const popup = document.getElementById(popupId);
+    if (popup) {
+        popup.style.display = 'block';
     } else {
-        console.error("No se encontraron los elementos necesarios para el pop-up.");
-    }
-});
-
-// Función para mostrar el pop-up
-function mostrarPopup() {
-    const popup = document.getElementById('popup');
-    if (popup !== null) {
-        popup.style.display = 'block'; // Muestra el pop-up
-    } else {
-        console.error("El pop-up no fue encontrado.");
+        console.error(`El pop-up con ID ${popupId} no fue encontrado.`);
     }
 }
 
-function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// Función para cerrar el pop-up
-function cerrarPopup() {
-    const popup = document.getElementById('popup');
-    if (popup !== null) {
-        popup.style.display = 'none'; // Oculta el pop-up
+// Función para cerrar el pop-up correspondiente
+function cerrarPopup(popupId) {
+    const popup = document.getElementById(popupId);
+    if (popup) {
+        popup.style.display = 'none';
     } else {
-        console.error("El pop-up no fue encontrado.");
+        console.error(`El pop-up con ID ${popupId} no fue encontrado.`);
     }
 }
-// Asignar evento de clic a la imagen para mostrar el pop-up
-document.getElementById('noticiaImagen').addEventListener('click', mostrarPopup);
-
-// Asignar evento de clic al botón de cerrar para ocultar el pop-up
-document.getElementById('closePopup').addEventListener('click', cerrarPopup);
-
-window.onscroll = function() {
-    const scrollTopBtn = document.getElementById("scrollTopBtn");
-    if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
-        scrollTopBtn.style.display = "block";
-    } else {
-        scrollTopBtn.style.display = "none";
-    }
-};
