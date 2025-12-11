@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>404 - Página no encontrada | Cholofino</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <meta name="robots" content="noindex" />
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    .wrap { width:min(100% - 32px, 980px); margin:0 auto; padding: 80px 0 120px; }
+    .card {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .row { display:flex; gap:12px; flex-wrap:wrap; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 style="margin:0 0 6px;">404 - Página no encontrada</h1>
+      <p class="muted" style="margin:0;">
+        El enlace puede estar mal escrito o la página fue movida.
+      </p>
+
+      <div class="row">
+        <a class="btn btn-primary" href="index.html">Volver a portada</a>
+        <a class="btn" href="contacto.html">Contacto</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

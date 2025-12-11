@@ -1,134 +1,252 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cholofino - Noticias de Cuenca y más</title>
-    <link rel="stylesheet" href="styles/index.css">
-    <script src="utilitarios.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cholofino - Noticias de Cuenca y más</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="description" content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura." />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/home.css">
 </head>
-<body>
+
+<body data-category="Portada">
+
+  <!-- ========== HEADER ========== -->
+  <div class="header-wrap">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-pill">
+            <span class="breaking-dot"></span>
+            Última actualización: <span id="lastUpdate">hoy</span>
+          </span>
+
+          <span class="topbar-pill" id="breakingTicker"
+                style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            Última hora: <span id="tickerText">—</span>
+          </span>
+
+          <span class="topbar-pill">Cuenca • Ecuador</span>
+        </div>
+
+        <div class="topbar-right">
+          <button class="topbar-link theme-btn" id="themeToggle" type="button"
+                  aria-label="Cambiar tema" title="Cambiar tema"></button>
+          <a class="topbar-link" href="contacto.html">Anúnciate</a>
+        </div>
+      </div>
+    </div>
+
     <header>
-        <img src="./image/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
-        <h1>Cholofino - Noticias de Cuenca y más</h1>
+      <div class="brand container">
+        <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
+        <div class="brand-titles">
+          <h1>Cholofino - Noticias de Cuenca y más</h1>
+          <h2>Portada</h2>
+        </div>
+      </div>
     </header>
+
     <nav>
+      <div class="navbar">
+        <a href="index.html">Inicio</a>
         <a href="actualidad.html">Actualidad</a>
         <a href="politica.html">Política</a>
         <a href="negocios.html">Negocios</a>
         <a href="deportes.html">Deportes</a>
         <a href="cultura.html">Cultura</a>
+        <a href="contacto.html">Anúnciate</a>
+      </div>
     </nav>
+  </div>
 
-    <div class="main-news">
-        <div class="image-container">
-            <img id="noticiaImagen" src="./image/choloFinoLogo.png" alt="Noticia Principal" data-id="popup">
-            <div class="hover-text">Haz clic para más información</div>
-        </div>
-        <div class="news-content">
-            <h2 id="tituloNoticia">Irán ataca con misiles a Israel en venganza por la muerte de aliados</h2>
-             <p id="textoNoticia">En un ataque sorpresa, Irán ha lanzado misiles contra Israel tras la muerte de varios de sus aliados en un ataque previo...</p>
-        </div>
-    </div>
-    
-    <div id="popup" class="popup">
-        <span class="close">&times;</span>
-        <div class="popup-content">
-            <div class="popup-video">
-                <video width="100%" controls>
-                    <source src="ruta/del/video.mp4" type="video/mp4">
-                    Tu navegador no soporta la reproducción de video.
-                </video>
-            </div>
-            <div class="popup-text">
-                <h2>Detalles de la Noticia</h2>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia...</p>
+  <!-- ========== AD TOP ========== -->
+  <section class="ad ad--top" aria-label="Publicidad">
+    <span class="ad__label">Publicidad</span>
+    <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+      <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+    </a>
+  </section>
 
+  <!-- ========== MAIN ========== -->
+  <main class="page">
+    <section class="content">
+
+      <!-- HERO -->
+      <section class="hero" id="hero" aria-label="Noticia principal">
+        <div class="hero-grid">
+          <div class="hero-media">
+            <img id="heroImg" src="assets/img/choloFinoLogo.png" alt="Noticia principal">
+          </div>
+          <div class="hero-body">
+            <span id="heroBadge" class="badge badge--featured">Principal</span>
+            <h2 id="heroTitle">Cargando…</h2>
+            <p id="heroSummary" class="muted">Preparando noticia principal.</p>
+            <div class="hero-meta" id="heroMeta"></div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroOpen" type="button">Leer noticia</button>
             </div>
+          </div>
         </div>
-    </div>
-    
-    
-    
-    <!-- Carrusel de patrocinadores -->
-    <section class="carousel-container">
-        <div class="carousel-images">
-            <img src="empresa1.png" alt="Patrocinador 1">
-            <img src="empresa2.png" alt="Patrocinador 2">
-            <img src="empresa3.png" alt="Patrocinador 3">
-            <img src="empresa4.png" alt="Patrocinador 4">
+      </section>
+
+      <div class="section-title">
+        <h2>Portada</h2>
+        <p>Noticias destacadas de Cuenca, Ecuador y lo más relevante. Usa el buscador para encontrar temas rápido.</p>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar" role="region" aria-label="Búsqueda y filtros">
+        <div class="tool">
+          <label for="q">Buscar</label>
+          <input id="q" class="input" type="search" placeholder="Ej: sismo, municipio, Liga, economía..." />
         </div>
+
+        <div class="tool">
+          <label for="zone">Zona</label>
+          <select id="zone" class="select">
+            <option>Todos</option>
+            <option>Cuenca</option>
+            <option>Ecuador</option>
+            <option>Quito</option>
+            <option>Guayaquil</option>
+          </select>
+        </div>
+
+        <div class="tool">
+          <label for="sort">Orden</label>
+          <select id="sort" class="select">
+            <option value="new">Más recientes</option>
+            <option value="old">Más antiguas</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="btnReset" class="btn" type="button">Limpiar</button>
+          <a href="contacto.html" class="btn btn-primary">Anúnciate</a>
+        </div>
+      </div>
+
+      <!-- GRID -->
+      <div class="news-grid" id="newsGrid"></div>
     </section>
 
-    <footer>
-        <div class="footer-section">
-            <div class="footer-column">
-                <h3>Cholofino</h3>
-                <ul>
-                    <li><a href="#">Sobre nosotros</a></li>
-                    <li><a href="#">Contacto</a></li>
-                    <li><a href="#">Términos y Condiciones</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Enlaces</h3>
-                <ul>
-                    <li><a href="#">Parques de Cuenca</a></li>
-                    <li><a href="#">Historia</a></li>
-                    <li><a href="#">Galería</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Redes Sociales</h3>
-                <div class="social-icons">
-                    <a href="https://facebook.com"><img src="./image/facebook-icon.png" alt="Facebook"></a>
-                    <a href="https://twitter.com"><img src="./image/twitter-icon.png" alt="Twitter"></a>
-                </div>
-            </div>
-            <div class="footer-column">
-                <h3>Contacto</h3>
-                <ul>
-                    <li>Email: contacto@cholofino.com</li>
-                    <li>Teléfono: (593-7) 1234567</li>
-                    <li>Dirección: Calle Falsa 123, Cuenca, Ecuador</li>
-                </ul>
-            </div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-box cta-card">
+        <h3>¿Quieres anunciarte?</h3>
+        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
+          <button class="btn" id="adExamplesBtn" type="button"
+                  data-tiktok="https://www.tiktok.com/@TU_USUARIO/video/1234567890123456789">
+            Ver ejemplos
+          </button>
         </div>
-    </footer>
-    
-    <button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+      </div>
+
+      <div class="ad ad--sidebar" aria-label="Publicidad">
+        <span class="ad__label">Publicidad</span>
+        <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+          <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+        </a>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Patrocinadores</h3>
+        <div class="sponsor-logos">
+          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 1"></a>
+          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 2"></a>
+          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 3"></a>
+          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 4"></a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+      <div class="modal-header">
+        <h3 id="modalTitleSmall">Detalle</h3>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-media">
+          <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Noticia">
+          <video id="modalVideo" controls preload="none" style="display:none;">
+            <source id="modalVideoSource" src="" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+          </video>
+        </div>
+        <div class="modal-text">
+          <h2 id="modalTitle">Detalle de la noticia</h2>
+          <div class="meta" id="modalMeta"></div>
+          <p id="modalText">Contenido...</p>
+          <div class="modal-actions">
+            <button class="btn" id="modalShare" type="button">Compartir</button>
+            <button class="btn" id="modalCopy" type="button">Copiar link</button>
+            <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-section">
+      <div class="footer-column">
+        <h3>Cholofino</h3>
+        <ul>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Redes Sociales</h3>
+        <div class="social-row">
+          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z"/></svg>
+            <span>X</span>
+          </a>
+          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z"/></svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contacto</h3>
+        <ul>
+          <li>Email: contacto@cholofino.com</li>
+          <li>Teléfono: (593-7) 1234567</li>
+          <li>Dirección: Cuenca, Ecuador</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" title="Subir" type="button">↑</button>
+
+  <!-- IMPORTANTE: nada de script inline; carga el módulo -->
+  <script type="module" src="js/app.js"></script>
+
 </body>
 </html>

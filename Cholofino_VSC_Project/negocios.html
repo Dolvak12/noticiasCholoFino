@@ -1,153 +1,247 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Negocios - Cholofino Noticias</title>
-    <link rel="stylesheet" href="styles/negocios.css">
-    <script src="utilitarios.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Negocios - Cholofino Noticias</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="description" content="Economía, emprendimientos y oportunidades en Cuenca y Ecuador." />
+
+  <meta property="og:site_name" content="Cholofino Noticias">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:title" content="SECCION - Cholofino Noticias">
+  <meta property="og:description" content="Descripción de la sección.">
+  <meta property="og:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta property="og:image:alt" content="Cholofino Noticias">
+  <meta property="og:url" content="https://TU_DOMINIO.com/SECCION.html">
+  <link rel="canonical" href="https://TU_DOMINIO.com/SECCION.html">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SECCION - Cholofino Noticias">
+  <meta name="twitter:description" content="Descripción de la sección.">
+  <meta name="twitter:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/section.css">
+
+<script type="module" src="js/app.js"></script>
 </head>
-<body>
-    <header>
-        <img src="./image/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
+
+<body data-category="Negocios">
+
+<div class="header-wrap">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-pill">
+          <span class="breaking-dot"></span>
+          Última actualización: <span id="lastUpdate">hoy</span>
+        </span>
+
+        <span class="topbar-pill" id="breakingTicker" style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+          Última hora: <span id="tickerText">—</span>
+        </span>
+
+        <span class="topbar-pill">Cuenca • Ecuador</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
+        <a class="topbar-link" href="contacto.html">Anúnciate</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand container">
+      <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
+      <div class="brand-titles">
         <h1>Cholofino - Noticias de Cuenca y más</h1>
         <h2>Negocios</h2>
-    </header>
+      </div>
+    </div>
+  </header>
 
-    <nav>
-        <a href="index.html">Inicio</a>
-        <a href="actualidad.html">Actualidad</a>
-        <a href="politica.html">Política</a>
-        <a href="deportes.html">Deportes</a>
-        <a href="cultura.html">Cultura</a>
-    </nav>
+  <nav>
+    <div class="navbar">
+      <a href="index.html">Inicio</a>
+      <a href="actualidad.html">Actualidad</a>
+      <a href="politica.html">Política</a>
+      <a href="negocios.html">Negocios</a>
+      <a href="deportes.html">Deportes</a>
+      <a href="cultura.html">Cultura</a>
+      <a href="contacto.html">Anúnciate</a>
+    </div>
+  </nav>
+</div>
 
-    <div class="main-news">
-        <div class="image-container">
-            <img id="noticiaImagen" src="./image/choloFinoLogo.png" alt="Noticia Principal">
-            <div class="hover-text">Haz clic en la imagen para más información</div>
-        </div>
-        <div class="news-content">
-            <h2 id="tituloNoticia">Tutorial de Uso de la Página de Noticias para Usuarios Careshinas</h2>
-            <p id="textoNoticia">DE CLICK A ALA  IMAGEN PARA VER EL TUTORIAL</p>
-        </div>
-    </div>
-    <div id="popup" class="popup">
-        <span id="closePopup" class="close">&times;</span>
-        <div class="popup-content">
-            <div class="popup-video">
-                <video width="100%" controls>
-                    <source src="ruta/del/video.mp4" type="video/mp4">
-                    Tu navegador no soporta la reproducción de video.
-                </video>
-            </div>
-            <div class="popup-text">
-                <h2>Detalles de la Noticia</h2>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-            </div>
-        </div>
-    </div>
-    <div class="main-news">
-        <div class="image-container">
-            <img id="noticiaImagen2" src="./image/choloFinoLogo.png" alt="Otra Noticia">
-            <div class="hover-text">Haz clic para más información</div>
-        </div>
-        <div class="news-content">
-            <h2 id="tituloNoticia2">Terremoto sacude el sur de Ecuador causando daños significativos</h2>
-            <p id="textoNoticia2">Un fuerte terremoto ha golpeado la región sur de Ecuador, dejando edificios destruidos y varias personas heridas...</p>
-        </div>
-    </div>
-    
-    <div id="popup2" class="popup">
-        <span id="closePopup2" class="close">&times;</span>
-        <div class="popup-content">
-            <div class="popup-video">
-                <video width="100%" controls>
-                    <source src="ruta/del/video.mp4" type="video/mp4">
-                    Tu navegador no soporta la reproducción de video.
-                </video>
-            </div>
-            <div class="popup-text">
-                <h2>Detalles de la Noticia</h2>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-                <p>Aquí puedes agregar más detalles sobre la noticia, como el contexto del ataque, las implicaciones políticas, y más información relevante que no se puede colocar en el resumen inicial de la noticia. Este texto será desplazable si el contenido es largo.</p>
-                <p>El ataque con misiles ha generado una gran tensión en la región, y se espera que las reacciones internacionales no tarden en llegar. La comunidad internacional ya ha emitido declaraciones condenando el ataque...</p>
-                <p>Este conflicto ha estado escalando en las últimas semanas debido a varios incidentes previos...</p>
-            </div>
-        </div>
+<section class="ad ad--top" aria-label="Publicidad">
+  <span class="ad__label">Publicidad</span>
+  <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+    <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+  </a>
+</section>
+
+<main class="page">
+  <section class="content">
+
+    <div class="section-title">
+      <h2>Negocios</h2>
+      <p>Descripción breve de la sección. Usa el buscador para encontrar temas rápido.</p>
     </div>
 
-    <footer>
-        <div class="footer-section">
-            <div class="footer-column">
-                <h3>Cholofino</h3>
-                <ul>
-                    <li><a href="#">Sobre nosotros</a></li>
-                    <li><a href="#">Contacto</a></li>
-                    <li><a href="#">Términos y Condiciones</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Enlaces</h3>
-                <ul>
-                    <li><a href="#">Parques de Cuenca</a></li>
-                    <li><a href="#">Historia</a></li>
-                    <li><a href="#">Galería</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h3>Redes Sociales</h3>
-                <div class="social-icons">
-                    <a href="https://facebook.com"><img src="./image/facebook-icon.png" alt="Facebook"></a>
-                    <a href="https://twitter.com"><img src="./image/twitter-icon.png" alt="Twitter"></a>
-                </div>
-            </div>
-            <div class="footer-column">
-                <h3>Contacto</h3>
-                <ul>
-                    <li>Email: contacto@cholofino.com</li>
-                    <li>Teléfono: (593-7) 1234567</li>
-                    <li>Dirección: Calle Falsa 123, Cuenca, Ecuador</li>
-                </ul>
-            </div>
+    <div class="toolbar" role="region" aria-label="Búsqueda y filtros">
+      <div class="tool">
+        <label for="q">Buscar</label>
+        <input id="q" class="input" type="search" placeholder="Ej: sismo, municipio, obras, seguridad..." />
+      </div>
+
+      <div class="tool">
+        <label for="zone">Zona</label>
+        <select id="zone" class="select">
+          <option>Todos</option>
+          <option>Cuenca</option>
+          <option>Ecuador</option>
+        </select>
+      </div>
+
+      <div class="tool">
+        <label for="sort">Orden</label>
+        <select id="sort" class="select">
+          <option value="new">Más recientes</option>
+          <option value="old">Más antiguas</option>
+        </select>
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="btnReset" class="btn" type="button">Limpiar</button>
+        <a href="contacto.html" class="btn btn-primary">Anúnciate</a>
+      </div>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+
+    <div class="pager hide" id="pager">
+      <div class="pager-left" id="pagerInfo">Mostrando 1–6</div>
+      <div class="pager-right">
+        <button class="btn" id="btnPrev" type="button">Anterior</button>
+        <button class="btn btn-primary" id="btnNext" type="button">Siguiente</button>
+      </div>
+    </div>
+
+  </section>
+
+  <aside class="sidebar">
+    <div class="sidebar-box cta-card">
+      <h3>¿Quieres anunciarte?</h3>
+      <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
+        <a class="btn" href="contacto.html">Ver ejemplos</a>
+      </div>
+    </div>
+
+    <div class="ad" aria-label="Publicidad">
+      <span class="ad__label">Publicidad</span>
+      <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+        <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+      </a>
+    </div>
+
+    <div class="sidebar-box">
+      <h3>Patrocinadores</h3>
+      <div class="sponsor-logos">
+        <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 1"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 2"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 3"></a>
+        <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 4"></a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+    <div class="modal-header">
+      <h3 id="modalTitleSmall">Detalle</h3>
+      <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
+    </div>
+
+    <div class="modal-content">
+      <div class="modal-media">
+        <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Noticia">
+        <video id="modalVideo" controls preload="none" style="display:none;">
+          <source id="modalVideoSource" src="" type="video/mp4">
+          Tu navegador no soporta la reproducción de video.
+        </video>
+      </div>
+
+      <div class="modal-text">
+        <h2 id="modalTitle">Detalle de la noticia</h2>
+        <div class="meta" id="modalMeta"></div>
+        <p id="modalText">Contenido...</p>
+
+        <div class="modal-actions">
+          <button class="btn" id="modalShare" type="button">Compartir</button>
+          <button class="btn" id="modalCopy" type="button">Copiar link</button>
+          <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
         </div>
-    </footer>
-    
-    <script>
-        // Detectar el scroll y reducir el tamaño del encabezado
-        window.onscroll = function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.classList.add('small');
-            } else {
-                header.classList.remove('small');
-            }
-        };
-    </script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-section">
+    <div class="footer-column">
+      <h3>Cholofino</h3>
+      <ul>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="#">Términos y Condiciones</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Redes Sociales</h3>
+      <div class="social-row">
+        <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z"/></svg>
+          <span>Facebook</span>
+        </a>
+
+        <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z"/></svg>
+          <span>X</span>
+        </a>
+
+        <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z"/></svg>
+          <span>TikTok</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contacto</h3>
+      <ul>
+        <li>Email: contacto@cholofino.com</li>
+        <li>Teléfono: (593-7) 1234567</li>
+        <li>Dirección: Cuenca, Ecuador</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTopBtn" title="Subir" type="button">↑</button>
+
 </body>
 </html>

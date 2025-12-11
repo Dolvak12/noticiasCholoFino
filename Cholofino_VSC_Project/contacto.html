@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anúnciate - Cholofino</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- app.js inicializa Theme.initTheme() y ya usa js/features/theme.js -->
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body data-category="Portada">
+  <div class="header-wrap">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-pill">Cholofino • Publicidad</span>
+        </div>
+        <div class="topbar-right">
+          <!-- FIX: botón de tema en modo icono (sin texto + theme-btn) -->
+          <button class="topbar-link theme-btn" id="themeToggle" type="button"
+                  aria-label="Cambiar tema" title="Cambiar tema"></button>
+
+          <a class="topbar-link" href="index.html">Volver</a>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="brand container">
+        <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
+        <div class="brand-titles">
+          <h1>Cholofino</h1>
+          <h2>Anúnciate</h2>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="page">
+    <section class="content">
+      <div class="section-title">
+        <h2>Publicidad y Patrocinios</h2>
+        <p>Banner, sidebar o tarjeta patrocinada dentro del feed.</p>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Contacto directo</h3>
+        <p style="color:var(--muted); margin: 8px 0 12px;">Respuesta rápida por WhatsApp o correo.</p>
+
+        <div class="cta-row" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary"
+             href="https://wa.me/593XXXXXXXXX?text=Hola%20Cholofino,%20quiero%20anunciarme."
+             target="_blank" rel="noopener">WhatsApp</a>
+
+          <a class="btn"
+             href="mailto:contacto@cholofino.com?subject=Quiero%20anunciarme%20en%20Cholofino">Email</a>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Qué incluye</h3>
+        <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
+          <li>Banner superior (portada y secciones)</li>
+          <li>Sidebar fijo (visibilidad constante)</li>
+          <li>Tarjeta patrocinada intercalada en el feed (con CTA)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-section">
+      <div class="footer-column">
+        <h3>Cholofino</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contacto.html">Anúnciate</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Redes Sociales</h3>
+        <div class="social-row">
+          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z"/></svg>
+            <span>Facebook</span>
+          </a>
+
+          <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z"/></svg>
+            <span>X</span>
+          </a>
+
+          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z"/></svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contacto</h3>
+        <ul>
+          <li>Email: contacto@cholofino.com</li>
+          <li>WhatsApp: +593 XXX XXX XXX</li>
+          <li>Cuenca, Ecuador</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

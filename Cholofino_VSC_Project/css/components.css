@@ -1,0 +1,608 @@
+/* =========================
+   components.css (MEJORADO v7 - PRO)
+   - FIX select en modo oscuro (opciones visibles al abrir)
+   - Tarjetas más elegantes
+   - Inputs, botones y badges mejorados
+   - Soporte completo para videos embebidos (TikTok/YouTube/MP4) en modal
+   - FIX: evita que overlays del embed tapen el texto (TikTok/YT/MP4)
+========================= */
+
+/* ===== News card ===== */
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition:
+    transform 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    border-color 220ms ease;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+.news-card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4), var(--shadow);
+  z-index: 10;
+}
+
+.news-media {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.news-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms var(--ease);
+}
+.news-card:hover .news-media img {
+  transform: scale(1.03);
+}
+
+.hover-text {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 200ms var(--ease),
+    transform 200ms var(--ease);
+  backdrop-filter: blur(4px);
+}
+.news-card:hover .hover-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.media-chip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+.news-body {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.news-body h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.city-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.city-badge--cuenca {
+  background: rgba(11, 85, 137, 0.12);
+  color: #0b5589;
+  border: 1px solid rgba(11, 85, 137, 0.25);
+}
+.city-badge--quito {
+  background: rgba(185, 28, 28, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(185, 28, 28, 0.3);
+}
+.city-badge--guayaquil {
+  background: rgba(0, 128, 128, 0.12);
+  color: #008080;
+  border: 1px solid rgba(0, 128, 128, 0.3);
+}
+.city-badge--ecuador {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+.card-action-row {
+  margin-top: auto;
+  text-align: right;
+}
+.card-action {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 0.92rem;
+  opacity: 0.95;
+  transition: opacity 200ms;
+}
+.card-action:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-weight: 850;
+  font-size: 0.78rem;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  white-space: nowrap;
+}
+.badge--breaking {
+  background: rgba(185, 28, 28, 0.15);
+  color: #d32f2f;
+  border-color: rgba(185, 28, 28, 0.4);
+}
+.badge--featured {
+  background: rgba(255, 204, 0, 0.18);
+  color: #b77900;
+  border-color: rgba(255, 204, 0, 0.4);
+}
+.badge--sponsored {
+  background: rgba(34, 197, 94, 0.14);
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+/* ===== Footer social icons ===== */
+.social-row {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 200ms var(--ease);
+}
+:root[data-theme="light"] .social-link {
+  background: rgba(2, 6, 23, 0.04);
+  border: 1px solid rgba(2, 6, 23, 0.08);
+}
+.social-link:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+}
+.social-link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: 0 0 auto;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.94rem;
+  transition: all 200ms var(--ease);
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary {
+  background: var(--primary);
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* ===== Formulario: Input, Select ===== */
+.input,
+.select {
+  width: 100%;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  outline: none;
+  font-size: 0.88rem;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.input:focus,
+.select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+}
+
+/* Solución universal para <select> en modo oscuro */
+.select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath d='M7 10l5 5 5-5z' fill='%236b7280'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 32px;
+}
+.select option {
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+}
+:root[data-theme="dark"] .select option {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.select option:checked {
+  background: var(--primary);
+  color: #fff;
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* Botón "Limpiar" y "Anúnciate" en el toolbar */
+.toolbar-actions button,
+.toolbar-actions a {
+  height: 42px;
+  padding: 0 16px;
+  font-size: 0.88rem;
+  border-radius: 14px;
+  transition: all 200ms;
+}
+.toolbar-actions button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.toolbar-actions button:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.toolbar-actions a {
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+}
+.toolbar-actions a:hover {
+  background: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.6);
+}
+
+.hide { display: none !important; }
+
+/* =========================================================
+   VIDEO / EMBEDS (UNIVERSAL)
+   - usa .video-container dentro de .modal-media
+========================================================= */
+.modal-media {
+  position: relative;
+  background: var(--surface-2);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  min-height: 280px; /* ajusta esto si quieres más alto */
+}
+
+/* Wrapper universal (usa este para iframe / tiktok embed / video) */
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* YouTube / iframes */
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* MP4: que no se deforme */
+.video-container video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* cambia a cover si quieres recorte */
+  display: block;
+}
+
+/* TikTok embed: fuerza a que no se salga del contenedor */
+.video-container blockquote.tiktok-embed,
+.video-container .tiktok-embed {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Si aparece el error container con id (tu snippet lo tiene), lo encierra */
+.modal-media #embed-error-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Tu overlay de error (si lo usas tú) */
+.video-error-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 2;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.video-error-container h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.video-error-container p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+  text-align: center;
+}
+.video-error-container .btn {
+  background: #fe2c55;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: all 200ms;
+}
+.video-error-container .btn:hover {
+  background: #e61e4d;
+}
+
+/* =========================
+   MODAL (FIX FINAL)
+   - Evita que overlays del embed tapen el texto
+   - Grid real: video | texto
+========================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms var(--ease), visibility 250ms;
+}
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: relative;
+  width: min(980px, calc(100% - 32px));
+  max-height: 90vh;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 300ms var(--ease), opacity 300ms;
+}
+.modal-overlay.is-open .modal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.modal-header {
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 200ms;
+}
+.modal-close:hover {
+  background: var(--surface-2);
+  transform: scale(1.1);
+}
+
+/* CLAVE: grid con minmax(0,...) y min-width:0 para que nada se desborde */
+.modal-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+}
+.modal-content > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Encierra video y overlays SIEMPRE */
+.modal .modal-media {
+  position: relative;   /* NO quitar */
+  overflow: hidden;     /* NO quitar */
+  aspect-ratio: 16/9;
+}
+
+/* Texto scroll independiente */
+.modal-text {
+  padding: 14px 16px 16px;
+  overflow: auto;
+}
+.modal-text h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+.modal-text .meta {
+  color: var(--muted);
+  font-weight: 750;
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+}
+.modal-text p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+/* Evita overflow por palabras largas */
+.modal-text * {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1020px) {
+  .modal-content { grid-template-columns: 1fr; }
+  .modal .modal-media { min-height: 240px; }
+}
+
+@media (max-width: 768px) {
+  .modal {
+    width: min(100% - 20px, 95%);
+    max-height: 95vh;
+    border-radius: 20px;
+  }
+  .modal-header { padding: 12px 16px; }
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    font-size: 1.8rem;
+  }
+  .modal-media { min-height: 220px; }
+}
+
+@media (max-width: 480px) {
+  .modal { border-radius: 16px; }
+  .modal-text h2 { font-size: 1.3rem; }
+  .modal-actions { flex-direction: column; gap: 8px; }
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    font-size: 1.6rem;
+  }
+  .modal-media { min-height: 180px; }
+}
+/* ===== FIX: badge overlay dentro de news-media ===== */
+.news-media .media-badge{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+.modal-media{ position: relative; }
+
+.modal-media .video-container{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

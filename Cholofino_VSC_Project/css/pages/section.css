@@ -1,0 +1,12 @@
+/* =========================
+   section.css
+   Solo lo exclusivo de Actualidad/Política/etc
+========================= */
+
+.page {
+  padding-top: 6px;
+}
+
+.content {
+  min-width: 0;
+}
