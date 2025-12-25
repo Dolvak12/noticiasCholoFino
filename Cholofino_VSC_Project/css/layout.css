@@ -1,24 +1,23 @@
-/* =========================
-   layout.css (COMPLETO)
-   Header / nav / toolbar / grid / modal / footer
+/* ========================= layout.css (COMPLETO v2 - FIXED)
+Header / nav / toolbar / grid / modal / footer
 ========================= */
 
-.header-wrap{
+.header-wrap {
   position: sticky;
   top: 0;
   z-index: 60;
-  box-shadow: 0 5px 14px rgba(0,0,0,0.18);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
 }
 
-/* Barra superior */
-.topbar{
-  background: rgba(17,24,39,0.92);
-  color: rgba(255,255,255,0.92);
+/* ===== Barra superior ===== */
+.topbar {
+  background: rgba(17, 24, 39, 0.92);
+  color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.topbar-inner{
+.topbar-inner {
   width: min(100% - 32px, var(--container));
   margin-inline: auto;
   display: flex;
@@ -29,68 +28,75 @@
   font-size: 0.92rem;
 }
 
-.topbar-left{
+.topbar-left {
   display: flex;
   gap: 10px;
   align-items: center;
   flex-wrap: wrap;
 }
 
-.topbar-pill{
+.topbar-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.breaking-dot{
+.breaking-dot {
   width: 10px;
   height: 10px;
   border-radius: 999px;
   background: #ffcc00;
 }
 
-.topbar-right{
+.topbar-right {
   display: flex;
   gap: 10px;
   align-items: center;
 }
 
-.topbar-link{
-  color: rgba(255,255,255,0.92);
+.topbar-link {
+  color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   transition: transform var(--t) var(--ease), background var(--t) var(--ease);
   cursor: pointer;
-}
-
-.topbar-link:hover{
-  transform: translateY(-1px);
-  background: rgba(255,255,255,0.12);
-}
-
-/* Botón tema como icono */
-.theme-btn{
+  /* ✅ FIX: Asegurar visibilidad */
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topbar-link:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ✅ FIX: Botón tema como icono - VISIBLE */
+.theme-btn {
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
   min-width: 42px;
   height: 34px;
   padding: 0 10px;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
-.theme-btn svg{
+
+.theme-btn svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
 }
 
-/* Header */
+/* ===== Header ===== */
 header {
   background: var(--brand);
   color: #fff;
@@ -109,11 +115,11 @@ header {
   height: 54px;
   object-fit: contain;
   border-radius: 12px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   padding: 6px;
 }
 
-.brand-titles{
+.brand-titles {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -132,10 +138,10 @@ header h2 {
   font-weight: 650;
 }
 
-/* NAV */
+/* ===== NAV ===== */
 nav {
   background: var(--accent);
-  box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
 }
 
 .navbar {
@@ -157,36 +163,37 @@ nav {
   color: #fff;
   font-weight: 750;
   white-space: nowrap;
-  transition: transform var(--t) var(--ease), background var(--t) var(--ease), color var(--t) var(--ease);
+  transition: transform var(--t) var(--ease), background var(--t) var(--ease),
+    color var(--t) var(--ease);
 }
 
 .navbar a:hover {
   transform: translateY(-1px);
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   color: var(--accent-2);
 }
 
 .navbar a[aria-current="page"] {
-  background: rgba(255,255,255,0.22);
+  background: rgba(255, 255, 255, 0.22);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 /* ===== Ads ===== */
-.ad{
+.ad {
   width: min(100% - 32px, var(--container));
   margin: 12px auto;
   display: grid;
   gap: 8px;
 }
 
-.ad__label{
+.ad__label {
   font-weight: 900;
-  font-size: 0.80rem;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
-.ad__box{
+.ad__box {
   display: block;
   border-radius: 18px;
   overflow: hidden;
@@ -194,12 +201,35 @@ nav {
   background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
-.ad__box--contain img{
+
+.ad__box--contain img {
   width: 100%;
   height: 130px;
   object-fit: contain;
   padding: 10px;
   background: var(--surface-2);
+}
+/* =========================
+   ✅ FIX: Banner TOP (solo arriba)
+   - Hace que el banner use TODO el espacio
+   - No afecta sidebar ni otros anuncios
+========================= */
+.ad--top .ad__box--contain{
+  /* altura flexible y elegante */
+  height: clamp(108px, 11vw, 200px);
+}
+
+.ad--top .ad__box--contain img{
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  /* ✅ clave: llenar el contenedor sin bordes vacíos */
+  object-fit: cover;          /* si quieres que NO recorte, cámbialo a: contain */
+
+  /* quita el “encogido” */
+  padding: 0;
+  background: transparent;
 }
 
 /* ===== LAYOUT PRINCIPAL ===== */
@@ -219,35 +249,31 @@ main.page {
   min-width: 0;
 }
 
-.sidebar{
+.sidebar {
   display: flex;
   flex-direction: column;
   gap: 14px;
-
   position: sticky;
   top: 148px;
-
-  /* CLAVE: evita que “Patrocinadores” quede cortado */
   max-height: calc(100vh - 148px - 16px);
   overflow-y: auto;
-
-  /* mejora UX del scroll interno */
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   padding-bottom: 6px;
 }
 
-
 /* ===== Section title ===== */
-.section-title{
+.section-title {
   padding: 2px 2px;
 }
-.section-title h2{
+
+.section-title h2 {
   margin: 0 0 6px 0;
   font-size: 1.22rem;
   color: var(--text);
 }
-.section-title p{
+
+.section-title p {
   margin: 0;
   color: var(--muted);
   line-height: 1.45;
@@ -269,6 +295,7 @@ main.page {
   display: grid;
   gap: 6px;
 }
+
 .tool label {
   font-weight: 850;
   font-size: 0.88rem;
@@ -278,7 +305,9 @@ main.page {
 .tool select {
   width: 100%;
 }
-.input, .select{
+
+.input,
+.select {
   height: 42px;
   border-radius: 14px;
   border: 1px solid var(--border);
@@ -287,13 +316,15 @@ main.page {
   padding: 0 12px;
   outline: none;
 }
+
 :root[data-theme="dark"] .input,
-:root[data-theme="dark"] .select{
-  background: rgba(255,255,255,0.04);
+:root[data-theme="dark"] .select {
+  background: rgba(255, 255, 255, 0.04);
 }
 
-.input:focus, .select:focus{
-  box-shadow: 0 0 0 4px rgba(37,99,235,0.22);
+.input:focus,
+.select:focus {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
 }
 
 .toolbar-actions {
@@ -305,14 +336,14 @@ main.page {
 }
 
 /* ===== News grid ===== */
-.news-grid{
+.news-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 /* ===== Pager ===== */
-.pager{
+.pager {
   margin-top: 6px;
   display: flex;
   justify-content: space-between;
@@ -324,58 +355,121 @@ main.page {
   background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
-.pager-left{
+
+.pager-left {
   color: var(--muted);
   font-weight: 750;
 }
-.pager-right{
+
+.pager-right {
   display: flex;
   gap: 10px;
   align-items: center;
 }
 
 /* ===== Sidebar boxes ===== */
-.sidebar-box{
+.sidebar-box {
   padding: 14px;
   border-radius: 18px;
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
-.sidebar-box h3{
+
+.sidebar-box h3 {
   margin: 0 0 8px 0;
   font-size: 1rem;
 }
-.sidebar-box p{
+
+.sidebar-box p {
   margin: 0;
   color: var(--muted);
   line-height: 1.45;
 }
-.cta-row{
+
+.cta-row {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   margin-top: 12px;
 }
 
-.sponsor-logos{
+/* ✅ FIX: Sponsor logos con estilo de tiles */
+/* ✅ FIX: Sponsor logos con estilo de tiles */
+.sponsor-logos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 10px;
 }
-.sponsor-logos a{
+
+/* ✅ Opción 2: tile más compacto (para que el nombre entre mejor) */
+.sponsor-logos a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;            /* antes 10px */
+  padding: 8px;        /* antes 10px */
   border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   overflow: hidden;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+  cursor: pointer;
+
+  min-width: 0;        /* ✅ clave para que el texto pueda encogerse */
 }
-.sponsor-logos img{
-  width: 100%;
-  height: 70px;
-  object-fit: contain;
-  padding: 8px;
+
+.sponsor-logos a:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
+
+/* ✅ Logo un poco más pequeño para dar más espacio al texto */
+.sponsor-logos img {
+  width: 46px;         /* antes 54px */
+  height: 46px;        /* antes 54px */
+  border-radius: 12px; /* antes 14px */
+  object-fit: contain;   /* ✅ logos no se recortan */
+  padding: 6px;          /* opcional, se ve más “badge/brand” */
+  background: var(--surface);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sponsor-chip {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #fff;
+  font-weight: 850;
+  font-size: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+/* ✅ Sponsor name (SIDEBAR tiles) - Opción 2: 2 líneas (se ve más completo) */
+.sponsor-logos a .sponsor-name,
+.sponsor-logos a span:not(.sponsor-chip) {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  font-size: 0.88rem;   /* antes 0.92rem */
+  font-weight: 850;
+  line-height: 1.15;
+  color: var(--text);
+
+  white-space: normal;  /* ✅ permite 2 líneas */
+  overflow: hidden;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;         /* ✅ máximo 2 líneas */
+  -webkit-box-orient: vertical;
+}
+
 
 /* ===== Footer ===== */
 footer {
@@ -390,7 +484,7 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  border-top: 1px solid rgba(255,255,255,0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 16px;
 }
 
@@ -399,7 +493,7 @@ footer {
   font-size: 1rem;
 }
 
-.footer-column ul{
+.footer-column ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -407,7 +501,7 @@ footer {
 
 .footer-column li {
   margin-bottom: 8px;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-column a {
@@ -415,10 +509,12 @@ footer {
   text-decoration: none;
 }
 
-.footer-column a:hover { text-decoration: underline; }
+.footer-column a:hover {
+  text-decoration: underline;
+}
 
-/* Scroll top */
-#scrollTopBtn{
+/* ===== Scroll top ===== */
+#scrollTopBtn {
   position: fixed;
   right: 16px;
   bottom: 16px;
@@ -436,35 +532,453 @@ footer {
 
 /* ===== Responsive ===== */
 @media (max-width: 1020px) {
-  main.page { grid-template-columns: 1fr; }
-
-  .sidebar{
+  
+  main.page {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
     position: static;
     max-height: none;
     overflow: visible;
   }
-
-  .footer-section { grid-template-columns: 1fr 1fr; }
-  .news-grid{ grid-template-columns: 1fr; }
-  .modal-content{ grid-template-columns: 1fr; }
-  .modal-media{ min-height: 240px; }
-  .toolbar{ grid-template-columns: 1fr; }
-  .toolbar-actions{ justify-content: flex-start; }
+  .footer-section {
+    grid-template-columns: 1fr 1fr;
+  }
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+  .toolbar-actions {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 560px) {
-  #logo { width: 50px; height: 50px; }
-  header h1 { font-size: 1.08rem; }
-  .footer-section { grid-template-columns: 1fr; }
-  .topbar-inner{ font-size: 0.88rem; }
-}
-/* FIX: los .ad dentro del sidebar deben ocupar TODO el ancho del sidebar */
-.sidebar .ad{
-  width: 100%;
-  margin: 0;         /* quita el centrado con auto */
+  #logo {
+    width: 50px;
+    height: 50px;
+  }
+  header h1 {
+    font-size: 1.08rem;
+  }
+  .footer-section {
+    grid-template-columns: 1fr;
+  }
+  .topbar-inner {
+    font-size: 0.88rem;
+  }
 }
 
-.sidebar .ad__box{
+/* FIX: los .ad dentro del sidebar deben ocupar TODO el ancho */
+.sidebar .ad {
+  width: 100%;
+  margin: 0;
+}
+
+.sidebar .ad__box {
   width: 100%;
 }
-.sidebar .ad{ margin-top: 14px; }
+
+.sidebar .ad {
+  margin-top: 14px;
+}
+
+/* ===== MODO LECTURA ===== */
+.read-btn {
+  font-weight: 850;
+}
+
+.readmode-fab {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 80;
+}
+
+.readmode-fab__btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 850;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+
+.readmode-fab__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.read-mode header,
+.read-mode nav,
+.read-mode .sidebar,
+.read-mode footer,
+.read-mode .ad {
+  display: none !important;
+}
+
+.read-mode .topbar-left {
+  display: none !important;
+}
+
+.read-mode .header-wrap {
+  box-shadow: none;
+}
+
+.read-mode .topbar {
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.read-mode .topbar-link {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.read-mode main.page {
+  grid-template-columns: 1fr !important;
+  width: min(100% - 32px, 860px);
+}
+
+.read-mode .toolbar {
+  display: none !important;
+}
+
+.read-mode .news-grid {
+  grid-template-columns: 1fr;
+}
+
+.read-mode .article-side {
+  display: none !important;
+}
+
+.read-mode .news-content {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  max-width: 72ch;
+}
+
+/* =========================
+   UX: Toast + Mobile CTA bar
+========================= */
+
+/* Toast */
+.toast-host{
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 1200;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast{
+  pointer-events: auto;
+  width: min(520px, 100%);
+  margin: 0 auto;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.92);
+  color: rgba(255,255,255,0.92);
+  box-shadow: var(--shadow);
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 220ms var(--ease), opacity 220ms var(--ease);
+  font-weight: 750;
+}
+
+:root[data-theme="light"] .toast{
+  background: rgba(2, 6, 23, 0.92);
+}
+
+.toast.is-in{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.is-out{
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+/* Mobile CTA bar */
+.mobile-cta{
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 1100;
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+.mobile-cta.hide{ display: none !important; }
+
+.mobile-cta__close{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.mobile-cta__btn{
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.mobile-cta__btn--primary{
+  background: var(--primary);
+  color: #fff;
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+/* No molestar en modo lectura */
+.read-mode .mobile-cta,
+.read-mode .toast-host{
+  display: none !important;
+}
+/* =========================================================
+   RESPONSIVE FIX (Mobile)
+   - No toca HTML/JS
+   - Solo overrides para que móvil no se destruya
+========================================================= */
+
+@media (max-width: 900px) {
+  /* Colapsa layouts de 2 columnas a 1 columna (sin saber el nombre exacto) */
+  .layout,
+  .page-grid,
+  .main-grid,
+  .content-grid,
+  .grid-layout,
+  .two-col,
+  main {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Si tienes sidebar/aside, que baje debajo del contenido */
+  aside,
+  .sidebar {
+    width: 100% !important;
+    max-width: 100% !important;
+    order: 2;
+  }
+}
+
+@media (max-width: 520px) {
+    .modal-body {
+    grid-template-columns: 1fr !important;
+  }
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* Header/Topbar: que no se rompa, que haga wrap */
+  .header-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  /* Evita que chips/botones se salgan */
+  .topbar * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* NAV ROJO: convertirlo a scroll horizontal (adiós truncado "s") */
+  nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  /* Por si tu nav usa <a> directos */
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 12px 14px;
+    font-size: 14px;
+    flex: 0 0 auto;
+  }
+
+  /* Por si tu nav usa <ul><li><a> */
+  nav ul {
+    display: flex;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+  nav li {
+    list-style: none;
+    flex: 0 0 auto;
+  }
+
+  /* HERO: forzar a 1 columna en móvil */
+  #hero {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+  #heroImg {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+  #heroTitle { font-size: 18px; line-height: 1.2; }
+  #heroSummary { font-size: 14px; }
+
+  /* GRID de noticias: 1 columna */
+  #newsGrid,
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .news-card {
+    border-radius: 18px;
+  }
+  .news-card h3 { font-size: 16px; }
+  .news-card p { font-size: 13px; }
+  .news-meta { flex-wrap: wrap; row-gap: 6px; }
+
+  /* Sponsors logos (si existen) para que no se deformen */
+  .sponsor-logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sponsor-logos a {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    align-items: center;
+  }
+
+  /* Modales: que entren completos en móvil */
+  .modal {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+  }
+
+}
+@supports (height: 100dvh){
+  .modal{
+    max-height: calc(100dvh - 24px);
+  }
+}
+/* Esquinas inferiores curvas en la barra roja */
+nav{
+  border-radius: 0 0 18px 18px;
+  overflow-y: hidden; /* recorta solo vertical (no mata el scroll horizontal) */
+}
+
+/* En móvil ya usas overflow-x:auto; aquí solo aseguramos Y */
+@media (max-width: 520px){
+  nav{
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+/* ===== Sponsor Banner Superior (global, sin repetir HTML) ===== */
+.cf-top-sponsor{
+  width: min(100% - 32px, var(--container));
+  margin-inline: auto;
+  padding: 10px 0 8px;
+}
+
+.cf-top-sponsor__link{
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.cf-top-sponsor__img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* En modo lectura, no estorbar */
+.read-mode .cf-top-sponsor{
+  display: none !important;
+}
+/* =========================
+   FIX: Banner TOP en móvil (SIN recorte + ocupa todo el ancho)
+   - Desktop queda igual (tu regla de cover con clamp)
+========================= */
+@media (max-width: 560px){
+
+  /* 1) El contenedor NO fuerza altura fija: se adapta al banner */
+  .ad--top .ad__box--contain{
+    height: auto;          /* clave: la caja se ajusta a la imagen */
+    padding: 0;            /* sin marco */
+    background: transparent;
+    display: block;        /* evita centrar tipo “mini banner” */
+    line-height: 0;        /* quita micro-espacios inline */
+  }
+
+  /* 2) La imagen ocupa todo el ancho, sin recorte, y define la altura */
+  .ad--top .ad__box--contain img{
+    width: 100%;
+    height: auto;          /* clave: mantiene proporción */
+    display: block;
+
+    object-fit: contain;   /* no recorta */
+    padding: 0;
+    background: transparent;
+
+    max-height: none;      /* IMPORTANTÍSIMO: quita el límite que lo encogía */
+  }
+}

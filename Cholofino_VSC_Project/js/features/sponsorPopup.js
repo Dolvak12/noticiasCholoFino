@@ -1,0 +1,485 @@
+// js/features/sponsorPopup.js
+// Popup Sponsor robusto (overlay propio) + Modo A (manual) vía sponsorService slot "popup".
+// - No deja huecos: si sponsor pagado está OFF o no existe, sponsorService debe entregar fallback (house ad).
+// - Soporta video (mp4 / youtube / tiktok / iframe genérico) y fallback de imagen.
+// - Soporta mapa embebido si hay embedUrl o address/query o lat/lng.
+// - Cooldown / delay / force.
+//
+// ✅ FIX solicitado:
+// 1) Si el CTA del popup apunta a index.html (o está vacío), lo reemplazamos por la última noticia "Última hora":
+//    noticia.html?n=ID
+// 2) (Color del botón se hace en CSS, ver components.css)
+// 3) ✅ NUEVO: prioriza popupImage para el arte del popup (sin afectar banners)
+
+import { getSponsorForSlot } from "../data/sponsorService.js";
+
+const LS_KEY = "cholofino.sponsorPopup.lastShown";
+const DEFAULT_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const FALLBACK_IMG = "assets/img/choloFinoLogo.png";
+
+// ✅ parámetros internos de artículos
+const ARTICLE_PAGE = "noticia.html";
+const URL_PARAM = "n";
+
+// ✅ guardamos overflow previo por consistencia (por si hay otros overlays)
+let __prevBodyOverflow = "";
+
+function qs(sel, root = document) {
+  return root.querySelector(sel);
+}
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function safeStr(v) {
+  return String(v ?? "").trim();
+}
+
+function normalizePath(p) {
+  return safeStr(p).replace(/\\/g, "/");
+}
+
+function toWhatsAppLink(phoneOrLink) {
+  const raw = safeStr(phoneOrLink);
+  if (!raw) return "";
+  if (raw.startsWith("http")) return raw;
+
+  const digits = raw.replace(/[^\d+]/g, "");
+  const phone = digits.startsWith("+") ? digits.slice(1) : digits;
+  return phone ? `https://wa.me/${phone}` : "";
+}
+
+function ensureOverlay() {
+  let overlay = document.getElementById("sponsorOverlay");
+  if (overlay) return overlay;
+
+  overlay = document.createElement("div");
+  overlay.id = "sponsorOverlay";
+  overlay.className = "modal-overlay is-sponsor";
+  overlay.setAttribute("aria-hidden", "true");
+
+  overlay.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Publicidad">
+      <div class="modal-header">
+        <h3>Publicidad</h3>
+        <button class="modal-close" type="button" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="spHero" alt="Sponsor" />
+          <div class="video-container" id="spVideoBox" style="display:none;"></div>
+        </div>
+
+        <div class="modal-info">
+          <div class="badge badge--sponsored" style="margin-bottom:10px;">Sponsor</div>
+          <h2 id="spName" style="margin-top:0;"></h2>
+          <div class="meta" id="spTagline"></div>
+          <p id="spDesc"></p>
+
+          <div class="modal-actions" id="spActions"></div>
+          <div class="modal-extra" id="spExtra"></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  qs(".modal-close", overlay)?.addEventListener("click", close);
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) close();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    const ov = document.getElementById("sponsorOverlay");
+    if (!ov) return;
+    if (e.key === "Escape" && ov.classList.contains("is-open")) close();
+  });
+
+  return overlay;
+}
+
+function open() {
+  const overlay = ensureOverlay();
+  overlay.classList.add("is-open");
+  overlay.setAttribute("aria-hidden", "false");
+
+  __prevBodyOverflow = document.body.style.overflow || "";
+  document.body.style.overflow = "hidden";
+  document.body.classList.add("modal-open");
+
+  window.__CF_SPONSOR_OPENED__ = true;
+}
+
+function close() {
+  const overlay = document.getElementById("sponsorOverlay");
+  if (!overlay) return;
+
+  overlay.classList.remove("is-open");
+  overlay.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = __prevBodyOverflow;
+  __prevBodyOverflow = "";
+  document.body.classList.remove("modal-open");
+}
+
+function uniqByHref(buttons) {
+  const seen = new Set();
+  const out = [];
+  for (const b of buttons) {
+    const k = safeStr(b.href).toLowerCase();
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    out.push(b);
+  }
+  return out;
+}
+
+function isIndexLikeHref(href) {
+  const h = safeStr(href).toLowerCase();
+  if (!h || h === "#") return true;
+
+  const cut = h.split("#")[0].split("?")[0];
+  if (cut === "index.html") return true;
+  if (cut.endsWith("/index.html")) return true;
+  if (cut === "/") return true;
+
+  return false;
+}
+
+function isInternalHref(href) {
+  const h = safeStr(href);
+  if (!h) return true;
+  return !/^https?:\/\//i.test(h);
+}
+
+function buildButtons(s) {
+  const out = [];
+
+  const ctaLink = safeStr(s.ctaLink);
+  const ctaText = safeStr(s.ctaText);
+  if (ctaLink) out.push({ label: ctaText || "Ver más", href: ctaLink, primary: true });
+
+  const wa = toWhatsAppLink(s.whatsapp || s.phone || s.contact);
+  if (wa) out.push({ label: "WhatsApp", href: wa, primary: out.length === 0 });
+
+  const placeUrl = safeStr(s.maps?.placeUrl || s.maps?.url || s.map || s.location);
+  if (placeUrl) out.push({ label: "Ver mapa", href: placeUrl });
+
+  const web = safeStr(s.website || s.url);
+  if (web) out.push({ label: "Sitio web", href: web });
+
+  const vid = safeStr(s.video || s.tiktok || s.youtube);
+  if (vid && vid.startsWith("http")) out.push({ label: "Ver video", href: vid });
+
+  return uniqByHref(out);
+}
+
+function isFileVideo(url) {
+  return /\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(safeStr(url));
+}
+
+function getYouTubeId(url) {
+  const u = safeStr(url);
+  if (!u) return "";
+  try {
+    const U = new URL(u, location.href);
+    if (U.hostname.includes("youtu.be")) return U.pathname.replace("/", "");
+    const v = U.searchParams.get("v");
+    if (v) return v;
+    const m = U.pathname.match(/\/embed\/([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : "";
+  } catch {
+    return "";
+  }
+}
+
+function getTikTokId(url) {
+  const u = safeStr(url);
+  if (!u) return "";
+  const m = u.match(/\/video\/(\d+)/);
+  return m ? m[1] : "";
+}
+
+function setMedia(s, overlay) {
+  const hero = qs("#spHero", overlay);
+  const videoBox = qs("#spVideoBox", overlay);
+
+  const videoUrl = safeStr(s.video || s.tiktok || s.youtube || "");
+
+  // ✅ NUEVO: popupImage primero (arte específico del popup)
+  const imgUrl = normalizePath(
+    s.popupImage || s.image || s.logo || s.banner || s.hero || ""
+  );
+
+  if (videoBox) {
+    videoBox.innerHTML = "";
+    videoBox.style.display = "none";
+  }
+
+  if (videoUrl) {
+    if (hero) hero.style.display = "none";
+
+    if (videoBox) {
+      videoBox.style.display = "block";
+
+      if (isFileVideo(videoUrl)) {
+        videoBox.innerHTML = `
+          <video controls playsinline style="width:100%;height:100%;background:#000;">
+            <source src="${escapeHtml(videoUrl)}" />
+            Tu navegador no soporta video.
+          </video>
+        `;
+        return;
+      }
+
+      const yt = getYouTubeId(videoUrl);
+      if (yt) {
+        const src = `https://www.youtube.com/embed/${encodeURIComponent(yt)}?rel=0`;
+        videoBox.innerHTML = `
+          <iframe
+            src="${escapeHtml(src)}"
+            title="YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        `;
+        return;
+      }
+
+      const tk = getTikTokId(videoUrl);
+      if (tk) {
+        const src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tk)}`;
+        videoBox.innerHTML = `
+          <iframe
+            src="${escapeHtml(src)}"
+            title="TikTok"
+            allow="fullscreen; clipboard-write; encrypted-media"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        `;
+        return;
+      }
+
+      videoBox.innerHTML = `
+        <iframe
+          src="${escapeHtml(videoUrl)}"
+          title="Video"
+          allow="fullscreen; autoplay; clipboard-write; encrypted-media"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      `;
+    }
+    return;
+  }
+
+  const finalImg = imgUrl || FALLBACK_IMG;
+  if (hero) {
+    hero.style.display = "block";
+    hero.src = finalImg;
+    hero.onerror = () => {
+      hero.src = FALLBACK_IMG;
+      hero.style.display = "block";
+    };
+  }
+}
+
+function buildMapEmbedUrl(s) {
+  const embedUrl = safeStr(s.maps?.embedUrl || s.mapsEmbed || s.embedMap);
+  if (embedUrl) return embedUrl;
+
+  const lat = safeStr(s.maps?.lat);
+  const lng = safeStr(s.maps?.lng);
+  if (lat && lng) {
+    return `https://www.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}&output=embed`;
+  }
+
+  const q = safeStr(s.maps?.query || s.address || s.maps?.address);
+  if (q) {
+    return `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+  }
+
+  return "";
+}
+
+function isBreakingNews(n) {
+  if (!n) return false;
+
+  if (n.esUltimaHora === true) return true;
+
+  const badge = safeStr(n.badge).toLowerCase();
+  if (badge.includes("última hora") || badge.includes("ultima hora")) return true;
+
+  const tags = Array.isArray(n.tags) ? n.tags.map((t) => safeStr(t).toLowerCase()) : [];
+  if (tags.includes("ultima-hora") || tags.includes("última-hora")) return true;
+
+  return false;
+}
+
+function bestDateMs(n) {
+  const iso = safeStr(n?.actualizadoISO || n?.fechaISO || "");
+  const t = Date.parse(iso);
+  return Number.isFinite(t) ? t : 0;
+}
+
+async function getLatestBreakingHref() {
+  try {
+    const { loadNews } = await import("../data/newsService.js");
+    const items = await loadNews({ force: true });
+    const pick = items.find(isBreakingNews) || items[0];
+    if (!pick?.id) return "";
+    return `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(String(pick.id))}`;
+  } catch {
+    try {
+      const r = await fetch("data/news.json", { cache: "no-store" });
+      if (!r.ok) return "";
+      const j = await r.json();
+      const items = Array.isArray(j) ? j : Array.isArray(j?.items) ? j.items : [];
+      items.sort((a, b) => bestDateMs(b) - bestDateMs(a));
+      const pick = items.find(isBreakingNews) || items[0];
+      if (!pick?.id) return "";
+      return `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(String(pick.id))}`;
+    } catch {
+      return "";
+    }
+  }
+}
+
+function renderSponsor(s) {
+  const overlay = ensureOverlay();
+
+  const name = qs("#spName", overlay);
+  const tagline = qs("#spTagline", overlay);
+  const desc = qs("#spDesc", overlay);
+  const actions = qs("#spActions", overlay);
+  const extra = qs("#spExtra", overlay);
+
+  setMedia(s, overlay);
+
+  if (name) name.textContent = s.name || s.title || "Patrocinador";
+  if (tagline) tagline.textContent = s.headline || s.tagline || s.subtitle || "";
+  if (desc) desc.textContent = s.description || s.desc || s.copy || "";
+
+  if (actions) {
+    actions.innerHTML = "";
+    const btns = buildButtons(s);
+
+    btns.forEach((b) => {
+      const a = document.createElement("a");
+      a.className = `btn ${b.primary ? "btn-primary" : ""}`;
+      a.href = b.href;
+
+      if (isInternalHref(b.href)) {
+        a.target = "_self";
+        a.removeAttribute("rel");
+      } else {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+
+      a.textContent = b.label;
+      actions.appendChild(a);
+    });
+  }
+
+  if (extra) {
+    extra.innerHTML = "";
+    const embed = buildMapEmbedUrl(s);
+    const address = safeStr(s.address);
+
+    if (embed) {
+      extra.style.display = "block";
+      extra.innerHTML = `
+        <div class="modal-map">
+          <div class="modal-map-head">
+            <div class="modal-map-title">Ubicación</div>
+            <div class="modal-map-sub">${escapeHtml(address)}</div>
+          </div>
+          <iframe
+            src="${escapeHtml(embed)}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      `;
+    } else {
+      extra.style.display = "none";
+    }
+  }
+}
+
+export async function initSponsorPopup(opts = {}) {
+  const force = !!opts.force;
+  const cooldownMs = Number.isFinite(opts.cooldownMs) ? Number(opts.cooldownMs) : DEFAULT_COOLDOWN_MS;
+  const delayMs = Number.isFinite(opts.delayMs) ? Number(opts.delayMs) : 0;
+
+  if (!force && window.__CF_SPONSOR_OPENED__) return false;
+  if (!force && document.body.classList.contains("modal-open")) return false;
+
+  let last = 0;
+  try {
+    last = Number(localStorage.getItem(LS_KEY) || 0);
+  } catch {}
+
+  const now = Date.now();
+  const ignoreCooldown = cooldownMs <= 0;
+  const canShow = force || ignoreCooldown || !last || now - last > cooldownMs;
+  if (!canShow) return false;
+
+  let sponsor = null;
+  try {
+    sponsor = await getSponsorForSlot("popup");
+  } catch (e) {
+    console.warn("[SponsorPopup] getSponsorForSlot('popup') falló:", e);
+    sponsor = null;
+  }
+
+  if (!sponsor) return false;
+
+  try {
+    const hrefBreaking = await getLatestBreakingHref();
+    if (hrefBreaking) {
+      const current = safeStr(sponsor.ctaLink);
+      if (!current || isIndexLikeHref(current)) {
+        sponsor.ctaLink = hrefBreaking;
+        sponsor.ctaText = safeStr(sponsor.ctaText) || "Ver última hora";
+      }
+    }
+  } catch {}
+
+  renderSponsor(sponsor);
+
+  if (delayMs > 0) {
+    await new Promise((r) => setTimeout(r, delayMs));
+  }
+
+  open();
+
+  try {
+    localStorage.setItem(LS_KEY, String(now));
+  } catch {}
+
+  return true;
+}
+
+export function resetSponsorPopupSeen() {
+  try {
+    localStorage.removeItem(LS_KEY);
+  } catch {}
+}
+
+export function forceSponsorPopupNow() {
+  resetSponsorPopupSeen();
+  return initSponsorPopup({ force: true, cooldownMs: 0, delayMs: 0 });
+}

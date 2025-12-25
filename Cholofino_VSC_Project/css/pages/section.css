@@ -10,3 +10,101 @@
 .content {
   min-width: 0;
 }
+
+/* ================================
+   NOTICIA COMPLETA – VIDEO TIKTOK
+   Hace el video más alto y centrado
+   (✅ AHORA TODO VA SCOPEADO A .page-article)
+================================ */
+
+/* Contenedor del bloque izquierda (video) */
+.page-article .noticia-detalle-media {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Caja del video: más alta y vertical */
+.page-article .noticia-detalle-media-inner {
+  width: 100%;
+  max-width: 460px;          /* ancho máximo del “celular” */
+  height: min(720px, 80vh);  /* ALTO: sube o baja estos valores a gusto */
+  border-radius: 24px;
+  overflow: hidden;          /* bordes limpios */
+}
+
+/* El iframe de TikTok ocupa todo el espacio asignado */
+.page-article .noticia-detalle-media-inner iframe,
+.page-article .noticia-detalle-media-inner .tiktok-embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ✅ FIX CLAVE:
+   Antes estaba GLOBAL y rompía TikTok en cards.
+   Ahora SOLO aplica dentro de .page-article (noticia completa).
+*/
+.page-article iframe[src*="tiktok.com"],
+.page-article .tiktok-embed {
+  width: 100%;
+  max-width: 460px;
+  height: min(720px, 80vh);
+  border-radius: 24px;
+  display: block;
+  margin-inline: auto;
+}
+
+/* =========================
+   NOTICIA (layout 2 columnas)
+========================= */
+
+.page-article .article-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 520px);
+  gap: 24px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.page-article .article-body{ min-width: 0; }
+.page-article .article-side{ min-width: 0; }
+
+/* ✅ host bonito + sin “mega alto” forzado */
+.page-article #newsMediaHost{
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Sticky */
+.page-article .article-media{
+  position: sticky;
+  top: 110px;
+}
+
+/* Embed ocupa el ancho */
+.page-article .article-media iframe,
+.page-article .article-media video,
+.page-article .article-media img,
+.page-article .article-media .embed-gate,
+.page-article .article-media .embed-iframe{
+  width: 100%;
+}
+
+/* Alto razonable en desktop */
+.page-article .article-media iframe,
+.page-article .article-media video,
+.page-article .article-media .embed-iframe{
+  height: min(70vh, 720px);
+  border-radius: 18px;
+}
+
+/* Mobile */
+@media (max-width: 980px){
+  .page-article .article-grid{ grid-template-columns: 1fr; }
+  .page-article .article-media{ position: relative; top: auto; }
+}

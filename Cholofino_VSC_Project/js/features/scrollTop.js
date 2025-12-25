@@ -1,19 +1,20 @@
 // js/features/scrollTop.js
-import { $ } from "../core/dom.js";
-
 export function initScrollTop() {
-  const btn = $("#scrollTopBtn");
+  const btn = document.getElementById("scrollTopBtn");
   if (!btn) return;
 
-  const toggle = () => {
-    const y = window.scrollY || document.documentElement.scrollTop || 0;
-    btn.style.display = y > 600 ? "block" : "none";
-  };
+  if (btn.dataset.cfBound === "1") return;
+  btn.dataset.cfBound = "1";
 
-  window.addEventListener("scroll", toggle, { passive: true });
-  toggle();
+  function onScroll() {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    btn.style.display = y > 400 ? "inline-flex" : "none";
+  }
 
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }

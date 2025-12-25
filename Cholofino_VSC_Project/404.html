@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>404 - Página no encontrada | Cholofino</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
-  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
 
   <meta name="robots" content="noindex" />
 
@@ -28,7 +24,30 @@
     .row { display:flex; gap:12px; flex-wrap:wrap; margin-top: 12px; }
   </style>
 </head>
+
 <body>
+
+  <!-- ✅ Header mínimo con Theme Toggle (para que theme.js lo encuentre) -->
+  <div class="header-wrap">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-pill">Cholofino • 404</span>
+        </div>
+        <div class="topbar-right">
+          <button
+            class="topbar-link theme-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="Cambiar tema"
+            title="Cambiar tema"
+          ></button>
+          <a class="topbar-link" href="index.html">Volver</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap">
     <div class="card">
       <h1 style="margin:0 0 6px;">404 - Página no encontrada</h1>
@@ -42,5 +61,7 @@
       </div>
     </div>
   </div>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

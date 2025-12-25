@@ -26,3 +26,53 @@ export const normalize = (s) =>
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
+// js/core/dom.js - agrega esta función al final
+export function extractTikTokVideoId(url) {
+  if (!url) return null;
+  
+  const cleanUrl = String(url).trim();
+  const patterns = [
+    // Patrón 1: tiktok.com/@username/video/1234567890123456789
+    /tiktok\.com\/@[^\/]+\/video\/(\d+)/i,
+    // Patrón 2: tiktok.com/username/video/1234567890123456789
+    /tiktok\.com\/[^\/]+\/video\/(\d+)/i,
+    // Patrón 3: vm.tiktok.com/abc123/
+    /vm\.tiktok\.com\/([^\/?]+)/i,
+    // Patrón 4: www.tiktok.com/t/video/1234567890123456789
+    /tiktok\.com\/t\/video\/(\d+)/i,
+    // Patrón 5: m.tiktok.com/v/1234567890123456789.html
+    /m\.tiktok\.com\/v\/(\d+)\.html/i
+  ];
+  
+  for (const pattern of patterns) {
+    const match = cleanUrl.match(pattern);
+    if (match && match[1]) {
+      return match[1];
+    }
+  }
+  
+  // Buscar en parámetros de consulta
+  try {
+    const u = new URL(cleanUrl);
+    const videoId = u.searchParams.get("video_id") || 
+                   u.searchParams.get("referer_video_id") || 
+                   u.searchParams.get("id");
+    if (videoId && /^\d+$/.test(videoId)) {
+      return videoId;
+    }
+    
+    // Buscar ID en el pathname
+    const pathParts = u.pathname.split('/');
+    for (const part of pathParts) {
+      if (/^\d{16,}$/.test(part)) {
+        return part;
+      }
+    }
+  } catch (e) {
+    console.debug("URL parsing error:", e);
+  }
+  
+  // Último intento: buscar cualquier número largo
+  const lastResort = cleanUrl.match(/(\d{16,})/);
+  return lastResort ? lastResort[1] : null;
+}

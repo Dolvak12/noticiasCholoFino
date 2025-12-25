@@ -1,0 +1,215 @@
+// js/data/sponsorService.js
+const SPONSOR_URL = new URL("../../data/sponsor.json", import.meta.url);
+
+const norm = (v) => (v == null ? "" : String(v).trim());
+const lower = (v) => norm(v).toLowerCase();
+
+function safeArray(v) {
+  return Array.isArray(v) ? v.filter(Boolean) : [];
+}
+
+function tierRank(t) {
+  const v = lower(t);
+  if (v === "principal") return 4;
+  if (v === "premium") return 3;
+  if (v === "standard") return 2;
+  if (v === "house") return 1;
+  return 0;
+}
+
+function pickCreative(s) {
+  return (
+    norm(s?.image) ||
+    norm(s?.logo) ||
+    norm(s?.thumbnail) ||
+    "assets/img/choloFinoLogo.png"
+  ).replace(/\\/g, "/");
+}
+
+function normalizeSponsor(s) {
+  if (!s) return null;
+
+  const out = { ...s };
+
+  out.id = norm(out.id);
+  out.name = norm(out.name) || "Sponsor";
+  out.tier = norm(out.tier) || "standard";
+  out.active = out.active !== false;
+
+  // Imagen principal (banner / creativo principal)
+  out.image = pickCreative(out);
+
+  // ✅ Nuevo: logo SOLO para tarjeta/uso específico (por ejemplo modal)
+  out.cardLogo = norm(out.cardLogo).replace(/\\/g, "/");
+
+  out.ctaText = norm(out.ctaText) || "Ver";
+  out.ctaLink = norm(out.ctaLink || out.website || "");
+  out.video = norm(out.video || "");
+
+  return out;
+}
+
+/**
+ * ✅ CAMBIO MÍNIMO:
+ * - allowHidden = false (por defecto) => comportamiento igual al de antes
+ * - allowHidden = true => permite sponsors con hidden:true (solo lo usaremos en popup)
+ */
+function isEligible(s, allowHidden = false) {
+  if (!s) return false;
+  if (s.active === false) return false;
+  if (!allowHidden && s.hidden === true) return false;
+  return true;
+}
+
+async function fetchConfig() {
+  const r = await fetch(SPONSOR_URL, { cache: "no-store" });
+  if (!r.ok) throw new Error(`No se pudo cargar sponsor.json (status ${r.status})`);
+  const j = await r.json();
+  return j && typeof j === "object" ? j : { enabled: false, sponsors: [], slots: {} };
+}
+
+function buildMap(cfg) {
+  const map = new Map();
+  safeArray(cfg?.sponsors)
+    .map(normalizeSponsor)
+    .filter(Boolean)
+    .forEach((s) => map.set(s.id, s));
+  return map;
+}
+
+function resolveFallback(cfg, map, slot) {
+  const fbId = norm(slot?.fallbackId) || norm(cfg?.houseId);
+  const fb = fbId ? map.get(fbId) : null;
+  if (isEligible(fb)) return fb;
+
+  const anyHouse = Array.from(map.values()).find(
+    (s) => isEligible(s) && lower(s.tier) === "house"
+  );
+  return anyHouse || null;
+}
+
+function pickForSlot(cfg, map, slotKey) {
+  const slot = cfg?.slots?.[slotKey] || null;
+  if (!slot || slot.enabled === false) return null;
+
+  const sponsorId = norm(slot.sponsorId);
+  const s = sponsorId ? map.get(sponsorId) : null;
+
+  // ✅ CAMBIO MÍNIMO:
+  // - Para "popup" permitimos hidden:true
+  // - Para otros slots se mantiene el filtro original
+  if (isEligible(s, slotKey === "popup")) return s;
+
+  return resolveFallback(cfg, map, slot);
+}
+
+/** =========================
+ * API pública
+ * ========================= */
+
+export async function getSlotConfig(slotKey) {
+  try {
+    const cfg = await fetchConfig();
+    return cfg?.slots?.[slotKey] || null;
+  } catch (e) {
+    console.warn(`Sponsors: getSlotConfig(${slotKey}) falló:`, e);
+    return null;
+  }
+}
+
+export async function loadSponsor() {
+  try {
+    const cfg = await fetchConfig();
+    if (!cfg?.enabled) return { enabled: false, slots: [] };
+
+    const map = buildMap(cfg);
+    const logosCfg = cfg?.slots?.logos || {};
+    if (logosCfg.enabled === false) return { enabled: true, slots: [] };
+
+    // ✅ SOLO estos dos deben salir en "Patrocinadores"
+    const ONLY_LOGO_IDS = ["house-tecnano", "house-cholofino-popup"];
+    const onlySet = new Set(ONLY_LOGO_IDS);
+
+    // ✅ Permitimos hidden SOLO para house-cholofino-popup (sin afectar otros slots)
+    let list = Array.from(map.values()).filter((s) =>
+      isEligible(s, s?.id === "house-cholofino-popup")
+    );
+
+    // ✅ Dejamos únicamente los 2 deseados
+    list = list.filter((s) => onlySet.has(s.id));
+
+    // ✅ Orden fijo (TecÑaño primero, luego Cholofino)
+    list.sort((a, b) => ONLY_LOGO_IDS.indexOf(a.id) - ONLY_LOGO_IDS.indexOf(b.id));
+
+    // ✅ Por seguridad, máximo 2
+    list = list.slice(0, 2);
+
+    return { enabled: true, slots: list };
+  } catch (e) {
+    console.warn("Sponsors: loadSponsor falló:", e);
+    return { enabled: false, slots: [] };
+  }
+}
+
+
+export async function getSponsorForSlot(slotKey) {
+  try {
+    const cfg = await fetchConfig();
+    if (!cfg?.enabled) return null;
+
+    const map = buildMap(cfg);
+    return pickForSlot(cfg, map, slotKey);
+  } catch (e) {
+    console.warn(`Sponsors: getSponsorForSlot(${slotKey}) falló:`, e);
+    return null;
+  }
+}
+
+export async function applySponsorSlots() {
+  const topHost =
+    document.querySelector('[data-ad-slot="top"]') ||
+    document.querySelector(".ad--top") ||
+    document.getElementById("adTop") ||
+    document.getElementById("topAd");
+
+  const sideHost =
+    document.querySelector('[data-ad-slot="sidebar"]') ||
+    document.querySelector(".ad--sidebar") ||
+    document.getElementById("adSidebar") ||
+    document.getElementById("sidebarAd");
+
+  const [top, sidebar] = await Promise.all([
+    getSponsorForSlot("top"),
+    getSponsorForSlot("sidebar"),
+  ]);
+
+  paintAd(topHost, top);
+  paintAd(sideHost, sidebar);
+}
+
+function paintAd(host, sponsor) {
+  if (!host || !sponsor) return;
+
+  let a = host.querySelector("a");
+  if (!a) {
+    a = document.createElement("a");
+    a.target = "_blank";
+    a.rel = "noopener";
+    host.appendChild(a);
+  }
+  a.classList.add("ad__box", "ad__box--contain");
+
+  let img = a.querySelector("img");
+  if (!img) {
+    img = document.createElement("img");
+    a.appendChild(img);
+  }
+
+  img.src = sponsor.image || "assets/img/choloFinoLogo.png";
+  img.alt = sponsor.name || "Sponsor";
+  img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+
+  const href = sponsor.ctaLink || sponsor.website || "#";
+  a.href = href || "#";
+  a.style.pointerEvents = href && href !== "#" ? "" : "none";
+}

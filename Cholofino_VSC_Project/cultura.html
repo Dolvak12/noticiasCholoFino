@@ -6,10 +6,7 @@
 
   <title>Cultura - Cholofino Noticias</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
-  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
+  
   <meta name="description" content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador." />
 
   <meta property="og:site_name" content="Cholofino Noticias">
@@ -32,7 +29,6 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/section.css">
 
-<script type="module" src="js/app.js"></script>
 </head>
 
 <body data-category="Cultura">
@@ -149,12 +145,13 @@
       </div>
     </div>
 
-    <div class="ad" aria-label="Publicidad">
-      <span class="ad__label">Publicidad</span>
-      <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
-        <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
-      </a>
-    </div>
+    <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
+  <span class="ad__label">Publicidad</span>
+  <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+    <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+  </a>
+</div>
+
 
     <div class="sidebar-box">
       <h3>Patrocinadores</h3>
@@ -169,25 +166,26 @@
 </main>
 
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+  <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+
     <div class="modal-header">
       <h3 id="modalTitleSmall">Detalle</h3>
       <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
     </div>
 
-    <div class="modal-content">
-      <div class="modal-media">
-        <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Noticia">
+    <div class="modal-body">
+      <div class="modal-video modal-media" id="modalVideoContainer">
+        <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Contenido">
         <video id="modalVideo" controls preload="none" style="display:none;">
           <source id="modalVideoSource" src="" type="video/mp4">
           Tu navegador no soporta la reproducción de video.
         </video>
       </div>
 
-      <div class="modal-text">
+      <div class="modal-info">
         <h2 id="modalTitle">Detalle de la noticia</h2>
         <div class="meta" id="modalMeta"></div>
-        <p id="modalText">Contenido...</p>
+        <p id="modalText" class="news-content">Contenido...</p>
 
         <div class="modal-actions">
           <button class="btn" id="modalShare" type="button">Compartir</button>
@@ -198,6 +196,7 @@
     </div>
   </div>
 </div>
+
 
 <footer>
   <div class="footer-section">
@@ -242,6 +241,8 @@
 </footer>
 
 <button id="scrollTopBtn" title="Subir" type="button">↑</button>
+
+<script type="module" src="js/app.js"></script>
 
 </body>
 </html>

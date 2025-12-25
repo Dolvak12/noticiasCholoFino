@@ -1,91 +1,150 @@
 // js/data/newsService.js
-import { normalize } from "../core/dom.js";
-import { safeTs } from "../core/date.js";
 
-const DATA_URL = "data/news.json";
+let _cacheFeed = null;
+let _cacheArchiveIndex = null;
+const _cacheArchiveMonths = new Map();
 
-let _cache = null;
+const FEED_URL = "data/news.json";
+const ARCHIVE_INDEX_URL = "data/archive/index.json";
+const ARCHIVE_DIR = "data/archive";
 
-function normalizeItem(n) {
-  const item = { ...(n || {}) };
-
-  item.id = String(item.id ?? "").trim();
-  item.categoria = String(item.categoria ?? "").trim();
-  item.zona = String(item.zona ?? "").trim();
-  item.badge = String(item.badge ?? "").trim();
-
-  item.titulo = String(item.titulo ?? "").trim();
-  item.resumen = String(item.resumen ?? "").trim();
-  item.contenido = String(item.contenido ?? "").trim();
-
-  item.imagen = String(item.imagen ?? "").trim();
-  item.video = String(item.video ?? "").trim();
-  item.poster = String(item.poster ?? "").trim();
-
-  item.autor = String(item.autor ?? "").trim();
-  item.fuente = String(item.fuente ?? "").trim();
-  item.fechaISO = String(item.fechaISO ?? "").trim();
-
-  item.tags = Array.isArray(item.tags) ? item.tags.map((t) => String(t ?? "").trim()).filter(Boolean) : [];
-
-  item.esPatrocinado = Boolean(item.esPatrocinado);
-  item.ctaTexto = String(item.ctaTexto ?? "").trim();
-  item.ctaLink = String(item.ctaLink ?? "").trim();
-
-  return item;
+function slugify(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80);
 }
 
-function dedupeById(items) {
-  const seen = new Set();
-  const out = [];
-  const duplicates = [];
+function bestDateISO(n) {
+  return String(n?.actualizadoISO || n?.fechaISO || "").trim();
+}
 
-  for (const it of items) {
-    const id = it.id;
-    if (!id) continue;
-    if (seen.has(id)) {
-      duplicates.push(id);
-      continue;
-    }
-    seen.add(id);
-    out.push(it);
+function normalizeItem(n, idx) {
+  const titulo = String(n?.titulo || "").trim();
+  const fecha = bestDateISO(n);
+
+  const idRaw = String(n?.id || "").trim();
+  const id = idRaw || `${slugify(titulo || "noticia")}-${fecha ? Date.parse(fecha) : idx}`;
+
+  return {
+    ...n,
+    id,
+    titulo,
+    resumen: String(n?.resumen || "").trim(),
+    contenido: String(n?.contenido || "").trim(),
+    categoria: String(n?.categoria || "").trim(),
+    zona: String(n?.zona || "").trim(),
+    autor: String(n?.autor || "").trim(),
+    fechaISO: String(n?.fechaISO || "").trim(),
+    actualizadoISO: String(n?.actualizadoISO || "").trim(),
+    poster: n?.poster,
+    thumbnail: n?.thumbnail,
+    imagen: n?.imagen,
+    video: n?.video,
+    tiktokId: n?.tiktokId,
+  };
+}
+
+function sortByDateDesc(items) {
+  items.sort((a, b) => {
+    const da = Date.parse(bestDateISO(a) || "") || 0;
+    const db = Date.parse(bestDateISO(b) || "") || 0;
+    return db - da;
+  });
+  return items;
+}
+
+function extractArchiveMap(json) {
+  // Soporta:
+  // 1) { "id": "YYYY-MM", ... }
+  // 2) { map: { ... } }
+  if (!json) return {};
+  if (typeof json === "object" && !Array.isArray(json)) {
+    if (json.map && typeof json.map === "object") return json.map;
+    return json;
   }
-
-  if (duplicates.length) {
-    console.warn("[newsService] IDs duplicados detectados (se ignoran repetidos):", duplicates);
-  }
-
-  return out;
+  return {};
 }
 
 export async function loadNews({ force = false } = {}) {
-  if (_cache && !force) return _cache;
+  if (_cacheFeed && !force) return _cacheFeed;
 
-  const res = await fetch(DATA_URL, { cache: "no-store" });
-  if (!res.ok) throw new Error(`No se pudo cargar ${DATA_URL} (HTTP ${res.status})`);
+  const r = await fetch(FEED_URL, { cache: "no-store" });
+  if (!r.ok) throw new Error(`No se pudo cargar ${FEED_URL} (status ${r.status})`);
 
-  const raw = await res.json();
-  const list = Array.isArray(raw) ? raw : [];
+  const json = await r.json();
+  const arr = Array.isArray(json) ? json : (Array.isArray(json?.items) ? json.items : []);
+  const items = sortByDateDesc(arr.map(normalizeItem));
 
-  // Normalizar + deduplicar + ordenar por fecha (desc)
-  const normalized = list.map(normalizeItem);
-  const unique = dedupeById(normalized);
-  unique.sort((a, b) => safeTs(b.fechaISO) - safeTs(a.fechaISO));
-
-  _cache = unique;
-  return _cache;
-}
-
-export function filterByCategory(items, pageCategory) {
-  const cat = String(pageCategory ?? "").trim();
-  if (!cat || normalize(cat) === "portada") return items;
-
-  const target = normalize(cat);
-  return items.filter((n) => normalize(n.categoria) === target);
+  _cacheFeed = items;
+  return items;
 }
 
 export function getById(items, id) {
-  const key = String(id ?? "").trim();
+  const key = String(id || "").trim();
   if (!key) return null;
-  return (items || []).find((n) => String(n.id) === key) || null;
+  return items.find((n) => String(n.id) === key) || null;
+}
+
+export async function loadArchiveIndex({ force = false } = {}) {
+  if (_cacheArchiveIndex && !force) return _cacheArchiveIndex;
+
+  try {
+    const r = await fetch(ARCHIVE_INDEX_URL, { cache: "no-store" });
+    if (!r.ok) {
+      _cacheArchiveIndex = {};
+      return _cacheArchiveIndex;
+    }
+    const json = await r.json();
+    _cacheArchiveIndex = extractArchiveMap(json);
+    return _cacheArchiveIndex;
+  } catch {
+    _cacheArchiveIndex = {};
+    return _cacheArchiveIndex;
+  }
+}
+
+export async function loadArchiveMonth(ym, { force = false } = {}) {
+  const key = String(ym || "").trim();
+  if (!key) return [];
+
+  if (!force && _cacheArchiveMonths.has(key)) return _cacheArchiveMonths.get(key);
+
+  const url = `${ARCHIVE_DIR}/${encodeURIComponent(key)}.json`;
+
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) {
+      _cacheArchiveMonths.set(key, []);
+      return [];
+    }
+    const json = await r.json();
+    const arr = Array.isArray(json) ? json : (Array.isArray(json?.items) ? json.items : []);
+    const items = sortByDateDesc(arr.map(normalizeItem));
+    _cacheArchiveMonths.set(key, items);
+    return items;
+  } catch {
+    _cacheArchiveMonths.set(key, []);
+    return [];
+  }
+}
+
+export async function loadById(id, { force = false } = {}) {
+  const key = String(id || "").trim();
+  if (!key) return null;
+
+  // 1) Feed
+  const feed = await loadNews({ force });
+  const inFeed = getById(feed, key);
+  if (inFeed) return inFeed;
+
+  // 2) Archivo por índice (id -> YYYY-MM)
+  const idx = await loadArchiveIndex({ force });
+  const ym = idx[key];
+  if (!ym) return null;
+
+  const monthItems = await loadArchiveMonth(ym, { force });
+  return getById(monthItems, key);
 }

@@ -1,0 +1,89 @@
+{
+  "enabled": true,
+  "houseId": "house-tecnano",
+  "slots": {
+    "top": {
+      "enabled": true,
+      "mode": "fixed",
+      "sponsorId": "house-tecnano",
+      "fallbackId": "house-tecnano"
+    },
+    "sidebar": {
+      "enabled": true,
+      "mode": "fixed",
+      "sponsorId": "house-tecnano",
+      "fallbackId": "house-tecnano"
+    },
+    "logos": {
+      "enabled": true,
+      "mode": "list",
+      "limit": 8,
+      "includeHouse": true
+    },
+    "popup": {
+      "enabled": true,
+      "mode": "fixed",
+      "sponsorId": "house-cholofino-popup",
+      "fallbackId": "house-tecnanofactura",
+      "delayMs": 800,
+      "cooldownMs": 0
+    },
+    "card": {
+      "enabled": false,
+      "mode": "fixed",
+      "sponsorId": "",
+      "fallbackId": "house-tecnanofactura"
+    }
+  },
+  "sponsors": [
+    {
+      "id": "cyborg",
+      "name": "Cyborg",
+      "tier": "premium",
+      "active": true,
+      "image": "assets/img/sponsors/cyborg.png",
+      "video": "",
+      "ctaText": "Visitar",
+      "ctaLink": "https://example.com"
+    },
+    {
+      "id": "house-tecnanofactura",
+      "name": "TecNanoFactura",
+      "tier": "house",
+      "active": true,
+      "image": "assets/img/sponsors/tecnanofactura.png",
+      "video": "",
+      "ctaText": "WhatsApp",
+      "ctaLink": "https://wa.me/593999999999?text=Hola%2C%20quiero%20una%20demo%20de%20TecNanoFactura.%20%C2%BFMe%20ayudas%3F"
+    },       
+    {
+    "id": "house-tecnano",
+    "name": "TecÑaño Solutions",
+    "tier": "house",
+    "active": true,
+    "image": "assets/img/sponsors/tecnano-banner.png",
+    "popupImage": "assets/img/sponsors/InformacionTecnano.png",
+    "logo": "assets/img/sponsors/tecnano-icon.png",
+    "cardLogo": "assets/img/sponsors/tecnano-icon-modal.png",
+    "video": "",
+    "ctaText": "WhatsApp",
+    "ctaLink": "https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F",
+    "headline": "Asistentes IA 24/7 y páginas web",
+    "description": "Automatizamos tu WhatsApp/Instagram para que captes clientes mientras duermes. También creamos páginas rápidas, modernas y optimizadas para ventas."
+   },
+    {
+    "id": "house-cholofino-popup",
+    "name": "Cholofino",
+    "tier": "house",
+    "active": true,
+    "hidden": true,
+    "image": "assets/img/sponsors/cholofino-popup.png",
+    "logo": "assets/img/sponsors/choloFino-icon.png",
+    "video": "",
+    "ctaText": "Ver Ultima Noticia",
+    "ctaLink": "index.html",
+    "headline": "Tu sitio de noticias (rápido)",
+    "description": "Gracias por visitar Cholofino. Entra y mira lo último de Cuenca y Ecuador."
+  }
+  ]
+}

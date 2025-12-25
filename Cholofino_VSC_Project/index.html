@@ -1,25 +1,36 @@
+<!-- index.html (ARREGLADO) -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cholofino - Noticias de Cuenca y más</title>
+  
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
-  <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="site.webmanifest" />
-  <meta name="description" content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura." />
 
-  <!-- Estilos -->
+  
+  <meta name="description" content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura." />
+  
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/home.css">
-</head>
+  <script>
+(function () {
+  try {
+    const saved = localStorage.getItem("cholofino.theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (_) {}
+})();
+</script>
 
+</head>
 <body data-category="Portada">
 
+  
   <!-- ========== HEADER ========== -->
   <div class="header-wrap">
     <div class="topbar">
@@ -29,18 +40,21 @@
             <span class="breaking-dot"></span>
             Última actualización: <span id="lastUpdate">hoy</span>
           </span>
-
-          <span class="topbar-pill" id="breakingTicker"
-                style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+          <span class="topbar-pill" id="breakingTicker" style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
             Última hora: <span id="tickerText">—</span>
           </span>
-
           <span class="topbar-pill">Cuenca • Ecuador</span>
         </div>
-
         <div class="topbar-right">
-          <button class="topbar-link theme-btn" id="themeToggle" type="button"
-                  aria-label="Cambiar tema" title="Cambiar tema"></button>
+          <!-- ✅ FIX: Botón de tema con clase theme-btn -->
+          <button 
+            class="topbar-link theme-btn" 
+            id="themeToggle" 
+            type="button" 
+            aria-label="Cambiar tema" 
+            title="Cambiar tema"
+            style="display: inline-flex !important; visibility: visible !important;"
+          ></button>
           <a class="topbar-link" href="contacto.html">Anúnciate</a>
         </div>
       </div>
@@ -69,18 +83,24 @@
     </nav>
   </div>
 
-  <!-- ========== AD TOP ========== -->
-  <section class="ad ad--top" aria-label="Publicidad">
-    <span class="ad__label">Publicidad</span>
-    <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
-      <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
-    </a>
-  </section>
+<!-- ========== AD TOP ========== -->
+<section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
+  <span class="ad__label">Publicidad</span>
+  <a
+    class="ad__box ad__box--contain"
+    href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+    target="_blank"
+    rel="noopener"
+  >
+    <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7">
+  </a>
+</section>
+
 
   <!-- ========== MAIN ========== -->
   <main class="page">
     <section class="content">
-
+      
       <!-- HERO -->
       <section class="hero" id="hero" aria-label="Noticia principal">
         <div class="hero-grid">
@@ -110,7 +130,6 @@
           <label for="q">Buscar</label>
           <input id="q" class="input" type="search" placeholder="Ej: sismo, municipio, Liga, economía..." />
         </div>
-
         <div class="tool">
           <label for="zone">Zona</label>
           <select id="zone" class="select">
@@ -121,7 +140,6 @@
             <option>Guayaquil</option>
           </select>
         </div>
-
         <div class="tool">
           <label for="sort">Orden</label>
           <select id="sort" class="select">
@@ -129,7 +147,6 @@
             <option value="old">Más antiguas</option>
           </select>
         </div>
-
         <div class="toolbar-actions">
           <button id="btnReset" class="btn" type="button">Limpiar</button>
           <a href="contacto.html" class="btn btn-primary">Anúnciate</a>
@@ -138,71 +155,104 @@
 
       <!-- GRID -->
       <div class="news-grid" id="newsGrid"></div>
+
     </section>
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
+      
       <div class="sidebar-box cta-card">
         <h3>¿Quieres anunciarte?</h3>
         <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
-          <button class="btn" id="adExamplesBtn" type="button"
-                  data-tiktok="https://www.tiktok.com/@TU_USUARIO/video/1234567890123456789">
-            Ver ejemplos
-          </button>
+          <!-- ✅ FIX: Botón con ID correcto -->
+          <!-- Dentro de la sección "¿Quieres anunciarte?" -->
+          <button 
+          class="btn" 
+          id="adExamplesBtn" 
+           type="button" 
+       data-tiktok="https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784">
+       Ver ejemplos
+</button>
+
         </div>
       </div>
 
-      <div class="ad ad--sidebar" aria-label="Publicidad">
-        <span class="ad__label">Publicidad</span>
-        <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
-          <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
-        </a>
-      </div>
+  <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
+  <span class="ad__label">Publicidad</span>
+  <a
+    class="ad__box ad__box--contain"
+    href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+    target="_blank"
+    rel="noopener"
+  >
+    <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7">
+  </a>
+</div>
+
+
 
       <div class="sidebar-box">
         <h3>Patrocinadores</h3>
+        <!-- ✅ FIX: Grid de sponsors que será llenado por JS -->
         <div class="sponsor-logos">
-          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 1"></a>
-          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 2"></a>
-          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 3"></a>
-          <a href="#" target="_blank" rel="noopener"><img src="assets/img/choloFinoLogo.png" alt="Sponsor 4"></a>
+          <a href="#" target="_blank" rel="noopener">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 1">
+          </a>
+          <a href="#" target="_blank" rel="noopener">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 2">
+          </a>
+          <a href="#" target="_blank" rel="noopener">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 3">
+          </a>
+          <a href="#" target="_blank" rel="noopener">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 4">
+          </a>
         </div>
       </div>
+
     </aside>
   </main>
 
-  <!-- MODAL -->
+  <!-- ========== MODAL (POPUP) ========== -->
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+    <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+      
       <div class="modal-header">
         <h3 id="modalTitleSmall">Detalle</h3>
         <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
       </div>
-      <div class="modal-content">
-        <div class="modal-media">
-          <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Noticia">
+
+      <div class="modal-body">
+        
+        <!-- Bloque del VIDEO / EMBED -->
+        <div class="modal-video modal-media" id="modalVideoContainer">
+          <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Contenido">
           <video id="modalVideo" controls preload="none" style="display:none;">
             <source id="modalVideoSource" src="" type="video/mp4">
             Tu navegador no soporta la reproducción de video.
           </video>
         </div>
-        <div class="modal-text">
+
+        <!-- Bloque de TEXTO -->
+        <div class="modal-info">
           <h2 id="modalTitle">Detalle de la noticia</h2>
           <div class="meta" id="modalMeta"></div>
-          <p id="modalText">Contenido...</p>
+          <p id="modalText" class="news-content">Contenido...</p>
+          
           <div class="modal-actions">
             <button class="btn" id="modalShare" type="button">Compartir</button>
             <button class="btn" id="modalCopy" type="button">Copiar link</button>
             <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
           </div>
         </div>
+
       </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ========== FOOTER ========== -->
   <footer>
     <div class="footer-section">
       <div class="footer-column">
@@ -245,8 +295,8 @@
 
   <button id="scrollTopBtn" title="Subir" type="button">↑</button>
 
-  <!-- IMPORTANTE: nada de script inline; carga el módulo -->
-  <script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js"></script>
+
 
 </body>
 </html>

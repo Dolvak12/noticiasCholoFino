@@ -1,4 +1,4 @@
-// js/features/render.js
+// js/lib/render.js
 import { escapeHtml, delegate, $$ } from "../core/dom.js";
 import { formatDate } from "../core/date.js";
 
@@ -8,6 +8,29 @@ function detectVideoLabel(videoUrl = "") {
   if (v.includes("tiktok.com")) return "TikTok";
   if (v.includes("youtu.be") || v.includes("youtube.com")) return "YouTube";
   return "Video";
+}
+
+function mediaThumbHtml(n) {
+  const thumb = String(n.thumbnail || "").trim();
+
+  // ✅ Thumbnail remoto (NO asset)
+  if (thumb) {
+    return `
+      <img
+        src="${escapeHtml(thumb)}"
+        alt="${escapeHtml(n.titulo)}"
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        width="1280"
+        height="720"
+        data-remote-thumb="1"
+      >
+    `;
+  }
+
+  // ✅ Placeholder sin imagen (cero assets)
+  return `<div class="thumb-placeholder" aria-hidden="true"></div>`;
 }
 
 export function cardTemplate(n) {
@@ -29,22 +52,12 @@ export function cardTemplate(n) {
       : " city-badge--ecuador"
     }`;
 
-  const imgSrc = n.imagen || "assets/img/choloFinoLogo.png";
   const vLabel = detectVideoLabel(n.video);
 
   return `
     <article class="news-card" data-news-id="${escapeHtml(n.id)}" role="link" tabindex="0" aria-label="Abrir noticia: ${escapeHtml(n.titulo)}">
       <div class="news-media">
-        <img
-          src="${escapeHtml(imgSrc)}"
-          alt="${escapeHtml(n.titulo)}"
-          loading="lazy"
-          decoding="async"
-          fetchpriority="low"
-          width="1280"
-          height="720"
-          data-fallback="assets/img/choloFinoLogo.png"
-        >
+        ${mediaThumbHtml(n)}
         ${vLabel ? `<span class="media-chip">${escapeHtml(vLabel)}</span>` : ""}
         ${n.badge ? `<span class="${badgeClass}">${escapeHtml(n.badge)}</span>` : ""}
         <span class="hover-text">Ver detalle</span>
@@ -62,14 +75,16 @@ export function cardTemplate(n) {
   `;
 }
 
-function bindImageFallback(rootEl, fallbackSrc = "assets/img/choloFinoLogo.png") {
+function bindRemoteThumbFallback(rootEl) {
   if (!rootEl) return;
-  const imgs = $$("img[data-fallback]", rootEl);
+  const imgs = $$('img[data-remote-thumb="1"]', rootEl);
 
   imgs.forEach((img) => {
     img.addEventListener("error", () => {
-      if (img.src.includes(fallbackSrc)) return;
-      img.src = fallbackSrc;
+      // ✅ si falla el thumbnail remoto, cambiamos a placeholder (sin assets)
+      const ph = document.createElement("div");
+      ph.className = "thumb-placeholder";
+      img.replaceWith(ph);
     }, { once: true });
   });
 }
@@ -84,7 +99,7 @@ export function renderGrid(gridEl, items = []) {
   }
 
   gridEl.innerHTML = view.map(cardTemplate).join("");
-  bindImageFallback(gridEl);
+  bindRemoteThumbFallback(gridEl);
 }
 
 export function bindCardNavigation(gridEl, onOpen) {
