@@ -17,7 +17,14 @@ const qs = (s, r = document) => r.querySelector(s);
 const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
 const txt = (v) => (v == null ? "" : String(v));
 const norm = (v) => txt(v).trim();
-const lower = (v) => norm(v).toLowerCase();
+
+const lower = (v) =>
+  norm(v)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+
 function escapeHtml(s) {
   return String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -1176,6 +1183,12 @@ function boot() {
     // ✅ aquí: DOM listo + no hay duplicados
   initToastGlobal();
   initTheme();
+  
+  try {
+    applySponsorSlots();
+  } catch (e) {
+    console.warn("Sponsors: applySponsorSlots falló en boot:", e);
+  }
 
   import("./features/readMode.js").catch(() => {});
 

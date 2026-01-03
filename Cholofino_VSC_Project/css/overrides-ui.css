@@ -1,0 +1,2167 @@
+/* =========================
+   overrides-ui.css (ADD-ON)
+   - Solo mejoras visuales
+   - No toca arquitectura ni JS
+   - Se carga AL FINAL para sobreescribir suave
+========================= */
+
+/* 1) Micro-tokens que te faltaban (sin cambiar tus tokens existentes) */
+:root{
+  --radius-xs: 12px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+
+  /* “Ring” global accesible */
+  --focus-ring: 0 0 0 4px rgba(37, 99, 235, 0.24);
+}
+
+/* 2) Legibilidad + suavizado */
+html{
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body{
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3) Selección bonita */
+::selection{
+  background: rgba(255, 204, 0, 0.32);
+  color: var(--text);
+}
+
+/* 4) Focus visible consistente (sin romper tus botones/inputs) */
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* 5) Evita “tap highlight” raro en mobile */
+:where(a, button){
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 6) Respeta usuarios con reducción de movimiento */
+@media (prefers-reduced-motion: reduce){
+  *{
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 7) Offset de anchors bajo tu header sticky */
+:where([id]){
+  scroll-margin-top: 170px;
+}
+
+/* 8) NAV: indicador visual de scroll horizontal en móvil (no bloquea clicks) */
+@media (max-width: 520px){
+  .navbar{
+    position: relative;
+  }
+  .navbar::before,
+  .navbar::after{
+    content:"";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    pointer-events: none;
+  }
+  .navbar::before{
+    left: 0;
+    background: linear-gradient(90deg, rgba(185,28,28,0.95), rgba(185,28,28,0));
+  }
+  .navbar::after{
+    right: 0;
+    background: linear-gradient(270deg, rgba(185,28,28,0.95), rgba(185,28,28,0));
+  }
+}
+
+/* 9) Cards: micro refinamiento (contraste + hover dark) */
+:root[data-theme="dark"] .news-card:hover{
+  border-color: rgba(147, 197, 253, 0.28);
+}
+.news-body h3{
+  letter-spacing: 0.1px;
+}
+.news-body p{
+  line-height: 1.55;
+}
+
+/* =========================================================
+   FIX MODAL ACTIONS — integra la barra inferior con estética “glass”
+   Pegar al FINAL de overrides-ui.css
+========================================================= */
+
+/* 1) La barra inferior debe “parecer” parte del mismo modal (no un bloque sólido) */
+.modal-actions{
+  /* mismo material que el modal (glass suave) */
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+
+  /* espaciado lateral para que no se vea como una placa cuadrada */
+  padding-left: 12px;
+  padding-right: 12px;
+
+  /* redondeo inferior para que acompañe el modal */
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+
+  /* evita que el borde superior se vea “duro” */
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+/* 2) En dark, un toque más “profundo” para que no se vea gris plano */
+:root[data-theme="dark"] .modal-actions{
+  background: color-mix(in srgb, rgba(2,6,23,0.62) 80%, transparent);
+}
+
+/* 3) Si los botones de compartir/copiar no están usando .btn, los unificamos visualmente */
+#modalShare,
+#modalCopy,
+#modalCTA{
+  border-radius: 14px;
+}
+
+/* 4) Asegura que la barra sticky no se “pegue” al borde sin aire */
+@media (max-width: 560px){
+  .modal-actions{
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* 11) Sponsor tiles: highlight sutil (aunque solo haya logo) */
+.sponsor-logos a::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(520px 180px at 50% 0%, rgba(255,255,255,0.10), transparent 60%);
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+.sponsor-logos a:hover::after{
+  opacity: 1;
+}
+
+/* 12) Scrollbars discretos (solo webkit; no rompe nada) */
+@supports selector(::-webkit-scrollbar){
+  ::-webkit-scrollbar{ width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb{
+    background: rgba(15,23,42,0.22);
+    border-radius: 999px;
+  }
+  :root[data-theme="dark"] ::-webkit-scrollbar-thumb{
+    background: rgba(255,255,255,0.18);
+  }
+  ::-webkit-scrollbar-track{ background: transparent; }
+}
+
+/* =========================================================
+   PATCH NAV FIX — no recortar items de navbar en móvil
+   Objetivo: que se vean TODOS sin romper layout.
+========================================================= */
+
+/* 1) La barra NO debe recortar contenido */
+.navbar {
+  overflow: auto !important;          /* antes: hidden */
+  -webkit-overflow-scrolling: touch;  /* scroll suave en iOS */
+  scrollbar-width: none;              /* Firefox: oculta scrollbar */
+}
+.navbar::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+/* 2) Forzar fila horizontal con scroll */
+.navbar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  padding: 8px !important;
+}
+
+/* 3) Los links no deben encogerse ni saltar a “iconos” */
+.navbar a {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+}
+
+/* 4) En pantallas grandes sí puede centrarse y verse completo */
+@media (min-width: 900px) {
+  .navbar {
+    justify-content: center !important;
+    overflow: visible !important;
+  }
+}
+
+/* =========================================================
+   SEXY PACK (ADD-ON) — mejoras visuales extra sin romper nada
+========================================================= */
+
+/* A) Profundidad general: sombras más “premium” */
+:root{
+  --shadow-1: 0 10px 30px rgba(2,6,23,0.10);
+  --shadow-2: 0 18px 50px rgba(2,6,23,0.14);
+  --glass: rgba(255,255,255,0.66);
+  --glass-dark: rgba(2,6,23,0.48);
+}
+
+/* B) Header/topbar más “caja premium” (sin alterar layout) */
+.header-wrap{
+  backdrop-filter: blur(10px);
+}
+:root[data-theme="dark"] .header-wrap{
+  background: linear-gradient(180deg, rgba(2,6,23,0.88), rgba(2,6,23,0.55));
+}
+:root:not([data-theme="dark"]) .header-wrap{
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.70));
+}
+
+/* C) Navbar: “pill” con glass, hover más sexy */
+.navbar a{
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  transition: transform 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease);
+}
+:root[data-theme="dark"] .navbar a{
+  background: rgba(2,6,23,0.30);
+  border-color: rgba(255,255,255,0.10);
+}
+.navbar a:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.18);
+}
+:root[data-theme="dark"] .navbar a:hover{
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.16);
+}
+
+/* D) Cards: hover con elevación + borde elegante */
+.news-card{
+  border-radius: var(--radius-lg);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease);
+}
+.news-card:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+:root[data-theme="dark"] .news-card:hover{
+  border-color: rgba(147, 197, 253, 0.28);
+}
+
+/* E) Titulares: micro-jerarquía (más “editorial”) */
+.news-body h3,
+.news-article h1{
+  letter-spacing: -0.2px;
+}
+.news-article h1{
+  line-height: 1.15;
+}
+
+/* F) Texto: mejor lectura en párrafos largos */
+.news-content{
+  max-width: 72ch;
+}
+.news-content p{
+  margin: 0 0 12px;
+}
+
+/* G) Botones/CTAs: efecto “press” más real */
+:where(.btn, button, .back-link){
+  transition: transform 120ms var(--ease), box-shadow 160ms var(--ease);
+}
+:where(.btn, button, .back-link):active{
+  transform: translateY(1px) scale(0.99);
+}
+
+/* H) Publicidad (ad): marco más limpio + hover para indicar click */
+.ad{
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.ad__box{
+  border-radius: var(--radius-lg);
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), border-color 160ms var(--ease);
+}
+.ad__box:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-1);
+}
+.ad__label{
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* I) “Glass” suave para bloques tipo modal/aside (si existen) */
+.modal,
+.article-side,
+.news-side,
+.sidebar{
+  border-radius: var(--radius-lg);
+}
+:root[data-theme="dark"] :where(.modal, .article-side, .news-side, .sidebar){
+  background: var(--glass-dark);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+:root:not([data-theme="dark"]) :where(.modal, .article-side, .news-side, .sidebar){
+  background: var(--glass);
+  border: 1px solid rgba(2,6,23,0.08);
+}
+
+/* J) ScrollTop button: más moderno (sin tocar tu JS) */
+#scrollTopBtn{
+  border-radius: 999px;
+  box-shadow: var(--shadow-1);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+:root[data-theme="dark"] #scrollTopBtn{
+  border-color: rgba(255,255,255,0.14);
+}
+
+/* K) Micro-espaciado en mobile para que respire más */
+@media (max-width: 520px){
+  .news-article{
+    width: min(100% - 20px, 980px);
+  }
+  .news-body p{
+    line-height: 1.62;
+  }
+}
+
+/* =========================
+   FIX: "PUBLICIDAD" cortado por border-radius + overflow
+========================= */
+
+/* 1) No recortar el contenedor .ad (recorta solo la caja del anuncio) */
+.ad{
+  overflow: visible !important;
+}
+
+/* 2) El label debe respirar y no pegarse a la esquina */
+.ad__label{
+  padding-left: 14px;
+  padding-right: 10px;
+  padding-top: 2px;
+  line-height: 1.1;
+}
+
+/* 3) Label tipo “pill” */
+.ad__label{
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 6px 10px 6px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+:root[data-theme="light"] .ad__label{
+  background: rgba(2,6,23,0.04);
+  border-color: rgba(2,6,23,0.08);
+}
+
+/* =========================================================
+   MEJORAS EXTRA (SAFE PACK) — pulido visual/UX/accesibilidad
+========================================================= */
+
+:where(p, li, h1, h2, h3, h4, .news-content, .sidebar-box){
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+:where(button, .btn, .topbar-link, .navbar a){
+  touch-action: manipulation;
+}
+
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  outline: none;
+  box-shadow: var(--focus-ring);
+  position: relative;
+  z-index: 2;
+}
+
+:where(input, textarea)::placeholder{
+  opacity: 0.72;
+}
+
+.topbar-pill{
+  overflow: hidden;
+}
+
+.navbar{
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+}
+.navbar a{
+  scroll-snap-align: start;
+}
+
+.navbar a[aria-current="page"]{
+  border: 1px solid rgba(255,255,255,0.22);
+}
+:root[data-theme="dark"] .navbar a[aria-current="page"]{
+  border-color: rgba(255,255,255,0.18);
+}
+
+.news-card,
+.ad__box,
+.navbar a{
+  will-change: transform;
+}
+
+.modal-info p,
+#modalText{
+  letter-spacing: 0.1px;
+}
+:root[data-theme="dark"] .modal-info p,
+:root[data-theme="dark"] #modalText{
+  color: color-mix(in srgb, var(--text) 92%, white);
+}
+
+.modal-actions{
+  box-shadow: 0 -10px 22px rgba(2,6,23,0.10);
+}
+:root[data-theme="dark"] .modal-actions{
+  box-shadow: 0 -12px 26px rgba(0,0,0,0.35);
+}
+
+.ad__label{
+  margin-left: 2px;
+  margin-top: 2px;
+}
+
+.ad__box{
+  cursor: pointer;
+}
+.ad__box:active{
+  transform: translateY(-1px) scale(0.995);
+}
+
+@media (max-width: 1020px){
+  .sidebar{
+    scrollbar-width: none;
+  }
+  .sidebar::-webkit-scrollbar{
+    display: none;
+  }
+}
+
+:where(iframe, video, img){
+  transform: translateZ(0);
+}
+
+img{
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.ad__box img{
+  height: auto;
+}
+
+.toast-host,
+.mobile-cta{
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+:root[data-theme="dark"] :where(.muted, .news-meta, .ad__label, .sidebar-box p){
+  color: color-mix(in srgb, var(--muted) 92%, white);
+}
+
+#scrollTopBtn:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+:where(.sidebar-box, .toolbar, .pager){
+  backdrop-filter: blur(8px);
+}
+
+@supports not (background: color-mix(in srgb, white 50%, black)){
+  .modal-actions{
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 360px){
+  .ad__label{
+    font-size: 0.74rem;
+    padding: 6px 10px 6px 12px;
+  }
+}
+
+/* =========================================================
+   PRO PACK (ADD-ON) — elevar “calidad percibida”
+========================================================= */
+
+:where(.news-body h3, .news-article h1, .sidebar-box h3, .section-title){
+  text-wrap: balance;
+}
+:where(.news-body p, .news-content p, .sidebar-box p){
+  text-wrap: pretty;
+}
+:where(.news-content){
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+:root[data-theme="dark"] :where(.news-body p, .news-content p, .sidebar-box p, .news-meta){
+  color: color-mix(in srgb, var(--text) 88%, white);
+}
+
+:where(.news-content a){
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+:where(.news-content a:hover){
+  text-decoration-color: currentColor;
+}
+
+:where(.news-card, .sidebar-box, .modal, .ad__box){
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+:root[data-theme="dark"] :where(.news-card, .sidebar-box, .modal, .ad__box){
+  border-color: rgba(255,255,255,0.10);
+}
+
+:root{
+  --shadow-soft: 0 10px 26px rgba(2,6,23,0.08);
+  --shadow-lift: 0 16px 44px rgba(2,6,23,0.12);
+  --shadow-dark: 0 18px 52px rgba(0,0,0,0.42);
+}
+
+.news-card{
+  box-shadow: var(--shadow-soft);
+}
+.news-card:hover{
+  box-shadow: var(--shadow-lift);
+}
+.news-card:active{
+  transform: translateY(-1px) scale(0.995);
+}
+
+:where(button, .btn)[disabled],
+:where(button, .btn).is-disabled{
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.15);
+}
+
+:where(.btn, button, .back-link){
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+:where(.btn, button, .back-link):hover{
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 520px){
+  .navbar:has(a:focus-visible)::before,
+  .navbar:has(a:focus-visible)::after{
+    opacity: 0.65;
+  }
+}
+
+:where(.navbar a, .topbar-link, .btn, button){
+  min-height: 40px;
+}
+
+.modal{
+  isolation: isolate;
+  box-shadow: var(--shadow-lift);
+}
+:root[data-theme="dark"] .modal{
+  box-shadow: var(--shadow-dark);
+}
+.modal-actions{
+  isolation: isolate;
+}
+
+#modalShare,
+#modalCopy,
+#modalCTA{
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+:root[data-theme="dark"] #modalShare,
+:root[data-theme="dark"] #modalCopy,
+:root[data-theme="dark"] #modalCTA{
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+#modalShare:hover,
+#modalCopy:hover,
+#modalCTA:hover{
+  transform: translateY(-1px);
+}
+
+.ad__label{
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.sponsor-logos a{
+  position: relative;
+  overflow: hidden;
+}
+.sponsor-logos a::after{
+  pointer-events: none;
+}
+
+:where(.news-card img, .ad__box img, .sidebar img){
+  border-radius: calc(var(--radius-lg) - 6px);
+}
+
+@media (prefers-reduced-motion: no-preference){
+  :where(.news-card, .ad__box, #scrollTopBtn){
+    transform: translateZ(0);
+  }
+}
+
+#scrollTopBtn{
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  right: calc(16px + env(safe-area-inset-right));
+}
+
+:where(input, select, textarea){
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+:root[data-theme="dark"] :where(input, select, textarea){
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.12);
+}
+:where(input, select, textarea):focus-visible{
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 520px){
+  .news-content{
+    max-width: 68ch;
+  }
+  .news-body h3{
+    line-height: 1.18;
+  }
+}
+
+@supports not (text-wrap: balance){
+  :where(.news-body h3, .news-article h1){
+    letter-spacing: -0.15px;
+  }
+}
+
+/* FIX: Primary CTA (Abrir noticia completa) en azul */
+.btn-primary{
+  background: rgba(37, 99, 235, 1) !important;
+  border-color: rgba(37, 99, 235, 0.85) !important;
+  color: #fff !important;
+}
+.btn-primary:hover{
+  background: rgba(29, 78, 216, 1) !important;
+  border-color: rgba(29, 78, 216, 0.9) !important;
+}
+
+/* =========================================================
+   ULTRA CTA (SEXY) — SOLO para .btn-primary (Abrir noticia completa)
+========================================================= */
+
+:root{
+  --cta-blue: rgba(37, 99, 235, 1);
+  --cta-blue-2: rgba(29, 78, 216, 1);
+  --cta-ring: 0 0 0 4px rgba(37, 99, 235, 0.26);
+  --cta-shadow: 0 14px 34px rgba(37, 99, 235, 0.22);
+  --cta-shadow-dark: 0 16px 44px rgba(0,0,0,0.42);
+}
+
+.btn-primary{
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(59,130,246,1), rgba(37,99,235,1)) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  color: #fff !important;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+  box-shadow: var(--cta-shadow);
+  transition:
+    transform 140ms var(--ease),
+    box-shadow 180ms var(--ease),
+    filter 180ms var(--ease),
+    background 180ms var(--ease) !important;
+}
+
+.btn-primary::before{
+  content:"";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.26) 18%,
+    transparent 36%
+  );
+  transform: translateX(-45%);
+  opacity: 0.0;
+  transition: transform 420ms var(--ease), opacity 220ms var(--ease);
+  pointer-events: none;
+}
+
+.btn-primary::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(180px 70px at 50% 0%, rgba(255,255,255,0.22), transparent 65%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.btn-primary:hover{
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(96,165,250,1), rgba(29,78,216,1)) !important;
+  box-shadow: 0 18px 46px rgba(37,99,235,0.28);
+  filter: saturate(1.05);
+}
+.btn-primary:hover::before{
+  opacity: 0.9;
+  transform: translateX(45%);
+}
+
+.btn-primary:active{
+  transform: translateY(0px) scale(0.992);
+  box-shadow: 0 10px 22px rgba(37,99,235,0.22);
+}
+
+.btn-primary:focus-visible{
+  outline: none;
+  box-shadow: var(--cta-shadow), var(--cta-ring);
+}
+
+:root[data-theme="dark"] .btn-primary{
+  border-color: rgba(255,255,255,0.16) !important;
+  box-shadow: var(--cta-shadow-dark);
+}
+:root[data-theme="dark"] .btn-primary:hover{
+  box-shadow: 0 20px 56px rgba(0,0,0,0.55);
+}
+
+a.btn-primary{
+  text-decoration: none !important;
+}
+
+@media (max-width: 520px){
+  .btn-primary{
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* EXTRA: borde vivo sutil */
+.btn-primary{
+  background-clip: padding-box;
+}
+.btn-primary::marker{ content:""; }
+
+.btn-primary{
+  box-shadow: var(--cta-shadow), 0 0 0 1px rgba(255,255,255,0.06) inset;
+}
+.btn-primary:hover{
+  box-shadow: 0 18px 46px rgba(37,99,235,0.28), 0 0 0 1px rgba(255,255,255,0.10) inset;
+}
+
+/* =========================================================
+   MOBILE PRO PACK — UX premium en móvil (sin tocar HTML/JS)
+========================================================= */
+
+:root{
+  --tap-min: 44px;
+  --mobile-gap: 12px;
+  --mobile-pad: 14px;
+  --mobile-radius: 22px;
+  --mobile-shadow: 0 12px 30px rgba(2,6,23,0.12);
+}
+
+:where(.navbar a, .btn, button, .topbar-link, .back-link, #scrollTopBtn){
+  min-height: var(--tap-min);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, .btn){
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior: smooth; }
+}
+
+@media (max-width: 520px){
+  .navbar{
+    padding: 10px 10px !important;
+    gap: 10px !important;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: 999px;
+    box-shadow: 0 10px 22px rgba(2,6,23,0.10);
+    border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  }
+  .navbar a{
+    scroll-snap-align: start;
+    padding: 12px 16px !important;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+  }
+
+  .navbar a[aria-current="page"]{
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.22);
+  }
+  :root[data-theme="dark"] .navbar a[aria-current="page"]{
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.18);
+  }
+}
+
+@media (max-width: 520px){
+  .news-card{
+    border-radius: var(--mobile-radius);
+    box-shadow: var(--mobile-shadow);
+    transform: translateZ(0);
+  }
+
+  .news-card:active{
+    transform: scale(0.992);
+    box-shadow: 0 8px 20px rgba(2,6,23,0.12);
+  }
+
+  .news-body{
+    padding: var(--mobile-pad) !important;
+  }
+  .news-body h3{
+    line-height: 1.16;
+    letter-spacing: -0.15px;
+  }
+  .news-body p{
+    line-height: 1.68;
+  }
+
+  .news-card img{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--mobile-radius) - 8px);
+  }
+}
+
+@media (max-width: 520px){
+  .btn,
+  button{
+    border-radius: 16px;
+  }
+
+  .btn-primary{
+    padding: 14px 16px !important;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+  }
+}
+
+@media (max-width: 520px){
+  .modal{
+    width: min(100% - 18px, 560px);
+    border-radius: 22px;
+  }
+
+  .modal-content,
+  .modal-body{
+    max-height: min(70vh, 620px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-actions{
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 520px){
+  #scrollTopBtn{
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    right: calc(14px + env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 520px){
+  .ad__box{
+    border-radius: var(--mobile-radius);
+    box-shadow: 0 10px 26px rgba(2,6,23,0.10);
+  }
+  .ad__box:active{
+    transform: scale(0.995);
+  }
+}
+
+@media (max-width: 520px){
+  :root[data-theme="dark"] .header-wrap{
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* =========================================================
+   PATCH PRO (MOBILE-FIRST) — pulido final sin tocar HTML/JS
+========================================================= */
+
+@media (max-width: 520px){
+  body{
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .news-content{
+    max-width: 70ch;
+  }
+}
+
+@media (max-width: 520px){
+  body{
+    overscroll-behavior-y: none;
+  }
+  .navbar{
+    overscroll-behavior-x: contain;
+  }
+}
+
+@media (hover: none) and (pointer: coarse){
+  :where(.btn, button, .navbar a, .topbar-link, .back-link){
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(.btn, button, .navbar a):active{
+    transform: scale(0.99);
+  }
+}
+
+@media (max-width: 520px){
+  :where(input, select, textarea){
+    font-size: 16px;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)){
+  .header-wrap,
+  .modal-actions{
+    backdrop-filter: none !important;
+  }
+}
+
+:where(img, video, iframe){
+  max-width: 100%;
+  height: auto;
+}
+
+.news-card{
+  position: relative;
+  isolation: isolate;
+}
+
+@media (max-width: 520px){
+  .modal-info p,
+  #modalText{
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 520px){
+  .navbar{
+    mask-image: linear-gradient(90deg,
+      transparent 0px,
+      #000 18px,
+      #000 calc(100% - 18px),
+      transparent 100%);
+  }
+}
+
+@media (max-width: 520px){
+  .ad__label{
+    margin-top: 6px;
+  }
+}
+
+/* =========================================================
+   TOKENS DEL BOTÓN LIMPIAR (DISTINTOS por tema)
+========================================================= */
+
+:root:not([data-theme="dark"]){
+  /* LIGHT = VIOLETA */
+  --clr-clean: 139, 92, 246;
+  --clr-clean-hover: 124, 58, 237;
+  --clr-clean-text: 91, 33, 182;
+}
+
+:root[data-theme="dark"]{
+  /* DARK = CIAN */
+  --clr-clean: 34, 211, 238;
+  --clr-clean-hover: 6, 182, 212;
+  --clr-clean-text: 207, 250, 254;
+}
+
+/* =========================================================
+   EXTRA PACK (SAFE) — Filtros + Botón Limpiar + Pulido Panel
+   - No toca HTML/JS
+   - Respeta .btn-primary (Anúnciate)
+========================================================= */
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"]){
+  border-radius: var(--radius-lg);
+}
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(input, select, textarea){
+  border-radius: 14px !important;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent) !important;
+  background: color-mix(in srgb, var(--surface) 94%, transparent) !important;
+  box-shadow: 0 8px 18px rgba(2,6,23,0.05) !important;
+  transition: box-shadow 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
+}
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(input, select, textarea):focus-visible{
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  box-shadow: var(--focus-ring), 0 14px 30px rgba(2,6,23,0.08) !important;
+}
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(button, .btn, a.btn){
+  border-radius: 14px !important;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  transition:
+    transform 140ms var(--ease),
+    box-shadow 180ms var(--ease),
+    background 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    filter 160ms var(--ease) !important;
+}
+
+/* NO tocar Anúnciate */
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(.btn-primary, a.btn-primary){
+  all: revert !important;
+}
+
+/* Botón Limpiar (heurística) */
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(button, .btn, a.btn):not(.btn-primary):not(a.btn-primary){
+  background: rgba(var(--clr-clean), 0.10) !important;
+  border: 1px solid rgba(var(--clr-clean), 0.50) !important;
+  color: rgba(var(--clr-clean-text), 1) !important;
+  box-shadow: 0 10px 22px rgba(2,6,23,0.07) !important;
+}
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(button, .btn, a.btn):not(.btn-primary):not(a.btn-primary):hover{
+  background: rgba(var(--clr-clean-hover), 0.14) !important;
+  border-color: rgba(var(--clr-clean), 0.66) !important;
+  transform: translateY(-1px);
+  filter: saturate(1.03);
+}
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(button, .btn, a.btn):not(.btn-primary):not(a.btn-primary):active{
+  transform: translateY(0px) scale(0.992);
+  box-shadow: 0 8px 16px rgba(2,6,23,0.06) !important;
+}
+
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(button, .btn, a.btn):not(.btn-primary):not(a.btn-primary):focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(var(--clr-clean), 0.22), 0 12px 26px rgba(2,6,23,0.09) !important;
+}
+
+/* separa “Limpiar” de Anúnciate si comparten fila */
+:where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+  :has(input[placeholder*="Ej: sismo"])
+  :where(.btn-primary, a.btn-primary){
+  margin-left: 10px !important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  :where(section, aside, div, form, .sidebar, .sidebar-box, .panel, .card, .box)
+    :has(input[placeholder*="Ej: sismo"])
+    :where(button, .btn, a.btn){
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   NUEVAS MEJORAS UX/APARIENCIA (SAFE) — NO ROMPEN NADA
+   - Se aplican suave y con fallback
+========================================================= */
+
+/* 1) Navbar “active” más evidente y limpio */
+.navbar a[aria-current="page"]{
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 10px 22px rgba(2,6,23,0.06);
+}
+
+/* 2) Links generales: underline pro solo donde corresponde */
+:where(a):not(.btn):not(.btn-primary):not(.topbar-link):not(.navbar a){
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+:where(a):not(.btn):not(.btn-primary):not(.topbar-link):not(.navbar a):hover{
+  text-decoration-color: currentColor;
+}
+
+/* 3) “Tap/Click affordance”: elementos clickeables con cursor (sin afectar layout) */
+:where(.news-card, .navbar a, .topbar-link, .btn, button, .ad__box){
+  cursor: pointer;
+}
+
+/* 4) Reduce brillo de texto “muted” en light para que no se vea lavado */
+:root:not([data-theme="dark"]) :where(.muted, .news-meta){
+  color: color-mix(in srgb, var(--text) 70%, transparent);
+}
+
+/* 5) Dark: sube contraste en títulos (editorial) */
+:root[data-theme="dark"] :where(.news-body h3, .news-article h1){
+  color: color-mix(in srgb, var(--text) 92%, white);
+}
+
+/* 6) Imágenes: render más limpio (anti “dientes”) */
+:where(img){
+  image-rendering: auto;
+  backface-visibility: hidden;
+}
+
+/* 7) Contenedores glass: borde más “premium” sin cambiar tu color base */
+:where(.sidebar-box, .modal, .news-card, .ad__box){
+  border-color: color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+/* 8) Modal: mejor jerarquía visual del texto (sin tocar HTML) */
+:where(.modal-info h3, .modal-info h2, .modal-info h1){
+  letter-spacing: -0.2px;
+}
+:where(.modal-info p){
+  line-height: 1.6;
+}
+
+/* 9) Fallback si no existe color-mix: no rompe */
+@supports not (color: color-mix(in srgb, white 50%, black)){
+  .navbar a[aria-current="page"]{
+    background: rgba(255,255,255,0.08);
+  }
+}
+/* =========================================================
+   FINAL PRO GLOSS PACK — Pegar AL FINAL (más sexy y pro)
+   - No toca HTML/JS
+   - Solo refinamiento visual (premium)
+========================================================= */
+
+/* 0) Tokens finales (no pisan tus tokens base) */
+:root{
+  --hairline: rgba(255,255,255,0.12);
+  --hairline-dark: rgba(255,255,255,0.10);
+
+  --shine-1: rgba(255,255,255,0.18);
+  --shine-2: rgba(255,255,255,0.08);
+
+  --depth-1: 0 10px 24px rgba(2,6,23,0.08);
+  --depth-2: 0 18px 46px rgba(2,6,23,0.12);
+  --depth-3: 0 26px 70px rgba(2,6,23,0.16);
+
+  --ring-soft: 0 0 0 4px rgba(99,102,241,0.22); /* violeta suave */
+  --ring-soft-dark: 0 0 0 4px rgba(34,211,238,0.20); /* cyan suave */
+}
+
+/* 1) Fondo general “cinema” MUY sutil (no rompe si no existe) */
+@supports (background: radial-gradient(circle, #000, #111)){
+  body{
+    background-image:
+      radial-gradient(1200px 540px at 18% -10%, rgba(255,255,255,0.06), transparent 60%),
+      radial-gradient(900px 420px at 100% 0%, rgba(59,130,246,0.07), transparent 58%),
+      radial-gradient(900px 420px at 0% 100%, rgba(236,72,153,0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  :root[data-theme="dark"] body{
+    background-image:
+      radial-gradient(1200px 540px at 18% -10%, rgba(255,255,255,0.05), transparent 60%),
+      radial-gradient(900px 420px at 100% 0%, rgba(59,130,246,0.10), transparent 60%),
+      radial-gradient(900px 420px at 0% 100%, rgba(34,211,238,0.06), transparent 62%);
+  }
+}
+
+/* 2) “Sheen” premium en tarjetas (news/ad/sidebar/modales) */
+:where(.news-card, .ad__box, .sidebar-box, .modal){
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--depth-1);
+}
+
+/* brillo diagonal al hover */
+:where(.news-card, .ad__box, .sidebar-box, .modal)::before{
+  content:"";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(120deg,
+    transparent 0%,
+    rgba(255,255,255,0.00) 14%,
+    rgba(255,255,255,0.10) 22%,
+    rgba(255,255,255,0.00) 34%,
+    transparent 100%);
+  transform: translateX(-55%);
+  opacity: 0;
+  transition: transform 520ms var(--ease), opacity 220ms var(--ease);
+  pointer-events: none;
+}
+
+/* borde interior “hairline” */
+:where(.news-card, .ad__box, .sidebar-box, .modal)::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.07) inset;
+  pointer-events: none;
+}
+
+/* hover tactil (solo donde hay hover real) */
+@media (hover:hover){
+  :where(.news-card, .ad__box, .sidebar-box, .modal):hover{
+    box-shadow: var(--depth-2);
+  }
+  :where(.news-card, .ad__box, .sidebar-box, .modal):hover::before{
+    opacity: 1;
+    transform: translateX(55%);
+  }
+}
+
+/* 3) Cards: borde y elevación aún más “premium” (sin cambiar estructura) */
+@media (hover:hover){
+  .news-card:hover{
+    border-color: rgba(59,130,246,0.22) !important;
+    transform: translateY(-4px);
+    box-shadow: var(--depth-3);
+  }
+}
+:root[data-theme="dark"] .news-card{
+  box-shadow: 0 12px 30px rgba(0,0,0,0.40);
+}
+@media (hover:hover){
+  :root[data-theme="dark"] .news-card:hover{
+    box-shadow: 0 26px 70px rgba(0,0,0,0.55);
+  }
+}
+
+/* 4) Navbar pills: borde interior + brillo sutil (se ve “app-like”) */
+.navbar a{
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(2,6,23,0.08);
+}
+.navbar a::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset;
+  pointer-events:none;
+}
+.navbar a::before{
+  content:"";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(240px 80px at 50% 0%, rgba(255,255,255,0.20), transparent 65%);
+  opacity: 0.55;
+  pointer-events:none;
+}
+
+/* activo de navbar más pro (sin mover layout) */
+.navbar a[aria-current="page"]{
+  box-shadow: 0 14px 30px rgba(2,6,23,0.10);
+  border-color: rgba(255,255,255,0.20) !important;
+}
+:root[data-theme="dark"] .navbar a[aria-current="page"]{
+  border-color: rgba(255,255,255,0.16) !important;
+}
+
+/* 5) Botones normales (no primary): look más “limpio” */
+:where(.btn, button, .back-link):not(.btn-primary){
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  box-shadow: 0 10px 24px rgba(2,6,23,0.06);
+}
+:root[data-theme="dark"] :where(.btn, button, .back-link):not(.btn-primary){
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.40);
+}
+
+/* hover más pro para botones que no son el CTA principal */
+@media (hover:hover){
+  :where(.btn, button, .back-link):not(.btn-primary):hover{
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(2,6,23,0.10);
+  }
+}
+
+/* 6) Focus ring por tema (más “caro”) */
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  box-shadow: var(--focus-ring);
+}
+:root:not([data-theme="dark"]) :where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  box-shadow: var(--ring-soft);
+}
+:root[data-theme="dark"] :where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  box-shadow: var(--ring-soft-dark);
+}
+
+/* 7) Tipografía “editorial”: titulares con micro-contraste y líneas */
+:where(.news-body h3, .news-article h1){
+  text-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+:root[data-theme="dark"] :where(.news-body h3, .news-article h1){
+  text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+
+/* 8) Modal: más “producto” (se siente app), sin tocar layout */
+.modal{
+  border: 1px solid color-mix(in srgb, var(--border) 66%, transparent);
+}
+:root[data-theme="dark"] .modal{
+  border-color: rgba(255,255,255,0.12);
+}
+
+/* 9) Ads: marco más “clickable” y premium sin exagerar */
+.ad__box{
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+}
+@media (hover:hover){
+  .ad__box:hover{
+    border-color: rgba(59,130,246,0.18);
+  }
+}
+
+/* 10) Performance: evita “jank” en animaciones y hover */
+:where(.news-card, .ad__box, .navbar a, #scrollTopBtn){
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* 11) Reduce-motion: apaga lifts/shine */
+@media (prefers-reduced-motion: reduce){
+  :where(.news-card, .ad__box, .sidebar-box, .modal, .navbar a)::before{
+    display: none !important;
+  }
+  :where(.news-card, .ad__box, .sidebar-box, .modal, .navbar a){
+    transition: none !important;
+  }
+}
+
+/* 12) Fallbacks si no hay color-mix/backdrop-filter */
+@supports not (background: color-mix(in srgb, white 50%, black)){
+  :where(.btn, button, .back-link):not(.btn-primary){
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+  :root[data-theme="dark"] :where(.btn, button, .back-link):not(.btn-primary){
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+}
+@supports not (backdrop-filter: blur(1px)){
+  :where(.btn, button, .back-link):not(.btn-primary){
+    backdrop-filter: none !important;
+  }
+}
+/* =========================================================
+   LIGHT/DARK FIX PACK — (Pegar AL FINAL)
+   Objetivo:
+   - Modo CLARO: más limpio, bordes correctos (no blancos), menos “washed”
+   - Modo OSCURO: se mantiene “premium”
+   - No toca HTML/JS
+========================================================= */
+
+/* 0) Hairlines por tema (clave para que light no se vea feo) */
+:root:not([data-theme="dark"]){
+  --hairline: rgba(2,6,23,0.10);          /* antes era blanco -> lavaba todo */
+  --hairline-2: rgba(2,6,23,0.06);
+  --shine-1: rgba(2,6,23,0.04);
+  --shine-2: rgba(2,6,23,0.02);
+
+  /* Sombras light (más realistas, menos “mancha”) */
+  --depth-1: 0 10px 24px rgba(2,6,23,0.08);
+  --depth-2: 0 18px 46px rgba(2,6,23,0.12);
+  --depth-3: 0 26px 70px rgba(2,6,23,0.14);
+}
+
+:root[data-theme="dark"]{
+  --hairline: rgba(255,255,255,0.10);
+  --hairline-2: rgba(255,255,255,0.06);
+}
+
+/* 1) Fondo en LIGHT: que no se vea “sucio” ni con tintes raros */
+:root:not([data-theme="dark"]) body{
+  background-image:
+    radial-gradient(1200px 540px at 18% -10%, rgba(2,6,23,0.03), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, rgba(59,130,246,0.04), transparent 58%),
+    radial-gradient(900px 420px at 0% 100%, rgba(236,72,153,0.03), transparent 60%);
+  background-attachment: scroll; /* evita “manchas” raras en mobile */
+}
+
+/* 2) Sheen/inner-border: en LIGHT debe ser oscuro, no blanco */
+:root:not([data-theme="dark"])
+  :where(.news-card, .ad__box, .sidebar-box, .modal)::after{
+  box-shadow: 0 0 0 1px var(--hairline) inset !important;
+}
+
+:root:not([data-theme="dark"])
+  :where(.news-card, .ad__box, .sidebar-box, .modal)::before{
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(2,6,23,0.00) 14%,
+    rgba(2,6,23,0.06) 22%,
+    rgba(2,6,23,0.00) 34%,
+    transparent 100%
+  ) !important;
+}
+
+/* 3) Superficies “glass” en LIGHT: más blancas y limpias (no grises) */
+:root:not([data-theme="dark"]) :where(.modal, .sidebar, .sidebar-box, .news-card, .ad__box){
+  background: color-mix(in srgb, white 92%, transparent) !important;
+  border-color: rgba(2,6,23,0.10) !important;
+}
+
+/* 4) Modal actions en LIGHT: más sólido (en tu captura se ve “placa rara”) */
+:root:not([data-theme="dark"]) .modal-actions{
+  background: rgba(255,255,255,0.92) !important;
+  border-top-color: rgba(2,6,23,0.10) !important;
+  box-shadow: 0 -10px 22px rgba(2,6,23,0.08) !important;
+}
+
+/* 5) Navbar pills en LIGHT: borde interior oscuro (no blanco) */
+:root:not([data-theme="dark"]) .navbar a::after{
+  box-shadow: 0 0 0 1px rgba(2,6,23,0.08) inset !important;
+}
+:root:not([data-theme="dark"]) .navbar a::before{
+  background: radial-gradient(240px 80px at 50% 0%, rgba(2,6,23,0.05), transparent 65%) !important;
+}
+
+/* 6) Navbar active en LIGHT: más definido y legible */
+:root:not([data-theme="dark"]) .navbar a[aria-current="page"]{
+  background: rgba(255,255,255,0.92) !important;
+  border-color: rgba(2,6,23,0.12) !important;
+  box-shadow: 0 14px 30px rgba(2,6,23,0.10) !important;
+}
+
+/* 7) Botones NO-primary en LIGHT: apariencia limpia (menos “ghost”) */
+:root:not([data-theme="dark"]) :where(.btn, button, .back-link):not(.btn-primary){
+  background: rgba(255,255,255,0.92) !important;
+  border-color: rgba(2,6,23,0.10) !important;
+  box-shadow: 0 10px 24px rgba(2,6,23,0.08) !important;
+}
+
+/* 8) “PUBLICIDAD” pill en LIGHT: que se vea pro, no lavada */
+:root:not([data-theme="dark"]) .ad__label{
+  background: rgba(2,6,23,0.04) !important;
+  border-color: rgba(2,6,23,0.10) !important;
+  color: color-mix(in srgb, var(--text) 84%, black) !important;
+}
+
+/* 9) Tipografía en LIGHT: títulos negros “editorial” (mejor contraste) */
+:root:not([data-theme="dark"]) :where(.news-body h3, .news-article h1){
+  color: color-mix(in srgb, var(--text) 92%, black) !important;
+  text-shadow: none !important; /* en light el shadow ensucia */
+}
+
+/* 10) Tarjetas: evita borde azul excesivo en LIGHT */
+:root:not([data-theme="dark"]) .news-card:hover{
+  border-color: rgba(37,99,235,0.16) !important;
+}
+
+/* 11) Modal: botón cerrar (X) más visible en LIGHT (si existe) */
+:root:not([data-theme="dark"]) :where(.modal .close, .modal-close, .modal button[aria-label*="close"], .modal button[aria-label*="Cerrar"]){
+  color: rgba(2,6,23,0.75) !important;
+}
+
+/* 12) Fallback (si color-mix no existe): mantiene limpio */
+@supports not (color: color-mix(in srgb, white 50%, black)){
+  :root:not([data-theme="dark"]) :where(.modal, .sidebar-box, .news-card, .ad__box){
+    background: rgba(255,255,255,0.92) !important;
+    border-color: rgba(2,6,23,0.10) !important;
+  }
+}
+/* =========================================================
+   NAV LIGHT — SOLO "Inicio" (active) NEGRO + resto BLANCO pro
+   - No toca HTML/JS
+   - Solo modo claro
+   - Mantiene pills, mejora contraste y “calidad percibida”
+========================================================= */
+
+:root:not([data-theme="dark"]){
+  --nav-pill-bg: rgba(255,255,255,0.94);
+  --nav-pill-bd: rgba(2,6,23,0.10);
+  --nav-pill-tx: rgba(2,6,23,0.88);
+
+  --nav-pill-hover-bg: rgba(255,255,255,0.98);
+  --nav-pill-hover-bd: rgba(2,6,23,0.16);
+
+  --nav-active-bg1: rgba(2, 6, 23, 0.96);
+  --nav-active-bg2: rgba(15, 23, 42, 0.96);
+  --nav-active-bd: rgba(2, 6, 23, 0.22);
+
+  --nav-shadow: 0 10px 22px rgba(2,6,23,0.10);
+  --nav-shadow-hover: 0 14px 30px rgba(2,6,23,0.14);
+}
+
+/* 1) Base: pills blancas elegantes (no soso) */
+:root:not([data-theme="dark"]) .navbar a{
+  background: var(--nav-pill-bg) !important;
+  border: 1px solid var(--nav-pill-bd) !important;
+  color: var(--nav-pill-tx) !important;
+
+  box-shadow: var(--nav-shadow) !important;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+
+  /* evita “lechoso” por overlays anteriores */
+  opacity: 1 !important;
+}
+
+/* 2) Hover: un poco más “app-like” */
+@media (hover:hover){
+  :root:not([data-theme="dark"]) .navbar a:hover{
+    background: var(--nav-pill-hover-bg) !important;
+    border-color: var(--nav-pill-hover-bd) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--nav-shadow-hover) !important;
+  }
+}
+
+/* 3) Activo: SOLO el current page (Inicio) negro, premium */
+:root:not([data-theme="dark"]) .navbar a[aria-current="page"]{
+  background: linear-gradient(180deg, var(--nav-active-bg2), var(--nav-active-bg1)) !important;
+  border-color: var(--nav-active-bd) !important;
+  color: rgba(255,255,255,0.96) !important;
+
+  box-shadow: 0 16px 34px rgba(2,6,23,0.20) !important;
+}
+
+/* 4) Brillito sutil SOLO en el activo (se ve “premium”) */
+:root:not([data-theme="dark"]) .navbar a[aria-current="page"]::before{
+  opacity: 0.65 !important;
+  background: radial-gradient(240px 80px at 50% 0%, rgba(255,255,255,0.22), transparent 65%) !important;
+}
+:root:not([data-theme="dark"]) .navbar a[aria-current="page"]::after{
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.10) inset !important;
+}
+
+/* 5) Iconos dentro de navbar: heredan color (activo blanco, inactivos oscuros) */
+:root:not([data-theme="dark"]) .navbar a svg{
+  stroke: currentColor !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   TOGGLE TEMA EN LIGHT — que no se vea lechoso
+   (icono oscuro + pill blanco pro)
+========================================================= */
+
+:root:not([data-theme="dark"]) :where(
+  .theme-toggle, .theme-btn, .btn-theme, #themeToggle, #themeBtn,
+  button[aria-label*="tema"], button[aria-label*="Theme"],
+  button[aria-label*="oscuro"], button[aria-label*="claro"],
+  button[title*="tema"], button[title*="Theme"]
+){
+  background: rgba(255,255,255,0.94) !important;
+  border: 1px solid rgba(2,6,23,0.10) !important;
+  color: rgba(2,6,23,0.90) !important;
+  box-shadow: 0 10px 22px rgba(2,6,23,0.10) !important;
+}
+
+:root:not([data-theme="dark"]) :where(
+  .theme-toggle, .theme-btn, .btn-theme, #themeToggle, #themeBtn,
+  button[aria-label*="tema"], button[aria-label*="Theme"],
+  button[aria-label*="oscuro"], button[aria-label*="claro"]
+) svg{
+  stroke: currentColor !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+@media (hover:hover){
+  :root:not([data-theme="dark"]) :where(
+    .theme-toggle, .theme-btn, .btn-theme, #themeToggle, #themeBtn,
+    button[aria-label*="tema"], button[aria-label*="Theme"],
+    button[aria-label*="oscuro"], button[aria-label*="claro"]
+  ):hover{
+    transform: translateY(-1px);
+    border-color: rgba(2,6,23,0.16) !important;
+    box-shadow: 0 14px 30px rgba(2,6,23,0.14) !important;
+  }
+}
+/* =========================================================
+   FIX "Modo lectura" (LIGHT) — quitar efecto “lechoso”
+   - Solo el botón de modo lectura
+   - No toca HTML/JS
+   - Pegar AL FINAL del overrides-ui.css
+========================================================= */
+
+:root:not([data-theme="dark"]) :where(
+  /* por si existe id/clase */
+  #readModeBtn, #readingModeBtn, #btnReadMode,
+  .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+
+  /* lo más probable: accesibilidad */
+  button[aria-label*="lectura" i],
+  a[aria-label*="lectura" i],
+  button[title*="lectura" i],
+  a[title*="lectura" i]
+){
+  background: rgba(255,255,255,0.96) !important;
+  border: 1px solid rgba(2,6,23,0.14) !important;
+  color: rgba(2,6,23,0.92) !important;
+
+  /* “se ve botón” (no placa lavada) */
+  box-shadow: 0 10px 22px rgba(2,6,23,0.10) !important;
+
+  /* mata el look lechoso típico */
+  opacity: 1 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+
+  font-weight: 800;
+  letter-spacing: 0.1px;
+}
+
+@media (hover:hover){
+  :root:not([data-theme="dark"]) :where(
+    #readModeBtn, #readingModeBtn, #btnReadMode,
+    .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+    button[aria-label*="lectura" i], a[aria-label*="lectura" i],
+    button[title*="lectura" i], a[title*="lectura" i]
+  ):hover{
+    background: rgba(255,255,255,0.99) !important;
+    border-color: rgba(2,6,23,0.20) !important;
+    box-shadow: 0 14px 30px rgba(2,6,23,0.14) !important;
+    transform: translateY(-1px);
+  }
+}
+
+:root:not([data-theme="dark"]) :where(
+  #readModeBtn, #readingModeBtn, #btnReadMode,
+  .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+  button[aria-label*="lectura" i], a[aria-label*="lectura" i],
+  button[title*="lectura" i], a[title*="lectura" i]
+):active{
+  transform: translateY(0px) scale(0.992);
+  box-shadow: 0 10px 22px rgba(2,6,23,0.10) !important;
+}
+
+/* Icono: que herede color y se vea nítido (sin blanco lechoso) */
+:root:not([data-theme="dark"]) :where(
+  #readModeBtn, #readingModeBtn, #btnReadMode,
+  .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+  button[aria-label*="lectura" i], a[aria-label*="lectura" i],
+  button[title*="lectura" i], a[title*="lectura" i]
+) svg{
+  stroke: currentColor !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+:root:not([data-theme="dark"]) :where(
+  #readModeBtn, #readingModeBtn, #btnReadMode,
+  .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+  button[aria-label*="lectura" i], a[aria-label*="lectura" i],
+  button[title*="lectura" i], a[title*="lectura" i]
+) svg [stroke]{
+  stroke: currentColor !important;
+}
+
+:root:not([data-theme="dark"]) :where(
+  #readModeBtn, #readingModeBtn, #btnReadMode,
+  .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+  button[aria-label*="lectura" i], a[aria-label*="lectura" i],
+  button[title*="lectura" i], a[title*="lectura" i]
+) svg [fill]:not([fill="none"]){
+  fill: currentColor !important;
+}
+
+/* Focus accesible (solo ese botón) */
+:root:not([data-theme="dark"]) :where(
+  #readModeBtn, #readingModeBtn, #btnReadMode,
+  .read-mode, .readmode, .mode-lectura, .btn-read, .read-toggle,
+  button[aria-label*="lectura" i], a[aria-label*="lectura" i],
+  button[title*="lectura" i], a[title*="lectura" i]
+):focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(2,6,23,0.12), 0 14px 30px rgba(2,6,23,0.14) !important;
+}
+/* =========================================================
+   PC PRO PACK (FOCO: DESKTOP) — “se ve más chévere”
+   - No toca HTML/JS
+   - Mejora layout, jerarquía y “calidad percibida”
+   - Pegar AL FINAL
+========================================================= */
+
+/* 0) Tokens extra SOLO para PC (no pisan tus base) */
+:root{
+  --pc-max: 1180px;
+  --pc-max-wide: 1280px;
+  --pc-gap: 22px;
+
+  --hairline-pc-light: rgba(2,6,23,0.10);
+  --hairline-pc-dark: rgba(255,255,255,0.10);
+
+  --pc-shadow-1: 0 14px 40px rgba(2,6,23,0.10);
+  --pc-shadow-2: 0 22px 70px rgba(2,6,23,0.14);
+
+  --pc-glow-blue: 0 0 0 1px rgba(59,130,246,0.14), 0 20px 80px rgba(59,130,246,0.12);
+  --pc-glow-cyan: 0 0 0 1px rgba(34,211,238,0.12), 0 22px 90px rgba(34,211,238,0.12);
+}
+
+/* =========================================================
+   1) CONTENEDOR / ANCHO DE LECTURA (DESKTOP)
+   (si tu proyecto ya usa width: min(...) no lo rompe, solo afina)
+========================================================= */
+@media (min-width: 900px){
+  :where(.news-article, .page, main, .container){
+    width: min(100% - 48px, var(--pc-max));
+    margin-inline: auto;
+  }
+  /* si tienes un layout “wide” en home */
+  :where(.home, .home-wrap, .grid-wrap, .layout){
+    width: min(100% - 56px, var(--pc-max-wide));
+    margin-inline: auto;
+  }
+}
+
+/* =========================================================
+   2) GRID “EDITORIAL” EN PC (más pro)
+   - Aplica solo si existe un wrapper típico (no rompe si no existe)
+========================================================= */
+@media (min-width: 1020px){
+  :where(.news-grid, .grid, .cards, .home-grid, .content-grid){
+    display: grid;
+    grid-template-columns: 1fr 340px; /* contenido + sidebar */
+    gap: var(--pc-gap);
+    align-items: start;
+  }
+  /* fallback si tu sidebar tiene nombre */
+  :where(.sidebar){
+    max-height: calc(100vh - 140px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Sidebar sticky (desktop) — se siente app */
+@media (min-width: 1020px){
+  .sidebar{
+    position: sticky;
+    top: 120px; /* deja respirar bajo el header */
+  }
+}
+
+/* =========================================================
+   3) HEADER / TOPBAR (PC): hairline + blur limpio
+========================================================= */
+@media (min-width: 900px){
+  .header-wrap{
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  :root:not([data-theme="dark"]) .header-wrap{
+    border-bottom-color: var(--hairline-pc-light);
+  }
+  :root[data-theme="dark"] .header-wrap{
+    border-bottom-color: var(--hairline-pc-dark);
+  }
+}
+
+/* =========================================================
+   4) NAVBAR DESKTOP: centrado + “pills” más finas
+========================================================= */
+@media (min-width: 900px){
+  .navbar{
+    gap: 10px !important;
+    padding: 10px 12px !important;
+  }
+  .navbar a{
+    padding: 10px 16px !important;
+    font-weight: 800;
+    letter-spacing: 0.12px;
+  }
+  @media (hover:hover){
+    .navbar a:hover{
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* =========================================================
+   5) CARDS DESKTOP: “cinematic card” (más premium)
+========================================================= */
+@media (min-width: 900px){
+  .news-card{
+    border-radius: 26px;
+    overflow: hidden; /* en PC sí, para recortar overlays bonitos */
+    border: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+    box-shadow: var(--pc-shadow-1);
+    transform: translateZ(0);
+  }
+  :root:not([data-theme="dark"]) .news-card{
+    border-color: var(--hairline-pc-light);
+  }
+  :root[data-theme="dark"] .news-card{
+    border-color: var(--hairline-pc-dark);
+  }
+
+  /* Hover premium */
+  @media (hover:hover){
+    .news-card:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--pc-shadow-2);
+      border-color: rgba(59,130,246,0.18) !important;
+    }
+    :root[data-theme="dark"] .news-card:hover{
+      border-color: rgba(34,211,238,0.18) !important;
+    }
+  }
+
+  /* Imagen: zoom + contraste suave */
+  .news-card img{
+    transition: transform 420ms var(--ease), filter 420ms var(--ease);
+    transform: scale(1.00);
+    filter: contrast(1.02) saturate(1.02);
+  }
+  @media (hover:hover){
+    .news-card:hover img{
+      transform: scale(1.035);
+      filter: contrast(1.05) saturate(1.06);
+    }
+  }
+
+  /* Overlay de “cine” (no tapa el texto) */
+  .news-card{
+    position: relative;
+  }
+  .news-card::after{
+    content:"";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(560px 220px at 50% 0%, rgba(255,255,255,0.10), transparent 60%),
+      linear-gradient(180deg, rgba(2,6,23,0.00), rgba(2,6,23,0.06));
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  :root:not([data-theme="dark"]) .news-card::after{
+    background:
+      radial-gradient(560px 220px at 50% 0%, rgba(2,6,23,0.04), transparent 60%),
+      linear-gradient(180deg, rgba(2,6,23,0.00), rgba(2,6,23,0.03));
+  }
+}
+
+/* =========================================================
+   6) TITULARES + TEXTO (PC): “editorial look”
+========================================================= */
+@media (min-width: 900px){
+  .news-body h3{
+    font-size: 1.08rem;
+    line-height: 1.18;
+    letter-spacing: -0.22px;
+  }
+  .news-body p{
+    font-size: 0.98rem;
+    line-height: 1.66;
+    opacity: 0.92;
+  }
+
+  /* Artículo completo */
+  .news-article h1{
+    font-size: clamp(2.1rem, 2.8vw, 3.0rem);
+    letter-spacing: -0.55px;
+    line-height: 1.08;
+  }
+  .news-content{
+    max-width: 74ch;
+  }
+  .news-content p{
+    font-size: 1.04rem;
+    line-height: 1.8;
+  }
+}
+
+/* =========================================================
+   7) SIDEBAR “PANEL PRO” (PC)
+========================================================= */
+@media (min-width: 1020px){
+  :where(.sidebar, .sidebar-box){
+    border-radius: 26px;
+  }
+  .sidebar-box{
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    box-shadow: 0 14px 42px rgba(2,6,23,0.10);
+    overflow: hidden;
+  }
+  :root[data-theme="dark"] .sidebar-box{
+    box-shadow: 0 18px 52px rgba(0,0,0,0.45);
+  }
+
+  /* título sidebar más pro */
+  .sidebar-box h3{
+    letter-spacing: -0.25px;
+  }
+}
+
+/* =========================================================
+   8) BOTONES (PC): “táctiles” y consistentes
+========================================================= */
+@media (min-width: 900px){
+  :where(.btn, button, .back-link):not(.btn-primary){
+    border-radius: 16px;
+    padding-inline: 14px;
+  }
+  @media (hover:hover){
+    :where(.btn, button, .back-link):not(.btn-primary):hover{
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(2,6,23,0.10);
+    }
+  }
+}
+
+/* =========================================================
+   9) ADS / SPONSORS (PC): más “clickeable”, menos banner cheap
+========================================================= */
+@media (min-width: 900px){
+  .ad__box{
+    border-radius: 26px;
+    border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+    box-shadow: 0 14px 44px rgba(2,6,23,0.10);
+    overflow: hidden;
+  }
+  @media (hover:hover){
+    .ad__box:hover{
+      transform: translateY(-4px);
+      box-shadow: var(--pc-shadow-2);
+    }
+  }
+
+  /* Sponsors como “tiles” pro */
+  .sponsor-logos a{
+    border-radius: 18px;
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    box-shadow: 0 10px 26px rgba(2,6,23,0.08);
+    overflow: hidden;
+  }
+  @media (hover:hover){
+    .sponsor-logos a:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 44px rgba(2,6,23,0.12);
+    }
+  }
+}
+
+/* =========================================================
+   10) MODAL (PC): se siente “producto”
+========================================================= */
+@media (min-width: 900px){
+  .modal{
+    border-radius: 26px;
+    border: 1px solid color-mix(in srgb, var(--border) 66%, transparent);
+    box-shadow: 0 30px 110px rgba(2,6,23,0.28);
+  }
+  :root[data-theme="dark"] .modal{
+    box-shadow: 0 40px 130px rgba(0,0,0,0.55);
+  }
+  .modal-actions{
+    border-top: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+  }
+}
+
+/* =========================================================
+   11) “GLOW” SUTIL EN PC (solo en dark, para que se vea brutal)
+========================================================= */
+@media (min-width: 900px){
+  :root[data-theme="dark"] .news-card:hover{
+    box-shadow: var(--pc-shadow-2), var(--pc-glow-cyan);
+  }
+  :root[data-theme="dark"] .btn-primary:hover{
+    box-shadow: 0 26px 90px rgba(34,211,238,0.16), 0 20px 56px rgba(0,0,0,0.55);
+  }
+}
+
+/* =========================================================
+   12) MICRO AJUSTE MOBILE (mínimo): mejorar “aire” en pantallas grandes
+========================================================= */
+@media (min-width: 520px) and (max-width: 900px){
+  .news-content{ max-width: 72ch; }
+  .news-card{ border-radius: 24px; }
+}
+/* =========================================================
+   FIX contacto.html — .btn-primary NO debe heredar el “ULTRA CTA”
+   (aplica SOLO en la página Contacto)
+   Pegar AL FINAL de overrides-ui.css
+========================================================= */
+
+body[data-category="Contacto"] .btn-primary,
+body[data-category="Contacto"] a.btn-primary{
+  /* estilo simple y consistente con tu sistema */
+  position: static !important;
+  isolation: auto !important;
+
+  background: var(--primary) !important;
+  border: 1px solid rgba(37, 99, 235, 0.40) !important;
+  color: #fff !important;
+
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+
+  box-shadow: var(--shadow-soft) !important;
+  filter: none !important;
+  transform: none !important;
+  background-clip: border-box !important;
+}
+
+/* elimina brillos/pseudo-elementos del ULTRA CTA */
+body[data-category="Contacto"] .btn-primary::before,
+body[data-category="Contacto"] .btn-primary::after,
+body[data-category="Contacto"] a.btn-primary::before,
+body[data-category="Contacto"] a.btn-primary::after{
+  content: none !important;
+  display: none !important;
+}
+
+/* hover/active normales en Contacto */
+body[data-category="Contacto"] .btn-primary:hover,
+body[data-category="Contacto"] a.btn-primary:hover{
+  background: #1d4ed8 !important;
+  border-color: rgba(29, 78, 216, 0.65) !important;
+  transform: translateY(-1px) !important;
+}
+
+body[data-category="Contacto"] .btn-primary:active,
+body[data-category="Contacto"] a.btn-primary:active{
+  transform: translateY(0) !important;
+}
+/* =========================
+   PRIORIDAD: Sponsor CTA debe ser rojo (gana a los !important globales)
+========================= */
+.modal-overlay.is-sponsor .btn-primary{
+  background: #d32f2f !important;
+  border-color: rgba(185, 28, 28, 0.45) !important;
+  color: #fff !important;
+}
+.modal-overlay.is-sponsor .btn-primary:hover{
+  background: #b91c1c !important;
+  border-color: rgba(185, 28, 28, 0.60) !important;
+}
+/* =========================================================
+   FIX: CTA sidebar (Cotizar WhatsApp) NO se corta en desktop
+   Target exacto: .sidebar-box.cta-card (tu caso real)
+   Pegar AL FINAL de overrides-ui.css
+========================================================= */
+
+.sidebar-box.cta-card{
+  /* Quita el “corte” */
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+
+  /* Si el layout del sidebar es GRID con filas fijas (muy común),
+     esto hace que el card pueda “ocupar más alto” sin tocar el resto. */
+  grid-row: span 2;
+  align-self: stretch;
+  padding-bottom: 16px;
+}
+
+/* La fila de CTAs: que pueda envolver o apilarse */
+.sidebar-box.cta-card .cta-row{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* En sidebar angosto (como tu 328px), apílalos para que no se apachurren */
+.sidebar-box.cta-card .cta-row > a{
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+}
+/* =========================================================
+   FIX DEFINITIVO: Sidebar-box NO se recortan (todos)
+   - Igual filosofía que tu fix de WhatsApp CTA
+   - Cubre .sidebar, .news-side, .article-side, aside, etc.
+   - Pegar AL FINAL ABSOLUTO
+========================================================= */
+
+@media (min-width: 900px){
+
+  /* 1) El contenedor REAL que tenga sidebar-box NO debe cortar altura */
+  :where(.sidebar, .news-side, .article-side, aside):has(.sidebar-box){
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+
+    /* si venía como grid con filas fijas, lo “normalizamos” */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+
+  /* 2) Cada sidebar-box debe crecer según contenido */
+  :where(.sidebar-box){
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+
+    /* por si estaba dentro de un grid con spans raros */
+    grid-row: auto !important;
+  }
+
+  /* 3) Si algún hijo estaba limitando altura o clamp */
+  :where(.sidebar-box, .sidebar-box *){
+    max-height: none !important;
+  }
+
+  /* 4) Por si había “line clamp” en textos dentro del sidebar */
+  :where(.sidebar-box p, .sidebar-box li){
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    display: block !important;
+  }
+}

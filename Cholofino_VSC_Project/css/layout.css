@@ -179,58 +179,6 @@ nav {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
-/* ===== Ads ===== */
-.ad {
-  width: min(100% - 32px, var(--container));
-  margin: 12px auto;
-  display: grid;
-  gap: 8px;
-}
-
-.ad__label {
-  font-weight: 900;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.ad__box {
-  display: block;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
-}
-
-.ad__box--contain img {
-  width: 100%;
-  height: 130px;
-  object-fit: contain;
-  padding: 10px;
-  background: var(--surface-2);
-}
-/* =========================
-   ✅ FIX: Banner TOP (solo arriba)
-   - Hace que el banner use TODO el espacio
-   - No afecta sidebar ni otros anuncios
-========================= */
-.ad--top .ad__box--contain{
-  /* altura flexible y elegante */
-  height: clamp(108px, 11vw, 200px);
-}
-
-.ad--top .ad__box--contain img{
-  width: 100%;
-  height: 100%;
-  display: block;
-
-  /* ✅ clave: llenar el contenedor sin bordes vacíos */
-  object-fit: cover;          /* si quieres que NO recorte, cámbialo a: contain */
-
-  /* quita el “encogido” */
-  padding: 0;
-  background: transparent;
-}
 
 /* ===== LAYOUT PRINCIPAL ===== */
 main.page {
@@ -775,23 +723,8 @@ footer {
 ========================================================= */
 
 @media (max-width: 900px) {
-  /* Colapsa layouts de 2 columnas a 1 columna (sin saber el nombre exacto) */
-  .layout,
-  .page-grid,
-  .main-grid,
-  .content-grid,
-  .grid-layout,
-  .two-col,
-  main {
+  main.page {
     grid-template-columns: 1fr !important;
-  }
-
-  /* Si tienes sidebar/aside, que baje debajo del contenido */
-  aside,
-  .sidebar {
-    width: 100% !important;
-    max-width: 100% !important;
-    order: 2;
   }
 }
 
@@ -982,3 +915,14 @@ nav{
     max-height: none;      /* IMPORTANTÍSIMO: quita el límite que lo encogía */
   }
 }
+/* =========================
+   FIX: Esquinas curvas del encabezado en páginas SIN <nav>
+   (contacto.html) - Solo móvil
+========================= */
+@media (max-width: 520px){
+  .header-wrap{
+    border-radius: 0 0 28px 28px; /* antes 18px */
+    overflow: hidden;
+  }
+}
+

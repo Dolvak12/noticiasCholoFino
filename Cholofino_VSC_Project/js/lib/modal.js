@@ -29,10 +29,40 @@ const formatDateTime = (iso) => {
    DIRECT EMBED HELPERS
 ========================= */
 function getTikTokId(url) {
-  const s = String(url || "").trim();
-  const m = s.match(/\/video\/(\d+)/);
-  return m ? m[1] : "";
+  const cleanUrl = String(url || "").trim();
+  if (!cleanUrl) return "";
+
+  const patterns = [
+    /tiktok\.com\/@[^\/]+\/video\/(\d+)/i,
+    /tiktok\.com\/[^\/]+\/video\/(\d+)/i,
+    /tiktok\.com\/t\/video\/(\d+)/i,
+    /m\.tiktok\.com\/v\/(\d+)\.html/i,
+    /\/video\/(\d+)/i,
+  ];
+
+  for (const p of patterns) {
+    const m = cleanUrl.match(p);
+    if (m && m[1]) return m[1];
+  }
+
+  try {
+    const u = new URL(cleanUrl, location.href);
+    const videoId =
+      u.searchParams.get("video_id") ||
+      u.searchParams.get("referer_video_id") ||
+      u.searchParams.get("id");
+    if (videoId && /^\d+$/.test(videoId)) return videoId;
+
+    const parts = u.pathname.split("/");
+    for (const part of parts) {
+      if (/^\d{16,}$/.test(part)) return part;
+    }
+  } catch {}
+
+  const last = cleanUrl.match(/(\d{16,})/);
+  return last ? last[1] : "";
 }
+
 function getYouTubeId(url) {
   const s = String(url || "").trim();
   if (!s) return "";
@@ -497,7 +527,7 @@ export function createModalController({
   const open = (news) => {
     if (!overlay || !news) return;
 
-    setAdUi(!!news.__isAd);
+    setAdUi(!!(news.__isAd || news.esPatrocinado));
 
     lastFocused = document.activeElement;
     currentId = news.id || null;

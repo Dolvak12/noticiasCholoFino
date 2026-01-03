@@ -1,4 +1,3 @@
-```md
 # NoticiasCholofino (Cholofino_VSC_Project)
 
 Sitio web estático (HTML/CSS/JS) para un portal de noticias. Renderiza portada y secciones desde un feed JSON, permite ver el detalle de una noticia en **modal (popup)** o en la página `noticia.html`, integra **videos TikTok** (embed), previews inline (lazy), **ticker**, **tema dark/light**, **modo lectura**, y un sistema completo de **patrocinadores** (banners, slots y popups automáticos).
@@ -18,80 +17,80 @@ Sitio web estático (HTML/CSS/JS) para un portal de noticias. Renderiza portada 
 
 ## 2) Estructura del proyecto (actualizada)
 
-```
-
 NOTICIASCHOLOFINO/
 └─ Cholofino_VSC_Project/
 ├─ assets/
-│  └─ img/
-│     ├─ sponsors/                          (artes de patrocinadores)
-│     │  ├─ choloFino-icon.png
-│     │  ├─ cholofino-popup.png
-│     │  ├─ InformacionTecnano.png
-│     │  ├─ tecnano-banner.png
-│     │  └─ tecnano-icon.png
-│     └─ choloFinoLogo.png                  (logo + fallback global)
+│ └─ img/
+│ ├─ sponsors/ (artes de patrocinadores)
+│ │ ├─ choloFino-icon.png
+│ │ ├─ cholofino-popup.png
+│ │ ├─ InformacionTecnano.png
+│ │ ├─ tecnano-banner.png
+│ │ ├─ tecnano-icon-modal.png
+│ │ └─ tecnano-icon.png
+│ └─ choloFinoLogo.png (logo + fallback global)
 │
 ├─ css/
-│  ├─ pages/
-│  │  ├─ home.css                           (solo portada)
-│  │  └─ section.css                        (solo secciones / noticia.html)
-│  │
-│  ├─ base.css                              (tokens + tema)
-│  ├─ components.css                        (componentes UI + modal + ads + embeds)
-│  └─ layout.css                            (layout global + responsive)
+│ ├─ pages/
+│ │ ├─ home.css (solo portada)
+│ │ └─ section.css (secciones + noticia.html)
+│ │
+│ ├─ base.css (tokens + tipografía + tema)
+│ ├─ components.css (UI + modal + embeds + ads)
+│ ├─ layout.css (layout global + responsive)
+│ └─ overrides-ui.css (overrides/fixes rápidos sin tocar base)
 │
 ├─ data/
-│  ├─ archive/                              (archivo histórico por mes)
-│  │  ├─ 2025-12.json
-│  │  ├─ index.json                         (índice para mapear id → YYYY-MM.json)
-│  │  └─ YYYY-MM.json
-│  │
-│  ├─ news.json                             (feed principal)
-│  └─ sponsor.json                          (config patrocinadores/slots/popup)
+│ ├─ archive/ (archivo histórico por mes)
+│ │ ├─ 2025-12.json
+│ │ ├─ index.json (índice de meses disponibles)
+│ │ └─ YYYY-MM.json (plantilla de mes)
+│ │
+│ ├─ news.json (feed principal - reciente)
+│ └─ sponsor.json (config patrocinadores/slots/popup)
 │
-├─ image/                                   (reserva / utilitario)
+├─ image/ (reserva / utilitario)
 │
 ├─ js/
-│  ├─ core/                                 (helpers base)
-│  │  ├─ date.js
-│  │  ├─ dom.js
-│  │  ├─ embedGate.js
-│  │  ├─ media.js
-│  │  ├─ storage.js
-│  │  └─ trust.js
-│  │
-│  ├─ data/                                 (servicios de data)
-│  │  ├─ newsService.js                     (archivo mensual + loadById)
-│  │  ├─ oembedService.js
-│  │  └─ sponsorService.js                  (loadSponsor + applySponsorSlots + getSlotConfig)
-│  │
-│  ├─ features/                             (features aisladas)
-│  │  ├─ filters.js
-│  │  ├─ hero.js
-│  │  ├─ mobileCtas.js
-│  │  ├─ pager.js
-│  │  ├─ readMode.js
-│  │  ├─ scrollTop.js
-│  │  ├─ sponsorLogosHook.js
-│  │  ├─ sponsorPopup.js
-│  │  ├─ sponsorSlotsInit.js
-│  │  ├─ theme.js
-│  │  ├─ ticker.js
-│  │  └─ topSponsorBanner.js
-│  │
-│  ├─ lib/                                  (librerías UI internas)
-│  │  ├─ modal.js                           (open / openById / openSponsorPopup / openAdPopup)
-│  │  ├─ newsStore.js
-│  │  ├─ render.js
-│  │  ├─ toast.js
-│  │  └─ utils.js
-│  │
-│  ├─ app.js                                (orquestador principal)
-│  ├─ articlePage.js
-│  ├─ main.js
-│  ├─ noticia.js
-│  └─ verify.js
+│ ├─ core/ (helpers base)
+│ │ ├─ date.js
+│ │ ├─ dom.js
+│ │ ├─ embedGate.js
+│ │ ├─ media.js
+│ │ ├─ storage.js
+│ │ └─ trust.js
+│ │
+│ ├─ data/ (servicios de datos)
+│ │ ├─ newsService.js (feed + archive + loadById)
+│ │ ├─ oembedService.js
+│ │ └─ sponsorService.js (loadSponsor + slots + config)
+│ │
+│ ├─ features/ (features aisladas)
+│ │ ├─ filters.js
+│ │ ├─ hero.js
+│ │ ├─ mobileCtas.js
+│ │ ├─ pager.js
+│ │ ├─ readMode.js
+│ │ ├─ scrollTop.js
+│ │ ├─ sponsorLogosHook.js
+│ │ ├─ sponsorPopup.js
+│ │ ├─ sponsorSlotsInit.js
+│ │ ├─ theme.js
+│ │ ├─ ticker.js
+│ │ └─ topSponsorBanner.js
+│ │
+│ ├─ lib/ (librerías UI internas)
+│ │ ├─ modal.js (open/openById + sponsor/ad popup)
+│ │ ├─ newsStore.js
+│ │ ├─ render.js
+│ │ ├─ toast.js
+│ │ └─ utils.js
+│ │
+│ ├─ app.js (orquestador principal)
+│ ├─ articlePage.js (helpers página artículo)
+│ ├─ main.js (bootstrap global por página)
+│ ├─ noticia.js (lógica noticia.html)
+│ └─ verify.js (validaciones / checks)
 │
 ├─ 404.html
 ├─ actualidad.html
@@ -103,10 +102,13 @@ NOTICIASCHOLOFINO/
 ├─ negocios.html
 ├─ noticia.html
 ├─ politica.html
+├─ README.md
 ├─ robots.txt
-└─ sitemap.xml
+├─ sitemap.xml
+└─ validate-data.mjs (validador Node para JSON)
 
-```
+markdown
+Copy code
 
 ---
 
@@ -115,27 +117,27 @@ NOTICIASCHOLOFINO/
 ### Páginas
 - `index.html`: portada con HERO + grid de noticias + sidebar (incluye sponsors).
 - `actualidad.html`, `politica.html`, `negocios.html`, `deportes.html`, `cultura.html`: secciones por categoría.
-- `noticia.html`: página de artículo completo, abre por `?n=ID`.
-- `contacto.html`: página de contacto.
+- `noticia.html`: página de artículo completo, abre por query `?n=ID` (o `?id=ID`).
+- `contacto.html`: contacto / cotización / sponsors.
 - `404.html`: fallback.
 
 ### Datos
-- `data/news.json`: fuente principal del listado y el hero.
-- `data/archive/*`: archivo histórico por meses. Se usa como fallback cuando una noticia ya no está en el feed.
-- `data/sponsor.json`: controla slots de patrocinio (tiles, banners, popup automático, cooldown, etc.).
+- `data/news.json`: fuente principal del listado y el hero (reciente).
+- `data/archive/*`: archivo histórico por meses (fallback cuando ya no está en el feed).
+- `data/sponsor.json`: controla slots de patrocinio (tiles, banner top, popup, cooldown, etc.).
 
 ### UX / Features principales
-- **Modal** para detalle de noticia (con media izquierda + texto derecha).
+- **Modal (popup)** para detalle de noticia (media izquierda + texto derecha).
 - **Previews inline** (TikTok) en HERO y Cards:
-  - Fallback visual siempre: logo.
-  - Lazy load con `IntersectionObserver` para ahorrar recursos.
-- **Ticker**: abre noticias desde un carrusel de “última hora” o lista.
-- **Tema** (dark/light) y **modo lectura**.
+  - Fallback visual siempre (logo) mientras carga el iframe.
+  - Lazy load con `IntersectionObserver`.
+- **Ticker**: “Última Hora” con apertura de noticia por ID.
+- **Tema** (dark/light) persistente y **modo lectura**.
 - **Scroll to top**.
 - **Sistema de patrocinadores**:
   - Slots en sidebar/top
   - Popup automático (home)
-  - Secuencia de 2 popups (Cholofino → TecÑaño) con cooldown.
+  - Secuencia de 2 popups (Cholofino → TecÑaño) con cooldown
 
 ---
 
@@ -147,18 +149,18 @@ NOTICIASCHOLOFINO/
 2. Inicializa:
    - `initToastGlobal()`
    - `initTheme()`
-   - `readMode.js` (dinámico)
+   - `readMode` (dinámico)
 3. Carga noticias con `fetch("data/news.json")` y ordena por fecha.
 4. Decide:
-   - si es página artículo (`noticia.html` / `.page-article`): `initArticlePage(sorted)`
-   - caso contrario (listado/portada/sección): `initListPage(sorted)`
+   - Si es página artículo (`noticia.html` / `.page-article`): `initArticlePage(sorted)`
+   - Caso contrario (listado/portada/sección): `initListPage(sorted)`
 
 ### Listado (portada y secciones)
 `initListPage(allItems)`:
-- Asegura modal (si la página no lo trae en HTML, lo inyecta con `ensureModalMarkup()`).
+- Asegura modal (si la página no lo trae, lo inyecta con `ensureModalMarkup()`).
 - `applySponsorSlots()` para ubicar anuncios en sus posiciones.
 - Inicializa ticker (`initTicker`) con callback de abrir por ID.
-- Prepara filtros (q, zona, sort), paginación (PER_PAGE=9) y botón reset.
+- Prepara filtros (q, zona, sort), paginación y botón reset.
 - Render:
   - `renderHero(filtered)`
   - `renderPage(filtered)` (cards)
@@ -172,9 +174,9 @@ NOTICIASCHOLOFINO/
 - Lee `?n=ID` (o `?id=ID`).
 - Busca la noticia en el feed principal.
 - Si no existe:
-  - hace fallback al archivo mensual usando `newsService.loadById(id)`.
+  - fallback a archivo mensual con `newsService.loadById(id)`.
 - Renderiza:
-  - Título, meta, contenido, kicker
+  - Título, meta, contenido
   - Media: TikTok embed si hay video, o imagen si no.
 - Activa `scrollTop`.
 
@@ -185,32 +187,26 @@ NOTICIASCHOLOFINO/
 ### 5.1 Inyección de markup (si no existe en HTML)
 `ensureModalMarkup()` crea `#modalOverlay` con:
 - `#newsModal`
-- `.modal-header` (title + close)
-- `.modal-body` con:
+- header (título + cerrar)
+- body con:
   - `.modal-media` (img/video/embed container)
-  - `.modal-info` (texto + meta + CTA)
+  - `.modal-info` (texto + meta + CTAs)
 
 Luego `ensureModalReady()` llama `initModal()` (de `js/lib/modal.js`).
 
-### 5.2 Reglas de CSS para evitar bugs de scroll
-`css/components.css` define:
-- Overlay fijo con blur.
-- Modal con `display:flex` (no se cambia en móvil).
-- **Regla de oro**:
-  - Base: **1 solo scroll real** en `.modal-body`.
-- Ajuste especial Desktop:
-  - En desktop (min-width: 961px), el scroll se mueve al panel derecho:
-    - `.modal-body` queda `overflow:hidden`
-    - `.modal-info` se vuelve scrollable
-    - `.modal-media` se mantiene sticky (TikTok “fijo”)
-  - En móvil se mantiene el comportamiento actual (scroll en `.modal-body`).
+### 5.2 Regla de scroll (anti-bugs)
+- Base: **1 solo scroll real** en `.modal-body`.
+- Desktop (≥ 961px): el scroll se mueve al panel derecho:
+  - `.modal-body` queda `overflow:hidden`
+  - `.modal-info` se vuelve scrollable
+  - `.modal-media` se mantiene sticky (embed “fijo”)
+- Móvil: se mantiene scroll en `.modal-body`.
 
 ### 5.3 Modales especiales
-Se usan clases en overlay para variantes:
 - `.modal-overlay.is-sponsor`: popup automático del sponsor.
-- `.modal-overlay.is-ad`: modal cuando la noticia es “Patrocinado” (anuncio).
+- `.modal-overlay.is-ad`: modal para contenido marcado como patrocinado/anuncio.
 
-En ambos casos se fuerza:
+En ambos:
 - imagen `object-fit: contain` (no recorta posters verticales)
 - en móvil se da más altura a patrocinados
 
@@ -219,21 +215,16 @@ En ambos casos se fuerza:
 ## 6) Previews inline de video (HERO + Cards)
 
 Objetivo:
-- Mostrar preview de TikTok en cards/HERO, pero **siempre** con fallback visible (logo) hasta que cargue el iframe.
+- Mostrar preview TikTok, pero **siempre** con fallback visible (logo) hasta que cargue el iframe.
 
-Implementación en `app.js`:
-- Cada card tiene `.news-media.media-preview` con:
+Implementación:
+- Cada card usa `.media-preview` con:
   - `img.media-fallback` (logo)
   - `div.media-embed[data-role="preview"]`
-- `loadInlinePreviewFor(host, news)`:
-  1) Detecta TikTok ID (soporta varias URLs).
-  2) Crea iframe `https://www.tiktok.com/embed/v2/{id}`
-  3) `mountIframePreview()`:
-     - deja fallback visible
-     - cuando el iframe carga, agrega `.has-preview` y oculta fallback
-
-Lazy load:
-- `initInlinePreviews(items, gridEl)` monta `IntersectionObserver` para cargar previews solo cuando entran al viewport.
+- Lazy load:
+  - `IntersectionObserver` carga el iframe cuando entra al viewport.
+- Al cargar iframe:
+  - se activa `.has-preview` y se oculta fallback.
 
 ---
 
@@ -241,59 +232,39 @@ Lazy load:
 
 ### 7.1 Sidebar tiles (logos)
 `fillSponsorLogos()`:
-- Carga `loadSponsor()` (desde `sponsorService.js`) y obtiene slots.
-- Importante: NO filtra por `hidden` dentro de `app.js` porque `loadSponsor()` ya decide qué mostrar.
-- Crea tiles con imagen priorizando:
+- Carga sponsors desde `sponsorService.js`
+- Crea tiles priorizando:
   - `logo` → `thumbnail` → `image` → fallback
 - Al click:
-  - si existe modal y `openSponsorPopup`, abre el popup en vez de navegar.
+  - si hay modal, puede abrir popup en vez de navegar.
 
-### 7.2 Popup automático en Home (secuencia 2 pasos)
+### 7.2 Popup automático (secuencia 2 pasos)
 `initSponsorAutoPopup()`:
-- Solo home (index) y no en article page.
-- Lee `delayMs` y `cooldownMs` desde `getSlotConfig("popup")`.
-- Usa un cooldown extra local: `cholofino.popupSequence.lastShownAt`.
-- Carga slots y elige:
-  - Primer popup: Cholofino/“Última Hora” usando heurística (`isCholofinoPriorityPopup`)
-  - Segundo popup: TecÑaño usando heurística (`isTecnanoPopup`)
-- Abre primer popup → espera cierre → abre segundo popup.
-
-Helpers:
-- `waitOverlayClosed()` y `waitOverlayOpenedThenClosed()` para encadenar sin romper el UX.
+- Solo home (index) y no article page.
+- Respeta `delayMs` y `cooldownMs` por configuración.
+- Secuencia:
+  1) Popup de Cholofino/“Última Hora”
+  2) Popup TecÑaño
+- Usa helpers para encadenar apertura/cierre sin romper el UX.
 
 ---
 
-## 8) Estilos clave (resumen)
-
-### `css/components.css`
-- Cards (news-card), badges, botones, social links.
-- Modal completo (overlay, body, media, info, actions sticky).
-- Ajuste Desktop: scroll solo en texto y media sticky.
-- Ads (`.ad`, `.ad__box`, variantes top/sidebar).
-- Fix patrocinados: imagen completa sin recorte para `.is-sponsor` y `.is-ad`.
-
-### `css/pages/section.css`
-- Scopeado a `.page-article` para no romper TikTok en cards.
-- Define el layout 2 columnas del artículo y la altura “vertical” del embed.
-
----
-
-## 9) Cómo publicar / deploy (estático)
-Se puede subir tal cual a:
+## 8) SEO y despliegue (estático)
+Se puede publicar tal cual en:
 - GitHub Pages
 - Netlify
 - Vercel (static)
-- Cualquier hosting que sirva archivos estáticos
+- Cualquier hosting estático
 
 Asegurar:
-- Rutas correctas de `data/*` y `assets/*`.
-- `sitemap.xml` y `robots.txt` configurados al dominio final.
+- Servir sobre HTTP(S) (no `file://`)
+- rutas correctas de `data/*` y `assets/*`
+- `sitemap.xml` y `robots.txt` ajustados al dominio final
 
 ---
 
-## 10) Convención de datos (news.json) — guía rápida
-
-Cada noticia suele incluir (según lo usado en `app.js`):
+## 9) Convención rápida de datos (news.json)
+Campos típicos usados por la app:
 - `id` (string) — obligatorio para modal y `?n=ID`
 - `titulo`
 - `resumen` / `descripcion`
@@ -301,8 +272,8 @@ Cada noticia suele incluir (según lo usado en `app.js`):
 - `zona` (Cuenca/Quito/Guayaquil/Ecuador)
 - `categoria` (Actualidad/Política/Negocios/Deportes/Cultura/Portada)
 - `fechaISO` o `actualizadoISO`
-- `video` (url TikTok / YouTube / mp4) o `sponsor.video`
-- flags:
+- `video` (url TikTok/YouTube/mp4) o `sponsor.video`
+- flags (si aplica):
   - `esPatrocinado`
   - `esUltimaHora`
   - `esDestacado`
@@ -313,16 +284,13 @@ Cada noticia suele incluir (según lo usado en `app.js`):
 
 ---
 
-## 11) Notas de mantenimiento
-
-- Si algo “rompe TikTok en cards”, revisar que estilos de TikTok estén **scopeados** a `.page-article` (en `section.css`), y que no haya reglas globales que afecten iframes.
+## 10) Notas de mantenimiento
+- Si “rompe TikTok en cards”, revisar que estilos TikTok estén scopeados a `.page-article` (en `section.css`) y que no haya reglas globales afectando iframes.
 - Si el modal no aparece en una página:
   - `ensureModalMarkup()` lo inyecta, pero la página debe cargar `js/app.js`.
-- Si `fetch(data/news.json)` falla:
-  - confirmar que se está usando un servidor (Live Server) y que la ruta existe.
+- Si falla `fetch(data/news.json)`:
+  - confirmar que se ejecuta en servidor (Live Server) y que la ruta existe.
+- Para validar JSON antes de subir cambios:
+  - ejecutar el script `validate-data.mjs` (Node).
 
 ---
-
-## 12) Licencia / créditos
-Proyecto interno. Ajustar esta sección según el uso final (marca, contenidos, imágenes, etc.).
-```

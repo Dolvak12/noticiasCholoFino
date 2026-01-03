@@ -1,3 +1,4 @@
+<!-- noticia.html (ARREGLADO con el patrón TOP + SIDEBAR, sin duplicados ni HTML suelto) -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,8 +7,6 @@
   <title>Cargando noticia - Cholofino</title>
 
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
- 
-
   <meta name="description" content="Noticia en Cholofino." />
 
   <!-- OpenGraph base -->
@@ -31,6 +30,8 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/section.css">
+  <link rel="stylesheet" href="css/overrides-ui.css">
+
 
   <style>
     .news-article {
@@ -98,7 +99,37 @@
       height: auto;
       display: block;
     }
+
+    /* Layout del artículo (si ya lo tienes en CSS, esto no estorba) */
+    .article-grid{
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+      margin-top: 14px;
+    }
+    @media (min-width: 900px){
+      .article-grid{
+        grid-template-columns: 1.2fr .8fr;
+        align-items: start;
+      }
+      .article-side{
+        position: sticky;
+        top: 16px;
+      }
+    }
   </style>
+
+  <script>
+(function () {
+  try {
+    const saved = localStorage.getItem("cholofino.theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (_) {}
+})();
+  </script>
 </head>
 
 <body class="page-article" data-category="Portada" data-page="article">
@@ -143,6 +174,14 @@
     </nav>
   </div>
 
+  <!-- TOP -->
+  <section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
+    <span class="ad__label">Publicidad</span>
+    <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+      <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+    </a>
+  </section>
+
   <!-- ✅ SOLO 1 main con SOLO 1 set de IDs -->
   <main class="news-article">
     <article class="news-header">
@@ -154,7 +193,16 @@
           <div id="newsText" class="news-content"></div>
         </section>
 
-        <aside class="article-side article-media">
+        <aside class="article-side article-media" aria-label="Publicidad y contenido multimedia">
+          <!-- SIDEBAR (Publicidad dentro del artículo, sin romper JS) -->
+          <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
+            <span class="ad__label">Publicidad</span>
+            <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+              <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+            </a>
+          </div>
+
+          <!-- Host de media (video/iframe/imagen) -->
           <div id="newsMediaHost" class="article-video-container" data-role="media-host"></div>
         </aside>
       </div>
@@ -212,8 +260,12 @@
       Necesitas activar JavaScript para ver el contenido de la noticia.
     </div>
   </noscript>
-<script type="module" src="js/noticia.js"></script>
 
+  <!-- ✅ Inicializa slots de publicidad (TOP + SIDEBAR) en esta página -->
+  <script type="module" src="js/features/sponsorSlotsInit.js"></script>
 
+  <!-- ✅ Noticia -->
+  <script type="module" src="js/noticia.js"></script>
 </body>
 </html>
+

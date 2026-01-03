@@ -108,3 +108,25 @@
   .page-article .article-grid{ grid-template-columns: 1fr; }
   .page-article .article-media{ position: relative; top: auto; }
 }
+/* =========================
+   FIX: Ads en noticia (page-article)
+   - Evita “logo cuadrado gigante” si un slot queda en placeholder
+   - NO afecta index, ni secciones, ni desktop
+========================= */
+@media (max-width: 560px){
+  .page-article .ad--top .ad__box--contain img,
+  .page-article .ad--sidebar .ad__box--contain img{
+    width: 100%;
+    height: auto;
+    max-height: 170px;   /* ✅ evita el bloque enorme en móvil */
+    object-fit: contain; /* ✅ siempre muestra la imagen completa */
+    padding: 0;
+    background: transparent;
+    display: block;
+  }
+
+  .page-article .ad--top .ad__box--contain,
+  .page-article .ad--sidebar .ad__box--contain{
+    line-height: 0;      /* ✅ quita gaps visuales */
+  }
+}

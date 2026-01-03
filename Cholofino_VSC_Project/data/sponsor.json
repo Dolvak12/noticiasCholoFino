@@ -37,16 +37,6 @@
   },
   "sponsors": [
     {
-      "id": "cyborg",
-      "name": "Cyborg",
-      "tier": "premium",
-      "active": true,
-      "image": "assets/img/sponsors/cyborg.png",
-      "video": "",
-      "ctaText": "Visitar",
-      "ctaLink": "https://example.com"
-    },
-    {
       "id": "house-tecnanofactura",
       "name": "TecNanoFactura",
       "tier": "house",

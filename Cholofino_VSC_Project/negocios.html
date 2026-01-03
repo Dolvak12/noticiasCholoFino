@@ -28,6 +28,19 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/section.css">
+  <link rel="stylesheet" href="css/overrides-ui.css">
+
+  <script>
+  (function () {
+    try {
+      const saved = localStorage.getItem("cholofino.theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.style.colorScheme = theme;
+    } catch (_) {}
+  })();
+  </script>
 
 </head>
 
@@ -79,7 +92,7 @@
   </nav>
 </div>
 
-<section class="ad ad--top" aria-label="Publicidad">
+<section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
   <span class="ad__label">Publicidad</span>
   <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
     <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
@@ -145,13 +158,12 @@
       </div>
     </div>
 
-  <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
-  <span class="ad__label">Publicidad</span>
-  <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
-    <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
-  </a>
-</div>
-
+    <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
+      <span class="ad__label">Publicidad</span>
+      <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+        <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+      </a>
+    </div>
 
     <div class="sidebar-box">
       <h3>Patrocinadores</h3>

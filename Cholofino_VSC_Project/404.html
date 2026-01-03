@@ -23,6 +23,18 @@
     }
     .row { display:flex; gap:12px; flex-wrap:wrap; margin-top: 12px; }
   </style>
+  <script>
+(function () {
+  try {
+    const saved = localStorage.getItem("cholofino.theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (_) {}
+})();
+</script>
+
 </head>
 
 <body>
