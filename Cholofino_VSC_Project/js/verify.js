@@ -11,7 +11,7 @@ function fail(msg, extra = "") {
 
 async function checkFetch(path) {
   try {
-    const r = await fetch(path, { cache: "no-store" });
+  const r = await fetch(FEED_URL, { cache: "no-cache" });
     if (!r.ok) {
       fail(`No se pudo cargar: ${path}`, `status=${r.status}`);
       return false;

@@ -31,19 +31,50 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
 
   const kind = media?.kind || "none";
   const label = media?.label || "Video";
+
+  const url = safeUrl(media?.url);
   const openUrl = safeUrl(media?.openUrl || media?.url);
   const embedUrl = safeUrl(media?.embedUrl);
 
-  // MP4: directo (no gate)
-  if (kind === "mp4") {
+  // FILE: directo (no gate)
+  // (compat: si todavía te llega "mp4", también entra aquí)
+  if (kind === "file" || kind === "mp4") {
+    if (!url) {
+      host.innerHTML = `
+        <div class="video-error-container" style="height:100%;">
+          <h3>${escapeHtml(label)}</h3>
+          <p>No hay un archivo válido para reproducir.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const mime = String(media?.mime || "video/mp4");
+
+    const isAudio = /^audio\//i.test(mime);
+    const isVideo = /^video\//i.test(mime) || !isAudio;
+
     host.innerHTML = `
-      <video controls preload="metadata" style="width:100%;height:100%;border-radius:18px;background:#000;">
-        <source src="${escapeHtml(media.url)}" type="video/mp4">
-        Tu navegador no soporta video.
-      </video>
-      ${openUrl ? `<div style="margin-top:10px;text-align:center;">
-        <a class="link--embed" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">Abrir video en otra pestaña</a>
-      </div>` : ""}
+      ${
+        isAudio
+          ? `<audio controls preload="metadata" style="width:100%;border-radius:18px;background:#000;">
+               <source src="${escapeHtml(url)}" type="${escapeHtml(mime)}">
+               Tu navegador no soporta audio.
+             </audio>`
+          : `<video controls preload="metadata" style="width:100%;height:100%;border-radius:18px;background:#000;">
+               <source src="${escapeHtml(url)}" type="${escapeHtml(mime)}">
+               Tu navegador no soporta video.
+             </video>`
+      }
+      ${
+        openUrl
+          ? `<div style="margin-top:10px;text-align:center;">
+               <a class="link--embed" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
+                 Abrir ${escapeHtml(isAudio ? "audio" : "video")} en otra pestaña
+               </a>
+             </div>`
+          : ""
+      }
     `;
     return;
   }
@@ -54,7 +85,13 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
       <div class="video-error-container" style="height:100%;">
         <h3>${escapeHtml(label)}</h3>
         <p>Este enlace no se puede incrustar aquí. Ábrelo afuera.</p>
-        ${openUrl ? `<a class="btn btn-primary" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">Abrir en ${escapeHtml(label)}</a>` : ""}
+        ${
+          openUrl
+            ? `<a class="btn btn-primary" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
+                 Abrir en ${escapeHtml(label)}
+               </a>`
+            : ""
+        }
       </div>
     `;
     return;
@@ -80,8 +117,8 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
           ${
             openUrl
               ? `<a class="embed-gate__link" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
-                  Ver en ${escapeHtml(label)} (abrir afuera)
-                </a>`
+                   Ver en ${escapeHtml(label)} (abrir afuera)
+                 </a>`
               : ""
           }
         </div>
@@ -118,11 +155,15 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
     // Reemplaza el gate por el iframe (y deja link externo abajo)
     host.innerHTML = `
       ${iframeHtml(embedUrl, title)}
-      ${openUrl ? `<div style="margin-top:10px;text-align:center;">
-        <a class="link--embed" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
-          Abrir en ${escapeHtml(label)} (si el embed falla)
-        </a>
-      </div>` : ""}
+      ${
+        openUrl
+          ? `<div style="margin-top:10px;text-align:center;">
+               <a class="link--embed" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
+                 Abrir en ${escapeHtml(label)} (si el embed falla)
+               </a>
+             </div>`
+          : ""
+      }
     `;
   });
 }

@@ -1,483 +1,491 @@
-// js/app.js
-import { initModal, getModal } from "./lib/modal.js";
-import { initSponsorPopup } from "./features/sponsorPopup.js";
-import { loadSponsor, applySponsorSlots, getSlotConfig } from "./data/sponsorService.js";
-import { initTicker } from "./features/ticker.js";
-import { initTheme } from "./features/theme.js";
-import { initToastGlobal } from "./lib/toast.js";
-import "./features/sponsorLogosHook.js";
+  // js/app.js
+  import { initModal, getModal } from "./lib/modal.js";
+  import { initSponsorPopup } from "./features/sponsorPopup.js";
+  import { loadSponsor, applySponsorSlots, getSlotConfig } from "./data/sponsorService.js";
+  import { initTicker } from "./features/ticker.js";
+  import { initTheme } from "./features/theme.js";
+  import { initToastGlobal } from "./lib/toast.js";
+  import "./features/sponsorLogosHook.js";
 
 
-const DATA_URL = "data/news.json";
-const URL_PARAM = "n";
-const ARTICLE_PAGE = "noticia.html";
-const PER_PAGE = 9;
+  const DATA_URL = "data/news.json";
+  const URL_PARAM = "n";
+  const ARTICLE_PAGE = "noticia.html";
+  const PER_PAGE = 9;
 
-const qs = (s, r = document) => r.querySelector(s);
-const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
-const txt = (v) => (v == null ? "" : String(v));
-const norm = (v) => txt(v).trim();
+  const qs = (s, r = document) => r.querySelector(s);
+  const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const txt = (v) => (v == null ? "" : String(v));
+  const norm = (v) => txt(v).trim();
 
-const lower = (v) =>
-  norm(v)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
-
-function escapeHtml(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+  const lower = (v) =>
+    norm(v)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
 
 
-function parseDateMs(iso) {
-  const t = Date.parse(iso || "");
-  return Number.isFinite(t) ? t : 0;
-}
-
-function formatDateTime(iso) {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    return new Intl.DateTimeFormat("es-EC", {
-      year: "numeric",
-      month: "short",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(d);
-  } catch {
-    return "";
-  }
-}
-
-function pickPoster(n) {
-  const p =
-    n?.sponsor?.image ||
-    n?.sponsor?.logo ||
-    n?.thumbnail ||
-    n?.poster ||
-    n?.imagen ||
-    "assets/img/choloFinoLogo.png";
-
-  return norm(p).replace(/\\/g, "/") || "assets/img/choloFinoLogo.png";
-}
-
-// ✅ TikTok ID robusto (incluye vm.tiktok.com y otros)
-function getTikTokId(url) {
-  const cleanUrl = norm(url);
-  if (!cleanUrl) return "";
-
-  const patterns = [
-    /tiktok\.com\/@[^\/]+\/video\/(\d+)/i,
-    /tiktok\.com\/[^\/]+\/video\/(\d+)/i,
-    /tiktok\.com\/t\/video\/(\d+)/i,
-    /m\.tiktok\.com\/v\/(\d+)\.html/i,
-    /\/video\/(\d+)/i,
-  ];
-
-  for (const p of patterns) {
-    const m = cleanUrl.match(p);
-    if (m && m[1]) return m[1];
+  function escapeHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  try {
-    const u = new URL(cleanUrl, location.href);
-    const videoId =
-      u.searchParams.get("video_id") ||
-      u.searchParams.get("referer_video_id") ||
-      u.searchParams.get("id");
-    if (videoId && /^\d+$/.test(videoId)) return videoId;
 
-    const parts = u.pathname.split("/");
-    for (const part of parts) {
-      if (/^\d{16,}$/.test(part)) return part;
+  function parseDateMs(iso) {
+    const t = Date.parse(iso || "");
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return "";
+    try {
+      const d = new Date(iso);
+      return new Intl.DateTimeFormat("es-EC", {
+        year: "numeric",
+        month: "short",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(d);
+    } catch {
+      return "";
     }
-  } catch {}
-
-  const last = cleanUrl.match(/(\d{16,})/);
-  return last ? last[1] : "";
-}
-
-function getYouTubeId(url) {
-  const s = norm(url);
-  if (!s) return "";
-  try {
-    const u = new URL(s, location.href);
-    if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
-    const v = u.searchParams.get("v");
-    if (v) return v;
-    const m = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]+)/);
-    return m ? m[1] : "";
-  } catch {
-    return "";
   }
-}
 
-function isFileVideo(url) {
-  return /\.(mp4|webm|ogg)(\?|#|$)/i.test(norm(url));
-}
+  function pickPoster(n) {
+    const p =
+      n?.sponsor?.image ||
+      n?.sponsor?.logo ||
+      n?.thumbnail ||
+      n?.poster ||
+      n?.imagen ||
+      "assets/img/choloFinoLogo.png";
 
-function isArticlePage() {
-  const b = document.body;
-  return (
-    b?.dataset?.page === "article" ||
-    b?.classList?.contains("page-article") ||
-    !!qs("#newsTitle") ||
-    !!qs("#newsMediaHost")
-  );
-}
-
-function getCategory() {
-  return norm(document.body?.dataset?.category || "Portada") || "Portada";
-}
-
-function getQueryId() {
-  try {
-    const u = new URL(location.href);
-    return norm(u.searchParams.get(URL_PARAM) || u.searchParams.get("id") || "");
-  } catch {
-    return "";
+    return norm(p).replace(/\\/g, "/") || "assets/img/choloFinoLogo.png";
   }
-}
 
-async function fetchNews() {
-  const r = await fetch(DATA_URL, { cache: "no-store" });
-  if (!r.ok) throw new Error(`No se pudo cargar ${DATA_URL} (status ${r.status})`);
-  const j = await r.json();
-  const items = Array.isArray(j) ? j : Array.isArray(j?.items) ? j.items : [];
-  return items.filter(Boolean);
-}
+  // ✅ TikTok ID robusto (incluye vm.tiktok.com y otros)
+  function getTikTokId(url) {
+    const cleanUrl = norm(url);
+    if (!cleanUrl) return "";
 
-function zoneClass(z) {
-  const v = lower(z);
-  if (v.includes("cuenca")) return "city-badge--cuenca";
-  if (v.includes("quito")) return "city-badge--quito";
-  if (v.includes("guaya")) return "city-badge--guayaquil";
-  if (v.includes("ecuador")) return "city-badge--ecuador";
-  return "city-badge--ecuador";
-}
+    const patterns = [
+      /tiktok\.com\/@[^\/]+\/video\/(\d+)/i,
+      /tiktok\.com\/[^\/]+\/video\/(\d+)/i,
+      /tiktok\.com\/t\/video\/(\d+)/i,
+      /m\.tiktok\.com\/v\/(\d+)\.html/i,
+      /\/video\/(\d+)/i,
+    ];
 
-/* =========================
-   ✅ MODAL: markup + init robusto
-========================= */
-function ensureModalMarkup() {
-  // Si ya existe overlay y modal, no hacemos nada
-  const existingOverlay = qs("#modalOverlay");
-  const existingModal = qs("#newsModal");
-  if (existingOverlay && existingModal) return;
+    for (const p of patterns) {
+      const m = cleanUrl.match(p);
+      if (m && m[1]) return m[1];
+    }
 
-  // Si hay overlay pero no modal (caso raro), lo reutilizamos
-  const overlay = existingOverlay || document.createElement("div");
-  overlay.id = "modalOverlay";
-  overlay.className = "modal-overlay";
-  overlay.setAttribute("aria-hidden", "true");
+    try {
+      const u = new URL(cleanUrl, location.href);
+      const videoId =
+        u.searchParams.get("video_id") ||
+        u.searchParams.get("referer_video_id") ||
+        u.searchParams.get("id");
+      if (videoId && /^\d+$/.test(videoId)) return videoId;
 
-  // Inyecta EXACTAMENTE la estructura/IDs que usas en tus HTML
-  overlay.innerHTML = `
-    <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
-
-      <div class="modal-header">
-        <h3 id="modalTitleSmall">Detalle</h3>
-        <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-video modal-media" id="modalVideoContainer">
-          <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Contenido">
-          <video id="modalVideo" controls preload="none" style="display:none;">
-            <source id="modalVideoSource" src="" type="video/mp4">
-            Tu navegador no soporta la reproducción de video.
-          </video>
-          <!-- embedBox lo puede inyectar modal.js si corresponde -->
-        </div>
-
-        <div class="modal-info">
-          <h2 id="modalTitle">Detalle de la noticia</h2>
-          <div class="meta" id="modalMeta"></div>
-          <p id="modalText" class="news-content">Contenido...</p>
-
-          <div class="modal-actions">
-            <button class="btn" id="modalShare" type="button">Compartir</button>
-            <button class="btn" id="modalCopy" type="button">Copiar link</button>
-            <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  `;
-
-  if (!existingOverlay) document.body.appendChild(overlay);
-}
-
-
-function ensureModalReady() {
-  const m = getModal();
-  if (m) return m;
-
-  // ✅ si el HTML no trae el modal, lo creamos
-  ensureModalMarkup();
-
-  // ✅ init SIEMPRE que exista modalOverlay
-  if (qs("#modalOverlay")) {
-    return initModal({ urlParam: URL_PARAM, articlePage: ARTICLE_PAGE });
-  }
-  return null;
-}
-
-/* =========================
-   ✅ SPONSORS: llenar sidebar + popup
-========================= */
-function normalizePath(p) {
-  return norm(p).replace(/\\/g, "/");
-}
-
-async function fillSponsorLogos() {
-  const host = qs(".sponsor-logos");
-  if (!host) return;
-
-  try {
-    const payload = await loadSponsor(); // { enabled, slots }
-    if (!payload?.enabled || !Array.isArray(payload?.slots) || !payload.slots.length) return;
-
-    // ✅ IMPORTANTE:
-    // - NO filtres por hidden aquí, porque loadSponsor() ya decidió qué mostrar.
-    // - Si filtras hidden, eliminas "house-cholofino-popup" (que tiene hidden:true).
-    const slots = payload.slots.filter(Boolean).slice(0, 8);
-    if (!slots.length) return;
-
-    host.innerHTML = "";
-
-    const m = ensureModalReady();
-
-    const pickTileImg = (s) =>
-      normalizePath(
-        s.logo || s.thumbnail || s.image || "assets/img/choloFinoLogo.png"
-      );
-
-    slots.forEach((s) => {
-      const a = document.createElement("a");
-      a.href = s.ctaLink || s.website || "#";
-      a.target = "_blank";
-      a.rel = "noopener";
-
-      const img = document.createElement("img");
-      img.src = pickTileImg(s); // ✅ primero logo (icon), luego image (banner)
-      img.alt = s.name || "Sponsor";
-      img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
-      a.appendChild(img);
-
-      const name = document.createElement("span");
-      name.className = "sponsor-name";
-      name.textContent = (s.name || "").trim() || "Sponsor";
-      a.appendChild(name);
-
-      if (m && typeof m.openSponsorPopup === "function") {
-        a.addEventListener("click", (e) => {
-          e.preventDefault();
-          m.openSponsorPopup(s);
-        });
+      const parts = u.pathname.split("/");
+      for (const part of parts) {
+        if (/^\d{16,}$/.test(part)) return part;
       }
+    } catch {}
 
-      host.appendChild(a);
-    });
-  } catch (e) {
-    console.warn("Sponsors: no se pudo cargar sponsor.json:", e);
-  }
-}
-
-async function initSponsorAutoPopup() {
-  const isHome =
-    /(^|\/)index\.html$/i.test(location.pathname) ||
-    location.pathname.endsWith("/");
-
-  if (!isHome || isArticlePage()) return;
-
-  // Lee delay/cooldown desde sponsor.json (si existe)
-  let delayMs = 800;
-  let cooldownMs = 0;
-
-  try {
-    const slot = await getSlotConfig("popup");
-    delayMs = Number.isFinite(Number(slot?.delayMs)) ? Number(slot.delayMs) : 800;
-    cooldownMs = Number.isFinite(Number(slot?.cooldownMs)) ? Number(slot.cooldownMs) : 0;
-  } catch {}
-
-  // Cooldown propio (no rompe tu sponsorPopup.js; solo evita repetir la secuencia)
-  const COOLDOWN_KEY = "cholofino.popupSequence.lastShownAt";
-  const now = Date.now();
-
-  if (cooldownMs > 0) {
-    const last = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
-    if (Number.isFinite(last) && now - last < cooldownMs) return;
+    const last = cleanUrl.match(/(\d{16,})/);
+    return last ? last[1] : "";
   }
 
-  // Espera delay inicial
-  await new Promise((r) => setTimeout(r, Math.max(0, delayMs)));
-
-  // Asegura modal listo
-  const m = ensureModalReady();
-  const overlay = document.getElementById("modalOverlay");
-  if (!m || !overlay || typeof m.openSponsorPopup !== "function") {
-    // Fallback: deja tu comportamiento anterior intacto
-    try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch {}
-    return;
+  function getYouTubeId(url) {
+    const s = norm(url);
+    if (!s) return "";
+    try {
+      const u = new URL(s, location.href);
+      if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
+      const v = u.searchParams.get("v");
+      if (v) return v;
+      const m = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : "";
+    } catch {
+      return "";
+    }
   }
 
-  // Si ya hay un modal abierto (por URL, usuario, etc.), espera a que se cierre
-  await waitOverlayClosed(overlay);
-
-  // Carga sponsors para seleccionar los 2 popups
-  let payload = null;
-  try {
-    payload = await loadSponsor(); // { enabled, slots }
-  } catch {}
-
-  const slots = Array.isArray(payload?.slots) ? payload.slots.filter(Boolean) : [];
-  if (!payload?.enabled || !slots.length) {
-    // Fallback: tu popup automático actual
-    try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch {}
-    return;
+  function isFileVideo(url) {
+    return /\.(mp4|webm|ogg)(\?|#|$)/i.test(norm(url));
   }
 
-  // 1) Primer popup: Cholofino / Última Hora
-  const first = pickSlot(slots, isCholofinoPriorityPopup);
-
-  // 2) Segundo popup: TecÑaño
-  const second = pickSlot(slots, (s) => isTecnanoPopup(s) && s !== first);
-
-  if (!first || !second) {
-    // Si no logramos detectar ambos, no cambiamos tu comportamiento
-    try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch {}
-    return;
+  function isArticlePage() {
+    const b = document.body;
+    return (
+      b?.dataset?.page === "article" ||
+      b?.classList?.contains("page-article") ||
+      !!qs("#newsTitle") ||
+      !!qs("#newsMediaHost")
+    );
   }
 
-  // Marca cooldown al disparar la secuencia
-  localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
-
-  // Abre 1er popup
-  m.openSponsorPopup(first);
-
-  // Espera a que el usuario lo cierre
-  await waitOverlayOpenedThenClosed(overlay);
-
-  // Pequeño respiro para animación/cierre
-  await new Promise((r) => setTimeout(r, 120));
-
-  // Abre 2do popup (TecÑaño)
-  m.openSponsorPopup(second);
-}
-
-
-/* =========================
-   BUILD CARD
-========================= */
-function buildCard(n) {
-  const el = document.createElement("article");
-  el.className = "news-card";
-  el.tabIndex = 0;
-  el.dataset.id = norm(n.id);
-
-  // 1) Valores RAW (tal como vienen del JSON)
-  const titleRaw = norm(n.titulo || "");
-  const summaryRaw = norm(n.resumen || n.summary || n.descripcion || "").slice(0, 220);
-  const zRaw = norm(n.zona || "Ecuador");
-  const catRaw = norm(n.categoria || n.category || "");
-  const isoRaw = norm(n.actualizadoISO || n.fechaISO || "");
-  const hasVideo = !!norm(n.video || n?.sponsor?.video || "");
-
-  // 2) Valores SAFE (escapados para inyectar en innerHTML)
-  const title = escapeHtml(titleRaw);
-  const summary = escapeHtml(summaryRaw);
-  const z = escapeHtml(zRaw);
-  const cat = escapeHtml(catRaw);
-  const isoTxt = escapeHtml(formatDateTime(isoRaw)); // lo que se muestra, seguro
-
-  const badges = [];
-  if (n.esPatrocinado) badges.push(`<span class="badge badge--sponsored">Patrocinado</span>`);
-  if (n.esUltimaHora) badges.push(`<span class="badge badge--breaking">Última hora</span>`);
-  if (n.esDestacado) badges.push(`<span class="badge badge--featured">Destacado</span>`);
-
-  el.innerHTML = `
-    <div class="news-media media-preview">
-      <img class="media-fallback"
-           src="assets/img/choloFinoLogo.png"
-           alt="${title || "Noticia"}"
-           onerror="this.src='assets/img/choloFinoLogo.png'">
-
-      <div class="media-embed" data-role="preview" aria-hidden="true"></div>
-
-      ${hasVideo ? `<span class="media-chip">Video</span>` : ``}
-      <div class="hover-text">Abrir</div>
-    </div>
-
-    <div class="news-body">
-      ${badges.join("")}
-      <h3>${title || "Sin título"}</h3>
-      <p>${summary || "—"}</p>
-
-      <div class="news-meta">
-        <span class="city-badge ${zoneClass(zRaw)}">${z}</span>
-        ${catRaw ? `<span>• ${cat}</span>` : ""}
-        ${isoRaw ? `<span>• ${isoTxt}</span>` : ""}
-      </div>
-
-      <div class="card-action-row">
-        <span class="card-action">Ver</span>
-      </div>
-    </div>
-  `;
-
-  return el;
-}
-
-
-function matchCategory(n, currentCat) {
-  if (!currentCat || currentCat === "Portada") return true;
-
-  const nc = lower(n?.categoria || n?.category);
-  const c = lower(currentCat);
-  return nc === c || nc.includes(c) || c.includes(nc);
-}
-
-function applyFilters(items, { q, zone, sort }) {
-  let out = items.slice();
-
-  const pageCat = getCategory();
-  out = out.filter((n) => matchCategory(n, pageCat));
-
-  const qq = lower(q);
-  if (qq) {
-    out = out.filter((n) => {
-      const hay = `${lower(n.titulo)} ${lower(n.resumen)} ${lower(n.contenido)} ${lower(n.zona)} ${lower(n.categoria)}`;
-      return hay.includes(qq);
-    });
+  function getCategory() {
+    return norm(document.body?.dataset?.category || "Portada") || "Portada";
   }
 
-  const zz = lower(zone);
-  if (zz && zz !== "todos") {
-    out = out.filter((n) => lower(n.zona).includes(zz));
+  function getQueryId() {
+    try {
+      const u = new URL(location.href);
+      return norm(u.searchParams.get(URL_PARAM) || u.searchParams.get("id") || "");
+    } catch {
+      return "";
+    }
   }
 
-  const dir = sort === "old" ? 1 : -1; // old=asc, new=desc
-  out.sort((a, b) => {
-    const da = parseDateMs(a.actualizadoISO || a.fechaISO);
-    const db = parseDateMs(b.actualizadoISO || b.fechaISO);
-    return dir * (da - db);
+  async function fetchNews() {
+  const r = await fetch(DATA_URL, { cache: "force-cache" });
+    if (!r.ok) throw new Error(`No se pudo cargar ${DATA_URL} (status ${r.status})`);
+    const j = await r.json();
+    const items = Array.isArray(j) ? j : Array.isArray(j?.items) ? j.items : [];
+  const out = items.filter(Boolean);
+
+  // ✅ precálculos (1 sola vez)
+  out.forEach((n) => {
+    n.__ts = parseDateMs(n.actualizadoISO || n.fechaISO);
+    n.__blob = lower(
+      `${n.titulo || ""} ${n.resumen || n.summary || ""} ${n.descripcion || ""} ${n.contenido || ""} ${n.zona || ""} ${n.categoria || n.category || ""}`
+    );
   });
 
   return out;
-}
+  }
 
-/* =========================
-   LISTADO + MODAL
-========================= */
+  function zoneClass(z) {
+    const v = lower(z);
+    if (v.includes("cuenca")) return "city-badge--cuenca";
+    if (v.includes("quito")) return "city-badge--quito";
+    if (v.includes("guaya")) return "city-badge--guayaquil";
+    if (v.includes("ecuador")) return "city-badge--ecuador";
+    return "city-badge--ecuador";
+  }
+
+  /* =========================
+    ✅ MODAL: markup + init robusto
+  ========================= */
+  function ensureModalMarkup() {
+    // Si ya existe overlay y modal, no hacemos nada
+    const existingOverlay = qs("#modalOverlay");
+    const existingModal = qs("#newsModal");
+    if (existingOverlay && existingModal) return;
+
+    // Si hay overlay pero no modal (caso raro), lo reutilizamos
+    const overlay = existingOverlay || document.createElement("div");
+    overlay.id = "modalOverlay";
+    overlay.className = "modal-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+
+    // Inyecta EXACTAMENTE la estructura/IDs que usas en tus HTML
+    overlay.innerHTML = `
+      <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+
+        <div class="modal-header">
+          <h3 id="modalTitleSmall">Detalle</h3>
+          <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-video modal-media" id="modalVideoContainer">
+            <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Contenido">
+            <video id="modalVideo" controls preload="none" style="display:none;">
+              <source id="modalVideoSource" src="" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
+            <!-- embedBox lo puede inyectar modal.js si corresponde -->
+          </div>
+
+          <div class="modal-info">
+            <h2 id="modalTitle">Detalle de la noticia</h2>
+            <div class="meta" id="modalMeta"></div>
+            <p id="modalText" class="news-content">Contenido...</p>
+
+            <div class="modal-actions">
+              <button class="btn" id="modalShare" type="button">Compartir</button>
+              <button class="btn" id="modalCopy" type="button">Copiar link</button>
+              <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    `;
+
+    if (!existingOverlay) document.body.appendChild(overlay);
+  }
+
+
+  function ensureModalReady() {
+    const m = getModal();
+    if (m) return m;
+
+    // ✅ si el HTML no trae el modal, lo creamos
+    ensureModalMarkup();
+
+    // ✅ init SIEMPRE que exista modalOverlay
+    if (qs("#modalOverlay")) {
+      return initModal({ urlParam: URL_PARAM, articlePage: ARTICLE_PAGE });
+    }
+    return null;
+  }
+
+  /* =========================
+    ✅ SPONSORS: llenar sidebar + popup
+  ========================= */
+  function normalizePath(p) {
+    return norm(p).replace(/\\/g, "/");
+  }
+
+  async function fillSponsorLogos() {
+    const host = qs(".sponsor-logos");
+    if (!host) return;
+
+    try {
+      const payload = await loadSponsor(); // { enabled, slots }
+      if (!payload?.enabled || !Array.isArray(payload?.slots) || !payload.slots.length) return;
+
+      const slots = payload.slots.filter(Boolean).slice(0, 8);
+      if (!slots.length) return;
+
+      host.innerHTML = "";
+
+      const pickTileImg = (s) =>
+        normalizePath(s.logo || s.thumbnail || s.image || "assets/img/choloFinoLogo.png");
+
+      slots.forEach((s) => {
+        const a = document.createElement("a");
+        a.href = s.ctaLink || s.website || "#";
+        a.target = "_blank";
+        a.rel = "noopener";
+
+        const img = document.createElement("img");
+        img.src = pickTileImg(s);
+        img.alt = s.name || "Sponsor";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+        a.appendChild(img);
+
+        const name = document.createElement("span");
+        name.className = "sponsor-name";
+        name.textContent = (s.name || "").trim() || "Sponsor";
+        a.appendChild(name);
+
+        a.addEventListener("click", (e) => {
+          const m = ensureModalReady();
+          if (m && typeof m.openSponsorPopup === "function") {
+            e.preventDefault();
+            m.openSponsorPopup(s);
+          }
+        });
+
+        host.appendChild(a);
+      });
+    } catch (e) {
+      console.warn("Sponsors: no se pudo cargar sponsor.json:", e);
+    }
+  }
+
+
+  async function initSponsorAutoPopup() {
+    const isHome =
+      /(^|\/)index\.html$/i.test(location.pathname) ||
+      location.pathname.endsWith("/");
+
+    if (!isHome || isArticlePage()) return;
+
+    // Lee delay/cooldown desde sponsor.json (si existe)
+    let delayMs = 800;
+    let cooldownMs = 0;
+
+    try {
+      const slot = await getSlotConfig("popup");
+      delayMs = Number.isFinite(Number(slot?.delayMs)) ? Number(slot.delayMs) : 800;
+      cooldownMs = Number.isFinite(Number(slot?.cooldownMs)) ? Number(slot.cooldownMs) : 0;
+    } catch {}
+
+    // Cooldown propio (no rompe tu sponsorPopup.js; solo evita repetir la secuencia)
+    const COOLDOWN_KEY = "cholofino.popupSequence.lastShownAt";
+    const now = Date.now();
+
+    if (cooldownMs > 0) {
+      const last = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
+      if (Number.isFinite(last) && now - last < cooldownMs) return;
+    }
+
+    // Espera delay inicial
+    await new Promise((r) => setTimeout(r, Math.max(0, delayMs)));
+
+    // Asegura modal listo
+    const m = ensureModalReady();
+    const overlay = document.getElementById("modalOverlay");
+    if (!m || !overlay || typeof m.openSponsorPopup !== "function") {
+      // Fallback: deja tu comportamiento anterior intacto
+      try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch {}
+      return;
+    }
+
+    // Si ya hay un modal abierto (por URL, usuario, etc.), espera a que se cierre
+    await waitOverlayClosed(overlay);
+
+    // Carga sponsors para seleccionar los 2 popups
+    let payload = null;
+    try {
+      payload = await loadSponsor(); // { enabled, slots }
+    } catch {}
+
+    const slots = Array.isArray(payload?.slots) ? payload.slots.filter(Boolean) : [];
+    if (!payload?.enabled || !slots.length) {
+      // Fallback: tu popup automático actual
+      try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch {}
+      return;
+    }
+
+    // 1) Primer popup: Cholofino / Última Hora
+    const first = pickSlot(slots, isCholofinoPriorityPopup);
+
+    // 2) Segundo popup: TecÑaño
+    const second = pickSlot(slots, (s) => isTecnanoPopup(s) && s !== first);
+
+    if (!first || !second) {
+      // Si no logramos detectar ambos, no cambiamos tu comportamiento
+      try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch {}
+      return;
+    }
+
+    // Marca cooldown al disparar la secuencia
+    localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+
+    // Abre 1er popup
+    m.openSponsorPopup(first);
+
+    // Espera a que el usuario lo cierre
+    await waitOverlayOpenedThenClosed(overlay);
+
+    // Pequeño respiro para animación/cierre
+    await new Promise((r) => setTimeout(r, 120));
+
+    // Abre 2do popup (TecÑaño)
+    m.openSponsorPopup(second);
+  }
+
+
+  /* =========================
+    BUILD CARD
+  ========================= */
+  function buildCard(n) {
+    const el = document.createElement("article");
+    el.className = "news-card";
+    el.tabIndex = 0;
+    el.dataset.id = norm(n.id);
+
+    // 1) Valores RAW (tal como vienen del JSON)
+    const titleRaw = norm(n.titulo || "");
+    const summaryRaw = norm(n.resumen || n.summary || n.descripcion || "").slice(0, 220);
+    const zRaw = norm(n.zona || "Ecuador");
+    const catRaw = norm(n.categoria || n.category || "");
+    const isoRaw = norm(n.actualizadoISO || n.fechaISO || "");
+    const hasVideo = !!norm(n.video || n?.sponsor?.video || "");
+
+    // 2) Valores SAFE (escapados para inyectar en innerHTML)
+    const title = escapeHtml(titleRaw);
+    const summary = escapeHtml(summaryRaw);
+    const z = escapeHtml(zRaw);
+    const cat = escapeHtml(catRaw);
+    const isoTxt = escapeHtml(formatDateTime(isoRaw)); // lo que se muestra, seguro
+
+    const badges = [];
+    if (n.esPatrocinado) badges.push(`<span class="badge badge--sponsored">Patrocinado</span>`);
+    if (n.esUltimaHora) badges.push(`<span class="badge badge--breaking">Última hora</span>`);
+    if (n.esDestacado) badges.push(`<span class="badge badge--featured">Destacado</span>`);
+
+    el.innerHTML = `
+      <div class="news-media media-preview">
+        <img class="media-fallback"
+      src="assets/img/choloFinoLogo.png"
+      alt="${title || "Noticia"}"
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+      onerror="this.src='assets/img/choloFinoLogo.png'">
+
+
+        <div class="media-embed" data-role="preview" aria-hidden="true"></div>
+
+        ${hasVideo ? `<span class="media-chip">Video</span>` : ``}
+        <div class="hover-text">Abrir</div>
+      </div>
+
+      <div class="news-body">
+        ${badges.join("")}
+        <h3>${title || "Sin título"}</h3>
+        <p>${summary || "—"}</p>
+
+        <div class="news-meta">
+          <span class="city-badge ${zoneClass(zRaw)}">${z}</span>
+          ${catRaw ? `<span>• ${cat}</span>` : ""}
+          ${isoRaw ? `<span>• ${isoTxt}</span>` : ""}
+        </div>
+
+        <div class="card-action-row">
+          <span class="card-action">Ver</span>
+        </div>
+      </div>
+    `;
+
+    return el;
+  }
+
+
+  function matchCategory(n, currentCat) {
+    if (!currentCat || currentCat === "Portada") return true;
+
+    const nc = lower(n?.categoria || n?.category);
+    const c = lower(currentCat);
+    return nc === c || nc.includes(c) || c.includes(nc);
+  }
+
+  function applyFilters(items, { q, zone, sort }) {
+    let out = items.slice();
+
+    const pageCat = getCategory();
+    out = out.filter((n) => matchCategory(n, pageCat));
+
+    const qq = lower(q);
+    if (qq) {
+    out = out.filter((n) => (n.__blob || "").includes(qq));
+    }
+
+    const zz = lower(zone);
+    if (zz && zz !== "todos") {
+      out = out.filter((n) => lower(n.zona).includes(zz));
+    }
+
+    const dir = sort === "old" ? 1 : -1; // old=asc, new=desc
+    out.sort((a, b) => {
+      const da = a.__ts ?? parseDateMs(a.actualizadoISO || a.fechaISO);
+      const db = b.__ts ?? parseDateMs(b.actualizadoISO || b.fechaISO);
+    return dir * (da - db);
+    });
+
+    return out;
+  }
+
+  /* =========================
+    LISTADO + MODAL
+  ========================= */
 function renderHero(items) {
   const hero = qs("#hero");
   if (!hero) return;
@@ -489,32 +497,65 @@ function renderHero(items) {
   const heroOpen = qs("#heroOpen");
   const heroBadge = qs("#heroBadge");
 
-  const editorial = items.filter((n) => !n.esPatrocinado);
-  const pick = editorial[0] || items[0];
+  const editorial = (items || []).filter((n) => !n?.esPatrocinado);
+  const pick = editorial[0] || (items || [])[0];
   if (!pick) return;
 
-  // ✅ Guardar ID para resolver preview
+  // ✅ Guardar pick “actual” en el hero para que el handler sea único y siempre use el último
+  hero.__cfHeroPick = pick;
   hero.dataset.heroId = norm(pick.id);
 
-  // ✅ Preparar hero-media como preview
+  // ✅ Wire SOLO una vez (evita listeners duplicados al filtrar/ordenar)
+  if (!hero.__cfHeroWired) {
+    hero.__cfHeroWired = true;
+
+    hero.addEventListener("click", (e) => {
+      if (e.target.closest("a,button")) return;
+      const cur = hero.__cfHeroPick;
+      if (!cur) return;
+
+      const m = ensureModalReady();
+      if (m) m.open(cur);
+      else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(cur.id)}`;
+    });
+
+    // (Opcional) accesibilidad por teclado
+    hero.tabIndex = 0;
+    hero.setAttribute("role", "button");
+    hero.style.cursor = "pointer";
+    hero.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("a,button")) return;
+      e.preventDefault();
+
+      const cur = hero.__cfHeroPick;
+      if (!cur) return;
+
+      const m = ensureModalReady();
+      if (m) m.open(cur);
+      else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(cur.id)}`;
+    });
+  }
+
+  // ✅ Preparar hero-media como preview (solo visual)
   const heroMedia = qs(".hero-media", hero);
   if (heroMedia) {
     heroMedia.classList.add("media-preview");
-    clearInlinePreview(heroMedia); // importante si cambia el pick por filtros
-    ensurePreviewBox(heroMedia);
+    clearInlinePreview(heroMedia);
+    ensurePreviewBox(heroMedia); // ya crea [data-role="preview"]
   }
 
-  // ✅ Fallback SIEMPRE: logo (no imagen preview de noticia)
+  // ✅ Imagen fallback real (poster de la noticia)
   if (heroImg) {
-    heroImg.src = "assets/img/choloFinoLogo.png";
+    heroImg.src = pickPoster(pick);
     heroImg.alt = pick.titulo || "Noticia principal";
     heroImg.classList.add("media-fallback");
     heroImg.onerror = () => (heroImg.src = "assets/img/choloFinoLogo.png");
   }
 
-  // ✅ Cargar preview real del video en el HERO (arriba del fold => inmediato)
+  // ✅ Preview del HERO: solo por scroll (ver función reemplazada abajo)
   if (heroMedia) {
-    loadInlinePreviewFor(heroMedia, pick);
+    setupHeroScrollPreview(heroMedia, pick);
   }
 
   if (heroTitle) heroTitle.textContent = pick.titulo || "—";
@@ -534,729 +575,838 @@ function renderHero(items) {
 
   if (heroOpen) {
     heroOpen.onclick = () => {
+      const cur = hero.__cfHeroPick;
+      if (!cur) return;
+
       const m = ensureModalReady();
-      if (m) m.open(pick);
-      else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(pick.id)}`;
+      if (m) m.open(cur);
+      else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(cur.id)}`;
     };
   }
 }
-/* =========================
-   INLINE PREVIEW (HERO + CARDS)
-   - TikTok preview primero
-   - Fallback: logo (siempre visible hasta que el iframe cargue)
-========================= */
 
-function getFallbackImg(hostEl) {
-  return hostEl?.querySelector?.("img.media-fallback") || hostEl?.querySelector?.("img") || null;
-}
+  /* =========================
+    INLINE PREVIEW (HERO + CARDS)
+    - TikTok preview primero
+    - Fallback: logo (siempre visible hasta que el iframe cargue)
+  ========================= */
 
-function setFallbackVisible(img, on) {
-  if (!img) return;
-  // Mantiene layout, solo oculta visualmente
-  img.style.opacity = on ? "1" : "0";
-  img.style.pointerEvents = on ? "" : "none";
-}
-
-function ensurePreviewBox(hostEl) {
-  if (!hostEl) return null;
-  let box = hostEl.querySelector?.('[data-role="preview"]');
-  if (!box) {
-    box = document.createElement("div");
-    box.className = "media-embed";
-    box.setAttribute("data-role", "preview");
-    box.setAttribute("aria-hidden", "true");
-    hostEl.appendChild(box);
+  function getFallbackImg(hostEl) {
+    return hostEl?.querySelector?.("img.media-fallback") || hostEl?.querySelector?.("img") || null;
   }
-  return box;
-}
 
-function clearInlinePreview(hostEl) {
-  if (!hostEl) return;
-  const box = hostEl.querySelector?.('[data-role="preview"]');
-  if (box) {
-    box.innerHTML = "";
-    box.style.display = "none";
+  function setFallbackVisible(img, on) {
+    if (!img) return;
+    // Mantiene layout, solo oculta visualmente
+    img.style.opacity = on ? "1" : "0";
+    img.style.pointerEvents = on ? "" : "none";
   }
-  const img = getFallbackImg(hostEl);
-  setFallbackVisible(img, true);
-  hostEl.classList.remove("has-preview");
-}
 
-function mountIframePreview(hostEl, box, iframe, { timeoutMs = 3500 } = {}) {
-  if (!hostEl || !box || !iframe) return;
-
-  // Fallback visible por defecto
-  const img = getFallbackImg(hostEl);
-  setFallbackVisible(img, true);
-
-  box.innerHTML = "";
-  box.appendChild(iframe);
-  box.style.display = "block";
-
-  let done = false;
-
-  const show = () => {
-    if (done) return;
-    done = true;
-    hostEl.classList.add("has-preview");
-    setFallbackVisible(img, false);
-  };
-
-  // Si carga, mostramos preview
-  iframe.addEventListener("load", show, { once: true });
-
-  // Si NO carga, no hacemos nada: queda el logo.
-  // (El timeout solo evita estados raros; no oculta fallback)
-  window.setTimeout(() => {
-    if (!done) {
-      // dejar fallback visible y no forzar nada
-      // (opcional: box.style.display = "none";)
+  function ensurePreviewBox(hostEl) {
+    if (!hostEl) return null;
+    let box = hostEl.querySelector?.('[data-role="preview"]');
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "media-embed";
+      box.setAttribute("data-role", "preview");
+      box.setAttribute("aria-hidden", "true");
+      hostEl.appendChild(box);
     }
-  }, timeoutMs);
-}
-
-function loadInlinePreviewFor(hostEl, news, opts = {}) {
-  if (!hostEl || !news) return;
-
-  const box = ensurePreviewBox(hostEl);
-  if (!box) return;
-
-  // Limpia preview anterior
-  clearInlinePreview(hostEl);
-
-  const v = norm(news?.video || news?.sponsor?.video || "");
-  if (!v) return; // sin video => logo
-
-  // 1) TikTok
-  const tkId = norm(news?.tiktokId) || getTikTokId(v);
-  if (tkId) {
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tkId)}`;
-    iframe.title = news?.titulo || "TikTok";
-    iframe.allow = "fullscreen; clipboard-write; encrypted-media";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-    iframe.loading = opts.lazy ? "lazy" : "eager";
-    mountIframePreview(hostEl, box, iframe, { timeoutMs: 3500 });
-    return;
+    return box;
   }
 
-  // 2) YouTube (si algún día lo usas)
-  const ytId = getYouTubeId(v);
-  if (ytId) {
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0`;
-    iframe.title = news?.titulo || "YouTube";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-    iframe.loading = opts.lazy ? "lazy" : "eager";
-    mountIframePreview(hostEl, box, iframe, { timeoutMs: 3000 });
-    return;
+  function clearInlinePreview(hostEl) {
+    if (!hostEl) return;
+    const box = hostEl.querySelector?.('[data-role="preview"]');
+    if (box) {
+      box.innerHTML = "";
+      box.style.display = "none";
+    }
+    const img = getFallbackImg(hostEl);
+    setFallbackVisible(img, true);
+    hostEl.classList.remove("has-preview");
   }
 
-  // 3) Archivo mp4/webm (si algún día lo usas)
-  if (isFileVideo(v)) {
-    const vid = document.createElement("video");
-    vid.muted = true;
-    vid.playsInline = true;
-    vid.loop = true;
-    vid.preload = "metadata";
-    vid.src = v;
-    vid.controls = false;
+  function mountIframePreview(hostEl, box, iframe, { timeoutMs = 3500 } = {}) {
+    if (!hostEl || !box || !iframe) return;
+
+    // Fallback visible por defecto
+    const img = getFallbackImg(hostEl);
+    setFallbackVisible(img, true);
 
     box.innerHTML = "";
-    box.appendChild(vid);
+    box.appendChild(iframe);
     box.style.display = "block";
 
-    const img = getFallbackImg(hostEl);
-    setFallbackVisible(img, false);
-    hostEl.classList.add("has-preview");
+    let done = false;
 
-    return;
+    const show = () => {
+      if (done) return;
+      done = true;
+      hostEl.classList.add("has-preview");
+      setFallbackVisible(img, false);
+    };
+
+    // Si carga, mostramos preview
+    iframe.addEventListener("load", show, { once: true });
+
+    // Si NO carga, no hacemos nada: queda el logo.
+    // (El timeout solo evita estados raros; no oculta fallback)
+    window.setTimeout(() => {
+      if (!done) {
+        // dejar fallback visible y no forzar nada
+        // (opcional: box.style.display = "none";)
+      }
+    }, timeoutMs);
   }
 
-  // Si no se reconoce, queda fallback (logo)
-}
+  function loadInlinePreviewFor(hostEl, news, opts = {}) {
+    if (!hostEl || !news) return;
 
-function initInlinePreviews(items, gridEl) {
-  if (!gridEl) return;
+    const box = ensurePreviewBox(hostEl);
+    if (!box) return;
 
-  // ✅ evita acumular observers al filtrar/ordenar
-  if (gridEl.__previewIO) {
-    try { gridEl.__previewIO.disconnect(); } catch {}
-    gridEl.__previewIO = null;
-  }
+    // Limpia preview anterior
+    clearInlinePreview(hostEl);
 
-  const list = Array.isArray(items) ? items : [];
-  const byId = new Map(list.map((n) => [norm(n.id), n]));
+    const v = norm(news?.video || news?.sponsor?.video || "");
+    if (!v) return; // sin video => logo
 
-  const hosts = Array.from(gridEl.querySelectorAll(".news-card .news-media.media-preview"));
-  if (!hosts.length) return;
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-
-        const hostEl = en.target;
-        const card = hostEl.closest(".news-card");
-        const id = norm(card?.dataset?.id || "");
-        const n = byId.get(id);
-
-        if (n) loadInlinePreviewFor(hostEl, n, { lazy: true });
-        io.unobserve(hostEl);
-      });
-    },
-    { root: null, rootMargin: "250px 0px", threshold: 0.01 }
-  );
-
-  gridEl.__previewIO = io;
-  hosts.forEach((h) => io.observe(h));
-}
-
-
-
-function wireGrid(grid, items) {
-  if (grid.__cholowired) return;
-  grid.__cholowired = true;
-
-  const openByEl = (target) => {
-    const card = target.closest?.(".news-card");
-    if (!card) return;
-    const id = norm(card.dataset.id);
-    const n = items.find((x) => norm(x.id) === id);
-    if (!n) return;
-
-    const m = ensureModalReady();
-    if (m) m.open(n);
-    else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(id)}`;
-  };
-
-  grid.addEventListener("click", (e) => openByEl(e.target));
-  grid.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") openByEl(e.target);
-  });
-}
-
-function initScrollTop() {
-  const btn = qs("#scrollTopBtn");
-  if (!btn) return;
-
-  const on = () => {
-    btn.style.display = window.scrollY > 350 ? "block" : "none";
-  };
-  window.addEventListener("scroll", on, { passive: true });
-  on();
-
-  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-}
-
-function initListPage(allItems) {
-  const grid = qs("#newsGrid");
-  if (!grid) return;
-
-    // ✅ modal listo SIEMPRE
-  ensureModalReady();
-  initAdExamplesBtn();
-  applySponsorSlots();
-
-  // ✅ Patrocinadores arriba en móvil (sin tocar HTML)
-  initSponsorsDock();
-
-
-  // ✅ ticker una sola vez
-  try {
-    initTicker({
-      items: allItems,
-      onOpen: (id) => {
-        const nid = norm(id);
-        if (!nid) return;
-
-        const m = ensureModalReady();
-
-        if (m && typeof m.openById === "function") {
-          m.openById(nid, allItems);
-          return;
-        }
-
-        if (m && typeof m.open === "function") {
-          const n = allItems.find((x) => norm(x.id) === nid);
-          if (n) m.open(n);
-          else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(nid)}`;
-          return;
-        }
-
-        location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(nid)}`;
-      },
-    });
-  } catch (e) {
-    console.warn("Ticker: no se pudo inicializar:", e);
-  }
-
-  const q = qs("#q");
-  const zone = qs("#zone");
-  const sort = qs("#sort");
-  const btnReset = qs("#btnReset");
-
-  const pager = qs("#pager");
-  const btnPrev = qs("#btnPrev");
-  const btnNext = qs("#btnNext");
-  const pagerInfo = qs("#pagerInfo");
-
-  let state = {
-    q: "",
-    zone: zone ? zone.value : "Todos",
-    sort: sort ? sort.value : "new",
-    page: 1,
-  };
-
-  wireGrid(grid, allItems);
-
-  function renderPage(items) {
-    const usePager = !!pager && !!btnPrev && !!btnNext && !!pagerInfo;
-
-    const total = items.length;
-    const pages = usePager ? Math.max(1, Math.ceil(total / PER_PAGE)) : 1;
-    state.page = Math.min(state.page, pages);
-
-    const start = usePager ? (state.page - 1) * PER_PAGE : 0;
-    const end = usePager ? Math.min(start + PER_PAGE, total) : total;
-
-    grid.innerHTML = "";
-    const slice = items.slice(start, end);
-    slice.forEach((n) => grid.appendChild(buildCard(n)));
-
-    if (usePager) {
-      pager.classList.toggle("hide", total <= PER_PAGE);
-      pagerInfo.textContent = total ? `Mostrando ${start + 1}–${end} de ${total}` : "Sin resultados";
-      btnPrev.disabled = state.page <= 1;
-      btnNext.disabled = state.page >= pages;
+    // 1) TikTok
+    const tkId = norm(news?.tiktokId) || getTikTokId(v);
+    if (tkId) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tkId)}`;
+      iframe.title = news?.titulo || "TikTok";
+      iframe.allow = "fullscreen; clipboard-write; encrypted-media";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.loading = opts.lazy ? "lazy" : "eager";
+      mountIframePreview(hostEl, box, iframe, { timeoutMs: 3500 });
+      return;
     }
+
+    // 2) YouTube (si algún día lo usas)
+    const ytId = getYouTubeId(v);
+    if (ytId) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+      iframe.title = news?.titulo || "YouTube";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.loading = opts.lazy ? "lazy" : "eager";
+      mountIframePreview(hostEl, box, iframe, { timeoutMs: 3000 });
+      return;
+    }
+
+    // 3) Archivo mp4/webm (si algún día lo usas)
+    if (isFileVideo(v)) {
+      const vid = document.createElement("video");
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.loop = true;
+      vid.preload = "metadata";
+      vid.src = v;
+      vid.controls = false;
+
+      box.innerHTML = "";
+      box.appendChild(vid);
+      box.style.display = "block";
+
+      const img = getFallbackImg(hostEl);
+      setFallbackVisible(img, false);
+      hostEl.classList.add("has-preview");
+
+      return;
+    }
+
+    // Si no se reconoce, queda fallback (logo)
+  }
+  // ✅ HERO: cargar preview SOLO bajo interacción del usuario (evita LCP/CPU en el arranque)
+// ✅ HERO: cargar preview al PRIMER SCROLL del usuario (móvil + PC)
+// (Fallback opcional: también carga si hacen click o Enter/Espacio)
+function setupHeroScrollPreview(heroMedia, news) {
+  if (!heroMedia || !news) return;
+
+  const id = norm(news?.id);
+
+  // Evita duplicar wiring si renderHero() corre varias veces con el mismo pick
+  if (heroMedia.__cfHeroPreviewFor === id) return;
+  heroMedia.__cfHeroPreviewFor = id;
+
+  // Limpia listeners previos si existían
+  if (typeof heroMedia.__cfHeroPreviewCleanup === "function") {
+    try { heroMedia.__cfHeroPreviewCleanup(); } catch {}
+    heroMedia.__cfHeroPreviewCleanup = null;
   }
 
-    function apply() {
-    const filtered = applyFilters(allItems, state);
-    renderHero(filtered);
-    renderPage(filtered);
+  heroMedia.classList.add("media-preview");
+  clearInlinePreview(heroMedia);
+  const box = ensurePreviewBox(heroMedia);
 
-    // ✅ previews en cards (grid)
-    initInlinePreviews(allItems, grid);
+  // ✅ refuerzo: aunque no pongas el CSS, esto evita captura de taps/clicks
+  if (box) box.style.pointerEvents = "none";
 
+  const v = norm(news?.video || news?.sponsor?.video || "");
+  if (!v) return;
+
+  let loaded = false;
+
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+
+    // Crea iframe recién aquí (al primer scroll)
+    loadInlinePreviewFor(heroMedia, news, { lazy: false });
+
+    cleanup();
+  };
+
+  const onFirstScroll = () => {
+    requestAnimationFrame(load);
+  };
+
+  const cleanup = () => {
+    window.removeEventListener("scroll", onFirstScroll, true);
+    window.removeEventListener("wheel", onFirstScroll, true);
+    window.removeEventListener("touchmove", onFirstScroll, true);
+    heroMedia.__cfHeroPreviewCleanup = null;
+  };
+
+  window.addEventListener("scroll", onFirstScroll, { passive: true, capture: true });
+  window.addEventListener("wheel", onFirstScroll, { passive: true, capture: true });
+  window.addEventListener("touchmove", onFirstScroll, { passive: true, capture: true });
+
+  heroMedia.__cfHeroPreviewCleanup = cleanup;
+}
+
+
+
+  function initInlinePreviews(items, gridEl) {
+    if (!gridEl) return;
+
+    // ✅ evita acumular observers al filtrar/ordenar
+    if (gridEl.__previewIO) {
+      try { gridEl.__previewIO.disconnect(); } catch {}
+      gridEl.__previewIO = null;
+    }
+
+    const list = Array.isArray(items) ? items : [];
+    const byId = new Map(list.map((n) => [norm(n.id), n]));
+
+    const hosts = Array.from(gridEl.querySelectorAll(".news-card .news-media.media-preview"));
+    if (!hosts.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+
+          const hostEl = en.target;
+          const card = hostEl.closest(".news-card");
+          const id = norm(card?.dataset?.id || "");
+          const n = byId.get(id);
+
+          if (n) loadInlinePreviewFor(hostEl, n, { lazy: true });
+          io.unobserve(hostEl);
+        });
+      },
+      { root: null, rootMargin: "250px 0px", threshold: 0.01 }
+    );
+
+    gridEl.__previewIO = io;
+    hosts.forEach((h) => io.observe(h));
+  }
+
+
+
+  function wireGrid(grid, items) {
+    if (grid.__cholowired) return;
+    grid.__cholowired = true;
+
+    const openByEl = (target) => {
+      const card = target.closest?.(".news-card");
+      if (!card) return;
+      const id = norm(card.dataset.id);
+      const n = items.find((x) => norm(x.id) === id);
+      if (!n) return;
+
+      const m = ensureModalReady();
+      if (m) m.open(n);
+      else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(id)}`;
+    };
+
+    grid.addEventListener("click", (e) => openByEl(e.target));
+    grid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") openByEl(e.target);
+    });
+  }
+
+  function initScrollTop() {
+    const btn = qs("#scrollTopBtn");
+    if (!btn) return;
+
+    const on = () => {
+      btn.style.display = window.scrollY > 350 ? "block" : "none";
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    on();
+
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  function initListPage(allItems) {
+    const grid = qs("#newsGrid");
+    if (!grid) return;
+
+      // ✅ modal listo SIEMPRE
+    initAdExamplesBtn();
+
+    // ✅ Patrocinadores arriba en móvil (sin tocar HTML)
+    initSponsorsDock();
+
+    const runIdle = (fn) => {
+      if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 1500 });
+      else setTimeout(fn, 0);
+    };
+
+    // ✅ ticker una sola vez
+    runIdle(() => {
+    try {
+      initTicker({
+        items: allItems,
+        onOpen: (id) => {
+          const nid = norm(id);
+          if (!nid) return;
+
+          const m = ensureModalReady();
+
+          if (m && typeof m.openById === "function") {
+            m.openById(nid, allItems);
+            return;
+          }
+
+          if (m && typeof m.open === "function") {
+            const n = allItems.find((x) => norm(x.id) === nid);
+            if (n) m.open(n);
+            else location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(nid)}`;
+            return;
+          }
+
+          location.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(nid)}`;
+        },
+      });
+    } catch (e) {
+      console.warn("Ticker: no se pudo inicializar:", e);
+    }
+  });
+
+
+    const q = qs("#q");
+    const zone = qs("#zone");
+    const sort = qs("#sort");
+    const btnReset = qs("#btnReset");
+
+    const pager = qs("#pager");
+    const btnPrev = qs("#btnPrev");
+    const btnNext = qs("#btnNext");
+    const pagerInfo = qs("#pagerInfo");
+
+    let state = {
+      q: "",
+      zone: zone ? zone.value : "Todos",
+      sort: sort ? sort.value : "new",
+      page: 1,
+    };
+
+    wireGrid(grid, allItems);
+
+    function renderPage(items) {
+      const usePager = !!pager && !!btnPrev && !!btnNext && !!pagerInfo;
+
+      const total = items.length;
+      const pages = usePager ? Math.max(1, Math.ceil(total / PER_PAGE)) : 1;
+      state.page = Math.min(state.page, pages);
+
+      const start = usePager ? (state.page - 1) * PER_PAGE : 0;
+      const end = usePager ? Math.min(start + PER_PAGE, total) : total;
+
+      grid.innerHTML = "";
+      const slice = items.slice(start, end);
+      slice.forEach((n) => grid.appendChild(buildCard(n)));
+
+      if (usePager) {
+        pager.classList.toggle("hide", total <= PER_PAGE);
+        pagerInfo.textContent = total ? `Mostrando ${start + 1}–${end} de ${total}` : "Sin resultados";
+        btnPrev.disabled = state.page <= 1;
+        btnNext.disabled = state.page >= pages;
+      }
+    }
+
+      function apply() {
+      const filtered = applyFilters(allItems, state);
+      renderHero(filtered);
+      renderPage(filtered);
+
+      // ✅ previews en cards (grid)
+      initInlinePreviews(filtered, grid);
+
+      const qid = getQueryId();
+  if (qid) {
     const m = ensureModalReady();
     if (m) m.openFromUrl(filtered);
   }
 
-
-  const onInput = () => {
-    state.q = q ? q.value : "";
-    state.page = 1;
-    apply();
-  };
-  const onZone = () => {
-    state.zone = zone ? zone.value : "Todos";
-    state.page = 1;
-    apply();
-  };
-  const onSort = () => {
-    state.sort = sort ? sort.value : "new";
-    state.page = 1;
-    apply();
-  };
-
-  q?.addEventListener("input", onInput);
-  zone?.addEventListener("change", onZone);
-  sort?.addEventListener("change", onSort);
-
-  btnReset?.addEventListener("click", () => {
-    if (q) q.value = "";
-    if (zone) zone.value = "Todos";
-    if (sort) sort.value = "new";
-    state = { q: "", zone: "Todos", sort: "new", page: 1 };
-    apply();
-  });
-
-  if (pager && btnPrev && btnNext) {
-    btnPrev.addEventListener("click", () => {
-      state.page = Math.max(1, state.page - 1);
-      apply();
-    });
-    btnNext.addEventListener("click", () => {
-      state.page = state.page + 1;
-      apply();
-    });
-  }
-
-  initScrollTop();
-  fillSponsorLogos();
-  initSponsorAutoPopup();
-  apply();
-}
-function slotBlob(s) {
-  const parts = [
-    s?.id, s?.name, s?.title, s?.tagline,
-    s?.image, s?.thumbnail, s?.logo,
-    s?.ctaText, s?.ctaTexto, s?.ctaLink, s?.website
-  ]
-    .filter(Boolean)
-    .map((x) => String(x).toLowerCase());
-  return parts.join(" ");
-}
-
-// Heurística robusta: detecta el popup “Cholofino / Última Hora”
-function isCholofinoPriorityPopup(s) {
-  const b = slotBlob(s);
-  return (
-    b.includes("cholofino-popup") ||
-    b.includes("última hora") ||
-    b.includes("ultima hora") ||
-    b.includes("cholofino") && (b.includes("popup") || b.includes("publicidad"))
-  );
-}
-
-// Heurística robusta: detecta el popup “TecÑaño”
-function isTecnanoPopup(s) {
-  const b = slotBlob(s);
-  return (
-    b.includes("tecnano") ||
-    b.includes("tecñano") ||
-    b.includes("informaciontecnano") ||
-    b.includes("tecnano-banner")
-  );
-}
-
-function pickSlot(slots, predicate) {
-  for (const s of slots) {
-    try {
-      if (predicate(s)) return s;
-    } catch {}
-  }
-  return null;
-}
-
-// Espera a que el overlay esté cerrado (si está abierto por otra cosa)
-function waitOverlayClosed(overlay) {
-  if (!overlay) return Promise.resolve();
-
-  if (!overlay.classList.contains("is-open")) return Promise.resolve();
-
-  return new Promise((resolve) => {
-    const obs = new MutationObserver(() => {
-      if (!overlay.classList.contains("is-open")) {
-        obs.disconnect();
-        resolve();
-      }
-    });
-    obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
-  });
-}
-
-// Espera: se abre -> luego se cierra (para encadenar)
-function waitOverlayOpenedThenClosed(overlay, openTimeoutMs = 1500) {
-  if (!overlay) return Promise.resolve();
-
-  return new Promise((resolve) => {
-    let opened = overlay.classList.contains("is-open");
-
-    const obs = new MutationObserver(() => {
-      const isOpen = overlay.classList.contains("is-open");
-
-      if (!opened && isOpen) {
-        opened = true;
-        return;
-      }
-      if (opened && !isOpen) {
-        obs.disconnect();
-        resolve();
-      }
-    });
-
-    obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
-
-    // Fallback: si por alguna razón nunca “marca” abierto, esperamos un poco y luego
-    // resolvemos cuando cierre (o ya esté cerrado).
-    setTimeout(() => {
-      if (!opened) opened = overlay.classList.contains("is-open");
-      if (!opened && !overlay.classList.contains("is-open")) {
-        try { obs.disconnect(); } catch {}
-        resolve();
-      }
-    }, openTimeoutMs);
-  });
-}
-
-/* =========================
-   ARTÍCULO (noticia.html) — SIMPLE
-========================= */
-function mountArticleMedia(host, news) {
-  if (!host) return;
-  host.innerHTML = "";
-
-  const v = norm(news?.video || news?.sponsor?.video || "");
-  const poster = pickPoster(news);
-
-  if (v && isFileVideo(v)) {
-    const vid = document.createElement("video");
-    vid.controls = true;
-    vid.preload = "metadata";
-    vid.src = v;
-    host.appendChild(vid);
-    return;
-  }
-
-  const tkId = norm(news?.tiktokId) || getTikTokId(v);
-  if (v && tkId) {
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tkId)}`;
-    iframe.title = news?.titulo || "TikTok";
-    iframe.allow = "fullscreen; clipboard-write; encrypted-media";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-    host.appendChild(iframe);
-    return;
-  }
-
-  const ytId = v ? getYouTubeId(v) : "";
-  if (v && ytId) {
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0`;
-    iframe.title = news?.titulo || "YouTube";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-    host.appendChild(iframe);
-    return;
-  }
-
-  host.classList.add("is-image");
-  const img = document.createElement("img");
-  img.src = poster;
-  img.alt = news?.titulo || "Noticia";
-  img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
-  host.appendChild(img);
-}
-
-// ✅ MODIFICADO: initArticlePage con fallback a archivo mensual (Opción B)
-async function initArticlePage(items) {
-  applySponsorSlots();
-
-  const id = getQueryId();
-  const titleEl = qs("#newsTitle");
-  const metaEl = qs("#newsMeta");
-  const textEl = qs("#newsText");
-  const host = qs("#newsMediaHost");
-  const kicker = qs("#articleKicker");
-
-  if (!id) {
-    if (titleEl) titleEl.textContent = "Noticia no especificada";
-    if (textEl) textEl.textContent = "Falta el parámetro ?n=ID (o ?id=ID) en la URL.";
-    if (metaEl) metaEl.textContent = "";
-    if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.png" });
-    return;
-  }
-
-  // 1) Buscar en el FEED (items ya vienen del data/news.json)
-  let news = items.find((x) => norm(x.id) === id);
-
-  // 2) ✅ FALLBACK: buscar en ARCHIVO mensual (data/archive/*) usando newsService.loadById
-  if (!news) {
-    try {
-      const { loadById } = await import("./data/newsService.js");
-      const archived = await loadById(id);
-      if (archived) news = archived;
-    } catch {}
-  }
-
-  // 3) Si no existe en ningún lado
-  if (!news) {
-    if (titleEl) titleEl.textContent = "Noticia no encontrada";
-    if (textEl) textEl.textContent = `No existe una noticia con id="${id}" en el feed ni en archivo.`;
-    if (metaEl) metaEl.textContent = "";
-    if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.png" });
-    return;
-  }
-
-  // 4) Render normal (igual que antes)
-  const iso = norm(news.actualizadoISO || news.fechaISO || "");
-  const parts = [];
-  if (news.zona) parts.push(news.zona);
-  if (news.categoria) parts.push(news.categoria);
-  if (news.autor) parts.push(`Por ${news.autor}`);
-  if (iso) parts.push(formatDateTime(iso));
-
-  if (titleEl) titleEl.textContent = news.titulo || "—";
-  if (metaEl) metaEl.textContent = parts.join(" • ");
-  if (textEl) textEl.textContent = news.contenido || news.resumen || "—";
-  if (kicker) kicker.textContent = news.categoria || "Noticia";
-
-  document.title = `${news.titulo || "Noticia"} - Cholofino`;
-
-  mountArticleMedia(host, news);
-  initScrollTop();
-}
-/* =========================
-   MOBILE: "Patrocinadores" arriba (sin tocar HTML)
-   - <=1020px: mueve el sidebar-box que contiene .sponsor-logos al .content
-   - Desktop: lo devuelve a su lugar original en el <aside>
-========================= */
-function initSponsorsDock() {
-  if (window.__CF_SPONSOR_DOCK__) return;
-  window.__CF_SPONSOR_DOCK__ = true;
-
-  const mq = window.matchMedia("(max-width: 1020px)");
-
-  const findSponsorBox = () => {
-    const logos = qs(".sponsor-logos");
-    return logos?.closest?.(".sidebar-box") || null;
-  };
-
-  let placeholder = null;
-
-  const rememberOriginalSpot = (box) => {
-    if (placeholder) return;
-    const parent = box.parentNode;
-    if (!parent) return;
-
-    // Marca el lugar original (justo donde estaba el box)
-    placeholder = document.createComment("cf:sponsorBox:placeholder");
-    parent.insertBefore(placeholder, box.nextSibling);
-  };
-
-  const dockIntoContent = () => {
-    const box = findSponsorBox();
-    if (!box) return;
-
-    rememberOriginalSpot(box);
-
-    const content = qs("main.page .content") || qs(".content");
-    if (!content) return;
-
-    // Preferencia: después de la toolbar; si no existe, antes del grid; si no, al final.
-    const toolbar = qs(".content .toolbar") || qs(".toolbar");
-    const grid = qs("#newsGrid") || qs(".news-grid");
-
-    if (toolbar && toolbar.parentNode === content) {
-      toolbar.insertAdjacentElement("afterend", box);
-    } else if (grid && grid.parentNode === content) {
-      content.insertBefore(box, grid);
-    } else {
-      content.appendChild(box);
     }
 
-    box.classList.add("is-mobile-docked");
-  };
-
-  const restoreToSidebar = () => {
-    const box = findSponsorBox();
-    if (!box) return;
-    if (!placeholder || !placeholder.parentNode) return;
-
-    // Devuelve el bloque al lugar original (antes del placeholder)
-    placeholder.parentNode.insertBefore(box, placeholder);
-    box.classList.remove("is-mobile-docked");
-  };
-
-  const apply = () => {
-    if (mq.matches) dockIntoContent();
-    else restoreToSidebar();
-  };
-
-  // Listener compatible (algunos navegadores viejos usan addListener)
-  if (mq.addEventListener) mq.addEventListener("change", apply);
-  else if (mq.addListener) mq.addListener(apply);
-
-  // Por si cambias tamaño sin disparar "change" (raro, pero safe)
-  window.addEventListener("resize", apply, { passive: true });
-
-  apply();
-}
-
-/* =========================
-   BOOT
-========================= */
-function boot() {
-  if (window.__CHOLO_APP_BOOTED) return;
-  window.__CHOLO_APP_BOOTED = true;
-
-  // ✅ unifica bandera con tus otros scripts (si aún existen)
-  window.__CF_BOOTSTRAPPED__ = true;
-    // ✅ aquí: DOM listo + no hay duplicados
-  initToastGlobal();
-  initTheme();
-  
-  try {
-    applySponsorSlots();
-  } catch (e) {
-    console.warn("Sponsors: applySponsorSlots falló en boot:", e);
+  function debounce(fn, ms = 120) {
+    let t = null;
+    return (...args) => {
+      clearTimeout(t);
+      t = setTimeout(() => fn(...args), ms);
+    };
   }
 
-  import("./features/readMode.js").catch(() => {});
+    const onInput = () => {
+      state.q = q ? q.value : "";
+      state.page = 1;
+      apply();
+    };
+    const onZone = () => {
+      state.zone = zone ? zone.value : "Todos";
+      state.page = 1;
+      apply();
+    };
+    const onSort = () => {
+      state.sort = sort ? sort.value : "new";
+      state.page = 1;
+      apply();
+    };
 
-  fetchNews()
+    q?.addEventListener("input", debounce(onInput, 140));
+    zone?.addEventListener("change", onZone);
+    sort?.addEventListener("change", onSort);
 
-    .then((items) => {
-      const sorted = items
-        .slice()
-        .sort(
-          (a, b) =>
-            parseDateMs(b.actualizadoISO || b.fechaISO) -
-            parseDateMs(a.actualizadoISO || a.fechaISO)
-        );
+    btnReset?.addEventListener("click", () => {
+      if (q) q.value = "";
+      if (zone) zone.value = "Todos";
+      if (sort) sort.value = "new";
+      state = { q: "", zone: "Todos", sort: "new", page: 1 };
+      apply();
+    });
 
-      if (isArticlePage()) initArticlePage(sorted);
-      else initListPage(sorted);
+    if (pager && btnPrev && btnNext) {
+      btnPrev.addEventListener("click", () => {
+        state.page = Math.max(1, state.page - 1);
+        apply();
+      });
+      btnNext.addEventListener("click", () => {
+        state.page = state.page + 1;
+        apply();
+      });
+    }
 
-      const lastUpdate = qs("#lastUpdate");
-      const latest = sorted[0]?.actualizadoISO || sorted[0]?.fechaISO || "";
-      if (lastUpdate) lastUpdate.textContent = latest ? formatDateTime(latest) : "hoy";
-    })
-    .catch((err) => {
-      console.error("Cholofino: error cargando datos:", err);
+    initScrollTop();
+    runIdle(() => fillSponsorLogos());
+    initSponsorAutoPopupOnFirstInteraction();
+    apply();
+  }
+  function slotBlob(s) {
+    const parts = [
+      s?.id, s?.name, s?.title, s?.tagline,
+      s?.image, s?.thumbnail, s?.logo,
+      s?.ctaText, s?.ctaTexto, s?.ctaLink, s?.website
+    ]
+      .filter(Boolean)
+      .map((x) => String(x).toLowerCase());
+    return parts.join(" ");
+  }
 
-      const grid = qs("#newsGrid");
-      if (grid) {
-        grid.innerHTML = `
-          <div style="padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);">
-            <strong>No se pudo cargar data/news.json</strong><br>
-            Revisa que estás usando un servidor (Live Server) y que <code>${DATA_URL}</code> existe.
-          </div>
-        `;
+  // Heurística robusta: detecta el popup “Cholofino / Última Hora”
+  function isCholofinoPriorityPopup(s) {
+    const b = slotBlob(s);
+    return (
+      b.includes("cholofino-popup") ||
+      b.includes("última hora") ||
+      b.includes("ultima hora") ||
+      b.includes("cholofino") && (b.includes("popup") || b.includes("publicidad"))
+    );
+  }
+
+  // Heurística robusta: detecta el popup “TecÑaño”
+  function isTecnanoPopup(s) {
+    const b = slotBlob(s);
+    return (
+      b.includes("tecnano") ||
+      b.includes("tecñano") ||
+      b.includes("informaciontecnano") ||
+      b.includes("tecnano-banner")
+    );
+  }
+
+  function pickSlot(slots, predicate) {
+    for (const s of slots) {
+      try {
+        if (predicate(s)) return s;
+      } catch {}
+    }
+    return null;
+  }
+
+  // Espera a que el overlay esté cerrado (si está abierto por otra cosa)
+  function waitOverlayClosed(overlay) {
+    if (!overlay) return Promise.resolve();
+
+    if (!overlay.classList.contains("is-open")) return Promise.resolve();
+
+    return new Promise((resolve) => {
+      const obs = new MutationObserver(() => {
+        if (!overlay.classList.contains("is-open")) {
+          obs.disconnect();
+          resolve();
+        }
+      });
+      obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
+
+  // Espera: se abre -> luego se cierra (para encadenar)
+  function waitOverlayOpenedThenClosed(overlay, openTimeoutMs = 1500) {
+    if (!overlay) return Promise.resolve();
+
+    return new Promise((resolve) => {
+      let opened = overlay.classList.contains("is-open");
+
+      const obs = new MutationObserver(() => {
+        const isOpen = overlay.classList.contains("is-open");
+
+        if (!opened && isOpen) {
+          opened = true;
+          return;
+        }
+        if (opened && !isOpen) {
+          obs.disconnect();
+          resolve();
+        }
+      });
+
+      obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+
+      // Fallback: si por alguna razón nunca “marca” abierto, esperamos un poco y luego
+      // resolvemos cuando cierre (o ya esté cerrado).
+      setTimeout(() => {
+        if (!opened) opened = overlay.classList.contains("is-open");
+        if (!opened && !overlay.classList.contains("is-open")) {
+          try { obs.disconnect(); } catch {}
+          resolve();
+        }
+      }, openTimeoutMs);
+    });
+  }
+
+  /* =========================
+    ARTÍCULO (noticia.html) — SIMPLE
+  ========================= */
+  function mountArticleMedia(host, news) {
+    if (!host) return;
+    host.innerHTML = "";
+
+    const v = norm(news?.video || news?.sponsor?.video || "");
+    const poster = pickPoster(news);
+
+    if (v && isFileVideo(v)) {
+      const vid = document.createElement("video");
+      vid.controls = true;
+      vid.preload = "metadata";
+      vid.src = v;
+      host.appendChild(vid);
+      return;
+    }
+
+    const tkId = norm(news?.tiktokId) || getTikTokId(v);
+    if (v && tkId) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tkId)}`;
+      iframe.title = news?.titulo || "TikTok";
+      iframe.allow = "fullscreen; clipboard-write; encrypted-media";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      host.appendChild(iframe);
+      return;
+    }
+
+    const ytId = v ? getYouTubeId(v) : "";
+    if (v && ytId) {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+      iframe.title = news?.titulo || "YouTube";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      host.appendChild(iframe);
+      return;
+    }
+
+    host.classList.add("is-image");
+    const img = document.createElement("img");
+    img.src = poster;
+    img.alt = news?.titulo || "Noticia";
+    img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+    host.appendChild(img);
+  }
+
+  // ✅ MODIFICADO: initArticlePage con fallback a archivo mensual (Opción B)
+  async function initArticlePage(items) {
+
+    const id = getQueryId();
+    const titleEl = qs("#newsTitle");
+    const metaEl = qs("#newsMeta");
+    const textEl = qs("#newsText");
+    const host = qs("#newsMediaHost");
+    const kicker = qs("#articleKicker");
+
+    if (!id) {
+      if (titleEl) titleEl.textContent = "Noticia no especificada";
+      if (textEl) textEl.textContent = "Falta el parámetro ?n=ID (o ?id=ID) en la URL.";
+      if (metaEl) metaEl.textContent = "";
+      if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.png" });
+      return;
+    }
+
+    // 1) Buscar en el FEED (items ya vienen del data/news.json)
+    let news = items.find((x) => norm(x.id) === id);
+
+    // 2) ✅ FALLBACK: buscar en ARCHIVO mensual (data/archive/*) usando newsService.loadById
+    if (!news) {
+      try {
+        const { loadById } = await import("./data/newsService.js");
+        const archived = await loadById(id);
+        if (archived) news = archived;
+      } catch {}
+    }
+
+    // 3) Si no existe en ningún lado
+    if (!news) {
+      if (titleEl) titleEl.textContent = "Noticia no encontrada";
+      if (textEl) textEl.textContent = `No existe una noticia con id="${id}" en el feed ni en archivo.`;
+      if (metaEl) metaEl.textContent = "";
+      if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.png" });
+      return;
+    }
+
+    // 4) Render normal (igual que antes)
+    const iso = norm(news.actualizadoISO || news.fechaISO || "");
+    const parts = [];
+    if (news.zona) parts.push(news.zona);
+    if (news.categoria) parts.push(news.categoria);
+    if (news.autor) parts.push(`Por ${news.autor}`);
+    if (iso) parts.push(formatDateTime(iso));
+
+    if (titleEl) titleEl.textContent = news.titulo || "—";
+    if (metaEl) metaEl.textContent = parts.join(" • ");
+    if (textEl) textEl.textContent = news.contenido || news.resumen || "—";
+    if (kicker) kicker.textContent = news.categoria || "Noticia";
+
+    document.title = `${news.titulo || "Noticia"} - Cholofino`;
+
+    mountArticleMedia(host, news);
+    initScrollTop();
+  }
+  /* =========================
+    MOBILE: "Patrocinadores" arriba (sin tocar HTML)
+    - <=1020px: mueve el sidebar-box que contiene .sponsor-logos al .content
+    - Desktop: lo devuelve a su lugar original en el <aside>
+  ========================= */
+  function initSponsorsDock() {
+    if (window.__CF_SPONSOR_DOCK__) return;
+    window.__CF_SPONSOR_DOCK__ = true;
+
+    const mq = window.matchMedia("(max-width: 1020px)");
+
+    const findSponsorBox = () => {
+      const logos = qs(".sponsor-logos");
+      return logos?.closest?.(".sidebar-box") || null;
+    };
+
+    let placeholder = null;
+
+    const rememberOriginalSpot = (box) => {
+      if (placeholder) return;
+      const parent = box.parentNode;
+      if (!parent) return;
+
+      // Marca el lugar original (justo donde estaba el box)
+      placeholder = document.createComment("cf:sponsorBox:placeholder");
+      parent.insertBefore(placeholder, box.nextSibling);
+    };
+
+    const dockIntoContent = () => {
+      const box = findSponsorBox();
+      if (!box) return;
+
+      rememberOriginalSpot(box);
+
+      const content = qs("main.page .content") || qs(".content");
+      if (!content) return;
+
+      // Preferencia: después de la toolbar; si no existe, antes del grid; si no, al final.
+      const toolbar = qs(".content .toolbar") || qs(".toolbar");
+      const grid = qs("#newsGrid") || qs(".news-grid");
+
+      if (toolbar && toolbar.parentNode === content) {
+        toolbar.insertAdjacentElement("afterend", box);
+      } else if (grid && grid.parentNode === content) {
+        content.insertBefore(box, grid);
+      } else {
+        content.appendChild(box);
       }
 
-      const titleEl = qs("#newsTitle");
-      const textEl = qs("#newsText");
-      if (titleEl && textEl) {
-        titleEl.textContent = "Error cargando noticia";
-        textEl.textContent = "No se pudo cargar data/news.json. Usa Live Server y revisa la ruta.";
-      }
+      box.classList.add("is-mobile-docked");
+    };
+
+    const restoreToSidebar = () => {
+      const box = findSponsorBox();
+      if (!box) return;
+      if (!placeholder || !placeholder.parentNode) return;
+
+      // Devuelve el bloque al lugar original (antes del placeholder)
+      placeholder.parentNode.insertBefore(box, placeholder);
+      box.classList.remove("is-mobile-docked");
+    };
+
+    const apply = () => {
+      if (mq.matches) dockIntoContent();
+      else restoreToSidebar();
+    };
+
+    // Listener compatible (algunos navegadores viejos usan addListener)
+    if (mq.addEventListener) mq.addEventListener("change", apply);
+    else if (mq.addListener) mq.addListener(apply);
+
+    // Por si cambias tamaño sin disparar "change" (raro, pero safe)
+    window.addEventListener("resize", apply, { passive: true });
+
+    apply();
+  }
+
+  /* =========================
+    BOOT
+  ========================= */
+  function boot() {
+    if (window.__CHOLO_APP_BOOTED) return;
+    window.__CHOLO_APP_BOOTED = true;
+
+    // ✅ unifica bandera con tus otros scripts (si aún existen)
+    window.__CF_BOOTSTRAPPED__ = true;
+      // ✅ aquí: DOM listo + no hay duplicados
+    initToastGlobal();
+    initTheme();
+    
+    try {
+      applySponsorSlots();
+    } catch (e) {
+      console.warn("Sponsors: applySponsorSlots falló en boot:", e);
+    }
+
+    import("./features/readMode.js").catch(() => {});
+
+    fetchNews()
+
+      .then((items) => {
+        const sorted = items
+          .slice()
+          .sort((a, b) => (b.__ts ?? 0) - (a.__ts ?? 0));
+
+        if (isArticlePage()) initArticlePage(sorted);
+        else initListPage(sorted);
+
+        const lastUpdate = qs("#lastUpdate");
+        const latest = sorted[0]?.actualizadoISO || sorted[0]?.fechaISO || "";
+        if (lastUpdate) lastUpdate.textContent = latest ? formatDateTime(latest) : "hoy";
+      })
+      .catch((err) => {
+        console.error("Cholofino: error cargando datos:", err);
+
+        const grid = qs("#newsGrid");
+        if (grid) {
+          grid.innerHTML = `
+            <div style="padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);">
+              <strong>No se pudo cargar data/news.json</strong><br>
+              Revisa que estás usando un servidor (Live Server) y que <code>${DATA_URL}</code> existe.
+            </div>
+          `;
+        }
+
+        const titleEl = qs("#newsTitle");
+        const textEl = qs("#newsText");
+        if (titleEl && textEl) {
+          titleEl.textContent = "Error cargando noticia";
+          textEl.textContent = "No se pudo cargar data/news.json. Usa Live Server y revisa la ruta.";
+        }
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  function initAdExamplesBtn() {
+    const btn = qs("#adExamplesBtn");
+    if (!btn || btn.__wired) return;
+    btn.__wired = true;
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const video = norm(btn.getAttribute("data-tiktok") || "");
+      const m = ensureModalReady();
+      if (!m) return;
+
+      m.openAdPopup({
+        titulo: "Ver ejemplos",
+        contenido:
+          "Así se vería un anuncio patrocinado dentro de Cholofino. Si quieres tu marca aquí, pide tu paquete.",
+        video,
+        ctaTexto: "Pedir paquete",
+        ctaLink: "contacto.html",
+      });
     });
-}
+  }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", boot);
-} else {
-  boot();
-}
-function initAdExamplesBtn() {
-  const btn = qs("#adExamplesBtn");
-  if (!btn || btn.__wired) return;
-  btn.__wired = true;
+  // ✅ Dispara initSponsorAutoPopup() SOLO tras la primera interacción real del usuario
+  function initSponsorAutoPopupOnFirstInteraction() {
+    if (window.__CF_SP_POPUP_INTERACTION_WIRED__) return;
+    window.__CF_SP_POPUP_INTERACTION_WIRED__ = true;
 
-  btn.addEventListener("click", (e) => {
-    e.preventDefault();
+    let fired = false;
 
-    const video = norm(btn.getAttribute("data-tiktok") || "");
-    const m = ensureModalReady();
-    if (!m) return;
+    const fire = () => {
+      if (fired) return;
+      fired = true;
+      cleanup();
 
-    m.openAdPopup({
-      titulo: "Ver ejemplos",
-      contenido:
-        "Así se vería un anuncio patrocinado dentro de Cholofino. Si quieres tu marca aquí, pide tu paquete.",
-      video, // usa tu data-tiktok del botón
-      ctaTexto: "Pedir paquete",
-      ctaLink: "contacto.html",
-    });
-  });
-}
+      // Defer mínimo para no bloquear el evento de interacción
+      setTimeout(() => {
+        Promise.resolve(initSponsorAutoPopup()).catch(() => {});
+      }, 0);
+    };
 
+    const CAPTURE = true;
+
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", fire, CAPTURE);
+      window.removeEventListener("touchstart", fire, CAPTURE);
+      window.removeEventListener("mousedown", fire, CAPTURE);
+      window.removeEventListener("scroll", fire, CAPTURE);
+      window.removeEventListener("keydown", fire, CAPTURE);
+    };
+
+    // Eventos típicos de interacción (cualquiera dispara una sola vez)
+    window.addEventListener("pointerdown", fire, { passive: true, capture: CAPTURE });
+    window.addEventListener("touchstart", fire, { passive: true, capture: CAPTURE }); // iOS viejo
+    window.addEventListener("mousedown", fire, { passive: true, capture: CAPTURE });  // fallback
+    window.addEventListener("scroll", fire, { passive: true, capture: CAPTURE });     // primer scroll
+    window.addEventListener("keydown", fire, { capture: CAPTURE });                  // primera tecla
+  }

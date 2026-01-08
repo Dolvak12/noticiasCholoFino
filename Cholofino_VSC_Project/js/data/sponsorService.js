@@ -61,12 +61,31 @@ function isEligible(s, allowHidden = false) {
   return true;
 }
 
-async function fetchConfig() {
-  const r = await fetch(SPONSOR_URL, { cache: "no-store" });
+let _cfgCache = null;
+let _cfgCacheAt = 0;
+
+// TTL corto para no “quedarte pegado” si actualizas sponsor.json seguido.
+// Puedes subirlo a 10-30 min sin problema.
+const CFG_TTL_MS = 5 * 60 * 1000;
+
+async function fetchConfig({ force = false } = {}) {
+  const now = Date.now();
+
+  if (!force && _cfgCache && (now - _cfgCacheAt) < CFG_TTL_MS) {
+    return _cfgCache;
+  }
+
+  const r = await fetch(SPONSOR_URL, { cache: "no-cache" }); // ✅ permite 304
   if (!r.ok) throw new Error(`No se pudo cargar sponsor.json (status ${r.status})`);
+
   const j = await r.json();
-  return j && typeof j === "object" ? j : { enabled: false, sponsors: [], slots: {} };
+  const cfg = (j && typeof j === "object") ? j : { enabled: false, sponsors: [], slots: {} };
+
+  _cfgCache = cfg;
+  _cfgCacheAt = now;
+  return cfg;
 }
+
 
 function buildMap(cfg) {
   const map = new Map();
@@ -212,4 +231,8 @@ function paintAd(host, sponsor) {
   const href = sponsor.ctaLink || sponsor.website || "#";
   a.href = href || "#";
   a.style.pointerEvents = href && href !== "#" ? "" : "none";
+}
+export function invalidateSponsorCache() {
+  _cfgCache = null;
+  _cfgCacheAt = 0;
 }

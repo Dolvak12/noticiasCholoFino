@@ -10,6 +10,10 @@
 //    noticia.html?n=ID
 // 2) (Color del botón se hace en CSS, ver components.css)
 // 3) ✅ NUEVO: prioriza popupImage para el arte del popup (sin afectar banners)
+//
+// ✅ NUEVO (UX scroll hint):
+// - Si hay scroll real, permite “apagar” el hint al primer scroll (overlay.has-scrolled)
+// - Micro-nudge opcional (1 vez por sesión) y respeta prefers-reduced-motion
 
 import { getSponsorForSlot } from "../data/sponsorService.js";
 
@@ -23,6 +27,10 @@ const URL_PARAM = "n";
 
 // ✅ guardamos overflow previo por consistencia (por si hay otros overlays)
 let __prevBodyOverflow = "";
+
+// ✅ Scroll UX state (para no dejar listeners colgados)
+const SS_KEY_NUDGE = "cf_sponsor_nudge_done";
+let __spScrollCleanup = null;
 
 function qs(sel, root = document) {
   return root.querySelector(sel);
@@ -54,6 +62,120 @@ function toWhatsAppLink(phoneOrLink) {
   const phone = digits.startsWith("+") ? digits.slice(1) : digits;
   return phone ? `https://wa.me/${phone}` : "";
 }
+
+/* =========================================================
+   Sponsor modal scroll UX helpers (safe add-on)
+========================================================= */
+function getSponsorScroller(overlay) {
+  if (!overlay) return null;
+  // En tu HTML el scroller más común es .modal-body (y en tu CSS lo manejas así en móvil)
+  return (
+    overlay.querySelector(".modal-body") ||
+    overlay.querySelector(".modal-content") ||
+    overlay.querySelector(".modal")
+  );
+}
+
+function cleanupSponsorScrollUX(overlay) {
+  // apaga estado visual
+  try {
+    overlay?.classList?.remove("has-scrolled");
+  } catch {}
+
+  // remove listeners
+  if (typeof __spScrollCleanup === "function") {
+    try {
+      __spScrollCleanup();
+    } catch {}
+  }
+  __spScrollCleanup = null;
+
+  // opcional: vuelve al top para re-open consistente
+  const scroller = getSponsorScroller(overlay);
+  if (scroller) {
+    try {
+      scroller.scrollTop = 0;
+    } catch {}
+  }
+}
+
+function applySponsorScrollUX(overlay) {
+  if (!overlay || !overlay.classList.contains("is-sponsor")) return;
+
+  // ✅ SOLO MÓVIL / TOUCH:
+  // - Evita hint/nudge en desktop
+  // - No rompe nada: si no es móvil, simplemente no hace nada
+  const mm = window.matchMedia?.bind(window);
+  const isMobileOrTouch =
+    mm?.("(hover: none)")?.matches ||
+    mm?.("(pointer: coarse)")?.matches ||
+    mm?.("(max-width: 768px)")?.matches;
+
+  if (!isMobileOrTouch) return;
+
+  // limpia cualquier estado previo (por si re-abren el popup)
+  cleanupSponsorScrollUX(overlay);
+
+  const scroller = getSponsorScroller(overlay);
+  if (!scroller) return;
+
+  // Asegura inicio arriba
+  try {
+    scroller.scrollTop = 0;
+  } catch {}
+
+  // Espera layout real antes de medir scrollHeight/clientHeight
+  requestAnimationFrame(() => {
+    const isScrollable = scroller.scrollHeight - scroller.clientHeight > 8;
+    if (!isScrollable) return;
+
+    // Al primer scroll real, apaga hint (tu CSS usa .has-scrolled)
+    const onScroll = () => {
+      if (scroller.scrollTop > 10) {
+        overlay.classList.add("has-scrolled");
+        try {
+          scroller.removeEventListener("scroll", onScroll);
+        } catch {}
+        __spScrollCleanup = null;
+      }
+    };
+
+    try {
+      scroller.addEventListener("scroll", onScroll, { passive: true });
+    } catch {
+      scroller.addEventListener("scroll", onScroll);
+    }
+
+    __spScrollCleanup = () => {
+      try {
+        scroller.removeEventListener("scroll", onScroll);
+      } catch {}
+    };
+
+    // Micro-nudge (opcional): 1 vez por sesión, respeta reduce-motion
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (reduceMotion) return;
+
+    try {
+      if (sessionStorage.getItem(SS_KEY_NUDGE) === "1") return;
+      sessionStorage.setItem(SS_KEY_NUDGE, "1");
+    } catch {
+      return; // si el storage falla, no hacemos nudge
+    }
+
+    setTimeout(() => {
+      // solo si sigue arriba (evita pelear con el usuario)
+      if (scroller.scrollTop < 2) {
+        try {
+          scroller.scrollTo({ top: 48, behavior: "smooth" });
+        } catch {
+          scroller.scrollTop = 48;
+        }
+      }
+    }, 220);
+  });
+}
+
 
 function ensureOverlay() {
   let overlay = document.getElementById("sponsorOverlay");
@@ -117,6 +239,26 @@ function open() {
   document.body.classList.add("modal-open");
 
   window.__CF_SPONSOR_OPENED__ = true;
+
+  // ✅ NUEVO: aplica UX de scroll hint cuando ya está abierto
+  applySponsorScrollUX(overlay);
+}
+
+function cleanupSponsorPopupMedia() {
+  const overlay = document.getElementById("sponsorOverlay");
+  if (!overlay) return;
+
+  const videoBox = qs("#spVideoBox", overlay);
+  if (videoBox) {
+    videoBox.innerHTML = "";
+    videoBox.style.display = "none";
+  }
+
+  const hero = qs("#spHero", overlay);
+  if (hero) {
+    hero.removeAttribute("src");
+    hero.style.display = "block";
+  }
 }
 
 function close() {
@@ -125,6 +267,12 @@ function close() {
 
   overlay.classList.remove("is-open");
   overlay.setAttribute("aria-hidden", "true");
+
+  // ✅ NUEVO: limpia UX scroll hint
+  cleanupSponsorScrollUX(overlay);
+
+  // ✅ mata iframes/videos para liberar recursos
+  cleanupSponsorPopupMedia();
 
   document.body.style.overflow = __prevBodyOverflow;
   __prevBodyOverflow = "";
@@ -216,9 +364,7 @@ function setMedia(s, overlay) {
   const videoUrl = safeStr(s.video || s.tiktok || s.youtube || "");
 
   // ✅ NUEVO: popupImage primero (arte específico del popup)
-  const imgUrl = normalizePath(
-    s.popupImage || s.image || s.logo || s.banner || s.hero || ""
-  );
+  const imgUrl = normalizePath(s.popupImage || s.image || s.logo || s.banner || s.hero || "");
 
   if (videoBox) {
     videoBox.innerHTML = "";

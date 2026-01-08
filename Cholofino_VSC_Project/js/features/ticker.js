@@ -37,9 +37,11 @@ export function initTicker({ items, onOpen }) {
     .sort((a, b) => safeTs(b.actualizadoISO || b.fechaISO) - safeTs(a.actualizadoISO || a.fechaISO))[0];
 
   if (topBreaking && tickerWrap && tickerText) {
-    tickerWrap.style.display = "inline-flex";
-    tickerWrap.style.cursor = "pointer";
-    tickerText.textContent = topBreaking.titulo || "Última hora";
-    tickerWrap.addEventListener("click", () => onOpen(topBreaking.id));
+  tickerWrap.style.display = "inline-flex";
+  tickerWrap.style.cursor = "pointer";
+  tickerText.textContent = topBreaking.titulo || "Última hora";
+
+  // ✅ evita duplicados
+  tickerWrap.onclick = () => onOpen(topBreaking.id);
   }
 }

@@ -177,19 +177,22 @@ function buildTelLink(raw) {
 }
 
 function pickPoster(news) {
-  const sponsorPopupImage = news?.sponsor?.popupImage;
+  const FALLBACK = "assets/img/choloFinoLogo.png";
+
+  // Solo permitimos imágenes “pesadas” en ADS/sponsor (si tú quieres).
+  const isAd = !!(news?.__isAd || news?.esPatrocinado);
+
+  if (!isAd) return FALLBACK;
 
   const p =
-    sponsorPopupImage ||
+    news?.sponsor?.popupImage ||
     news?.sponsor?.image ||
     news?.sponsor?.logo ||
-    news?.thumbnail ||
-    news?.poster ||
-    news?.imagen ||
-    "assets/img/choloFinoLogo.png";
+    FALLBACK;
 
-  return String(p || "").trim().replace(/\\/g, "/") || "assets/img/choloFinoLogo.png";
+  return String(p || "").trim().replace(/\\/g, "/") || FALLBACK;
 }
+
 
 
 // ✅ handler global reemplazable para evitar duplicados
@@ -350,63 +353,45 @@ export function createModalController({
      ✅ VIDEO: DIRECT EMBED (TikTok/YT) + MP4
      - evita el "Ver video" gate
   ========================= */
-  const mountVideo = (news) => {
-    resetMedia();
+  /* =========================
+   ✅ VIDEO: ON-DEMAND (MEJOR PERFORMANCE)
+   - No crea iframes al abrir el modal
+   - Usa embedGate: poster + botón "Cargar"
+========================= */
+const mountVideo = (news) => {
+  resetMedia();
 
-    const v = String(news?.video || news?.sponsor?.video || "").trim();
-    if (!v) return;
+  const v = String(news?.video || news?.sponsor?.video || "").trim();
+  if (!v) {
+    // sin video: dejamos imagen normal
+    return;
+  }
 
-    const poster = pickPoster(news);
+  const poster = pickPoster(news);
 
-    if (img) img.style.display = "none";
+  // Si hay video, ocultamos la imagen “normal” del modal
+  if (img) img.style.display = "none";
 
-    // 1) archivo video => <video>
-    if (isFileVideo(v) && video && videoSource) {
-      videoSource.src = v;
-      video.style.display = "block";
-      try { video.load(); } catch {}
-      return;
-    }
+  // MP4/WEBM/OGG: igual lo podemos servir directo como <video>
+  // (si quieres también on-demand, lo pasamos por embedGate; esto es lo más simple)
+  if (isFileVideo(v) && video && videoSource) {
+    videoSource.src = v;
+    video.style.display = "block";
+    try { video.load(); } catch {}
+    return;
+  }
 
-    // 2) TikTok => iframe embed directo
-    const tkId = String(news?.tiktokId || "").trim() || getTikTokId(v);
-    if (tkId && embedBox) {
-      embedBox.style.display = "block";
-      embedBox.innerHTML = `
-        <iframe
-          src="https://www.tiktok.com/embed/v2/${encodeURIComponent(tkId)}"
-          title="${escapeHtml(news?.titulo || "TikTok")}"
-          allow="fullscreen; clipboard-write; encrypted-media"
-          allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      `;
-      return;
-    }
+  // TikTok/YT/otros: SIEMPRE por gate (on-demand)
+  const media = detectMedia(v, news?.tiktokId);
+  if (embedBox) {
+    embedBox.style.display = "block";
+    renderEmbedGate(embedBox, media, {
+      title: news?.titulo || "Video",
+      poster
+    });
+  }
+};
 
-    // 3) YouTube => iframe embed directo
-    const ytId = getYouTubeId(v);
-    if (ytId && embedBox) {
-      embedBox.style.display = "block";
-      embedBox.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0"
-          title="${escapeHtml(news?.titulo || "YouTube")}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      `;
-      return;
-    }
-
-    // 4) fallback: tu sistema actual (embedGate)
-    const media = detectMedia(v, news?.tiktokId);
-    if (embedBox) {
-      embedBox.style.display = "block";
-      renderEmbedGate(embedBox, media, { title: news?.titulo || "Video", poster });
-    }
-  };
 
   const mountSponsorExtras = (sponsor) => {
   resetSponsorExtras();

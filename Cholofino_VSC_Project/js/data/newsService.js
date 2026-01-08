@@ -26,11 +26,14 @@ function normalizeItem(n, idx) {
   const fecha = bestDateISO(n);
 
   const idRaw = String(n?.id || "").trim();
-  const id = idRaw || `${slugify(titulo || "noticia")}-${fecha ? Date.parse(fecha) : idx}`;
+  const ts = Date.parse(fecha || "") || 0;
+
+  const id = idRaw || `${slugify(titulo || "noticia")}-${ts || idx}`;
 
   return {
     ...n,
     id,
+    __ts: ts, // ✅ nuevo
     titulo,
     resumen: String(n?.resumen || "").trim(),
     contenido: String(n?.contenido || "").trim(),
@@ -47,14 +50,12 @@ function normalizeItem(n, idx) {
   };
 }
 
+
 function sortByDateDesc(items) {
-  items.sort((a, b) => {
-    const da = Date.parse(bestDateISO(a) || "") || 0;
-    const db = Date.parse(bestDateISO(b) || "") || 0;
-    return db - da;
-  });
+  items.sort((a, b) => (b?.__ts || 0) - (a?.__ts || 0));
   return items;
 }
+
 
 function extractArchiveMap(json) {
   // Soporta:
@@ -71,7 +72,7 @@ function extractArchiveMap(json) {
 export async function loadNews({ force = false } = {}) {
   if (_cacheFeed && !force) return _cacheFeed;
 
-  const r = await fetch(FEED_URL, { cache: "no-store" });
+  const r = await fetch(FEED_URL, { cache: "no-cache" });
   if (!r.ok) throw new Error(`No se pudo cargar ${FEED_URL} (status ${r.status})`);
 
   const json = await r.json();
@@ -92,7 +93,7 @@ export async function loadArchiveIndex({ force = false } = {}) {
   if (_cacheArchiveIndex && !force) return _cacheArchiveIndex;
 
   try {
-    const r = await fetch(ARCHIVE_INDEX_URL, { cache: "no-store" });
+    const r = await fetch(ARCHIVE_INDEX_URL, { cache: "no-cache" });
     if (!r.ok) {
       _cacheArchiveIndex = {};
       return _cacheArchiveIndex;
@@ -107,15 +108,18 @@ export async function loadArchiveIndex({ force = false } = {}) {
 }
 
 export async function loadArchiveMonth(ym, { force = false } = {}) {
-  const key = String(ym || "").trim();
+  let key = String(ym || "").trim();
   if (!key) return [];
+
+  // ✅ tolera error humano: si viene "2025-12.json", lo corrige
+  key = key.replace(/\.json$/i, "");
 
   if (!force && _cacheArchiveMonths.has(key)) return _cacheArchiveMonths.get(key);
 
   const url = `${ARCHIVE_DIR}/${encodeURIComponent(key)}.json`;
 
   try {
-    const r = await fetch(url, { cache: "no-store" });
+    const r = await fetch(url, { cache: "no-cache" });
     if (!r.ok) {
       _cacheArchiveMonths.set(key, []);
       return [];
@@ -130,6 +134,12 @@ export async function loadArchiveMonth(ym, { force = false } = {}) {
     return [];
   }
 }
+function hasFullBody(n) {
+  const body = String(n?.contenido || "").trim();
+  // Umbral simple: si no llega a esto, asumimos que es “feed liviano”
+  // Ajustable. 200-300 chars suele ser buen corte.
+  return body.length >= 280;
+}
 
 export async function loadById(id, { force = false } = {}) {
   const key = String(id || "").trim();
@@ -138,13 +148,29 @@ export async function loadById(id, { force = false } = {}) {
   // 1) Feed
   const feed = await loadNews({ force });
   const inFeed = getById(feed, key);
-  if (inFeed) return inFeed;
+
+  // Si el feed trae contenido completo, úsalo (no rompe tu flujo actual)
+  if (inFeed && hasFullBody(inFeed)) return inFeed;
 
   // 2) Archivo por índice (id -> YYYY-MM)
   const idx = await loadArchiveIndex({ force });
   const ym = idx[key];
-  if (!ym) return null;
+
+  // Si no hay índice para este id, devuelve lo que tengas del feed (si existe)
+  if (!ym) return inFeed || null;
 
   const monthItems = await loadArchiveMonth(ym, { force });
-  return getById(monthItems, key);
+  const inArchive = getById(monthItems, key);
+
+  // Si el archivo no lo tiene por alguna razón, devuelve feed
+  if (!inArchive) return inFeed || null;
+
+  // 3) Merge seguro:
+  // - Archivo gana para "contenido" (texto largo)
+  // - Feed puede ganar para thumbnail/poster si en archivo no está
+  return {
+    ...(inFeed || {}),
+    ...inArchive,
+    contenido: String(inArchive?.contenido || inFeed?.contenido || "").trim(),
+  };
 }

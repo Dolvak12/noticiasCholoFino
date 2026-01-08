@@ -1,4 +1,4 @@
-<!-- noticia.html (ARREGLADO con el patrón TOP + SIDEBAR, sin duplicados ni HTML suelto) -->
+<!-- noticia.html (MEJORADO sin romper tu arquitectura) -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -26,43 +26,131 @@
   <meta name="twitter:description" content="Noticia en Cholofino.">
   <meta name="twitter:image" content="assets/img/choloFinoLogo.png">
 
+  <!-- JSON-LD (se llena por JS) -->
+  <script id="ldArticle" type="application/ld+json">{}</script>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/section.css">
   <link rel="stylesheet" href="css/overrides-ui.css">
 
-
   <style>
+    /* Mantengo tu base, solo agrego “editorial feel” y módulos */
     .news-article {
       width: min(100% - 32px, 980px);
       margin: 0 auto;
       padding: 0 0 120px;
     }
-    .news-header {
-      margin-bottom: 14px;
-      text-align: left;
+
+    .news-header { margin-bottom: 14px; text-align: left; }
+
+    /* Breadcrumbs (editorial) */
+    .article-breadcrumbs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+      margin: 10px 0 6px;
+      color: var(--muted);
+      font-weight: 750;
+      font-size: 0.92rem;
     }
+    .article-breadcrumbs a{
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+    }
+    .article-breadcrumbs a:hover{
+      border-bottom-color: color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+    .crumb-sep{ opacity: 0.65; }
+
+    /* Título + lead (entradilla) */
+    .news-header h1{
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.35px;
+    }
+    .news-lead{
+      margin: 10px 0 0;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: color-mix(in srgb, var(--text) 88%, white);
+      font-weight: 650;
+      opacity: 0.98;
+    }
+
+    /* Meta “real” */
     .news-meta {
       color: var(--muted);
       font-size: 0.92rem;
       margin: 10px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
-    .news-content {
-      line-height: 1.6;
-      font-size: 1.02rem;
-      white-space: pre-line;
+    .meta-dot{ opacity: 0.55; }
+
+    /* Acciones editoriales */
+    .article-actions{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .article-actions .btn-mini{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .article-actions .btn-mini:active{ transform: translateY(1px) scale(0.99); }
+    .article-actions .hint{
+      color: var(--muted);
+      font-weight: 750;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* Trust block (tu JS lo llena) */
+    #newsTrust{
       margin-top: 14px;
     }
+
+    /* Contenido: párrafos reales */
+    .news-content {
+      line-height: 1.85;
+      font-size: 1.05rem;
+      margin-top: 14px;
+    }
+    .news-content p{
+      margin: 0 0 14px;
+    }
+    .news-content p:last-child{
+      margin-bottom: 0;
+    }
+
     .back-link {
       display: inline-block;
       margin-top: 24px;
-      padding: 8px 16px;
+      padding: 10px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       color: var(--primary);
-      font-weight: 800;
+      font-weight: 900;
       text-decoration: none;
     }
 
@@ -80,7 +168,6 @@
       box-shadow: var(--shadow-soft);
       min-width: 0;
     }
-
     .article-video-container iframe,
     .article-video-container video {
       width: 100%;
@@ -100,22 +187,125 @@
       display: block;
     }
 
-    /* Layout del artículo (si ya lo tienes en CSS, esto no estorba) */
+    .media-caption{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    /* Layout del artículo + sidebar */
     .article-grid{
       display: grid;
       gap: 16px;
       grid-template-columns: 1fr;
-      margin-top: 14px;
+      margin-top: 16px;
+
+      /* Reorden en mobile SIN tocar DOM */
+      grid-template-areas:
+        "media"
+        "body";
     }
+    .article-body{ grid-area: body; }
+    .article-side{ grid-area: media; }
+
     @media (min-width: 900px){
       .article-grid{
         grid-template-columns: 1.2fr .8fr;
+        grid-template-areas: "body media";
         align-items: start;
       }
       .article-side{
         position: sticky;
         top: 16px;
       }
+      .article-side .ad{
+        margin-bottom: 14px;
+      }
+    }
+
+    /* Relacionadas */
+    .related{
+      margin-top: 26px;
+      border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      padding-top: 18px;
+    }
+    .related h3{
+      margin: 0 0 12px;
+      letter-spacing: -0.2px;
+    }
+    .related-list{
+      display: grid;
+      gap: 10px;
+    }
+    .related-item{
+      display:flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      text-decoration: none;
+      color: inherit;
+    }
+    .related-item:hover{
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+      border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+    }
+    .related-title{
+      font-weight: 900;
+      letter-spacing: -0.15px;
+      line-height: 1.2;
+    }
+    .related-meta{
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    /* Pager anterior/siguiente */
+    .article-pager{
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 700px){
+      .article-pager{ grid-template-columns: 1fr 1fr; }
+    }
+    .pager-link{
+      display:flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      text-decoration: none;
+      color: inherit;
+      min-height: 70px;
+    }
+    .pager-link:hover{
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .pager-kicker{
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 0.9rem;
+    }
+    .pager-title{
+      font-weight: 900;
+      letter-spacing: -0.15px;
+      line-height: 1.2;
+    }
+    .pager-link[aria-disabled="true"]{
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.12);
     }
   </style>
 
@@ -183,14 +373,51 @@
   </section>
 
   <!-- ✅ SOLO 1 main con SOLO 1 set de IDs -->
-  <main class="news-article">
+  <main class="news-article" role="main">
     <article class="news-header">
+      <!-- Breadcrumbs editorial -->
+      <nav id="breadcrumbs" class="article-breadcrumbs" aria-label="Ruta de navegación"></nav>
+
       <h1 id="newsTitle"></h1>
+
+      <!-- Lead/entradilla -->
+      <p id="newsLead" class="news-lead"></p>
+
+      <!-- Meta “real” (se llena por JS) -->
       <div id="newsMeta" class="news-meta"></div>
 
+      <!-- Acciones editoriales -->
+      <div class="article-actions" aria-label="Acciones del artículo">
+        <button id="shareBtn" class="btn-mini" type="button">Compartir</button>
+        <button id="copyBtn" class="btn-mini" type="button">Copiar link</button>
+        <button id="printBtn" class="btn-mini" type="button">Imprimir</button>
+        <span id="readingTime" class="hint"></span>
+      </div>
+
+      <!-- Trust (tu JS lo llena, aquí lo anclamos para control visual) -->
+      <div id="newsTrust"></div>
+
       <div class="article-grid">
-        <section class="article-body">
+        <section class="article-body" aria-label="Contenido">
           <div id="newsText" class="news-content"></div>
+
+          <!-- Pager -->
+          <nav class="article-pager" aria-label="Navegación entre noticias">
+            <a id="prevArticle" class="pager-link" href="#" aria-disabled="true">
+              <span class="pager-kicker">← Anterior</span>
+              <span class="pager-title" id="prevTitle">No disponible</span>
+            </a>
+            <a id="nextArticle" class="pager-link" href="#" aria-disabled="true">
+              <span class="pager-kicker">Siguiente →</span>
+              <span class="pager-title" id="nextTitle">No disponible</span>
+            </a>
+          </nav>
+
+          <!-- Relacionadas -->
+          <section class="related" aria-label="Más noticias">
+            <h3>Más noticias</h3>
+            <div id="newsRelated" class="related-list"></div>
+          </section>
         </section>
 
         <aside class="article-side article-media" aria-label="Publicidad y contenido multimedia">
@@ -204,6 +431,7 @@
 
           <!-- Host de media (video/iframe/imagen) -->
           <div id="newsMediaHost" class="article-video-container" data-role="media-host"></div>
+          <p id="newsMediaCaption" class="media-caption"></p>
         </aside>
       </div>
     </article>
@@ -268,4 +496,3 @@
   <script type="module" src="js/noticia.js"></script>
 </body>
 </html>
-
