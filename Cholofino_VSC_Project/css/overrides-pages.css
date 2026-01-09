@@ -1,0 +1,663 @@
+/* =========================
+   overrides-pages.css
+   - Excepciones por página + “tails” finales
+   - Se carga AL FINAL
+========================= */
+/* =========================================================
+   FIX contacto.html — .btn-primary NO debe heredar el “ULTRA CTA”
+   (aplica SOLO en la página Contacto)
+   Pegar AL FINAL de overrides-ui.css
+========================================================= */
+
+body[data-category="Contacto"] .btn-primary,
+body[data-category="Contacto"] a.btn-primary{
+  /* estilo simple y consistente con tu sistema */
+  position: static !important;
+  isolation: auto !important;
+
+  background: var(--primary) !important;
+  border: 1px solid rgba(37, 99, 235, 0.40) !important;
+  color: #fff !important;
+
+  border-radius: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+
+  box-shadow: var(--shadow-soft) !important;
+  filter: none !important;
+  transform: none !important;
+  background-clip: border-box !important;
+}
+
+/* elimina brillos/pseudo-elementos del ULTRA CTA */
+body[data-category="Contacto"] .btn-primary::before,
+body[data-category="Contacto"] .btn-primary::after,
+body[data-category="Contacto"] a.btn-primary::before,
+body[data-category="Contacto"] a.btn-primary::after{
+  content: none !important;
+  display: none !important;
+}
+
+/* hover/active normales en Contacto */
+body[data-category="Contacto"] .btn-primary:hover,
+body[data-category="Contacto"] a.btn-primary:hover{
+  background: #1d4ed8 !important;
+  border-color: rgba(29, 78, 216, 0.65) !important;
+  transform: translateY(-1px) !important;
+}
+
+body[data-category="Contacto"] .btn-primary:active,
+body[data-category="Contacto"] a.btn-primary:active{
+  transform: translateY(0) !important;
+}
+
+/* =========================================================
+   FIX: CTA sidebar (Cotizar WhatsApp) NO se corta en desktop
+   Target exacto: .sidebar-box.cta-card (tu caso real)
+   Pegar AL FINAL de overrides-ui.css
+========================================================= */
+
+.sidebar-box.cta-card{
+  /* Quita el “corte” */
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+
+  /* Si el layout del sidebar es GRID con filas fijas (muy común),
+     esto hace que el card pueda “ocupar más alto” sin tocar el resto. */
+  grid-row: span 2;
+  align-self: stretch;
+  padding-bottom: 16px;
+}
+
+/* La fila de CTAs: que pueda envolver o apilarse */
+.sidebar-box.cta-card .cta-row{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* En sidebar angosto (como tu 328px), apílalos para que no se apachurren */
+.sidebar-box.cta-card .cta-row > a{
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+}
+/* =========================================================
+   FIX DEFINITIVO: Sidebar-box NO se recortan (todos)
+   - Igual filosofía que tu fix de WhatsApp CTA
+   - Cubre .sidebar, .news-side, .article-side, aside, etc.
+   - Pegar AL FINAL ABSOLUTO
+========================================================= */
+
+@media (min-width: 900px){
+
+  /* 1) El contenedor REAL que tenga sidebar-box NO debe cortar altura */
+  :where(.sidebar, .news-side, .article-side, aside):has(.sidebar-box){
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+
+    /* si venía como grid con filas fijas, lo “normalizamos” */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+  }
+
+  /* 2) Cada sidebar-box debe crecer según contenido */
+  :where(.sidebar-box){
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+
+    /* por si estaba dentro de un grid con spans raros */
+    grid-row: auto !important;
+  }
+
+  /* 3) Si algún hijo estaba limitando altura o clamp */
+  :where(.sidebar-box, .sidebar-box *){
+    max-height: none !important;
+  }
+
+  /* 4) Por si había “line clamp” en textos dentro del sidebar */
+  :where(.sidebar-box p, .sidebar-box li){
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    display: block !important;
+  }
+}
+
+
+/* =========================================
+   FIX: En noticia, usa el grid editorial nuevo (gana a section.css)
+========================================= */
+.page-article .article-grid{
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+  grid-template-areas:
+    "media"
+    "body";
+}
+
+.page-article .article-body{ grid-area: body; }
+.page-article .article-side{ grid-area: media; }
+
+@media (min-width: 900px){
+  .page-article .article-grid{
+    grid-template-columns: 1.2fr .8fr;
+    grid-template-areas: "body media";
+    align-items: start;
+  }
+  .page-article .article-side{
+    position: sticky;
+    top: 16px;
+  }
+}
+/* =========================================================
+   CLEAN PATCH (FINAL) — correcciones mínimas
+   Pegar AL FINAL ABSOLUTO
+========================================================= */
+
+/* 1) FIX: tu proyecto usa "no-dark" como LIGHT (no data-theme="light") */
+:root:not([data-theme="dark"]) .ad__label{
+  background: rgba(2, 6, 23, 0.04) !important;
+  border: 1px solid rgba(2, 6, 23, 0.10) !important;
+  color: rgba(2, 6, 23, 0.72) !important;
+}
+
+
+
+/* 3) FOCUS: regla única y definitiva (evita 3-4 variantes dispersas) */
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  outline: none;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--ring-soft);
+}
+:root[data-theme="dark"] :where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  box-shadow: var(--ring-soft-dark);
+}
+
+/* 4) PERFORMANCE: evita content-visibility en footer (y ajusta tamaños) */
+#newsGrid,
+.news-grid{
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+.sidebar{
+  content-visibility: auto;
+  contain-intrinsic-size: 600px;
+}
+/* =========================================================
+   NOTICIA — PAGER V2 (ANTI-ROJO / ANTI-LECHOSO)
+   - Fuerza fondos neutros (no usa --surface)
+   - Mata gradientes/overlays que dejan “lechoso”
+   - Selectores más amplios (para que sí pegue)
+========================================================= */
+
+:root{
+  --pager-accent: 185, 28, 28; /* tu rojo (solo para borde/hover) */
+  --pager-bg-light: rgba(255,255,255,0.94);
+  --pager-bd-light: rgba(2,6,23,0.12);
+  --pager-tx-light: rgba(2,6,23,0.92);
+
+  --pager-bg-dark: rgba(255,255,255,0.06);
+  --pager-bd-dark: rgba(255,255,255,0.14);
+}
+
+/* 1) Contenedor: que no pinte rojo detrás */
+:where(.page-article, .news-article, body):where(:has(.pager), :has(.article-pager), :has(.pager-nav), :has(.pagination), :has(#pager), :has(#articlePager))
+  :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination){
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* 2) Botones/links del pager: neutral, sin gradientes, sin “lechoso” */
+:where(.page-article, .news-article, body)
+  :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination)
+  :where(a, button){
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  min-height: 50px !important;
+  padding: 12px 14px !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+  text-decoration: none !important;
+
+  /* CLAVE: mata rojo/gradientes/placas */
+  background: var(--pager-bg-light) !important;
+  background-image: none !important;
+  border: 1px solid var(--pager-bd-light) !important;
+  color: var(--pager-tx-light) !important;
+
+  opacity: 1 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+
+  box-shadow: 0 10px 22px rgba(2,6,23,0.10) !important;
+
+  /* no cortar texto */
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.15 !important;
+}
+
+/* Dark */
+:root[data-theme="dark"]
+  :where(.page-article, .news-article, body)
+  :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination)
+  :where(a, button){
+  background: var(--pager-bg-dark) !important;
+  border-color: var(--pager-bd-dark) !important;
+  color: var(--text) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.42) !important;
+}
+
+/* Hover: acento sutil (borde), NO relleno rojo */
+@media (hover:hover){
+  :where(.page-article, .news-article, body)
+    :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination)
+    :where(a, button):hover{
+    transform: translateY(-1px);
+    border-color: rgba(var(--pager-accent), 0.55) !important;
+    box-shadow: 0 16px 40px rgba(2,6,23,0.12) !important;
+  }
+}
+
+/* Disabled / No disponible */
+:where(.page-article, .news-article, body)
+  :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination)
+  :where(
+    a[aria-disabled="true"], a.disabled, a.is-disabled, a:not([href]), a[href="#"], a[href=""],
+    button[disabled], button.disabled, button.is-disabled
+  ){
+  opacity: 0.55 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+  border-style: dashed !important;
+}
+/* =========================================================
+   NOTICIA — PAGER DESKTOP COMPACT (sin tocar móvil)
+   - Reduce tamaño SOLO en PC
+   - Mantiene móvil igual (tus 50px + 12/14)
+   - Pegar AL FINAL ABSOLUTO
+========================================================= */
+
+@media (min-width: 900px){
+
+  :where(.page-article, .news-article, body)
+    :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination)
+    :where(a, button){
+
+    /* más pequeño en PC */
+    min-height: 40px !important;     /* antes 50 */
+    padding: 9px 12px !important;    /* antes 12 14 */
+    border-radius: 14px !important;  /* antes 18 */
+    gap: 8px !important;             /* antes 10 */
+
+    /* tipografía un poco más compacta */
+    font-size: 0.95rem !important;
+    line-height: 1.1 !important;
+
+    /* sombra un poco menos “alta” (se ve más fino en desktop) */
+    box-shadow: 0 8px 18px rgba(2,6,23,0.10) !important;
+  }
+
+  /* Si tienes un texto secundario dentro del botón (por ejemplo span pequeño),
+     lo compactamos levemente sin afectar contenido principal */
+  :where(.page-article, .news-article, body)
+    :where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager, .post-navigation, .nav-links, .article-pagination)
+    :where(a, button)
+    :where(small, .muted, .sub, .meta){
+    font-size: 0.82em !important;
+  }
+}
+/* =========================================================
+   BREADCRUMBS FIX — títulos largos sin romper layout (PC + móvil)
+   - Mantiene 1 línea (alto estable)
+   - El último crumb se trunca con "…"
+========================================================= */
+
+#breadcrumbs.article-breadcrumbs,
+nav.article-breadcrumbs{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* CLAVE para que el flex pueda truncar bien */
+  min-width: 0;
+
+  /* evita que “se salga” por los bordes */
+  max-width: 100%;
+  box-sizing: border-box;
+
+  /* aire lateral para que no “choque” con el borde */
+  padding-inline: 6px;
+
+  /* por defecto: no crece en alto */
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* Links y separadores: no deben encogerse */
+#breadcrumbs.article-breadcrumbs > a,
+nav.article-breadcrumbs > a,
+#breadcrumbs.article-breadcrumbs .crumb-sep,
+nav.article-breadcrumbs .crumb-sep{
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* El último crumb (título de la noticia): ocupa el espacio restante y se trunca */
+#breadcrumbs.article-breadcrumbs [aria-current="page"],
+nav.article-breadcrumbs [aria-current="page"]{
+  flex: 1 1 auto;     /* que use “el resto” */
+  min-width: 0;       /* CLAVE: permite encogerse dentro del flex */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Si tus breadcrumbs están dentro de un parent que recorta, esto ayuda */
+#breadcrumbs.article-breadcrumbs,
+nav.article-breadcrumbs{
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* PREVIEW inline (cards + hero): se ve, pero NO se interactúa.
+   Así cualquier tap/click abre el modal (lo maneja .news-card / hero). */
+.media-preview [data-role="preview"],
+.media-preview [data-role="preview"] * {
+  pointer-events: none;
+}
+/* =========================================================
+   FIX: fades del navbar NO deben tapar/cortar texto (mobile)
+   - Deja el efecto “fade” sin comerse letras
+========================================================= */
+@media (max-width: 520px){
+
+  /* 1) Si tenías mask-image, desactívalo (ese sí corta texto) */
+  .navbar{
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+
+    position: relative !important;
+
+    /* 2) Deja “zona segura” para que el texto no quede bajo el fade */
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+
+    /* opcional pero recomendable: que el scroll respete esa zona */
+    scroll-padding-left: 22px;
+    scroll-padding-right: 22px;
+  }
+
+  /* 3) Los fades deben ir DETRÁS de los links */
+  .navbar::before,
+  .navbar::after{
+    z-index: 0 !important;
+  }
+
+  .navbar a{
+    position: relative !important;
+    z-index: 1 !important;
+  }
+}
+/* =========================================================
+   SPONSOR MODAL — SCROLL HINT (CSS ONLY) [MÓVIL/TÁCTIL]
+   - Solo se verá en móvil / touch
+   - No toca HTML/JS
+========================================================= */
+@media (hover: none), (pointer: coarse), (max-width: 768px){
+
+  :where(#sponsorOverlay.modal-overlay.is-sponsor, .modal-overlay.is-sponsor) .modal-media{
+    position: relative;
+  }
+
+  /* Degradado abajo (indica que hay contenido por ver) */
+  :where(#sponsorOverlay.modal-overlay.is-sponsor, .modal-overlay.is-sponsor) .modal-media::before{
+    content:"";
+    position:absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,0.35) 55%,
+      rgba(0,0,0,0.55) 100%
+    );
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  /* “Pill” con texto: Desliza ↓ */
+  :where(#sponsorOverlay.modal-overlay.is-sponsor, .modal-overlay.is-sponsor) .modal-media::after{
+    content:"Desliza ↓";
+    position:absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    border-radius: 999px;
+
+    background: rgba(2,6,23,0.58);
+    border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(10px);
+
+    color: rgba(255,255,255,0.96);
+    font-weight: 900;
+    font-size: 0.78rem;
+    letter-spacing: 0.2px;
+
+    box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+    pointer-events: none;
+
+    animation: spScrollHint 1.35s ease-in-out infinite;
+  }
+
+  @keyframes spScrollHint{
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.95; }
+    50%      { transform: translateX(-50%) translateY(6px); opacity: 0.75; }
+  }
+
+  /* Respeta usuarios con reducción de movimiento */
+  @media (prefers-reduced-motion: reduce){
+    :where(#sponsorOverlay.modal-overlay.is-sponsor, .modal-overlay.is-sponsor) .modal-media::after{
+      animation: none !important;
+    }
+  }
+
+  /* Si el overlay marca que ya hubo scroll, apagamos el hint */
+  :where(#sponsorOverlay.modal-overlay.is-sponsor.has-scrolled, .modal-overlay.is-sponsor.has-scrolled) .modal-media::before,
+  :where(#sponsorOverlay.modal-overlay.is-sponsor.has-scrolled, .modal-overlay.is-sponsor.has-scrolled) .modal-media::after{
+    opacity: 0 !important;
+  }
+}
+
+/* (Opcional) Kill-switch desktop, por si en algún otro CSS quedó un hint suelto */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px){
+  :where(#sponsorOverlay.modal-overlay.is-sponsor, .modal-overlay.is-sponsor) .modal-media::before,
+  :where(#sponsorOverlay.modal-overlay.is-sponsor, .modal-overlay.is-sponsor) .modal-media::after{
+    content: none !important;
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+/* =========================================================
+   TOPBAR COMPACT PACK — reduce altura del bloque superior
+   - Mantiene "Última actualización"
+   - Desktop: 1 fila (sin wrap) + recorte suave
+   - Mobile: permite wrap normal
+========================================================= */
+
+/* Base: todo más compacto */
+.topbar-inner{
+  padding: 6px 0 !important;     /* antes 8px */
+  gap: 8px !important;           /* antes 10px */
+  font-size: 0.86rem !important; /* antes 0.92rem */
+  line-height: 1.15 !important;
+}
+
+.topbar-left{
+  gap: 8px !important;
+}
+
+.topbar-pill{
+  padding: 4px 8px !important;   /* antes 5px 10px */
+  gap: 6px !important;           /* antes 8px */
+}
+
+.breaking-dot{
+  width: 8px !important;         /* antes 10px */
+  height: 8px !important;
+}
+
+/* Botones/links del topbar más “bajos” */
+.topbar-link{
+  padding: 4px 8px !important;   /* antes 6px 10px */
+  min-height: 30px !important;   /* evita “alto” innecesario */
+}
+
+/* Botón tema: igual de visible pero más compacto */
+.theme-btn{
+  min-width: 38px !important;    /* antes 42px */
+  height: 30px !important;       /* antes 34px */
+  padding: 0 8px !important;
+}
+
+/* DESKTOP: evita que el topbar crezca a 2 filas */
+@media (min-width: 720px){
+  .topbar-inner{ flex-wrap: nowrap !important; }
+  .topbar-left{  flex-wrap: nowrap !important; min-width: 0 !important; }
+
+  /* Si "Última actualización" es largo, que NO empuje a 2 líneas */
+  .topbar-pill{
+    min-width: 0 !important;
+    max-width: 58vw !important;
+    overflow: hidden !important;
+
+    /* recorte suave (mejor que “cortar feo”) */
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+            mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+
+  .topbar-right{ flex: 0 0 auto !important; }
+}
+
+/* MÓVIL: sigue permitiendo wrap para que no se esconda nada */
+@media (max-width: 560px){
+  .topbar-inner{
+    padding: 6px 0 !important;
+    font-size: 0.84rem !important;
+  }
+}
+/* EXTRA: compacta SOLO en móvil (sin tocar desktop) */
+@media (max-width: 719px){
+  header{ padding: 10px 0 !important; }      /* compacto en móvil */
+  nav .navbar{ padding: 8px 0 !important; }  /* compacto en móvil */
+
+  #logo{ width: 48px !important; height: 48px !important; }
+  header h1{ font-size: 1.08rem !important; }
+  header h2{ font-size: 0.88rem !important; }
+}
+
+/* (opcional) aún más compacto en pantallas muy pequeñas */
+@media (max-width: 420px){
+  header{ padding: 8px 0 !important; }
+  nav .navbar{ padding: 6px 0 !important; }
+
+  #logo{ width: 44px !important; height: 44px !important; }
+  header h1{ font-size: 1.02rem !important; }
+  header h2{ font-size: 0.84rem !important; }
+}
+/* =========================================================
+   FINAL TAIL (DEJAR AL FINAL ABSOLUTO)
+   - Limpia conflictos sin tocar HTML/JS
+========================================================= */
+
+/* 1) Tema: tu sitio usa data-theme="light"/"dark" (no inventar otros) */
+:root[data-theme="light"]{ color-scheme: light; }
+:root[data-theme="dark"]{  color-scheme: dark;  }
+
+
+
+/* 3) Focus visible: una sola verdad (por tema) */
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  outline: none;
+  position: relative;
+  z-index: 5;
+}
+:root[data-theme="light"] :where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  box-shadow: 0 0 0 4px rgba(2,6,23,0.12);
+}
+:root[data-theme="dark"] :where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible{
+  box-shadow: 0 0 0 4px rgba(34,211,238,0.20);
+}
+
+/* 4) Navbar fades: nunca deben tapar texto */
+@media (max-width: 520px){
+  .navbar{
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+    scroll-padding-left: 22px;
+    scroll-padding-right: 22px;
+  }
+  .navbar::before,
+  .navbar::after{ z-index: 0 !important; }
+  .navbar a{ position: relative !important; z-index: 1 !important; }
+}
+
+/* 5) Sidebar: nunca recortar contenido por altura fija (desktop) */
+@media (min-width: 900px){
+  .sidebar{
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .sidebar-box{
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* 6) Performance: content-visibility solo donde aporta (NO en footer) */
+#newsGrid,
+.news-grid{
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+
+/* Si quieres, deja sidebar con content-visibility, pero NO es obligatorio:
+.sidebar{
+  content-visibility: auto;
+  contain-intrinsic-size: 600px;
+}
+*/
+
+/* 7) Pager neutral: evita “rojo/lechoso” por herencias */
+:where(.pager, .article-pager, .pager-nav, .pagination, #pager, #articlePager)
+  :where(a, button){
+  background-image: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+/* SAFETY: nunca aplicar content-visibility al footer */
+footer{
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+}

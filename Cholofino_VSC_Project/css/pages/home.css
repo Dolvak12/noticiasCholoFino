@@ -150,3 +150,121 @@
   30%{ box-shadow: 0 0 0 4px rgba(37,99,235,0.25); transform: translateY(-1px); }
   100%{ box-shadow: 0 0 0 0 rgba(37,99,235,0.0); transform: translateY(0); }
 }
+/* =========================================================
+   HOME/HERO — Mobile polish (ADD-ON)
+   Pegar AL FINAL de: css/pages/home.css
+   - Solo afecta móviles / pantallas pequeñas
+   - No cambia PC
+========================================================= */
+
+/* 1) Evita “hover” raro en touch + tap highlight */
+@media (hover: none){
+  .hero{ -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .hero:hover .hero-media img{ transform: none; opacity: 0.98; }
+}
+
+/* 2) Ajustes generales para móvil (<= 920px ya es tu breakpoint) */
+@media (max-width: 920px){
+  .hero{
+    border-radius: 22px;              /* un poco menos para móvil */
+  }
+
+  .hero-grid{
+    gap: 12px;
+    padding: 12px;
+  }
+
+  /* Media: mejor proporción y consistencia visual */
+  .hero-media{
+    min-height: 0;                    /* libera el min-height fijo */
+    aspect-ratio: 16 / 9;             /* mantiene look tipo “card hero” */
+    border-radius: 16px;
+  }
+
+  .hero-media img{
+    display: block;                   /* evita espacios raros */
+    transform: translateZ(0);         /* suaviza render en algunos móviles */
+  }
+
+  .hero-body{
+    gap: 8px;
+    padding: 2px 2px;                 /* reduce “aire” lateral */
+  }
+
+  .hero-body h2{
+    font-size: 1.12rem;               /* ligeramente menor */
+    line-height: 1.18;
+    -webkit-line-clamp: 2;            /* más escaneable en móvil */
+  }
+
+  .hero-body p{
+    font-size: 0.98rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 3;
+    max-width: 100%;
+  }
+
+  /* Meta: deja respirar y evita que se “corte” demasiado */
+  .hero-meta{
+    font-size: 0.88rem;
+    line-height: 1.25;
+    white-space: normal;              /* permite 2 líneas si hace falta */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Acciones: más cómodas al tacto */
+  .hero-actions{
+    gap: 8px;
+  }
+
+  .hero-actions :where(a, button){
+    min-height: 42px;                 /* tap target */
+  }
+
+  /* Si tus acciones son 2 botones/links, en móvil se ven mejor en bloque */
+  .hero-actions :where(a, button){
+    flex: 1 1 160px;
+  }
+}
+
+/* 3) Extra-tight phones */
+@media (max-width: 520px){
+  .hero{
+    border-radius: 20px;
+  }
+  .hero-grid{
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .hero-media{
+    aspect-ratio: 4 / 3;              /* un poco más “alto” para pantallas cortas */
+    border-radius: 14px;
+  }
+
+  .hero-body h2{
+    font-size: 1.06rem;
+  }
+
+  .hero-body p{
+    font-size: 0.95rem;
+  }
+}
+
+/* 4) Accesibilidad: foco visible (sin tocar desktop) */
+@media (max-width: 920px){
+  .hero:focus-visible{
+    outline: none;
+    box-shadow: var(--shadow-soft), var(--focus-ring);
+  }
+}
+
+/* 5) Respeta usuarios con reducción de movimiento */
+@media (prefers-reduced-motion: reduce){
+  .hero-media img{
+    transition: none !important;
+  }
+}
