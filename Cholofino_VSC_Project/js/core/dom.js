@@ -118,3 +118,100 @@ export function mountTikTok(hostEl, url) {
     </div>
   `;
 }
+// ===== ADD-ON: cinturones de seguridad (NO rompe lo existente) =====
+
+/**
+ * Convierte cualquier input a string seguro (sin null/undefined)
+ * y permite recortar longitud para evitar payloads gigantes.
+ */
+export function safeText(v, { max = 5000 } = {}) {
+  const s = String(v ?? "");
+  return s.length > max ? s.slice(0, max) : s;
+}
+
+/**
+ * URL segura para atributos src/href.
+ * - Permite: http, https
+ * - Permite rutas relativas (/..., ./..., ../..., assets/..., data/...)
+ * - Bloquea: javascript:, data:, vbscript:, file:
+ */
+export function safeUrl(raw, { allowRelative = true } = {}) {
+  const s = String(raw ?? "").trim();
+  if (!s) return "";
+
+  const lower = s.toLowerCase();
+
+  // Bloqueos directos
+  if (
+    lower.startsWith("javascript:") ||
+    lower.startsWith("data:") ||
+    lower.startsWith("vbscript:") ||
+    lower.startsWith("file:")
+  ) return "";
+
+  // Bloquea protocol-relative (//evil.com)
+  if (s.startsWith("//")) return "";
+
+  // Permite anclas y queries "solas"
+  if (allowRelative) {
+    if (s.startsWith("#")) return s;
+    if (s.startsWith("?")) return s;
+
+    // Rutas relativas típicas y absolutas del sitio
+    if (s.startsWith("/") || s.startsWith("./") || s.startsWith("../")) return s;
+    if (/^(assets|data)\//i.test(s)) return s;
+
+    // Relativo "simple" (contacto.html, noticia.html?id=..., seccion/x.html, etc.)
+    // Regla: no permitir ":" para evitar esquemas raros.
+    if (!s.includes(":")) return s;
+  }
+
+  // Absolutas http/https
+  try {
+    const u = new URL(s);
+    if (u.protocol === "http:" || u.protocol === "https:") return u.toString();
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+
+/** Limpia un nodo sin usar innerHTML */
+export function clearEl(el) {
+  if (!el) return;
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+/** Setea texto sin innerHTML */
+export function setText(el, v, opts) {
+  if (!el) return;
+  el.textContent = safeText(v, opts);
+}
+
+/**
+ * Set seguro de atributo href/src con allowlist de URL.
+ * Si no es válido, quita el atributo.
+ */
+export function setSafeUrlAttr(el, attr, url, options) {
+  if (!el) return;
+  const clean = safeUrl(url, options);
+  if (!clean) el.removeAttribute(attr);
+  else el.setAttribute(attr, clean);
+}
+
+/**
+ * ID seguro para data-id / query.
+ * - alfanumérico, guion, underscore, punto
+ * - recorta longitud
+ */
+export function safeId(raw, { max = 120 } = {}) {
+  const s = String(raw ?? "").trim();
+  if (!s) return "";
+  const cleaned = s
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9._-]+/g, "-")
+    .replace(/(^-+|-+$)/g, "")
+    .slice(0, max);
+  return cleaned;
+}

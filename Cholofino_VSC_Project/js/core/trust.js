@@ -1,5 +1,5 @@
 // js/core/trust.js
-import { escapeHtml } from "./dom.js";
+import { clearEl, setText } from "./dom.js";
 
 function norm(s) {
   return String(s || "")
@@ -25,13 +25,28 @@ function fmt(iso) {
   }
 }
 
-function estadoBadge(estadoRaw) {
+function estadoBadgeClass(estadoRaw) {
   const e = norm(estadoRaw);
   if (!e) return "";
   if (e.includes("confirm")) return "badge badge--confirmado";
   if (e.includes("actualiz")) return "badge badge--actualizado";
   if (e.includes("desarroll") || e.includes("en desarrollo")) return "badge badge--en_desarrollo";
   return "badge";
+}
+
+function trustLine(label, value) {
+  const line = document.createElement("div");
+  line.className = "trust__line";
+
+  const strong = document.createElement("strong");
+  strong.textContent = `${label}: `;
+
+  const span = document.createElement("span");
+  span.textContent = String(value ?? "");
+
+  line.appendChild(strong);
+  line.appendChild(span);
+  return line;
 }
 
 export function renderTrustBlock(el, news) {
@@ -42,14 +57,36 @@ export function renderTrustBlock(el, news) {
   const publicadoISO = news?.fechaISO || "";
   const actualizadoISO = news?.actualizadoISO || "";
 
-  const estadoCls = estadoBadge(estado);
+  clearEl(el);
 
-  el.innerHTML = `
-    <div class="trust">
-      ${estado ? `<span class="${escapeHtml(estadoCls)}">Estado: ${escapeHtml(estado)}</span>` : ""}
-      ${publicadoISO ? `<div class="trust__line"><strong>Publicado:</strong> ${escapeHtml(fmt(publicadoISO))}</div>` : ""}
-      ${actualizadoISO ? `<div class="trust__line"><strong>Actualizado:</strong> ${escapeHtml(fmt(actualizadoISO))}</div>` : ""}
-      ${fuente ? `<div class="trust__line"><strong>Fuente:</strong> <span class="trust__source">${escapeHtml(fuente)}</span></div>` : ""}
-    </div>
-  `;
+  const wrap = document.createElement("div");
+  wrap.className = "trust";
+
+  if (estado) {
+    const badge = document.createElement("span");
+    badge.className = estadoBadgeClass(estado) || "badge";
+    badge.textContent = `Estado: ${String(estado)}`;
+    wrap.appendChild(badge);
+  }
+
+  if (publicadoISO) wrap.appendChild(trustLine("Publicado", fmt(publicadoISO)));
+  if (actualizadoISO) wrap.appendChild(trustLine("Actualizado", fmt(actualizadoISO)));
+
+  if (fuente) {
+    const line = document.createElement("div");
+    line.className = "trust__line";
+
+    const strong = document.createElement("strong");
+    strong.textContent = "Fuente: ";
+
+    const source = document.createElement("span");
+    source.className = "trust__source";
+    setText(source, fuente, { max: 500 });
+
+    line.appendChild(strong);
+    line.appendChild(source);
+    wrap.appendChild(line);
+  }
+
+  el.appendChild(wrap);
 }

@@ -4,10 +4,10 @@ import { initReadMode } from "./features/readMode.js";
 import { initScrollTop } from "./features/scrollTop.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ✅ bandera para evitar doble bootstrap
   window.__CF_BOOTSTRAPPED__ = true;
 
-  initTheme();
-  initReadMode();
-  initScrollTop();
+  try { initTheme(); } catch {}
+  try { initReadMode(); } catch {}
+  try { initScrollTop(); } catch {}
 });
+

@@ -661,3 +661,167 @@ footer{
   content-visibility: visible !important;
   contain-intrinsic-size: auto !important;
 }
+/* =========================================================
+   LEGAL + SOBRE — TIPOGRAFÍA RESPONSIVE + WRAP SEGURO
+   Aplica SOLO a:
+   - privacy.html (Privacidad)
+   - terminos.html (Terminos)
+   - ads-policy.html (AdsPolicy)
+   - sobre.html (Sobre)
+   Pegar AL FINAL ABSOLUTO de overrides-pages.css
+========================================================= */
+
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+){
+  /* Mejor hyphenation en ES (si el navegador lo soporta) */
+  hyphens: auto;
+}
+
+/* 1) Escala de texto + largo de línea (PC) */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) main.page .content{
+  /* Base legible y estable */
+  font-size: clamp(15px, 0.9vw + 11px, 16.2px);
+  line-height: 1.75;
+
+  /* Evita líneas eternas en desktop (mejor lectura) */
+  max-width: 78ch;
+  width: 100%;
+  justify-self: start;
+
+  /* Previene desbordes por cadenas largas */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* En móvil, no limites el ancho */
+@media (max-width: 1020px){
+  :where(
+    body[data-category="Privacidad"],
+    body[data-category="Terminos"],
+    body[data-category="AdsPolicy"],
+    body[data-category="Sobre"]
+  ) main.page .content{
+    max-width: none;
+    line-height: 1.68;
+  }
+}
+
+/* 2) Títulos: mejor “wrap” y tamaños fluidos */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) .section-title h2{
+  font-size: clamp(1.22rem, 1.2vw + 0.95rem, 1.65rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Subtítulos de cards */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) .sidebar-box h3{
+  font-size: clamp(0.98rem, 0.5vw + 0.9rem, 1.08rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Header titles (por si el h1 es largo, ej. Sobre) */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) .brand-titles h1,
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) .brand-titles h2{
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* 3) Párrafos y listas: wrapping consistente */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) :where(p, li){
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 4) RESTAURAR LISTAS:
+   En tu overrides-pages.css tienes un fix que hace li{display:block!important;}
+   Aquí lo devolvemos a list-item SOLO en estas páginas, para que “acomode” bien. */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) .sidebar-box li{
+  display: list-item !important;
+}
+
+/* Indent limpio (aunque tu <ul> tenga display:grid inline) */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) .sidebar-box :where(ul, ol){
+  padding-left: 1.15rem;
+  margin-left: 0;
+}
+
+/* 5) Inline code y emails largos: que no rompan el layout */
+:where(
+  body[data-category="Privacidad"],
+  body[data-category="Terminos"],
+  body[data-category="AdsPolicy"],
+  body[data-category="Sobre"]
+) code{
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 6) Ajuste fino en pantallas muy pequeñas */
+@media (max-width: 520px){
+  :where(
+    body[data-category="Privacidad"],
+    body[data-category="Terminos"],
+    body[data-category="AdsPolicy"],
+    body[data-category="Sobre"]
+  ) .section-title p{
+    line-height: 1.6;
+  }
+
+  :where(
+    body[data-category="Privacidad"],
+    body[data-category="Terminos"],
+    body[data-category="AdsPolicy"],
+    body[data-category="Sobre"]
+  ) .sidebar-box{
+    padding: 12px;
+  }
+}

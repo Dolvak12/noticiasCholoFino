@@ -2447,4 +2447,74 @@ html{ scroll-padding-top: 150px; }
   }
   html{ scroll-behavior: auto !important; }
 }
-  
+  /* =========================================================
+   FIX REAL: sidebar-box se descuadra hasta scrollear (mobile)
+   Pegar AL FINAL de css/overrides-fixes.css
+========================================================= */
+
+@supports (overflow: clip){
+  html, body{ overflow-x: clip; }
+}
+@supports not (overflow: clip){
+  html, body{ overflow-x: hidden; }
+}
+
+@media (max-width: 900px){
+
+  /* 1) Asegura que los contenedores puedan encogerse (muy clave en grid/flex) */
+  .article-side,
+  .sidebar,
+  .sidebar-box{
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* 2) Neutraliza causas típicas de “pinta tarde” en mobile */
+  .sidebar-box{
+    content-visibility: visible !important;
+    contain: none !important;
+    contain-intrinsic-size: auto !important;
+
+    transform: none !important;
+    -webkit-transform: none !important;
+    will-change: auto !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    /* crea un contexto de layout más estable para fondos/altos */
+    display: flow-root;
+  }
+
+  /* 3) Sticky sidebar en mobile puede causar glitches de composición */
+  .sidebar{
+    position: static !important;
+    top: auto !important;
+  }
+
+  /* 4) Evita que URLs / palabras largas rompan el ancho */
+  .sidebar-box,
+  .sidebar-box p,
+  .sidebar-box li,
+  .sidebar-box a{
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* 5) Media y tablas dentro del sidebar-box nunca deben exceder el ancho */
+  .sidebar-box img,
+  .sidebar-box svg,
+  .sidebar-box video,
+  .sidebar-box iframe,
+  .sidebar-box table{
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 6) Si hay code/pre, que haga scroll horizontal en vez de romper el layout */
+  .sidebar-box pre{
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

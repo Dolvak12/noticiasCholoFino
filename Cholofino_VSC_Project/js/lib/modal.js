@@ -4,6 +4,15 @@ import { detectMedia } from "../core/media.js";
 import { renderEmbedGate } from "../core/embedGate.js";
 import { renderTrustBlock } from "../core/trust.js";
 
+// ✅ Recomendación: usar toast + helpers consistentes (share/copy + URL canónica)
+import { toast } from "./toast.js";
+import {
+  buildCanonicalArticleUrl,
+  buildShareText,
+  shareOrCopy,
+  copyTextToClipboard,
+} from "./utils.js";
+
 const toMs = (iso) => {
   const t = Date.parse(iso || "");
   return Number.isFinite(t) ? t : 0;
@@ -169,6 +178,33 @@ function buildWhatsAppLink(raw) {
   return num ? `https://wa.me/${num}` : "";
 }
 
+function safeUrl(raw, { allowRelative = true, allowEmbed = false } = {}) {
+  const s = String(raw ?? "").trim();
+  if (!s || s === "#") return "";
+
+  const low = s.toLowerCase();
+  if (low.startsWith("javascript:")) return "";
+  if (low.startsWith("data:")) return "";
+  if (low.startsWith("vbscript:")) return "";
+  if (s.startsWith("//")) return "";
+
+  if (low.startsWith("mailto:") || low.startsWith("tel:")) return s;
+
+  if (allowRelative && !/^https?:\/\//i.test(s)) return s;
+
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+
+    // embed suave: no bloqueamos dominio para no romper
+    void allowEmbed;
+
+    return u.toString();
+  } catch {
+    return "";
+  }
+}
+
 function buildTelLink(raw) {
   const s = String(raw || "").trim();
   if (!s) return "";
@@ -192,8 +228,6 @@ function pickPoster(news) {
 
   return String(p || "").trim().replace(/\\/g, "/") || FALLBACK;
 }
-
-
 
 // ✅ handler global reemplazable para evitar duplicados
 let __docKeyHandler = null;
@@ -252,26 +286,21 @@ export function createModalController({
 
   const isOpen = () => !!(overlay && overlay.classList.contains("is-open"));
 
+  // ✅ Recomendación: URL canónica centralizada (noticia.html?n=ID sin id=)
   const buildArticleUrl = (id) => {
-    if (!id) return location.href;
-    try {
-      const u = new URL(articlePage, location.href);
-      u.searchParams.set(urlParam, id);
-      u.searchParams.set("id", id);
-      return u.toString();
-    } catch {
-      return location.href;
-    }
+    return buildCanonicalArticleUrl(id, { articlePage, urlParam });
   };
-
   const buildShareUrl = (id) => buildArticleUrl(id);
 
+  // ✅ Recomendación: no duplicar id= en la URL del navegador
   const setUrlId = (id) => {
     try {
       const u = new URL(location.href);
-      if (id) {
-        u.searchParams.set(urlParam, id);
-        u.searchParams.set("id", id);
+      const key = String(id || "").trim();
+      if (key) {
+        u.searchParams.set(urlParam, key);
+        // ✅ canonical: no duplicar
+        u.searchParams.delete("id");
       }
       history.replaceState({}, "", u.toString());
     } catch {}
@@ -314,10 +343,14 @@ export function createModalController({
     if (img) img.style.display = "block";
 
     if (video) {
-      try { video.pause(); } catch {}
+      try {
+        video.pause();
+      } catch {}
       video.style.display = "none";
       if (videoSource) videoSource.src = "";
-      try { video.load(); } catch {}
+      try {
+        video.load();
+      } catch {}
     }
   };
 
@@ -350,164 +383,232 @@ export function createModalController({
   };
 
   /* =========================
-     ✅ VIDEO: DIRECT EMBED (TikTok/YT) + MP4
-     - evita el "Ver video" gate
-  ========================= */
-  /* =========================
    ✅ VIDEO: ON-DEMAND (MEJOR PERFORMANCE)
    - No crea iframes al abrir el modal
    - Usa embedGate: poster + botón "Cargar"
 ========================= */
-const mountVideo = (news) => {
-  resetMedia();
+  const mountVideo = (news) => {
+    resetMedia();
 
-  const v = String(news?.video || news?.sponsor?.video || "").trim();
-  if (!v) {
-    // sin video: dejamos imagen normal
-    return;
-  }
+    const v = String(news?.video || news?.sponsor?.video || "").trim();
+    if (!v) {
+      // sin video: dejamos imagen normal
+      return;
+    }
 
-  const poster = pickPoster(news);
+    const poster = pickPoster(news);
 
-  // Si hay video, ocultamos la imagen “normal” del modal
-  if (img) img.style.display = "none";
+    // Si hay video, ocultamos la imagen “normal” del modal
+    if (img) img.style.display = "none";
 
-  // MP4/WEBM/OGG: igual lo podemos servir directo como <video>
-  // (si quieres también on-demand, lo pasamos por embedGate; esto es lo más simple)
-  if (isFileVideo(v) && video && videoSource) {
-    videoSource.src = v;
-    video.style.display = "block";
-    try { video.load(); } catch {}
-    return;
-  }
+    // MP4/WEBM/OGG: directo como <video>
+    if (isFileVideo(v) && video && videoSource) {
+      videoSource.src = v;
+      video.style.display = "block";
+      try {
+        video.load();
+      } catch {}
+      return;
+    }
 
-  // TikTok/YT/otros: SIEMPRE por gate (on-demand)
-  const media = detectMedia(v, news?.tiktokId);
-  if (embedBox) {
-    embedBox.style.display = "block";
-    renderEmbedGate(embedBox, media, {
-      title: news?.titulo || "Video",
-      poster
-    });
-  }
-};
-
+    // TikTok/YT/otros: por gate (on-demand)
+    const media = detectMedia(v, news?.tiktokId);
+    if (embedBox) {
+      embedBox.style.display = "block";
+      renderEmbedGate(embedBox, media, {
+        title: news?.titulo || "Video",
+        poster,
+      });
+    }
+  };
 
   const mountSponsorExtras = (sponsor) => {
-  resetSponsorExtras();
-  if (!sponsor) return;
+    resetSponsorExtras();
+    if (!sponsor) return;
 
-  // Ficha sponsor
-  if (sponsorInfoBox) {
-    const logo =
-      sponsor.cardLogo ||
-      sponsor.logo ||
-      sponsor.image ||
-      "assets/img/choloFinoLogo.png";
+    // =======================
+    // Ficha sponsor (logo seguro)
+    // =======================
+    if (sponsorInfoBox) {
+      const logoRaw =
+        sponsor.cardLogo ||
+        sponsor.logo ||
+        sponsor.image ||
+        "assets/img/choloFinoLogo.png";
 
-    sponsorInfoBox.style.display = "block";
-    sponsorInfoBox.innerHTML = `
-      <div class="sponsor-card">
-        <div class="sponsor-brand">
-          <img class="sponsor-logo"
-               src="${escapeHtml(logo)}"
-               alt="${escapeHtml(sponsor.name || "Patrocinador")}"
-               onerror="this.src='assets/img/choloFinoLogo.png'">
-          <div>
-            <div class="sponsor-name">${escapeHtml(sponsor.name || "Patrocinador")}</div>
-            ${sponsor.headline ? `<div class="sponsor-tagline">${escapeHtml(sponsor.headline)}</div>` : ""}
-            ${sponsor.category ? `<div class="badge badge--sponsored" style="margin-top:8px;">${escapeHtml(sponsor.category)}</div>` : ""}
+      const logo =
+        safeUrl(logoRaw, { allowRelative: true }) ||
+        "assets/img/choloFinoLogo.png";
+
+      sponsorInfoBox.style.display = "block";
+      sponsorInfoBox.innerHTML = `
+        <div class="sponsor-card">
+          <div class="sponsor-brand">
+            <img class="sponsor-logo"
+                 src="${escapeHtml(logo)}"
+                 alt="${escapeHtml(sponsor.name || "Patrocinador")}"
+                 onerror="this.src='assets/img/choloFinoLogo.png'">
+            <div>
+              <div class="sponsor-name">${escapeHtml(
+                sponsor.name || "Patrocinador"
+              )}</div>
+              ${
+                sponsor.headline
+                  ? `<div class="sponsor-tagline">${escapeHtml(
+                      sponsor.headline
+                    )}</div>`
+                  : ""
+              }
+              ${
+                sponsor.category
+                  ? `<div class="badge badge--sponsored" style="margin-top:8px;">${escapeHtml(
+                      sponsor.category
+                    )}</div>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <div class="sponsor-meta">
+            ${
+              sponsor.address
+                ? `<div class="sponsor-row"><strong>Dirección:</strong> ${escapeHtml(
+                    sponsor.address
+                  )}</div>`
+                : ""
+            }
+            ${
+              sponsor.hours
+                ? `<div class="sponsor-row"><strong>Horario:</strong> ${escapeHtml(
+                    sponsor.hours
+                  )}</div>`
+                : ""
+            }
+            ${
+              sponsor.phone
+                ? `<div class="sponsor-row"><strong>Tel:</strong> ${escapeHtml(
+                    sponsor.phone
+                  )}</div>`
+                : ""
+            }
+            ${
+              sponsor.whatsapp
+                ? `<div class="sponsor-row"><strong>WhatsApp:</strong> ${escapeHtml(
+                    sponsor.whatsapp
+                  )}</div>`
+                : ""
+            }
           </div>
         </div>
+      `;
+    }
 
-        <div class="sponsor-meta">
-          ${sponsor.address ? `<div class="sponsor-row"><strong>Dirección:</strong> ${escapeHtml(sponsor.address)}</div>` : ""}
-          ${sponsor.hours ? `<div class="sponsor-row"><strong>Horario:</strong> ${escapeHtml(sponsor.hours)}</div>` : ""}
-          ${sponsor.phone ? `<div class="sponsor-row"><strong>Tel:</strong> ${escapeHtml(sponsor.phone)}</div>` : ""}
-          ${sponsor.whatsapp ? `<div class="sponsor-row"><strong>WhatsApp:</strong> ${escapeHtml(sponsor.whatsapp)}</div>` : ""}
+    // =======================
+    // Acciones (hrefs seguros)
+    // =======================
+    const waRaw = buildWhatsAppLink(sponsor.whatsapp || sponsor.ctaLink);
+    const wa = safeUrl(waRaw, { allowRelative: false });
+    const telRaw = buildTelLink(sponsor.phone);
+    const tel = safeUrl(telRaw, { allowRelative: false });
+
+    const hasWA = !!wa;
+
+    const mustLocation = sponsor?.requiresLocation === true;
+    const mapsEnabled = mustLocation ? true : sponsor?.maps?.enabled !== false;
+
+    const mapsUrlRaw = String(sponsor?.maps?.placeUrl || "").trim();
+    const mapsUrl = safeUrl(mapsUrlRaw, { allowRelative: false });
+
+    const mapsEmbedRaw = String(sponsor?.maps?.embed || "").trim();
+    const mapsEmbed = safeUrl(mapsEmbedRaw, {
+      allowRelative: false,
+      allowEmbed: true,
+    });
+
+    const showDirections = mapsEnabled && !!mapsUrl;
+    const showMapEmbed =
+      mapsEnabled && !!mapsEmbed && !mapsEmbedRaw.includes("PEGAR_AQUI");
+
+    const callEnabled = sponsor.callEnabled === true;
+    const callEvenWithWhatsapp = sponsor.callEvenWithWhatsapp === true;
+    const showCall =
+      callEnabled && !!tel && (callEvenWithWhatsapp ? true : !hasWA);
+
+    if (sponsorActions) {
+      const buttons = [];
+
+      if (showDirections) {
+        buttons.push(
+          `<a class="btn" href="${escapeHtml(
+            mapsUrl
+          )}" target="_blank" rel="noopener">Cómo llegar</a>`
+        );
+      }
+
+      if (hasWA) {
+        buttons.push(
+          `<a class="btn btn-primary" href="${escapeHtml(
+            wa
+          )}" target="_blank" rel="noopener">WhatsApp</a>`
+        );
+      }
+
+      if (showCall) {
+        buttons.push(`<a class="btn" href="${escapeHtml(tel)}">Llamar</a>`);
+      }
+
+      if (buttons.length) {
+        sponsorActions.style.display = "flex";
+        sponsorActions.innerHTML = buttons.join("");
+      } else {
+        sponsorActions.style.display = "none";
+        sponsorActions.innerHTML = "";
+      }
+    }
+
+    // =======================
+    // Mapa (iframe src seguro)
+    // =======================
+    if (!mapBox) return;
+
+    if (showMapEmbed) {
+      mapBox.style.display = "block";
+      mapBox.innerHTML = `
+        <div class="modal-map-head">
+          <div class="modal-map-title">Ubicación</div>
+          <div class="modal-map-sub">${escapeHtml(
+            sponsor.address || ""
+          )}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
         </div>
-      </div>
-    `;
-  }
-
-  // Acciones
-  const wa = buildWhatsAppLink(sponsor.whatsapp || sponsor.ctaLink);
-  const tel = buildTelLink(sponsor.phone);
-  const hasWA = !!wa;
-
-  const mustLocation = sponsor?.requiresLocation === true;
-  const mapsEnabled = mustLocation ? true : sponsor?.maps?.enabled !== false;
-
-  const mapsUrl = String(sponsor?.maps?.placeUrl || "").trim();
-  const mapsEmbed = String(sponsor?.maps?.embed || "").trim();
-
-  const showDirections = mapsEnabled && !!mapsUrl;
-  const showMapEmbed = mapsEnabled && !!mapsEmbed && !mapsEmbed.includes("PEGAR_AQUI");
-
-  const callEnabled = sponsor.callEnabled === true;
-  const callEvenWithWhatsapp = sponsor.callEvenWithWhatsapp === true;
-  const showCall = callEnabled && !!tel && (callEvenWithWhatsapp ? true : !hasWA);
-
-  if (sponsorActions) {
-    const buttons = [];
-
-    if (showDirections) {
-      buttons.push(`<a class="btn" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>`);
-    }
-    if (hasWA) {
-      buttons.push(`<a class="btn btn-primary" href="${escapeHtml(wa)}" target="_blank" rel="noopener">WhatsApp</a>`);
-    }
-    if (showCall) {
-      buttons.push(`<a class="btn" href="${escapeHtml(tel)}">Llamar</a>`);
+        <iframe
+          src="${escapeHtml(mapsEmbed)}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      `;
+      return;
     }
 
-    if (buttons.length) {
-      sponsorActions.style.display = "flex";
-      sponsorActions.innerHTML = buttons.join("");
-    } else {
-      sponsorActions.style.display = "none";
-      sponsorActions.innerHTML = "";
+    if (mustLocation) {
+      mapBox.style.display = "block";
+      mapBox.innerHTML = `
+        <div class="modal-map-head">
+          <div class="modal-map-title">Ubicación</div>
+          <div class="modal-map-sub">${escapeHtml(
+            sponsor.address || "Dirección pendiente"
+          )}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
+        </div>
+        <div style="padding:12px 14px;color:var(--muted);font-weight:650;line-height:1.45;">
+          Falta configurar Google Maps para este patrocinador. Agrega <strong>maps.placeUrl</strong> o <strong>maps.embed</strong> en <code>sponsor.json</code>.
+        </div>
+      `;
+      return;
     }
-  }
 
-  // Mapa
-  if (!mapBox) return;
-
-  if (showMapEmbed) {
-    mapBox.style.display = "block";
-    mapBox.innerHTML = `
-      <div class="modal-map-head">
-        <div class="modal-map-title">Ubicación</div>
-        <div class="modal-map-sub">${escapeHtml(sponsor.address || "")}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
-      </div>
-      <iframe
-        src="${escapeHtml(mapsEmbed)}"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-    `;
-    return;
-  }
-
-  if (mustLocation) {
-    mapBox.style.display = "block";
-    mapBox.innerHTML = `
-      <div class="modal-map-head">
-        <div class="modal-map-title">Ubicación</div>
-        <div class="modal-map-sub">${escapeHtml(sponsor.address || "Dirección pendiente")}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
-      </div>
-      <div style="padding:12px 14px;color:var(--muted);font-weight:650;line-height:1.45;">
-        Falta configurar Google Maps para este patrocinador. Agrega <strong>maps.placeUrl</strong> o <strong>maps.embed</strong> en <code>sponsor.json</code>.
-      </div>
-    `;
-    return;
-  }
-
-  mapBox.style.display = "none";
-  mapBox.innerHTML = "";
-};
-
+    mapBox.style.display = "none";
+    mapBox.innerHTML = "";
+  };
 
   const open = (news) => {
     if (!overlay || !news) return;
@@ -536,7 +637,9 @@ const mountVideo = (news) => {
       img.src = pickPoster(news);
       img.alt = news.titulo || "Noticia";
       img.style.display = "block";
-      img.onerror = () => { img.src = "assets/img/choloFinoLogo.png"; };
+      img.onerror = () => {
+        img.src = "assets/img/choloFinoLogo.png";
+      };
     }
 
     mountVideo(news);
@@ -547,7 +650,6 @@ const mountVideo = (news) => {
     overlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     document.body.classList.add("modal-open");
-
 
     if (currentId) setUrlId(currentId);
     btnClose?.focus?.();
@@ -560,7 +662,6 @@ const mountVideo = (news) => {
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     document.body.classList.remove("modal-open");
-
 
     setAdUi(false);
     resetMedia();
@@ -613,7 +714,7 @@ const mountVideo = (news) => {
     });
   };
 
-    const openSponsorPopup = (sponsor) => {
+  const openSponsorPopup = (sponsor) => {
     if (!overlay || !sponsor) return;
 
     /* =========================================================
@@ -626,13 +727,10 @@ const mountVideo = (news) => {
     const sid = String(sponsor?.id || "").trim();
 
     const isIndexPage = (() => {
-      // pathname puede venir como "/", "/index.html", "/carpeta/", "/carpeta/index.html"
       const p = String(location.pathname || "").replace(/\\/g, "/").toLowerCase().trim();
       if (!p || p === "/") return true;
       if (p.endsWith("/index.html")) return true;
 
-      // cuando se sirve como carpeta (GitHub Pages / Netlify) a veces queda ".../Cholofino_VSC_Project/"
-      // No dependemos del nombre exacto: si termina en "/" y no parece un archivo, lo tratamos como home.
       const last = p.split("/").filter(Boolean).slice(-1)[0] || "";
       const looksLikeFile = /\.[a-z0-9]+$/i.test(last);
       if (p.endsWith("/") && !looksLikeFile) return true;
@@ -653,22 +751,25 @@ const mountVideo = (news) => {
             import("../data/sponsorService.js"),
           ]);
 
-          // tomamos delay/cooldown desde sponsor.json para que no se "desincronice" tu config
           const cfg = await getSlotConfig("popup");
-          const cooldownMs = Number.isFinite(Number(cfg?.cooldownMs)) ? Number(cfg.cooldownMs) : 0;
-          const delayMs = Number.isFinite(Number(cfg?.delayMs)) ? Number(cfg.delayMs) : 0;
+          const cooldownMs = Number.isFinite(Number(cfg?.cooldownMs))
+            ? Number(cfg.cooldownMs)
+            : 0;
+          const delayMs = Number.isFinite(Number(cfg?.delayMs))
+            ? Number(cfg.delayMs)
+            : 0;
 
-          // force:true para garantizar que sea el popup correcto al abrir index
           await initSponsorPopup({
             force: true,
             cooldownMs,
             delayMs,
           });
         } catch (e) {
-          console.warn("[modal] No se pudo abrir sponsorPopup dedicado, usando fallback modal.js:", e);
+          console.warn(
+            "[modal] No se pudo abrir sponsorPopup dedicado, usando fallback modal.js:",
+            e
+          );
 
-          // fallback: si el import falla por cualquier razón, abrimos el modal tradicional
-          // (no rompemos la UX)
           const titulo = sponsor.headline
             ? `${sponsor.name} — ${sponsor.headline}`
             : sponsor.name || "Patrocinado";
@@ -699,7 +800,7 @@ const mountVideo = (news) => {
         }
       })();
 
-      return; // ⛔ IMPORTANTÍSIMO: evitamos abrir el popup #1 en index para este sponsor
+      return; // ⛔ evita abrir el popup #1 en index para este sponsor
     }
 
     /* =========================================================
@@ -734,7 +835,6 @@ const mountVideo = (news) => {
       sponsor,
     });
   };
-
 
   // ✅ binds “limpios” (sin duplicar)
   if (btnClose) btnClose.onclick = close;
@@ -782,53 +882,60 @@ const mountVideo = (news) => {
 
   document.addEventListener("keydown", __docKeyHandler);
 
-  async function doShare() {
-    const url = buildShareUrl(currentId);
-    const ttl = title?.textContent || "Cholofino";
-
-    const notify = (m) => {
-      try {
-        if (window.choloToast) window.choloToast(m);
-        else alert(m);
-      } catch {}
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: ttl, url });
-        notify("Compartido.");
-      } catch {}
-      return;
-    }
-
+  // ✅ Recomendación: notificador único + share/copy real usando helpers
+  // ✅ Recomendación: notificador único + share/copy real usando helpers
+  const notify = (msg) => {
     try {
-      await navigator.clipboard.writeText(url);
-      notify("Link copiado.");
-    } catch {
-      notify("No se pudo copiar el link.");
-    }
-  }
+      if (typeof toast === "function") toast(msg);
+      else if (window.choloToast) window.choloToast(msg);
+      else console.log(msg);
+    } catch {}
+  };
 
-  async function doCopy() {
-    const url = buildShareUrl(currentId);
+  const doShare = async () => {
+    const id = String(currentId || "").trim();
+    if (!id) return;
 
-    const notify = (m) => {
-      try {
-        if (window.choloToast) window.choloToast(m);
-        else alert(m);
-      } catch {}
-    };
+    const url = buildShareUrl(id); // ✅ canónica
+    const ttl = String(title?.textContent || "Cholofino").trim();
+    const text = buildShareText({ title: ttl, url });
 
-    try {
-      await navigator.clipboard.writeText(url);
-      notify("Link copiado.");
-    } catch {
-      notify("No se pudo copiar el link.");
-    }
-  }
+    await shareOrCopy(
+      { title: ttl, url, text },
+      {
+        onShared: () => notify("Compartido"),
+        onCopied: () => notify("Copiado"),
+        onError: () => notify("No se pudo compartir"),
+      }
+    );
+  };
+
+ const doCopy = async () => {
+  const id = String(currentId || "").trim();
+  if (!id) return;
+
+  const url = buildShareUrl(id); // ✅ canónica
+  const ttl = String(title?.textContent || "Cholofino").trim();
+
+  // En modal normalmente tienes el “contenido” corto en text.textContent
+  const sum = String(text?.textContent || "").trim();
+
+  const finalText = buildShareText({
+    title: ttl,
+    summary: sum,
+    url,
+    sourceLabel: "Fuente: Cholofino Noticias",
+    maxSummaryChars: 220,
+  });
+
+  const ok = await copyTextToClipboard(finalText);
+  notify(ok ? "Copiado (texto + link)" : "No se pudo copiar");
+};
+
 
   if (btnShare) btnShare.onclick = doShare;
   if (btnCopy) btnCopy.onclick = doCopy;
+
 
   return {
     open,

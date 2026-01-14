@@ -738,7 +738,9 @@ function setupHeroScrollPreview(heroMedia, news) {
 
   // Limpia listeners previos si existían
   if (typeof heroMedia.__cfHeroPreviewCleanup === "function") {
-    try { heroMedia.__cfHeroPreviewCleanup(); } catch {}
+    try {
+      heroMedia.__cfHeroPreviewCleanup();
+    } catch {}
     heroMedia.__cfHeroPreviewCleanup = null;
   }
 
@@ -781,7 +783,6 @@ function setupHeroScrollPreview(heroMedia, news) {
 
   heroMedia.__cfHeroPreviewCleanup = cleanup;
 }
-
 
 function initInlinePreviews(items, gridEl) {
   if (!gridEl) return;
@@ -1009,7 +1010,10 @@ function initListPage(allItems) {
 
   initScrollTop();
   runIdle(() => fillSponsorLogos());
+
+  // ✅ AHORA se dispara vía cf:first-activation (scroll o click) y SOLO UNA VEZ
   initSponsorAutoPopupOnFirstInteraction();
+
   apply();
 }
 
@@ -1046,7 +1050,12 @@ function isCholofinoPriorityPopup(s) {
 // Heurística robusta: detecta el popup “TecÑaño”
 function isTecnanoPopup(s) {
   const b = slotBlob(s);
-  return b.includes("tecnano") || b.includes("tecñano") || b.includes("informaciontecnano") || b.includes("tecnano-banner");
+  return (
+    b.includes("tecnano") ||
+    b.includes("tecñano") ||
+    b.includes("informaciontecnano") ||
+    b.includes("tecnano-banner")
+  );
 }
 
 function pickSlot(slots, predicate) {
@@ -1297,6 +1306,81 @@ function initSponsorsDock() {
   apply();
 }
 
+// =========================
+// First Activation Gate (A=scroll/move, B=click/interacción) — SOLO UNA VEZ
+// =========================
+function initFirstActivationGate(onActivate) {
+  // Evita re-registrar si ya existe
+  if (window.__CF_FIRST_ACTIVATION_GATE__) return;
+  window.__CF_FIRST_ACTIVATION_GATE__ = true;
+
+  let activated = false;
+
+  const activate = () => {
+    if (activated) return;
+    activated = true;
+
+    // Marca global (por si otras partes quieren consultar)
+    window.__CF_FIRST_ACTIVATED__ = true;
+
+    // Evento global para desacoplar features
+    window.dispatchEvent(new CustomEvent("cf:first-activation"));
+
+    // Callback directo (si lo necesitas)
+    try {
+      onActivate?.();
+    } catch (_) {}
+  };
+
+  // Umbral para evitar “scroll fantasma” al cargar/restore
+  const startX = window.scrollX || 0;
+  const startY = window.scrollY || 0;
+  const SCROLL_DELTA = 4;
+
+  // AbortController simplifica remover listeners al activarse
+  const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const opts = ac ? { passive: true, capture: true, signal: ac.signal } : { passive: true, capture: true };
+
+  const stop = () => {
+    if (ac) ac.abort();
+    else {
+      // Fallback si no hay AbortController
+      window.removeEventListener("scroll", onScroll, opts);
+      window.removeEventListener("wheel", onAny, opts);
+      window.removeEventListener("touchstart", onAny, opts);
+      window.removeEventListener("touchmove", onAny, opts);
+      document.removeEventListener("pointerdown", onAny, opts);
+      document.removeEventListener("keydown", onAny, opts);
+      document.removeEventListener("focusin", onAny, opts);
+    }
+  };
+
+  const onAny = () => {
+    stop();
+    activate();
+  };
+
+  const onScroll = () => {
+    const dx = Math.abs((window.scrollX || 0) - startX);
+    const dy = Math.abs((window.scrollY || 0) - startY);
+    if (dx < SCROLL_DELTA && dy < SCROLL_DELTA) return; // ignora micro-movimientos
+    onAny();
+  };
+
+  // A) Scroll / movimiento
+  window.addEventListener("scroll", onScroll, opts);
+  window.addEventListener("wheel", onAny, opts);
+  window.addEventListener("touchstart", onAny, opts);
+  window.addEventListener("touchmove", onAny, opts);
+
+  // B) Click / interacción (pointer cubre mouse + tap)
+  document.addEventListener("pointerdown", onAny, opts);
+
+  // Extra: teclado/navegación accesible
+  document.addEventListener("keydown", onAny, opts);
+  document.addEventListener("focusin", onAny, opts);
+}
+
 /* =========================
   BOOT
 ========================= */
@@ -1307,18 +1391,49 @@ function boot() {
   // ✅ unifica bandera con tus otros scripts (si aún existen)
   window.__CF_BOOTSTRAPPED__ = true;
 
-  // ✅ aquí: DOM listo + no hay duplicados
+  // ✅ Global (sirve en TODAS las páginas)
   initToastGlobal();
   initTheme();
 
   try {
-    applySponsorSlots();
+    applySponsorSlots(); // banners/slots si existen (no rompe si no hay)
   } catch (e) {
     console.warn("Sponsors: applySponsorSlots falló en boot:", e);
   }
 
+  // ✅ Gate global (scroll o click) SOLO una vez para todo el sitio
+  initFirstActivationGate();
+
+  // ✅ readMode: si no existe UI, no hace nada relevante (y si falla, lo ignoras)
   import("./features/readMode.js").catch(() => {});
 
+  // =========================================================
+  // ✅ AQUÍ va el “seguro” para NO romper páginas legales
+  // =========================================================
+  const PAGE = getCategory();
+const key = lower(PAGE).replace(/\s+/g, "").replace(/-/g, "");
+
+const isLegal = [
+  "privacidad",
+  "cookies",
+  "terminos",     // Terminos / Términos
+  "adspolicy",    // AdsPolicy / Ads Policy / ads-policy
+  "publicidad"
+].includes(key);
+
+
+  // Solo tiene sentido cargar noticias en:
+  // - noticia.html (artículo)
+  // - páginas con feed/grid (index + secciones)
+  const needsNews =
+    isArticlePage() || !!qs("#newsGrid") || !!qs("#hero") || !!qs("#q");
+
+  // En páginas legales o estáticas: NO cargues news.json (evita errores y trabajo innecesario)
+  if (isLegal || !needsNews) return;
+
+  // =========================================================
+  // ✅ SOLO desde aquí se carga el feed y se inicializa portada/secciones
+  // =========================================================
   fetchNews()
     .then((items) => {
       const sorted = items.slice().sort((a, b) => (b.__ts ?? 0) - (a.__ts ?? 0));
@@ -1352,6 +1467,7 @@ function boot() {
     });
 }
 
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", boot);
 } else {
@@ -1381,46 +1497,40 @@ function initAdExamplesBtn() {
   });
 }
 
-// ✅ Dispara initSponsorAutoPopup() SOLO tras la primera interacción real del usuario
+// ✅ MODIFICADO: ahora depende del evento unificado "cf:first-activation"
+// (y tiene fallback si el gate ya se activó antes de que se wiree el listener)
 function initSponsorAutoPopupOnFirstInteraction() {
   if (window.__CF_SP_POPUP_INTERACTION_WIRED__) return;
   window.__CF_SP_POPUP_INTERACTION_WIRED__ = true;
 
-  let fired = false;
-
-  const fire = () => {
-    if (fired) return;
-    fired = true;
-    cleanup();
-
-    // Defer mínimo para no bloquear el evento de interacción
+  const run = () => {
+    // Defer mínimo para no bloquear la interacción
     setTimeout(() => {
       Promise.resolve(initSponsorAutoPopup()).catch(() => {});
     }, 0);
   };
 
-  const CAPTURE = true;
+  // Si ya ocurrió la primera activación (por click/scroll antes), dispara de una.
+  if (window.__CF_FIRST_ACTIVATED__) {
+    run();
+    return;
+  }
 
-  const cleanup = () => {
-    window.removeEventListener("pointerdown", fire, CAPTURE);
-    window.removeEventListener("touchstart", fire, CAPTURE);
-    window.removeEventListener("mousedown", fire, CAPTURE);
-    window.removeEventListener("scroll", fire, CAPTURE);
-    window.removeEventListener("keydown", fire, CAPTURE);
-  };
-
-  // Eventos típicos de interacción (cualquiera dispara una sola vez)
-  window.addEventListener("pointerdown", fire, { passive: true, capture: CAPTURE });
-  window.addEventListener("touchstart", fire, { passive: true, capture: CAPTURE }); // iOS viejo
-  window.addEventListener("mousedown", fire, { passive: true, capture: CAPTURE }); // fallback
-  window.addEventListener("scroll", fire, { passive: true, capture: CAPTURE }); // primer scroll
-  window.addEventListener("keydown", fire, { capture: CAPTURE }); // primera tecla
+  // Si no, espera el evento global (solo una vez).
+  window.addEventListener(
+    "cf:first-activation",
+    () => {
+      run();
+    },
+    { once: true }
+  );
 }
+
 /* =========================================================
-   SAFE JS PACK v1 — pegar AL FINAL de js/app.js
-   - Accesibilidad teclado para .news-card
-   - Lazy-load/decoding para imágenes
-   - No rompe si renderizas dinámicamente
+  SAFE JS PACK v1 — pegar AL FINAL de js/app.js
+  - Accesibilidad teclado para .news-card
+  - Lazy-load/decoding para imágenes
+  - No rompe si renderizas dinámicamente
 ========================================================= */
 (function () {
   function enhanceCards(root = document) {

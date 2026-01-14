@@ -7,7 +7,17 @@ import { loadById, loadNews } from "./data/newsService.js";
 import { initTheme } from "./features/theme.js";
 import { initReadMode } from "./features/readMode.js";
 import { initScrollTop } from "./features/scrollTop.js";
-import { setActiveNav, getQueryId } from "./lib/utils.js";
+import { safeUrl, safeId } from "./core/dom.js";
+import { toast } from "./lib/toast.js";
+import {
+  setActiveNav,
+  getQueryId,
+  buildCanonicalArticleUrl,
+  buildShareText,
+  shareOrCopy,
+  getCanonicalIdFromLocation,
+  copyTextToClipboard,
+} from "./lib/utils.js";
 
 // ---------- helpers ----------
 function pick(...sels) {
@@ -22,13 +32,9 @@ function bestDateISO(n) {
   return String(n?.actualizadoISO || n?.fechaISO || "").trim();
 }
 
-function escapeHtml(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+function clearEl(el) {
+  if (!el) return;
+  while (el.firstChild) el.removeChild(el.firstChild);
 }
 
 function estimateReadingTime(text) {
@@ -39,20 +45,36 @@ function estimateReadingTime(text) {
   return `${minutes} min de lectura`;
 }
 
-function contentToHtml(text) {
+/**
+ * ✅ Render seguro del cuerpo SIN depender de innerHTML.
+ * Mantiene párrafos y saltos dentro de párrafo con <br>, usando nodos.
+ */
+function renderContentSafe(container, text) {
+  if (!container) return;
+
+  clearEl(container);
+
   const raw = String(text || "").trim();
-  if (!raw) return "";
+  if (!raw) return;
 
   // Divide por párrafos reales (líneas en blanco)
-  const blocks = raw.split(/\n{2,}/g).map((p) => p.trim()).filter(Boolean);
+  const blocks = raw
+    .split(/\n{2,}/g)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
-  // Render: <p> + respeta saltos dentro de un párrafo con <br>
-  return blocks
-    .map((p) => {
-      const safe = escapeHtml(p).replace(/\n/g, "<br>");
-      return `<p>${safe}</p>`;
-    })
-    .join("");
+  blocks.forEach((p) => {
+    const pEl = document.createElement("p");
+
+    // respeta saltos dentro de un párrafo con <br>
+    const lines = p.split(/\n/g);
+    lines.forEach((line, idx) => {
+      if (idx > 0) pEl.appendChild(document.createElement("br"));
+      pEl.appendChild(document.createTextNode(line));
+    });
+
+    container.appendChild(pEl);
+  });
 }
 
 function formatMetaPieces(n) {
@@ -81,13 +103,13 @@ function formatMetaPieces(n) {
 function renderMeta(metaEl, n) {
   if (!metaEl) return;
 
-  metaEl.innerHTML = "";
+  clearEl(metaEl);
   const pieces = formatMetaPieces(n);
 
   pieces.forEach((p, idx) => {
     const span = document.createElement("span");
     span.className = "meta-item";
-    span.textContent = p.value;
+    span.textContent = String(p.value ?? "");
     metaEl.appendChild(span);
 
     if (idx < pieces.length - 1) {
@@ -112,19 +134,26 @@ function ensureTrustBox() {
 }
 
 function pickPoster(news) {
-  const raw = news?.thumbnail || news?.poster || news?.imagen || "assets/img/choloFinoLogo.png";
-  return String(raw).trim().replace(/\\/g, "/") || "assets/img/choloFinoLogo.png";
+  const raw =
+    news?.thumbnail ||
+    news?.poster ||
+    news?.imagen ||
+    "assets/img/choloFinoLogo.png";
+
+  // ✅ sanear URL (evita javascript:, data:, etc.)
+  const clean = safeUrl(String(raw).trim().replace(/\\/g, "/"), { allowRelative: true });
+  return clean || "assets/img/choloFinoLogo.png";
 }
 
 function setSocialMeta(news, posterUrl) {
   try {
-    const url = new URL(location.href);
+    const canonicalUrl = buildCanonicalArticleUrl(String(news?.id || "").trim());
 
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", url.toString());
+    if (canonical) canonical.setAttribute("href", canonicalUrl);
 
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", url.toString());
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
 
     const title = String(news?.titulo || "Noticia").trim();
     const desc = String(news?.resumen || news?.contenido || "Noticia en Cholofino.")
@@ -165,33 +194,48 @@ function detectVideoLabel(videoUrl = "") {
 function renderMedia(host, news) {
   if (!host) return;
 
-  const videoUrl = String(news?.video || "").trim();
+  const videoUrlRaw = String(news?.video || "").trim();
   const poster = pickPoster(news);
 
-  host.innerHTML = "";
+  clearEl(host);
   host.classList.remove("is-image");
 
-  if (videoUrl) {
-    // ✅ si es archivo, render directo como <video>
-    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)) {
-      const mime = videoUrl.toLowerCase().includes(".webm")
-        ? "video/webm"
-        : videoUrl.toLowerCase().includes(".ogg")
-        ? "video/ogg"
-        : "video/mp4";
+  if (videoUrlRaw) {
+    const videoUrl = safeUrl(videoUrlRaw, { allowRelative: true });
 
-      host.innerHTML = `
-        <video controls preload="metadata" style="width:100%;border-radius:18px;background:#000;">
-          <source src="${escapeHtml(videoUrl)}" type="${mime}">
-          Tu navegador no soporta video.
-        </video>
-      `;
+    // ✅ HARDEN: si URL es inválida, NO intentes embed; cae a imagen
+    if (videoUrl) {
+      // ✅ si es archivo, render directo como <video> (SIN innerHTML)
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)) {
+        const mime = videoUrl.toLowerCase().includes(".webm")
+          ? "video/webm"
+          : videoUrl.toLowerCase().includes(".ogg")
+          ? "video/ogg"
+          : "video/mp4";
+
+        const video = document.createElement("video");
+        video.controls = true;
+        video.preload = "metadata";
+        video.style.width = "100%";
+        video.style.borderRadius = "18px";
+        video.style.background = "#000";
+
+        const source = document.createElement("source");
+        source.src = videoUrl;
+        source.type = mime;
+
+        video.appendChild(source);
+        video.appendChild(document.createTextNode("Tu navegador no soporta video."));
+        host.appendChild(video);
+        return;
+      }
+
+      // embeds (esto vive en embedGate; host está dedicado)
+      const media = detectMedia(videoUrlRaw, news?.tiktokId);
+      renderEmbedGate(host, media, { title: news?.titulo || "Video", poster });
       return;
     }
-
-    const media = detectMedia(videoUrl, news?.tiktokId);
-    renderEmbedGate(host, media, { title: news?.titulo || "Video", poster });
-    return;
+    // si videoUrl es "", continúa al fallback de imagen
   }
 
   // sin video -> imagen
@@ -212,24 +256,44 @@ function renderBreadcrumbs(el, news) {
   const catLower = cat.toLowerCase();
 
   const map = {
-    "actualidad": "actualidad.html",
-    "política": "politica.html",
-    "politica": "politica.html",
-    "negocios": "negocios.html",
-    "deportes": "deportes.html",
-    "cultura": "cultura.html",
+    actualidad: "actualidad.html",
+    política: "politica.html",
+    politica: "politica.html",
+    negocios: "negocios.html",
+    deportes: "deportes.html",
+    cultura: "cultura.html",
   };
 
   const sectionHref = map[catLower] || "index.html";
   const sectionLabel = cat || "Portada";
 
-  el.innerHTML = `
-    <a href="index.html">Inicio</a>
-    <span class="crumb-sep">›</span>
-    <a href="${escapeHtml(sectionHref)}">${escapeHtml(sectionLabel)}</a>
-    <span class="crumb-sep">›</span>
-    <span aria-current="page">${escapeHtml(String(news?.titulo || "Noticia"))}</span>
-  `;
+  clearEl(el);
+
+  const aHome = document.createElement("a");
+  aHome.href = "index.html";
+  aHome.textContent = "Inicio";
+
+  const sep1 = document.createElement("span");
+  sep1.className = "crumb-sep";
+  sep1.textContent = "›";
+
+  const aSection = document.createElement("a");
+  aSection.href = sectionHref;
+  aSection.textContent = sectionLabel;
+
+  const sep2 = document.createElement("span");
+  sep2.className = "crumb-sep";
+  sep2.textContent = "›";
+
+  const current = document.createElement("span");
+  current.setAttribute("aria-current", "page");
+  current.textContent = String(news?.titulo || "Noticia");
+
+  el.appendChild(aHome);
+  el.appendChild(sep1);
+  el.appendChild(aSection);
+  el.appendChild(sep2);
+  el.appendChild(current);
 }
 
 function setTopKicker(news) {
@@ -262,24 +326,27 @@ function setJsonLd(news, posterUrl) {
     const data = {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "mainEntityOfPage": url,
-      "headline": String(news?.titulo || "Noticia").trim(),
-      "description": String(news?.resumen || "").trim() || String(news?.contenido || "").trim().slice(0, 160),
-      "image": [posterUrl],
-      "datePublished": publishedISO || undefined,
-      "dateModified": updatedISO || publishedISO || undefined,
-      "author": news?.autor ? [{ "@type": "Person", "name": String(news.autor).trim() }] : undefined,
-      "publisher": {
+      mainEntityOfPage: url,
+      headline: String(news?.titulo || "Noticia").trim(),
+      description:
+        String(news?.resumen || "").trim() ||
+        String(news?.contenido || "").trim().slice(0, 160),
+      image: [posterUrl],
+      datePublished: publishedISO || undefined,
+      dateModified: updatedISO || publishedISO || undefined,
+      author: news?.autor
+        ? [{ "@type": "Person", name: String(news.autor).trim() }]
+        : undefined,
+      publisher: {
         "@type": "Organization",
-        "name": "Cholofino Noticias",
-        "logo": {
+        name: "Cholofino Noticias",
+        logo: {
           "@type": "ImageObject",
-          "url": "assets/img/choloFinoLogo.png"
-        }
-      }
+          url: "assets/img/choloFinoLogo.png",
+        },
+      },
     };
 
-    // limpia undefined
     ld.textContent = JSON.stringify(data, (_k, v) => (v === undefined ? undefined : v));
   } catch {}
 }
@@ -290,8 +357,31 @@ function setupShareActions(news) {
   const printBtn = document.getElementById("printBtn");
 
   const title = String(news?.titulo || "Cholofino").trim();
-  const text = String(news?.resumen || "").trim();
-  const url = new URL(location.href).toString();
+  const id = String(news?.id || getCanonicalIdFromLocation() || "").trim();
+
+  // ✅ URL canónica real
+  const canonicalUrl = buildCanonicalArticleUrl(id);
+
+  // ✅ fija canonical/meta URL a canónica (no al location.href)
+  try {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", canonicalUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+  } catch {}
+
+  // ✅ copy final requerido
+  const summary =
+    String(news?.resumen || "").trim() || String(news?.contenido || "").trim();
+
+  const finalText = buildShareText({
+    title,
+    summary,
+    url: canonicalUrl,
+    sourceLabel: "Fuente: Cholofino Noticias",
+    maxSummaryChars: 220,
+  });
 
   if (printBtn) {
     printBtn.addEventListener("click", () => window.print());
@@ -300,39 +390,30 @@ function setupShareActions(news) {
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       const original = copyBtn.textContent;
-      try {
-        await navigator.clipboard.writeText(url);
-        copyBtn.textContent = "Copiado";
-      } catch {
-        // fallback
-        const tmp = document.createElement("textarea");
-        tmp.value = url;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        tmp.remove();
-        copyBtn.textContent = "Copiado";
-      } finally {
-        setTimeout(() => (copyBtn.textContent = original), 1200);
-      }
+
+      const ok = await copyTextToClipboard(finalText);
+
+      toast?.(ok ? "Copiado (texto + link)" : "No se pudo copiar");
+
+      copyBtn.textContent = ok ? "Copiado" : "Error";
+      setTimeout(() => (copyBtn.textContent = original), 1200);
     });
   }
 
   if (shareBtn) {
-    const canShare = !!navigator.share;
-    if (!canShare) {
-      // Si no hay Web Share API, el botón sigue sirviendo como “copiar”
-      shareBtn.addEventListener("click", async () => {
-        if (copyBtn) copyBtn.click();
-      });
-      return;
-    }
-
     shareBtn.addEventListener("click", async () => {
-      try {
-        await navigator.share({ title, text, url });
-      } catch {
-        // si cancela, no pasa nada
+      const r = await shareOrCopy(
+        { title, url: canonicalUrl, text: finalText },
+        {
+          onShared: () => toast?.("Compartido"),
+          onCopied: () => toast?.("Copiado"),
+          onError: () => toast?.("No se pudo compartir"),
+        }
+      );
+
+      // Si no pudo share y copió, igual está bien (cumple fallback)
+      if (!r.ok) {
+        // feedback adicional opcional
       }
     });
   }
@@ -388,45 +469,83 @@ async function renderRelatedAndPager(currentNews) {
   try {
     feed = await loadNews();
   } catch {
-    // si falla, no rompemos la página
-    return;
+    return; // no rompemos la página
   }
 
   const id = String(currentNews?.id || "").trim();
   const cat = String(currentNews?.categoria || "").trim();
   const zone = String(currentNews?.zona || "").trim();
 
-  // 1) Primero intenta mismas categoría, 2) luego misma zona, 3) sino lo más reciente
-  let pool = feed.filter((n) => String(n?.id || "") !== id);
+  // 1) mismas categoría, 2) misma zona, 3) sino lo más reciente
+  const pool = feed.filter((n) => String(n?.id || "") !== id);
 
-  const sameCat = cat ? pool.filter((n) => String(n?.categoria || "").trim() === cat) : [];
-  const sameZone = zone ? pool.filter((n) => String(n?.zona || "").trim() === zone) : [];
+  const sameCat = cat
+    ? pool.filter((n) => String(n?.categoria || "").trim() === cat)
+    : [];
+  const sameZone = zone
+    ? pool.filter((n) => String(n?.zona || "").trim() === zone)
+    : [];
 
-  const basis = sameCat.length >= 3 ? sameCat : (sameZone.length >= 3 ? sameZone : pool);
+  const basis =
+    sameCat.length >= 3 ? sameCat : sameZone.length >= 3 ? sameZone : pool;
 
-  // Relacionadas
+  // ✅ HARDEN opcional: ordena basis por fecha antes de tomar 6 (evita “aleatorio”)
+  basis.sort((a, b) => {
+    const at = a?.__ts || Date.parse(a?.fechaISO || "") || 0;
+    const bt = b?.__ts || Date.parse(b?.fechaISO || "") || 0;
+    return bt - at;
+  });
+
+  // Relacionadas (SIN innerHTML)
   if (relEl) {
+    clearEl(relEl);
+
     const take = basis.slice(0, 6);
+
     if (take.length === 0) {
-      relEl.innerHTML = `<div style="color:var(--muted);font-weight:750;">No hay más noticias para mostrar.</div>`;
+      const div = document.createElement("div");
+      div.style.color = "var(--muted)";
+      div.style.fontWeight = "750";
+      div.textContent = "No hay más noticias para mostrar.";
+      relEl.appendChild(div);
     } else {
-      relEl.innerHTML = take.map((n) => {
-        const href = `noticia.html?id=${encodeURIComponent(String(n.id))}`;
-        const meta = [n.zona, n.categoria, n.fechaISO ? formatDate(n.fechaISO) : ""].filter(Boolean).join(" • ");
-        return `
-          <a class="related-item" href="${escapeHtml(href)}">
-            <div class="related-title">${escapeHtml(String(n.titulo || ""))}</div>
-            <div class="related-meta">${escapeHtml(meta)}</div>
-          </a>
-        `;
-      }).join("");
+      take.forEach((n) => {
+        const cleanId = safeId(n?.id);
+        if (!cleanId) return; // no renderizar esa relacionada
+
+        const href = `noticia.html?n=${encodeURIComponent(cleanId)}`;
+
+        const meta = [
+          String(n?.zona || "").trim(),
+          String(n?.categoria || "").trim(),
+          n?.fechaISO ? formatDate(n.fechaISO) : "",
+        ]
+          .filter(Boolean)
+          .join(" • ");
+
+        const a = document.createElement("a");
+        a.className = "related-item";
+        a.href = href;
+
+        const t = document.createElement("div");
+        t.className = "related-title";
+        t.textContent = String(n?.titulo || "");
+
+        const m = document.createElement("div");
+        m.className = "related-meta";
+        m.textContent = meta;
+
+        a.appendChild(t);
+        a.appendChild(m);
+        relEl.appendChild(a);
+      });
     }
   }
 
-  // Pager (basado en basis + la noticia actual si está en feed)
+  // Pager
   const seq = [currentNews, ...basis].filter(Boolean);
 
-  // orden por fecha desc (usa __ts si existe, sino fechaISO)
+  // (basis ya está ordenado; esto mantiene consistencia por seguridad)
   seq.sort((a, b) => {
     const at = a?.__ts || Date.parse(a?.fechaISO || "") || 0;
     const bt = b?.__ts || Date.parse(b?.fechaISO || "") || 0;
@@ -434,9 +553,8 @@ async function renderRelatedAndPager(currentNews) {
   });
 
   const idx = seq.findIndex((n) => String(n?.id || "") === id);
-
   const prev = idx >= 0 ? seq[idx + 1] : null; // más vieja
-  const next = idx > 0 ? seq[idx - 1] : null;  // más nueva
+  const next = idx > 0 ? seq[idx - 1] : null; // más nueva
 
   function setPagerLink(a, tEl, item, labelWhenEmpty) {
     if (!a) return;
@@ -448,9 +566,10 @@ async function renderRelatedAndPager(currentNews) {
       return;
     }
 
+    const cleanId = safeId(item?.id) || String(item?.id || "");
     a.removeAttribute("aria-disabled");
-    a.setAttribute("href", `noticia.html?id=${encodeURIComponent(String(item.id))}`);
-    if (tEl) tEl.textContent = String(item.titulo || "Noticia");
+    a.setAttribute("href", `noticia.html?n=${encodeURIComponent(cleanId)}`);
+    if (tEl) tEl.textContent = String(item?.titulo || "Noticia");
   }
 
   setPagerLink(prevA, prevT, prev, "No disponible");
@@ -461,7 +580,7 @@ async function renderRelatedAndPager(currentNews) {
 (async function main() {
   setActiveNav();
 
-  // ✅ no duplicar init (articlePage.js ya lo haría si lo cargas en otro lado)
+  // ✅ no duplicar init
   if (!window.__CF_BOOTSTRAPPED__) {
     initTheme();
     initReadMode();
@@ -497,11 +616,9 @@ async function renderRelatedAndPager(currentNews) {
     // Breadcrumbs
     renderBreadcrumbs(bcEl, news);
 
-    // Body (párrafos reales)
+    // ✅ Body (SIN innerHTML)
     if (textEl) {
-      const html = contentToHtml(news.contenido || "");
-      if (html) textEl.innerHTML = html;
-      else textEl.textContent = "";
+      renderContentSafe(textEl, news.contenido || "");
     }
 
     // Trust
@@ -521,14 +638,14 @@ async function renderRelatedAndPager(currentNews) {
     setReadingTime(news);
     setupShareActions(news);
 
-    // Dataset para otras features (si lo usas)
+    // Dataset
     try {
-      document.body.dataset.category = String(news.categoria || "Portada").trim() || "Portada";
+      document.body.dataset.category =
+        String(news.categoria || "Portada").trim() || "Portada";
     } catch {}
 
     // Relacionadas + pager
     await renderRelatedAndPager(news);
-
   } catch (e) {
     console.error("[noticia.js] error:", e);
     renderNotFound();

@@ -44,11 +44,15 @@ export function subscribe(fn) {
 }
 
 export function setNews(items = []) {
-  _state.news = Array.isArray(items) ? items.slice() : [];
+  // ✅ HARDEN: normaliza, filtra nulls, y evita objetos raros
+  const arr = Array.isArray(items) ? items : [];
+  _state.news = arr.filter(Boolean).map((n) => (typeof n === "object" ? n : null)).filter(Boolean);
+
   _state.loadedAt = Date.now();
   _emit();
   return _state.news;
 }
+
 
 export function getNews() {
   return _state.news.slice();
@@ -57,13 +61,17 @@ export function getNews() {
 export function getById(id) {
   const key = String(id ?? "").trim();
   if (!key) return null;
-  return _state.news.find((n) => n && String(n.id) === key) || null;
+
+  return (
+    _state.news.find((n) => n && String(n.id ?? "").trim() === key) || null
+  );
 }
 
 export function getLatest({ editorialOnly = false } = {}) {
+  const base = Array.isArray(_state.news) ? _state.news : [];
   const list = editorialOnly
-    ? _state.news.filter((n) => n && !n.esPatrocinado)
-    : _state.news.slice();
+    ? base.filter((n) => n && !n.esPatrocinado)
+    : base.slice();
 
   if (!list.length) return null;
 
@@ -71,6 +79,8 @@ export function getLatest({ editorialOnly = false } = {}) {
     .slice()
     .sort((a, b) => safeTs(b?.fechaISO) - safeTs(a?.fechaISO))[0];
 }
+
+
 
 export function setSponsor(sponsor) {
   _state.sponsor = sponsor ? { ...sponsor } : { enabled: false };

@@ -209,6 +209,41 @@ export async function applySponsorSlots() {
 function paintAd(host, sponsor) {
   if (!host || !sponsor) return;
 
+  // ✅ Permite: http(s), mailto, tel, wa.me, y rutas internas (index.html, contacto.html, /algo)
+  // ❌ Bloquea: javascript:, data:, vbscript:, y URLs inválidas
+  function safeUrl(raw, { allowRelative = true } = {}) {
+    const s = String(raw ?? "").trim();
+    if (!s || s === "#") return "";
+
+    // bloqueos explícitos
+    const low = s.toLowerCase();
+    if (low.startsWith("javascript:")) return "";
+    if (low.startsWith("data:")) return "";
+    if (low.startsWith("vbscript:")) return "";
+
+    // permitir tel/mailto
+    if (low.startsWith("mailto:") || low.startsWith("tel:")) return s;
+
+    // permitir wa.me aunque sea https (normal) o si te pasan solo wa.me/...
+    if (low.startsWith("https://wa.me/") || low.startsWith("http://wa.me/")) return s;
+
+    // permitir rutas relativas internas
+    if (allowRelative && !/^https?:\/\//i.test(s)) {
+      // evita cosas como "//evil.com"
+      if (s.startsWith("//")) return "";
+      return s;
+    }
+
+    // validar URL absoluta http(s)
+    try {
+      const u = new URL(s);
+      if (u.protocol === "http:" || u.protocol === "https:") return u.toString();
+      return "";
+    } catch {
+      return "";
+    }
+  }
+
   let a = host.querySelector("a");
   if (!a) {
     a = document.createElement("a");
@@ -228,10 +263,20 @@ function paintAd(host, sponsor) {
   img.alt = sponsor.name || "Sponsor";
   img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
 
-  const href = sponsor.ctaLink || sponsor.website || "#";
-  a.href = href || "#";
-  a.style.pointerEvents = href && href !== "#" ? "" : "none";
+  // ✅ SANEAR HREF (NO ROMPE: si era válido, sigue igual)
+  const rawHref = sponsor.ctaLink || sponsor.website || "";
+  const href = safeUrl(rawHref, { allowRelative: true });
+
+  if (href) {
+    a.href = href;
+    a.style.pointerEvents = "";
+  } else {
+    // mantiene tu comportamiento de "no clic"
+    a.removeAttribute("href");
+    a.style.pointerEvents = "none";
+  }
 }
+
 export function invalidateSponsorCache() {
   _cfgCache = null;
   _cfgCacheAt = 0;

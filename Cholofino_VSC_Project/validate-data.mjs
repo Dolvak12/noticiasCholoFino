@@ -376,5 +376,11 @@ function main() {
 
   process.exit(errors.length ? 1 : 0);
 }
+function isSafeId(id) {
+  return /^[a-zA-Z0-9_-]{1,80}$/.test(String(id || "").trim());
+}
+if (isNonEmptyString(id) && !isSafeId(id)) {
+  warnings.push(`${where}: id contiene caracteres no recomendados (usa [a-zA-Z0-9_-])`);
+}
 
 main();

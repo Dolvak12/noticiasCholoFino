@@ -3,6 +3,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="cf:site-base" content="https://TU_DOMINIO.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cargando noticia - Cholofino</title>
 
@@ -15,7 +16,8 @@
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Cargando noticia - Cholofino">
   <meta property="og:description" content="Noticia en Cholofino.">
-  <meta property="og:image" content="assets/img/choloFinoLogo.png">
+  <!-- ✅ ABSOLUTO para que nunca falle al compartir -->
+  <meta property="og:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
   <meta property="og:url" content="">
   <link rel="canonical" href="">
@@ -24,7 +26,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cargando noticia - Cholofino">
   <meta name="twitter:description" content="Noticia en Cholofino.">
-  <meta name="twitter:image" content="assets/img/choloFinoLogo.png">
+  <!-- ✅ ABSOLUTO para que nunca falle al compartir -->
+  <meta name="twitter:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
 
   <!-- JSON-LD (se llena por JS) -->
   <script id="ldArticle" type="application/ld+json">{}</script>
@@ -391,7 +394,7 @@
       <!-- Acciones editoriales -->
       <div class="article-actions" aria-label="Acciones del artículo">
         <button id="shareBtn" class="btn-mini" type="button">Compartir</button>
-        <button id="copyBtn" class="btn-mini" type="button">Copiar link</button>
+        <button id="copyBtn" class="btn-mini" type="button">Copiar</button>
         <button id="printBtn" class="btn-mini" type="button">Imprimir</button>
         <span id="readingTime" class="hint"></span>
       </div>

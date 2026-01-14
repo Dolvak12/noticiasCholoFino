@@ -1,140 +1,207 @@
 // js/core/embedGate.js
-import { escapeHtml } from "./dom.js";
+import { safeUrl as safeUrl2 } from "./dom.js";
 
 function safeUrl(u) {
-  const s = String(u || "").trim();
-  return s || "";
+  return safeUrl2(u, { allowRelative: true }) || "";
 }
 
-function iframeHtml(embedUrl, title = "Video") {
+function clearEl(el) {
+  if (!el) return;
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+function setText(el, v) {
+  if (!el) return;
+  el.textContent = String(v ?? "");
+}
+
+function makeLink(text, href, className) {
+  const a = document.createElement("a");
+  if (className) a.className = className;
+
+  const clean = safeUrl(href);
+  if (clean) a.href = clean;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  setText(a, text);
+  return a;
+}
+
+function makeCenterLinkRow(linkEl) {
+  const wrap = document.createElement("div");
+  wrap.style.marginTop = "10px";
+  wrap.style.textAlign = "center";
+  wrap.appendChild(linkEl);
+  return wrap;
+}
+
+function makeIframe(embedUrl, title = "Video") {
   const src = safeUrl(embedUrl);
-  if (!src) return "";
-  return `
-    <iframe
-      class="embed-iframe"
-      src="${escapeHtml(src)}"
-      title="${escapeHtml(title)}"
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
-  `;
+  if (!src) return null;
+
+  const iframe = document.createElement("iframe");
+  iframe.className = "embed-iframe";
+  iframe.src = src;
+  iframe.title = String(title || "Video");
+  iframe.loading = "lazy";
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+  return iframe;
+}
+
+function makeErrorBox({ label = "Video", message = "Ocurrió un problema.", openUrl = "", buttonText = "" } = {}) {
+  const box = document.createElement("div");
+  box.className = "video-error-container";
+  box.style.height = "100%";
+
+  const h3 = document.createElement("h3");
+  setText(h3, label);
+
+  const p = document.createElement("p");
+  setText(p, message);
+
+  box.appendChild(h3);
+  box.appendChild(p);
+
+  const cleanOpen = safeUrl(openUrl);
+  if (cleanOpen) {
+    const btn = document.createElement("a");
+    btn.className = "btn btn-primary";
+    btn.href = cleanOpen;
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+    setText(btn, buttonText || `Abrir en ${label}`);
+    box.appendChild(btn);
+  }
+
+  return box;
+}
+
+function makeMediaPlayer({ url, mime = "video/mp4", isAudio = false, openUrl = "" } = {}) {
+  const cleanUrl = safeUrl(url);
+  if (!cleanUrl) return null;
+
+  const cleanMime = String(mime || (isAudio ? "audio/mpeg" : "video/mp4"));
+
+  const el = document.createElement(isAudio ? "audio" : "video");
+  el.controls = true;
+  el.preload = "metadata";
+  el.style.width = "100%";
+  el.style.borderRadius = "18px";
+  el.style.background = "#000";
+  if (!isAudio) el.style.height = "100%";
+
+  const source = document.createElement("source");
+  source.src = cleanUrl;
+  source.type = cleanMime;
+
+  el.appendChild(source);
+  el.appendChild(document.createTextNode(isAudio ? "Tu navegador no soporta audio." : "Tu navegador no soporta video."));
+
+  const wrap = document.createElement("div");
+  wrap.appendChild(el);
+
+  const cleanOpen = safeUrl(openUrl);
+  if (cleanOpen) {
+    const link = makeLink(
+      `Abrir ${isAudio ? "audio" : "video"} en otra pestaña`,
+      cleanOpen,
+      "link--embed"
+    );
+    wrap.appendChild(makeCenterLinkRow(link));
+  }
+
+  return wrap;
 }
 
 /**
  * Render bonito: preview + botón "Cargar" + link externo.
  * Si el usuario no quiere embeds, igual puede abrir afuera.
+ * ✅ Sin innerHTML (todo nodos)
  */
 export function renderEmbedGate(host, media, { title = "Video", poster = "" } = {}) {
   if (!host) return;
 
-  const kind = media?.kind || "none";
-  const label = media?.label || "Video";
+  const m = media || {};
+  const kind = String(m.kind || "none");
+  const label = String(m.label || "Video");
 
-  const url = safeUrl(media?.url);
-  const openUrl = safeUrl(media?.openUrl || media?.url);
-  const embedUrl = safeUrl(media?.embedUrl);
+  const url = safeUrl(m.url);
+  const openUrl = safeUrl(m.openUrl || m.url);
+  const embedUrl = safeUrl(m.embedUrl);
+
+  clearEl(host);
 
   // FILE: directo (no gate)
-  // (compat: si todavía te llega "mp4", también entra aquí)
   if (kind === "file" || kind === "mp4") {
     if (!url) {
-      host.innerHTML = `
-        <div class="video-error-container" style="height:100%;">
-          <h3>${escapeHtml(label)}</h3>
-          <p>No hay un archivo válido para reproducir.</p>
-        </div>
-      `;
+      host.appendChild(
+        makeErrorBox({
+          label,
+          message: "No hay un archivo válido para reproducir.",
+          openUrl: openUrl,
+          buttonText: `Abrir en ${label}`,
+        })
+      );
       return;
     }
 
-    const mime = String(media?.mime || "video/mp4");
-
+    const mime = String(m.mime || "video/mp4");
     const isAudio = /^audio\//i.test(mime);
-    const isVideo = /^video\//i.test(mime) || !isAudio;
-
-    host.innerHTML = `
-      ${
-        isAudio
-          ? `<audio controls preload="metadata" style="width:100%;border-radius:18px;background:#000;">
-               <source src="${escapeHtml(url)}" type="${escapeHtml(mime)}">
-               Tu navegador no soporta audio.
-             </audio>`
-          : `<video controls preload="metadata" style="width:100%;height:100%;border-radius:18px;background:#000;">
-               <source src="${escapeHtml(url)}" type="${escapeHtml(mime)}">
-               Tu navegador no soporta video.
-             </video>`
-      }
-      ${
-        openUrl
-          ? `<div style="margin-top:10px;text-align:center;">
-               <a class="link--embed" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
-                 Abrir ${escapeHtml(isAudio ? "audio" : "video")} en otra pestaña
-               </a>
-             </div>`
-          : ""
-      }
-    `;
+    const player = makeMediaPlayer({ url, mime, isAudio, openUrl });
+    if (!player) {
+      host.appendChild(
+        makeErrorBox({
+          label,
+          message: "No hay un archivo válido para reproducir.",
+          openUrl,
+          buttonText: `Abrir en ${label}`,
+        })
+      );
+      return;
+    }
+    host.appendChild(player);
     return;
   }
 
   // Sin embed posible: solo link externo
   if (!embedUrl) {
-    host.innerHTML = `
-      <div class="video-error-container" style="height:100%;">
-        <h3>${escapeHtml(label)}</h3>
-        <p>Este enlace no se puede incrustar aquí. Ábrelo afuera.</p>
-        ${
-          openUrl
-            ? `<a class="btn btn-primary" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
-                 Abrir en ${escapeHtml(label)}
-               </a>`
-            : ""
-        }
-      </div>
-    `;
+    host.appendChild(
+      makeErrorBox({
+        label,
+        message: "Este enlace no se puede incrustar aquí. Ábrelo afuera.",
+        openUrl,
+        buttonText: `Abrir en ${label}`,
+      })
+    );
     return;
   }
 
-  // Gate bonito usando tu CSS
-  host.innerHTML = `
-    <div class="embed-gate-host">
-      <div class="embed-gate" data-role="gate">
-        ${poster ? `<img class="embed-gate__cover" src="${escapeHtml(poster)}" alt="Vista previa">` : ""}
-        <div class="embed-gate__scrim"></div>
+  // Gate bonito usando tu CSS (SIN innerHTML)
+  const gateHost = document.createElement("div");
+  gateHost.className = "embed-gate-host";
 
-        <div class="embed-gate__panel">
-          <div class="embed-gate__pill">${escapeHtml(label)} • Vista previa</div>
-          <button class="btn btn-primary embed-gate__btn" type="button" data-action="load">
-            Cargar ${escapeHtml(label)}
-          </button>
+  const gate = document.createElement("div");
+  gate.className = "embed-gate";
+  gate.dataset.role = "gate";
 
-          <div class="embed-gate__note">
-            Si no carga por restricciones del navegador, abre el enlace externo.
-          </div>
+  // Cover (poster)
+  const cleanPoster = safeUrl(poster);
+  let cover = null;
+  if (cleanPoster) {
+    cover = document.createElement("img");
+    cover.className = "embed-gate__cover";
+    cover.src = cleanPoster;
+    cover.alt = "Vista previa";
 
-          ${
-            openUrl
-              ? `<a class="embed-gate__link" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
-                   Ver en ${escapeHtml(label)} (abrir afuera)
-                 </a>`
-              : ""
-          }
-        </div>
-      </div>
-    </div>
-  `;
-
-  // ✅ Fallback: si el poster (cover) falla, evita la imagen rota en el modal
-  const cover = host.querySelector(".embed-gate__cover");
-  if (cover) {
+    // Fallback si falla el poster
     cover.addEventListener(
       "error",
       () => {
         const fallback = "assets/img/choloFinoLogo.png";
-
-        // evita loops si también falla el fallback
         if (cover.getAttribute("data-fallback") === "1") {
           cover.remove();
           return;
@@ -144,26 +211,72 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
       },
       { once: true }
     );
+
+    gate.appendChild(cover);
   }
 
-  const btn = host.querySelector('[data-action="load"]');
-  if (!btn) return;
+  const scrim = document.createElement("div");
+  scrim.className = "embed-gate__scrim";
+  gate.appendChild(scrim);
 
+  const panel = document.createElement("div");
+  panel.className = "embed-gate__panel";
+
+  const pill = document.createElement("div");
+  pill.className = "embed-gate__pill";
+  setText(pill, `${label} • Vista previa`);
+
+  const btn = document.createElement("button");
+  btn.className = "btn btn-primary embed-gate__btn";
+  btn.type = "button";
+  btn.dataset.action = "load";
+  setText(btn, `Cargar ${label}`);
+
+  const note = document.createElement("div");
+  note.className = "embed-gate__note";
+  setText(note, "Si no carga por restricciones del navegador, abre el enlace externo.");
+
+  panel.appendChild(pill);
+  panel.appendChild(btn);
+  panel.appendChild(note);
+
+  if (openUrl) {
+    const out = makeLink(`Ver en ${label} (abrir afuera)`, openUrl, "embed-gate__link");
+    panel.appendChild(out);
+  }
+
+  gate.appendChild(panel);
+  gateHost.appendChild(gate);
+  host.appendChild(gateHost);
+
+  // Click: reemplaza gate por iframe + link externo (SIN innerHTML)
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
 
-    // Reemplaza el gate por el iframe (y deja link externo abajo)
-    host.innerHTML = `
-      ${iframeHtml(embedUrl, title)}
-      ${
-        openUrl
-          ? `<div style="margin-top:10px;text-align:center;">
-               <a class="link--embed" href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer">
-                 Abrir en ${escapeHtml(label)} (si el embed falla)
-               </a>
-             </div>`
-          : ""
-      }
-    `;
+    clearEl(host);
+
+    const iframe = makeIframe(embedUrl, title || label);
+    if (!iframe) {
+      host.appendChild(
+        makeErrorBox({
+          label,
+          message: "No se pudo generar el embed. Abre el enlace externo.",
+          openUrl,
+          buttonText: `Abrir en ${label}`,
+        })
+      );
+      return;
+    }
+
+    host.appendChild(iframe);
+
+    if (openUrl) {
+      const link = makeLink(
+        `Abrir en ${label} (si el embed falla)`,
+        openUrl,
+        "link--embed"
+      );
+      host.appendChild(makeCenterLinkRow(link));
+    }
   });
 }

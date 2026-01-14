@@ -49,7 +49,7 @@ export function detectMedia(urlOrId, tiktokId) {
 
   // Intentar parse URL
   try {
-    const u = new URL(url);
+    const u = new URL(url, location.href);
 
     // YouTube
     if (u.hostname.includes("youtube.com") || u.hostname.includes("youtu.be")) {

@@ -8,6 +8,21 @@ const FEED_URL = "data/news.json";
 const ARCHIVE_INDEX_URL = "data/archive/index.json";
 const ARCHIVE_DIR = "data/archive";
 
+// ===== ADD-ON: hardening JSON =====
+function safeArray(x) {
+  return Array.isArray(x) ? x : [];
+}
+
+function safeObj(x) {
+  return x && typeof x === "object" && !Array.isArray(x) ? x : {};
+}
+
+function tryParseDate(iso) {
+  const s = String(iso || "").trim();
+  const t = Date.parse(s);
+  return Number.isFinite(t) ? t : 0;
+}
+
 function slugify(s) {
   return String(s || "")
     .toLowerCase()
@@ -22,18 +37,24 @@ function bestDateISO(n) {
 }
 
 function normalizeItem(n, idx) {
+  // si viene cualquier cosa rara, lo convertimos a objeto
+  n = safeObj(n);
+
   const titulo = String(n?.titulo || "").trim();
   const fecha = bestDateISO(n);
 
   const idRaw = String(n?.id || "").trim();
-  const ts = Date.parse(fecha || "") || 0;
 
+  // ts seguro (sin NaN)
+  const ts = tryParseDate(fecha) || 0;
+
+  // id generado estable
   const id = idRaw || `${slugify(titulo || "noticia")}-${ts || idx}`;
 
   return {
     ...n,
     id,
-    __ts: ts, // ✅ nuevo
+    __ts: ts,
     titulo,
     resumen: String(n?.resumen || "").trim(),
     contenido: String(n?.contenido || "").trim(),
@@ -47,6 +68,11 @@ function normalizeItem(n, idx) {
     imagen: n?.imagen,
     video: n?.video,
     tiktokId: n?.tiktokId,
+    // tags y flags seguros (si existen)
+    tags: Array.isArray(n?.tags) ? n.tags : [],
+    esPatrocinado: !!n?.esPatrocinado,
+    ctaTexto: String(n?.ctaTexto || "").trim(),
+    ctaLink: String(n?.ctaLink || "").trim(),
   };
 }
 
@@ -72,16 +98,40 @@ function extractArchiveMap(json) {
 export async function loadNews({ force = false } = {}) {
   if (_cacheFeed && !force) return _cacheFeed;
 
-  const r = await fetch(FEED_URL, { cache: "no-cache" });
-  if (!r.ok) throw new Error(`No se pudo cargar ${FEED_URL} (status ${r.status})`);
+  try {
+    const r = await fetch(FEED_URL, { cache: "no-cache" });
+    if (!r.ok) throw new Error(`No se pudo cargar ${FEED_URL} (status ${r.status})`);
 
-  const json = await r.json();
-  const arr = Array.isArray(json) ? json : (Array.isArray(json?.items) ? json.items : []);
-  const items = sortByDateDesc(arr.map(normalizeItem));
+    let json = null;
+    try {
+      json = await r.json();
+    } catch {
+      // JSON inválido -> no crashear
+      _cacheFeed = [];
+      return _cacheFeed;
+    }
 
-  _cacheFeed = items;
-  return items;
+    const root = safeObj(json);
+    const arr = Array.isArray(json) ? json : safeArray(root.items);
+
+    // normaliza item por item (si uno viene roto, no rompe el resto)
+    const items = [];
+    for (let i = 0; i < arr.length; i++) {
+      try {
+        items.push(normalizeItem(arr[i], i));
+      } catch {
+        // ignora item corrupto
+      }
+    }
+
+    _cacheFeed = sortByDateDesc(items);
+    return _cacheFeed;
+  } catch {
+    _cacheFeed = [];
+    return _cacheFeed;
+  }
 }
+
 
 export function getById(items, id) {
   const key = String(id || "").trim();
@@ -124,16 +174,39 @@ export async function loadArchiveMonth(ym, { force = false } = {}) {
       _cacheArchiveMonths.set(key, []);
       return [];
     }
-    const json = await r.json();
-    const arr = Array.isArray(json) ? json : (Array.isArray(json?.items) ? json.items : []);
-    const items = sortByDateDesc(arr.map(normalizeItem));
-    _cacheArchiveMonths.set(key, items);
-    return items;
+
+    // ✅ Hardening: si el JSON está roto, NO crashea
+    let json = null;
+    try {
+      json = await r.json();
+    } catch {
+      _cacheArchiveMonths.set(key, []);
+      return [];
+    }
+
+    // ✅ Hardening: estructura tolerante (array directo o {items:[]})
+    const root = safeObj(json);
+    const arr = Array.isArray(json) ? json : safeArray(root.items);
+
+    // ✅ Hardening: si un item viene corrupto, no rompe el resto
+    const items = [];
+    for (let i = 0; i < arr.length; i++) {
+      try {
+        items.push(normalizeItem(arr[i], i));
+      } catch {
+        // ignora item inválido
+      }
+    }
+
+    const out = sortByDateDesc(items);
+    _cacheArchiveMonths.set(key, out);
+    return out;
   } catch {
     _cacheArchiveMonths.set(key, []);
     return [];
   }
 }
+
 function hasFullBody(n) {
   const body = String(n?.contenido || "").trim();
   // Umbral simple: si no llega a esto, asumimos que es “feed liviano”

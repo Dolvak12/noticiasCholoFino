@@ -36,6 +36,59 @@ function qs(sel, root = document) {
   return root.querySelector(sel);
 }
 
+/* =========================================================
+   ✅ NUEVO: URL sanitizer (PARCHE SEGURO)
+   - Evita javascript:, data:, vbscript:
+   - Evita URLs scheme-relative (“//evil.com”)
+   - Permite rutas internas (allowRelative)
+   - Permite http/https; mailto/tel
+   - allowEmbed = true se usa para iframes (sin bloquear por dominio para no romper)
+========================================================= */
+function safeUrl(raw, { allowRelative = true, allowEmbed = false } = {}) {
+  const s = String(raw ?? "").trim();
+  if (!s || s === "#") return "";
+
+  const low = s.toLowerCase();
+  if (low.startsWith("javascript:")) return "";
+  if (low.startsWith("data:")) return "";
+  if (low.startsWith("vbscript:")) return "";
+  if (s.startsWith("//")) return ""; // evita scheme-relative
+
+  // permitimos mailto/tel
+  if (low.startsWith("mailto:") || low.startsWith("tel:")) return s;
+
+  // rutas internas (contacto.html, noticia.html?n=, /ruta)
+  if (allowRelative && !/^https?:\/\//i.test(s)) return s;
+
+  // URL absoluta
+  try {
+    const u = new URL(s);
+    const okProto = u.protocol === "http:" || u.protocol === "https:";
+    if (!okProto) return "";
+
+    // allowEmbed: dejamos la puerta abierta para endurecer por dominio si algún día quieres
+    if (allowEmbed) {
+      const host = u.hostname.toLowerCase();
+      const isGoogleMaps =
+        host.includes("google.com") || host.includes("googleusercontent.com");
+      const isYouTube = host.includes("youtube.com") || host.includes("youtu.be");
+      const isTikTok = host.includes("tiktok.com");
+
+      // Mantengo SUAVIDAD: no bloqueo por dominio para no romper tu “iframe genérico”.
+      // Si quieres endurecer: descomenta la línea de abajo.
+      // if (!isGoogleMaps && !isYouTube && !isTikTok) return "";
+
+      void isGoogleMaps;
+      void isYouTube;
+      void isTikTok;
+    }
+
+    return u.toString();
+  } catch {
+    return "";
+  }
+}
+
 function escapeHtml(s) {
   return String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -176,7 +229,6 @@ function applySponsorScrollUX(overlay) {
   });
 }
 
-
 function ensureOverlay() {
   let overlay = document.getElementById("sponsorOverlay");
   if (overlay) return overlay;
@@ -309,24 +361,33 @@ function isInternalHref(href) {
   return !/^https?:\/\//i.test(h);
 }
 
+/* =========================================================
+   ✅ PARCHE: buildButtons (sanea hrefs)
+========================================================= */
 function buildButtons(s) {
   const out = [];
 
-  const ctaLink = safeStr(s.ctaLink);
+  const ctaLinkRaw = safeStr(s.ctaLink);
   const ctaText = safeStr(s.ctaText);
+
+  const ctaLink = safeUrl(ctaLinkRaw, { allowRelative: true });
   if (ctaLink) out.push({ label: ctaText || "Ver más", href: ctaLink, primary: true });
 
-  const wa = toWhatsAppLink(s.whatsapp || s.phone || s.contact);
+  const waRaw = toWhatsAppLink(s.whatsapp || s.phone || s.contact);
+  const wa = safeUrl(waRaw, { allowRelative: false });
   if (wa) out.push({ label: "WhatsApp", href: wa, primary: out.length === 0 });
 
-  const placeUrl = safeStr(s.maps?.placeUrl || s.maps?.url || s.map || s.location);
+  const placeUrlRaw = safeStr(s.maps?.placeUrl || s.maps?.url || s.map || s.location);
+  const placeUrl = safeUrl(placeUrlRaw, { allowRelative: false });
   if (placeUrl) out.push({ label: "Ver mapa", href: placeUrl });
 
-  const web = safeStr(s.website || s.url);
+  const webRaw = safeStr(s.website || s.url);
+  const web = safeUrl(webRaw, { allowRelative: false });
   if (web) out.push({ label: "Sitio web", href: web });
 
-  const vid = safeStr(s.video || s.tiktok || s.youtube);
-  if (vid && vid.startsWith("http")) out.push({ label: "Ver video", href: vid });
+  const vidRaw = safeStr(s.video || s.tiktok || s.youtube);
+  const vid = safeUrl(vidRaw, { allowRelative: false });
+  if (vid) out.push({ label: "Ver video", href: vid });
 
   return uniqByHref(out);
 }
@@ -357,14 +418,19 @@ function getTikTokId(url) {
   return m ? m[1] : "";
 }
 
+/* =========================================================
+   ✅ PARCHE: setMedia (sanea src de video/iframes)
+========================================================= */
 function setMedia(s, overlay) {
   const hero = qs("#spHero", overlay);
   const videoBox = qs("#spVideoBox", overlay);
 
-  const videoUrl = safeStr(s.video || s.tiktok || s.youtube || "");
+  const videoUrlRaw = safeStr(s.video || s.tiktok || s.youtube || "");
+  const videoUrl = safeUrl(videoUrlRaw, { allowRelative: false, allowEmbed: true });
 
-  // ✅ NUEVO: popupImage primero (arte específico del popup)
-  const imgUrl = normalizePath(s.popupImage || s.image || s.logo || s.banner || s.hero || "");
+  // ✅ popupImage primero (arte específico del popup)
+  const imgRaw = normalizePath(s.popupImage || s.image || s.logo || s.banner || s.hero || "");
+  const imgUrl = safeUrl(imgRaw, { allowRelative: true });
 
   if (videoBox) {
     videoBox.innerHTML = "";
@@ -390,9 +456,11 @@ function setMedia(s, overlay) {
       const yt = getYouTubeId(videoUrl);
       if (yt) {
         const src = `https://www.youtube.com/embed/${encodeURIComponent(yt)}?rel=0`;
+        const safeEmbed = safeUrl(src, { allowRelative: false, allowEmbed: true });
+        if (!safeEmbed) return breakEmbedFallback();
         videoBox.innerHTML = `
           <iframe
-            src="${escapeHtml(src)}"
+            src="${escapeHtml(safeEmbed)}"
             title="YouTube"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
@@ -405,9 +473,11 @@ function setMedia(s, overlay) {
       const tk = getTikTokId(videoUrl);
       if (tk) {
         const src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tk)}`;
+        const safeEmbed = safeUrl(src, { allowRelative: false, allowEmbed: true });
+        if (!safeEmbed) return breakEmbedFallback();
         videoBox.innerHTML = `
           <iframe
-            src="${escapeHtml(src)}"
+            src="${escapeHtml(safeEmbed)}"
             title="TikTok"
             allow="fullscreen; clipboard-write; encrypted-media"
             allowfullscreen
@@ -417,6 +487,7 @@ function setMedia(s, overlay) {
         return;
       }
 
+      // iframe genérico
       videoBox.innerHTML = `
         <iframe
           src="${escapeHtml(videoUrl)}"
@@ -430,6 +501,7 @@ function setMedia(s, overlay) {
     return;
   }
 
+  // ✅ fallback a imagen (si no hay video o la URL es inválida)
   const finalImg = imgUrl || FALLBACK_IMG;
   if (hero) {
     hero.style.display = "block";
@@ -438,6 +510,18 @@ function setMedia(s, overlay) {
       hero.src = FALLBACK_IMG;
       hero.style.display = "block";
     };
+  }
+
+  function breakEmbedFallback() {
+    // si algo se invalida, caemos a imagen sin romper UI
+    if (videoBox) {
+      videoBox.innerHTML = "";
+      videoBox.style.display = "none";
+    }
+    if (hero) {
+      hero.style.display = "block";
+      hero.src = imgUrl || FALLBACK_IMG;
+    }
   }
 }
 
@@ -539,26 +623,36 @@ function renderSponsor(s) {
     });
   }
 
+  /* =========================================================
+     ✅ PARCHE: mapa embed (sanea iframe src)
+  ========================================================= */
   if (extra) {
     extra.innerHTML = "";
     const embed = buildMapEmbedUrl(s);
     const address = safeStr(s.address);
 
     if (embed) {
-      extra.style.display = "block";
-      extra.innerHTML = `
-        <div class="modal-map">
-          <div class="modal-map-head">
-            <div class="modal-map-title">Ubicación</div>
-            <div class="modal-map-sub">${escapeHtml(address)}</div>
+      const safeEmbed = safeUrl(embed, { allowRelative: false, allowEmbed: true });
+
+      if (safeEmbed) {
+        extra.style.display = "block";
+        extra.innerHTML = `
+          <div class="modal-map">
+            <div class="modal-map-head">
+              <div class="modal-map-title">Ubicación</div>
+              <div class="modal-map-sub">${escapeHtml(address)}</div>
+            </div>
+            <iframe
+              src="${escapeHtml(safeEmbed)}"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
-          <iframe
-            src="${escapeHtml(embed)}"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      `;
+        `;
+      } else {
+        extra.style.display = "none";
+        extra.innerHTML = "";
+      }
     } else {
       extra.style.display = "none";
     }
@@ -567,7 +661,9 @@ function renderSponsor(s) {
 
 export async function initSponsorPopup(opts = {}) {
   const force = !!opts.force;
-  const cooldownMs = Number.isFinite(opts.cooldownMs) ? Number(opts.cooldownMs) : DEFAULT_COOLDOWN_MS;
+  const cooldownMs = Number.isFinite(opts.cooldownMs)
+    ? Number(opts.cooldownMs)
+    : DEFAULT_COOLDOWN_MS;
   const delayMs = Number.isFinite(opts.delayMs) ? Number(opts.delayMs) : 0;
 
   if (!force && window.__CF_SPONSOR_OPENED__) return false;
