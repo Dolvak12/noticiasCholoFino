@@ -1717,6 +1717,17 @@ function boot() {
     });
   }, "Heavy Features", 3);
 
+  // Priority 4: PWA Installer (Features)
+  scheduleTask(async () => {
+    try {
+      // PWA Installer (Botón Flotante)
+      const { initPWAInstaller } = await import("./features/pwaInstaller.js");
+      initPWAInstaller();
+    } catch (e) {
+      console.warn("PWA Init failed:", e);
+    }
+  }, "PWA Installer", 4);
+
   // ✅ Gate global (scroll o click) SOLO una vez para todo el sitio
   initFirstActivationGate();
 

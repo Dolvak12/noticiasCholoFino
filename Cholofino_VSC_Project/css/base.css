@@ -1,7 +1,7 @@
 /* =========================
    base.css (COMPLETO & PREMIUM)
 ========================= */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+/* Fonts moved to index.html for performance */
 
 :root {
   --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
@@ -158,6 +158,13 @@ button {
 img {
   opacity: 0;
   animation: fadeIn 600ms ease-out forwards;
+}
+
+/* 🚀 LCP FIX: No animar la imagen principal (Hero) para que pinte rápido */
+#hero img,
+.article-hero img {
+  opacity: 1 !important;
+  animation: none !important;
 }
 
 @keyframes fadeIn {

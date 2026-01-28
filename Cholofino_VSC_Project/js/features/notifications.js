@@ -10,6 +10,7 @@ const CONFIG = {
     STORAGE_KEY_LAST_ID: "cf_last_notify_id",
     STORAGE_KEY_PROMPT: "cf_notify_prompt_seen", // Session only
     STORAGE_KEY_MUTED: "cf_notify_is_muted",     // User preference
+    STORAGE_KEY_DISMISSED: "cf_notify_dismissed_time", // New Cooldown Key
     KEYWORDS: ["última hora", "urgente", "alerta", "breaking", "atención", "importante"],
 };
 
@@ -41,11 +42,20 @@ export function initNotifications() {
 }
 
 // === UI: SMART PROMPT (TOAST) ===
-// === UI: SMART PROMPT (TOAST) ===
 export function showSmartPrompt() {
-    // Check if user said "Later" in this session
+    // 1. Cooldown Check (24 Hours)
+    const dismissedTime = localStorage.getItem(CONFIG.STORAGE_KEY_DISMISSED);
+    if (dismissedTime) {
+        const hoursPassed = (Date.now() - parseInt(dismissedTime)) / (1000 * 60 * 60);
+        if (hoursPassed < 24) {
+            console.log("🔕 Notify Prompt: En periodo de 'Espacio' (Cooldown 24h activo).");
+            return;
+        }
+    }
+
+    // Check if user said "Later" in this session (double check)
     const lastSeen = sessionStorage.getItem(CONFIG.STORAGE_KEY_PROMPT);
-    // if (lastSeen) return; // FORCE SHOW for testing
+    // if (lastSeen) return; 
 
     // Remove existing if any (prevent dupes)
     const existing = document.getElementById("notify-toast");
@@ -132,7 +142,9 @@ export function showSmartPrompt() {
     };
 
     document.getElementById("btn-later").onclick = () => {
-        // "Ahora no" just closes it for now (keeps insisting on next reload/scroll)
+        // "Ahora no" = Silencio por 24 horas
+        localStorage.setItem(CONFIG.STORAGE_KEY_DISMISSED, Date.now());
+        console.log("🔕 Notify: Usuario pidió espacio (Cooldown 24h).");
         closeToast(toast);
     };
 }

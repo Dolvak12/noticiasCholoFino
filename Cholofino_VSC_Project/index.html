@@ -3,7 +3,7 @@
 <html lang="es">
 
 <head>
-  <script src="js/core/mahoraga.js"></script>
+  <script src="js/core/mahoraga.js" defer></script>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
@@ -16,6 +16,9 @@
   <meta name="description"
     content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura." />
   <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/img/choloFinoLogo.png">
 
   <!-- OpenGraph (Portada) -->
   <meta property="og:site_name" content="Cholofino Noticias">
@@ -69,9 +72,17 @@
 
   <!-- ✅ PERFORMANCE: Preload Critical Assets -->
   <link rel="preload" as="image" href="assets/img/choloFinoLogo.png">
+  <link rel="preload" as="style" href="css/base.css">
+  <link rel="preload" as="script" href="js/app.js">
+
+  <!-- ⚡ FUENTES (Optimizado LCP/CLS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
 
+  <!-- Estilos -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -167,7 +178,8 @@
       <section class="hero" id="hero" aria-label="Noticia principal">
         <div class="hero-grid">
           <div class="hero-media">
-            <img id="heroImg" src="assets/img/choloFinoLogo.png" alt="Noticia principal" width="800" height="450">
+            <img id="heroImg" src="assets/img/choloFinoLogo.png" alt="Noticia principal" width="800" height="450"
+              fetchpriority="high" decoding="async">
           </div>
           <div class="hero-body">
             <span id="heroBadge" class="badge badge--featured">Principal</span>

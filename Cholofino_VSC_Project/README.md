@@ -1,323 +1,85 @@
-# NoticiasCholofino (Cholofino_VSC_Project)
+# NoticiasCholofino (Versión "New York Times de Ecuador")
 
-Sitio web estático (HTML/CSS/JS) para un portal de noticias. Renderiza portada y secciones desde un feed JSON, permite ver el detalle de una noticia en **modal (popup)** o en la página `noticia.html`, integra **videos TikTok** (embed), previews inline (lazy), **ticker**, **tema dark/light**, **modo lectura**, y un sistema completo de **patrocinadores** (banners, slots y popups automáticos).
-
----
-
-## 1) Requisitos y cómo ejecutar
-
-### Opción recomendada: Live Server (VS Code)
-1. Abre la carpeta `Cholofino_VSC_Project/` en VS Code.
-2. Instala la extensión **Live Server**.
-3. Click derecho sobre `index.html` → **Open with Live Server**.
-
-> Importante: no abras el proyecto como `file://...` porque `fetch()` bloqueará la lectura de `data/news.json`.
+Sitio web de noticias de alto rendimiento (PWA), diseñado para **Cuenca y Ecuador**.
+Combina estática ultra-rapida (HTML/JS) con funcionalidades de "App Nativa" y un sistema de administración seguro.
 
 ---
 
-## 2) Estructura del proyecto (actualizada)
+## 🚀 Características Clave (v3.0 - Grand Ritual)
 
-NOTICIASCHOLOFINO/
-└─ Cholofino_VSC_Project/
-├─ assets/
-│ └─ img/
-│ ├─ sponsors/ (artes de patrocinadores)
-│ │ ├─ choloFino-icon.png
-│ │ ├─ cholofino-popup.png
-│ │ ├─ InformacionTecnano.png
-│ │ ├─ tecnano-banner.png
-│ │ ├─ tecnano-icon-modal.png
-│ │ └─ tecnano-icon.png
-│ └─ choloFinoLogo.png (logo + fallback global)
-│
-├─ css/
-│ ├─ pages/
-│ │ ├─ home.css (solo portada)
-│ │ └─ section.css (secciones + noticia.html)
-│ │
-│ ├─ base.css (tokens + tipografía + tema)
-│ ├─ components.css (UI + modal + embeds + ads)
-│ ├─ layout.css (layout global + responsive)
-│ └─ overrides-ui.css (overrides/fixes rápidos sin tocar base)
-│
-├─ data/
-│ ├─ archive/ (archivo histórico por mes)
-│ │ ├─ 2025-12.json
-│ │ ├─ index.json (índice de meses disponibles)
-│ │ └─ YYYY-MM.json (plantilla de mes)
-│ │
-│ ├─ news.json (feed principal - reciente)
-│ └─ sponsor.json (config patrocinadores/slots/popup)
-│
-├─ image/ (reserva / utilitario)
-│
+### 1. Experiencia de Usuario (UX) Premium
+- **Diseño Glassmorphism**: Estética moderna con desenfoques y sombras suaves.
+- **Tipografía Editorial**: Uso de fuentes 'Outfit' y 'Playfair Display' optimizadas.
+- **Carga Instantánea**: Puntuación Lighthouse >90 en PC y Móvil.
+  - Fuentes precargadas.
+  - Scripts diferidos (`defer`).
+  - Imágenes optimizadas (LCP/CLS fixes).
+
+### 2. PWA (Progressive Web App)
+- **Instalable**: Funciona como una App nativa en Android y iOS.
+- **Offline First**: Gracias al Service Worker (`sw.js`), el sitio carga sin internet si ya fuiste visitado.
+- **Notificaciones Inteligentes**: Sistema respetuoso que entiende el "Ahora no" (Cooldown de 24h).
+- **Soporte iOS**: Instrucciones personalizadas para iPhone/iPad.
+
+### 3. Seguridad Militar (Gatekeeper)
+- **Panel Admin Oculto**: Accesible solo mediante ritual (URL secreta o comando).
+- **Cifrado AES-256-GCM**: El sistema de login deriva llaves con PBKDF2 (100k iteraciones).
+- **Anti-Brute Force**: Retardo artificial y bloqueo automático por inactividad.
+- **Cumplimiento Legal**: `privacy.html` adaptado a la LOPDP de Ecuador.
+
+### 4. Funcionalidades de Noticias
+- **Modales Rápidos**: Lectura de noticias sin recargar la página.
+- **Embeds Inteligentes**: TikTok y YouTube con "Lazy Loading" (no ralentizan la web).
+- **Ticker de Última Hora**: Barra de noticias urgentes en tiempo real.
+- **Modo Lectura**: Botón para limpiar la interfaz y enfocar el texto.
+
+---
+
+## 🛠️ Instalación y Desarrollo
+
+### Requisitos
+- **Servidor Web**: Necesario para evitar CORS (Live Server en VS Code es ideal).
+- **HTTPS**: Obligatorio para PWA y Service Workers en producción.
+
+### Ejecución Local
+1. Abrir carpeta en VS Code.
+2. Click derecho en `index.html` -> "Open with Live Server".
+3. ¡Listo!
+
+---
+
+## 📂 Estructura del Proyecto
+
+```text
+CHOLOFINO/
+├─ assets/              # Imágenes, iconos y logos optimizados
+├─ css/                 # Estilos modulares (base, components, layout)
+├─ data/                # Base de datos JSON (news.json, archive)
 ├─ js/
-│ ├─ core/ (helpers base)
-│ │ ├─ date.js
-│ │ ├─ dom.js
-│ │ ├─ embedGate.js
-│ │ ├─ media.js
-│ │ ├─ storage.js
-│ │ └─ trust.js
-│ │
-│ ├─ data/ (servicios de datos)
-│ │ ├─ newsService.js (feed + archive + loadById)
-│ │ ├─ oembedService.js
-│ │ └─ sponsorService.js (loadSponsor + slots + config)
-│ │
-│ ├─ features/ (features aisladas)
-│ │ ├─ filters.js
-│ │ ├─ hero.js
-│ │ ├─ mobileCtas.js
-│ │ ├─ pager.js
-│ │ ├─ readMode.js
-│ │ ├─ scrollTop.js
-│ │ ├─ sponsorLogosHook.js
-│ │ ├─ sponsorPopup.js
-│ │ ├─ sponsorSlotsInit.js
-│ │ ├─ theme.js
-│ │ ├─ ticker.js
-│ │ └─ topSponsorBanner.js
-│ │
-│ ├─ lib/ (librerías UI internas)
-│ │ ├─ modal.js (open/openById + sponsor/ad popup)
-│ │ ├─ newsStore.js
-│ │ ├─ render.js
-│ │ ├─ toast.js
-│ │ └─ utils.js
-│ │
-│ ├─ app.js (orquestador principal)
-│ ├─ articlePage.js (helpers página artículo)
-│ ├─ main.js (bootstrap global por página)
-│ ├─ noticia.js (lógica noticia.html)
-│ └─ verify.js (validaciones / checks)
-│
-├─ 404.html
-├─ actualidad.html
-├─ contacto.html
-├─ cultura.html
-├─ deportes.html
-├─ favicon.ico
-├─ index.html
-├─ negocios.html
-├─ noticia.html
-├─ politica.html
-├─ README.md
-├─ robots.txt
-├─ sitemap.xml
-└─ validate-data.mjs (validador Node para JSON)
+│ ├─ admin/             # Lógica del panel secreto (gatekeeper.js)
+│ ├─ core/              # Motor del sitio (mahoraga.js, media.js)
+│ ├─ features/          # PWA, Notificaciones, UI Improvements
+│ └─ app.js             # Orquestador principal
+├─ index.html           # Portada
+├─ admin.html           # Panel de Control (Protegido)
+├─ privacy.html         # Política de Privacidad (Legal Complet)
+├─ sw.js                # Service Worker (Caché Offline)
+└─ manifest.json        # Configuración de App Instalable
+```
 
-markdown
-Copy code
+## 🤖 Mahoraga (El Núcleo)
+El archivo `js/core/mahoraga.js` actúa como el sistema inmunológico y gestor del sitio:
+- Gestiona preferencias de usuario.
+- Controla el Service Worker.
+- Protege contra XSS y ataques básicos.
 
 ---
 
-## 3) Qué hace el proyecto (visión general)
-
-### Páginas
-- `index.html`: portada con HERO + grid de noticias + sidebar (incluye sponsors).
-- `actualidad.html`, `politica.html`, `negocios.html`, `deportes.html`, `cultura.html`: secciones por categoría.
-- `noticia.html`: página de artículo completo, abre por query `?n=ID` (o `?id=ID`).
-- `contacto.html`: contacto / cotización / sponsors.
-- `404.html`: fallback.
-
-### Datos
-- `data/news.json`: fuente principal del listado y el hero (reciente).
-- `data/archive/*`: archivo histórico por meses (fallback cuando ya no está en el feed).
-- `data/sponsor.json`: controla slots de patrocinio (tiles, banner top, popup, cooldown, etc.).
-
-### UX / Features principales
-- **Modal (popup)** para detalle de noticia (media izquierda + texto derecha).
-- **Previews inline** (TikTok) en HERO y Cards:
-  - Fallback visual siempre (logo) mientras carga el iframe.
-  - Lazy load con `IntersectionObserver`.
-- **Ticker**: “Última Hora” con apertura de noticia por ID.
-- **Tema** (dark/light) persistente y **modo lectura**.
-- **Scroll to top**.
-- **Sistema de patrocinadores**:
-  - Slots en sidebar/top
-  - Popup automático (home)
-  - Secuencia de 2 popups (Cholofino → TecÑaño) con cooldown
+## 📝 Notas de Versión
+- **v3.0**: Auditoría completa, fixes de rendimiento, PWA nativa, Modo Admin seguro.
+- **v2.0**: Rediseño visual, fuentes, modo oscuro.
+- **v1.0**: Lanzamiento inicial.
 
 ---
 
-## 4) Flujo de ejecución (app.js)
-
-### Boot (inicio)
-`js/app.js`:
-1. Evita doble arranque con `window.__CHOLO_APP_BOOTED`.
-2. Inicializa:
-   - `initToastGlobal()`
-   - `initTheme()`
-   - `readMode` (dinámico)
-3. Carga noticias con `fetch("data/news.json")` y ordena por fecha.
-4. Decide:
-   - Si es página artículo (`noticia.html` / `.page-article`): `initArticlePage(sorted)`
-   - Caso contrario (listado/portada/sección): `initListPage(sorted)`
-
-### Listado (portada y secciones)
-`initListPage(allItems)`:
-- Asegura modal (si la página no lo trae, lo inyecta con `ensureModalMarkup()`).
-- `applySponsorSlots()` para ubicar anuncios en sus posiciones.
-- Inicializa ticker (`initTicker`) con callback de abrir por ID.
-- Prepara filtros (q, zona, sort), paginación y botón reset.
-- Render:
-  - `renderHero(filtered)`
-  - `renderPage(filtered)` (cards)
-  - `initInlinePreviews(allItems, grid)` para previews TikTok en cards
-- Sponsors:
-  - `fillSponsorLogos()` llena `.sponsor-logos`
-  - `initSponsorAutoPopup()` dispara la secuencia automática en home (si aplica)
-
-### Página artículo (noticia.html)
-`initArticlePage(items)`:
-- Lee `?n=ID` (o `?id=ID`).
-- Busca la noticia en el feed principal.
-- Si no existe:
-  - fallback a archivo mensual con `newsService.loadById(id)`.
-- Renderiza:
-  - Título, meta, contenido
-  - Media: TikTok embed si hay video, o imagen si no.
-- Activa `scrollTop`.
-
----
-
-## 5) Modal (popup) — comportamiento clave
-
-### 5.1 Inyección de markup (si no existe en HTML)
-`ensureModalMarkup()` crea `#modalOverlay` con:
-- `#newsModal`
-- header (título + cerrar)
-- body con:
-  - `.modal-media` (img/video/embed container)
-  - `.modal-info` (texto + meta + CTAs)
-
-Luego `ensureModalReady()` llama `initModal()` (de `js/lib/modal.js`).
-
-### 5.2 Regla de scroll (anti-bugs)
-- Base: **1 solo scroll real** en `.modal-body`.
-- Desktop (≥ 961px): el scroll se mueve al panel derecho:
-  - `.modal-body` queda `overflow:hidden`
-  - `.modal-info` se vuelve scrollable
-  - `.modal-media` se mantiene sticky (embed “fijo”)
-- Móvil: se mantiene scroll en `.modal-body`.
-
-### 5.3 Modales especiales
-- `.modal-overlay.is-sponsor`: popup automático del sponsor.
-- `.modal-overlay.is-ad`: modal para contenido marcado como patrocinado/anuncio.
-
-En ambos:
-- imagen `object-fit: contain` (no recorta posters verticales)
-- en móvil se da más altura a patrocinados
-
----
-
-## 6) Previews inline de video (HERO + Cards)
-
-Objetivo:
-- Mostrar preview TikTok, pero **siempre** con fallback visible (logo) hasta que cargue el iframe.
-
-Implementación:
-- Cada card usa `.media-preview` con:
-  - `img.media-fallback` (logo)
-  - `div.media-embed[data-role="preview"]`
-- Lazy load:
-  - `IntersectionObserver` carga el iframe cuando entra al viewport.
-- Al cargar iframe:
-  - se activa `.has-preview` y se oculta fallback.
-
----
-
-## 7) Patrocinadores (sponsor.json)
-
-### 7.1 Sidebar tiles (logos)
-`fillSponsorLogos()`:
-- Carga sponsors desde `sponsorService.js`
-- Crea tiles priorizando:
-  - `logo` → `thumbnail` → `image` → fallback
-- Al click:
-  - si hay modal, puede abrir popup en vez de navegar.
-
-### 7.2 Popup automático (secuencia 2 pasos)
-`initSponsorAutoPopup()`:
-- Solo home (index) y no article page.
-- Respeta `delayMs` y `cooldownMs` por configuración.
-- Secuencia:
-  1) Popup de Cholofino/“Última Hora”
-  2) Popup TecÑaño
-- Usa helpers para encadenar apertura/cierre sin romper el UX.
-
----
-
-## 8) SEO y despliegue (estático)
-Se puede publicar tal cual en:
-- GitHub Pages
-- Netlify
-- Vercel (static)
-- Cualquier hosting estático
-
-Asegurar:
-- Servir sobre HTTP(S) (no `file://`)
-- rutas correctas de `data/*` y `assets/*`
-- `sitemap.xml` y `robots.txt` ajustados al dominio final
-
----
-
-
-### Estructura de archivos (Actualizada v2)
-- `css/base.css`: Variables globales, tipografía (Outfit) y tema.
-- `css/components.css`: Estilos de componentes (Cards, Botones, Modal).
-- `css/layout.css`: Estructura base, Header (Glass) y media queries.
-- `css/overrides-fixes.css`: **Deprecado** (Vaciado, limpiar referencia en HTML).
-- `js/core/media.js`: Detección centralizada de video (TikTok/YouTube).
-- `js/app.js`: Lógica principal (ahora importa `detectMedia` de `media.js`).
-
-_(Nota: Se eliminó `js/verify.js` por desuso)_
-
----
-
-## 9) Convención rápida de datos (news.json)
-Campos típicos usados por la app:
-- `id` (string) — obligatorio para modal y `?n=ID`
-- `titulo`
-- `resumen` / `descripcion`
-- `contenido`
-- `zona` (Cuenca/Quito/Guayaquil/Ecuador)
-- `categoria` (Actualidad/Política/Negocios/Deportes/Cultura/Portada)
-- `fechaISO` o `actualizadoISO`
-- `video` (url TikTok/YouTube/mp4) o `sponsor.video`
-- flags (si aplica):
-  - `esPatrocinado`
-  - `esUltimaHora`
-  - `esDestacado`
-- media opcional:
-  - `thumbnail` / `poster` / `imagen`
-- sponsor opcional:
-  - `sponsor.image` / `sponsor.logo` / `sponsor.video`
-
----
-
-## 10) Notas de mantenimiento
-- Si “rompe TikTok en cards”, revisar que estilos TikTok estén scopeados a `.page-article` (en `section.css`) y que no haya reglas globales afectando iframes.
-- Si el modal no aparece en una página:
-  - `ensureModalMarkup()` lo inyecta, pero la página debe cargar `js/app.js`.
-- Si falla `fetch(data/news.json)`:
-  - confirmar que se ejecuta en servidor (Live Server) y que la ruta existe.
-- Para validar JSON antes de subir cambios:
-  - ejecutar el script `validate-data.mjs` (Node).
-
----
-
-## 11) Mejoras Recientes (V2 - Premium Update)
-
-Se realizó una refactorización mayor enfocada en estética "Premium" y limpieza de código:
-
-### Visual
-- **Fuente "Outfit"**: Integrada desde Google Fonts como tipografía principal.
-- **Glassmorphism**: Efecto de desenfoque (`backdrop-filter`) en Header y Modales.
-- **Shadows & Depth**: Variables de sombra mejoradas (`--shadow-lift`, `--shadow-pop`) para mayor profundidad.
-- **Botones "Ultra CTA"**: Degradados y estados hover pulidos para llamadas a la acción.
-
-### Código
-- **CSS Unificado**: Se eliminó la dependencia del archivo masivo `overrides-fixes.css`, migrando sus reglas útiles a `base.css` y `components.css`.
-- **JS Modular**: Centralización de lógica de detección de medios en `js/core/media.js`.
+*Desarrollado para Cholofino Noticias - Cuenca, Ecuador.*

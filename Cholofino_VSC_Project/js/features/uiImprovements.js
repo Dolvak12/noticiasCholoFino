@@ -86,7 +86,7 @@ export function showSkeletons() {
     for (let i = 0; i < 6; i++) {
         html += `
       <article class="news-card skeleton-card">
-        <div class="news-media skeleton"></div>
+        <div class="news-media skeleton" style="aspect-ratio: 16/9;"></div>
         <div class="news-body">
           <div class="skeleton" style="width: 30%; height: 20px; margin-bottom: 10px;"></div>
           <div class="skeleton" style="width: 90%; height: 24px; margin-bottom: 8px;"></div>
