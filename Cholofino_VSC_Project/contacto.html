@@ -1,8 +1,11 @@
   <!DOCTYPE html>
   <html lang="es">
   <head>
+  <script src="js/core/mahoraga.js"></script>
     <meta charset="UTF-8" />
-    <meta name="cf:site-base" content="https://TU_DOMINIO.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="cf:site-base" content="https://cholofino.netlify.app">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Anúnciate - Cholofino</title>
@@ -15,15 +18,15 @@
     <meta property="og:locale" content="es_EC">
     <meta property="og:title" content="Anúnciate - Cholofino">
     <meta property="og:description" content="Publicidad y patrocinios en Cholofino: banner superior, sidebar fijo y tarjetas patrocinadas dentro del feed.">
-    <meta property="og:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+    <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
     <meta property="og:image:alt" content="Cholofino">
-    <meta property="og:url" content="https://TU_DOMINIO.com/contacto.html">
-    <link rel="canonical" href="https://TU_DOMINIO.com/contacto.html">
+    <meta property="og:url" content="https://cholofino.netlify.app/contacto.html">
+    <link rel="canonical" href="https://cholofino.netlify.app/contacto.html">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Anúnciate - Cholofino">
     <meta name="twitter:description" content="Publicidad y patrocinios en Cholofino: banner superior, sidebar fijo y tarjetas patrocinadas dentro del feed.">
-    <meta name="twitter:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+    <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
 
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -64,13 +67,13 @@
       </div>
 
       <header>
-        <div class="brand container">
+        <a href="index.html" class="brand container" title="Volver al inicio">
           <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
           <div class="brand-titles">
             <h1>Cholofino</h1>
             <h2>Anúnciate</h2>
           </div>
-        </div>
+        </a>
       </header>
 
       <nav>
@@ -177,13 +180,14 @@
           <p>Te proponemos el paquete ideal según tu ciudad, rubro y objetivo (ventas, visitas o branding).</p>
 
           <div class="cta-row">
-            <a class="btn btn-primary"
-              href="https://wa.me/593XXXXXXXXX?text=Hola%20Cholofino,%20quiero%20cotizar%20publicidad.%20Mi%20negocio%20es%20____%20en%20____%20y%20quiero%20____."
-              target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-
-            <a class="btn"
-              href="mailto:contacto@cholofino.com?subject=Cotizaci%C3%B3n%20publicidad%20Cholofino&body=Hola%20Cholofino%2C%0A%0AMi%20negocio%20es%3A%20____%0ACiudad%2Fzona%3A%20____%0ADuraci%C3%B3n%3A%20____%0AObjetivo%3A%20(WhatsApp%2Fweb%2FMaps%2Fredes)%0AEnlace%3A%20____%0A%0AGracias."
-              >Cotizar por Email</a>
+           <a class="btn btn-primary"
+            href="https://t.me/CholofinoSoporteBot?start=web"
+            target="_blank" rel="noopener noreferrer">
+            Soporte por Telegram
+          </a>
+          <p class="muted" style="margin-top:10px;">
+            O búscanos como: <strong>@CholofinoSoporteBot</strong>
+          </p>
           </div>
         </div>
 
@@ -248,17 +252,27 @@
           </div>
         </div>
 
-        <div class="footer-column">
-          <h3>Contacto</h3>
-          <ul>
-            <li>Email: contacto@cholofino.com</li>
-            <li>WhatsApp: +593 XXX XXX XXX</li>
-            <li>Cuenca, Ecuador</li>
-          </ul>
-        </div>
+       <div class="footer-column">
+        <h3>Soporte</h3>
+        <a class="btn btn-primary"
+          href="https://t.me/CholofinoSoporteBot?start=web"
+          target="_blank" rel="noopener noreferrer">
+          Soporte por Telegram
+        </a>
+        <p class="muted" style="margin-top:10px;">
+          O búscanos como: <strong>@CholofinoSoporteBot</strong>
+        </p>
+      </div>
       </div>
     </footer>
 
     <script type="module" src="js/app.js"></script>
   </body>
   </html>
+
+
+
+
+
+
+

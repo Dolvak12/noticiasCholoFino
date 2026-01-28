@@ -1,5 +1,27 @@
 [
   {
+    "id": "cuenca-tranvia-test-099",
+    "categoria": "Actualidad",
+    "zona": "Cuenca",
+    "badge": "Destacado",
+    "titulo": "El Tranvía de Cuenca rompe récord de usuarios este fin de semana",
+    "resumen": "Más de 50.000 personas utilizaron el sistema de transporte durante las festividades locales.",
+    "contenido": "El sistema tranviario de Cuenca reportó un incremento histórico en la afluencia de pasajeros.\n\nSegún cifras oficiales, el sábado y domingo se registraron picos de uso debido a los eventos culturales en el Centro Histórico.\n\nLas autoridades analizan extender el horario de servicio para futuros feriados tras el éxito operativo.",
+    "imagen": "assets/img/choloFinoLogo.png",
+    "video": "https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784?is_from_webapp=1&sender_device=pc",
+    "autor": "Redacción Cholofino",
+    "fuente": "Tranvía Cuenca",
+    "fechaISO": "2026-01-27T14:30:00-05:00",
+    "tags": [
+      "cuenca",
+      "tranvia",
+      "transporte"
+    ],
+    "esPatrocinado": false,
+    "ctaTexto": "",
+    "ctaLink": ""
+  },
+  {
     "id": "ecuador-breaking-001",
     "categoria": "Actualidad",
     "zona": "Ecuador",
@@ -12,7 +34,12 @@
     "autor": "Redacción Cholofino",
     "fuente": "Ministerio del Interior / Policía Nacional",
     "fechaISO": "2025-12-10T18:20:00-05:00",
-    "tags": ["ecuador", "operativo", "policia", "ultima-hora"],
+    "tags": [
+      "ecuador",
+      "operativo",
+      "policia",
+      "ultima-hora"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -30,7 +57,11 @@
     "autor": "Redacción Cholofino",
     "fuente": "Municipio de Cuenca",
     "fechaISO": "2025-12-10T09:45:00-05:00",
-    "tags": ["cuenca", "seguridad", "centro-historico"],
+    "tags": [
+      "cuenca",
+      "seguridad",
+      "centro-historico"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -48,7 +79,12 @@
     "autor": "Redacción Cholofino",
     "fuente": "COE Metropolitano",
     "fechaISO": "2025-12-10T07:30:00-05:00",
-    "tags": ["quito", "lluvias", "deslizamientos", "clima"],
+    "tags": [
+      "quito",
+      "lluvias",
+      "deslizamientos",
+      "clima"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -66,7 +102,11 @@
     "autor": "Redacción Cholofino",
     "fuente": "ATM / Usuarios",
     "fechaISO": "2025-12-10T08:15:00-05:00",
-    "tags": ["guayaquil", "trafico", "movilidad"],
+    "tags": [
+      "guayaquil",
+      "trafico",
+      "movilidad"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -85,7 +125,11 @@
     "autor": "Deportes Cholofino",
     "fuente": "Club / Prensa local",
     "fechaISO": "2025-12-09T21:00:00-05:00",
-    "tags": ["cuenca", "deportes", "deportivo-cuenca"],
+    "tags": [
+      "cuenca",
+      "deportes",
+      "deportivo-cuenca"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -104,7 +148,12 @@
     "autor": "Cultura",
     "fuente": "Municipios / Organizadores",
     "fechaISO": "2025-12-09T15:30:00-05:00",
-    "tags": ["cultura", "agenda", "eventos", "fin-de-semana"],
+    "tags": [
+      "cultura",
+      "agenda",
+      "eventos",
+      "fin-de-semana"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -123,7 +172,12 @@
     "autor": "Economía & Mercado",
     "fuente": "Cámaras / Entrevistas",
     "fechaISO": "2025-12-09T11:10:00-05:00",
-    "tags": ["guayaquil", "negocios", "emprendimiento", "delivery"],
+    "tags": [
+      "guayaquil",
+      "negocios",
+      "emprendimiento",
+      "delivery"
+    ],
     "esPatrocinado": false,
     "ctaTexto": "",
     "ctaLink": ""
@@ -142,7 +196,11 @@
     "autor": "Publicidad",
     "fuente": "Anunciante",
     "fechaISO": "2025-12-10T06:30:00-05:00",
-    "tags": ["patrocinado", "publicidad", "cuenca"],
+    "tags": [
+      "patrocinado",
+      "publicidad",
+      "cuenca"
+    ],
     "esPatrocinado": true,
     "ctaTexto": "Quiero anunciarme",
     "ctaLink": "contacto.html"
@@ -161,7 +219,11 @@
     "autor": "Publicidad",
     "fuente": "Marca / Anunciante",
     "fechaISO": "2025-12-09T10:00:00-05:00",
-    "tags": ["patrocinado", "quito", "servicio-local"],
+    "tags": [
+      "patrocinado",
+      "quito",
+      "servicio-local"
+    ],
     "esPatrocinado": true,
     "ctaTexto": "Ver más",
     "ctaLink": "contacto.html"

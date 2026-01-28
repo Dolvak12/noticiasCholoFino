@@ -36,18 +36,17 @@ function makeCenterLinkRow(linkEl) {
 }
 
 function makeIframe(embedUrl, title = "Video") {
-  const src = safeUrl(embedUrl);
+  // ✅ Reverting to Autoplay + Music Info strategy
+  const src = embedUrl;
   if (!src) return null;
 
   const iframe = document.createElement("iframe");
-  iframe.className = "embed-iframe";
   iframe.src = src;
   iframe.title = String(title || "Video");
-  iframe.loading = "lazy";
   iframe.allow =
-    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    "autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture";
+  iframe.referrerPolicy = "no-referrer-when-downgrade";
+  iframe.setAttribute("playsinline", "true");
 
   return iframe;
 }
@@ -251,7 +250,8 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
 
   // Click: reemplaza gate por iframe + link externo (SIN innerHTML)
   btn.addEventListener("click", (e) => {
-    e.stopPropagation();
+    // ✅ Remove stopPropagation to ensure "User Activation" propagates to the iframe
+
 
     clearEl(host);
 
@@ -277,6 +277,41 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
         "link--embed"
       );
       host.appendChild(makeCenterLinkRow(link));
+    }
+
+    // ✅ Botón extra “Activar audio” (necesario en móvil)
+    if (embedUrl.includes("tiktok.com")) {
+      const audioBtn = document.createElement("button");
+      audioBtn.className = "btn btn-primary";
+      audioBtn.type = "button";
+      audioBtn.style.marginTop = "10px";
+      audioBtn.textContent = "Activar audio";
+
+      const hint = document.createElement("div");
+      hint.className = "embed-gate__note";
+      hint.style.marginTop = "8px";
+      hint.textContent = "En móvil, toca “Activar audio” si el video se reproduce sin sonido.";
+
+      function tiktokPost(type) {
+        try {
+          iframe.contentWindow?.postMessage(
+            { type, "x-tiktok-player": true },
+            "*"
+          );
+        } catch { }
+      }
+
+      audioBtn.addEventListener("click", () => {
+        // gesto directo del usuario => es lo que desbloquea audio
+        tiktokPost("unMute");
+        tiktokPost("play");
+        // Opcional: ocultar botón tras activar
+        // audioBtn.style.display = 'none';
+        // hint.style.display = 'none';
+      });
+
+      host.appendChild(audioBtn);
+      host.appendChild(hint);
     }
   });
 }

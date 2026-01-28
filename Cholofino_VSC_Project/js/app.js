@@ -1,16 +1,85 @@
-// js/app.js
 import { initModal, getModal } from "./lib/modal.js";
+import { detectMedia } from "./core/media.js";
+import { formatRelative } from "./core/date.js";
 import { initSponsorPopup } from "./features/sponsorPopup.js";
 import { loadSponsor, applySponsorSlots, getSlotConfig } from "./data/sponsorService.js";
 import { initTicker } from "./features/ticker.js";
 import { initTheme } from "./features/theme.js";
 import { initToastGlobal } from "./lib/toast.js";
+import { scheduleTask } from "./features/scheduler.js"; // ✅ Performance Scheduler
+import {
+  initSmartHeader,
+  initCinematicSearch,
+  initRipple,
+  showSkeletons,
+  initSubtleTilt,
+  initNavPill,
+  initParallaxHero,
+  initReadingTime,
+  initCookieConsent
+} from "./features/uiImprovements.js";
+import { initArchiveSystem, tryRecoverNewsId } from "./features/archiveSystem.js";
+import { setupPublisherPack } from "./features/publisherPack.js";
+import { initWeather } from "./features/weather.js";
+import { initNotifications } from "./features/notifications.js";
 import "./features/sponsorLogosHook.js";
+
+// ✅ PWA: REGISTER SERVICE WORKER
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => console.log("📲 PWA Check: Service Worker Registered"))
+      .catch((err) => console.warn("PWA Fail:", err));
+  });
+}
 
 const DATA_URL = "data/news.json";
 const URL_PARAM = "n";
 const ARTICLE_PAGE = "noticia.html";
 const PER_PAGE = 9;
+
+// 🚀 PERFORMANCE: Kickoff fetch immediately (Parallel with DOM parse)
+if (!window.__NEWS_PROMISE__) {
+  // We need fetchNews defined first? No, module scope hoisting doesn't work for const/let functions usually unless function keyword used.
+  // Ensure fetchNews is available or move this line below fetchNews definition.
+  // Actually, fetchNews definition is far below. We should move the kickoff to the bottom or use function hoisting.
+  // Let's rely on the kick-off occurring at the END of the file just before boot, OR defines fetchNews with 'function' keyword (it is).
+}
+
+// ✅ Progress Bar Init
+function initReadingProgress() {
+  const bar = document.getElementById("readingProgress");
+  if (!bar) return;
+
+  const update = () => {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = window.scrollY;
+    // Evita división por cero
+    const pct = totalHeight > 0 ? (progress / totalHeight) * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  };
+
+  window.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  update(); // Init state
+}
+
+// ✅ Scroll Reveal Init
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target); // Solo anima una vez
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "50px" });
+
+  // Exponemos función para observar nuevos elementos (cards)
+  window.observeReveal = (el) => {
+    if (el) observer.observe(el);
+  };
+}
 
 const qs = (s, r = document) => r.querySelector(s);
 const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -38,19 +107,8 @@ function parseDateMs(iso) {
 }
 
 function formatDateTime(iso) {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    return new Intl.DateTimeFormat("es-EC", {
-      year: "numeric",
-      month: "short",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(d);
-  } catch {
-    return "";
-  }
+  // ✅ Usamos la versión relativa de core/date.js
+  return formatRelative(iso);
 }
 
 function pickPoster(n) {
@@ -65,60 +123,7 @@ function pickPoster(n) {
   return norm(p).replace(/\\/g, "/") || "assets/img/choloFinoLogo.png";
 }
 
-// ✅ TikTok ID robusto (incluye vm.tiktok.com y otros)
-function getTikTokId(url) {
-  const cleanUrl = norm(url);
-  if (!cleanUrl) return "";
 
-  const patterns = [
-    /tiktok\.com\/@[^\/]+\/video\/(\d+)/i,
-    /tiktok\.com\/[^\/]+\/video\/(\d+)/i,
-    /tiktok\.com\/t\/video\/(\d+)/i,
-    /m\.tiktok\.com\/v\/(\d+)\.html/i,
-    /\/video\/(\d+)/i,
-  ];
-
-  for (const p of patterns) {
-    const m = cleanUrl.match(p);
-    if (m && m[1]) return m[1];
-  }
-
-  try {
-    const u = new URL(cleanUrl, location.href);
-    const videoId =
-      u.searchParams.get("video_id") ||
-      u.searchParams.get("referer_video_id") ||
-      u.searchParams.get("id");
-    if (videoId && /^\d+$/.test(videoId)) return videoId;
-
-    const parts = u.pathname.split("/");
-    for (const part of parts) {
-      if (/^\d{16,}$/.test(part)) return part;
-    }
-  } catch {}
-
-  const last = cleanUrl.match(/(\d{16,})/);
-  return last ? last[1] : "";
-}
-
-function getYouTubeId(url) {
-  const s = norm(url);
-  if (!s) return "";
-  try {
-    const u = new URL(s, location.href);
-    if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
-    const v = u.searchParams.get("v");
-    if (v) return v;
-    const m = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]+)/);
-    return m ? m[1] : "";
-  } catch {
-    return "";
-  }
-}
-
-function isFileVideo(url) {
-  return /\.(mp4|webm|ogg)(\?|#|$)/i.test(norm(url));
-}
 
 function isArticlePage() {
   const b = document.body;
@@ -143,20 +148,50 @@ function getQueryId() {
   }
 }
 
-async function fetchNews() {
-  const r = await fetch(DATA_URL, { cache: "force-cache" });
-  if (!r.ok) throw new Error(`No se pudo cargar ${DATA_URL} (status ${r.status})`);
-  const j = await r.json();
-  const items = Array.isArray(j) ? j : Array.isArray(j?.items) ? j.items : [];
-  const out = items.filter(Boolean);
+async function fetchNews(url = DATA_URL) {
+  const r = await fetch(url, { cache: "force-cache" });
+  if (!r.ok) throw new Error(`No se pudo cargar ${url} (status ${r.status})`);
+
+  let j;
+  const text = (await r.text()).trim();
+
+  // ☸️ Mahoraga Ritual Check
+  if (window._MH && window._MH.unritual) {
+    j = window._MH.unritual(text);
+    // If ritual failed or wasn't needed, try standard JSON
+    if (!j && text) {
+      try { j = JSON.parse(text); } catch (e) { console.error("Ritual data error:", e); }
+    }
+  } else {
+    try { j = JSON.parse(text); } catch (e) { console.error("Standard JSON error:", e); }
+  }
+
+  const rawItems = Array.isArray(j) ? j : Array.isArray(j?.items) ? j.items : [];
+
+  // ✅ Smart Loader: Separate content from archive metadata
+  const contentItems = [];
+  if (!window.__ARCHIVE_REFS) window.__ARCHIVE_REFS = [];
+
+  rawItems.filter(Boolean).forEach(item => {
+    // Check for metadata object (has 'meta': 'archive' OR 'archiveRef')
+    if (item.meta === "archive" || item.archiveRef) {
+      const file = item.file || item.archiveRef;
+      // Store unique ref
+      if (file && !window.__ARCHIVE_REFS.includes(file)) {
+        window.__ARCHIVE_REFS.push(file);
+      }
+    } else {
+      contentItems.push(item);
+    }
+  });
+
+  const out = contentItems;
 
   // ✅ precálculos (1 sola vez)
   out.forEach((n) => {
     n.__ts = parseDateMs(n.actualizadoISO || n.fechaISO);
     n.__blob = lower(
-      `${n.titulo || ""} ${n.resumen || n.summary || ""} ${n.descripcion || ""} ${
-        n.contenido || ""
-      } ${n.zona || ""} ${n.categoria || n.category || ""}`
+      `${n.titulo || ""} ${n.resumen || n.summary || ""} ${n.descripcion || ""} ${n.contenido || ""} ${n.zona || ""} ${n.categoria || n.category || ""}`
     );
   });
 
@@ -207,9 +242,15 @@ function ensureModalMarkup() {
         </div>
 
         <div class="modal-info">
-          <h2 id="modalTitle">Detalle de la noticia</h2>
-          <div class="meta" id="modalMeta"></div>
-          <p id="modalText" class="news-content">Contenido...</p>
+          
+          <div class="modal-info-header">
+            <h2 id="modalTitle">Detalle de la noticia</h2>
+            <div class="meta" id="modalMeta"></div>
+          </div>
+
+          <div class="modal-article-content">
+            <p id="modalText" class="news-content">Contenido...</p>
+          </div>
 
           <div class="modal-actions">
             <button class="btn" id="modalShare" type="button">Compartir</button>
@@ -234,7 +275,10 @@ function ensureModalReady() {
 
   // ✅ init SIEMPRE que exista modalOverlay
   if (qs("#modalOverlay")) {
-    return initModal({ urlParam: URL_PARAM, articlePage: ARTICLE_PAGE });
+    const m = initModal({ urlParam: URL_PARAM, articlePage: ARTICLE_PAGE });
+    // Publisher Pack: SEO, Share, Analytics, Audio
+    setupPublisherPack(m);
+    return m;
   }
   return null;
 }
@@ -296,11 +340,70 @@ async function fillSponsorLogos() {
   }
 }
 
+
+
+/* =========================
+  HELPERS: Secuenciación de Popups (Nombres únicos para evitar colisiones)
+========================= */
+function waitPopupClosed(overlay) {
+  return new Promise((resolve) => {
+    const isClosed = () =>
+      !overlay.classList.contains("is-open") &&
+      !document.body.classList.contains("modal-open");
+
+    if (isClosed()) return resolve();
+
+    const obs = new MutationObserver(() => {
+      if (isClosed()) {
+        obs.disconnect();
+        resolve();
+      }
+    });
+    obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+    obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  });
+}
+
+function waitPopupSequence(overlay) {
+  return new Promise((resolve) => {
+    // 1. Esperar a que se ABRA
+    const waitOpen = () => {
+      return new Promise((r) => {
+        if (overlay.classList.contains("is-open")) return r();
+        const obs = new MutationObserver(() => {
+          if (overlay.classList.contains("is-open")) {
+            obs.disconnect();
+            r();
+          }
+        });
+        obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+        // Timeout de seguridad por si nunca abre
+        setTimeout(() => { obs.disconnect(); r(); }, 5000);
+      });
+    };
+
+    // 2. Una vez abierto, esperar a que se CIERRE
+    waitOpen().then(() => {
+      waitPopupClosed(overlay).then(resolve);
+    });
+  });
+}
+
 async function initSponsorAutoPopup() {
   const isHome =
     /(^|\/)index\.html$/i.test(location.pathname) || location.pathname.endsWith("/");
 
   if (!isHome || isArticlePage()) return;
+
+  // Helper para lanzar notis si no hay popups
+  const triggerDelayedNotify = () => {
+    console.log("⚠️ [SEQUENCE] Triggering fallback notification (Delay: 1s)");
+    import("./features/notifications.js").then(mod => {
+      setTimeout(() => {
+        if (!document.getElementById("notify-toast")) mod.showSmartPrompt();
+      }, 1000);
+    });
+  };
 
   // Lee delay/cooldown desde sponsor.json (si existe)
   let delayMs = 800;
@@ -310,7 +413,7 @@ async function initSponsorAutoPopup() {
     const slot = await getSlotConfig("popup");
     delayMs = Number.isFinite(Number(slot?.delayMs)) ? Number(slot.delayMs) : 800;
     cooldownMs = Number.isFinite(Number(slot?.cooldownMs)) ? Number(slot.cooldownMs) : 0;
-  } catch {}
+  } catch { }
 
   // Cooldown propio (no rompe tu sponsorPopup.js; solo evita repetir la secuencia)
   const COOLDOWN_KEY = "cholofino.popupSequence.lastShownAt";
@@ -318,7 +421,10 @@ async function initSponsorAutoPopup() {
 
   if (cooldownMs > 0) {
     const last = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
-    if (Number.isFinite(last) && now - last < cooldownMs) return;
+    if (Number.isFinite(last) && now - last < cooldownMs) {
+      triggerDelayedNotify(); // Si estamos en cooldown de popups, lanzamos notis directo
+      return;
+    }
   }
 
   // Espera delay inicial
@@ -331,56 +437,62 @@ async function initSponsorAutoPopup() {
     // Fallback: deja tu comportamiento anterior intacto
     try {
       await initSponsorPopup({ delayMs: 0, cooldownMs });
-    } catch {}
+    } catch { }
+    triggerDelayedNotify();
     return;
   }
 
   // Si ya hay un modal abierto (por URL, usuario, etc.), espera a que se cierre
-  await waitOverlayClosed(overlay);
+  await waitPopupClosed(overlay);
 
-  // Carga sponsors para seleccionar los 2 popups
+  // ✅ SECUENCIA DOBLE RESTAURADA (Premium Quality):
+  // 1. Carga sponsors
   let payload = null;
   try {
     payload = await loadSponsor(); // { enabled, slots }
-  } catch {}
+  } catch { }
 
   const slots = Array.isArray(payload?.slots) ? payload.slots.filter(Boolean) : [];
   if (!payload?.enabled || !slots.length) {
-    // Fallback: tu popup automático actual
-    try {
-      await initSponsorPopup({ delayMs: 0, cooldownMs });
-    } catch {}
+    try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch { }
+    triggerDelayedNotify();
     return;
   }
 
-  // 1) Primer popup: Cholofino / Última Hora
-  const first = pickSlot(slots, isCholofinoPriorityPopup);
+  // 2. Identifica los 2 específicos
+  const cholofino = slots.find(s => s.id === "house-cholofino-popup");
+  const tecnano = slots.find(s => s.id === "house-tecnano");
 
-  // 2) Segundo popup: TecÑaño
-  const second = pickSlot(slots, (s) => isTecnanoPopup(s) && s !== first);
-
-  if (!first || !second) {
-    // Si no logramos detectar ambos, no cambiamos tu comportamiento
-    try {
-      await initSponsorPopup({ delayMs: 0, cooldownMs });
-    } catch {}
+  // Si falta alguno, fallback simple
+  if (!cholofino || !tecnano) {
+    try { await initSponsorPopup({ delayMs: 0, cooldownMs }); } catch { }
+    triggerDelayedNotify();
     return;
   }
 
-  // Marca cooldown al disparar la secuencia
+  // 3. Marca inicio secuencia
   localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
 
-  // Abre 1er popup
-  m.openSponsorPopup(first);
+  // 4. PRIMERO: Cholofino (Premium)
+  m.openSponsorPopup(cholofino);
 
-  // Espera a que el usuario lo cierre
-  await waitOverlayOpenedThenClosed(overlay);
+  // Espera cierre
+  await waitPopupSequence(overlay);
 
-  // Pequeño respiro para animación/cierre
-  await new Promise((r) => setTimeout(r, 120));
+  // Breve pausa para no ser brusco (pero casi instantáneo)
+  await new Promise((r) => setTimeout(r, 50));
 
-  // Abre 2do popup (TecÑaño)
-  m.openSponsorPopup(second);
+  // 5. SEGUNDO: TecÑaño (Premium - ahora arreglado)
+  m.openSponsorPopup(tecnano);
+
+  // 6. FIN DE SECUENCIA -> Trigger Notifications
+  // Esperar a que cierre el último para no encimar
+  waitPopupSequence(overlay).then(() => {
+    import("./features/notifications.js").then(mod => {
+      // Wait a breath (1s) after popup closes, then show toast
+      setTimeout(() => mod.showSmartPrompt(), 1000);
+    });
+  });
 }
 
 /* =========================
@@ -388,7 +500,7 @@ async function initSponsorAutoPopup() {
 ========================= */
 function buildCard(n) {
   const el = document.createElement("article");
-  el.className = "news-card";
+  el.className = "news-card scroll-reveal"; // ✅ Animate on scroll
   el.tabIndex = 0;
   el.dataset.id = norm(n.id);
 
@@ -417,6 +529,7 @@ function buildCard(n) {
       <img class="media-fallback"
         src="assets/img/choloFinoLogo.png"
         alt="${title || "Noticia"}"
+        width="640" height="360"
         loading="lazy"
         decoding="async"
         fetchpriority="low"
@@ -548,6 +661,12 @@ function renderHero(items) {
   if (heroImg) {
     heroImg.src = pickPoster(pick);
     heroImg.alt = pick.titulo || "Noticia principal";
+    // LCP Priority: Eager load + High Priority
+    heroImg.loading = "eager";
+    heroImg.fetchPriority = "high";
+    heroImg.decoding = "sync"; // optional, but eager is main one
+    heroImg.width = 1200; // Aspect ratio hint
+    heroImg.height = 675; // 16:9
     heroImg.classList.add("media-fallback");
     heroImg.onerror = () => (heroImg.src = "assets/img/choloFinoLogo.png");
   }
@@ -672,25 +791,25 @@ function loadInlinePreviewFor(hostEl, news, opts = {}) {
   const v = norm(news?.video || news?.sponsor?.video || "");
   if (!v) return; // sin video => logo
 
+  const media = detectMedia(v, news?.tiktokId);
+
   // 1) TikTok
-  const tkId = norm(news?.tiktokId) || getTikTokId(v);
-  if (tkId) {
+  if (media.provider === "tiktok" && media.embedUrl) {
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.tiktok.com/embed/v2/${encodeURIComponent(tkId)}`;
+    iframe.src = media.embedUrl;
     iframe.title = news?.titulo || "TikTok";
-    iframe.allow = "fullscreen; clipboard-write; encrypted-media";
-    iframe.allowFullscreen = true;
+    iframe.allow = "autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture";
     iframe.referrerPolicy = "no-referrer-when-downgrade";
     iframe.loading = opts.lazy ? "lazy" : "eager";
     mountIframePreview(hostEl, box, iframe, { timeoutMs: 3500 });
     return;
   }
 
-  // 2) YouTube (si algún día lo usas)
-  const ytId = getYouTubeId(v);
-  if (ytId) {
+  // 2) YouTube
+  if (media.provider === "youtube" && media.embedUrl) {
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0`;
+    // Ensure rel=0 is not duplicated if already present
+    iframe.src = media.embedUrl.includes("?") ? media.embedUrl : (media.embedUrl + "?rel=0");
     iframe.title = news?.titulo || "YouTube";
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
@@ -701,14 +820,14 @@ function loadInlinePreviewFor(hostEl, news, opts = {}) {
     return;
   }
 
-  // 3) Archivo mp4/webm (si algún día lo usas)
-  if (isFileVideo(v)) {
+  // 3) Archivo mp4/webm
+  if (media.kind === "file") {
     const vid = document.createElement("video");
     vid.muted = true;
     vid.playsInline = true;
     vid.loop = true;
     vid.preload = "metadata";
-    vid.src = v;
+    vid.src = media.url;
     vid.controls = false;
 
     box.innerHTML = "";
@@ -721,8 +840,6 @@ function loadInlinePreviewFor(hostEl, news, opts = {}) {
 
     return;
   }
-
-  // Si no se reconoce, queda fallback (logo)
 }
 
 // ✅ HERO: cargar preview al PRIMER SCROLL del usuario (móvil + PC)
@@ -740,7 +857,7 @@ function setupHeroScrollPreview(heroMedia, news) {
   if (typeof heroMedia.__cfHeroPreviewCleanup === "function") {
     try {
       heroMedia.__cfHeroPreviewCleanup();
-    } catch {}
+    } catch { }
     heroMedia.__cfHeroPreviewCleanup = null;
   }
 
@@ -791,7 +908,7 @@ function initInlinePreviews(items, gridEl) {
   if (gridEl.__previewIO) {
     try {
       gridEl.__previewIO.disconnect();
-    } catch {}
+    } catch { }
     gridEl.__previewIO = null;
   }
 
@@ -934,7 +1051,12 @@ function initListPage(allItems) {
 
     grid.innerHTML = "";
     const slice = items.slice(start, end);
-    slice.forEach((n) => grid.appendChild(buildCard(n)));
+    slice.forEach((n) => {
+      const el = buildCard(n);
+      grid.appendChild(el);
+      // ✅ Reveal animation
+      if (window.observeReveal) window.observeReveal(el);
+    });
 
     if (usePager) {
       pager.classList.toggle("hide", total <= PER_PAGE);
@@ -956,8 +1078,18 @@ function initListPage(allItems) {
 
     const qid = getQueryId();
     if (qid) {
-      const m = ensureModalReady();
-      if (m) m.openFromUrl(filtered);
+      const found = filtered.find(n => norm(n.id) === qid);
+      if (found) {
+        const m = ensureModalReady();
+        if (m) m.open(found);
+      } else {
+        // Link Recovery (Archive)
+        console.log("ID no encontrado en feed, buscando en archivos...", qid);
+        tryRecoverNewsId(qid, fetchNews, (n) => {
+          const m = ensureModalReady();
+          if (m) m.open(n);
+        });
+      }
     }
   }
 
@@ -970,7 +1102,8 @@ function initListPage(allItems) {
   }
 
   const onInput = () => {
-    state.q = q ? q.value : "";
+    const val = q ? q.value : "";
+    state.q = window._MH?.sanitizer ? window._MH.sanitizer(val) : val;
     state.page = 1;
     apply();
   };
@@ -1062,27 +1195,13 @@ function pickSlot(slots, predicate) {
   for (const s of slots) {
     try {
       if (predicate(s)) return s;
-    } catch {}
+    } catch { }
   }
   return null;
 }
 
 // Espera a que el overlay esté cerrado (si está abierto por otra cosa)
-function waitOverlayClosed(overlay) {
-  if (!overlay) return Promise.resolve();
 
-  if (!overlay.classList.contains("is-open")) return Promise.resolve();
-
-  return new Promise((resolve) => {
-    const obs = new MutationObserver(() => {
-      if (!overlay.classList.contains("is-open")) {
-        obs.disconnect();
-        resolve();
-      }
-    });
-    obs.observe(overlay, { attributes: true, attributeFilter: ["class"] });
-  });
-}
 
 // Espera: se abre -> luego se cierra (para encadenar)
 function waitOverlayOpenedThenClosed(overlay, openTimeoutMs = 1500) {
@@ -1113,7 +1232,7 @@ function waitOverlayOpenedThenClosed(overlay, openTimeoutMs = 1500) {
       if (!opened && !overlay.classList.contains("is-open")) {
         try {
           obs.disconnect();
-        } catch {}
+        } catch { }
         resolve();
       }
     }, openTimeoutMs);
@@ -1192,13 +1311,16 @@ async function initArticlePage(items) {
   // 1) Buscar en el FEED (items ya vienen del data/news.json)
   let news = items.find((x) => norm(x.id) === id);
 
-  // 2) ✅ FALLBACK: buscar en ARCHIVO mensual (data/archive/*) usando newsService.loadById
+  // 2) ✅ FALLBACK: buscar en ARCHIVO mensual (data/archive/*) usando archiveSystem
   if (!news) {
     try {
-      const { loadById } = await import("./data/newsService.js");
-      const archived = await loadById(id);
-      if (archived) news = archived;
-    } catch {}
+      const recovered = await new Promise(resolve => {
+        tryRecoverNewsId(id, fetchNews, (n) => resolve(n));
+        // Timeout fallback? 
+        setTimeout(() => resolve(null), 3000);
+      });
+      if (recovered) news = recovered;
+    } catch { }
   }
 
   // 3) Si no existe en ningún lado
@@ -1227,6 +1349,158 @@ async function initArticlePage(items) {
 
   mountArticleMedia(host, news);
   initScrollTop();
+
+  // ✅ Inyectar Navegación (Siguiente / Anterior)
+  renderNavIntoArticle(news, items);
+
+  // ✅ Inyectar Botón Compartir (Flotante)
+  injectShareButton(news);
+
+  // ✅ TRIGGER DE SCROLL (Smart Prompt)
+  const onScroll = () => {
+    if (window.scrollY > 400) { // 400px scroll
+      import("./features/notifications.js").then(mod => mod.showSmartPrompt());
+      window.removeEventListener("scroll", onScroll);
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+
+}
+
+
+
+function injectShareButton(news) {
+  const container = document.body;
+  if (!container || document.getElementById("fab-share")) return;
+
+  const btn = document.createElement("button");
+  btn.id = "fab-share";
+  btn.className = "fab-share";
+  btn.innerHTML = `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+    <span>Compartir</span>
+  `;
+
+  // Styles (Bottom Right Fixed)
+  Object.assign(btn.style, {
+    position: "fixed",
+    bottom: "24px",
+    right: "24px",
+    zIndex: "900", // Under popups (999+) but above content
+    background: "var(--primary)",
+    color: "#fff",
+    border: "none",
+    borderRadius: "50px",
+    padding: "12px 20px",
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    boxShadow: "0 4px 14px rgba(0,0,0,0.25)",
+    cursor: "pointer",
+    fontWeight: "600",
+    fontSize: "0.95rem",
+    transform: "translateY(100px)",
+    transition: "transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)"
+  });
+
+  // Share Logic
+  btn.onclick = async () => {
+    const shareData = {
+      title: news.titulo,
+      text: news.resumen || news.titulo,
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        console.log("Share cancelled:", err);
+      }
+    } else {
+      // Fallback: Copy to Clipboard
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const original = btn.innerHTML;
+        btn.innerHTML = "✅ Copiado";
+        setTimeout(() => btn.innerHTML = original, 2000);
+      } catch (err) {
+        prompt("Copiar enlace:", window.location.href);
+      }
+    }
+  };
+
+  container.appendChild(btn);
+
+  // Animate In
+  requestAnimationFrame(() => {
+    btn.style.transform = "translateY(0)";
+  });
+}
+
+function renderNavIntoArticle(current, allItems) {
+  const container = qs(".news-body") || qs(".news-article");
+  if (!container) return;
+
+  // Limpiar nav previa si existe
+  const old = qs(".article-nav", container);
+  if (old) old.remove();
+
+  // Encontrar índices
+  const idx = allItems.findIndex(x => norm(x.id) === norm(current.id));
+  if (idx === -1) return;
+
+  const prev = allItems[idx - 1]; // Anterior (más reciente si está ordenado desc)
+  const next = allItems[idx + 1]; // Siguiente (más antiguo)
+
+  if (!prev && !next) return;
+
+  const nav = document.createElement("nav");
+  nav.className = "article-nav";
+
+  // Botón Anterior (Izquierda)
+  if (prev) {
+    const leftBtn = document.createElement("a");
+    leftBtn.className = "nav-btn";
+    leftBtn.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(prev.id)}`;
+    leftBtn.innerHTML = `
+      <span>← Anterior</span>
+      <div class="nav-preview left">
+        <img src="${pickPoster(prev)}" loading="lazy">
+        <small>Anterior</small>
+        <span>${prev.titulo}</span>
+      </div>
+    `;
+    nav.appendChild(leftBtn);
+  } else {
+    // Spacer vacío
+    nav.appendChild(document.createElement("div"));
+  }
+
+  // Botón Siguiente (Derecha)
+  if (next) {
+    const rightBtn = document.createElement("a");
+    rightBtn.className = "nav-btn";
+    rightBtn.href = `${ARTICLE_PAGE}?${URL_PARAM}=${encodeURIComponent(next.id)}`;
+    rightBtn.innerHTML = `
+      <span>Siguiente →</span>
+      <div class="nav-preview right">
+        <img src="${pickPoster(next)}" loading="lazy">
+        <small>Siguiente</small>
+        <span>${next.titulo}</span>
+      </div>
+    `;
+    nav.appendChild(rightBtn);
+  }
+
+  container.appendChild(nav);
 }
 
 /* =========================
@@ -1329,7 +1603,7 @@ function initFirstActivationGate(onActivate) {
     // Callback directo (si lo necesitas)
     try {
       onActivate?.();
-    } catch (_) {}
+    } catch (_) { }
   };
 
   // Umbral para evitar “scroll fantasma” al cargar/restore
@@ -1387,39 +1661,81 @@ function initFirstActivationGate(onActivate) {
 function boot() {
   if (window.__CHOLO_APP_BOOTED) return;
   window.__CHOLO_APP_BOOTED = true;
-
-  // ✅ unifica bandera con tus otros scripts (si aún existen)
   window.__CF_BOOTSTRAPPED__ = true;
 
-  // ✅ Global (sirve en TODAS las páginas)
+  // ✅ 1. CRITICAL UI (Immediate execution)
   initToastGlobal();
   initTheme();
+  initReadingProgress();
+  initScrollReveal();
 
-  try {
-    applySponsorSlots(); // banners/slots si existen (no rompe si no hay)
-  } catch (e) {
-    console.warn("Sponsors: applySponsorSlots falló en boot:", e);
-  }
+  // UI Packs (Immediate for layout stability)
+  initSmartHeader();
+  showSkeletons();
+  initNavPill();
+
+  // ✅ 2. SCHEDULED TASKS (Idle execution)
+
+  // Priority 1: User Experience & Interactive
+  scheduleTask(() => {
+    initCinematicSearch();
+    initRipple();
+    initParallaxHero();
+    initReadingTime(); // Article specific
+  }, "UI Interactive", 1);
+
+  // Priority 2: Data & Integrations (Weather, Notifications, Sponsors)
+  scheduleTask(() => {
+    initWeather();         // 🌤️ Neural Geo-Location
+    initNotifications();   // 🔔 Pulse System
+
+    try {
+      applySponsorSlots(); // Banners
+    } catch (e) {
+      console.warn("Sponsors boot error:", e);
+    }
+  }, "Data Integrations", 2);
+
+  // Priority 3: Heavy Logic & Engagement (Popups, Archive)
+  scheduleTask(() => {
+    initSubtleTilt();      // Mouse listeners
+    initCookieConsent();
+    initFirstInteractionDetector();
+    initSponsorAutoPopupOnFirstInteraction();
+
+    // Archive System (Heavy DOM)
+    initArchiveSystem({
+      fetchNews,
+      renderCards: (items) => {
+        const grid = document.getElementById("newsGrid");
+        if (grid) {
+          grid.innerHTML = "";
+          items.forEach(n => grid.appendChild(buildCard(n)));
+          enhanceCards(grid); // Re-apply access/lazy
+        }
+      }
+    });
+  }, "Heavy Features", 3);
 
   // ✅ Gate global (scroll o click) SOLO una vez para todo el sitio
   initFirstActivationGate();
 
-  // ✅ readMode: si no existe UI, no hace nada relevante (y si falla, lo ignoras)
-  import("./features/readMode.js").catch(() => {});
+  // ✅ readMode: si no existe UI, no hace nada relevante
+  import("./features/readMode.js").catch(() => { });
 
   // =========================================================
   // ✅ AQUÍ va el “seguro” para NO romper páginas legales
   // =========================================================
   const PAGE = getCategory();
-const key = lower(PAGE).replace(/\s+/g, "").replace(/-/g, "");
+  const key = lower(PAGE).replace(/\s+/g, "").replace(/-/g, "");
 
-const isLegal = [
-  "privacidad",
-  "cookies",
-  "terminos",     // Terminos / Términos
-  "adspolicy",    // AdsPolicy / Ads Policy / ads-policy
-  "publicidad"
-].includes(key);
+  const isLegal = [
+    "privacidad",
+    "cookies",
+    "terminos",     // Terminos / Términos
+    "adspolicy",    // AdsPolicy / Ads Policy / ads-policy
+    "publicidad"
+  ].includes(key);
 
 
   // Solo tiene sentido cargar noticias en:
@@ -1434,7 +1750,12 @@ const isLegal = [
   // =========================================================
   // ✅ SOLO desde aquí se carga el feed y se inicializa portada/secciones
   // =========================================================
-  fetchNews()
+
+  // 🚀 PERFORMANCE: Use the promise started at file root (Parallel Fetch)
+  // If not started yet (edge case), start it now.
+  const promise = window.__NEWS_PROMISE__ || fetchNews();
+
+  promise
     .then((items) => {
       const sorted = items.slice().sort((a, b) => (b.__ts ?? 0) - (a.__ts ?? 0));
 
@@ -1468,6 +1789,14 @@ const isLegal = [
 }
 
 
+// 🚀 PERFORMANCE: Kickoff fetch immediately (Parallel with DOM parse)
+// Placed here to ensure fetchNews is defined
+try {
+  if (!window.__NEWS_PROMISE__) {
+    window.__NEWS_PROMISE__ = fetchNews();
+  }
+} catch (e) { console.warn("Pre-fetch failed:", e); }
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", boot);
 } else {
@@ -1497,83 +1826,138 @@ function initAdExamplesBtn() {
   });
 }
 
-// ✅ MODIFICADO: ahora depende del evento unificado "cf:first-activation"
-// (y tiene fallback si el gate ya se activó antes de que se wiree el listener)
+// ✅ MODIFICADO: SECUENCIA DE INTRODUCCIÓN (Welcome -> Ad -> Site)
+// ✅ MODIFICADO: SECUENCIA DE INTRODUCCIÓN (Smart Frequency Capping)
+// "No invasivo": Welcome 1 vez en la vida. Ad 1 vez cada 6 horas.
 function initSponsorAutoPopupOnFirstInteraction() {
   if (window.__CF_SP_POPUP_INTERACTION_WIRED__) return;
   window.__CF_SP_POPUP_INTERACTION_WIRED__ = true;
 
-  const run = () => {
-    // Defer mínimo para no bloquear la interacción
-    setTimeout(() => {
-      Promise.resolve(initSponsorAutoPopup()).catch(() => {});
-    }, 0);
+  const runSequence = async () => {
+    const { initSponsorPopup } = await import("./features/sponsorPopup.js");
+    const { fetchConfig, buildMap } = await import("./data/sponsorService.js");
+
+    // Configuración de Frecuencia
+    const KEY_WELCOME = "cholofino.welcome_seen_v1";
+    const KEY_AD_TIME = "cholofino.ad_last_time";
+    const AD_COOLDOWN = 0; // 0 = Siempre (Para maximizar sponsors)
+
+    const needsWelcome = !localStorage.getItem(KEY_WELCOME);
+
+    let needsAd = false;
+    try {
+      const lastAd = Number(localStorage.getItem(KEY_AD_TIME) || 0);
+      if (Date.now() - lastAd > AD_COOLDOWN) needsAd = true;
+    } catch { needsAd = true; }
+
+    // Si no hace falta nada, salimos (Experiencia limpia)
+    if (!needsWelcome && !needsAd) return;
+
+    try {
+      const cfg = await fetchConfig();
+      const map = buildMap(cfg);
+      const ID_WELCOME = "house-cholofino-popup";
+      const ID_AD = "house-tecnano";
+
+      const sWelcome = map.get(ID_WELCOME);
+      const sAd = map.get(ID_AD);
+
+      const showAndWait = (sponsor) => {
+        return new Promise((resolve) => {
+          if (!sponsor) { resolve(); return; }
+          // Force true porque ya validamos nosotros la frecuencia arriba
+          initSponsorPopup({ force: true, sponsor: sponsor, cooldownMs: 0 });
+          const onClosed = () => {
+            window.removeEventListener("cf:sponsor-closed", onClosed);
+            setTimeout(resolve, 200); // Respiro más corto (200ms) para más impacto
+          };
+          window.addEventListener("cf:sponsor-closed", onClosed);
+        });
+      };
+
+      // 1. AD FIRST (Prioridad Patrocinador 💰)
+      if (needsAd && sAd) {
+        await showAndWait(sAd);
+        localStorage.setItem(KEY_AD_TIME, String(Date.now()));
+      }
+
+      // 2. WELCOME SECOND (Solo una vez en la vida)
+      if (needsWelcome && sWelcome) {
+        await showAndWait(sWelcome);
+        localStorage.setItem(KEY_WELCOME, "true");
+      }
+
+      console.log("Smart Sequence complete.");
+    } catch (err) {
+      console.warn("Error en secuencia:", err);
+    }
   };
 
-  // Si ya ocurrió la primera activación (por click/scroll antes), dispara de una.
-  if (window.__CF_FIRST_ACTIVATED__) {
-    run();
-    return;
-  }
+  const trigger = () => setTimeout(() => runSequence(), 300); // 300ms tras interacción (Instantáneo)
 
-  // Si no, espera el evento global (solo una vez).
-  window.addEventListener(
-    "cf:first-activation",
-    () => {
-      run();
-    },
-    { once: true }
+  if (window.__CF_FIRST_ACTIVATED__) {
+    trigger();
+  } else {
+    window.addEventListener("cf:first-activation", trigger, { once: true });
+  }
+}
+
+function initFirstInteractionDetector() {
+  if (window.__CF_FIRST_ACTIVATED__) return;
+  const onInteract = () => {
+    if (window.__CF_FIRST_ACTIVATED__) return;
+    window.__CF_FIRST_ACTIVATED__ = true;
+    window.dispatchEvent(new CustomEvent("cf:first-activation"));
+    ["click", "keydown", "touchstart", "scroll"].forEach(evt =>
+      window.removeEventListener(evt, onInteract, { capture: true, passive: true })
+    );
+  };
+  ["click", "keydown", "touchstart", "scroll"].forEach(evt =>
+    window.addEventListener(evt, onInteract, { capture: true, passive: true, once: true })
   );
 }
 
 /* =========================================================
-  SAFE JS PACK v1 — pegar AL FINAL de js/app.js
-  - Accesibilidad teclado para .news-card
-  - Lazy-load/decoding para imágenes
-  - No rompe si renderizas dinámicamente
+   SAFE JS PACK v2 (Integrated & Scheduled)
+   - Replaces IIFE with managed calls in boot()
+   - Accessibility enhancement for cards
 ========================================================= */
-(function () {
-  function enhanceCards(root = document) {
-    const cards = root.querySelectorAll(".news-card");
-    cards.forEach((card) => {
-      // Hacer focusable si no lo es
-      if (!card.hasAttribute("tabindex")) card.tabIndex = 0;
-      if (!card.hasAttribute("role")) card.setAttribute("role", "link");
+function enhanceCards(root = document) {
+  const cards = root.querySelectorAll(".news-card");
+  cards.forEach((card) => {
+    if (!card.hasAttribute("tabindex")) card.tabIndex = 0;
+    if (!card.hasAttribute("role")) card.setAttribute("role", "link");
 
-      // Lazy-load imágenes dentro de cards
-      const imgs = card.querySelectorAll("img");
-      imgs.forEach((img) => {
-        if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
-        if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
-        // evita arrastre accidental en desktop
-        img.draggable = false;
-      });
+    // Lazy-load imágenes dentro de cards
+    const imgs = card.querySelectorAll("img");
+    imgs.forEach((img) => {
+      if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
+      if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
+      img.draggable = false;
     });
-  }
+  });
+}
 
-  function onKeyOpen(e) {
-    // Enter o Space en una card = abrir
-    const key = e.key;
-    if (key !== "Enter" && key !== " ") return;
+function onKeyOpen(e) {
+  const key = e.key;
+  if (key !== "Enter" && key !== " ") return;
+  const card = e.target && e.target.closest && e.target.closest(".news-card");
+  if (!card) return;
+  e.preventDefault();
+  card.click();
+}
 
-    const card = e.target && e.target.closest && e.target.closest(".news-card");
-    if (!card) return;
+// Initial enhancement binding
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => enhanceCards());
+} else {
+  enhanceCards();
+}
 
-    e.preventDefault();
-    card.click();
-  }
+// Watcher for dynamic content
+const mo = new MutationObserver(() => enhanceCards());
+mo.observe(document.body, { childList: true, subtree: true });
 
-  // Inicial
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => enhanceCards());
-  } else {
-    enhanceCards();
-  }
+// Keyboard accessibility
+document.addEventListener("keydown", onKeyOpen, true);
 
-  // Aplicar a contenido dinámico
-  const mo = new MutationObserver(() => enhanceCards());
-  mo.observe(document.body, { childList: true, subtree: true });
-
-  // Teclado
-  document.addEventListener("keydown", onKeyOpen, true);
-})();

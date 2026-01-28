@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta name="cf:site-base" content="https://TU_DOMINIO.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Negocios - Cholofino Noticias</title>
@@ -15,15 +18,15 @@
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Negocios - Cholofino Noticias">
   <meta property="og:description" content="Economía, emprendimientos y oportunidades en Cuenca y Ecuador.">
-  <meta property="og:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
-  <meta property="og:url" content="https://TU_DOMINIO.com/negocios.html">
-  <link rel="canonical" href="https://TU_DOMINIO.com/negocios.html">
+  <meta property="og:url" content="https://cholofino.netlify.app/negocios.html">
+  <link rel="canonical" href="https://cholofino.netlify.app/negocios.html">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Negocios - Cholofino Noticias">
   <meta name="twitter:description" content="Economía, emprendimientos y oportunidades en Cuenca y Ecuador.">
-  <meta name="twitter:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -62,7 +65,7 @@
           Última hora: <span id="tickerText">—</span>
         </span>
 
-        <span class="topbar-pill">Cuenca • Ecuador</span>
+        <span class="topbar-pill">Quito•Ecuador</span>
       </div>
 
       <div class="topbar-right">
@@ -73,13 +76,13 @@
   </div>
 
   <header>
-    <div class="brand container">
+    <a href="index.html" class="brand container" title="Volver al inicio">
       <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
       <div class="brand-titles">
         <h1>Cholofino - Noticias de Cuenca y más</h1>
         <h2>Negocios</h2>
       </div>
-    </div>
+    </a>
   </header>
 
   <nav>
@@ -243,14 +246,17 @@
       </div>
     </div>
 
-    <div class="footer-column">
-      <h3>Contacto</h3>
-      <ul>
-        <li>Email: contacto@cholofino.com</li>
-        <li>Teléfono: (593-7) 1234567</li>
-        <li>Dirección: Cuenca, Ecuador</li>
-      </ul>
-    </div>
+  <div class="footer-column">
+    <h3>Soporte</h3>
+    <a class="btn btn-primary"
+      href="https://t.me/CholofinoSoporteBot?start=web"
+      target="_blank" rel="noopener noreferrer">
+      Soporte por Telegram
+    </a>
+    <p class="muted" style="margin-top:10px;">
+      O búscanos como: <strong>@CholofinoSoporteBot</strong>
+    </p>
+  </div>
   </div>
 </footer>
 
@@ -259,3 +265,10 @@
 
 </body>
 </html>
+
+
+
+
+
+
+

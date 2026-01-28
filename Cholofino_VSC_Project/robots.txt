@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/v1/internal/
 
-Sitemap: https://TU-DOMINIO.com/sitemap.xml
+Sitemap: https://cholofino.netlify.app/sitemap.xml

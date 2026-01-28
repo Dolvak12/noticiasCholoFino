@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta name="cf:site-base" content="https://TU_DOMINIO.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Privacidad - Cholofino Noticias</title>
@@ -15,15 +18,15 @@
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Privacidad - Cholofino Noticias">
   <meta property="og:description" content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto.">
-  <meta property="og:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
-  <meta property="og:url" content="https://TU_DOMINIO.com/privacy.html">
-  <link rel="canonical" href="https://TU_DOMINIO.com/privacy.html">
+  <meta property="og:url" content="https://cholofino.netlify.app/privacy.html">
+  <link rel="canonical" href="https://cholofino.netlify.app/privacy.html">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacidad - Cholofino Noticias">
   <meta name="twitter:description" content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto.">
-  <meta name="twitter:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -63,13 +66,13 @@
     </div>
 
     <header>
-      <div class="brand container">
+      <a href="index.html" class="brand container" title="Volver al inicio">
         <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
         <div class="brand-titles">
           <h1>Cholofino</h1>
           <h2>Política de Privacidad</h2>
         </div>
-      </div>
+      </a>
     </header>
 
     <nav>
@@ -133,15 +136,25 @@
       <div class="sidebar-box" id="responsable">
         <h3>1) Responsable del tratamiento y contacto</h3>
         <p style="color:var(--muted); margin-top:10px;">
-          <strong>Responsable del tratamiento:</strong> NOMBRE LEGAL / RAZÓN SOCIAL DEL RESPONSABLE<br>
-          <strong>RUC (si aplica):</strong> RUC_DEL_RESPONSABLE<br>
-          <strong>Domicilio:</strong> CIUDAD, ECUADOR<br>
-          <strong>Correo (privacidad/legal):</strong> contacto@cholofino.com (recomendado: privacidad@ o legal@)<br>
-          <strong>WhatsApp:</strong> +593 XXX XXX XXX
+          <strong>Responsable del tratamiento:</strong> Cholofino Noticias<br>
+          <strong>Domicilio:</strong> Ecuador<br>
+          <strong>Telegram (soporte):</strong> <strong>@CholofinoSoporteBot</strong><br>
+          <strong>Correo (privacidad/legal):</strong> <a href="mailto:cholofinonews@gmail.com">cholofinonews@gmail.com</a>
         </p>
         <p style="color:var(--muted); margin-top:10px;">
           Para solicitudes de datos personales usa el asunto: <strong>“LOPDP — Derechos del Titular”</strong>.
         </p>
+
+        <!-- CTA directo al bot (opcional pero útil y no expone nada personal) -->
+        <div class="cta-row" style="margin-top:12px;">
+          <a class="btn btn-primary"
+             href="https://t.me/CholofinoSoporteBot?start=web_privacy_lopdp"
+             target="_blank"
+             rel="noopener noreferrer">Escribir al bot</a>
+          <a class="btn"
+             href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
+             rel="noopener">Enviar email</a>
+        </div>
       </div>
 
       <div class="sidebar-box" id="alcance">
@@ -163,7 +176,7 @@
             <strong>Preferencias:</strong> tema (oscuro/claro) guardado en <code>localStorage</code> (y/o cookies si lo implementas).
           </li>
           <li>
-            <strong>Contacto:</strong> si nos escribes (email/WhatsApp/formulario), tratamos los datos que entregues voluntariamente
+            <strong>Contacto:</strong> si nos escribes (email/Telegram), tratamos los datos que entregues voluntariamente
             (nombre, correo, número, mensaje, ciudad, etc.).
           </li>
           <li>
@@ -213,7 +226,7 @@
                 <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Interés legítimo (funcionamiento) / Consentimiento si usas cookies no esenciales</td>
               </tr>
               <tr>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Mensajes por WhatsApp/email</td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Mensajes por Telegram/email</td>
                 <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Nombre, contacto, contenido del mensaje</td>
                 <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Consentimiento / Medidas precontractuales (si cotizas pauta)</td>
               </tr>
@@ -244,7 +257,6 @@
           es recomendable implementar un <strong>banner de cookies</strong> con opciones: “Aceptar”, “Rechazar”, “Configurar”.
         </p>
 
-        <!-- ✅ CORREGIDO: cookies.html ya existe, así que ya NO decimos "crea también" -->
         <p style="color:var(--muted); margin-top:10px;">
           Para más detalle, revisa nuestra <a href="cookies.html">Política de Cookies</a>.
         </p>
@@ -286,11 +298,13 @@
         </p>
       </div>
 
+      <!-- ✅ ADAPTADO: reemplazado contacto@cholofino.com por cholofinonews@gmail.com + bot -->
       <div class="sidebar-box" id="derechos">
         <h3>10) Derechos del titular y cómo ejercerlos</h3>
         <p style="color:var(--muted); margin-top:10px;">
           Puedes ejercer derechos sobre tus datos personales, como acceso, rectificación/actualización, eliminación, oposición,
-          portabilidad y otros que apliquen. Para ejercerlos, escribe a <strong>contacto@cholofino.com</strong> con:
+          portabilidad y otros que apliquen. Para ejercerlos, contáctanos por Telegram o escribe a
+          <strong><a href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular">cholofinonews@gmail.com</a></strong> con:
         </p>
         <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
           <li>Nombre y dato de contacto para respuesta.</li>
@@ -298,6 +312,16 @@
           <li>Validación razonable de identidad (para evitar suplantación).</li>
           <li>URL o contexto (si aplica) para ubicar el tratamiento.</li>
         </ul>
+
+        <div class="cta-row" style="margin-top:12px;">
+          <a class="btn btn-primary"
+             href="https://t.me/CholofinoSoporteBot?start=web_privacy_derechos"
+             target="_blank" rel="noopener noreferrer">Abrir Telegram</a>
+          <a class="btn"
+             href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
+             rel="noopener">Enviar email</a>
+        </div>
+
         <p style="color:var(--muted); margin-top:10px;">
           Si consideras que no hemos atendido adecuadamente tu solicitud, podrás acudir a la autoridad competente de protección de datos personales en Ecuador.
         </p>
@@ -311,11 +335,13 @@
         </p>
       </div>
 
+      <!-- ✅ ADAPTADO: reemplazado contacto@cholofino.com por cholofinonews@gmail.com -->
       <div class="sidebar-box" id="menores">
         <h3>12) Menores de edad</h3>
         <p style="color:var(--muted); margin-top:10px;">
           Cholofino no está dirigido específicamente a menores. Si un representante considera que un menor ha enviado información personal,
-          puede solicitar su eliminación escribiendo a <strong>contacto@cholofino.com</strong>.
+          puede solicitar su eliminación escribiendo a <strong><a href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Solicitud%20por%20menor%20de%20edad">cholofinonews@gmail.com</a></strong>
+          o contactando a <strong>@CholofinoSoporteBot</strong>.
         </p>
       </div>
 
@@ -356,6 +382,24 @@
         </div>
       </div>
 
+      <!-- ✅ NUEVO: caja corta de contacto legal (solo bot + correo) -->
+      <div class="sidebar-box cta-card">
+        <h3>Contacto (Privacidad)</h3>
+        <p>Para solicitudes LOPDP y temas legales.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary"
+             href="https://t.me/CholofinoSoporteBot?start=web_privacy_sidebar"
+             target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="btn"
+             href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
+             rel="noopener">Email</a>
+        </div>
+        <p class="muted" style="margin-top:10px;">
+          Telegram: <strong>@CholofinoSoporteBot</strong><br>
+          Correo: <a href="mailto:cholofinonews@gmail.com">cholofinonews@gmail.com</a>
+        </p>
+      </div>
+
       <div class="sidebar-box">
         <h3>Legal mínimo</h3>
         <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
@@ -382,13 +426,18 @@
         </ul>
       </div>
 
+      <!-- ✅ FOOTER: soporte solo bot + correo -->
       <div class="footer-column">
-        <h3>Contacto</h3>
-        <ul>
-          <li>Email: contacto@cholofino.com</li>
-          <li>WhatsApp: +593 XXX XXX XXX</li>
-          <li>Cuenca, Ecuador</li>
-        </ul>
+        <h3>Soporte</h3>
+        <a class="btn btn-primary"
+          href="https://t.me/CholofinoSoporteBot?start=web_privacy_footer"
+          target="_blank" rel="noopener noreferrer">
+          Soporte por Telegram
+        </a>
+        <p class="muted" style="margin-top:10px;">
+          Telegram: <strong>@CholofinoSoporteBot</strong><br>
+          Correo: <a href="mailto:cholofinonews@gmail.com">cholofinonews@gmail.com</a>
+        </p>
       </div>
     </div>
   </footer>
@@ -396,3 +445,10 @@
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+

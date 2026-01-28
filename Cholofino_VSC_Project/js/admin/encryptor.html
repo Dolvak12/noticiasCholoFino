@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Encryptor Tool - Cholofino</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: #1e293b;
+            color: #a5f3fc;
+            border: 1px solid #334;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            background: #000;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #0f0;
+            color: #0f0;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔒 Herramienta de Encriptación de Admin</h1>
+    <p>1. Pega aquí el HTML Nuevo (lo he cargado automáticamente si abres esto localmente, si no, pega el contenido de
+        dashboard_reconstructed.html).</p>
+
+    <textarea id="source-html" placeholder="Pegar HTML aquí..."></textarea>
+
+    <p>2. Tu Contraseña de Admin:</p>
+    <input type="text" id="pass" value="admin123" placeholder="Contraseña">
+
+    <br><br>
+    <button onclick="encrypt()">🔐 Encriptar y Generar Código</button>
+
+    <div id="output" style="display:none;"></div>
+
+    <script>
+        // Cargar automáticamente el archivo reconstruido si estamos en el mismo dir
+        fetch('dashboard_reconstructed.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('source-html').value = html;
+            })
+            .catch(e => console.log("No se pudo cargar auto:", e));
+
+        async function encrypt() {
+            const html = document.getElementById('source-html').value;
+            const password = document.getElementById('pass').value;
+
+            if (!html || !password) return alert("Faltan datos");
+
+            const enc = new TextEncoder();
+            const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+
+            const key = await crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt: enc.encode("salt_cholofino_secure"), iterations: 100000, hash: "SHA-256" },
+                keyMaterial,
+                { name: "AES-GCM", length: 256 },
+                true,
+                ["encrypt"]
+            );
+
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const encodedData = enc.encode(html);
+
+            const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, encodedData);
+
+            const payload = {
+                iv: Array.from(iv),
+                data: Array.from(new Uint8Array(encrypted))
+            };
+
+            const json = JSON.stringify(payload);
+            const finalCode = `const ENCRYPTED_PAYLOAD = ${json};`;
+
+            const out = document.getElementById('output');
+            out.style.display = 'block';
+            out.textContent = finalCode;
+
+            navigator.clipboard.writeText(finalCode);
+            alert("¡Código Generado! Se ha copiado al portapapeles. Pégalo en gatekeeper.js reemplazando la línea existente.");
+        }
+    </script>
+</body>
+
+</html>
+

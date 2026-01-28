@@ -6,7 +6,174 @@
    - Sin parches duplicados al final
 ========================= */
 
-.hide { display: none !important; }
+/* --- GLOW UP: Custom Scrollbars --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Feature 15: Brand Scrollbar */
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+  /* Subtle for reading */
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+/* Feature 13: Nav Pill */
+.nav-pill {
+  position: absolute;
+  height: 36px;
+  /* Pill height matches links approx */
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  z-index: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+}
+
+/* Feature 15: Brand Selection */
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* Feature 2: Skeleton Loading */
+.skeleton {
+  background: var(--surface-2);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0.5) 60%,
+      rgba(255, 255, 255, 0));
+  animation: shimmer 2s infinite;
+}
+
+:root[data-theme="dark"] .skeleton::after {
+  background-image: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.05) 20%,
+      rgba(255, 255, 255, 0.1) 60%,
+      rgba(255, 255, 255, 0));
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Feature 17: Editorial Drop Cap */
+.news-content>p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  line-height: 0.85;
+  margin-right: 12px;
+  color: var(--primary);
+  /* Direct use */
+  margin-top: 4px;
+  color: var(--drop-cap-color);
+  font-weight: 700;
+}
+
+/* Feature 20: Cookie Consent (Glass) */
+.cookie-glass {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: min(340px, calc(100% - 48px));
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+  color: #fff;
+  transform: translateY(150%);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cookie-glass.is-visible {
+  transform: translateY(0);
+}
+
+.cookie-glass p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cookie-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.cookie-btn.accept {
+  background: #fff;
+  color: #000;
+}
+
+.cookie-btn.accept:hover {
+  opacity: 0.9;
+}
+
+/* Feature 6: Ripple Effect */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
 
 /* =========================
    NEWS CARD
@@ -19,19 +186,21 @@
   box-shadow: var(--shadow-soft);
   cursor: pointer;
   transition:
-    transform 220ms var(--ease),
-    box-shadow 220ms var(--ease),
-    border-color 220ms ease;
+    transform 400ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 400ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    border-color 400ms ease;
   outline: none;
   display: flex;
   flex-direction: column;
   height: 100%;
 }
+
 .news-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
-  border-color: rgba(37, 99, 235, 0.25);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(37, 99, 235, 0.35);
 }
+
 .news-card:focus-visible {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4), var(--shadow);
   z-index: 10;
@@ -43,14 +212,16 @@
   background: var(--surface-2);
   overflow: hidden;
 }
+
 .news-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 300ms var(--ease);
+  transition: transform 500ms cubic-bezier(0.25, 0.8, 0.25, 1);
 }
+
 .news-card:hover .news-media img {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .hover-text {
@@ -71,6 +242,7 @@
     transform 200ms var(--ease);
   backdrop-filter: blur(4px);
 }
+
 .news-card:hover .hover-text {
   opacity: 1;
   transform: translateY(0);
@@ -97,6 +269,7 @@
   flex-direction: column;
   gap: 8px;
 }
+
 .news-body h3 {
   margin: 0;
   font-size: 1.12rem;
@@ -108,6 +281,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
 .news-body p {
   margin: 0;
   color: var(--muted);
@@ -139,21 +313,25 @@
   font-size: 0.82rem;
   white-space: nowrap;
 }
+
 .city-badge--cuenca {
   background: rgba(11, 85, 137, 0.12);
   color: #0b5589;
   border: 1px solid rgba(11, 85, 137, 0.25);
 }
+
 .city-badge--quito {
   background: rgba(185, 28, 28, 0.12);
   color: #b91c1c;
   border: 1px solid rgba(185, 28, 28, 0.3);
 }
+
 .city-badge--guayaquil {
   background: rgba(0, 128, 128, 0.12);
   color: #008080;
   border: 1px solid rgba(0, 128, 128, 0.3);
 }
+
 .city-badge--ecuador {
   background: rgba(37, 99, 235, 0.12);
   color: var(--primary);
@@ -164,6 +342,7 @@
   margin-top: auto;
   text-align: right;
 }
+
 .card-action {
   font-weight: 800;
   color: var(--primary);
@@ -171,6 +350,7 @@
   opacity: 0.95;
   transition: opacity 200ms;
 }
+
 .card-action:hover {
   opacity: 1;
   text-decoration: underline;
@@ -193,25 +373,36 @@
   border: 1px solid rgba(37, 99, 235, 0.25);
   white-space: nowrap;
 }
+
 .badge--breaking {
   background: rgba(185, 28, 28, 0.15);
   color: #d32f2f;
   border-color: rgba(185, 28, 28, 0.4);
 }
+
 .badge--featured {
   background: rgba(255, 204, 0, 0.18);
   color: #b77900;
   border-color: rgba(255, 204, 0, 0.4);
 }
+
 .badge--sponsored {
   background: rgba(34, 197, 94, 0.14);
   color: #22c55e;
   border-color: rgba(34, 197, 94, 0.35);
 }
 
-.badge--en_desarrollo { opacity: 0.95; }
-.badge--confirmado   { opacity: 0.95; }
-.badge--actualizado  { opacity: 0.95; }
+.badge--en_desarrollo {
+  opacity: 0.95;
+}
+
+.badge--confirmado {
+  opacity: 0.95;
+}
+
+.badge--actualizado {
+  opacity: 0.95;
+}
 
 /* =========================
    FOOTER SOCIAL ICONS
@@ -221,6 +412,7 @@
   gap: 10px;
   margin-top: 10px;
 }
+
 .social-link {
   display: inline-flex;
   align-items: center;
@@ -231,14 +423,44 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 200ms var(--ease);
 }
+
 :root[data-theme="light"] .social-link {
   background: rgba(2, 6, 23, 0.04);
   border: 1px solid rgba(2, 6, 23, 0.08);
 }
+
 .social-link:hover {
+  transform: translateY(-2px);
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.1);
 }
+
+/* Feature 5: Social Colors on Hover */
+.social-link[href*="facebook.com"]:hover {
+  background: #1877F2 !important;
+  border-color: #1877F2 !important;
+  color: #fff !important;
+}
+
+.social-link[href*="x.com"]:hover,
+.social-link[href*="twitter.com"]:hover {
+  background: #000 !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+:root[data-theme="dark"] .social-link[href*="x.com"]:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #000 !important;
+}
+
+.social-link[href*="tiktok.com"]:hover {
+  background: #FE2C55 !important;
+  border-color: #FE2C55 !important;
+  color: #fff !important;
+}
+
 .social-link svg {
   width: 18px;
   height: 18px;
@@ -254,34 +476,50 @@
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  padding: 10px 16px;
+  padding: 10px 18px;
+  min-height: 44px;
+  /* Touch target fix */
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-weight: 800;
   font-size: 0.94rem;
-  transition: all 200ms var(--ease);
   cursor: pointer;
+  /* GLOW UP: Springy transition */
+  transition:
+    transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
+
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-lift);
 }
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* (Duplicate removed) */
+
 .btn-primary {
   background: var(--primary);
   border-color: rgba(37, 99, 235, 0.4);
   color: #fff;
 }
+
 .btn-primary:hover {
   background: #1d4ed8;
 }
 
-.btn--embed{
+.btn--embed {
   width: 100%;
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,0.03);
+  background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
 }
 
@@ -301,15 +539,18 @@
   font-size: 0.88rem;
   transition: border-color 200ms, box-shadow 200ms;
 }
+
 .input:focus,
 .select:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
 }
+
 .input::placeholder {
   color: var(--muted);
   opacity: 0.7;
 }
+
 .select {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -320,15 +561,18 @@
   background-size: 16px;
   padding-right: 32px;
 }
+
 .select option {
   background: var(--surface);
   color: var(--text);
   padding: 8px 12px;
 }
+
 :root[data-theme="dark"] .select option {
   background: var(--surface-2);
   color: var(--text);
 }
+
 .select option:checked {
   background: var(--primary);
   color: #fff;
@@ -343,20 +587,24 @@
   border-radius: 14px;
   transition: all 200ms;
 }
+
 .toolbar-actions button {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
 }
+
 .toolbar-actions button:hover {
   background: var(--surface-2);
   border-color: var(--border);
 }
+
 .toolbar-actions a {
   background: var(--primary);
   color: #fff;
   border: 1px solid rgba(37, 99, 235, 0.4);
 }
+
 .toolbar-actions a:hover {
   background: #1d4ed8;
   border-color: rgba(37, 99, 235, 0.6);
@@ -365,7 +613,7 @@
 /* =========================
    THEME BUTTON (ICON)
 ========================= */
-.theme-btn{
+.theme-btn {
   width: 38px;
   height: 38px;
   display: inline-flex;
@@ -376,11 +624,18 @@
   padding: 0;
   color: inherit;
 }
-.theme-btn svg{
+
+.theme-btn svg {
   width: 18px;
   height: 18px;
   display: block;
   fill: currentColor;
+  /* Feature 4: Theme Toggle Animation */
+  transition: transform 500ms cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.theme-btn:hover svg {
+  transform: rotate(180deg) scale(1.1);
 }
 
 /* =========================
@@ -390,15 +645,16 @@
    - .modal-info NO scrollea (evita competencia)
 ========================= */
 
-.modal-overlay{
+.modal-overlay {
   position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(0,0,0,.72);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, .65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   z-index: 999999;
 
   opacity: 0;
@@ -406,28 +662,32 @@
   pointer-events: none;
   transition: opacity 220ms var(--ease), visibility 220ms var(--ease);
 }
-.modal-overlay.is-open{
+
+.modal-overlay.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-body.modal-open{
+body.modal-open {
   overflow: hidden;
 }
 
 /* Panel */
-.modal{
+.modal {
   position: relative;
   width: min(980px, calc(100% - 32px));
-  max-height: 86vh;
+  max-height: calc(139vh - 80px);
+  /* ✅ SAFE HEIGHT FIX */
+  margin: auto;
 
   border-radius: 20px;
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow);
 
-  display: flex;                 /* ✅ NO SE CAMBIA EN MÓVIL */
+  display: flex;
+  /* ✅ NO SE CAMBIA EN MÓVIL */
   flex-direction: column;
   overflow: hidden;
 
@@ -435,12 +695,32 @@ body.modal-open{
   opacity: 0;
   transition: transform 240ms var(--ease), opacity 240ms var(--ease);
 }
-.modal-overlay.is-open .modal{
+
+.modal-overlay.is-open .modal {
   transform: translateY(0);
   opacity: 1;
 }
 
-.modal-header{
+/* Feature 12: Mobile Sheet Modal */
+@media (max-width: 520px) {
+  .modal-overlay {
+    align-items: flex-end;
+    /* Bottom sheet */
+    padding: 0;
+  }
+
+  .modal {
+    width: 100%;
+    margin: 0;
+    border-radius: 20px 20px 0 0;
+    /* Sheet look */
+    max-height: 85vh;
+    /* Standard sheet height */
+    transform: translateY(100%);
+  }
+}
+
+.modal-header {
   padding: 16px 24px;
   display: flex;
   align-items: center;
@@ -449,12 +729,14 @@ body.modal-open{
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
-.modal-header h3{
+
+.modal-header h3 {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 800;
 }
-.modal-close{
+
+.modal-close {
   background: none;
   border: none;
   font-size: 1.8rem;
@@ -468,13 +750,14 @@ body.modal-open{
   justify-content: center;
   transition: background 200ms var(--ease), transform 200ms var(--ease);
 }
-.modal-close:hover{
+
+.modal-close:hover {
   background: var(--surface-2);
   transform: scale(1.05);
 }
 
 /* ✅ El scroll real vive aquí */
-.modal-body{
+.modal-body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -489,20 +772,21 @@ body.modal-open{
   gap: 20px;
   padding: 18px 22px 22px;
 
-  /* espacio para sticky + safe-area */
-  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  /* espacio para sticky + safe-area (INCREASED to 160px for safety) */
+  padding-bottom: calc(160px + env(safe-area-inset-bottom));
 }
 
 /* Sin media: una columna */
-.modal.modal--no-media .modal-body{
+.modal.modal--no-media .modal-body {
   grid-template-columns: minmax(0, 1fr);
 }
-.modal.modal--no-media .modal-media{
+
+.modal.modal--no-media .modal-media {
   display: none;
 }
 
 /* Columna izquierda: media */
-.modal-media{
+.modal-media {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -512,7 +796,7 @@ body.modal-open{
   overflow: hidden;
 }
 
-.modal-media img{
+.modal-media img {
   width: 100%;
   max-width: 460px;
   max-height: min(720px, 80vh);
@@ -521,7 +805,8 @@ body.modal-open{
   border: 1px solid var(--border);
   box-shadow: var(--shadow-soft);
 }
-.modal-media video{
+
+.modal-media video {
   width: 100%;
   max-width: 460px;
   max-height: min(720px, 80vh);
@@ -531,7 +816,7 @@ body.modal-open{
   background: #000;
 }
 
-.modal-media .video-container{
+.modal-media .video-container {
   width: 100%;
   max-width: 460px;
   height: min(720px, 80vh);
@@ -540,22 +825,25 @@ body.modal-open{
   border: 1px solid var(--border);
   background: var(--surface-2);
   box-shadow: var(--shadow-soft);
-  display: none; /* JS lo activa */
+  display: none;
+  /* JS lo activa */
 }
+
 .modal-media .video-container iframe,
-.modal-media .video-container video{
+.modal-media .video-container video {
   width: 100%;
   height: 100%;
   border: 0;
   object-fit: contain;
 }
+
 .modal-media .video-container iframe[src*="tiktok.com"],
-.modal-media .video-container .tiktok-embed{
+.modal-media .video-container .tiktok-embed {
   width: 100% !important;
   height: 100% !important;
 }
 
-.video-error-container{
+.video-error-container {
   width: 100%;
   height: 100%;
   padding: 20px;
@@ -566,11 +854,13 @@ body.modal-open{
   align-items: center;
   gap: 12px;
 }
-.video-error-container h3{
+
+.video-error-container h3 {
   font-size: 1.1rem;
   margin: 0;
 }
-.video-error-container p{
+
+.video-error-container p {
   font-size: 0.9rem;
   margin: 0;
   text-align: center;
@@ -578,36 +868,45 @@ body.modal-open{
 }
 
 /* ✅ Panel derecho NO scrollea (evita doble scroll) */
-.modal-info{
+.modal-info {
   min-width: 0;
   min-height: 0;
   overflow: visible;
   scroll-padding-bottom: 30px;
+  padding-top: 0 !important;
+  /* Forzado a 0 */
 }
 
-.modal-info h2{
-  margin: 0 0 10px 0;
+.modal-info h2 {
+  margin: 0 0 6px 0;
+  /* Muy compacto (antes 8px) */
   font-size: 1.32rem;
-  line-height: 1.2;
+  line-height: 1.15;
+  /* Un poco más apretado */
 }
-.modal-info .meta{
+
+.modal-info .meta {
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 750;
   margin-bottom: 12px;
 }
-.modal-info p{
-  margin: 0;
-  line-height: 1.6;
+
+.modal-info p {
+  margin: 0 0 8px 0;
+  /* Margen inferior explicito pero pequeño */
+  line-height: 1.5;
+  /* Un poco más compacto */
   white-space: pre-line;
 }
-.modal-info *{
+
+.modal-info * {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 /* ✅ CTA sticky (se pega al fondo mientras scrollea .modal-body) */
-.modal-actions{
+.modal-actions {
   margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
@@ -615,29 +914,35 @@ body.modal-open{
 
   position: sticky;
   bottom: 0;
-  z-index: 5;
+  z-index: 20;
 
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  /* GLOW UP: Glassmorphism */
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--glass-border);
 
   padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
 }
-.modal-actions #modalCTA{
+
+.modal-actions #modalCTA {
   flex: 1 1 100%;
   width: 100%;
 }
 
 /* Responsive */
-@media (max-width: 960px){
-  .modal{
+@media (max-width: 960px) {
+  .modal {
     width: min(100% - 20px, 720px);
     max-height: 95vh;
   }
-  .modal-body{
+
+  .modal-body {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
   }
-  .modal-media{
+
+  .modal-media {
     border-right: 0;
     border-bottom: 1px solid var(--border);
     padding-right: 0;
@@ -645,32 +950,39 @@ body.modal-open{
     justify-content: center;
   }
 }
-@media (max-width: 560px){
-  .modal{
+
+@media (max-width: 560px) {
+  .modal {
     border-radius: 18px;
     max-height: calc(100vh - 24px);
   }
-  @supports (height: 100dvh){
-    .modal{
+
+  @supports (height: 100dvh) {
+    .modal {
       max-height: calc(100dvh - 24px);
     }
   }
 
-  .modal-header{
+  .modal-header {
     padding: 12px 16px;
   }
-  .modal-body{
-    padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
-    gap: 14px;
+
+  .modal-body {
+    padding: 8px 12px calc(14px + env(safe-area-inset-bottom));
+    /* Más compacto */
+    gap: 8px;
+    /* Menos espacio entre video y texto */
   }
+
   .modal-media img,
   .modal-media video,
-  .modal-media .video-container{
+  .modal-media .video-container {
     max-width: 100%;
     height: min(480px, 55vh);
   }
-  @supports (height: 100dvh){
-    .modal-media .video-container{
+
+  @supports (height: 100dvh) {
+    .modal-media .video-container {
       height: min(480px, 55dvh);
     }
   }
@@ -679,25 +991,27 @@ body.modal-open{
 /* =========================
    SPONSOR UI (modal)
 ========================= */
-.modal-extra{
+.modal-extra {
   display: none;
   margin-top: 14px;
 }
 
-.sponsor-card{
+.sponsor-card {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 14px;
   background: var(--surface-2);
   box-shadow: var(--shadow-soft);
 }
-.sponsor-brand{
+
+.sponsor-brand {
   display: flex;
   gap: 12px;
   align-items: center;
   margin-bottom: 10px;
 }
-.sponsor-logo{
+
+.sponsor-logo {
   width: 52px;
   height: 52px;
   border-radius: 14px;
@@ -705,34 +1019,41 @@ body.modal-open{
   border: 1px solid var(--border);
   background: var(--surface);
 }
-.sponsor-name{
+
+.sponsor-name {
   font-weight: 900;
   font-size: 1.05rem;
   line-height: 1.1;
 }
-.sponsor-tagline{
+
+.sponsor-tagline {
   margin-top: 4px;
   font-weight: 750;
   font-size: 0.92rem;
 }
-.sponsor-meta{
+
+.sponsor-meta {
   display: grid;
   gap: 6px;
   margin: 10px 0 12px;
   font-size: 0.92rem;
 }
-.sponsor-row strong{
+
+.sponsor-row strong {
   font-weight: 900;
 }
 
-.modal-sponsor-actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin: 10px 0 12px;
+.modal-sponsor-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
 }
 
-.modal-map{
+.modal-map {
   border: 1px solid var(--border);
   border-radius: 18px;
   overflow: hidden;
@@ -740,44 +1061,51 @@ body.modal-open{
   box-shadow: var(--shadow-soft);
   margin: 10px 0 14px;
 }
-.modal-map-head{
+
+.modal-map-head {
   padding: 12px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
-.modal-map-title{
+
+.modal-map-title {
   font-weight: 850;
   margin-bottom: 4px;
 }
-.modal-map-sub{
+
+.modal-map-sub {
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 650;
 }
-.modal-map iframe{
+
+.modal-map iframe {
   width: 100%;
   height: 240px;
   border: 0;
-  display:block;
+  display: block;
 }
 
 /* =========================
-   TRUST BLOCK
+   TRUST BLOCK & HIDDEN ELEMENTS
 ========================= */
-.trust{
-  margin-top: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: rgba(255,255,255,0.02);
-  display: grid;
-  gap: 6px;
+.trust,
+#modalTrust,
+#pubShareBar {
+  display: none !important;
+  /* NUKE TOTAL: Ni contenido ni contenedor */
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
 }
-.trust__line{
+
+.trust__line {
   font-size: 0.92rem;
   opacity: 0.92;
 }
-.trust__source{
+
+.trust__source {
   font-size: 0.92rem;
   text-decoration: underline;
 }
@@ -785,31 +1113,34 @@ body.modal-open{
 /* =========================
    EMBED GATE
 ========================= */
-.embed-hint{
+.embed-hint {
   margin: 8px 0 0;
   font-size: 0.9rem;
   opacity: 0.85;
 }
-.link--embed{
+
+.link--embed {
   display: inline-block;
   margin-top: 8px;
   text-decoration: underline;
 }
 
-.embed-gate-host{
+.embed-gate-host {
   height: 100%;
   width: 100%;
 }
-.embed-gate{
+
+.embed-gate {
   position: relative;
   height: 100%;
   min-height: 360px;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
 }
-.embed-gate__cover{
+
+.embed-gate__cover {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -818,25 +1149,28 @@ body.modal-open{
   transform: scale(1.02);
   filter: brightness(0.9);
 }
-.embed-gate__scrim{
+
+.embed-gate__scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(900px 420px at 50% 25%, rgba(0,0,0,0.12), rgba(0,0,0,0.55)),
-    linear-gradient(180deg, rgba(0,0,0,0.20), rgba(0,0,0,0.65));
+    radial-gradient(900px 420px at 50% 25%, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.55)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0.65));
 }
-.embed-gate__panel{
+
+.embed-gate__panel {
   position: absolute;
   left: 18px;
   right: 18px;
   bottom: 18px;
   padding: 14px 14px 12px;
   border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.10);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   background: rgba(10, 16, 30, 0.62);
   backdrop-filter: blur(10px);
 }
-.embed-gate__pill{
+
+.embed-gate__pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -844,26 +1178,30 @@ body.modal-open{
   font-size: 12px;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   margin-bottom: 10px;
 }
-.embed-gate__btn{
+
+.embed-gate__btn {
   width: 100%;
   justify-content: center;
   margin-bottom: 8px;
 }
-.embed-gate__note{
+
+.embed-gate__note {
   font-size: 12px;
   opacity: 0.85;
   margin-bottom: 6px;
 }
-.embed-gate__link{
+
+.embed-gate__link {
   font-size: 12px;
   text-decoration: underline;
   opacity: 0.95;
 }
-.embed-iframe{
+
+.embed-iframe {
   width: 100%;
   height: 100%;
   min-height: 360px;
@@ -871,55 +1209,62 @@ body.modal-open{
   border-radius: 18px;
 }
 
-@media (max-width: 980px){
+@media (max-width: 980px) {
+
   /* ✅ OJO: aquí NO tocamos .modal */
-  .embed-gate{
+  .embed-gate {
     min-height: 260px;
   }
 }
 
-.thumb-placeholder{
+.thumb-placeholder {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(700px 280px at 10% 0%, rgba(10,61,98,0.22), transparent 60%),
-    radial-gradient(700px 280px at 90% 0%, rgba(56,189,248,0.16), transparent 55%),
-    linear-gradient(180deg, rgba(2,6,23,0.55), rgba(2,6,23,0.85));
+    radial-gradient(700px 280px at 10% 0%, rgba(10, 61, 98, 0.22), transparent 60%),
+    radial-gradient(700px 280px at 90% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.55), rgba(2, 6, 23, 0.85));
 }
 
 /* =========================
    FB FOLLOW (topbar)
 ========================= */
-.fb-follow{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
+.fb-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
-.fb-follow__icon{
-  width:18px;
-  height:18px;
-  display:block;
+
+.fb-follow__icon {
+  width: 18px;
+  height: 18px;
+  display: block;
   fill: currentColor;
 }
-@media (max-width: 520px){
-  .fb-follow__text{ display:none; }
+
+@media (max-width: 520px) {
+  .fb-follow__text {
+    display: none;
+  }
 }
+
 /* =========================================================
    DESKTOP: Scroll solo en texto + TikTok fijo (NO afecta móvil)
    - Desktop: scrollea .modal-info
    - Mobile: sigue scrolleando .modal-body (tu comportamiento actual)
 ========================================================= */
 
-@media (min-width: 961px){
+@media (min-width: 961px) {
 
   /* 1) En desktop: NO scrollear el contenedor de 2 columnas */
-  .modal-body{
+  .modal-body {
     overflow: hidden !important;
-    padding-bottom: 22px; /* ya no necesitas reservar espacio para sticky aquí */
+    padding-bottom: 22px;
+    /* ya no necesitas reservar espacio para sticky aquí */
   }
 
   /* 2) En desktop: el scroll se mueve al panel derecho */
-  .modal-info{
+  .modal-info {
     overflow-y: auto !important;
     overflow-x: hidden !important;
     min-height: 0;
@@ -928,11 +1273,12 @@ body.modal-open{
     overscroll-behavior: contain;
 
     /* Reserva espacio para el CTA sticky dentro del panel derecho */
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(200px + env(safe-area-inset-bottom));
+    /* ✅ AUMENTADO A 200PX */
   }
 
   /* 3) Video/TikTok fijo (sticky) */
-  .modal-media{
+  .modal-media {
     position: sticky;
     top: 0;
     align-self: start;
@@ -940,31 +1286,156 @@ body.modal-open{
   }
 
   /* 4) CTA sticky: ahora se pega dentro del scroll del panel derecho */
-  .modal-actions{
+  .modal-actions {
     position: sticky;
     bottom: 0;
-    z-index: 5;
-    background: var(--surface);
+    z-index: 20;
+
+    /* GLOW UP: Glassmorphism en Desktop */
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--glass-border);
+
     padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }
+
 /* Ajuste fino SOLO desktop: evita recorte vertical del TikTok */
-@media (min-width: 961px){
-  .modal-media .video-container{
+@media (min-width: 961px) {
+  .modal-media .video-container {
     height: min(720px, 70vh);
   }
 }
 
+/* =========================================================
+   GLOW UP: MOTION & ANIMATIONS (Phase 2)
+   - Staggered entry for modal elements
+========================================================= */
+
+/* Default hidden state for animation elements */
+.modal-media,
+.modal-info>*,
+.modal-actions {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* 1. Modal Open State - Trigger Animations */
+.modal-overlay.is-open .modal-media {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+  /* Image enters first */
+}
+
+/* 2. Text Content (Header, Meta, Body) */
+.modal-overlay.is-open .modal-info h2,
+.modal-overlay.is-open .modal-info .meta {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.25s;
+}
+
+.modal-overlay.is-open .modal-info p,
+.modal-overlay.is-open .modal-info .modal-article-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.35s;
+}
+
+/* 3. Sticky Actions (Slide up last) */
+.modal-overlay.is-open .modal-actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+  /* Buttons enter last */
+}
+
+/* Smooth Scrolling for modern feel */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll Hint (Read More Indicator) */
+.scroll-hint {
+  position: absolute;
+  bottom: 100px;
+  /* Above sticky actions */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  /* Above content/actions */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.scroll-hint span {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  padding: 4px 8px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.scroll-hint svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  animation: bounce 2s infinite;
+  filter: drop-shadow(0 2px 2px rgba(255, 255, 255, 0.5));
+}
+
+.modal.can-scroll .scroll-hint {
+  opacity: 1;
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-6px);
+  }
+
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
 /* Safety: nunca ocultar el overlay con display:none */
-.modal-overlay{ display:flex !important; }
+.modal-overlay {
+  display: flex !important;
+}
 
 /* =========================
    VIDEO PREVIEW (Hero + Cards)
 ========================= */
-.media-preview{ position: relative; }
+.media-preview {
+  position: relative;
+}
 
 /* fallback (logo) */
-.media-preview .media-fallback{
+.media-preview .media-fallback {
   width: 100%;
   height: 100%;
   display: block;
@@ -975,7 +1446,7 @@ body.modal-open{
 }
 
 /* capa embed */
-.media-preview .media-embed{
+.media-preview .media-embed {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -985,17 +1456,23 @@ body.modal-open{
 }
 
 /* ✅ cuando el iframe cargó (JS agrega .has-preview) */
-.media-preview.has-preview .media-embed{ opacity: 1; }
-.media-preview.has-preview .media-fallback{ opacity: 0; }
+.media-preview.has-preview .media-embed {
+  opacity: 1;
+}
+
+.media-preview.has-preview .media-fallback {
+  opacity: 0;
+}
 
 /* iframe/video full */
 .media-preview .media-embed iframe,
-.media-preview .media-embed video{
+.media-preview .media-embed video {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
 }
+
 /* =========================
    ADS (components.css)
    - Base: .ad / .ad__label / .ad__box
@@ -1004,20 +1481,20 @@ body.modal-open{
    - Sidebar: ocupa 100% del ancho dentro de .sidebar
 ========================= */
 
-.ad{
+.ad {
   width: min(100% - 32px, var(--container));
   margin: 12px auto;
   display: grid;
   gap: 8px;
 }
 
-.ad__label{
+.ad__label {
   font-weight: 900;
   font-size: 0.8rem;
   color: var(--muted);
 }
 
-.ad__box{
+.ad__box {
   display: block;
   border-radius: 18px;
   overflow: hidden;
@@ -1027,16 +1504,17 @@ body.modal-open{
 }
 
 /* Buenas prácticas: evita “gaps” por inline-img */
-.ad__box img{
+.ad__box img {
   display: block;
 }
 
 /* Contain (default): útil para banners con logo / artes horizontales */
-.ad__box--contain img{
+.ad__box--contain img {
   width: 100%;
   height: 130px;
   object-fit: contain;
-  padding: 10px;
+  padding: 0;
+  /* ✅ FIX: Sin padding (gaps) */
   background: var(--surface-2);
 }
 
@@ -1045,28 +1523,44 @@ body.modal-open{
    - Desktop: llena el espacio (cover)
    - Si NO quieres recorte: cambia cover -> contain
 ========================= */
-.ad--top .ad__box--contain{
-  height: clamp(108px, 11vw, 200px);
+.ad--top .ad__box--contain {
+  height: auto;
+  min-height: 90px;
 }
 
-.ad--top .ad__box--contain img{
+.ad--top .ad__box--contain img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;          /* si no quieres recorte: contain */
+  height: auto;
+  object-fit: contain;
+  /* Mostrar TODO sin recorte */
   padding: 0;
   background: transparent;
 }
 
 /* TOP en móvil: sin recorte + altura natural */
-@media (max-width: 560px){
-  .ad--top .ad__box--contain{
+@media (max-width: 560px) {
+
+  /* ✅ FIX MOBILE: Edge-to-edge total (reset del .ad global) */
+  .ad--top {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    /* Opcional: Pegado al nav */
+  }
+
+  .ad--top .ad__box--contain {
     height: auto;
     padding: 0;
     background: transparent;
     line-height: 0;
+    /* ✅ FIX MOBILE: Edge-to-edge visual (sin borde de tarjeta) */
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .ad--top .ad__box--contain img{
+  .ad--top .ad__box--contain img {
     width: 100%;
     height: auto;
     object-fit: contain;
@@ -1079,42 +1573,52 @@ body.modal-open{
 /* =========================
    Sidebar: los .ad deben ocupar TODO el ancho
 ========================= */
-.sidebar .ad{
+.sidebar .ad {
   width: 100%;
   margin: 14px 0 0;
 }
 
-.sidebar .ad__box{
+.sidebar .ad__box {
   width: 100%;
 }
+
 /* =========================
    FIX Sidebar Ad: que se adapte a la imagen (no recorta, no deja “marcos”)
    Solo afecta al sidebar
 ========================= */
-.ad--sidebar .ad__box--contain{
-  height: auto;       /* no fuerces altura en sidebar */
-  line-height: 0;     /* evita el “gap” típico de imágenes inline */
+.ad--sidebar .ad__box--contain {
+  height: auto;
+  /* no fuerces altura en sidebar */
+  line-height: 0;
+  /* evita el “gap” típico de imágenes inline */
 }
 
-.ad--sidebar .ad__box--contain img{
+.ad--sidebar .ad__box--contain img {
   width: 100%;
-  height: auto;       /* clave: el alto lo define la imagen */
-  object-fit: contain;/* mantiene la imagen completa */
-  padding: 0;         /* quita padding que la hace verse “pequeña” */
+  height: auto;
+  /* clave: el alto lo define la imagen */
+  object-fit: contain;
+  /* mantiene la imagen completa */
+  padding: 0;
+  /* quita padding que la hace verse “pequeña” */
   background: transparent;
   display: block;
 }
+
 /* =========================
    Sponsor Popup: botón principal carmesí (solo popup)
 ========================= */
-.modal-overlay.is-sponsor .btn-primary{
-  background: #d32f2f; /* carmesí */
+.modal-overlay.is-sponsor .btn-primary {
+  background: #d32f2f;
+  /* carmesí */
   border-color: rgba(185, 28, 28, 0.45);
   color: #fff;
 }
-.modal-overlay.is-sponsor .btn-primary:hover{
+
+.modal-overlay.is-sponsor .btn-primary:hover {
   background: #b91c1c;
 }
+
 /* =========================
    FIX: Patrocinados (imagen completa, sin recorte)
    - Aplica a:
@@ -1122,17 +1626,165 @@ body.modal-open{
      2) Modal principal cuando es “Patrocinado” (modal.js) => .is-ad
 ========================= */
 .modal-overlay.is-sponsor .modal-media img,
-.modal-overlay.is-ad .modal-media img{
-  object-fit: contain;          /* ✅ no recorta */
-  object-position: center;      /* ✅ centrado */
-  background: var(--surface-2); /* ✅ barras limpias */
+.modal-overlay.is-ad .modal-media img {
+  object-fit: contain;
+  /* ✅ no recorta */
+  object-position: center;
+  /* ✅ centrado */
+  background: var(--surface-2);
+  /* ✅ barras limpias */
 }
 
 /* En móvil damos más alto SOLO a patrocinados para posters verticales */
-@media (max-width: 560px){
+/* En móvil damos más alto SOLO a patrocinados para posters verticales */
+@media (max-width: 560px) {
+
   .modal-overlay.is-sponsor .modal-media img,
-  .modal-overlay.is-ad .modal-media img{
-    height: min(560px, 65vh);   /* ✅ sobreescribe el 55vh global */
+  .modal-overlay.is-ad .modal-media img {
+    height: min(560px, 65vh);
+    /* ✅ sobreescribe el 55vh global */
     max-height: none;
   }
 }
+
+/* =========================
+   GLOW UP: SPONSOR SPECIFICS (PC)
+   - Force standard height for ads (no 139vh)
+   - Improve button layout
+========================= */
+@media (min-width: 961px) {
+
+  .modal-overlay.is-sponsor .modal,
+  .modal-overlay.is-ad .modal {
+    /* Override the 139vh used for articles */
+    max-height: calc(130vh - 80px) !important;
+  }
+}
+
+.modal-sponsor-actions .btn,
+.modal-overlay.is-sponsor .modal-actions .btn {
+  min-width: 120px;
+  justify-content: center;
+  flex: 1;
+}
+
+/* =========================================================
+   DESKTOP: Scroll solo en texto + TikTok fijo (NO afecta móvil)
+   - Desktop: scrollea .modal-info
+   - Mobile: sigue scrolleando .modal-body (tu comportamiento actual)
+========================================================= */
+
+@media (min-width: 961px) {
+
+  /* 1) En desktop: NO scrollear el contenedor de 2 columnas */
+  .modal-body {
+    overflow: hidden !important;
+    padding-bottom: 22px;
+    /* ya no necesitas reservar espacio para sticky aquí */
+  }
+
+  /* 2) En desktop: el scroll se mueve al panel derecho */
+  .modal-info {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    min-height: 0;
+    height: 100%;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+
+    /* Reserva espacio para el CTA sticky dentro del panel derecho */
+    padding-bottom: calc(200px + env(safe-area-inset-bottom));
+    /* ✅ AUMENTADO A 200PX */
+  }
+
+  /* 3) Video/TikTok fijo (sticky) */
+  .modal-media {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100%;
+  }
+
+  /* 4) CTA sticky: ahora se pega dentro del scroll del panel derecho */
+  .modal-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: var(--surface);
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Ajuste fino SOLO desktop: evita recorte vertical del TikTok */
+@media (min-width: 961px) {
+  .modal-media .video-container {
+    height: min(720px, 70vh);
+  }
+}
+
+/* =========================
+   FIX: Ad Banner Containment (Mobile)
+   - Ensures banners like 728x90 scale down on small screens.
+   - Prevents overflow ('salida') on devices like S8+.
+========================= */
+.ad__box {
+
+  /* =========================
+   FIX: Elegant Ad Banner (FINAL)
+   - Centers the ad block.
+   - Adds border/shadow to prevent 'black box' look in light mode.
+   - Ensures responsive containment.
+   - SUPER ROUNDED CORNERS (20px) on both box and image.
+========================= */
+  .ad {
+    width: min(100% - 32px, var(--container));
+    margin: 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ad__label {
+    align-self: flex-start;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+  }
+
+  .ad__box {
+    display: block;
+    max-width: 100%;
+    border-radius: 20px !important;
+    /* Stronger curve */
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    /* Elegant lift */
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+    background: var(--surface);
+    /* Fallback */
+  }
+
+  .ad__box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  }
+
+  .ad__box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px !important;
+    /* Direct fix for image */
+  }
+
+  /* Ensure contain helper works */
+  .ad__box--contain {
+    width: 100%;
+    height: auto;
+  }

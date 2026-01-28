@@ -133,13 +133,13 @@ function cleanupSponsorScrollUX(overlay) {
   // apaga estado visual
   try {
     overlay?.classList?.remove("has-scrolled");
-  } catch {}
+  } catch { }
 
   // remove listeners
   if (typeof __spScrollCleanup === "function") {
     try {
       __spScrollCleanup();
-    } catch {}
+    } catch { }
   }
   __spScrollCleanup = null;
 
@@ -148,7 +148,7 @@ function cleanupSponsorScrollUX(overlay) {
   if (scroller) {
     try {
       scroller.scrollTop = 0;
-    } catch {}
+    } catch { }
   }
 }
 
@@ -175,7 +175,7 @@ function applySponsorScrollUX(overlay) {
   // Asegura inicio arriba
   try {
     scroller.scrollTop = 0;
-  } catch {}
+  } catch { }
 
   // Espera layout real antes de medir scrollHeight/clientHeight
   requestAnimationFrame(() => {
@@ -188,7 +188,7 @@ function applySponsorScrollUX(overlay) {
         overlay.classList.add("has-scrolled");
         try {
           scroller.removeEventListener("scroll", onScroll);
-        } catch {}
+        } catch { }
         __spScrollCleanup = null;
       }
     };
@@ -202,7 +202,7 @@ function applySponsorScrollUX(overlay) {
     __spScrollCleanup = () => {
       try {
         scroller.removeEventListener("scroll", onScroll);
-      } catch {}
+      } catch { }
     };
 
     // Micro-nudge (opcional): 1 vez por sesión, respeta reduce-motion
@@ -252,13 +252,16 @@ function ensureOverlay() {
         </div>
 
         <div class="modal-info">
-          <div class="badge badge--sponsored" style="margin-bottom:10px;">Sponsor</div>
-          <h2 id="spName" style="margin-top:0;"></h2>
+          
+          <h2 id="spName"></h2>
           <div class="meta" id="spTagline"></div>
-          <p id="spDesc"></p>
+          
+          <div class="modal-article-content">
+            <p id="spDesc"></p>
+            <div class="modal-extra" id="spExtra"></div>
+          </div>
 
           <div class="modal-actions" id="spActions"></div>
-          <div class="modal-extra" id="spExtra"></div>
         </div>
       </div>
     </div>
@@ -329,6 +332,9 @@ function close() {
   document.body.style.overflow = __prevBodyOverflow;
   __prevBodyOverflow = "";
   document.body.classList.remove("modal-open");
+
+  // ✅ EVENTO PARA CHAINING (Secuencia de Popups)
+  window.dispatchEvent(new CustomEvent("cf:sponsor-closed"));
 }
 
 function uniqByHref(buttons) {
@@ -377,13 +383,21 @@ function buildButtons(s) {
   const wa = safeUrl(waRaw, { allowRelative: false });
   if (wa) out.push({ label: "WhatsApp", href: wa, primary: out.length === 0 });
 
+  const igRaw = safeStr(s.instagram);
+  const ig = safeUrl(igRaw, { allowRelative: false });
+  if (ig) out.push({ label: "Instagram", href: ig });
+
+  const fbRaw = safeStr(s.facebook);
+  const fb = safeUrl(fbRaw, { allowRelative: false });
+  if (fb) out.push({ label: "Facebook", href: fb });
+
+  const webRaw = safeStr(s.web || s.website);
+  const web = safeUrl(webRaw, { allowRelative: false });
+  if (web) out.push({ label: "Sitio web", href: web });
+
   const placeUrlRaw = safeStr(s.maps?.placeUrl || s.maps?.url || s.map || s.location);
   const placeUrl = safeUrl(placeUrlRaw, { allowRelative: false });
   if (placeUrl) out.push({ label: "Ver mapa", href: placeUrl });
-
-  const webRaw = safeStr(s.website || s.url);
-  const web = safeUrl(webRaw, { allowRelative: false });
-  if (web) out.push({ label: "Sitio web", href: web });
 
   const vidRaw = safeStr(s.video || s.tiktok || s.youtube);
   const vid = safeUrl(vidRaw, { allowRelative: false });
@@ -597,6 +611,38 @@ function renderSponsor(s) {
 
   setMedia(s, overlay);
 
+  /* ✅ GLOW UP: Scroll Hint (Igual que modal.js) */
+  const modalRoot = qs(".modal", overlay);
+  if (modalRoot && !qs(".scroll-hint", modalRoot)) {
+    const scrollArrow = document.createElement("div");
+    scrollArrow.className = "scroll-hint";
+    scrollArrow.innerHTML = `<span>Leer más</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg>`;
+    modalRoot.appendChild(scrollArrow);
+
+    const checkScroll = () => {
+      const isDesktop = window.matchMedia("(min-width: 961px)").matches;
+      const box = isDesktop
+        ? qs(".modal-info", overlay)
+        : qs(".modal-body", overlay);
+
+      if (!box) return;
+
+      const left = box.scrollHeight - box.scrollTop - box.clientHeight;
+      const shouldShow = left > 60;
+      modalRoot.classList.toggle("can-scroll", shouldShow);
+    };
+
+    const mBody = qs(".modal-body", overlay);
+    const mInfo = qs(".modal-info", overlay);
+
+    if (mBody) mBody.addEventListener("scroll", checkScroll, { passive: true });
+    if (mInfo) mInfo.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll, { passive: true });
+
+    // Initial check delayed
+    setTimeout(checkScroll, 100);
+  }
+
   if (name) name.textContent = s.name || s.title || "Patrocinador";
   if (tagline) tagline.textContent = s.headline || s.tagline || s.subtitle || "";
   if (desc) desc.textContent = s.description || s.desc || s.copy || "";
@@ -672,19 +718,22 @@ export async function initSponsorPopup(opts = {}) {
   let last = 0;
   try {
     last = Number(localStorage.getItem(LS_KEY) || 0);
-  } catch {}
+  } catch { }
 
   const now = Date.now();
   const ignoreCooldown = cooldownMs <= 0;
   const canShow = force || ignoreCooldown || !last || now - last > cooldownMs;
+
   if (!canShow) return false;
 
-  let sponsor = null;
-  try {
-    sponsor = await getSponsorForSlot("popup");
-  } catch (e) {
-    console.warn("[SponsorPopup] getSponsorForSlot('popup') falló:", e);
-    sponsor = null;
+  let sponsor = opts.sponsor || null;
+  if (!sponsor) {
+    try {
+      sponsor = await getSponsorForSlot("popup");
+    } catch (e) {
+      console.warn("[SponsorPopup] getSponsorForSlot('popup') falló:", e);
+      sponsor = null;
+    }
   }
 
   if (!sponsor) return false;
@@ -698,7 +747,7 @@ export async function initSponsorPopup(opts = {}) {
         sponsor.ctaText = safeStr(sponsor.ctaText) || "Ver última hora";
       }
     }
-  } catch {}
+  } catch { }
 
   renderSponsor(sponsor);
 
@@ -710,7 +759,7 @@ export async function initSponsorPopup(opts = {}) {
 
   try {
     localStorage.setItem(LS_KEY, String(now));
-  } catch {}
+  } catch { }
 
   return true;
 }
@@ -718,7 +767,7 @@ export async function initSponsorPopup(opts = {}) {
 export function resetSponsorPopupSeen() {
   try {
     localStorage.removeItem(LS_KEY);
-  } catch {}
+  } catch { }
 }
 
 export function forceSponsorPopupNow() {

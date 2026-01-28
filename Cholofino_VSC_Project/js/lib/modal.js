@@ -66,7 +66,7 @@ function getTikTokId(url) {
     for (const part of parts) {
       if (/^\d{16,}$/.test(part)) return part;
     }
-  } catch {}
+  } catch { }
 
   const last = cleanUrl.match(/(\d{16,})/);
   return last ? last[1] : "";
@@ -303,7 +303,7 @@ export function createModalController({
         u.searchParams.delete("id");
       }
       history.replaceState({}, "", u.toString());
-    } catch {}
+    } catch { }
   };
 
   const clearUrlId = () => {
@@ -312,7 +312,7 @@ export function createModalController({
       u.searchParams.delete(urlParam);
       u.searchParams.delete("id");
       history.replaceState({}, "", u.toString());
-    } catch {}
+    } catch { }
   };
 
   const resetSponsorExtras = () => {
@@ -345,19 +345,21 @@ export function createModalController({
     if (video) {
       try {
         video.pause();
-      } catch {}
+      } catch { }
       video.style.display = "none";
       if (videoSource) videoSource.src = "";
       try {
         video.load();
-      } catch {}
+      } catch { }
     }
   };
 
   const setPrimaryLink = (news) => {
     if (!cta) return;
 
-    if (news?.hideCta) {
+    if (news?.hideCta && !news.esPatrocinado) {
+      // Feature 30: En noticias normales, IGNORAMOS hideCta. Siempre mostramos el botón.
+    } else if (news?.hideCta) {
       cta.classList.add("hide");
       cta.removeAttribute("href");
       cta.removeAttribute("target");
@@ -407,7 +409,7 @@ export function createModalController({
       video.style.display = "block";
       try {
         video.load();
-      } catch {}
+      } catch { }
       return;
     }
 
@@ -450,54 +452,48 @@ export function createModalController({
                  onerror="this.src='assets/img/choloFinoLogo.png'">
             <div>
               <div class="sponsor-name">${escapeHtml(
-                sponsor.name || "Patrocinador"
-              )}</div>
-              ${
-                sponsor.headline
-                  ? `<div class="sponsor-tagline">${escapeHtml(
-                      sponsor.headline
-                    )}</div>`
-                  : ""
-              }
-              ${
-                sponsor.category
-                  ? `<div class="badge badge--sponsored" style="margin-top:8px;">${escapeHtml(
-                      sponsor.category
-                    )}</div>`
-                  : ""
-              }
+        sponsor.name || "Patrocinador"
+      )}</div>
+              ${sponsor.headline
+          ? `<div class="sponsor-tagline">${escapeHtml(
+            sponsor.headline
+          )}</div>`
+          : ""
+        }
+              ${sponsor.category
+          ? `<div class="badge badge--sponsored" style="margin-top:8px;">${escapeHtml(
+            sponsor.category
+          )}</div>`
+          : ""
+        }
             </div>
           </div>
 
           <div class="sponsor-meta">
-            ${
-              sponsor.address
-                ? `<div class="sponsor-row"><strong>Dirección:</strong> ${escapeHtml(
-                    sponsor.address
-                  )}</div>`
-                : ""
-            }
-            ${
-              sponsor.hours
-                ? `<div class="sponsor-row"><strong>Horario:</strong> ${escapeHtml(
-                    sponsor.hours
-                  )}</div>`
-                : ""
-            }
-            ${
-              sponsor.phone
-                ? `<div class="sponsor-row"><strong>Tel:</strong> ${escapeHtml(
-                    sponsor.phone
-                  )}</div>`
-                : ""
-            }
-            ${
-              sponsor.whatsapp
-                ? `<div class="sponsor-row"><strong>WhatsApp:</strong> ${escapeHtml(
-                    sponsor.whatsapp
-                  )}</div>`
-                : ""
-            }
+            ${sponsor.address
+          ? `<div class="sponsor-row"><strong>Dirección:</strong> ${escapeHtml(
+            sponsor.address
+          )}</div>`
+          : ""
+        }
+            ${sponsor.hours
+          ? `<div class="sponsor-row"><strong>Horario:</strong> ${escapeHtml(
+            sponsor.hours
+          )}</div>`
+          : ""
+        }
+            ${sponsor.phone
+          ? `<div class="sponsor-row"><strong>Tel:</strong> ${escapeHtml(
+            sponsor.phone
+          )}</div>`
+          : ""
+        }
+            ${sponsor.whatsapp
+          ? `<div class="sponsor-row"><strong>WhatsApp:</strong> ${escapeHtml(
+            sponsor.whatsapp
+          )}</div>`
+          : ""
+        }
           </div>
         </div>
       `;
@@ -510,6 +506,16 @@ export function createModalController({
     const wa = safeUrl(waRaw, { allowRelative: false });
     const telRaw = buildTelLink(sponsor.phone);
     const tel = safeUrl(telRaw, { allowRelative: false });
+
+    // Social & Web
+    const igRaw = String(sponsor.instagram || "").trim();
+    const ig = safeUrl(igRaw, { allowRelative: false });
+
+    const fbRaw = String(sponsor.facebook || "").trim();
+    const fb = safeUrl(fbRaw, { allowRelative: false });
+
+    const webRaw = String(sponsor.web || sponsor.website || "").trim();
+    const web = safeUrl(webRaw, { allowRelative: false });
 
     const hasWA = !!wa;
 
@@ -553,6 +559,30 @@ export function createModalController({
         );
       }
 
+      if (!!ig) {
+        buttons.push(
+          `<a class="btn" href="${escapeHtml(
+            ig
+          )}" target="_blank" rel="noopener">Instagram</a>`
+        );
+      }
+
+      if (!!fb) {
+        buttons.push(
+          `<a class="btn" href="${escapeHtml(
+            fb
+          )}" target="_blank" rel="noopener">Facebook</a>`
+        );
+      }
+
+      if (!!web) {
+        buttons.push(
+          `<a class="btn" href="${escapeHtml(
+            web
+          )}" target="_blank" rel="noopener">Sitio Web</a>`
+        );
+      }
+
       if (showCall) {
         buttons.push(`<a class="btn" href="${escapeHtml(tel)}">Llamar</a>`);
       }
@@ -577,8 +607,8 @@ export function createModalController({
         <div class="modal-map-head">
           <div class="modal-map-title">Ubicación</div>
           <div class="modal-map-sub">${escapeHtml(
-            sponsor.address || ""
-          )}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
+        sponsor.address || ""
+      )}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
         </div>
         <iframe
           src="${escapeHtml(mapsEmbed)}"
@@ -596,8 +626,8 @@ export function createModalController({
         <div class="modal-map-head">
           <div class="modal-map-title">Ubicación</div>
           <div class="modal-map-sub">${escapeHtml(
-            sponsor.address || "Dirección pendiente"
-          )}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
+        sponsor.address || "Dirección pendiente"
+      )}${sponsor.hours ? ` • ${escapeHtml(sponsor.hours)}` : ""}</div>
         </div>
         <div style="padding:12px 14px;color:var(--muted);font-weight:650;line-height:1.45;">
           Falta configurar Google Maps para este patrocinador. Agrega <strong>maps.placeUrl</strong> o <strong>maps.embed</strong> en <code>sponsor.json</code>.
@@ -620,7 +650,40 @@ export function createModalController({
 
     if (titleSmall) titleSmall.textContent = news.titulo || "Detalle";
     if (title) title.textContent = news.titulo || "";
-    if (text) text.textContent = news.contenido || "";
+
+    // ✅ FEATURE 30: TEASER MODE (Solo resumen en modal, click para leer todo)
+    // Excepción: Los anuncios/patrocinados SÍ muestran todo el contenido.
+    const isAd = !!(news.__isAd || news.esPatrocinado);
+
+    if (isAd) {
+      // Anuncio: Mostrar todo
+      if (text) text.innerHTML = (news.contenido || "").replace(/\n/g, "<br>");
+    } else {
+      // Noticia Normal: Mostrar SOLO RESUMEN + "..."
+      const summary = news.resumen || news.summary || news.contenido || "";
+      // Cortar si es muy largo (ej. 150 chars) para forzar el click
+      const teaser = summary.length > 200 ? summary.substring(0, 200) + "..." : summary;
+
+      if (text) {
+        text.innerHTML = `
+                <p class="teaser-text" style="font-size:1.1rem; color:var(--text-main); line-height:1.6;">
+                    ${escapeHtml(teaser)}
+                </p>
+                <div style="margin-top:16px; font-style:italic; color:var(--muted); font-size:0.9rem;">
+                   Continúa leyendo en la versión completa...
+                </div>
+
+                <!-- ✅ RESERVOIR STRATEGY: Conversion CTA -->
+                <div class="reservoir-cta" style="margin-top:24px; padding:16px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:12px; border-left:4px solid #229ED9;">
+                  <div style="font-weight:bold; margin-bottom:8px; color:var(--text-main);">¿Tienes más datos sobre esto?</div>
+                  <p style="font-size:0.9rem; margin-bottom:12px; color:var(--muted);">Ayúdanos a verificar o ampliar esta información enviando evidencias.</p>
+                  <a href="https://t.me/CholofinoSoporteBot?start=web_modal_article_${news.id || 'general'}" target="_blank" class="btn" style="background:#229ED9; color:white; border:none; width:100%; text-align:center; padding:10px; border-radius:8px;">
+                     Enviar a redacción vía Telegram
+                  </a>
+                </div>
+            `;
+      }
+    }
 
     const metaParts = [];
     const iso = String(news.actualizadoISO || news.fechaISO || "").trim();
@@ -738,12 +801,12 @@ export function createModalController({
       return false;
     })();
 
-    const isCholofinoHomePopup = isIndexPage && sid === "house-cholofino-popup";
+    // ✅ FIX: Permitimos que CUALQUIER sponsor en el slot "popup" use el renderer dedicado.
+    // Relajamos 'hasAnyModalOpen' para permitir secuencias (popup 1 -> popup 2).
+    const useDedicatedPopup = isIndexPage;
 
-    // anti-doble apertura (si ya hay un modal abierto, no forzamos otro)
-    const hasAnyModalOpen = document.body.classList.contains("modal-open");
-
-    if (isCholofinoHomePopup && !hasAnyModalOpen) {
+    // Si es un popup dedicado de la home, intentamos usar siempre sponsorPopup.js
+    if (useDedicatedPopup) {
       (async () => {
         try {
           const [{ initSponsorPopup }, { getSlotConfig }] = await Promise.all([
@@ -763,6 +826,7 @@ export function createModalController({
             force: true,
             cooldownMs,
             delayMs,
+            sponsor, // ✅ Pasamos el sponsor específico (TecÑaño, etc.)
           });
         } catch (e) {
           console.warn(
@@ -889,7 +953,7 @@ export function createModalController({
       if (typeof toast === "function") toast(msg);
       else if (window.choloToast) window.choloToast(msg);
       else console.log(msg);
-    } catch {}
+    } catch { }
   };
 
   const doShare = async () => {
@@ -910,31 +974,66 @@ export function createModalController({
     );
   };
 
- const doCopy = async () => {
-  const id = String(currentId || "").trim();
-  if (!id) return;
+  const doCopy = async () => {
+    const id = String(currentId || "").trim();
+    if (!id) return;
 
-  const url = buildShareUrl(id); // ✅ canónica
-  const ttl = String(title?.textContent || "Cholofino").trim();
+    const url = buildShareUrl(id); // ✅ canónica
+    const ttl = String(title?.textContent || "Cholofino").trim();
 
-  // En modal normalmente tienes el “contenido” corto en text.textContent
-  const sum = String(text?.textContent || "").trim();
+    // En modal normalmente tienes el “contenido” corto en text.textContent
+    const sum = String(text?.textContent || "").trim();
 
-  const finalText = buildShareText({
-    title: ttl,
-    summary: sum,
-    url,
-    sourceLabel: "Fuente: Cholofino Noticias",
-    maxSummaryChars: 220,
-  });
+    const finalText = buildShareText({
+      title: ttl,
+      summary: sum,
+      url,
+      sourceLabel: "Fuente: Cholofino Noticias",
+      maxSummaryChars: 220,
+    });
 
-  const ok = await copyTextToClipboard(finalText);
-  notify(ok ? "Copiado (texto + link)" : "No se pudo copiar");
-};
+    const ok = await copyTextToClipboard(finalText);
+    notify(ok ? "Copiado (texto + link)" : "No se pudo copiar");
+  };
 
 
   if (btnShare) btnShare.onclick = doShare;
   if (btnCopy) btnCopy.onclick = doCopy;
+
+
+  /* =========================
+     GLOW UP: SCROLL INDICATOR
+     ========================= */
+  const scrollArrow = document.createElement("div");
+  scrollArrow.className = "scroll-hint";
+  scrollArrow.innerHTML = `<span>Leer más</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg>`;
+  if (modalRoot) modalRoot.appendChild(scrollArrow);
+
+  const checkScroll = () => {
+    const isDesktop = window.matchMedia("(min-width: 961px)").matches;
+    // Query freshly to ensure we get the right element
+    const box = isDesktop
+      ? (overlay ? $(".modal-info", overlay) : null)
+      : (overlay ? $(".modal-body", overlay) : null);
+
+    if (!box) return;
+
+    const left = box.scrollHeight - box.scrollTop - box.clientHeight;
+    // Show if more than 60px remaining
+    const shouldShow = left > 60;
+
+    // Toggle class on modal root
+    if (modalRoot) modalRoot.classList.toggle("can-scroll", shouldShow);
+  };
+
+  const mBody = overlay ? $(".modal-body", overlay) : null;
+  const mInfo = overlay ? $(".modal-info", overlay) : null;
+
+  if (mBody) mBody.addEventListener("scroll", checkScroll, { passive: true });
+  if (mInfo) mInfo.addEventListener("scroll", checkScroll, { passive: true });
+
+  if (modalRoot) modalRoot.addEventListener("transitionend", checkScroll);
+  window.addEventListener("resize", checkScroll, { passive: true });
 
 
   return {

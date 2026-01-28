@@ -1,55 +1,101 @@
 <!-- index.html (ARREGLADO con el patrón TOP + SIDEBAR, sin duplicados ni tags sueltos) -->
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+  <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta name="cf:site-base" content="https://TU_DOMINIO.com">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cholofino - Noticias de Cuenca y más</title>
 
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <meta name="description" content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura." />
+  <meta name="description"
+    content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura." />
+  <link rel="manifest" href="manifest.json">
 
-    <!-- OpenGraph (Portada) -->
+  <!-- OpenGraph (Portada) -->
   <meta property="og:site_name" content="Cholofino Noticias">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Cholofino - Noticias de Cuenca y más">
-  <meta property="og:description" content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura.">
-  <meta property="og:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta property="og:description"
+    content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura.">
+  <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
-  <meta property="og:url" content="https://TU_DOMINIO.com/">
-  <link rel="canonical" href="https://TU_DOMINIO.com/">
+  <meta property="og:url" content="https://cholofino.netlify.app/">
+  <link rel="canonical" href="https://cholofino.netlify.app/">
 
   <!-- Twitter Cards (Portada) -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cholofino - Noticias de Cuenca y más">
-  <meta name="twitter:description" content="Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura.">
-  <meta name="twitter:image" content="https://TU_DOMINIO.com/assets/img/choloFinoLogo.png">
+  <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
+
+  <!-- ✅ SEO: Structured Data (JSON-LD) for Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "Cholofino",
+    "url": "https://cholofino.netlify.app",
+    "logo": "https://cholofino.netlify.app/assets/img/choloFinoLogo.png",
+    "sameAs": [
+      "https://www.facebook.com/cholofino",
+      "https://twitter.com/cholofino",
+      "https://www.instagram.com/cholofino"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+593-999-999-999",
+      "contactType": "customer service",
+      "areaServed": "EC",
+      "availableLanguage": "Spanish"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "url": "https://cholofino.netlify.app/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://cholofino.netlify.app/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- ✅ PERFORMANCE: Preload Critical Assets -->
+  <link rel="preload" as="image" href="assets/img/choloFinoLogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/section.css">
   <link rel="stylesheet" href="css/overrides-ui.css">
-  <link rel="stylesheet" href="css/overrides-fixes.css">
   <link rel="stylesheet" href="css/overrides-pages.css">
   <link rel="stylesheet" href="css/pages/home.css">
 
   <script>
-(function () {
-  try {
-    const saved = localStorage.getItem("cholofino.theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-  } catch (_) {}
-})();
+    (function () {
+      try {
+        const saved = localStorage.getItem("cholofino.theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g, "");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) { }
+    })();
   </script>
 </head>
 
 <body data-category="Portada">
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress-bar" id="readingProgress" style="width: 0%"></div>
 
   <!-- ========== HEADER ========== -->
   <div class="header-wrap">
@@ -60,22 +106,19 @@
             <span class="breaking-dot"></span>
             Última actualización: <span id="lastUpdate">hoy</span>
           </span>
-          <span class="topbar-pill" id="breakingTicker" style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+          <span class="topbar-pill" id="breakingTicker"
+            style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
             Última hora: <span id="tickerText">—</span>
           </span>
-          <span class="topbar-pill">Cuenca • Ecuador</span>
+          <span class="topbar-pill" id="weatherPill" role="button" tabindex="0" title="Clic para actualizar ubicación">
+            <span id="weatherIcon">📍</span> <span id="weatherText">Ecuador</span>
+          </span>
         </div>
 
         <div class="topbar-right">
           <!-- ✅ FIX: Botón de tema con clase theme-btn -->
-          <button
-            class="topbar-link theme-btn"
-            id="themeToggle"
-            type="button"
-            aria-label="Cambiar tema"
-            title="Cambiar tema"
-            style="display: inline-flex !important; visibility: visible !important;"
-          ></button>
+          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema"
+            title="Cambiar tema" style="display: inline-flex !important; visibility: visible !important;"></button>
 
           <a class="topbar-link" href="contacto.html">Anúnciate</a>
         </div>
@@ -83,13 +126,13 @@
     </div>
 
     <header>
-      <div class="brand container">
-        <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholofino" id="logo">
+      <a href="index.html" class="brand container" title="Volver al inicio">
+        <img src="assets/img/choloFinoLogo.png" alt="Logo de Cholo  fino" id="logo" width="120" height="120">
         <div class="brand-titles">
           <h1>Cholofino - Noticias de Cuenca y más</h1>
           <h2>Portada</h2>
         </div>
-      </div>
+      </a>
     </header>
 
     <nav>
@@ -108,13 +151,11 @@
   <!-- TOP -->
   <section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
     <span class="ad__label">Publicidad</span>
-    <a
-      class="ad__box ad__box--contain"
+    <a class="ad__box ad__box--contain"
       href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
-      target="_blank"
-      rel="noopener"
-    >
-      <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7">
+      target="_blank" rel="noopener">
+      <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
+        width="728" height="90" style="width:100%; height:auto;">
     </a>
   </section>
 
@@ -126,7 +167,7 @@
       <section class="hero" id="hero" aria-label="Noticia principal">
         <div class="hero-grid">
           <div class="hero-media">
-            <img id="heroImg" src="assets/img/choloFinoLogo.png" alt="Noticia principal">
+            <img id="heroImg" src="assets/img/choloFinoLogo.png" alt="Noticia principal" width="800" height="450">
           </div>
           <div class="hero-body">
             <span id="heroBadge" class="badge badge--featured">Principal</span>
@@ -187,49 +228,56 @@
 
       <div class="sidebar-box cta-card">
         <h3>¿Quieres anunciarte?</h3>
-        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.</p>
+        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.
+        </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
 
           <!-- ✅ FIX: Botón con ID correcto -->
-          <button
-            class="btn"
-            id="adExamplesBtn"
-            type="button"
-            data-tiktok="https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784"
-          >
+          <button class="btn" id="adExamplesBtn" type="button"
+            data-tiktok="https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784">
             Ver ejemplos
           </button>
+        </div>
+      </div>
+
+      <!-- ✅ NUEVO: CARD REPORTAR NOTICIA (Reservoir Strategy) -->
+      <div class="sidebar-box cta-card" style="border-left: 4px solid #229ED9;">
+        <h3>¿Viste algo?</h3>
+        <p>Reporta accidentes, denuncias o noticias de tu barrio directamente a nuestra redacción.</p>
+        <div class="cta-row">
+          <a class="btn" style="background:#229ED9; color:white; border:none;"
+            href="https://t.me/CholofinoSoporteBot?start=web_sidebar_reporte" target="_blank" rel="noopener noreferrer">
+            Enviar por Telegram
+          </a>
         </div>
       </div>
 
       <!-- SIDEBAR -->
       <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
         <span class="ad__label">Publicidad</span>
-        <a
-          class="ad__box ad__box--contain"
+        <a class="ad__box ad__box--contain"
           href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
-          target="_blank"
-          rel="noopener"
-        >
-          <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7">
+          target="_blank" rel="noopener">
+          <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
+            width="300" height="250" style="width:100%; height:auto;">
         </a>
       </div>
 
       <div class="sidebar-box">
         <h3>Patrocinadores</h3>
         <div class="sponsor-logos">
-          <a href="#" target="_blank" rel="noopener">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 1">
+          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 1">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 1" width="80" height="80">
           </a>
-          <a href="#" target="_blank" rel="noopener">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 2">
+          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 2">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 2" width="80" height="80">
           </a>
-          <a href="#" target="_blank" rel="noopener">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 3">
+          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 3">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 3" width="80" height="80">
           </a>
-          <a href="#" target="_blank" rel="noopener">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 4">
+          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 4">
+            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 4" width="80" height="80">
           </a>
         </div>
       </div>
@@ -292,30 +340,50 @@
       <div class="footer-column">
         <h3>Redes Sociales</h3>
         <div class="social-row">
-          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z"/></svg>
+          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener"
+            aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z" />
+            </svg>
             <span>Facebook</span>
           </a>
 
           <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z" />
+            </svg>
             <span>X</span>
           </a>
 
-          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z"/></svg>
+          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener"
+            aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z" />
+            </svg>
             <span>TikTok</span>
           </a>
         </div>
       </div>
 
       <div class="footer-column">
-        <h3>Contacto</h3>
-        <ul>
-          <li>Email: contacto@cholofino.com</li>
-          <li>Teléfono: (593-7) 1234567</li>
-          <li>Dirección: Cuenca, Ecuador</li>
-        </ul>
+        <h3>¿Tienes una noticia?</h3>
+        <p style="margin-bottom:10px; color:var(--muted); font-size:0.9rem;">
+          Envíanos fotos, videos o denuncias de forma segura.
+        </p>
+        <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web_footer_cta" target="_blank"
+          rel="noopener noreferrer" style="background:#229ED9; border-color:#229ED9;">
+          Escríbenos por Telegram
+        </a>
+        <p class="muted" style="margin-top:10px;">
+          O búscanos como: <strong>@CholofinoSoporteBot</strong>
+        </p>
+        <!-- ☸️ Puerta de Sombras (Secret Entry) -->
+        <a href="admin.html" data-mg-shadow
+          style="margin-top:15px; display:block; color:var(--muted); font-size:0.7rem; text-decoration:none; opacity:0.5;">Ajustes
+          de Servidor</a>
       </div>
     </div>
   </footer>
@@ -324,4 +392,5 @@
 
   <script type="module" src="js/app.js"></script>
 </body>
+
 </html>

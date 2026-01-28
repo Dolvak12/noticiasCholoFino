@@ -263,6 +263,19 @@ Asegurar:
 
 ---
 
+
+### Estructura de archivos (Actualizada v2)
+- `css/base.css`: Variables globales, tipografía (Outfit) y tema.
+- `css/components.css`: Estilos de componentes (Cards, Botones, Modal).
+- `css/layout.css`: Estructura base, Header (Glass) y media queries.
+- `css/overrides-fixes.css`: **Deprecado** (Vaciado, limpiar referencia en HTML).
+- `js/core/media.js`: Detección centralizada de video (TikTok/YouTube).
+- `js/app.js`: Lógica principal (ahora importa `detectMedia` de `media.js`).
+
+_(Nota: Se eliminó `js/verify.js` por desuso)_
+
+---
+
 ## 9) Convención rápida de datos (news.json)
 Campos típicos usados por la app:
 - `id` (string) — obligatorio para modal y `?n=ID`
@@ -294,3 +307,17 @@ Campos típicos usados por la app:
   - ejecutar el script `validate-data.mjs` (Node).
 
 ---
+
+## 11) Mejoras Recientes (V2 - Premium Update)
+
+Se realizó una refactorización mayor enfocada en estética "Premium" y limpieza de código:
+
+### Visual
+- **Fuente "Outfit"**: Integrada desde Google Fonts como tipografía principal.
+- **Glassmorphism**: Efecto de desenfoque (`backdrop-filter`) en Header y Modales.
+- **Shadows & Depth**: Variables de sombra mejoradas (`--shadow-lift`, `--shadow-pop`) para mayor profundidad.
+- **Botones "Ultra CTA"**: Degradados y estados hover pulidos para llamadas a la acción.
+
+### Código
+- **CSS Unificado**: Se eliminó la dependencia del archivo masivo `overrides-fixes.css`, migrando sus reglas útiles a `base.css` y `components.css`.
+- **JS Modular**: Centralización de lógica de detección de medios en `js/core/media.js`.

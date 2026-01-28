@@ -45,35 +45,35 @@
       "video": "",
       "ctaText": "WhatsApp",
       "ctaLink": "https://wa.me/593999999999?text=Hola%2C%20quiero%20una%20demo%20de%20TecNanoFactura.%20%C2%BFMe%20ayudas%3F"
-    },       
+    },
     {
-    "id": "house-tecnano",
-    "name": "TecÑaño Solutions",
-    "tier": "house",
-    "active": true,
-    "image": "assets/img/sponsors/tecnano-banner.png",
-    "popupImage": "assets/img/sponsors/InformacionTecnano.webp",
-    "logo": "assets/img/sponsors/tecnano-icon.png",
-    "cardLogo": "assets/img/sponsors/tecnano-icon-modal.png",
-    "video": "",
-    "ctaText": "WhatsApp",
-    "ctaLink": "https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F",
-    "headline": "Asistentes IA 24/7 y páginas web",
-    "description": "Automatizamos tu WhatsApp/Instagram para que captes clientes mientras duermes. También creamos páginas rápidas, modernas y optimizadas para ventas."
-   },
+      "id": "house-tecnano",
+      "name": "TecÑaño Solutions",
+      "tier": "house",
+      "active": true,
+      "image": "assets/img/sponsors/tecnano-banner.png",
+      "popupImage": "assets/img/sponsors/InformacionTecnano.webp",
+      "logo": "assets/img/sponsors/tecnano-icon.png",
+      "cardLogo": "assets/img/sponsors/tecnano-icon-modal.png",
+      "video": "",
+      "ctaText": "WhatsApp",
+      "ctaLink": "https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F",
+      "headline": "Asistentes IA 24/7 y páginas web",
+      "description": "Automatizamos tu WhatsApp/Instagram para que captes clientes mientras duermes. También creamos páginas rápidas, modernas y optimizadas para ventas."
+    },
     {
-    "id": "house-cholofino-popup",
-    "name": "Cholofino",
-    "tier": "house",
-    "active": true,
-    "hidden": true,
-    "image": "assets/img/sponsors/cholofino-popup.webp",
-    "logo": "assets/img/sponsors/choloFino-icon.png",
-    "video": "",
-    "ctaText": "Ver Ultima Noticia",
-    "ctaLink": "index.html",
-    "headline": "Tu sitio de noticias (rápido)",
-    "description": "Gracias por visitar Cholofino. Entra y mira lo último de Cuenca y Ecuador."
-  }
+      "id": "house-cholofino-popup",
+      "name": "Cholofino",
+      "tier": "house",
+      "active": true,
+      "hidden": true,
+      "image": "assets/img/sponsors/cholofino-popup.webp",
+      "logo": "assets/img/sponsors/choloFino-icon.png",
+      "video": "",
+      "ctaText": "Ver Ultima Noticia",
+      "ctaLink": "index.html",
+      "headline": "Tu sitio de noticias (rápido)",
+      "description": "Gracias por visitar Cholofino. Entra y mira lo último de Cuenca y Ecuador."
+    }
   ]
 }

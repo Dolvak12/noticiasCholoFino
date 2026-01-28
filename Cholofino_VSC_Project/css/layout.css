@@ -7,6 +7,18 @@ Header / nav / toolbar / grid / modal / footer
   top: 0;
   z-index: 60;
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.85);
+  /* Fallback/Support */
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.header-wrap.is-hidden {
+  transform: translateY(-100%);
+}
+
+:root[data-theme="dark"] .header-wrap {
+  background: rgba(11, 18, 32, 0.85);
 }
 
 /* ===== Barra superior ===== */
@@ -108,6 +120,23 @@ header {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0.2, 1),
+    filter 200ms ease,
+    opacity 200ms ease;
+  user-select: none;
+}
+
+.brand:hover {
+  transform: scale(0.985);
+  filter: brightness(1.1);
+  opacity: 0.9;
+}
+
+.brand:active {
+  transform: scale(0.96);
+  filter: brightness(0.9);
 }
 
 #logo {
@@ -117,6 +146,8 @@ header {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   padding: 6px;
+  position: relative;
+  z-index: 1;
 }
 
 .brand-titles {
@@ -152,9 +183,17 @@ nav {
   padding: 10px 0;
   overflow-x: auto;
   scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  position: relative;
+  /* Feature 13: Anchor for Pill */
 }
 
 .navbar a {
+  position: relative;
+  /* Above pill */
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -165,6 +204,7 @@ nav {
   white-space: nowrap;
   transition: transform var(--t) var(--ease), background var(--t) var(--ease),
     color var(--t) var(--ease);
+  scroll-snap-align: start;
 }
 
 .navbar a:hover {
@@ -183,11 +223,20 @@ nav {
 /* ===== LAYOUT PRINCIPAL ===== */
 main.page {
   width: min(100% - 32px, var(--container));
-  margin: 16px auto 42px auto;
+  margin: 24px auto 60px auto;
+  /* More breathing room */
   display: grid;
   grid-template-columns: 1fr 340px;
   gap: 18px;
   align-items: start;
+  /* Feature 9: Cinematic Search support */
+  transition: opacity 300ms var(--ease), filter 300ms var(--ease);
+}
+
+body.is-searching main.page {
+  opacity: 0.3;
+  filter: blur(2px);
+  pointer-events: none;
 }
 
 .content {
@@ -356,8 +405,10 @@ main.page {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;            /* antes 10px */
-  padding: 8px;        /* antes 10px */
+  gap: 8px;
+  /* antes 10px */
+  padding: 8px;
+  /* antes 10px */
   border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -365,7 +416,8 @@ main.page {
   transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
   cursor: pointer;
 
-  min-width: 0;        /* ✅ clave para que el texto pueda encogerse */
+  min-width: 0;
+  /* ✅ clave para que el texto pueda encogerse */
 }
 
 .sponsor-logos a:hover {
@@ -375,11 +427,16 @@ main.page {
 
 /* ✅ Logo un poco más pequeño para dar más espacio al texto */
 .sponsor-logos img {
-  width: 46px;         /* antes 54px */
-  height: 46px;        /* antes 54px */
-  border-radius: 12px; /* antes 14px */
-  object-fit: contain;   /* ✅ logos no se recortan */
-  padding: 6px;          /* opcional, se ve más “badge/brand” */
+  width: 46px;
+  /* antes 54px */
+  height: 46px;
+  /* antes 54px */
+  border-radius: 12px;
+  /* antes 14px */
+  object-fit: contain;
+  /* ✅ logos no se recortan */
+  padding: 6px;
+  /* opcional, se ve más “badge/brand” */
   background: var(--surface);
   border: 1px solid var(--border);
   flex-shrink: 0;
@@ -405,60 +462,76 @@ main.page {
   flex: 1 1 auto;
   min-width: 0;
 
-  font-size: 0.88rem;   /* antes 0.92rem */
+  font-size: 0.88rem;
+  /* antes 0.92rem */
   font-weight: 850;
   line-height: 1.15;
   color: var(--text);
 
-  white-space: normal;  /* ✅ permite 2 líneas */
+  white-space: normal;
+  /* ✅ permite 2 líneas */
   overflow: hidden;
 
   display: -webkit-box;
-  -webkit-line-clamp: 2;         /* ✅ máximo 2 líneas */
+  -webkit-line-clamp: 2;
+  /* ✅ máximo 2 líneas */
   -webkit-box-orient: vertical;
 }
 
 
 /* ===== Footer ===== */
+/* ===== Footer Pro (Feature 3) ===== */
 footer {
-  background: #2b2b2b;
+  background: #111;
   color: #fff;
-  padding: 26px 0;
+  padding: 60px 0 40px;
+  font-size: 0.94rem;
 }
 
 .footer-section {
   width: min(100% - 32px, var(--container));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 16px;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 40px;
 }
 
 .footer-column h3 {
-  margin: 0 0 10px 0;
-  font-size: 1rem;
+  margin: 0 0 20px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.footer-column p {
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
 }
 
 .footer-column ul {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  gap: 12px;
 }
 
 .footer-column li {
-  margin-bottom: 8px;
-  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
 }
 
 .footer-column a {
-  color: var(--accent-2);
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
+  transition: color 200ms;
 }
 
 .footer-column a:hover {
-  text-decoration: underline;
+  color: #fff;
 }
 
 /* ===== Scroll top ===== */
@@ -480,24 +553,29 @@ footer {
 
 /* ===== Responsive ===== */
 @media (max-width: 1020px) {
-  
+
   main.page {
     grid-template-columns: 1fr;
   }
+
   .sidebar {
     position: static;
     max-height: none;
     overflow: visible;
   }
+
   .footer-section {
     grid-template-columns: 1fr 1fr;
   }
+
   .news-grid {
     grid-template-columns: 1fr;
   }
+
   .toolbar {
     grid-template-columns: 1fr;
   }
+
   .toolbar-actions {
     justify-content: flex-start;
   }
@@ -508,12 +586,15 @@ footer {
     width: 50px;
     height: 50px;
   }
+
   header h1 {
     font-size: 1.08rem;
   }
+
   .footer-section {
     grid-template-columns: 1fr;
   }
+
   .topbar-inner {
     font-size: 0.88rem;
   }
@@ -618,7 +699,7 @@ footer {
 ========================= */
 
 /* Toast */
-.toast-host{
+.toast-host {
   position: fixed;
   left: 12px;
   right: 12px;
@@ -629,7 +710,7 @@ footer {
   pointer-events: none;
 }
 
-.toast{
+.toast {
   pointer-events: auto;
   width: min(520px, 100%);
   margin: 0 auto;
@@ -637,7 +718,7 @@ footer {
   border-radius: 16px;
   border: 1px solid var(--border);
   background: rgba(15, 23, 42, 0.92);
-  color: rgba(255,255,255,0.92);
+  color: rgba(255, 255, 255, 0.92);
   box-shadow: var(--shadow);
   transform: translateY(10px);
   opacity: 0;
@@ -645,22 +726,22 @@ footer {
   font-weight: 750;
 }
 
-:root[data-theme="light"] .toast{
+:root[data-theme="light"] .toast {
   background: rgba(2, 6, 23, 0.92);
 }
 
-.toast.is-in{
+.toast.is-in {
   transform: translateY(0);
   opacity: 1;
 }
 
-.toast.is-out{
+.toast.is-out {
   transform: translateY(10px);
   opacity: 0;
 }
 
 /* Mobile CTA bar */
-.mobile-cta{
+.mobile-cta {
   position: fixed;
   left: 12px;
   right: 12px;
@@ -679,9 +760,11 @@ footer {
   box-shadow: var(--shadow);
 }
 
-.mobile-cta.hide{ display: none !important; }
+.mobile-cta.hide {
+  display: none !important;
+}
 
-.mobile-cta__close{
+.mobile-cta__close {
   width: 44px;
   height: 44px;
   border-radius: 14px;
@@ -693,7 +776,7 @@ footer {
   font-size: 1.2rem;
 }
 
-.mobile-cta__btn{
+.mobile-cta__btn {
   height: 44px;
   border-radius: 14px;
   border: 1px solid var(--border);
@@ -705,7 +788,7 @@ footer {
   font-weight: 900;
 }
 
-.mobile-cta__btn--primary{
+.mobile-cta__btn--primary {
   background: var(--primary);
   color: #fff;
   border-color: rgba(37, 99, 235, 0.4);
@@ -713,9 +796,10 @@ footer {
 
 /* No molestar en modo lectura */
 .read-mode .mobile-cta,
-.read-mode .toast-host{
+.read-mode .toast-host {
   display: none !important;
 }
+
 /* =========================================================
    RESPONSIVE FIX (Mobile)
    - No toca HTML/JS
@@ -729,10 +813,12 @@ footer {
 }
 
 @media (max-width: 520px) {
-    .modal-body {
+  .modal-body {
     grid-template-columns: 1fr !important;
   }
-  html, body {
+
+  html,
+  body {
     overflow-x: hidden;
   }
 
@@ -768,7 +854,10 @@ footer {
     -webkit-overflow-scrolling: touch;
     white-space: nowrap;
   }
-  nav::-webkit-scrollbar { display: none; }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
 
   /* Por si tu nav usa <a> directos */
   nav a {
@@ -788,6 +877,7 @@ footer {
     padding: 0;
     margin: 0;
   }
+
   nav li {
     list-style: none;
     flex: 0 0 auto;
@@ -799,14 +889,22 @@ footer {
     grid-template-columns: 1fr !important;
     gap: 12px;
   }
+
   #heroImg {
     width: 100%;
     height: 220px;
     object-fit: cover;
     border-radius: 18px;
   }
-  #heroTitle { font-size: 18px; line-height: 1.2; }
-  #heroSummary { font-size: 14px; }
+
+  #heroTitle {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  #heroSummary {
+    font-size: 14px;
+  }
 
   /* GRID de noticias: 1 columna */
   #newsGrid,
@@ -819,9 +917,19 @@ footer {
   .news-card {
     border-radius: 18px;
   }
-  .news-card h3 { font-size: 16px; }
-  .news-card p { font-size: 13px; }
-  .news-meta { flex-wrap: wrap; row-gap: 6px; }
+
+  .news-card h3 {
+    font-size: 16px;
+  }
+
+  .news-card p {
+    font-size: 13px;
+  }
+
+  .news-meta {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
 
   /* Sponsors logos (si existen) para que no se deformen */
   .sponsor-logos {
@@ -829,6 +937,7 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
   .sponsor-logos a {
     display: flex;
     gap: 8px;
@@ -843,86 +952,99 @@ footer {
   }
 
 }
-@supports (height: 100dvh){
-  .modal{
+
+@supports (height: 100dvh) {
+  .modal {
     max-height: calc(100dvh - 24px);
   }
 }
+
 /* Esquinas inferiores curvas en la barra roja */
-nav{
+nav {
   border-radius: 0 0 18px 18px;
-  overflow-y: hidden; /* recorta solo vertical (no mata el scroll horizontal) */
+  overflow-y: hidden;
+  /* recorta solo vertical (no mata el scroll horizontal) */
 }
 
 /* En móvil ya usas overflow-x:auto; aquí solo aseguramos Y */
-@media (max-width: 520px){
-  nav{
+@media (max-width: 520px) {
+  nav {
     overflow-x: auto;
     overflow-y: hidden;
   }
 }
+
 /* ===== Sponsor Banner Superior (global, sin repetir HTML) ===== */
-.cf-top-sponsor{
+.cf-top-sponsor {
   width: min(100% - 32px, var(--container));
   margin-inline: auto;
   padding: 10px 0 8px;
 }
 
-.cf-top-sponsor__link{
+.cf-top-sponsor__link {
   display: block;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.02);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
-.cf-top-sponsor__img{
+.cf-top-sponsor__img {
   width: 100%;
   height: auto;
   display: block;
 }
 
 /* En modo lectura, no estorbar */
-.read-mode .cf-top-sponsor{
+.read-mode .cf-top-sponsor {
   display: none !important;
 }
+
 /* =========================
    FIX: Banner TOP en móvil (SIN recorte + ocupa todo el ancho)
    - Desktop queda igual (tu regla de cover con clamp)
 ========================= */
-@media (max-width: 560px){
+@media (max-width: 560px) {
 
   /* 1) El contenedor NO fuerza altura fija: se adapta al banner */
-  .ad--top .ad__box--contain{
-    height: auto;          /* clave: la caja se ajusta a la imagen */
-    padding: 0;            /* sin marco */
+  .ad--top .ad__box--contain {
+    height: auto;
+    /* clave: la caja se ajusta a la imagen */
+    padding: 0;
+    /* sin marco */
     background: transparent;
-    display: block;        /* evita centrar tipo “mini banner” */
-    line-height: 0;        /* quita micro-espacios inline */
+    display: block;
+    /* evita centrar tipo “mini banner” */
+    line-height: 0;
+    /* quita micro-espacios inline */
   }
 
   /* 2) La imagen ocupa todo el ancho, sin recorte, y define la altura */
-  .ad--top .ad__box--contain img{
+  .ad--top .ad__box--contain img {
     width: 100%;
-    height: auto;          /* clave: mantiene proporción */
+    height: auto;
+    /* clave: mantiene proporción */
     display: block;
 
-    object-fit: contain;   /* no recorta */
+    object-fit: contain;
+    /* no recorta */
     padding: 0;
     background: transparent;
 
-    max-height: none;      /* IMPORTANTÍSIMO: quita el límite que lo encogía */
+    max-height: none;
+    /* IMPORTANTÍSIMO: quita el límite que lo encogía */
   }
 }
+
 /* =========================
    FIX: Esquinas curvas del encabezado en páginas SIN <nav>
    (contacto.html) - Solo móvil
 ========================= */
-@media (max-width: 520px){
-  .header-wrap{
-    border-radius: 0 0 28px 28px; /* antes 18px */
+@media (max-width: 520px) {
+  .header-wrap {
+    border-radius: 0 0 28px 28px;
+    /* antes 18px */
     overflow: hidden;
   }
 }
-

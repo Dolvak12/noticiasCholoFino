@@ -1,8 +1,13 @@
 <!doctype html>
 <html lang="es">
+
 <head>
+  <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta name="cf:site-base" content="https://TU_DOMINIO.com">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>404 - Página no encontrada | Cholofino</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
@@ -12,10 +17,15 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
-  
+
 
   <style>
-    .wrap { width:min(100% - 32px, 980px); margin:0 auto; padding: 80px 0 120px; }
+    .wrap {
+      width: min(100% - 32px, 980px);
+      margin: 0 auto;
+      padding: 80px 0 120px;
+    }
+
     .card {
       border: 1px solid var(--border);
       background: linear-gradient(180deg, var(--surface), var(--surface-2));
@@ -23,19 +33,25 @@
       padding: 18px;
       box-shadow: var(--shadow-soft);
     }
-    .row { display:flex; gap:12px; flex-wrap:wrap; margin-top: 12px; }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
   </style>
   <script>
-(function () {
-  try {
-    const saved = localStorage.getItem("cholofino.theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-  } catch (_) {}
-})();
-</script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("cholofino.theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g, "");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) { }
+    })();
+  </script>
 
 </head>
 
@@ -49,13 +65,8 @@
           <span class="topbar-pill">Cholofino • 404</span>
         </div>
         <div class="topbar-right">
-          <button
-            class="topbar-link theme-btn"
-            id="themeToggle"
-            type="button"
-            aria-label="Cambiar tema"
-            title="Cambiar tema"
-          ></button>
+          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema"
+            title="Cambiar tema"></button>
           <a class="topbar-link" href="index.html">Volver</a>
         </div>
       </div>
@@ -78,4 +89,5 @@
 
   <script type="module" src="js/app.js"></script>
 </body>
+
 </html>

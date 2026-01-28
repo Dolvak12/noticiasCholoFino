@@ -68,26 +68,74 @@ let _cfgCacheAt = 0;
 // Puedes subirlo a 10-30 min sin problema.
 const CFG_TTL_MS = 5 * 60 * 1000;
 
-async function fetchConfig({ force = false } = {}) {
+export async function fetchConfig({ force = false } = {}) {
   const now = Date.now();
 
   if (!force && _cfgCache && (now - _cfgCacheAt) < CFG_TTL_MS) {
     return _cfgCache;
   }
 
-  const r = await fetch(SPONSOR_URL, { cache: "no-cache" }); // ✅ permite 304
-  if (!r.ok) throw new Error(`No se pudo cargar sponsor.json (status ${r.status})`);
-
-  const j = await r.json();
-  const cfg = (j && typeof j === "object") ? j : { enabled: false, sponsors: [], slots: {} };
-
-  _cfgCache = cfg;
-  _cfgCacheAt = now;
-  return cfg;
+  try {
+    const r = await fetch(SPONSOR_URL, { cache: "no-cache" }); // ✅ permite 304
+    if (!r.ok) throw new Error(`Status ${r.status}`);
+    const j = await r.json();
+    const cfg = (j && typeof j === "object") ? j : { enabled: false, sponsors: [], slots: {} };
+    _cfgCache = cfg;
+    _cfgCacheAt = now;
+    return cfg;
+  } catch (err) {
+    console.warn("[SponsorService] Fetch failed, using fallback data.", err);
+    // ✅ FALLBACK ROBUSTO (Para que funcione offline/local)
+    const fallback = {
+      "enabled": true,
+      "houseId": "house-tecnano",
+      "slots": {
+        "popup": {
+          "enabled": true,
+          "mode": "fixed",
+          "sponsorId": "house-cholofino-popup",
+          "fallbackId": "house-tecnano",
+          "delayMs": 800,
+          "cooldownMs": 0
+        }
+      },
+      "sponsors": [
+        {
+          "id": "house-tecnano",
+          "name": "TecÑaño Solutions",
+          "tier": "house",
+          "active": true,
+          "image": "assets/img/sponsors/tecnano-banner.png",
+          "popupImage": "assets/img/sponsors/InformacionTecnano.webp",
+          "logo": "assets/img/sponsors/tecnano-icon.png",
+          "cardLogo": "assets/img/sponsors/tecnano-icon-modal.png",
+          "ctaText": "WhatsApp",
+          "ctaLink": "https://wa.me/593999999999",
+          "headline": "Asistentes IA 24/7",
+          "description": "Automatizamos tu WhatsApp para captar clientes."
+        },
+        {
+          "id": "house-cholofino-popup",
+          "name": "Cholofino",
+          "tier": "house",
+          "active": true,
+          "hidden": true,
+          "image": "assets/img/sponsors/cholofino-popup.webp",
+          "logo": "assets/img/sponsors/choloFino-icon.png",
+          "ctaText": "Ver Ultima Noticia",
+          "ctaLink": "index.html",
+          "headline": "Tu sitio de noticias",
+          "description": "Gracias por visitar Cholofino."
+        }
+      ]
+    };
+    _cfgCache = fallback;
+    return fallback;
+  }
 }
 
 
-function buildMap(cfg) {
+export function buildMap(cfg) {
   const map = new Map();
   safeArray(cfg?.sponsors)
     .map(normalizeSponsor)

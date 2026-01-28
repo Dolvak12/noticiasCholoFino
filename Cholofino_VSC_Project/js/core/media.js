@@ -1,19 +1,54 @@
 // js/core/media.js
+// ✅ YouTube ID robusto
 function extractYouTubeId(url) {
-  const u = new URL(url);
-  if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
-  if (u.searchParams.get("v")) return u.searchParams.get("v");
-  const m1 = u.pathname.match(/\/shorts\/([^/]+)/);
-  if (m1) return m1[1];
-  const m2 = u.pathname.match(/\/embed\/([^/]+)/);
-  return m2 ? m2[1] : "";
+  const s = String(url).trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s, location.href);
+    if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
+    const v = u.searchParams.get("v");
+    if (v) return v;
+    const m = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]+)/);
+    return m ? m[1] : "";
+  } catch {
+    return "";
+  }
 }
 
+// ✅ TikTok ID robusto (incluye vm.tiktok.com y otros)
 function extractTikTokId(url) {
-  const m = url.match(/\/video\/(\d+)/);
-  if (m) return m[1];
-  const m2 = url.match(/(\d{16,})/);
-  return m2 ? m2[1] : "";
+  const cleanUrl = String(url).trim();
+  if (!cleanUrl) return "";
+
+  const patterns = [
+    /tiktok\.com\/@[^\/]+\/video\/(\d+)/i,
+    /tiktok\.com\/[^\/]+\/video\/(\d+)/i,
+    /tiktok\.com\/t\/video\/(\d+)/i,
+    /m\.tiktok\.com\/v\/(\d+)\.html/i,
+    /\/video\/(\d+)/i,
+  ];
+
+  for (const p of patterns) {
+    const m = cleanUrl.match(p);
+    if (m && m[1]) return m[1];
+  }
+
+  try {
+    const u = new URL(cleanUrl, location.href);
+    const videoId =
+      u.searchParams.get("video_id") ||
+      u.searchParams.get("referer_video_id") ||
+      u.searchParams.get("id");
+    if (videoId && /^\d+$/.test(videoId)) return videoId;
+
+    const parts = u.pathname.split("/");
+    for (const part of parts) {
+      if (/^\d{16,}$/.test(part)) return part;
+    }
+  } catch { }
+
+  const last = cleanUrl.match(/(\d{16,})/);
+  return last ? last[1] : "";
 }
 
 function fileKindAndMime(url = "") {
@@ -73,7 +108,10 @@ export function detectMedia(urlOrId, tiktokId) {
         label: "TikTok",
         url,
         openUrl: url,
-        embedUrl: id ? `https://www.tiktok.com/embed/v2/${id}` : "",
+        // ✅ Player (mejor control / menos “mudo” en móvil)
+        embedUrl: id
+          ? `https://www.tiktok.com/player/v1/${id}?lang=es-ES&controls=1&music_info=1&description=1`
+          : "",
       };
     }
 
