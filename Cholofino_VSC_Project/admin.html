@@ -108,18 +108,46 @@
     <!-- 🔒 SECURITY VAULT -->
     <div id="vault-gate">
         <div class="vault-box">
-            <div style="font-size:3rem; margin-bottom:0.5rem;">🛡️</div>
-            <h2 style="color:white; margin:0 0 0.5rem 0;">Acceso Restringido</h2>
-            <p style="color:#94a3b8; font-size:0.85rem; margin-bottom:1rem;">Área Segura - Cifrado AES-256</p>
+            <div id="mg-wheel" style="font-size:4rem; margin-bottom:1rem; transition: transform 0.5s;">☸️</div>
+            <h2 style="color:white; margin:0 0 0.5rem 0; font-weight: 800; letter-spacing: 1px;">DOMINIO SIMPLE</h2>
+            <p style="color:#94a3b8; font-size:0.85rem; margin-bottom:1.5rem; font-family: monospace;">Awaiting
+                Celestial Credentials...</p>
 
-            <input type="password" id="vault-pass" class="vault-input" placeholder="Clave de Acceso" autofocus>
-            <button id="vault-submit" class="vault-btn">Desbloquear Sistema</button>
+            <div style="position: relative;">
+                <input type="password" id="vault-pass" class="vault-input" placeholder="Clave del Tesoro Sagrado"
+                    autofocus
+                    style="background: #0f172a; border: 1px solid #334155; color: white; padding: 12px; width: 100%; border-radius: 8px; text-align: center; font-family: monospace; letter-spacing: 2px;">
+                <div id="ritual-chant"
+                    style="position: absolute; top: 100%; left: 0; width: 100%; color: #a855f7; font-size: 0.8rem; height: 20px; text-shadow: 0 0 10px #a855f7; opacity: 0; transition: opacity 0.5s; pointer-events: none;">
+                    * Furube Yurayura... *
+                </div>
+            </div>
 
-            <div id="vault-error" style="color:#ef4444; margin-top:1rem; display:none; animation: shake 0.3s;">
-                ⛔ Acceso Denegado
+            <button id="vault-submit" class="vault-btn"
+                style="margin-top: 15px; background: linear-gradient(to right, #4f46e5, #9333ea); box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);">
+                INVOCAR SISTEMA
+            </button>
+
+            <div id="vault-error" style="color:#ef4444; margin-top:1rem; display:none; font-family: monospace;">
+                ⛔ RECHAZO DIVINO
             </div>
         </div>
     </div>
+
+    <script>
+        const passInput = document.getElementById('vault-pass');
+        const wheel = document.getElementById('mg-wheel');
+        const chant = document.getElementById('ritual-chant');
+
+        passInput.addEventListener('input', (e) => {
+            if (e.target.value.length > 0) {
+                wheel.style.transform = `rotate(${e.target.value.length * 45}deg)`;
+                chant.style.opacity = '1';
+            } else {
+                chant.style.opacity = '0';
+            }
+        });
+    </script>
 
     <!-- ROOT VACÍO -->
     <div id="admin-root" class="admin-wrapper"></div>
@@ -129,7 +157,7 @@
         // ☸️ Mahoraga Protection First
         if (window._MH) window._MH.protectPage();
 
-        import { unlockVault } from './js/admin/gatekeeper.js';
+        import { unlockVault } from './js/admin/gatekeeper.js?v=6.0';
         console.log("System Secured. Waiting for authentication...");
     </script>
 

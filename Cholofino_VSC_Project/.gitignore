@@ -1,0 +1,21 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependencies
+node_modules/
+
+# Secrets (Just in case)
+.env
+keys.json
+
+# IDE
+.vscode/
+
+# Security & Admin Generation
+rekey_gatekeeper.js
+inject_payload.js
+payload.txt

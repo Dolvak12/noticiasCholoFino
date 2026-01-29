@@ -858,19 +858,383 @@ footer {
   margin-left: 0;
 }
 
+
 /* 5) Inline code y emails largos: que no rompan el layout */
-:where(body[data-category="Privacidad"],
-  body[data-category="Terminos"],
-  body[data-category="AdsPolicy"],
-  body[data-category="Sobre"]) code {
+:where(body[data-category='Privacidad'],
+  body[data-category='Terminos'],
+  body[data-category='AdsPolicy'],
+  body[data-category='Sobre']) code {
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
-/* 6) Ajuste fino en pantallas muy pequeÃ±as */
-) .sidebar-box {
-  padding: 12px;
+/* 6) Ajuste fino en pantallas muy pequeñas */
+@media (max-width: 360px) {
+  .sidebar-box {
+    padding: 12px;
+  }
 }
+
+/* =========================================================
+   INLINE SHARE BUTTONS POWER-UP (PREMIUM)
+   Target: .article-actions .btn-mini (en noticia.html)
+   ========================================================= */
+.article-actions .btn-mini {
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+:root[data-theme='dark'] .article-actions .btn-mini {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+.article-actions .btn-mini:hover,
+.article-actions .btn-mini:active {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Specific buttons by ID (requires ID matching or nth-child) */
+/* We will use IDs from noticia.html: shareBtn, copyBtn, printBtn */
+
+#shareBtn:hover, #shareBtn:active {
+  background: #25D366 !important; /* WhatsApp/Share Green */
+  color: #fff !important;
+  border-color: #25D366 !important;
+}
+
+#copyBtn:hover, #copyBtn:active {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  border-color: var(--text) !important;
+}
+
+#printBtn:hover, #printBtn:active {
+  background: var(--primary) !important; /* Brand Blue */
+  color: #fff !important;
+  border-color: var(--primary) !important;
+}
+
+
+/* =========================================================
+   PREMIUM PRINT STYLES (Clean & Professional)
+   ========================================================= */
+@media print {
+  /* 1. Hide distractions */
+  .navbar, .sidebar, .sidebar-box, .ad, .banner, .footer,
+  .sticky-share-bar, .cookies-box, .article-actions, .pager,
+  .related-list, #newsRelated, .theme-btn, #sponsorOverlay {
+    display: none !important;
+  }
+
+  /* 2. Reset Layout */
+  body, .main-container, .page-article, .article-grid {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* 3. Typography & Content */
+  .article-header h1 {
+    font-size: 24pt !important;
+    color: black !important;
+    margin-bottom: 10px !important;
+  }
+
+  .article-body {
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    color: black !important;
+    column-count: 1 !important; /* Single column is safer for print */
+  }
+
+  /* 4. Images */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    filter: none !important; /* No dark mode filters */
+    page-break-inside: avoid;
+  }
+
+  /* 5. Footer Signature */
+  .article-body::after {
+    content: 'Fuente: Cholofino Noticias (cholofino.netlify.app) - ' attr(data-date);
+    display: block;
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+    font-size: 9pt;
+    color: #555;
+    text-align: center;
+  }
+}
+
+
+/* =========================================================
+   PREMIUM PRINT STYLES (Clean & Professional)
+   ========================================================= */
+@media print {
+  /* 1. Hide distractions (Aggressive List) */
+  header, nav, footer, .navbar, .sidebar, .sidebar-box, .ad, .banner,
+  .sticky-share-bar, .cookies-box, .article-actions, .pager,
+  .related-list, #newsRelated, .theme-btn, #sponsorOverlay,
+  .back-link, .article-media, .footer-section, .btn,
+  .article-side, .media-caption,
+  #readToggle, #readModeFab, .readmode-fab {
+    display: none !important;
+  }
+
+  /* 2. Reset Layout */
+  body, .main-container, .page-article, .article-grid, .article-body {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 3. Typography & Content */
+  .article-header h1 {
+    font-size: 24pt !important;
+    color: black !important;
+    margin-bottom: 10px !important;
+    text-align: left !important;
+  }
+
+  .article-body {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    color: #111 !important;
+    column-count: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 4. Images */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    filter: none !important;
+    page-break-inside: avoid;
+  }
+
+  /* 5. Footer Signature */
+  .article-body::after {
+    content: 'Fuente: Cholofino Noticias - ' attr(data-date);
+    display: block;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+    font-size: 9pt;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+  }
+}
+
+
+/* =========================================================
+   PREMIUM PRINT STYLES (Clean & Professional) - FINAL FIX
+   ========================================================= */
+@media print {
+  /* 1. Hide distractions (EXTREME MODE) */
+  header, nav, footer, .navbar, .sidebar, .sidebar-box, .ad, .banner,
+  .sticky-share-bar, .cookies-box, .article-actions, .pager,
+  .related-list, #newsRelated, .theme-btn, #sponsorOverlay,
+  .back-link, .article-media, .footer-section, .btn,
+  .article-side, .media-caption,
+  #readToggle, #readModeFab, .readmode-fab,
+  .related-item, .related-title, .related-meta, h3 { 
+     /* h3 hides 'Más noticias' headings inside distractions */
+     display: none !important;
+  }
+
+  /* But keep h1 for title */
+  h1 { display: block !important; }
+
+  /* 2. Reset Layout */
+  body, .main-container, .page-article, .article-grid, .article-body {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 3. Typography & Content */
+  .article-header h1 {
+    font-size: 24pt !important;
+    color: black !important;
+    margin-bottom: 20px !important;
+    text-align: left !important;
+  }
+
+  .article-body {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    color: #111 !important;
+    column-count: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 4. Images */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    filter: none !important;
+    page-break-inside: avoid;
+  }
+  
+  /* Hide the main image caption if it's just decorative */
+  .media-caption { display: none !important; }
+
+  /* 5. Footer Signature */
+  .article-body::after {
+    content: 'Fuente: Cholofino Noticias - ' attr(data-date);
+    display: block;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+    font-size: 9pt;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+  }
+}
+
+
+/* =========================================================
+   PREMIUM PRINT STYLES (Clean & Professional) - FORCE OVERRIDE
+   ========================================================= */
+@media print {
+  /* 1. Hide distractions (THE REAL KILL LIST) */
+  header, nav, footer, .navbar, .sidebar, .sidebar-box, .ad, .banner,
+  .sticky-share-bar, .cookies-box, .article-actions,
+  .pager, .article-pager, .post-navigation, .nav-links,
+  .related-list, #newsRelated, .section-title,
+  .theme-btn, #sponsorOverlay, .back-link,
+  .article-media, .footer-section, .btn,
+  .article-side, .media-caption,
+  #readToggle, #readModeFab, .readmode-fab, .read-btn,
+  .related-item, .related-title, .related-meta,
+  h2, h3, h4, h5, h6 { 
+     /* Hiding ALL headings except h1 (Title) to be safe */
+     display: none !important;
+  }
+
+  /* But keep h1 for the main title */
+  h1, .article-header h1 { 
+    display: block !important; 
+    font-size: 26pt !important;
+    margin-bottom: 20px !important;
+    text-align: left !important;
+    color: black !important;
+  }
+
+  /* 2. Reset Layout */
+  body, html, .main-container, .page-article, .article-grid, .article-body {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* 3. Typography */
+  .article-body {
+    font-size: 12pt !important;
+    line-height: 1.6 !important;
+    color: #111 !important;
+    column-count: 1 !important;
+    padding: 0 !important;
+  }
+
+  .article-body p {
+    margin-bottom: 1em !important;
+  }
+
+  /* 4. Images */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+    filter: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 20px !important;
+    display: block !important;
+  }
+  
+  /* 5. Footer Signature */
+  .article-body::after {
+    content: 'Fuente: Cholofino Noticias - cholofino.netlify.app';
+    display: block;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #000;
+    font-size: 10pt;
+    font-family: sans-serif;
+    color: #444;
+    text-align: center;
+  }
+}
+
+
+/* =========================================================
+   READ MODE PRINT FIX (Prevent Title Cutoff & Constraints)
+   ========================================================= */
+@media print {
+  /* Force full width and no limits for Read Mode containers */
+  .read-mode main.page, 
+  .read-mode .news-content,
+  .read-mode header,
+  .read-mode .article-header {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    grid-template-columns: 1fr !important;
+    display: block !important;
+  }
+
+  /* Force full title visibility */
+  .read-mode h1, 
+  .read-mode .article-header h1 {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
+    font-size: 24pt !important;
+  }
+  
+  /* Reset body font size for print vs screen read mode */
+  .read-mode .article-body {
+    font-size: 12pt !important;
+    max-width: none !important;
+  }
 }
 

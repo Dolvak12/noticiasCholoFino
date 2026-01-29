@@ -11,6 +11,7 @@ Header / nav / toolbar / grid / modal / footer
   background: rgba(255, 255, 255, 0.85);
   /* Fallback/Support */
   transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
 }
 
 .header-wrap.is-hidden {
@@ -597,6 +598,43 @@ footer {
 
   .topbar-inner {
     font-size: 0.88rem;
+  }
+}
+
+/* ✅ Mobile Header Optimization (Height Reduction) */
+/* ✅ Mobile Header: Restore Stacked Layout (User Preference) */
+@media (max-width: 768px) {
+
+  /* Restore TopBar */
+  .topbar {
+    display: block;
+  }
+
+  /* Allow brand to stack (original look) */
+  .brand {
+    flex-wrap: wrap;
+    justify-content: center;
+    /* Center align like Image 1 */
+    text-align: center;
+  }
+
+  .brand-titles {
+    align-items: center;
+  }
+
+  /* Restore fonts */
+  .brand-titles h1 {
+    font-size: 1.15rem;
+  }
+
+  .brand-titles h2 {
+    display: block;
+    /* Show 'Portada' */
+  }
+
+  /* Restore Navbar padding */
+  .navbar {
+    padding: 10px 0;
   }
 }
 

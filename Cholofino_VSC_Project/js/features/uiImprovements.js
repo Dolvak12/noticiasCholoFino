@@ -4,8 +4,7 @@ export function initSmartHeader() {
     if (!header) return;
 
     let lastScroll = 0;
-    const SCROLL_THRESHOLD = 100;
-
+    const SCROLL_THRESHOLD = 50; // Lower threshold
     let ticking = false;
 
     window.addEventListener(
@@ -15,15 +14,29 @@ export function initSmartHeader() {
                 window.requestAnimationFrame(() => {
                     const current = window.scrollY;
 
+                    // Ignore negative scroll (rubber band)
+                    if (current < 0) {
+                        ticking = false;
+                        return;
+                    }
+
+                    // Always show at top
                     if (current < SCROLL_THRESHOLD) {
                         header.classList.remove("is-hidden");
-                    } else if (current > lastScroll && !header.classList.contains("is-hidden")) {
-                        header.classList.add("is-hidden");
-                    } else if (current < lastScroll && header.classList.contains("is-hidden")) {
+                    }
+                    // Scroll Down -> Hide
+                    else if (current > lastScroll && !header.classList.contains("is-hidden")) {
+                        // Check if near bottom
+                        if (window.innerHeight + current < document.documentElement.scrollHeight) {
+                            header.classList.add("is-hidden");
+                        }
+                    }
+                    // Scroll Up -> Show
+                    else if (current < lastScroll && header.classList.contains("is-hidden")) {
                         header.classList.remove("is-hidden");
                     }
 
-                    lastScroll = Math.max(0, current); // Prevent negative scroll bounce
+                    lastScroll = Math.max(0, current);
                     ticking = false;
                 });
                 ticking = true;

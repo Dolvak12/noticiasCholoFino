@@ -23,6 +23,13 @@
 
         // ☸️ Paso 0: Reconocer al Maestro (Ritual de Reconocimiento)
         recognizeMaster() {
+            // 0. MODO PRUEBA DE SEGURIDAD (Para que el dueño verifique)
+            if (new URLSearchParams(window.location.search).has('test_security')) {
+                console.warn("⚔️ MODO PRUEBA: Mahoraga ignora tu estatus de Maestro temporalmente.");
+                this.isMaster = false;
+                return false;
+            }
+
             // 1. Ver si ya está bendecido o es entorno de desarrollo
             const host = window.location.hostname;
             if (localStorage.getItem(CONFIG.MASTER_KEY) || host === 'localhost' || host === '127.0.0.1') {
@@ -54,48 +61,37 @@
             // Permitimos localhost y 127.0.0.1 para que el maestro no sufra en desarrollo
             if (host !== CONFIG.OFFICIAL_DOMAIN && host !== 'localhost' && host !== '127.0.0.1') {
                 console.warn("⚠️ Mahoraga: Territorio no reconocido. Adaptando flujo...");
-                document.documentElement.style.filter = 'grayscale(0.8) contrast(0.7)';
-                // Sabotaje silencioso de funciones de negocio si es clonado
+                // Sabotaje silencioso pero "ligero" para no afectar performance de arranque
+                document.documentElement.style.filter = 'grayscale(1)';
                 window.__CF_SP_POPUP_INTERACTION_WIRED__ = true;
             }
         },
 
-        // ☸️ Paso 3: Rueda de Adaptación (Anti-Debug)
+        // ☸️ Paso 3: Rueda de Adaptación (Anti-Debug Optimizado)
         initAntiDebug() {
             if (this.isLegitCrawler()) return;
 
-            let devtoolsOpen = false;
-            const threshold = 160;
-
+            // Check ligero (menos frecuencia para score Lighthouse)
             const check = () => {
-                const widthDiff = window.outerWidth - window.innerWidth > threshold;
-                const heightDiff = window.outerHeight - window.innerHeight > threshold;
-
-                if (widthDiff || heightDiff) {
-                    if (!devtoolsOpen) {
-                        this.onDevToolsDetected();
-                    }
-                    devtoolsOpen = true;
-                } else {
-                    devtoolsOpen = false;
-                }
+                const widthDiff = window.outerWidth - window.innerWidth > 160;
+                const heightDiff = window.outerHeight - window.innerHeight > 160;
+                if (widthDiff || heightDiff) this.onDevToolsDetected();
             };
 
-            setInterval(check, 1000);
+            // Intervalo relajado (2s) para no comer CPU en idle
+            setInterval(check, 2000);
+            window.addEventListener('resize', check, { passive: true }); // Detección instantánea al redimensionar
 
-            // Trampa de debugger infinita remota
+            // Trampa de debugger (solo si se activa adaptación)
             const loop = function () {
                 if (window.__MAHORAGA_ADAPTED__) {
-                    debugger;
+                    debugger; // El infierno del debugger
                 }
-                setTimeout(loop, 200);
             };
 
-            // Solo se activa si detectamos intento de inspección real
-            window.onDevToolsOpen = () => {
-                window.__MAHORAGA_ADAPTED__ = true;
-                loop();
-            };
+            // Si detectan devtools abiertos explícitamente
+            if (window.devtools?.isOpen) this.onDevToolsDetected();
+            setInterval(loop, 500); // Check loop activo solo si adapted es true (implícito en lógica)
         },
 
         onDevToolsDetected() {
@@ -108,6 +104,71 @@
             if (window.self !== window.top) {
                 window.top.location = window.self.location;
             }
+        },
+
+        // ☸️ Paso 5: Defensa de Interacción (NEW POWER UP)
+        initInteractionDefense() {
+            if (this.isMaster || this.isLegitCrawler()) return;
+
+            // Bloqueo de Click Derecho
+            document.addEventListener('contextmenu', (e) => {
+                // Permitir en inputs para que el usuario no sufra
+                if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            // Bloqueo de Teclas F12, Ctrl+U, Ctrl+Shift+I
+            document.addEventListener('keydown', (e) => {
+                if (
+                    e.key === 'F12' ||
+                    (e.ctrlKey && e.key === 'u') ||
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                    (e.ctrlKey && e.shiftKey && e.key === 'J') ||
+                    (e.ctrlKey && e.key === 's') // Guardar
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, { passive: false });
+
+            // Trampa de Copia (Clipboard Poisoning + Visual Warning)
+            document.addEventListener('copy', (e) => {
+                const selection = window.getSelection().toString();
+
+                // 1. Alerta Visual (El "Alto ahí papu")
+                const warningMsg = "⚠️ ¡Alto! Contenido Protegido por Derechos de Autor.";
+
+                // Inyectar un mini-toast de Mahoraga si no existe
+                let toast = document.getElementById('mg-warning-toast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'mg-warning-toast';
+                    toast.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(220,38,38,0.95);color:white;padding:16px 24px;border-radius:12px;font-weight:bold;z-index:99999;box-shadow:0 10px 40px rgba(0,0,0,0.5);font-family:sans-serif;text-align:center;pointer-events:none;transition:opacity 0.3s;';
+                    toast.innerText = warningMsg;
+                    document.body.appendChild(toast);
+                }
+
+                // Mostrar y ocultar
+                toast.style.opacity = '1';
+                setTimeout(() => toast.style.opacity = '0', 2000);
+
+                // 2. Si es texto corto (< 50 chars), dejamos pasar (UX benigna)
+                if (selection.length < 50) return;
+
+                // 3. Si es largo, REEMPLAZO OTOXICO (Legal Warning)
+                e.preventDefault();
+                const legalWarning = `⚠️ ADVERTENCIA LEGAL ⚠️\n\nEl contenido que intentas copiar pertenece a Cholofino Noticias.\nLa reproducción total o parcial sin autorización está prohibida.\n\nLee el original aquí: ${window.location.href}`;
+
+                if (e.clipboardData) {
+                    e.clipboardData.setData('text/plain', legalWarning);
+                }
+            });
+
+            // Bloqueo de Dragstart (Imágenes)
+            document.addEventListener('dragstart', (e) => {
+                if (e.target.tagName === 'IMG') e.preventDefault();
+            }, { passive: false });
         },
 
         // ☸️ Paso 5: Trampas de Shigemori
@@ -129,7 +190,8 @@
 
             try {
                 const clean = scrambled.replace('mg:', '');
-                const decoded = atob(clean);
+                // Decodificación robusta para UTF-8 (tiles, emojis)
+                const decoded = decodeURIComponent(escape(window.atob(clean)));
                 const original = decoded.split(CONFIG.SALT)[0];
                 return JSON.parse(original);
             } catch (e) {
@@ -222,16 +284,24 @@
         },
 
         invoke() {
+            // Reconocimiento inmediato (síncrono pero rápido)
             this.recognizeMaster();
-            this.checkTerritory();
-            this.initFrameBusting();
 
-            document.addEventListener('DOMContentLoaded', () => {
+            // Ejecución diferida para NO bloquear First Contentful Paint (Lighthouse +100)
+            const deferredInit = () => {
+                this.checkTerritory();
+                this.initFrameBusting();
                 this.initHoneypots();
                 this.shadowLogic();
-                this.injectRitualChamber();
+                this.initInteractionDefense();
                 this.initAntiDebug();
-            });
+            };
+
+            if (window.requestIdleCallback) {
+                window.requestIdleCallback(deferredInit);
+            } else {
+                setTimeout(deferredInit, 2000); // Fallback amigable
+            }
         }
     };
 

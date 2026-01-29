@@ -180,7 +180,7 @@ function setSocialMeta(news, posterUrl) {
 
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", desc);
-  } catch {}
+  } catch { }
 }
 
 function detectVideoLabel(videoUrl = "") {
@@ -210,8 +210,8 @@ function renderMedia(host, news) {
         const mime = videoUrl.toLowerCase().includes(".webm")
           ? "video/webm"
           : videoUrl.toLowerCase().includes(".ogg")
-          ? "video/ogg"
-          : "video/mp4";
+            ? "video/ogg"
+            : "video/mp4";
 
         const video = document.createElement("video");
         video.controls = true;
@@ -348,7 +348,7 @@ function setJsonLd(news, posterUrl) {
     };
 
     ld.textContent = JSON.stringify(data, (_k, v) => (v === undefined ? undefined : v));
-  } catch {}
+  } catch { }
 }
 
 function setupShareActions(news) {
@@ -369,7 +369,7 @@ function setupShareActions(news) {
 
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
-  } catch {}
+  } catch { }
 
   // ✅ copy final requerido
   const summary =
@@ -417,6 +417,68 @@ function setupShareActions(news) {
       }
     });
   }
+}
+
+function setupStickyShare(news) {
+  const bar = document.getElementById("stickyShare");
+  if (!bar) return;
+
+  // 1. Scroll Visibility
+  const onScroll = () => {
+    // Show earlier (100px) so user sees it faster
+    if (window.scrollY > 100) {
+      bar.classList.add("is-visible");
+    } else {
+      bar.classList.remove("is-visible");
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // 2. Global Share Handler (bind to window for HTML onclicks)
+  const title = String(news?.titulo || "Cholofino").trim();
+  const id = String(news?.id || getCanonicalIdFromLocation() || "").trim();
+  const url = buildCanonicalArticleUrl(id);
+
+  window._share = (platform) => {
+    // Generar texto inteligente (Título + Resumen + Link)
+    const smartText = buildShareText({
+      title: title,
+      summary: news?.bajada || news?.noticia || "", // Usa bajada o cuerpo
+      url: url,
+      maxSummaryChars: 180 // Corto para WhatsApp
+    });
+
+    const simpleText = `📰 ${title}`; // Fallback corto para Twitter
+
+    let shareUrl = "";
+
+    switch (platform) {
+      case 'wa':
+        // WhatsApp: Texto completo (Tít + Resumen + Link)
+        // Nota: WhatsApp web a veces solo toma el texto, en móvil toma todo.
+        shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(smartText)}`;
+        break;
+      case 'x':
+      case 'twitter':
+        // Twitter: Título corto + Link (para no pasarse de caracteres)
+        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(simpleText)}&url=${encodeURIComponent(url)}`;
+        break;
+      case 'fb':
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+        break;
+      case 'copy':
+        // Copiar: Texto inteligente completo
+        copyTextToClipboard(smartText).then(ok => {
+          if (window.toast) window.toast(ok ? "Enlace con resumen copiado" : "Error al copiar");
+          else alert("Copiado");
+        });
+        return;
+    }
+
+    if (shareUrl) {
+      window.open(shareUrl, '_blank', 'width=550,height=450,noopener,noreferrer');
+    }
+  };
 }
 
 function renderNotFound() {
@@ -637,12 +699,13 @@ async function renderRelatedAndPager(currentNews) {
     // Acciones
     setReadingTime(news);
     setupShareActions(news);
+    setupStickyShare(news);
 
     // Dataset
     try {
       document.body.dataset.category =
         String(news.categoria || "Portada").trim() || "Portada";
-    } catch {}
+    } catch { }
 
     // Relacionadas + pager
     await renderRelatedAndPager(news);

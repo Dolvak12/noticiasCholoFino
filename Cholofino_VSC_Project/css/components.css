@@ -1788,3 +1788,123 @@ html {
     width: 100%;
     height: auto;
   }
+}
+
+/* =========================
+   STICKY SHARE BAR (PREMIUM)
+   ========================= */
+.sticky-share-bar {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(150%);
+  background: rgba(15, 23, 42, 0.85);
+  /* Dark Glass Default */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 12px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  z-index: 9990;
+  /* Under modal but over content */
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.sticky-share-bar.is-visible {
+  transform: translateX(-50%) translateY(0);
+  animation: bounceInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bounceInUp {
+  0% {
+    transform: translateX(-50%) translateY(150%);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateX(-50%) translateY(-10px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+:root[data-theme="light"] .sticky-share-bar {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15);
+}
+
+.share-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+:root[data-theme="light"] .share-btn {
+  color: #334155;
+}
+
+.share-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+:root[data-theme="light"] .share-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #000;
+}
+
+/* BRAND COLORS ON HOVER */
+.share-btn.whatsapp:hover {
+  background: #25D366 !important;
+  color: white !important;
+}
+
+.share-btn.twitter:hover {
+  background: #000 !important;
+  color: white !important;
+}
+
+.share-btn.facebook:hover {
+  background: #1877F2 !important;
+  color: white !important;
+}
+
+:root[data-theme="dark"] .share-btn.twitter:hover {
+  background: #fff !important;
+  color: black !important;
+}
+
+.share-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.share-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 4px;
+}
+
+:root[data-theme="light"] .share-divider {
+  background: rgba(0, 0, 0, 0.1);
+}

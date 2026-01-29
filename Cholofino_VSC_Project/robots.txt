@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/v1/internal/
+Disallow: /js/admin/
+Disallow: /data/
+Disallow: /admin.html
 
 Sitemap: https://cholofino.netlify.app/sitemap.xml

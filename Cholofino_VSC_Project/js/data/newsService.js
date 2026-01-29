@@ -179,7 +179,16 @@ export async function loadArchiveMonth(ym, { force = false } = {}) {
     let json = null;
     try {
       json = await r.json();
-    } catch {
+
+      // ☸️ MAHORAGA SUPPORT: Des-ritualización automática
+      // Si el archivo es un string cifrado "mg:...", lo desciframos al vuelo.
+      if (typeof json === 'string' && json.startsWith('mg:') && window._MH) {
+        console.log(`☸️ Mahoraga: Descifrando archivo ${key}...`);
+        json = window._MH.unritual(json);
+      }
+
+    } catch (e) {
+      console.warn("Error parsing or decrypting archive:", e);
       _cacheArchiveMonths.set(key, []);
       return [];
     }

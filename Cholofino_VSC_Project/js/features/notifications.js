@@ -43,6 +43,13 @@ export function initNotifications() {
 
 // === UI: SMART PROMPT (TOAST) ===
 export function showSmartPrompt() {
+    // 🛑 ANTI-BAN PROTECTION: Respect user choice strictly.
+    // If user said "NO" (denied) or "YES" (granted), do NOT annoy them with a prompt.
+    if (Notification.permission === "denied" || Notification.permission === "granted") {
+        console.log(`🔕 Notify Prompt blocked: Permission is '${Notification.permission}'`);
+        return;
+    }
+
     // 1. Cooldown Check (24 Hours)
     const dismissedTime = localStorage.getItem(CONFIG.STORAGE_KEY_DISMISSED);
     if (dismissedTime) {

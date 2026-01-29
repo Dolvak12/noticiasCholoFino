@@ -1,39 +1,18 @@
 <!-- noticia.html (MEJORADO sin romper tu arquitectura) -->
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cargando noticia - Cholofino</title>
+  <title>Cholofino - Noticias</title>
 
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <meta name="description" content="Noticia en Cholofino." />
-
-  <!-- OpenGraph base -->
-  <meta property="og:site_name" content="Cholofino Noticias">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="es_EC">
-  <meta property="og:title" content="Cargando noticia - Cholofino">
-  <meta property="og:description" content="Noticia en Cholofino.">
-  <!-- ✅ ABSOLUTO para que nunca falle al compartir -->
-  <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
-  <meta property="og:image:alt" content="Cholofino Noticias">
-  <meta property="og:url" content="">
-  <link rel="canonical" href="">
-
-  <!-- Twitter Cards -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cargando noticia - Cholofino">
-  <meta name="twitter:description" content="Noticia en Cholofino.">
-  <!-- ✅ ABSOLUTO para que nunca falle al compartir -->
-  <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
-
-  <!-- JSON-LD (se llena por JS) -->
-  <script id="ldArticle" type="application/ld+json">{}</script>
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -51,36 +30,45 @@
       padding: 0 0 120px;
     }
 
-    .news-header { margin-bottom: 14px; text-align: left; }
+    .news-header {
+      margin-bottom: 14px;
+      text-align: left;
+    }
 
     /* Breadcrumbs (editorial) */
-    .article-breadcrumbs{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      align-items:center;
+    .article-breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
       margin: 10px 0 6px;
       color: var(--muted);
       font-weight: 750;
       font-size: 0.92rem;
     }
-    .article-breadcrumbs a{
+
+    .article-breadcrumbs a {
       color: inherit;
       text-decoration: none;
       border-bottom: 2px solid transparent;
     }
-    .article-breadcrumbs a:hover{
+
+    .article-breadcrumbs a:hover {
       border-bottom-color: color-mix(in srgb, var(--primary) 55%, transparent);
     }
-    .crumb-sep{ opacity: 0.65; }
+
+    .crumb-sep {
+      opacity: 0.65;
+    }
 
     /* Título + lead (entradilla) */
-    .news-header h1{
+    .news-header h1 {
       margin: 0;
       line-height: 1.12;
       letter-spacing: -0.35px;
     }
-    .news-lead{
+
+    .news-lead {
       margin: 10px 0 0;
       font-size: 1.08rem;
       line-height: 1.7;
@@ -99,20 +87,24 @@
       gap: 10px;
       align-items: center;
     }
-    .meta-dot{ opacity: 0.55; }
+
+    .meta-dot {
+      opacity: 0.55;
+    }
 
     /* Acciones editoriales */
-    .article-actions{
-      display:flex;
+    .article-actions {
+      display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       margin-top: 12px;
     }
-    .article-actions .btn-mini{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
+
+    .article-actions .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 10px 12px;
       border-radius: 14px;
@@ -124,8 +116,12 @@
       cursor: pointer;
       user-select: none;
     }
-    .article-actions .btn-mini:active{ transform: translateY(1px) scale(0.99); }
-    .article-actions .hint{
+
+    .article-actions .btn-mini:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .article-actions .hint {
       color: var(--muted);
       font-weight: 750;
       font-size: 0.92rem;
@@ -133,7 +129,7 @@
     }
 
     /* Trust block (tu JS lo llena) */
-    #newsTrust{
+    #newsTrust {
       margin-top: 14px;
     }
 
@@ -143,10 +139,12 @@
       font-size: 1.05rem;
       margin-top: 14px;
     }
-    .news-content p{
+
+    .news-content p {
       margin: 0 0 14px;
     }
-    .news-content p:last-child{
+
+    .news-content p:last-child {
       margin-bottom: 0;
     }
 
@@ -176,6 +174,7 @@
       box-shadow: var(--shadow-soft);
       min-width: 0;
     }
+
     .article-video-container iframe,
     .article-video-container video {
       width: 100%;
@@ -189,13 +188,14 @@
       height: auto;
       max-width: 100%;
     }
-    .article-video-container.is-image img{
+
+    .article-video-container.is-image img {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    .media-caption{
+    .media-caption {
       margin: 10px 0 0;
       color: var(--muted);
       font-size: 0.92rem;
@@ -204,7 +204,7 @@
     }
 
     /* Layout del artículo + sidebar */
-    .article-grid{
+    .article-grid {
       display: grid;
       gap: 16px;
       grid-template-columns: 1fr;
@@ -215,40 +215,51 @@
         "media"
         "body";
     }
-    .article-body{ grid-area: body; }
-    .article-side{ grid-area: media; }
 
-    @media (min-width: 900px){
-      .article-grid{
+    .article-body {
+      grid-area: body;
+    }
+
+    .article-side {
+      grid-area: media;
+    }
+
+    @media (min-width: 900px) {
+      .article-grid {
         grid-template-columns: 1.2fr .8fr;
         grid-template-areas: "body media";
         align-items: start;
       }
-      .article-side{
+
+      .article-side {
         position: sticky;
         top: 16px;
       }
-      .article-side .ad{
+
+      .article-side .ad {
         margin-bottom: 14px;
       }
     }
 
     /* Relacionadas */
-    .related{
+    .related {
       margin-top: 26px;
       border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
       padding-top: 18px;
     }
-    .related h3{
+
+    .related h3 {
       margin: 0 0 12px;
       letter-spacing: -0.2px;
     }
-    .related-list{
+
+    .related-list {
       display: grid;
       gap: 10px;
     }
-    .related-item{
-      display:flex;
+
+    .related-item {
+      display: flex;
       flex-direction: column;
       gap: 6px;
       padding: 12px 14px;
@@ -258,34 +269,41 @@
       text-decoration: none;
       color: inherit;
     }
-    .related-item:hover{
+
+    .related-item:hover {
       transform: translateY(-1px);
       box-shadow: var(--shadow-soft);
       border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
     }
-    .related-title{
+
+    .related-title {
       font-weight: 900;
       letter-spacing: -0.15px;
       line-height: 1.2;
     }
-    .related-meta{
+
+    .related-meta {
       color: var(--muted);
       font-size: 0.9rem;
       font-weight: 750;
     }
 
     /* Pager anterior/siguiente */
-    .article-pager{
+    .article-pager {
       margin-top: 18px;
       display: grid;
       gap: 10px;
       grid-template-columns: 1fr;
     }
-    @media (min-width: 700px){
-      .article-pager{ grid-template-columns: 1fr 1fr; }
+
+    @media (min-width: 700px) {
+      .article-pager {
+        grid-template-columns: 1fr 1fr;
+      }
     }
-    .pager-link{
-      display:flex;
+
+    .pager-link {
+      display: flex;
       flex-direction: column;
       gap: 6px;
       padding: 12px 14px;
@@ -296,21 +314,25 @@
       color: inherit;
       min-height: 70px;
     }
-    .pager-link:hover{
+
+    .pager-link:hover {
       transform: translateY(-1px);
       box-shadow: var(--shadow-soft);
     }
-    .pager-kicker{
+
+    .pager-kicker {
       color: var(--muted);
       font-weight: 850;
       font-size: 0.9rem;
     }
-    .pager-title{
+
+    .pager-title {
       font-weight: 900;
       letter-spacing: -0.15px;
       line-height: 1.2;
     }
-    .pager-link[aria-disabled="true"]{
+
+    .pager-link[aria-disabled="true"] {
       opacity: 0.55;
       pointer-events: none;
       filter: grayscale(0.12);
@@ -318,15 +340,15 @@
   </style>
 
   <script>
-(function () {
-  try {
-    const saved = localStorage.getItem("cholofino.theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-  } catch (_) {}
-})();
+    (function () {
+      try {
+        const saved = localStorage.getItem("cholofino.theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g, "");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) { }
+    })();
   </script>
 </head>
 
@@ -343,7 +365,8 @@
           <span class="topbar-pill">Quito•Ecuador</span>
         </div>
         <div class="topbar-right">
-          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
+          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema"
+            title="Cambiar tema"></button>
           <a class="topbar-link" href="index.html">Volver</a>
         </div>
       </div>
@@ -466,29 +489,30 @@
       <div class="footer-column">
         <h3>Redes Sociales</h3>
         <div class="social-row">
-          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
+          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener"
+            aria-label="Facebook">
             <span>Facebook</span>
           </a>
           <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
             <span>X</span>
           </a>
-          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener" aria-label="TikTok">
+          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener"
+            aria-label="TikTok">
             <span>TikTok</span>
           </a>
         </div>
       </div>
 
-     <div class="footer-column">
-      <h3>Soporte</h3>
-      <a class="btn btn-primary"
-        href="https://t.me/CholofinoSoporteBot?start=web"
-        target="_blank" rel="noopener noreferrer">
-        Soporte por Telegram
-      </a>
-      <p class="muted" style="margin-top:10px;">
-        O búscanos como: <strong>@CholofinoSoporteBot</strong>
-      </p>
-    </div>
+      <div class="footer-column">
+        <h3>Soporte</h3>
+        <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web" target="_blank"
+          rel="noopener noreferrer">
+          Soporte por Telegram
+        </a>
+        <p class="muted" style="margin-top:10px;">
+          O búscanos como: <strong>@CholofinoSoporteBot</strong>
+        </p>
+      </div>
     </div>
   </footer>
 
@@ -506,11 +530,5 @@
   <!-- ✅ Noticia -->
   <script type="module" src="js/noticia.js"></script>
 </body>
+
 </html>
-
-
-
-
-
-
-
