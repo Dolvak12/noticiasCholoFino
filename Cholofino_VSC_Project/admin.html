@@ -149,8 +149,95 @@
         });
     </script>
 
-    <!-- ROOT VACÍO -->
-    <div id="admin-root" class="admin-wrapper"></div>
+    <!-- ROOT RESTORED (PROTECTED) -->
+    <div id="admin-root" class="admin-wrapper" style="display: none;">
+        <header style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+            <h1 style="margin:0;">Panel de Control Cholofino</h1>
+            <button class="btn btn-danger" onclick="location.reload()"
+                style="padding:0.5rem 1rem; background:#ef4444; border:none; color:white; border-radius:6px; cursor:pointer;">Cerrar
+                Sesión</button>
+        </header>
+
+        <div class="tabs" style="display:flex; gap:1rem; margin-bottom:2rem;">
+            <button class="tab-btn active" onclick="switchTab('injector')"
+                style="padding:0.75rem 1.5rem; background:#1e293b; color:#8b5cf6; border:1px solid #8b5cf6; border-radius:8px; cursor:pointer; font-weight:bold;">🚀
+                Inyector</button>
+            <button class="tab-btn" onclick="switchTab('archiver')"
+                style="padding:0.75rem 1.5rem; background:transparent; color:#e2e8f0; border:1px solid #334155; border-radius:8px; cursor:pointer;">📦
+                Archivador</button>
+        </div>
+
+        <div id="tab-injector" class="tab-content active" style="display:block;">
+            <div class="card"
+                style="background:#1e293b; padding:1.5rem; border:1px solid #334155; border-radius:12px; margin-bottom:1rem; border-left: 4px solid #8b5cf6;">
+                <h3 style="margin-top:0; color:#e2e8f0;">🛡️ Inyector de Noticias Blindado</h3>
+                <p style="color:#94a3b8;">Sistema de fusión en RAM. Sin escritura en servidor.</p>
+            </div>
+            <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                <div class="card"
+                    style="background:#1e293b; padding:1.5rem; border:1px solid #334155; border-radius:12px;">
+                    <h3 style="color:#e2e8f0;">1. Nueva Noticia (JSON)</h3>
+                    <textarea id="inp-new-item" placeholder='{ "id": "...", "titulo": "..." }'
+                        style="width:100%; background:#020617; border:1px solid #334155; color:#a5b4fc; padding:1rem; border-radius:8px; min-height:150px; box-sizing:border-box;"></textarea>
+                </div>
+                <div class="card"
+                    style="background:#1e293b; padding:1.5rem; border:1px solid #334155; border-radius:12px;">
+                    <h3 style="color:#e2e8f0;">2. News.json Actual</h3>
+                    <textarea id="inp-merge-base" placeholder='[ ... ]'
+                        style="width:100%; background:#020617; border:1px solid #334155; color:#a5b4fc; padding:1rem; border-radius:8px; min-height:150px; box-sizing:border-box;"></textarea>
+                </div>
+            </div>
+            <div class="actions" style="margin-top:20px; text-align:right;">
+                <button class="btn btn-primary" onclick="mergeAndExport()"
+                    style="font-size:1.1rem; padding: 1rem 2rem; background:#8b5cf6; color:white; border:none; border-radius:6px; cursor:pointer;">🔄
+                    FUSIONAR y DESCARGAR</button>
+            </div>
+        </div>
+
+        <div id="tab-archiver" class="tab-content" style="display:none;">
+            <div class="card"
+                style="background:#1e293b; padding:1.5rem; border:1px solid #334155; border-radius:12px; margin-bottom:1rem; border-left: 4px solid #fbbf24;">
+                <h3 style="margin-top:0; color:#e2e8f0;">📦 Asistente de Archivo Mensual</h3>
+                <p style="color:#94a3b8;">Genera los archivos YYYY-MM.json.</p>
+            </div>
+            <div class="card" style="background:#1e293b; padding:1.5rem; border:1px solid #334155; border-radius:12px;">
+                <h3 style="color:#e2e8f0;">News.json Completo</h3>
+                <textarea id="archiver-input" placeholder='[ ... data ... ]'
+                    style="width:100%; background:#020617; border:1px solid #334155; color:#a5b4fc; padding:1rem; border-radius:8px; height:300px; box-sizing:border-box;"></textarea>
+                <div class="actions" style="margin-top:20px;">
+                    <button class="btn btn-warning" onclick="processArchive()"
+                        style="font-size:1.1rem; padding: 1rem 2rem; background:#fbbf24; color:black; border:none; border-radius:6px; cursor:pointer;">📂
+                        ANALIZAR Y DESCARGAR</button>
+                </div>
+                <div id="archiver-results"
+                    style="display:none; margin-top:20px; padding:1rem; background:rgba(251, 191, 36, 0.1); border-radius:8px;">
+                    <p id="archiver-month-label" style="font-weight:bold; color:#fbbf24; margin:0;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIC SCRIPTS -->
+        <script src="js/admin/generator.js"></script>
+        <script src="js/admin/archiver.js"></script>
+        <script>
+            function switchTab(id) {
+                document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.tab-btn').forEach(el => {
+                    el.style.background = 'transparent';
+                    el.style.color = '#e2e8f0';
+                    el.style.border = '1px solid #334155';
+                });
+
+                document.getElementById('tab-' + id).style.display = 'block';
+                const btn = document.querySelector(`button[onclick="switchTab('${id}')"]`);
+                if (btn) {
+                    btn.style.background = '#1e293b';
+                    btn.style.color = id === 'injector' ? '#8b5cf6' : '#fbbf24';
+                    btn.style.borderColor = id === 'injector' ? '#8b5cf6' : '#fbbf24';
+                }
+            }
+        </script>
+    </div>
 
     <!-- GATEKEEPER - ÚLTIMO ESLABÓN -->
     <script type="module">
