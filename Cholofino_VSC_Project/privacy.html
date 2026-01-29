@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,13 +13,15 @@
   <title>Privacidad - Cholofino Noticias</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
 
-  <meta name="description" content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto." />
+  <meta name="description"
+    content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto." />
 
   <meta property="og:site_name" content="Cholofino Noticias">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Privacidad - Cholofino Noticias">
-  <meta property="og:description" content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto.">
+  <meta property="og:description"
+    content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto.">
   <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
   <meta property="og:url" content="https://cholofino.netlify.app/privacy.html">
@@ -25,7 +29,8 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacidad - Cholofino Noticias">
-  <meta name="twitter:description" content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto.">
+  <meta name="twitter:description"
+    content="Política de privacidad de Cholofino Noticias: datos que se recopilan, finalidades, cookies/localStorage, bases de legitimación, derechos y contacto.">
   <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
 
   <link rel="stylesheet" href="css/base.css">
@@ -37,15 +42,15 @@
   <link rel="stylesheet" href="css/overrides-pages.css">
 
   <script>
-(function () {
-  try {
-    const saved = localStorage.getItem("cholofino.theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-  } catch (_) {}
-})();
+    (function () {
+      try {
+        const saved = localStorage.getItem("cholofino.theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g, "");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) { }
+    })();
   </script>
 </head>
 
@@ -58,8 +63,8 @@
           <span class="topbar-pill">Cholofino • Legal</span>
         </div>
         <div class="topbar-right">
-          <button class="topbar-link theme-btn" id="themeToggle" type="button"
-                  aria-label="Cambiar tema" title="Cambiar tema"></button>
+          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema"
+            title="Cambiar tema"></button>
           <a class="topbar-link" href="index.html">Volver</a>
         </div>
       </div>
@@ -106,11 +111,13 @@
           Si no estás de acuerdo, por favor no uses el sitio o no nos envíes información personal.
         </p>
         <p class="muted" style="margin-top:8px;">
-          Nota: este documento es informativo y no constituye asesoría legal. Para operaciones de alto riesgo (publicidad programática,
+          Nota: este documento es informativo y no constituye asesoría legal. Para operaciones de alto riesgo
+          (publicidad programática,
           bases de datos masivas, campañas sensibles), valida con un profesional.
         </p>
         <p class="muted" style="margin-top:8px;">
-          Esta política se interpreta conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) y normativa aplicable en Ecuador.
+          Esta política se interpreta conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) y normativa
+          aplicable en Ecuador.
         </p>
       </div>
 
@@ -139,7 +146,8 @@
           <strong>Responsable del tratamiento:</strong> Cholofino Noticias<br>
           <strong>Domicilio:</strong> Ecuador<br>
           <strong>Telegram (soporte):</strong> <strong>@CholofinoSoporteBot</strong><br>
-          <strong>Correo (privacidad/legal):</strong> <a href="mailto:cholofinonews@gmail.com">cholofinonews@gmail.com</a>
+          <strong>Correo (privacidad/legal):</strong> <a
+            href="mailto:cholofinonews@gmail.com">cholofinonews@gmail.com</a>
         </p>
         <p style="color:var(--muted); margin-top:10px;">
           Para solicitudes de datos personales usa el asunto: <strong>“LOPDP — Derechos del Titular”</strong>.
@@ -147,13 +155,10 @@
 
         <!-- CTA directo al bot (opcional pero útil y no expone nada personal) -->
         <div class="cta-row" style="margin-top:12px;">
-          <a class="btn btn-primary"
-             href="https://t.me/CholofinoSoporteBot?start=web_privacy_lopdp"
-             target="_blank"
-             rel="noopener noreferrer">Escribir al bot</a>
-          <a class="btn"
-             href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
-             rel="noopener">Enviar email</a>
+          <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web_privacy_lopdp" target="_blank"
+            rel="noopener noreferrer">Escribir al bot</a>
+          <a class="btn" href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
+            rel="noopener">Enviar email</a>
         </div>
       </div>
 
@@ -161,7 +166,8 @@
         <h3>2) Alcance</h3>
         <p style="color:var(--muted); margin-top:10px;">
           Esta Política aplica al sitio web Cholofino Noticias y a nuestras páginas legales asociadas.
-          No aplica a sitios o servicios de terceros enlazados desde Cholofino (cada tercero opera bajo su propia política).
+          No aplica a sitios o servicios de terceros enlazados desde Cholofino (cada tercero opera bajo su propia
+          política).
         </p>
       </div>
 
@@ -169,24 +175,29 @@
         <h3>3) Datos que tratamos</h3>
         <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
           <li>
-            <strong>Datos técnicos y de uso:</strong> identificadores técnicos (p. ej. IP aproximada, user-agent), páginas visitadas,
+            <strong>Datos técnicos y de uso:</strong> identificadores técnicos (p. ej. IP aproximada, user-agent),
+            páginas visitadas,
             fecha/hora, eventos de error/rendimiento y medidas anti-abuso (si aplica).
           </li>
           <li>
-            <strong>Preferencias:</strong> tema (oscuro/claro) guardado en <code>localStorage</code> (y/o cookies si lo implementas).
+            <strong>Preferencias:</strong> tema (oscuro/claro) guardado en <code>localStorage</code> (y/o cookies si lo
+            implementas).
           </li>
           <li>
-            <strong>Contacto:</strong> si nos escribes (email/Telegram), tratamos los datos que entregues voluntariamente
+            <strong>Contacto:</strong> si nos escribes (email/Telegram), tratamos los datos que entregues
+            voluntariamente
             (nombre, correo, número, mensaje, ciudad, etc.).
           </li>
           <li>
-            <strong>Relación comercial (anunciantes):</strong> datos de facturación/identificación, creatividades, links/CTA y datos necesarios
+            <strong>Relación comercial (anunciantes):</strong> datos de facturación/identificación, creatividades,
+            links/CTA y datos necesarios
             para ejecutar la pauta (si aplica).
           </li>
         </ul>
 
         <p style="color:var(--muted); margin-top:10px;">
-          En general, <strong>no solicitamos</strong> datos sensibles. Si un usuario los envía voluntariamente por mensaje, los trataremos sólo
+          En general, <strong>no solicitamos</strong> datos sensibles. Si un usuario los envía voluntariamente por
+          mensaje, los trataremos sólo
           en lo estrictamente necesario para responder y con medidas razonables de protección.
         </p>
       </div>
@@ -194,11 +205,16 @@
       <div class="sidebar-box" id="finalidades">
         <h3>4) Finalidades</h3>
         <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
-          <li><strong>Operación del sitio:</strong> servir contenido, recordar preferencias, mantener estabilidad y continuidad del servicio.</li>
-          <li><strong>Mejora y seguridad:</strong> diagnóstico de errores, rendimiento, usabilidad, prevención de abuso y protección del sitio.</li>
-          <li><strong>Atención de solicitudes:</strong> responder consultas, soporte, cotizaciones y coordinación comercial.</li>
-          <li><strong>Publicidad y medición:</strong> mostrar espacios publicitarios y, si se pacta, métricas agregadas (p. ej. clics/impresiones estimadas).</li>
-          <li><strong>Cumplimiento:</strong> atender requerimientos legales o de autoridad competente cuando corresponda.</li>
+          <li><strong>Operación del sitio:</strong> servir contenido, recordar preferencias, mantener estabilidad y
+            continuidad del servicio.</li>
+          <li><strong>Mejora y seguridad:</strong> diagnóstico de errores, rendimiento, usabilidad, prevención de abuso
+            y protección del sitio.</li>
+          <li><strong>Atención de solicitudes:</strong> responder consultas, soporte, cotizaciones y coordinación
+            comercial.</li>
+          <li><strong>Publicidad y medición:</strong> mostrar espacios publicitarios y, si se pacta, métricas agregadas
+            (p. ej. clics/impresiones estimadas).</li>
+          <li><strong>Cumplimiento:</strong> atender requerimientos legales o de autoridad competente cuando
+            corresponda.</li>
         </ul>
       </div>
 
@@ -206,33 +222,45 @@
         <h3>5) Base legal (legitimación)</h3>
         <p style="color:var(--muted); margin-top:10px;">
           Tratamos datos personales únicamente cuando existe una base válida. Dependiendo del caso, puede ser:
-          <strong>consentimiento</strong>, <strong>ejecución de contrato/medidas precontractuales</strong>, <strong>cumplimiento de obligación legal</strong>
-          o <strong>interés legítimo</strong> (por ejemplo, seguridad y funcionamiento del sitio), entre otras bases admitidas.
+          <strong>consentimiento</strong>, <strong>ejecución de contrato/medidas precontractuales</strong>,
+          <strong>cumplimiento de obligación legal</strong>
+          o <strong>interés legítimo</strong> (por ejemplo, seguridad y funcionamiento del sitio), entre otras bases
+          admitidas.
         </p>
 
         <div style="overflow:auto; margin-top:12px;">
           <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
             <thead>
               <tr>
-                <th style="text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,0.10);">Actividad</th>
-                <th style="text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,0.10);">Datos típicos</th>
-                <th style="text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,0.10);">Base legal típica</th>
+                <th style="text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,0.10);">Actividad
+                </th>
+                <th style="text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,0.10);">Datos típicos
+                </th>
+                <th style="text-align:left; padding:10px; border-bottom:1px solid rgba(255,255,255,0.10);">Base legal
+                  típica</th>
               </tr>
             </thead>
             <tbody style="color:var(--muted);">
               <tr>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Recordar tema (dark/light)</td>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Preferencia (localStorage/cookie)</td>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Interés legítimo (funcionamiento) / Consentimiento si usas cookies no esenciales</td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Recordar tema (dark/light)
+                </td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Preferencia
+                  (localStorage/cookie)</td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Interés legítimo
+                  (funcionamiento) / Consentimiento si usas cookies no esenciales</td>
               </tr>
               <tr>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Mensajes por Telegram/email</td>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Nombre, contacto, contenido del mensaje</td>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Consentimiento / Medidas precontractuales (si cotizas pauta)</td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Mensajes por Telegram/email
+                </td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Nombre, contacto, contenido
+                  del mensaje</td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Consentimiento / Medidas
+                  precontractuales (si cotizas pauta)</td>
               </tr>
               <tr>
                 <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Seguridad y anti-abuso</td>
-                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">IP aproximada, logs, eventos</td>
+                <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">IP aproximada, logs, eventos
+                </td>
                 <td style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.06);">Interés legítimo</td>
               </tr>
               <tr>
@@ -245,7 +273,8 @@
         </div>
 
         <p style="color:var(--muted); margin-top:12px;">
-          Donde corresponda, podrás <strong>retirar tu consentimiento</strong> sin afectar tratamientos previos legítimos.
+          Donde corresponda, podrás <strong>retirar tu consentimiento</strong> sin afectar tratamientos previos
+          legítimos.
         </p>
       </div>
 
@@ -254,7 +283,8 @@
         <p style="color:var(--muted); margin-top:10px;">
           Usamos <code>localStorage</code> para recordar preferencias (por ejemplo, el tema).
           Si en el futuro integras analítica (p. ej. Google Analytics) o píxeles publicitarios (p. ej. Meta),
-          es recomendable implementar un <strong>banner de cookies</strong> con opciones: “Aceptar”, “Rechazar”, “Configurar”.
+          es recomendable implementar un <strong>banner de cookies</strong> con opciones: “Aceptar”, “Rechazar”,
+          “Configurar”.
         </p>
 
         <p style="color:var(--muted); margin-top:10px;">
@@ -267,17 +297,20 @@
         <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
           <li><strong>No vendemos</strong> datos personales.</li>
           <li>
-            Podemos usar proveedores técnicos (hosting, CDN, seguridad, correo, monitoreo). Estos pueden actuar como <strong>encargados</strong>
+            Podemos usar proveedores técnicos (hosting, CDN, seguridad, correo, monitoreo). Estos pueden actuar como
+            <strong>encargados</strong>
             y sólo tratan datos bajo nuestras instrucciones y para operar el servicio.
           </li>
           <li>
-            Contenido embebido (TikTok/X/Instagram/Facebook) puede recopilar datos conforme a políticas del tercero cuando interactúas con el embed.
+            Contenido embebido (TikTok/X/Instagram/Facebook) puede recopilar datos conforme a políticas del tercero
+            cuando interactúas con el embed.
             Si no deseas esa interacción, evita reproducir o iniciar sesión en dichos servicios.
           </li>
         </ul>
 
         <p style="color:var(--muted); margin-top:10px;">
-          En campañas publicitarias, podemos entregar a anunciantes <strong>reportes agregados</strong> (no identifican personas) cuando sea parte del servicio.
+          En campañas publicitarias, podemos entregar a anunciantes <strong>reportes agregados</strong> (no identifican
+          personas) cuando sea parte del servicio.
         </p>
       </div>
 
@@ -285,7 +318,8 @@
         <h3>8) Transferencias internacionales</h3>
         <p style="color:var(--muted); margin-top:10px;">
           Algunos proveedores (analítica, redes sociales, hosting) pueden procesar datos fuera de Ecuador.
-          Cuando usemos estos servicios, aplicaremos salvaguardas razonables y procuraremos transparencia sobre el proveedor,
+          Cuando usemos estos servicios, aplicaremos salvaguardas razonables y procuraremos transparencia sobre el
+          proveedor,
           la finalidad y mecanismos de desactivación (por ejemplo, vía configuración de cookies).
         </p>
       </div>
@@ -293,7 +327,8 @@
       <div class="sidebar-box" id="conservacion">
         <h3>9) Conservación</h3>
         <p style="color:var(--muted); margin-top:10px;">
-          Conservamos datos sólo por el tiempo necesario para: (i) operar el sitio, (ii) responder solicitudes y (iii) cumplir obligaciones.
+          Conservamos datos sólo por el tiempo necesario para: (i) operar el sitio, (ii) responder solicitudes y (iii)
+          cumplir obligaciones.
           Mensajes comerciales pueden conservarse para seguimiento. Logs técnicos se rotan periódicamente.
         </p>
       </div>
@@ -302,9 +337,12 @@
       <div class="sidebar-box" id="derechos">
         <h3>10) Derechos del titular y cómo ejercerlos</h3>
         <p style="color:var(--muted); margin-top:10px;">
-          Puedes ejercer derechos sobre tus datos personales, como acceso, rectificación/actualización, eliminación, oposición,
+          Puedes ejercer derechos sobre tus datos personales, como acceso, rectificación/actualización, eliminación,
+          oposición,
           portabilidad y otros que apliquen. Para ejercerlos, contáctanos por Telegram o escribe a
-          <strong><a href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular">cholofinonews@gmail.com</a></strong> con:
+          <strong><a
+              href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular">cholofinonews@gmail.com</a></strong>
+          con:
         </p>
         <ul style="margin-top:10px; display:grid; gap:8px; color:var(--muted);">
           <li>Nombre y dato de contacto para respuesta.</li>
@@ -314,23 +352,23 @@
         </ul>
 
         <div class="cta-row" style="margin-top:12px;">
-          <a class="btn btn-primary"
-             href="https://t.me/CholofinoSoporteBot?start=web_privacy_derechos"
-             target="_blank" rel="noopener noreferrer">Abrir Telegram</a>
-          <a class="btn"
-             href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
-             rel="noopener">Enviar email</a>
+          <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web_privacy_derechos" target="_blank"
+            rel="noopener noreferrer">Abrir Telegram</a>
+          <a class="btn" href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
+            rel="noopener">Enviar email</a>
         </div>
 
         <p style="color:var(--muted); margin-top:10px;">
-          Si consideras que no hemos atendido adecuadamente tu solicitud, podrás acudir a la autoridad competente de protección de datos personales en Ecuador.
+          Si consideras que no hemos atendido adecuadamente tu solicitud, podrás acudir a la autoridad competente de
+          protección de datos personales en Ecuador.
         </p>
       </div>
 
       <div class="sidebar-box" id="seguridad">
         <h3>11) Seguridad</h3>
         <p style="color:var(--muted); margin-top:10px;">
-          Aplicamos medidas razonables (controles de acceso, buenas prácticas de publicación, minimización de datos, monitoreo básico).
+          Aplicamos medidas razonables (controles de acceso, buenas prácticas de publicación, minimización de datos,
+          monitoreo básico).
           Ningún sistema es infalible; evita enviar información sensible por canales no seguros.
         </p>
       </div>
@@ -339,8 +377,10 @@
       <div class="sidebar-box" id="menores">
         <h3>12) Menores de edad</h3>
         <p style="color:var(--muted); margin-top:10px;">
-          Cholofino no está dirigido específicamente a menores. Si un representante considera que un menor ha enviado información personal,
-          puede solicitar su eliminación escribiendo a <strong><a href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Solicitud%20por%20menor%20de%20edad">cholofinonews@gmail.com</a></strong>
+          Cholofino no está dirigido específicamente a menores. Si un representante considera que un menor ha enviado
+          información personal,
+          puede solicitar su eliminación escribiendo a <strong><a
+              href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Solicitud%20por%20menor%20de%20edad">cholofinonews@gmail.com</a></strong>
           o contactando a <strong>@CholofinoSoporteBot</strong>.
         </p>
       </div>
@@ -348,7 +388,8 @@
       <div class="sidebar-box" id="cambios">
         <h3>13) Cambios a esta política</h3>
         <p style="color:var(--muted); margin-top:10px;">
-          Podemos actualizar esta Política. Publicaremos la fecha de “última actualización” en esta página y, si el cambio es material,
+          Podemos actualizar esta Política. Publicaremos la fecha de “última actualización” en esta página y, si el
+          cambio es material,
           haremos esfuerzos razonables por comunicarlo.
         </p>
       </div>
@@ -387,12 +428,10 @@
         <h3>Contacto (Privacidad)</h3>
         <p>Para solicitudes LOPDP y temas legales.</p>
         <div class="cta-row">
-          <a class="btn btn-primary"
-             href="https://t.me/CholofinoSoporteBot?start=web_privacy_sidebar"
-             target="_blank" rel="noopener noreferrer">Telegram</a>
-          <a class="btn"
-             href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
-             rel="noopener">Email</a>
+          <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web_privacy_sidebar" target="_blank"
+            rel="noopener noreferrer">Telegram</a>
+          <a class="btn" href="mailto:cholofinonews@gmail.com?subject=LOPDP%20%E2%80%94%20Derechos%20del%20Titular"
+            rel="noopener">Email</a>
         </div>
         <p class="muted" style="margin-top:10px;">
           Telegram: <strong>@CholofinoSoporteBot</strong><br>
@@ -429,9 +468,8 @@
       <!-- ✅ FOOTER: soporte solo bot + correo -->
       <div class="footer-column">
         <h3>Soporte</h3>
-        <a class="btn btn-primary"
-          href="https://t.me/CholofinoSoporteBot?start=web_privacy_footer"
-          target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web_privacy_footer" target="_blank"
+          rel="noopener noreferrer">
           Soporte por Telegram
         </a>
         <p class="muted" style="margin-top:10px;">
@@ -444,11 +482,5 @@
 
   <script type="module" src="js/app.js"></script>
 </body>
+
 </html>
-
-
-
-
-
-
-
