@@ -1,11 +1,19 @@
 // js/core/media.js
-// ✅ YouTube ID robusto
+// ✅ YouTube ID robusto (Soporta Shorts)
 function extractYouTubeId(url) {
   const s = String(url).trim();
   if (!s) return "";
   try {
     const u = new URL(s, location.href);
     if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "");
+
+    // Shorts support
+    if (u.pathname.includes("/shorts/")) {
+      const parts = u.pathname.split("/shorts/");
+      // Toma el ID antes de cualquier query param (?)
+      return parts[1] ? parts[1].split("?")[0] : "";
+    }
+
     const v = u.searchParams.get("v");
     if (v) return v;
     const m = u.pathname.match(/\/embed\/([a-zA-Z0-9_-]+)/);
@@ -145,6 +153,7 @@ export function detectMedia(urlOrId, tiktokId) {
       url,
       openUrl: url,
       embedUrl: url,
+      mime: "",
     };
   }
 }

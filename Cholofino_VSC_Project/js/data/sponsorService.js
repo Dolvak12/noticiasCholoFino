@@ -97,6 +97,13 @@ export async function fetchConfig({ force = false } = {}) {
           "fallbackId": "house-tecnano",
           "delayMs": 800,
           "cooldownMs": 0
+        },
+        "popup_secondary": {
+          "enabled": true,
+          "mode": "fixed",
+          "sponsorId": "sponsor-placeholder-2",
+          "delayMs": 800,
+          "cooldownMs": 0
         }
       },
       "sponsors": [
@@ -113,6 +120,20 @@ export async function fetchConfig({ force = false } = {}) {
           "ctaLink": "https://wa.me/593999999999",
           "headline": "Asistentes IA 24/7",
           "description": "Automatizamos tu WhatsApp para captar clientes."
+        },
+        {
+          "id": "sponsor-placeholder-2",
+          "name": "Tu Marca Aquí",
+          "tier": "premium",
+          "active": false,
+          "hidden": true,
+          "image": "assets/img/choloFinoLogo.png",
+          "popupImage": "assets/img/choloFinoLogo.png",
+          "logo": "assets/img/choloFinoLogo.png",
+          "ctaText": "Contáctanos",
+          "ctaLink": "contacto.html",
+          "headline": "Espacio Disponible",
+          "description": "Anúciate con nosotros y llega a miles de personas."
         },
         {
           "id": "house-cholofino-popup",

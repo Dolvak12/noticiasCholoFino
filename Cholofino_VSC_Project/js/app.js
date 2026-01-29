@@ -1868,31 +1868,40 @@ function initSponsorAutoPopupOnFirstInteraction() {
       const cfg = await fetchConfig();
       const map = buildMap(cfg);
       const ID_WELCOME = "house-cholofino-popup";
-      const ID_AD = "house-tecnano";
+      const ID_AD_1 = "house-tecnano"; // Prioridad 1
+      const ID_AD_2 = "sponsor-placeholder-2"; // Prioridad 2 (Nuevo Espacio)
 
       const sWelcome = map.get(ID_WELCOME);
-      const sAd = map.get(ID_AD);
+      const sAd1 = map.get(ID_AD_1);
+      const sAd2 = map.get(ID_AD_2);
 
       const showAndWait = (sponsor) => {
         return new Promise((resolve) => {
-          if (!sponsor) { resolve(); return; }
+          if (!sponsor || !sponsor.active) { resolve(); return; }
           // Force true porque ya validamos nosotros la frecuencia arriba
           initSponsorPopup({ force: true, sponsor: sponsor, cooldownMs: 0 });
           const onClosed = () => {
             window.removeEventListener("cf:sponsor-closed", onClosed);
-            setTimeout(resolve, 200); // Respiro más corto (200ms) para más impacto
+            setTimeout(resolve, 300); // Respiro de 300ms entre anuncios (Elegante)
           };
           window.addEventListener("cf:sponsor-closed", onClosed);
         });
       };
 
-      // 1. AD FIRST (Prioridad Patrocinador 💰)
-      if (needsAd && sAd) {
-        await showAndWait(sAd);
+      // 1. AD PRIORITY 1 (TecÑaño)
+      if (needsAd && sAd1) {
+        await showAndWait(sAd1);
         localStorage.setItem(KEY_AD_TIME, String(Date.now()));
       }
 
-      // 2. WELCOME SECOND (Solo una vez en la vida)
+      // 2. AD PRIORITY 2 (Nuevo Sponsor - Queue/Carrusel)
+      // Solo sale si está activo en sponsorService (active: true)
+      if (needsAd && sAd2 && sAd2.active) {
+        await showAndWait(sAd2);
+        // No actualizamos KEY_AD_TIME aquí para que compartan el mismo cooldown de sesión
+      }
+
+      // 3. WELCOME (Solo una vez en la vida)
       if (needsWelcome && sWelcome) {
         await showAndWait(sWelcome);
         localStorage.setItem(KEY_WELCOME, "true");

@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/v1/internal/
 Disallow: /js/admin/
+Allow: /data/news.json
 Disallow: /data/
 Disallow: /admin.html
 

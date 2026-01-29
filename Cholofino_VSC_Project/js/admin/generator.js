@@ -34,17 +34,51 @@ window.mergeAndExport = function () {
       finalArr = [newItem, ...currentItems];
     }
 
-    // 4. Descarga Directa
+    // 4. Descarga Directa News (JSON)
     const jsonContent = JSON.stringify(finalArr, null, 2);
     downloadStr(jsonContent, "news.json");
 
-    alert("✅ Fusionado con éxito.\nSe ha descargado el nuevo 'news.json'. Reemplaza el original.");
+    // 5. Generar Sitemap Automático (XML)
+    // ✅ SEO: Google indexa "noticia.html?id=ID"
+    const sitemapContent = generateSitemap(finalArr);
+    downloadStr(sitemapContent, "sitemap.xml");
+
+    alert("✅ Fusionado con éxito.\nSe han descargado:\n1. 'news.json' (Contenido)\n2. 'sitemap.xml' (SEO Automático)\n\nSube ambos archivos a tu host.");
 
   } catch (e) {
     alert("Error de sintaxis JSON: " + e.message);
     console.error(e);
   }
 };
+
+// Generador de XML SEO-Friendly
+function generateSitemap(items) {
+  const head = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cholofino.netlify.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://cholofino.netlify.app/actualidad.html</loc><priority>0.8</priority></url>
+  <url><loc>https://cholofino.netlify.app/politica.html</loc><priority>0.8</priority></url>`;
+
+  const body = items.map(n => {
+    // Slug simple para URL legible (opcional en JS pero bueno para Google)
+    const slug = (n.titulo || "noticia").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+    // URL Final: noticia.html?id=123&t=titulo-slug
+    const url = `https://cholofino.netlify.app/noticia.html?id=${n.id}&t=${slug}`;
+    const date = (n.actualizadoISO || n.fechaISO || new Date().toISOString()).split("T")[0]; // YYYY-MM-DD
+
+    return `  <url>
+    <loc>${url}</loc>
+    <lastmod>${date}</lastmod>
+    <priority>0.6</priority>
+  </url>`;
+  }).join("\n");
+
+  const footer = `\n</urlset>`;
+
+  return head + "\n" + body + footer;
+}
 
 // Helper de descarga (compartido/duplicado por si acaso)
 function downloadStr(content, checkName) {

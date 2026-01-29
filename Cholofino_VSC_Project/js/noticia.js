@@ -133,16 +133,34 @@ function ensureTrustBox() {
   return trust;
 }
 
-function pickPoster(news) {
+function pickSeoPoster(news) {
+  // 1. Imagen específica de la noticia
   const raw =
     news?.thumbnail ||
     news?.poster ||
-    news?.imagen ||
-    "assets/img/choloFinoLogo.png";
+    news?.imagen;
 
-  // ✅ sanear URL (evita javascript:, data:, etc.)
-  const clean = safeUrl(String(raw).trim().replace(/\\/g, "/"), { allowRelative: true });
-  return clean || "assets/img/choloFinoLogo.png";
+  if (raw) {
+    return safeUrl(String(raw).trim().replace(/\\/g, "/"), { allowRelative: true });
+  }
+
+  // 2. Fallback SEO: "Carátula Fantasma" (SEO Cover)
+  // Esta es la imagen 1200x675 que Google Discover AMA.
+  return "assets/img/seo_cover.jpg";
+}
+
+function pickUiPoster(news) {
+  // Solo devuelve imagen si REALMENTE existe en la noticia.
+  // Si no, devuelve null (para no ensuciar la UI).
+  const raw =
+    news?.thumbnail ||
+    news?.poster ||
+    news?.imagen;
+
+  if (raw) {
+    return safeUrl(String(raw).trim().replace(/\\/g, "/"), { allowRelative: true });
+  }
+  return null;
 }
 
 function setSocialMeta(news, posterUrl) {
@@ -195,7 +213,7 @@ function renderMedia(host, news) {
   if (!host) return;
 
   const videoUrlRaw = String(news?.video || "").trim();
-  const poster = pickPoster(news);
+  const uiPoster = pickUiPoster(news); // ✅ SOLO imagen real o logo, NUNCA el Ghost Cover
 
   clearEl(host);
   host.classList.remove("is-image");
@@ -232,21 +250,27 @@ function renderMedia(host, news) {
 
       // embeds (esto vive en embedGate; host está dedicado)
       const media = detectMedia(videoUrlRaw, news?.tiktokId);
-      renderEmbedGate(host, media, { title: news?.titulo || "Video", poster });
+      renderEmbedGate(host, media, { title: news?.titulo || "Video", poster: uiPoster || "assets/img/choloFinoLogo.png" });
       return;
     }
     // si videoUrl es "", continúa al fallback de imagen
   }
 
-  // sin video -> imagen
-  host.classList.add("is-image");
-  const img = document.createElement("img");
-  img.src = poster;
-  img.alt = news?.titulo || "Noticia";
-  img.loading = "eager";
-  img.decoding = "async";
-  img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
-  host.appendChild(img);
+  // sin video -> imagen (SOLO SI EXISTE UI POSTER)
+  if (uiPoster) {
+    host.classList.add("is-image");
+    const img = document.createElement("img");
+    img.src = uiPoster;
+    img.alt = news?.titulo || "Noticia";
+    img.loading = "eager";
+    img.decoding = "async";
+    img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+    host.appendChild(img);
+  } else {
+    // Si no hay video ni imagen real, NO renderizamos nada en el body (limpio)
+    // Opcional: Podríamos poner el logo pequeño si quisiéramos, pero el usuario pidió limpio.
+    host.style.display = 'none';
+  }
 }
 
 function renderBreadcrumbs(el, news) {
@@ -688,7 +712,7 @@ async function renderRelatedAndPager(currentNews) {
     if (trustBox) renderTrustBlock(trustBox, news);
 
     // Social meta + JSON-LD
-    const poster = pickPoster(news);
+    const poster = pickSeoPoster(news);
     setSocialMeta(news, poster);
     setJsonLd(news, poster);
 

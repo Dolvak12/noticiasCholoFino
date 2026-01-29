@@ -284,7 +284,11 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
       const audioBtn = document.createElement("button");
       audioBtn.className = "btn btn-primary";
       audioBtn.type = "button";
+      // ✅ FIX: Botón más pequeño y comprimido (User Request)
       audioBtn.style.marginTop = "10px";
+      audioBtn.style.fontSize = "0.75rem";
+      audioBtn.style.padding = "6px 12px";
+      audioBtn.style.minHeight = "auto";
       audioBtn.textContent = "Activar audio";
 
       const hint = document.createElement("div");

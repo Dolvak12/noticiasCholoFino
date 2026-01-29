@@ -10,6 +10,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="max-image-preview:large">
   <title>Cholofino - Noticias</title>
 
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
@@ -173,12 +174,19 @@
       background: var(--surface-2);
       box-shadow: var(--shadow-soft);
       min-width: 0;
+      /* ✅ FIX: Flex column para que botón "Activar Audio" entre sin cortarse */
+      display: flex;
+      flex-direction: column;
     }
 
     .article-video-container iframe,
     .article-video-container video {
       width: 100%;
-      height: 100%;
+      /* height: 100%;  <-- OLD */
+      flex: 1;
+      /* ✅ NEW: Ocupa el espacio disponible */
+      min-height: 0;
+      /* Evita desbordamiento en flex */
       border: 0;
       display: block;
     }

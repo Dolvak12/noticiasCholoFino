@@ -33,6 +33,13 @@ Combina estática ultra-rapida (HTML/JS) con funcionalidades de "App Nativa" y u
 - **Ticker de Última Hora**: Barra de noticias urgentes en tiempo real.
 - **Modo Lectura**: Botón para limpiar la interfaz y enfocar el texto.
 
+### 5. Motor de Crecimiento & SEO (v4.0 - Growth Engine)
+- **Sitemap Automático**: Generación instantánea de `sitemap.xml` al publicar noticias.
+- **Analytics Auditor**: Rastreo de clics en patrocinadores (WhatsApp, Mapas) con GA4.
+- **SEO "Rich Cards"**: Optimización para Google Discover con etiquetas `max-image-preview:large`.
+- **Media Expandido**: Soporte nativo para YouTube Shorts, además de TikTok.
+- **Estrategia "Ghost Cover"**: Sistema de respaldo visual para que noticias sin foto luzcan profesionales en Google.
+
 ---
 
 ## 🛠️ Instalación y Desarrollo
@@ -76,6 +83,7 @@ El archivo `js/core/mahoraga.js` actúa como el sistema inmunológico y gestor d
 ---
 
 ## 📝 Notas de Versión
+- **v4.0 (Growth Engine)**: SEO avanzado, Analytics, soporte YouTube Shorts, Sitemap automático.
 - **v3.0**: Auditoría completa, fixes de rendimiento, PWA nativa, Modo Admin seguro.
 - **v2.0**: Rediseño visual, fuentes, modo oscuro.
 - **v1.0**: Lanzamiento inicial.

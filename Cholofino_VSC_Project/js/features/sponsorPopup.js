@@ -611,37 +611,7 @@ function renderSponsor(s) {
 
   setMedia(s, overlay);
 
-  /* ✅ GLOW UP: Scroll Hint (Igual que modal.js) */
-  const modalRoot = qs(".modal", overlay);
-  if (modalRoot && !qs(".scroll-hint", modalRoot)) {
-    const scrollArrow = document.createElement("div");
-    scrollArrow.className = "scroll-hint";
-    scrollArrow.innerHTML = `<span>Leer más</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg>`;
-    modalRoot.appendChild(scrollArrow);
 
-    const checkScroll = () => {
-      const isDesktop = window.matchMedia("(min-width: 961px)").matches;
-      const box = isDesktop
-        ? qs(".modal-info", overlay)
-        : qs(".modal-body", overlay);
-
-      if (!box) return;
-
-      const left = box.scrollHeight - box.scrollTop - box.clientHeight;
-      const shouldShow = left > 60;
-      modalRoot.classList.toggle("can-scroll", shouldShow);
-    };
-
-    const mBody = qs(".modal-body", overlay);
-    const mInfo = qs(".modal-info", overlay);
-
-    if (mBody) mBody.addEventListener("scroll", checkScroll, { passive: true });
-    if (mInfo) mInfo.addEventListener("scroll", checkScroll, { passive: true });
-    window.addEventListener("resize", checkScroll, { passive: true });
-
-    // Initial check delayed
-    setTimeout(checkScroll, 100);
-  }
 
   if (name) name.textContent = s.name || s.title || "Patrocinador";
   if (tagline) tagline.textContent = s.headline || s.tagline || s.subtitle || "";
@@ -650,6 +620,7 @@ function renderSponsor(s) {
   if (actions) {
     actions.innerHTML = "";
     const btns = buildButtons(s);
+
 
     btns.forEach((b) => {
       const a = document.createElement("a");
@@ -665,6 +636,26 @@ function renderSponsor(s) {
       }
 
       a.textContent = b.label;
+
+      // ✅ ANALYTICS: "Auditoría de Clics"
+      // Detectamos el tipo de botón basándonos en el link o label para clasificarlo
+      a.addEventListener("click", () => {
+        try {
+          // Import dinámico para no romper si analytics falla
+          import("./analytics.js").then(({ trackSponsorClick }) => {
+            let type = "link";
+            const h = b.href.toLowerCase();
+            if (h.includes("wa.me") || b.label === "WhatsApp") type = "whatsapp";
+            else if (h.includes("instagram")) type = "instagram";
+            else if (h.includes("facebook")) type = "facebook";
+            else if (h.includes("maps") || b.label === "Ver mapa") type = "map";
+            else if (h.includes("youtube") || h.includes("youtu.be") || h.includes("tiktok")) type = "video_click";
+
+            trackSponsorClick(s.name || "Sponsor Desconocido", type, "popup");
+          });
+        } catch (e) { console.warn("Track fail", e); }
+      });
+
       actions.appendChild(a);
     });
   }
