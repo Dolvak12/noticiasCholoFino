@@ -24,6 +24,14 @@ import { initWeather } from "./features/weather.js";
 import { initNotifications } from "./features/notifications.js";
 import "./features/sponsorLogosHook.js";
 
+// 🛡️ OFUSCACIÓN DE CONTACTO (Anti-Scraping)
+window.openContact = function () {
+  const p = "593";
+  const n = "999999999"; // Reemplaza con el número real cuando lo tengas
+  const msg = encodeURIComponent("Hola, quiero cotizar un sistema o una pagina web. ¿Me das info?");
+  window.open(`https://wa.me/${p}${n}?text=${msg}`, '_blank');
+};
+
 // ✅ PWA: REGISTER SERVICE WORKER
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
