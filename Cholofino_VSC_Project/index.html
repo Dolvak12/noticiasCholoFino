@@ -92,6 +92,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/ad-carousel.css">
   <link rel="stylesheet" href="css/pages/section.css">
   <link rel="stylesheet" href="css/overrides-ui.css">
   <link rel="stylesheet" href="css/overrides-pages.css">
@@ -169,12 +170,29 @@
   </div>
 
   <!-- TOP -->
+  <!-- TOP AD CAROUSEL READY -->
   <section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
     <span class="ad__label">Publicidad</span>
-    <div class="ad__box ad__box--contain" onclick="window.openContact()" style="cursor: pointer;" role="button"
-      tabindex="0" aria-label="Contactar por WhatsApp">
-      <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
-        width="728" height="90" style="width:100%; height:auto;">
+
+    <!-- Carousel Track (Future: slider logic applied here) -->
+    <div class="ad-carousel-track">
+      <!-- Item 1 -->
+      <a class="ad-item ad__box ad__box--contain"
+        href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+        target="_blank" rel="noopener" aria-label="Contactar TecÑaño Solutions">
+        <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
+          width="728" height="90" style="width:100%; height:auto; display:block;">
+      </a>
+
+      <!-- Future items go here (hidden by default until carousel script activates) -->
+      <!-- Item 2 (Test) -->
+      <a class="ad-item ad__box ad__box--contain"
+        href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+        target="_blank" rel="noopener" aria-label="Contactar TecÑaño Solutions (Test)">
+        <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions (Test) - Creamos tu asistente IA 24/7"
+          width="728" height="90" style="width:100%; height:auto; display:block; filter: hue-rotate(90deg);">
+        <!-- Slight filter to distinguish -->
+      </a>
     </div>
   </section>
 
@@ -274,12 +292,27 @@
       </div>
 
       <!-- SIDEBAR -->
+      <!-- SIDEBAR AD CAROUSEL READY -->
       <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
         <span class="ad__label">Publicidad</span>
-        <div class="ad__box ad__box--contain" onclick="window.openContact()" style="cursor: pointer;" role="button"
-          tabindex="0" aria-label="Contactar por WhatsApp">
-          <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
-            width="300" height="250" style="width:100%; height:auto;">
+
+        <!-- Carousel Track -->
+        <div class="ad-carousel-track">
+          <!-- Item 1 -->
+          <a class="ad-item ad__box ad__box--contain"
+            href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+            target="_blank" rel="noopener" aria-label="Contactar TecÑaño Solutions">
+            <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
+              width="300" height="250" style="width:100%; height:auto; display:block;">
+          </a>
+          <!-- Item 2 (Test) -->
+          <a class="ad-item ad__box ad__box--contain"
+            href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+            target="_blank" rel="noopener" aria-label="Contactar TecÑaño Solutions (Test)">
+            <img src="assets/img/sponsors/tecnano-banner.png"
+              alt="TecÑaño Solutions (Test) - Creamos tu asistente IA 24/7" width="300" height="250"
+              style="width:100%; height:auto; display:block; filter: hue-rotate(90deg);">
+          </a>
         </div>
       </div>
 

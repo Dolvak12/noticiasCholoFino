@@ -22,7 +22,9 @@ import { initArchiveSystem, tryRecoverNewsId } from "./features/archiveSystem.js
 import { setupPublisherPack } from "./features/publisherPack.js";
 import { initWeather } from "./features/weather.js";
 import { initNotifications } from "./features/notifications.js";
+import { Security } from "./core/security.js";
 import "./features/sponsorLogosHook.js";
+import { initAdCarousel } from "./features/adCarousel.js";
 
 // 🛡️ OFUSCACIÓN DE CONTACTO (Anti-Scraping)
 window.openContact = function () {
@@ -101,12 +103,7 @@ const lower = (v) =>
     .replace(/[\u0300-\u036f]/g, "");
 
 function escapeHtml(s) {
-  return String(s ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  return Security.sanitize(s);
 }
 
 function parseDateMs(iso) {
@@ -168,10 +165,16 @@ async function fetchNews(url = DATA_URL) {
     j = window._MH.unritual(text);
     // If ritual failed or wasn't needed, try standard JSON
     if (!j && text) {
-      try { j = JSON.parse(text); } catch (e) { console.error("Ritual data error:", e); }
+      try {
+        // 🛡️ SECURITY: Safe Parse
+        j = Security.safeJSONParse(text);
+      } catch (e) { console.error("Ritual data error:", e); }
     }
   } else {
-    try { j = JSON.parse(text); } catch (e) { console.error("Standard JSON error:", e); }
+    try {
+      // 🛡️ SECURITY: Safe Parse
+      j = Security.safeJSONParse(text);
+    } catch (e) { console.error("Standard JSON error:", e); }
   }
 
   const rawItems = Array.isArray(j) ? j : Array.isArray(j?.items) ? j.items : [];
@@ -1588,6 +1591,100 @@ function initSponsorsDock() {
   apply();
 }
 
+/* =========================
+  MOBILE: "Sidebar Ad" Infiltration
+  - Mueve el .ad--sidebar dentro del grid de noticias en móvil para que se vea.
+  - Posición estratégica: después del 3er artículo.
+========================= */
+function initSidebarAdDock() {
+  if (window.__CF_SIDEBAR_AD_DOCK__) return;
+  window.__CF_SIDEBAR_AD_DOCK__ = true;
+
+  const mq = window.matchMedia("(max-width: 1020px)");
+  let placeholder = null;
+
+  const findAdBox = () => qs(".ad--sidebar");
+
+  const rememberSpot = (box) => {
+    if (placeholder) return;
+    const parent = box.parentNode;
+    if (!parent) return;
+    placeholder = document.createComment("cf:sidebarAd:placeholder");
+    parent.insertBefore(placeholder, box.nextSibling); // Insertar después para mantener orden
+  };
+
+  const dockIntoGrid = () => {
+    const box = findAdBox();
+    if (!box) return;
+
+    rememberSpot(box);
+
+    const grid = qs("#newsGrid");
+    if (!grid) return;
+
+    // AVANZADO: Evitar loop infinito del MutationObserver
+    if (box.parentNode === grid) {
+      // Ya está en el grid... ¿está en la posición correcta?
+      // Si ya tiene la clase is-mobile-docked, asumimos que está bien para no chocar
+      if (box.classList.contains("is-mobile-docked")) return;
+    }
+
+    // Intentar insertar después del 3er hijo (índice 2)
+    const items = Array.from(grid.children).filter(c => c !== box); // Ignorarse a sí mismo
+
+    if (items.length >= 3) {
+      grid.insertBefore(box, items[3]);
+    } else {
+      grid.appendChild(box);
+    }
+
+    // Ajuste de estilo para que se vea bien en grid (si es necesario)
+    box.classList.add("is-mobile-docked");
+    // Forzar ancho completo si el grid es de 1 columna
+    box.style.gridColumn = "1 / -1";
+    box.style.width = "100%";
+    box.style.marginBottom = "16px";
+  };
+
+  const restoreToSidebar = () => {
+    const box = findAdBox();
+    if (!box) return;
+    if (!placeholder || !placeholder.parentNode) return;
+
+    // Si ya está en su lugar original, no hacemos nada (evita reflows)
+    if (box.nextSibling === placeholder) return;
+
+    placeholder.parentNode.insertBefore(box, placeholder);
+    box.classList.remove("is-mobile-docked");
+    box.style.gridColumn = "";
+    box.style.width = "";
+    box.style.marginBottom = "";
+  };
+
+  const apply = () => {
+    if (mq.matches) {
+      requestAnimationFrame(dockIntoGrid);
+    } else {
+      requestAnimationFrame(restoreToSidebar);
+    }
+  };
+
+  // Force check on resize
+  window.addEventListener("resize", () => {
+    // Debounce simple
+    requestAnimationFrame(apply);
+  }, { passive: true });
+
+  // ⚡ PERFORMANCE FIX v3: ELIMINAR MUTATION OBSERVER
+  // En lugar de observar cambios (caro), exponemos una función para ser llamada manual
+  // cuando el grid cambie.
+  window.refreshSidebarDock = () => {
+    if (mq.matches) requestAnimationFrame(dockIntoGrid);
+  };
+
+  apply();
+}
+
 // =========================
 // First Activation Gate (A=scroll/move, B=click/interacción) — SOLO UNA VEZ
 // =========================
@@ -1682,6 +1779,10 @@ function boot() {
   showSkeletons();
   initNavPill();
 
+  // Layout Adapters (Mobile Docks)
+  initSponsorsDock();
+  initSidebarAdDock();
+
   // ✅ 2. SCHEDULED TASKS (Idle execution)
 
   // Priority 1: User Experience & Interactive
@@ -1699,6 +1800,9 @@ function boot() {
 
     try {
       applySponsorSlots(); // Banners
+
+      // 🎡 Carousel (si hay múltiples banners)
+      initAdCarousel({ intervalMs: 4000 });
     } catch (e) {
       console.warn("Sponsors boot error:", e);
     }
@@ -1779,7 +1883,11 @@ function boot() {
       const sorted = items.slice().sort((a, b) => (b.__ts ?? 0) - (a.__ts ?? 0));
 
       if (isArticlePage()) initArticlePage(sorted);
-      else initListPage(sorted);
+      else {
+        initListPage(sorted);
+        // ⚡ Layout update for mobile ads (once content is ready)
+        if (window.refreshSidebarDock) window.refreshSidebarDock();
+      }
 
       const lastUpdate = qs("#lastUpdate");
       const latest = sorted[0]?.actualizadoISO || sorted[0]?.fechaISO || "";

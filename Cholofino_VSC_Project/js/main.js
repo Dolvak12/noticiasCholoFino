@@ -1,6 +1,7 @@
 // js/main.js
 import { initToastGlobal } from "./lib/toast.js";
 import { initMobileCtas } from "./features/mobileCtas.js";
+import { Security } from "./core/security.js";
 
 const CFG = {
   facebookUrl: "https://www.facebook.com/TU_PAGINA_AQUI",
@@ -31,6 +32,10 @@ onReady(() => {
     url: CFG.facebookUrl,
     text: CFG.followText,
   });
+
+  // 🛡️ SECURITY: Soft Lock (Final Step)
+  // Ensures all libs are loaded before locking prototypes
+  Security.lockdown();
 });
 
 function initFollowFacebookTopbar({ url, text = "Facebook" } = {}) {
@@ -56,7 +61,7 @@ function initFollowFacebookTopbar({ url, text = "Facebook" } = {}) {
     <svg class="fb-follow__icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.2 10.44 22v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.2 22 17.08 22 12.06z"></path>
     </svg>
-    <span class="fb-follow__text">${escapeHtml(text)}</span>
+    <span class="fb-follow__text">${Security.sanitize(text)}</span>
   `;
 
   // Insertar antes del themeToggle si existe (queda ordenado)
@@ -68,10 +73,4 @@ function initFollowFacebookTopbar({ url, text = "Facebook" } = {}) {
   }
 }
 
-function escapeHtml(s) {
-  return String(s || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+// function escapeHtml(s) { ... } // Replaced by Security.sanitize
