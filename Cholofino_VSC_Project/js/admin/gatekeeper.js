@@ -3,7 +3,7 @@
 // SHA-256 | VISIBILITY TOGGLE | ANTI-BRUTE FORCE
 
 // Hash for 'cholofino2026.'
-const LOCK_HASH = "e019a88729f3a5264e09be58fd11f04a787c4e41b7fe5a6e8c85e0f7f8211fd38";
+const LOCK_HASH = "f0ebec16b7968b1e1ea2f821ce5afeaf1e2e4a9a8a474e535c492938645db45e";
 
 let idleTime = 0;
 let idleInterval = null;

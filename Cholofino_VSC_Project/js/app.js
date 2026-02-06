@@ -23,6 +23,7 @@ import { setupPublisherPack } from "./features/publisherPack.js";
 import { initWeather } from "./features/weather.js";
 import { initNotifications } from "./features/notifications.js";
 import { Security } from "./core/security.js";
+Security.lockdown(); // 🛡️ GLOBAL PROTECTION: Freeze prototypes
 import "./features/sponsorLogosHook.js";
 import { initAdCarousel } from "./features/adCarousel.js";
 
@@ -154,7 +155,7 @@ function getQueryId() {
 }
 
 async function fetchNews(url = DATA_URL) {
-  const r = await fetch(url, { cache: "force-cache" });
+  const r = await fetch(url);
   if (!r.ok) throw new Error(`No se pudo cargar ${url} (status ${r.status})`);
 
   let j;

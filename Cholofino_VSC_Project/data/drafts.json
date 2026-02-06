@@ -9,5 +9,64 @@
     "badge": "TEST",
     "source": "Moltbot Test",
     "savedAt": "2026-01-30T09:10:12.353Z"
+  },
+  {
+    "titulo": "TEST: Simulacro de Incendio en Centro Historico",
+    "zona": "Ecuador",
+    "categoria": "Actualidad",
+    "html_file": "actualidad.html",
+    "resumen": "TEST: Simulacro de Incendio en Centro Historico - Reporte verificado en Ecuador.",
+    "contenido": "TEST: Simulacro de Incendio en Centro Historico.\n\nURGENTE: Bomberos realizan simulacro de incendio en las calles Sucre y Borrero. Se recomienda tomar vias alternas.\n\n",
+    "publisher_pack": {
+      "clip_description": "TEST: Simulacro de Incendio en Centro Historico. URGENTE: Bomberos realizan simulacro de incendio en las calles Sucre y Borrero. Se recomienda tomar . Reporte verificado en Ecuador. #noticias #ecuador",
+      "guion": {
+        "gancho": "🚨 REPORTE REAL E INMEDIATO: TEST: Simulacro de Incendio en Centro Historico",
+        "narracion": "Atención a toda la comunidad de Cholofino. En Ecuador se ha confirmado un evento de gran magnitud que requiere un reporte íntegro: TEST: Simulacro de Incendio en Centro Historico.\n\nLos hechos, tal cual los reportamos, indican que URGENTE: Bomberos realizan simulacro de incendio en las calles Sucre y Borrero. Se recomienda tomar vias alternas..\n\nEste es un reporte oficial de Cholofino. Sin filtros, sin recortes, la noticia como es. Seguiremos informando desde Ecuador cualquier actualización de último minuto.",
+        "cierre": "Cholofino: La noticia como es."
+      },
+      "hashtags": {
+        "tiktok": [
+          "#noticias",
+          "#ecuador",
+          "#ecuador",
+          "#noticiasecuador",
+          "#urgente",
+          "#hoy",
+          "#viral",
+          "#fyp",
+          "#parati",
+          "#cholofino"
+        ],
+        "instagram": [
+          "#noticias",
+          "#ecuador",
+          "#ecuador",
+          "#noticiasecuador",
+          "#actualidad",
+          "#hoy",
+          "#news",
+          "#latinoamerica",
+          "#comunidad",
+          "#info"
+        ],
+        "facebook": [
+          "#noticias",
+          "#ecuador",
+          "#noticiasdehoy",
+          "#actualidad",
+          "#comunidad",
+          "#informacion",
+          "#digital",
+          "#medios",
+          "#prensa",
+          "#cholofino"
+        ]
+      }
+    },
+    "badge": "TEST",
+    "source": "Moltbot Test",
+    "imagen_original": null,
+    "timestamp": "2026-02-03T23:18:10.763Z",
+    "savedAt": "2026-02-03T23:18:19.541Z"
   }
 ]

@@ -67,9 +67,23 @@ export const Security = {
 
     /**
      * ✅ VALIDATOR: Strict Type Check
+     * Valida que el valor sea del tipo esperado o devuelve el fallback.
      */
     validate(val, type, fallback) {
         if (typeof val === type) return val;
+        // Validación adicional para arrays
+        if (type === 'array' && Array.isArray(val)) return val;
         return fallback;
+    },
+
+    /**
+     * 🛡️ SHIELD STATUS
+     * Muestra que el escudo está activo.
+     */
+    status() {
+        console.log("%c🛡️ CHOLOFINO SECURITY: Shields Up (Prototypes Sealed & Monitors Active)", "color: #00ff00; font-weight: bold; padding: 4px; border: 1px solid #00ff00; border-radius: 4px;");
     }
 };
+
+// Auto-report status on load
+setTimeout(() => Security.status(), 1000);
