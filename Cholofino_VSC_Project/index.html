@@ -8,6 +8,7 @@
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com https://www.google-analytics.com https://analytics.google.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://cholofino.netlify.app">
   <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cholofino - Noticias de Cuenca y más</title>
@@ -88,15 +89,24 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
 
-  <!-- Estilos -->
+  <!-- Estilos Críticos -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/ad-carousel.css">
-  <link rel="stylesheet" href="css/pages/section.css">
-  <link rel="stylesheet" href="css/overrides-ui.css">
-  <link rel="stylesheet" href="css/overrides-pages.css">
-  <link rel="stylesheet" href="css/pages/home.css">
+
+  <!-- Estilos No Críticos (Async Load) -->
+  <link rel="stylesheet" href="css/ad-carousel.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/pages/section.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/overrides-ui.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/overrides-pages.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/pages/home.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="css/ad-carousel.css">
+    <link rel="stylesheet" href="css/pages/section.css">
+    <link rel="stylesheet" href="css/overrides-ui.css">
+    <link rel="stylesheet" href="css/overrides-pages.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+  </noscript>
 
 
 
@@ -256,38 +266,9 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
-      <div class="sidebar-box cta-card">
-        <h3>¿Quieres anunciarte?</h3>
-        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
-
-          <!-- ✅ FIX: Botón con ID correcto -->
-          <button class="btn" id="adExamplesBtn" type="button"
-            data-tiktok="https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784">
-            Ver ejemplos
-          </button>
-        </div>
-      </div>
-
-      <!-- ✅ NUEVO: CARD REPORTAR NOTICIA (Reservoir Strategy) -->
-      <div class="sidebar-box cta-card" style="border-left: 4px solid #229ED9;">
-        <h3>¿Viste algo?</h3>
-        <p>Reporta accidentes, denuncias o noticias de tu barrio directamente a nuestra redacción.</p>
-        <div class="cta-row">
-          <a class="btn" style="background:#229ED9; color:white; border:none;"
-            href="https://t.me/CholofinoSoporteBot?start=web_sidebar_reporte" target="_blank" rel="noopener noreferrer">
-            Enviar por Telegram
-          </a>
-        </div>
-      </div>
-
-      <!-- SIDEBAR -->
-      <!-- SIDEBAR AD CAROUSEL READY -->
+      <!-- 1. PUBLICIDAD (Primero) -->
       <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
         <span class="ad__label">Publicidad</span>
-
         <!-- Carousel Track -->
         <div class="ad-carousel-track">
           <!-- Item 1 -->
@@ -297,25 +278,58 @@
             <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
               width="300" height="250" style="width:100%; height:auto; display:block;">
           </a>
-
           <!-- ➕ FUTURE SPONSORS: Agrega más <a> aquí. -->
         </div>
       </div>
 
+      <!-- 2. PATROCINADORES (Segundo) -->
       <div class="sidebar-box">
         <h3>Patrocinadores</h3>
         <div class="sponsor-logos">
-          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 1">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 1" width="80" height="80">
-          </a>
-          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 2">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 2" width="80" height="80">
-          </a>
-          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 3">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 3" width="80" height="80">
-          </a>
-          <a href="#" target="_blank" rel="noopener" aria-label="Sponsor 4">
-            <img src="assets/img/choloFinoLogo.png" alt="Sponsor 4" width="80" height="80">
+          <a href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+            target="_blank" rel="noopener"><img src="assets/img/sponsors/tecnano-icon.png" alt="TecÑaño Solutions"
+              loading="lazy" decoding="async"><span class="sponsor-name">TecÑaño Solutions</span></a>
+          <a href="index.html" target="_blank" rel="noopener"><img src="assets/img/sponsors/choloFino-icon.png"
+              alt="Cholofino" loading="lazy" decoding="async"><span class="sponsor-name">Cholofino</span></a>
+        </div>
+      </div>
+
+      <!-- 3. DO WANT TO ADVERTISE? (Tercero) -->
+      <div class="sidebar-box cta-card">
+        <h3>¿Quieres anunciarte?</h3>
+        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
+          <button class="btn" id="adExamplesBtn" type="button"
+            data-tiktok="https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784">
+            Ver ejemplos
+          </button>
+        </div>
+
+        <!-- Archivo Histórico (Anidado aquí o separado, el usuario lo pasó anidado en el snippet, lo separaré para mejor estructura si es posible, pero mantendré su snippet 'style' intacto para no romper nada visualmente si depende de cta-card) -->
+        <!-- Decisión: Separarlo es mejor semánticamente, pero el usuario lo tenía junto. Voy a separarlo visualmente con margin-top como él tenía -->
+        <div class="archive-box" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <h3>🏛️ Archivo Histórico</h3>
+          <select id="archiveSelect" class="form-select"
+            style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--surface);">
+            <option value="">Selecciona un mes...</option>
+            <option value="current">📍 Volver a Portada (Actual)</option>
+            <optgroup label="Archivos Disponibles">
+              <option value="2025-12">diciembre de 2025</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4. REPORTAR (Cuarto) -->
+      <div class="sidebar-box cta-card" style="border-left: 4px solid #229ED9;">
+        <h3>¿Viste algo?</h3>
+        <p>Reporta accidentes, denuncias o noticias de tu barrio directamente a nuestra redacción.</p>
+        <div class="cta-row">
+          <a class="btn" style="background:#229ED9; color:white; border:none;"
+            href="https://t.me/CholofinoSoporteBot?start=web_sidebar_reporte" target="_blank" rel="noopener noreferrer">
+            Enviar por Telegram
           </a>
         </div>
       </div>
@@ -350,7 +364,7 @@
           <div class="modal-actions">
             <button class="btn" id="modalShare" type="button">Compartir</button>
             <button class="btn" id="modalCopy" type="button">Copiar link</button>
-            <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
+            <a class="btn btn-primary" id="modalCTA" href="#" target="_blank" rel="noopener">Abrir noticia completa</a>
           </div>
         </div>
 
