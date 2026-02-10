@@ -829,6 +829,9 @@ body.modal-open {
   /* JS lo activa */
 }
 
+/* ✅ GLOBAL FIX: embed-gate-host llena CUALQUIER padre flex/block con altura */
+/* Funciona en .video-container (modal) y .article-video-container (noticia.html) */
+
 .modal-media .video-container iframe,
 .modal-media .video-container video {
   width: 100%;
@@ -948,6 +951,8 @@ body.modal-open {
     padding-right: 0;
     padding-bottom: 16px;
     justify-content: center;
+    overflow: visible;
+    /* ✅ FIX: para que el link de fallback se vea */
   }
 }
 
@@ -975,15 +980,34 @@ body.modal-open {
   }
 
   .modal-media img,
-  .modal-media video,
-  .modal-media .video-container {
+  .modal-media video {
     max-width: 100%;
     height: min(480px, 55vh);
   }
 
+  /* ✅ FIX: Ajuste de tamaño para móvil, sin cambiar a flex */
+  .modal-media .video-container {
+    max-width: 100%;
+    height: min(520px, 65vh);
+    overflow: visible;
+  }
+
+  .modal-media .video-container iframe {
+    width: 100% !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    border: 0;
+  }
+
+  /* ✅ El link de fallback siempre visible debajo */
+  .modal-media .video-container>div[style*="text-align"] {
+    flex: 0 0 auto;
+    padding: 8px 0;
+  }
+
   @supports (height: 100dvh) {
     .modal-media .video-container {
-      height: min(480px, 55dvh);
+      max-height: min(600px, 70dvh);
     }
   }
 }
@@ -1246,105 +1270,26 @@ body.modal-open {
 }
 
 .embed-gate-host {
-  height: 100%;
   width: 100%;
-}
-
-.embed-gate {
+  height: 100%;
+  /* ✅ Para padres block (modal .video-container) */
+  flex: 1 1 0;
+  /* ✅ Para padres flex (article-video-container) */
   position: relative;
-  height: 100%;
-  min-height: 360px;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  /* ✅ Ancla para .embed-gate absolute */
+  min-height: 0;
+  /* ✅ Permite flex shrink */
 }
 
-.embed-gate__cover {
+/* ✅ embed-gate llena su host via absolute positioning */
+.embed-gate-host .embed-gate {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.02);
-  filter: brightness(0.9);
+  aspect-ratio: auto;
+  min-height: unset;
 }
 
-.embed-gate__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(900px 420px at 50% 25%, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.55)),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0.65));
-}
-
-.embed-gate__panel {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  padding: 14px 14px 12px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(10, 16, 30, 0.62);
-  backdrop-filter: blur(10px);
-}
-
-.embed-gate__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 12px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  margin-bottom: 10px;
-}
-
-.embed-gate__btn {
-  width: 100%;
-  justify-content: center;
-  margin-bottom: 8px;
-}
-
-.embed-gate__note {
-  font-size: 12px;
-  opacity: 0.85;
-  margin-bottom: 6px;
-}
-
-.embed-gate__link {
-  font-size: 12px;
-  text-decoration: underline;
-  opacity: 0.95;
-}
-
-.embed-iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 360px;
-  border: 0;
-  border-radius: 18px;
-}
-
-@media (max-width: 980px) {
-
-  /* ✅ OJO: aquí NO tocamos .modal */
-  .embed-gate {
-    min-height: 260px;
-  }
-}
-
-.thumb-placeholder {
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(700px 280px at 10% 0%, rgba(10, 61, 98, 0.22), transparent 60%),
-    radial-gradient(700px 280px at 90% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
-    linear-gradient(180deg, rgba(2, 6, 23, 0.55), rgba(2, 6, 23, 0.85));
-}
+/* Legacy embed-gate block removed to fix conflict/overflow */
 
 /* =========================
    FB FOLLOW (topbar)
@@ -2102,14 +2047,13 @@ html {
   position: relative;
   width: 100%;
   aspect-ratio: 16/9;
-  /* Forzar formato video */
+  min-height: 320px;
+  /* ✅ FIX: Altura mínima para evitar aplastamiento en móvil */
   background: #000;
   overflow: hidden;
-  /* Recortar blur */
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  /* ✅ FIX: Bloque normal para permitir absolute positioning */
 }
 
 /* Imagen de fondo (Blur/Ambiente) */
@@ -2132,58 +2076,67 @@ html {
 /* Imagen Principal (Cover) */
 .embed-gate__cover {
   position: absolute;
+  /* ✅ FIX: Bajamos la imagen visualmente para que no se tape con el texto */
   top: 0;
+  height: 100%;
   left: 0;
   width: 100%;
-  height: 100%;
   object-fit: contain;
-  /* IMPRESCINDIBLE */
+  object-position: center bottom;
+  /* Alineado abajo */
   z-index: 1;
-  /* Fondo */
   transition: opacity 0.3s ease;
   pointer-events: none;
-  /* ✅ FIX: Que no bloquee clicks por si acaso */
 }
 
 /* Scrim/Sombra */
 .embed-gate__scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.85) 90%);
   z-index: 5;
-  /* Encima de la imagen, debajo del contenido */
   pointer-events: none;
-  /* ✅ FIX: Click-through */
 }
 
 /* Contenido (Botón y texto) */
 .embed-gate__panel {
-  position: relative;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   z-index: 50;
-  /* ✅ FIX: Muy por encima de todo */
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
+  /* ✅ FIX: Reducido de 12px */
   text-align: center;
-  width: 100%;
+  padding: 12px 14px;
+  /* ✅ FIX: Menos padding */
   pointer-events: auto;
-  /* El contenido SÍ recibe clicks */
+}
+
+/* ✅ FIX: Ocultar duplicados (hermanos) */
+.embed-gate__panel:not(:last-of-type) {
+  display: none !important;
+}
+
+/* ✅ FIX: Ocultar panel ANIDADO dentro de otro panel (bug de renderizado) */
+.embed-gate__panel .embed-gate__panel {
+  display: none !important;
 }
 
 .embed-gate__pill {
   color: #fff !important;
-  /* Force white even in light mode */
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
   background: rgba(255, 255, 255, 0.1);
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
   backdrop-filter: blur(4px);
-  /* Sutil para que parezca botón/pill */
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .embed-gate__btn {
@@ -2192,29 +2145,31 @@ html {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 99px;
-  padding: 12px 32px;
+  padding: 10px 24px;
   color: #fff;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin-bottom: 4px;
 }
 
 .embed-gate__btn:hover {
   background: rgba(255, 255, 255, 0.25);
-  transform: scale(1.05);
+  transform: scale(1.02);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .embed-gate__note {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.7);
-  max-width: 80%;
-  margin: 0 auto;
+  max-width: 90%;
+  margin: 0 auto 4px;
+  line-height: 1.3;
 }
 
 .embed-gate__link {

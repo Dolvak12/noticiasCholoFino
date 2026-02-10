@@ -520,6 +520,15 @@ img {
   width: 100%;
 }
 
+/* FIX: Object Fit para Ads y Sponsors */
+.ad__box--contain img,
+#spHero,
+.sponsor-logos img {
+  object-fit: contain !important;
+  background: white;
+  /* Opcional: fondo blanco para logos transparentes */
+}
+
 .anx-popup-managed a {
   color: var(--primary);
   text-decoration: none;
