@@ -230,14 +230,75 @@ main.page {
   grid-template-columns: 1fr 340px;
   gap: 18px;
   align-items: start;
-  /* Feature 9: Cinematic Search support */
-  transition: opacity 300ms var(--ease), filter 300ms var(--ease);
+
+  /* Feature 9: Cinematic Search support (SMART FIX) */
+  /* Remove global blur on main.page */
 }
 
+/* Apply blur ONLY to siblings of toolbar when searching */
+@media (min-width: 1025px) {
+
+  /* Using :has to detect focus within toolbar */
+  body:has(.toolbar:focus-within) .hero,
+  body:has(.toolbar:focus-within) .section-title,
+  body:has(.toolbar:focus-within) .news-grid,
+  body:has(.toolbar:focus-within) .sidebar,
+  body:has(.toolbar:focus-within) footer,
+  body:has(.toolbar:focus-within) .header-wrap {
+    filter: blur(5px);
+    opacity: 0.5;
+    transition: all 0.5s ease;
+    pointer-events: auto;
+    /* Allow clicking to close (focusout) */
+    cursor: zoom-out;
+    /* Visual cue: click to exit */
+  }
+
+  /* Toolbar Highlight */
+  .toolbar:focus-within {
+    z-index: 1002;
+    position: relative;
+    transform: scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    border-color: var(--primary);
+  }
+
+  /* Visual Indicator: "Click outside to close" */
+  body:has(.toolbar:focus-within)::after {
+    content: "Haz clic afuera para cerrar";
+    position: fixed;
+    top: 85%;
+    /* Bottom center is less intrusive */
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: rgba(15, 23, 42, 0.85);
+    /* Dark theme friendly */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    pointer-events: none;
+    z-index: 1003;
+    opacity: 0;
+    animation: fadeInUpHint 0.4s 0.2s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  @keyframes fadeInUpHint {
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+}
+
+/* Legacy JS support (optional fallback) */
 body.is-searching main.page {
-  opacity: 0.3;
-  filter: blur(2px);
-  pointer-events: none;
+  /* No longer blurring main.page to avoid blurring toolbar */
+  /* Kept empty or removed */
 }
 
 .content {
@@ -339,6 +400,7 @@ body.is-searching main.page {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
+
 
 /* ===== Pager ===== */
 .pager {
@@ -1085,4 +1147,240 @@ nav {
     /* antes 18px */
     overflow: hidden;
   }
+}
+
+/* =========================================================
+   PC ONLY LAYOUT (> 1025px)
+   Sticky Sidebar, Glass Blocks, Premium Footer
+========================================================= */
+@media (min-width: 1025px) {
+
+  /* --- 1. Sidebar: Sticky & Glassy --- */
+  .sidebar {
+    position: sticky;
+    top: 100px;
+    /* Ajuste para que no choque con el header */
+    height: fit-content;
+  }
+
+  .sidebar-box {
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.85);
+    /* Más transigente para efecto glass */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.05),
+      0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+
+  :root[data-theme="dark"] .sidebar-box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* --- 2. Footer: Borde Superior Premium --- */
+  footer {
+    position: relative;
+  }
+
+  footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 100%);
+  }
+}
+
+/* =========================
+   PRO FEATURE: MODAL THEATER MODE (PC SPLIT VIEW)
+   ========================= */
+@media (min-width: 1025px) {
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* EQUILIBRIO: 50% / 50% */
+    gap: 20px;
+    /* Separación para que respire */
+    padding: 20px;
+    overflow: hidden;
+    height: 70vh;
+    /* Altura más compacta (antes 80vh) */
+    max-height: 600px;
+    /* Tope máximo reducido (antes 750px) */
+  }
+
+  /* Columna Izquierda: Video/Media */
+  .modal-media {
+    background: transparent;
+    /* FIX: Adiós fondo negro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: sticky;
+    top: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    /* Sombre suave para resaltar el media sobre el fondo */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .modal-media video,
+  .modal-media img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    /* Bordes suaves */
+  }
+
+  /* Columna Derecha: Contenedor Principal (Normal Flow) */
+  .modal-info {
+    padding: 0 10px 0 0;
+    /* Espacio para scrollbar */
+    overflow-y: auto;
+    /* El contenedor SÍ scrollea */
+    height: 100%;
+    background: transparent;
+    display: block;
+    /* Flujo normal */
+  }
+
+  /* Acciones (botones) al final del flujo normal */
+  .modal-info .modal-actions {
+    margin-top: 20px;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    position: static;
+    /* No sticky */
+  }
+
+  /* Título más impactante en PC */
+  .modal-info h2 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  /* FIX: Ocultar SOLO el indicador de "Leer más" (scroll-hint). 
+     El botón principal "#modalCTA" ("Abrir noticia completa") SE MANTIENE visible. */
+  #modalReadMore,
+  .read-more-btn,
+  .scroll-hint {
+    display: none !important;
+  }
+}
+
+/* =========================
+   FIX: Mobile Layout & Embeds
+   - Asegura comportamiento natural en móviles
+   - Ajusta videos para que no se corten
+========================= */
+@media (max-width: 1024px) {
+
+  /* 1) Layout en Pila (Stack) */
+  .modal-body {
+    grid-template-columns: 1fr !important;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+    height: auto !important;
+    /* Dejar crecer */
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  /* 2) Info: Altura automática y sin scroll interno */
+  .modal-info {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 10px;
+  }
+
+  /* 3) Video/Media: Aspecto correcto y ancho completo */
+  .modal-media {
+    position: relative !important;
+    top: 0 !important;
+    width: 100%;
+    margin-bottom: 20px;
+    background: #000;
+    min-height: 200px;
+    flex: none;
+    border-radius: 12px;
+  }
+
+  /* Regla Específica para Modal: Forzar 16:9 y evitar desbordes */
+  .modal-body .embed-gate {
+    aspect-ratio: 16/9 !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  .embed-gate {
+    width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Mantener overflow hidden por si acaso */
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  /* Asegurar que el scrim cubra todo PERO respete bordes */
+  .embed-gate__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    z-index: 1;
+    /* Asegurar que no se desborde */
+    max-width: 100%;
+  }
+
+  /* Botón centrado encima del scrim */
+  .embed-gate__btn {
+    position: relative;
+    z-index: 10;
+    margin: auto;
+  }
+
+  /* 4) Botones: Al fondo del contenido */
+  .modal-actions {
+    position: static;
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  /* 5) "Leer más" (Scroll Hint): Posicionamiento seguro */
+  .scroll-hint {
+    display: flex !important;
+    /* Forzar visible en móvil */
+    position: relative;
+    margin: 20px auto;
+    left: auto;
+    transform: none;
+    width: fit-content;
+    bottom: auto;
+  }
+
+
 }

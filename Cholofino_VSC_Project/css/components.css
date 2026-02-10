@@ -1599,6 +1599,8 @@ html {
   border-color: #FF0000;
 }
 
+
+
 /* Generic Web */
 .modal-actions .btn:not([href*="wa.me"]):not([href*="instagram.com"]):not([href*="facebook.com"]):not([href*="tiktok.com"]):not([href*="youtube.com"]):hover {
   box-shadow: 0 6px 15px rgba(var(--primary-rgb), 0.3);
@@ -2089,4 +2091,140 @@ html {
 
 :root[data-theme="light"] .share-divider {
   background: rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   FIX: Embed Gate Premium (Smart Embeds)
+   - Soporte para thumbnails verticales (TikTok) en contenedor 16:9
+   - Efecto "Blur Back" para rellenar bordes negros
+========================= */
+.embed-gate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  /* Forzar formato video */
+  background: #000;
+  overflow: hidden;
+  /* Recortar blur */
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Imagen de fondo (Blur/Ambiente) */
+.embed-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-image, none);
+  /* Se llenará vía JS si es posible, o caerá en negro */
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.5);
+  opacity: 0.5;
+  z-index: 0;
+  transform: translateZ(0);
+  /* Hardware Acceleration */
+  will-change: opacity;
+}
+
+/* Imagen Principal (Cover) */
+.embed-gate__cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* IMPRESCINDIBLE */
+  z-index: 1;
+  /* Fondo */
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  /* ✅ FIX: Que no bloquee clicks por si acaso */
+}
+
+/* Scrim/Sombra */
+.embed-gate__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+  z-index: 5;
+  /* Encima de la imagen, debajo del contenido */
+  pointer-events: none;
+  /* ✅ FIX: Click-through */
+}
+
+/* Contenido (Botón y texto) */
+.embed-gate__panel {
+  position: relative;
+  z-index: 50;
+  /* ✅ FIX: Muy por encima de todo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  width: 100%;
+  pointer-events: auto;
+  /* El contenido SÍ recibe clicks */
+}
+
+.embed-gate__pill {
+  color: #fff !important;
+  /* Force white even in light mode */
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  /* Sutil para que parezca botón/pill */
+  margin-bottom: 4px;
+}
+
+.embed-gate__btn {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 99px;
+  padding: 12px 32px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.embed-gate__btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.embed-gate__note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.embed-gate__link {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.embed-gate__link:hover {
+  color: #fff;
+  border-color: #fff;
 }
