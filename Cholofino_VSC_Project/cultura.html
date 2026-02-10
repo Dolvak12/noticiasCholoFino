@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <script src="js/core/mahoraga.js"></script>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://www.tiktok.com https://www.google.com https://maps.google.com; connect-src 'self' https://ipwho.is https://get.geojs.io https://api.open-meteo.com;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="cf:site-base" content="https://cholofino.netlify.app">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,13 +13,15 @@
   <title>Cultura - Cholofino Noticias</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
 
-  <meta name="description" content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Noticias recientes con contexto." />
+  <meta name="description"
+    content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Noticias recientes con contexto." />
 
   <meta property="og:site_name" content="Cholofino Noticias">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Cultura - Cholofino Noticias">
-  <meta property="og:description" content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Noticias recientes con contexto.">
+  <meta property="og:description"
+    content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Noticias recientes con contexto.">
   <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
   <meta property="og:url" content="https://cholofino.netlify.app/cultura.html">
@@ -25,7 +29,8 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cultura - Cholofino Noticias">
-  <meta name="twitter:description" content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Noticias recientes con contexto.">
+  <meta name="twitter:description"
+    content="Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Noticias recientes con contexto.">
   <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
 
   <link rel="stylesheet" href="css/base.css">
@@ -38,15 +43,15 @@
 
 
   <script>
-(function () {
-  try {
-    const saved = localStorage.getItem("cholofino.theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g,"");
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.style.colorScheme = theme;
-  } catch (_) {}
-})();
+    (function () {
+      try {
+        const saved = localStorage.getItem("cholofino.theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = (saved || (prefersDark ? "dark" : "light")).replace(/^"|"$/g, "");
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (_) { }
+    })();
   </script>
 </head>
 
@@ -61,7 +66,8 @@
             Última actualización: <span id="lastUpdate">hoy</span>
           </span>
 
-          <span class="topbar-pill" id="breakingTicker" style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+          <span class="topbar-pill" id="breakingTicker"
+            style="max-width: 560px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
             Última hora: <span id="tickerText">—</span>
           </span>
 
@@ -69,7 +75,8 @@
         </div>
 
         <div class="topbar-right">
-          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
+          <button class="topbar-link theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema"
+            title="Cambiar tema"></button>
           <a class="topbar-link" href="contacto.html">Anúnciate</a>
         </div>
       </div>
@@ -100,10 +107,16 @@
 
   <!-- TOP -->
   <section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
-    <span class="ad__label">Publicidad</span>
+    <span class="anx-ad-label">Publicidad</span>
     <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
       <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
     </a>
+    <!-- Andes Network Info -->
+    <div class="anx-ad-info">
+      <span>Gestionado por Andes Network Media</span>
+      <span style="color:var(--border);">|</span>
+      <a href="https://andesnetwork.media" target="_blank" class="anx-external-link">Anunciar</a>
+    </div>
   </section>
 
   <main class="page">
@@ -111,7 +124,8 @@
 
       <div class="section-title">
         <h2>Cultura</h2>
-        <p>Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Usa el buscador para encontrar temas rápido.</p>
+        <p>Eventos, arte, tradición y vida cultural de Cuenca y Ecuador. Usa el buscador para encontrar temas rápido.
+        </p>
       </div>
 
       <div class="toolbar" role="region" aria-label="Búsqueda y filtros">
@@ -158,19 +172,26 @@
     <aside class="sidebar">
       <div class="sidebar-box cta-card">
         <h3>¿Quieres anunciarte?</h3>
-        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.</p>
+        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.
+        </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
-          <a class="btn" href="contacto.html">Ver ejemplos</a>
+          <a class="btn btn-primary" href="https://andesnetwork.media" target="_blank" rel="noopener">Pedir paquete</a>
+          <a class="btn" href="https://andesnetwork.media" target="_blank" rel="noopener">Ver ejemplos</a>
         </div>
       </div>
 
       <!-- SIDEBAR -->
       <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
-        <span class="ad__label">Publicidad</span>
+        <span class="anx-ad-label">Publicidad</span>
         <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
           <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
         </a>
+        <!-- Andes Network Info -->
+        <div class="anx-ad-info">
+          <span>Gestionado por Andes Network Media</span>
+          <span style="color:var(--border);">|</span>
+          <a href="https://andesnetwork.media" target="_blank" class="anx-external-link">Anunciar</a>
+        </div>
       </div>
 
       <div class="sidebar-box">
@@ -231,34 +252,49 @@
       <div class="footer-column">
         <h3>Redes Sociales</h3>
         <div class="social-row">
-          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z"/></svg>
+          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener"
+            aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z" />
+            </svg>
             <span>Facebook</span>
           </a>
 
           <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z" />
+            </svg>
             <span>X</span>
           </a>
 
-          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z"/></svg>
+          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener"
+            aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z" />
+            </svg>
             <span>TikTok</span>
           </a>
         </div>
       </div>
 
-    <div class="footer-column">
-      <h3>Soporte</h3>
-      <a class="btn btn-primary"
-        href="https://t.me/CholofinoSoporteBot?start=web"
-        target="_blank" rel="noopener noreferrer">
-        Soporte por Telegram
-      </a>
-      <p class="muted" style="margin-top:10px;">
-        O búscanos como: <strong>@CholofinoSoporteBot</strong>
-      </p>
+      <div class="footer-column">
+        <h3>Soporte</h3>
+        <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web" target="_blank"
+          rel="noopener noreferrer">
+          Soporte por Telegram
+        </a>
+        <p class="muted" style="margin-top:10px;">
+          O búscanos como: <strong>@CholofinoSoporteBot</strong>
+        </p>
+      </div>
     </div>
+    <!-- Disclaimer Andes Network Media -->
+    <div class="anx-footer-disclaimer">
+      <span class="anx-footer-text">La pauta comercial es gestionada por <strong>Andes Network Media</strong>.</span>
+      <span class="anx-footer-text">La operación editorial de Cholofino es independiente.</span>
     </div>
   </footer>
 
@@ -266,11 +302,5 @@
 
   <script type="module" src="js/app.js"></script>
 </body>
+
 </html>
-
-
-
-
-
-
-

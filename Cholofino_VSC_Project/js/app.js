@@ -92,6 +92,26 @@ function initScrollReveal() {
   };
 }
 
+/**
+ * ✅ Utility: Lazy Init Feature
+ * Runs a callback when the target element enters the viewport.
+ */
+function lazyInit(selector, callback, options = { threshold: 0.01, rootMargin: "100px" }) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        obs.disconnect();
+        callback(el);
+      }
+    });
+  }, options);
+
+  obs.observe(el);
+}
+
 const qs = (s, r = document) => r.querySelector(s);
 const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
 const txt = (v) => (v == null ? "" : String(v));
@@ -1796,7 +1816,11 @@ function boot() {
 
   // Priority 2: Data & Integrations (Weather, Notifications, Sponsors)
   scheduleTask(() => {
-    initWeather();         // 🌤️ Neural Geo-Location
+    // 🌤️ Weather: Lazy Loaded (Only if visible or close)
+    lazyInit("#weatherPill", () => {
+      initWeather();
+    });
+
     initNotifications();   // 🔔 Pulse System
 
     try {

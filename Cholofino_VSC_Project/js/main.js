@@ -1,7 +1,9 @@
-// js/main.js
 import { initToastGlobal } from "./lib/toast.js";
 import { initMobileCtas } from "./features/mobileCtas.js";
+import { initReadingProgress } from "./features/readingProgress.js";
 import { Security } from "./core/security.js";
+
+import { initSmartEmbeds } from "./features/smartEmbed.js"; // Feature: Smart Embeds
 
 const CFG = {
   facebookUrl: "https://www.facebook.com/TU_PAGINA_AQUI",
@@ -22,6 +24,8 @@ onReady(() => {
   window.__CF_MAIN__ = true;
 
   initToastGlobal();
+  initReadingProgress(); // Feature: Barra de lectura pro
+  initSmartEmbeds(); // Feature: Smart Embeds (OEmbed)
 
   initMobileCtas({
     facebookUrl: CFG.facebookUrl,

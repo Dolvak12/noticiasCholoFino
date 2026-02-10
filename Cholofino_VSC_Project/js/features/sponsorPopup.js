@@ -262,6 +262,12 @@ function ensureOverlay() {
           </div>
 
           <div class="modal-actions" id="spActions"></div>
+
+          <!-- Andes Network Branding -->
+          <div class="anx-popup-managed">
+            Gestionado por Andes Network Media <span style="margin:0 4px;color:var(--border);">|</span>
+            <a href="https://andesnetwork.media" target="_blank" rel="noopener">Anunciar</a>
+          </div>
         </div>
       </div>
     </div>

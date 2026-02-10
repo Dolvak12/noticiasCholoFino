@@ -427,3 +427,89 @@ img {
   text-rendering: optimizeSpeed;
   /* Minor text boost near images */
 }
+
+/* =========================================================
+   ANDES NETWORK MEDIA INTEGRATION (ANX)
+   - Nuevas clases aisladas para evitar conflictos
+========================================================= */
+
+/* Etiqueta discreta encima o debajo del ad */
+.anx-ad-label {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  opacity: 0.7;
+  font-weight: 700;
+}
+
+/* Contenedor de info comercial (debajo del ad) */
+.anx-ad-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.3;
+  justify-content: center;
+  /* Centrado por defecto en sidebar/top */
+}
+
+.anx-ad-info span {
+  opacity: 0.8;
+}
+
+/* Link "Anunciar" */
+.anx-external-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.anx-external-link:hover {
+  border-bottom-color: var(--primary);
+}
+
+/* Disclaimer en Footer */
+.anx-footer-disclaimer {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+  opacity: 0.8;
+}
+
+.anx-footer-text {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Identificación en Popups */
+.anx-popup-managed {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  opacity: 0.8;
+  width: 100%;
+}
+
+.anx-popup-managed a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.anx-popup-managed a:hover {
+  text-decoration: underline;
+}
