@@ -292,12 +292,18 @@ function ensureOverlay() {
 
 function open() {
   const overlay = ensureOverlay();
+  const wasOpen = overlay.classList.contains("is-open");
+
   overlay.classList.add("is-open");
   overlay.setAttribute("aria-hidden", "false");
 
-  __prevBodyOverflow = document.body.style.overflow || "";
-  document.body.style.overflow = "hidden";
-  document.body.classList.add("modal-open");
+  // ✅ FIX: Solo capturamos overflow si NO estaba ya abierto este overlay.
+  // Evita bug de "freeze" si se fuerza apertura (doble click) y se sobreescribe __prevBodyOverflow con "hidden".
+  if (!wasOpen) {
+    __prevBodyOverflow = document.body.style.overflow || "";
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
+  }
 
   window.__CF_SPONSOR_OPENED__ = true;
 

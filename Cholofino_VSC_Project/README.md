@@ -94,6 +94,7 @@ Para subir noticias, usa el **Panel de Control (God Mode)**.
 ---
 
 ## 📝 Notas de Versión
+- **v4.1 (Mobile Polish)**: Corrección crítica de layout en embed gate móvil (TikTok), branding Andes Network Media.
 - **v4.0 (Golden Release)**: Restauración de seguridad, Inyector JSON manual, PWA finalizada.
 - **v3.5 (Growth Engine)**: SEO avanzado, Analytics, soporte YouTube Shorts, Sitemap automático.
 - **v3.0**: Auditoría completa, fixes de rendimiento, PWA nativa.

@@ -1,4 +1,3 @@
-<!-- politica.html (ARREGLADO con el patrón TOP + SIDEBAR, sin duplicados ni etiquetas sueltas) -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -14,13 +13,15 @@
   <title>Política - Cholofino Noticias</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
 
-  <meta name="description" content="Noticias políticas con contexto: qué pasó, por qué importa y qué sigue." />
+  <meta name="description"
+    content="Noticias políticas de Ecuador con contexto: análisis, decisiones y todo lo que mueve al país." />
 
   <meta property="og:site_name" content="Cholofino Noticias">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
   <meta property="og:title" content="Política - Cholofino Noticias">
-  <meta property="og:description" content="Noticias políticas con contexto: qué pasó, por qué importa y qué sigue.">
+  <meta property="og:description"
+    content="Noticias políticas de Ecuador con contexto: análisis, decisiones y todo lo que mueve al país.">
   <meta property="og:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
   <meta property="og:image:alt" content="Cholofino Noticias">
   <meta property="og:url" content="https://cholofino.netlify.app/politica.html">
@@ -28,7 +29,8 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Política - Cholofino Noticias">
-  <meta name="twitter:description" content="Noticias políticas con contexto: qué pasó, por qué importa y qué sigue.">
+  <meta name="twitter:description"
+    content="Noticias políticas de Ecuador con contexto: análisis, decisiones y todo lo que mueve al país.">
   <meta name="twitter:image" content="https://cholofino.netlify.app/assets/img/choloFinoLogo.png">
 
   <link rel="stylesheet" href="css/base.css">
@@ -38,6 +40,7 @@
   <link rel="stylesheet" href="css/overrides-ui.css">
   <link rel="stylesheet" href="css/overrides-fixes.css">
   <link rel="stylesheet" href="css/overrides-pages.css">
+
 
 
   <script>
@@ -69,7 +72,7 @@
             Última hora: <span id="tickerText">—</span>
           </span>
 
-          <span class="topbar-pill">Ecuador</span>
+          <span class="topbar-pill">Quito•Ecuador</span>
         </div>
 
         <div class="topbar-right">
@@ -97,3 +100,240 @@
         <a href="politica.html">Política</a>
         <a href="negocios.html">Negocios</a>
         <a href="deportes.html">Deportes</a>
+        <a href="cultura.html">Cultura</a>
+        <a href="contacto.html">Anúnciate</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- TOP (✅ con data-ad-slot="top") -->
+  <section class="ad ad--top" data-ad-slot="top" aria-label="Publicidad">
+    <span class="anx-ad-label">Publicidad</span>
+    <a class="ad__box ad__box--contain" href="#" target="_blank" rel="noopener">
+      <img src="assets/img/choloFinoLogo.png" alt="Espacio publicitario">
+    </a>
+    <!-- Andes Network Info -->
+    <div class="anx-ad-info">
+      <span>Gestionado por Andes Network Media</span>
+      <span style="color:var(--border);">|</span>
+      <a href="https://andesnetwork.media" target="_blank" class="anx-external-link">Anunciar</a>
+    </div>
+  </section>
+
+  <main class="page">
+    <section class="content">
+
+      <div class="section-title">
+        <h2>Política</h2>
+        <p>Análisis, decisiones y todo lo que mueve al país. Usa el buscador para encontrar temas rápido.</p>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Búsqueda y filtros">
+        <div class="tool">
+          <label for="q">Buscar</label>
+          <input id="q" class="input" type="search" placeholder="Ej: asamblea, presidente, decreto, elecciones..." />
+        </div>
+
+        <div class="tool">
+          <label for="zone">Zona</label>
+          <select id="zone" class="select">
+            <option>Todos</option>
+            <option>Cuenca</option>
+            <option>Ecuador</option>
+          </select>
+        </div>
+
+        <div class="tool">
+          <label for="sort">Orden</label>
+          <select id="sort" class="select">
+            <option value="new">Más recientes</option>
+            <option value="old">Más antiguas</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="btnReset" class="btn" type="button">Limpiar</button>
+          <a href="contacto.html" class="btn btn-primary">Anúnciate</a>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+
+      <div class="pager hide" id="pager">
+        <div class="pager-left" id="pagerInfo">Mostrando 1–6</div>
+        <div class="pager-right">
+          <button class="btn" id="btnPrev" type="button">Anterior</button>
+          <div class="modal-header">
+            <h3 id="modalTitleSmall">Detalle</h3>
+            <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
+          </div>
+
+          <div class="modal-body">
+            <div class="modal-video modal-media" id="modalVideoContainer">
+              <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Contenido">
+              <video id="modalVideo" controls preload="none" style="display:none;">
+                <source id="modalVideoSource" src="" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+              </video>
+            </div>
+
+            <div class="modal-info">
+              <h2 id="modalTitle">Detalle de la noticia</h2>
+              <div class="meta" id="modalMeta"></div>
+              <p id="modalText" class="news-content">Contenido...</p>
+
+              <div class="modal-actions">
+                <button class="btn" id="modalShare" type="button">Compartir</button>
+                <button class="btn" id="modalCopy" type="button">Copiar link</button>
+                <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- 1. PUBLICIDAD (Primero) -->
+      <div class="ad ad--sidebar" data-ad-slot="sidebar" aria-label="Publicidad">
+        <span class="anx-ad-label">Publicidad</span>
+        <!-- Carousel Track -->
+        <div class="ad-carousel-track">
+          <!-- Item 1 -->
+          <a class="ad-item ad__box ad__box--contain"
+            href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+            target="_blank" rel="noopener" aria-label="Contactar TecÑaño Solutions">
+            <img src="assets/img/sponsors/tecnano-banner.png" alt="TecÑaño Solutions - Creamos tu asistente IA 24/7"
+              width="300" height="250" style="width:100%; height:auto; display:block;">
+          </a>
+        </div>
+        <!-- Andes Network Info -->
+        <div class="anx-ad-info">
+          <span>Gestionado por Andes Network Media</span>
+          <span style="color:var(--border);">|</span>
+          <a href="https://andesnetwork.media" target="_blank" class="anx-external-link">Anunciar</a>
+        </div>
+      </div>
+
+      <!-- 2. PATROCINADORES (Segundo) -->
+      <div class="sidebar-box">
+        <h3>Patrocinadores</h3>
+        <div class="sponsor-logos">
+          <a href="https://wa.me/593999999999?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20o%20una%20pagina%20web.%20%C2%BFMe%20das%20info%3F"
+            target="_blank" rel="noopener"><img src="assets/img/sponsors/tecnano-icon.png" alt="TecÑaño Solutions"
+              loading="lazy" decoding="async"><span class="sponsor-name">TecÑaño Solutions</span></a>
+          <a href="index.html" target="_blank" rel="noopener"><img src="assets/img/sponsors/choloFino-icon.png"
+              alt="Cholofino" loading="lazy" decoding="async"><span class="sponsor-name">Cholofino</span></a>
+        </div>
+      </div>
+
+      <!-- 3. DO WANT TO ADVERTISE? (Tercero) -->
+      <div class="sidebar-box cta-card">
+        <h3>¿Quieres anunciarte?</h3>
+        <p>Tu marca puede aparecer en el banner superior, en el sidebar y/o como tarjeta patrocinada dentro del feed.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contacto.html">Pedir paquete</a>
+          <button class="btn" id="adExamplesBtn" type="button"
+            data-tiktok="https://www.tiktok.com/@cnteto_roblox/video/7581631730432363784">
+            Ver ejemplos
+          </button>
+        </div>
+
+        <div class="archive-box" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <h3>🏛️ Archivo Histórico</h3>
+          <select id="archiveSelect" class="form-select"
+            style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--surface);">
+            <option value="">Selecciona un mes...</option>
+            <option value="current">📍 Volver a Portada (Actual)</option>
+            <optgroup label="Archivos Disponibles">
+              <option value="2025-12">diciembre de 2025</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4. REPORTAR (Cuarto) -->
+      <div class="sidebar-box cta-card" style="border-left: 4px solid #229ED9;">
+        <h3>¿Viste algo?</h3>
+        <p>Reporta accidentes, denuncias o noticias de tu barrio directamente a nuestra redacción.</p>
+        <div class="cta-row">
+          <a class="btn" style="background:#229ED9; color:white; border:none;"
+            href="https://t.me/CholofinoSoporteBot?start=web_sidebar_reporte" target="_blank" rel="noopener noreferrer">
+            Enviar por Telegram
+          </a>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer>
+    <div class="footer-section">
+      <div class="footer-column">
+        <h3>Cholofino</h3>
+        <ul>
+          <li><a href="sobre.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="terminos.html">Términos y Condiciones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Redes Sociales</h3>
+        <div class="social-row">
+          <a class="social-link" href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener"
+            aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6H16.8V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.7v3h2.4v8h3.4z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a class="social-link" href="https://x.com/TU_CUENTA" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.2 4H4.4l13.4 16z" />
+            </svg>
+            <span>X</span>
+          </a>
+
+          <a class="social-link" href="https://www.tiktok.com/@TU_CUENTA" target="_blank" rel="noopener"
+            aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M16 2c.7 2.7 2.4 4.4 5 5v4.2c-2 0-3.7-.6-5-1.6V16c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.5 0 1 .1 1.5.2v4.5c-.5-.3-1-.4-1.5-.4-1.3 0-2.3 1-2.3 2.3S8.7 19 10 19s2.3-1 2.3-2.3V2H16z" />
+            </svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Soporte</h3>
+        <a class="btn btn-primary" href="https://t.me/CholofinoSoporteBot?start=web" target="_blank"
+          rel="noopener noreferrer">
+          Soporte por Telegram
+        </a>
+        <p class="muted" style="margin-top:10px;">
+          O búscanos como: <strong>@CholofinoSoporteBot</strong>
+        </p>
+      </div>
+    </div>
+    <!-- Disclaimer Andes Network Media -->
+    <div class="anx-footer-disclaimer">
+      <span class="anx-footer-text">La pauta comercial es gestionada por <strong>Andes Network
+          Media</strong>.</span>
+      <span class="anx-footer-text">La operación editorial de Cholofino es independiente.</span>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" title="Subir" type="button">↑</button>
+  <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

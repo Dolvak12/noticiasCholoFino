@@ -2016,14 +2016,17 @@ function initSponsorAutoPopupOnFirstInteraction() {
       const sAd1 = map.get(ID_AD_1);
       const sAd2 = map.get(ID_AD_2);
 
-      const showAndWait = (sponsor) => {
+      const showAndWait = async (sponsor) => {
+        if (!sponsor || !sponsor.active) return;
+
+        // ✅ FIX: Esperar a ver si realmente abrió
+        const opened = await initSponsorPopup({ force: true, sponsor: sponsor, cooldownMs: 0 });
+        if (!opened) return; // Si falló (ej. sin video/img), saltamos al siguiente
+
         return new Promise((resolve) => {
-          if (!sponsor || !sponsor.active) { resolve(); return; }
-          // Force true porque ya validamos nosotros la frecuencia arriba
-          initSponsorPopup({ force: true, sponsor: sponsor, cooldownMs: 0 });
           const onClosed = () => {
-            window.removeEventListener("cf:sponsor-closed", onClosed);
-            setTimeout(resolve, 300); // Respiro de 300ms entre anuncios (Elegante)
+            try { window.removeEventListener("cf:sponsor-closed", onClosed); } catch { }
+            setTimeout(resolve, 300); // Respiro de 300ms entre anuncios
           };
           window.addEventListener("cf:sponsor-closed", onClosed);
         });

@@ -296,10 +296,7 @@ main.page {
 }
 
 /* Legacy JS support (optional fallback) */
-body.is-searching main.page {
-  /* No longer blurring main.page to avoid blurring toolbar */
-  /* Kept empty or removed */
-}
+/* Legacy JS support (optional fallback) - Removed empty rule */
 
 .content {
   display: flex;
@@ -537,6 +534,7 @@ body.is-searching main.page {
 
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   /* ✅ máximo 2 líneas */
   -webkit-box-orient: vertical;
 }

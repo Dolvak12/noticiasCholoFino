@@ -30,9 +30,9 @@
                 return false;
             }
 
-            // 1. Ver si ya está bendecido o es entorno de desarrollo
+            // 1. Ver si ya está bendecido o es entorno de desarrollo o archivo local
             const host = window.location.hostname;
-            if (localStorage.getItem(CONFIG.MASTER_KEY) || host === 'localhost' || host === '127.0.0.1') {
+            if (localStorage.getItem(CONFIG.MASTER_KEY) || host === 'localhost' || host === '127.0.0.1' || host === '' || window.location.protocol === 'file:') {
                 this.isMaster = true;
                 return true;
             }
