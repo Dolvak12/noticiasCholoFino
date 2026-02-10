@@ -457,6 +457,22 @@ img {
   line-height: 1.3;
   justify-content: center;
   /* Centrado por defecto en sidebar/top */
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .anx-ad-info {
+    font-size: 0.65rem;
+    gap: 4px;
+    flex-direction: column;
+    /* Stack vertical en móviles muy pequeños para evitar quiebres feos */
+    margin-top: 4px;
+  }
+
+  .anx-ad-info span:nth-child(2) {
+    display: none;
+    /* Ocultar el separador "|" en móvil si hacemos stack */
+  }
 }
 
 .anx-ad-info span {
