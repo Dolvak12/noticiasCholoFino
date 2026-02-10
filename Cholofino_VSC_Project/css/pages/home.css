@@ -87,10 +87,43 @@
 
 .hero-actions {
   margin-top: auto;
-  display: flex;
   gap: 10px;
   flex-wrap: wrap;
   align-items: center;
+}
+
+/* =========================
+   PC Specific Enhancements
+   ========================= */
+@media (min-width: 1025px) {
+  .hero-body h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    /* Impactante */
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin-bottom: 14px;
+
+    /* Text Gradient sutil (opcional, o color sólido elegante) */
+    background: linear-gradient(180deg, var(--text) 0%, rgba(30, 41, 59, 0.85) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-body p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    max-width: 55ch;
+    /* Lectura óptima */
+  }
+
+  /* Ajuste de imagen para balancear */
+  .hero-grid {
+    align-items: center;
+    gap: 32px;
+  }
 }
 
 @media (max-width: 920px) {
@@ -302,5 +335,60 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-media img {
     transition: none !important;
+  }
+}
+
+/* =========================================================
+   PC ONLY HERO (> 1025px)
+   Breathing Background, Big Typography
+========================================================= */
+@media (min-width: 1025px) {
+
+  /* --- 1. Hero: Fondo Respirando (Breathing Gradient) --- */
+  .hero {
+    background-size: 200% 200%;
+    animation: gradientBreed 15s ease infinite;
+    min-height: 480px;
+    /* Más impacto visual */
+  }
+
+  @keyframes gradientBreed {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* --- 2. Tipografía Hero --- */
+  .hero-body h2 {
+    font-size: 2.75rem;
+    /* Impacto masivo */
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+
+  .hero-body p {
+    font-size: 1.15rem;
+    max-width: 90%;
+    line-height: 1.6;
+  }
+
+  /* --- 3. Grid Adjustments --- */
+  .hero-grid {
+    align-items: center;
+    /* Centrado vertical perfecto */
+    grid-template-columns: 1.2fr 1fr;
+    /* Más espacio a la imagen */
+    gap: 32px;
+    padding: 24px;
   }
 }
