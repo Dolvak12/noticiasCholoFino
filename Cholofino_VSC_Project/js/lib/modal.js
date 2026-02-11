@@ -708,7 +708,7 @@ export function createModalController({
                <img class="crypto-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${BTC_ADDR}" alt="QR">
                <div class="crypto-address-group">
                   <div class="crypto-label">Bitcoin (BTC)</div>
-                  <div class="crypto-address">${BTC_ADDR}</div>
+                  <div class="crypto-address" data-mg-protect="${BTC_ADDR}">${BTC_ADDR}</div>
                </div>
                <button class="crypto-copy-btn" title="Copiar">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>

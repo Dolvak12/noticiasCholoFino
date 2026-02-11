@@ -180,6 +180,32 @@
             }, { passive: false });
         },
 
+        // ☸️ Paso 5.5: Guardián del DOM (Integrity Check)
+        // Protege elementos críticos (como wallets) de ser editados en el DOM
+        initDomGuard() {
+            if (this.isMaster) return;
+
+            const config = { characterData: true, childList: true, subtree: true };
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((m) => {
+                    const target = m.target.nodeType === 3 ? m.target.parentNode : m.target;
+
+                    // Si el elemento tiene protección explícita
+                    if (target && target.hasAttribute && target.hasAttribute('data-mg-protect')) {
+                        const original = target.getAttribute('data-mg-protect');
+                        if (target.textContent.trim() !== original.trim()) {
+                            console.warn("☸️ Mahoraga: Intento de alteración detectado. Revirtiendo...");
+                            target.textContent = original;
+                            // Opcional: Castigo (reload)
+                            // location.reload(); 
+                        }
+                    }
+                });
+            });
+
+            observer.observe(document.body, config);
+        },
+
         // ☸️ Paso 5: Trampas de Shigemori
         initHoneypots() {
             if (this.isLegitCrawler()) return;
@@ -303,6 +329,7 @@
                 this.initHoneypots();
                 this.shadowLogic();
                 this.initInteractionDefense();
+                this.initDomGuard(); // 🛡️ INTEGRITY GUARD
                 this.initAntiDebug();
             };
 
