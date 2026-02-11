@@ -116,25 +116,30 @@ export function showSkeletons() {
 
 // Feature 11: Subtle Tilt (News Style)
 export function initSubtleTilt() {
+    let _tiltRAF = null;
     document.addEventListener('mousemove', (e) => {
-        const card = e.target.closest('.news-card');
-        if (!card) return;
+        if (_tiltRAF) return;
+        _tiltRAF = requestAnimationFrame(() => {
+            const card = e.target.closest('.news-card');
+            if (!card) { _tiltRAF = null; return; }
 
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
 
-        // Very subtle rotation (max 1.5 deg)
-        const w = rect.width;
-        const h = rect.height;
+            // Very subtle rotation (max 1.5 deg)
+            const w = rect.width;
+            const h = rect.height;
 
-        const px = (x / w) * 2 - 1;
-        const py = (y / h) * 2 - 1;
+            const px = (x / w) * 2 - 1;
+            const py = (y / h) * 2 - 1;
 
-        const rX = py * -1.5;
-        const rY = px * 1.5;
+            const rX = py * -1.5;
+            const rY = px * 1.5;
 
-        card.style.transform = `perspective(1000px) rotateX(${rX}deg) rotateY(${rY}deg) scale(1.02)`;
+            card.style.transform = `perspective(1000px) rotateX(${rX}deg) rotateY(${rY}deg) scale(1.02)`;
+            _tiltRAF = null;
+        });
     });
 
     document.addEventListener('mouseout', (e) => {

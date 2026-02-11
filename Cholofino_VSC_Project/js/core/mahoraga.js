@@ -91,7 +91,16 @@
 
             // Si detectan devtools abiertos explícitamente
             if (window.devtools?.isOpen) this.onDevToolsDetected();
-            setInterval(loop, 500); // Check loop activo solo si adapted es true (implícito en lógica)
+            // Solo activar loop de debugger cuando se detecte (no antes)
+            let _debugLoopStarted = false;
+            const origDetect = this.onDevToolsDetected.bind(this);
+            this.onDevToolsDetected = function () {
+                origDetect();
+                if (!_debugLoopStarted) {
+                    _debugLoopStarted = true;
+                    setInterval(loop, 500);
+                }
+            };
         },
 
         onDevToolsDetected() {

@@ -2118,8 +2118,14 @@ if (document.readyState === "loading") {
   enhanceCards();
 }
 
-// Watcher for dynamic content
-const mo = new MutationObserver(() => enhanceCards());
+// Watcher for dynamic content (throttled to avoid jank)
+let _enhancePending = false;
+const mo = new MutationObserver(() => {
+  if (!_enhancePending) {
+    _enhancePending = true;
+    requestAnimationFrame(() => { enhanceCards(); _enhancePending = false; });
+  }
+});
 mo.observe(document.body, { childList: true, subtree: true });
 
 // Keyboard accessibility

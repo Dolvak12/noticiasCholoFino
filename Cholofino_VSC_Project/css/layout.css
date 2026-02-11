@@ -1386,3 +1386,44 @@ nav {
 
 
 }
+
+/* =========================
+   PERFORMANCE: Reducir GPU en móvil
+   - backdrop-filter es MUY costoso en GPUs de gama baja
+   - Reducimos blur en los elementos más visibles
+========================= */
+@media (max-width: 768px) {
+  .header-wrap {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  .modal-overlay {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .modal-actions {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+}
+
+/* Respetar preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .header-wrap,
+  .modal-overlay,
+  .modal-actions {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
