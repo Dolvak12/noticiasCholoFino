@@ -17,7 +17,7 @@ const ASSETS = [
     "./js/core/embedGate.js",
     "./js/features/notifications.js",
     "./js/features/uiImprovements.js",
-    "./assets/img/choloFinoLogo.png"
+    "./assets/img/choloFinoLogo.webp"
 ];
 
 // 1. INSTALL: Cache core assets

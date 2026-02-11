@@ -22,7 +22,7 @@ function pickCreative(s) {
     norm(s?.image) ||
     norm(s?.logo) ||
     norm(s?.thumbnail) ||
-    "assets/img/choloFinoLogo.png"
+    "assets/img/choloFinoLogo.webp"
   ).replace(/\\/g, "/");
 }
 
@@ -127,9 +127,9 @@ export async function fetchConfig({ force = false } = {}) {
           "tier": "premium",
           "active": false,
           "hidden": true,
-          "image": "assets/img/choloFinoLogo.png",
-          "popupImage": "assets/img/choloFinoLogo.png",
-          "logo": "assets/img/choloFinoLogo.png",
+          "image": "assets/img/choloFinoLogo.webp",
+          "popupImage": "assets/img/choloFinoLogo.webp",
+          "logo": "assets/img/choloFinoLogo.webp",
           "ctaText": "Contáctanos",
           "ctaLink": "contacto.html",
           "headline": "Espacio Disponible",
@@ -142,7 +142,7 @@ export async function fetchConfig({ force = false } = {}) {
           "active": true,
           "hidden": true,
           "image": "assets/img/sponsors/cholofino-popup.webp",
-          "logo": "assets/img/sponsors/choloFino-icon.png",
+          "logo": "assets/img/sponsors/choloFino-icon.webp",
           "ctaText": "Ver Ultima Noticia",
           "ctaLink": "index.html",
           "headline": "Tu sitio de noticias",
@@ -328,9 +328,9 @@ function paintAd(host, sponsor) {
     a.appendChild(img);
   }
 
-  img.src = sponsor.image || "assets/img/choloFinoLogo.png";
+  img.src = sponsor.image || "assets/img/choloFinoLogo.webp";
   img.alt = sponsor.name || "Sponsor";
-  img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+  img.onerror = () => (img.src = "assets/img/choloFinoLogo.webp");
 
   // ✅ SANEAR HREF (NO ROMPE: si era válido, sigue igual)
   const rawHref = sponsor.ctaLink || sponsor.website || "";

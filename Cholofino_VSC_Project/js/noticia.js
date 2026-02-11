@@ -146,7 +146,7 @@ function pickSeoPoster(news) {
 
   // 2. Fallback SEO: "Carátula Fantasma" (SEO Cover)
   // Esta es la imagen 1200x675 que Google Discover AMA.
-  return "assets/img/seo_cover.jpg";
+  return "assets/img/seo_cover.webp";
 }
 
 function pickUiPoster(news) {
@@ -250,7 +250,7 @@ function renderMedia(host, news) {
 
       // embeds (esto vive en embedGate; host está dedicado)
       const media = detectMedia(videoUrlRaw, news?.tiktokId);
-      renderEmbedGate(host, media, { title: news?.titulo || "Video", poster: uiPoster || "assets/img/choloFinoLogo.png" });
+      renderEmbedGate(host, media, { title: news?.titulo || "Video", poster: uiPoster || "assets/img/choloFinoLogo.webp" });
       return;
     }
     // si videoUrl es "", continúa al fallback de imagen
@@ -264,7 +264,7 @@ function renderMedia(host, news) {
     img.alt = news?.titulo || "Noticia";
     img.loading = "eager";
     img.decoding = "async";
-    img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+    img.onerror = () => (img.src = "assets/img/choloFinoLogo.webp");
     host.appendChild(img);
   } else {
     // Si no hay video ni imagen real, NO renderizamos nada en el body (limpio)
@@ -366,7 +366,7 @@ function setJsonLd(news, posterUrl) {
         name: "Cholofino Noticias",
         logo: {
           "@type": "ImageObject",
-          url: "assets/img/choloFinoLogo.png",
+          url: "assets/img/choloFinoLogo.webp",
         },
       },
     };

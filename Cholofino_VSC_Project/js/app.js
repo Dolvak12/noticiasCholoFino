@@ -144,9 +144,9 @@ function pickPoster(n) {
     n?.thumbnail ||
     n?.poster ||
     n?.imagen ||
-    "assets/img/choloFinoLogo.png";
+    "assets/img/choloFinoLogo.webp";
 
-  return norm(p).replace(/\\/g, "/") || "assets/img/choloFinoLogo.png";
+  return norm(p).replace(/\\/g, "/") || "assets/img/choloFinoLogo.webp";
 }
 
 
@@ -265,7 +265,7 @@ function ensureModalMarkup() {
 
       <div class="modal-body">
         <div class="modal-video modal-media" id="modalVideoContainer">
-          <img id="modalImg" src="assets/img/choloFinoLogo.png" alt="Contenido">
+          <img id="modalImg" src="assets/img/choloFinoLogo.webp" alt="Contenido">
           <video id="modalVideo" controls preload="none" style="display:none;">
             <source id="modalVideoSource" src="" type="video/mp4">
             Tu navegador no soporta la reproducción de video.
@@ -336,7 +336,7 @@ async function fillSponsorLogos() {
     host.innerHTML = "";
 
     const pickTileImg = (s) =>
-      normalizePath(s.logo || s.thumbnail || s.image || "assets/img/choloFinoLogo.png");
+      normalizePath(s.logo || s.thumbnail || s.image || "assets/img/choloFinoLogo.webp");
 
     slots.forEach((s) => {
       const a = document.createElement("a");
@@ -349,7 +349,7 @@ async function fillSponsorLogos() {
       img.alt = s.name || "Sponsor";
       img.loading = "lazy";
       img.decoding = "async";
-      img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+      img.onerror = () => (img.src = "assets/img/choloFinoLogo.webp");
       a.appendChild(img);
 
       const name = document.createElement("span");
@@ -559,13 +559,13 @@ function buildCard(n) {
   el.innerHTML = `
     <div class="news-media media-preview">
       <img class="media-fallback"
-        src="assets/img/choloFinoLogo.png"
+        src="assets/img/choloFinoLogo.webp"
         alt="${title || "Noticia"}"
         width="640" height="360"
         loading="lazy"
         decoding="async"
         fetchpriority="low"
-        onerror="this.src='assets/img/choloFinoLogo.png'">
+        onerror="this.src='assets/img/choloFinoLogo.webp'">
 
       <div class="media-embed" data-role="preview" aria-hidden="true"></div>
 
@@ -700,7 +700,7 @@ function renderHero(items) {
     heroImg.width = 1200; // Aspect ratio hint
     heroImg.height = 675; // 16:9
     heroImg.classList.add("media-fallback");
-    heroImg.onerror = () => (heroImg.src = "assets/img/choloFinoLogo.png");
+    heroImg.onerror = () => (heroImg.src = "assets/img/choloFinoLogo.webp");
   }
 
   // ✅ Preview del HERO: solo por scroll (ver función reemplazada abajo)
@@ -1319,7 +1319,7 @@ function mountArticleMedia(host, news) {
   const img = document.createElement("img");
   img.src = poster;
   img.alt = news?.titulo || "Noticia";
-  img.onerror = () => (img.src = "assets/img/choloFinoLogo.png");
+  img.onerror = () => (img.src = "assets/img/choloFinoLogo.webp");
   host.appendChild(img);
 }
 
@@ -1336,7 +1336,7 @@ async function initArticlePage(items) {
     if (titleEl) titleEl.textContent = "Noticia no especificada";
     if (textEl) textEl.textContent = "Falta el parámetro ?n=ID (o ?id=ID) en la URL.";
     if (metaEl) metaEl.textContent = "";
-    if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.png" });
+    if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.webp" });
     return;
   }
 
@@ -1360,7 +1360,7 @@ async function initArticlePage(items) {
     if (titleEl) titleEl.textContent = "Noticia no encontrada";
     if (textEl) textEl.textContent = `No existe una noticia con id="${id}" en el feed ni en archivo.`;
     if (metaEl) metaEl.textContent = "";
-    if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.png" });
+    if (host) mountArticleMedia(host, { imagen: "assets/img/choloFinoLogo.webp" });
     return;
   }
 

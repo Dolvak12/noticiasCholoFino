@@ -61,13 +61,13 @@ export function initHero({ items, onOpen }) {
 
   // Imagen
   if (heroImg) {
-    heroImg.src = n.imagen || "assets/img/choloFinoLogo.png";
+    heroImg.src = n.imagen || "assets/img/choloFinoLogo.webp";
     heroImg.alt = n.titulo || "Noticia principal";
     heroImg.loading = "eager";
     heroImg.decoding = "async";
     heroImg.setAttribute("fetchpriority", "high");
     heroImg.onerror = () => {
-      heroImg.src = "assets/img/choloFinoLogo.png";
+      heroImg.src = "assets/img/choloFinoLogo.webp";
     };
   }
 

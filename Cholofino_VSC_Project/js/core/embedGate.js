@@ -200,7 +200,7 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
     cover.addEventListener(
       "error",
       () => {
-        const fallback = "assets/img/choloFinoLogo.png";
+        const fallback = "assets/img/choloFinoLogo.webp";
         if (cover.getAttribute("data-fallback") === "1") {
           cover.remove();
           return;

@@ -213,7 +213,7 @@ function buildTelLink(raw) {
 }
 
 function pickPoster(news) {
-  const FALLBACK = "assets/img/choloFinoLogo.png";
+  const FALLBACK = "assets/img/choloFinoLogo.webp";
 
   // Solo permitimos imágenes “pesadas” en ADS/sponsor (si tú quieres).
   const isAd = !!(news?.__isAd || news?.esPatrocinado);
@@ -436,11 +436,11 @@ export function createModalController({
         sponsor.cardLogo ||
         sponsor.logo ||
         sponsor.image ||
-        "assets/img/choloFinoLogo.png";
+        "assets/img/choloFinoLogo.webp";
 
       const logo =
         safeUrl(logoRaw, { allowRelative: true }) ||
-        "assets/img/choloFinoLogo.png";
+        "assets/img/choloFinoLogo.webp";
 
       sponsorInfoBox.style.display = "block";
       sponsorInfoBox.innerHTML = `
@@ -449,7 +449,7 @@ export function createModalController({
             <img class="sponsor-logo"
                  src="${escapeHtml(logo)}"
                  alt="${escapeHtml(sponsor.name || "Patrocinador")}"
-                 onerror="this.src='assets/img/choloFinoLogo.png'">
+                 onerror="this.src='assets/img/choloFinoLogo.webp'">
             <div>
               <div class="sponsor-name">${escapeHtml(
         sponsor.name || "Patrocinador"
@@ -722,7 +722,7 @@ export function createModalController({
       img.alt = news.titulo || "Noticia";
       img.style.display = "block";
       img.onerror = () => {
-        img.src = "assets/img/choloFinoLogo.png";
+        img.src = "assets/img/choloFinoLogo.webp";
       };
     }
 
@@ -790,7 +790,7 @@ export function createModalController({
       autor: "",
       fechaISO: "",
       actualizadoISO: "",
-      imagen: "assets/img/choloFinoLogo.png",
+      imagen: "assets/img/choloFinoLogo.webp",
       hideCta: false,
       ctaTexto,
       ctaLink,
@@ -876,7 +876,7 @@ export function createModalController({
               sponsor.popupImage ||
               sponsor.image ||
               sponsor.logo ||
-              "assets/img/choloFinoLogo.png",
+              "assets/img/choloFinoLogo.webp",
             hideCta: true,
             ctaTexto: sponsor.ctaText || "",
             ctaLink: sponsor.ctaLink || "",
@@ -913,7 +913,7 @@ export function createModalController({
         sponsor.popupImage ||
         sponsor.image ||
         sponsor.logo ||
-        "assets/img/choloFinoLogo.png",
+        "assets/img/choloFinoLogo.webp",
       hideCta: true,
       ctaTexto: sponsor.ctaText || "",
       ctaLink: sponsor.ctaLink || "",

@@ -170,7 +170,7 @@ function requestPermission() {
 
             new Notification("✅ Alertas Activadas", {
                 body: "Te avisaremos cuando ocurra algo importante en Cuenca.",
-                icon: "assets/img/choloFinoLogo.png",
+                icon: "assets/img/choloFinoLogo.webp",
             });
             startWatchman();
             updateBellIcon();
@@ -222,7 +222,7 @@ function sendNotification(item) {
     if (document.hidden && Notification.permission === "granted") {
         const n = new Notification(`🚨 ${item.badge || 'Última Hora'}`, {
             body: item.titulo,
-            icon: "assets/img/choloFinoLogo.png",
+            icon: "assets/img/choloFinoLogo.webp",
             image: item.imagen,
             tag: item.id,
             requireInteraction: true

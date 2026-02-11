@@ -19,7 +19,7 @@ import { getSponsorForSlot } from "../data/sponsorService.js";
 
 const LS_KEY = "cholofino.sponsorPopup.lastShown";
 const DEFAULT_COOLDOWN_MS = 24 * 60 * 60 * 1000;
-const FALLBACK_IMG = "assets/img/choloFinoLogo.png";
+const FALLBACK_IMG = "assets/img/choloFinoLogo.webp";
 
 // ✅ parámetros internos de artículos
 const ARTICLE_PAGE = "noticia.html";

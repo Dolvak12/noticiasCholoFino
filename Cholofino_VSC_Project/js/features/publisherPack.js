@@ -38,7 +38,7 @@ export function updateSEO(news) {
 
     const title = news.titulo || "Cholofino - Noticias";
     const desc = news.resumen || news.summary || "Noticias de Cuenca y Ecuador.";
-    const img = news.imagen || news.image || "assets/img/choloFinoLogo.png";
+    const img = news.imagen || news.image || "assets/img/choloFinoLogo.webp";
     const url = `${window.location.origin}${window.location.pathname}?n=${news.id}`;
 
     // 1. Title
