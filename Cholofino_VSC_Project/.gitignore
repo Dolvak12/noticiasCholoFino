@@ -19,3 +19,5 @@ keys.json
 rekey_gatekeeper.js
 inject_payload.js
 payload.txt
+generate_hash.js
+js/admin/temp_encrypt.js
