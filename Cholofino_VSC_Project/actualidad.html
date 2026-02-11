@@ -11,7 +11,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Actualidad - Cholofino Noticias</title>
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="assets/img/choloFinoLogo.webp?v=2" type="image/webp">
+  <link rel="icon" href="assets/img/choloFinoLogo.webp?v=2" sizes="192x192" type="image/webp">
+  <link rel="apple-touch-icon" href="assets/img/choloFinoLogo.webp?v=2">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 
   <meta name="description"
     content="Actualidad de Cuenca, Quito, Guayaquil y Ecuador. Noticias recientes con contexto." />
@@ -72,7 +80,9 @@
             Última hora: <span id="tickerText">—</span>
           </span>
 
-          <span class="topbar-pill">Quito•Ecuador</span>
+          <span class="topbar-pill" id="weatherPill" role="button" tabindex="0" title="Clic para actualizar ubicación">
+            <span id="weatherIcon">📍</span> <span id="weatherText">Ecuador</span>
+          </span>
         </div>
 
         <div class="topbar-right">
@@ -163,32 +173,7 @@
         <div class="pager-left" id="pagerInfo">Mostrando 1–6</div>
         <div class="pager-right">
           <button class="btn" id="btnPrev" type="button">Anterior</button>
-          <div class="modal-header">
-            <h3 id="modalTitleSmall">Detalle</h3>
-            <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
-          </div>
-
-          <div class="modal-body">
-            <div class="modal-video modal-media" id="modalVideoContainer">
-              <img id="modalImg" src="assets/img/choloFinoLogo.webp" alt="Contenido">
-              <video id="modalVideo" controls preload="none" style="display:none;">
-                <source id="modalVideoSource" src="" type="video/mp4">
-                Tu navegador no soporta la reproducción de video.
-              </video>
-            </div>
-
-            <div class="modal-info">
-              <h2 id="modalTitle">Detalle de la noticia</h2>
-              <div class="meta" id="modalMeta"></div>
-              <p id="modalText" class="news-content">Contenido...</p>
-
-              <div class="modal-actions">
-                <button class="btn" id="modalShare" type="button">Compartir</button>
-                <button class="btn" id="modalCopy" type="button">Copiar link</button>
-                <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Acción</a>
-              </div>
-            </div>
-          </div>
+          <button class="btn" id="btnNext" type="button">Siguiente</button>
         </div>
       </div>
     </section>
@@ -332,6 +317,52 @@
   </footer>
 
   <button id="scrollTopBtn" title="Subir" type="button">↑</button>
+
+  <!-- ========== MODAL (POPUP) ========== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
+      <div class="modal-header">
+        <h3 id="modalTitleSmall">Detalle</h3>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-video modal-media" id="modalVideoContainer">
+          <img id="modalImg" src="assets/img/choloFinoLogo.webp" alt="Contenido" decoding="async">
+          <video id="modalVideo" controls preload="none" style="display:none;">
+            <source id="modalVideoSource" src="" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+          </video>
+        </div>
+        <div class="modal-info">
+          <h2 id="modalTitle">Detalle de la noticia</h2>
+          <div class="meta" id="modalMeta"></div>
+
+          <div id="modalTrust" class="trust-block"></div>
+
+          <div id="modalText" class="news-content">Contenido...</div>
+
+          <div class="modal-map" id="modalMap" style="display:none;"></div>
+          <div id="modalSponsorExtras"></div>
+
+          <div class="modal-actions" id="modalActions" style="display:none;"></div>
+
+          <div class="modal-actions sticky-actions">
+            <button class="btn" id="modalShare" type="button">Compartir</button>
+            <button class="btn" id="modalCopy" type="button">Copiar link</button>
+            <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Abrir noticia
+              completa</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" id="scrollHint">
+        <span>Sigue bajando</span>
+        <svg viewBox="0 0 24 24">
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="js/app.js"></script>
 
 </body>

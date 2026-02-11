@@ -1452,6 +1452,10 @@ body.modal-open {
 }
 
 .modal-overlay.is-open .modal-info p,
+.modal-overlay.is-open .modal-info .news-content,
+.modal-overlay.is-open .modal-info .trust-block,
+.modal-overlay.is-open .modal-info .modal-map,
+.modal-overlay.is-open .modal-info #modalSponsorExtras,
 .modal-overlay.is-open .modal-info .modal-article-content {
   opacity: 1;
   transform: translateY(0);
@@ -1502,20 +1506,7 @@ html {
 }
 
 /* FADE EFFECT: Sticky gradient at bottom of scroll area */
-.modal.can-scroll .modal-info::after {
-  content: "";
-  position: sticky;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent 0%, var(--surface) 90%);
-  pointer-events: none;
-  z-index: 15;
-  display: block;
-  margin-top: -120px;
-  /* Pull back */
-}
+/* FADE EFFECT: Sticky gradient at bottom of scroll area - REMOVED BY USER */
 
 .scroll-hint span {
   background: rgba(255, 255, 255, 0.9);

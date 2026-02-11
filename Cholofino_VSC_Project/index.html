@@ -354,37 +354,39 @@
   <!-- ========== MODAL (POPUP) ========== -->
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
     <div id="newsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalle de noticia">
-
       <div class="modal-header">
         <h3 id="modalTitleSmall">Detalle</h3>
         <button class="modal-close" id="modalClose" aria-label="Cerrar" type="button">×</button>
       </div>
-
       <div class="modal-body">
-
         <div class="modal-video modal-media" id="modalVideoContainer">
-          <img id="modalImg" src="assets/img/choloFinoLogo.webp" alt="Contenido">
+          <img id="modalImg" src="assets/img/choloFinoLogo.webp" alt="Contenido" decoding="async">
           <video id="modalVideo" controls preload="none" style="display:none;">
             <source id="modalVideoSource" src="" type="video/mp4">
             Tu navegador no soporta la reproducción de video.
           </video>
         </div>
-
         <div class="modal-info">
           <h2 id="modalTitle">Detalle de la noticia</h2>
           <div class="meta" id="modalMeta"></div>
-          <p id="modalText" class="news-content">Contenido...</p>
 
-          <div class="modal-actions">
+          <div id="modalTrust" class="trust-block"></div>
+
+          <div id="modalText" class="news-content">Contenido...</div>
+
+          <div class="modal-map" id="modalMap" style="display:none;"></div>
+          <div id="modalSponsorExtras"></div>
+
+          <div class="modal-actions" id="modalActions" style="display:none;"></div>
+
+          <div class="modal-actions sticky-actions">
             <button class="btn" id="modalShare" type="button">Compartir</button>
             <button class="btn" id="modalCopy" type="button">Copiar link</button>
-            <a class="btn btn-primary" id="modalCTA" href="#" target="_blank" rel="noopener">Abrir noticia completa</a>
+            <a class="btn btn-primary hide" id="modalCTA" href="#" target="_blank" rel="noopener">Abrir noticia
+              completa</a>
           </div>
         </div>
-
       </div>
-
-      <!-- Scroll Hint -->
       <div class="scroll-hint" id="scrollHint">
         <span>Sigue bajando</span>
         <svg viewBox="0 0 24 24">
