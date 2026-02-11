@@ -223,7 +223,7 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
 
   const pill = document.createElement("div");
   pill.className = "embed-gate__pill";
-  setText(pill, `${label} • Vista previa`);
+  setText(pill, `${label} \u2022 Vista previa`);
 
   const btn = document.createElement("button");
   btn.className = "btn btn-primary embed-gate__btn";
@@ -279,43 +279,82 @@ export function renderEmbedGate(host, media, { title = "Video", poster = "" } = 
       host.appendChild(makeCenterLinkRow(link));
     }
 
-    // ✅ Botón extra “Activar audio” (necesario en móvil)
+    // ✅ TikTok: Controles de audio + FIX de layout
     if (embedUrl.includes("tiktok.com")) {
+      host.classList.add("is-tiktok-active");
+
+      // ── IFRAME styles ──
+      iframe.style.setProperty("position", "relative", "important");
+      iframe.style.setProperty("display", "block", "important");
+      iframe.style.setProperty("width", "100%", "important");
+      iframe.style.setProperty("height", "620px", "important");
+      iframe.style.setProperty("z-index", "1", "important");
+
+      // ── Host (.video-container): desbloquear altura ──
+      host.style.setProperty("height", "auto", "important");
+      host.style.setProperty("max-height", "none", "important");
+      host.style.setProperty("display", "block", "important");
+      host.style.setProperty("overflow", "visible", "important");
+
+      // ── Padre (.modal-media): desbloquear altura ──
+      const mediaEl = host.parentElement;
+      if (mediaEl) {
+        mediaEl.classList.add("is-tiktok-active");
+        mediaEl.style.setProperty("height", "auto", "important");
+        mediaEl.style.setProperty("max-height", "none", "important");
+        mediaEl.style.setProperty("display", "block", "important");
+        mediaEl.style.setProperty("flex", "none", "important");
+        mediaEl.style.setProperty("overflow", "visible", "important");
+      }
+
+      // ── Crear controles TikTok ──
       const audioBtn = document.createElement("button");
       audioBtn.className = "btn btn-primary";
       audioBtn.type = "button";
-      // ✅ FIX: Botón más pequeño y comprimido (User Request)
-      audioBtn.style.marginTop = "10px";
-      audioBtn.style.fontSize = "0.75rem";
-      audioBtn.style.padding = "6px 12px";
-      audioBtn.style.minHeight = "auto";
+      audioBtn.style.cssText = "margin-top:10px;font-size:0.75rem;padding:6px 12px;min-height:auto;";
       audioBtn.textContent = "Activar audio";
 
       const hint = document.createElement("div");
       hint.className = "embed-gate__note";
-      hint.style.marginTop = "8px";
-      hint.textContent = "En móvil, toca “Activar audio” si el video se reproduce sin sonido.";
+      hint.style.cssText = "margin-top:8px;margin-bottom:16px;";
+      hint.textContent = "En m\u00f3vil, toca \u201cActivar audio\u201d si el video se reproduce sin sonido.";
 
       function tiktokPost(type) {
         try {
-          iframe.contentWindow?.postMessage(
-            { type, "x-tiktok-player": true },
-            "*"
-          );
+          iframe.contentWindow?.postMessage({ type, "x-tiktok-player": true }, "*");
         } catch { }
       }
-
       audioBtn.addEventListener("click", () => {
-        // gesto directo del usuario => es lo que desbloquea audio
         tiktokPost("unMute");
         tiktokPost("play");
-        // Opcional: ocultar botón tras activar
-        // audioBtn.style.display = 'none';
-        // hint.style.display = 'none';
       });
 
-      host.appendChild(audioBtn);
-      host.appendChild(hint);
+      // ── FIX NUCLEAR: Mover controles a .modal-info ──
+      // .video-container tiene CSS con altura fija (min(520px,65vh))
+      // que NO se puede override de forma fiable. Movemos los controles
+      // al siguiente hermano (.modal-info) para que queden en el flujo
+      // normal del texto, DEBAJO del video.
+      const infoEl = mediaEl?.nextElementSibling;
+      if (infoEl && infoEl.classList.contains("modal-info")) {
+        const ctrlWrap = document.createElement("div");
+        ctrlWrap.className = "tiktok-controls";
+        ctrlWrap.style.cssText = "margin-bottom:12px;padding:25px 0 8px;opacity:1 !important;transform:none !important;";
+
+        // Mover el link "Abrir en TikTok" si ya fue insertado en host
+        const linkRow = host.querySelector(".link--embed");
+        if (linkRow && linkRow.parentElement) {
+          ctrlWrap.appendChild(linkRow.parentElement);
+        }
+        ctrlWrap.appendChild(audioBtn);
+        ctrlWrap.appendChild(hint);
+
+        // Insertar al inicio de .modal-info (antes del t\u00edtulo)
+        infoEl.insertBefore(ctrlWrap, infoEl.firstChild);
+      } else {
+        // Fallback: si no encontramos .modal-info, dejar en host
+        host.appendChild(audioBtn);
+        host.appendChild(hint);
+      }
     }
   });
 }

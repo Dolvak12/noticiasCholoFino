@@ -848,6 +848,29 @@ body.modal-open {
   height: 100% !important;
 }
 
+/* ✅ FIX TIKTOK: Cuando TikTok está activo, desbloquear altura del contenedor */
+.modal-media .video-container.is-tiktok-active {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 30px;
+  /* Extra buffer para buttons/hints debajo del iframe */
+}
+
+.modal-media .video-container.is-tiktok-active iframe {
+  height: 620px !important;
+  /* Forzar altura del iframe TikTok */
+}
+
+/* ✅ FIX TIKTOK: El PADRE (.modal-media) también debe soltar su altura */
+.modal-media.is-tiktok-active {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  flex: none !important;
+  /* No colapsar en flex layout */
+}
+
 .video-error-container {
   width: 100%;
   height: 100%;
@@ -992,6 +1015,28 @@ body.modal-open {
     max-width: 100%;
     height: min(520px, 65vh);
     overflow: visible;
+  }
+
+  /* ✅ FIX TIKTOK MOBILE: Desbloquear altura cuando TikTok activo */
+  .modal-media .video-container.is-tiktok-active {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding-bottom: 30px !important;
+  }
+
+  .modal-media .video-container.is-tiktok-active iframe {
+    height: 620px !important;
+    flex: none !important;
+    /* No encoger */
+  }
+
+  .modal-media.is-tiktok-active {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: none !important;
   }
 
   .modal-media .video-container iframe {

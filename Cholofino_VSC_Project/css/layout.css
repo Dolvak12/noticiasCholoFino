@@ -1319,6 +1319,10 @@ nav {
     border-radius: 12px;
   }
 
+
+
+
+
   /* Regla Específica para Modal: Forzar 16:9 y evitar desbordes */
   .modal-body .embed-gate {
     /* aspect-ratio: 16/9 !important;  <-- REMOVED to allow full height fill */
