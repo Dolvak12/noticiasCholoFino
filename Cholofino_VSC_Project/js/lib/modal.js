@@ -640,7 +640,42 @@ export function createModalController({
     mapBox.innerHTML = "";
   };
 
-  const open = (news) => {
+  /* =========================
+     🚫 WAKE LOCK (Pantalla Encendida)
+     ========================= */
+  let wakeLock = null;
+
+  const requestWakeLock = async () => {
+    try {
+      if ("wakeLock" in navigator) {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => {
+          // console.log("Wake Lock released");
+        });
+      }
+    } catch (err) {
+      // console.error(`${err.name}, ${err.message}`);
+    }
+  };
+
+  const releaseWakeLock = () => {
+    if (wakeLock) {
+      wakeLock.release().then(() => {
+        wakeLock = null;
+      });
+    }
+  };
+
+  // Re-acquire lock if page visibility changes (tab switch)
+  const handleVisibilityChange = async () => {
+    if (wakeLock !== null && document.visibilityState === "visible") {
+      await requestWakeLock();
+    }
+  };
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  // ✅ Core Open Logic (separated for View Transitions)
+  const _open = (news) => {
     if (!overlay || !news) return;
 
     setAdUi(!!(news.__isAd || news.esPatrocinado));
@@ -656,6 +691,32 @@ export function createModalController({
     // Excepción PC: En Desktop ("Theater Mode") mostramos TODO el contenido.
     const isAd = !!(news.__isAd || news.esPatrocinado);
     const isDesktop = window.matchMedia("(min-width: 1025px)").matches;
+
+    // 💰 BITCOIN WIDGET HELPER
+    const getCryptoWidget = () => {
+      const BTC_ADDR = "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"; // Change this!
+      return `
+        <div class="crypto-widget">
+           <div class="crypto-title">
+              <svg class="crypto-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z"/></svg>
+              Apoya al Periodismo Independiente
+           </div>
+           <p class="crypto-desc">
+              Tu aporte en Bitcoin mantiene este proyecto libre de censura.
+           </p>
+           <div class="crypto-box" onclick="navigator.clipboard.writeText('${BTC_ADDR}').then(() => alert('¡Dirección BTC copiada!'))">
+               <img class="crypto-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${BTC_ADDR}" alt="QR">
+               <div class="crypto-address-group">
+                  <div class="crypto-label">Bitcoin (BTC)</div>
+                  <div class="crypto-address">${BTC_ADDR}</div>
+               </div>
+               <button class="crypto-copy-btn" title="Copiar">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+               </button>
+           </div>
+        </div>
+      `;
+    };
 
     if (isAd || isDesktop) {
       // Anuncio o PC: Mostrar todo, pero CON EL CTA AL FINAL
@@ -675,7 +736,7 @@ export function createModalController({
           </div>
       `;
 
-      if (text) text.innerHTML = content + reservoirCta;
+      if (text) text.innerHTML = content + reservoirCta + getCryptoWidget();
     } else {
       // Móvil Normal: Mostrar SOLO RESUMEN + "..."
       const summary = news.resumen || news.summary || news.contenido || "";
@@ -702,6 +763,7 @@ export function createModalController({
                      Enviar a redacción
                   </a>
                 </div>
+                ${getCryptoWidget()}
             `;
       }
     }
@@ -737,10 +799,25 @@ export function createModalController({
 
     if (currentId) setUrlId(currentId);
     btnClose?.focus?.();
+
+    // 💡 Keep screen on
+    requestWakeLock();
   };
 
-  const close = () => {
+  const open = (news) => {
+    // ✨ VIEW TRANSITION API (Chrome 111+)
+    if (document.startViewTransition) {
+      document.startViewTransition(() => _open(news));
+    } else {
+      _open(news);
+    }
+  };
+
+  const _close = () => {
     if (!overlay) return;
+
+    // 💡 Release screen lock
+    releaseWakeLock();
 
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
@@ -759,6 +836,15 @@ export function createModalController({
     currentId = null;
 
     if (lf && typeof lf.focus === "function") lf.focus();
+  };
+
+  const close = () => {
+    // ✨ VIEW TRANSITION API
+    if (document.startViewTransition) {
+      document.startViewTransition(() => _close());
+    } else {
+      _close();
+    }
   };
 
   const openById = (id, items = []) => {
@@ -1025,10 +1111,10 @@ export function createModalController({
   /* =========================
      GLOW UP: SCROLL INDICATOR
      ========================= */
-  const scrollArrow = document.createElement("div");
-  scrollArrow.className = "scroll-hint";
-  scrollArrow.innerHTML = `<span>Leer más</span><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg>`;
-  if (modalRoot) modalRoot.appendChild(scrollArrow);
+  /* =========================
+     GLOW UP: SCROLL INDICATOR
+     ========================= */
+  // Element is now in index.html (#scrollHint)
 
   const checkScroll = () => {
     const isDesktop = window.matchMedia("(min-width: 961px)").matches;

@@ -43,7 +43,12 @@ window.mergeAndExport = function () {
     const sitemapContent = generateSitemap(finalArr);
     downloadStr(sitemapContent, "sitemap.xml");
 
-    alert("✅ Fusionado con éxito.\nSe han descargado:\n1. 'news.json' (Contenido)\n2. 'sitemap.xml' (SEO Automático)\n\nSube ambos archivos a tu host.");
+    // 6. Generar RSS Feed (XML) - NEW!
+    // ✅ Syndication: Flipboard, Feedly, Google News
+    const rssContent = generateRSS(finalArr);
+    downloadStr(rssContent, "feed.xml");
+
+    alert("✅ Fusionado con éxito.\nSe han descargado:\n1. 'news.json' (Contenido)\n2. 'sitemap.xml' (SEO)\n3. 'feed.xml' (RSS/Flipboard)\n\nSube los tres archivos a tu host.");
 
   } catch (e) {
     alert("Error de sintaxis JSON: " + e.message);
@@ -78,6 +83,46 @@ function generateSitemap(items) {
   const footer = `\n</urlset>`;
 
   return head + "\n" + body + footer;
+}
+
+// Generador de RSS 2.0 (Compatible con Flipboard/Google News)
+function generateRSS(items) {
+  const now = new Date().toUTCString();
+  const head = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Cholofino Noticias</title>
+  <link>https://cholofino.netlify.app/</link>
+  <description>Noticias de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura.</description>
+  <language>es-ec</language>
+  <lastBuildDate>${now}</lastBuildDate>
+  <atom:link href="https://cholofino.netlify.app/feed.xml" rel="self" type="application/rss+xml" />`;
+
+  // Tomamos las últimas 50 noticias para el feed
+  const rssItems = items.slice(0, 50).map(n => {
+    const slug = (n.titulo || "noticia").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const url = `https://cholofino.netlify.app/noticia.html?id=${n.id}&t=${slug}`;
+
+    // Fecha RFC-822
+    const pubDate = n.fechaISO ? new Date(n.fechaISO).toUTCString() : now;
+
+    // Imagen principal (media:content)
+    const img = n.imagen ? (n.imagen.startsWith("http") ? n.imagen : `https://cholofino.netlify.app/${n.imagen.replace(/^\.\//, '')}`) : "";
+    const mediaTag = img ? `\n    <media:content url="${img}" medium="image" />` : "";
+
+    return `  <item>
+    <title><![CDATA[${n.titulo || "Sin Título"}]]></title>
+    <link>${url}</link>
+    <guid isPermaLink="true">${url}</guid>
+    <pubDate>${pubDate}</pubDate>
+    <description><![CDATA[${n.resumen || n.summary || ""}]]></description>${mediaTag}
+    <category>${n.categoria || "General"}</category>
+  </item>`;
+  }).join("\n");
+
+  const footer = `\n</channel>\n</rss>`;
+  return head + "\n" + rssItems + footer;
 }
 
 // Helper de descarga (compartido/duplicado por si acaso)

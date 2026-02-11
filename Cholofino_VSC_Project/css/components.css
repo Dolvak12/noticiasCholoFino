@@ -1397,19 +1397,18 @@ body.modal-open {
     max-height: 100%;
   }
 
-  /* 4) CTA sticky: ahora se pega dentro del scroll del panel derecho */
+  /* 4) CTA sticky: REMOVED by user request (Scroll to find) */
   .modal-actions {
-    position: sticky;
-    bottom: 0;
+    position: relative;
+    /* bottom: 0; -> Removed */
     z-index: 20;
 
-    /* GLOW UP: Glassmorphism en Desktop */
-    background: var(--glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--glass-border);
-
-    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    /* Maintain styles but not sticky */
+    background: transparent;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 24px;
+    padding-bottom: 0;
   }
 }
 
@@ -1479,7 +1478,8 @@ html {
 /* Scroll Hint (Read More Indicator) - Refined */
 .scroll-hint {
   position: absolute;
-  bottom: 158px;
+  bottom: 24px;
+  /* Lowered from 158px */
   /* Above sticky actions */
   left: 50%;
   transform: translateX(-50%);
@@ -1499,6 +1499,22 @@ html {
   font-weight: 700;
   color: var(--primary);
   text-shadow: 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+/* FADE EFFECT: Sticky gradient at bottom of scroll area */
+.modal.can-scroll .modal-info::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent 0%, var(--surface) 90%);
+  pointer-events: none;
+  z-index: 15;
+  display: block;
+  margin-top: -120px;
+  /* Pull back */
 }
 
 .scroll-hint span {
@@ -2229,4 +2245,119 @@ html {
 .embed-gate__link:hover {
   color: #fff;
   border-color: #fff;
+}
+
+/* =========================
+   BITCOIN DONATION WIDGET
+   ========================= */
+.crypto-widget {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Orange accent top border */
+.crypto-widget::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #F7931A, #FFD700);
+}
+
+.crypto-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.crypto-icon {
+  width: 24px;
+  height: 24px;
+  fill: #F7931A;
+}
+
+.crypto-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.crypto-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.crypto-box:hover {
+  border-color: #F7931A;
+  box-shadow: 0 4px 12px rgba(247, 147, 26, 0.15);
+}
+
+.crypto-qr {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px;
+}
+
+.crypto-address-group {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+}
+
+.crypto-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #F7931A;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.crypto-address {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crypto-copy-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+
+.crypto-copy-btn:hover {
+  color: #F7931A;
+  background: rgba(247, 147, 26, 0.1);
 }

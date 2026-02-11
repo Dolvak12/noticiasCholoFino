@@ -8,6 +8,7 @@ const ASSETS = [
     "./",
     "./index.html",
     "./noticia.html",
+    "./offline.html", // NEW: Cache fallback page
     "./css/base.css",
     "./css/components.css",
     "./css/pages/section.css",
@@ -48,7 +49,7 @@ self.addEventListener("fetch", (e) => {
     if (!url.protocol.startsWith("http")) return;
 
     // Stale-While-Revalidate for static assets (Images/CSS/JS)
-    if (url.pathname.match(/\.(css|js|png|jpg|svg)$/)) {
+    if (url.pathname.match(/\.(css|js|png|jpg|svg|webp|ico)$/)) {
         e.respondWith(
             caches.match(e.request).then((cached) => {
                 const fetchPromise = fetch(e.request).then((netRes) => {
@@ -77,6 +78,71 @@ self.addEventListener("fetch", (e) => {
                 caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
                 return res;
             })
-            .catch(() => caches.match(e.request)) // Fallback to offline cache
+            .catch(() => {
+                // FALLBACK: If network fails
+                return caches.match(e.request).then((cached) => {
+                    if (cached) return cached;
+
+                    // If it's a navigation request (HTML), show offline.html
+                    if (e.request.mode === 'navigate') {
+                        return caches.match('./offline.html');
+                    }
+
+                    return null;
+                });
+            })
+    );
+});
+
+// 4. PUSH NOTIFICATIONS (Background)
+self.addEventListener("push", (e) => {
+    // Basic payload handler
+    let data = { title: "Cholofino", body: "Nueva noticia disponible", url: "/" };
+
+    try {
+        if (e.data) {
+            data = e.data.json();
+        }
+    } catch {
+        if (e.data) data.body = e.data.text();
+    }
+
+    const options = {
+        body: data.body,
+        icon: "./assets/img/choloFinoLogo.webp",
+        badge: "./assets/img/choloFinoLogo.webp",
+        vibrate: [100, 50, 100],
+        data: {
+            url: data.url || "/"
+        },
+        actions: [
+            { action: "explore", title: "Ver Noticia" }
+        ]
+    };
+
+    e.waitUntil(
+        self.registration.showNotification(data.title, options)
+    );
+});
+
+// 5. NOTIFICATION CLICK
+self.addEventListener("notificationclick", (e) => {
+    e.notification.close();
+
+    const urlToOpen = e.notification.data.url;
+
+    e.waitUntil(
+        clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+            // If tab is already open, focus it
+            for (const client of clientList) {
+                if (client.url === urlToOpen && "focus" in client) {
+                    return client.focus();
+                }
+            }
+            // Otherwise open new tab
+            if (clients.openWindow) {
+                return clients.openWindow(urlToOpen);
+            }
+        })
     );
 });

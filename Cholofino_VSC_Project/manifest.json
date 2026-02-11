@@ -18,5 +18,55 @@
             "type": "image/webp",
             "purpose": "any maskable"
         }
+    ],
+    "shortcuts": [
+        {
+            "name": "Deportes",
+            "short_name": "Deportes",
+            "description": "Noticias deportivas y Marcador",
+            "url": "/deportes.html",
+            "icons": [
+                {
+                    "src": "assets/img/choloFinoLogo.webp",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Política",
+            "short_name": "Política",
+            "description": "Actualidad y Política",
+            "url": "/politica.html",
+            "icons": [
+                {
+                    "src": "assets/img/choloFinoLogo.webp",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Negocios",
+            "short_name": "Negocios",
+            "description": "Startups y Economía",
+            "url": "/negocios.html",
+            "icons": [
+                {
+                    "src": "assets/img/choloFinoLogo.webp",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "Cultura",
+            "short_name": "Cultura",
+            "description": "Arte y Cultura Cuencana",
+            "url": "/cultura.html",
+            "icons": [
+                {
+                    "src": "assets/img/choloFinoLogo.webp",
+                    "sizes": "192x192"
+                }
+            ]
+        }
     ]
 }
