@@ -31,3 +31,16 @@ Si encuentras un problema, contacta al desarrollador principal.
 
 ---
 *Última auditoría: 2026-01-30 - Revisión Profunda de Código (Code Audit)*
+
+## Protección de Identidad (DNS & Phishing)
+Para evitar que hackers envíen correos falsos fingiendo ser `cholofino.netlify.app` (o tu dominio personalizado), debes configurar estos registros en tu proveedor de dominio (Godaddy, Namecheap, etc):
+
+### 1. SPF (Sender Policy Framework)
+Define quién puede enviar correos. Si usas Gmail/Workspace:
+`TYPE: TXT` | `HOST: @` | `VALUE: v=spf1 include:_spf.google.com ~all`
+
+### 2. DMARC (Domain-based Message Authentication)
+Le dice al mundo qué hacer con los correos falsos (Rechazarlos).
+`TYPE: TXT` | `HOST: _dmarc` | `VALUE: v=DMARC1; p=reject; rua=mailto:admin@cholofino.netlify.app`
+
+> **Nota:** Esto se configura en el panel de tu dominio, no en el código fuente.

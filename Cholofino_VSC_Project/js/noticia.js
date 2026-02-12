@@ -358,9 +358,11 @@ function setJsonLd(news, posterUrl) {
       image: [posterUrl],
       datePublished: publishedISO || undefined,
       dateModified: updatedISO || publishedISO || undefined,
-      author: news?.autor
-        ? [{ "@type": "Person", name: String(news.autor).trim() }]
-        : undefined,
+      author: {
+        "@type": "Organization",
+        "name": "Cholofino Noticias",
+        "url": "https://cholofino.netlify.app"
+      },
       publisher: {
         "@type": "Organization",
         name: "Cholofino Noticias",

@@ -128,6 +128,53 @@ def generate_sitemap(items):
     xml.append('</urlset>')
     return "\n".join(xml)
 
+def generate_news_sitemap(items):
+    # Google News Sitemap: Solo noticias de últimas 48 horas
+    now = datetime.datetime.now(datetime.timezone.utc)
+    limit = now - datetime.timedelta(days=2)
+    
+    xml = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'
+    ]
+    
+    count = 0
+    for n in items:
+        # 1. Validar fecha (< 48h)
+        iso_date = n.get("fechaISO")
+        if not iso_date: continue
+        
+        try:
+            pub_dt = datetime.datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
+            if pub_dt < limit: continue # Muy antigua para News Sitemap
+        except:
+            continue
+            
+        # 2. Datos básicos
+        if not n.get("id"): continue
+        title = n.get("titulo", "Noticia").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+        slug = clean_slug(title)
+        link = f"{BASE_URL}/noticia.html?id={n.get('id')}&t={slug}"
+        date_str = iso_date # Formato ISO 8601 es perfecto para sitemaps
+        
+        # 3. XML Entry
+        xml.append(f'  <url>')
+        xml.append(f'    <loc>{link}</loc>')
+        xml.append(f'    <news:news>')
+        xml.append(f'      <news:publication>')
+        xml.append(f'        <news:name>Cholofino</news:name>')
+        xml.append(f'        <news:language>es</news:language>')
+        xml.append(f'      </news:publication>')
+        xml.append(f'      <news:publication_date>{date_str}</news:publication_date>')
+        xml.append(f'      <news:title>{title}</news:title>')
+        xml.append(f'    </news:news>')
+        xml.append(f'  </url>')
+        
+        count += 1
+        
+    xml.append('</urlset>')
+    return "\n".join(xml)
+
 def main():
     print("🔄 Leyendo noticias...")
     items = load_news()
@@ -152,6 +199,42 @@ def main():
     with open(SITEMAP_FILE, "w", encoding="utf-8") as f:
         f.write(sitemap)
     print(f"🗺️ Generado: {SITEMAP_FILE}")
+
+    # Generar Google News Sitemap
+    news_map = generate_news_sitemap(items)
+    with open("news-sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(news_map)
+    print(f"📰 Generado: news-sitemap.xml (Solo < 48h)")
+
+    # 🆕 Generar IndexNow JSON (Bing)
+    # Lista simple de URLs modificadas recientemente para ping
+    indexnow_data = {
+        "host": "cholofino.netlify.app",
+        "key": "4de76885df404c009951119532889243",
+        "keyLocation": "https://cholofino.netlify.app/4de76885df404c009951119532889243.txt",
+        "urlList": []
+    }
+
+    # Agregamos Home
+    indexnow_data["urlList"].append(f"{BASE_URL}/")
+
+    # Agregamos noticias (últimas 10 para no spammear, o todas si es primera vez)
+    # Para consistencia, enviamos las 50 más recientes que tenemos en el feed
+    for n in items[:50]:
+        if not n.get("id"): continue
+        title = n.get("titulo", "noticia")
+        slug = clean_slug(title)
+        link = f"{BASE_URL}/noticia.html?id={n.get('id')}&t={slug}"
+        indexnow_data["urlList"].append(link)
+
+    with open("indexnow.json", "w", encoding="utf-8") as f:
+        json.dump(indexnow_data, f, indent=2)
+    print(f"🚀 Generado: indexnow.json ({len(indexnow_data['urlList'])} URLs para Bing)")
+
+    # Crear archivo de validación (clave)
+    with open("4de76885df404c009951119532889243.txt", "w", encoding="utf-8") as f:
+        f.write("4de76885df404c009951119532889243")
+    print(f"🔑 Generado: Key file para IndexNow")
 
 if __name__ == "__main__":
     main()

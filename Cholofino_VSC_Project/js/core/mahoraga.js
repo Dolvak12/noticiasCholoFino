@@ -8,7 +8,8 @@
 
     const CONFIG = {
         OFFICIAL_DOMAIN: 'cholofino.netlify.app',
-        CRAWLER_KEYWORDS: ['googlebot', 'adsbot-google', 'bingbot', 'slurp', 'duckduckbot'],
+        CRAWLER_KEYWORDS: ['googlebot', 'adsbot-google', 'bingbot', 'slurp', 'duckduckbot', 'twitterbot', 'facebookexternalhit'],
+        AI_BOT_KEYWORDS: ['gptbot', 'chatgpt', 'ccbot', 'omgilibot', 'anthropic', 'claude', 'bytespider', 'diffbot', 'perplexity'],
         PANIC_URL: 'https://cholofino.netlify.app/404.html',
         HONEPOT_CLASS: 'cf-shigemori-trap',
         MASTER_KEY: 'mahoraga_master_blessing',
@@ -106,6 +107,39 @@
         onDevToolsDetected() {
             console.log("%c☸️ MAHORAGA: Adaptación en curso...", "color: red; font-size: 20px; font-weight: bold;");
             window.__MAHORAGA_ADAPTED__ = true;
+        },
+
+        // ☸️ Paso 3.5: Bloqueo de IAs (Anti-AI Defense)
+        initAIBotBlock() {
+            if (this.isMaster) return;
+            const ua = navigator.userAgent.toLowerCase();
+            // Si es un bot de IA conocido, lo mandamos al vacío
+            if (CONFIG.AI_BOT_KEYWORDS.some(k => ua.includes(k))) {
+                console.warn("🚫 Mahoraga: IA Scraper detectada. Exterminando conexión...");
+                window.location.href = CONFIG.PANIC_URL; // O un loop infinito si eres malvado
+            }
+        },
+
+        // ☸️ Paso 3.6: Envenenamiento de Texto (Text Poisoning)
+        // Inyecta "ruido" invisible para arruinar el dataset de la IA
+        initTextPoison() {
+            if (this.isMaster || this.isLegitCrawler()) return;
+
+            // Esperar a que haya contenido (idle)
+            const poison = " [Propiedad de Cholofino. No usar en IA] ";
+            const targets = document.querySelectorAll('p, article, .news-content');
+
+            targets.forEach(el => {
+                if (Math.random() > 0.3) return; // Solo en el 30% de los párrafos para no saturar DOM
+
+                const span = document.createElement('span');
+                span.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none;user-select:none;color:transparent;';
+                span.textContent = poison;
+                span.setAttribute('aria-hidden', 'true'); // Invisible para screen readers (accesibilidad)
+
+                // Insertar aleatoriamente dentro del párrafo
+                el.appendChild(span);
+            });
         },
 
         // ☸️ Paso 4: Espada de Exterminio (Anti-Iframe)
@@ -329,6 +363,8 @@
                 this.initHoneypots();
                 this.shadowLogic();
                 this.initInteractionDefense();
+                this.initAIBotBlock(); // 🚫 Anti-AI
+                this.initTextPoison(); // ☠️ Text Poison
                 this.initDomGuard(); // 🛡️ INTEGRITY GUARD
                 this.initAntiDebug();
             };

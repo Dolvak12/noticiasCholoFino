@@ -1,11 +1,11 @@
-# NoticiasCholofino (Versión "New York Times de Ecuador")
+# NoticiasCholofino (Versión "New York Times de Ecuador") - v5.0 Golden SEO
 
 Sitio web de noticias de alto rendimiento (PWA), diseñado para **Cuenca y Ecuador**.
 Combina estática ultra-rapida (HTML/JS) con funcionalidades de "App Nativa" y un sistema de administración seguro.
 
 ---
 
-## 🚀 Características Clave (v3.0 - Grand Ritual)
+## 🚀 Características Clave (v5.0 - Golden SEO)
 
 ### 1. Experiencia de Usuario (UX) Premium
 - **Diseño Glassmorphism**: Estética moderna con desenfoques y sombras suaves.
@@ -33,12 +33,12 @@ Combina estática ultra-rapida (HTML/JS) con funcionalidades de "App Nativa" y u
 - **Ticker de Última Hora**: Barra de noticias urgentes en tiempo real.
 - **Modo Lectura**: Botón para limpiar la interfaz y enfocar el texto.
 
-### 5. Motor de Crecimiento & SEO (v4.0 - Growth Engine)
-- **Sitemap Automático**: Generación instantánea de `sitemap.xml` al publicar noticias.
-- **Analytics Auditor**: Rastreo de clics en patrocinadores (WhatsApp, Mapas) con GA4.
-- **SEO "Rich Cards"**: Optimización para Google Discover con etiquetas `max-image-preview:large`.
-- **Media Expandido**: Soporte nativo para YouTube Shorts, además de TikTok.
-- **Estrategia "Ghost Cover"**: Sistema de respaldo visual para que noticias sin foto luzcan profesionales en Google.
+### 5. Motor de Crecimiento & SEO (v5.0 - Golden SEO)
+- **Sitemap News Dinámico**: Generación instantánea de `sitemap.xml` y `news-sitemap.xml`.
+- **Protocolo IndexNow**: Notificación inmediata a Bing y Yandex para indexación en segundos.
+- **Google Discover Optimization**: Imágenes de alta resolución (1200px) y etiquetas `max-image-preview:large`.
+- **Estrategia de Racimos (Clusters)**: Estructura de contenido vinculada para maximizar autoridad temática.
+- **Analytics & Conversion**: Rastreo avanzado con GA4 para botones de acción (WhatsApp, Mapas).
 
 ---
 
@@ -94,12 +94,11 @@ Para subir noticias, usa el **Panel de Control (God Mode)**.
 ---
 
 ## 📝 Notas de Versión
+- **v5.0 (Golden SEO)**: Integración de IndexNow, Sitemaps de noticias, optimización para Google Discover y estrategia de Topics Clusters.
 - **v4.1 (Mobile Polish)**: Corrección crítica de layout en embed gate móvil (TikTok), branding Andes Network Media.
 - **v4.0 (Golden Release)**: Restauración de seguridad, Inyector JSON manual, PWA finalizada.
 - **v3.5 (Growth Engine)**: SEO avanzado, Analytics, soporte YouTube Shorts, Sitemap automático.
 - **v3.0**: Auditoría completa, fixes de rendimiento, PWA nativa.
-- **v2.0**: Rediseño visual, fuentes, modo oscuro.
-- **v1.0**: Lanzamiento inicial.
 
 ---
 

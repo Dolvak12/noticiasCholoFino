@@ -86,7 +86,22 @@ export function renderTrustBlock(el, news) {
     line.appendChild(strong);
     line.appendChild(source);
     wrap.appendChild(line);
+    wrap.appendChild(line);
   }
+
+  // ✅ TRUST: Vínculo directo a garantías editoriales
+  const trustLink = document.createElement("a");
+  trustLink.href = "sobre.html#editorial";
+  trustLink.className = "trust__link";
+  trustLink.textContent = "🛡️ Por qué confiar en Cholofino";
+  trustLink.style.display = "block";
+  trustLink.style.marginTop = "8px";
+  trustLink.style.fontSize = "0.85rem";
+  trustLink.style.color = "var(--primary)";
+  trustLink.style.textDecoration = "none";
+  trustLink.style.fontWeight = "600";
+
+  wrap.appendChild(trustLink);
 
   el.appendChild(wrap);
 }

@@ -1,3 +1,7 @@
+[build]
+  command = "python _build_feed.py"
+  publish = "."
+
 [[headers]]
   for = "/*"
   [headers.values]
