@@ -1,78 +1,78 @@
-# 📰 NoticiasCholofino - Professional News PWA
-> **v5.0 Golden SEO Edition** | A high-performance, SEO-first news platform designed for Cuenca and Ecuador.
+# 📰 NoticiasCholofino - PWA de Noticias Profesional
+> **v5.0 Golden SEO Edition** | Una plataforma de noticias de alto rendimiento, orientada a SEO, diseñada para Cuenca y Ecuador.
 
-NoticiasCholofino is a modern Progressive Web App (PWA) built with a focus on extreme performance, editorial rigor, and high-end security. It combines a static front-end architecture with dynamic internal systems to provide a "native app" experience on any device.
-
----
-
-## 🛠 Tech Stack & Core Philosophy
-This project avoids heavy frameworks to achieve near-instant load times (Lighthouse >90).
-- **Frontend:** Vanilla HTML5, CSS3 (Glassmorphism), JavaScript (ES6+).
-- **Core Engine:** Custom "Mahoraga" immunity system for state management and security.
-- **Data Layer:** JSON-based state management with Python/MJS automation for feed generation.
-- **Performance:** Service Workers (Offline-first), Lazy Loading, Font Preloading.
+NoticiasCholofino es una Progressive Web App (PWA) moderna construida con un enfoque en rendimiento extremo, rigor editorial y seguridad de alto nivel. Combina una arquitectura front-end estática con sistemas internos dinámicos para ofrecer una experiencia de "app nativa" en cualquier dispositivo.
 
 ---
 
-## 🚀 Key Features
-
-### 1. Advanced SEO & Growth Engine
-- **Dynamic Sitemaps:** Automatic generation of general and News-specific sitemaps.
-- **IndexNow Integration:** Instant indexing for search engines (Bing, Yandex).
-- **Google Discover Ready:** Optimized for high-resolution previews and rich snippets.
-- **Topic Clusters:** Architecture designed to build thematic authority.
-
-### 2. PWA & Mobile Excellence
-- **Installable:** Native look and feel on Android and iOS.
-- **Offline Mode:** Full site functionality without internet access via `sw.js`.
-- **Editorial UI:** Clean reading mode, smart typography (Outfit/Playfair), and dark mode.
-
-### 3. "Gatekeeper" Security
-- **Encrypted Admin:** AES-256-GCM encryption with PBKDF2 key derivation.
-- **Stealth Access:** Protected panel accessible only via specific client-side triggers (God Mode).
-- **XSS Protection:** Built-in sanitization and security audit systems.
+## 🛠 Stack Tecnológico y Filosofía Core
+Este proyecto evita frameworks pesados para lograr tiempos de carga casi instantáneos (Lighthouse >90).
+- **Frontend:** HTML5 básico, CSS3 (Glassmorphism), JavaScript (ES6+).
+- **Motor Core:** Sistema de inmunidad personalizado "Mahoraga" para gestión de estado y seguridad.
+- **Capa de Datos:** Gestión de estado basada en JSON con automatización en Python/MJS para la generación de feeds.
+- **Rendimiento:** Service Workers (Offline-first), Lazy Loading, Precarga de fuentes.
 
 ---
 
-## 📂 Project Structure
+## 🚀 Características Clave
+
+### 1. Motor de Crecimiento y SEO Avanzado
+- **Sitemaps Dinámicos:** Generación automática de sitemaps generales y específicos para noticias.
+- **Integración IndexNow:** Indexación instantánea para motores de búsqueda (Bing, Yandex).
+- **Listo para Google Discover:** Optimizado para vistas previas de alta resolución y fragmentos enriquecidos.
+- **Racimos Temáticos (Topic Clusters):** Arquitectura diseñada para construir autoridad temática.
+
+### 2. PWA y Excelencia Móvil
+- **Instalable:** Apariencia y funcionamiento de app nativa en Android e iOS.
+- **Modo Offline:** Funcionalidad completa del sitio sin conexión a internet mediante `sw.js`.
+- **UI Editorial:** Modo de lectura limpio, tipografía inteligente (Outfit/Playfair) y modo oscuro.
+
+### 3. Seguridad "Gatekeeper"
+- **Admin Cifrado:** Cifrado AES-256-GCM con derivación de claves PBKDF2.
+- **Acceso Sigiloso:** Panel protegido accesible solo mediante disparadores específicos del lado del cliente (God Mode).
+- **Protección XSS:** Sistemas integrados de sanitización y auditoría de seguridad.
+
+---
+
+## 📂 Estructura del Proyecto
 ```text
 CHOLOFINO/
 ├─ Cholofino_VSC_Project/
-│  ├─ assets/         # Optimized media (Icons, Logos)
-│  ├─ css/            # Modular styles (base, components, layout)
-│  ├─ data/           # JSON Databases (news.json, archive/)
+│  ├─ assets/         # Multimedia optimizada (Iconos, Logos)
+│  ├─ css/            # Estilos modulares (base, componentes, diseño)
+│  ├─ data/           # Bases de datos JSON (news.json, archive/)
 │  ├─ js/
-│  │  ├─ admin/       # Encryption & Admin logic (gatekeeper.js)
-│  │  ├─ core/        # Main engine (mahoraga.js, media.js)
-│  │  └─ features/    # UI improvements (PWA, Notifications)
-│  ├─ index.html      # Main Entry Point
-│  ├─ sw.js           # Service Worker (Cache management)
-│  └─ manifest.json   # Web App Manifest
-└─ README.md          # Project Documentation
+│  │  ├─ admin/       # Lógica de cifrado y administración (gatekeeper.js)
+│  │  ├─ core/        # Motor principal (mahoraga.js, media.js)
+│  │  └─ features/    # Mejoras de UI (PWA, Notificaciones)
+│  ├─ index.html      # Punto de entrada principal
+│  ├─ sw.js           # Service Worker (Gestión de caché)
+│  └─ manifest.json   # Manifiesto de Web App
+└─ README.md          # Documentación del Proyecto
 ```
 
 ---
 
-## 🛠 Installation & Setup
+## 🛠 Instalación y Configuración
 
-### Prerequisites
-- Any simple web server (e.g., **Live Server** for VS Code, Python `http.server`, or Nginx).
-- **HTTPS** is required for PWA features (Service Workers) in production environments.
+### Requisitos Previos
+- Cualquier servidor web sencillo (ej. **Live Server** para VS Code, `http.server` de Python, o Nginx).
+- Se requiere **HTTPS** para las funciones de PWA (Service Workers) en entornos de producción.
 
-### Local Development
-1. Clone the repository.
-2. Open the `Cholofino_VSC_Project` folder in your IDE.
-3. Start your local server at the project root.
-4. Access via `localhost`.
-
----
-
-## 🤖 Developer Guide (God Mode)
-The project includes a specialized administration layer called **God Mode**.
-- Administration is handled directly through `admin.html` (Protected).
-- Most publishing tasks are automated via the `_build_feed.py` and `validate-data.mjs` scripts.
-- To understand the internal "Ritual" access, consult the encrypted gatekeeper logic.
+### Desarrollo Local
+1. Clona el repositorio.
+2. Abre la carpeta `Cholofino_VSC_Project` en tu IDE.
+3. Inicia tu servidor local en la raíz del proyecto.
+4. Accede a través de `localhost`.
 
 ---
 
-*Developed for Cholofino Noticias - Cuenca, Ecuador.*
+## 🤖 Guía del Desarrollador (God Mode)
+El proyecto incluye una capa de administración especializada llamada **God Mode**.
+- La administración se gestiona directamente a través de `admin.html` (Protegido).
+- La mayoría de las tareas de publicación están automatizadas mediante los scripts `_build_feed.py` y `validate-data.mjs`.
+- Para entender el acceso interno por "Ritual", consulta la lógica cifrada del gatekeeper.
+
+---
+
+*Desarrollado para Cholofino Noticias - Cuenca, Ecuador.*
