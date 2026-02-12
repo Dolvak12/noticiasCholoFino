@@ -1,105 +1,78 @@
-# NoticiasCholofino (Versión "New York Times de Ecuador") - v5.0 Golden SEO
+# 📰 NoticiasCholofino - Professional News PWA
+> **v5.0 Golden SEO Edition** | A high-performance, SEO-first news platform designed for Cuenca and Ecuador.
 
-Sitio web de noticias de alto rendimiento (PWA), diseñado para **Cuenca y Ecuador**.
-Combina estática ultra-rapida (HTML/JS) con funcionalidades de "App Nativa" y un sistema de administración seguro.
-
----
-
-## 🚀 Características Clave (v5.0 - Golden SEO)
-
-### 1. Experiencia de Usuario (UX) Premium
-- **Diseño Glassmorphism**: Estética moderna con desenfoques y sombras suaves.
-- **Tipografía Editorial**: Uso de fuentes 'Outfit' y 'Playfair Display' optimizadas.
-- **Carga Instantánea**: Puntuación Lighthouse >90 en PC y Móvil.
-  - Fuentes precargadas.
-  - Scripts diferidos (`defer`).
-  - Imágenes optimizadas (LCP/CLS fixes).
-
-### 2. PWA (Progressive Web App)
-- **Instalable**: Funciona como una App nativa en Android y iOS.
-- **Offline First**: Gracias al Service Worker (`sw.js`), el sitio carga sin internet si ya fuiste visitado.
-- **Notificaciones Inteligentes**: Sistema respetuoso que entiende el "Ahora no" (Cooldown de 24h).
-- **Soporte iOS**: Instrucciones personalizadas para iPhone/iPad.
-
-### 3. Seguridad Militar (Gatekeeper)
-- **Panel Admin Oculto**: Accesible solo mediante ritual (URL secreta o comando).
-- **Cifrado AES-256-GCM**: El sistema de login deriva llaves con PBKDF2 (100k iteraciones).
-- **Anti-Brute Force**: Retardo artificial y bloqueo automático por inactividad.
-- **Cumplimiento Legal**: `privacy.html` adaptado a la LOPDP de Ecuador.
-
-### 4. Funcionalidades de Noticias
-- **Modales Rápidos**: Lectura de noticias sin recargar la página.
-- **Embeds Inteligentes**: TikTok y YouTube con "Lazy Loading" (no ralentizan la web).
-- **Ticker de Última Hora**: Barra de noticias urgentes en tiempo real.
-- **Modo Lectura**: Botón para limpiar la interfaz y enfocar el texto.
-
-### 5. Motor de Crecimiento & SEO (v5.0 - Golden SEO)
-- **Sitemap News Dinámico**: Generación instantánea de `sitemap.xml` y `news-sitemap.xml`.
-- **Protocolo IndexNow**: Notificación inmediata a Bing y Yandex para indexación en segundos.
-- **Google Discover Optimization**: Imágenes de alta resolución (1200px) y etiquetas `max-image-preview:large`.
-- **Estrategia de Racimos (Clusters)**: Estructura de contenido vinculada para maximizar autoridad temática.
-- **Analytics & Conversion**: Rastreo avanzado con GA4 para botones de acción (WhatsApp, Mapas).
+NoticiasCholofino is a modern Progressive Web App (PWA) built with a focus on extreme performance, editorial rigor, and high-end security. It combines a static front-end architecture with dynamic internal systems to provide a "native app" experience on any device.
 
 ---
 
-## 🛠️ Instalación y Desarrollo
-
-### Requisitos
-- **Servidor Web**: Necesario para evitar CORS (Live Server en VS Code es ideal).
-- **HTTPS**: Obligatorio para PWA y Service Workers en producción.
-
-### Ejecución Local
-1. Abrir carpeta en VS Code.
-2. Click derecho en `index.html` -> "Open with Live Server".
-3. ¡Listo!
+## 🛠 Tech Stack & Core Philosophy
+This project avoids heavy frameworks to achieve near-instant load times (Lighthouse >90).
+- **Frontend:** Vanilla HTML5, CSS3 (Glassmorphism), JavaScript (ES6+).
+- **Core Engine:** Custom "Mahoraga" immunity system for state management and security.
+- **Data Layer:** JSON-based state management with Python/MJS automation for feed generation.
+- **Performance:** Service Workers (Offline-first), Lazy Loading, Font Preloading.
 
 ---
 
-## 📂 Estructura del Proyecto
+## 🚀 Key Features
 
+### 1. Advanced SEO & Growth Engine
+- **Dynamic Sitemaps:** Automatic generation of general and News-specific sitemaps.
+- **IndexNow Integration:** Instant indexing for search engines (Bing, Yandex).
+- **Google Discover Ready:** Optimized for high-resolution previews and rich snippets.
+- **Topic Clusters:** Architecture designed to build thematic authority.
+
+### 2. PWA & Mobile Excellence
+- **Installable:** Native look and feel on Android and iOS.
+- **Offline Mode:** Full site functionality without internet access via `sw.js`.
+- **Editorial UI:** Clean reading mode, smart typography (Outfit/Playfair), and dark mode.
+
+### 3. "Gatekeeper" Security
+- **Encrypted Admin:** AES-256-GCM encryption with PBKDF2 key derivation.
+- **Stealth Access:** Protected panel accessible only via specific client-side triggers (God Mode).
+- **XSS Protection:** Built-in sanitization and security audit systems.
+
+---
+
+## 📂 Project Structure
 ```text
 CHOLOFINO/
-├─ assets/              # Imágenes, iconos y logos optimizados
-├─ css/                 # Estilos modulares (base, components, layout)
-├─ data/                # Base de datos JSON (news.json, archive)
-├─ js/
-│ ├─ admin/             # Lógica del panel secreto (gatekeeper.js)
-│ ├─ core/              # Motor del sitio (mahoraga.js, media.js)
-│ ├─ features/          # PWA, Notificaciones, UI Improvements
-│ └─ app.js             # Orquestador principal
-├─ index.html           # Portada
-├─ admin.html           # Panel de Control (Protegido)
-├─ privacy.html         # Política de Privacidad (Legal Complet)
-├─ sw.js                # Service Worker (Caché Offline)
-└─ manifest.json        # Configuración de App Instalable
+├─ Cholofino_VSC_Project/
+│  ├─ assets/         # Optimized media (Icons, Logos)
+│  ├─ css/            # Modular styles (base, components, layout)
+│  ├─ data/           # JSON Databases (news.json, archive/)
+│  ├─ js/
+│  │  ├─ admin/       # Encryption & Admin logic (gatekeeper.js)
+│  │  ├─ core/        # Main engine (mahoraga.js, media.js)
+│  │  └─ features/    # UI improvements (PWA, Notifications)
+│  ├─ index.html      # Main Entry Point
+│  ├─ sw.js           # Service Worker (Cache management)
+│  └─ manifest.json   # Web App Manifest
+└─ README.md          # Project Documentation
 ```
 
-## 🤖 Mahoraga (El Núcleo)
-El archivo `js/core/mahoraga.js` actúa como el sistema inmunológico y gestor del sitio:
-- Gestiona preferencias de usuario.
-- Controla el Service Worker.
-- Protege contra XSS y ataques básicos.
+---
+
+## 🛠 Installation & Setup
+
+### Prerequisites
+- Any simple web server (e.g., **Live Server** for VS Code, Python `http.server`, or Nginx).
+- **HTTPS** is required for PWA features (Service Workers) in production environments.
+
+### Local Development
+1. Clone the repository.
+2. Open the `Cholofino_VSC_Project` folder in your IDE.
+3. Start your local server at the project root.
+4. Access via `localhost`.
 
 ---
 
-## 💡 Estado del Proyecto: 🏁 FINALIZADO (Golden)
-
-Este proyecto ha alcanzado su versión "Gold". Es estable, seguro y rápido.
-
-### ¿Cómo Administrar?
-Para subir noticias, usa el **Panel de Control (God Mode)**.
-- Lee el manual secreto: `HOW_TO_USE_GOD_MODE.md` (Solo para el dueño).
-- El panel está protegido contra Google y curiosos.
+## 🤖 Developer Guide (God Mode)
+The project includes a specialized administration layer called **God Mode**.
+- Administration is handled directly through `admin.html` (Protected).
+- Most publishing tasks are automated via the `_build_feed.py` and `validate-data.mjs` scripts.
+- To understand the internal "Ritual" access, consult the encrypted gatekeeper logic.
 
 ---
 
-## 📝 Notas de Versión
-- **v5.0 (Golden SEO)**: Integración de IndexNow, Sitemaps de noticias, optimización para Google Discover y estrategia de Topics Clusters.
-- **v4.1 (Mobile Polish)**: Corrección crítica de layout en embed gate móvil (TikTok), branding Andes Network Media.
-- **v4.0 (Golden Release)**: Restauración de seguridad, Inyector JSON manual, PWA finalizada.
-- **v3.5 (Growth Engine)**: SEO avanzado, Analytics, soporte YouTube Shorts, Sitemap automático.
-- **v3.0**: Auditoría completa, fixes de rendimiento, PWA nativa.
-
----
-
-*Desarrollado para Cholofino Noticias - Cuenca, Ecuador.*
+*Developed for Cholofino Noticias - Cuenca, Ecuador.*
