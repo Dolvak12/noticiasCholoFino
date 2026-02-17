@@ -670,6 +670,10 @@ footer {
   color: #fff;
   padding: 60px 0 40px;
   font-size: 0.94rem;
+  content-visibility: auto;
+  /* ✅ PERFORMANCE: Lazy render off-screen footer */
+  contain-intrinsic-size: 1000px;
+  /* Prevent scrollbar jank */
 }
 
 .footer-section {
@@ -1517,18 +1521,23 @@ nav {
 ========================= */
 @media (max-width: 768px) {
   .header-wrap {
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    /* ✅ PERFORMANCE: Disable blur completely to fix scroll jank */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border);
   }
 
   .modal-overlay {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(0, 0, 0, 0.85);
+    /* Darker overlay instead of blur */
   }
 
   .modal-actions {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 
@@ -1549,4 +1558,43 @@ nav {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
+}
+
+/* ===== Weather Widget Animation (GPS Prompt) ===== */
+@keyframes weatherBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes weatherGlow {
+
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+  }
+
+  50% {
+    border-color: #fbbf24;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+  }
+}
+
+.weather-needs-gps {
+  animation: weatherBounce 2.5s infinite ease-in-out, weatherGlow 2.5s infinite ease-in-out;
+  cursor: pointer;
+}
+
+.weather-needs-gps::after {
+  content: "📍";
+  font-size: 0.8em;
+  margin-left: 6px;
+  animation: bounce 1s infinite alternate;
 }

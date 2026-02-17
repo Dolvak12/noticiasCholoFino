@@ -56,9 +56,16 @@ async function resolveLocation() {
     throw new Error("Geolocation failed");
 }
 
+const GPS_CACHE_KEY = "cf_weather_gps_coords";
+
 export async function initWeather() {
     const el = document.getElementById("weatherPill");
     if (!el) return;
+
+    // Interaction: Click to refine location
+    el.style.cursor = "pointer";
+    el.title = "Click para actualizar ubicación precisa (GPS)";
+    el.onclick = () => refineLocation();
 
     const txt = document.getElementById("weatherText");
     const icon = document.getElementById("weatherIcon");
@@ -74,11 +81,27 @@ export async function initWeather() {
     try {
         txt.textContent = "Analizando...";
 
-        // Step 1: Geo
-        const geo = await resolveLocation();
-        lat = geo.lat;
-        lon = geo.lon;
-        city = geo.city || "Cuenca";
+        // Step 1: Check for saved GPS Override first
+        const savedGPS = localStorage.getItem(GPS_CACHE_KEY);
+        if (savedGPS) {
+            const parsed = JSON.parse(savedGPS);
+            lat = parsed.lat;
+            lon = parsed.lon;
+            city = "Tu Ubicación"; // Generic name for GPS
+            console.log("📍 Using saved GPS coordinates");
+            el.classList.remove("weather-needs-gps"); // Remove prompt
+            el.title = "Ubicación precisa (GPS)";
+        } else {
+            // Step 1b: IP Geo Fallback
+            const geo = await resolveLocation();
+            lat = geo.lat;
+            lon = geo.lon;
+            city = geo.city || "Cuenca";
+
+            // Add visual prompt if defaulting to generic IP
+            el.classList.add("weather-needs-gps");
+            el.title = `Ubicación aproximada (${city}). Click para mejorar con GPS.`;
+        }
 
         // Step 2: Weather
         const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&timezone=auto`;
@@ -96,10 +119,49 @@ export async function initWeather() {
 
     } catch (e) {
         console.warn("⚠️ Weather Logic Partial Failure:", e);
-        // Fallback inteligente: si tenemos la ciudad pero falló el clima, mostrar la ciudad
         txt.textContent = `${city}: --°C`;
         icon.textContent = "🌤️";
     }
+}
+
+// 📍 Manual Refinement (GPS)
+function refineLocation() {
+    // 1. Legal/Context Check
+    const userConsent = confirm(
+        "📍 Mejora tu Ubicación\n\n" +
+        "Tu proveedor de internet te ubica en un nodo central (ej. La Troncal).\n" +
+        "¿Deseas usar el GPS de tu dispositivo para mostrar el clima exacto de tu cantón?\n\n" +
+        "Nota: Esto guardará tus coordenadas solo en tu navegador."
+    );
+
+    if (!userConsent) return;
+
+    // 2. Technical Check
+    if (!navigator.geolocation) {
+        alert("Tu navegador no soporta geolocalización.");
+        return;
+    }
+
+    const txt = document.getElementById("weatherText");
+    if (txt) txt.textContent = "📍 Localizando...";
+
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            const coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+            localStorage.setItem(GPS_CACHE_KEY, JSON.stringify(coords));
+            localStorage.removeItem(CACHE_KEY); // Clear old IP cache
+            initWeather(); // Reload with new coords
+            // Optional: Feedback visual suave en lugar de alert
+            console.log("✅ Ubicación actualizada con precisión GPS.");
+        },
+        (err) => {
+            console.warn("GPS Error:", err);
+            // Fallback silencioso o mensaje suave
+            if (txt) txt.textContent = "Error GPS";
+            setTimeout(() => initWeather(), 2000);
+        },
+        { timeout: 10000, maximumAge: 0, enableHighAccuracy: true }
+    );
 }
 
 function render(data, txtEl, iconEl) {
