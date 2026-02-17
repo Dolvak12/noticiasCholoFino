@@ -32,6 +32,11 @@ Este proyecto evita frameworks pesados para lograr tiempos de carga casi instant
 - **Acceso Sigiloso:** Panel protegido accesible solo mediante disparadores específicos del lado del cliente (God Mode).
 - **Protección XSS:** Sistemas integrados de sanitización y auditoría de seguridad.
 
+### 4. Mejoras Visuales v5.1 (User Delight)
+- **Navegación Inferior Móvil:** Barra de acceso rápido con animaciones de pulso y feedback táctil.
+- **Lógica Inteligente de Secciones:** El botón de secciones ahora detecta la página actual, realiza un scroll suave al inicio e ilumina la categoría activa.
+- **Estabilidad Reforzada:** Optimización de conflictos entre animaciones CSS y observadores de seguridad (Mahoraga).
+
 ---
 
 ## 📂 Estructura del Proyecto

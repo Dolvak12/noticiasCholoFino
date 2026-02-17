@@ -201,6 +201,11 @@
   border-color: rgba(37, 99, 235, 0.35);
 }
 
+:root[data-theme="dark"] .news-card:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 10px 40px -10px rgba(6, 182, 212, 0.3);
+}
+
 .news-card:focus-visible {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4), var(--shadow);
   z-index: 10;
