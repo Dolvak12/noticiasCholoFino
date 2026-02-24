@@ -74,6 +74,9 @@
 
             // Check ligero (menos frecuencia para score Lighthouse)
             const check = () => {
+                // Si estamos dentro de un iframe (como simuladores mobile), outerWidth vs innerWidth falla.
+                if (window.self !== window.top) return;
+
                 const widthDiff = window.outerWidth - window.innerWidth > 160;
                 const heightDiff = window.outerHeight - window.innerHeight > 160;
                 if (widthDiff || heightDiff) this.onDevToolsDetected();
@@ -144,8 +147,19 @@
 
         // ☸️ Paso 4: Espada de Exterminio (Anti-Iframe)
         initFrameBusting() {
-            if (window.self !== window.top) {
-                window.top.location = window.self.location;
+            // Si el Maestro está auditando (ej. entorno de desarrollo), permitir iframes temporales.
+            if (this.isMaster) return;
+
+            // Excepción especial para extensiones de simulación móvil (Mobile Simulator, etc)
+            try {
+                const isExt = document.referrer && document.referrer.includes('chrome-extension://');
+                if (isExt) return;
+
+                if (window.self !== window.top) {
+                    window.top.location = window.self.location;
+                }
+            } catch (e) {
+                // Fallback de seguridad si el navegador bloquea la lectura del top
             }
         },
 
