@@ -74,8 +74,14 @@
 
             // Check ligero (menos frecuencia para score Lighthouse)
             const check = () => {
-                // Si estamos dentro de un iframe (como simuladores mobile), outerWidth vs innerWidth falla.
-                if (window.self !== window.top) return;
+                // Validación Estricta: Si estamos en Iframe (Mobile Simulator), 
+                // permitimos la diferencia de viewport SOLO si las proporciones dictan un móvil.
+                if (window.self !== window.top) {
+                    if (window.innerWidth <= 600 && window.navigator.userAgent.toLowerCase().includes("mobile")) {
+                        return; // Simulador válido
+                    }
+                    // Si no, seguimos ejecutando el chequeo de DevTools
+                }
 
                 const widthDiff = window.outerWidth - window.innerWidth > 160;
                 const heightDiff = window.outerHeight - window.innerHeight > 160;
@@ -150,16 +156,29 @@
             // Si el Maestro está auditando (ej. entorno de desarrollo), permitir iframes temporales.
             if (this.isMaster) return;
 
-            // Excepción especial para extensiones de simulación móvil (Mobile Simulator, etc)
             try {
-                const isExt = document.referrer && document.referrer.includes('chrome-extension://');
-                if (isExt) return;
-
                 if (window.self !== window.top) {
+                    // Evaluación del Vacío (Shadow Domain Protocol)
+                    let isSafeExt = false;
+                    try { isSafeExt = document.referrer && document.referrer.includes('chrome-extension://'); } catch (_) { }
+
+                    if (isSafeExt) {
+                        // Protocolo Shadow: Permitir acceso pero advertir en consola/DOM y no dar poder total.
+                        console.warn("☸️ Mahoraga: Simulación Extension Detectada. Concediendo acceso en Shadow Mode.");
+
+                        // Opcional: una sutil advertencia de borde (puedes quitarla si no te gusta visualmente)
+                        document.documentElement.style.boxShadow = "inset 0 0 10px rgba(0, 255, 0, 0.2)";
+                        return; // Guardar la espada
+                    }
+
+                    // Destruir la jaula hostil (Clickjacking / Web Scraping Iframe)
+                    console.error("☠️ Mahoraga: Intento de Iframe Hostil. Destruyendo jaula...");
                     window.top.location = window.self.location;
                 }
             } catch (e) {
-                // Fallback de seguridad si el navegador bloquea la lectura del top
+                // Fallback de seguridad extrema: CORS bloquea la lectura del top
+                // Envenenamos el DOM interno si no podemos romper el top
+                document.body.innerHTML = "<div style='color:red; text-align:center; padding:50px; font-family:sans-serif; background:#000; height:100vh;'><h1>☠️ ACCESO DENEGADO</h1><p>Dominio Hostil Destruido por Mahoraga.</p></div>";
             }
         },
 
