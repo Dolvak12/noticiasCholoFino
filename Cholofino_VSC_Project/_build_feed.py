@@ -1,6 +1,7 @@
 import json
 import os
 import datetime
+import re
 from urllib.parse import quote
 
 # CONFIGURACIÓN
@@ -9,6 +10,7 @@ RSS_FILE = "feed.xml"
 SITEMAP_FILE = "sitemap.xml"
 BASE_URL = "https://cholofino.netlify.app"
 MAX_ITEMS = 50
+MIN_CONTENT_LEN = 100  # Configurable: mínima cantidad de caracteres entre resumen y contenido
 
 def load_news():
     if not os.path.exists(NEWS_FILE):
@@ -49,11 +51,19 @@ def generate_rss(items):
         
         # Ignorar borradores o items sin ID
         if not n.get("id"): continue
+        nid = n.get("id")
+
+        # Anti-thin: ignorar ads y placeholders
+        if n.get("esPatrocinado") or nid.startswith("ads-") or "ejemplo" in n.get("titulo", "").lower():
+            continue
+
+        # Regla Anti-thin dura: validar longitud y campos requeridos
+        content_text = str(n.get("contenido", "") or "") + str(n.get("resumen", "") or "")
+        if not n.get("titulo") or not n.get("fechaISO") or len(content_text.strip()) < MIN_CONTENT_LEN:
+            continue
         
         title = n.get("titulo", "Sin Título")
-        slug = clean_slug(title)
-        nid = n.get("id")
-        link = f"{BASE_URL}/noticia.html?id={nid}&t={slug}"
+        link = f"{BASE_URL}/noticia.html?id={nid}"
         
         # Fecha
         iso_date = n.get("fechaISO")
@@ -115,10 +125,19 @@ def generate_sitemap(items):
     for n in items:
         if count >= MAX_ITEMS: break
         if not n.get("id"): continue
+        nid = n.get("id")
+
+        # Anti-thin: ignorar ads y placeholders
+        if n.get("esPatrocinado") or nid.startswith("ads-") or "ejemplo" in n.get("titulo", "").lower():
+            continue
+
+        # Regla Anti-thin dura: validar longitud y campos requeridos
+        content_text = str(n.get("contenido", "") or "") + str(n.get("resumen", "") or "")
+        if not n.get("titulo") or not n.get("fechaISO") or len(content_text.strip()) < MIN_CONTENT_LEN:
+            continue
         
         title = n.get("titulo", "noticia")
-        slug = clean_slug(title)
-        link = f"{BASE_URL}/noticia.html?id={n.get('id')}&t={slug}"
+        link = f"{BASE_URL}/noticia.html?id={nid}"
         
         date = n.get("fechaISO") or now_iso
         
@@ -152,9 +171,19 @@ def generate_news_sitemap(items):
             
         # 2. Datos básicos
         if not n.get("id"): continue
+        nid = n.get("id")
+
+        # Anti-thin: ignorar ads y placeholders
+        if n.get("esPatrocinado") or nid.startswith("ads-") or "ejemplo" in n.get("titulo", "").lower():
+            continue
+
+        # Regla Anti-thin dura: validar longitud y campos requeridos
+        content_text = str(n.get("contenido", "") or "") + str(n.get("resumen", "") or "")
+        if not n.get("titulo") or not n.get("fechaISO") or len(content_text.strip()) < MIN_CONTENT_LEN:
+            continue
+
         title = n.get("titulo", "Noticia").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-        slug = clean_slug(title)
-        link = f"{BASE_URL}/noticia.html?id={n.get('id')}&t={slug}"
+        link = f"{BASE_URL}/noticia.html?id={nid}"
         date_str = iso_date # Formato ISO 8601 es perfecto para sitemaps
         
         # 3. XML Entry
@@ -174,6 +203,46 @@ def generate_news_sitemap(items):
         
     xml.append('</urlset>')
     return "\n".join(xml)
+
+def generate_meta_json(items):
+    out_dir = "data"
+    if not os.path.exists(out_dir):
+        os.makedirs(out_dir)
+    
+    meta_list = []
+    for n in items:
+        if not n.get("id"): continue
+        nid = n.get("id")
+
+        if n.get("esPatrocinado") or nid.startswith("ads-") or "ejemplo" in n.get("titulo", "").lower():
+            continue
+
+        content_text = str(n.get("contenido", "") or "") + str(n.get("resumen", "") or "")
+        if not n.get("titulo") or not n.get("fechaISO") or len(content_text.strip()) < MIN_CONTENT_LEN:
+            continue
+            
+        title = n.get("titulo", "").replace("<", "&lt;").replace(">", "&gt;")
+        desc = (n.get("resumen") or n.get("contenido", ""))[:150].replace('"', "&quot;").strip()
+        iso_date = n.get("fechaISO", "")
+        img_url = ""
+        raw_img = n.get("imagen")
+        if raw_img:
+            img_url = raw_img if raw_img.startswith("http") else f"{BASE_URL}/{raw_img.lstrip('./')}"
+        else:
+            img_url = f"{BASE_URL}/assets/img/seo_cover.webp"
+
+        meta_list.append({
+            "id": nid,
+            "titulo": title,
+            "resumenCorto": desc,
+            "fechaISO": iso_date,
+            "imagen": img_url,
+            "fuente": n.get("fuente", n.get("autor", "Cholofino"))
+        })
+
+    with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump(meta_list, f, ensure_ascii=False)
+    print(f"⚡ Generado: meta.json con {len(meta_list)} items")
 
 def main():
     print("🔄 Leyendo noticias...")
@@ -206,6 +275,9 @@ def main():
         f.write(news_map)
     print(f"📰 Generado: news-sitemap.xml (Solo < 48h)")
 
+    # MetaFastLane Build
+    generate_meta_json(items)
+
     # 🆕 Generar IndexNow JSON (Bing)
     # Lista simple de URLs modificadas recientemente para ping
     indexnow_data = {
@@ -222,9 +294,19 @@ def main():
     # Para consistencia, enviamos las 50 más recientes que tenemos en el feed
     for n in items[:50]:
         if not n.get("id"): continue
+        nid = n.get("id")
+
+        # Anti-thin: ignorar ads y placeholders
+        if n.get("esPatrocinado") or nid.startswith("ads-") or "ejemplo" in n.get("titulo", "").lower():
+            continue
+
+        # Regla Anti-thin dura: validar longitud y campos requeridos
+        content_text = str(n.get("contenido", "") or "") + str(n.get("resumen", "") or "")
+        if not n.get("titulo") or not n.get("fechaISO") or len(content_text.strip()) < MIN_CONTENT_LEN:
+            continue
+
         title = n.get("titulo", "noticia")
-        slug = clean_slug(title)
-        link = f"{BASE_URL}/noticia.html?id={n.get('id')}&t={slug}"
+        link = f"{BASE_URL}/noticia.html?id={nid}"
         indexnow_data["urlList"].append(link)
 
     with open("indexnow.json", "w", encoding="utf-8") as f:

@@ -376,6 +376,68 @@
       } catch (_) { }
     })();
   </script>
+  <!-- MetaFastLane -->
+  <script>
+    (async function () {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        if (!id) return;
+
+        const res = await fetch("/data/meta.json");
+        if (!res.ok) return;
+        const metas = await res.json();
+        const item = metas.find(m => m.id === id);
+        if (!item) return;
+
+        const canonical = "https://cholofino.netlify.app/noticia.html?id=" + id;
+        document.title = item.titulo + " | Cholofino";
+
+        function setMeta(sel, attr, val) {
+          let el = document.querySelector(sel);
+          if (!el) {
+            el = document.createElement("meta");
+            if (sel.includes("property")) el.setAttribute("property", sel.match(/"([^"]+)"/)[1]);
+            if (sel.includes("name")) el.setAttribute("name", sel.match(/"([^"]+)"/)[1]);
+            document.head.appendChild(el);
+          }
+          el.setAttribute(attr, val);
+        }
+
+        setMeta('meta[name="description"]', "content", item.resumenCorto);
+        setMeta('meta[property="og:title"]', "content", item.titulo);
+        setMeta('meta[property="og:description"]', "content", item.resumenCorto);
+        setMeta('meta[property="og:url"]', "content", canonical);
+        setMeta('meta[property="og:image"]', "content", item.imagen);
+        setMeta('meta[name="twitter:image"]', "content", item.imagen);
+
+        let canEl = document.querySelector('link[rel="canonical"]');
+        if (!canEl) {
+          canEl = document.createElement("link");
+          canEl.setAttribute("rel", "canonical");
+          document.head.appendChild(canEl);
+        }
+        canEl.setAttribute("href", canonical);
+
+        const ldJson = {
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          "headline": item.titulo.substring(0, 110),
+          "image": [item.imagen],
+          "datePublished": item.fechaISO,
+          "dateModified": item.fechaISO,
+          "author": [{ "@type": "Organization", "name": item.fuente }]
+        };
+        const scriptLd = document.createElement("script");
+        scriptLd.type = "application/ld+json";
+        scriptLd.text = JSON.stringify(ldJson);
+        document.head.appendChild(scriptLd);
+
+      } catch (e) {
+        console.error("MetaFastLane error:", e);
+      }
+    })();
+  </script>
 </head>
 
 <body class="page-article" data-category="Portada" data-page="article">
