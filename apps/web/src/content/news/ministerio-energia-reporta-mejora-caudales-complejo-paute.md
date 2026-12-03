@@ -12,8 +12,13 @@ sourceName: Ministerio de Energía y Minas del Ecuador
 sourceUrl: https://www.recursosyenergia.gob.ec/
 sourceType: official
 coverImage: /images/news/ministerio-energia-reporta-mejora-caudales-complejo-paute-cover.webp
+coverImageSm: /images/news/ministerio-energia-reporta-mejora-caudales-complejo-paute-cover-sm.webp
 fbCardImage: /images/news/ministerio-energia-reporta-mejora-caudales-complejo-paute-fb.png
 imageCredit: "Fotografía Wikimedia Commons (CC) · Fuente oficial Ministerio de Energía"
+keyPoints:
+  - "Las lluvias en Azuay y Cañar incrementaron el ingreso hídrico al embalse de Mazar y la central Molino."
+  - "El mayor aporte hidráulico estabiliza el despacho eléctrico y reduce consumo de combustibles térmicos."
+  - "El Ministerio de Energía y CENACE mantienen monitoreo hidrológico diario en la cuenca del río Paute."
 tags:
   - ecuador
   - energia

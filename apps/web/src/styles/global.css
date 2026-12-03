@@ -172,3 +172,22 @@
     animation: none;
   }
 }
+
+/* Modo Ahorro de Datos (3G/4G Ecuador o Save-Data del navegador) */
+[data-lite-banner] {
+  display: none;
+}
+
+:root[data-lite="true"] [data-lite-banner] {
+  display: flex;
+}
+
+:root[data-lite="true"] [data-lite-media] {
+  display: none !important;
+}
+
+:root[data-lite="true"] .breaking-dot,
+:root[data-lite="true"] .sponsor-glow-bar,
+:root[data-lite="true"] .animate-pulse {
+  animation: none !important;
+}

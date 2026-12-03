@@ -12,8 +12,13 @@ sourceName: Club Deportivo Cuenca
 sourceUrl: https://www.deportivocuenca.com/
 sourceType: verified-media
 coverImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-cover.webp
+coverImageSm: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-cover-sm.webp
 fbCardImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-fb.png
 imageCredit: "Fotografía Wikimedia Commons (CC) · Fuente Club Deportivo Cuenca"
+keyPoints:
+  - "El plantel realiza entrenamientos semanales entre el complejo de Patamarca y el estadio Alejandro Serrano Aguilar."
+  - "Cuatro jugadores de divisiones formativas se suman para amistosos de preparación en la zona austral."
+  - "La dirigencia publicará próximamente abonos con tarifas diferenciadas para socios activos y localidades populares."
 facebookVideoUrl: https://www.facebook.com/clubdeportivocuenca/videos/10159876543210987/
 tags:
   - cuenca

@@ -16,6 +16,7 @@ const navLinks = [
   { key: 'negocios', label: 'Negocios', href: '/negocios/' },
   { key: 'deportes', label: 'Deportes', href: '/deportes/' },
   { key: 'cultura', label: 'Cultura', href: '/cultura/' },
+  { key: 'resumen', label: 'Resumen', href: '/resumen-diario/' },
   { key: 'envivo', label: 'En Vivo', href: '/envivo/' },
   { key: 'videos', label: 'Videos FB', href: '/videos/' },
   { key: 'contacto', label: 'Anúnciate', href: '/contacto/' },
@@ -81,6 +82,19 @@ const navLinks = [
 
         <button
           type="button"
+          data-lite-toggle
+          class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 p-2 sm:px-2.5 sm:py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors cursor-pointer"
+          aria-label="Activar modo ahorro de datos 3G/4G"
+          title="Modo Ahorro de Datos (oculta miniaturas secundarias en 3G/4G)"
+        >
+          <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <span data-lite-text class="hidden md:inline">Ahorro</span>
+        </button>
+
+        <button
+          type="button"
           data-theme-toggle
           class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 p-2 sm:px-2.5 sm:py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors cursor-pointer"
           aria-label="Cambiar entre modo claro y oscuro"
@@ -115,6 +129,13 @@ const navLinks = [
           placeholder="Buscar por tema, barrio, institución o fuente (ej. Tranvía, ETAPA, Azuay)..."
           class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-sm text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
         />
+        <button
+          type="button"
+          id="headerSearchGo"
+          class="shrink-0 rounded-lg bg-[#b91c1c] px-3 py-1.5 text-xs font-bold text-white hover:bg-red-600 cursor-pointer"
+        >
+          Buscar
+        </button>
         <button
           type="button"
           id="headerSearchClear"
@@ -217,6 +238,7 @@ const navLinks = [
     var searchBtn = document.getElementById('globalSearchToggle');
     var drawer = document.getElementById('globalSearchDrawer');
     var headerInput = document.getElementById('headerSearchInput');
+    var goBtn = document.getElementById('headerSearchGo');
     var clearBtn = document.getElementById('headerSearchClear');
     if (searchBtn && drawer) {
       searchBtn.addEventListener('click', function () {
@@ -234,9 +256,14 @@ const navLinks = [
         }
       });
       headerInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && window.location.pathname !== '/') {
-          window.location.href = '/?q=' + encodeURIComponent(headerInput.value || '');
+        if (e.key === 'Enter') {
+          window.location.href = '/buscar/?q=' + encodeURIComponent(headerInput.value || '');
         }
+      });
+    }
+    if (goBtn && headerInput) {
+      goBtn.addEventListener('click', function () {
+        window.location.href = '/buscar/?q=' + encodeURIComponent(headerInput.value || '');
       });
     }
     if (clearBtn && headerInput) {

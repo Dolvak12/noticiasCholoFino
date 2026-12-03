@@ -115,13 +115,14 @@ async function main() {
         console.log(`\n[DRY-RUN OK] ${slug}`);
         console.log(`  Titular: ${rewritten.title}`);
         console.log(`  Zona/Cat: ${rewritten.zone} · ${categoryLabel}`);
+        console.log(`  Claves: ${rewritten.keyPoints.join(' | ')}`);
         console.log(`  Fuente: ${raw.sourceName} (${raw.link})`);
         console.log(`  Payload FB:`, JSON.stringify(fbPreview.dryRunPayload, null, 2));
         publishedCount++;
         continue;
       }
 
-      // 4. Generación de imágenes propias (Web 1200x675 + FB 1080x1350)
+      // 4. Generación de imágenes propias (Web 1200x675 + Mobile 600x338 + FB 1080x1350)
       const media = await mediaGen.generateArticleMedia({
         slug,
         title: rewritten.title,
@@ -139,6 +140,7 @@ async function main() {
         slug,
         title: rewritten.title,
         summary: rewritten.summary,
+        keyPoints: rewritten.keyPoints,
         category: rewritten.category,
         zone: rewritten.zone,
         badge: rewritten.badge,
@@ -148,6 +150,7 @@ async function main() {
         sourceUrl: raw.link,
         sourceType: raw.sourceType,
         coverImage: media.webCoverRelativePath,
+        coverImageSm: media.webCoverSmRelativePath,
         fbCardImage: media.fbCardRelativePath,
         imageCredit: `Gráfica editorial Cholofino · Fuente: ${raw.sourceName}`,
         tags: rewritten.tags,

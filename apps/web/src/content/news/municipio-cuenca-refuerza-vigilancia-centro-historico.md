@@ -12,8 +12,13 @@ sourceName: Alcaldía de Cuenca / Consejo de Seguridad Ciudadana
 sourceUrl: https://www.cuenca.gob.ec/
 sourceType: official
 coverImage: /images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp
+coverImageSm: /images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover-sm.webp
 fbCardImage: /images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-fb.png
 imageCredit: Gráfica editorial Cholofino · Fuente oficial Municipio de Cuenca
+keyPoints:
+  - "Guardia Ciudadana y ECU-911 operan controles conjuntos entre las 18:00 y medianoche de jueves a domingo."
+  - "El plan suma 12 cámaras monitoreadas en Calle Larga, Parque Calderón y paradas de transporte."
+  - "Comerciantes de Calle Larga y San Sebastián cuentan con botones de alerta conectados a patrullas del centro."
 tags:
   - cuenca
   - seguridad

@@ -7,6 +7,7 @@
     "start": "tsx src/run.ts",
     "cards": "tsx src/generateCards.ts",
     "sponsors": "tsx src/generateSponsorAds.ts",
+    "brand-kit": "tsx src/generateBrandKit.ts",
     "validate": "tsx src/validate.ts",
     "typecheck": "tsc --noEmit"
   },

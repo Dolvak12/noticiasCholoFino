@@ -1,4 +1,11 @@
 ---
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/800.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -16,6 +23,7 @@ interface Props {
     author: string;
     tags: string[];
   };
+  breadcrumbs?: Array<{ name: string; path: string }>;
   tickerItems?: Array<{ title: string; slug: string }>;
   activeCategory?: string;
 }
@@ -26,6 +34,7 @@ const {
   image = '/images/seo-cover.webp',
   canonicalPath = '/',
   articleMeta,
+  breadcrumbs,
   tickerItems = [],
   activeCategory = 'portada',
 } = Astro.props;
@@ -33,6 +42,7 @@ const {
 const siteBase = (Astro.site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
 const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const absoluteImage = image.startsWith('http') ? image : `${siteBase}${image.startsWith('/') ? image : `/${image}`}`;
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -69,6 +79,19 @@ const articleSchema = articleMeta
       keywords: articleMeta.tags.join(', '),
     }
   : null;
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          item: `${siteBase}${b.path.startsWith('/') ? b.path : `/${b.path}`}`,
+        })),
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -110,16 +133,20 @@ const articleSchema = articleMeta
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
-      rel="stylesheet"
-    />
-
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     {articleSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    )}
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    )}
+
+    {cfBeaconToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      />
     )}
 
     <script is:inline>
@@ -131,6 +158,12 @@ const articleSchema = articleMeta
           var theme = saved || (prefersDark ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.style.colorScheme = theme;
+
+          var savedLite = localStorage.getItem('cholofino.lite');
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var autoLite = Boolean(conn && conn.saveData);
+          var isLite = savedLite !== null ? savedLite === 'true' : autoLite;
+          document.documentElement.setAttribute('data-lite', isLite ? 'true' : 'false');
         } catch (e) {}
       })();
     </script>
@@ -138,6 +171,20 @@ const articleSchema = articleMeta
 
   <body class="min-h-screen flex flex-col">
     <div id="readingProgress" aria-hidden="true"></div>
+
+    <div
+      data-lite-banner
+      class="items-center justify-between gap-2 bg-emerald-950 px-3 sm:px-4 py-1.5 text-[11px] font-medium text-emerald-200 border-b border-emerald-800"
+    >
+      <span>Modo Ahorro 3G/4G activo: miniaturas secundarias ocultas para consumir menos megas.</span>
+      <button
+        type="button"
+        data-lite-toggle
+        class="shrink-0 underline font-bold text-white cursor-pointer"
+      >
+        Ver todas las fotos
+      </button>
+    </div>
 
     <Header activeCategory={activeCategory} tickerItems={tickerItems} />
 
@@ -209,6 +256,54 @@ const articleSchema = articleMeta
           btn.addEventListener('click', toggleTheme);
         });
         syncThemeLabel();
+
+        function syncLiteLabel() {
+          var isLite = document.documentElement.getAttribute('data-lite') === 'true';
+          document.querySelectorAll('[data-lite-toggle]').forEach(function (btn) {
+            var span = btn.querySelector('[data-lite-text]');
+            if (span) span.textContent = isLite ? 'Ahorro ON' : 'Ahorro';
+            btn.setAttribute('aria-pressed', isLite ? 'true' : 'false');
+            if (isLite) {
+              btn.classList.add('border-emerald-500', 'text-emerald-300');
+            } else {
+              btn.classList.remove('border-emerald-500', 'text-emerald-300');
+            }
+          });
+        }
+
+        function toggleLite() {
+          var isLite = document.documentElement.getAttribute('data-lite') === 'true';
+          var next = !isLite;
+          document.documentElement.setAttribute('data-lite', next ? 'true' : 'false');
+          try {
+            localStorage.setItem('cholofino.lite', next ? 'true' : 'false');
+          } catch (e) {}
+          syncLiteLabel();
+        }
+
+        document.querySelectorAll('[data-lite-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', toggleLite);
+        });
+        syncLiteLabel();
+
+        document.addEventListener('click', function (e) {
+          var target = e.target && e.target.closest ? e.target.closest('[data-track-event]') : null;
+          if (!target) return;
+          var evtName = target.getAttribute('data-track-event');
+          var label = target.getAttribute('data-track-label') || 'unknown';
+          if (!evtName) return;
+          try {
+            var key = 'cholofino.metrics';
+            var raw = localStorage.getItem(key);
+            var metrics = raw ? JSON.parse(raw) : {};
+            var bucket = evtName + ':' + label;
+            metrics[bucket] = (metrics[bucket] || 0) + 1;
+            localStorage.setItem(key, JSON.stringify(metrics));
+          } catch (err) {}
+          window.dispatchEvent(
+            new CustomEvent('cholofino:track', { detail: { event: evtName, label: label } })
+          );
+        });
       })();
     </script>
   </body>

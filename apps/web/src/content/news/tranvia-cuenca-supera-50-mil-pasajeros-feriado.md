@@ -12,8 +12,13 @@ sourceName: Unidad Ejecutora Proyecto Tranvía Cuenca
 sourceUrl: https://tranvia.cuenca.gob.ec/
 sourceType: official
 coverImage: /images/news/tranvia-cuenca-supera-50-mil-pasajeros-feriado-cover.webp
+coverImageSm: /images/news/tranvia-cuenca-supera-50-mil-pasajeros-feriado-cover-sm.webp
 fbCardImage: /images/news/tranvia-cuenca-supera-50-mil-pasajeros-feriado-fb.png
 imageCredit: Gráfica editorial Cholofino · Fuente oficial Tranvía Cuenca
+keyPoints:
+  - "Más de 50.000 pasajeros viajaron en el Tranvía de Cuenca entre viernes y domingo."
+  - "Parque Calderón, 9 de Octubre y Feria Libre concentraron la mayor demanda de usuarios."
+  - "El intervalo bajó a seis minutos por la tarde y se repetirá en feriados de fin de año."
 facebookVideoUrl: https://www.facebook.com/TranviaCuenca/videos/10160498290282155/
 tags:
   - cuenca

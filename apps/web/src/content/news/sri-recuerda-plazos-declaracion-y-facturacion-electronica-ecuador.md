@@ -12,8 +12,13 @@ sourceName: Servicio de Rentas Internas (SRI)
 sourceUrl: https://www.sri.gob.ec/
 sourceType: official
 coverImage: /images/news/sri-recuerda-plazos-declaracion-y-facturacion-electronica-ecuador-cover.webp
+coverImageSm: /images/news/sri-recuerda-plazos-declaracion-y-facturacion-electronica-ecuador-cover-sm.webp
 fbCardImage: /images/news/sri-recuerda-plazos-declaracion-y-facturacion-electronica-ecuador-fb.png
 imageCredit: "Fotografía Wikimedia Commons (CC) · Fuente oficial SRI"
+keyPoints:
+  - "El cronograma de diciembre va del día 10 al 28 según el noveno dígito del RUC."
+  - "Aplica a contribuyentes bajo régimen RIMPE y régimen general en todo el país."
+  - "Evita multas conciliando facturas electrónicas emitidas y recibidas antes del cierre quincenal."
 tags:
   - ecuador
   - sri

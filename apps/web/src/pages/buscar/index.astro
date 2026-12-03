@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import { CATEGORY_LABELS, CategorySchema, ZoneSchema, slugify } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const allEntries = await getCollection('news');
+const sorted = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+const topTags = Array.from(
+  new Set(sorted.flatMap((a) => a.tags.map((t) => t.trim()).filter(Boolean)))
+).slice(0, 12);
+---
+
+<BaseLayout
+  title="Buscador de Noticias — Cholofino"
+  description="Busca noticias, boletines oficiales, temas y fuentes verificadas de Cuenca, Azuay y Ecuador."
+  canonicalPath="/buscar/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Buscador', path: '/buscar/' },
+  ]}
+>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
+    <div class="border-b-2 border-[var(--ink)] pb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Archivo Editorial</p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        Buscar noticias en Cholofino
+      </h1>
+      <p class="mt-2 text-sm text-[var(--ink-soft)]">
+        Filtra al instante por titular, institución, barrio, ciudad o categoría sin consumir datos adicionales.
+      </p>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-12">
+        <div class="sm:col-span-6">
+          <label for="archiveSearchInput" class="sr-only">Palabra clave</label>
+          <input
+            id="archiveSearchInput"
+            type="search"
+            placeholder="Ej: Tranvía, ETAPA, SRI, Paute, Deportivo Cuenca..."
+            class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <label for="archiveZoneSelect" class="sr-only">Zona</label>
+          <select
+            id="archiveZoneSelect"
+            class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+          >
+            <option value="Todas">Todas las zonas</option>
+            {ZoneSchema.options.map((z) => (
+              <option value={z}>{z}</option>
+            ))}
+          </select>
+        </div>
+        <div class="sm:col-span-3">
+          <label for="archiveCategorySelect" class="sr-only">Categoría</label>
+          <select
+            id="archiveCategorySelect"
+            class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+          >
+            <option value="Todas">Todas las secciones</option>
+            {CategorySchema.options.map((c) => (
+              <option value={c}>{CATEGORY_LABELS[c]}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {topTags.length > 0 && (
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-[var(--muted)] uppercase tracking-wider">Temas rápidos:</span>
+          {topTags.map((tag) => (
+            <a
+              href={`/tema/${slugify(tag)}/`}
+              class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-medium text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="mt-5 flex items-center justify-between text-xs font-semibold text-[var(--muted)]">
+      <span id="archiveResultCount" class="tabular-nums">{sorted.length} resultados disponibles</span>
+      <button type="button" id="archiveResetBtn" class="hover:text-[var(--accent)] underline cursor-pointer">
+        Limpiar filtros
+      </button>
+    </div>
+
+    <div id="archiveResultsGrid" class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {sorted.map((article) => (
+        <div
+          data-archive-item
+          data-zone={article.zone}
+          data-category={article.category}
+          data-haystack={`${article.title} ${article.summary} ${article.sourceName} ${article.zone} ${article.tags.join(' ')} ${(article.keyPoints || []).join(' ')}`.toLowerCase()}
+        >
+          <NewsCard article={article} variant="standard" />
+        </div>
+      ))}
+    </div>
+
+    <p
+      id="archiveEmptyMsg"
+      class="hidden mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center text-sm text-[var(--muted)]"
+    >
+      No encontramos notas con esos términos. Prueba con otra palabra clave o cambia la zona.
+    </p>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('archiveSearchInput');
+      var zoneSel = document.getElementById('archiveZoneSelect');
+      var catSel = document.getElementById('archiveCategorySelect');
+      var resetBtn = document.getElementById('archiveResetBtn');
+      var countEl = document.getElementById('archiveResultCount');
+      var emptyEl = document.getElementById('archiveEmptyMsg');
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-archive-item]'));
+
+      function normalize(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      var normalizedHaystacks = items.map(function (el) {
+        return normalize(el.getAttribute('data-haystack') || '');
+      });
+
+      function applyFilter() {
+        var q = normalize((input && input.value) || '').trim();
+        var z = (zoneSel && zoneSel.value) || 'Todas';
+        var c = (catSel && catSel.value) || 'Todas';
+        var visible = 0;
+
+        items.forEach(function (el, idx) {
+          var matchZ = z === 'Todas' || el.getAttribute('data-zone') === z;
+          var matchC = c === 'Todas' || el.getAttribute('data-category') === c;
+          var matchQ = !q || normalizedHaystacks[idx].indexOf(q) !== -1;
+          var show = matchZ && matchC && matchQ;
+          el.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        if (countEl) {
+          countEl.textContent = visible + (visible === 1 ? ' resultado encontrado' : ' resultados encontrados');
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', visible > 0);
+        }
+      }
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qParam = params.get('q');
+        if (qParam && input) input.value = qParam;
+      } catch (e) {}
+
+      if (input) input.addEventListener('input', applyFilter);
+      if (zoneSel) zoneSel.addEventListener('change', applyFilter);
+      if (catSel) catSel.addEventListener('change', applyFilter);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (input) input.value = '';
+          if (zoneSel) zoneSel.value = 'Todas';
+          if (catSel) catSel.value = 'Todas';
+          applyFilter();
+        });
+      }
+
+      applyFilter();
+    })();
+  </script>
+</BaseLayout>

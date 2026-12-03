@@ -12,8 +12,13 @@ sourceName: Dirección Municipal de Cultura de Cuenca
 sourceUrl: https://cultura.cuenca.gob.ec/
 sourceType: official
 coverImage: /images/news/agenda-cultural-cuenca-ferias-artesanales-museos-diciembre-cover.webp
+coverImageSm: /images/news/agenda-cultural-cuenca-ferias-artesanales-museos-diciembre-cover-sm.webp
 fbCardImage: /images/news/agenda-cultural-cuenca-ferias-artesanales-museos-diciembre-fb.png
 imageCredit: "Fotografía Wikimedia Commons (CC) · Fuente oficial Cultura Cuenca"
+keyPoints:
+  - "El CIDAP y casas patrimoniales del Barranco ofrecen talleres y ferias con ingreso libre en fines de semana."
+  - "La agenda incluye cerámica, tejido en paja toquilla, joyería local y recitales corales en plazas."
+  - "Los recorridos nocturnos por museos municipales requieren registro previo gratuito en el Parque Calderón."
 tags:
   - cuenca
   - cultura

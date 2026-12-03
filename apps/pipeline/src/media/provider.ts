@@ -1,7 +1,9 @@
 export interface GeneratedMediaAssets {
   webCoverRelativePath: string;
+  webCoverSmRelativePath: string;
   fbCardRelativePath: string;
   webCoverAbsolutePath: string;
+  webCoverSmAbsolutePath: string;
   fbCardAbsolutePath: string;
 }
 

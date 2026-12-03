@@ -12,8 +12,13 @@ sourceName: Gobierno Provincial del Azuay
 sourceUrl: https://www.azuay.gob.ec/
 sourceType: official
 coverImage: /images/news/prefectura-azuay-habilita-mantenimiento-via-cuenca-giron-cover.webp
+coverImageSm: /images/news/prefectura-azuay-habilita-mantenimiento-via-cuenca-giron-cover-sm.webp
 fbCardImage: /images/news/prefectura-azuay-habilita-mantenimiento-via-cuenca-giron-fb.png
 imageCredit: "Fotografía Wikimedia Commons (CC) · Fuente oficial Prefectura del Azuay"
+keyPoints:
+  - "Maquinaria provincial ejecuta limpieza de derrumbes menores, alcantarillas y bacheo en corredores cantonales."
+  - "Se prioriza la circulación de buses intercantonales y camiones con carga láctea y agrícola."
+  - "Autoridades mantienen señalización preventiva en tramos activos y piden precaución por neblina."
 tags:
   - azuay
   - vialidad

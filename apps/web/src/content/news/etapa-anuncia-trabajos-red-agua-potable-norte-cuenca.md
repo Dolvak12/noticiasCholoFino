@@ -12,8 +12,13 @@ sourceName: ETAPA EP
 sourceUrl: https://www.etapa.net.ec/
 sourceType: official
 coverImage: /images/news/etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-cover.webp
+coverImageSm: /images/news/etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-cover-sm.webp
 fbCardImage: /images/news/etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-fb.png
 imageCredit: Gráfica editorial Cholofino · Fuente oficial ETAPA EP
+keyPoints:
+  - "Trabajos de calibración de válvulas entre las 23:00 y las 04:00 para evitar cortes diurnos."
+  - "Posible baja presión momentánea en zonas altas de Ricaurte y Ochoa León durante la madrugada."
+  - "El caudal normal se restablece antes del amanecer; reportes puntuales habilitados en la línea 100."
 tags:
   - cuenca
   - etapa

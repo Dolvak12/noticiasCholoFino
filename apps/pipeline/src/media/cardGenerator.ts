@@ -71,8 +71,10 @@ export class EditorialCardGenerator implements MediaProvider {
 
     const accent = CATEGORY_ACCENT[input.categoryLabel] ?? '#b91c1c';
     const webCoverRelativePath = `/images/news/${input.slug}-cover.webp`;
+    const webCoverSmRelativePath = `/images/news/${input.slug}-cover-sm.webp`;
     const fbCardRelativePath = `/images/news/${input.slug}-fb.png`;
     const webCoverAbsolutePath = resolve(outDir, `${input.slug}-cover.webp`);
+    const webCoverSmAbsolutePath = resolve(outDir, `${input.slug}-cover-sm.webp`);
     const fbCardAbsolutePath = resolve(outDir, `${input.slug}-fb.png`);
 
     const fallbackPhoto = resolve(
@@ -90,7 +92,7 @@ export class EditorialCardGenerator implements MediaProvider {
       }
     }
 
-    // Preparar fotografía como JPEG Data URI para incrustarla en la tarjeta de Facebook
+    // Preparar fotografía como JPEG Data URI y versión móvil 600x338 WebP para redes 3G/4G
     const sourcePhotoPath = existsSync(webCoverAbsolutePath)
       ? webCoverAbsolutePath
       : existsSync(fallbackPhoto)
@@ -99,11 +101,24 @@ export class EditorialCardGenerator implements MediaProvider {
 
     let photoDataUri = '';
     if (sourcePhotoPath) {
+      await sharp(sourcePhotoPath)
+        .resize(600, 338, { fit: 'cover', position: 'attention' })
+        .webp({ quality: 80 })
+        .toFile(webCoverSmAbsolutePath);
+
       const jpegBuf = await sharp(sourcePhotoPath)
         .resize(1080, 560, { fit: 'cover', position: 'attention' })
         .jpeg({ quality: 84 })
         .toBuffer();
       photoDataUri = `data:image/jpeg;base64,${jpegBuf.toString('base64')}`;
+    }
+
+    // Cargar logo oficial Sombrero Andino Minimal para sellar la tarjeta Facebook
+    const logoPath = resolve(this.webPublicDir, 'images/cholofino-logo-512.png');
+    let logoDataUri = '';
+    if (existsSync(logoPath)) {
+      const logoBuf = await sharp(logoPath).resize(42, 42).png().toBuffer();
+      logoDataUri = `data:image/png;base64,${logoBuf.toString('base64')}`;
     }
 
     const satoriFonts = [
@@ -188,15 +203,46 @@ export class EditorialCardGenerator implements MediaProvider {
                           type: 'div',
                           props: {
                             style: {
-                              backgroundColor: 'rgba(11, 17, 32, 0.82)',
+                              backgroundColor: 'rgba(11, 17, 32, 0.88)',
                               color: '#ffffff',
-                              padding: '10px 20px',
-                              borderRadius: '8px',
-                              fontFamily: 'Playfair Display',
-                              fontSize: '26px',
-                              fontWeight: 700,
+                              padding: '8px 18px',
+                              borderRadius: '10px',
+                              border: '1px solid rgba(255,255,255,0.18)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '12px',
                             },
-                            children: 'CHOLOFINO',
+                            children: [
+                              ...(logoDataUri
+                                ? [
+                                    {
+                                      type: 'img',
+                                      props: {
+                                        src: logoDataUri,
+                                        width: 42,
+                                        height: 42,
+                                        style: {
+                                          width: '42px',
+                                          height: '42px',
+                                          borderRadius: '8px',
+                                        },
+                                      },
+                                    },
+                                  ]
+                                : []),
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontFamily: 'Playfair Display',
+                                    fontSize: '26px',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.03em',
+                                  },
+                                  children: 'CHOLOFINO',
+                                },
+                              },
+                            ],
                           },
                         },
                       ],
@@ -281,7 +327,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                 type: 'div',
                                 props: { children: 'Lee la nota completa en el primer comentario' },
                               },
-                              { type: 'div', props: { children: '→' } },
+                              { type: 'div', props: { children: '>>' } },
                             ],
                           },
                         },
@@ -304,8 +350,10 @@ export class EditorialCardGenerator implements MediaProvider {
 
     return {
       webCoverRelativePath,
+      webCoverSmRelativePath,
       fbCardRelativePath,
       webCoverAbsolutePath,
+      webCoverSmAbsolutePath,
       fbCardAbsolutePath,
     };
   }

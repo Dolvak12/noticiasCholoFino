@@ -11,6 +11,12 @@ const { article, variant = 'standard', rankNumber } = Astro.props;
 const categoryLabel = CATEGORY_LABELS[article.category];
 const dateLabel = formatDateEc(article.publishedAt);
 const href = `/noticias/${article.slug}/`;
+const smCover =
+  article.coverImageSm ||
+  (article.coverImage.endsWith('-cover.webp')
+    ? article.coverImage.replace('-cover.webp', '-cover-sm.webp')
+    : article.coverImage);
+const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${article.coverImage} 1200w` : undefined;
 ---
 
 {variant === 'hero-overlay' && (
@@ -22,6 +28,8 @@ const href = `/noticias/${article.slug}/`;
     <a href={href} class="block h-full w-full">
       <img
         src={article.coverImage}
+        srcset={responsiveSrcset}
+        sizes="(max-width: 1024px) 100vw, 66vw"
         alt={article.title}
         width="1200"
         height="675"
@@ -79,10 +87,13 @@ const href = `/noticias/${article.slug}/`;
   >
     <a
       href={href}
+      data-lite-media
       class="relative block w-28 sm:w-full shrink-0 aspect-square sm:aspect-[16/9] sm:max-h-[152px] overflow-hidden bg-[var(--surface-alt)]"
     >
       <img
-        src={article.coverImage}
+        src={smCover}
+        srcset={responsiveSrcset}
+        sizes="(max-width: 640px) 120px, 380px"
         alt={article.title}
         width="640"
         height="360"
@@ -115,9 +126,11 @@ const href = `/noticias/${article.slug}/`;
     data-zone={article.zone}
     data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
   >
-    <a href={href} class="relative block sm:col-span-5 overflow-hidden bg-[var(--surface-alt)] aspect-[16/9] sm:aspect-auto sm:h-full">
+    <a href={href} data-lite-media class="relative block sm:col-span-5 overflow-hidden bg-[var(--surface-alt)] aspect-[16/9] sm:aspect-auto sm:h-full">
       <img
-        src={article.coverImage}
+        src={smCover}
+        srcset={responsiveSrcset}
+        sizes="(max-width: 640px) 100vw, 420px"
         alt={article.title}
         width="800"
         height="450"
@@ -154,9 +167,11 @@ const href = `/noticias/${article.slug}/`;
     data-zone={article.zone}
     data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
   >
-    <a href={href} class="relative block overflow-hidden bg-[var(--surface-alt)] aspect-[16/9]">
+    <a href={href} data-lite-media class="relative block overflow-hidden bg-[var(--surface-alt)] aspect-[16/9]">
       <img
-        src={article.coverImage}
+        src={smCover}
+        srcset={responsiveSrcset}
+        sizes="(max-width: 640px) 100vw, 420px"
         alt={article.title}
         width="640"
         height="360"

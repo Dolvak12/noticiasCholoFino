@@ -71,12 +71,19 @@ export const ArticleFrontmatterSchema = z.object({
     .refine(isSafeHttpOrLocalImage, {
       message: 'coverImage debe ser ruta local /images/... o URL HTTPS segura',
     }),
+  coverImageSm: z
+    .string()
+    .refine(isSafeHttpOrLocalImage, {
+      message: 'coverImageSm debe ser ruta local /images/... o URL HTTPS segura',
+    })
+    .optional(),
   fbCardImage: z
     .string()
     .refine(isSafeHttpOrLocalImage, {
       message: 'fbCardImage debe ser ruta local /images/... o URL HTTPS segura',
     })
     .optional(),
+  keyPoints: z.array(z.string().min(12).max(180)).min(2).max(4).optional(),
   imageCredit: z.string().max(140).optional(),
   facebookVideoUrl: z
     .string()
