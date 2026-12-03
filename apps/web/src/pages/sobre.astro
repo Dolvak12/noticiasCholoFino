@@ -1,26 +1,105 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const tickerItems = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+  .slice(0, 4)
+  .map((a) => ({ title: a.title, slug: a.slug }));
+
+const cuenSources = [
+  'Alcaldía de Cuenca y Consejo de Seguridad Ciudadana',
+  'ETAPA EP (agua potable y saneamiento)',
+  'EMOV EP Cuenca (movilidad y tránsito)',
+  'Empresa Eléctrica Centrosur',
+  'Prefectura del Azuay',
+  'Diario El Mercurio (Cuenca)',
+  'Unsión TV (Cuenca)',
+];
+
+const nationalSources = [
+  'Presidencia de la República y SECOM Ecuador',
+  'Secretaría Nacional de Gestión de Riesgos',
+  'Servicio Integrado ECU 911',
+  'Ministerio de Salud Pública',
+  'Banco Central del Ecuador',
+  'Diario El Comercio (Quito)',
+  'StudioFútbol Ecuador',
+];
 ---
 
 <BaseLayout
   title="Sobre Cholofino y metodología editorial"
-  description="Cómo funciona el sistema automatizado de noticias de Cuenca y Ecuador con verificación de fuentes oficiales."
+  description="Cómo funciona el sistema automatizado híbrido de noticias de Cuenca y Ecuador con 15 fuentes oficiales y verificadas."
   canonicalPath="/sobre/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Sobre Cholofino', path: '/sobre/' },
+  ]}
 >
-  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-5">
-    <h1 class="font-editorial text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
-      Sobre Cholofino
-    </h1>
+  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-6">
+    <header class="border-b-2 border-[var(--ink)] pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+        Transparencia Editorial
+      </p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        Sobre Cholofino y nuestra metodología
+      </h1>
+    </header>
+
     <p class="text-[var(--ink-soft)] leading-relaxed">
-      Cholofino es un diario digital hiperlocal enfocado en Cuenca, Azuay y Ecuador. Nuestro flujo combina automatización open source con verificación estricta de fuentes oficiales para informar rápido y sin relleno.
+      Cholofino es un diario digital hiperlocal enfocado en <strong>Cuenca, Azuay y Ecuador</strong>. Nuestro flujo combina automatización open source con verificación estricta de fuentes oficiales para informar rápido, en español ecuatoriano claro y sin clickbait.
     </p>
-    <h2 class="font-editorial text-2xl font-bold text-[var(--ink)] pt-2">
-      Criterios de verificación
-    </h2>
-    <ul class="list-disc pl-5 space-y-2 text-[var(--ink-soft)]">
-      <li>Cada despacho proviene únicamente de una lista aprobada de instituciones públicas y medios verificados.</li>
-      <li>Toda nota incluye enlace directo y visible a su fuente original para consulta ciudadana.</li>
-      <li>Los borradores pasan por validación de esquema (Zod) y filtros automáticos que descartan contenido incompleto o no verificable.</li>
-    </ul>
+
+    <section class="space-y-2.5">
+      <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
+        Cómo funciona nuestro sistema híbrido
+      </h2>
+      <ul class="list-disc pl-5 space-y-2 text-[var(--ink-soft)] text-sm sm:text-base">
+        <li>
+          <strong>Allowlist y respeto de <code class="text-xs">robots.txt</code>:</strong> solo leemos fuentes públicas autorizadas con enlace permanente y visible al comunicado original.
+        </li>
+        <li>
+          <strong>Formato "En 3 claves" y pirámide invertida:</strong> cada nota resume los datos prácticos primero (horarios, sectores, cifras y enlaces oficiales) pensando en quien lee desde el celular con datos limitados.
+        </li>
+        <li>
+          <strong>Compuerta de seguridad y cuarentena:</strong> antes de publicar, un filtro automático valida esquema (Zod), detecta vacíos o términos legalmente sensibles y envía a cuarentena humana cualquier nota ambigua.
+        </li>
+      </ul>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
+          Fuentes Cuenca y Azuay
+        </h3>
+        <ul class="mt-2.5 space-y-1.5 text-sm text-[var(--ink-soft)]">
+          {cuenSources.map((s) => <li>• {s}</li>)}
+        </ul>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
+          Fuentes Nacionales
+        </h3>
+        <ul class="mt-2.5 space-y-1.5 text-sm text-[var(--ink-soft)]">
+          {nationalSources.map((s) => <li>• {s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+      <a href="/terminos/#rectificacion" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+        Derecho de rectificación (LOC) →
+      </a>
+      <a href="/privacidad/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+        Privacidad y LOPDP →
+      </a>
+      <a href="/marca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+        Kit de marca oficial →
+      </a>
+    </div>
   </article>
 </BaseLayout>

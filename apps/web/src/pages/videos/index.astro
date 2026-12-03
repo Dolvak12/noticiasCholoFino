@@ -18,6 +18,10 @@ const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slu
   canonicalPath="/videos/"
   tickerItems={tickerItems}
   activeCategory="videos"
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Videos FB', path: '/videos/' },
+  ]}
 >
   <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
     <div class="border-b-2 border-[var(--ink)] pb-4">

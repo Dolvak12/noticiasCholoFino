@@ -1,12 +1,87 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const tickerItems = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+  .slice(0, 4)
+  .map((a) => ({ title: a.title, slug: a.slug }));
 ---
 
-<BaseLayout title="Términos de Uso — Cholofino" canonicalPath="/terminos/">
-  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-4">
-    <h1 class="font-editorial text-3xl font-extrabold text-[var(--ink)]">Términos de Uso</h1>
-    <p class="text-[var(--ink-soft)]">
-      Las síntesis informativas publicadas en Cholofino citan y enlazan a las entidades oficiales o medios de origen. Las marcas y comunicados institucionales pertenecen a sus respectivos emisores.
-    </p>
+<BaseLayout
+  title="Términos de Uso, Rectificación (LOC) y Política de Pauta — Cholofino"
+  description="Condiciones de uso, derecho de rectificación y réplica conforme a la Ley Orgánica de Comunicación (LOC) de Ecuador y normas de pauta patrocinada."
+  canonicalPath="/terminos/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Términos y Leyes', path: '/terminos/' },
+  ]}
+>
+  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-6">
+    <header class="border-b-2 border-[var(--ink)] pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+        Marco Editorial y Legal · Ecuador
+      </p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        Términos de Uso, Rectificación y Pauta
+      </h1>
+    </header>
+
+    <section class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        1. Naturaleza informativa y fuentes verificadas
+      </h2>
+      <p>
+        Cholofino publica síntesis periodísticas elaboradas a partir de boletines públicos institucionales y medios verificados del Ecuador, asistidas por herramientas de automatización con filtros de verificación y enlace directo al comunicado de origen.
+      </p>
+      <p class="text-sm">
+        Las marcas comerciales, escudos oficiales, boletines y transmisiones enlazadas pertenecen a sus respectivos emisores. Toda nota cita de manera expresa la entidad de procedencia.
+      </p>
+    </section>
+
+    <section id="rectificacion" class="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        2. Derecho de Rectificación y Réplica (LOC Ecuador)
+      </h2>
+      <p>
+        En concordancia con la <strong>Ley Orgánica de Comunicación del Ecuador</strong>, cualquier persona natural, autoridad o entidad que considere inexacto un dato publicado en Cholofino puede solicitar aclaración, actualización o rectificación gratuita y directa:
+      </p>
+      <ul class="list-disc pl-5 space-y-1 text-sm">
+        <li>
+          Correo editorial:{' '}
+          <a href="mailto:tecnanosolution@gmail.com?subject=Solicitud%20de%20rectificaci%C3%B3n%20Cholofino" class="font-semibold text-[var(--accent)] hover:underline">
+            tecnanosolution@gmail.com
+          </a>
+        </li>
+        <li>WhatsApp editorial: <strong>+593 98 163 8097</strong> (indicar URL de la nota y respaldo oficial).</li>
+      </ul>
+      <p class="text-sm">
+        Atendemos y revisamos solicitudes verificables en un plazo máximo de <strong>24 horas hábiles</strong>, dejando constancia de la fecha de actualización en el artículo.
+      </p>
+    </section>
+
+    <section id="pauta" class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        3. Política de Pauta Comercial y Contenido Patrocinado
+      </h2>
+      <p>
+        Todo espacio contratado o propio (incluida la pauta de <strong>Tecñaño Solutions</strong> y anunciantes locales de Cuenca y Azuay) se identifica claramente con la etiqueta <strong>"Espacio patrocinado"</strong> o <strong>"Pauta Comercial"</strong> y utiliza enlaces con atributo <code class="text-xs">rel="sponsored"</code>.
+      </p>
+      <p class="text-sm">
+        Los anunciantes nunca condicionan la cobertura noticiosa ni las alertas ciudadanas. No aceptamos publicidad engañosa, esquemas financieros fraudulentos, apuestas ilegales ni contenidos contrarios a la ley ecuatoriana.
+      </p>
+    </section>
+
+    <section class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        4. Limitación de responsabilidad
+      </h2>
+      <p class="text-sm">
+        Aunque verificamos cada despacho contra el enlace original en el momento de publicación, horarios de atención, cortes de servicio o calendarios oficiales (como ETAPA, Centrosur, Tranvía o SRI) pueden ser modificados posteriormente por cada entidad emisora. Revisa siempre el enlace oficial citado al pie de cada nota ante trámites urgentes.
+      </p>
+    </section>
   </article>
 </BaseLayout>

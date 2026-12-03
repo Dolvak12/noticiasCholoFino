@@ -1,15 +1,99 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const tickerItems = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+  .slice(0, 4)
+  .map((a) => ({ title: a.title, slug: a.slug }));
 ---
 
-<BaseLayout title="Política de Privacidad — Cholofino" canonicalPath="/privacidad/">
-  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-4">
-    <h1 class="font-editorial text-3xl font-extrabold text-[var(--ink)]">Política de Privacidad</h1>
-    <p class="text-[var(--ink-soft)]">
-      Cholofino no exige registro ni almacena datos personales en formularios propios. La preferencia de tema claro/oscuro se guarda localmente en el navegador del usuario (`localStorage`).
-    </p>
-    <p class="text-[var(--ink-soft)]">
-      El indicador meteorológico de Cuenca consulta la API pública de Open-Meteo utilizando coordenadas fijas de la ciudad de Cuenca sin solicitar geolocalización del dispositivo.
-    </p>
+<BaseLayout
+  title="Política de Privacidad y LOPDP — Cholofino"
+  description="Cómo protege Cholofino la privacidad de sus lectores conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador."
+  canonicalPath="/privacidad/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Privacidad', path: '/privacidad/' },
+  ]}
+>
+  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-6">
+    <header class="border-b-2 border-[var(--ink)] pb-4">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+        Transparencia Legal · Ecuador
+      </p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        Política de Privacidad
+      </h1>
+      <p class="mt-2 text-xs text-[var(--muted)]">
+        Actualizado para operación digital en Cuenca, Azuay, Ecuador · Cumplimiento LOPDP.
+      </p>
+    </header>
+
+    <section class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">1. Responsable y contacto</h2>
+      <p>
+        <strong>Cholofino Noticias</strong> (Cuenca, Azuay, Ecuador) es un medio digital informativo operado con apoyo técnico de Tecñaño Solutions. Para cualquier consulta o ejercicio de derechos sobre privacidad puedes escribir a{' '}
+        <a href="mailto:tecnanosolution@gmail.com" class="font-semibold text-[var(--accent)] hover:underline">
+          tecnanosolution@gmail.com
+        </a>{' '}
+        o vía WhatsApp al <strong>+593 98 163 8097</strong>.
+      </p>
+    </section>
+
+    <section class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        2. Cero registro obligatorio y uso de almacenamiento local
+      </h2>
+      <p>
+        Cholofino <strong>no exige cuentas, suscripciones con tarjeta ni formularios de registro</strong> para leer noticias. No instalamos cookies publicitarias ni rastreadores de terceros para perfilarte entre sitios web.
+      </p>
+      <p>
+        Únicamente guardamos preferencias locales en tu propio navegador (<code class="text-xs bg-[var(--surface-alt)] px-1.5 py-0.5 rounded">localStorage</code>) para mejorar tu lectura:
+      </p>
+      <ul class="list-disc pl-5 space-y-1 text-sm">
+        <li><code class="text-xs">cholofino.theme</code>: recuerda si prefieres modo claro u oscuro.</li>
+        <li><code class="text-xs">cholofino.lite</code>: recuerda si activaste el Modo Ahorro de Datos 3G/4G.</li>
+        <li><code class="text-xs">cholofino.metrics</code>: registro local anónimo en tu dispositivo sobre interacciones de compartir o pauta, sin enviar información personal ni identificadores únicos.</li>
+      </ul>
+      <p class="text-sm">
+        Puedes borrar estos valores en cualquier momento limpiando los datos del sitio en la configuración de tu navegador.
+      </p>
+    </section>
+
+    <section class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        3. Servicios externos y enlaces de terceros
+      </h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm">
+        <li>
+          <strong>Clima de Cuenca (Open-Meteo):</strong> la cabecera consulta la temperatura usando coordenadas fijas de Cuenca (<code class="text-xs">-2.9001, -79.0059</code>), sin solicitar permisos de GPS ni geolocalización de tu teléfono.
+        </li>
+        <li>
+          <strong>Videos oficiales de Facebook:</strong> los reproductores de Facebook no cargan scripts de Meta al abrir la página; solo conectan con <code class="text-xs">facebook.com</code> cuando pulsas explícitamente <em>"Reproducir video"</em>.
+        </li>
+        <li>
+          <strong>Métricas agregadas opcionales:</strong> cuando está habilitada la medición agregada (Cloudflare Web Analytics), opera sin cookies ni almacenamiento de direcciones IP personales.
+        </li>
+        <li>
+          <strong>Enlaces a anunciantes y WhatsApp:</strong> los banners patrocinados pueden incluir parámetros UTM de campaña (por ejemplo <code class="text-xs">utm_source=cholofino</code>) para medir clics agregados sin identificar lectores individuales.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-2 text-[var(--ink-soft)] leading-relaxed">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">
+        4. Derechos bajo la Ley Orgánica de Protección de Datos Personales (LOPDP)
+      </h2>
+      <p>
+        Si en algún momento nos contactas voluntariamente por correo electrónico o WhatsApp para enviar un reporte ciudadano, pautar un negocio o solicitar una aclaración, tienes derecho en todo momento a solicitar el <strong>acceso, rectificación, actualización o eliminación</strong> de tus mensajes y datos de contacto escribiendo a{' '}
+        <a href="mailto:tecnanosolution@gmail.com" class="font-semibold text-[var(--accent)] hover:underline">
+          tecnanosolution@gmail.com
+        </a>.
+      </p>
+    </section>
   </article>
 </BaseLayout>

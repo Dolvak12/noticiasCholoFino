@@ -1,41 +1,81 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SponsorSlot from '../components/SponsorSlot.astro';
+
+const allEntries = await getCollection('news');
+const tickerItems = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+  .slice(0, 4)
+  .map((a) => ({ title: a.title, slug: a.slug }));
 ---
 
 <BaseLayout
   title="Anúnciate y Contacto — Cholofino"
-  description="Espacios patrocinados para negocios locales en Cuenca y Azuay en web y Facebook."
+  description="Espacios patrocinados para negocios locales en Cuenca y Azuay en web y Facebook con medición UTM."
   canonicalPath="/contacto/"
   activeCategory="contacto"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Anúnciate y Contacto', path: '/contacto/' },
+  ]}
 >
-  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-10">
-    <h1 class="font-editorial text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
-      Anúnciate en Cholofino
-    </h1>
-    <p class="mt-3 max-w-2xl text-[var(--ink-soft)]">
-      Conectamos comercios, servicios profesionales y eventos de Cuenca y el Azuay con lectores locales en nuestra portada web y página oficial de Facebook.
-    </p>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-10 space-y-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+        Pauta Comercial · Cuenca y Azuay
+      </p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        Anúnciate en Cholofino
+      </h1>
+      <p class="mt-3 max-w-2xl text-[var(--ink-soft)]">
+        Conectamos comercios, servicios profesionales y eventos de Cuenca y el Azuay con lectores locales en nuestra portada web, dentro de cada noticia y en la página oficial de Facebook.
+      </p>
+    </div>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4">
-        <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">Formatos disponibles</h2>
-        <ul class="space-y-2.5 text-sm text-[var(--ink-soft)]">
-          <li>• <strong>Banner Superior en Portada:</strong> visibilidad inmediata en escritorio y móvil.</li>
-          <li>• <strong>Tarjeta Nativa en Artículos:</strong> presencia dentro de cada noticia leída.</li>
-          <li>• <strong>Mención + Tarjeta en Facebook:</strong> difusión conjunta con enlace directo a tu WhatsApp.</li>
-        </ul>
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-5">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">Formatos disponibles</h2>
+          <ul class="mt-3 space-y-2.5 text-sm text-[var(--ink-soft)]">
+            <li>• <strong>Banner Superior en Portada:</strong> visibilidad inmediata en escritorio, tablet y móvil.</li>
+            <li>• <strong>Tarjeta Nativa en Artículos:</strong> presencia contextual junto a la lectura de noticias locales.</li>
+            <li>• <strong>Mención + Tarjeta en Facebook:</strong> difusión conjunta con enlace directo a tu WhatsApp o sitio web.</li>
+          </ul>
+        </div>
+
+        <div class="border-t border-[var(--border)] pt-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
+            Cómo funciona tu pauta en 3 pasos
+          </h3>
+          <ol class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-[var(--ink-soft)]">
+            <li>1. Eliges la ubicación (portada, lateral o paquete completo) y envías tu logo o mensaje.</li>
+            <li>2. Validamos el enlace directo a tu WhatsApp o web bajo nuestra política comercial.</li>
+            <li>3. Activamos tu espacio con etiqueta UTM para medir clics reales sin invasión de popups.</li>
+          </ol>
+        </div>
+
         <p class="text-xs text-[var(--muted)]">
           Contacto comercial directo: <strong>tecnanosolution@gmail.com</strong> · <strong>+593 98 163 8097</strong>
         </p>
-        <a
-          href="https://wa.me/593981638097?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20pautar%20mi%20negocio%20en%20Cholofino."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-block rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
-        >
-          Escribir por WhatsApp →
-        </a>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://wa.me/593981638097?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20pautar%20mi%20negocio%20en%20Cholofino."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="pauta_whatsapp_click"
+            data-track-label="contacto_principal"
+            class="inline-block rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
+          >
+            Cotizar pauta por WhatsApp →
+          </a>
+          <a href="/terminos/#pauta" class="text-xs font-semibold text-[var(--muted)] hover:text-[var(--accent)] underline">
+            Ver política de pauta
+          </a>
+        </div>
       </div>
 
       <SponsorSlot placement="article" sponsorId="house-tecnano" />

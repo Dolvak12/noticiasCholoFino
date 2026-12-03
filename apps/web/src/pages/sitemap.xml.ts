@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { CategorySchema } from '@cholofino/shared';
+import { CategorySchema, slugify } from '@cholofino/shared';
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
@@ -9,8 +9,21 @@ export const GET: APIRoute = async ({ site }) => {
     .map((e) => e.data)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-  const staticPaths = ['/', '/envivo/', '/videos/', '/sobre/', '/contacto/', '/privacidad/', '/terminos/'].concat(
-    CategorySchema.options.map((c) => `/${c}/`)
+  const staticPaths = [
+    '/',
+    '/buscar/',
+    '/resumen-diario/',
+    '/marca/',
+    '/envivo/',
+    '/videos/',
+    '/sobre/',
+    '/contacto/',
+    '/privacidad/',
+    '/terminos/',
+  ].concat(CategorySchema.options.map((c) => `/${c}/`));
+
+  const uniqueTagSlugs = Array.from(
+    new Set(sorted.flatMap((n) => n.tags.map((t) => slugify(t)).filter(Boolean)))
   );
 
   const staticXml = staticPaths
@@ -18,6 +31,15 @@ export const GET: APIRoute = async ({ site }) => {
       (p) => `  <url>
     <loc>${baseUrl}${p}</loc>
     <priority>${p === '/' ? '1.0' : '0.8'}</priority>
+  </url>`
+    )
+    .join('\n');
+
+  const tagXml = uniqueTagSlugs
+    .map(
+      (tagSlug) => `  <url>
+    <loc>${baseUrl}/tema/${tagSlug}/</loc>
+    <priority>0.6</priority>
   </url>`
     )
     .join('\n');
@@ -36,6 +58,7 @@ export const GET: APIRoute = async ({ site }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${staticXml}
+${tagXml}
 ${newsXml}
 </urlset>`;
 

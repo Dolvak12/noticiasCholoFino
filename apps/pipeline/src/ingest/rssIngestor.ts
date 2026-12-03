@@ -20,6 +20,10 @@ const xmlParser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@_',
   trimValues: true,
+  processEntities: {
+    enabled: true,
+    maxTotalExpansions: 5000,
+  },
 });
 
 function toArray<T>(val: T | T[] | undefined | null): T[] {
