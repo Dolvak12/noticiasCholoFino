@@ -40,7 +40,7 @@ jobs:
 
       - name: Run automated news pipeline
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.netlify.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}

@@ -1,5 +1,6 @@
 node_modules/
 .astro/
+.vercel/
 dist/
 .env
 .env.*
@@ -9,3 +10,5 @@ apps/pipeline/data/runs.jsonl
 .DS_Store
 Thumbs.db
 *.log
+
+.vercel

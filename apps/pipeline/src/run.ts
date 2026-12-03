@@ -40,7 +40,7 @@ function parseCliArgs(argv: string[]) {
 
 async function main() {
   const args = parseCliArgs(process.argv.slice(2));
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino.netlify.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
   console.log('=== Cholofino Pipeline v6.0 ===');
   console.log(`Modo: ${args.dryRun ? 'DRY-RUN (sin escribir ni publicar)' : 'PRODUCCIÓN'}`);
