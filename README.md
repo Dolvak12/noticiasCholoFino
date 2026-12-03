@@ -1,78 +1,59 @@
-# 📰 NoticiasCholofino - PWA de Noticias Profesional
-> **v5.0 Golden SEO Edition** | Una plataforma de noticias de alto rendimiento, orientada a SEO, diseñada para Cuenca y Ecuador.
+# Cholofino v6.0 — Diario Digital Hiperlocal y Pipeline Automático Open Source
 
-NoticiasCholofino es una Progressive Web App (PWA) moderna construida con un enfoque en rendimiento extremo, rigor editorial y seguridad de alto nivel. Combina una arquitectura front-end estática con sistemas internos dinámicos para ofrecer una experiencia de "app nativa" en cualquier dispositivo.
+Plataforma de noticias para **Cuenca, Azuay y Ecuador** con publicación automatizada en **Web (Astro 5 + Tailwind CSS v4)** y **Página de Facebook (Meta Graph API)**.
 
----
+## Qué cambió frente al prototipo anterior (v5.2)
 
-## 🛠 Stack Tecnológico y Filosofía Core
-Este proyecto evita frameworks pesados para lograr tiempos de carga casi instantáneos (Lighthouse >90).
-- **Frontend:** HTML5 básico, CSS3 (Glassmorphism), JavaScript (ES6+).
-- **Motor Core:** Sistema de inmunidad personalizado "Mahoraga" para gestión de estado y seguridad.
-- **Capa de Datos:** Gestión de estado basada en JSON con automatización en Python/MJS para la generación de feeds.
-- **Rendimiento:** Service Workers (Offline-first), Lazy Loading, Precarga de fuentes.
+- **Adiós páginas HTML duplicadas y `?id=` sin SEO real:** ahora cada noticia genera su propia ruta estática (`/noticias/<slug>/`) con `og:title`, `og:description`, `og:image` (1200×675 WebP única por artículo) y datos estructurados `NewsArticle` JSON-LD reales.
+- **Seguridad real en lugar de seguridad por oscuridad:** se eliminó `mahoraga.js` (y su clave expuesta `?ritual=adm`) y `admin.html` con copy-paste manual de JSON. Ahora hay validación estricta con **Zod**, sanitización de HTML/URLs, encabezados HTTP (`_headers` / `netlify.toml`) y secretos gestionados por entorno.
+- **Imágenes editoriales automáticas:** en lugar de repetir el logo en todas las notas, **Satori + Resvg + Sharp** generan automáticamente portadas web (`1200×675`) y tarjetas para Facebook (`1080×1350`) sin necesidad de GPU ni Chrome.
+- **Embeds oficiales de Facebook Videos:** componente `FacebookVideoEmbed` con validación de dominio Meta, carga diferida (`IntersectionObserver`) y soporte para formato 16:9 y Reels 9:16.
 
----
+## Estructura del monorepo
 
-## 🚀 Características Clave
-
-### 1. Motor de Crecimiento y SEO Avanzado
-- **Sitemaps Dinámicos:** Generación automática de sitemaps generales y específicos para noticias.
-- **Integración IndexNow:** Indexación instantánea para motores de búsqueda (Bing, Yandex).
-- **Listo para Google Discover:** Optimizado para vistas previas de alta resolución y fragmentos enriquecidos.
-- **Racimos Temáticos (Topic Clusters):** Arquitectura diseñada para construir autoridad temática.
-
-### 2. PWA y Excelencia Móvil
-- **Instalable:** Apariencia y funcionamiento de app nativa en Android e iOS.
-- **Modo Offline:** Funcionalidad completa del sitio sin conexión a internet mediante `sw.js`.
-- **UI Editorial:** Modo de lectura limpio, tipografía inteligente (Outfit/Playfair) y modo oscuro.
-
-### 3. Seguridad "Gatekeeper"
-- **Admin Cifrado:** Cifrado AES-256-GCM con derivación de claves PBKDF2.
-- **Acceso Sigiloso:** Panel protegido accesible solo mediante disparadores específicos del lado del cliente (God Mode).
-- **Protección XSS:** Sistemas integrados de sanitización y auditoría de seguridad.
-
----
-
-## 📂 Estructura del Proyecto
 ```text
-CHOLOFINO/
-├─ Cholofino_VSC_Project/
-│  ├─ assets/         # Multimedia optimizada (Iconos, Logos)
-│  ├─ css/            # Estilos modulares (base, componentes, diseño)
-│  ├─ data/           # Bases de datos JSON (news.json, archive/)
-│  ├─ js/
-│  │  ├─ admin/       # Lógica de cifrado y administración (gatekeeper.js)
-│  │  ├─ core/        # Motor principal (mahoraga.js, media.js)
-│  │  └─ features/    # Mejoras de UI (PWA, Notificaciones)
-│  ├─ index.html      # Punto de entrada principal
-│  ├─ sw.js           # Service Worker (Gestión de caché)
-│  └─ manifest.json   # Manifiesto de Web App
-└─ README.md          # Documentación del Proyecto
+cholofino/
+├── packages/shared/          # Esquemas Zod, sanitización URL/FB y fechas es-EC
+├── apps/web/                 # Sitio estático Astro 5 + Tailwind CSS v4 + PWA
+├── apps/pipeline/            # Ingesta ética RSS, deduplicación, LLM, Satori y FB Graph API
+├── data/published-index.json # Índice persistente anti-duplicados (compatible con GitHub Actions)
+└── .github/workflows/        # CI y publicación automática cada 2 horas
 ```
 
----
+## Ejecución local
 
-## 🛠 Instalación y Configuración
+1. Instalar dependencias en la raíz:
+   ```bash
+   npm install
+   ```
+2. Copiar `.env.example` a `.env` y configurar tus variables (para pruebas locales con Ollama o modo `extractive`).
+3. Generar tarjetas editoriales de portada:
+   ```bash
+   npm run pipeline:cards
+   ```
+4. Probar el pipeline en modo simulación (no modifica archivos ni publica en Facebook):
+   ```bash
+   npm run pipeline:run -- --dry-run --provider=extractive --limit=2
+   ```
+   Si tienes Ollama corriendo con `qwen2.5:7b`, omite `--provider=extractive`.
+5. Validar y levantar el sitio en local:
+   ```bash
+   npm run validate
+   npm run dev
+   ```
+   Abre `http://localhost:4321`.
 
-### Requisitos Previos
-- Cualquier servidor web sencillo (ej. **Live Server** para VS Code, `http.server` de Python, o Nginx).
-- Se requiere **HTTPS** para las funciones de PWA (Service Workers) en entornos de producción.
+## Automatización 24/7 en GitHub Actions
 
-### Desarrollo Local
-1. Clona el repositorio.
-2. Abre la carpeta `Cholofino_VSC_Project` en tu IDE.
-3. Inicia tu servidor local en la raíz del proyecto.
-4. Accede a través de `localhost`.
+El workflow [`.github/workflows/auto-publish.yml`](.github/workflows/auto-publish.yml) se ejecuta cada 2 horas (y permite ejecución manual desde la pestaña **Actions**).
 
----
+Configura estos **Repository Secrets** en GitHub (`Settings → Secrets and variables → Actions`):
 
-## 🤖 Guía del Desarrollador (God Mode)
-El proyecto incluye una capa de administración especializada llamada **God Mode**.
-- La administración se gestiona directamente a través de `admin.html` (Protegido).
-- La mayoría de las tareas de publicación están automatizadas mediante los scripts `_build_feed.py` y `validate-data.mjs`.
-- Para entender el acceso interno por "Ritual", consulta la lógica cifrada del gatekeeper.
+- `LLM_PROVIDER`: `gemini` (recomendado en nube) u `openai-compatible` (Groq/OpenRouter).
+- `GEMINI_API_KEY`: tu clave de Google AI Studio (si usas Gemini).
+- `FB_PAGE_ID`: ID numérico de tu Página de Facebook.
+- `FB_PAGE_TOKEN`: Page Access Token con permiso `pages_manage_posts`.
 
----
-
-*Desarrollado para Cholofino Noticias - Cuenca, Ecuador.*
+Y opcionalmente en **Variables**:
+- `SITE_URL`: URL pública donde despliegas (Netlify / Cloudflare Pages), por ejemplo `https://cholofino.netlify.app`.
+- `INDEXNOW_ENABLED`: `true` si quieres ping automático a Bing/Yandex.

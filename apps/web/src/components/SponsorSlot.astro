@@ -1,0 +1,321 @@
+---
+import sponsorsRaw from '../content/sponsors.json';
+import { SponsorsConfigSchema, type SponsorItem } from '@cholofino/shared';
+
+interface Props {
+  placement: 'top' | 'sidebar' | 'article';
+  sponsorId?: string;
+}
+
+const { placement, sponsorId } = Astro.props;
+const config = SponsorsConfigSchema.parse(sponsorsRaw);
+
+const candidates = config.enabled
+  ? config.sponsors.filter((s) => s.active && s.slots.includes(placement))
+  : [];
+
+const sponsor: SponsorItem | undefined = sponsorId
+  ? candidates.find((s) => s.id === sponsorId) || candidates[0]
+  : candidates[0];
+
+const isExternal = sponsor ? sponsor.ctaLink.startsWith('http') : false;
+const isTecNano = sponsor?.id === 'house-tecnano';
+const tecNanoWebUrl = 'https://tecnano-solutions.vercel.app/';
+const tecNanoWaUrl =
+  'https://wa.me/593981638097?text=Hola%20Tec%C3%B1a%C3%B1o%20Solutions%2C%20vi%20su%20anuncio%20en%20Cholofino%20y%20quiero%20automatizar%20mi%20negocio.';
+---
+
+{sponsor && placement === 'top' && (
+  <aside
+    aria-label={`Espacio patrocinado: ${sponsor.name}`}
+    class="mx-auto mt-6 max-w-7xl px-3 sm:px-4"
+  >
+    <div class="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-widest text-[var(--muted)]">
+      <span>Espacio patrocinado · {sponsor.name}</span>
+      <a href="/contacto/" class="hover:text-[var(--accent)]">Anúnciate aquí</a>
+    </div>
+
+    <div class="group relative overflow-hidden rounded-2xl border border-slate-700/80 bg-gradient-to-br from-[#061429] via-[#0B1F3A] to-[#123A5A] text-white shadow-md">
+      <div class="sponsor-glow-bar h-1 w-full" aria-hidden="true"></div>
+      <div class="sponsor-tech-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute -top-20 -left-14 h-52 w-52 rounded-full bg-orange-500/12 blur-2xl"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -bottom-20 right-10 h-52 w-52 rounded-full bg-amber-400/10 blur-2xl"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5 items-center p-4 sm:p-5 lg:p-6">
+        <!-- Izquierda: Logo + Copy (Móvil 12 cols, Tablet 7 cols, PC 5 cols) -->
+        <div class="md:col-span-7 lg:col-span-5 flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
+          <a
+            href={tecNanoWebUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="relative shrink-0"
+            aria-label="Ir a tecnano-solutions.vercel.app"
+          >
+            <div class="absolute inset-0 rounded-2xl bg-orange-500/25 blur-md" aria-hidden="true"></div>
+            <div class="relative flex h-14 w-14 sm:h-18 sm:w-18 items-center justify-center rounded-2xl border border-orange-400/45 bg-[#061429] p-1.5">
+              <img
+                src="/images/sponsors/tecnano-real-logo.png"
+                alt="Logo Tecñaño Solutions"
+                width="64"
+                height="64"
+                loading="lazy"
+                class="h-full w-full object-contain"
+              />
+            </div>
+          </a>
+
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+                Disponible
+              </span>
+              <a
+                href={tecNanoWebUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="text-xs font-bold tracking-tight text-slate-200 hover:text-orange-300 transition-colors"
+              >
+                Tecñaño <span class="text-orange-400">Solutions</span>
+              </a>
+            </div>
+
+            <h3 class="mt-1.5 text-lg sm:text-xl lg:text-2xl font-extrabold leading-tight tracking-tight text-white">
+              <a
+                href={tecNanoWebUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="hover:underline decoration-orange-400/70 underline-offset-4"
+              >
+                Convierte tu WhatsApp en un{' '}
+                <span class="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">
+                  vendedor IA 24/7
+                </span>
+              </a>
+            </h3>
+
+            <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold">
+              <span class="rounded-full border border-orange-400/30 bg-orange-500/10 px-2.5 py-0.5 text-amber-300">
+                +50 Automatizaciones
+              </span>
+              <span class="rounded-full border border-orange-400/30 bg-orange-500/10 px-2.5 py-0.5 text-amber-300">
+                +30 Clientes
+              </span>
+              <span class="rounded-full border border-slate-600/70 bg-slate-900/70 px-2.5 py-0.5 text-slate-200">
+                Voz IA &amp; CRM
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centro: Mini-mockup de WhatsApp IA (Visible en Tablet compacto y PC completo) -->
+        <div class="hidden md:flex md:col-span-5 lg:col-span-4 flex-col gap-1.5 rounded-xl border border-slate-700/80 bg-[#061429]/90 p-3 text-[11px]">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Agente IA · En línea</span>
+            <span class="text-emerald-400 tabular-nums">Respuesta &lt; 3s</span>
+          </div>
+          <div class="self-start rounded-lg rounded-tl-none bg-slate-800/95 px-2.5 py-1 text-slate-200">
+            Hola, ¿tienen turno hoy?
+          </div>
+          <div class="self-end rounded-lg rounded-tr-none border border-emerald-500/35 bg-emerald-950/75 px-2.5 py-1 text-emerald-200">
+            ¡Listo! Cita 16:00 confirmada ✓
+          </div>
+        </div>
+
+        <!-- Derecha: CTA principal a tecnanosolutions.com + WhatsApp secundario -->
+        <div class="md:col-span-12 lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-2 pt-1 md:pt-0 border-t border-slate-800/80 md:border-t-0">
+          <a
+            href={tecNanoWebUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 shadow-sm hover:from-orange-400 hover:to-amber-400 transition-all whitespace-nowrap"
+          >
+            <span>{sponsor.ctaText}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={tecNanoWaUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="text-center lg:text-right text-[11px] font-semibold text-slate-300 hover:text-emerald-300 transition-colors"
+          >
+            o escribe por WhatsApp (+593 98 163 8097)
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+)}
+
+{sponsor && (placement === 'sidebar' || placement === 'article') && isTecNano && (
+  <aside
+    aria-label={`Espacio patrocinado: ${sponsor.name}`}
+    class="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-gradient-to-b from-[#0B1F3A] to-[#061429] text-white shadow-sm"
+  >
+    <div class="sponsor-glow-bar h-1 w-full" aria-hidden="true"></div>
+    <div class="sponsor-tech-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -top-16 -right-12 h-36 w-36 rounded-full bg-orange-500/15 blur-2xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 p-5">
+      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+        <span>Espacio patrocinado</span>
+        <span class="inline-flex items-center gap-1 text-emerald-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          En línea 24/7
+        </span>
+      </div>
+
+      <a
+        href={tecNanoWebUrl}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="mt-4 flex items-center gap-3.5 group"
+      >
+        <div class="relative shrink-0">
+          <div class="absolute inset-0 rounded-xl bg-orange-500/25 blur-md" aria-hidden="true"></div>
+          <div class="relative flex h-13 w-13 items-center justify-center rounded-xl border border-orange-400/40 bg-[#061429] p-1.5">
+            <img
+              src="/images/sponsors/tecnano-real-logo.png"
+              alt="Tecñaño Solutions"
+              width="44"
+              height="44"
+              loading="lazy"
+              class="h-full w-full object-contain"
+            />
+          </div>
+        </div>
+        <div>
+          <p class="text-base font-extrabold tracking-tight text-white group-hover:text-orange-300 transition-colors">
+            Tecñaño <span class="text-orange-400">Solutions</span>
+          </p>
+          <p class="text-[11px] font-medium text-slate-300">
+            tecnano-solutions.vercel.app ↗
+          </p>
+        </div>
+      </a>
+
+      <h3 class="mt-4 text-xl font-extrabold leading-snug text-white">
+        Tu negocio operando en{' '}
+        <span class="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">
+          piloto automático 24/7
+        </span>
+      </h3>
+
+      <!-- Mini Bento Grid 2x2 fiel a TarjetaDePresentacion -->
+      <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <div class="rounded-xl border border-slate-700/80 bg-slate-900/80 p-2.5">
+          <svg class="h-4 w-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="14" width="6" height="6" rx="1"/><rect x="16" y="14" width="6" height="6" rx="1"/><path d="M12 8v3M5 14v-1a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <p class="mt-1.5 font-bold text-white">Agentes IA</p>
+          <p class="text-[10px] text-slate-400">Atienden y venden</p>
+        </div>
+        <div class="rounded-xl border border-slate-700/80 bg-slate-900/80 p-2.5">
+          <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          </svg>
+          <p class="mt-1.5 font-bold text-white">Voz IA</p>
+          <p class="text-[10px] text-slate-400">Llamadas y citas</p>
+        </div>
+        <div class="rounded-xl border border-slate-700/80 bg-slate-900/80 p-2.5">
+          <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <p class="mt-1.5 font-bold text-white">Flujos &amp; CRM</p>
+          <p class="text-[10px] text-slate-400">Cero tareas manuales</p>
+        </div>
+        <div class="rounded-xl border border-slate-700/80 bg-slate-900/80 p-2.5">
+          <svg class="h-4 w-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <p class="mt-1.5 font-bold text-white">Sistemas Web</p>
+          <p class="text-[10px] text-slate-400">Software a medida</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-[11px] font-semibold text-slate-300 tabular-nums">
+        <span>+50 proyectos</span>
+        <span class="text-slate-600">·</span>
+        <span>+30 clientes</span>
+        <span class="text-slate-600">·</span>
+        <span class="text-amber-300">Ecuador</span>
+      </div>
+
+      <a
+        href={tecNanoWebUrl}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="mt-4 block w-full rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-2.5 text-center text-sm font-extrabold text-slate-950 shadow-sm hover:from-orange-400 hover:to-amber-400 transition-all"
+      >
+        {sponsor.ctaText} ↗
+      </a>
+      <a
+        href={tecNanoWaUrl}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="mt-2 block text-center text-[11px] font-semibold text-slate-400 hover:text-emerald-300 transition-colors"
+      >
+        Contacto directo WhatsApp →
+      </a>
+    </div>
+  </aside>
+)}
+
+{sponsor && (placement === 'sidebar' || placement === 'article') && !isTecNano && (
+  <aside
+    aria-label={`Espacio patrocinado: ${sponsor.name}`}
+    class="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white shadow-sm"
+  >
+    <div class="absolute top-0 inset-x-0 h-1 bg-[#b91c1c]" aria-hidden="true"></div>
+    <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+      <span>Pauta Comercial</span>
+      <span class="text-amber-400">Cuenca · Azuay</span>
+    </div>
+
+    <h3 class="font-editorial mt-3 text-xl font-extrabold leading-snug text-white">
+      {sponsor.headline}
+    </h3>
+    <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+      {sponsor.description}
+    </p>
+
+    <ul class="mt-4 space-y-2 text-xs text-slate-200">
+      <li class="flex items-center gap-2">
+        <svg class="h-4 w-4 shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Banner destacado en portada PC y móvil
+      </li>
+      <li class="flex items-center gap-2">
+        <svg class="h-4 w-4 shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Presencia nativa junto a las noticias
+      </li>
+      <li class="flex items-center gap-2">
+        <svg class="h-4 w-4 shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Mención en página oficial de Facebook
+      </li>
+    </ul>
+
+    <a
+      href={sponsor.ctaLink}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer sponsored' : undefined}
+      class="mt-5 block w-full rounded-xl bg-[#b91c1c] px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-red-600 transition-colors"
+    >
+      {sponsor.ctaText} →
+    </a>
+  </aside>
+)}

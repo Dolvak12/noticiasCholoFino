@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efe9;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --border: #e2dfd7;
+  --border-strong: #cbd5e1;
+
+  --accent: #b91c1c;
+  --accent-hover: #991b1b;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #182235;
+  --ink: #f1f5f9;
+  --ink-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+
+  --accent: #ef4444;
+  --accent-hover: #dc2626;
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Barra roja de progreso de lectura (identidad Cholofino) */
+#readingProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--accent);
+  z-index: 60;
+  transition: width 120ms linear;
+}
+
+/* Indicador pulsante de última hora */
+.breaking-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.editorial-prose p {
+  margin-bottom: 1.35rem;
+  font-size: 1.075rem;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
+.editorial-prose p:first-of-type::first-letter {
+  font-family: var(--font-serif);
+  font-size: 2.85rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.92;
+  padding-right: 0.5rem;
+  padding-top: 0.15rem;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .breaking-dot,
+  #readingProgress {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pautas Tecñaño Solutions: barra luminosa animada y grilla sutil */
+.sponsor-glow-bar {
+  background: linear-gradient(90deg, #f97316, #facc15, #fb923c, #f97316);
+  background-size: 200% 100%;
+  animation: sponsorGlowFlow 4s linear infinite;
+}
+
+.sponsor-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes sponsorGlowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-glow-bar {
+    animation: none;
+  }
+}

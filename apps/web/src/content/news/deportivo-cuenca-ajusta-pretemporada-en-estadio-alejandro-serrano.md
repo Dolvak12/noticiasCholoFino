@@ -1,0 +1,30 @@
+---
+id: deportivo-cuenca-planificacion-2026
+slug: deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano
+title: Deportivo Cuenca define cronograma de trabajos y pruebas en el Alejandro Serrano Aguilar
+summary: El cuerpo técnico trabaja en el reacondicionamiento físico del plantel y evalúa refuerzos juveniles de la cantera morlaca.
+category: deportes
+zone: Cuenca
+badge: Deportes
+publishedAt: 2026-12-01T19:30:00-05:00
+author: Redacción Cholofino
+sourceName: Club Deportivo Cuenca
+sourceUrl: https://www.deportivocuenca.com/
+sourceType: verified-media
+coverImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-cover.webp
+fbCardImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-fb.png
+imageCredit: "Fotografía Wikimedia Commons (CC) · Fuente Club Deportivo Cuenca"
+facebookVideoUrl: https://www.facebook.com/clubdeportivocuenca/videos/10159876543210987/
+tags:
+  - cuenca
+  - deportivo-cuenca
+  - futbol
+featured: false
+readingMinutes: 2
+---
+
+Deportivo Cuenca cerró la primera etapa de evaluaciones médicas y definió su plan de entrenamientos semanales en el complejo de Patamarca y el estadio Alejandro Serrano Aguilar.
+
+El cuerpo técnico prioriza la recuperación muscular de los titulares y ha integrado a cuatro jugadores de las divisiones formativas para disputar amistosos de preparación frente a clubes de la zona austral.
+
+La dirigencia adelantó que en las próximas semanas publicará el esquema de abonos para la hinchada morlaca, manteniendo tarifas diferenciadas para socios activos y localidades populares.

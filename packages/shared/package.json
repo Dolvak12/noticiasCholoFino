@@ -1,0 +1,23 @@
+{
+  "name": "@cholofino/shared",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas/article": "./src/schemas/article.ts",
+    "./schemas/sponsor": "./src/schemas/sponsor.ts",
+    "./schemas/source": "./src/schemas/source.ts",
+    "./security/sanitize": "./src/security/sanitize.ts",
+    "./utils/date": "./src/utils/date.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

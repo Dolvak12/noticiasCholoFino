@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "sponsors": [
+    {
+      "id": "house-tecnano",
+      "name": "Tecñaño Solutions",
+      "tier": "house",
+      "active": true,
+      "slots": ["top", "sidebar", "article"],
+      "headline": "Convierte tu WhatsApp en un vendedor IA 24/7",
+      "description": "Diseñamos agentes de IA, asistentes de voz inteligentes y sistemas a medida que responden, agendan y venden por ti las 24 horas.",
+      "image": "/images/sponsors/tecnano-card-v2.webp",
+      "logo": "/images/sponsors/tecnano-real-logo.png",
+      "ctaText": "Visitar web de Tecñaño",
+      "ctaLink": "https://tecnano-solutions.vercel.app/"
+    },
+    {
+      "id": "local-pauta-cuenca",
+      "name": "Pauta Local Cholofino",
+      "tier": "local",
+      "active": true,
+      "slots": ["sidebar", "article"],
+      "headline": "Pon tu marca frente a lectores de Cuenca y el Azuay",
+      "description": "Presencia editorial en portada, notas locales y página oficial de Facebook con enlace directo a tu WhatsApp.",
+      "image": "/images/sponsors/cholofino-popup.webp",
+      "logo": "/images/sponsors/choloFino-icon.webp",
+      "ctaText": "Ver planes de pauta",
+      "ctaLink": "/contacto/"
+    }
+  ]
+}

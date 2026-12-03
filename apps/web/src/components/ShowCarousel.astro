@@ -1,0 +1,117 @@
+---
+interface ShowCard {
+  title: string;
+  tag: string;
+  image: string;
+  href: string;
+}
+
+const shows: ShowCard[] = [
+  {
+    title: 'Resumen de Cuenca',
+    tag: 'Actualidad diaria',
+    image: '/images/shows/resumen-cuenca.webp',
+    href: '/actualidad/',
+  },
+  {
+    title: 'Movilidad & Tranvía',
+    tag: 'Cuenca en ruta',
+    image: '/images/shows/movilidad-tranvia.webp',
+    href: '/envivo/',
+  },
+  {
+    title: 'Deporte Morlaco',
+    tag: 'Cobertura en cancha',
+    image: '/images/shows/deporte-morlaco.webp',
+    href: '/deportes/',
+  },
+  {
+    title: 'Pulso Ecuador',
+    tag: 'Decisiones y energía',
+    image: '/images/shows/pulso-ecuador.webp',
+    href: '/politica/',
+  },
+];
+---
+
+<section class="mx-auto max-w-7xl px-3 sm:px-4 py-10" aria-labelledby="heading-formatos">
+  <div class="mb-5 flex items-center justify-between gap-4">
+    <h2
+      id="heading-formatos"
+      class="font-editorial border-l-4 border-[var(--accent)] pl-3 text-2xl font-extrabold uppercase tracking-tight text-[var(--ink)]"
+    >
+      Formatos y Coberturas
+    </h2>
+
+    <div class="flex lg:hidden items-center gap-2">
+      <button
+        type="button"
+        id="showsPrevBtn"
+        aria-label="Desplazar formatos a la izquierda"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-lg font-bold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        id="showsNextBtn"
+        aria-label="Desplazar formatos a la derecha"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-lg font-bold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+      >
+        ›
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="showsCarouselTrack"
+    class="no-scrollbar grid grid-flow-col auto-cols-[74%] md:auto-cols-[31%] lg:grid-flow-row lg:grid-cols-4 gap-4 overflow-x-auto lg:overflow-visible scroll-smooth snap-x snap-mandatory pb-2"
+  >
+    {shows.map((show) => (
+      <a
+        href={show.href}
+        class="group relative snap-start overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 aspect-[3/4]"
+      >
+        <img
+          src={show.image}
+          alt={show.title}
+          width="600"
+          height="800"
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"
+          aria-hidden="true"
+        ></div>
+        <div class="absolute inset-x-0 bottom-0 p-4 text-white">
+          <span class="inline-block rounded bg-[#b91c1c] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+            {show.tag}
+          </span>
+          <h3 class="font-editorial mt-2 text-xl font-extrabold leading-tight text-white group-hover:text-red-300 transition-colors">
+            {show.title}
+          </h3>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var track = document.getElementById('showsCarouselTrack');
+    var prev = document.getElementById('showsPrevBtn');
+    var next = document.getElementById('showsNextBtn');
+    if (!track) return;
+    if (prev) {
+      prev.addEventListener('click', function () {
+        track.scrollBy({ left: -320, behavior: 'smooth' });
+      });
+    }
+    if (next) {
+      next.addEventListener('click', function () {
+        track.scrollBy({ left: 320, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>

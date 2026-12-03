@@ -1,0 +1,93 @@
+import { z } from 'zod';
+import { parseFacebookVideoUrl, isSafeHttpOrLocalImage } from '../security/sanitize.js';
+
+export const CategorySchema = z.enum([
+  'actualidad',
+  'politica',
+  'negocios',
+  'deportes',
+  'cultura',
+]);
+
+export type Category = z.infer<typeof CategorySchema>;
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  actualidad: 'Actualidad',
+  politica: 'Política',
+  negocios: 'Negocios',
+  deportes: 'Deportes',
+  cultura: 'Cultura',
+};
+
+export const ZoneSchema = z.enum([
+  'Cuenca',
+  'Azuay',
+  'Quito',
+  'Guayaquil',
+  'Ecuador',
+]);
+
+export type Zone = z.infer<typeof ZoneSchema>;
+
+export const SourceTypeSchema = z.enum([
+  'official',
+  'bulletin',
+  'verified-media',
+]);
+
+export type SourceType = z.infer<typeof SourceTypeSchema>;
+
+export const IsoDateField = z.union([
+  z.string().datetime({ offset: true }),
+  z.date().transform((d) => d.toISOString()),
+]);
+
+export const ArticleFrontmatterSchema = z.object({
+  id: z.string().min(4).max(100),
+  slug: z
+    .string()
+    .min(4)
+    .max(120)
+    .regex(/^[a-z0-9-]+$/, 'El slug solo debe contener minúsculas, números y guiones'),
+  title: z.string().min(15, 'Titular demasiado corto (anti-thin)').max(130),
+  summary: z.string().min(40, 'Resumen demasiado corto (anti-thin)').max(260),
+  category: CategorySchema,
+  zone: ZoneSchema,
+  badge: z.string().min(2).max(28).default('Actualidad'),
+  publishedAt: IsoDateField,
+  updatedAt: IsoDateField.optional(),
+  author: z.string().min(2).max(80).default('Redacción Cholofino'),
+  sourceName: z.string().min(2).max(120),
+  sourceUrl: z
+    .string()
+    .url()
+    .refine((u) => u.startsWith('https://') || u.startsWith('http://'), {
+      message: 'sourceUrl debe usar HTTP/HTTPS válido',
+    }),
+  sourceType: SourceTypeSchema.default('official'),
+  coverImage: z
+    .string()
+    .min(1)
+    .refine(isSafeHttpOrLocalImage, {
+      message: 'coverImage debe ser ruta local /images/... o URL HTTPS segura',
+    }),
+  fbCardImage: z
+    .string()
+    .refine(isSafeHttpOrLocalImage, {
+      message: 'fbCardImage debe ser ruta local /images/... o URL HTTPS segura',
+    })
+    .optional(),
+  imageCredit: z.string().max(140).optional(),
+  facebookVideoUrl: z
+    .string()
+    .url()
+    .refine((u) => parseFacebookVideoUrl(u) !== null, {
+      message: 'facebookVideoUrl debe apuntar a un dominio oficial de Facebook (facebook.com / fb.watch)',
+    })
+    .optional(),
+  tags: z.array(z.string().min(2).max(40)).min(1).max(8),
+  featured: z.boolean().default(false),
+  readingMinutes: z.number().int().min(1).max(30).default(2),
+});
+
+export type ArticleFrontmatter = z.infer<typeof ArticleFrontmatterSchema>;

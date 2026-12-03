@@ -1,0 +1,115 @@
+---
+import { parseFacebookVideoUrl } from '@cholofino/shared';
+
+interface Props {
+  url: string;
+  title?: string;
+  posterImage?: string;
+}
+
+const { url, title = 'Video publicado en Facebook', posterImage } = Astro.props;
+const parsed = parseFacebookVideoUrl(url);
+---
+
+{parsed && (
+  <div
+    class="fb-embed-shell rounded-xl border border-slate-800 bg-[#0b1120] overflow-hidden shadow-lg"
+    data-fb-embed-url={parsed.embedUrl}
+    data-fb-title={title}
+  >
+    <div class="flex items-center justify-between border-b border-slate-800 bg-[#111827] px-4 py-2.5 text-xs text-slate-200">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-[#1877F2] text-[11px] font-bold text-white">
+          f
+        </span>
+        <span>Video oficial en Facebook</span>
+        <span class="rounded border border-slate-700 px-1.5 py-0.5 text-[10px] uppercase text-slate-300">
+          {parsed.isReel ? 'Reel 9:16' : '16:9'}
+        </span>
+      </div>
+      <a
+        href={parsed.canonicalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-red-400 hover:text-red-300 hover:underline"
+      >
+        Abrir en Facebook ↗
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        'relative w-full bg-slate-950 text-white flex items-center justify-center overflow-hidden',
+        parsed.isReel ? 'mx-auto max-w-[360px] aspect-[9/16]' : 'aspect-video',
+      ]}
+      data-fb-stage
+    >
+      {posterImage && (
+        <img
+          src={posterImage}
+          alt={title}
+          width="1200"
+          height="675"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+      )}
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/35"
+        aria-hidden="true"
+      ></div>
+      <div class="relative z-10 p-6 text-center max-w-lg">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-black/55 border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-red-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-red-500" aria-hidden="true"></span>
+          Reproductor oficial Facebook
+        </span>
+        <p class="mt-3 font-editorial text-lg sm:text-xl font-bold leading-snug text-white">
+          {title}
+        </p>
+        <button
+          type="button"
+          data-fb-load-btn
+          class="mt-4 inline-flex items-center gap-2 rounded-full bg-[#b91c1c] px-5 py-2.5 text-sm font-bold text-white hover:bg-red-600 transition-colors shadow-md cursor-pointer"
+        >
+          <span>▶ Reproducir video</span>
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
+<script is:inline>
+  (function () {
+    function mountIframe(shell) {
+      if (!shell || shell.getAttribute('data-fb-loaded') === 'true') return;
+      var embedUrl = shell.getAttribute('data-fb-embed-url');
+      var title = shell.getAttribute('data-fb-title') || 'Video de Facebook';
+      var stage = shell.querySelector('[data-fb-stage]');
+      if (!embedUrl || !stage) return;
+
+      shell.setAttribute('data-fb-loaded', 'true');
+      var iframe = document.createElement('iframe');
+      iframe.src = embedUrl;
+      iframe.title = title;
+      iframe.loading = 'lazy';
+      iframe.allowFullscreen = true;
+      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+
+      stage.innerHTML = '';
+      stage.appendChild(iframe);
+    }
+
+    document.querySelectorAll('.fb-embed-shell').forEach(function (shell) {
+      var btn = shell.querySelector('[data-fb-load-btn]');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          mountIframe(shell);
+        });
+      }
+    });
+  })();
+</script>

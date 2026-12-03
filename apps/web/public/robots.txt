@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cholofino.netlify.app/sitemap.xml
+Sitemap: https://cholofino.netlify.app/news-sitemap.xml

@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+dist/
+.env
+.env.*
+!.env.example
+apps/pipeline/quarantine/*.json
+apps/pipeline/data/runs.jsonl
+.DS_Store
+Thumbs.db
+*.log

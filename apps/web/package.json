@@ -1,0 +1,19 @@
+{
+  "name": "@cholofino/web",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-astro.mjs dev",
+    "build": "node scripts/run-astro.mjs build",
+    "preview": "node scripts/run-astro.mjs preview",
+    "astro": "node scripts/run-astro.mjs"
+  },
+  "dependencies": {
+    "@cholofino/shared": "*",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "tailwindcss": "^4.1.4",
+    "zod": "^3.24.2"
+  }
+}

@@ -1,0 +1,21 @@
+export interface GeneratedMediaAssets {
+  webCoverRelativePath: string;
+  fbCardRelativePath: string;
+  webCoverAbsolutePath: string;
+  fbCardAbsolutePath: string;
+}
+
+export interface MediaProvider {
+  readonly name: string;
+  generateArticleMedia(input: {
+    slug: string;
+    title: string;
+    summary: string;
+    category: string;
+    categoryLabel: string;
+    zone: string;
+    sourceName: string;
+    publishedLabel: string;
+    preserveExistingCover?: boolean;
+  }): Promise<GeneratedMediaAssets>;
+}

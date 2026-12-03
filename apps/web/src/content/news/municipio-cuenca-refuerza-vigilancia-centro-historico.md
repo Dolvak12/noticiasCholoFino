@@ -1,0 +1,29 @@
+---
+id: cuenca-centro-historico-seguridad-2026
+slug: municipio-cuenca-refuerza-vigilancia-centro-historico
+title: Municipio de Cuenca amplía patrullaje y cámaras en plazas del Centro Histórico
+summary: La Guardia Ciudadana y el ECU-911 coordinan puntos fijos de control nocturno en los alrededores de la Calle Larga y el Parque Calderón.
+category: actualidad
+zone: Cuenca
+badge: Cuenca
+publishedAt: 2026-12-03T08:40:00-05:00
+author: Redacción Cholofino
+sourceName: Alcaldía de Cuenca / Consejo de Seguridad Ciudadana
+sourceUrl: https://www.cuenca.gob.ec/
+sourceType: official
+coverImage: /images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp
+fbCardImage: /images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-fb.png
+imageCredit: Gráfica editorial Cholofino · Fuente oficial Municipio de Cuenca
+tags:
+  - cuenca
+  - seguridad
+  - centro-historico
+featured: false
+readingMinutes: 2
+---
+
+El Consejo de Seguridad Ciudadana de Cuenca puso en marcha una nueva ronda de vigilancia coordinada en el Centro Histórico, con énfasis en corredores gastronómicos y paradas de transporte público.
+
+El operativo combina recorridos a pie de la Guardia Ciudadana con monitoreo en tiempo real de doce cámaras enlazadas a la sala espejo del ECU-911. Los controles se concentran entre las 18:00 y la medianoche, especialmente de jueves a domingo.
+
+Comerciantes de la Calle Larga y del sector de San Sebastián confirmaron que el municipio habilitó botones de alerta conectados directamente con las patrullas del distrito centro.

@@ -1,0 +1,226 @@
+---
+import { CATEGORY_LABELS, formatDateEc, type ArticleFrontmatter } from '@cholofino/shared';
+
+interface Props {
+  article: ArticleFrontmatter;
+  variant?: 'hero-overlay' | 'hero-side' | 'editorial-feature' | 'standard' | 'wire' | 'ranked';
+  rankNumber?: number;
+}
+
+const { article, variant = 'standard', rankNumber } = Astro.props;
+const categoryLabel = CATEGORY_LABELS[article.category];
+const dateLabel = formatDateEc(article.publishedAt);
+const href = `/noticias/${article.slug}/`;
+---
+
+{variant === 'hero-overlay' && (
+  <article
+    class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 h-[340px] sm:h-[460px] lg:h-[500px]"
+    data-zone={article.zone}
+    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+  >
+    <a href={href} class="block h-full w-full">
+      <img
+        src={article.coverImage}
+        alt={article.title}
+        width="1200"
+        height="675"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"
+        aria-hidden="true"
+      ></div>
+    </a>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-7 text-white">
+      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 rounded bg-[#b91c1c] px-2.5 py-0.5 font-bold uppercase tracking-wider text-white">
+          <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+          {article.badge}
+        </span>
+        <span class="font-semibold uppercase tracking-wider text-red-300">{categoryLabel}</span>
+        <span class="text-slate-400">·</span>
+        <span class="text-slate-200">{article.zone}</span>
+        {article.facebookVideoUrl && (
+          <span class="inline-flex items-center gap-1 rounded bg-white/15 backdrop-blur-sm px-2 py-0.5 font-semibold text-white">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Video FB
+          </span>
+        )}
+      </div>
+
+      <h1 class="font-editorial text-2xl sm:text-[34px] lg:text-[38px] font-extrabold leading-[1.12] text-white text-balance group-hover:text-red-300 transition-colors">
+        <a href={href} class="pointer-events-auto">{article.title}</a>
+      </h1>
+
+      <p class="mt-2.5 line-clamp-2 max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
+        {article.summary}
+      </p>
+
+      <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-300 tabular-nums">
+        <span>Fuente: <strong class="text-white">{article.sourceName}</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>{dateLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span>{article.readingMinutes} min lectura</span>
+      </div>
+    </div>
+  </article>
+)}
+
+{variant === 'hero-side' && (
+  <article
+    class="group flex flex-row sm:flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
+    data-zone={article.zone}
+    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+  >
+    <a
+      href={href}
+      class="relative block w-28 sm:w-full shrink-0 aspect-square sm:aspect-[16/9] sm:max-h-[152px] overflow-hidden bg-[var(--surface-alt)]"
+    >
+      <img
+        src={article.coverImage}
+        alt={article.title}
+        width="640"
+        height="360"
+        loading="eager"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+      <span class="hidden sm:inline-block absolute top-2 left-2 rounded bg-[#b91c1c] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+        {article.zone}
+      </span>
+    </a>
+    <div class="flex flex-1 flex-col justify-center sm:justify-between p-3 sm:p-3.5 min-w-0">
+      <div>
+        <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+          {categoryLabel} · {article.zone}
+        </p>
+        <h2 class="font-editorial mt-1 line-clamp-2 text-[15px] sm:text-[17px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+          <a href={href}>{article.title}</a>
+        </h2>
+      </div>
+      <p class="mt-1.5 text-[11px] text-[var(--muted)] truncate tabular-nums">
+        {article.sourceName} · {dateLabel}
+      </p>
+    </div>
+  </article>
+)}
+
+{variant === 'editorial-feature' && (
+  <article
+    class="group sm:col-span-2 grid sm:grid-cols-12 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
+    data-zone={article.zone}
+    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+  >
+    <a href={href} class="relative block sm:col-span-5 overflow-hidden bg-[var(--surface-alt)] aspect-[16/9] sm:aspect-auto sm:h-full">
+      <img
+        src={article.coverImage}
+        alt={article.title}
+        width="800"
+        height="450"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    </a>
+    <div class="sm:col-span-7 flex flex-col justify-between p-4 sm:p-6">
+      <div>
+        <div class="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+          <span class="rounded bg-[var(--accent)]/10 px-2 py-0.5 text-[var(--accent)]">{categoryLabel}</span>
+          <span>·</span>
+          <span>{article.zone}</span>
+        </div>
+        <h3 class="font-editorial text-xl sm:text-2xl font-extrabold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+          <a href={href}>{article.title}</a>
+        </h3>
+        <p class="mt-2.5 line-clamp-3 text-sm sm:text-[15px] text-[var(--ink-soft)] leading-relaxed">
+          {article.summary}
+        </p>
+      </div>
+      <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] tabular-nums">
+        <span class="truncate max-w-[68%]">Fuente: {article.sourceName}</span>
+        <span>{dateLabel}</span>
+      </div>
+    </div>
+  </article>
+)}
+
+{variant === 'standard' && (
+  <article
+    class="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
+    data-zone={article.zone}
+    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+  >
+    <a href={href} class="relative block overflow-hidden bg-[var(--surface-alt)] aspect-[16/9]">
+      <img
+        src={article.coverImage}
+        alt={article.title}
+        width="640"
+        height="360"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+      />
+      {article.facebookVideoUrl && (
+        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-white">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Video FB
+        </span>
+      )}
+    </a>
+    <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
+      <div>
+        <div class="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+          <span class="text-[var(--accent)]">{categoryLabel}</span>
+          <span>·</span>
+          <span>{article.zone}</span>
+        </div>
+        <h3 class="font-editorial text-[18px] sm:text-[19px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+          <a href={href}>{article.title}</a>
+        </h3>
+        <p class="mt-2 line-clamp-2 text-sm text-[var(--ink-soft)] leading-relaxed">
+          {article.summary}
+        </p>
+      </div>
+      <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs text-[var(--muted)] tabular-nums">
+        <span class="truncate max-w-[65%]">{article.sourceName}</span>
+        <span>{dateLabel}</span>
+      </div>
+    </div>
+  </article>
+)}
+
+{variant === 'ranked' && (
+  <article class="group flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+    <span class="font-editorial shrink-0 text-2xl font-extrabold leading-none text-[var(--accent)]/85 w-8 tabular-nums">
+      {String(rankNumber ?? 1).padStart(2, '0')}
+    </span>
+    <div class="min-w-0">
+      <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+        {categoryLabel} · {article.zone}
+      </p>
+      <h3 class="font-editorial mt-0.5 text-[15px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+        <a href={href}>{article.title}</a>
+      </h3>
+    </div>
+  </article>
+)}
+
+{variant === 'wire' && (
+  <article class="group py-3 first:pt-0 last:pb-0">
+    <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] tabular-nums">
+      <span class="text-[var(--accent)]">{article.zone}</span>
+      <span>·</span>
+      <span>{dateLabel}</span>
+    </div>
+    <h3 class="font-editorial mt-1 text-base font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+      <a href={href}>{article.title}</a>
+    </h3>
+    <p class="mt-1 text-xs text-[var(--muted)] truncate">
+      Fuente: {article.sourceName}
+    </p>
+  </article>
+)}

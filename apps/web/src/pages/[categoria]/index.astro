@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import { CATEGORY_LABELS, CategorySchema, type Category } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import SponsorSlot from '../../components/SponsorSlot.astro';
+
+export async function getStaticPaths() {
+  return CategorySchema.options.map((categoria) => ({
+    params: { categoria },
+  }));
+}
+
+const { categoria } = Astro.params;
+const cat = categoria as Category;
+const label = CATEGORY_LABELS[cat];
+
+const allEntries = await getCollection('news');
+const allSorted = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const items = allSorted.filter((a) => a.category === cat);
+const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+---
+
+<BaseLayout
+  title={`${label} — Cholofino Noticias`}
+  description={`Últimas noticias de ${label} en Cuenca, Azuay y Ecuador con fuentes verificadas.`}
+  canonicalPath={`/${cat}/`}
+  tickerItems={tickerItems}
+  activeCategory={cat}
+>
+  <SponsorSlot placement="top" />
+
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
+    <div class="border-b-2 border-[var(--ink)] pb-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">Sección</p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        {label}
+      </h1>
+      <p class="mt-2 text-sm text-[var(--muted)]">
+        {items.length} {items.length === 1 ? 'noticia publicada' : 'noticias publicadas'} en Cuenca y Ecuador.
+      </p>
+    </div>
+
+    {items.length > 0 ? (
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((article) => (
+          <NewsCard article={article} variant="standard" />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+        <p class="text-base text-[var(--ink-soft)]">
+          Aún no hay publicaciones en {label}. El pipeline actualiza las secciones automáticamente.
+        </p>
+      </div>
+    )}
+  </section>
+</BaseLayout>

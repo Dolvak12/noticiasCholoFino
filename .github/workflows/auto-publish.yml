@@ -1,0 +1,76 @@
+name: Auto Publish News (Web + Facebook)
+
+on:
+  schedule:
+    # Ejecuta cada 2 horas (UTC)
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Ejecutar en modo prueba sin escribir ni publicar en Facebook'
+        type: boolean
+        default: false
+      max_articles:
+        description: 'Cantidad máxima de noticias a procesar en esta corrida'
+        type: string
+        default: '3'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated news pipeline
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.netlify.app' }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
+          MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '3' }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            npm run pipeline:run -- --dry-run --limit=${{ inputs.max_articles || '3' }}
+          else
+            npm run pipeline:run -- --limit=${{ inputs.max_articles || '3' }}
+          fi
+
+      - name: Validate content & sponsors (Zod)
+        run: npm run validate
+
+      - name: Build static site (Astro 5)
+        run: npm run build
+
+      - name: Commit & push new published articles
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/src/content/news apps/web/public/images/news data/published-index.json
+          if git diff --staged --quiet; then
+            echo "Sin noticias nuevas para publicar."
+          else
+            git commit -m "chore(news): publicación automática Cholofino"
+            git push
+          fi

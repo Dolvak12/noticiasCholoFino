@@ -1,0 +1,23 @@
+[
+  {
+    "urlHash": "seed-tranvia-2026",
+    "sourceUrl": "https://tranvia.cuenca.gob.ec/",
+    "slug": "tranvia-cuenca-supera-50-mil-pasajeros-feriado",
+    "normalizedTitle": "El Tranvía de Cuenca supera los 50 mil pasajeros durante el fin de semana festivo",
+    "publishedAt": "2026-12-03T10:15:00-05:00"
+  },
+  {
+    "urlHash": "seed-centro-2026",
+    "sourceUrl": "https://www.cuenca.gob.ec/",
+    "slug": "municipio-cuenca-refuerza-vigilancia-centro-historico",
+    "normalizedTitle": "Municipio de Cuenca amplía patrullaje y cámaras en plazas del Centro Histórico",
+    "publishedAt": "2026-12-03T08:40:00-05:00"
+  },
+  {
+    "urlHash": "seed-etapa-2026",
+    "sourceUrl": "https://www.etapa.net.ec/",
+    "slug": "etapa-anuncia-trabajos-red-agua-potable-norte-cuenca",
+    "normalizedTitle": "ETAPA programa mantenimiento en la red de agua potable para sectores del norte de Cuenca",
+    "publishedAt": "2026-12-02T17:20:00-05:00"
+  }
+]

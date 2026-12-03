@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
+
+const allEntries = await getCollection('news');
+const sorted = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const videoArticles = sorted.filter((a) => Boolean(a.facebookVideoUrl));
+const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+---
+
+<BaseLayout
+  title="Videos en Facebook — Cholofino"
+  description="Videos y Reels oficiales integrados desde Facebook sobre Cuenca y Ecuador."
+  canonicalPath="/videos/"
+  tickerItems={tickerItems}
+  activeCategory="videos"
+>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
+    <div class="border-b-2 border-[var(--ink)] pb-4">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">Multimedia</p>
+      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        Videos oficiales de Facebook
+      </h1>
+      <p class="mt-2 text-sm text-[var(--muted)]">
+        Reproductor nativo compatible con las políticas de Meta y carga diferida sin penalizar el rendimiento móvil.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-2">
+      {videoArticles.map((item) => (
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
+          <FacebookVideoEmbed
+            url={item.facebookVideoUrl!}
+            title={item.title}
+            posterImage={item.coverImage}
+          />
+          <div class="pt-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              {item.zone} · {item.sourceName}
+            </span>
+            <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">
+              <a href={`/noticias/${item.slug}/`} class="hover:text-[var(--accent)]">
+                {item.title}
+              </a>
+            </h2>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

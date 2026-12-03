@@ -1,0 +1,23 @@
+{
+  "name": "cholofino-monorepo",
+  "version": "6.0.0",
+  "private": true,
+  "description": "Cholofino v6.0 — Diario digital hiperlocal de Cuenca y Ecuador con pipeline open source automatizado para Web y Facebook.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @cholofino/web run dev",
+    "build": "npm --workspace @cholofino/web run build",
+    "preview": "npm --workspace @cholofino/web run preview",
+    "pipeline:run": "npm --workspace @cholofino/pipeline run start",
+    "pipeline:cards": "npm --workspace @cholofino/pipeline run cards",
+    "pipeline:sponsors": "npm --workspace @cholofino/pipeline run sponsors",
+    "validate": "npm --workspace @cholofino/pipeline run validate",
+    "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

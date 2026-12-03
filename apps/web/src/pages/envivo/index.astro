@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
+import ShowCarousel from '../../components/ShowCarousel.astro';
+import SponsorSlot from '../../components/SponsorSlot.astro';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const videoSignals = articles.filter((a) => Boolean(a.facebookVideoUrl));
+const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.slug }));
+---
+
+<BaseLayout
+  title="En Vivo — Señal Digital Cholofino Cuenca y Ecuador"
+  description="Transmisiones, videos en Facebook y reportes minuto a minuto de Cuenca, Azuay y Ecuador."
+  canonicalPath="/envivo/"
+  tickerItems={tickerItems}
+  activeCategory="envivo"
+>
+  <section class="bg-[#090d16] text-white border-b border-slate-800 pb-12 pt-8">
+    <div class="mx-auto max-w-7xl px-3 sm:px-4">
+      <div class="flex flex-col gap-4 border-b border-slate-800 pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-400">
+            <span class="h-2 w-2 rounded-full bg-red-500 animate-pulse" aria-hidden="true"></span>
+            Señal Digital en Directo
+          </span>
+          <h1 class="font-editorial mt-1 border-l-4 border-[#b91c1c] pl-3 text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+            En Vivo · Cholofino
+          </h1>
+        </div>
+
+        <!-- Pestañas estilo Teleamazonas En Vivo -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar señal de video">
+          {videoSignals.map((sig, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-live-tab={idx}
+              class:list={[
+                'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer',
+                idx === 0
+                  ? 'border-[#ef4444] text-white bg-slate-900 rounded-t-md'
+                  : 'border-transparent text-slate-400 hover:text-white',
+              ]}
+            >
+              {sig.zone} · {sig.badge}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          {videoSignals.map((sig, idx) => (
+            <div data-live-panel={idx} class:list={[idx === 0 ? 'block' : 'hidden']}>
+              <FacebookVideoEmbed
+                url={sig.facebookVideoUrl!}
+                title={sig.title}
+                posterImage={sig.coverImage}
+              />
+              <div class="mt-4 rounded-xl border border-slate-800 bg-[#111827] p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-red-400">
+                  {sig.zone} · Fuente: {sig.sourceName}
+                </p>
+                <h2 class="font-editorial mt-1 text-2xl font-bold text-white">
+                  {sig.title}
+                </h2>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  {sig.summary}
+                </p>
+                <a
+                  href={`/noticias/${sig.slug}/`}
+                  class="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-red-400 hover:text-red-300"
+                >
+                  Leer nota completa →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside class="lg:col-span-4 space-y-5">
+          <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+            <h2 class="font-editorial border-l-4 border-[#b91c1c] pl-2.5 text-lg font-extrabold uppercase text-white">
+              Minuto a minuto · Cuenca
+            </h2>
+            <div class="mt-4 divide-y divide-slate-800">
+              {articles.slice(0, 6).map((item) => (
+                <article class="py-3 first:pt-0 last:pb-0">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-red-400">
+                    {item.zone} · {item.badge}
+                  </p>
+                  <h3 class="font-editorial mt-0.5 text-sm font-bold leading-snug text-white hover:text-red-300">
+                    <a href={`/noticias/${item.slug}/`}>{item.title}</a>
+                  </h3>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+            <h3 class="font-editorial text-lg font-bold text-white">¿Tienes un reporte en Cuenca?</h3>
+            <p class="mt-1.5 text-sm text-slate-300">
+              Envíanos alertas de tránsito, cortes de agua o denuncias ciudadanas verificables.
+            </p>
+            <a
+              href="https://wa.me/593981638097?text=Hola%20Cholofino%2C%20tengo%20un%20reporte%20ciudadano%20desde%20Cuenca."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 block w-full rounded-lg bg-[#16a34a] px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white hover:bg-[#15803d] transition-colors"
+            >
+              Enviar reporte por WhatsApp
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <SponsorSlot placement="top" />
+  <ShowCarousel />
+
+  <script is:inline>
+    (function () {
+      var tabs = document.querySelectorAll('[data-live-tab]');
+      var panels = document.querySelectorAll('[data-live-panel]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetIdx = tab.getAttribute('data-live-tab');
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-live-tab') === targetIdx;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer border-[#ef4444] text-white bg-slate-900 rounded-t-md'
+              : 'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer border-transparent text-slate-400 hover:text-white';
+          });
+          panels.forEach(function (p) {
+            var show = p.getAttribute('data-live-panel') === targetIdx;
+            p.classList.toggle('hidden', !show);
+            p.classList.toggle('block', show);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

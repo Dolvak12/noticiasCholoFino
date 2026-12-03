@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SponsorSlot from '../components/SponsorSlot.astro';
+---
+
+<BaseLayout
+  title="Anúnciate y Contacto — Cholofino"
+  description="Espacios patrocinados para negocios locales en Cuenca y Azuay en web y Facebook."
+  canonicalPath="/contacto/"
+  activeCategory="contacto"
+>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-10">
+    <h1 class="font-editorial text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+      Anúnciate en Cholofino
+    </h1>
+    <p class="mt-3 max-w-2xl text-[var(--ink-soft)]">
+      Conectamos comercios, servicios profesionales y eventos de Cuenca y el Azuay con lectores locales en nuestra portada web y página oficial de Facebook.
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 space-y-4">
+        <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">Formatos disponibles</h2>
+        <ul class="space-y-2.5 text-sm text-[var(--ink-soft)]">
+          <li>• <strong>Banner Superior en Portada:</strong> visibilidad inmediata en escritorio y móvil.</li>
+          <li>• <strong>Tarjeta Nativa en Artículos:</strong> presencia dentro de cada noticia leída.</li>
+          <li>• <strong>Mención + Tarjeta en Facebook:</strong> difusión conjunta con enlace directo a tu WhatsApp.</li>
+        </ul>
+        <p class="text-xs text-[var(--muted)]">
+          Contacto comercial directo: <strong>tecnanosolution@gmail.com</strong> · <strong>+593 98 163 8097</strong>
+        </p>
+        <a
+          href="https://wa.me/593981638097?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20pautar%20mi%20negocio%20en%20Cholofino."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
+        >
+          Escribir por WhatsApp →
+        </a>
+      </div>
+
+      <SponsorSlot placement="article" sponsorId="house-tecnano" />
+    </div>
+  </section>
+</BaseLayout>

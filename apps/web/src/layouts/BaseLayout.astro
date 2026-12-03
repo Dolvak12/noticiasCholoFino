@@ -1,0 +1,215 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBottomNav from '../components/MobileBottomNav.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalPath?: string;
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime?: string;
+    section: string;
+    author: string;
+    tags: string[];
+  };
+  tickerItems?: Array<{ title: string; slug: string }>;
+  activeCategory?: string;
+}
+
+const {
+  title = 'Cholofino — Diario Digital de Cuenca y Ecuador',
+  description = 'Noticias verificadas de Cuenca, Azuay y Ecuador. Actualidad, política, negocios, deportes y cultura con fuentes oficiales.',
+  image = '/images/seo-cover.webp',
+  canonicalPath = '/',
+  articleMeta,
+  tickerItems = [],
+  activeCategory = 'portada',
+} = Astro.props;
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const absoluteImage = image.startsWith('http') ? image : `${siteBase}${image.startsWith('/') ? image : `/${image}`}`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsMediaOrganization',
+  name: 'Cholofino Noticias',
+  url: siteBase,
+  logo: `${siteBase}/images/cholofino-logo-512.png`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cuenca',
+    addressRegion: 'Azuay',
+    addressCountry: 'EC',
+  },
+  sameAs: ['https://www.facebook.com/cholofino'],
+};
+
+const articleSchema = articleMeta
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: title,
+      description,
+      image: [absoluteImage],
+      datePublished: articleMeta.publishedTime,
+      dateModified: articleMeta.modifiedTime || articleMeta.publishedTime,
+      author: [{ '@type': 'Organization', name: articleMeta.author }],
+      publisher: {
+        '@type': 'Organization',
+        name: 'Cholofino Noticias',
+        logo: { '@type': 'ImageObject', url: `${siteBase}/images/cholofino-logo-512.png` },
+      },
+      mainEntityOfPage: canonicalUrl,
+      articleSection: articleMeta.section,
+      keywords: articleMeta.tags.join(', '),
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" href="/images/cholofino-logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/cholofino-logo-512.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Cholofino RSS" href="/rss.xml" />
+
+    <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:site_name" content="Cholofino Noticias" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:type" content={articleMeta ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:url" content={canonicalUrl} />
+    {articleMeta && (
+      <>
+        <meta property="article:published_time" content={articleMeta.publishedTime} />
+        <meta property="article:section" content={articleMeta.section} />
+      </>
+    )}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {articleSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    )}
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cholofino.theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <div id="readingProgress" aria-hidden="true"></div>
+
+    <Header activeCategory={activeCategory} tickerItems={tickerItems} />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <MobileBottomNav activeCategory={activeCategory} />
+
+    <!-- Botón flotante circular discreto de WhatsApp (sin tapar columnas en PC ni BottomNav en móvil) -->
+    <a
+      href="https://wa.me/593981638097?text=Hola%20Cholofino%2C%20quiero%20enviar%20un%20reporte%20ciudadano%20o%20consultar%20por%20pauta."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir a Cholofino por WhatsApp"
+      title="Reporta o consulta pauta por WhatsApp"
+      class="group fixed bottom-20 right-3.5 2xl:bottom-5 2xl:right-5 z-40 inline-flex md:hidden 2xl:inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#16a34a] text-white shadow-lg hover:bg-[#15803d] transition-colors"
+    >
+      <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+      </svg>
+      <span class="pointer-events-none hidden md:group-hover:block absolute right-13 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md">
+        Reporta / Pauta
+      </span>
+    </a>
+
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('readingProgress');
+        if (bar) {
+          var updateBar = function () {
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - doc.clientHeight;
+            var pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0;
+            bar.style.width = pct + '%';
+          };
+          window.addEventListener('scroll', updateBar, { passive: true });
+          updateBar();
+        }
+
+        function syncThemeLabel() {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var isDark = current === 'dark';
+          var label = isDark ? 'Claro' : 'Oscuro';
+          document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+            var span = btn.querySelector('[data-theme-text]');
+            var sun = btn.querySelector('[data-icon-sun]');
+            var moon = btn.querySelector('[data-icon-moon]');
+            if (span) span.textContent = label;
+            if (sun) sun.classList.toggle('hidden', !isDark);
+            if (moon) moon.classList.toggle('hidden', isDark);
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          });
+        }
+
+        function toggleTheme() {
+          var current = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          document.documentElement.style.colorScheme = next;
+          try {
+            localStorage.setItem('cholofino.theme', next);
+          } catch (e) {}
+          syncThemeLabel();
+        }
+
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', toggleTheme);
+        });
+        syncThemeLabel();
+      })();
+    </script>
+  </body>
+</html>

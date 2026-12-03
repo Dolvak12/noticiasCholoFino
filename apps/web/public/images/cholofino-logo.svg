@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="24" fill="#0B1120"/>
+  <!-- Sombrero Andino minimalista -->
+  <path d="M40 50C42 35 48 28 60 28C72 28 78 35 80 50H40Z" fill="#F8F7F4"/>
+  <rect x="39" y="49" width="42" height="8" rx="2" fill="#B91C1C"/>
+  <ellipse cx="60" cy="58" rx="42" ry="8" fill="#F8F7F4"/>
+  <!-- Poncho / tejido geometrico inferior -->
+  <path d="M32 68L60 95L88 68H32Z" fill="#B91C1C"/>
+  <path d="M45 68L60 83L75 68H45Z" fill="#F8F7F4"/>
+  <path d="M54 68L60 74L66 68H54Z" fill="#FBBF24"/>
+</svg>
