@@ -26,7 +26,12 @@ export const GET: APIRoute = async ({ site }) => {
     .map((n) => {
       const url = `${baseUrl}/noticias/${n.slug}/`;
       const pubDate = new Date(n.publishedAt).toUTCString();
-      const rawImg = n.fbCardImage || n.coverImage;
+      let rawImg = n.fbCardImage || n.coverImage;
+      if (rawImg.startsWith('/images/fallbacks/') && rawImg.endsWith('.webp')) {
+        rawImg = rawImg.replace(/\.webp$/, '.jpg');
+      } else if (rawImg.startsWith('/images/news/') && rawImg.endsWith('-fb.png')) {
+        rawImg = rawImg.replace(/-fb\.png$/, '-fb.jpg');
+      }
       const img = rawImg.startsWith('http') ? rawImg : `${baseUrl}${rawImg}`;
       const imgMime = img.toLowerCase().endsWith('.png')
         ? 'image/png'
@@ -48,6 +53,7 @@ export const GET: APIRoute = async ({ site }) => {
     <source url="${escapeXml(n.sourceUrl)}">${escapeXml(n.sourceName)}</source>
     <enclosure url="${escapeXml(img)}" length="0" type="${imgMime}" />
     <media:content url="${escapeXml(img)}" medium="image" type="${imgMime}" />
+    <media:thumbnail url="${escapeXml(img)}" />
   </item>`;
     })
     .join('\n');

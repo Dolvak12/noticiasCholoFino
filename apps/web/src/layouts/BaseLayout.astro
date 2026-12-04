@@ -39,9 +39,17 @@ const {
   activeCategory = 'portada',
 } = Astro.props;
 
-const siteBase = (Astro.site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
-const absoluteImage = image.startsWith('http') ? image : `${siteBase}${image.startsWith('/') ? image : `/${image}`}`;
+const ogImageCandidate =
+  image.startsWith('/images/fallbacks/') && image.endsWith('.webp')
+    ? image.replace(/\.webp$/, '.jpg')
+    : image === '/images/seo-cover.webp'
+      ? '/images/fallbacks/actualidad.jpg'
+      : image;
+const absoluteImage = ogImageCandidate.startsWith('http')
+  ? ogImageCandidate
+  : `${siteBase}${ogImageCandidate.startsWith('/') ? ogImageCandidate : `/${ogImageCandidate}`}`;
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 
 const orgSchema = {
@@ -56,7 +64,7 @@ const orgSchema = {
     addressRegion: 'Azuay',
     addressCountry: 'EC',
   },
-  sameAs: ['https://www.facebook.com/cholofino'],
+  sameAs: ['https://www.facebook.com/profile.php?id=61596934272297'],
 };
 
 const articleSchema = articleMeta
@@ -98,7 +106,7 @@ const breadcrumbSchema =
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="max-image-preview:large" />
@@ -164,6 +172,15 @@ const breadcrumbSchema =
           var autoLite = Boolean(conn && conn.saveData);
           var isLite = savedLite !== null ? savedLite === 'true' : autoLite;
           document.documentElement.setAttribute('data-lite', isLite ? 'true' : 'false');
+
+          var ua = navigator.userAgent || '';
+          var isInApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger/i.test(ua);
+          try {
+            if (new URLSearchParams(window.location.search || '').get('fb_preview') === '1') {
+              isInApp = true;
+            }
+          } catch (e) {}
+          document.documentElement.setAttribute('data-inapp', isInApp ? 'true' : 'false');
         } catch (e) {}
       })();
     </script>
@@ -197,6 +214,7 @@ const breadcrumbSchema =
 
     <!-- Botón flotante circular discreto de WhatsApp (sin tapar columnas en PC ni BottomNav en móvil) -->
     <a
+      data-wa-fab
       href="https://wa.me/593981638097?text=Hola%20Cholofino%2C%20quiero%20enviar%20un%20reporte%20ciudadano%20o%20consultar%20por%20pauta."
       target="_blank"
       rel="noopener noreferrer"

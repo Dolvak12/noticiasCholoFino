@@ -122,7 +122,7 @@ async function main() {
 
       if (args.dryRun) {
         const fbPreview = await publishToFacebookPage({
-          imagePath: `apps/web/public/images/news/${slug}-fb.png`,
+          imagePath: `apps/web/public/images/news/${slug}-fb.jpg`,
           caption: rewritten.fbCaption,
           articleUrl: `${siteUrl}/noticias/${slug}/`,
           tags: rewritten.tags,

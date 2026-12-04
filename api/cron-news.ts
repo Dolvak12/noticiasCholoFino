@@ -293,6 +293,7 @@ Texto: ${chosen.body}`;
       `sourceUrl: ${chosen.link}`,
       'sourceType: verified-media',
       `coverImage: /images/fallbacks/${cat}.webp`,
+      `fbCardImage: /images/fallbacks/${cat}.jpg`,
       `imageCredit: ${yamlScalar(`Archivo editorial Cholofino · Fuente: ${chosen.sourceName}`)}`,
       'keyPoints:',
       ...(parsed.keyPoints || []).slice(0, 4).map((k) => `  - ${yamlScalar(k.slice(0, 175))}`),

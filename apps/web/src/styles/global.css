@@ -46,6 +46,8 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -53,6 +55,7 @@
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.65;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-editorial {
@@ -99,6 +102,11 @@
     opacity: 0.45;
     transform: scale(0.85);
   }
+}
+
+.editorial-prose {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .editorial-prose p {
@@ -187,9 +195,45 @@
   }
 }
 
+@media (max-width: 640px) {
+  .editorial-prose p {
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+
+  .editorial-prose h2 {
+    font-size: 1.3rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  .editorial-prose p:first-of-type::first-letter {
+    font-size: 2.35rem;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Optimización para el navegador embebido de Facebook / Instagram en teléfonos */
+:root[data-inapp="true"] header.site-header {
+  position: static !important;
+}
+
+@media (max-width: 768px) {
+  :root[data-inapp="true"] [data-header-ticker],
+  :root[data-inapp="true"] nav[data-mobile-bottom-nav] {
+    display: none !important;
+  }
+
+  :root[data-inapp="true"] body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  :root[data-inapp="true"] [data-wa-fab] {
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
   }
 }
 

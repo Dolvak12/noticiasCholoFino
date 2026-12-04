@@ -30,10 +30,10 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
   {leadStory && (
     <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-5 sm:pt-6" aria-label="Noticias principales">
       <div class="grid gap-4 sm:gap-5 lg:grid-cols-12 items-stretch">
-        <div class="lg:col-span-8">
+        <div class="lg:col-span-8 min-w-0">
           <NewsCard article={leadStory} variant="hero-overlay" />
         </div>
-        <div class="lg:col-span-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <div class="lg:col-span-4 min-w-0 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1">
           {heroSideStories.map((item) => (
             <NewsCard article={item} variant="hero-side" />
           ))}
@@ -124,7 +124,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
   <section id="cobertura-reciente" class="mx-auto max-w-7xl px-3 sm:px-4 pt-9" aria-labelledby="heading-recientes">
     <div class="grid gap-8 lg:grid-cols-12 items-start">
       <!-- Columna izquierda: Grilla con nota editorial destacada + tarjetas estándar -->
-      <div class="lg:col-span-8">
+      <div class="lg:col-span-8 min-w-0">
         <div class="mb-5 flex flex-col gap-3 border-t-2 border-[var(--ink)] pt-3 border-b border-[var(--border)] pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex items-baseline gap-3">
             <h2
@@ -171,7 +171,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
       </div>
 
       <!-- Columna derecha (Tablet 2 cols pautas, PC 1 col) -->
-      <aside class="lg:col-span-4 grid gap-6 md:grid-cols-2 lg:grid-cols-1 items-start">
+      <aside class="lg:col-span-4 min-w-0 grid gap-6 md:grid-cols-2 lg:grid-cols-1 items-start">
         <section class="md:col-span-2 lg:col-span-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
           <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
             <h2 class="font-editorial border-l-4 border-[var(--accent)] pl-2.5 text-lg font-extrabold uppercase tracking-tight text-[var(--ink)]">

@@ -47,7 +47,7 @@ const CATEGORY_ACCENT: Record<string, string> = {
 /**
  * Generador editorial 100% open source (Satori + Resvg + Sharp).
  * - Portada Web (1200x675 WebP): fotografía real limpia sin texto duplicado.
- * - Tarjeta Facebook (1080x1350 PNG): fotografía superior + banda roja + titular Playfair.
+ * - Tarjeta Facebook (1080x1350 JPEG < 350 KB): fotografía superior + banda roja + titular Playfair.
  */
 export class EditorialCardGenerator implements MediaProvider {
   readonly name = 'satori-editorial-photo';
@@ -73,10 +73,10 @@ export class EditorialCardGenerator implements MediaProvider {
     const accent = CATEGORY_ACCENT[input.categoryLabel] ?? '#b91c1c';
     const webCoverRelativePath = `/images/news/${input.slug}-cover.webp`;
     const webCoverSmRelativePath = `/images/news/${input.slug}-cover-sm.webp`;
-    const fbCardRelativePath = `/images/news/${input.slug}-fb.png`;
+    const fbCardRelativePath = `/images/news/${input.slug}-fb.jpg`;
     const webCoverAbsolutePath = resolve(outDir, `${input.slug}-cover.webp`);
     const webCoverSmAbsolutePath = resolve(outDir, `${input.slug}-cover-sm.webp`);
-    const fbCardAbsolutePath = resolve(outDir, `${input.slug}-fb.png`);
+    const fbCardAbsolutePath = resolve(outDir, `${input.slug}-fb.jpg`);
 
     const fallbackPhoto = resolve(
       this.webPublicDir,
@@ -351,7 +351,9 @@ export class EditorialCardGenerator implements MediaProvider {
     const fbPngBuffer = new Resvg(fbSvg, { fitTo: { mode: 'width', value: 1080 } })
       .render()
       .asPng();
-    await sharp(fbPngBuffer).png({ compressionLevel: 9 }).toFile(fbCardAbsolutePath);
+    await sharp(fbPngBuffer)
+      .jpeg({ quality: 86, mozjpeg: true })
+      .toFile(fbCardAbsolutePath);
 
     return {
       webCoverRelativePath,
