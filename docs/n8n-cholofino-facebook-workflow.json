@@ -1,0 +1,229 @@
+{
+  "name": "Cholofino Noticias — Auto Post + 1er Comentario + Historia 9:16 (Meta Graph API)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 15,
+              "unit": "minutes"
+            }
+          ]
+        },
+        "feedUrl": "https://cholofino-noticias.vercel.app/rss.xml"
+      },
+      "id": "node-rss-trigger",
+      "name": "RSS Cholofino",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn items.map((item) => {\n  const d = item.json || {};\n  const title = String(d.title || '').trim();\n  const link = String(d.link || d.guid || 'https://cholofino-noticias.vercel.app/').trim();\n  const snippet = String(d.contentSnippet || d.description || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 380);\n  const imageUrl = String((d.enclosure && d.enclosure.url) || '').trim();\n  const hashtags = String(d['cholofino:hashtags'] || '#Cuenca #Azuay #Ecuador #CholofinoNoticias').trim();\n  const storyUrl = String(d['cholofino:story'] || '').trim();\n  const caption = [\n    title,\n    snippet,\n    'Lee la nota completa con ficha de datos y fuente verificada en el primer comentario.',\n    hashtags\n  ].filter(Boolean).join('\\n\\n');\n  const firstComment = `Lee el informe completo, ficha de datos y fuente oficial verificada aquí:\\n${link}`;\n  return {\n    json: {\n      title,\n      link,\n      imageUrl,\n      storyUrl,\n      caption,\n      firstComment\n    }\n  };\n});"
+      },
+      "id": "node-prepare-payload",
+      "name": "Preparar Post + Historia + Hashtags",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v22.0/1540779625777323/photos",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{$json.imageUrl}}"
+            },
+            {
+              "name": "caption",
+              "value": "={{$json.caption}}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$env.FB_PAGE_TOKEN}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-fb-photo-post",
+      "name": "Publicar Foto en Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [690, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v22.0/{{$json.post_id || $json.id}}/comments",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{$('Preparar Post + Historia + Hashtags').item.json.firstComment}}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$env.FB_PAGE_TOKEN}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-fb-first-comment",
+      "name": "Publicar 1er Comentario con Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 220]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.storyUrl}}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "node-if-story",
+      "name": "¿Tiene Historia 9:16?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [690, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v22.0/1540779625777323/photos",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{$json.storyUrl}}"
+            },
+            {
+              "name": "published",
+              "value": "false"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$env.FB_PAGE_TOKEN}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-fb-story-upload",
+      "name": "Subir Foto Historia (sin publicar)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v22.0/1540779625777323/photo_stories",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "photo_id",
+              "value": "={{$json.id}}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$env.FB_PAGE_TOKEN}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-fb-story-publish",
+      "name": "Publicar Historia 9:16 en Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 400]
+    }
+  ],
+  "connections": {
+    "RSS Cholofino": {
+      "main": [
+        [
+          {
+            "node": "Preparar Post + Historia + Hashtags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar Post + Historia + Hashtags": {
+      "main": [
+        [
+          {
+            "node": "Publicar Foto en Facebook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "¿Tiene Historia 9:16?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publicar Foto en Facebook": {
+      "main": [
+        [
+          {
+            "node": "Publicar 1er Comentario con Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene Historia 9:16?": {
+      "main": [
+        [
+          {
+            "node": "Subir Foto Historia (sin publicar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Subir Foto Historia (sin publicar)": {
+      "main": [
+        [
+          {
+            "node": "Publicar Historia 9:16 en Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

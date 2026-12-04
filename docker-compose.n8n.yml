@@ -22,12 +22,15 @@ services:
     image: docker.n8n.io/n8nio/n8n:latest
     container_name: cholofino-n8n
     restart: unless-stopped
+    env_file:
+      - .env
     ports:
       - "5678:5678"
     environment:
       GENERIC_TIMEZONE: America/Guayaquil
       TZ: America/Guayaquil
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
     volumes:
       - n8n-data:/home/node/.n8n
 
