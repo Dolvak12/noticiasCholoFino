@@ -212,21 +212,23 @@ const breadcrumbSchema =
     <Footer />
     <MobileBottomNav activeCategory={activeCategory} />
 
-    <!-- Botón flotante circular discreto de WhatsApp (sin tapar columnas en PC ni BottomNav en móvil) -->
+    <!-- Botón flotante de Telegram solo en escritorio >=1024px (en móvil vive en la barra inferior y tarjetas sin tapar texto) -->
     <a
-      data-wa-fab
-      href="https://wa.me/593981638097?text=Hola%20Cholofino%2C%20quiero%20enviar%20un%20reporte%20ciudadano%20o%20consultar%20por%20pauta."
+      data-tg-fab
+      href="https://t.me/CholofinoSoporteBot?start=web_fab"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Escribir a Cholofino por WhatsApp"
-      title="Reporta o consulta pauta por WhatsApp"
-      class="group fixed bottom-20 right-3.5 2xl:bottom-5 2xl:right-5 z-40 inline-flex md:hidden 2xl:inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#16a34a] text-white shadow-lg hover:bg-[#15803d] transition-colors"
+      data-track-event="telegram_channel_click"
+      data-track-label="desktop_fab"
+      aria-label="Escribir a Cholofino por Telegram"
+      title="Reporta o consulta pauta en @CholofinoSoporteBot"
+      class="group hidden lg:inline-flex fixed bottom-5 right-5 z-40 h-11 w-11 items-center justify-center rounded-full bg-[#229ED9] text-white shadow-lg hover:bg-[#0077b5] transition-colors"
     >
       <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z" />
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
       </svg>
-      <span class="pointer-events-none hidden md:group-hover:block absolute right-13 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md">
-        Reporta / Pauta
+      <span class="pointer-events-none hidden lg:group-hover:block absolute right-13 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md">
+        Telegram @CholofinoSoporteBot
       </span>
     </a>
 

@@ -7,6 +7,10 @@
     {
       "path": "/api/cron-news/",
       "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/health-monitor/",
+      "schedule": "0 18 * * *"
     }
   ],
   "headers": [

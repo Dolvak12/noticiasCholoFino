@@ -12,7 +12,7 @@ const { activeCategory = 'portada' } = Astro.props;
   class="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md md:hidden"
   style="padding-bottom: env(safe-area-inset-bottom);"
 >
-  <div class="grid grid-cols-4 h-16 text-[11px] font-semibold">
+  <div class="grid grid-cols-5 h-16 text-[10px] sm:text-[11px] font-semibold">
     <a
       href="/"
       class:list={[
@@ -21,7 +21,7 @@ const { activeCategory = 'portada' } = Astro.props;
       ]}
     >
       {activeCategory === 'portada' && (
-        <span class="absolute top-0 inset-x-4 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
+        <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
       )}
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
@@ -38,7 +38,7 @@ const { activeCategory = 'portada' } = Astro.props;
       ]}
     >
       {activeCategory === 'actualidad' && (
-        <span class="absolute top-0 inset-x-4 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
+        <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
       )}
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
@@ -55,7 +55,7 @@ const { activeCategory = 'portada' } = Astro.props;
       ]}
     >
       {activeCategory === 'envivo' && (
-        <span class="absolute top-0 inset-x-4 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
+        <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
       )}
       <span class="relative inline-flex">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -71,6 +71,20 @@ const { activeCategory = 'portada' } = Astro.props;
     </a>
 
     <a
+      href="https://t.me/CholofinoSoporteBot?start=web_bottom_nav"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track-event="telegram_channel_click"
+      data-track-label="mobile_bottom_nav"
+      class="relative flex flex-col items-center justify-center gap-1 text-[#229ED9] hover:text-[#0077b5] transition-colors"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <span>Telegram</span>
+    </a>
+
+    <a
       href="/contacto/"
       class:list={[
         'relative flex flex-col items-center justify-center gap-1 transition-colors',
@@ -78,13 +92,13 @@ const { activeCategory = 'portada' } = Astro.props;
       ]}
     >
       {activeCategory === 'contacto' && (
-        <span class="absolute top-0 inset-x-4 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
+        <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
       )}
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 11 18-5v12L3 14v-3z"/>
         <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
       </svg>
-      <span>Anúnciate</span>
+      <span>Pauta</span>
     </a>
   </div>
 </nav>

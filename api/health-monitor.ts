@@ -1,0 +1,161 @@
+interface ApiRequest {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+}
+
+interface ApiResponse {
+  status: (code: number) => ApiResponse;
+  json: (body: unknown) => void;
+}
+
+async function sendTelegramAlert(message: string): Promise<boolean> {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
+  if (!botToken || !chatId) return false;
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(6000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: message,
+        disable_web_page_preview: true,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
+  const githubToken = process.env.GITHUB_TOKEN?.trim();
+  const cronSecret = process.env.CRON_SECRET?.trim();
+  const isAuthorized = Boolean(
+    cronSecret && String(req.headers.authorization || '') === `Bearer ${cronSecret}`
+  );
+
+  let rssStatus = 0;
+  let rssItemCount = 0;
+  let rssHoursSinceLatest: number | null = null;
+  let rssJpegCards = 0;
+
+  try {
+    const rssRes = await fetch(`${siteUrl}/rss.xml`, { signal: AbortSignal.timeout(8000) });
+    rssStatus = rssRes.status;
+    if (rssRes.ok) {
+      const xml = await rssRes.text();
+      rssItemCount = (xml.match(/<item>/g) || []).length;
+      rssJpegCards = (xml.match(/type="image\/(jpeg|png)"/g) || []).length;
+      const pubMatch = xml.match(/<item>[\s\S]*?<pubDate>([^<]+)<\/pubDate>/);
+      if (pubMatch?.[1]) {
+        const dt = new Date(pubMatch[1]).getTime();
+        if (!Number.isNaN(dt)) {
+          rssHoursSinceLatest = Number(((Date.now() - dt) / 3600000).toFixed(2));
+        }
+      }
+    }
+  } catch {
+    rssStatus = 0;
+  }
+
+  let videosStatus = 0;
+  let videoCount = 0;
+  let latestVideoName: string | null = null;
+  let latestVideoUpdatedAt: string | null = null;
+
+  try {
+    const ghHeaders: Record<string, string> = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'CholofinoHealthMonitor/2.0',
+    };
+    if (githubToken) ghHeaders.Authorization = `Bearer ${githubToken}`;
+
+    const relRes = await fetch(
+      `https://api.github.com/repos/${githubRepo}/releases/tags/videos-latest`,
+      { headers: ghHeaders, signal: AbortSignal.timeout(7000) }
+    );
+    videosStatus = relRes.status;
+    if (relRes.ok) {
+      const relJson = (await relRes.json()) as {
+        assets?: Array<{ name?: string; updated_at?: string }>;
+      };
+      const assets = Array.isArray(relJson.assets) ? relJson.assets : [];
+      videoCount = assets.length;
+      const latest = assets
+        .slice()
+        .sort(
+          (a, b) =>
+            new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime()
+        )[0];
+      latestVideoName = latest?.name ?? null;
+      latestVideoUpdatedAt = latest?.updated_at ?? null;
+    }
+  } catch {
+    videosStatus = 0;
+  }
+
+  let recentFailures: Array<{ timestamp: string; stage: string; error: string }> = [];
+  try {
+    const failRes = await fetch(
+      `https://raw.githubusercontent.com/${githubRepo}/main/data/publish-failures.json`,
+      { signal: AbortSignal.timeout(5000) }
+    );
+    if (failRes.ok) {
+      const parsed = (await failRes.json()) as Array<{
+        timestamp: string;
+        stage: string;
+        error: string;
+      }>;
+      if (Array.isArray(parsed)) {
+        recentFailures = parsed.slice(-5);
+      }
+    }
+  } catch {
+    recentFailures = [];
+  }
+
+  const rssHealthy = rssStatus === 200 && rssItemCount > 0 && rssJpegCards > 0;
+  const videosHealthy = videosStatus === 200 || videosStatus === 404;
+  const overallHealthy = rssHealthy && videosHealthy;
+
+  let alertSent = false;
+  if (!overallHealthy && isAuthorized) {
+    alertSent = await sendTelegramAlert(
+      `[Cholofino Monitor] Estado degradado:\nRSS=${rssStatus} (${rssItemCount} notas, JPEG/PNG=${rssJpegCards})\nVideos Release=${videosStatus} (${videoCount} MP4)\nRevisa /api/health-monitor/ en Vercel.`
+    );
+  }
+
+  return res.status(200).json({
+    ok: overallHealthy,
+    status: overallHealthy ? 'healthy' : 'degraded',
+    checkedAt: new Date().toISOString(),
+    rss: {
+      httpStatus: rssStatus,
+      items: rssItemCount,
+      jpegOrPngEnclosures: rssJpegCards,
+      hoursSinceLatestPubDate: rssHoursSinceLatest,
+    },
+    videos: {
+      releaseHttpStatus: videosStatus,
+      mp4Assets: videoCount,
+      latestVideoName,
+      latestVideoUpdatedAt,
+    },
+    envReady: {
+      gemini: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      github: Boolean(githubToken),
+      cronSecret: Boolean(cronSecret),
+      fbPageToken: Boolean(process.env.FB_PAGE_TOKEN?.trim()),
+      telegramAlerts: Boolean(
+        process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_ADMIN_CHAT_ID?.trim()
+      ),
+    },
+    recentFailures,
+    alertSent,
+  });
+}

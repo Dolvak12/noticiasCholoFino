@@ -45,12 +45,12 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
   <!-- 2. Franja Roja Broadcast (inspirada en Unsión TV) -->
   <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-5 sm:pt-6" aria-label="Señal digital en vivo">
     <div class="flex flex-col gap-3 rounded-xl bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#7f1d1d] px-4 sm:px-5 py-3.5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <span class="inline-flex shrink-0 items-center gap-1.5 rounded bg-black/25 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
           <span class="h-2 w-2 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
           Emisión digital
         </span>
-        <p class="truncate text-sm sm:text-[15px] font-semibold">
+        <p class="text-xs sm:text-[15px] leading-snug font-semibold sm:truncate">
           Señal Cholofino · Videos en Facebook y cobertura minuto a minuto de Cuenca y el Austro
         </p>
       </div>
@@ -104,14 +104,14 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
           El Austro en 2 min →
         </a>
         <a
-          href="https://wa.me/593981638097?text=Hola%20Cholofino%2C%20quiero%20recibir%20las%20alertas%20diarias%20en%20mi%20WhatsApp."
+          href="https://t.me/CholofinoSoporteBot?start=web_home_alertas"
           target="_blank"
           rel="noopener noreferrer"
-          data-track-event="whatsapp_channel_click"
+          data-track-event="telegram_channel_click"
           data-track-label="home_utility_bar"
-          class="inline-flex items-center gap-1 rounded-full bg-[#16a34a] px-3 py-1 font-bold text-white hover:bg-[#15803d] transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-full bg-[#229ED9] px-3 py-1 font-bold text-white hover:bg-[#0077b5] transition-colors"
         >
-          Alertas WhatsApp
+          Alertas Telegram
         </a>
       </div>
     </div>

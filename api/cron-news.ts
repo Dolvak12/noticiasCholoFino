@@ -148,6 +148,80 @@ async function callGeminiWithRetry(apiKey: string, model: string, prompt: string
   throw new Error(`Gemini HTTP ${lastStatus}`);
 }
 
+async function recordPublishFailure(
+  githubRepo: string,
+  githubToken: string,
+  stage: string,
+  errorMessage: string
+): Promise<void> {
+  const entry = {
+    timestamp: new Date().toISOString(),
+    stage,
+    error: errorMessage.slice(0, 400),
+  };
+
+  try {
+    const fileUrl = `https://api.github.com/repos/${githubRepo}/contents/data/publish-failures.json`;
+    const headers = {
+      Authorization: `Bearer ${githubToken}`,
+      'User-Agent': 'CholofinoCron/8.3',
+      Accept: 'application/vnd.github+json',
+    };
+
+    let history: Array<{ timestamp: string; stage: string; error: string }> = [];
+    let sha: string | undefined;
+
+    const getRes = await fetch(fileUrl, { headers, signal: AbortSignal.timeout(5000) });
+    if (getRes.ok) {
+      const existing = (await getRes.json()) as { sha?: string; content?: string };
+      sha = existing.sha;
+      if (existing.content) {
+        try {
+          const decoded = Buffer.from(existing.content, 'base64').toString('utf-8');
+          const parsed = JSON.parse(decoded);
+          if (Array.isArray(parsed)) history = parsed;
+        } catch {
+          history = [];
+        }
+      }
+    }
+
+    const updated = [...history, entry].slice(-30);
+    await fetch(fileUrl, {
+      method: 'PUT',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(6000),
+      body: JSON.stringify({
+        message: `chore(monitor): registrar fallo en ${stage}`,
+        content: Buffer.from(JSON.stringify(updated, null, 2), 'utf-8').toString('base64'),
+        ...(sha ? { sha } : {}),
+        branch: 'main',
+      }),
+    });
+  } catch {
+    // Best-effort log; nunca ocultar el error original
+  }
+
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
+  if (botToken && chatId) {
+    try {
+      await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        signal: AbortSignal.timeout(5000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: `[Cholofino Cron Fallo]\nEtapa: ${stage}\nError: ${entry.error}`,
+          disable_web_page_preview: true,
+        }),
+      });
+    } catch {
+      // Ignorar fallo secundario en alerta Telegram
+    }
+  }
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const cronSecret = process.env.CRON_SECRET?.trim();
   if (cronSecret) {
@@ -333,11 +407,19 @@ Texto: ${chosen.body}`;
 
     if (!putRes.ok) {
       const errText = await putRes.text();
+      await recordPublishFailure(
+        githubRepo,
+        githubToken!,
+        'github-put-article',
+        `HTTP ${putRes.status}: ${errText}`
+      );
       return res.status(502).json({ ok: false, error: `GitHub PUT HTTP ${putRes.status}: ${errText}` });
     }
 
     return res.status(200).json({ ok: true, published: true, slug, source: chosen.sourceName });
   } catch (err) {
-    return res.status(500).json({ ok: false, error: (err as Error).message });
+    const errMsg = (err as Error).message || String(err);
+    await recordPublishFailure(githubRepo, githubToken!, 'cron-news-handler', errMsg);
+    return res.status(500).json({ ok: false, error: errMsg });
   }
 }

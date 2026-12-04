@@ -38,7 +38,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run automated news pipeline
+      - name: Setup FFmpeg & Piper TTS (Video + Voiceover 24/7)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3 python3-pip
+          python3 -m pip install --break-system-packages -q piper-tts youtube-transcript-api
+          mkdir -p apps/pipeline/assets/piper
+          python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
+
+      - name: Run automated news & video pipeline
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
@@ -47,17 +55,24 @@ jobs:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          ZAPIER_VIDEO_WEBHOOK_URL: ${{ secrets.ZAPIER_VIDEO_WEBHOOK_URL }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
           INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
-          MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '3' }}
+          MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '2' }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            npm run pipeline:run -- --dry-run --limit=${{ inputs.max_articles || '3' }}
+            npm run pipeline:run -- --dry-run --limit=${{ inputs.max_articles || '2' }}
           else
-            npm run pipeline:run -- --limit=${{ inputs.max_articles || '3' }}
+            npm run pipeline:run -- --limit=${{ inputs.max_articles || '2' }} --with-video
+            CURRENT_UTC_HOUR=$(date -u +%H)
+            if [ "$CURRENT_UTC_HOUR" = "00" ] || [ "$CURRENT_UTC_HOUR" = "01" ]; then
+              npm run pipeline:digest-video
+            fi
           fi
 
       - name: Validate content & sponsors (Zod)
