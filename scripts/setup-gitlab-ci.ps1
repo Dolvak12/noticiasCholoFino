@@ -1,6 +1,6 @@
 param(
   [string]$GitLabToken = $env:GITLAB_TOKEN,
-  [string]$ProjectSlug = "noticiasCholoFino",
+  [string]$ProjectSlug = "noticias-cholo-fino",
   [switch]$TriggerNow = $false
 )
 
@@ -53,19 +53,26 @@ $username = $glUser.username
 Write-Output "Conectado a GitLab como: $username"
 
 $encodedPath = [Uri]::EscapeDataString("$username/$ProjectSlug")
+$altEncodedPath = [Uri]::EscapeDataString("$username/noticiasCholoFino")
 $project = $null
 try {
   $project = Invoke-RestMethod -Uri "https://gitlab.com/api/v4/projects/$encodedPath" -Headers $glHeaders -Method Get
   Write-Output "2/5 Proyecto existente encontrado en GitLab: $($project.web_url)"
 } catch {
-  $bodyCreate = @{
-    name       = $ProjectSlug
-    path       = $ProjectSlug
-    visibility = "private"
-    description = "Espejo automatizado Nivel 2 (Respaldo CI) para Cholofino Noticias Cuenca"
-  } | ConvertTo-Json
-  $project = Invoke-RestMethod -Uri "https://gitlab.com/api/v4/projects" -Headers $glHeaders -Method Post -Body $bodyCreate
-  Write-Output "2/5 Proyecto creado en GitLab: $($project.web_url)"
+  try {
+    $project = Invoke-RestMethod -Uri "https://gitlab.com/api/v4/projects/$altEncodedPath" -Headers $glHeaders -Method Get
+    $ProjectSlug = $project.path
+    Write-Output "2/5 Proyecto existente encontrado en GitLab: $($project.web_url)"
+  } catch {
+    $bodyCreate = @{
+      name       = "noticiasCholoFino"
+      path       = $ProjectSlug
+      visibility = "private"
+      description = "Espejo automatizado Nivel 2 (Respaldo CI) para Cholofino Noticias Cuenca"
+    } | ConvertTo-Json
+    $project = Invoke-RestMethod -Uri "https://gitlab.com/api/v4/projects" -Headers $glHeaders -Method Post -Body $bodyCreate
+    Write-Output "2/5 Proyecto creado en GitLab: $($project.web_url)"
+  }
 }
 
 $projId = $project.id
