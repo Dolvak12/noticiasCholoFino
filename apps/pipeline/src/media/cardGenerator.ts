@@ -330,7 +330,7 @@ export class EditorialCardGenerator implements MediaProvider {
                             children: [
                               {
                                 type: 'div',
-                                props: { children: 'Lee la nota completa en el primer comentario' },
+                                props: { children: 'Lee la nota completa en el enlace de la publicación' },
                               },
                               { type: 'div', props: { children: '>>' } },
                             ],

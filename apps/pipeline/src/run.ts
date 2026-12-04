@@ -171,6 +171,7 @@ async function main() {
       const articleUrl = `${siteUrl}/noticias/${slug}/`;
       let fbPostId: string | undefined;
       let facebookVideoUrl: string | undefined;
+      let videoPublishedSocial = false;
 
       // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video)
       if (args.withVideo && publishedCount === 0 && rewritten.videoScript) {
@@ -202,10 +203,11 @@ async function main() {
           });
           fbPostId = fbVid.videoId;
           facebookVideoUrl = fbVid.videoUrl;
+          videoPublishedSocial = fbVid.published;
           if (fbVid.published) {
-            console.log(`[Facebook Video] Publicado ${fbVid.videoUrl}`);
+            console.log(`[Facebook Video] Publicado ${fbVid.videoUrl || fbVid.hostedAssetUrl}`);
           } else {
-            console.log('[Facebook Video] Sin credenciales Meta; video guardado en local.');
+            console.log('[Facebook Video] Sin ZAPIER_VIDEO_WEBHOOK_URL ni FB_PAGE_TOKEN; video guardado en local.');
           }
         }
       }
@@ -253,7 +255,7 @@ async function main() {
       await pingIndexNow(siteUrl, articleUrl);
 
       // 8. Publicación de tarjeta en Facebook Page si no se subió video ya para esta nota
-      if (!args.skipFb && !facebookVideoUrl) {
+      if (!args.skipFb && !videoPublishedSocial) {
         const fbRes = await publishToFacebookPage({
           imagePath: media.fbCardAbsolutePath,
           caption: rewritten.fbCaption,

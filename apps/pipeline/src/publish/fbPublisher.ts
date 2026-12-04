@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
 
 export interface FacebookPublishInput {
   imagePath: string;
@@ -49,8 +50,13 @@ export async function publishToFacebookPage(
 
   // Paso 1: Subir tarjeta gráfica 1080x1350 vía multipart/form-data
   const imgBytes = readFileSync(input.imagePath);
+  const isJpeg = /\.jpe?g$/i.test(input.imagePath);
   const form = new FormData();
-  form.append('source', new Blob([imgBytes], { type: 'image/png' }), 'tarjeta-cholofino.png');
+  form.append(
+    'source',
+    new Blob([imgBytes], { type: isJpeg ? 'image/jpeg' : 'image/png' }),
+    isJpeg ? 'tarjeta-cholofino.jpg' : 'tarjeta-cholofino.png'
+  );
   form.append('caption', fullCaption);
   form.append('access_token', pageToken);
 
@@ -109,19 +115,22 @@ export interface FacebookVideoPublishResult {
   published: boolean;
   videoId?: string;
   videoUrl?: string;
+  hostedAssetUrl?: string;
   commentId?: string;
   dryRunPayload?: Record<string, unknown>;
 }
 
 /**
  * Sube un video MP4 propio (9:16 con voz en off) a la Página de Facebook
- * y deja el enlace completo de la web en el primer comentario.
+ * vía Meta Graph API directo (si hay FB_PAGE_TOKEN) o puente automático
+ * GitHub Releases + Zapier Webhook (`ZAPIER_VIDEO_WEBHOOK_URL`).
  */
 export async function publishVideoToFacebookPage(
   input: FacebookVideoPublishInput
 ): Promise<FacebookVideoPublishResult> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const zapierVideoWebhook = process.env.ZAPIER_VIDEO_WEBHOOK_URL?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
   const hashtagLine = input.tags
@@ -132,11 +141,51 @@ export async function publishVideoToFacebookPage(
   const fullDescription = `${input.description.trim()}\n\n${hashtagLine} #Cholofino #Cuenca`;
   const commentText = `Lee la nota completa y verifica las fuentes oficiales aquí:\n${input.articleUrl}`;
 
-  if (input.dryRun || !pageId || !pageToken) {
+  if (input.dryRun) {
     return {
       published: false,
       dryRunPayload: {
-        mode: input.dryRun ? 'dry-run' : 'skipped-missing-credentials',
+        mode: 'dry-run',
+        videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/videos`,
+        zapierWebhookConfigured: Boolean(zapierVideoWebhook),
+        videoPath: input.videoPath,
+        title: input.title,
+        description: fullDescription,
+        firstComment: commentText,
+      },
+    };
+  }
+
+  if ((!pageId || !pageToken) && zapierVideoWebhook) {
+    const hostedAssetUrl = await uploadVideoToGitHubRelease(input.videoPath);
+    const zapierRes = await fetch(zapierVideoWebhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        videoUrl: hostedAssetUrl,
+        title: input.title.slice(0, 200),
+        description: `${fullDescription}\n\n${commentText}`,
+        articleUrl: input.articleUrl,
+      }),
+    });
+
+    if (!zapierRes.ok) {
+      throw new Error(
+        `Zapier Video Webhook HTTP ${zapierRes.status}: ${await zapierRes.text()}`
+      );
+    }
+
+    return {
+      published: true,
+      hostedAssetUrl,
+    };
+  }
+
+  if (!pageId || !pageToken) {
+    return {
+      published: false,
+      dryRunPayload: {
+        mode: 'skipped-missing-credentials',
         videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/videos`,
         videoPath: input.videoPath,
         title: input.title,

@@ -18,6 +18,7 @@ import {
   watermarkHeader,
   type CaptionSegment,
 } from './media/videoGenerator.js';
+import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -505,6 +506,34 @@ async function main() {
 
   rmSync(workDir, { recursive: true, force: true });
   console.log(`✅ Cuenca en 60 segundos listo (${totalDuration}s, voz=${usedVoiceLabel}): ${outMp4Path}`);
+
+  if (!process.argv.includes('--skip-fb')) {
+    try {
+      const fbRes = await publishVideoToFacebookPage({
+        videoPath: outMp4Path,
+        title: `Cuenca en 60 segundos · Resumen diario (${todayStr})`,
+        description: [
+          'Las 3 noticias clave de Cuenca y Ecuador en un minuto:',
+          `1) ${top3[0].title}`,
+          `2) ${top3[1].title}`,
+          `3) ${top3[2].title}`,
+          'Presentado por Tecñaño Solutions.',
+        ].join('\n'),
+        articleUrl: `${(process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '')}/resumen-diario/`,
+        tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
+        dryRun: false,
+      });
+      if (fbRes.published) {
+        console.log(
+          `[Facebook Video] Enviado a Cholofino Noticias: ${fbRes.videoUrl || fbRes.hostedAssetUrl}`
+        );
+      } else {
+        console.log('[Facebook Video] Sin ZAPIER_VIDEO_WEBHOOK_URL ni FB_PAGE_TOKEN; guardado solo en local.');
+      }
+    } catch (err) {
+      console.warn('[Facebook Video] Error al subir Cuenca en 60 segundos:', (err as Error).message);
+    }
+  }
 }
 
 main().catch((err) => {
