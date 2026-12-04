@@ -1,7 +1,9 @@
+import { Readability } from '@mozilla/readability';
+import { parseHTML } from 'linkedom';
 import { sanitizeText } from '@cholofino/shared';
 import type { LLMProvider } from '../ai/provider.js';
 import { politeFetch } from './fetcher.js';
-import { searchGoogleNewsEcuador } from './googleNewsRadar.js';
+import { searchOpenNewsEcuador } from './googleNewsRadar.js';
 import type { RawNewsItem } from './rssIngestor.js';
 
 export interface NewsCluster {
@@ -10,12 +12,18 @@ export interface NewsCluster {
   allSourceNames: string[];
 }
 
+export interface AdditionalSourceRef {
+  name: string;
+  url: string;
+}
+
 export interface EnrichedCluster {
   cluster: NewsCluster;
   combinedSummary: string;
   officialImageUrl?: string;
   visionNotes?: string;
   sourceNames: string[];
+  additionalSources: AdditionalSourceRef[];
 }
 
 const STOPWORDS = new Set([
@@ -92,7 +100,40 @@ export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
   return clusters.map((c) => c.cluster);
 }
 
-function extractArticleTextAndImage(html: string, baseUrl: string): {
+function extractJsonLdArticleBody(html: string): string {
+  const blocks = Array.from(
+    html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)
+  );
+  let longest = '';
+  for (const m of blocks) {
+    try {
+      const parsed = JSON.parse(m[1].trim()) as Record<string, unknown> | Array<Record<string, unknown>>;
+      const stack: unknown[] = Array.isArray(parsed) ? [...parsed] : [parsed];
+      while (stack.length > 0) {
+        const cur = stack.pop();
+        if (!cur || typeof cur !== 'object') continue;
+        const obj = cur as Record<string, unknown>;
+        if (typeof obj.articleBody === 'string') {
+          const cleaned = sanitizeText(obj.articleBody);
+          if (cleaned.length > longest.length) longest = cleaned;
+        }
+        if (Array.isArray(obj['@graph'])) stack.push(...(obj['@graph'] as unknown[]));
+      }
+    } catch {
+      // Ignorar JSON-LD mal formado
+    }
+  }
+  return longest;
+}
+
+/**
+ * Extractor 100% local y open-source usando @mozilla/readability + linkedom + JSON-LD.
+ * Reemplaza servicios externos como Jina Reader sin límites ni errores 422.
+ */
+export function extractArticleTextAndImage(
+  html: string,
+  baseUrl: string
+): {
   text: string;
   imageUrl?: string;
 } {
@@ -111,6 +152,23 @@ function extractArticleTextAndImage(html: string, baseUrl: string): {
     }
   }
 
+  let readabilityText = '';
+  try {
+    const { document } = parseHTML(html);
+    Object.defineProperty(document, 'documentURI', { value: baseUrl, configurable: true });
+    const parsed = new Readability(document as unknown as Document).parse();
+    if (parsed?.textContent) {
+      readabilityText = parsed.textContent
+        .replace(/\r?\n\s*\r?\n+/g, '\n\n')
+        .replace(/[ \t]+/g, ' ')
+        .trim();
+    }
+  } catch {
+    readabilityText = '';
+  }
+
+  const jsonLdBody = extractJsonLdArticleBody(html);
+
   const cleanHtml = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -118,10 +176,15 @@ function extractArticleTextAndImage(html: string, baseUrl: string): {
 
   const pMatches = Array.from(cleanHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi))
     .map((m) => sanitizeText(m[1]))
-    .filter((p) => p.length >= 45 && !/cookies|pol[ií]tica de privacidad|derechos reservados/i.test(p));
+    .filter(
+      (p) =>
+        p.length >= 45 &&
+        !/cookies|pol[ií]tica de privacidad|derechos reservados|suscr[ií]bete/i.test(p)
+    );
+  const pFallback = pMatches.slice(0, 14).join('\n\n');
 
-  const text = pMatches.slice(0, 8).join('\n\n').slice(0, 2500);
-  return { text, imageUrl };
+  const best = [readabilityText, jsonLdBody, pFallback].sort((a, b) => b.length - a.length)[0] || '';
+  return { text: best.slice(0, 5500), imageUrl };
 }
 
 function isOfficialDomain(urlStr: string): boolean {
@@ -152,11 +215,11 @@ async function analyzeOfficialInfographic(
     const notes = await llm.analyzeImage(
       buf.toString('base64'),
       mime,
-      'Analiza esta imagen o infografía de un comunicado oficial ecuatoriano. Si contiene texto útil (horarios, fechas, sectores, barrios, vías cerradas, requisitos o cifras), extráelo en máximo 3 viñetas cortas y precisas. Si es solo una foto sin datos escritos o no aporta datos concretos, responde exactamente: SIN_DATOS_ADICIONALES.'
+      'Analiza esta imagen o infografía de un comunicado oficial ecuatoriano. Si contiene texto útil (horarios, fechas, sectores, barrios, vías cerradas, requisitos o cifras), extráelo en máximo 4 viñetas cortas y precisas. Si es solo una foto sin datos escritos o no aporta datos concretos, responde exactamente: SIN_DATOS_ADICIONALES.'
     );
 
     if (!notes || notes.includes('SIN_DATOS_ADICIONALES')) return undefined;
-    return sanitizeText(notes).slice(0, 600);
+    return sanitizeText(notes).slice(0, 800);
   } catch {
     return undefined;
   }
@@ -168,7 +231,7 @@ export async function enrichCluster(
 ): Promise<EnrichedCluster> {
   const { primary, related, allSourceNames } = cluster;
   const parts: string[] = [
-    `DESPACHO PRINCIPAL (${primary.sourceName}):\n${sanitizeText(primary.rawSummary).slice(0, 1200)}`,
+    `DESPACHO PRINCIPAL (${primary.sourceName}):\n${sanitizeText(primary.rawSummary).slice(0, 1500)}`,
   ];
 
   let officialImageUrl =
@@ -178,7 +241,7 @@ export async function enrichCluster(
     const pageRes = await politeFetch(primary.link, 1);
     const extracted = extractArticleTextAndImage(pageRes.body, primary.link);
     if (extracted.text.length > primary.rawSummary.length + 60) {
-      parts[0] = `ARTÍCULO COMPLETO (${primary.sourceName}):\n${extracted.text}`;
+      parts[0] = `ARTÍCULO COMPLETO EXTRAÍDO (${primary.sourceName}):\n${extracted.text}`;
     }
     if (!officialImageUrl && extracted.imageUrl && isOfficialDomain(extracted.imageUrl)) {
       officialImageUrl = extracted.imageUrl;
@@ -187,12 +250,25 @@ export async function enrichCluster(
     // Continuar con el resumen RSS si el sitio bloquea HTML o expira
   }
 
+  const additionalSources: AdditionalSourceRef[] = [];
   const enrichedSources = [...allSourceNames];
 
-  for (const rel of related.slice(0, 2)) {
-    parts.push(
-      `FUENTE COMPLEMENTARIA (${rel.sourceName}):\n${rel.title}. ${sanitizeText(rel.rawSummary).slice(0, 650)}`
-    );
+  for (let i = 0; i < Math.min(related.length, 2); i++) {
+    const rel = related[i];
+    let relBody = `${rel.title}. ${sanitizeText(rel.rawSummary).slice(0, 900)}`;
+    if (i === 0) {
+      try {
+        const relRes = await politeFetch(rel.link, 1);
+        const relExtracted = extractArticleTextAndImage(relRes.body, rel.link);
+        if (relExtracted.text.length > relBody.length) {
+          relBody = `${rel.title}.\n${relExtracted.text.slice(0, 1800)}`;
+        }
+      } catch {
+        // Mantener resumen RSS del relacionado
+      }
+    }
+    parts.push(`FUENTE COMPLEMENTARIA (${rel.sourceName}):\n${relBody}`);
+    additionalSources.push({ name: rel.sourceName, url: rel.link });
   }
 
   if (related.length < 2) {
@@ -203,32 +279,43 @@ export async function enrichCluster(
         primary.defaultZone === 'Cuenca' || primary.defaultZone === 'Azuay'
           ? 'Cuenca Ecuador'
           : 'Ecuador';
-      const hits = await searchGoogleNewsEcuador(`${queryWords.join(' ')} ${geo}`, 3);
+      const hits = await searchOpenNewsEcuador(`${queryWords.join(' ')} ${geo}`, 5);
       const primarySourceLower = primary.sourceName.toLowerCase();
       const radarLines: string[] = [];
 
       for (const hit of hits) {
-        if (radarLines.length >= 2) break;
+        if (radarLines.length >= 3) break;
         const hitSourceLower = hit.sourceName.toLowerCase();
-        if (primarySourceLower.includes(hitSourceLower) || hitSourceLower.includes(primarySourceLower)) {
+        if (
+          primarySourceLower.includes(hitSourceLower) ||
+          hitSourceLower.includes(primarySourceLower)
+        ) {
           continue;
         }
-        const hitTokens = significantTokens(hit.title);
+        const hitTokens = significantTokens(`${hit.title} ${hit.snippet || ''}`);
         let overlap = 0;
         for (const tok of hitTokens) {
           if (primaryTokens.has(tok)) overlap++;
         }
         if (overlap >= 2) {
-          radarLines.push(`- ${hit.sourceName}: ${hit.title}`);
+          radarLines.push(
+            `- ${hit.sourceName}: ${hit.title}${hit.snippet ? ` — ${hit.snippet}` : ''}`
+          );
           if (!enrichedSources.some((s) => s.toLowerCase() === hitSourceLower)) {
             enrichedSources.push(hit.sourceName);
+          }
+          if (
+            additionalSources.length < 4 &&
+            !additionalSources.some((a) => a.url === hit.link)
+          ) {
+            additionalSources.push({ name: hit.sourceName, url: hit.link });
           }
         }
       }
 
       if (radarLines.length > 0) {
         parts.push(
-          `REFERENCIAS ADICIONALES EN MEDIOS ECUATORIANOS (Google News Radar):\n${radarLines.join('\n')}`
+          `COBERTURA COMPLEMENTARIA EN MEDIOS (Bing + Google News):\n${radarLines.join('\n')}`
         );
       }
     }
@@ -244,9 +331,10 @@ export async function enrichCluster(
 
   return {
     cluster,
-    combinedSummary: parts.join('\n\n').slice(0, 4200),
+    combinedSummary: parts.join('\n\n').slice(0, 7500),
     officialImageUrl,
     visionNotes,
     sourceNames: enrichedSources,
+    additionalSources: additionalSources.slice(0, 4),
   };
 }

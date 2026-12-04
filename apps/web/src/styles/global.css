@@ -108,6 +108,63 @@
   color: var(--ink-soft);
 }
 
+.editorial-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--ink);
+  margin-top: 2.1rem;
+  margin-bottom: 0.85rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--accent);
+  scroll-margin-top: 6rem;
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin-bottom: 1.35rem;
+  padding-left: 1.4rem;
+  color: var(--ink-soft);
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.65;
+}
+
+.editorial-prose blockquote {
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--amber);
+  background-color: var(--surface-alt);
+  padding: 0.9rem 1.15rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.editorial-prose strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .editorial-prose p:first-of-type::first-letter {
   font-family: var(--font-serif);
   font-size: 2.85rem;

@@ -48,6 +48,33 @@ export class GeminiProvider implements LLMProvider {
     }
   }
 
+  private async fetchWithRetry(endpoint: string, payload: unknown): Promise<Response> {
+    const retryStatuses = new Set([429, 500, 502, 503, 504]);
+    const waits = [2000, 4500];
+    let lastStatus = 0;
+    let lastBody = '';
+
+    for (let attempt = 0; attempt <= waits.length; attempt++) {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(45000),
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) return res;
+      lastStatus = res.status;
+      lastBody = await res.text();
+
+      if (!retryStatuses.has(res.status) || attempt === waits.length) {
+        break;
+      }
+      await new Promise((r) => setTimeout(r, waits[attempt]));
+    }
+
+    throw new Error(`Gemini error HTTP ${lastStatus}: ${lastBody}`);
+  }
+
   async generateJson(messages: ChatMessage[]): Promise<string> {
     const systemMsg = messages.find((m) => m.role === 'system')?.content ?? '';
     const userMsg = messages.find((m) => m.role === 'user')?.content ?? '';
@@ -56,22 +83,15 @@ export class GeminiProvider implements LLMProvider {
       this.model
     )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
 
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: systemMsg ? { parts: [{ text: systemMsg }] } : undefined,
-        contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-        generationConfig: {
-          temperature: 0.25,
-          responseMimeType: 'application/json',
-        },
-      }),
+    const res = await this.fetchWithRetry(endpoint, {
+      systemInstruction: systemMsg ? { parts: [{ text: systemMsg }] } : undefined,
+      contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+      generationConfig: {
+        temperature: 0.25,
+        responseMimeType: 'application/json',
+      },
     });
 
-    if (!res.ok) {
-      throw new Error(`Gemini error HTTP ${res.status}: ${await res.text()}`);
-    }
     const data = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
@@ -83,28 +103,21 @@ export class GeminiProvider implements LLMProvider {
       this.model
     )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
 
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              { text: prompt },
-              { inlineData: { mimeType, data: imageBase64 } },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.15,
+    const res = await this.fetchWithRetry(endpoint, {
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { text: prompt },
+            { inlineData: { mimeType, data: imageBase64 } },
+          ],
         },
-      }),
+      ],
+      generationConfig: {
+        temperature: 0.15,
+      },
     });
 
-    if (!res.ok) {
-      throw new Error(`Gemini Vision HTTP ${res.status}: ${await res.text()}`);
-    }
     const data = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };

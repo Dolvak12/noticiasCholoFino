@@ -16,11 +16,24 @@ export const VideoScriptSchema = z.object({
   visualQueries: z.array(z.string().min(2).max(50)).min(1).max(3),
 });
 
+export const ArticleSectionSchema = z.object({
+  heading: z.string().min(6).max(90),
+  paragraphs: z.array(z.string().min(40)).min(1).max(3),
+});
+
+export const FactBoxItemSchema = z.object({
+  label: z.string().min(2).max(60),
+  value: z.string().min(2).max(220),
+});
+
 export const RewrittenArticleSchema = z.object({
   title: z.string().min(15).max(125),
   summary: z.string().min(45).max(250),
   keyPoints: z.array(z.string().min(12).max(180)).min(2).max(4),
-  bodyParagraphs: z.array(z.string().min(40)).min(2).max(6),
+  bodyParagraphs: z.array(z.string().min(20)).min(4).max(12),
+  sections: z.array(ArticleSectionSchema).min(2).max(4).optional(),
+  factBox: z.array(FactBoxItemSchema).min(2).max(6).optional(),
+  citizenImpact: z.string().min(30).max(420).optional(),
   category: CategorySchema,
   zone: ZoneSchema,
   badge: z.string().min(2).max(26),
@@ -32,32 +45,43 @@ export const RewrittenArticleSchema = z.object({
 export type RewrittenArticle = z.infer<typeof RewrittenArticleSchema>;
 
 const SYSTEM_PROMPT = `Eres editor jefe de Cholofino, diario digital de Cuenca y Ecuador.
-Tu trabajo es analizar uno o varios despachos fuente (y datos visuales de infografías si los hay) para redactar una versión periodística PROPIA, sobria, clara y verificable.
+Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para redactar un reportaje periodístico PROPIO, profundo, estructurado y 100% verificable (apunta a 300-520 palabras totales cuando el dossier tenga suficiente información).
 
 REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
-1. Escribe en español de Ecuador, tono periodístico directo (pirámide invertida: qué pasó, dónde, quién informa y qué cambia para la gente).
-2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza los hechos reales y cita explícitamente las fuentes consultadas.
-3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "un hito histórico", "revoluciona" o listas artificiales de tres adjetivos.
-4. NO inventes cifras, nombres, fechas ni citas que no estén en el texto fuente o infografía. Si falta un dato, omítelo.
-5. Párrafos cortos y concretos (2 a 3 oraciones por párrafo).
+1. Escribe en español de Ecuador, tono periodístico claro y directo (pirámide invertida: qué pasó, dónde, quién informa, cifras concretas y qué cambia para la ciudadanía).
+2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza todos los hechos verificables del dossier y cita explícitamente a las instituciones o medios consultados.
+3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "en este sentido", "un hito histórico", "revoluciona" o "descubre cómo".
+4. PROHIBIDO inventar cifras, nombres, horarios, fechas o declaraciones que no consten en el dossier. Si un detalle falta, omítelo.
+5. Estructura la nota en:
+   - "bodyParagraphs": párrafo inicial de apertura fuerte + 3 a 5 párrafos claros con los datos principales (2 a 4 oraciones por párrafo).
+   - "sections": 3 secciones temáticas claras (ej. "Los hechos principales", "Contexto y datos verificados", "Qué implica para la ciudadanía") con subtítulos limpios sin numeración y 1 a 2 párrafos bien desarrollados cada una.
+   - "factBox": entre 3 y 5 pares clave-valor concretos sacados del dossier (ej. Zona / Alcance, Entidad / Vocero, Cifras o fechas, Estado actual).
+   - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca o Ecuador.
 6. También redacta "videoScript" para un Reel/video corto de 35-45 segundos narrado en voz en off:
-   - "hook": frase inicial corta que capte la atención con el dato más importante (máximo 95 caracteres).
+   - "hook": frase inicial corta con el dato principal (máximo 95 caracteres).
    - "narration": guion fluido para locutor ecuatoriano (70 a 105 palabras, sin comillas raras ni URLs), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario."
-   - "visualQueries": 2 consultas cortas en inglés para buscar fotos libres del tema (ej. ["ecuador city traffic", "cuenca ecuador"]).
+   - "visualQueries": 2 consultas cortas en inglés para buscar fotos libres del tema (ej. ["cuenca ecuador street", "hospital pharmacy medicine"]).
 7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
   "title": "Titular informativo directo (máximo 110 caracteres)",
   "summary": "Bajada periodística de 1 o 2 frases (50-220 caracteres)",
-  "keyPoints": [
-    "Dato clave 1 verificable (qué pasó o medida principal)",
-    "Dato clave 2 verificable (zona, horario, plazo o cifra oficial)",
-    "Dato clave 3 verificable (a quién aplica o dónde revisar)"
+  "keyPoints": ["Dato clave 1", "Dato clave 2", "Dato clave 3"],
+  "bodyParagraphs": ["Párrafo de entrada...", "Párrafo 2...", "Párrafo 3...", "Párrafo 4..."],
+  "sections": [
+    { "heading": "Los hechos principales", "paragraphs": ["...", "..."] },
+    { "heading": "Contexto y datos verificados", "paragraphs": ["..."] },
+    { "heading": "Qué implica para la ciudadanía", "paragraphs": ["..."] }
   ],
-  "bodyParagraphs": ["Párrafo 1...", "Párrafo 2...", "Párrafo 3..."],
+  "factBox": [
+    { "label": "Zona / Alcance", "value": "..." },
+    { "label": "Fuente principal", "value": "..." },
+    { "label": "Dato clave", "value": "..." }
+  ],
+  "citizenImpact": "Qué cambia o qué debe revisar el ciudadano...",
   "category": "actualidad | politica | negocios | deportes | cultura",
   "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
-  "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Deportes",
-  "tags": ["cuenca", "movilidad"],
+  "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",
+  "tags": ["cuenca", "ecuador"],
   "fbCaption": "Texto breve y directo para acompañar la tarjeta o video en Facebook sin poner links ni emojis excesivos",
   "videoScript": {
     "hook": "Frase de gancho informativa",
@@ -81,8 +105,10 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
       ? truncateAtWord(cleanSummary, 220)
       : `${cleanTitle}. Reporte difundido por ${raw.sourceName} para ${raw.defaultZone}.`;
 
-  const p1 = `${lead} La información fue confirmada en el reporte oficial emitido por ${raw.sourceName}.`;
-  const p2 = `La cobertura aplica para ${raw.defaultZone} dentro de la sección ${raw.defaultCategory}. Los ciudadanos pueden revisar el comunicado completo y actualizaciones operativas directamente en el enlace oficial de la entidad.`;
+  const p1 = `${lead} La información consta en el despacho publicado por ${raw.sourceName}.`;
+  const p2 = `El reporte aborda la cobertura para ${raw.defaultZone} dentro del eje informativo de ${raw.defaultCategory}.`;
+  const p3 = `De acuerdo con los antecedentes recopilados en la fuente consultada, la ciudadanía puede verificar los detalles completos en el enlace oficial citado al pie de esta publicación.`;
+  const p4 = `Cholofino mantiene seguimiento continuo de actualizaciones operativas emitidas por instituciones públicas y medios verificados del Austro y del país.`;
 
   const zoneTag = raw.defaultZone.toLowerCase();
   const catTag = raw.defaultCategory.toLowerCase();
@@ -98,7 +124,17 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     title: cleanTitle,
     summary: lead,
     keyPoints,
-    bodyParagraphs: [p1, p2],
+    bodyParagraphs: [p1, p2, p3, p4],
+    sections: [
+      { heading: 'Los hechos principales', paragraphs: [p1, p2] },
+      { heading: 'Contexto y seguimiento ciudadano', paragraphs: [p3, p4] },
+    ],
+    factBox: [
+      { label: 'Zona / Alcance', value: raw.defaultZone },
+      { label: 'Categoría', value: raw.defaultCategory },
+      { label: 'Fuente primaria', value: raw.sourceName },
+    ],
+    citizenImpact: `Los habitantes de ${raw.defaultZone} pueden consultar el documento oficial adjunto para conocer horarios, disposiciones vigentes o eventuales actualizaciones.`,
     category: raw.defaultCategory,
     zone: raw.defaultZone,
     badge: raw.defaultZone === 'Cuenca' ? 'Cuenca' : 'Oficial',
@@ -159,7 +195,7 @@ export async function paraphraseArticle(
     ? enrichment.sourceNames.join(', ')
     : raw.sourceName;
 
-  const dossier = enrichment?.combinedSummary || raw.rawSummary.slice(0, 1800);
+  const dossier = enrichment?.combinedSummary || raw.rawSummary.slice(0, 2200);
 
   const userPrompt = `FUENTES CONSULTADAS: ${sourcesLabel}
 ZONA SUGERIDA: ${inferZoneFallback(raw)}

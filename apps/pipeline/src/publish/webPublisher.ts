@@ -7,24 +7,61 @@ import {
   type ArticleFrontmatter,
 } from '@cholofino/shared';
 
+export interface ArticleSectionInput {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface PublishWebInput {
   repoRoot: string;
   frontmatter: ArticleFrontmatter;
   paragraphs: string[];
+  sections?: ArticleSectionInput[];
   siteUrl: string;
 }
 
+function buildMarkdownBody(paragraphs: string[], sections?: ArticleSectionInput[]): string {
+  if (!sections || sections.length === 0) {
+    return paragraphs.join('\n\n').trim();
+  }
+
+  const lead = paragraphs[0]?.trim();
+  const leadKey = lead ? lead.slice(0, 60).toLowerCase() : '';
+  const blocks: string[] = [];
+
+  if (lead) {
+    blocks.push(lead);
+  }
+
+  for (const sec of sections) {
+    const cleanHeading = sec.heading.replace(/^#+\s*/, '').trim();
+    const filteredParas = sec.paragraphs
+      .map((p) => p.trim())
+      .filter((p) => p.length > 0 && (!leadKey || !p.toLowerCase().startsWith(leadKey)));
+    if (cleanHeading && filteredParas.length > 0) {
+      blocks.push(`## ${cleanHeading}`);
+      blocks.push(...filteredParas);
+    }
+  }
+
+  if (blocks.length <= 1) {
+    return paragraphs.join('\n\n').trim();
+  }
+
+  return blocks.join('\n\n').trim();
+}
+
 export function writeArticleMarkdown(input: PublishWebInput): string {
+  const body = buildMarkdownBody(input.paragraphs, input.sections);
   const validated = ArticleFrontmatterSchema.parse({
     ...input.frontmatter,
-    readingMinutes: estimateReadingMinutes(input.paragraphs.join(' ')),
+    readingMinutes: estimateReadingMinutes(body),
   });
 
   const newsDir = resolve(input.repoRoot, 'apps/web/src/content/news');
   if (!existsSync(newsDir)) mkdirSync(newsDir, { recursive: true });
 
   const yamlText = YAML.stringify(validated, { lineWidth: 0 }).trim();
-  const body = input.paragraphs.join('\n\n').trim();
   const content = `---\n${yamlText}\n---\n\n${body}\n`;
 
   const filePath = resolve(newsDir, `${validated.slug}.md`);

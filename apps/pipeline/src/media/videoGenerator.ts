@@ -10,7 +10,7 @@ import sharp from 'sharp';
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
-const TTS_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_ecuador.py');
+const PIPER_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_piper.py');
 const ASSETS_DIR = resolve(PIPELINE_ROOT, 'assets');
 const CACHED_OUTRO_PATH = resolve(ASSETS_DIR, 'outro-cholofino.mp3');
 
@@ -312,25 +312,35 @@ async function synthesizeSpeechClip(
   }
 
   try {
-    const srtPath = resolve(workDir, `${tag}.srt`);
+    const piperWav = resolve(workDir, `piper-${tag}.wav`);
     execFileSync(
       'python',
-      [
-        TTS_SCRIPT_PATH,
-        '--text-file',
-        scriptPath,
-        '--voice',
-        voice,
-        '--out-audio',
-        outMp3Path,
-        '--out-srt',
-        srtPath,
-      ],
+      [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--out-wav', piperWav],
       { stdio: 'pipe', env: process.env }
     );
-    if (existsSync(outMp3Path)) return voice;
+    if (existsSync(piperWav)) {
+      execFileSync(
+        'ffmpeg',
+        [
+          '-y',
+          '-i',
+          piperWav,
+          '-ar',
+          '24000',
+          '-ac',
+          '1',
+          '-c:a',
+          'libmp3lame',
+          '-b:a',
+          '128k',
+          outMp3Path,
+        ],
+        { stdio: 'pipe' }
+      );
+      if (existsSync(outMp3Path)) return 'piper-tts-offline';
+    }
   } catch {
-    // Fallback a SAPI5
+    // Fallback a SAPI5 local
   }
 
   synthesizeWithWindowsSapi(scriptPath, workDir, tag, outMp3Path);

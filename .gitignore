@@ -8,6 +8,7 @@ dist/
 apps/pipeline/quarantine/*.json
 apps/pipeline/data/runs.jsonl
 apps/pipeline/out/
+apps/pipeline/assets/piper/
 logs/
 .DS_Store
 Thumbs.db

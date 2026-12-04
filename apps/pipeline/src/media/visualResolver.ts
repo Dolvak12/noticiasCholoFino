@@ -86,7 +86,9 @@ async function downloadAndValidatePhoto(url: string, outPath: string): Promise<b
   }
 }
 
-async function fetchPexelsPhoto(query: string): Promise<{ url: string; author: string } | null> {
+async function fetchPexelsPhoto(
+  query: string
+): Promise<{ url: string; author: string; creditLabel: string } | null> {
   const key = process.env.PEXELS_API_KEY?.trim();
   if (!key) return null;
   try {
@@ -104,7 +106,60 @@ async function fetchPexelsPhoto(query: string): Promise<{ url: string; author: s
     const p = data.photos?.[0];
     const url = p?.src?.large2x || p?.src?.large;
     if (!url) return null;
-    return { url, author: p?.photographer || 'Pexels' };
+    const author = p?.photographer || 'Pexels';
+    return { url, author, creditLabel: `Fotografía ${author} (Pexels)` };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchOpenversePhoto(
+  query: string
+): Promise<{ url: string; author: string; creditLabel: string } | null> {
+  try {
+    const apiUrl =
+      `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}` +
+      '&license_type=commercial&page_size=6';
+    const res = await fetch(apiUrl, {
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        'User-Agent': BOT_USER_AGENT,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      results?: Array<{
+        url?: string;
+        creator?: string;
+        license?: string;
+        width?: number;
+        height?: number;
+      }>;
+    };
+
+    const allowedLicenses = new Set(['cc0', 'pdm', 'by', 'by-sa']);
+    for (const item of data.results || []) {
+      const url = item.url?.trim() || '';
+      const lic = (item.license || '').toLowerCase();
+      if (
+        !url.startsWith('https://') ||
+        /\.(svg|gif)(\?|$)/i.test(url) ||
+        !allowedLicenses.has(lic) ||
+        (item.width ?? 0) < 900 ||
+        (item.height ?? 0) < 500
+      ) {
+        continue;
+      }
+      const author = (item.creator || 'Colaborador').trim();
+      return {
+        url,
+        author,
+        creditLabel: `Foto: ${author} (CC ${lic.toUpperCase()} · Openverse)`,
+      };
+    }
+    return null;
   } catch {
     return null;
   }
@@ -190,9 +245,9 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 2. Stock libre (Pexels si hay API key) para enriquecer portada o segunda escena
+  // 2. Stock libre (Pexels si hay API key, o Openverse CC comercial sin API key)
   const query = input.visualQueries?.[0] || `${input.category} city ecuador`;
-  const stock = await fetchPexelsPhoto(query);
+  const stock = (await fetchPexelsPhoto(query)) || (await fetchOpenversePhoto(query));
 
   if (stock) {
     const dest =
@@ -203,7 +258,7 @@ export async function resolveVisualsForArticle(input: {
     if (ok) {
       if (dest === targetCover) {
         primaryPhotoPath = targetCover;
-        credit = `Fotografía ${stock.author} (Pexels) · Fuente informativa: ${input.sourceName}`;
+        credit = `${stock.creditLabel} · Fuente informativa: ${input.sourceName}`;
       } else {
         secondaryPhotoPath = dest;
       }

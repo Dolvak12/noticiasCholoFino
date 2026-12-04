@@ -84,7 +84,27 @@ export const ArticleFrontmatterSchema = z.object({
     })
     .optional(),
   keyPoints: z.array(z.string().min(12).max(180)).min(2).max(4).optional(),
-  imageCredit: z.string().max(140).optional(),
+  factBox: z
+    .array(
+      z.object({
+        label: z.string().min(2).max(60),
+        value: z.string().min(2).max(220),
+      })
+    )
+    .min(2)
+    .max(6)
+    .optional(),
+  citizenImpact: z.string().min(30).max(420).optional(),
+  additionalSources: z
+    .array(
+      z.object({
+        name: z.string().min(2).max(120),
+        url: z.string().url(),
+      })
+    )
+    .max(5)
+    .optional(),
+  imageCredit: z.string().max(160).optional(),
   facebookVideoUrl: z
     .string()
     .url()

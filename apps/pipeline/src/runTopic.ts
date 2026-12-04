@@ -10,7 +10,7 @@ import {
 import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
 import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
-import { searchGoogleNewsEcuador } from './ingest/googleNewsRadar.js';
+import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
@@ -73,11 +73,11 @@ async function main() {
   }
 
   if (pool.length < 2) {
-    const radarHits = await searchGoogleNewsEcuador(`${args.query} Cuenca Ecuador`, 5);
+    const radarHits = await searchOpenNewsEcuador(`${args.query} Cuenca Ecuador`, 6);
     for (const hit of radarHits) {
       if (!pool.some((p) => p.link === hit.link)) {
         pool.push({
-          sourceId: 'google-news-radar',
+          sourceId: 'open-news-radar',
           sourceName: hit.sourceName,
           sourceType: 'verified-media',
           defaultCategory: 'actualidad',
@@ -85,7 +85,9 @@ async function main() {
           title: hit.title,
           link: hit.link,
           publishedAt: hit.publishedAt,
-          rawSummary: `${hit.title}. Cobertura difundida por ${hit.sourceName} sobre ${args.query}.`,
+          rawSummary:
+            hit.snippet ||
+            `${hit.title}. Cobertura difundida por ${hit.sourceName} sobre ${args.query}.`,
           publisherLabel: hit.sourceName,
         });
       }
@@ -198,6 +200,11 @@ async function main() {
     title: rewritten.title,
     summary: rewritten.summary,
     keyPoints: rewritten.keyPoints,
+    factBox: rewritten.factBox,
+    citizenImpact: rewritten.citizenImpact,
+    additionalSources: enrichment.additionalSources.length
+      ? enrichment.additionalSources
+      : undefined,
     category: rewritten.category,
     zone: rewritten.zone,
     badge: rewritten.badge,
@@ -220,6 +227,7 @@ async function main() {
     repoRoot: REPO_ROOT,
     frontmatter,
     paragraphs: rewritten.bodyParagraphs,
+    sections: rewritten.sections,
     siteUrl,
   });
 

@@ -208,6 +208,11 @@ async function main() {
         title: rewritten.title,
         summary: rewritten.summary,
         keyPoints: rewritten.keyPoints,
+        factBox: rewritten.factBox,
+        citizenImpact: rewritten.citizenImpact,
+        additionalSources: enrichment.additionalSources.length
+          ? enrichment.additionalSources
+          : undefined,
         category: rewritten.category,
         zone: rewritten.zone,
         badge: rewritten.badge,
@@ -230,6 +235,7 @@ async function main() {
         repoRoot: REPO_ROOT,
         frontmatter,
         paragraphs: rewritten.bodyParagraphs,
+        sections: rewritten.sections,
         siteUrl,
       });
 

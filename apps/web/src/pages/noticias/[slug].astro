@@ -16,7 +16,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const article = entry.data;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sectionHeadings = headings.filter((h) => h.depth === 2);
 
 const allEntries = await getCollection('news');
 const sorted = allEntries
@@ -37,7 +38,7 @@ const sourceTypeLabels = {
 } as const;
 const sourceTypeLabel = sourceTypeLabels[article.sourceType];
 const publishedLabel = formatDateTimeEc(article.publishedAt);
-const siteBase = (Astro.site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 const shareUrl = `${siteBase}/noticias/${article.slug}/`;
 const smCover =
   article.coverImageSm ||
@@ -229,10 +230,66 @@ const waChannelUrl =
           </section>
         )}
 
+        {sectionHeadings.length >= 2 && (
+          <nav
+            aria-label="En esta nota"
+            class="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-4 py-3 text-xs"
+          >
+            <span class="font-extrabold uppercase tracking-wider text-[var(--muted)]">
+              En esta nota:
+            </span>
+            {sectionHeadings.map((h) => (
+              <a
+                href={`#${h.slug}`}
+                class="rounded-md bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1 font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                {h.text}
+              </a>
+            ))}
+          </nav>
+        )}
+
         <!-- Cuerpo de la noticia -->
         <div id="articleBodyProse" class="editorial-prose mt-7">
           <Content />
         </div>
+
+        {article.factBox && article.factBox.length > 0 && (
+          <section
+            aria-label="Ficha de datos verificados"
+            class="mt-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
+          >
+            <h2 class="font-editorial border-l-4 border-[var(--amber)] pl-2.5 text-base font-extrabold uppercase tracking-tight text-[var(--ink)]">
+              Ficha de datos verificados
+            </h2>
+            <dl class="mt-4 grid gap-3 sm:grid-cols-2">
+              {article.factBox.map((item) => (
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] p-3">
+                  <dt class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                    {item.label}
+                  </dt>
+                  <dd class="mt-1 text-sm font-semibold text-[var(--ink)] leading-snug">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {article.citizenImpact && (
+          <section
+            aria-label="Impacto ciudadano"
+            class="mt-6 rounded-xl border-l-4 border-[var(--amber)] border-y border-r border-[var(--border)] bg-[var(--surface)] p-5"
+          >
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--amber)]">
+              ¿Cómo impacta a la ciudadanía?
+            </p>
+            <p class="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-[var(--ink)]">
+              {article.citizenImpact}
+            </p>
+          </section>
+        )}
 
         <!-- Video oficial de Facebook embebido con carga diferida -->
         {article.facebookVideoUrl && (
@@ -267,8 +324,29 @@ const waChannelUrl =
             rel="noopener noreferrer"
             class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
           >
-            Ver comunicado original ↗
+            Ver comunicado principal ↗
           </a>
+          {article.additionalSources && article.additionalSources.length > 0 && (
+            <div class="mt-4 border-t border-[var(--border)] pt-3">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                Cobertura y fuentes contrastadas ({article.additionalSources.length})
+              </p>
+              <ul class="mt-2 flex flex-wrap gap-2">
+                {article.additionalSources.map((src) => (
+                  <li>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                    >
+                      {src.name} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         <!-- Bloque de captura Canal de WhatsApp -->
