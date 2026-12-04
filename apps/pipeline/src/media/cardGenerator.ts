@@ -64,6 +64,7 @@ export class EditorialCardGenerator implements MediaProvider {
     sourceName: string;
     publishedLabel: string;
     preserveExistingCover?: boolean;
+    sourcePhotoOverride?: string;
   }): Promise<GeneratedMediaAssets> {
     const fonts = loadEditorialFonts();
     const outDir = resolve(this.webPublicDir, 'images/news');
@@ -81,11 +82,15 @@ export class EditorialCardGenerator implements MediaProvider {
       this.webPublicDir,
       `images/fallbacks/${input.category || 'actualidad'}.webp`
     );
+    const chosenBasePhoto =
+      input.sourcePhotoOverride && existsSync(input.sourcePhotoOverride)
+        ? input.sourcePhotoOverride
+        : fallbackPhoto;
 
     // 1. Asegurar portada web limpia 1200x675 WebP (sin texto encima)
     if (!(input.preserveExistingCover && existsSync(webCoverAbsolutePath))) {
-      if (existsSync(fallbackPhoto)) {
-        await sharp(fallbackPhoto)
+      if (existsSync(chosenBasePhoto) && chosenBasePhoto !== webCoverAbsolutePath) {
+        await sharp(chosenBasePhoto)
           .resize(1200, 675, { fit: 'cover', position: 'attention' })
           .webp({ quality: 86 })
           .toFile(webCoverAbsolutePath);
@@ -95,8 +100,8 @@ export class EditorialCardGenerator implements MediaProvider {
     // Preparar fotografía como JPEG Data URI y versión móvil 600x338 WebP para redes 3G/4G
     const sourcePhotoPath = existsSync(webCoverAbsolutePath)
       ? webCoverAbsolutePath
-      : existsSync(fallbackPhoto)
-        ? fallbackPhoto
+      : existsSync(chosenBasePhoto)
+        ? chosenBasePhoto
         : null;
 
     let photoDataUri = '';

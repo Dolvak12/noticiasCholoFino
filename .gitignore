@@ -7,6 +7,8 @@ dist/
 !.env.example
 apps/pipeline/quarantine/*.json
 apps/pipeline/data/runs.jsonl
+apps/pipeline/out/
+logs/
 .DS_Store
 Thumbs.db
 *.log

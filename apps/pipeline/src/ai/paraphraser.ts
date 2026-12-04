@@ -7,7 +7,14 @@ import {
   type Zone,
 } from '@cholofino/shared';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
+import type { EnrichedCluster } from '../ingest/enricher.js';
 import type { LLMProvider } from './provider.js';
+
+export const VideoScriptSchema = z.object({
+  hook: z.string().min(12).max(120),
+  narration: z.string().min(80).max(950),
+  visualQueries: z.array(z.string().min(2).max(50)).min(1).max(3),
+});
 
 export const RewrittenArticleSchema = z.object({
   title: z.string().min(15).max(125),
@@ -19,20 +26,25 @@ export const RewrittenArticleSchema = z.object({
   badge: z.string().min(2).max(26),
   tags: z.array(z.string().min(2).max(32)).min(2).max(6),
   fbCaption: z.string().min(40).max(420),
+  videoScript: VideoScriptSchema.optional(),
 });
 
 export type RewrittenArticle = z.infer<typeof RewrittenArticleSchema>;
 
 const SYSTEM_PROMPT = `Eres editor jefe de Cholofino, diario digital de Cuenca y Ecuador.
-Tu trabajo es redactar noticias claras, sobrias y verificables a partir de un boletín o despacho fuente.
+Tu trabajo es analizar uno o varios despachos fuente (y datos visuales de infografías si los hay) para redactar una versión periodística PROPIA, sobria, clara y verificable.
 
-REGLAS ESTRICTAS DE ESTILO (ANTI-IA Y CERO CLICKBAIT):
+REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 1. Escribe en español de Ecuador, tono periodístico directo (pirámide invertida: qué pasó, dónde, quién informa y qué cambia para la gente).
-2. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "un hito histórico", "revoluciona" o listas artificiales de tres adjetivos.
-3. NO inventes cifras, nombres, fechas ni citas que no estén en el texto fuente. Si falta un dato, omítelo.
-4. Cita explícitamente la fuente institucional en el primer o segundo párrafo.
+2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza los hechos reales y cita explícitamente las fuentes consultadas.
+3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "un hito histórico", "revoluciona" o listas artificiales de tres adjetivos.
+4. NO inventes cifras, nombres, fechas ni citas que no estén en el texto fuente o infografía. Si falta un dato, omítelo.
 5. Párrafos cortos y concretos (2 a 3 oraciones por párrafo).
-6. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
+6. También redacta "videoScript" para un Reel/video corto de 35-45 segundos narrado en voz en off:
+   - "hook": frase inicial corta que capte la atención con el dato más importante (máximo 95 caracteres).
+   - "narration": guion fluido para locutor ecuatoriano (70 a 105 palabras, sin comillas raras ni URLs), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario."
+   - "visualQueries": 2 consultas cortas en inglés para buscar fotos libres del tema (ej. ["ecuador city traffic", "cuenca ecuador"]).
+7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
   "title": "Titular informativo directo (máximo 110 caracteres)",
   "summary": "Bajada periodística de 1 o 2 frases (50-220 caracteres)",
@@ -46,7 +58,12 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA Y CERO CLICKBAIT):
   "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Deportes",
   "tags": ["cuenca", "movilidad"],
-  "fbCaption": "Texto breve y directo para acompañar la tarjeta en Facebook sin poner links ni emojis excesivos"
+  "fbCaption": "Texto breve y directo para acompañar la tarjeta o video en Facebook sin poner links ni emojis excesivos",
+  "videoScript": {
+    "hook": "Frase de gancho informativa",
+    "narration": "Locución completa terminando con: Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.",
+    "visualQueries": ["query 1", "query 2"]
+  }
 }`;
 
 function truncateAtWord(text: string, maxLen: number): string {
@@ -75,6 +92,8 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     `Información verificada en el despacho oficial de ${raw.sourceName}.`,
   ];
 
+  const narration = `${cleanTitle}. ${lead} La información fue confirmada por ${raw.sourceName} para ${raw.defaultZone}. Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.`;
+
   return RewrittenArticleSchema.parse({
     title: cleanTitle,
     summary: lead,
@@ -85,6 +104,14 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     badge: raw.defaultZone === 'Cuenca' ? 'Cuenca' : 'Oficial',
     tags: Array.from(new Set([zoneTag, catTag, 'ecuador'])),
     fbCaption: `${cleanTitle}\n\n${lead}\nFuente: ${raw.sourceName}.`,
+    videoScript: {
+      hook: truncateAtWord(cleanTitle, 95),
+      narration: truncateAtWord(narration, 920),
+      visualQueries: [
+        `${raw.defaultZone.toLowerCase()} ecuador`,
+        raw.defaultCategory,
+      ],
+    },
   });
 }
 
@@ -116,22 +143,30 @@ function inferCategoryFallback(raw: RawNewsItem): Category {
 
 export async function paraphraseArticle(
   raw: RawNewsItem,
-  provider: LLMProvider
+  provider: LLMProvider,
+  enrichment?: EnrichedCluster
 ): Promise<RewrittenArticle> {
   if (provider.name === 'extractive') {
     return buildExtractiveArticle({
       ...raw,
+      rawSummary: enrichment?.combinedSummary || raw.rawSummary,
       defaultZone: inferZoneFallback(raw),
       defaultCategory: inferCategoryFallback(raw),
     });
   }
 
-  const userPrompt = `FUENTE: ${raw.sourceName}
+  const sourcesLabel = enrichment?.sourceNames?.length
+    ? enrichment.sourceNames.join(', ')
+    : raw.sourceName;
+
+  const dossier = enrichment?.combinedSummary || raw.rawSummary.slice(0, 1800);
+
+  const userPrompt = `FUENTES CONSULTADAS: ${sourcesLabel}
 ZONA SUGERIDA: ${inferZoneFallback(raw)}
 CATEGORÍA SUGERIDA: ${inferCategoryFallback(raw)}
-TITULAR ORIGINAL: ${raw.title}
-RESUMEN / DESPACHO ORIGINAL:
-${raw.rawSummary.slice(0, 1800)}
+TITULAR INICIAL: ${raw.title}
+DOSSIER VERIFICADO:
+${dossier}
 
 Redacta el JSON siguiendo todas las reglas.`;
 

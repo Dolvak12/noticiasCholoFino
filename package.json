@@ -15,6 +15,8 @@
     "pipeline:cards": "npm --workspace @cholofino/pipeline run cards",
     "pipeline:sponsors": "npm --workspace @cholofino/pipeline run sponsors",
     "pipeline:brand-kit": "npm --workspace @cholofino/pipeline run brand-kit",
+    "pipeline:video": "npm --workspace @cholofino/pipeline run video",
+    "pipeline:topic": "npm --workspace @cholofino/pipeline run topic",
     "validate": "npm --workspace @cholofino/pipeline run validate",
     "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
   },

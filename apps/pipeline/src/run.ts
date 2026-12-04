@@ -9,13 +9,16 @@ import {
 } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
+import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
 import { hashUrl, StateStore } from './store/stateStore.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { evaluateEditorialGuard, sendToQuarantine } from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
+import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
-import { publishToFacebookPage } from './publish/fbPublisher.js';
+import { publishToFacebookPage, publishVideoToFacebookPage } from './publish/fbPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -24,6 +27,7 @@ const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 function parseCliArgs(argv: string[]) {
   const dryRun = argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
   const skipFb = argv.includes('--skip-fb') || process.env.npm_config_skip_fb === 'true';
+  const withVideo = argv.includes('--with-video') || process.env.npm_config_with_video === 'true';
   const limitArg = argv.find((a) => a.startsWith('--limit='));
   const providerArg = argv.find((a) => a.startsWith('--provider='));
 
@@ -35,7 +39,7 @@ function parseCliArgs(argv: string[]) {
   const providerOverride = providerArg
     ? providerArg.split('=')[1]
     : process.env.npm_config_provider || undefined;
-  return { dryRun, skipFb, limit, providerOverride };
+  return { dryRun, skipFb, withVideo, limit, providerOverride };
 }
 
 async function main() {
@@ -63,18 +67,17 @@ async function main() {
     }
   }
 
-  // Ordenar por fecha más reciente primero
-  rawPool.sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  // Agrupar despachos de distintas fuentes que cubran el mismo hecho
+  const clusters = clusterRawItems(rawPool);
 
   let publishedCount = 0;
   let quarantinedCount = 0;
   let skippedDupCount = 0;
 
-  for (const raw of rawPool) {
+  for (const cluster of clusters) {
     if (publishedCount >= args.limit) break;
 
+    const raw = cluster.primary;
     const dup = store.isDuplicate(raw.link, raw.title);
     if (dup.duplicate) {
       skippedDupCount++;
@@ -82,13 +85,16 @@ async function main() {
     }
 
     try {
-      // 2. Redacción periodística estructurada y validada con Zod
-      const rewritten = await paraphraseArticle(raw, llm);
+      // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
+      const enrichment = await enrichCluster(cluster, llm);
+
+      // 3. Redacción periodística propia y validada con Zod
+      const rewritten = await paraphraseArticle(raw, llm, enrichment);
       const baseSlug = slugify(rewritten.title);
       const datePrefix = raw.publishedAt.slice(0, 10);
       const slug = `${datePrefix}-${baseSlug}`.slice(0, 95);
 
-      // 3. Compuerta de seguridad editorial (anti-slop, anti-thin, riesgo legal)
+      // 4. Compuerta de seguridad editorial (anti-slop, anti-thin, riesgo legal)
       const guard = evaluateEditorialGuard(raw, rewritten);
       if (!guard.approved) {
         quarantinedCount++;
@@ -102,6 +108,7 @@ async function main() {
 
       const categoryLabel = CATEGORY_LABELS[rewritten.category];
       const publishedLabel = formatDateEc(raw.publishedAt);
+      const combinedSourceLabel = enrichment.sourceNames.join(' / ');
 
       if (args.dryRun) {
         const fbPreview = await publishToFacebookPage({
@@ -115,14 +122,29 @@ async function main() {
         console.log(`\n[DRY-RUN OK] ${slug}`);
         console.log(`  Titular: ${rewritten.title}`);
         console.log(`  Zona/Cat: ${rewritten.zone} · ${categoryLabel}`);
+        console.log(`  Fuentes (${enrichment.sourceNames.length}): ${combinedSourceLabel}`);
         console.log(`  Claves: ${rewritten.keyPoints.join(' | ')}`);
-        console.log(`  Fuente: ${raw.sourceName} (${raw.link})`);
+        if (rewritten.videoScript) {
+          console.log(`  Video hook: ${rewritten.videoScript.hook}`);
+        }
         console.log(`  Payload FB:`, JSON.stringify(fbPreview.dryRunPayload, null, 2));
         publishedCount++;
         continue;
       }
 
-      // 4. Generación de imágenes propias (Web 1200x675 + Mobile 600x338 + FB 1080x1350)
+      // 5. Ojos visuales libres de copyright + tarjetas Web/Móvil/FB
+      const visuals = await resolveVisualsForArticle({
+        slug,
+        category: rewritten.category,
+        title: rewritten.title,
+        sourceName: combinedSourceLabel,
+        tags: rewritten.tags,
+        officialImageUrl: enrichment.officialImageUrl,
+        visualQueries: rewritten.videoScript?.visualQueries,
+        webPublicDir: WEB_PUBLIC_DIR,
+        repoRoot: REPO_ROOT,
+      });
+
       const media = await mediaGen.generateArticleMedia({
         slug,
         title: rewritten.title,
@@ -130,11 +152,54 @@ async function main() {
         category: rewritten.category,
         categoryLabel,
         zone: rewritten.zone,
-        sourceName: raw.sourceName,
+        sourceName: combinedSourceLabel,
         publishedLabel,
+        sourcePhotoOverride: visuals.primaryPhotoPath,
       });
 
-      // 5. Publicación estática en apps/web/src/content/news/
+      const articleUrl = `${siteUrl}/noticias/${slug}/`;
+      let fbPostId: string | undefined;
+      let facebookVideoUrl: string | undefined;
+
+      // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video)
+      if (args.withVideo && publishedCount === 0 && rewritten.videoScript) {
+        const videoRes = await generateNewsVideo({
+          repoRoot: REPO_ROOT,
+          webPublicDir: WEB_PUBLIC_DIR,
+          slug,
+          title: rewritten.title,
+          hook: rewritten.videoScript.hook,
+          narration: rewritten.videoScript.narration,
+          keyPoints: rewritten.keyPoints,
+          categoryLabel,
+          zone: rewritten.zone,
+          badge: rewritten.badge,
+          sourceName: combinedSourceLabel,
+          primaryPhotoPath: media.webCoverAbsolutePath,
+          secondaryPhotoPath: visuals.secondaryPhotoPath,
+        });
+        console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
+
+        if (!args.skipFb) {
+          const fbVid = await publishVideoToFacebookPage({
+            videoPath: videoRes.videoAbsolutePath,
+            title: rewritten.title,
+            description: rewritten.fbCaption,
+            articleUrl,
+            tags: rewritten.tags,
+            dryRun: false,
+          });
+          fbPostId = fbVid.videoId;
+          facebookVideoUrl = fbVid.videoUrl;
+          if (fbVid.published) {
+            console.log(`[Facebook Video] Publicado ${fbVid.videoUrl}`);
+          } else {
+            console.log('[Facebook Video] Sin credenciales Meta; video guardado en local.');
+          }
+        }
+      }
+
+      // 7. Publicación estática en apps/web/src/content/news/
       const frontmatter: ArticleFrontmatter = {
         id: hashUrl(raw.link),
         slug,
@@ -146,13 +211,14 @@ async function main() {
         badge: rewritten.badge,
         publishedAt: raw.publishedAt,
         author: 'Redacción Cholofino',
-        sourceName: raw.sourceName,
+        sourceName: combinedSourceLabel,
         sourceUrl: raw.link,
         sourceType: raw.sourceType,
         coverImage: media.webCoverRelativePath,
         coverImageSm: media.webCoverSmRelativePath,
         fbCardImage: media.fbCardRelativePath,
-        imageCredit: `Gráfica editorial Cholofino · Fuente: ${raw.sourceName}`,
+        imageCredit: visuals.imageCredit,
+        facebookVideoUrl,
         tags: rewritten.tags,
         featured: publishedCount === 0,
         readingMinutes: 2,
@@ -165,12 +231,10 @@ async function main() {
         siteUrl,
       });
 
-      const articleUrl = `${siteUrl}/noticias/${slug}/`;
       await pingIndexNow(siteUrl, articleUrl);
 
-      // 6. Publicación oficial en Facebook Page (si hay credenciales y no se pidió --skip-fb)
-      let fbPostId: string | undefined;
-      if (!args.skipFb) {
+      // 8. Publicación de tarjeta en Facebook Page si no se subió video ya para esta nota
+      if (!args.skipFb && !facebookVideoUrl) {
         const fbRes = await publishToFacebookPage({
           imagePath: media.fbCardAbsolutePath,
           caption: rewritten.fbCaption,

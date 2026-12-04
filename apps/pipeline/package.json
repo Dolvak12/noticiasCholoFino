@@ -8,6 +8,8 @@
     "cards": "tsx src/generateCards.ts",
     "sponsors": "tsx src/generateSponsorAds.ts",
     "brand-kit": "tsx src/generateBrandKit.ts",
+    "video": "tsx src/generateVideo.ts",
+    "topic": "tsx src/runTopic.ts",
     "validate": "tsx src/validate.ts",
     "typecheck": "tsc --noEmit"
   },

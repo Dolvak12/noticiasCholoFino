@@ -19,5 +19,6 @@ export interface MediaProvider {
     sourceName: string;
     publishedLabel: string;
     preserveExistingCover?: boolean;
+    sourcePhotoOverride?: string;
   }): Promise<GeneratedMediaAssets>;
 }

@@ -95,3 +95,100 @@ export async function publishToFacebookPage(
     commentId,
   };
 }
+
+export interface FacebookVideoPublishInput {
+  videoPath: string;
+  title: string;
+  description: string;
+  articleUrl: string;
+  tags: string[];
+  dryRun: boolean;
+}
+
+export interface FacebookVideoPublishResult {
+  published: boolean;
+  videoId?: string;
+  videoUrl?: string;
+  commentId?: string;
+  dryRunPayload?: Record<string, unknown>;
+}
+
+/**
+ * Sube un video MP4 propio (9:16 con voz en off) a la Página de Facebook
+ * y deja el enlace completo de la web en el primer comentario.
+ */
+export async function publishVideoToFacebookPage(
+  input: FacebookVideoPublishInput
+): Promise<FacebookVideoPublishResult> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+
+  const hashtagLine = input.tags
+    .slice(0, 4)
+    .map((t) => `#${t.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/g, '')}`)
+    .join(' ');
+
+  const fullDescription = `${input.description.trim()}\n\n${hashtagLine} #Cholofino #Cuenca`;
+  const commentText = `Lee la nota completa y verifica las fuentes oficiales aquí:\n${input.articleUrl}`;
+
+  if (input.dryRun || !pageId || !pageToken) {
+    return {
+      published: false,
+      dryRunPayload: {
+        mode: input.dryRun ? 'dry-run' : 'skipped-missing-credentials',
+        videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/videos`,
+        videoPath: input.videoPath,
+        title: input.title,
+        description: fullDescription,
+        firstComment: commentText,
+      },
+    };
+  }
+
+  const videoBytes = readFileSync(input.videoPath);
+  const form = new FormData();
+  form.append('source', new Blob([videoBytes], { type: 'video/mp4' }), 'cholofino-noticia.mp4');
+  form.append('title', input.title.slice(0, 200));
+  form.append('description', fullDescription);
+  form.append('access_token', pageToken);
+
+  const res = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
+    { method: 'POST', body: form }
+  );
+
+  if (!res.ok) {
+    throw new Error(`Meta Graph API /videos HTTP ${res.status}: ${await res.text()}`);
+  }
+
+  const json = (await res.json()) as { id?: string };
+  const videoId = json.id;
+  if (!videoId) {
+    throw new Error('Meta Graph API no devolvió id al subir el video');
+  }
+
+  const videoUrl = `https://www.facebook.com/${encodeURIComponent(pageId)}/videos/${encodeURIComponent(videoId)}/`;
+
+  const commentForm = new URLSearchParams();
+  commentForm.set('message', commentText);
+  commentForm.set('access_token', pageToken);
+
+  const commentRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}/comments`,
+    { method: 'POST', body: commentForm }
+  );
+
+  let commentId: string | undefined;
+  if (commentRes.ok) {
+    const commentJson = (await commentRes.json()) as { id?: string };
+    commentId = commentJson.id;
+  }
+
+  return {
+    published: true,
+    videoId,
+    videoUrl,
+    commentId,
+  };
+}

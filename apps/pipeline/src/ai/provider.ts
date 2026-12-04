@@ -6,6 +6,7 @@ export interface ChatMessage {
 export interface LLMProvider {
   readonly name: string;
   generateJson(messages: ChatMessage[]): Promise<string>;
+  analyzeImage?(imageBase64: string, mimeType: string, prompt: string): Promise<string>;
 }
 
 export class OllamaProvider implements LLMProvider {
@@ -75,6 +76,39 @@ export class GeminiProvider implements LLMProvider {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
     };
     return data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+  }
+
+  async analyzeImage(imageBase64: string, mimeType: string, prompt: string): Promise<string> {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      this.model
+    )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType, data: imageBase64 } },
+            ],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.15,
+        },
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Gemini Vision HTTP ${res.status}: ${await res.text()}`);
+    }
+    const data = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    return data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
   }
 }
 
