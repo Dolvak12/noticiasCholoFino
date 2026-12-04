@@ -46,7 +46,7 @@ export const RewrittenArticleSchema = z.object({
 export type RewrittenArticle = z.infer<typeof RewrittenArticleSchema>;
 
 const SYSTEM_PROMPT = `Eres editor jefe de Cholofino, diario digital de Cuenca y Ecuador.
-Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para redactar un reportaje periodístico PROPIO, profundo, estructurado y 100% verificable (apunta a 300-520 palabras totales cuando el dossier tenga suficiente información).
+Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para redactar un reportaje periodístico PROPIO, profundo, estructurado y 100% verificable (apunta a un mínimo de 220 palabras y un rango óptimo de 300-520 palabras totales cuando el dossier tenga suficiente información).
 
 REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 1. Escribe en español de Ecuador, tono periodístico claro y directo (pirámide invertida: qué pasó, dónde, quién informa, cifras concretas y qué cambia para la ciudadanía).
@@ -65,7 +65,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - "visualQueries": 3 consultas cortas y variadas en inglés para buscar fotos reales distintas entre sí del tema/lugar (ej. ["cuenca ecuador historic center", "road construction asphalt crew", "ecuador traffic street"]).
 7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
-  "title": "Titular informativo directo (máximo 110 caracteres)",
+  "title": "Titular informativo directo y claro para Google News/Discover (ideal 55-90 caracteres, máximo 105, poniendo al inicio el lugar o entidad clave)",
   "summary": "Bajada periodística de 1 o 2 frases (50-220 caracteres)",
   "keyPoints": ["Dato clave 1", "Dato clave 2", "Dato clave 3"],
   "bodyParagraphs": ["Párrafo de entrada...", "Párrafo 2...", "Párrafo 3...", "Párrafo 4..."],
@@ -102,16 +102,31 @@ function truncateAtWord(text: string, maxLen: number): string {
 
 function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
   const cleanTitle = sanitizeText(raw.title).slice(0, 120);
-  const cleanSummary = sanitizeText(raw.rawSummary);
+  const cleanSummary = sanitizeText(raw.rawSummary).slice(0, 900);
   const lead =
     cleanSummary.length >= 50
       ? truncateAtWord(cleanSummary, 220)
       : `${cleanTitle}. Reporte difundido por ${raw.sourceName} para ${raw.defaultZone}.`;
 
-  const p1 = `${lead} La información consta en el despacho publicado por ${raw.sourceName}.`;
-  const p2 = `El reporte aborda la cobertura para ${raw.defaultZone} dentro del eje informativo de ${raw.defaultCategory}.`;
-  const p3 = `De acuerdo con los antecedentes recopilados en la fuente consultada, la ciudadanía puede verificar los detalles completos en el enlace oficial citado al pie de esta publicación.`;
-  const p4 = `Cholofino mantiene seguimiento continuo de actualizaciones operativas emitidas por instituciones públicas y medios verificados del Austro y del país.`;
+  const sentences = cleanSummary
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 25);
+
+  const primaryBlock = sentences.slice(0, 2).join(' ') || lead;
+  const secondaryBlock =
+    sentences.slice(2, 5).join(' ') ||
+    `La información consta en el despacho emitido por ${raw.sourceName} dentro de la cobertura de ${raw.defaultCategory} en ${raw.defaultZone}.`;
+  const tertiaryBlock =
+    sentences.slice(5).join(' ') ||
+    `Las entidades responsables y voceros oficiales mantienen disponibles los canales de consulta en el comunicado original enlazado al cierre de esta edición.`;
+
+  const p1 = primaryBlock.includes(raw.sourceName)
+    ? primaryBlock
+    : `${primaryBlock} Reporte verificado en el despacho de ${raw.sourceName}.`;
+  const p2 = secondaryBlock;
+  const p3 = tertiaryBlock;
+  const p4 = `Cholofino Noticias da seguimiento continuo a los reportes operativos, servicios ciudadanos y comunicados emitidos para ${raw.defaultZone} y el Ecuador.`;
 
   const zoneTag = raw.defaultZone.toLowerCase();
   const catTag = raw.defaultCategory.toLowerCase();

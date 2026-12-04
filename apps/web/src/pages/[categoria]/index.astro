@@ -11,9 +11,24 @@ export async function getStaticPaths() {
   }));
 }
 
+const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
+  actualidad:
+    'Últimas noticias de actualidad, servicios públicos, movilidad, agua, energía y seguridad en Cuenca, Azuay y Ecuador.',
+  politica:
+    'Decisiones del Concejo Cantonal de Cuenca, Prefectura del Azuay, CNE, Asamblea Nacional y políticas públicas en Ecuador.',
+  negocios:
+    'Economía local, finanzas, plazos del SRI, emprendimiento, producción y empleo en Cuenca, el Austro y Ecuador.',
+  deportes:
+    'Cobertura deportiva de Cuenca y Azuay: Deportivo Cuenca, ligas cantonales, atletismo y torneos nacionales del Ecuador.',
+  cultura:
+    'Agenda cultural de Cuenca, patrimonio del Azuay, ferias artesanales, museos, música y tradiciones ecuatorianas.',
+};
+
 const { categoria } = Astro.params;
 const cat = categoria as Category;
 const label = CATEGORY_LABELS[cat];
+const sectionDescription = CATEGORY_DESCRIPTIONS[cat];
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
 const allEntries = await getCollection('news');
 const allSorted = allEntries
@@ -22,11 +37,33 @@ const allSorted = allEntries
 
 const items = allSorted.filter((a) => a.category === cat);
 const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+const collectionSchema =
+  items.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: `${label} — Cholofino Noticias`,
+          description: sectionDescription,
+          url: `${siteBase}/${cat}/`,
+          inLanguage: 'es-EC',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: items.slice(0, 15).map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: `${siteBase}/noticias/${item.slug}/`,
+              name: item.title,
+            })),
+          },
+        },
+      ]
+    : [];
 ---
 
 <BaseLayout
   title={`${label} — Cholofino Noticias`}
-  description={`Últimas noticias de ${label} en Cuenca, Azuay y Ecuador con fuentes verificadas.`}
+  description={sectionDescription}
   canonicalPath={`/${cat}/`}
   tickerItems={tickerItems}
   activeCategory={cat}
@@ -34,6 +71,7 @@ const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.
     { name: 'Portada', path: '/' },
     { name: label, path: `/${cat}/` },
   ]}
+  extraSchemas={collectionSchema}
 >
   <SponsorSlot placement="top" />
 
@@ -43,7 +81,10 @@ const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.
       <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
         {label}
       </h1>
-      <p class="mt-2 text-sm text-[var(--muted)]">
+      <p class="mt-2 max-w-3xl text-sm sm:text-base text-[var(--ink-soft)]">
+        {sectionDescription}
+      </p>
+      <p class="mt-1.5 text-xs text-[var(--muted)]">
         {items.length} {items.length === 1 ? 'noticia publicada' : 'noticias publicadas'} en Cuenca y Ecuador.
       </p>
     </div>
@@ -57,7 +98,7 @@ const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.
     ) : (
       <div class="mt-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
         <p class="text-base text-[var(--ink-soft)]">
-          Aún no hay publicaciones en {label}. El pipeline actualiza las secciones automáticamente.
+          Aún no hay publicaciones en {label}. Nuestra redacción actualiza esta sección continuamente con nuevos boletines y despachos verificados.
         </p>
       </div>
     )}

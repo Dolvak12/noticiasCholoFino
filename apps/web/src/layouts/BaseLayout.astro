@@ -24,9 +24,11 @@ interface Props {
     author: string;
     tags: string[];
     zone?: string;
+    wordCount?: number;
   };
   noindex?: boolean;
   breadcrumbs?: Array<{ name: string; path: string }>;
+  extraSchemas?: Array<Record<string, unknown>>;
   tickerItems?: Array<{ title: string; slug: string }>;
   activeCategory?: string;
 }
@@ -39,6 +41,7 @@ const {
   articleMeta,
   noindex = false,
   breadcrumbs,
+  extraSchemas = [],
   tickerItems = [],
   activeCategory = 'portada',
 } = Astro.props;
@@ -148,6 +151,7 @@ const articleSchema = articleMeta
       },
       articleSection: articleMeta.section,
       keywords: articleMeta.tags.join(', '),
+      ...(articleMeta.wordCount ? { wordCount: articleMeta.wordCount } : {}),
     }
   : null;
 const breadcrumbSchema =
@@ -181,7 +185,7 @@ const breadcrumbSchema =
     <link rel="icon" href="/images/cholofino-logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/cholofino-logo-512.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title="Cholofino RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Cholofino Noticias RSS" href={`${siteBase}/rss.xml`} />
 
     <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
@@ -226,6 +230,9 @@ const breadcrumbSchema =
     {breadcrumbSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
     )}
+    {extraSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
 
     {cfBeaconToken && (
       <script

@@ -21,7 +21,7 @@ import {
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
-import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
+import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
 import {
   publishPhotoStoryToFacebookPage,
   publishToFacebookPage,
@@ -164,6 +164,7 @@ async function main() {
       const visuals = await resolveVisualsForArticle({
         slug,
         category: rewritten.category,
+        zone: rewritten.zone,
         title: rewritten.title,
         sourceName: combinedSourceLabel,
         tags: rewritten.tags,
@@ -276,7 +277,7 @@ async function main() {
         siteUrl,
       });
 
-      await pingIndexNow(siteUrl, articleUrl);
+      await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
 
       // 8. Publicación de tarjeta e Historia 9:16 en Facebook Page
       if (!args.skipFb && !videoPublishedSocial) {
@@ -330,6 +331,7 @@ async function main() {
 
   if (!args.dryRun && publishedCount > 0) {
     store.save();
+    await pingWebSubHub(siteUrl);
   }
 
   store.logRun({

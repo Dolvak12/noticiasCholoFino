@@ -17,6 +17,25 @@ const gridStories = articles.filter((a) => a.slug !== leadStory?.slug);
 const rankedStories = articles.slice(0, 5);
 const videoStories = articles.filter((a) => Boolean(a.facebookVideoUrl)).slice(0, 2);
 const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.slug }));
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const homeCollectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Cholofino Noticias — Portada de Cuenca, Azuay y Ecuador',
+  description:
+    'Diario digital hiperlocal de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura con fuentes oficiales verificadas.',
+  url: `${siteBase}/`,
+  inLanguage: 'es-EC',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: articles.slice(0, 12).map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: `${siteBase}/noticias/${item.slug}/`,
+      name: item.title,
+    })),
+  },
+};
 ---
 
 <BaseLayout
@@ -25,6 +44,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
   canonicalPath="/"
   tickerItems={tickerItems}
   activeCategory="portada"
+  extraSchemas={[homeCollectionSchema]}
 >
   <!-- 1. Hero Cinematográfico Asimétrico (8 cols Hero + 4 cols 2× Secundarias) -->
   {leadStory && (

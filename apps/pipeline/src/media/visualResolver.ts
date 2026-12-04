@@ -399,6 +399,7 @@ function pickLocalPhotos(
 export async function resolveVisualsForArticle(input: {
   slug: string;
   category: string;
+  zone?: string;
   title: string;
   sourceName: string;
   tags: string[];
@@ -453,7 +454,7 @@ export async function resolveVisualsForArticle(input: {
   const [primaryQuery, secondaryQuery, tertiaryQuery] = buildSmartVisualQueries({
     title: input.title,
     category: input.category,
-    zone: input.zone,
+    zone: input.zone || 'Cuenca',
     visualQueries: input.visualQueries,
   });
 

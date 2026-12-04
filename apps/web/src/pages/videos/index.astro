@@ -10,6 +10,42 @@ const sorted = allEntries
 
 const videoArticles = sorted.filter((a) => Boolean(a.facebookVideoUrl));
 const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const toAbsImg = (raw: string) => {
+  const clean =
+    raw.startsWith('/images/fallbacks/') && raw.endsWith('.webp') ? raw.replace(/\.webp$/, '.jpg') : raw;
+  return clean.startsWith('http') ? clean : `${siteBase}${clean.startsWith('/') ? clean : `/${clean}`}`;
+};
+const videoCollectionSchema =
+  videoArticles.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Videos oficiales de Cholofino Noticias',
+          description: 'Videos y cápsulas informativas oficiales de Cuenca, Azuay y Ecuador.',
+          url: `${siteBase}/videos/`,
+          inLanguage: 'es-EC',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: videoArticles.slice(0, 12).map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'VideoObject',
+                name: item.title,
+                description: item.summary,
+                thumbnailUrl: [toAbsImg(item.coverImage)],
+                uploadDate: item.publishedAt,
+                contentUrl: item.facebookVideoUrl,
+                embedUrl: item.facebookVideoUrl,
+                url: `${siteBase}/noticias/${item.slug}/`,
+              },
+            })),
+          },
+        },
+      ]
+    : [];
 ---
 
 <BaseLayout
@@ -22,6 +58,7 @@ const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slu
     { name: 'Portada', path: '/' },
     { name: 'Videos FB', path: '/videos/' },
   ]}
+  extraSchemas={videoCollectionSchema}
 >
   <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
     <div class="border-b-2 border-[var(--ink)] pb-4">

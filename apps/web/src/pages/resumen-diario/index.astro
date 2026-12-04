@@ -12,7 +12,7 @@ const sorted = allEntries
 const digest = sorted.slice(0, 5);
 const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
 const todayLabel = formatHeaderDateEc(new Date());
-const siteBase = (Astro.site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
 const whatsappDigestText = [
   `*CHOLOFINO — El Austro en 2 minutos* (${todayLabel})`,

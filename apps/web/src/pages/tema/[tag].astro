@@ -28,11 +28,13 @@ export async function getStaticPaths() {
     }
   }
 
-  const allTags = Array.from(tagMap.entries()).map(([slug, data]) => ({
-    slug,
-    label: data.label,
-    count: data.items.length,
-  }));
+  const allTags = Array.from(tagMap.entries())
+    .map(([slug, data]) => ({
+      slug,
+      label: data.label,
+      count: data.items.length,
+    }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'es'));
 
   return Array.from(tagMap.entries()).map(([tagSlug, group]) => ({
     params: { tag: tagSlug },
@@ -55,18 +57,43 @@ interface Props {
 }
 
 const { tagSlug, tagLabel, items, allTags, tickerItems } = Astro.props;
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const isThinTag = items.length < 2;
+const visibleTags = allTags.filter((t, idx) => idx < 24 || t.slug === tagSlug).slice(0, 25);
+const collectionSchema = !isThinTag
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: `#${tagLabel} — Cholofino Noticias`,
+        description: `Noticias, boletines y seguimiento sobre #${tagLabel} en Cuenca, Azuay y Ecuador.`,
+        url: `${siteBase}/tema/${tagSlug}/`,
+        inLanguage: 'es-EC',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.slice(0, 10).map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${siteBase}/noticias/${item.slug}/`,
+            name: item.title,
+          })),
+        },
+      },
+    ]
+  : [];
 ---
 
 <BaseLayout
   title={`#${tagLabel} — Cobertura en Cholofino`}
   description={`Noticias, boletines y seguimiento sobre #${tagLabel} en Cuenca, Azuay y Ecuador.`}
   canonicalPath={`/tema/${tagSlug}/`}
+  noindex={isThinTag}
   tickerItems={tickerItems}
   breadcrumbs={[
     { name: 'Portada', path: '/' },
-    { name: 'Buscador', path: '/buscar/' },
     { name: `#${tagLabel}`, path: `/tema/${tagSlug}/` },
   ]}
+  extraSchemas={collectionSchema}
 >
   <SponsorSlot placement="top" />
 
@@ -92,7 +119,7 @@ const { tagSlug, tagLabel, items, allTags, tickerItems } = Astro.props;
         Otros temas activos
       </h2>
       <div class="mt-3 flex flex-wrap gap-2">
-        {allTags.map((t) => (
+        {visibleTags.map((t) => (
           <a
             href={`/tema/${t.slug}/`}
             class:list={[

@@ -46,6 +46,36 @@ const smCover =
     ? article.coverImage.replace('-cover.webp', '-cover-sm.webp')
     : article.coverImage);
 const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${article.coverImage} 1200w` : undefined;
+const wordCount = entry.body
+  ? entry.body.trim().split(/\s+/).filter(Boolean).length
+  : article.summary.trim().split(/\s+/).filter(Boolean).length;
+const rawCoverCandidate =
+  article.coverImage.startsWith('/images/fallbacks/') && article.coverImage.endsWith('.webp')
+    ? article.coverImage.replace(/\.webp$/, '.jpg')
+    : article.coverImage;
+const absCoverImage = rawCoverCandidate.startsWith('http')
+  ? rawCoverCandidate
+  : `${siteBase}${rawCoverCandidate.startsWith('/') ? rawCoverCandidate : `/${rawCoverCandidate}`}`;
+const videoSchema = article.facebookVideoUrl
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        name: article.title,
+        description: article.summary,
+        thumbnailUrl: [absCoverImage],
+        uploadDate: article.publishedAt,
+        contentUrl: article.facebookVideoUrl,
+        embedUrl: article.facebookVideoUrl,
+        inLanguage: 'es-EC',
+        publisher: {
+          '@type': 'NewsMediaOrganization',
+          name: 'Cholofino Noticias',
+          url: siteBase,
+        },
+      },
+    ]
+  : [];
 const tgBotUrl =
   import.meta.env.PUBLIC_TELEGRAM_BOT_URL ||
   'https://t.me/CholofinoSoporteBot?start=web_article';
@@ -71,7 +101,9 @@ const tgBotUrl =
     author: article.author,
     tags: article.tags,
     zone: article.zone,
+    wordCount,
   }}
+  extraSchemas={videoSchema}
 >
   <article class="mx-auto max-w-7xl px-3 sm:px-4 pt-4 sm:pt-8">
     <!-- Migas de pan -->
@@ -106,13 +138,18 @@ const tgBotUrl =
 
           <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--border)] py-3 text-xs text-[var(--muted)]">
             <div class="flex flex-wrap items-center gap-3">
-              <span>Por <strong class="text-[var(--ink)]">{article.author}</strong></span>
+              <span>Por <a href="/sobre/#redaccion" rel="author" class="font-bold text-[var(--ink)] hover:text-[var(--accent)] hover:underline">{article.author}</a></span>
               <span class="inline-flex items-center gap-1">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
                 </svg>
                 <time datetime={article.publishedAt}>{publishedLabel} (ECT)</time>
               </span>
+              {article.updatedAt && article.updatedAt !== article.publishedAt && (
+                <span class="inline-flex items-center gap-1 font-semibold text-[var(--accent)]">
+                  · <time datetime={article.updatedAt}>Actualizado: {formatDateTimeEc(article.updatedAt)}</time>
+                </span>
+              )}
               <span class="inline-flex items-center gap-1">
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>

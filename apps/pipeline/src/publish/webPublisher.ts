@@ -69,29 +69,59 @@ export function writeArticleMarkdown(input: PublishWebInput): string {
   return filePath;
 }
 
-export async function pingIndexNow(siteUrl: string, articleUrl: string): Promise<void> {
-  if (process.env.INDEXNOW_ENABLED !== 'true') return;
-  const key = process.env.INDEXNOW_KEY;
+const DEFAULT_INDEXNOW_KEY = '4de76885df404c009951119532889243';
+
+export async function pingIndexNow(siteUrl: string, urls: string | string[]): Promise<void> {
+  if (process.env.INDEXNOW_ENABLED === 'false') return;
+  const key = (process.env.INDEXNOW_KEY || DEFAULT_INDEXNOW_KEY).trim();
   if (!key) return;
 
+  const base = siteUrl.replace(/\/$/, '');
+  const list = Array.isArray(urls) ? urls : [urls];
+  const urlList = Array.from(new Set(list.filter(Boolean)));
+  if (urlList.length === 0) return;
+
   try {
-    const host = new URL(siteUrl).hostname;
+    const host = new URL(base).hostname;
     const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         host,
         key,
-        keyLocation: `${siteUrl.replace(/\/$/, '')}/${key}.txt`,
-        urlList: [articleUrl],
+        keyLocation: `${base}/${key}.txt`,
+        urlList,
       }),
     });
     if (!res.ok) {
       console.warn(`[IndexNow] Respuesta HTTP ${res.status}`);
     } else {
-      console.log(`[IndexNow] Ping enviado para ${articleUrl}`);
+      console.log(`[IndexNow] Ping enviado para ${urlList.length} URL(s)`);
     }
   } catch (err) {
     console.warn('[IndexNow] Error enviando ping:', err);
+  }
+}
+
+export async function pingWebSubHub(siteUrl: string): Promise<void> {
+  if (process.env.WEBSUB_ENABLED === 'false') return;
+  const base = siteUrl.replace(/\/$/, '');
+  const feedUrl = `${base}/rss.xml`;
+
+  try {
+    const res = await fetch('https://pubsubhubbub.appspot.com/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(8000),
+      body: `hub.mode=publish&hub.url=${encodeURIComponent(feedUrl)}`,
+    });
+    if (!res.ok) {
+      console.warn(`[WebSub] Respuesta HTTP ${res.status} para ${feedUrl}`);
+    } else {
+      console.log(`[WebSub] Ping enviado a Google Hub (${res.status}) para ${feedUrl}`);
+    }
+  } catch (err) {
+    console.warn('[WebSub] Error enviando ping:', err);
   }
 }
