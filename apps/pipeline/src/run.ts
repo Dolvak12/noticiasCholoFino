@@ -13,7 +13,7 @@ import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
 import { hashUrl, StateStore } from './store/stateStore.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
-import { evaluateEditorialGuard, sendToQuarantine } from './ai/guard.js';
+import { evaluateEditorialGuard, isEcuadorRelevant, sendToQuarantine } from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
@@ -80,6 +80,14 @@ async function main() {
     if (publishedCount >= args.limit) break;
 
     const raw = cluster.primary;
+    if (
+      raw.sourceType !== 'official' &&
+      !isEcuadorRelevant(`${raw.title} ${raw.rawSummary.slice(0, 500)}`)
+    ) {
+      console.log(`[Filtro Geo] Omitida nota internacional: ${raw.title}`);
+      continue;
+    }
+
     const dup = store.isDuplicate(raw.link, raw.title);
     if (dup.duplicate) {
       skippedDupCount++;

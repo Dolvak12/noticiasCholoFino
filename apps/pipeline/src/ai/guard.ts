@@ -21,6 +21,16 @@ const HIGH_RISK_DEFAMATION_TERMS = [
   'corrupto confeso',
 ];
 
+const ECUADOR_GEO_REGEX =
+  /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|cuencan[oa]s?)\b/i;
+
+export function isEcuadorRelevant(text: string): boolean {
+  const normalized = text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return ECUADOR_GEO_REGEX.test(normalized);
+}
+
 export interface GuardResult {
   approved: boolean;
   reason?: string;
@@ -38,6 +48,13 @@ export function evaluateEditorialGuard(
 
   if (fullText.length < 180) {
     return { approved: false, reason: 'Contenido demasiado corto (regla anti-thin)' };
+  }
+
+  if (raw.sourceType !== 'official' && !isEcuadorRelevant(fullText)) {
+    return {
+      approved: false,
+      reason: 'Noticia internacional sin relación directa con Ecuador o Cuenca',
+    };
   }
 
   for (const pattern of AI_SLOP_PATTERNS) {

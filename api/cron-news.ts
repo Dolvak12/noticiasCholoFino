@@ -36,6 +36,16 @@ function yamlScalar(v: string): string {
   return `"${v.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ')}"`;
 }
 
+const ECUADOR_GEO_REGEX =
+  /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|cuencan[oa]s?)\b/i;
+
+function isEcuadorRelevant(text: string): boolean {
+  const normalized = text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return ECUADOR_GEO_REGEX.test(normalized);
+}
+
 async function fetchWpPosts(url: string, sourceName: string, defaultZone: string) {
   try {
     const res = await fetch(url, {
@@ -155,7 +165,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
 
     const candidates = [...vozPosts, ...mercurioPosts]
-      .filter((p) => p.title.length >= 18 && p.link.startsWith('http') && p.body.length >= 160)
+      .filter(
+        (p) =>
+          p.title.length >= 18 &&
+          p.link.startsWith('http') &&
+          p.body.length >= 160 &&
+          isEcuadorRelevant(`${p.title} ${p.body.slice(0, 600)}`)
+      )
       .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
     const chosen = candidates.find((c) => {

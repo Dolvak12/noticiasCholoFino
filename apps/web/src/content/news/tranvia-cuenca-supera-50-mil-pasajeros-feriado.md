@@ -19,7 +19,6 @@ keyPoints:
   - "Más de 50.000 pasajeros viajaron en el Tranvía de Cuenca entre viernes y domingo."
   - "Parque Calderón, 9 de Octubre y Feria Libre concentraron la mayor demanda de usuarios."
   - "El intervalo bajó a seis minutos por la tarde y se repetirá en feriados de fin de año."
-facebookVideoUrl: https://www.facebook.com/TranviaCuenca/videos/10160498290282155/
 tags:
   - cuenca
   - tranvia
