@@ -82,7 +82,7 @@ $b64Gl = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("oauth2:" + $
 $glRemoteUrl = "https://gitlab.com/$username/$ProjectSlug.git"
 $prevEap = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
-& git -c "http.extraheader=AUTHORIZATION: basic $b64Gl" push -u $glRemoteUrl main --force
+& git -c "http.extraheader=AUTHORIZATION: basic $b64Gl" push $glRemoteUrl main --force
 $pushCode = $LASTEXITCODE
 $ErrorActionPreference = $prevEap
 if ($pushCode -ne 0) {

@@ -6,7 +6,7 @@ summary: El Consejo Nacional Electoral instaló la audiencia pública nacional d
 category: actualidad
 zone: Cuenca
 badge: Electoral
-publishedAt: 2026-12-04T21:24:41.000Z
+publishedAt: 2026-12-04T16:48:12.000Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio (Cuenca) / El Comercio / La Hora
 sourceUrl: https://elmercurio.com.ec/nacional/2026/12/04/el-cne-se-instalo-en-audiencia-publica-de-escrutinios/
