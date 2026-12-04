@@ -1,0 +1,41 @@
+# Alternativa 100% gratuita (400 min/mes gratis) a GitHub Actions para renderizar y publicar videos 24/7
+stages:
+  - newsroom
+
+cholofino_video_newsroom:
+  stage: newsroom
+  image: node:22-bookworm-slim
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq ffmpeg git ca-certificates python3 python3-pip fontconfig fonts-dejavu-core
+    - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts youtube-transcript-api
+    - npm ci
+    - mkdir -p apps/pipeline/assets/piper
+    - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
+  script:
+    - export SITE_URL="${SITE_URL:-https://cholofino-noticias.vercel.app}"
+    - export LLM_PROVIDER="${LLM_PROVIDER:-gemini}"
+    - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
+    - export GITHUB_REPO="${GITHUB_REPO:-Dolvak12/noticiasCholoFino}"
+    - npm run pipeline:run -- --limit=2 --with-video
+    - |
+      UTC_HOUR=$(date -u +%H)
+      if [ "${RUN_DIGEST:-false}" = "true" ] || [ "$UTC_HOUR" = "00" ] || [ "$UTC_HOUR" = "01" ]; then
+        npm run pipeline:digest-video
+      fi
+    - npm run validate
+    - npm run build
+    - |
+      git config user.name "cholofino-gitlab-runner[bot]"
+      git config user.email "tecnanosolution@gmail.com"
+      git add apps/web/src/content/news apps/web/public/images/news data/published-index.json
+      if ! git diff --staged --quiet; then
+        git commit -m "chore(gitlab-ci): publicacion automatica Cholofino"
+        B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || true
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main
+      else
+        echo "Sin noticias nuevas para subir a GitHub en este ciclo."
+      fi

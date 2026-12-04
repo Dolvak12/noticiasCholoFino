@@ -46,6 +46,26 @@ function isEcuadorRelevant(text: string): boolean {
   return ECUADOR_GEO_REGEX.test(normalized);
 }
 
+function clampPublishedIso(rawDate?: string): string {
+  if (!rawDate) return new Date().toISOString();
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(rawDate.trim())
+      ? `${rawDate.trim()}Z`
+      : rawDate.trim();
+  const ms = new Date(normalized).getTime();
+  if (Number.isNaN(ms)) return new Date().toISOString();
+  return new Date(Math.min(ms, Date.now())).toISOString();
+}
+
+function stripCdata(raw: string): string {
+  return raw.replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, '$1').trim();
+}
+
+function extractXmlTag(block: string, tag: string): string {
+  const match = block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i'));
+  return match?.[1] ? stripCdata(match[1]) : '';
+}
+
 async function fetchWpPosts(url: string, sourceName: string, defaultZone: string) {
   try {
     const res = await fetch(url, {
@@ -68,9 +88,38 @@ async function fetchWpPosts(url: string, sourceName: string, defaultZone: string
       defaultZone,
       title: cleanHtmlText(p.title?.rendered || ''),
       link: (p.link || '').trim(),
-      publishedAt: new Date(p.date_gmt || p.date || Date.now()).toISOString(),
+      publishedAt: clampPublishedIso(p.date_gmt || p.date),
       body: cleanHtmlText(p.content?.rendered || p.excerpt?.rendered || '').slice(0, 4000),
     }));
+  } catch {
+    return [];
+  }
+}
+
+async function fetchRssPosts(url: string, sourceName: string, defaultZone: string) {
+  try {
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(7000),
+      headers: {
+        'User-Agent': 'CholofinoNewsBot/8.3 (+https://cholofino-noticias.vercel.app/sobre)',
+        Accept: 'application/rss+xml, application/xml, text/xml;q=0.9',
+      },
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const items = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+    return items.slice(0, 4).map((item) => {
+      const encodedBody = extractXmlTag(item, 'content:encoded');
+      const desc = extractXmlTag(item, 'description');
+      return {
+        sourceName,
+        defaultZone,
+        title: cleanHtmlText(extractXmlTag(item, 'title')),
+        link: cleanHtmlText(extractXmlTag(item, 'link')),
+        publishedAt: clampPublishedIso(extractXmlTag(item, 'pubDate')),
+        body: cleanHtmlText(encodedBody || desc).slice(0, 4000),
+      };
+    });
   } catch {
     return [];
   }
@@ -226,7 +275,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const cronSecret = process.env.CRON_SECRET?.trim();
   if (cronSecret) {
     const authHeader = String(req.headers.authorization || '');
-    if (authHeader !== `Bearer ${cronSecret}`) {
+    const customSecret = String(req.headers['x-cholofino-secret'] || '');
+    if (authHeader !== `Bearer ${cronSecret}` && customSecret !== cronSecret) {
       return res.status(401).json({ ok: false, error: 'Unauthorized' });
     }
   }
@@ -249,25 +299,32 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const [vozPosts, mercurioPosts, existingFilesRes] = await Promise.all([
-      fetchWpPosts(
-        'https://www.lavozdeltomebamba.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
-        'Radio La Voz del Tomebamba',
-        'Cuenca'
-      ),
-      fetchWpPosts(
-        'https://elmercurio.com.ec/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
-        'Diario El Mercurio (Cuenca)',
-        'Cuenca'
-      ),
-      fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/src/content/news`, {
-        headers: {
-          Authorization: `Bearer ${githubToken}`,
-          'User-Agent': 'CholofinoCron/8.0',
-          Accept: 'application/vnd.github+json',
-        },
-      }),
-    ]);
+    const [vozPosts, mercurioPosts, unsionPosts, presidenciaPosts, existingFilesRes] =
+      await Promise.all([
+        fetchWpPosts(
+          'https://www.lavozdeltomebamba.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+          'Radio La Voz del Tomebamba',
+          'Cuenca'
+        ),
+        fetchWpPosts(
+          'https://elmercurio.com.ec/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+          'Diario El Mercurio (Cuenca)',
+          'Cuenca'
+        ),
+        fetchRssPosts('https://unsion.tv/feed/', 'Unsión TV Cuenca', 'Cuenca'),
+        fetchRssPosts(
+          'https://www.presidencia.gob.ec/feed/',
+          'Presidencia de la República del Ecuador',
+          'Ecuador'
+        ),
+        fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/src/content/news`, {
+          headers: {
+            Authorization: `Bearer ${githubToken}`,
+            'User-Agent': 'CholofinoCron/8.0',
+            Accept: 'application/vnd.github+json',
+          },
+        }),
+      ]);
 
     const existingNames = new Set<string>();
     if (existingFilesRes.ok) {
@@ -277,7 +334,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }
     }
 
-    const candidates = [...vozPosts, ...mercurioPosts]
+    const candidates = [...vozPosts, ...mercurioPosts, ...unsionPosts, ...presidenciaPosts]
       .filter(
         (p) =>
           p.title.length >= 18 &&

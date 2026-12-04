@@ -1,0 +1,36 @@
+# Stack 100% open source para VPS gratuito (ej. Oracle Cloud Always Free ARM) o servidor propio:
+# 1) cholofino-worker: genera reportajes, audio Piper TTS y videos 9:16 con FFmpeg
+# 2) n8n: automatizador self-hosted gratis sin tope de tareas (reemplaza Zapier + permite 1er comentario Meta)
+services:
+  cholofino-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: cholofino-video-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: America/Guayaquil
+      SITE_URL: https://cholofino-noticias.vercel.app
+      GITHUB_REPO: Dolvak12/noticiasCholoFino
+      PIPELINE_INTERVAL_SECONDS: "14400"
+    volumes:
+      - cholofino-out:/app/apps/pipeline/out
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: cholofino-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      GENERIC_TIMEZONE: America/Guayaquil
+      TZ: America/Guayaquil
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n-data:/home/node/.n8n
+
+volumes:
+  cholofino-out:
+  n8n-data:

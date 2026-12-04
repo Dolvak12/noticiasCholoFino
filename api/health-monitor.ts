@@ -43,6 +43,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   let rssItemCount = 0;
   let rssHoursSinceLatest: number | null = null;
   let rssJpegCards = 0;
+  let publishedTodayEc = 0;
 
   try {
     const rssRes = await fetch(`${siteUrl}/rss.xml`, { signal: AbortSignal.timeout(8000) });
@@ -51,11 +52,23 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       const xml = await rssRes.text();
       rssItemCount = (xml.match(/<item>/g) || []).length;
       rssJpegCards = (xml.match(/type="image\/(jpeg|png)"/g) || []).length;
-      const pubMatch = xml.match(/<item>[\s\S]*?<pubDate>([^<]+)<\/pubDate>/);
-      if (pubMatch?.[1]) {
-        const dt = new Date(pubMatch[1]).getTime();
-        if (!Number.isNaN(dt)) {
-          rssHoursSinceLatest = Number(((Date.now() - dt) / 3600000).toFixed(2));
+
+      const todayEc = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Guayaquil',
+      }).format(new Date());
+
+      const pubMatches = xml.matchAll(/<item>[\s\S]*?<pubDate>([^<]+)<\/pubDate>/g);
+      for (const m of pubMatches) {
+        const dt = new Date(m[1]).getTime();
+        if (Number.isNaN(dt)) continue;
+        if (rssHoursSinceLatest === null) {
+          rssHoursSinceLatest = Number((Math.max(0, Date.now() - dt) / 3600000).toFixed(2));
+        }
+        const itemDayEc = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/Guayaquil',
+        }).format(new Date(dt));
+        if (itemDayEc === todayEc) {
+          publishedTodayEc++;
         }
       }
     }
@@ -137,8 +150,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     rss: {
       httpStatus: rssStatus,
       items: rssItemCount,
+      publishedTodayEc,
       jpegOrPngEnclosures: rssJpegCards,
       hoursSinceLatestPubDate: rssHoursSinceLatest,
+    },
+    schedules: {
+      timezone: 'America/Guayaquil (ECT, UTC-5)',
+      cloudVercelCron: ['07:00 ECT (/api/cron-news/)', '13:00 ECT (/api/health-monitor/)'],
+      localOrWorkerVideo: ['05:45 ECT', '11:45 ECT', '16:45 ECT', '19:30 ECT (+ Cuenca en 60s)'],
     },
     videos: {
       releaseHttpStatus: videosStatus,
