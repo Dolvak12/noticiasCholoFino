@@ -312,7 +312,7 @@ export class EditorialCardGenerator implements MediaProvider {
                           type: 'div',
                           props: {
                             style: { fontSize: '21px', color: '#94a3b8', fontWeight: 700 },
-                            children: `Fuente: ${input.sourceName} · ${input.publishedLabel}`,
+                            children: `Cholofino Noticias · ${input.zone} · ${input.publishedLabel}`,
                           },
                         },
                         {
@@ -541,7 +541,7 @@ export class EditorialCardGenerator implements MediaProvider {
                           type: 'div',
                           props: {
                             style: { fontSize: '23px', color: '#94a3b8', fontWeight: 700 },
-                            children: `Fuente: ${input.sourceName} · ${input.publishedLabel}`,
+                            children: `Cholofino Noticias · ${input.zone} · ${input.publishedLabel}`,
                           },
                         },
                         {

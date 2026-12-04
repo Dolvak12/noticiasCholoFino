@@ -80,8 +80,10 @@ async function main() {
     title: fm.title,
     sourceName: fm.sourceName,
     tags: fm.tags,
+    locationQuery: fm.locationLabel,
     webPublicDir: WEB_PUBLIC_DIR,
     repoRoot: REPO_ROOT,
+    dryRun: true,
   });
 
   const coverFromFm = fm.coverImage.startsWith('/images/')
@@ -105,6 +107,7 @@ async function main() {
     sourceName: fm.sourceName,
     primaryPhotoPath: primary,
     secondaryPhotoPath: visuals.secondaryPhotoPath,
+    tertiaryPhotoPath: visuals.tertiaryPhotoPath,
     voice: args.voice,
   });
 

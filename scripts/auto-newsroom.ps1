@@ -90,7 +90,7 @@ if ($DryRun) {
 Invoke-NativeStep "validate" { npm run validate }
 Invoke-NativeStep "build" { npm run build }
 
-Invoke-NativeStep "git add" { git add apps/web/src/content/news apps/web/public/images/news data/published-index.json }
+Invoke-NativeStep "git add" { git add apps/web/src/content/news apps/web/public/images/news data/published-index.json data/used-images.json }
 
 $prevEapDiff = $ErrorActionPreference
 $ErrorActionPreference = "Continue"

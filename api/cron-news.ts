@@ -39,11 +39,86 @@ function yamlScalar(v: string): string {
 const ECUADOR_GEO_REGEX =
   /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|cuencan[oa]s?)\b/i;
 
-function isEcuadorRelevant(text: string): boolean {
-  const normalized = text
+const CUENCA_AZUAY_REGEX =
+  /\b(cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|gualaceo|paute|sigsig|giron|santa isabel|ponce enriquez|chordeleg|nabon|ona|san fernando|pucara|guachapala|el pan|sevilla de oro|banos|ricaurte|sayausi|totoracocha|yanuncay|monay|challuabamba|el valle|san joaquin|tarqui|cumbe|nulti|paccha|llacao|sinincay|sidcay|turi|parque calderon|cajas|molleturo|austro|tomebamba|etapa|emov|centrosur|tranvia|deportivo cuenca|ucuenca|prefectura del azuay|alcaldia de cuenca)\b/gi;
+
+const HIGH_IMPACT_EC_REGEX =
+  /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|decreto ejecutivo|estado de excepcion|asamblea nacional|presidencia de la republica|elecciones|seleccion de ecuador|ligapro|combustibles|gasolina|subsidio|alerta sanitaria)\b/i;
+
+const OTHER_CITY_LOCAL_REGEX =
+  /\b(en quito|municipio de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en portoviejo)\b/i;
+
+const BOILERPLATE_CRON_REGEX =
+  /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa nro|actas de sesion ordinaria|infima cuantia)\b/i;
+
+function normalizeMatch(text: string): string {
+  return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
-  return ECUADOR_GEO_REGEX.test(normalized);
+}
+
+function isEcuadorRelevant(text: string): boolean {
+  return ECUADOR_GEO_REGEX.test(normalizeMatch(text));
+}
+
+function scoreLocalRelevance(title: string, body: string, defaultZone: string): number {
+  const norm = normalizeMatch(`${title} ${body.slice(0, 800)}`);
+  const matches = norm.match(CUENCA_AZUAY_REGEX);
+  let score = matches ? new Set(matches.map((m) => m.toLowerCase())).size * 2 : 0;
+  if (defaultZone === 'Cuenca' || defaultZone === 'Azuay') score += 2;
+  return score;
+}
+
+function isCronCandidateAllowed(title: string, body: string, defaultZone: string): boolean {
+  const combined = `${title} ${body.slice(0, 800)}`;
+  const norm = normalizeMatch(combined);
+  if (BOILERPLATE_CRON_REGEX.test(norm)) return false;
+  if (scoreLocalRelevance(title, body, defaultZone) >= 2) return true;
+  if (!isEcuadorRelevant(combined)) return false;
+  if (OTHER_CITY_LOCAL_REGEX.test(norm)) return false;
+  return HIGH_IMPACT_EC_REGEX.test(norm);
+}
+
+async function findRotatedCronFallback(
+  githubRepo: string,
+  githubToken: string,
+  cat: string,
+  existingArticleNames: Set<string>
+): Promise<{ webCover: string; fbCard: string }> {
+  const defaultPair = {
+    webCover: `/images/fallbacks/${cat}.webp`,
+    fbCard: `/images/fallbacks/${cat}.jpg`,
+  };
+  try {
+    const res = await fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/public/images/news`, {
+      signal: AbortSignal.timeout(4500),
+      headers: {
+        Authorization: `Bearer ${githubToken}`,
+        'User-Agent': 'CholofinoCron/8.4',
+        Accept: 'application/vnd.github+json',
+      },
+    });
+    if (!res.ok) return defaultPair;
+    const files = (await res.json()) as Array<{ name?: string }>;
+    const covers = files
+      .map((f) => f.name || '')
+      .filter((n) => n.endsWith('-cover.webp'))
+      .reverse();
+    const fbSet = new Set(files.map((f) => f.name || '').filter((n) => n.endsWith('-fb.jpg')));
+    const recentSlugPrefix = Array.from(existingArticleNames).slice(-6).join(' ');
+    const chosen = covers.find((c) => {
+      const slug = c.replace(/-cover\.webp$/, '');
+      return fbSet.has(`${slug}-fb.jpg`) && !recentSlugPrefix.includes(slug.slice(0, 24));
+    }) || covers[0];
+    if (!chosen) return defaultPair;
+    const slug = chosen.replace(/-cover\.webp$/, '');
+    return {
+      webCover: `/images/news/${chosen}`,
+      fbCard: fbSet.has(`${slug}-fb.jpg`) ? `/images/news/${slug}-fb.jpg` : defaultPair.fbCard,
+    };
+  } catch {
+    return defaultPair;
+  }
 }
 
 function clampPublishedIso(rawDate?: string): string {
@@ -332,8 +407,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const [
       vozPosts,
       mercurioPosts,
+      codigoPosts,
+      nuevoTiempoPosts,
+      bingCuencaPosts,
       unsionPosts,
       presidenciaPosts,
+      elUniversoPosts,
       comercioPosts,
       studioFutbolPosts,
       existingFilesRes,
@@ -348,10 +427,26 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         'Diario El Mercurio (Cuenca)',
         'Cuenca'
       ),
+      fetchWpPosts(
+        'https://www.codigocuenca.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+        'Código Cuenca',
+        'Cuenca'
+      ),
+      fetchRssPosts('https://www.elnuevotiempo.com/feed/', 'Diario El Nuevo Tiempo (Cuenca)', 'Cuenca'),
+      fetchRssPosts(
+        'https://www.bing.com/news/search?q=Cuenca+Azuay+Ecuador&format=rss&mkt=es-XL',
+        'Medios de Cuenca y Azuay',
+        'Cuenca'
+      ),
       fetchRssPosts('https://unsion.tv/feed/', 'Unsión TV Cuenca', 'Cuenca'),
       fetchRssPosts(
         'https://www.presidencia.gob.ec/feed/',
         'Presidencia de la República del Ecuador',
+        'Ecuador'
+      ),
+      fetchRssPosts(
+        'https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml',
+        'Diario El Universo',
         'Ecuador'
       ),
       fetchRssPosts('https://www.elcomercio.com/feed/', 'Diario El Comercio', 'Quito'),
@@ -376,8 +471,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const candidates = [
       ...vozPosts,
       ...mercurioPosts,
+      ...codigoPosts,
+      ...nuevoTiempoPosts,
+      ...bingCuencaPosts,
       ...unsionPosts,
       ...presidenciaPosts,
+      ...elUniversoPosts,
       ...comercioPosts,
       ...studioFutbolPosts,
     ]
@@ -386,9 +485,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           p.title.length >= 18 &&
           p.link.startsWith('http') &&
           p.body.length >= 160 &&
-          isEcuadorRelevant(`${p.title} ${p.body.slice(0, 600)}`)
+          isCronCandidateAllowed(p.title, p.body, p.defaultZone)
       )
-      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+      .sort((a, b) => {
+        const aLocal = scoreLocalRelevance(a.title, a.body, a.defaultZone) >= 2 ? 1 : 0;
+        const bLocal = scoreLocalRelevance(b.title, b.body, b.defaultZone) >= 2 ? 1 : 0;
+        if (aLocal !== bLocal) return bLocal - aLocal;
+        return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+      });
 
     const chosen = candidates.find((c) => {
       const datePrefix = c.publishedAt.slice(0, 10);
@@ -455,6 +559,8 @@ Texto: ${chosen.body}`;
       ? parsed.zone
       : 'Cuenca';
 
+    const rotatedImages = await findRotatedCronFallback(githubRepo, githubToken!, cat, existingNames);
+
     const mdLines = [
       '---',
       `id: ${slug.slice(-16)}`,
@@ -469,8 +575,8 @@ Texto: ${chosen.body}`;
       `sourceName: ${yamlScalar(chosen.sourceName)}`,
       `sourceUrl: ${chosen.link}`,
       'sourceType: verified-media',
-      `coverImage: /images/fallbacks/${cat}.webp`,
-      `fbCardImage: /images/fallbacks/${cat}.jpg`,
+      `coverImage: ${rotatedImages.webCover}`,
+      `fbCardImage: ${rotatedImages.fbCard}`,
       `imageCredit: ${yamlScalar(`Archivo editorial Cholofino · Fuente: ${chosen.sourceName}`)}`,
       'keyPoints:',
       ...(parsed.keyPoints || []).slice(0, 4).map((k) => `  - ${yamlScalar(k.slice(0, 175))}`),

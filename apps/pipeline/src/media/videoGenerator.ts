@@ -10,12 +10,15 @@ import sharp from 'sharp';
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
+const EDGE_TTS_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_edge.py');
 const PIPER_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_piper.py');
 const ASSETS_DIR = resolve(PIPELINE_ROOT, 'assets');
 const CACHED_OUTRO_PATH = resolve(ASSETS_DIR, 'outro-cholofino.mp3');
+export const NEWS_BED_PATH = resolve(ASSETS_DIR, 'news-bed.mp3');
+export const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 
 export const CHOLOFINO_OUTRO_TEXT =
-  'Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.';
+  'Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace.';
 
 export interface VideoGenerateInput {
   repoRoot: string;
@@ -31,6 +34,7 @@ export interface VideoGenerateInput {
   sourceName: string;
   primaryPhotoPath: string;
   secondaryPhotoPath: string;
+  tertiaryPhotoPath?: string;
   voice?: string;
 }
 
@@ -125,21 +129,21 @@ export async function renderTickerStripPng(
   fonts: LoadedFonts
 ): Promise<void> {
   const clean = cleanSatoriText(tickerText).toUpperCase();
-  const width = Math.max(2200, clean.length * 19 + 240);
+  const width = Math.max(2200, clean.length * 18 + 260);
   await renderSatoriPng(
     {
       type: 'div',
       props: {
         style: {
           width: `${width}px`,
-          height: '68px',
+          height: '58px',
           display: 'flex',
           alignItems: 'center',
-          padding: '0 40px',
+          padding: '0 36px',
           fontFamily: 'Outfit',
-          fontSize: '25px',
+          fontSize: '23px',
           fontWeight: 700,
-          letterSpacing: '0.09em',
+          letterSpacing: '0.08em',
           color: '#F8FAFC',
           backgroundColor: 'transparent',
         },
@@ -150,7 +154,7 @@ export async function renderTickerStripPng(
               style: {
                 display: 'flex',
                 alignItems: 'center',
-                gap: '22px',
+                gap: '20px',
                 whiteSpace: 'nowrap',
               },
               children: [
@@ -160,9 +164,9 @@ export async function renderTickerStripPng(
                     style: {
                       backgroundColor: '#DC2626',
                       color: '#FFFFFF',
-                      padding: '6px 14px',
+                      padding: '5px 13px',
                       borderRadius: '6px',
-                      fontSize: '20px',
+                      fontSize: '18px',
                     },
                     children: 'EN VIVO · CUENCA',
                   },
@@ -183,7 +187,7 @@ export async function renderTickerStripPng(
     outPath,
     fonts,
     width,
-    68
+    58
   );
 }
 
@@ -191,7 +195,7 @@ export async function renderProgressBarPng(outPath: string): Promise<void> {
   await sharp({
     create: {
       width: 1080,
-      height: 10,
+      height: 8,
       channels: 4,
       background: { r: 220, g: 38, b: 38, alpha: 1 },
     },
@@ -201,6 +205,7 @@ export async function renderProgressBarPng(outPath: string): Promise<void> {
 }
 
 export function generateSegmentedCaptionsAss(segments: CaptionSegment[], outAssPath: string): void {
+  // BorderStyle=1 (contorno + sombra limpia, sin caja opaca pesada), chunks virales de 3 palabras
   const header = `[Script Info]
 Title: Cholofino Broadcast Captions
 ScriptType: v4.00+
@@ -211,7 +216,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial,46,&H0024BFFB,&H00FFFFFF,&H00000000,&HAA0B1120,-1,0,0,0,100,100,0,0,3,10,0,2,80,80,225,1
+Style: Default,Arial,54,&H0024BFFB,&H00FFFFFF,&H00120A06,&H00000000,-1,0,0,0,100,100,0.5,0,1,5,3,2,72,72,235,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -242,16 +247,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const usableDuration = Math.max(0.8, seg.end - seg.start);
     let cursor = seg.start;
 
-    for (let i = 0; i < rawWords.length; i += 4) {
-      const chunkWords = rawWords.slice(i, i + 4);
-      const chunkWeights = weights.slice(i, i + 4);
+    for (let i = 0; i < rawWords.length; i += 3) {
+      const chunkWords = rawWords.slice(i, i + 3);
+      const chunkWeights = weights.slice(i, i + 3);
       const chunkWeight = chunkWeights.reduce((a, b) => a + b, 0);
       const chunkDur = (chunkWeight / totalWeight) * usableDuration;
       const start = cursor;
       const end = Math.min(seg.end, cursor + chunkDur);
       cursor = end;
 
-      const lineCs = Math.max(40, Math.round((end - start) * 100));
+      const lineCs = Math.max(35, Math.round((end - start) * 100));
       let usedCs = 0;
       const karaokeParts = chunkWords.map((word, wIdx) => {
         const cleanW = word.replace(/\{|\}/g, '').toUpperCase();
@@ -373,6 +378,9 @@ function synthesizeWithWindowsSapi(
   tag: string,
   outMp3Path: string
 ): void {
+  if (process.platform !== 'win32') {
+    throw new Error('Windows SAPI5 no está disponible en Linux');
+  }
   const rawWav = resolve(workDir, `sapi-${tag}.wav`);
   const psCommand = `
     Add-Type -AssemblyName System.Speech;
@@ -404,15 +412,17 @@ export async function synthesizeSpeechClip(
   const cleanText = cleanNarrationForTts(text);
   writeFileSync(scriptPath, cleanText, 'utf-8');
 
+  // 1. Gemini TTS (voz de estudio natural sin bloqueos)
   const okGemini = await synthesizeWithGeminiTts(cleanText, voice, workDir, tag, outMp3Path);
   if (okGemini && existsSync(outMp3Path)) {
     return 'gemini-tts-ecuador';
   }
 
+  // 2. Piper TTS neuronal 100% offline (cero límites de cuota o red)
   try {
     const piperWav = resolve(workDir, `piper-${tag}.wav`);
     execFileSync(
-      'python',
+      PYTHON_BIN,
       [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--out-wav', piperWav],
       { stdio: 'pipe', env: process.env }
     );
@@ -438,7 +448,29 @@ export async function synthesizeSpeechClip(
       if (existsSync(outMp3Path)) return 'piper-tts-offline';
     }
   } catch {
-    // Fallback a SAPI5 local
+    // Fallback a Edge TTS / SAPI5 local
+  }
+
+  // 3. Edge TTS (si la red Microsoft no devuelve 403)
+  if (existsSync(EDGE_TTS_SCRIPT_PATH)) {
+    try {
+      const edgeRaw = resolve(workDir, `edge-${tag}.mp3`);
+      execFileSync(
+        PYTHON_BIN,
+        [EDGE_TTS_SCRIPT_PATH, '--text-file', scriptPath, '--voice', voice, '--out-mp3', edgeRaw],
+        { stdio: 'pipe', env: process.env, timeout: 15000 }
+      );
+      if (existsSync(edgeRaw)) {
+        execFileSync(
+          'ffmpeg',
+          ['-y', '-i', edgeRaw, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
+          { stdio: 'pipe' }
+        );
+        if (existsSync(outMp3Path)) return `edge-tts-${voice.startsWith('es-EC-') ? voice : 'es-EC-LuisNeural'}`;
+      }
+    } catch {
+      // Continuar a SAPI5
+    }
   }
 
   synthesizeWithWindowsSapi(scriptPath, workDir, tag, outMp3Path);
@@ -486,11 +518,11 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
             style: {
               display: 'flex',
               alignItems: 'center',
-              gap: '16px',
-              backgroundColor: 'rgba(11, 17, 32, 0.90)',
-              padding: '14px 22px',
-              borderRadius: '16px',
-              border: '2px solid rgba(251, 191, 36, 0.35)',
+              gap: '14px',
+              backgroundColor: 'rgba(8, 13, 26, 0.84)',
+              padding: '10px 18px',
+              borderRadius: '14px',
+              border: '1.5px solid rgba(251, 191, 36, 0.42)',
             },
             children: [
               ...(logoDataUri
@@ -499,9 +531,9 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
                       type: 'img',
                       props: {
                         src: logoDataUri,
-                        width: 56,
-                        height: 56,
-                        style: { width: '56px', height: '56px', borderRadius: '12px' },
+                        width: 48,
+                        height: 48,
+                        style: { width: '48px', height: '48px', borderRadius: '10px' },
                       },
                     },
                   ]
@@ -516,7 +548,7 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
                       props: {
                         style: {
                           fontFamily: 'Playfair Display',
-                          fontSize: '30px',
+                          fontSize: '27px',
                           fontWeight: 700,
                           color: '#FFFFFF',
                           letterSpacing: '0.04em',
@@ -528,7 +560,7 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
                       type: 'div',
                       props: {
                         style: {
-                          fontSize: '14px',
+                          fontSize: '13px',
                           fontWeight: 700,
                           color: '#FBBF24',
                           letterSpacing: '0.14em',
@@ -546,7 +578,7 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
         {
           type: 'div',
           props: {
-            style: { display: 'flex', alignItems: 'center', gap: '10px' },
+            style: { display: 'flex', alignItems: 'center', gap: '8px' },
             children: [
               ...(stepLabel
                 ? [
@@ -554,12 +586,12 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
                       type: 'div',
                       props: {
                         style: {
-                          backgroundColor: 'rgba(11, 17, 32, 0.88)',
+                          backgroundColor: 'rgba(8, 13, 26, 0.82)',
                           color: '#FBBF24',
-                          border: '2px solid rgba(251, 191, 36, 0.45)',
-                          padding: '12px 16px',
-                          borderRadius: '12px',
-                          fontSize: '21px',
+                          border: '1.5px solid rgba(251, 191, 36, 0.45)',
+                          padding: '10px 14px',
+                          borderRadius: '10px',
+                          fontSize: '19px',
                           fontWeight: 700,
                         },
                         children: stepLabel,
@@ -571,11 +603,11 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
                 type: 'div',
                 props: {
                   style: {
-                    backgroundColor: '#B91C1C',
+                    backgroundColor: '#DC2626',
                     color: '#FFFFFF',
-                    padding: '12px 20px',
-                    borderRadius: '12px',
-                    fontSize: '22px',
+                    padding: '10px 16px',
+                    borderRadius: '10px',
+                    fontSize: '19px',
                     fontWeight: 700,
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
@@ -591,11 +623,193 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
   };
 }
 
+export interface ComposeBroadcastVideoParams {
+  workDir: string;
+  outMp4Path: string;
+  d1: number;
+  d2: number;
+  d3: number;
+  d4: number;
+  xf: number;
+  o1: number;
+  o2: number;
+  o3: number;
+  totalDuration: number;
+  /** Si true, bg2 usa zoompan sobre foto completa (digest); si false, pan suave horizontal sobre foto difuminada */
+  zoomScene2?: boolean;
+}
+
 /**
- * Renderiza un Reel/Video vertical broadcast 1080x1920 (9:16) con:
- * - Locución limpia sin instrucciones habladas y cierre institucional cacheado
- * - 4 escenas dinámicas con fondos fotográficos, transiciones xfade y cama sonora sutil
- * - Marca de agua permanente Sombrero Andino Minimal y subtítulos quemados sincronizados
+ * Ensambla 4 escenas broadcast 1080x1920 (25 fps, veryfast) con:
+ * - Movimiento continuo en las 4 escenas
+ * - Transiciones dinámicas slideleft / wipeleft / smoothleft
+ * - Onda de voz en vivo (showwaves), barra de progreso superior, cintillo inferior y karaoke viral
+ * - Música real libre de derechos (assets/news-bed.mp3) mezclada con loudnorm -16 LUFS
+ */
+export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
+  const fps = 25;
+  const f1 = Math.max(25, Math.round(p.d1 * fps));
+  const f2 = Math.max(25, Math.round(p.d2 * fps));
+  const f3 = Math.max(25, Math.round(p.d3 * fps));
+  const totalSecStr = p.totalDuration.toFixed(2);
+  const fadeOutStart = Math.max(0.5, p.totalDuration - 1.4).toFixed(2);
+  const hasRealBed = existsSync(NEWS_BED_PATH);
+
+  const scene2Motion = p.zoomScene2
+    ? `[2:v]zoompan=z='min(zoom+0.0008,1.11)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f2}:s=1080x1920:fps=${fps},format=rgba[bg2]`
+    : `[2:v]crop=1080:1920:x='(iw-1080)*t/${p.d2.toFixed(2)}':y=0,fps=${fps},format=rgba[bg2]`;
+
+  const bedMixFilter = hasRealBed
+    ? `[9:a]aresample=24000,volume=0.14,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`
+    : `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`;
+
+  const filterComplex = [
+    `[0:v]zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f1}:s=1080x1920:fps=${fps},format=rgba[bg1]`,
+    `[bg1][1:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v1]`,
+    scene2Motion,
+    `[bg2][3:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v2]`,
+    `[4:v]zoompan=z='max(1.0,1.12-0.0008*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f3}:s=1080x1920:fps=${fps},format=rgba[bg3]`,
+    `[bg3][5:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v3]`,
+    `[6:v]crop=1080:1920:x='(iw-1080)*(1-t/${p.d4.toFixed(2)})':y=0,fps=${fps},format=rgba[bg4]`,
+    `[bg4][7:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v4]`,
+    `[v1][v2]xfade=transition=slideleft:duration=${p.xf.toFixed(2)}:offset=${p.o1.toFixed(2)}[x12]`,
+    `[x12][v3]xfade=transition=wipeleft:duration=${p.xf.toFixed(2)}:offset=${p.o2.toFixed(2)}[x123]`,
+    `[x123][v4]xfade=transition=smoothleft:duration=${p.xf.toFixed(2)}:offset=${p.o3.toFixed(2)},drawbox=x=40:y=1788:w=256:h=56:color=0x080D1A@0.72:t=fill,drawbox=x=0:y=1862:w=1080:h=58:color=0x080D1A@0.92:t=fill[basev]`,
+    `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr},aresample=24000,asplit[sp1][sp2]`,
+    `[sp2]showwaves=s=240x44:mode=cline:colors=0xFBBF24@0.94:rate=${fps},format=rgba[wave]`,
+    `[basev][wave]overlay=x=48:y=1794:shortest=1[wavev]`,
+    `[wavev][10:v]overlay=x='1080-mod(t*145,1080+w)':y=1862:shortest=1[tickv]`,
+    `[tickv][11:v]overlay=x='-1080+1080*(t/${totalSecStr})':y=0:shortest=1,ass=subtitles.ass,format=yuv420p[vout]`,
+    bedMixFilter,
+    `[sp1][bed]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[aout]`,
+  ].join(';');
+
+  const bedInputs = hasRealBed
+    ? ['-stream_loop', '-1', '-t', totalSecStr, '-i', NEWS_BED_PATH]
+    : [
+        '-f',
+        'lavfi',
+        '-t',
+        totalSecStr,
+        '-i',
+        'aevalsrc=0.14*sin(2*PI*110*t)+0.09*sin(2*PI*164.81*t):s=24000:c=mono',
+      ];
+
+  const scene2Inputs = p.zoomScene2
+    ? ['-i', 'bg2.jpg', '-loop', '1', '-framerate', String(fps), '-t', p.d2.toFixed(2), '-i', 'overlay2.png']
+    : [
+        '-loop',
+        '1',
+        '-framerate',
+        String(fps),
+        '-t',
+        p.d2.toFixed(2),
+        '-i',
+        'bg2_blur.jpg',
+        '-loop',
+        '1',
+        '-framerate',
+        String(fps),
+        '-t',
+        p.d2.toFixed(2),
+        '-i',
+        'overlay2.png',
+      ];
+
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-i',
+      'bg1.jpg',
+      '-loop',
+      '1',
+      '-framerate',
+      String(fps),
+      '-t',
+      p.d1.toFixed(2),
+      '-i',
+      'overlay1.png',
+      ...scene2Inputs,
+      '-i',
+      'bg3.jpg',
+      '-loop',
+      '1',
+      '-framerate',
+      String(fps),
+      '-t',
+      p.d3.toFixed(2),
+      '-i',
+      'overlay3.png',
+      '-loop',
+      '1',
+      '-framerate',
+      String(fps),
+      '-t',
+      p.d4.toFixed(2),
+      '-i',
+      'bg4_blur.jpg',
+      '-loop',
+      '1',
+      '-framerate',
+      String(fps),
+      '-t',
+      p.d4.toFixed(2),
+      '-i',
+      'overlay4.png',
+      '-i',
+      'voice.mp3',
+      ...bedInputs,
+      '-loop',
+      '1',
+      '-framerate',
+      String(fps),
+      '-t',
+      totalSecStr,
+      '-i',
+      'ticker.png',
+      '-loop',
+      '1',
+      '-framerate',
+      String(fps),
+      '-t',
+      totalSecStr,
+      '-i',
+      'progress.png',
+      '-filter_complex',
+      filterComplex,
+      '-map',
+      '[vout]',
+      '-map',
+      '[aout]',
+      '-c:v',
+      'libx264',
+      '-preset',
+      'veryfast',
+      '-crf',
+      '23',
+      '-pix_fmt',
+      'yuv420p',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '128k',
+      '-movflags',
+      '+faststart',
+      p.outMp4Path,
+    ],
+    {
+      cwd: p.workDir,
+      stdio: 'inherit',
+    }
+  );
+}
+
+/**
+ * Renderiza un Reel/Video Broadcast Pro 1080x1920 (9:16):
+ * - Fotografía limpia protagonista, degradado cinematográfico y movimiento continuo en las 4 escenas
+ * - Voz neuronal ecuatoriana (es-EC-LuisNeural), música broadcast real y onda de audio showwaves
+ * - Transiciones slideleft/wipeleft/smoothleft, subtítulos virales 3 palabras y cintillo discreto
  */
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
   const voice = input.voice || process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
@@ -612,7 +826,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const combinedVoiceFile = resolve(workDir, 'voice.mp3');
   const assFile = resolve(workDir, 'subtitles.ass');
 
-  // 1. Sintetizar cuerpo de noticia (SOLO texto puro de locución, nunca instrucciones)
+  // 1. Sintetizar locución
   const usedVoiceLabel = await synthesizeSpeechClip(
     bodyNarration,
     voice,
@@ -621,7 +835,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     bodyAudioFile
   );
 
-  // 2. Reutilizar o generar una sola vez el cierre de marca Cholofino
+  // 2. Reutilizar o generar cierre de marca
   if (!existsSync(CACHED_OUTRO_PATH)) {
     await synthesizeSpeechClip(outroNarration, voice, workDir, 'outro', CACHED_OUTRO_PATH);
   }
@@ -629,9 +843,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
   const bodyDuration = probeAudioDuration(bodyAudioFile);
   const outroDuration = probeAudioDuration(outroWorkFile);
-  const pauseSec = 0.25;
+  const pauseSec = 0.22;
 
-  // Concatenar cuerpo + pausa breve + cierre con formato uniforme 24kHz mono
   execFileSync(
     'ffmpeg',
     [
@@ -663,18 +876,18 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     { stdio: 'pipe' }
   );
 
-  // 3. Subtítulos sincronizados exactamente con cada segmento hablado
+  // 3. Subtítulos sincronizados
   const outroStart = bodyDuration + pauseSec;
   generateSegmentedCaptionsAss(
     [
-      { text: bodyNarration, start: 0.12, end: Math.max(1.0, bodyDuration - 0.05) },
+      { text: bodyNarration, start: 0.08, end: Math.max(1.0, bodyDuration - 0.05) },
       { text: outroNarration, start: outroStart, end: outroStart + outroDuration },
     ],
     assFile
   );
 
-  // 4. Calibrar duraciones exactas de 4 escenas compensando xfade (0.40s)
-  const xf = 0.4;
+  // 4. Duraciones de 4 escenas compensando xfade (0.36s)
+  const xf = 0.36;
   const bodyTargetTotal = outroStart + 3 * xf;
   const d1 = Number((bodyTargetTotal * 0.28).toFixed(2));
   const d2 = Number((bodyTargetTotal * 0.39).toFixed(2));
@@ -691,43 +904,53 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   let logoSmallUri = '';
   let logoLargeUri = '';
   if (existsSync(logoPath)) {
-    const sBuf = await sharp(logoPath).resize(56, 56).png().toBuffer();
-    const lBuf = await sharp(logoPath).resize(260, 260).png().toBuffer();
+    const sBuf = await sharp(logoPath).resize(48, 48).png().toBuffer();
+    const lBuf = await sharp(logoPath).resize(240, 240).png().toBuffer();
     logoSmallUri = `data:image/png;base64,${sBuf.toString('base64')}`;
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
   }
 
-  // Preparar fondos 1080x1920 para TODAS las escenas (nunca negro plano)
+  // 3 fotos distintas para las escenas 1, 2 y 3 (nunca repetir la misma foto si hay otra)
+  const photo1 = input.primaryPhotoPath;
+  const photo2 =
+    input.secondaryPhotoPath && existsSync(input.secondaryPhotoPath)
+      ? input.secondaryPhotoPath
+      : photo1;
+  const photo3 =
+    input.tertiaryPhotoPath && existsSync(input.tertiaryPhotoPath)
+      ? input.tertiaryPhotoPath
+      : photo2;
+
   const bg1Path = resolve(workDir, 'bg1.jpg');
   const bg2Path = resolve(workDir, 'bg2_blur.jpg');
   const bg3Path = resolve(workDir, 'bg3.jpg');
   const bg4Path = resolve(workDir, 'bg4_blur.jpg');
 
-  await sharp(input.primaryPhotoPath)
+  await sharp(photo1)
     .resize(1240, 2200, { fit: 'cover', position: 'attention' })
     .jpeg({ quality: 88 })
     .toFile(bg1Path);
 
-  await sharp(input.primaryPhotoPath)
-    .resize(1080, 1920, { fit: 'cover', position: 'attention' })
-    .blur(18)
-    .modulate({ brightness: 0.32, saturation: 0.85 })
+  await sharp(photo2)
+    .resize(1260, 1920, { fit: 'cover', position: 'attention' })
+    .blur(7)
+    .modulate({ brightness: 0.44, saturation: 0.92 })
     .jpeg({ quality: 86 })
     .toFile(bg2Path);
 
-  await sharp(input.secondaryPhotoPath)
+  await sharp(photo3)
     .resize(1240, 2200, { fit: 'cover', position: 'attention' })
     .jpeg({ quality: 88 })
     .toFile(bg3Path);
 
-  await sharp(input.secondaryPhotoPath)
-    .resize(1080, 1920, { fit: 'cover', position: 'attention' })
-    .blur(20)
-    .modulate({ brightness: 0.25, saturation: 0.8 })
+  await sharp(photo1)
+    .resize(1240, 1920, { fit: 'cover', position: 'attention' })
+    .blur(16)
+    .modulate({ brightness: 0.28, saturation: 0.85 })
     .jpeg({ quality: 86 })
     .toFile(bg4Path);
 
-  // Escena 1: Overlay titular gancho
+  // Escena 1: Foto protagonista + lower-third cinematográfico Breaking News
   const overlay1Path = resolve(workDir, 'overlay1.png');
   await renderSatoriPng(
     {
@@ -739,24 +962,22 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '80px 56px 380px',
+          padding: '68px 48px 360px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(11,17,32,0.58) 0%, rgba(11,17,32,0.06) 32%, rgba(11,17,32,0.88) 78%, rgba(11,17,32,0.96) 100%)',
+            'linear-gradient(180deg, rgba(8,13,26,0.52) 0%, rgba(8,13,26,0.02) 28%, rgba(8,13,26,0.08) 54%, rgba(8,13,26,0.88) 82%, rgba(8,13,26,0.96) 100%)',
         },
         children: [
-          watermarkHeader(logoSmallUri, `${input.zone} | ${input.badge}`, '1/3'),
+          watermarkHeader(logoSmallUri, `${input.badge} · ${input.zone}`, '1/3'),
           {
             type: 'div',
             props: {
               style: {
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '18px',
-                backgroundColor: 'rgba(11, 17, 32, 0.82)',
+                gap: '16px',
                 borderLeft: '10px solid #DC2626',
-                borderRadius: '20px',
-                padding: '32px 34px',
+                paddingLeft: '28px',
               },
               children: [
                 {
@@ -765,16 +986,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                     style: {
                       display: 'flex',
                       alignSelf: 'flex-start',
-                      backgroundColor: '#DC2626',
-                      color: '#FFFFFF',
-                      padding: '8px 18px',
+                      backgroundColor: '#FBBF24',
+                      color: '#080D1A',
+                      padding: '7px 16px',
                       borderRadius: '8px',
-                      fontSize: '21px',
+                      fontSize: '20px',
                       fontWeight: 700,
                       letterSpacing: '0.09em',
                       textTransform: 'uppercase',
                     },
-                    children: cleanSatoriText(input.categoryLabel),
+                    children: cleanSatoriText(`${input.categoryLabel} · ${input.zone}`),
                   },
                 },
                 {
@@ -782,10 +1003,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   props: {
                     style: {
                       fontFamily: 'Playfair Display',
-                      fontSize: input.title.length > 82 ? '52px' : '60px',
+                      fontSize: input.title.length > 82 ? '52px' : '62px',
                       fontWeight: 700,
-                      lineHeight: 1.12,
+                      lineHeight: 1.11,
                       color: '#FFFFFF',
+                      textShadow: '0 4px 18px rgba(0,0,0,0.65)',
                     },
                     children: cleanSatoriText(input.title),
                   },
@@ -800,7 +1022,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     fonts
   );
 
-  // Escena 2: Overlay "EN 3 CLAVES" centrado sin vacío muerto sobre fondo fotográfico difuminado
+  // Escena 2: 3 tarjetas glassmorphic limpias dejando respirar el fondo animado
   const overlay2Path = resolve(workDir, 'overlay2.png');
   const keys = input.keyPoints.slice(0, 3);
   await renderSatoriPng(
@@ -813,11 +1035,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'flex-start',
-          gap: '42px',
-          padding: '80px 56px 380px',
+          gap: '34px',
+          padding: '68px 48px 340px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(11,17,32,0.72) 0%, rgba(11,17,32,0.62) 55%, rgba(11,17,32,0.92) 100%)',
+            'linear-gradient(180deg, rgba(8,13,26,0.58) 0%, rgba(8,13,26,0.34) 55%, rgba(8,13,26,0.86) 100%)',
         },
         children: [
           watermarkHeader(logoSmallUri, 'EN 3 CLAVES', '2/3'),
@@ -827,8 +1049,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               style: {
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '26px',
-                marginTop: '24px',
+                gap: '22px',
+                marginTop: '18px',
               },
               children: [
                 {
@@ -837,9 +1059,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                     style: {
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '10px',
+                      gap: '8px',
                       borderBottom: '4px solid #DC2626',
-                      paddingBottom: '18px',
+                      paddingBottom: '14px',
                     },
                     children: [
                       {
@@ -847,7 +1069,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                         props: {
                           style: {
                             fontFamily: 'Playfair Display',
-                            fontSize: '48px',
+                            fontSize: '46px',
                             fontWeight: 700,
                             color: '#FBBF24',
                           },
@@ -858,9 +1080,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: '26px',
+                            fontSize: '24px',
                             fontWeight: 400,
-                            color: '#CBD5E1',
+                            color: '#E2E8F0',
                           },
                           children: cleanSatoriText(`${input.zone} · ${input.categoryLabel}`),
                         },
@@ -874,24 +1096,24 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                     style: {
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '24px',
-                      backgroundColor: 'rgba(15, 23, 42, 0.88)',
-                      border: '2px solid rgba(255, 255, 255, 0.14)',
-                      borderLeft: '10px solid #DC2626',
-                      borderRadius: '20px',
-                      padding: '32px 30px',
+                      gap: '22px',
+                      backgroundColor: 'rgba(11, 17, 32, 0.74)',
+                      border: '2px solid rgba(255, 255, 255, 0.18)',
+                      borderLeft: '8px solid #DC2626',
+                      borderRadius: '18px',
+                      padding: '28px 28px',
                     },
                     children: [
                       {
                         type: 'div',
                         props: {
                           style: {
-                            width: '56px',
-                            height: '56px',
-                            borderRadius: '28px',
+                            width: '52px',
+                            height: '52px',
+                            borderRadius: '26px',
                             backgroundColor: '#DC2626',
                             color: '#FFFFFF',
-                            fontSize: '28px',
+                            fontSize: '26px',
                             fontWeight: 700,
                             display: 'flex',
                             alignItems: 'center',
@@ -905,8 +1127,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: '33px',
-                            lineHeight: 1.34,
+                            fontSize: '32px',
+                            lineHeight: 1.32,
                             color: '#F8FAFC',
                             fontWeight: 400,
                             flex: 1,
@@ -927,7 +1149,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     fonts
   );
 
-  // Escena 3: Contexto visual + fuente verificada
+  // Escena 3: Contexto visual limpio (foto 3 / mapa OSM) + lower-third minimalista sin caja grande de fuente
   const overlay3Path = resolve(workDir, 'overlay3.png');
   await renderSatoriPng(
     {
@@ -939,38 +1161,35 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '80px 56px 380px',
+          padding: '68px 48px 360px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(11,17,32,0.52) 0%, rgba(11,17,32,0.08) 36%, rgba(11,17,32,0.88) 80%, rgba(11,17,32,0.96) 100%)',
+            'linear-gradient(180deg, rgba(8,13,26,0.48) 0%, rgba(8,13,26,0.02) 32%, rgba(8,13,26,0.12) 56%, rgba(8,13,26,0.88) 84%, rgba(8,13,26,0.96) 100%)',
         },
         children: [
-          watermarkHeader(logoSmallUri, 'VERIFICADO', '3/3'),
+          watermarkHeader(logoSmallUri, input.zone.toUpperCase(), '3/3'),
           {
             type: 'div',
             props: {
               style: {
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '16px',
-                backgroundColor: 'rgba(11, 17, 32, 0.90)',
-                border: '2px solid rgba(251, 191, 36, 0.25)',
-                borderLeft: '10px solid #FBBF24',
-                borderRadius: '20px',
-                padding: '34px',
+                gap: '12px',
+                borderLeft: '8px solid #FBBF24',
+                paddingLeft: '26px',
               },
               children: [
                 {
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: '23px',
+                      fontSize: '21px',
                       fontWeight: 700,
                       color: '#FBBF24',
-                      letterSpacing: '0.09em',
+                      letterSpacing: '0.11em',
                       textTransform: 'uppercase',
                     },
-                    children: cleanSatoriText(`Fuente verificada: ${input.sourceName}`),
+                    children: 'PANORAMA LOCAL',
                   },
                 },
                 {
@@ -978,9 +1197,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   props: {
                     style: {
                       fontFamily: 'Playfair Display',
-                      fontSize: '40px',
+                      fontSize: '42px',
                       fontWeight: 700,
-                      lineHeight: 1.22,
+                      lineHeight: 1.2,
                       color: '#FFFFFF',
                     },
                     children: cleanSatoriText(input.hook),
@@ -996,7 +1215,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     fonts
   );
 
-  // Escena 4: Cortinilla de cierre Cholofino Noticias Cuenca sobre fondo ambiental
+  // Escena 4: Cortinilla de cierre cinematográfica Cholofino
   const overlay4Path = resolve(workDir, 'overlay4.png');
   await renderSatoriPng(
     {
@@ -1009,10 +1228,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           flexDirection: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '170px 64px 390px',
+          padding: '150px 56px 370px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(11,17,32,0.78) 0%, rgba(11,17,32,0.72) 50%, rgba(11,17,32,0.92) 100%)',
+            'linear-gradient(180deg, rgba(8,13,26,0.72) 0%, rgba(8,13,26,0.58) 50%, rgba(8,13,26,0.92) 100%)',
         },
         children: [
           {
@@ -1033,7 +1252,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '26px',
+                gap: '24px',
                 textAlign: 'center',
               },
               children: [
@@ -1043,13 +1262,13 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                         type: 'img',
                         props: {
                           src: logoLargeUri,
-                          width: 260,
-                          height: 260,
+                          width: 240,
+                          height: 240,
                           style: {
-                            width: '260px',
-                            height: '260px',
+                            width: '240px',
+                            height: '240px',
                             borderRadius: '52px',
-                            border: '6px solid #DC2626',
+                            border: '6px solid #FBBF24',
                           },
                         },
                       },
@@ -1072,13 +1291,13 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: '26px',
+                      fontSize: '25px',
                       fontWeight: 700,
                       color: '#FBBF24',
                       letterSpacing: '0.16em',
                       textTransform: 'uppercase',
                     },
-                    children: 'CUENCA - AZUAY - ECUADOR',
+                    children: 'CUENCA · AZUAY · ECUADOR',
                   },
                 },
               ],
@@ -1090,14 +1309,14 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               style: {
                 backgroundColor: '#DC2626',
                 color: '#FFFFFF',
-                padding: '22px 34px',
+                padding: '20px 32px',
                 borderRadius: '14px',
-                fontSize: '25px',
+                fontSize: '24px',
                 fontWeight: 700,
-                letterSpacing: '0.04em',
+                letterSpacing: '0.05em',
                 textTransform: 'uppercase',
               },
-              children: 'NOTA COMPLETA EN EL PRIMER COMENTARIO',
+              children: 'LEE LA NOTA COMPLETA EN EL ENLACE',
             },
           },
         ],
@@ -1107,124 +1326,32 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     fonts
   );
 
-  // 5. Componer MP4 final en FFmpeg con xfade, barra de progreso animada, cintillo TV y karaoke \kf
+  // 5. Cintillo inferior discreto con citas múltiples + barra de progreso + ensamblado Broadcast Pro
   const tickerPath = resolve(workDir, 'ticker.png');
   const progressPath = resolve(workDir, 'progress.png');
   await renderTickerStripPng(
-    `CHOLOFINO NOTICIAS CUENCA  ·  ${input.zone.toUpperCase()}  ·  FUENTE: ${input.sourceName}  ·  NOTA COMPLETA EN EL PRIMER COMENTARIO`,
+    `CHOLOFINO NOTICIAS CUENCA  ·  ${input.zone.toUpperCase()}  ·  FUENTES: ${input.sourceName}`,
     tickerPath,
     fonts
   );
   await renderProgressBarPng(progressPath);
 
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
-  const f1 = Math.max(30, Math.round(d1 * 30));
-  const f3 = Math.max(30, Math.round(d3 * 30));
-  const fadeOutStart = Math.max(0.5, totalDuration - 1.2).toFixed(2);
-  const totalSecStr = totalDuration.toFixed(2);
+  composeBroadcastMp4({
+    workDir,
+    outMp4Path,
+    d1,
+    d2,
+    d3,
+    d4,
+    xf,
+    o1,
+    o2,
+    o3,
+    totalDuration,
+    zoomScene2: false,
+  });
 
-  const filterComplex = [
-    `[0:v]zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f1}:s=1080x1920:fps=30,format=rgba[bg1]`,
-    `[bg1][1:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v1]`,
-    `[2:v][3:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v2]`,
-    `[4:v]zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f3}:s=1080x1920:fps=30,format=rgba[bg3]`,
-    `[bg3][5:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v3]`,
-    `[6:v][7:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v4]`,
-    `[v1][v2]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o1.toFixed(2)}[x12]`,
-    `[x12][v3]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o2.toFixed(2)}[x123]`,
-    `[x123][v4]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o3.toFixed(2)},drawbox=x=0:y=1852:w=1080:h=68:color=0x0B1120@0.94:t=fill[basev]`,
-    `[basev][10:v]overlay=x='1080-mod(t*145,1080+w)':y=1852:shortest=1[tickv]`,
-    `[tickv][11:v]overlay=x='-1080+1080*(t/${totalSecStr})':y=0:shortest=1,ass=subtitles.ass[vout]`,
-    `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr}[speech]`,
-    `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=1.0,afade=t=out:st=${fadeOutStart}:d=1.2[bed]`,
-    `[speech][bed]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`,
-  ].join(';');
-
-  execFileSync(
-    'ffmpeg',
-    [
-      '-y',
-      '-i',
-      'bg1.jpg',
-      '-i',
-      'overlay1.png',
-      '-loop',
-      '1',
-      '-t',
-      d2.toFixed(2),
-      '-i',
-      'bg2_blur.jpg',
-      '-loop',
-      '1',
-      '-t',
-      d2.toFixed(2),
-      '-i',
-      'overlay2.png',
-      '-i',
-      'bg3.jpg',
-      '-i',
-      'overlay3.png',
-      '-loop',
-      '1',
-      '-t',
-      d4.toFixed(2),
-      '-i',
-      'bg4_blur.jpg',
-      '-loop',
-      '1',
-      '-t',
-      d4.toFixed(2),
-      '-i',
-      'overlay4.png',
-      '-i',
-      'voice.mp3',
-      '-f',
-      'lavfi',
-      '-t',
-      totalSecStr,
-      '-i',
-      'aevalsrc=0.14*sin(2*PI*110*t)+0.09*sin(2*PI*164.81*t)+0.06*sin(2*PI*220*t):s=24000:c=mono',
-      '-loop',
-      '1',
-      '-t',
-      totalSecStr,
-      '-i',
-      'ticker.png',
-      '-loop',
-      '1',
-      '-t',
-      totalSecStr,
-      '-i',
-      'progress.png',
-      '-filter_complex',
-      filterComplex,
-      '-map',
-      '[vout]',
-      '-map',
-      '[aout]',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'medium',
-      '-crf',
-      '22',
-      '-pix_fmt',
-      'yuv420p',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '128k',
-      '-movflags',
-      '+faststart',
-      outMp4Path,
-    ],
-    {
-      cwd: workDir,
-      stdio: 'inherit',
-    }
-  );
-
-  // Limpiar temporales intermedios dejando solo el MP4 final
   rmSync(workDir, { recursive: true, force: true });
 
   return {

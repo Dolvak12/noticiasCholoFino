@@ -13,7 +13,11 @@ import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
 import { hashUrl, StateStore } from './store/stateStore.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
-import { evaluateEditorialGuard, isEcuadorRelevant, sendToQuarantine } from './ai/guard.js';
+import {
+  evaluateEditorialGuard,
+  isCuencaAzuayOrHighImpact,
+  sendToQuarantine,
+} from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
@@ -77,6 +81,7 @@ async function main() {
   const clusters = clusterRawItems(rawPool);
 
   let publishedCount = 0;
+  let nationalPublishedCount = 0;
   let quarantinedCount = 0;
   let skippedDupCount = 0;
 
@@ -84,11 +89,20 @@ async function main() {
     if (publishedCount >= args.limit) break;
 
     const raw = cluster.primary;
-    if (
-      raw.sourceType !== 'official' &&
-      !isEcuadorRelevant(`${raw.title} ${raw.rawSummary.slice(0, 500)}`)
-    ) {
-      console.log(`[Filtro Geo] Omitida nota internacional: ${raw.title}`);
+    const ageDays = (Date.now() - new Date(raw.publishedAt).getTime()) / (1000 * 60 * 60 * 24);
+    if (Number.isFinite(ageDays) && ageDays > 7) {
+      continue;
+    }
+
+    const geoCheck = isCuencaAzuayOrHighImpact(raw);
+    if (!geoCheck.accepted) {
+      console.log(`[Filtro Cuenca/Azuay] Omitida (${geoCheck.reason}): ${raw.title}`);
+      continue;
+    }
+
+    const isLocalAzuay = geoCheck.localScore >= 2;
+    if (!isLocalAzuay && nationalPublishedCount >= 1) {
+      console.log(`[Cuota 80%+ Local] Límite nacional por corrida alcanzado, omitiendo: ${raw.title}`);
       continue;
     }
 
@@ -158,6 +172,7 @@ async function main() {
         locationQuery: rewritten.locationQuery,
         webPublicDir: WEB_PUBLIC_DIR,
         repoRoot: REPO_ROOT,
+        dryRun: args.dryRun,
       });
 
       const media = await mediaGen.generateArticleMedia({
@@ -193,6 +208,7 @@ async function main() {
           sourceName: combinedSourceLabel,
           primaryPhotoPath: media.webCoverAbsolutePath,
           secondaryPhotoPath: visuals.secondaryPhotoPath,
+          tertiaryPhotoPath: visuals.tertiaryPhotoPath,
         });
         console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
@@ -305,6 +321,7 @@ async function main() {
 
       console.log(`[Web] Publicada nota: ${mdPath}`);
       publishedCount++;
+      if (!isLocalAzuay) nationalPublishedCount++;
     } catch (err) {
       console.error(`[Error procesando "${raw.title}"]:`, (err as Error).message);
     }

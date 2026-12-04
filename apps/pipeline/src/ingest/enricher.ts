@@ -2,6 +2,7 @@ import { Readability } from '@mozilla/readability';
 import { parseHTML } from 'linkedom';
 import { sanitizeText } from '@cholofino/shared';
 import type { LLMProvider } from '../ai/provider.js';
+import { scoreCuencaAzuayRelevance } from '../ai/guard.js';
 import { politeFetch } from './fetcher.js';
 import { searchOpenNewsEcuador } from './googleNewsRadar.js';
 import type { RawNewsItem } from './rssIngestor.js';
@@ -57,7 +58,20 @@ function jaccard(a: Set<string>, b: Set<string>): number {
  * para redactar una síntesis multi-fuente más rica sin copiar a un solo medio.
  */
 export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
+  const now = Date.now();
+  const isFresh48h = (iso: string) => now - new Date(iso).getTime() <= 1000 * 60 * 60 * 48;
+  const localScoreOf = (item: RawNewsItem) =>
+    scoreCuencaAzuayRelevance(`${item.title} ${item.rawSummary.slice(0, 400)}`, item.defaultZone);
+
   const sorted = [...items].sort((a, b) => {
+    const aFresh = isFresh48h(a.publishedAt);
+    const bFresh = isFresh48h(b.publishedAt);
+    if (aFresh !== bFresh) return aFresh ? -1 : 1;
+
+    const aLocal = localScoreOf(a) >= 2 ? 1 : 0;
+    const bLocal = localScoreOf(b) >= 2 ? 1 : 0;
+    if (aLocal !== bLocal) return bLocal - aLocal;
+
     const tDiff = new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
     if (Math.abs(tDiff) > 1000 * 60 * 60 * 6) return tDiff;
     if (a.sourceType === 'official' && b.sourceType !== 'official') return -1;
@@ -97,7 +111,17 @@ export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
     }
   }
 
-  return clusters.map((c) => c.cluster);
+  const scoredClusters = clusters.map((c) => c.cluster);
+  return scoredClusters.sort((a, b) => {
+    const aFresh = isFresh48h(a.primary.publishedAt) ? 1 : 0;
+    const bFresh = isFresh48h(b.primary.publishedAt) ? 1 : 0;
+    if (aFresh !== bFresh) return bFresh - aFresh;
+    const aLocal = localScoreOf(a.primary) >= 2 ? 1 : 0;
+    const bLocal = localScoreOf(b.primary) >= 2 ? 1 : 0;
+    if (aLocal !== bLocal) return bLocal - aLocal;
+    if (b.related.length !== a.related.length) return b.related.length - a.related.length;
+    return new Date(b.primary.publishedAt).getTime() - new Date(a.primary.publishedAt).getTime();
+  });
 }
 
 function extractJsonLdArticleBody(html: string): string {
@@ -271,7 +295,7 @@ export async function enrichCluster(
     additionalSources.push({ name: rel.sourceName, url: rel.link });
   }
 
-  if (related.length < 2) {
+  if (related.length < 3) {
     const primaryTokens = significantTokens(primary.title);
     const queryWords = Array.from(primaryTokens).slice(0, 5);
     if (queryWords.length >= 2) {
@@ -279,7 +303,7 @@ export async function enrichCluster(
         primary.defaultZone === 'Cuenca' || primary.defaultZone === 'Azuay'
           ? 'Cuenca Ecuador'
           : 'Ecuador';
-      const hits = await searchOpenNewsEcuador(`${queryWords.join(' ')} ${geo}`, 5);
+      const hits = await searchOpenNewsEcuador(`${queryWords.join(' ')} ${geo}`, 8);
       const primarySourceLower = primary.sourceName.toLowerCase();
       const radarLines: string[] = [];
 

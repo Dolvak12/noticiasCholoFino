@@ -32,7 +32,7 @@ while true; do
   npm run pipeline:run -- --limit=2 --with-video || echo "WARN: pipeline:run devolvio error"
   npm run validate || echo "WARN: validate devolvio error"
 
-  git add apps/web/src/content/news apps/web/public/images/news data/published-index.json
+  git add apps/web/src/content/news apps/web/public/images/news data/published-index.json data/used-images.json
   if ! git diff --staged --quiet; then
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
     if [ -n "${GITHUB_TOKEN:-}" ]; then

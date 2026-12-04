@@ -14,9 +14,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-dejavu-core \
   && rm -rf /var/lib/apt/lists/*
 
-# Instalar Piper TTS (offline) + extractor de subtítulos YouTube
+# Instalar Piper TTS (offline) + Edge TTS Ecuador + extractor de subtítulos YouTube
 RUN python3 -m pip install --no-cache-dir --break-system-packages \
     piper-tts \
+    edge-tts \
     youtube-transcript-api
 
 COPY package.json package-lock.json ./

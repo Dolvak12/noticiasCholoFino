@@ -24,11 +24,84 @@ const HIGH_RISK_DEFAMATION_TERMS = [
 const ECUADOR_GEO_REGEX =
   /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|cuencan[oa]s?)\b/i;
 
-export function isEcuadorRelevant(text: string): boolean {
-  const normalized = text
+const CUENCA_STRONG_TERMS =
+  /\b(cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|gualaceo|paute|sigsig|giron|santa isabel|camilo ponce enriquez|ponce enriquez|chordeleg|nabon|ona|san fernando|pucara|guachapala|el pan|sevilla de oro|banos|ricaurte|sayausi|totoracocha|yanuncay|monay|challuabamba|el valle|san joaquin|tarqui|cumbe|nulti|paccha|llacao|sinincay|sidcay|victoria del portete|turi|parque calderon|cajas|molleturo|cuenca-giron|cuenca-azogues|cuenca-molleturo|austro|tomebamba|machangara|etapa ep|etapa|emov|centrosur|tranvia de cuenca|tranvia|deportivo cuenca|morlaco|ucuenca|universidad de cuenca|prefectura del azuay|alcaldia de cuenca|remigio crespo|solano|huayna capac|feria libre|el arenal|ordonez lasso|americas)\b/gi;
+
+const HIGH_IMPACT_NATIONAL_REGEX =
+  /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|sueldo basico|decreto ejecutivo|estado de excepcion|toque de queda|emergencia nacional|seguridad nacional|asamblea nacional|presidencia de la republica|daniel noboa|elecciones|consulta popular|seleccion de ecuador|la tri|ligapro|combustibles|gasolina|subsidio|ministerio de salud|alerta sanitaria|corte constitucional)\b/i;
+
+const OTHER_CITY_HYPERLOCAL_REGEX =
+  /\b(en quito|municipio de quito|alcaldia de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en santo domingo|en portoviejo|en esmeraldas|en ibarra|en riobamba)\b/i;
+
+const BUREAUCRATIC_BOILERPLATE_REGEX =
+  /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa|resoluciones de delegacion|delegacion administrativa|procesos? de contratacion|actas de sesion ordinaria|convocatoria a concurso de meritos|infima cuantia)\b/i;
+
+function normalizeForMatch(text: string): string {
+  return text
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
-  return ECUADOR_GEO_REGEX.test(normalized);
+}
+
+export function isEcuadorRelevant(text: string): boolean {
+  return ECUADOR_GEO_REGEX.test(normalizeForMatch(text));
+}
+
+export function isBureaucraticBoilerplate(title: string, summary = ''): boolean {
+  return BUREAUCRATIC_BOILERPLATE_REGEX.test(normalizeForMatch(`${title} ${summary.slice(0, 400)}`));
+}
+
+export function isHighImpactNational(text: string): boolean {
+  const norm = normalizeForMatch(text);
+  return HIGH_IMPACT_NATIONAL_REGEX.test(norm) && !OTHER_CITY_HYPERLOCAL_REGEX.test(norm);
+}
+
+export function scoreCuencaAzuayRelevance(text: string, defaultZone?: string): number {
+  const norm = normalizeForMatch(text);
+  const matches = norm.match(CUENCA_STRONG_TERMS);
+  let score = matches ? new Set(matches.map((m) => m.toLowerCase())).size * 2 : 0;
+  if (defaultZone === 'Cuenca' || defaultZone === 'Azuay') {
+    score += 2;
+  }
+  return score;
+}
+
+export function isCuencaAzuayOrHighImpact(raw: {
+  title: string;
+  rawSummary: string;
+  defaultZone: string;
+  sourceType?: string;
+}): { accepted: boolean; localScore: number; reason?: string } {
+  const text = `${raw.title} ${raw.rawSummary.slice(0, 900)}`;
+  if (isBureaucraticBoilerplate(raw.title, raw.rawSummary)) {
+    return {
+      accepted: false,
+      localScore: 0,
+      reason: 'Boletín administrativo/LOTAIP sin interés informativo ciudadano',
+    };
+  }
+
+  const localScore = scoreCuencaAzuayRelevance(text, raw.defaultZone);
+  if (localScore >= 2) {
+    return { accepted: true, localScore };
+  }
+
+  if (!isEcuadorRelevant(text) && raw.sourceType !== 'official') {
+    return { accepted: false, localScore, reason: 'Nota internacional fuera de Ecuador' };
+  }
+
+  if (OTHER_CITY_HYPERLOCAL_REGEX.test(normalizeForMatch(text))) {
+    return { accepted: false, localScore, reason: 'Nota hiperlocal de otra ciudad fuera del Azuay' };
+  }
+
+  if (isHighImpactNational(text)) {
+    return { accepted: true, localScore };
+  }
+
+  return {
+    accepted: false,
+    localScore,
+    reason: 'Sin mención directa a Cuenca/Azuay ni impacto nacional prioritario',
+  };
 }
 
 export interface GuardResult {
@@ -45,6 +118,10 @@ export function evaluateEditorialGuard(
   article: RewrittenArticle
 ): GuardResult {
   const fullText = [article.title, article.summary, ...article.bodyParagraphs].join(' ');
+
+  if (isBureaucraticBoilerplate(article.title, article.summary)) {
+    return { approved: false, reason: 'Boletín burocrático/LOTAIP descartado' };
+  }
 
   if (fullText.length < 180) {
     return { approved: false, reason: 'Contenido demasiado corto (regla anti-thin)' };

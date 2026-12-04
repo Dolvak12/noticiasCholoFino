@@ -8,6 +8,7 @@ import YAML from 'yaml';
 import { ArticleFrontmatterSchema, CATEGORY_LABELS, type ArticleFrontmatter } from '@cholofino/shared';
 import {
   cleanSatoriText,
+  composeBroadcastMp4,
   generateSegmentedCaptionsAss,
   loadFonts,
   probeAudioDuration,
@@ -63,13 +64,13 @@ async function main() {
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  console.log(`Compilando "Cuenca en 60 segundos" con ${top3.length} notas recientes...`);
+  console.log(`Compilando "Cuenca en 60 segundos" Broadcast Pro con ${top3.length} notas recientes...`);
 
   const texts = [
     `Cuenca en sesenta segundos. Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
     `Dos: ${top3[1].title}. ${firstSentence(top3[1].summary)}`,
     `Tres: ${top3[2].title}. ${firstSentence(top3[2].summary)}`,
-    'Resumen presentado por Tecñaño Solutions. Esto fue Cholofino Noticias Cuenca. Lee las notas completas en el primer comentario.',
+    'Resumen presentado por Tecñaño Solutions. Esto fue Cholofino Noticias Cuenca. Lee las notas completas en el enlace.',
   ];
 
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
@@ -135,7 +136,7 @@ async function main() {
 
   // Calcular tiempos exactos por bloque para karaoke y xfade
   const gap = 0.2;
-  const xf = 0.35;
+  const xf = 0.36;
   const tStarts = [
     0,
     clipDurs[0] + gap,
@@ -167,13 +168,13 @@ async function main() {
   let logoSmallUri = '';
   let logoLargeUri = '';
   if (existsSync(logoPath)) {
-    const sBuf = await sharp(logoPath).resize(56, 56).png().toBuffer();
+    const sBuf = await sharp(logoPath).resize(48, 48).png().toBuffer();
     const lBuf = await sharp(logoPath).resize(240, 240).png().toBuffer();
     logoSmallUri = `data:image/png;base64,${sBuf.toString('base64')}`;
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
   }
 
-  // Preparar fondo único por noticia (3 fotos distintas + fondo cierre)
+  // Fondo único limpio por noticia con lower-third cinematográfico
   const fallbackPhoto = resolve(WEB_PUBLIC_DIR, 'images/fallbacks/actualidad.webp');
   for (let i = 0; i < 3; i++) {
     const art = top3[i];
@@ -198,10 +199,10 @@ async function main() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            padding: '80px 56px 390px',
+            padding: '68px 48px 360px',
             fontFamily: 'Outfit',
             background:
-              'linear-gradient(180deg, rgba(11,17,32,0.58) 0%, rgba(11,17,32,0.06) 34%, rgba(11,17,32,0.88) 78%, rgba(11,17,32,0.96) 100%)',
+              'linear-gradient(180deg, rgba(8,13,26,0.52) 0%, rgba(8,13,26,0.02) 30%, rgba(8,13,26,0.10) 56%, rgba(8,13,26,0.88) 82%, rgba(8,13,26,0.96) 100%)',
           },
           children: [
             watermarkHeader(logoSmallUri, 'CUENCA EN 60s', `${i + 1}/3`),
@@ -211,11 +212,9 @@ async function main() {
                 style: {
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
-                  backgroundColor: 'rgba(11, 17, 32, 0.86)',
+                  gap: '14px',
                   borderLeft: '10px solid #DC2626',
-                  borderRadius: '20px',
-                  padding: '30px 32px',
+                  paddingLeft: '28px',
                 },
                 children: [
                   {
@@ -225,16 +224,16 @@ async function main() {
                         display: 'flex',
                         alignSelf: 'flex-start',
                         backgroundColor: '#FBBF24',
-                        color: '#0B1120',
-                        padding: '8px 18px',
+                        color: '#080D1A',
+                        padding: '7px 16px',
                         borderRadius: '8px',
-                        fontSize: '21px',
+                        fontSize: '20px',
                         fontWeight: 700,
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
                       },
                       children: cleanSatoriText(
-                        `NOTICIA ${i + 1} · ${CATEGORY_LABELS[art.category]}`
+                        `CLAVE ${i + 1} · ${CATEGORY_LABELS[art.category]}`
                       ),
                     },
                   },
@@ -245,21 +244,10 @@ async function main() {
                         fontFamily: 'Playfair Display',
                         fontSize: art.title.length > 80 ? '48px' : '56px',
                         fontWeight: 700,
-                        lineHeight: 1.14,
+                        lineHeight: 1.13,
                         color: '#FFFFFF',
                       },
                       children: cleanSatoriText(art.title),
-                    },
-                  },
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontSize: '23px',
-                        fontWeight: 400,
-                        color: '#CBD5E1',
-                      },
-                      children: cleanSatoriText(`Fuente: ${art.sourceName}`),
                     },
                   },
                 ],
@@ -278,9 +266,9 @@ async function main() {
     : fallbackPhoto;
 
   await sharp(bg4Src)
-    .resize(1080, 1920, { fit: 'cover', position: 'attention' })
-    .blur(20)
-    .modulate({ brightness: 0.24, saturation: 0.8 })
+    .resize(1240, 1920, { fit: 'cover', position: 'attention' })
+    .blur(16)
+    .modulate({ brightness: 0.26, saturation: 0.85 })
     .jpeg({ quality: 86 })
     .toFile(resolve(workDir, 'bg4_blur.jpg'));
 
@@ -295,10 +283,10 @@ async function main() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '170px 64px 390px',
+          padding: '150px 56px 370px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(11,17,32,0.80) 0%, rgba(11,17,32,0.72) 50%, rgba(11,17,32,0.92) 100%)',
+            'linear-gradient(180deg, rgba(8,13,26,0.74) 0%, rgba(8,13,26,0.58) 50%, rgba(8,13,26,0.92) 100%)',
         },
         children: [
           {
@@ -310,7 +298,7 @@ async function main() {
                 color: '#FBBF24',
                 padding: '12px 24px',
                 borderRadius: '12px',
-                fontSize: '22px',
+                fontSize: '21px',
                 fontWeight: 700,
                 letterSpacing: '0.08em',
               },
@@ -339,8 +327,8 @@ async function main() {
                           style: {
                             width: '240px',
                             height: '240px',
-                            borderRadius: '48px',
-                            border: '6px solid #DC2626',
+                            borderRadius: '52px',
+                            border: '6px solid #FBBF24',
                           },
                         },
                       },
@@ -362,7 +350,7 @@ async function main() {
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: '26px',
+                      fontSize: '25px',
                       fontWeight: 700,
                       color: '#FBBF24',
                       letterSpacing: '0.14em',
@@ -379,12 +367,12 @@ async function main() {
               style: {
                 backgroundColor: '#DC2626',
                 color: '#FFFFFF',
-                padding: '22px 34px',
+                padding: '20px 32px',
                 borderRadius: '14px',
-                fontSize: '25px',
+                fontSize: '24px',
                 fontWeight: 700,
               },
-              children: 'NOTAS COMPLETAS EN EL PRIMER COMENTARIO',
+              children: 'NOTAS COMPLETAS EN EL ENLACE',
             },
           },
         ],
@@ -394,115 +382,33 @@ async function main() {
     fonts
   );
 
+  const combinedSources = Array.from(
+    new Set(top3.map((a) => a.sourceName))
+  ).join(' / ');
   const tickerPath = resolve(workDir, 'ticker.png');
   const progressPath = resolve(workDir, 'progress.png');
   await renderTickerStripPng(
-    `CUENCA EN 60 SEGUNDOS · 1) ${top3[0].badge} · 2) ${top3[1].badge} · 3) ${top3[2].badge} · RESUMEN CHOLOFINO NOTICIAS`,
+    `CUENCA EN 60 SEGUNDOS  ·  FUENTES: ${combinedSources}  ·  RESUMEN CHOLOFINO NOTICIAS`,
     tickerPath,
     fonts
   );
   await renderProgressBarPng(progressPath);
 
   const outMp4Path = resolve(videosDir, `${slug}.mp4`);
-  const f1 = Math.max(30, Math.round(d1 * 30));
-  const f2 = Math.max(30, Math.round(d2 * 30));
-  const f3 = Math.max(30, Math.round(d3 * 30));
-  const totalSecStr = totalDuration.toFixed(2);
-  const fadeOutStart = Math.max(0.5, totalDuration - 1.2).toFixed(2);
-
-  const filterComplex = [
-    `[0:v]zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f1}:s=1080x1920:fps=30,format=rgba[bg1]`,
-    `[bg1][1:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v1]`,
-    `[2:v]zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f2}:s=1080x1920:fps=30,format=rgba[bg2]`,
-    `[bg2][3:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v2]`,
-    `[4:v]zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f3}:s=1080x1920:fps=30,format=rgba[bg3]`,
-    `[bg3][5:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v3]`,
-    `[6:v][7:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v4]`,
-    `[v1][v2]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o1.toFixed(2)}[x12]`,
-    `[x12][v3]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o2.toFixed(2)}[x123]`,
-    `[x123][v4]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o3.toFixed(2)},drawbox=x=0:y=1852:w=1080:h=68:color=0x0B1120@0.94:t=fill[basev]`,
-    `[basev][10:v]overlay=x='1080-mod(t*145,1080+w)':y=1852:shortest=1[tickv]`,
-    `[tickv][11:v]overlay=x='-1080+1080*(t/${totalSecStr})':y=0:shortest=1,ass=subtitles.ass[vout]`,
-    `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr}[speech]`,
-    `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=1.0,afade=t=out:st=${fadeOutStart}:d=1.2[bed]`,
-    `[speech][bed]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`,
-  ].join(';');
-
-  execFileSync(
-    'ffmpeg',
-    [
-      '-y',
-      '-i',
-      'bg1.jpg',
-      '-i',
-      'overlay1.png',
-      '-i',
-      'bg2.jpg',
-      '-i',
-      'overlay2.png',
-      '-i',
-      'bg3.jpg',
-      '-i',
-      'overlay3.png',
-      '-loop',
-      '1',
-      '-t',
-      d4.toFixed(2),
-      '-i',
-      'bg4_blur.jpg',
-      '-loop',
-      '1',
-      '-t',
-      d4.toFixed(2),
-      '-i',
-      'overlay4.png',
-      '-i',
-      'voice.mp3',
-      '-f',
-      'lavfi',
-      '-t',
-      totalSecStr,
-      '-i',
-      'aevalsrc=0.14*sin(2*PI*110*t)+0.09*sin(2*PI*164.81*t)+0.06*sin(2*PI*220*t):s=24000:c=mono',
-      '-loop',
-      '1',
-      '-t',
-      totalSecStr,
-      '-i',
-      'ticker.png',
-      '-loop',
-      '1',
-      '-t',
-      totalSecStr,
-      '-i',
-      'progress.png',
-      '-filter_complex',
-      filterComplex,
-      '-map',
-      '[vout]',
-      '-map',
-      '[aout]',
-      '-c:v',
-      'libx264',
-      '-preset',
-      'medium',
-      '-crf',
-      '22',
-      '-pix_fmt',
-      'yuv420p',
-      '-c:a',
-      'aac',
-      '-b:a',
-      '128k',
-      '-movflags',
-      '+faststart',
-      outMp4Path,
-    ],
-    {
-      cwd: workDir,
-      stdio: 'inherit',
-    }
-  );
+  composeBroadcastMp4({
+    workDir,
+    outMp4Path,
+    d1,
+    d2,
+    d3,
+    d4,
+    xf,
+    o1,
+    o2,
+    o3,
+    totalDuration,
+    zoomScene2: true,
+  });
 
   rmSync(workDir, { recursive: true, force: true });
   console.log(`✅ Cuenca en 60 segundos listo (${totalDuration}s, voz=${usedVoiceLabel}): ${outMp4Path}`);

@@ -46,6 +46,28 @@ function extractTextField(field: unknown): string {
   return sanitizeText(field);
 }
 
+function unwrapRedirectLink(rawLink: string): string {
+  const trimmed = rawLink.trim();
+  try {
+    const parsed = new URL(trimmed);
+    const embedded = parsed.searchParams.get('url');
+    if (embedded && /^https?:\/\//i.test(embedded)) {
+      return embedded;
+    }
+  } catch {
+    // Mantener enlace original si no es URL parseable
+  }
+  return trimmed;
+}
+
+function extractImageFromHtml(htmlRaw: unknown): string | undefined {
+  if (typeof htmlRaw !== 'string') return undefined;
+  const m = htmlRaw.match(/<img[^>]+src=["'](https:\/\/[^"']+)["']/i);
+  if (!m?.[1]) return undefined;
+  if (/\.(svg|gif)(\?|$)/i.test(m[1])) return undefined;
+  return m[1];
+}
+
 /**
  * Ingesta ética de una fuente RSS / Atom / WordPress JSON.
  */
@@ -60,9 +82,17 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
     for (const post of posts.slice(0, source.maxItemsPerFetch)) {
       const title = extractTextField(post.title && (post.title as { rendered?: string }).rendered);
       const excerpt = extractTextField(post.excerpt && (post.excerpt as { rendered?: string }).rendered);
-      const content = extractTextField(post.content && (post.content as { rendered?: string }).rendered);
+      const contentHtml = String((post.content as { rendered?: string } | undefined)?.rendered || '');
+      const content = extractTextField(contentHtml);
       const link = String(post.link || '').trim();
       if (!title || !link) continue;
+
+      const yoastOg = (
+        post.yoast_head_json as { og_image?: Array<{ url?: string }> } | undefined
+      )?.og_image?.[0]?.url;
+      const jetpackImg =
+        typeof post.jetpack_featured_media_url === 'string' ? post.jetpack_featured_media_url : undefined;
+      const candidateImg = jetpackImg || yoastOg || extractImageFromHtml(contentHtml);
 
       items.push({
         sourceId: source.id,
@@ -75,6 +105,7 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
         publishedAt: normalizeIso(post.date_gmt || post.date),
         rawSummary: (content || excerpt).slice(0, 4500),
         publisherLabel: source.name,
+        imageUrl: candidateImg && candidateImg.startsWith('https://') ? candidateImg : undefined,
       });
     }
     return items;
@@ -86,22 +117,33 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
   const rssItems = toArray(doc?.rss?.channel?.item);
   for (const entry of rssItems.slice(0, source.maxItemsPerFetch)) {
     const rawTitle = extractTextField(entry.title);
-    const link = extractTextField(entry.link);
+    const rawLink = extractTextField(entry.link);
+    const link = unwrapRedirectLink(rawLink);
     if (!rawTitle || !link) continue;
 
-    // En Google News RSS el título suele venir como "Titular - Nombre del Medio"
+    // En Google/Bing News RSS el medio viene en News:Source, source o al final del titular
     let title = rawTitle;
-    let publisherLabel = extractTextField(entry.source) || source.name;
+    let publisherLabel =
+      extractTextField(entry['News:Source'] || entry['news:Source'] || entry.source) || source.name;
     const splitIdx = rawTitle.lastIndexOf(' - ');
     if (splitIdx > 20) {
       title = rawTitle.slice(0, splitIdx).trim();
       publisherLabel = rawTitle.slice(splitIdx + 3).trim() || publisherLabel;
     }
 
+    const rawDesc = entry['content:encoded'] || entry.description;
     const description = extractTextField(entry.description || entry['content:encoded']);
+    const mediaContent = Array.isArray(entry['media:content'])
+      ? entry['media:content'][0]
+      : entry['media:content'];
+    const mediaThumb = Array.isArray(entry['media:thumbnail'])
+      ? entry['media:thumbnail'][0]
+      : entry['media:thumbnail'];
     const mediaUrl =
-      entry['media:content']?.['@_url'] ||
+      mediaContent?.['@_url'] ||
+      mediaThumb?.['@_url'] ||
       entry.enclosure?.['@_url'] ||
+      extractImageFromHtml(rawDesc) ||
       undefined;
 
     items.push({

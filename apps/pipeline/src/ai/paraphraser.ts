@@ -50,7 +50,7 @@ Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para r
 
 REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 1. Escribe en español de Ecuador, tono periodístico claro y directo (pirámide invertida: qué pasó, dónde, quién informa, cifras concretas y qué cambia para la ciudadanía).
-2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza todos los hechos verificables del dossier y cita explícitamente a las instituciones o medios consultados.
+2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza todos los hechos verificables del dossier en voz editorial propia de Cholofino. Evita saturar los párrafos, el caption de Facebook o la locución del video con frases repetitivas tipo "Según Diario X" o "De acuerdo con el medio Y" (las fuentes consultadas se citan de forma discreta al pie de la nota web y en el cintillo del video). Solo nombra entidades públicas o voceros cuando formen parte directa del hecho (ej. "ETAPA EP informó...").
 3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "en este sentido", "un hito histórico", "revoluciona" o "descubre cómo".
 4. PROHIBIDO inventar cifras, nombres, horarios, fechas o declaraciones que no consten en el dossier. Si un detalle falta, omítelo.
 5. Estructura la nota en:
@@ -59,10 +59,10 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - "factBox": entre 3 y 5 pares clave-valor concretos sacados del dossier (ej. Zona / Alcance, Entidad / Vocero, Cifras o fechas, Estado actual).
    - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca o Ecuador.
    - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o sector específico (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
-6. También redacta "videoScript" para un Reel/video corto de 35-45 segundos narrado en voz en off:
+6. También redacta "videoScript" para un Reel/video corto de 30-42 segundos narrado en voz en off:
    - "hook": frase inicial corta con el dato principal (máximo 95 caracteres).
-   - "narration": guion fluido para locutor ecuatoriano (70 a 105 palabras, sin comillas raras ni URLs), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario."
-   - "visualQueries": 2 consultas cortas en inglés para buscar fotos libres del tema (ej. ["cuenca ecuador street", "hospital pharmacy medicine"]).
+   - "narration": guion ágil y natural para locutor ecuatoriano (65 a 95 palabras, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace."
+   - "visualQueries": 3 consultas cortas y variadas en inglés para buscar fotos reales distintas entre sí del tema/lugar (ej. ["cuenca ecuador historic center", "road construction asphalt crew", "ecuador traffic street"]).
 7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
   "title": "Titular informativo directo (máximo 110 caracteres)",
@@ -88,8 +88,8 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "fbCaption": "Texto breve y directo para acompañar la tarjeta o video en Facebook sin poner links ni emojis excesivos",
   "videoScript": {
     "hook": "Frase de gancho informativa",
-    "narration": "Locución completa terminando con: Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.",
-    "visualQueries": ["query 1", "query 2"]
+    "narration": "Locución completa terminando con: Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace.",
+    "visualQueries": ["query 1", "query 2", "query 3"]
   }
 }`;
 
@@ -121,7 +121,7 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     `Información verificada en el despacho oficial de ${raw.sourceName}.`,
   ];
 
-  const narration = `${cleanTitle}. ${lead} La información fue confirmada por ${raw.sourceName} para ${raw.defaultZone}. Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.`;
+  const narration = `${cleanTitle}. ${lead} Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace.`;
 
   return RewrittenArticleSchema.parse({
     title: cleanTitle,
@@ -142,13 +142,14 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     zone: raw.defaultZone,
     badge: raw.defaultZone === 'Cuenca' ? 'Cuenca' : 'Oficial',
     tags: Array.from(new Set([zoneTag, catTag, 'ecuador'])),
-    fbCaption: `${cleanTitle}\n\n${lead}\nFuente: ${raw.sourceName}.`,
+    fbCaption: `${cleanTitle}\n\n${lead}`,
     videoScript: {
       hook: truncateAtWord(cleanTitle, 95),
       narration: truncateAtWord(narration, 920),
       visualQueries: [
         `${raw.defaultZone.toLowerCase()} ecuador`,
         raw.defaultCategory,
+        `ecuador ${raw.defaultCategory} landscape`,
       ],
     },
   });
@@ -214,6 +215,18 @@ Redacta el JSON siguiendo todas las reglas.`;
     { role: 'user', content: userPrompt },
   ]);
 
-  const parsed = JSON.parse(jsonText);
+  const parsed = JSON.parse(jsonText) as Record<string, unknown>;
+  if (Array.isArray(parsed.tags)) parsed.tags = parsed.tags.slice(0, 6);
+  if (Array.isArray(parsed.keyPoints)) parsed.keyPoints = parsed.keyPoints.slice(0, 4);
+  if (Array.isArray(parsed.factBox)) parsed.factBox = parsed.factBox.slice(0, 6);
+  if (
+    parsed.videoScript &&
+    typeof parsed.videoScript === 'object' &&
+    Array.isArray((parsed.videoScript as Record<string, unknown>).visualQueries)
+  ) {
+    (parsed.videoScript as Record<string, unknown>).visualQueries = (
+      (parsed.videoScript as Record<string, unknown>).visualQueries as unknown[]
+    ).slice(0, 3);
+  }
   return RewrittenArticleSchema.parse(parsed);
 }
