@@ -97,9 +97,16 @@ $ErrorActionPreference = $prevEapGh
 
 if ($tok) {
   $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:" + $tok.Trim()))
+  Invoke-NativeStep "git pull rebase (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" pull --rebase origin main }
   Invoke-NativeStep "git push (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main }
 } else {
+  Invoke-NativeStep "git pull rebase" { git pull --rebase origin main }
   Invoke-NativeStep "git push" { git push origin main }
+}
+
+if ($WithVideo -and ((Get-Date).Hour -ge 19)) {
+  Write-Log "Generando resumen diario Cuenca en 60 segundos..."
+  Invoke-NativeStep "pipeline:digest-video" { npm run pipeline:digest-video }
 }
 
 Invoke-NativeStep "vercel deploy" { vercel deploy --prod --yes --scope dolvak12s-projects }

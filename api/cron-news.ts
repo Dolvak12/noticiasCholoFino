@@ -76,6 +76,41 @@ async function fetchWpPosts(url: string, sourceName: string, defaultZone: string
   }
 }
 
+async function callQwenFallback(prompt: string): Promise<string | null> {
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  const endpoint = openRouterKey
+    ? 'https://openrouter.ai/api/v1/chat/completions'
+    : groqKey
+    ? 'https://api.groq.com/openai/v1/chat/completions'
+    : '';
+  const apiKey = openRouterKey || groqKey || '';
+  const model = openRouterKey
+    ? process.env.OPENROUTER_MODEL || 'qwen/qwen3.5-27b'
+    : process.env.GROQ_MODEL || 'qwen/qwen3-32b';
+
+  if (!endpoint || !apiKey) return null;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    signal: AbortSignal.timeout(25000),
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.25,
+      response_format: { type: 'json_object' },
+    }),
+  });
+  if (!res.ok) return null;
+  const json = (await res.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  return json.choices?.[0]?.message?.content || null;
+}
+
 async function callGeminiWithRetry(apiKey: string, model: string, prompt: string) {
   const candidates = Array.from(new Set([model, 'gemini-3.5-flash', 'gemini-3.1-flash-lite']));
   let lastStatus = 0;
@@ -106,6 +141,10 @@ async function callGeminiWithRetry(apiKey: string, model: string, prompt: string
       await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
     }
   }
+
+  const qwenJson = await callQwenFallback(prompt);
+  if (qwenJson) return qwenJson;
+
   throw new Error(`Gemini HTTP ${lastStatus}`);
 }
 
@@ -186,26 +225,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(200).json({ ok: true, published: false, reason: 'Sin noticias nuevas pendientes.' });
     }
 
-    const prompt = `Redacta en español de Ecuador una nota periodística original (NO copies frases) basada SOLO en este despacho de ${chosen.sourceName}.
+    const prompt = `Eres editor jefe de Cholofino Noticias (Cuenca y Ecuador).
+Redacta en español de Ecuador un REPORTAJE WEB PROFUNDO Y DETALLADO (320 a 500 palabras en total entre lead y secciones) basado SOLO en este despacho de ${chosen.sourceName}. NUNCA inventes datos ni copies frases literales. Mantén "summary" corto (1-2 frases) para redes, y desarrolla todos los detalles, cifras, cronología, impacto y contexto en las 3 secciones del cuerpo web.
 Responde ÚNICAMENTE JSON válido:
 {
   "title": "Titular claro (max 110 chars)",
-  "summary": "Resumen 1-2 frases (50-220 chars)",
+  "summary": "Resumen breve de 1-2 frases para redes (50-210 chars)",
   "category": "actualidad | politica | negocios | deportes | cultura",
   "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta",
-  "keyPoints": ["Clave 1", "Clave 2", "Clave 3"],
-  "factBox": [{"label": "Zona", "value": "..."}, {"label": "Fuente", "value": "${chosen.sourceName}"}],
-  "citizenImpact": "Impacto práctico para ciudadanos...",
-  "lead": "Párrafo inicial...",
+  "keyPoints": ["Clave 1 verificada", "Clave 2 verificada", "Clave 3 verificada"],
+  "factBox": [
+    {"label": "Zona / Alcance", "value": "..."},
+    {"label": "Fuente principal", "value": "${chosen.sourceName}"},
+    {"label": "Dato / Cifra clave", "value": "..."},
+    {"label": "Estado / Fecha", "value": "..."}
+  ],
+  "citizenImpact": "Qué cambia o qué debe tomar en cuenta la ciudadanía en Cuenca o Ecuador...",
+  "lead": "Párrafo inicial periodístico completo (3-4 oraciones)...",
   "sections": [
-    {"heading": "Los hechos principales", "paragraphs": ["...", "..."]},
-    {"heading": "Contexto ciudadano", "paragraphs": ["..."]}
+    {"heading": "Los hechos principales", "paragraphs": ["Párrafo detallado 1...", "Párrafo detallado 2..."]},
+    {"heading": "Contexto y antecedentes", "paragraphs": ["Párrafo de contexto con cifras y actores..."]},
+    {"heading": "Qué implica para la ciudadanía", "paragraphs": ["Párrafo práctico para lectores locales..."]}
   ],
   "tags": ["cuenca", "ecuador"]
 }
 
-DESPACHO:
+DESPACHO COMPLETO:
 Titular: ${chosen.title}
 Texto: ${chosen.body}`;
 

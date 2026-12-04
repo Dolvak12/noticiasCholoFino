@@ -138,6 +138,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
   async generateJson(messages: ChatMessage[]): Promise<string> {
     const res = await fetch(`${this.baseUrl.replace(/\/$/, '')}/chat/completions`, {
       method: 'POST',
+      signal: AbortSignal.timeout(35000),
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${this.apiKey}`,
@@ -171,9 +172,98 @@ export class ExtractiveFallbackProvider implements LLMProvider {
   }
 }
 
+/**
+ * Router multi-IA con respaldo automático en cadena:
+ * 1) Gemini (multi-modelo) -> 2) Qwen / OpenAI-compatible (OpenRouter / Groq) -> 3) Ollama local (qwen3.5:4b).
+ */
+export class FallbackLLMProvider implements LLMProvider {
+  readonly name = 'multi-ai-qwen-fallback';
+  private readonly primaryGemini: GeminiProvider | null;
+  private readonly cloudQwen: OpenAICompatibleProvider | null;
+  private readonly localOllama: OllamaProvider;
+
+  constructor() {
+    this.primaryGemini = process.env.GEMINI_API_KEY?.trim() ? new GeminiProvider() : null;
+
+    const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+    const groqKey = process.env.GROQ_API_KEY?.trim();
+    const genericKey = process.env.LLM_API_KEY?.trim();
+
+    if (openRouterKey) {
+      this.cloudQwen = new OpenAICompatibleProvider(
+        'https://openrouter.ai/api/v1',
+        openRouterKey,
+        process.env.OPENROUTER_MODEL || 'qwen/qwen3.5-27b'
+      );
+    } else if (groqKey) {
+      this.cloudQwen = new OpenAICompatibleProvider(
+        'https://api.groq.com/openai/v1',
+        groqKey,
+        process.env.GROQ_MODEL || 'qwen/qwen3-32b'
+      );
+    } else if (genericKey) {
+      this.cloudQwen = new OpenAICompatibleProvider();
+    } else {
+      this.cloudQwen = null;
+    }
+
+    this.localOllama = new OllamaProvider(
+      process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434',
+      process.env.OLLAMA_MODEL || 'qwen3.5:4b'
+    );
+  }
+
+  private async isOllamaReachable(): Promise<boolean> {
+    try {
+      const base = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace(/\/$/, '');
+      const res = await fetch(`${base}/api/tags`, { signal: AbortSignal.timeout(2000) });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async generateJson(messages: ChatMessage[]): Promise<string> {
+    const errors: string[] = [];
+
+    if (this.primaryGemini) {
+      try {
+        return await this.primaryGemini.generateJson(messages);
+      } catch (err) {
+        errors.push(`Gemini: ${(err as Error).message}`);
+      }
+    }
+
+    if (this.cloudQwen) {
+      try {
+        console.warn('[LLM Router] Activando respaldo Qwen nube (OpenRouter/Groq)...');
+        return await this.cloudQwen.generateJson(messages);
+      } catch (err) {
+        errors.push(`Qwen Cloud: ${(err as Error).message}`);
+      }
+    }
+
+    if (await this.isOllamaReachable()) {
+      try {
+        console.warn('[LLM Router] Activando respaldo Ollama local (qwen3.5:4b)...');
+        return await this.localOllama.generateJson(messages);
+      } catch (err) {
+        errors.push(`Ollama: ${(err as Error).message}`);
+      }
+    }
+
+    throw new Error(`Todos los proveedores IA fallaron: ${errors.join(' | ')}`);
+  }
+
+  async analyzeImage(imageBase64: string, mimeType: string, prompt: string): Promise<string> {
+    if (!this.primaryGemini) return 'SIN_DATOS_ADICIONALES';
+    return this.primaryGemini.analyzeImage(imageBase64, mimeType, prompt);
+  }
+}
+
 export function createLLMProvider(override?: string): LLMProvider {
-  const mode = (override || process.env.LLM_PROVIDER || 'ollama').toLowerCase();
-  if (mode === 'gemini') return new GeminiProvider();
+  const mode = (override || process.env.LLM_PROVIDER || 'auto').toLowerCase();
+  if (mode === 'gemini' || mode === 'auto') return new FallbackLLMProvider();
   if (mode === 'openai-compatible') return new OpenAICompatibleProvider();
   if (mode === 'extractive') return new ExtractiveFallbackProvider();
   return new OllamaProvider();

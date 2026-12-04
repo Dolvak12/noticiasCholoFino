@@ -15,7 +15,7 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
   const entries = await getCollection('news');
   const sorted = entries
     .map((e) => e.data)
@@ -26,7 +26,13 @@ export const GET: APIRoute = async ({ site }) => {
     .map((n) => {
       const url = `${baseUrl}/noticias/${n.slug}/`;
       const pubDate = new Date(n.publishedAt).toUTCString();
-      const img = n.coverImage.startsWith('http') ? n.coverImage : `${baseUrl}${n.coverImage}`;
+      const rawImg = n.fbCardImage || n.coverImage;
+      const img = rawImg.startsWith('http') ? rawImg : `${baseUrl}${rawImg}`;
+      const imgMime = img.toLowerCase().endsWith('.png')
+        ? 'image/png'
+        : img.toLowerCase().endsWith('.jpg') || img.toLowerCase().endsWith('.jpeg')
+        ? 'image/jpeg'
+        : 'image/webp';
       const claves =
         n.keyPoints && n.keyPoints.length > 0
           ? `\n\nEn 3 claves:\n${n.keyPoints.map((k) => `• ${k}`).join('\n')}`
@@ -40,8 +46,8 @@ export const GET: APIRoute = async ({ site }) => {
     <description><![CDATA[${safeCdata(fullDesc)}]]></description>
     <category>${escapeXml(n.category)}</category>
     <source url="${escapeXml(n.sourceUrl)}">${escapeXml(n.sourceName)}</source>
-    <enclosure url="${escapeXml(img)}" length="0" type="image/webp" />
-    <media:content url="${escapeXml(img)}" medium="image" type="image/webp" />
+    <enclosure url="${escapeXml(img)}" length="0" type="${imgMime}" />
+    <media:content url="${escapeXml(img)}" medium="image" type="${imgMime}" />
   </item>`;
     })
     .join('\n');
