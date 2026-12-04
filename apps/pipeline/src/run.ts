@@ -18,7 +18,11 @@ import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
-import { publishToFacebookPage, publishVideoToFacebookPage } from './publish/fbPublisher.js';
+import {
+  publishPhotoStoryToFacebookPage,
+  publishToFacebookPage,
+  publishVideoToFacebookPage,
+} from './publish/fbPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -199,6 +203,8 @@ async function main() {
             description: rewritten.fbCaption,
             articleUrl,
             tags: rewritten.tags,
+            category: categoryLabel,
+            zone: rewritten.zone,
             dryRun: false,
           });
           fbPostId = fbVid.videoId;
@@ -237,6 +243,7 @@ async function main() {
         coverImage: media.webCoverRelativePath,
         coverImageSm: media.webCoverSmRelativePath,
         fbCardImage: media.fbCardRelativePath,
+        storyCardImage: media.storyCardRelativePath,
         imageCredit: visuals.imageCredit,
         facebookVideoUrl,
         tags: rewritten.tags,
@@ -254,13 +261,15 @@ async function main() {
 
       await pingIndexNow(siteUrl, articleUrl);
 
-      // 8. Publicación de tarjeta en Facebook Page si no se subió video ya para esta nota
+      // 8. Publicación de tarjeta e Historia 9:16 en Facebook Page
       if (!args.skipFb && !videoPublishedSocial) {
         const fbRes = await publishToFacebookPage({
           imagePath: media.fbCardAbsolutePath,
           caption: rewritten.fbCaption,
           articleUrl,
           tags: rewritten.tags,
+          category: categoryLabel,
+          zone: rewritten.zone,
           dryRun: false,
         });
         fbPostId = fbRes.postId;
@@ -268,6 +277,20 @@ async function main() {
           console.log(`[Facebook] Publicado post ${fbRes.postId} (comentario ${fbRes.commentId ?? 'N/A'})`);
         } else {
           console.log('[Facebook] Credenciales no configuradas; publicación social omitida.');
+        }
+      }
+
+      if (!args.skipFb) {
+        try {
+          const storyRes = await publishPhotoStoryToFacebookPage({
+            imagePath: media.storyCardAbsolutePath,
+            dryRun: false,
+          });
+          if (storyRes.published) {
+            console.log(`[Facebook Story] Historia 9:16 publicada (${storyRes.storyId})`);
+          }
+        } catch (err) {
+          console.warn('[Facebook Story] Omitida:', (err as Error).message);
         }
       }
 

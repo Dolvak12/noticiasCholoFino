@@ -1,59 +1,50 @@
-# Cholofino Noticias 2.0 — Alternativas Gratis & Open Source y Token Permanente Meta
+# Cholofino Noticias 2.0 — Jerarquía de Respaldo (Failover), Historias 9:16 y Crons cada 2 horas
 
-## 1. Alternativas 100% gratis y open source (Comparativa honesta)
+## 1. Arquitectura de 4 Niveles (Respaldo automático si un nivel falla)
 
-| Qué reemplaza | Herramienta gratis / open source | Costo y cuota | Ventaja principal | Trampa / limitación real | Archivo listo en repo |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Opción 1 (GitHub Actions)** | **GitLab CI Shared Runners** | **$0** (400 min/mes) | Cron nativo en la nube para FFmpeg + Piper TTS + Video 9:16 | Al agotarse 400 min/mes (~200–250 corridas/mes) pide otro runner o esperar al mes siguiente | [`.gitlab-ci.yml`](../.gitlab-ci.yml) |
-| **Opción 1 (Serverless Python + FFmpeg)** | **Modal** (`modal.Cron`) | **$30/mes gratis** | Ejecución por segundo sin mantener servidor Linux | Requiere tarjeta de crédito para verificar cuenta y hay que envolver el pipeline en Python | — |
-| **Opción 2 (VPS 24/7 Docker)** | **Oracle Cloud Always Free (ARM)** | **$0 de por vida** (hasta 2–4 vCPU, 12–24 GB RAM) | Servidor completo con Docker + FFmpeg + `n8n` sin tope de minutos | Pide tarjeta (sin cobro) y cuesta conseguir stock ARM en algunas regiones; reclama VM si pasa 7 días con CPU < 20% | [`docker-compose.worker.yml`](../docker-compose.worker.yml) / [`docker-compose.n8n.yml`](../docker-compose.n8n.yml) |
-| **Opción 2 (Contenedor sin tarjeta)** | **Hugging Face Spaces (Docker)** | **$0** (2 vCPU, 16 GB RAM) | No exige tarjeta de crédito para levantar Docker con FFmpeg | Se duerme tras 48h sin peticiones HTTP; requiere trigger externo (`cron-job.org`) para despertarlo | [`Dockerfile.worker`](../Dockerfile.worker) |
-| **Multiplicador Vercel (sin PC)** | **cron-job.org** | **$0** (ilimitado) | Dispara `GET https://cholofino-noticias.vercel.app/api/cron-news/` 5–6 veces al día sin PC | Solo dispara notas web/RSS/foto en Vercel (no renderiza MP4 porque Vercel no tiene FFmpeg) | [`api/cron-news.ts`](../api/cron-news.ts) |
-| **Zapier (sin bloqueo en 1er comentario)** | **n8n (Self-Hosted) + Meta Graph API** | **$0** (100% open source) | Sin límite de tareas y **sí permite publicar el 1er comentario** porque llamas directo a Meta con tu `FB_PAGE_TOKEN` sin `appsecret_proof` de Zapier | Requiere mantenerlo corriendo en Oracle Free Tier o un VPS barato | [`docker-compose.n8n.yml`](../docker-compose.n8n.yml) |
-| **Zapier (alternativa MIT)** | **Activepieces / Postiz** | **$0** (MIT / AGPLv3) | Postiz da calendario visual + bandeja de comentarios; Activepieces conecta RSS y Facebook Pages con flujos simples | Requieren contenedor Docker propio (`docker compose`) | — |
+No se reemplaza ningún motor: todos conviven en **jerarquía de failover** usando `/api/health-monitor/` y control anti-duplicados:
 
----
-
-## 2. Cómo activar GitLab CI gratis en 3 pasos (para videos sin PC)
-1. Crea un repositorio espejo en `gitlab.com` (puedes importar `Dolvak12/noticiasCholoFino`).
-2. En **GitLab → Settings → CI/CD → Variables** carga:
-   - `GEMINI_API_KEY`
-   - `GITHUB_TOKEN` (PAT con permiso `repo` para subir notas y MP4 Releases hacia GitHub)
-   - `ZAPIER_VIDEO_WEBHOOK_URL` (`https://hooks.zapier.com/hooks/catch/29686246/5QyQFDnTuVvIwKmD/`)
-3. En **Build → Pipeline schedules**, agrega tus horarios cron en Ecuador (ej. `45 10 * * *`, `45 16 * * *`, `30 0 * * *`). Listo: renderizado FFmpeg + Piper TTS 100% en la nube gratis.
+| Nivel | Motor | Frecuencia | Qué publica | Cuándo entra |
+| :--- | :--- | :--- | :--- | :--- |
+| **Nivel 1 (Primario Cloud)** | **VPS Docker** (`docker-compose.n8n.yml`: `cholofino-worker` + `n8n`) | Cada **90 min** (`06:00–22:59 ECT`) | Web, tarjetas `-fb.jpg` e Historias `-story.jpg`, videos 9:16 MP4, `Cuenca en 60s`, **foto + video + 1er comentario + Historias** vía `n8n` o Zapier | Siempre activo 24/7 si levantas Docker en VPS gratuito (Oracle Cloud Always Free) |
+| **Nivel 2 (Respaldo CI Cloud)** | **GitLab CI (`.gitlab-ci.yml`) / GitHub Actions** | Cada **2 horas** | Mismo pipeline completo (FFmpeg + Piper TTS + Video MP4 + Push) | Consulta `/api/health-monitor/`; si `hoursSinceLatestPubDate >= 1.5h`, toma el relevo |
+| **Nivel 3 (Respaldo Serverless)** | **Vercel Cron (`/api/cron-news/`) + `cron-job.org` + Zapier** | `07:00 ECT` nativo + disparo gratis cada **90 min** | Reportajes web (6 fuentes verificadas) + fallback JPEG → Zapier foto + enlace + hashtags dinámicos | Publica si pasaron `>= 50 min` desde la última nota (evita chocar con N1/N2/N4) |
+| **Nivel 4 (PC Local Cuenca)** | **Windows Task Scheduler** (`install-scheduler.ps1`) | **9 veces al día cada 2h** (`06:00` a `22:00 ECT`) | Web + `-fb.jpg` + `-story.jpg` + video 9:16 + `Cuenca en 60s` (`19:00–21:59`) | Corre sincronizando `git pull --rebase` primero cuando tu PC está encendida |
 
 ---
 
-## 3. Cómo levantar `cholofino-worker` + `n8n` (open source) en VPS gratis
-En Oracle Cloud Always Free (Ubuntu/Debian ARM o x86 con Docker):
+## 2. Qué se automatiza hoy en Facebook (`Posts`, `Videos`, `Historias`, `Hashtags`, `Comentarios`)
 
-```bash
-git clone https://github.com/Dolvak12/noticiasCholoFino.git
-cd noticiasCholoFino
-# Copia tu .env con GEMINI_API_KEY, GITHUB_TOKEN, ZAPIER_VIDEO_WEBHOOK_URL y FB_PAGE_TOKEN
-docker compose -f docker-compose.n8n.yml up -d --build
-```
-
-- El worker renderiza noticias + videos MP4 cada 4 horas (y `Cuenca en 60 segundos` a las 19:00 ECT).
-- `n8n` queda en `http://<IP_VPS>:5678` listo para publicar fotos, videos y el **primer comentario automático** directo con tu `FB_PAGE_TOKEN` sin pagar Zapier.
+| Formato Facebook | Con Zapier actual (activo hoy) | Con `FB_PAGE_TOKEN` propio (en `Vercel` / `n8n` / `.env`) |
+| :--- | :--- | :--- |
+| **Post con tarjeta JPEG `<280 KB`** | ✅ Automático (`page_photo`) | ✅ Automático |
+| **Video 9:16 + `Cuenca en 60s`** | ✅ Automático (`hook_v2` → `page_video` vía GitHub Releases) | ✅ Automático |
+| **Hashtags dinámicos contextuales** | ✅ **5–6 hashtags reales** por nota desde RSS (`<category>`, `<cholofino:hashtags>` y entidades locales) | ✅ Igual |
+| **Historias verticales 9:16 (`1080×1920 -story.jpg`)** | ❌ Zapier `FacebookV2CLIAPI` no tiene endpoint de Stories | ✅ Automático vía [`fbPublisher.ts`](../apps/pipeline/src/publish/fbPublisher.ts) y [`/api/fb-story/`](../api/fb-story.ts) (`/photos` + `/photo_stories`) |
+| **Primer comentario con enlace** | ⚠️ Bloqueado por `appsecret_proof` de Zapier (enlace va limpio en el caption) | ✅ Automático vía [`fbPublisher.ts`](../apps/pipeline/src/publish/fbPublisher.ts), [`/api/fb-comment/`](../api/fb-comment.ts) o `n8n` |
 
 ---
 
-## 4. Cómo obtener un `FB_PAGE_TOKEN` permanente para comentarios automáticos
-Zapier (`FacebookV2CLIAPI`) no expone `/comments` y `sdk.fetch` falla por `appsecret_proof` de Zapier. Con un `FB_PAGE_TOKEN` propio funciona directo en [`api/fb-comment.ts`](../api/fb-comment.ts), [`fbPublisher.ts`](../apps/pipeline/src/publish/fbPublisher.ts) o `n8n`:
+## 3. Cómo activar cada nivel gratis (PC sin Docker)
 
-1. Entra a **Meta for Developers** (`https://developers.facebook.com/apps/`) y crea una App tipo **Negocios / Business**.
-2. Ve a **Graph API Explorer** (`https://developers.facebook.com/tools/explorer/`):
-   - Selecciona tu App y pide **User Access Token** con: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`.
-3. Haz clic en **`(i)` → Abrir en Depurador de tokens de acceso → Ampliar token de acceso** (genera token largo de 60 días).
-4. En Graph API Explorer pega ese token ampliado y ejecuta `GET me/accounts?fields=id,name,access_token`.
-5. Copia el **`access_token` de Cholofino Noticias (`1540779625777323`)** (ese Page Token **no expira**).
-6. Cárgalo en **Vercel → Environment Variables → `FB_PAGE_TOKEN`** y en tu `.env`.
+> **Nota local**: este Windows actualmente no tiene instalado `docker`. Cuando quieras levantar Nivel 1 en un VPS gratis o instalar Docker Desktop en PC:
+> `docker compose -f docker-compose.n8n.yml up -d --build`
 
----
+### Nivel 2 gratis sin PC → GitLab CI (400 min/mes)
+1. Importa `Dolvak12/noticiasCholoFino` en `gitlab.com`.
+2. En **GitLab → Settings → CI/CD → Variables** agrega `GEMINI_API_KEY`, `GITHUB_TOKEN` y `ZAPIER_VIDEO_WEBHOOK_URL`.
+3. En **Build → Pipeline schedules**, crea cron cada 2h (`15 11,13,15,17,19,21,23,1,3 * * *` en UTC = `06:15–22:15 ECT`). El `.gitlab-ci.yml` incluye el chequeo de failover para no gastar minutos cuando Nivel 1 ya publicó.
 
-### 5. Cómo multiplicar gratis Vercel Cron de 1 a 5–6 veces al día (sin PC)
-Vercel Hobby permite solo 1 cron por día para noticias (`0 12 * * *` = `07:00 ECT`). Puedes disparar [`/api/cron-news/`](../api/cron-news.ts) gratis cada 3–4 horas con **cron-job.org**:
-- URL: `https://cholofino-noticias.vercel.app/api/cron-news/`
-- Header: `x-cholofino-secret: <tu CRON_SECRET>` (o `Authorization: Bearer <tu CRON_SECRET>`)
-- Horarios sugeridos (hora Ecuador ECT): `06:00`, `09:30`, `13:00`, `16:30`, `20:00`.
+### Nivel 3 gratis sin PC → `cron-job.org` sobre Vercel (6 fuentes)
+1. En `cron-job.org` crea un cron gratuito cada 90–120 minutos hacia:
+   `https://cholofino-noticias.vercel.app/api/cron-news/`
+2. Cabecera HTTP: `x-cholofino-secret: <tu CRON_SECRET>`
+
+### Activar `FB_PAGE_TOKEN` permanente (Historias + Primer Comentario)
+1. Entra a **Meta for Developers** (`https://developers.facebook.com/apps/`) y crea una App tipo **Business**.
+2. En **Graph API Explorer** (`https://developers.facebook.com/tools/explorer/`), pide un User Token con:
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`.
+3. Haz clic en **`(i)` → Abrir en Depurador de tokens de acceso → Ampliar token de acceso** (60 días).
+4. En Explorer, con ese token ampliado ejecuta `GET me/accounts?fields=id,name,access_token`.
+5. Copia el **`access_token` de `Cholofino Noticias` (`1540779625777323`)** (permanente).
+6. Pega `FB_PAGE_TOKEN` en **Vercel → Environment Variables** y en tu `.env`. Con eso se habilitan automáticamente **`/api/fb-story/`**, **`/api/fb-comment/`** y la publicación directa desde el pipeline local o `n8n`.

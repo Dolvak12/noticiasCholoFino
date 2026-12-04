@@ -14,7 +14,7 @@ services:
       TZ: America/Guayaquil
       SITE_URL: https://cholofino-noticias.vercel.app
       GITHUB_REPO: Dolvak12/noticiasCholoFino
-      PIPELINE_INTERVAL_SECONDS: "14400"
+      PIPELINE_INTERVAL_SECONDS: "5400"
     volumes:
       - cholofino-out:/app/apps/pipeline/out
 

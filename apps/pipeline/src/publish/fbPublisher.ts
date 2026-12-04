@@ -6,7 +6,38 @@ export interface FacebookPublishInput {
   caption: string;
   articleUrl: string;
   tags: string[];
+  category?: string;
+  zone?: string;
   dryRun: boolean;
+}
+
+/**
+ * Construye hasta 6 hashtags locales y temáticos limpios (sin duplicados).
+ */
+export function buildSmartHashtags(tags: string[], category?: string, zone?: string): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+
+  const pushTag = (raw: string) => {
+    const cleaned = raw
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9]/g, '');
+    if (cleaned.length < 2) return;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(`#${cleaned}`);
+  };
+
+  if (zone) pushTag(zone);
+  if (category) pushTag(category);
+  for (const t of tags) pushTag(t);
+  pushTag('Cuenca');
+  pushTag('Ecuador');
+  pushTag('CholofinoNoticias');
+
+  return out.slice(0, 6).join(' ');
 }
 
 export interface FacebookPublishResult {
@@ -27,12 +58,9 @@ export async function publishToFacebookPage(
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
-  const hashtagLine = input.tags
-    .slice(0, 4)
-    .map((t) => `#${t.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/g, '')}`)
-    .join(' ');
+  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
-  const fullCaption = `${input.caption.trim()}\n\n${hashtagLine} #Cholofino`;
+  const fullCaption = `${input.caption.trim()}\n\n${hashtagLine}`;
   const commentText = `Lee la nota completa y verifica la fuente oficial aquí:\n${input.articleUrl}`;
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -108,6 +136,8 @@ export interface FacebookVideoPublishInput {
   description: string;
   articleUrl: string;
   tags: string[];
+  category?: string;
+  zone?: string;
   dryRun: boolean;
 }
 
@@ -133,12 +163,9 @@ export async function publishVideoToFacebookPage(
   const zapierVideoWebhook = process.env.ZAPIER_VIDEO_WEBHOOK_URL?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
-  const hashtagLine = input.tags
-    .slice(0, 4)
-    .map((t) => `#${t.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]/g, '')}`)
-    .join(' ');
+  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
-  const fullDescription = `${input.description.trim()}\n\n${hashtagLine} #Cholofino #Cuenca`;
+  const fullDescription = `${input.description.trim()}\n\n${hashtagLine}`;
   const commentText = `Lee la nota completa y verifica las fuentes oficiales aquí:\n${input.articleUrl}`;
 
   if (input.dryRun) {
@@ -239,5 +266,72 @@ export async function publishVideoToFacebookPage(
     videoId,
     videoUrl,
     commentId,
+  };
+}
+
+export interface FacebookStoryPublishResult {
+  published: boolean;
+  storyId?: string;
+  reason?: string;
+}
+
+/**
+ * Publica una tarjeta vertical 9:16 como Historia oficial en la Página de Facebook (Meta Graph API v22.0: 2 pasos).
+ */
+export async function publishPhotoStoryToFacebookPage(input: {
+  imagePath: string;
+  dryRun: boolean;
+}): Promise<FacebookStoryPublishResult> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+
+  if (input.dryRun || !pageId || !pageToken) {
+    return {
+      published: false,
+      reason: input.dryRun ? 'dry-run' : 'missing-fb-page-token',
+    };
+  }
+
+  const bytes = readFileSync(input.imagePath);
+  const isJpeg = /\.jpe?g$/i.test(input.imagePath);
+  const uploadForm = new FormData();
+  uploadForm.append(
+    'source',
+    new Blob([bytes], { type: isJpeg ? 'image/jpeg' : 'image/png' }),
+    isJpeg ? 'historia-cholofino.jpg' : 'historia-cholofino.png'
+  );
+  uploadForm.append('published', 'false');
+  uploadForm.append('access_token', pageToken);
+
+  const photoRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
+    { method: 'POST', body: uploadForm }
+  );
+  if (!photoRes.ok) {
+    throw new Error(`Meta Story /photos HTTP ${photoRes.status}: ${await photoRes.text()}`);
+  }
+
+  const photoJson = (await photoRes.json()) as { id?: string };
+  if (!photoJson.id) {
+    throw new Error('Meta Story /photos no devolvió photo_id');
+  }
+
+  const storyForm = new URLSearchParams();
+  storyForm.set('photo_id', photoJson.id);
+  storyForm.set('access_token', pageToken);
+
+  const storyRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photo_stories`,
+    { method: 'POST', body: storyForm }
+  );
+  if (!storyRes.ok) {
+    throw new Error(`Meta /photo_stories HTTP ${storyRes.status}: ${await storyRes.text()}`);
+  }
+
+  const storyJson = (await storyRes.json()) as { post_id?: string; id?: string };
+  return {
+    published: true,
+    storyId: storyJson.post_id || storyJson.id || photoJson.id,
   };
 }

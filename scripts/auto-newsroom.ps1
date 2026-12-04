@@ -1,5 +1,5 @@
 param(
-  [int]$Limit = 3,
+  [int]$Limit = 2,
   [switch]$WithVideo = $true,
   [switch]$DryRun = $false
 )
@@ -60,7 +60,21 @@ if (-not $env:LLM_PROVIDER) { $env:LLM_PROVIDER = "gemini" }
 if (-not $env:GEMINI_MODEL) { $env:GEMINI_MODEL = "gemini-3.5-flash-lite" }
 if (-not $env:SITE_URL) { $env:SITE_URL = "https://cholofino-noticias.vercel.app" }
 
-Write-Log "=== Inicio corrida Cholofino Newsroom (Limit=$Limit, WithVideo=$WithVideo, DryRun=$DryRun) ==="
+Write-Log "=== Inicio corrida Cholofino Newsroom L4 (Limit=$Limit, WithVideo=$WithVideo, DryRun=$DryRun) ==="
+
+$prevEapGh = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+$tok = (& gh auth token 2>$null)
+$ErrorActionPreference = $prevEapGh
+
+if (-not $DryRun) {
+  if ($tok) {
+    $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:" + $tok.Trim()))
+    Invoke-NativeStep "pre-sync git pull rebase (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" pull --rebase origin main }
+  } else {
+    Invoke-NativeStep "pre-sync git pull rebase" { git pull --rebase origin main }
+  }
+}
 
 $flags = @("--", "--limit=$Limit")
 if ($WithVideo) { $flags += "--with-video" }
@@ -83,31 +97,31 @@ $ErrorActionPreference = "Continue"
 $diff = & git diff --staged --name-only
 $ErrorActionPreference = $prevEapDiff
 
-if (-not $diff) {
-  Write-Log "Sin noticias nuevas para publicar en esta ventana."
-  exit 0
-}
+if ($diff) {
+  Invoke-NativeStep "git commit" { git commit -m "chore(news): publicacion automatica Cholofino" }
 
-Invoke-NativeStep "git commit" { git commit -m "chore(news): publicacion automatica Cholofino" }
+  if ($tok) {
+    $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:" + $tok.Trim()))
+    Invoke-NativeStep "git pull rebase (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" pull --rebase origin main }
+    Invoke-NativeStep "git push (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main }
+  } else {
+    Invoke-NativeStep "git pull rebase" { git pull --rebase origin main }
+    Invoke-NativeStep "git push" { git push origin main }
+  }
 
-$prevEapGh = $ErrorActionPreference
-$ErrorActionPreference = "Continue"
-$tok = (& gh auth token 2>$null)
-$ErrorActionPreference = $prevEapGh
-
-if ($tok) {
-  $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:" + $tok.Trim()))
-  Invoke-NativeStep "git pull rebase (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" pull --rebase origin main }
-  Invoke-NativeStep "git push (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main }
+  Invoke-NativeStep "vercel deploy" { vercel deploy --prod --yes --scope dolvak12s-projects }
 } else {
-  Invoke-NativeStep "git pull rebase" { git pull --rebase origin main }
-  Invoke-NativeStep "git push" { git push origin main }
+  Write-Log "Sin noticias nuevas para publicar en esta ventana."
 }
 
-if ($WithVideo -and ((Get-Date).Hour -ge 19)) {
-  Write-Log "Generando resumen diario Cuenca en 60 segundos..."
+$todayStr = Get-Date -Format "yyyy-MM-dd"
+$hourNow = (Get-Date).Hour
+$digestMarker = Join-Path $LogsDir ("digest-" + $todayStr + ".done")
+
+if ($WithVideo -and ($hourNow -ge 19) -and ($hourNow -le 21) -and (-not (Test-Path $digestMarker))) {
+  Write-Log "Generando y subiendo resumen diario Cuenca en 60 segundos..."
   Invoke-NativeStep "pipeline:digest-video" { npm run pipeline:digest-video }
+  Set-Content -Path $digestMarker -Value ("OK " + (Get-Date -Format "o"))
 }
 
-Invoke-NativeStep "vercel deploy" { vercel deploy --prod --yes --scope dolvak12s-projects }
 Write-Log "=== Corrida completada con exito ==="

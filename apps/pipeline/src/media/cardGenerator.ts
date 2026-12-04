@@ -74,9 +74,11 @@ export class EditorialCardGenerator implements MediaProvider {
     const webCoverRelativePath = `/images/news/${input.slug}-cover.webp`;
     const webCoverSmRelativePath = `/images/news/${input.slug}-cover-sm.webp`;
     const fbCardRelativePath = `/images/news/${input.slug}-fb.jpg`;
+    const storyCardRelativePath = `/images/news/${input.slug}-story.jpg`;
     const webCoverAbsolutePath = resolve(outDir, `${input.slug}-cover.webp`);
     const webCoverSmAbsolutePath = resolve(outDir, `${input.slug}-cover-sm.webp`);
     const fbCardAbsolutePath = resolve(outDir, `${input.slug}-fb.jpg`);
+    const storyCardAbsolutePath = resolve(outDir, `${input.slug}-story.jpg`);
 
     const fallbackPhoto = resolve(
       this.webPublicDir,
@@ -355,13 +357,237 @@ export class EditorialCardGenerator implements MediaProvider {
       .jpeg({ quality: 86, mozjpeg: true })
       .toFile(fbCardAbsolutePath);
 
+    // 3. Historia vertical 9:16 (1080x1920 JPEG) para Facebook / Instagram Stories
+    let storyPhotoDataUri = photoDataUri;
+    if (sourcePhotoPath) {
+      const storyBuf = await sharp(sourcePhotoPath)
+        .resize(1080, 920, { fit: 'cover', position: 'attention' })
+        .jpeg({ quality: 84 })
+        .toBuffer();
+      storyPhotoDataUri = `data:image/jpeg;base64,${storyBuf.toString('base64')}`;
+    }
+
+    const storySvg = await satori(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '1080px',
+            height: '1920px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            backgroundColor: '#0b1120',
+            color: '#f8fafc',
+            fontFamily: 'Outfit',
+          },
+          children: [
+            {
+              type: 'div',
+              props: {
+                style: {
+                  width: '1080px',
+                  height: '920px',
+                  display: 'flex',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  backgroundColor: '#1e293b',
+                  borderBottom: `12px solid ${accent}`,
+                },
+                children: [
+                  ...(storyPhotoDataUri
+                    ? [
+                        {
+                          type: 'img',
+                          props: {
+                            src: storyPhotoDataUri,
+                            width: 1080,
+                            height: 920,
+                            style: { width: '1080px', height: '920px', objectFit: 'cover' },
+                          },
+                        },
+                      ]
+                    : []),
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        position: 'absolute',
+                        top: '76px',
+                        left: '48px',
+                        right: '48px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              backgroundColor: accent,
+                              color: '#ffffff',
+                              padding: '12px 24px',
+                              borderRadius: '10px',
+                              fontSize: '24px',
+                              fontWeight: 700,
+                              letterSpacing: '0.07em',
+                              textTransform: 'uppercase',
+                            },
+                            children: `${input.zone} · ${input.categoryLabel}`,
+                          },
+                        },
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              backgroundColor: 'rgba(11, 17, 32, 0.90)',
+                              color: '#ffffff',
+                              padding: '10px 20px',
+                              borderRadius: '12px',
+                              border: '1px solid rgba(255,255,255,0.2)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '12px',
+                            },
+                            children: [
+                              ...(logoDataUri
+                                ? [
+                                    {
+                                      type: 'img',
+                                      props: {
+                                        src: logoDataUri,
+                                        width: 44,
+                                        height: 44,
+                                        style: {
+                                          width: '44px',
+                                          height: '44px',
+                                          borderRadius: '8px',
+                                        },
+                                      },
+                                    },
+                                  ]
+                                : []),
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontFamily: 'Playfair Display',
+                                    fontSize: '28px',
+                                    fontWeight: 700,
+                                  },
+                                  children: 'CHOLOFINO',
+                                },
+                              },
+                            ],
+                          },
+                        },
+                      ],
+                    },
+                  },
+                ],
+              },
+            },
+            {
+              type: 'div',
+              props: {
+                style: {
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  padding: '54px 58px 96px',
+                  backgroundColor: '#0b1120',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: { display: 'flex', flexDirection: 'column', gap: '28px' },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontFamily: 'Playfair Display',
+                              fontSize: input.title.length > 76 ? '56px' : '64px',
+                              fontWeight: 700,
+                              lineHeight: 1.12,
+                              color: '#ffffff',
+                            },
+                            children: input.title,
+                          },
+                        },
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontSize: '31px',
+                              lineHeight: 1.46,
+                              color: '#cbd5e1',
+                            },
+                            children: input.summary,
+                          },
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: { display: 'flex', flexDirection: 'column', gap: '18px' },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: { fontSize: '23px', color: '#94a3b8', fontWeight: 700 },
+                            children: `Fuente: ${input.sourceName} · ${input.publishedLabel}`,
+                          },
+                        },
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              backgroundColor: accent,
+                              color: '#ffffff',
+                              padding: '22px 30px',
+                              borderRadius: '14px',
+                              fontSize: '24px',
+                              fontWeight: 700,
+                              textAlign: 'center',
+                              letterSpacing: '0.04em',
+                            },
+                            children: 'LEE LA NOTA COMPLETA EN CHOLOFINO-NOTICIAS.VERCEL.APP',
+                          },
+                        },
+                      ],
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      { width: 1080, height: 1920, fonts: satoriFonts }
+    );
+
+    const storyPngBuffer = new Resvg(storySvg, { fitTo: { mode: 'width', value: 1080 } })
+      .render()
+      .asPng();
+    await sharp(storyPngBuffer)
+      .jpeg({ quality: 84, mozjpeg: true })
+      .toFile(storyCardAbsolutePath);
+
     return {
       webCoverRelativePath,
       webCoverSmRelativePath,
       fbCardRelativePath,
+      storyCardRelativePath,
       webCoverAbsolutePath,
       webCoverSmAbsolutePath,
       fbCardAbsolutePath,
+      storyCardAbsolutePath,
     };
   }
 }

@@ -280,6 +280,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(401).json({ ok: false, error: 'Unauthorized' });
     }
   }
+  const forcePublish = String(req.headers['x-force-publish'] || '') === '1';
+  const minIntervalMin = Number.parseInt(
+    process.env.MIN_PUBLISH_INTERVAL_MINUTES || '50',
+    10
+  );
 
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const githubToken = process.env.GITHUB_TOKEN?.trim();
@@ -299,32 +304,66 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const [vozPosts, mercurioPosts, unsionPosts, presidenciaPosts, existingFilesRes] =
-      await Promise.all([
-        fetchWpPosts(
-          'https://www.lavozdeltomebamba.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
-          'Radio La Voz del Tomebamba',
-          'Cuenca'
-        ),
-        fetchWpPosts(
-          'https://elmercurio.com.ec/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
-          'Diario El Mercurio (Cuenca)',
-          'Cuenca'
-        ),
-        fetchRssPosts('https://unsion.tv/feed/', 'Unsión TV Cuenca', 'Cuenca'),
-        fetchRssPosts(
-          'https://www.presidencia.gob.ec/feed/',
-          'Presidencia de la República del Ecuador',
-          'Ecuador'
-        ),
-        fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/src/content/news`, {
-          headers: {
-            Authorization: `Bearer ${githubToken}`,
-            'User-Agent': 'CholofinoCron/8.0',
-            Accept: 'application/vnd.github+json',
-          },
-        }),
-      ]);
+    if (!forcePublish && minIntervalMin > 0) {
+      try {
+        const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+        const rssCheck = await fetch(`${siteUrl}/rss.xml`, { signal: AbortSignal.timeout(4500) });
+        if (rssCheck.ok) {
+          const xml = await rssCheck.text();
+          const m = xml.match(/<item>[\s\S]*?<pubDate>([^<]+)<\/pubDate>/);
+          if (m?.[1]) {
+            const ageMin = (Date.now() - new Date(m[1]).getTime()) / 60000;
+            if (ageMin >= 0 && ageMin < minIntervalMin) {
+              return res.status(200).json({
+                ok: true,
+                published: false,
+                skipped: true,
+                reason: 'recent-publish-exists',
+                minutesSinceLast: Number(ageMin.toFixed(1)),
+              });
+            }
+          }
+        }
+      } catch {
+        // Si falla el chequeo RSS previo, continúa con publicación
+      }
+    }
+
+    const [
+      vozPosts,
+      mercurioPosts,
+      unsionPosts,
+      presidenciaPosts,
+      comercioPosts,
+      studioFutbolPosts,
+      existingFilesRes,
+    ] = await Promise.all([
+      fetchWpPosts(
+        'https://www.lavozdeltomebamba.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+        'Radio La Voz del Tomebamba',
+        'Cuenca'
+      ),
+      fetchWpPosts(
+        'https://elmercurio.com.ec/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+        'Diario El Mercurio (Cuenca)',
+        'Cuenca'
+      ),
+      fetchRssPosts('https://unsion.tv/feed/', 'Unsión TV Cuenca', 'Cuenca'),
+      fetchRssPosts(
+        'https://www.presidencia.gob.ec/feed/',
+        'Presidencia de la República del Ecuador',
+        'Ecuador'
+      ),
+      fetchRssPosts('https://www.elcomercio.com/feed/', 'Diario El Comercio', 'Quito'),
+      fetchRssPosts('https://studiofutbol.com.ec/feed/', 'StudioFútbol Ecuador', 'Ecuador'),
+      fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/src/content/news`, {
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          'User-Agent': 'CholofinoCron/8.0',
+          Accept: 'application/vnd.github+json',
+        },
+      }),
+    ]);
 
     const existingNames = new Set<string>();
     if (existingFilesRes.ok) {
@@ -334,7 +373,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }
     }
 
-    const candidates = [...vozPosts, ...mercurioPosts, ...unsionPosts, ...presidenciaPosts]
+    const candidates = [
+      ...vozPosts,
+      ...mercurioPosts,
+      ...unsionPosts,
+      ...presidenciaPosts,
+      ...comercioPosts,
+      ...studioFutbolPosts,
+    ]
       .filter(
         (p) =>
           p.title.length >= 18 &&

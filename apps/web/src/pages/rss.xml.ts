@@ -14,6 +14,29 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
+function buildRssHashtags(tags: string[], category: string, zone: string): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  const push = (raw: string) => {
+    const clean = String(raw || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9]/g, '');
+    if (clean.length < 2) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(`#${clean}`);
+  };
+  push(zone);
+  push(category);
+  for (const t of tags) push(t);
+  push('Cuenca');
+  push('Ecuador');
+  push('CholofinoNoticias');
+  return out.slice(0, 6).join(' ');
+}
+
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
   const entries = await getCollection('news');
@@ -43,23 +66,34 @@ export const GET: APIRoute = async ({ site }) => {
           ? `\n\nEn 3 claves:\n${n.keyPoints.map((k) => `• ${k}`).join('\n')}`
           : '';
       const fullDesc = `${n.summary}${claves}`;
+      const hashtags = buildRssHashtags(n.tags || [], n.category, n.zone);
+      const storyTag = n.storyCardImage
+        ? `\n    <cholofino:story>${escapeXml(
+            n.storyCardImage.startsWith('http') ? n.storyCardImage : `${baseUrl}${n.storyCardImage}`
+          )}</cholofino:story>`
+        : '';
+      const extraCategories = Array.from(new Set([n.category, n.zone, ...(n.tags || []).slice(0, 4)]))
+        .filter(Boolean)
+        .map((c) => `<category>${escapeXml(c)}</category>`)
+        .join('\n    ');
       return `  <item>
     <title><![CDATA[${safeCdata(n.title)}]]></title>
     <link>${escapeXml(url)}</link>
     <guid isPermaLink="true">${escapeXml(url)}</guid>
     <pubDate>${pubDate}</pubDate>
     <description><![CDATA[${safeCdata(fullDesc)}]]></description>
-    <category>${escapeXml(n.category)}</category>
+    ${extraCategories}
     <source url="${escapeXml(n.sourceUrl)}">${escapeXml(n.sourceName)}</source>
     <enclosure url="${escapeXml(img)}" length="0" type="${imgMime}" />
     <media:content url="${escapeXml(img)}" medium="image" type="${imgMime}" />
-    <media:thumbnail url="${escapeXml(img)}" />
+    <media:thumbnail url="${escapeXml(img)}" />${storyTag}
+    <cholofino:hashtags>${escapeXml(hashtags)}</cholofino:hashtags>
   </item>`;
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:cholofino="https://cholofino-noticias.vercel.app/ns">
 <channel>
   <title>Cholofino Noticias</title>
   <link>${escapeXml(baseUrl)}/</link>

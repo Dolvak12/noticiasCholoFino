@@ -157,8 +157,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     schedules: {
       timezone: 'America/Guayaquil (ECT, UTC-5)',
       cloudVercelCron: ['07:00 ECT (/api/cron-news/)', '13:00 ECT (/api/health-monitor/)'],
-      localOrWorkerVideo: ['05:45 ECT', '11:45 ECT', '16:45 ECT', '19:30 ECT (+ Cuenca en 60s)'],
+      localOrWorkerVideo: [
+        '06:00 ECT',
+        '08:00 ECT',
+        '10:00 ECT',
+        '12:00 ECT',
+        '14:00 ECT',
+        '16:00 ECT',
+        '18:00 ECT',
+        '20:00 ECT (+ Cuenca en 60s)',
+        '22:00 ECT',
+      ],
     },
+    hierarchy: [
+      { level: 1, role: 'primary-cloud-docker', stack: 'Oracle Free VPS (Docker worker + n8n)' },
+      { level: 2, role: 'failover-ci-cloud', stack: 'GitLab CI / GitHub Actions (si ultima nota >= 1.5h)' },
+      { level: 3, role: 'failover-serverless', stack: 'Vercel Cron / cron-job.org + Zapier RSS' },
+      { level: 4, role: 'local-windows-node', stack: 'PC Windows Task Scheduler cada 2h (videos + web)' },
+    ],
     videos: {
       releaseHttpStatus: videosStatus,
       mp4Assets: videoCount,
@@ -170,6 +186,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       github: Boolean(githubToken),
       cronSecret: Boolean(cronSecret),
       fbPageToken: Boolean(process.env.FB_PAGE_TOKEN?.trim()),
+      fbStoryReady: Boolean(process.env.FB_PAGE_TOKEN?.trim()),
       telegramAlerts: Boolean(
         process.env.TELEGRAM_BOT_TOKEN?.trim() && process.env.TELEGRAM_ADMIN_CHAT_ID?.trim()
       ),

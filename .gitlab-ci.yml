@@ -1,4 +1,4 @@
-# Alternativa 100% gratuita (400 min/mes gratis) a GitHub Actions para renderizar y publicar videos 24/7
+# Nivel 2 (Respaldo CI gratis: 400 min/mes en GitLab.com) con detección automática de failover
 stages:
   - newsroom
 
@@ -8,17 +8,38 @@ cholofino_video_newsroom:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
-  before_script:
-    - apt-get update -qq && apt-get install -y -qq ffmpeg git ca-certificates python3 python3-pip fontconfig fonts-dejavu-core
-    - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts youtube-transcript-api
-    - npm ci
-    - mkdir -p apps/pipeline/assets/piper
-    - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
   script:
     - export SITE_URL="${SITE_URL:-https://cholofino-noticias.vercel.app}"
     - export LLM_PROVIDER="${LLM_PROVIDER:-gemini}"
     - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
     - export GITHUB_REPO="${GITHUB_REPO:-Dolvak12/noticiasCholoFino}"
+    - |
+      # Failover: si Nivel 1 (VPS) publicó hace menos de 1.5h y no es corrida manual ni hora digest, no gastar minutos
+      SHOULD_RUN=$(node -e "
+        (async () => {
+          const src = process.env.CI_PIPELINE_SOURCE || '';
+          const force = process.env.FORCE_RUN === 'true' || src === 'web';
+          const utcH = new Date().getUTCHours();
+          const isDigestHour = utcH === 0 || utcH === 1;
+          if (force || isDigestHour) { console.log('RUN'); return; }
+          try {
+            const r = await fetch(process.env.SITE_URL + '/api/health-monitor/');
+            const j = await r.json();
+            const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
+            console.log(hrs >= 1.5 ? 'RUN' : 'SKIP:' + hrs);
+          } catch { console.log('RUN'); }
+        })();
+      ")
+      echo "Failover check L2: $SHOULD_RUN"
+      if [ "${SHOULD_RUN#SKIP:}" != "$SHOULD_RUN" ]; then
+        echo "Nivel 1 activo (ultima nota hace ${SHOULD_RUN#SKIP:}h). Saltando respaldo para ahorrar minutos gratis."
+        exit 0
+      fi
+    - apt-get update -qq && apt-get install -y -qq ffmpeg git ca-certificates python3 python3-pip fontconfig fonts-dejavu-core
+    - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts youtube-transcript-api
+    - npm ci
+    - mkdir -p apps/pipeline/assets/piper
+    - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
     - npm run pipeline:run -- --limit=2 --with-video
     - |
       UTC_HOUR=$(date -u +%H)
@@ -32,7 +53,7 @@ cholofino_video_newsroom:
       git config user.email "tecnanosolution@gmail.com"
       git add apps/web/src/content/news apps/web/public/images/news data/published-index.json
       if ! git diff --staged --quiet; then
-        git commit -m "chore(gitlab-ci): publicacion automatica Cholofino"
+        git commit -m "chore(gitlab-ci-l2): publicacion automatica Cholofino"
         B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
         git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || true
         git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main

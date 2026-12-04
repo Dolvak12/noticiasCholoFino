@@ -83,6 +83,12 @@ export const ArticleFrontmatterSchema = z.object({
       message: 'fbCardImage debe ser ruta local /images/... o URL HTTPS segura',
     })
     .optional(),
+  storyCardImage: z
+    .string()
+    .refine(isSafeHttpOrLocalImage, {
+      message: 'storyCardImage debe ser ruta local /images/... o URL HTTPS segura',
+    })
+    .optional(),
   keyPoints: z.array(z.string().min(12).max(180)).min(2).max(4).optional(),
   factBox: z
     .array(

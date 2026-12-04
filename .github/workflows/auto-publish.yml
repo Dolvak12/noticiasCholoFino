@@ -2,12 +2,9 @@ name: Auto Publish News (Web + Facebook)
 
 on:
   schedule:
-    # 4 picos diarios de lectura en Ecuador (ECT = UTC-5):
-    # 05:45 ECT, 11:45 ECT, 16:45 ECT y 19:30 ECT
-    - cron: '45 10 * * *'
-    - cron: '45 16 * * *'
-    - cron: '45 21 * * *'
-    - cron: '30 0 * * *'
+    # Nivel 2 respaldo CI cada 2 horas en horario activo Ecuador (06:00 a 22:00 ECT = 11:00 a 03:00 UTC)
+    - cron: '15 11,13,15,17,19,21,23 * * *'
+    - cron: '15 1,3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,19 +23,41 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Check L1 failover health before consuming CI minutes
+        id: failover
+        run: |
+          STATUS=$(node -e "
+            (async () => {
+              if ('${{ github.event_name }}' === 'workflow_dispatch') { console.log('run=true'); return; }
+              const utcH = new Date().getUTCHours();
+              if (utcH === 1) { console.log('run=true'); return; }
+              try {
+                const r = await fetch('https://cholofino-noticias.vercel.app/api/health-monitor/');
+                const j = await r.json();
+                const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
+                console.log(hrs >= 1.5 ? 'run=true' : 'run=false');
+              } catch { console.log('run=true'); }
+            })();
+          ")
+          echo "$STATUS" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.failover.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js 22
+        if: steps.failover.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
+        if: steps.failover.outputs.run == 'true'
         run: npm ci
 
       - name: Setup FFmpeg & Piper TTS (Video + Voiceover 24/7)
+        if: steps.failover.outputs.run == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg python3 python3-pip
@@ -47,6 +66,7 @@ jobs:
           python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
 
       - name: Run automated news & video pipeline
+        if: steps.failover.outputs.run == 'true'
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
@@ -70,19 +90,21 @@ jobs:
           else
             npm run pipeline:run -- --limit=${{ inputs.max_articles || '2' }} --with-video
             CURRENT_UTC_HOUR=$(date -u +%H)
-            if [ "$CURRENT_UTC_HOUR" = "00" ] || [ "$CURRENT_UTC_HOUR" = "01" ]; then
+            if [ "$CURRENT_UTC_HOUR" = "01" ]; then
               npm run pipeline:digest-video
             fi
           fi
 
       - name: Validate content & sponsors (Zod)
+        if: steps.failover.outputs.run == 'true'
         run: npm run validate
 
       - name: Build static site (Astro 5)
+        if: steps.failover.outputs.run == 'true'
         run: npm run build
 
       - name: Commit & push new published articles
-        if: ${{ inputs.dry_run != true }}
+        if: steps.failover.outputs.run == 'true' && inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

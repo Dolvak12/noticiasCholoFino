@@ -2,9 +2,11 @@ export interface GeneratedMediaAssets {
   webCoverRelativePath: string;
   webCoverSmRelativePath: string;
   fbCardRelativePath: string;
+  storyCardRelativePath: string;
   webCoverAbsolutePath: string;
   webCoverSmAbsolutePath: string;
   fbCardAbsolutePath: string;
+  storyCardAbsolutePath: string;
 }
 
 export interface MediaProvider {
