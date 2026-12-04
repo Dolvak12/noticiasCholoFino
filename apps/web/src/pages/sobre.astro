@@ -11,12 +11,16 @@ const tickerItems = allEntries
 
 const cuenSources = [
   'Alcaldía de Cuenca y Consejo de Seguridad Ciudadana',
-  'ETAPA EP (agua potable y saneamiento)',
+  'ETAPA EP Cuenca (agua potable y saneamiento)',
   'EMOV EP Cuenca (movilidad y tránsito)',
   'Empresa Eléctrica Centrosur',
   'Prefectura del Azuay',
   'Diario El Mercurio (Cuenca)',
-  'Unsión TV (Cuenca)',
+  'Radio La Voz del Tomebamba',
+  'Unsión TV Cuenca',
+  'Diario El Nuevo Tiempo (Cuenca)',
+  'Código Cuenca',
+  'Radar Multi-Medio Cuenca y Azuay',
 ];
 
 const nationalSources = [
@@ -25,14 +29,16 @@ const nationalSources = [
   'Servicio Integrado ECU 911',
   'Ministerio de Salud Pública',
   'Banco Central del Ecuador',
-  'Diario El Comercio (Quito)',
+  'Diario El Comercio',
+  'Diario El Universo',
+  'Metro Ecuador',
   'StudioFútbol Ecuador',
 ];
 ---
 
 <BaseLayout
-  title="Sobre Cholofino y metodología editorial"
-  description="Cómo funciona el sistema automatizado híbrido de noticias de Cuenca y Ecuador con 15 fuentes oficiales y verificadas."
+  title="Sobre Cholofino Noticias — Redacción, principios editoriales y transparencia"
+  description="Conoce la redacción, principios de verificación, fuentes oficiales y política de rectificaciones de Cholofino Noticias en Cuenca, Azuay y Ecuador."
   canonicalPath="/sobre/"
   tickerItems={tickerItems}
   breadcrumbs={[
@@ -40,41 +46,87 @@ const nationalSources = [
     { name: 'Sobre Cholofino', path: '/sobre/' },
   ]}
 >
-  <article class="mx-auto max-w-3xl px-4 pt-10 space-y-6">
+  <article class="mx-auto max-w-3xl px-4 pt-10 pb-14 space-y-8">
     <header class="border-b-2 border-[var(--ink)] pb-4">
       <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-        Transparencia Editorial
+        Transparencia Editorial y E-E-A-T
       </p>
       <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
-        Sobre Cholofino y nuestra metodología
+        Sobre Cholofino Noticias
       </h1>
     </header>
 
     <p class="text-[var(--ink-soft)] leading-relaxed">
-      Cholofino es un diario digital hiperlocal enfocado en <strong>Cuenca, Azuay y Ecuador</strong>. Nuestro flujo combina automatización open source con verificación estricta de fuentes oficiales para informar rápido, en español ecuatoriano claro y sin clickbait.
+      <strong>Cholofino Noticias</strong> es un medio informativo digital hiperlocal enfocado en
+      <strong>Cuenca, Azuay y Ecuador</strong>. Cubrimos servicios públicos, vialidad, clima, seguridad, economía y actualidad nacional con atribución explícita a comunicados institucionales y medios de referencia, en español ecuatoriano claro y sin sensacionalismo.
     </p>
 
-    <section class="space-y-2.5">
+    <section id="principios" class="space-y-2.5 scroll-mt-24">
       <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
-        Cómo funciona nuestro sistema híbrido
+        Principios editoriales y metodología de verificación
       </h2>
       <ul class="list-disc pl-5 space-y-2 text-[var(--ink-soft)] text-sm sm:text-base">
         <li>
-          <strong>Allowlist y respeto de <code class="text-xs">robots.txt</code>:</strong> solo leemos fuentes públicas autorizadas con enlace permanente y visible al comunicado original.
+          <strong>Atribución y enlace a fuente primaria:</strong> cada nota enlaza de forma visible y permanente al boletín oficial, institución pública o medio periodístico de origen.
         </li>
         <li>
-          <strong>Formato "En 3 claves" y pirámide invertida:</strong> cada nota resume los datos prácticos primero (horarios, sectores, cifras y enlaces oficiales) pensando en quien lee desde el celular con datos limitados.
+          <strong>Formato práctico "En 3 claves":</strong> estructuramos la información por relevancia ciudadana —qué ocurrió, zonas u horarios afectados y canales oficiales— para consulta rápida desde teléfono móvil.
         </li>
         <li>
-          <strong>Compuerta de seguridad y cuarentena:</strong> antes de publicar, un filtro automático valida esquema (Zod), detecta vacíos o términos legalmente sensibles y envía a cuarentena humana cualquier nota ambigua.
+          <strong>Control de calidad y prevención de errores:</strong> antes de publicarse, cada noticia pasa por validación de estructura, revisión geográfica (Cuenca/Azuay vs. cobertura nacional) y filtros contra rumores no confirmados.
+        </li>
+        <li>
+          <strong>Independencia informativa:</strong> distinguimos estrictamente las noticias informativas de cualquier comunicación institucional, y rechazamos titulares engañosos o <em>clickbait</em>.
         </li>
       </ul>
+    </section>
+
+    <section id="redaccion" class="space-y-3 scroll-mt-24">
+      <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
+        Redacción, sede y contacto editorial
+      </h2>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2 text-sm sm:text-base text-[var(--ink-soft)]">
+        <p><strong>Mesa de Redacción:</strong> Redacción Cholofino Noticias — Cobertura local Cuenca / Azuay y mesa nacional Ecuador.</p>
+        <p><strong>Sede editorial:</strong> Cuenca, provincia del Azuay, República del Ecuador.</p>
+        <p>
+          <strong>Contacto de prensa y envíos ciudadanos:</strong>{' '}
+          <a href="mailto:tecnanosolution@gmail.com" class="font-semibold text-[var(--accent)] hover:underline">
+            tecnanosolution@gmail.com
+          </a>{' '}
+          · Telegram{' '}
+          <a href="https://t.me/CholofinoSoporteBot" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+            @CholofinoSoporteBot
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section id="propiedad" class="space-y-2.5 scroll-mt-24">
+      <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
+        Propiedad, financiación y modelo del medio
+      </h2>
+      <p class="text-[var(--ink-soft)] text-sm sm:text-base leading-relaxed">
+        Cholofino Noticias es un proyecto periodístico digital independiente editado desde Cuenca, Ecuador, orientado al acceso abierto y gratuito a información de servicio público. No está afiliado a partidos políticos ni a entidades gubernamentales; cualquier colaboración o patrocinio futuro se identificará de forma explícita como contenido comercial separado de la redacción.
+      </p>
+    </section>
+
+    <section id="rectificaciones" class="space-y-2.5 scroll-mt-24">
+      <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
+        Política de correcciones y rectificación
+      </h2>
+      <p class="text-[var(--ink-soft)] text-sm sm:text-base leading-relaxed">
+        Si detectas un dato impreciso, una actualización oficial posterior o deseas ejercer el derecho a la rectificación contemplado en la Ley Orgánica de Comunicación del Ecuador, escríbenos a{' '}
+        <a href="mailto:tecnanosolution@gmail.com" class="font-semibold text-[var(--accent)] hover:underline">
+          tecnanosolution@gmail.com
+        </a>{' '}
+        indicando la URL de la nota y la documentación de respaldo. Las notas actualizadas muestran su marca temporal de modificación (<code>dateModified</code>) en la cabecera y en los metadatos estructurados.
+      </p>
     </section>
 
     <section class="grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
-          Fuentes Cuenca y Azuay
+          Fuentes monitoreadas — Cuenca y Azuay
         </h3>
         <ul class="mt-2.5 space-y-1.5 text-sm text-[var(--ink-soft)]">
           {cuenSources.map((s) => <li>• {s}</li>)}
@@ -82,7 +134,7 @@ const nationalSources = [
       </div>
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
-          Fuentes Nacionales
+          Fuentes monitoreadas — Nacionales
         </h3>
         <ul class="mt-2.5 space-y-1.5 text-sm text-[var(--ink-soft)]">
           {nationalSources.map((s) => <li>• {s}</li>)}
@@ -91,6 +143,9 @@ const nationalSources = [
     </section>
 
     <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+      <a href="/contacto/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+        Escribir a la redacción →
+      </a>
       <a href="/terminos/#rectificacion" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
         Derecho de rectificación (LOC) →
       </a>

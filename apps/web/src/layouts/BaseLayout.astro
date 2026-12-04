@@ -17,12 +17,15 @@ interface Props {
   image?: string;
   canonicalPath?: string;
   articleMeta?: {
+    headline?: string;
     publishedTime: string;
     modifiedTime?: string;
     section: string;
     author: string;
     tags: string[];
+    zone?: string;
   };
+  noindex?: boolean;
   breadcrumbs?: Array<{ name: string; path: string }>;
   tickerItems?: Array<{ title: string; slug: string }>;
   activeCategory?: string;
@@ -34,6 +37,7 @@ const {
   image = '/images/seo-cover.webp',
   canonicalPath = '/',
   articleMeta,
+  noindex = false,
   breadcrumbs,
   tickerItems = [],
   activeCategory = 'portada',
@@ -51,38 +55,97 @@ const absoluteImage = ogImageCandidate.startsWith('http')
   ? ogImageCandidate
   : `${siteBase}${ogImageCandidate.startsWith('/') ? ogImageCandidate : `/${ogImageCandidate}`}`;
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'NewsMediaOrganization',
   name: 'Cholofino Noticias',
+  alternateName: 'Cholofino',
   url: siteBase,
-  logo: `${siteBase}/images/cholofino-logo-512.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteBase}/images/cholofino-logo-512.png`,
+    width: 512,
+    height: 512,
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Cuenca',
     addressRegion: 'Azuay',
     addressCountry: 'EC',
   },
+  publishingPrinciples: `${siteBase}/sobre/#principios`,
+  correctionsPolicy: `${siteBase}/sobre/#rectificaciones`,
+  masthead: `${siteBase}/sobre/#redaccion`,
+  ownershipFundingInfo: `${siteBase}/sobre/#propiedad`,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'editorial',
+    email: 'tecnanosolution@gmail.com',
+    url: `${siteBase}/contacto/`,
+    availableLanguage: ['es'],
+  },
   sameAs: ['https://www.facebook.com/profile.php?id=61596934272297'],
 };
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Cholofino Noticias',
+  alternateName: 'Cholofino',
+  url: siteBase,
+  inLanguage: 'es-EC',
+};
+
+const articleHeadline = articleMeta?.headline || title;
 const articleSchema = articleMeta
   ? {
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
-      headline: title,
+      headline: articleHeadline,
       description,
-      image: [absoluteImage],
+      image: [
+        {
+          '@type': 'ImageObject',
+          url: absoluteImage,
+          width: 1200,
+          height: 675,
+        },
+      ],
       datePublished: articleMeta.publishedTime,
       dateModified: articleMeta.modifiedTime || articleMeta.publishedTime,
-      author: [{ '@type': 'Organization', name: articleMeta.author }],
+      inLanguage: 'es-EC',
+      isAccessibleForFree: true,
+      author: [
+        {
+          '@type': 'Organization',
+          name: articleMeta.author,
+          url: `${siteBase}/sobre/#redaccion`,
+        },
+      ],
       publisher: {
-        '@type': 'Organization',
+        '@type': 'NewsMediaOrganization',
         name: 'Cholofino Noticias',
-        logo: { '@type': 'ImageObject', url: `${siteBase}/images/cholofino-logo-512.png` },
+        url: siteBase,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteBase}/images/cholofino-logo-512.png`,
+          width: 512,
+          height: 512,
+        },
       },
-      mainEntityOfPage: canonicalUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      contentLocation: {
+        '@type': 'Place',
+        name: articleMeta.zone || 'Cuenca, Azuay, Ecuador',
+      },
       articleSection: articleMeta.section,
       keywords: articleMeta.tags.join(', '),
     }
@@ -103,13 +166,16 @@ const breadcrumbSchema =
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-EC">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="max-image-preview:large" />
+    <meta name="robots" content={robotsContent} />
+    {googleSiteVerification && (
+      <meta name="google-site-verification" content={googleSiteVerification} />
+    )}
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="icon" href="/images/cholofino-logo.svg" type="image/svg+xml" />
@@ -132,7 +198,18 @@ const breadcrumbSchema =
     {articleMeta && (
       <>
         <meta property="article:published_time" content={articleMeta.publishedTime} />
+        <meta
+          property="article:modified_time"
+          content={articleMeta.modifiedTime || articleMeta.publishedTime}
+        />
         <meta property="article:section" content={articleMeta.section} />
+        <meta
+          property="article:publisher"
+          content="https://www.facebook.com/profile.php?id=61596934272297"
+        />
+        {articleMeta.tags.slice(0, 6).map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
       </>
     )}
 
@@ -142,6 +219,7 @@ const breadcrumbSchema =
     <meta name="twitter:image" content={absoluteImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     {articleSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     )}

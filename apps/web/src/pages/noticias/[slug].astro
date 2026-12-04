@@ -64,11 +64,13 @@ const tgBotUrl =
     { name: article.title, path: `/noticias/${article.slug}/` },
   ]}
   articleMeta={{
+    headline: article.title,
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt,
     section: categoryLabel,
     author: article.author,
     tags: article.tags,
+    zone: article.zone,
   }}
 >
   <article class="mx-auto max-w-7xl px-3 sm:px-4 pt-4 sm:pt-8">
@@ -210,6 +212,8 @@ const tgBotUrl =
             width="1200"
             height="675"
             loading="eager"
+            decoding="async"
+            fetchpriority="high"
             class="w-full h-auto object-cover"
           />
           {article.imageCredit && (

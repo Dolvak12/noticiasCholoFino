@@ -1,10 +1,17 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
   const body = [
     'User-agent: *',
+    'Allow: /',
+    'Disallow: /api/',
+    '',
+    'User-agent: Googlebot-News',
+    'Allow: /',
+    '',
+    'User-agent: Googlebot-Image',
     'Allow: /',
     '',
     `Sitemap: ${baseUrl}/sitemap.xml`,

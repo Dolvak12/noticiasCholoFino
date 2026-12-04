@@ -2,8 +2,28 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { CategorySchema, slugify } from '@cholofino/shared';
 
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function resolveImageUrl(baseUrl: string, coverImage: string): string {
+  const candidate =
+    coverImage.startsWith('/images/fallbacks/') && coverImage.endsWith('.webp')
+      ? coverImage.replace(/\.webp$/, '.jpg')
+      : coverImage;
+  if (candidate.startsWith('http')) {
+    return candidate;
+  }
+  return `${baseUrl}${candidate.startsWith('/') ? candidate : `/${candidate}`}`;
+}
+
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino.netlify.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
   const entries = await getCollection('news');
   const sorted = entries
     .map((e) => e.data)
@@ -11,7 +31,6 @@ export const GET: APIRoute = async ({ site }) => {
 
   const staticPaths = [
     '/',
-    '/buscar/',
     '/resumen-diario/',
     '/marca/',
     '/envivo/',
@@ -22,23 +41,32 @@ export const GET: APIRoute = async ({ site }) => {
     '/terminos/',
   ].concat(CategorySchema.options.map((c) => `/${c}/`));
 
-  const uniqueTagSlugs = Array.from(
-    new Set(sorted.flatMap((n) => n.tags.map((t) => slugify(t)).filter(Boolean)))
-  );
+  const tagCounts = new Map<string, number>();
+  for (const item of sorted) {
+    for (const tag of item.tags) {
+      const s = slugify(tag);
+      if (s) {
+        tagCounts.set(s, (tagCounts.get(s) || 0) + 1);
+      }
+    }
+  }
+  const qualifiedTagSlugs = Array.from(tagCounts.entries())
+    .filter(([, count]) => count >= 2)
+    .map(([slug]) => slug);
 
   const staticXml = staticPaths
     .map(
       (p) => `  <url>
-    <loc>${baseUrl}${p}</loc>
+    <loc>${escapeXml(`${baseUrl}${p}`)}</loc>
     <priority>${p === '/' ? '1.0' : '0.8'}</priority>
   </url>`
     )
     .join('\n');
 
-  const tagXml = uniqueTagSlugs
+  const tagXml = qualifiedTagSlugs
     .map(
       (tagSlug) => `  <url>
-    <loc>${baseUrl}/tema/${tagSlug}/</loc>
+    <loc>${escapeXml(`${baseUrl}/tema/${tagSlug}/`)}</loc>
     <priority>0.6</priority>
   </url>`
     )
@@ -46,17 +74,23 @@ export const GET: APIRoute = async ({ site }) => {
 
   const newsXml = sorted
     .map((n) => {
-      const lastmod = (n.updatedAt || n.publishedAt).split('T')[0];
+      const lastmod = n.updatedAt || n.publishedAt;
+      const imgUrl = resolveImageUrl(baseUrl, n.coverImage);
       return `  <url>
-    <loc>${baseUrl}/noticias/${n.slug}/</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${escapeXml(`${baseUrl}/noticias/${n.slug}/`)}</loc>
+    <lastmod>${escapeXml(lastmod)}</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>${escapeXml(imgUrl)}</image:loc>
+      <image:title>${escapeXml(n.title)}</image:title>
+    </image:image>
   </url>`;
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${staticXml}
 ${tagXml}
 ${newsXml}
