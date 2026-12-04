@@ -291,6 +291,77 @@ const waChannelUrl =
           </section>
         )}
 
+        {article.mapImage && (
+          <section
+            aria-label="Mapa de ubicación del sector"
+            class="mt-8 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+          >
+            <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+              <h2 class="font-editorial border-l-4 border-[var(--accent)] pl-2.5 text-sm sm:text-base font-extrabold uppercase tracking-tight text-[var(--ink)]">
+                Ubicación reportada · {article.locationLabel || article.zone}
+              </h2>
+              <span class="text-[11px] font-medium text-[var(--muted)]">Mapa OpenStreetMap</span>
+            </div>
+            <img
+              src={article.mapImage}
+              alt={`Mapa del sector ${article.locationLabel || article.zone}`}
+              width="1200"
+              height="675"
+              loading="lazy"
+              class="w-full h-auto object-cover"
+            />
+          </section>
+        )}
+
+        {article.youtubeVideoId && (
+          <section
+            aria-label="Video oficial de la cobertura en YouTube"
+            class="mt-8 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+          >
+            <div class="border-b border-[var(--border)] px-4 py-3">
+              <h2 class="font-editorial border-l-4 border-[var(--accent)] pl-2.5 text-sm sm:text-base font-extrabold uppercase tracking-tight text-[var(--ink)]">
+                Video oficial de la cobertura
+              </h2>
+              <p class="mt-1 text-xs text-[var(--muted)]">
+                Reproductor oficial embebido ({article.sourceName}). Toca un capítulo para ir directo al minuto exacto.
+              </p>
+            </div>
+            <div class="aspect-video w-full bg-black">
+              <iframe
+                id="ytCoverageFrame"
+                data-video-id={article.youtubeVideoId}
+                src={`https://www.youtube-nocookie.com/embed/${article.youtubeVideoId}?rel=0`}
+                title={article.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="h-full w-full border-0"
+              ></iframe>
+            </div>
+            {article.videoChapters && article.videoChapters.length > 0 && (
+              <div class="border-t border-[var(--border)] p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                  Capítulos verificados en el video
+                </p>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  {article.videoChapters.map((ch) => (
+                    <button
+                      type="button"
+                      data-yt-seek={ch.seconds}
+                      class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
+                    >
+                      <span class="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white tabular-nums">
+                        {ch.time}
+                      </span>
+                      <span>{ch.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
         <!-- Video oficial de Facebook embebido con carga diferida -->
         {article.facebookVideoUrl && (
           <section class="mt-8" aria-label="Video relacionado en Facebook">
@@ -471,6 +542,21 @@ const waChannelUrl =
           speaking = true;
           ttsText.textContent = 'Detener audio';
           ttsBtn.setAttribute('aria-pressed', 'true');
+        });
+      }
+      var ytFrame = document.getElementById('ytCoverageFrame');
+      if (ytFrame) {
+        var vidId = ytFrame.getAttribute('data-video-id');
+        document.querySelectorAll('[data-yt-seek]').forEach(function (seekBtn) {
+          seekBtn.addEventListener('click', function () {
+            var sec = seekBtn.getAttribute('data-yt-seek') || '0';
+            if (vidId) {
+              ytFrame.setAttribute(
+                'src',
+                'https://www.youtube-nocookie.com/embed/' + vidId + '?rel=0&start=' + encodeURIComponent(sec) + '&autoplay=1'
+              );
+            }
+          });
         });
       }
     })();

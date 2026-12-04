@@ -9,7 +9,9 @@
     "sponsors": "tsx src/generateSponsorAds.ts",
     "brand-kit": "tsx src/generateBrandKit.ts",
     "video": "tsx src/generateVideo.ts",
+    "digest-video": "tsx src/generateDigestVideo.ts",
     "topic": "tsx src/runTopic.ts",
+    "youtube": "tsx src/runYoutube.ts",
     "validate": "tsx src/validate.ts",
     "typecheck": "tsc --noEmit"
   },

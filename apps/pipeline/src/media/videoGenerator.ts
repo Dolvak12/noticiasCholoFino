@@ -40,13 +40,13 @@ export interface VideoGenerateResult {
   voice: string;
 }
 
-interface LoadedFonts {
+export interface LoadedFonts {
   serifBold: Buffer;
   sansRegular: Buffer;
   sansBold: Buffer;
 }
 
-interface CaptionSegment {
+export interface CaptionSegment {
   text: string;
   start: number;
   end: number;
@@ -54,7 +54,7 @@ interface CaptionSegment {
 
 let cachedFonts: LoadedFonts | null = null;
 
-function loadFonts(): LoadedFonts {
+export function loadFonts(): LoadedFonts {
   if (cachedFonts) return cachedFonts;
   const playfairPkg = dirname(require.resolve('@fontsource/playfair-display/package.json'));
   const outfitPkg = dirname(require.resolve('@fontsource/outfit/package.json'));
@@ -66,7 +66,7 @@ function loadFonts(): LoadedFonts {
   return cachedFonts;
 }
 
-function cleanSatoriText(str: string): string {
+export function cleanSatoriText(str: string): string {
   return String(str || '')
     .replace(/[→➔➜]/g, '>>')
     .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
@@ -99,25 +99,108 @@ function splitBodyAndOutro(rawNarration: string): { bodyNarration: string; outro
   };
 }
 
-async function renderSatoriPng(
+export async function renderSatoriPng(
   node: Parameters<typeof satori>[0],
   outPath: string,
-  fonts: LoadedFonts
+  fonts: LoadedFonts,
+  width = 1080,
+  height = 1920
 ): Promise<void> {
   const svg = await satori(node, {
-    width: 1080,
-    height: 1920,
+    width,
+    height,
     fonts: [
       { name: 'Playfair Display', data: fonts.serifBold, weight: 700, style: 'normal' },
       { name: 'Outfit', data: fonts.sansRegular, weight: 400, style: 'normal' },
       { name: 'Outfit', data: fonts.sansBold, weight: 700, style: 'normal' },
     ],
   });
-  const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
+  const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
   await sharp(pngBuf).png({ compressionLevel: 9 }).toFile(outPath);
 }
 
-function generateSegmentedCaptionsAss(segments: CaptionSegment[], outAssPath: string): void {
+export async function renderTickerStripPng(
+  tickerText: string,
+  outPath: string,
+  fonts: LoadedFonts
+): Promise<void> {
+  const clean = cleanSatoriText(tickerText).toUpperCase();
+  const width = Math.max(2200, clean.length * 19 + 240);
+  await renderSatoriPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: `${width}px`,
+          height: '68px',
+          display: 'flex',
+          alignItems: 'center',
+          padding: '0 40px',
+          fontFamily: 'Outfit',
+          fontSize: '25px',
+          fontWeight: 700,
+          letterSpacing: '0.09em',
+          color: '#F8FAFC',
+          backgroundColor: 'transparent',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '22px',
+                whiteSpace: 'nowrap',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: '#DC2626',
+                      color: '#FFFFFF',
+                      padding: '6px 14px',
+                      borderRadius: '6px',
+                      fontSize: '20px',
+                    },
+                    children: 'EN VIVO · CUENCA',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: { color: '#FBBF24' },
+                    children: clean,
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    outPath,
+    fonts,
+    width,
+    68
+  );
+}
+
+export async function renderProgressBarPng(outPath: string): Promise<void> {
+  await sharp({
+    create: {
+      width: 1080,
+      height: 10,
+      channels: 4,
+      background: { r: 220, g: 38, b: 38, alpha: 1 },
+    },
+  })
+    .png()
+    .toFile(outPath);
+}
+
+export function generateSegmentedCaptionsAss(segments: CaptionSegment[], outAssPath: string): void {
   const header = `[Script Info]
 Title: Cholofino Broadcast Captions
 ScriptType: v4.00+
@@ -128,7 +211,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial,46,&H00FFFFFF,&H0000FFFF,&H00000000,&HAA0B1120,-1,0,0,0,100,100,0,0,3,10,0,2,80,80,210,1
+Style: Default,Arial,46,&H0024BFFB,&H00FFFFFF,&H00000000,&HAA0B1120,-1,0,0,0,100,100,0,0,3,10,0,2,80,80,225,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -161,13 +244,28 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     for (let i = 0; i < rawWords.length; i += 4) {
       const chunkWords = rawWords.slice(i, i + 4);
-      const chunkWeight = weights.slice(i, i + 4).reduce((a, b) => a + b, 0);
+      const chunkWeights = weights.slice(i, i + 4);
+      const chunkWeight = chunkWeights.reduce((a, b) => a + b, 0);
       const chunkDur = (chunkWeight / totalWeight) * usableDuration;
       const start = cursor;
       const end = Math.min(seg.end, cursor + chunkDur);
       cursor = end;
-      const caption = chunkWords.join(' ').replace(/\{|\}/g, '').toUpperCase();
-      lines.push(`Dialogue: 0,${toAssTime(start)},${toAssTime(end)},Default,,0,0,0,,${caption}`);
+
+      const lineCs = Math.max(40, Math.round((end - start) * 100));
+      let usedCs = 0;
+      const karaokeParts = chunkWords.map((word, wIdx) => {
+        const cleanW = word.replace(/\{|\}/g, '').toUpperCase();
+        const isLast = wIdx === chunkWords.length - 1;
+        const wCs = isLast
+          ? Math.max(10, lineCs - usedCs)
+          : Math.max(10, Math.round((chunkWeights[wIdx] / chunkWeight) * lineCs));
+        usedCs += wCs;
+        return `{\\kf${wCs}}${cleanW}`;
+      });
+
+      lines.push(
+        `Dialogue: 0,${toAssTime(start)},${toAssTime(end)},Default,,0,0,0,,${karaokeParts.join(' ')}`
+      );
     }
   }
 
@@ -295,7 +393,7 @@ function synthesizeWithWindowsSapi(
   );
 }
 
-async function synthesizeSpeechClip(
+export async function synthesizeSpeechClip(
   text: string,
   voice: string,
   workDir: string,
@@ -350,7 +448,7 @@ async function synthesizeSpeechClip(
   return 'windows-sapi-es';
 }
 
-function probeAudioDuration(audioPath: string): number {
+export function probeAudioDuration(audioPath: string): number {
   const raw = execFileSync(
     'ffprobe',
     [
@@ -371,7 +469,7 @@ function probeAudioDuration(audioPath: string): number {
   return parsed;
 }
 
-function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?: string) {
+export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?: string) {
   return {
     type: 'div',
     props: {
@@ -1009,11 +1107,21 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     fonts
   );
 
-  // 5. Componer MP4 final en FFmpeg con transiciones xfade y cama ambiental suave
+  // 5. Componer MP4 final en FFmpeg con xfade, barra de progreso animada, cintillo TV y karaoke \kf
+  const tickerPath = resolve(workDir, 'ticker.png');
+  const progressPath = resolve(workDir, 'progress.png');
+  await renderTickerStripPng(
+    `CHOLOFINO NOTICIAS CUENCA  ·  ${input.zone.toUpperCase()}  ·  FUENTE: ${input.sourceName}  ·  NOTA COMPLETA EN EL PRIMER COMENTARIO`,
+    tickerPath,
+    fonts
+  );
+  await renderProgressBarPng(progressPath);
+
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
   const f1 = Math.max(30, Math.round(d1 * 30));
   const f3 = Math.max(30, Math.round(d3 * 30));
   const fadeOutStart = Math.max(0.5, totalDuration - 1.2).toFixed(2);
+  const totalSecStr = totalDuration.toFixed(2);
 
   const filterComplex = [
     `[0:v]zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f1}:s=1080x1920:fps=30,format=rgba[bg1]`,
@@ -1024,8 +1132,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     `[6:v][7:v]overlay=0:0,fps=30,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v4]`,
     `[v1][v2]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o1.toFixed(2)}[x12]`,
     `[x12][v3]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o2.toFixed(2)}[x123]`,
-    `[x123][v4]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o3.toFixed(2)},ass=subtitles.ass[vout]`,
-    `[8:a]apad=pad_dur=1.20,atrim=0:${totalDuration.toFixed(2)}[speech]`,
+    `[x123][v4]xfade=transition=fade:duration=${xf.toFixed(2)}:offset=${o3.toFixed(2)},drawbox=x=0:y=1852:w=1080:h=68:color=0x0B1120@0.94:t=fill[basev]`,
+    `[basev][10:v]overlay=x='1080-mod(t*145,1080+w)':y=1852:shortest=1[tickv]`,
+    `[tickv][11:v]overlay=x='-1080+1080*(t/${totalSecStr})':y=0:shortest=1,ass=subtitles.ass[vout]`,
+    `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr}[speech]`,
     `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=1.0,afade=t=out:st=${fadeOutStart}:d=1.2[bed]`,
     `[speech][bed]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`,
   ].join(';');
@@ -1071,9 +1181,21 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       '-f',
       'lavfi',
       '-t',
-      totalDuration.toFixed(2),
+      totalSecStr,
       '-i',
       'aevalsrc=0.14*sin(2*PI*110*t)+0.09*sin(2*PI*164.81*t)+0.06*sin(2*PI*220*t):s=24000:c=mono',
+      '-loop',
+      '1',
+      '-t',
+      totalSecStr,
+      '-i',
+      'ticker.png',
+      '-loop',
+      '1',
+      '-t',
+      totalSecStr,
+      '-i',
+      'progress.png',
       '-filter_complex',
       filterComplex,
       '-map',

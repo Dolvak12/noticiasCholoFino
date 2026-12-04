@@ -16,7 +16,9 @@
     "pipeline:sponsors": "npm --workspace @cholofino/pipeline run sponsors",
     "pipeline:brand-kit": "npm --workspace @cholofino/pipeline run brand-kit",
     "pipeline:video": "npm --workspace @cholofino/pipeline run video",
+    "pipeline:digest-video": "npm --workspace @cholofino/pipeline run digest-video",
     "pipeline:topic": "npm --workspace @cholofino/pipeline run topic",
+    "pipeline:youtube": "npm --workspace @cholofino/pipeline run youtube",
     "validate": "npm --workspace @cholofino/pipeline run validate",
     "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
   },

@@ -1,0 +1,280 @@
+interface ApiRequest {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+}
+
+interface ApiResponse {
+  status: (code: number) => ApiResponse;
+  json: (body: unknown) => void;
+}
+
+function cleanHtmlText(raw: string): string {
+  return raw
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#8220;|&#8221;/g, '"')
+    .replace(/&#8211;|&#8212;/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function slugify(str: string): string {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 75);
+}
+
+function yamlScalar(v: string): string {
+  return `"${v.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ')}"`;
+}
+
+async function fetchWpPosts(url: string, sourceName: string, defaultZone: string) {
+  try {
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(7000),
+      headers: {
+        'User-Agent': 'CholofinoNewsBot/8.0 (+https://cholofino-noticias.vercel.app/sobre)',
+      },
+    });
+    if (!res.ok) return [];
+    const data = (await res.json()) as Array<{
+      date?: string;
+      date_gmt?: string;
+      link?: string;
+      title?: { rendered?: string };
+      excerpt?: { rendered?: string };
+      content?: { rendered?: string };
+    }>;
+    return data.map((p) => ({
+      sourceName,
+      defaultZone,
+      title: cleanHtmlText(p.title?.rendered || ''),
+      link: (p.link || '').trim(),
+      publishedAt: new Date(p.date_gmt || p.date || Date.now()).toISOString(),
+      body: cleanHtmlText(p.content?.rendered || p.excerpt?.rendered || '').slice(0, 4000),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+async function callGeminiWithRetry(apiKey: string, model: string, prompt: string) {
+  const candidates = Array.from(new Set([model, 'gemini-3.5-flash', 'gemini-3.1-flash-lite']));
+  let lastStatus = 0;
+
+  for (const m of candidates) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      m
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    for (let i = 0; i < 2; i++) {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        signal: AbortSignal.timeout(25000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.25, responseMimeType: 'application/json' },
+        }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        return json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+      lastStatus = res.status;
+      if (![429, 500, 502, 503, 504].includes(res.status)) break;
+      await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  throw new Error(`Gemini HTTP ${lastStatus}`);
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  const cronSecret = process.env.CRON_SECRET?.trim();
+  if (cronSecret) {
+    const authHeader = String(req.headers.authorization || '');
+    if (authHeader !== `Bearer ${cronSecret}`) {
+      return res.status(401).json({ ok: false, error: 'Unauthorized' });
+    }
+  }
+
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const githubToken = process.env.GITHUB_TOKEN?.trim();
+  const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
+  const geminiModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+
+  const missingEnv: string[] = [];
+  if (!geminiKey) missingEnv.push('GEMINI_API_KEY');
+  if (!githubToken) missingEnv.push('GITHUB_TOKEN');
+  if (missingEnv.length > 0) {
+    return res.status(200).json({
+      ok: false,
+      ready: false,
+      missingEnv,
+      message: 'Configura GEMINI_API_KEY y GITHUB_TOKEN en Vercel Environment Variables para publicar 24/7 sin PC.',
+    });
+  }
+
+  try {
+    const [vozPosts, mercurioPosts, existingFilesRes] = await Promise.all([
+      fetchWpPosts(
+        'https://www.lavozdeltomebamba.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+        'Radio La Voz del Tomebamba',
+        'Cuenca'
+      ),
+      fetchWpPosts(
+        'https://elmercurio.com.ec/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
+        'Diario El Mercurio (Cuenca)',
+        'Cuenca'
+      ),
+      fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/src/content/news`, {
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          'User-Agent': 'CholofinoCron/8.0',
+          Accept: 'application/vnd.github+json',
+        },
+      }),
+    ]);
+
+    const existingNames = new Set<string>();
+    if (existingFilesRes.ok) {
+      const files = (await existingFilesRes.json()) as Array<{ name?: string }>;
+      for (const f of files) {
+        if (f.name) existingNames.add(f.name.toLowerCase());
+      }
+    }
+
+    const candidates = [...vozPosts, ...mercurioPosts]
+      .filter((p) => p.title.length >= 18 && p.link.startsWith('http') && p.body.length >= 160)
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+    const chosen = candidates.find((c) => {
+      const datePrefix = c.publishedAt.slice(0, 10);
+      const tokenPart = slugify(c.title).split('-').slice(0, 4).join('-');
+      return !Array.from(existingNames).some(
+        (name) => name.startsWith(datePrefix) && tokenPart && name.includes(tokenPart)
+      );
+    });
+
+    if (!chosen) {
+      return res.status(200).json({ ok: true, published: false, reason: 'Sin noticias nuevas pendientes.' });
+    }
+
+    const prompt = `Redacta en español de Ecuador una nota periodística original (NO copies frases) basada SOLO en este despacho de ${chosen.sourceName}.
+Responde ÚNICAMENTE JSON válido:
+{
+  "title": "Titular claro (max 110 chars)",
+  "summary": "Resumen 1-2 frases (50-220 chars)",
+  "category": "actualidad | politica | negocios | deportes | cultura",
+  "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
+  "badge": "Etiqueta corta",
+  "keyPoints": ["Clave 1", "Clave 2", "Clave 3"],
+  "factBox": [{"label": "Zona", "value": "..."}, {"label": "Fuente", "value": "${chosen.sourceName}"}],
+  "citizenImpact": "Impacto práctico para ciudadanos...",
+  "lead": "Párrafo inicial...",
+  "sections": [
+    {"heading": "Los hechos principales", "paragraphs": ["...", "..."]},
+    {"heading": "Contexto ciudadano", "paragraphs": ["..."]}
+  ],
+  "tags": ["cuenca", "ecuador"]
+}
+
+DESPACHO:
+Titular: ${chosen.title}
+Texto: ${chosen.body}`;
+
+    const rawJson = await callGeminiWithRetry(geminiKey!, geminiModel, prompt);
+    const parsed = JSON.parse(rawJson) as {
+      title: string;
+      summary: string;
+      category: string;
+      zone: string;
+      badge: string;
+      keyPoints: string[];
+      factBox: Array<{ label: string; value: string }>;
+      citizenImpact: string;
+      lead: string;
+      sections: Array<{ heading: string; paragraphs: string[] }>;
+      tags: string[];
+    };
+
+    const slug = `${chosen.publishedAt.slice(0, 10)}-${slugify(parsed.title)}`.slice(0, 95);
+    const cat = ['actualidad', 'politica', 'negocios', 'deportes', 'cultura'].includes(parsed.category)
+      ? parsed.category
+      : 'actualidad';
+    const zone = ['Cuenca', 'Azuay', 'Quito', 'Guayaquil', 'Ecuador'].includes(parsed.zone)
+      ? parsed.zone
+      : 'Cuenca';
+
+    const mdLines = [
+      '---',
+      `id: ${slug.slice(-16)}`,
+      `slug: ${slug}`,
+      `title: ${yamlScalar(parsed.title.slice(0, 125))}`,
+      `summary: ${yamlScalar(parsed.summary.slice(0, 250))}`,
+      `category: ${cat}`,
+      `zone: ${zone}`,
+      `badge: ${yamlScalar((parsed.badge || 'Cuenca').slice(0, 26))}`,
+      `publishedAt: ${chosen.publishedAt}`,
+      'author: Redacción Cholofino',
+      `sourceName: ${yamlScalar(chosen.sourceName)}`,
+      `sourceUrl: ${chosen.link}`,
+      'sourceType: verified-media',
+      `coverImage: /images/fallbacks/${cat}.webp`,
+      `imageCredit: ${yamlScalar(`Archivo editorial Cholofino · Fuente: ${chosen.sourceName}`)}`,
+      'keyPoints:',
+      ...(parsed.keyPoints || []).slice(0, 4).map((k) => `  - ${yamlScalar(k.slice(0, 175))}`),
+      'factBox:',
+      ...(parsed.factBox || [])
+        .slice(0, 5)
+        .flatMap((fb) => [`  - label: ${yamlScalar(fb.label)}`, `    value: ${yamlScalar(fb.value)}`]),
+      `citizenImpact: ${yamlScalar((parsed.citizenImpact || parsed.summary).slice(0, 400))}`,
+      'tags:',
+      ...((parsed.tags && parsed.tags.length ? parsed.tags : ['cuenca', 'ecuador']).slice(0, 6).map((t) => `  - ${slugify(t) || 'cuenca'}`)),
+      'featured: false',
+      'readingMinutes: 2',
+      '---',
+      '',
+      parsed.lead,
+      '',
+      ...(parsed.sections || []).flatMap((sec) => [`## ${sec.heading}`, '', ...sec.paragraphs, '']),
+    ];
+
+    const putRes = await fetch(
+      `https://api.github.com/repos/${githubRepo}/contents/apps/web/src/content/news/${slug}.md`,
+      {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          'User-Agent': 'CholofinoCron/8.0',
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: `chore(cron): publicar ${slug}`,
+          content: Buffer.from(mdLines.join('\n'), 'utf-8').toString('base64'),
+          branch: 'main',
+        }),
+      }
+    );
+
+    if (!putRes.ok) {
+      const errText = await putRes.text();
+      return res.status(502).json({ ok: false, error: `GitHub PUT HTTP ${putRes.status}: ${errText}` });
+    }
+
+    return res.status(200).json({ ok: true, published: true, slug, source: chosen.sourceName });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: (err as Error).message });
+  }
+}

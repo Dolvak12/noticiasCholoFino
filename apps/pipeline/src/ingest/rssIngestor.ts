@@ -73,7 +73,7 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
         title,
         link,
         publishedAt: normalizeIso(post.date_gmt || post.date),
-        rawSummary: (content || excerpt).slice(0, 1800),
+        rawSummary: (content || excerpt).slice(0, 4500),
         publisherLabel: source.name,
       });
     }

@@ -34,6 +34,7 @@ export const RewrittenArticleSchema = z.object({
   sections: z.array(ArticleSectionSchema).min(2).max(4).optional(),
   factBox: z.array(FactBoxItemSchema).min(2).max(6).optional(),
   citizenImpact: z.string().min(30).max(420).optional(),
+  locationQuery: z.string().min(3).max(90).optional(),
   category: CategorySchema,
   zone: ZoneSchema,
   badge: z.string().min(2).max(26),
@@ -57,6 +58,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - "sections": 3 secciones temáticas claras (ej. "Los hechos principales", "Contexto y datos verificados", "Qué implica para la ciudadanía") con subtítulos limpios sin numeración y 1 a 2 párrafos bien desarrollados cada una.
    - "factBox": entre 3 y 5 pares clave-valor concretos sacados del dossier (ej. Zona / Alcance, Entidad / Vocero, Cifras o fechas, Estado actual).
    - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca o Ecuador.
+   - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o sector específico (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
 6. También redacta "videoScript" para un Reel/video corto de 35-45 segundos narrado en voz en off:
    - "hook": frase inicial corta con el dato principal (máximo 95 caracteres).
    - "narration": guion fluido para locutor ecuatoriano (70 a 105 palabras, sin comillas raras ni URLs), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario."
@@ -78,6 +80,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
     { "label": "Dato clave", "value": "..." }
   ],
   "citizenImpact": "Qué cambia o qué debe revisar el ciudadano...",
+  "locationQuery": "Avenida o sector específico si aplica (ej: Parque Calderón, Cuenca)",
   "category": "actualidad | politica | negocios | deportes | cultura",
   "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",

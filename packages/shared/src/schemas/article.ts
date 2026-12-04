@@ -95,6 +95,27 @@ export const ArticleFrontmatterSchema = z.object({
     .max(6)
     .optional(),
   citizenImpact: z.string().min(30).max(420).optional(),
+  locationLabel: z.string().min(3).max(120).optional(),
+  mapImage: z
+    .string()
+    .refine(isSafeHttpOrLocalImage, {
+      message: 'mapImage debe ser ruta local /images/... o URL HTTPS segura',
+    })
+    .optional(),
+  youtubeVideoId: z
+    .string()
+    .regex(/^[a-zA-Z0-9_-]{11}$/)
+    .optional(),
+  videoChapters: z
+    .array(
+      z.object({
+        time: z.string().min(3).max(12),
+        seconds: z.number().int().min(0),
+        label: z.string().min(4).max(120),
+      })
+    )
+    .max(8)
+    .optional(),
   additionalSources: z
     .array(
       z.object({

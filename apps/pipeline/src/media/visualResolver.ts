@@ -2,11 +2,14 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { generateCuencaOsmMap } from './osmMapGenerator.js';
 
 export interface ResolvedVisuals {
   primaryPhotoPath: string;
   secondaryPhotoPath: string;
   imageCredit: string;
+  mapImageRelativePath?: string;
+  locationLabel?: string;
 }
 
 const KEYWORD_COVER_BANK: Array<{ match: RegExp; cover: string }> = [
@@ -217,6 +220,7 @@ export async function resolveVisualsForArticle(input: {
   tags: string[];
   officialImageUrl?: string;
   visualQueries?: string[];
+  locationQuery?: string;
   webPublicDir: string;
   repoRoot: string;
 }): Promise<ResolvedVisuals> {
@@ -265,9 +269,28 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
+  // 3. Mapa real OpenStreetMap del sector/avenida si la nota tiene ubicación específica
+  let mapImageRelativePath: string | undefined;
+  let locationLabel: string | undefined;
+  if (input.locationQuery) {
+    const mapRes = await generateCuencaOsmMap({
+      locationQuery: input.locationQuery,
+      slug: input.slug,
+      webPublicDir: input.webPublicDir,
+      repoRoot: input.repoRoot,
+    });
+    if (mapRes) {
+      mapImageRelativePath = mapRes.webMapRelativePath;
+      locationLabel = mapRes.resolvedLabel;
+      secondaryPhotoPath = mapRes.videoMapAbsolutePath;
+    }
+  }
+
   return {
     primaryPhotoPath,
     secondaryPhotoPath,
     imageCredit: credit,
+    mapImageRelativePath,
+    locationLabel,
   };
 }

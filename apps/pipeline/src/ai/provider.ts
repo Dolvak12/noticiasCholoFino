@@ -48,49 +48,51 @@ export class GeminiProvider implements LLMProvider {
     }
   }
 
-  private async fetchWithRetry(endpoint: string, payload: unknown): Promise<Response> {
+  private async callModelsWithFallback(buildPayload: () => unknown): Promise<Response> {
+    const candidateModels = Array.from(
+      new Set([this.model, 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'])
+    );
     const retryStatuses = new Set([429, 500, 502, 503, 504]);
-    const waits = [2000, 4500];
-    let lastStatus = 0;
-    let lastBody = '';
+    let lastError = 'Sin respuesta de Gemini';
 
-    for (let attempt = 0; attempt <= waits.length; attempt++) {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(45000),
-        body: JSON.stringify(payload),
-      });
+    for (const modelName of candidateModels) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        modelName
+      )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
+      const waits = [1500, 3500];
 
-      if (res.ok) return res;
-      lastStatus = res.status;
-      lastBody = await res.text();
+      for (let attempt = 0; attempt <= waits.length; attempt++) {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(45000),
+          body: JSON.stringify(buildPayload()),
+        });
 
-      if (!retryStatuses.has(res.status) || attempt === waits.length) {
-        break;
+        if (res.ok) return res;
+        lastError = `Gemini (${modelName}) error HTTP ${res.status}: ${await res.text()}`;
+
+        if (res.status === 404 || res.status === 400) break;
+        if (!retryStatuses.has(res.status) || attempt === waits.length) break;
+        await new Promise((r) => setTimeout(r, waits[attempt]));
       }
-      await new Promise((r) => setTimeout(r, waits[attempt]));
     }
 
-    throw new Error(`Gemini error HTTP ${lastStatus}: ${lastBody}`);
+    throw new Error(lastError);
   }
 
   async generateJson(messages: ChatMessage[]): Promise<string> {
     const systemMsg = messages.find((m) => m.role === 'system')?.content ?? '';
     const userMsg = messages.find((m) => m.role === 'user')?.content ?? '';
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      this.model
-    )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
-
-    const res = await this.fetchWithRetry(endpoint, {
+    const res = await this.callModelsWithFallback(() => ({
       systemInstruction: systemMsg ? { parts: [{ text: systemMsg }] } : undefined,
       contents: [{ role: 'user', parts: [{ text: userMsg }] }],
       generationConfig: {
         temperature: 0.25,
         responseMimeType: 'application/json',
       },
-    });
+    }));
 
     const data = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
@@ -99,11 +101,7 @@ export class GeminiProvider implements LLMProvider {
   }
 
   async analyzeImage(imageBase64: string, mimeType: string, prompt: string): Promise<string> {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      this.model
-    )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
-
-    const res = await this.fetchWithRetry(endpoint, {
+    const res = await this.callModelsWithFallback(() => ({
       contents: [
         {
           role: 'user',
@@ -116,7 +114,7 @@ export class GeminiProvider implements LLMProvider {
       generationConfig: {
         temperature: 0.15,
       },
-    });
+    }));
 
     const data = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;

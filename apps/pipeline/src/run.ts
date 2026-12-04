@@ -134,7 +134,7 @@ async function main() {
         continue;
       }
 
-      // 5. Ojos visuales libres de copyright + tarjetas Web/Móvil/FB
+      // 5. Ojos visuales libres de copyright + mapa OSM si aplica + tarjetas Web/Móvil/FB
       const visuals = await resolveVisualsForArticle({
         slug,
         category: rewritten.category,
@@ -143,6 +143,7 @@ async function main() {
         tags: rewritten.tags,
         officialImageUrl: enrichment.officialImageUrl,
         visualQueries: rewritten.videoScript?.visualQueries,
+        locationQuery: rewritten.locationQuery,
         webPublicDir: WEB_PUBLIC_DIR,
         repoRoot: REPO_ROOT,
       });
@@ -210,6 +211,8 @@ async function main() {
         keyPoints: rewritten.keyPoints,
         factBox: rewritten.factBox,
         citizenImpact: rewritten.citizenImpact,
+        locationLabel: visuals.locationLabel,
+        mapImage: visuals.mapImageRelativePath,
         additionalSources: enrichment.additionalSources.length
           ? enrichment.additionalSources
           : undefined,
