@@ -40,7 +40,7 @@ export class GeminiProvider implements LLMProvider {
   readonly name = 'gemini';
   constructor(
     private readonly apiKey = process.env.GEMINI_API_KEY || '',
-    private readonly model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+    private readonly model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
   ) {
     if (!this.apiKey) {
       throw new Error('Falta GEMINI_API_KEY para usar LLM_PROVIDER=gemini');
