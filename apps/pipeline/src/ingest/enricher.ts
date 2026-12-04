@@ -1,6 +1,7 @@
 import { sanitizeText } from '@cholofino/shared';
 import type { LLMProvider } from '../ai/provider.js';
 import { politeFetch } from './fetcher.js';
+import { searchGoogleNewsEcuador } from './googleNewsRadar.js';
 import type { RawNewsItem } from './rssIngestor.js';
 
 export interface NewsCluster {
@@ -186,10 +187,51 @@ export async function enrichCluster(
     // Continuar con el resumen RSS si el sitio bloquea HTML o expira
   }
 
+  const enrichedSources = [...allSourceNames];
+
   for (const rel of related.slice(0, 2)) {
     parts.push(
       `FUENTE COMPLEMENTARIA (${rel.sourceName}):\n${rel.title}. ${sanitizeText(rel.rawSummary).slice(0, 650)}`
     );
+  }
+
+  if (related.length < 2) {
+    const primaryTokens = significantTokens(primary.title);
+    const queryWords = Array.from(primaryTokens).slice(0, 5);
+    if (queryWords.length >= 2) {
+      const geo =
+        primary.defaultZone === 'Cuenca' || primary.defaultZone === 'Azuay'
+          ? 'Cuenca Ecuador'
+          : 'Ecuador';
+      const hits = await searchGoogleNewsEcuador(`${queryWords.join(' ')} ${geo}`, 3);
+      const primarySourceLower = primary.sourceName.toLowerCase();
+      const radarLines: string[] = [];
+
+      for (const hit of hits) {
+        if (radarLines.length >= 2) break;
+        const hitSourceLower = hit.sourceName.toLowerCase();
+        if (primarySourceLower.includes(hitSourceLower) || hitSourceLower.includes(primarySourceLower)) {
+          continue;
+        }
+        const hitTokens = significantTokens(hit.title);
+        let overlap = 0;
+        for (const tok of hitTokens) {
+          if (primaryTokens.has(tok)) overlap++;
+        }
+        if (overlap >= 2) {
+          radarLines.push(`- ${hit.sourceName}: ${hit.title}`);
+          if (!enrichedSources.some((s) => s.toLowerCase() === hitSourceLower)) {
+            enrichedSources.push(hit.sourceName);
+          }
+        }
+      }
+
+      if (radarLines.length > 0) {
+        parts.push(
+          `REFERENCIAS ADICIONALES EN MEDIOS ECUATORIANOS (Google News Radar):\n${radarLines.join('\n')}`
+        );
+      }
+    }
   }
 
   let visionNotes: string | undefined;
@@ -205,6 +247,6 @@ export async function enrichCluster(
     combinedSummary: parts.join('\n\n').slice(0, 4200),
     officialImageUrl,
     visionNotes,
-    sourceNames: allSourceNames,
+    sourceNames: enrichedSources,
   };
 }

@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -10,6 +10,7 @@ import {
 import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
 import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
+import { searchGoogleNewsEcuador } from './ingest/googleNewsRadar.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
@@ -22,6 +23,8 @@ import { hashUrl, StateStore } from './store/stateStore.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
+dotenv.config({ path: resolve(REPO_ROOT, '.env') });
+dotenv.config();
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 
 function parseArgs(argv: string[]) {
@@ -66,6 +69,26 @@ async function main() {
       }
     } catch {
       // Omitir fuente si falla temporalmente
+    }
+  }
+
+  if (pool.length < 2) {
+    const radarHits = await searchGoogleNewsEcuador(`${args.query} Cuenca Ecuador`, 5);
+    for (const hit of radarHits) {
+      if (!pool.some((p) => p.link === hit.link)) {
+        pool.push({
+          sourceId: 'google-news-radar',
+          sourceName: hit.sourceName,
+          sourceType: 'verified-media',
+          defaultCategory: 'actualidad',
+          defaultZone: 'Cuenca',
+          title: hit.title,
+          link: hit.link,
+          publishedAt: hit.publishedAt,
+          rawSummary: `${hit.title}. Cobertura difundida por ${hit.sourceName} sobre ${args.query}.`,
+          publisherLabel: hit.sourceName,
+        });
+      }
     }
   }
 

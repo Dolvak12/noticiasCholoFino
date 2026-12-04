@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
@@ -10,6 +10,10 @@ export interface ResolvedVisuals {
 }
 
 const KEYWORD_COVER_BANK: Array<{ match: RegExp; cover: string }> = [
+  {
+    match: /discapacidad|inclusion|social|cafeteria|ciudadania|atencion/i,
+    cover: 'images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp',
+  },
   {
     match: /agua|etapa|alcantarillado|lluvia|rio|riego/i,
     cover: 'images/news/etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-cover.webp',
@@ -31,7 +35,7 @@ const KEYWORD_COVER_BANK: Array<{ match: RegExp; cover: string }> = [
     cover: 'images/news/ministerio-energia-reporta-mejora-caudales-complejo-paute-cover.webp',
   },
   {
-    match: /sri|impuesto|empleo|bce|economia|empresa|ruc|negocio|inclusion/i,
+    match: /sri|impuesto|empleo|bce|economia|empresa|ruc|negocio/i,
     cover: 'images/news/sri-recuerda-plazos-declaracion-y-facturacion-electronica-ecuador-cover.webp',
   },
   {
@@ -87,7 +91,7 @@ async function fetchPexelsPhoto(query: string): Promise<{ url: string; author: s
   if (!key) return null;
   try {
     const res = await fetch(
-      `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=3&orientation=landscape`,
+      `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=3&orientation=portrait`,
       {
         signal: AbortSignal.timeout(7000),
         headers: { Authorization: key },
@@ -106,55 +110,17 @@ async function fetchPexelsPhoto(query: string): Promise<{ url: string; author: s
   }
 }
 
-async function fetchWikimediaPhoto(query: string): Promise<{ url: string; title: string } | null> {
-  try {
-    const apiUrl =
-      'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
-      `&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=4` +
-      '&prop=imageinfo&iiprop=url|size|mime&format=json&origin=*';
-    const res = await fetch(apiUrl, {
-      signal: AbortSignal.timeout(7000),
-      headers: { 'User-Agent': BOT_USER_AGENT },
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      query?: {
-        pages?: Record<
-          string,
-          {
-            title?: string;
-            imageinfo?: Array<{ url?: string; width?: number; height?: number; mime?: string }>;
-          }
-        >;
-      };
-    };
-    const pages = Object.values(data.query?.pages || {});
-    for (const p of pages) {
-      const info = p.imageinfo?.[0];
-      if (
-        info?.url &&
-        info.mime &&
-        ['image/jpeg', 'image/png', 'image/webp'].includes(info.mime) &&
-        (info.width ?? 0) >= 800 &&
-        (info.height ?? 0) >= 450
-      ) {
-        return { url: info.url, title: p.title || 'Wikimedia Commons' };
-      }
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 function pickLocalPhotos(
   haystack: string,
   category: string,
   webPublicDir: string
 ): { primary: string; secondary: string } {
+  const normalizedHaystack = haystack
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
   const matches: string[] = [];
   for (const entry of KEYWORD_COVER_BANK) {
-    if (entry.match.test(haystack)) {
+    if (entry.match.test(normalizedHaystack)) {
       const abs = resolve(webPublicDir, entry.cover);
       if (existsSync(abs) && !matches.includes(abs)) matches.push(abs);
     }
@@ -165,11 +131,19 @@ function pickLocalPhotos(
     webPublicDir,
     'images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp'
   );
+  const altLocal = resolve(
+    webPublicDir,
+    'images/news/tranvia-cuenca-supera-50-mil-pasajeros-feriado-cover.webp'
+  );
 
   const primary = matches[0] || (existsSync(fallbackCat) ? fallbackCat : defaultLocal);
   const secondary =
     matches[1] ||
-    (existsSync(fallbackCat) && fallbackCat !== primary ? fallbackCat : defaultLocal);
+    (existsSync(fallbackCat) && fallbackCat !== primary
+      ? fallbackCat
+      : altLocal !== primary && existsSync(altLocal)
+      ? altLocal
+      : defaultLocal);
 
   return { primary, secondary };
 }
@@ -177,8 +151,8 @@ function pickLocalPhotos(
 /**
  * Resuelve apoyos visuales libres de copyright para notas y escenas de video:
  * 1) Fotografía institucional oficial (.gob.ec / .net.ec)
- * 2) Stock libre (Pexels si hay API key, o Wikimedia Commons)
- * 3) Banco fotográfico local verificado de Cuenca y Ecuador
+ * 2) Stock libre de Pexels si hay PEXELS_API_KEY configurada
+ * 3) Banco fotográfico editorial local verificado de Cuenca y Ecuador
  */
 export async function resolveVisualsForArticle(input: {
   slug: string;
@@ -216,11 +190,9 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 2. Stock libre (Pexels / Wikimedia) para enriquecer portada o segunda escena
-  const query = input.visualQueries?.[0] || `${input.category} Ecuador`;
-  const stock =
-    (await fetchPexelsPhoto(query)) ||
-    (await fetchWikimediaPhoto(query).then((w) => (w ? { url: w.url, author: 'Wikimedia Commons (CC)' } : null)));
+  // 2. Stock libre (Pexels si hay API key) para enriquecer portada o segunda escena
+  const query = input.visualQueries?.[0] || `${input.category} city ecuador`;
+  const stock = await fetchPexelsPhoto(query);
 
   if (stock) {
     const dest =
@@ -231,7 +203,7 @@ export async function resolveVisualsForArticle(input: {
     if (ok) {
       if (dest === targetCover) {
         primaryPhotoPath = targetCover;
-        credit = `Fotografía ${stock.author} · Fuente informativa: ${input.sourceName}`;
+        credit = `Fotografía ${stock.author} (Pexels) · Fuente informativa: ${input.sourceName}`;
       } else {
         secondaryPhotoPath = dest;
       }

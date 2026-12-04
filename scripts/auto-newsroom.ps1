@@ -8,6 +8,20 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $RepoRoot
 
+# Asegurar rutas de Node, Git y Python en ejecuciones desatendidas del Programador de Tareas
+$ExtraPaths = @(
+  "C:\Program Files\nodejs",
+  "C:\Program Files\Git\cmd",
+  (Join-Path $env:USERPROFILE "AppData\Roaming\npm"),
+  (Join-Path $env:USERPROFILE "AppData\Local\Programs\Python\Python312"),
+  (Join-Path $env:USERPROFILE "AppData\Local\Programs\Python\Python312\Scripts")
+)
+foreach ($p in $ExtraPaths) {
+  if ((Test-Path $p) -and ($env:PATH -notlike "*$p*")) {
+    $env:PATH = "$p;$env:PATH"
+  }
+}
+
 $LogsDir = Join-Path $RepoRoot "logs"
 if (-not (Test-Path $LogsDir)) { New-Item -ItemType Directory -Path $LogsDir -Force | Out-Null }
 $LogFile = Join-Path $LogsDir ("newsroom-" + (Get-Date -Format "yyyy-MM-dd") + ".log")
@@ -15,6 +29,21 @@ $LogFile = Join-Path $LogsDir ("newsroom-" + (Get-Date -Format "yyyy-MM-dd") + "
 function Write-Log([string]$Msg) {
   $line = "[" + (Get-Date -Format "yyyy-MM-dd HH:mm:ss") + "] " + $Msg
   $line | Tee-Object -FilePath $LogFile -Append | Write-Output
+}
+
+function Invoke-NativeStep([string]$Label, [scriptblock]$Command) {
+  $prevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  try {
+    & $Command 2>&1 | Tee-Object -FilePath $LogFile -Append
+    $code = $LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $prevEap
+  }
+  if ($code -ne 0) {
+    Write-Log "ERROR: $Label fallo con codigo $code"
+    exit $code
+  }
 }
 
 # Cargar .env local si existe (nunca versionado en Git)
@@ -37,41 +66,41 @@ $flags = @("--", "--limit=$Limit")
 if ($WithVideo) { $flags += "--with-video" }
 if ($DryRun) { $flags += "--dry-run" }
 
-& npm run pipeline:run @flags 2>&1 | Tee-Object -FilePath $LogFile -Append
-if ($LASTEXITCODE -ne 0) {
-  Write-Log "ERROR: pipeline:run fallo con codigo $LASTEXITCODE"
-  exit $LASTEXITCODE
-}
+Invoke-NativeStep "pipeline:run" { npm run pipeline:run @flags }
 
 if ($DryRun) {
   Write-Log "Dry-run completado sin cambios."
   exit 0
 }
 
-& npm run validate 2>&1 | Tee-Object -FilePath $LogFile -Append
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Invoke-NativeStep "validate" { npm run validate }
+Invoke-NativeStep "build" { npm run build }
 
-& npm run build 2>&1 | Tee-Object -FilePath $LogFile -Append
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Invoke-NativeStep "git add" { git add apps/web/src/content/news apps/web/public/images/news data/published-index.json }
 
-& git add apps/web/src/content/news apps/web/public/images/news data/published-index.json
+$prevEapDiff = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 $diff = & git diff --staged --name-only
+$ErrorActionPreference = $prevEapDiff
+
 if (-not $diff) {
   Write-Log "Sin noticias nuevas para publicar en esta ventana."
   exit 0
 }
 
-& git commit -m "chore(news): publicacion automatica Cholofino" 2>&1 | Tee-Object -FilePath $LogFile -Append
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Invoke-NativeStep "git commit" { git commit -m "chore(news): publicacion automatica Cholofino" }
 
+$prevEapGh = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 $tok = (& gh auth token 2>$null)
+$ErrorActionPreference = $prevEapGh
+
 if ($tok) {
   $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:" + $tok.Trim()))
-  & git -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main 2>&1 | Tee-Object -FilePath $LogFile -Append
+  Invoke-NativeStep "git push (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main }
 } else {
-  & git push origin main 2>&1 | Tee-Object -FilePath $LogFile -Append
+  Invoke-NativeStep "git push" { git push origin main }
 }
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-& vercel deploy --prod --yes --scope dolvak12s-projects 2>&1 | Tee-Object -FilePath $LogFile -Append
+Invoke-NativeStep "vercel deploy" { vercel deploy --prod --yes --scope dolvak12s-projects }
 Write-Log "=== Corrida completada con exito ==="

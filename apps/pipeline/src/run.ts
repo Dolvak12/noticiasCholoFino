@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -22,6 +22,8 @@ import { publishToFacebookPage, publishVideoToFacebookPage } from './publish/fbP
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
+dotenv.config({ path: resolve(REPO_ROOT, '.env') });
+dotenv.config();
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 
 function parseCliArgs(argv: string[]) {

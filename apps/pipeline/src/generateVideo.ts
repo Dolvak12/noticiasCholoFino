@@ -1,5 +1,5 @@
-import 'dotenv/config';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import dotenv from 'dotenv';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
@@ -9,6 +9,8 @@ import { generateNewsVideo } from './media/videoGenerator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
+dotenv.config({ path: resolve(REPO_ROOT, '.env') });
+dotenv.config();
 const NEWS_DIR = resolve(REPO_ROOT, 'apps/web/src/content/news');
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 
@@ -56,8 +58,21 @@ async function main() {
   const categoryLabel = CATEGORY_LABELS[fm.category];
   const keyPoints = fm.keyPoints?.length ? fm.keyPoints : [fm.title, fm.summary];
 
-  const firstParagraph = body.split(/\r?\n\r?\n/)[0] || fm.summary;
-  const narration = `${fm.title}. ${fm.summary} ${firstParagraph} Información confirmada por ${fm.sourceName}. Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.`;
+  const bodyParagraphs = body
+    .split(/\r?\n\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const p1 = bodyParagraphs[0] || fm.summary;
+  const p2 = bodyParagraphs[1] || '';
+  const summaryRedundant = p1.toLowerCase().includes(fm.summary.slice(0, 30).toLowerCase());
+  const narrationParts = [
+    fm.title.endsWith('.') ? fm.title : `${fm.title}.`,
+    summaryRedundant ? '' : fm.summary,
+    p1,
+    p2,
+    `Información confirmada por ${fm.sourceName}.`,
+  ].filter(Boolean);
+  const narration = narrationParts.join(' ').slice(0, 820);
 
   const visuals = await resolveVisualsForArticle({
     slug: fm.slug,
@@ -69,9 +84,11 @@ async function main() {
     repoRoot: REPO_ROOT,
   });
 
-  const primary = fm.coverImage.startsWith('/images/')
+  const coverFromFm = fm.coverImage.startsWith('/images/')
     ? resolve(WEB_PUBLIC_DIR, fm.coverImage.slice(1))
-    : visuals.primaryPhotoPath;
+    : '';
+  const primary =
+    coverFromFm && existsSync(coverFromFm) ? coverFromFm : visuals.primaryPhotoPath;
 
   console.log(`Generando video broadcast 9:16 para: ${fm.slug}`);
   const result = await generateNewsVideo({
