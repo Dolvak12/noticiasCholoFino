@@ -14,7 +14,7 @@ on:
       max_articles:
         description: 'Cantidad máxima de noticias a procesar en esta corrida'
         type: string
-        default: '3'
+        default: '1'
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
                 const r = await fetch('https://cholofino-noticias.vercel.app/api/health-monitor/');
                 const j = await r.json();
                 const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
-                console.log(hrs >= 1.5 ? 'run=true' : 'run=false');
+                console.log(hrs >= 4.0 ? 'run=true' : 'run=false');
               } catch { console.log('run=true'); }
             })();
           ")
@@ -83,12 +83,12 @@ jobs:
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
           INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
-          MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '2' }}
+          MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '1' }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            npm run pipeline:run -- --dry-run --limit=${{ inputs.max_articles || '2' }}
+            npm run pipeline:run -- --dry-run --limit=${{ inputs.max_articles || '1' }}
           else
-            npm run pipeline:run -- --limit=${{ inputs.max_articles || '2' }} --with-video
+            npm run pipeline:run -- --limit=${{ inputs.max_articles || '1' }} --with-video
             CURRENT_UTC_HOUR=$(date -u +%H)
             if [ "$CURRENT_UTC_HOUR" = "01" ]; then
               npm run pipeline:digest-video

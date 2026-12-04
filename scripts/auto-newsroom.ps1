@@ -1,5 +1,5 @@
 param(
-  [int]$Limit = 2,
+  [int]$Limit = 1,
   [switch]$WithVideo = $true,
   [switch]$DryRun = $false
 )
@@ -61,6 +61,19 @@ if (-not $env:GEMINI_MODEL) { $env:GEMINI_MODEL = "gemini-3.5-flash-lite" }
 if (-not $env:SITE_URL) { $env:SITE_URL = "https://cholofino-noticias.vercel.app" }
 
 Write-Log "=== Inicio corrida Cholofino Newsroom L4 (Limit=$Limit, WithVideo=$WithVideo, DryRun=$DryRun) ==="
+
+if (-not $DryRun) {
+  try {
+    $hm = Invoke-RestMethod -Uri ($env:SITE_URL.TrimEnd("/") + "/api/health-monitor/") -TimeoutSec 10
+    $hrs = [double]($hm.rss.hoursSinceLatestPubDate)
+    if ($hrs -lt 3.8) {
+      Write-Log "Nivel 1/2 nube activo (ultima nota hace ${hrs}h < 3.8h). Saltando corrida local para evitar spam y duplicados."
+      exit 0
+    }
+  } catch {
+    Write-Log "Aviso: no se pudo consultar health-monitor; continuando respaldo local."
+  }
+}
 
 $prevEapGh = $ErrorActionPreference
 $ErrorActionPreference = "Continue"

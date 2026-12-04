@@ -357,7 +357,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
   const forcePublish = String(req.headers['x-force-publish'] || '') === '1';
   const minIntervalMin = Number.parseInt(
-    process.env.MIN_PUBLISH_INTERVAL_MINUTES || '50',
+    process.env.MIN_PUBLISH_INTERVAL_MINUTES || '180',
     10
   );
 

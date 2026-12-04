@@ -14,7 +14,7 @@ cholofino_video_newsroom:
     - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
     - export GITHUB_REPO="${GITHUB_REPO:-Dolvak12/noticiasCholoFino}"
     - |
-      # Failover: si Nivel 1 (VPS) publicó hace menos de 1.5h y no es corrida manual ni hora digest, no gastar minutos
+      # Failover: si Nivel 1 (VPS) publicó hace menos de 4.0h y no es corrida manual ni hora digest, no gastar minutos ni duplicar
       SHOULD_RUN=$(node -e "
         (async () => {
           const src = process.env.CI_PIPELINE_SOURCE || '';
@@ -26,7 +26,7 @@ cholofino_video_newsroom:
             const r = await fetch(process.env.SITE_URL + '/api/health-monitor/');
             const j = await r.json();
             const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
-            console.log(hrs >= 1.5 ? 'RUN' : 'SKIP:' + hrs);
+            console.log(hrs >= 4.0 ? 'RUN' : 'SKIP:' + hrs);
           } catch { console.log('RUN'); }
         })();
       ")
@@ -40,7 +40,7 @@ cholofino_video_newsroom:
     - npm ci
     - mkdir -p apps/pipeline/assets/piper
     - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
-    - npm run pipeline:run -- --limit=2 --with-video
+    - npm run pipeline:run -- --limit=1 --with-video
     - |
       UTC_HOUR=$(date -u +%H)
       if [ "${RUN_DIGEST:-false}" = "true" ] || [ "$UTC_HOUR" = "00" ] || [ "$UTC_HOUR" = "01" ]; then

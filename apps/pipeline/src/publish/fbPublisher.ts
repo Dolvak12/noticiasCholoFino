@@ -37,7 +37,23 @@ export function buildSmartHashtags(tags: string[], category?: string, zone?: str
   pushTag('Ecuador');
   pushTag('CholofinoNoticias');
 
-  return out.slice(0, 6).join(' ');
+  return out.slice(0, 3).join(' ');
+}
+
+const NATURAL_CTAS = [
+  'Lee el reporte completo y detalles en:',
+  'Consulta los datos verificados aquí:',
+  'Amplía esta información en nuestra web:',
+  'Nota completa y fuentes consultadas:',
+  'Revisa qué implica para la ciudad en:',
+];
+
+export function pickNaturalCta(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return NATURAL_CTAS[hash % NATURAL_CTAS.length] || NATURAL_CTAS[0];
 }
 
 export interface FacebookPublishResult {
@@ -61,7 +77,7 @@ export async function publishToFacebookPage(
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
   const fullCaption = `${input.caption.trim()}\n\n${hashtagLine}`;
-  const commentText = `Lee la nota completa y verifica la fuente oficial aquí:\n${input.articleUrl}`;
+  const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
 
   if (input.dryRun || !pageId || !pageToken) {
     return {
@@ -166,7 +182,7 @@ export async function publishVideoToFacebookPage(
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
   const fullDescription = `${input.description.trim()}\n\n${hashtagLine}`;
-  const commentText = `Lee la nota completa y verifica las fuentes oficiales aquí:\n${input.articleUrl}`;
+  const commentText = `${pickNaturalCta(input.title)}\n${input.articleUrl}`;
 
   if (input.dryRun) {
     return {

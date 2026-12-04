@@ -34,7 +34,7 @@ function buildRssHashtags(tags: string[], category: string, zone: string): strin
   push('Cuenca');
   push('Ecuador');
   push('CholofinoNoticias');
-  return out.slice(0, 6).join(' ');
+  return out.slice(0, 3).join(' ');
 }
 
 export const GET: APIRoute = async ({ site }) => {
@@ -72,6 +72,10 @@ export const GET: APIRoute = async ({ site }) => {
             n.storyCardImage.startsWith('http') ? n.storyCardImage : `${baseUrl}${n.storyCardImage}`
           )}</cholofino:story>`
         : '';
+      const videoFlagTag =
+        n.videoPublished || n.facebookVideoUrl
+          ? '\n    <cholofino:hasVideo>true</cholofino:hasVideo>'
+          : '';
       const extraCategories = Array.from(new Set([n.category, n.zone, ...(n.tags || []).slice(0, 4)]))
         .filter(Boolean)
         .map((c) => `<category>${escapeXml(c)}</category>`)
@@ -86,7 +90,7 @@ export const GET: APIRoute = async ({ site }) => {
     <source url="${escapeXml(n.sourceUrl)}">${escapeXml(n.sourceName)}</source>
     <enclosure url="${escapeXml(img)}" length="0" type="${imgMime}" />
     <media:content url="${escapeXml(img)}" medium="image" type="${imgMime}" />
-    <media:thumbnail url="${escapeXml(img)}" />${storyTag}
+    <media:thumbnail url="${escapeXml(img)}" />${storyTag}${videoFlagTag}
     <cholofino:hashtags>${escapeXml(hashtags)}</cholofino:hashtags>
   </item>`;
     })

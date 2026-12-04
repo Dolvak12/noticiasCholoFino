@@ -262,6 +262,7 @@ async function main() {
         storyCardImage: media.storyCardRelativePath,
         imageCredit: visuals.imageCredit,
         facebookVideoUrl,
+        videoPublished: videoPublishedSocial ? true : undefined,
         tags: rewritten.tags,
         featured: publishedCount === 0,
         readingMinutes: 2,

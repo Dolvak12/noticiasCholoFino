@@ -139,6 +139,7 @@ export const ArticleFrontmatterSchema = z.object({
       message: 'facebookVideoUrl debe apuntar a un dominio oficial de Facebook (facebook.com / fb.watch)',
     })
     .optional(),
+  videoPublished: z.boolean().optional(),
   tags: z.array(z.string().min(2).max(40)).min(1).max(8),
   featured: z.boolean().default(false),
   readingMinutes: z.number().int().min(1).max(30).default(2),
