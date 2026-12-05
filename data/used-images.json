@@ -1,29 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Quito_as_from_panecillo_Basilica.jpg/1280px-Quito_as_from_panecillo_Basilica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:21.567Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Quito_calle_Garc%C3%ADa_Moreno.jpg/1280px-Quito_calle_Garc%C3%ADa_Moreno.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:21.567Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Quito%2C_Ecuador_%2813454529015%29.jpg/1280px-Quito%2C_Ecuador_%2813454529015%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:21.567Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Iglesia_de_San_Blas%2C_Cuenca_01.jpg/1280px-Iglesia_de_San_Blas%2C_Cuenca_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:29.118Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cuenca_Ecuador_1106.jpg/1280px-Cuenca_Ecuador_1106.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:29.118Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_03.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:29.118Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T01:04:34.119Z"
   },
@@ -118,5 +94,29 @@
   {
     "key": "local:2026-12-04-cne-inicia-audiencia-publica-de-escrutinios-para-revisar-actas-del-cpccs-cover.webp",
     "usedAt": "2026-12-05T11:01:54.407Z"
+  },
+  {
+    "key": "https://upload.wikimedia.org/wikipedia/commons/1/16/Pinard_type_foetal_stethoscope%2C_London%2C_England%2C_1870-1920_Wellcome_L0065367.jpg",
+    "usedAt": "2026-12-05T13:01:39.389Z"
+  },
+  {
+    "key": "local:2026-12-04-cinco-detenidos-en-canar-durante-operativo-por-extorsion-y-reclutamiento-cover.webp",
+    "usedAt": "2026-12-05T13:01:39.389Z"
+  },
+  {
+    "key": "local:2026-12-04-convocatorias-a-elecciones-en-ligas-deportivas-cantonales-del-azuay-cover.webp",
+    "usedAt": "2026-12-05T13:01:39.389Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kathmandu_Rangasaala%28Football_Stadium%29_%281%29.JPG/1280px-Kathmandu_Rangasaala%28Football_Stadium%29_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T13:02:22.460Z"
+  },
+  {
+    "key": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Dasarath_Rangasala_Stadium%2C_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "usedAt": "2026-12-05T13:02:22.460Z"
+  },
+  {
+    "key": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dasarath_Rangasala_Stadium%2C_tripureshor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "usedAt": "2026-12-05T13:02:22.460Z"
   }
 ]
