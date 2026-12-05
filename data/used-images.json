@@ -1,17 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Dasarath_Rangasala_Stadium_damaged.jpg/1280px-Dasarath_Rangasala_Stadium_damaged.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T15:01:02.610Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Dasharath_stadium_of_Kathmandu.jpeg/1280px-Dasharath_stadium_of_Kathmandu.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T15:01:02.610Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Dasharath_stadium_of_Kathmandu_3_22_58_457000_PM.jpeg/1280px-Dasharath_stadium_of_Kathmandu_3_22_58_457000_PM.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T15:01:02.610Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T15:02:09.519Z"
   },
@@ -118,5 +106,17 @@
   {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/NDEPENDIENTE_vs_COLO_COLO_%2814%29.jpg/1280px-NDEPENDIENTE_vs_COLO_COLO_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T18:54:54.504Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cuenca_Ecuador_1106.jpg/1280px-Cuenca_Ecuador_1106.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T19:41:29.280Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_03.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T19:41:29.280Z"
+  },
+  {
+    "key": "local:2026-12-04-convocatorias-a-elecciones-en-ligas-deportivas-cantonales-del-azuay-cover.webp",
+    "usedAt": "2026-12-05T19:41:29.280Z"
   }
 ]

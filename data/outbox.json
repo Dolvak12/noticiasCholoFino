@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "slug": "2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern/",
+    "mode": "video",
+    "title": "Ecuador adopta estrategia regional de la OPS para reducir la mortalidad materna con nueva hoja de ruta",
+    "caption": "Ecuador adoptó la estrategia de la OPS para reducir la mortalidad materna mediante una nueva hoja de ruta articulada hasta 2035. El acuerdo involucra a entidades de salud pública, seguridad social y fuerzas del orden para priorizar la atención en territorios vulnerables. ¿Qué acciones considera prioritarias para mejorar la atención en centros de salud de su localidad?",
+    "tags": [
+      "salud materna",
+      "msp",
+      "ops",
+      "quito",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Quito",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
+    "id": "2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-05T19:47:28.913Z",
+    "updatedAt": "2026-12-05T19:47:28.913Z"
+  }
+]
