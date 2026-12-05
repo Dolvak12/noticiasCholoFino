@@ -32,5 +32,36 @@
     "postId": "1466190315649802",
     "videoUrl": "https://www.facebook.com/reel/1466190315649802/",
     "lastError": "comment-retry-failed: HTTP 403: {\"error\":{\"message\":\"(#200) The permission(s) pages_read_user_content are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\""
+  },
+  {
+    "slug": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra/",
+    "mode": "video",
+    "title": "Alcaldía de Cuenca atiende emergencia en Molleturo por el río Estero de Piedras",
+    "caption": "Atención municipal en Molleturo tras el desbordamiento del río Estero de Piedras. Diez familias recibieron kits de asistencia humanitaria y maquinaria pesada despeja la zona afectada. ¿Cómo evalúa la capacidad de respuesta ante emergencias en las parroquias rurales de Cuenca?",
+    "tags": [
+      "cuenca",
+      "molleturo",
+      "ecuador",
+      "emergencia",
+      "alcaldia de cuenca"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-story.jpg",
+    "id": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-05T21:38:15.987Z",
+    "updatedAt": "2026-12-05T21:38:15.987Z"
   }
 ]

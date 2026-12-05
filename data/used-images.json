@@ -1,17 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T15:02:09.519Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_05.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T15:02:09.519Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_04.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T15:02:09.519Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_06.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T16:37:35.953Z"
   },
@@ -118,5 +106,17 @@
   {
     "key": "local:2026-12-04-convocatorias-a-elecciones-en-ligas-deportivas-cantonales-del-azuay-cover.webp",
     "usedAt": "2026-12-05T19:41:29.280Z"
+  },
+  {
+    "key": "local:etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-cover.webp",
+    "usedAt": "2026-12-05T21:32:07.694Z"
+  },
+  {
+    "key": "local:2026-12-04-cierre-vial-en-la-avenida-amazonas-tras-choque-entre-buseta-y-auto-cover.webp",
+    "usedAt": "2026-12-05T21:32:07.694Z"
+  },
+  {
+    "key": "local:2026-12-04-cne-inicia-audiencia-publica-de-escrutinios-para-revisar-actas-del-cpccs-cover.webp",
+    "usedAt": "2026-12-05T21:32:07.694Z"
   }
 ]
