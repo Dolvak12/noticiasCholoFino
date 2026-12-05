@@ -36,6 +36,16 @@ const OTHER_CITY_HYPERLOCAL_REGEX =
 const BUREAUCRATIC_BOILERPLATE_REGEX =
   /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa|resoluciones de delegacion|delegacion administrativa|procesos? de contratacion|actas de sesion ordinaria|convocatoria a concurso de meritos|infima cuantia)\b/i;
 
+const PROMOTIONAL_ADVERTORIAL_REGEX =
+  /\b(campana navidena|black friday|cyber monday|sorteo promocional|dinamica promocional|promocion imperdible|descuentos? de hasta|lanza su nueva coleccion|presenta su nueva linea|publinota|contenido patrocinado|etafashion|de prati|el minuto dorado|gana premios comprando|cupones de descuento)\b/i;
+
+const FB_ENGAGEMENT_BAIT_PATTERNS: RegExp[] = [
+  /dale\s+like\s+si/i,
+  /comparte\s+si/i,
+  /comenta\s+["']?s[ií]/i,
+  /etiqueta\s+a\s+un\s+amigo/i,
+];
+
 function normalizeForMatch(text: string): string {
   return text
     .normalize('NFD')
@@ -48,6 +58,10 @@ export function isEcuadorRelevant(text: string): boolean {
 
 export function isBureaucraticBoilerplate(title: string, summary = ''): boolean {
   return BUREAUCRATIC_BOILERPLATE_REGEX.test(normalizeForMatch(`${title} ${summary.slice(0, 400)}`));
+}
+
+export function isPromotionalAdvertorial(title: string, summary = ''): boolean {
+  return PROMOTIONAL_ADVERTORIAL_REGEX.test(normalizeForMatch(`${title} ${summary.slice(0, 500)}`));
 }
 
 export function isHighImpactNational(text: string): boolean {
@@ -77,6 +91,14 @@ export function isCuencaAzuayOrHighImpact(raw: {
       accepted: false,
       localScore: 0,
       reason: 'Boletín administrativo/LOTAIP sin interés informativo ciudadano',
+    };
+  }
+
+  if (isPromotionalAdvertorial(raw.title, raw.rawSummary)) {
+    return {
+      accepted: false,
+      localScore: 0,
+      reason: 'Publinota o campaña comercial sin valor informativo ciudadano',
     };
   }
 
@@ -121,6 +143,16 @@ export function evaluateEditorialGuard(
 
   if (isBureaucraticBoilerplate(article.title, article.summary)) {
     return { approved: false, reason: 'Boletín burocrático/LOTAIP descartado' };
+  }
+
+  if (isPromotionalAdvertorial(article.title, article.summary)) {
+    return { approved: false, reason: 'Publinota o campaña comercial descartada' };
+  }
+
+  for (const pattern of FB_ENGAGEMENT_BAIT_PATTERNS) {
+    if (pattern.test(article.fbCaption || '')) {
+      return { approved: false, reason: `Detectado engagement bait en fbCaption: ${pattern.source}` };
+    }
   }
 
   if (fullText.length < 180) {

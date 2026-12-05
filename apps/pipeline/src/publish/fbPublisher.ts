@@ -207,7 +207,8 @@ export async function publishVideoToFacebookPage(
       body: JSON.stringify({
         videoUrl: hostedAssetUrl,
         title: input.title.slice(0, 200),
-        description: `${fullDescription}\n\n${commentText}`,
+        description: fullDescription,
+        firstComment: commentText,
         articleUrl: input.articleUrl,
       }),
     });

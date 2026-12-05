@@ -87,7 +87,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",
   "tags": ["cuenca", "ecuador"],
-  "fbCaption": "Texto breve y directo para acompañar la tarjeta o video en Facebook sin poner links ni emojis excesivos",
+  "fbCaption": "Copy nativo de alto alcance orgánico (SIN URLs ni hashtags): línea 1 gancho local directo (ciudad/sector + dato concreto); líneas 2-3 con 2 datos clave verificables y escaneables; última línea con 1 pregunta natural y respetuosa para abrir conversación en Cuenca/Ecuador (PROHIBIDO usar engagement bait como 'dale like', 'comparte si' o 'comenta SÍ')",
   "videoScript": {
     "hook": "Frase de gancho informativa",
     "narration": "Locución completa terminando con: Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace.",

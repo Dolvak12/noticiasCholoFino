@@ -136,7 +136,12 @@ const tgBotUrl =
       <span aria-hidden="true">/</span>
       <a href={`/${article.category}/`} class="hover:text-[var(--accent)]">{categoryLabel}</a>
       <span aria-hidden="true">/</span>
-      <span class="text-[var(--ink-soft)] truncate max-w-xs">{article.zone}</span>
+      <a
+        href={`/tema/${slugify(article.zone)}/`}
+        class="text-[var(--ink-soft)] hover:text-[var(--accent)] truncate max-w-xs transition-colors"
+      >
+        {article.zone}
+      </a>
     </nav>
 
     <div class="grid gap-8 lg:grid-cols-12 items-start">
@@ -502,6 +507,43 @@ const tgBotUrl =
                 {src.name} ↗
               </a>
             ))}
+          </div>
+        </section>
+
+        <!-- Ficha de autoría editorial y transparencia E-E-A-T -->
+        <section
+          aria-label="Sobre la redacción"
+          class="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 sm:p-5"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
+                Redacción Cholofino · Cuenca, Ecuador
+              </p>
+              <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
+                Información contrastada con comunicados oficiales y cobertura local de Cuenca, el Austro y Ecuador.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs font-semibold">
+              <a
+                href="/sobre/#redaccion"
+                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                Redacción
+              </a>
+              <a
+                href="/sobre/#principios"
+                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                Metodología
+              </a>
+              <a
+                href="/terminos/#rectificacion"
+                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                Rectificaciones
+              </a>
+            </div>
           </div>
         </section>
 

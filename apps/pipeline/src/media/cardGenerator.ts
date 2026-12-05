@@ -94,7 +94,7 @@ export class EditorialCardGenerator implements MediaProvider {
       if (existsSync(chosenBasePhoto) && chosenBasePhoto !== webCoverAbsolutePath) {
         await sharp(chosenBasePhoto)
           .resize(1200, 675, { fit: 'cover', position: 'attention' })
-          .webp({ quality: 86 })
+          .webp({ quality: 78, effort: 5 })
           .toFile(webCoverAbsolutePath);
       }
     }
@@ -110,7 +110,7 @@ export class EditorialCardGenerator implements MediaProvider {
     if (sourcePhotoPath) {
       await sharp(sourcePhotoPath)
         .resize(600, 338, { fit: 'cover', position: 'attention' })
-        .webp({ quality: 80 })
+        .webp({ quality: 74, effort: 5 })
         .toFile(webCoverSmAbsolutePath);
 
       const jpegBuf = await sharp(sourcePhotoPath)
