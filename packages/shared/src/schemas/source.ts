@@ -13,6 +13,7 @@ export const NewsSourceSchema = z.object({
   active: z.boolean().default(true),
   trustLevel: z.number().int().min(1).max(5).default(4),
   maxItemsPerFetch: z.number().int().min(1).max(20).default(8),
+  requiredRegex: z.string().min(2).optional(),
 });
 
 export type NewsSource = z.infer<typeof NewsSourceSchema>;

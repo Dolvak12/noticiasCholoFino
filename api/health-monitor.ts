@@ -30,6 +30,20 @@ async function sendTelegramAlert(message: string): Promise<boolean> {
   }
 }
 
+function classifyFailureKind(rawError: string): 'auth' | 'rate_limit' | 'budget_exceeded' | 'other' {
+  const err = rawError.toLowerCase();
+  if (/\b(401|403|oauth|invalid token|expired|unauthorized|permission)\b/.test(err)) {
+    return 'auth';
+  }
+  if (/budget has been exceeded|budget_exceeded|quota/.test(err)) {
+    return 'budget_exceeded';
+  }
+  if (/\b429\b|rate[_\s-]?limit|too many requests/.test(err)) {
+    return 'rate_limit';
+  }
+  return 'other';
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
   const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
@@ -113,11 +127,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   let recentFailures: Array<{ timestamp: string; stage: string; error: string }> = [];
+  let outboxSummary = {
+    pending: 0,
+    posted_needs_comment: 0,
+    posted_needs_story: 0,
+    done: 0,
+    failed: 0,
+  };
+  const retryHealth = { auth: 0, rate_limit: 0, budget_exceeded: 0, other: 0 };
+
   try {
-    const failRes = await fetch(
-      `https://raw.githubusercontent.com/${githubRepo}/main/data/publish-failures.json`,
-      { signal: AbortSignal.timeout(5000) }
-    );
+    const [failRes, outboxRes] = await Promise.all([
+      fetch(`https://raw.githubusercontent.com/${githubRepo}/main/data/publish-failures.json`, {
+        signal: AbortSignal.timeout(5000),
+      }),
+      fetch(`https://raw.githubusercontent.com/${githubRepo}/main/data/outbox.json`, {
+        signal: AbortSignal.timeout(5000),
+      }),
+    ]);
     if (failRes.ok) {
       const parsed = (await failRes.json()) as Array<{
         timestamp: string;
@@ -126,6 +153,27 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }>;
       if (Array.isArray(parsed)) {
         recentFailures = parsed.slice(-5);
+        for (const f of recentFailures) {
+          retryHealth[classifyFailureKind(f.error || '')]++;
+        }
+      }
+    }
+    if (outboxRes.ok) {
+      const parsedOutbox = (await outboxRes.json()) as Array<{
+        status?: string;
+        lastError?: string;
+      }>;
+      if (Array.isArray(parsedOutbox)) {
+        for (const item of parsedOutbox) {
+          if (item.status === 'pending') outboxSummary.pending++;
+          else if (item.status === 'posted_needs_comment') outboxSummary.posted_needs_comment++;
+          else if (item.status === 'posted_needs_story') outboxSummary.posted_needs_story++;
+          else if (item.status === 'done') outboxSummary.done++;
+          else if (item.status === 'failed') outboxSummary.failed++;
+          if (item.lastError && item.status !== 'done') {
+            retryHealth[classifyFailureKind(item.lastError)]++;
+          }
+        }
       }
     }
   } catch {
@@ -187,6 +235,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ),
     },
     recentFailures,
+    outbox: outboxSummary,
+    retryHealth,
     alertSent,
   });
 }

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import YAML from 'yaml';
 
 export interface PublishedIndexEntry {
   urlHash: string;
@@ -49,24 +50,59 @@ export class StateStore {
   private entries: PublishedIndexEntry[] = [];
   private readonly indexPath: string;
   private readonly runsLogPath: string;
+  private readonly repoRoot: string;
 
   constructor(repoRoot: string) {
+    this.repoRoot = repoRoot;
     this.indexPath = resolve(repoRoot, 'data/published-index.json');
     this.runsLogPath = resolve(repoRoot, 'apps/pipeline/data/runs.jsonl');
     this.load();
   }
 
+  private recoverFromMarkdown(): PublishedIndexEntry[] {
+    const newsDir = resolve(this.repoRoot, 'apps/web/src/content/news');
+    if (!existsSync(newsDir)) return [];
+    const recovered: PublishedIndexEntry[] = [];
+    for (const file of readdirSync(newsDir).filter((f) => f.endsWith('.md'))) {
+      try {
+        const raw = readFileSync(resolve(newsDir, file), 'utf-8');
+        const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        if (!m?.[1]) continue;
+        const fm = YAML.parse(m[1]) as Record<string, unknown>;
+        const slug = String(fm.slug || file.replace(/\.md$/, ''));
+        const sourceUrl = String(fm.sourceUrl || '');
+        const normalizedTitle = String(fm.title || slug);
+        const publishedAt = String(fm.publishedAt || new Date().toISOString());
+        if (!sourceUrl) continue;
+        recovered.push({
+          urlHash: hashUrl(sourceUrl),
+          sourceUrl,
+          slug,
+          normalizedTitle,
+          publishedAt,
+          ...(typeof fm.fbPostId === 'string' ? { fbPostId: fm.fbPostId } : {}),
+        });
+      } catch {
+        // Ignorar archivo individual ilegible
+      }
+    }
+    return recovered;
+  }
+
   private load(): void {
     if (!existsSync(this.indexPath)) {
-      this.entries = [];
+      this.entries = this.recoverFromMarkdown();
       return;
     }
     try {
       const raw = readFileSync(this.indexPath, 'utf-8');
       const parsed = JSON.parse(raw);
       this.entries = Array.isArray(parsed) ? parsed : [];
-    } catch {
-      this.entries = [];
+    } catch (err) {
+      console.warn(
+        `[StateStore] published-index.json corrupto (${(err as Error).message}); reconstruyendo desde notas .md...`
+      );
+      this.entries = this.recoverFromMarkdown();
     }
   }
 

@@ -8,6 +8,7 @@ import { BOT_USER_AGENT } from '../config/sources.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
 const YT_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/yt_transcript.py');
+const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 
 export interface YoutubeChannelConfig {
   id: string;
@@ -63,6 +64,22 @@ export const YOUTUBE_CHANNELS: YoutubeChannelConfig[] = [
     sourceType: 'verified-media',
     defaultCategory: 'actualidad',
     defaultZone: 'Ecuador',
+  },
+  {
+    id: 'tio-drezz',
+    name: 'Tío Drezz (Ecuador / Cuenca)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCmVowdI8HpCEtFwmp1XV8Tg',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Ecuador',
+  },
+  {
+    id: 'vocero593',
+    name: 'Vocero593 (Cuenca)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCHerrvuCzNPxwpd0toDBI7A',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
   },
 ];
 
@@ -139,7 +156,7 @@ export async function fetchRecentYoutubeVideos(
 
 export function fetchYoutubeTranscript(videoId: string): YoutubeTranscriptResult {
   try {
-    const out = execFileSync('python', [YT_SCRIPT_PATH, '--video-id', videoId], {
+    const out = execFileSync(PYTHON_BIN, [YT_SCRIPT_PATH, '--video-id', videoId], {
       encoding: 'utf-8',
       timeout: 20000,
       env: { ...process.env, PYTHONIOENCODING: 'utf-8' },

@@ -66,8 +66,8 @@ if (-not $DryRun) {
   try {
     $hm = Invoke-RestMethod -Uri ($env:SITE_URL.TrimEnd("/") + "/api/health-monitor/") -TimeoutSec 10
     $hrs = [double]($hm.rss.hoursSinceLatestPubDate)
-    if ($hrs -lt 3.8) {
-      Write-Log "Nivel 1/2 nube activo (ultima nota hace ${hrs}h < 3.8h). Saltando corrida local para evitar spam y duplicados."
+    if ($hrs -lt 5.5) {
+      Write-Log "Nivel 1/2 nube activo (ultima nota hace ${hrs}h < 5.5h). Saltando corrida local para evitar spam y duplicados."
       exit 0
     }
   } catch {
@@ -92,6 +92,7 @@ if (-not $DryRun) {
 $flags = @("--", "--limit=$Limit")
 if ($WithVideo) { $flags += "--with-video" }
 if ($DryRun) { $flags += "--dry-run" }
+else { $flags += "--defer-social" }
 
 Invoke-NativeStep "pipeline:run" { npm run pipeline:run @flags }
 
@@ -103,7 +104,7 @@ if ($DryRun) {
 Invoke-NativeStep "validate" { npm run validate }
 Invoke-NativeStep "build" { npm run build }
 
-Invoke-NativeStep "git add" { git add apps/web/src/content/news apps/web/public/images/news data/published-index.json data/used-images.json }
+Invoke-NativeStep "git add" { git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json }
 
 $prevEapDiff = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
@@ -123,6 +124,7 @@ if ($diff) {
   }
 
   Invoke-NativeStep "vercel deploy" { vercel deploy --prod --yes --scope dolvak12s-projects }
+  Invoke-NativeStep "pipeline:flush-outbox" { npm run pipeline:flush-outbox }
 } else {
   Write-Log "Sin noticias nuevas para publicar en esta ventana."
 }

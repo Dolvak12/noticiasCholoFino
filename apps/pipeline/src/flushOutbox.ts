@@ -1,0 +1,245 @@
+import dotenv from 'dotenv';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
+import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
+import {
+  buildFirstCommentText,
+  hasRecentFacebookPost,
+  postFacebookCommentWithRetry,
+  publishCarouselToFacebookPage,
+  publishPhotoStoryToFacebookPage,
+  publishToFacebookPage,
+  publishVideoToFacebookPage,
+} from './publish/fbPublisher.js';
+import { publishToTelegramChannel } from './publish/telegramPublisher.js';
+import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
+import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '../../..');
+dotenv.config({ path: resolve(REPO_ROOT, '.env') });
+dotenv.config();
+
+function markArticleSocialMetadata(
+  repoRoot: string,
+  slug: string,
+  patch: { fbPostId?: string; facebookVideoUrl?: string; videoPublished?: boolean; fbPublished?: boolean }
+): void {
+  const mdPath = resolve(repoRoot, 'apps/web/src/content/news', `${slug}.md`);
+  if (!existsSync(mdPath)) return;
+  try {
+    const raw = readFileSync(mdPath, 'utf-8');
+    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+    if (!m?.[1]) return;
+    const parsedFm = YAML.parse(m[1]) as Record<string, unknown>;
+    const updated = {
+      ...parsedFm,
+      ...(patch.fbPublished !== undefined ? { fbPublished: patch.fbPublished } : {}),
+      ...(patch.fbPostId ? { fbPostId: patch.fbPostId } : {}),
+      ...(patch.facebookVideoUrl ? { facebookVideoUrl: patch.facebookVideoUrl } : {}),
+      ...(patch.videoPublished !== undefined ? { videoPublished: patch.videoPublished } : {}),
+    };
+    const validated = ArticleFrontmatterSchema.parse(updated);
+    const yamlText = YAML.stringify(validated, { lineWidth: 0 }).trim();
+    writeFileSync(mdPath, `---\n${yamlText}\n---\n\n${m[2].trim()}\n`, 'utf-8');
+  } catch (err) {
+    console.warn(`[Outbox] No se pudo actualizar frontmatter de ${slug}:`, (err as Error).message);
+  }
+}
+
+async function main() {
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const force = process.argv.includes('--force') || process.env.npm_config_force === 'true';
+  const items = loadOutbox(REPO_ROOT);
+
+  const maxAgeMs = 36 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+  let changed = false;
+
+  for (const item of items) {
+    if (item.status === 'done' || item.status === 'failed') continue;
+    const ageMs = nowMs - new Date(item.createdAt).getTime();
+    if (Number.isFinite(ageMs) && ageMs > maxAgeMs) {
+      item.status = 'failed';
+      item.lastError = 'expired-over-36h';
+      item.updatedAt = new Date().toISOString();
+      changed = true;
+      continue;
+    }
+
+    if (item.attempts >= 8) {
+      item.status = 'failed';
+      item.lastError = item.lastError || 'max-attempts-reached';
+      item.updatedAt = new Date().toISOString();
+      changed = true;
+      continue;
+    }
+
+    item.attempts++;
+    item.updatedAt = new Date().toISOString();
+    changed = true;
+
+    try {
+      // Fase 1: Si está pendiente de publicación inicial, verificar HTTP 200 real en Vercel antes de tocar Facebook
+      if (item.status === 'pending') {
+        const liveOk = await waitForLiveUrl200(item.articleUrl, 150);
+        if (!liveOk) {
+          item.lastError = 'waiting-vercel-200';
+          console.warn(`[Outbox] ${item.slug} aún no responde HTTP 200 en producción; se reintentará luego.`);
+          continue;
+        }
+
+        if (!force) {
+          const recentFb = await hasRecentFacebookPost(20);
+          if (recentFb.recent) {
+            item.lastError = `cooldown-fb-${recentFb.minutesAgo}m`;
+            console.log(`[Outbox] Cooldown FB activo (${recentFb.minutesAgo}m); esperando próximo ciclo para ${item.slug}.`);
+            continue;
+          }
+        }
+
+        if (item.mode === 'video' && item.videoPath && existsSync(item.videoPath)) {
+          const res = await publishVideoToFacebookPage({
+            videoPath: item.videoPath,
+            title: item.title,
+            description: item.caption,
+            articleUrl: item.articleUrl,
+            tags: item.tags,
+            category: item.categoryLabel,
+            zone: item.zone,
+            dryRun: false,
+          });
+          if (!res.published) {
+            item.lastError = 'video-not-published';
+            continue;
+          }
+          item.postId = res.videoId;
+          item.videoUrl = res.videoUrl;
+          item.commentId = res.commentId;
+          markArticleSocialMetadata(REPO_ROOT, item.slug, {
+            fbPostId: res.videoId,
+            facebookVideoUrl: res.videoUrl,
+            videoPublished: true,
+          });
+          item.status = res.commentId ? 'posted_needs_story' : 'posted_needs_comment';
+        } else {
+          const validCarousel = (item.carouselPaths || []).filter((p) => existsSync(p));
+          const res =
+            item.mode === 'carousel' && validCarousel.length >= 2
+              ? await publishCarouselToFacebookPage({
+                  imagePaths: validCarousel,
+                  caption: item.caption,
+                  articleUrl: item.articleUrl,
+                  tags: item.tags,
+                  category: item.categoryLabel,
+                  zone: item.zone,
+                  dryRun: false,
+                })
+              : await publishToFacebookPage({
+                  imagePath: item.fbCardPath,
+                  caption: item.caption,
+                  articleUrl: item.articleUrl,
+                  tags: item.tags,
+                  category: item.categoryLabel,
+                  zone: item.zone,
+                  dryRun: false,
+                });
+
+          if (!res.published) {
+            item.lastError = 'post-not-published';
+            continue;
+          }
+          item.postId = res.postId;
+          item.commentId = res.commentId;
+          markArticleSocialMetadata(REPO_ROOT, item.slug, {
+            fbPublished: true,
+            fbPostId: res.postId,
+          });
+          item.status = res.commentId ? 'posted_needs_story' : 'posted_needs_comment';
+        }
+
+        await publishToTelegramChannel({
+          title: item.title,
+          summary: item.caption.split('\n')[0] || item.title,
+          keyPoints: [],
+          zone: item.zone,
+          categoryLabel: item.categoryLabel || CATEGORY_LABELS.actualidad,
+          articleUrl: item.articleUrl,
+          imagePath: item.fbCardPath,
+          dryRun: false,
+        }).catch(() => {});
+      }
+
+      // Fase 2: Garantizar 1er comentario si faltó en la primera pasada
+      if (item.status === 'posted_needs_comment' && item.postId && !item.commentId) {
+        const commentText = buildFirstCommentText(
+          item.mode === 'video' ? item.title : item.articleUrl,
+          item.articleUrl
+        );
+        const cRes = await postFacebookCommentWithRetry(item.postId, commentText, {
+          initialDelayMs: 4000,
+          maxAttempts: 4,
+        });
+        if (cRes.ok) {
+          item.commentId = cRes.commentId || 'confirmed';
+          item.status = 'posted_needs_story';
+        } else {
+          item.lastError = `comment-retry-failed: ${cRes.lastError}`;
+          console.warn(`[Outbox] 1er comentario pendiente aún para ${item.slug}: ${item.lastError}`);
+        }
+      }
+
+      // Fase 3: Publicar Historia 9:16 y enviar pings SEO (IndexNow + WebSub)
+      if (item.status === 'posted_needs_story') {
+        try {
+          const delayRaw = process.env.STORY_DELAY_SECONDS;
+          const storyDelay =
+            delayRaw !== undefined
+              ? Math.max(0, Number.parseInt(delayRaw, 10) || 0)
+              : 180;
+          if (storyDelay > 0 && existsSync(item.storyCardPath)) {
+            console.log(`[Outbox] Esperando ${storyDelay}s antes de Historia 9:16 (${item.slug})...`);
+            await new Promise((r) => setTimeout(r, storyDelay * 1000));
+          }
+          if (existsSync(item.storyCardPath)) {
+            const storyRes = await publishPhotoStoryToFacebookPage({
+              imagePath: item.storyCardPath,
+              storyImageUrl: item.storyImageUrl,
+              title: item.title,
+              articleUrl: item.articleUrl,
+              dryRun: false,
+            });
+            if (storyRes.published) {
+              item.storyId = storyRes.storyId;
+            }
+          }
+        } catch (err) {
+          console.warn(`[Outbox] Historia 9:16 omitida para ${item.slug}:`, (err as Error).message);
+        }
+
+        await pingIndexNow(siteUrl, [item.articleUrl, `${siteUrl}/`]);
+        await pingWebSubHub(siteUrl);
+
+        item.status = item.commentId ? 'done' : 'posted_needs_comment';
+        item.lastError = undefined;
+        console.log(`[Outbox] Completado ${item.slug} -> status=${item.status}, post=${item.postId}, comment=${item.commentId}`);
+      }
+    } catch (err) {
+      item.lastError = (err as Error).message;
+      console.warn(`[Outbox] Error procesando ${item.slug}:`, item.lastError);
+    }
+
+    item.updatedAt = new Date().toISOString();
+  }
+
+  if (changed) {
+    saveOutbox(REPO_ROOT, items);
+  }
+}
+
+main().catch((err) => {
+  console.error('[Outbox] Error fatal:', err);
+  process.exit(1);
+});

@@ -10,7 +10,7 @@ import {
 } from '@cholofino/shared';
 import { createLLMProvider } from './ai/provider.js';
 import { RewrittenArticleSchema } from './ai/paraphraser.js';
-import { evaluateEditorialGuard } from './ai/guard.js';
+import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
 import {
   fetchRecentYoutubeVideos,
@@ -22,6 +22,7 @@ import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
+import { enqueueOutboxItem } from './publish/outbox.js';
 import { publishToFacebookPage, publishVideoToFacebookPage } from './publish/fbPublisher.js';
 import { hashUrl, StateStore } from './store/stateStore.js';
 
@@ -51,6 +52,7 @@ function parseArgs(argv: string[]) {
     dryRun: argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true',
     withVideo: argv.includes('--with-video') || process.env.npm_config_with_video === 'true',
     skipFb: argv.includes('--skip-fb') || process.env.npm_config_skip_fb === 'true',
+    deferSocial: argv.includes('--defer-social') || process.env.DEFER_SOCIAL_PUBLISH === 'true',
     provider: argv.find((a) => a.startsWith('--provider='))?.split('=')[1],
   };
 }
@@ -83,15 +85,22 @@ async function main() {
     const videos = await fetchRecentYoutubeVideos(args.channel);
     const store = new StateStore(REPO_ROOT);
     for (const v of videos) {
-      if (!store.isDuplicate(v.link, v.title).duplicate) {
-        const tr = fetchYoutubeTranscript(v.videoId);
-        if (tr.ok && tr.count >= 4) {
-          target = v;
-          break;
-        }
+      if (store.isDuplicate(v.link, v.title).duplicate) continue;
+      const tr = fetchYoutubeTranscript(v.videoId);
+      if (!tr.ok || tr.count < 4) continue;
+      const geoCheck = isCuencaAzuayOrHighImpact({
+        title: v.title,
+        rawSummary: `${v.description} ${tr.fullText.slice(0, 800)}`,
+        defaultZone: v.channelId === 'tio-drezz' ? 'Ecuador' : v.defaultZone,
+        sourceType: v.sourceType,
+      });
+      if (!geoCheck.accepted) {
+        console.log(`[Radar YouTube] Omitido por filtro Cuenca/Ecuador (${geoCheck.reason}): ${v.title}`);
+        continue;
       }
+      target = v;
+      break;
     }
-    if (!target) target = videos[0];
   }
 
   if (!target) {
@@ -228,11 +237,15 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     sourceName: target.channelName,
     publishedLabel: formatDateEc(target.publishedAt),
     sourcePhotoOverride: visuals.primaryPhotoPath,
+    keyPoints: parsed.keyPoints,
+    factBox: parsed.factBox,
+    carouselOutDir: resolve(REPO_ROOT, 'apps/pipeline/out/tmp-carousel'),
   });
 
   const articleUrl = `${siteUrl}/noticias/${slug}/`;
   let fbPostId: string | undefined;
   let fbVideoUrl: string | undefined;
+  let generatedVideoPath: string | undefined;
 
   if (args.withVideo && parsed.videoScript) {
     const vid = await generateNewsVideo({
@@ -250,27 +263,55 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       primaryPhotoPath: media.webCoverAbsolutePath,
       secondaryPhotoPath: visuals.secondaryPhotoPath,
     });
-    if (!args.skipFb) {
+    generatedVideoPath = vid.videoAbsolutePath;
+    if (!args.skipFb && !args.deferSocial) {
       const fbVid = await publishVideoToFacebookPage({
         videoPath: vid.videoAbsolutePath,
         title: parsed.title,
         description: parsed.fbCaption,
         articleUrl,
         tags: parsed.tags,
+        category: CATEGORY_LABELS[parsed.category],
+        zone: parsed.zone,
         dryRun: false,
       });
       fbPostId = fbVid.videoId;
       fbVideoUrl = fbVid.videoUrl;
     }
-  } else if (!args.skipFb) {
+  } else if (!args.skipFb && !args.deferSocial) {
     const fbRes = await publishToFacebookPage({
       imagePath: media.fbCardAbsolutePath,
       caption: parsed.fbCaption,
       articleUrl,
       tags: parsed.tags,
+      category: CATEGORY_LABELS[parsed.category],
+      zone: parsed.zone,
       dryRun: false,
     });
     fbPostId = fbRes.postId;
+  }
+
+  if (!args.skipFb && args.deferSocial) {
+    enqueueOutboxItem(REPO_ROOT, {
+      slug,
+      articleUrl,
+      mode: generatedVideoPath
+        ? 'video'
+        : media.carouselAbsolutePaths?.length
+          ? 'carousel'
+          : 'photo',
+      title: parsed.title,
+      caption: parsed.fbCaption,
+      tags: parsed.tags,
+      categoryLabel: CATEGORY_LABELS[parsed.category],
+      zone: parsed.zone,
+      ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
+      ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
+      fbCardPath: media.fbCardAbsolutePath,
+      storyCardPath: media.storyCardAbsolutePath,
+      storyImageUrl: `${siteUrl}${media.storyCardRelativePath}`,
+    });
+    console.log(`[Outbox] Nota YouTube ${slug} encolada para publicar en FB tras HTTP 200.`);
   }
 
   const additionalSources = crossHits
@@ -328,7 +369,9 @@ Redacta el JSON completo incluyendo "videoChapters".`;
   });
   store.save();
 
-  await pingIndexNow(siteUrl, articleUrl);
+  if (!args.deferSocial) {
+    await pingIndexNow(siteUrl, articleUrl);
+  }
   console.log(`✅ Nota audiovisual YouTube publicada: ${mdPath}`);
 }
 

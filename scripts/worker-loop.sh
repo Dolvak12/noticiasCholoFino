@@ -7,6 +7,7 @@ cd /app
 INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7800}"
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
+LAST_YT_DATE=""
 CYCLE_COUNT=0
 LAST_WAS_VIDEO=0
 
@@ -63,25 +64,40 @@ while true; do
 
   VIDEO_PUBLISHED_THIS_CYCLE=0
   if [ "$LAST_WAS_VIDEO" -eq 0 ] && { [ "$IS_PEAK_VIDEO" -eq 1 ] || [ $((CYCLE_COUNT % 2)) -eq 1 ]; }; then
-    DEFER_SEO_PING=true npm run pipeline:run -- --limit=1 --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
     LAST_WAS_VIDEO=1
   else
-    DEFER_SEO_PING=true npm run pipeline:run -- --limit=1 || echo "WARN: pipeline:run devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 || echo "WARN: pipeline:run devolvio error"
     LAST_WAS_VIDEO=0
+  fi
+  if [ "$HOUR" -ge 11 ] && [ "$HOUR" -le 12 ] && [ "$LAST_YT_DATE" != "$TODAY" ]; then
+    echo "Ejecutando Radar YouTube/Shorts Cuenca/Ecuador ($TODAY)..."
+    DEFER_SOCIAL_PUBLISH=true npm run pipeline:youtube -- --with-video && LAST_YT_DATE="$TODAY" || echo "WARN: youtube radar fallo"
   fi
   npm run validate || echo "WARN: validate devolvio error"
   find /app/apps/pipeline/out/videos -type f -name '*.mp4' -mtime +7 -delete 2>/dev/null || true
 
   mkdir -p apps/web/public/audio/news
-  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json
+  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/outbox.json
   if ! git diff --staged --quiet; then
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
     if [ -n "${GITHUB_TOKEN:-}" ]; then
       B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main && npm run pipeline:ping-seo || echo "WARN: git push o ping-seo fallo"
+      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push inicial fallo"
     fi
   else
     echo "Sin notas nuevas para commit en este ciclo."
+  fi
+
+  # Despachar Outbox después de subir a GitHub: espera HTTP 200 real en Vercel antes de publicar en FB + 1er comentario garantizado
+  npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
+  git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
+  if ! git diff --staged --quiet; then
+    git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
+    if [ -n "${GITHUB_TOKEN:-}" ]; then
+      B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push outbox fallo"
+    fi
   fi
 
   if [ "$HOUR" -ge 16 ] && [ "$HOUR" -le 17 ] && [ "$LAST_PULSE_DATE" != "$TODAY" ]; then

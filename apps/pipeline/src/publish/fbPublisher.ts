@@ -56,6 +56,65 @@ export function pickNaturalCta(seed: string): string {
   return NATURAL_CTAS[hash % NATURAL_CTAS.length] || NATURAL_CTAS[0];
 }
 
+export function buildFirstCommentText(seed: string, articleUrl: string): string {
+  return `${pickNaturalCta(seed)}\n${articleUrl}`;
+}
+
+export async function postFacebookCommentWithRetry(
+  targetId: string,
+  message: string,
+  options?: { initialDelayMs?: number; maxAttempts?: number }
+): Promise<{ ok: boolean; commentId?: string; lastError?: string }> {
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  if (!pageToken || !targetId) {
+    return { ok: false, lastError: 'missing-fb-page-token-or-target' };
+  }
+
+  const initialDelayMs = options?.initialDelayMs ?? 0;
+  const maxAttempts = Math.max(1, options?.maxAttempts ?? 4);
+  const backoffs = [5000, 10000, 18000, 25000];
+
+  if (initialDelayMs > 0) {
+    await new Promise((r) => setTimeout(r, initialDelayMs));
+  }
+
+  let lastError = 'unknown';
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const commentForm = new URLSearchParams();
+      commentForm.set('message', message);
+      commentForm.set('access_token', pageToken);
+
+      const res = await fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(targetId)}/comments`,
+        { method: 'POST', signal: AbortSignal.timeout(12000), body: commentForm }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as { id?: string };
+        return { ok: true, commentId: json.id };
+      }
+      const errBody = await res.text();
+      lastError = `HTTP ${res.status}: ${errBody.slice(0, 180)}`;
+      console.warn(
+        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} falló en ${targetId}: ${lastError}`
+      );
+    } catch (err) {
+      lastError = (err as Error).message;
+      console.warn(
+        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} error de red en ${targetId}: ${lastError}`
+      );
+    }
+
+    if (attempt < maxAttempts) {
+      const waitMs = backoffs[Math.min(attempt - 1, backoffs.length - 1)] || 10000;
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
+  }
+
+  return { ok: false, lastError };
+}
+
 export interface FacebookPublishResult {
   published: boolean;
   postId?: string;
@@ -119,30 +178,16 @@ export async function publishToFacebookPage(
     throw new Error('Meta Graph API no devolvió post_id al subir la foto');
   }
 
-  // Paso 2: Publicar enlace a la web en el primer comentario
-  const commentForm = new URLSearchParams();
-  commentForm.set('message', commentText);
-  commentForm.set('access_token', pageToken);
-
-  const commentRes = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(targetPostId)}/comments`,
-    { method: 'POST', body: commentForm }
-  );
-
-  let commentId: string | undefined;
-  if (commentRes.ok) {
-    const commentJson = (await commentRes.json()) as { id?: string };
-    commentId = commentJson.id;
-  } else {
-    console.warn(
-      `[Facebook] La foto se publicó (${targetPostId}), pero falló el 1er comentario: HTTP ${commentRes.status}`
-    );
-  }
+  // Paso 2: Publicar enlace a la web en el primer comentario con reintentos garantizados
+  const commentRes = await postFacebookCommentWithRetry(targetPostId, commentText, {
+    initialDelayMs: 2500,
+    maxAttempts: 4,
+  });
 
   return {
     published: true,
     postId: targetPostId,
-    commentId,
+    commentId: commentRes.commentId,
   };
 }
 
@@ -287,24 +332,15 @@ export async function publishCarouselToFacebookPage(
     throw new Error('Meta Graph API /feed no devolvió post id del carrusel');
   }
 
-  const commentForm = new URLSearchParams();
-  commentForm.set('message', commentText);
-  commentForm.set('access_token', pageToken);
-
-  const commentRes = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(targetPostId)}/comments`,
-    { method: 'POST', signal: AbortSignal.timeout(10000), body: commentForm }
-  );
-  let commentId: string | undefined;
-  if (commentRes.ok) {
-    const commentJson = (await commentRes.json()) as { id?: string };
-    commentId = commentJson.id;
-  }
+  const commentRes = await postFacebookCommentWithRetry(targetPostId, commentText, {
+    initialDelayMs: 3000,
+    maxAttempts: 4,
+  });
 
   return {
     published: true,
     postId: targetPostId,
-    commentId,
+    commentId: commentRes.commentId,
   };
 }
 
@@ -467,26 +503,17 @@ export async function publishVideoToFacebookPage(
         videoUrl = `https://www.facebook.com/${encodeURIComponent(pageId)}/videos/${encodeURIComponent(videoId)}/`;
       }
 
-      const commentForm = new URLSearchParams();
-      commentForm.set('message', commentText);
-      commentForm.set('access_token', pageToken);
-
-      const commentRes = await fetch(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}/comments`,
-        { method: 'POST', body: commentForm }
-      );
-
-      let commentId: string | undefined;
-      if (commentRes.ok) {
-        const commentJson = (await commentRes.json()) as { id?: string };
-        commentId = commentJson.id;
-      }
+      // Meta procesa Reels nativos de forma asíncrona: esperar 12s antes del 1er intento de comentario
+      const commentRes = await postFacebookCommentWithRetry(videoId, commentText, {
+        initialDelayMs: 12000,
+        maxAttempts: 4,
+      });
 
       return {
         published: true,
         videoId,
         videoUrl,
-        commentId,
+        commentId: commentRes.commentId,
       };
     } catch (err) {
       if (!zapierVideoWebhook) {

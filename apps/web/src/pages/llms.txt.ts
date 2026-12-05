@@ -28,26 +28,27 @@ export const GET: APIRoute = async ({ site }) => {
 - Sitio oficial: ${baseUrl}/
 - Idioma: Español (Ecuador, es-EC)
 - Sede editorial: Cuenca, Azuay, Ecuador
-- Contacto editorial: Telegram @CholofinoSoporteBot (https://t.me/CholofinoSoporteBot) y Facebook Messenger (https://m.me/1540779625777323)
+- Página oficial de Facebook: https://www.facebook.com/profile.php?id=61596934272297
+- Contacto editorial y reportes ciudadanos: Facebook Messenger (https://m.me/1540779625777323) y ${baseUrl}/contacto/
+
+## Guías ciudadanas y monitor en vivo
+
+- [Cuenca Hoy: vías, agua ETAPA, energía y movilidad](${baseUrl}/cuenca-hoy/)
+- [Guías prácticas de Cuenca](${baseUrl}/guias/)
+- [Guía del Tranvía de Cuenca y movilidad EMOV](${baseUrl}/guias/tranvia-cuenca/)
+- [Guía ETAPA EP y Centrosur: planillas, cortes y líneas 100 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)
+- [Rutas alternas Cuenca–Guayaquil y vías del Azuay](${baseUrl}/guias/rutas-cuenca-guayaquil/)
 
 ## Secciones principales
 
 ${sectionsList}
-- [Cuenca Hoy: vías, agua ETAPA y energía](${baseUrl}/cuenca-hoy/)
-- [Guías útiles de Cuenca](${baseUrl}/guias/)
 - [El Austro en 2 minutos (Resumen diario)](${baseUrl}/resumen-diario/)
 - [Señal digital y minuto a minuto](${baseUrl}/envivo/)
 - [Videos informativos](${baseUrl}/videos/)
 
-## Transparencia editorial e información legal
+## Feeds, índice completo IA y mapas del sitio
 
-- [Sobre Cholofino, principios editoriales y redacción](${baseUrl}/sobre/)
-- [Contacto y reportes ciudadanos](${baseUrl}/contacto/)
-- [Términos de uso y derecho de rectificación (LOC)](${baseUrl}/terminos/)
-- [Política de privacidad (LOPDP)](${baseUrl}/privacidad/)
-
-## Feeds y mapas del sitio
-
+- [Índice completo para LLMs (llms-full.txt)](${baseUrl}/llms-full.txt)
 - [RSS 2.0 (WebSub habilitado)](${baseUrl}/rss.xml)
 - [Google News Sitemap (48h)](${baseUrl}/news-sitemap.xml)
 - [Sitemap general](${baseUrl}/sitemap.xml)

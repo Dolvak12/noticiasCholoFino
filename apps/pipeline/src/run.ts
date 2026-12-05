@@ -29,6 +29,7 @@ import {
   publishToFacebookPage,
   publishVideoToFacebookPage,
 } from './publish/fbPublisher.js';
+import { enqueueOutboxItem } from './publish/outbox.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -41,6 +42,10 @@ function parseCliArgs(argv: string[]) {
   const dryRun = argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
   const skipFb = argv.includes('--skip-fb') || process.env.npm_config_skip_fb === 'true';
   const forceFb = argv.includes('--force-fb') || process.env.npm_config_force_fb === 'true';
+  const deferSocial =
+    argv.includes('--defer-social') ||
+    process.env.DEFER_SOCIAL_PUBLISH === 'true' ||
+    process.env.npm_config_defer_social === 'true';
   const withVideo = argv.includes('--with-video') || process.env.npm_config_with_video === 'true';
   const limitArg = argv.find((a) => a.startsWith('--limit='));
   const providerArg = argv.find((a) => a.startsWith('--provider='));
@@ -53,7 +58,7 @@ function parseCliArgs(argv: string[]) {
   const providerOverride = providerArg
     ? providerArg.split('=')[1]
     : process.env.npm_config_provider || undefined;
-  return { dryRun, skipFb, forceFb, withVideo, limit, providerOverride };
+  return { dryRun, skipFb, forceFb, deferSocial, withVideo, limit, providerOverride };
 }
 
 async function main() {
@@ -200,8 +205,9 @@ async function main() {
       let facebookVideoUrl: string | undefined;
       let videoPublishedSocial = false;
       let fbCooldownActive = false;
+      let generatedVideoPath: string | undefined;
 
-      if (!args.skipFb && !args.dryRun && !args.forceFb) {
+      if (!args.skipFb && !args.dryRun && !args.forceFb && !args.deferSocial) {
         const recentFb = await hasRecentFacebookPost(25);
         if (recentFb.recent) {
           fbCooldownActive = true;
@@ -229,9 +235,10 @@ async function main() {
           secondaryPhotoPath: visuals.secondaryPhotoPath,
           tertiaryPhotoPath: visuals.tertiaryPhotoPath,
         });
+        generatedVideoPath = videoRes.videoAbsolutePath;
         console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
-        if (!args.skipFb && !fbCooldownActive) {
+        if (!args.skipFb && !args.deferSocial && !fbCooldownActive) {
           const fbVid = await publishVideoToFacebookPage({
             videoPath: videoRes.videoAbsolutePath,
             title: rewritten.title,
@@ -318,8 +325,31 @@ async function main() {
         await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
       }
 
-      // 8. Publicación de carrusel/tarjeta e Historia 9:16 en Facebook Page
-      if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive) {
+      // 8. Publicación diferida vía Outbox (espera HTTP 200 en Vercel) o publicación inmediata
+      if (!args.skipFb && args.deferSocial && !args.dryRun) {
+        const storyImageUrl = `${siteUrl.replace(/\/$/, '')}${media.storyCardRelativePath}`;
+        const outboxMode = generatedVideoPath
+          ? 'video'
+          : media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
+            ? 'carousel'
+            : 'photo';
+        enqueueOutboxItem(REPO_ROOT, {
+          slug,
+          articleUrl,
+          mode: outboxMode,
+          title: rewritten.title,
+          caption: rewritten.fbCaption,
+          tags: rewritten.tags,
+          categoryLabel,
+          zone: rewritten.zone,
+          ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
+          ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
+          fbCardPath: media.fbCardAbsolutePath,
+          storyCardPath: media.storyCardAbsolutePath,
+          storyImageUrl,
+        });
+        console.log(`[Outbox] Encolado ${slug} (${outboxMode}) para publicar en FB solo tras HTTP 200 en producción.`);
+      } else if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive) {
         try {
           const fbRes =
             media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
@@ -365,7 +395,7 @@ async function main() {
         }
       }
 
-      if (!args.skipFb && !fbCooldownActive) {
+      if (!args.skipFb && !args.deferSocial && !fbCooldownActive) {
         try {
           const envDelayRaw = process.env.STORY_DELAY_SECONDS;
           const baseStoryDelay =
@@ -405,22 +435,24 @@ async function main() {
         fbPostId,
       });
 
-      try {
-        const tgRes = await publishToTelegramChannel({
-          title: rewritten.title,
-          summary: rewritten.summary,
-          keyPoints: rewritten.keyPoints,
-          zone: rewritten.zone,
-          categoryLabel,
-          articleUrl,
-          imagePath: media.fbCardAbsolutePath,
-          dryRun: args.dryRun,
-        });
-        if (tgRes.published) {
-          console.log(`[Telegram Canal] Publicado mensaje ${tgRes.messageId}`);
+      if (!args.deferSocial) {
+        try {
+          const tgRes = await publishToTelegramChannel({
+            title: rewritten.title,
+            summary: rewritten.summary,
+            keyPoints: rewritten.keyPoints,
+            zone: rewritten.zone,
+            categoryLabel,
+            articleUrl,
+            imagePath: media.fbCardAbsolutePath,
+            dryRun: args.dryRun,
+          });
+          if (tgRes.published) {
+            console.log(`[Telegram Canal] Publicado mensaje ${tgRes.messageId}`);
+          }
+        } catch (err) {
+          console.warn('[Telegram Canal] Omitido:', (err as Error).message);
         }
-      } catch (err) {
-        console.warn('[Telegram Canal] Omitido:', (err as Error).message);
       }
 
       console.log(`[Web] Publicada nota: ${mdPath}`);

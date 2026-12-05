@@ -46,6 +46,13 @@ const tickerItems = recent.map((a) => ({ title: a.title, slug: a.slug }));
         </button>
       </form>
 
+      <div id="smart404Matches" class="hidden mx-auto mt-6 max-w-xl rounded-xl border border-[var(--accent)]/40 bg-[var(--surface-alt)] p-4 text-left">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">
+          ¿Buscabas esta noticia en Cholofino?
+        </p>
+        <ul id="smart404List" class="mt-2.5 space-y-2 text-sm font-semibold text-[var(--ink)]"></ul>
+      </div>
+
       <div class="mt-6 flex flex-wrap justify-center gap-2 text-xs font-semibold">
         <a href="/" class="rounded-full bg-[var(--ink)] px-4 py-1.5 text-[var(--surface)] hover:bg-[var(--accent)] transition-colors">
           Ir a Portada
@@ -75,4 +82,67 @@ const tickerItems = recent.map((a) => ({ title: a.title, slug: a.slug }));
       </div>
     )}
   </section>
+
+  <script is:inline>
+    (function () {
+      var box = document.getElementById('smart404Matches');
+      var list = document.getElementById('smart404List');
+      if (!box || !list) return;
+
+      var path = (window.location.pathname || '').toLowerCase();
+      var rawTokens = path
+        .replace(/^\/+|\/+$/g, '')
+        .split(/[^a-z0-9]+/)
+        .filter(function (w) {
+          return (
+            w.length >= 3 &&
+            !/^(noticias|tema|guias|202\d|\d{1,2}|para|como|entre|sobre|tras|desde|hasta|con|por|del|las|los|una|uno)$/.test(w)
+          );
+        });
+
+      if (rawTokens.length === 0) return;
+
+      fetch('/search-index.json')
+        .then(function (r) {
+          return r.ok ? r.json() : [];
+        })
+        .then(function (items) {
+          if (!Array.isArray(items) || items.length === 0) return;
+          var scored = items
+            .map(function (it) {
+              var hay = ((it.slug || '') + ' ' + (it.title || '') + ' ' + (it.zone || ''))
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+              var hits = 0;
+              for (var i = 0; i < rawTokens.length; i++) {
+                if (hay.indexOf(rawTokens[i]) !== -1) hits++;
+              }
+              return { item: it, hits: hits };
+            })
+            .filter(function (x) {
+              return x.hits > 0;
+            })
+            .sort(function (a, b) {
+              return b.hits - a.hits;
+            })
+            .slice(0, 3);
+
+          if (scored.length === 0) return;
+
+          list.innerHTML = '';
+          scored.forEach(function (entry) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = '/noticias/' + entry.item.slug + '/';
+            a.className = 'block rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors';
+            a.textContent = '→ ' + entry.item.title;
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+          box.classList.remove('hidden');
+        })
+        .catch(function () {});
+    })();
+  </script>
 </BaseLayout>

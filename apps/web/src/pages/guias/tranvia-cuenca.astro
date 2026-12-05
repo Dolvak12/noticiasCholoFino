@@ -88,7 +88,40 @@ const faqSchema = {
       <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
         El Tranvía Cuatro Ríos conecta sectores clave desde Control Sur hasta el Parque Industrial atravesando el Centro Histórico de Cuenca. Aquí reunimos los puntos esenciales de uso y dónde confirmar horarios o desvíos en fuentes oficiales.
       </p>
+      <div class="mt-4 rounded-xl border-l-4 border-[var(--accent)] bg-[var(--surface-alt)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
+        <strong>Respuesta directa:</strong> para viajar en el Tranvía de Cuenca debes cargar tu tarjeta Movilizate o comprar un boleto en las máquinas de la parada y validar antes de subir; los horarios por feriado o jornada se confirman en <code>tranvia.cuenca.gob.ec</code> y desvíos de tránsito en <code>emov.gob.ec</code>.
+      </div>
     </header>
+
+    <section class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2 class="font-editorial text-lg font-bold text-[var(--ink)] mb-3">Resumen operativo rápido</h2>
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--muted)] uppercase text-[11px]">
+            <th class="py-2 pr-3 font-bold">Aspecto</th>
+            <th class="py-2 pr-3 font-bold">Qué hacer</th>
+            <th class="py-2 font-bold">Dónde verificar</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)] text-[var(--ink-soft)]">
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Pasaje y validación</td>
+            <td class="py-2.5 pr-3">Validar tarjeta o boleto antes de abordar</td>
+            <td class="py-2.5">Máquinas y lectores de estación</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Horarios y feriados</td>
+            <td class="py-2.5 pr-3">Revisar primera/última salida del día</td>
+            <td class="py-2.5">tranvia.cuenca.gob.ec</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Desvíos y tránsito</td>
+            <td class="py-2.5 pr-3">Consultar cierres en el Centro Histórico</td>
+            <td class="py-2.5">emov.gob.ec · /cuenca-hoy/</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
     <section class="grid gap-4 sm:grid-cols-2">
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
@@ -118,15 +151,11 @@ const faqSchema = {
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
         <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">4. Reportes ciudadanos en tiempo real</h2>
         <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
-          ¿Detectaste una interrupción o aglomeración en una parada? Escríbenos por{' '}
+          ¿Detectaste una interrupción o aglomeración en una parada? Escríbenos directo por{' '}
           <a href="https://m.me/1540779625777323" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1877F2] hover:underline">
-            Messenger
+            Facebook Messenger (Cholofino Noticias)
           </a>{' '}
-          o{' '}
-          <a href="https://t.me/CholofinoSoporteBot?start=guia_tranvia" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#229ED9] hover:underline">
-            Telegram
-          </a>{' '}
-          indicando la estación exacta.
+          indicando la estación exacta y la hora.
         </p>
       </div>
     </section>

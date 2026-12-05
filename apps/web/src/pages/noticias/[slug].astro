@@ -111,9 +111,7 @@ if (absAudioUrl) {
   });
 }
 const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
-const tgBotUrl =
-  import.meta.env.PUBLIC_TELEGRAM_BOT_URL ||
-  'https://t.me/CholofinoSoporteBot?start=web_article';
+const fbMessengerUrl = 'https://m.me/1540779625777323';
 
 const guideMatchText = `${article.title} ${article.summary} ${article.tags.join(' ')}`
   .normalize('NFD')
@@ -257,17 +255,17 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
                 <span id="ttsToggleText">Escuchar</span>
               </button>
               <a
-                href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title)}`}
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-event="share_click"
-                data-track-label="telegram"
-                class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-semibold text-[var(--ink)] hover:border-[#229ED9] hover:text-[#229ED9] transition-colors"
+                data-track-label="facebook"
+                class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-semibold text-[var(--ink)] hover:border-[#1877F2] hover:text-[#1877F2] transition-colors"
               >
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                 </svg>
-                Telegram
+                Facebook
               </a>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(`${article.title} — ${shareUrl}`)}`}
@@ -665,7 +663,7 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
           </div>
         </section>
 
-        <!-- Comunidad Cholofino: conversión a seguidores de Facebook + WhatsApp + Telegram -->
+        <!-- Comunidad Cholofino: conversión a seguidores de Facebook + WhatsApp + Messenger -->
         <section
           aria-label="Comunidad Cholofino Cuenca"
           class="mt-6 rounded-xl border border-[#1877F2]/35 bg-gradient-to-br from-[#1877F2]/12 via-[var(--surface)] to-sky-950/15 p-5"
@@ -707,14 +705,14 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
                 WhatsApp
               </a>
               <a
-                href={tgBotUrl}
+                href={fbMessengerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-track-event="telegram_channel_click"
+                data-track-event="messenger_tip_click"
                 data-track-label="article_bottom"
-                class="inline-flex items-center justify-center rounded-xl border border-[#229ED9]/50 bg-[#229ED9]/15 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#229ED9] hover:bg-[#229ED9] hover:text-white transition-colors"
+                class="inline-flex items-center justify-center rounded-xl border border-[#1877F2]/50 bg-[#1877F2]/15 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition-colors"
               >
-                Telegram
+                Reportar por Messenger
               </a>
             </div>
           </div>

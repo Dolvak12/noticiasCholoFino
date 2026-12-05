@@ -23,6 +23,8 @@
     "pipeline:ping-seo": "npm --workspace @cholofino/pipeline run ping-seo",
     "pipeline:dedup-covers": "npm --workspace @cholofino/pipeline run dedup-covers",
     "pipeline:community-pulse": "npm --workspace @cholofino/pipeline run community-pulse",
+    "pipeline:flush-outbox": "npm --workspace @cholofino/pipeline run flush-outbox",
+    "pipeline:reel": "npm --workspace @cholofino/pipeline run reel",
     "validate": "npm --workspace @cholofino/pipeline run validate",
     "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
   },

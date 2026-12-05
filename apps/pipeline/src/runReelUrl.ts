@@ -1,0 +1,278 @@
+import dotenv from 'dotenv';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  CATEGORY_LABELS,
+  formatDateEc,
+  slugify,
+  type ArticleFrontmatter,
+} from '@cholofino/shared';
+import { createLLMProvider } from './ai/provider.js';
+import { paraphraseArticle } from './ai/paraphraser.js';
+import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
+import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
+import { EditorialCardGenerator } from './media/cardGenerator.js';
+import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { generateArticleAudioMp3 } from './media/videoGenerator.js';
+import { enqueueOutboxItem } from './publish/outbox.js';
+import { writeArticleMarkdown } from './publish/webPublisher.js';
+import { hashUrl, StateStore } from './store/stateStore.js';
+import type { RawNewsItem } from './ingest/rssIngestor.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '../../..');
+dotenv.config({ path: resolve(REPO_ROOT, '.env') });
+dotenv.config();
+const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
+
+function parseArgs(argv: string[]) {
+  const getVal = (prefix: string) =>
+    argv.find((a) => a.startsWith(prefix))?.slice(prefix.length);
+  return {
+    url: getVal('--url=') || '',
+    text: getVal('--text=') || '',
+    source: getVal('--source=') || 'Azuay Informa / Redacción Digital',
+    zone: (getVal('--zone=') || 'Cuenca') as 'Cuenca' | 'Azuay' | 'Ecuador',
+    dryRun: argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true',
+    skipFb: argv.includes('--skip-fb') || process.env.npm_config_skip_fb === 'true',
+  };
+}
+
+function extractMetaTag(html: string, key: string): string {
+  const re1 = new RegExp(
+    `<meta[^>]+(?:property|name)=["']${key}["'][^>]+content=["']([^"']+)["']`,
+    'i'
+  );
+  const re2 = new RegExp(
+    `<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${key}["']`,
+    'i'
+  );
+  return (html.match(re1)?.[1] || html.match(re2)?.[1] || '').trim();
+}
+
+function extractYoutubeId(rawUrl: string): string | null {
+  const m =
+    rawUrl.match(/[?&]v=([a-zA-Z0-9_-]{11})/) ||
+    rawUrl.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) ||
+    rawUrl.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+  return m?.[1] || null;
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+
+  if (!args.url && !args.text) {
+    console.error('Uso: npm run pipeline:reel -- --url="https://..." [--text="resumen o transcripcion"] [--source="Azuay Informa"] [--dry-run]');
+    process.exit(1);
+  }
+
+  let title = '';
+  let body = args.text.trim();
+  const sourceUrl = args.url.trim() || `${siteUrl}/cuenca-hoy/`;
+
+  const ytId = args.url ? extractYoutubeId(args.url) : null;
+  if (ytId) {
+    const tr = fetchYoutubeTranscript(ytId);
+    if (tr.ok && tr.fullText) {
+      body = [body, tr.fullText].filter(Boolean).join('\n\n');
+    }
+  }
+
+  if (args.url) {
+    try {
+      const res = await fetch(args.url, {
+        signal: AbortSignal.timeout(9000),
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; CholofinoNewsBot/6.0)',
+          'Accept-Language': 'es-EC,es;q=0.9',
+        },
+      });
+      if (res.ok) {
+        const html = await res.text();
+        title =
+          extractMetaTag(html, 'og:title') ||
+          html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.trim() ||
+          '';
+        const desc =
+          extractMetaTag(html, 'og:description') || extractMetaTag(html, 'description');
+        if (desc) {
+          body = [body, desc].filter(Boolean).join('\n\n');
+        }
+      }
+    } catch (err) {
+      console.warn('[Reel Ingest] No se pudo leer URL directa (usando --text):', (err as Error).message);
+    }
+  }
+
+  if (!title) {
+    title = body.split(/[.!?\n]/)[0]?.trim().slice(0, 110) || `Reporte ciudadano desde ${args.source}`;
+  }
+
+  const raw: RawNewsItem = {
+    sourceId: 'manual-reel',
+    sourceName: args.source,
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: args.zone,
+    title,
+    link: sourceUrl,
+    publishedAt: new Date().toISOString(),
+    rawSummary: body.slice(0, 4500),
+    publisherLabel: args.source,
+  };
+
+  const geo = isCuencaAzuayOrHighImpact(raw);
+  if (!geo.accepted) {
+    console.error(`[Reel Ingest] Descartado por filtro Cuenca/Ecuador: ${geo.reason}`);
+    process.exit(1);
+  }
+
+  const llm = createLLMProvider();
+  const rewritten = await paraphraseArticle(raw, llm, {
+    cluster: {
+      primary: raw,
+      related: [],
+      allSourceNames: [args.source],
+    },
+    combinedSummary: body.slice(0, 3500),
+    sourceNames: [args.source],
+    additionalSources: [],
+  });
+
+  const guard = evaluateEditorialGuard(raw, rewritten);
+  if (!guard.approved) {
+    console.error(`[Reel Ingest] Rechazado por guardia editorial: ${guard.reason}`);
+    process.exit(1);
+  }
+
+  const slug = `${raw.publishedAt.slice(0, 10)}-${slugify(rewritten.title)}`.slice(0, 95);
+  const categoryLabel = CATEGORY_LABELS[rewritten.category];
+
+  if (args.dryRun) {
+    console.log('[Reel Ingest DRY-RUN OK]', {
+      slug,
+      title: rewritten.title,
+      zone: rewritten.zone,
+      source: args.source,
+      keyPoints: rewritten.keyPoints,
+    });
+    return;
+  }
+
+  const visuals = await resolveVisualsForArticle({
+    slug,
+    category: rewritten.category,
+    zone: rewritten.zone,
+    title: rewritten.title,
+    sourceName: args.source,
+    tags: rewritten.tags,
+    visualQueries: rewritten.videoScript?.visualQueries,
+    locationQuery: rewritten.locationQuery,
+    webPublicDir: WEB_PUBLIC_DIR,
+    repoRoot: REPO_ROOT,
+  });
+
+  const mediaGen = new EditorialCardGenerator(WEB_PUBLIC_DIR);
+  const media = await mediaGen.generateArticleMedia({
+    slug,
+    title: rewritten.title,
+    summary: rewritten.summary,
+    category: rewritten.category,
+    categoryLabel,
+    zone: rewritten.zone,
+    sourceName: args.source,
+    publishedLabel: formatDateEc(raw.publishedAt),
+    sourcePhotoOverride: visuals.primaryPhotoPath,
+    keyPoints: rewritten.keyPoints,
+    factBox: rewritten.factBox,
+    carouselOutDir: resolve(REPO_ROOT, 'apps/pipeline/out/tmp-carousel'),
+  });
+
+  let audioUrl: string | undefined;
+  try {
+    const audioRes = await generateArticleAudioMp3({
+      repoRoot: REPO_ROOT,
+      webPublicDir: WEB_PUBLIC_DIR,
+      slug,
+      title: rewritten.title,
+      summary: rewritten.summary,
+      bodyText: rewritten.bodyParagraphs.slice(0, 3).join(' '),
+    });
+    audioUrl = audioRes.audioRelativePath;
+  } catch {
+    // Opcional
+  }
+
+  const frontmatter: ArticleFrontmatter = {
+    id: hashUrl(`${sourceUrl}#${slug}`),
+    slug,
+    title: rewritten.title,
+    summary: rewritten.summary,
+    keyPoints: rewritten.keyPoints,
+    factBox: rewritten.factBox,
+    citizenImpact: rewritten.citizenImpact,
+    locationLabel: visuals.locationLabel,
+    mapImage: visuals.mapImageRelativePath,
+    category: rewritten.category,
+    zone: rewritten.zone,
+    badge: rewritten.badge,
+    publishedAt: raw.publishedAt,
+    author: 'Redacción Cholofino',
+    sourceName: args.source,
+    sourceUrl,
+    sourceType: 'verified-media',
+    coverImage: media.webCoverRelativePath,
+    coverImageSm: media.webCoverSmRelativePath,
+    fbCardImage: media.fbCardRelativePath,
+    storyCardImage: media.storyCardRelativePath,
+    imageCredit: visuals.imageCredit,
+    audioUrl,
+    tags: rewritten.tags,
+    featured: false,
+    readingMinutes: 2,
+  };
+
+  writeArticleMarkdown({
+    repoRoot: REPO_ROOT,
+    frontmatter,
+    paragraphs: rewritten.bodyParagraphs,
+    sections: rewritten.sections,
+    siteUrl,
+  });
+
+  const store = new StateStore(REPO_ROOT);
+  store.recordPublished({
+    urlHash: hashUrl(`${sourceUrl}#${slug}`),
+    sourceUrl,
+    slug,
+    normalizedTitle: rewritten.title,
+    publishedAt: raw.publishedAt,
+  });
+  store.save();
+
+  if (!args.skipFb) {
+    const articleUrl = `${siteUrl}/noticias/${slug}/`;
+    enqueueOutboxItem(REPO_ROOT, {
+      slug,
+      articleUrl,
+      mode: media.carouselAbsolutePaths?.length ? 'carousel' : 'photo',
+      title: rewritten.title,
+      caption: rewritten.fbCaption,
+      tags: rewritten.tags,
+      categoryLabel,
+      zone: rewritten.zone,
+      ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
+      fbCardPath: media.fbCardAbsolutePath,
+      storyCardPath: media.storyCardAbsolutePath,
+      storyImageUrl: `${siteUrl}${media.storyCardRelativePath}`,
+    });
+  }
+
+  console.log(`[Reel Ingest] Nota generada y encolada en Outbox: ${slug}`);
+}
+
+main().catch((err) => {
+  console.error('[Reel Ingest] Error:', err);
+  process.exit(1);
+});

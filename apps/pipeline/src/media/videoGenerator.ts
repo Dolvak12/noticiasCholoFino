@@ -18,7 +18,138 @@ export const NEWS_BED_PATH = resolve(ASSETS_DIR, 'news-bed.mp3');
 export const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 
 export const CHOLOFINO_OUTRO_TEXT =
-  'Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace.';
+  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el primer comentario.';
+
+export const CHOLOFINO_OUTRO_VARIANTS = [
+  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el primer comentario.',
+  'Sigue las alertas de Cuenca y el Azuay en Cholofino Noticias. Enlace completo en comentarios.',
+  'Cholofino Noticias: cobertura verificada de Cuenca y Ecuador. Lee la nota completa abajo.',
+  'Mantente al día con Cholofino Noticias Cuenca. Toda la información en el enlace del comentario.',
+] as const;
+
+export type VideoTemplateId =
+  | 'breaking-flash'
+  | 'civic-data'
+  | 'editorial-gold'
+  | 'national-desk';
+
+export interface VideoTemplateSpec {
+  id: VideoTemplateId;
+  primary: string;
+  accent: string;
+  badgeBg: string;
+  badgeText: string;
+  cardBg: string;
+  borderAccent: string;
+  topTag: string;
+  scene2Title: string;
+  scene3Label: string;
+  transitions: [string, string, string];
+  rgb: { r: number; g: number; b: number };
+}
+
+const VIDEO_TEMPLATES: Record<VideoTemplateId, VideoTemplateSpec> = {
+  'breaking-flash': {
+    id: 'breaking-flash',
+    primary: '#DC2626',
+    accent: '#FBBF24',
+    badgeBg: '#DC2626',
+    badgeText: '#FFFFFF',
+    cardBg: 'rgba(11, 17, 32, 0.78)',
+    borderAccent: '#DC2626',
+    topTag: 'ATENCION',
+    scene2Title: 'Lo que debes saber hoy',
+    scene3Label: 'PANORAMA LOCAL',
+    transitions: ['slideleft', 'wipeleft', 'smoothleft'],
+    rgb: { r: 220, g: 38, b: 38 },
+  },
+  'civic-data': {
+    id: 'civic-data',
+    primary: '#0EA5E9',
+    accent: '#34D399',
+    badgeBg: '#0369A1',
+    badgeText: '#FFFFFF',
+    cardBg: 'rgba(8, 22, 38, 0.80)',
+    borderAccent: '#0EA5E9',
+    topTag: 'SERVICIO CIUDADANO',
+    scene2Title: 'Datos clave para planificar',
+    scene3Label: 'IMPACTO EN TU SECTOR',
+    transitions: ['smoothleft', 'fade', 'wiperight'],
+    rgb: { r: 14, g: 165, b: 233 },
+  },
+  'editorial-gold': {
+    id: 'editorial-gold',
+    primary: '#D97706',
+    accent: '#FDE68A',
+    badgeBg: '#B45309',
+    badgeText: '#FFFFFF',
+    cardBg: 'rgba(18, 15, 28, 0.80)',
+    borderAccent: '#F59E0B',
+    topTag: 'CRONICA Y CIUDAD',
+    scene2Title: 'Claves de la jornada',
+    scene3Label: 'EN CONTEXTO',
+    transitions: ['slideright', 'fadeblack', 'smoothup'],
+    rgb: { r: 217, g: 119, b: 6 },
+  },
+  'national-desk': {
+    id: 'national-desk',
+    primary: '#2563EB',
+    accent: '#FBBF24',
+    badgeBg: '#1D4ED8',
+    badgeText: '#FFFFFF',
+    cardBg: 'rgba(9, 17, 36, 0.82)',
+    borderAccent: '#3B82F6',
+    topTag: 'REPORTE OFICIAL',
+    scene2Title: 'Puntos confirmados',
+    scene3Label: 'LO QUE CAMBIA HOY',
+    transitions: ['wipeup', 'smoothright', 'fade'],
+    rgb: { r: 37, g: 99, b: 235 },
+  },
+};
+
+export function pickVideoTemplate(categoryLabel: string, slug: string): VideoTemplateSpec {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) {
+    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  }
+  const cat = (categoryLabel || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  const order: VideoTemplateId[] =
+    cat.includes('negocios') || cat.includes('deportes')
+      ? ['civic-data', 'editorial-gold', 'breaking-flash', 'national-desk']
+      : cat.includes('politica')
+        ? ['national-desk', 'breaking-flash', 'editorial-gold', 'civic-data']
+        : cat.includes('cultura')
+          ? ['editorial-gold', 'civic-data', 'national-desk', 'breaking-flash']
+          : ['breaking-flash', 'civic-data', 'national-desk', 'editorial-gold'];
+
+  const id = order[hash % order.length] || 'breaking-flash';
+  return VIDEO_TEMPLATES[id];
+}
+
+export function pickClosingQuestion(title: string, categoryLabel: string, zone: string): string {
+  const hay = `${title} ${categoryLabel}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (/\b(via|molleturo|giron|cajas|transito|tranvia|emov|carretera|puente)\b/.test(hay)) {
+    return `Como viste el trafico o la via hoy en ${zone}? Te leemos`;
+  }
+  if (/\b(agua|etapa|luz|centrosur|paute|apagon|energia)\b/.test(hay)) {
+    return `Tuviste novedades con el servicio en tu barrio de ${zone}? Comenta`;
+  }
+  if (/\b(futbol|deportivo|copa|liga|estadio|gol)\b/.test(hay)) {
+    return `Cual es tu pronostico y opinion sobre este partido? Comenta abajo`;
+  }
+  if (/\b(seguridad|policia|ecu 911|operativo|delito)\b/.test(hay)) {
+    return `Que zona de ${zone} requiere mayor atencion segun tu experiencia?`;
+  }
+  return `Como repercute esta noticia en tu sector de ${zone}? Comenta abajo`;
+}
 
 export interface VideoGenerateInput {
   repoRoot: string;
@@ -87,11 +218,14 @@ function cleanNarrationForTts(str: string): string {
     .trim();
 }
 
-function splitBodyAndOutro(rawNarration: string): { bodyNarration: string; outroNarration: string } {
+function splitBodyAndOutro(
+  rawNarration: string,
+  outroOverride?: string
+): { bodyNarration: string; outroNarration: string } {
   const cleaned = cleanNarrationForTts(rawNarration);
   const stripped = cleaned
     .replace(
-      /Esto fue Cholofino Noticias[^.]*\.(?:\s*Lee la nota completa[^.]*\.)?/gi,
+      /(?:Esto fue|Sigue las alertas de|Mantente al día con)?\s*Cholofino Noticias[^.]*\.(?:\s*(?:Lee|Revisa|Toda|Enlace)[^.]*\.)?/gi,
       ''
     )
     .replace(/\s+/g, ' ')
@@ -99,7 +233,7 @@ function splitBodyAndOutro(rawNarration: string): { bodyNarration: string; outro
 
   return {
     bodyNarration: stripped.length >= 25 ? stripped : cleaned,
-    outroNarration: CHOLOFINO_OUTRO_TEXT,
+    outroNarration: outroOverride || CHOLOFINO_OUTRO_TEXT,
   };
 }
 
@@ -191,13 +325,16 @@ export async function renderTickerStripPng(
   );
 }
 
-export async function renderProgressBarPng(outPath: string): Promise<void> {
+export async function renderProgressBarPng(
+  outPath: string,
+  rgb: { r: number; g: number; b: number } = { r: 220, g: 38, b: 38 }
+): Promise<void> {
   await sharp({
     create: {
       width: 1080,
       height: 8,
       channels: 4,
-      background: { r: 220, g: 38, b: 38, alpha: 1 },
+      background: { r: rgb.r, g: rgb.g, b: rgb.b, alpha: 1 },
     },
   })
     .png()
@@ -501,7 +638,12 @@ export function probeAudioDuration(audioPath: string): number {
   return parsed;
 }
 
-export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?: string) {
+export function watermarkHeader(
+  logoDataUri: string,
+  tagText: string,
+  stepLabel?: string,
+  badgeBg = '#DC2626'
+) {
   return {
     type: 'div',
     props: {
@@ -603,7 +745,7 @@ export function watermarkHeader(logoDataUri: string, tagText: string, stepLabel?
                 type: 'div',
                 props: {
                   style: {
-                    backgroundColor: '#DC2626',
+                    backgroundColor: badgeBg,
                     color: '#FFFFFF',
                     padding: '10px 16px',
                     borderRadius: '10px',
@@ -637,6 +779,7 @@ export interface ComposeBroadcastVideoParams {
   totalDuration: number;
   /** Si true, bg2 usa zoompan sobre foto completa (digest); si false, pan suave horizontal sobre foto difuminada */
   zoomScene2?: boolean;
+  transitions?: [string, string, string];
 }
 
 /**
@@ -663,6 +806,7 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
     ? `[9:a]aresample=24000,volume=0.14,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`
     : `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`;
 
+  const [tr1, tr2, tr3] = p.transitions || ['slideleft', 'wipeleft', 'smoothleft'];
   const filterComplex = [
     `[0:v]zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f1}:s=1080x1920:fps=${fps},format=rgba[bg1]`,
     `[bg1][1:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v1]`,
@@ -672,9 +816,9 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
     `[bg3][5:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v3]`,
     `[6:v]crop=1080:1920:x='(iw-1080)*(1-t/${p.d4.toFixed(2)})':y=0,fps=${fps},format=rgba[bg4]`,
     `[bg4][7:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v4]`,
-    `[v1][v2]xfade=transition=slideleft:duration=${p.xf.toFixed(2)}:offset=${p.o1.toFixed(2)}[x12]`,
-    `[x12][v3]xfade=transition=wipeleft:duration=${p.xf.toFixed(2)}:offset=${p.o2.toFixed(2)}[x123]`,
-    `[x123][v4]xfade=transition=smoothleft:duration=${p.xf.toFixed(2)}:offset=${p.o3.toFixed(2)},drawbox=x=40:y=1788:w=256:h=56:color=0x080D1A@0.72:t=fill,drawbox=x=0:y=1862:w=1080:h=58:color=0x080D1A@0.92:t=fill[basev]`,
+    `[v1][v2]xfade=transition=${tr1}:duration=${p.xf.toFixed(2)}:offset=${p.o1.toFixed(2)}[x12]`,
+    `[x12][v3]xfade=transition=${tr2}:duration=${p.xf.toFixed(2)}:offset=${p.o2.toFixed(2)}[x123]`,
+    `[x123][v4]xfade=transition=${tr3}:duration=${p.xf.toFixed(2)}:offset=${p.o3.toFixed(2)},drawbox=x=40:y=1788:w=256:h=56:color=0x080D1A@0.72:t=fill,drawbox=x=0:y=1862:w=1080:h=58:color=0x080D1A@0.92:t=fill[basev]`,
     `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr},aresample=24000,asplit[sp1][sp2]`,
     `[sp2]showwaves=s=240x44:mode=cline:colors=0xFBBF24@0.94:rate=${fps},format=rgba[wave]`,
     `[basev][wave]overlay=x=48:y=1794:shortest=1[wavev]`,
@@ -820,7 +964,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  const { bodyNarration, outroNarration } = splitBodyAndOutro(input.narration);
+  const tpl = pickVideoTemplate(input.categoryLabel, input.slug);
+  let outroHash = 0;
+  for (let i = 0; i < input.slug.length; i++) {
+    outroHash = (outroHash * 33 + input.slug.charCodeAt(i)) >>> 0;
+  }
+  const outroVariantIdx = outroHash % CHOLOFINO_OUTRO_VARIANTS.length;
+  const outroVariantText = CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
+  const cachedOutroFile = resolve(ASSETS_DIR, `outro-cholofino-${outroVariantIdx}.mp3`);
+
+  const { bodyNarration, outroNarration } = splitBodyAndOutro(input.narration, outroVariantText);
   const bodyAudioFile = resolve(workDir, 'body.mp3');
   const outroWorkFile = resolve(workDir, 'outro.mp3');
   const combinedVoiceFile = resolve(workDir, 'voice.mp3');
@@ -835,11 +988,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     bodyAudioFile
   );
 
-  // 2. Reutilizar o generar cierre de marca
-  if (!existsSync(CACHED_OUTRO_PATH)) {
-    await synthesizeSpeechClip(outroNarration, voice, workDir, 'outro', CACHED_OUTRO_PATH);
+  // 2. Reutilizar o generar cierre de marca rotativo (4 variantes naturales)
+  if (!existsSync(cachedOutroFile)) {
+    await synthesizeSpeechClip(outroNarration, voice, workDir, 'outro', cachedOutroFile);
   }
-  copyFileSync(CACHED_OUTRO_PATH, outroWorkFile);
+  copyFileSync(cachedOutroFile, outroWorkFile);
 
   const bodyDuration = probeAudioDuration(bodyAudioFile);
   const outroDuration = probeAudioDuration(outroWorkFile);
@@ -968,7 +1121,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
             'linear-gradient(180deg, rgba(8,13,26,0.52) 0%, rgba(8,13,26,0.02) 28%, rgba(8,13,26,0.08) 54%, rgba(8,13,26,0.88) 82%, rgba(8,13,26,0.96) 100%)',
         },
         children: [
-          watermarkHeader(logoSmallUri, `${input.badge} · ${input.zone}`, '1/3'),
+          watermarkHeader(logoSmallUri, `${input.badge} · ${input.zone}`, '1/3', tpl.badgeBg),
           {
             type: 'div',
             props: {
@@ -976,8 +1129,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '16px',
-                borderLeft: '10px solid #DC2626',
+                borderLeft: `10px solid ${tpl.borderAccent}`,
                 paddingLeft: '28px',
+                ...(tpl.id === 'editorial-gold'
+                  ? {
+                      backgroundColor: 'rgba(8, 13, 26, 0.45)',
+                      padding: '24px 28px',
+                      borderRadius: '18px',
+                    }
+                  : {}),
               },
               children: [
                 {
@@ -995,8 +1155,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                         props: {
                           style: {
                             display: 'flex',
-                            backgroundColor: '#DC2626',
-                            color: '#FFFFFF',
+                            backgroundColor: tpl.badgeBg,
+                            color: tpl.badgeText,
                             padding: '7px 16px',
                             borderRadius: '8px',
                             fontSize: '20px',
@@ -1004,7 +1164,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                             letterSpacing: '0.09em',
                             textTransform: 'uppercase',
                           },
-                          children: cleanSatoriText(`ATENCION · ${input.zone}`),
+                          children: cleanSatoriText(`${tpl.topTag} · ${input.zone}`),
                         },
                       },
                       {
@@ -1012,7 +1172,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                         props: {
                           style: {
                             display: 'flex',
-                            backgroundColor: '#FBBF24',
+                            backgroundColor: tpl.accent,
                             color: '#080D1A',
                             padding: '7px 16px',
                             borderRadius: '8px',
@@ -1051,7 +1211,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                             fontSize: '26px',
                             fontWeight: 700,
                             lineHeight: 1.28,
-                            color: '#FDE68A',
+                            color: tpl.accent,
                             textShadow: '0 3px 14px rgba(0,0,0,0.75)',
                           },
                           children: cleanSatoriText(input.hook).slice(0, 110),
@@ -1089,7 +1249,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
             'linear-gradient(180deg, rgba(8,13,26,0.58) 0%, rgba(8,13,26,0.34) 55%, rgba(8,13,26,0.86) 100%)',
         },
         children: [
-          watermarkHeader(logoSmallUri, 'EN 3 CLAVES', '2/3'),
+          watermarkHeader(logoSmallUri, 'EN 3 CLAVES', '2/3', tpl.badgeBg),
           {
             type: 'div',
             props: {
@@ -1107,7 +1267,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '8px',
-                      borderBottom: '4px solid #DC2626',
+                      borderBottom: `4px solid ${tpl.primary}`,
                       paddingBottom: '14px',
                     },
                     children: [
@@ -1118,9 +1278,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                             fontFamily: 'Playfair Display',
                             fontSize: '46px',
                             fontWeight: 700,
-                            color: '#FBBF24',
+                            color: tpl.accent,
                           },
-                          children: 'Lo que debes saber hoy',
+                          children: tpl.scene2Title,
                         },
                       },
                       {
@@ -1144,9 +1304,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                       display: 'flex',
                       alignItems: 'center',
                       gap: '22px',
-                      backgroundColor: 'rgba(11, 17, 32, 0.74)',
+                      backgroundColor: tpl.cardBg,
                       border: '2px solid rgba(255, 255, 255, 0.18)',
-                      borderLeft: '8px solid #DC2626',
+                      borderLeft: `8px solid ${tpl.borderAccent}`,
                       borderRadius: '18px',
                       padding: '28px 28px',
                     },
@@ -1157,8 +1317,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                           style: {
                             width: '52px',
                             height: '52px',
-                            borderRadius: '26px',
-                            backgroundColor: '#DC2626',
+                            borderRadius: tpl.id === 'civic-data' ? '12px' : '26px',
+                            backgroundColor: tpl.primary,
                             color: '#FFFFFF',
                             fontSize: '26px',
                             fontWeight: 700,
@@ -1214,7 +1374,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
             'linear-gradient(180deg, rgba(8,13,26,0.48) 0%, rgba(8,13,26,0.02) 32%, rgba(8,13,26,0.12) 56%, rgba(8,13,26,0.88) 84%, rgba(8,13,26,0.96) 100%)',
         },
         children: [
-          watermarkHeader(logoSmallUri, input.zone.toUpperCase(), '3/3'),
+          watermarkHeader(logoSmallUri, input.zone.toUpperCase(), '3/3', tpl.badgeBg),
           {
             type: 'div',
             props: {
@@ -1222,7 +1382,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '12px',
-                borderLeft: '8px solid #FBBF24',
+                borderLeft: `8px solid ${tpl.accent}`,
                 paddingLeft: '26px',
               },
               children: [
@@ -1232,11 +1392,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                     style: {
                       fontSize: '21px',
                       fontWeight: 700,
-                      color: '#FBBF24',
+                      color: tpl.accent,
                       letterSpacing: '0.11em',
                       textTransform: 'uppercase',
                     },
-                    children: 'PANORAMA LOCAL',
+                    children: tpl.scene3Label,
                   },
                 },
                 {
@@ -1365,7 +1525,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   props: {
                     style: {
                       backgroundColor: 'rgba(15, 23, 42, 0.85)',
-                      border: '2px solid rgba(251, 191, 36, 0.65)',
+                      border: `2px solid ${tpl.accent}`,
                       color: '#FDE68A',
                       padding: '16px 26px',
                       borderRadius: '14px',
@@ -1375,7 +1535,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                       maxWidth: '900px',
                     },
                     children: cleanSatoriText(
-                      `Como esta la situacion en tu sector de ${input.zone}? Comenta abajo`
+                      pickClosingQuestion(input.title, input.categoryLabel, input.zone)
                     ),
                   },
                 },
@@ -1383,7 +1543,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   type: 'div',
                   props: {
                     style: {
-                      backgroundColor: '#DC2626',
+                      backgroundColor: tpl.primary,
                       color: '#FFFFFF',
                       padding: '20px 32px',
                       borderRadius: '14px',
@@ -1413,7 +1573,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     tickerPath,
     fonts
   );
-  await renderProgressBarPng(progressPath);
+  await renderProgressBarPng(progressPath, tpl.rgb);
 
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
   composeBroadcastMp4({
@@ -1429,6 +1589,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     o3,
     totalDuration,
     zoomScene2: false,
+    transitions: tpl.transitions,
   });
 
   rmSync(workDir, { recursive: true, force: true });

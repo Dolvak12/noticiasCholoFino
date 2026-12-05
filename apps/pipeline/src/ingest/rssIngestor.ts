@@ -1,5 +1,13 @@
 import { XMLParser } from 'fast-xml-parser';
-import { sanitizeText, type Category, type NewsSource, type SourceType, type Zone } from '@cholofino/shared';
+import {
+  normalizeForMatch,
+  sanitizeText,
+  stripHydrographicCuenca,
+  type Category,
+  type NewsSource,
+  type SourceType,
+  type Zone,
+} from '@cholofino/shared';
 import { politeFetch } from './fetcher.js';
 
 export interface RawNewsItem {
@@ -185,5 +193,14 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
     }
   }
 
-  return items;
+  return applySourceFilter(source, items);
+}
+
+function applySourceFilter(source: NewsSource, items: RawNewsItem[]): RawNewsItem[] {
+  if (!source.requiredRegex) return items;
+  const re = new RegExp(source.requiredRegex, 'i');
+  return items.filter((item) => {
+    const clean = stripHydrographicCuenca(normalizeForMatch(`${item.title} ${item.rawSummary}`));
+    return re.test(clean);
+  });
 }

@@ -17,6 +17,8 @@
     "ping-seo": "tsx src/pingSeo.ts",
     "dedup-covers": "tsx src/dedupCovers.ts",
     "community-pulse": "tsx src/publishCommunityPulse.ts",
+    "flush-outbox": "tsx src/flushOutbox.ts",
+    "reel": "tsx src/runReelUrl.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

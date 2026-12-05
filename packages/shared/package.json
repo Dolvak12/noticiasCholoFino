@@ -9,7 +9,8 @@
     "./schemas/sponsor": "./src/schemas/sponsor.ts",
     "./schemas/source": "./src/schemas/source.ts",
     "./security/sanitize": "./src/security/sanitize.ts",
-    "./utils/date": "./src/utils/date.ts"
+    "./utils/date": "./src/utils/date.ts",
+    "./editorial/policy": "./src/editorial/policy.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

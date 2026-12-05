@@ -3,3 +3,4 @@ export * from './schemas/sponsor.js';
 export * from './schemas/source.js';
 export * from './security/sanitize.js';
 export * from './utils/date.js';
+export * from './editorial/policy.js';

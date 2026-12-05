@@ -149,7 +149,7 @@ const faqSchema = {
       name: '¿Cómo enviar un reporte vial, foto o denuncia ciudadana a Cholofino Noticias?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Puedes escribir directo por Messenger de Facebook (Cholofino Noticias) o vía Telegram (@CholofinoSoporteBot) indicando el sector exacto, la hora y si deseas reserva de tu nombre.',
+        text: 'Puedes escribir directo por Messenger de Facebook (Cholofino Noticias: m.me/1540779625777323) indicando el sector exacto, la hora y si deseas reserva de tu nombre.',
       },
     },
   ],
@@ -157,7 +157,6 @@ const faqSchema = {
 const pageUrl = `${siteBase}/cuenca-hoy/`;
 const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
 const fbMessengerUrl = 'https://m.me/1540779625777323';
-const tgBotUrl = 'https://t.me/CholofinoSoporteBot?start=cuenca_hoy';
 ---
 
 <BaseLayout
@@ -205,21 +204,70 @@ const tgBotUrl = 'https://t.me/CholofinoSoporteBot?start=cuenca_hoy';
             data-track-label="cuenca_hoy_hero"
             class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:border-white transition-colors"
           >
-            Reportar novedad
+            Reportar por Messenger
           </a>
           <a
-            href={tgBotUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-event="telegram_channel_click"
-            data-track-label="cuenca_hoy_hero"
-            class="inline-flex items-center justify-center rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0077b5] transition-colors"
+            href="/guias/"
+            class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-400 transition-colors"
           >
-            Telegram
+            Guías de Cuenca →
           </a>
         </div>
       </div>
     </div>
+
+    <!-- Respuesta directa para lectores e IAs (GEO/AEO) + Tabla comparativa de canales oficiales -->
+    <section
+      aria-label="Resumen rápido de servicios en Cuenca"
+      class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4"
+    >
+      <div class="border-l-4 border-[var(--accent)] pl-3">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
+          Resumen rápido · Respuesta directa
+        </p>
+        <p class="mt-1 text-sm text-[var(--ink-soft)] leading-relaxed">
+          Para emergencias viales y clima en Cuenca y el Azuay llama al <strong>911</strong> (ECU 911); para cortes o roturas de agua potable contacta a <strong>ETAPA EP al 100</strong>; para fallas eléctricas marca al <strong>136 de Centrosur</strong>; y verifica desvíos urbanos o del Tranvía en <strong>emov.gob.ec</strong> y <strong>tranvia.cuenca.gob.ec</strong>.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted)] uppercase text-[11px]">
+              <th class="py-2 pr-3 font-bold">Entidad</th>
+              <th class="py-2 pr-3 font-bold">Servicio</th>
+              <th class="py-2 pr-3 font-bold">Canal directo</th>
+              <th class="py-2 font-bold">Cuándo usarlo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] text-[var(--ink-soft)]">
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">ECU 911 Austro</td>
+              <td class="py-2.5 pr-3">Vías estatales y emergencias</td>
+              <td class="py-2.5 pr-3 font-semibold">911 · ecu911.gob.ec</td>
+              <td class="py-2.5">Accidentes, derrumbes en Molleturo o Girón</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">ETAPA EP</td>
+              <td class="py-2.5 pr-3">Agua potable y alcantarillado</td>
+              <td class="py-2.5 pr-3 font-semibold">100 · etapa.net.ec</td>
+              <td class="py-2.5">Cortes programados, fugas y consulta de planillas</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Centrosur</td>
+              <td class="py-2.5 pr-3">Energía eléctrica Austro</td>
+              <td class="py-2.5 pr-3 font-semibold">136 · centrosur.gob.ec</td>
+              <td class="py-2.5">Cortes de luz por alimentador o alumbrado público</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">EMOV EP / Tranvía</td>
+              <td class="py-2.5 pr-3">Movilidad urbana de Cuenca</td>
+              <td class="py-2.5 pr-3 font-semibold">emov.gob.ec · tranvia.cuenca.gob.ec</td>
+              <td class="py-2.5">Contraflujos, operativos y horarios del Tranvía</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- 4 Tableros dinámicos de servicio ciudadano -->
     <div class="mt-7 grid gap-6 lg:grid-cols-2">
