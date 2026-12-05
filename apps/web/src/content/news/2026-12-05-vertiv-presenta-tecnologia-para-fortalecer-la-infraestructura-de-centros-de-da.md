@@ -39,6 +39,7 @@ tags:
   - centros de datos
 featured: false
 readingMinutes: 2
+audioUrl: /audio/news/2026-12-05-vertiv-presenta-tecnologia-para-fortalecer-la-infraestructura-de-centros-de-da.mp3
 ---
 
 El rápido avance de los centros de datos y de las aplicaciones de inteligencia artificial plantea nuevas exigencias energéticas para la infraestructura digital en Ecuador. Con una demanda eléctrica que experimenta un crecimiento anual estimado entre el 4 % y el 5 %, la gestión eficiente de la energía y la protección de los equipos tecnológicos cobran mayor relevancia para la continuidad operativa.

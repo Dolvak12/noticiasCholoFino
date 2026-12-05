@@ -42,6 +42,7 @@ tags:
   - industria
 featured: true
 readingMinutes: 2
+audioUrl: /audio/news/2026-12-05-ecuaceramica-alcanza-la-huella-de-calidad-aaa-con-un-95-98-en-su-primera-evalu.mp3
 ---
 
 Ecuacerámica se incorporó por primera vez al sistema de reconocimiento de Mucho Mejor Ecuador tras obtener la Huella de Calidad en la categoría AAA. La compañía alcanzó una calificación del 95,98 %, uno de los puntajes más altos registrados dentro del proceso de evaluación corporativa.

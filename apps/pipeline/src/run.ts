@@ -20,7 +20,7 @@ import {
 } from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
-import { generateNewsVideo } from './media/videoGenerator.js';
+import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
 import {
   publishPhotoStoryToFacebookPage,
@@ -235,6 +235,24 @@ async function main() {
         }
       }
 
+      let audioUrl: string | undefined;
+      if (!args.dryRun) {
+        try {
+          const audioRes = await generateArticleAudioMp3({
+            repoRoot: REPO_ROOT,
+            webPublicDir: WEB_PUBLIC_DIR,
+            slug,
+            title: rewritten.title,
+            summary: rewritten.summary,
+            bodyText: rewritten.bodyParagraphs.slice(0, 3).join(' '),
+          });
+          audioUrl = audioRes.audioRelativePath;
+          console.log(`[Audio] Generado MP3 (${audioRes.voiceUsed}): ${audioUrl}`);
+        } catch (err) {
+          console.warn('[Audio] Omitido:', (err as Error).message);
+        }
+      }
+
       // 7. Publicación estática en apps/web/src/content/news/
       const frontmatter: ArticleFrontmatter = {
         id: hashUrl(raw.link),
@@ -264,6 +282,7 @@ async function main() {
         imageCredit: visuals.imageCredit,
         facebookVideoUrl,
         videoPublished: videoPublishedSocial ? true : undefined,
+        audioUrl,
         tags: rewritten.tags,
         featured: publishedCount === 0,
         readingMinutes: 2,

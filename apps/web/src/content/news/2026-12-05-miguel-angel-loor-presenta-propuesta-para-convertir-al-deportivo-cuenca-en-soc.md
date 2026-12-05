@@ -47,6 +47,7 @@ tags:
   - ecuador
 featured: true
 readingMinutes: 2
+audioUrl: /audio/news/2026-12-05-miguel-angel-loor-presenta-propuesta-para-convertir-al-deportivo-cuenca-en-soc.mp3
 ---
 
 El presidente de la LigaPro, Miguel Ángel Loor, entregó este sábado al directorio del Deportivo Cuenca una propuesta formal para resolver la disputa financiera con GFI y transformar la estructura administrativa del club austral mediante el modelo de Sociedad Anónima Deportiva.

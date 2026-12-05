@@ -1360,3 +1360,47 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     voice: usedVoiceLabel,
   };
 }
+
+function truncateAtSentenceBoundary(text: string, maxChars: number): string {
+  const clean = cleanNarrationForTts(text);
+  if (clean.length <= maxChars) return clean;
+  const slice = clean.slice(0, maxChars);
+  const lastStop = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+  if (lastStop > maxChars * 0.55) {
+    return slice.slice(0, lastStop + 1).trim();
+  }
+  return `${slice.replace(/\s+\S*$/, '').trim()}.`;
+}
+
+export async function generateArticleAudioMp3(input: {
+  repoRoot: string;
+  webPublicDir: string;
+  slug: string;
+  title: string;
+  summary: string;
+  bodyText: string;
+  voice?: string;
+}): Promise<{ audioRelativePath: string; audioAbsolutePath: string; voiceUsed: string }> {
+  const audioDir = resolve(input.webPublicDir, 'audio/news');
+  if (!existsSync(audioDir)) mkdirSync(audioDir, { recursive: true });
+
+  const workDir = resolve(input.repoRoot, 'apps/pipeline/out/tmp-audio', input.slug);
+  if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
+  mkdirSync(workDir, { recursive: true });
+
+  const baseBody = truncateAtSentenceBoundary(`${input.title}. ${input.summary}. ${input.bodyText}`, 1100);
+  const script = `${baseBody} Esto fue Cholofino Noticias Cuenca.`.replace(/\.\s*\./g, '.');
+  const voice = input.voice?.trim() || process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
+  const outMp3Path = resolve(audioDir, `${input.slug}.mp3`);
+
+  try {
+    const voiceUsed = await synthesizeSpeechClip(script, voice, workDir, 'article', outMp3Path);
+    return {
+      audioRelativePath: `/audio/news/${input.slug}.mp3`,
+      audioAbsolutePath: outMp3Path,
+      voiceUsed,
+    };
+  } finally {
+    rmSync(workDir, { recursive: true, force: true });
+  }
+}

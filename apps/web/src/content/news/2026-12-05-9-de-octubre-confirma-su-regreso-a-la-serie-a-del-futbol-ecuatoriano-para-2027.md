@@ -34,7 +34,7 @@ additionalSources:
     url: https://www.vistazo.com/deportes/2026-12-04-9-octubre-confirma-ascenso-jugara-serie-a-2027-EG11354132
   - name: Primicias
     url: https://www.primicias.ec/deportes/futbol/9octubre-anuncia-regreso-seriea-temporada2027-138706/
-imageCredit: "Foto: Beemall.99 (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: StudioFútbol Ecuador / Vistazo / Primicias"
+imageCredit: "Foto: Aarogya1234 (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: StudioFútbol Ecuador / Vistazo / Primicias"
 tags:
   - 9 de octubre
   - serie a

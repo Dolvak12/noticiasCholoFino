@@ -42,6 +42,7 @@ tags:
   - prevencion
 featured: true
 readingMinutes: 2
+audioUrl: /audio/news/2026-12-05-neumonia-en-cuenca-la-infeccion-respiratoria-que-tambien-eleva-el-riesgo-cardi.mp3
 ---
 
 La neumonía suele abordarse de forma exclusiva como un problema que afecta a los pulmones, pero sus repercusiones alcanzan también al sistema cardiovascular. Esta conexión representa un factor crítico de atención para los adultos mayores y las personas que conviven con enfermedades crónicas en el país.

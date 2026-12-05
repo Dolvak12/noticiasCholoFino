@@ -29,8 +29,9 @@ factBox:
   - label: Casa de salud
     value: Hospital Vicente Corral Moscoso
 citizenImpact: Si circula por la autopista Medio Ejido o sectores cercanos a afluentes en Cuenca, mantenga la precaución al volante y respete los límites de velocidad para prevenir accidentes por pérdida de pista.
-imageCredit: "Foto: Agencia de Noticias ANDES (CC BY-SA 2.0 · Wikimedia Commons) · Fuente informativa: Diario El Universo"
+imageCredit: "Foto: Cayambe (CC BY-SA 3.0 · Wikimedia Commons) · Fuente informativa: Diario El Universo"
 videoPublished: true
+audioUrl: /audio/news/2026-12-05-cuenca-conductor-rescatado-tras-caer-con-su-camioneta-a-un-rio-en-la-autopista.mp3
 tags:
   - cuenca
   - ecu911

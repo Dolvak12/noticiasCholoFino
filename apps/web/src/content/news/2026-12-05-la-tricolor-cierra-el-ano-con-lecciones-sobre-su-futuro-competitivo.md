@@ -1,33 +1,36 @@
 ---
 id: turo-competitivo
 slug: 2026-12-05-la-tricolor-cierra-el-ano-con-lecciones-sobre-su-futuro-competitivo
-title: "La Tricolor cierra el año con lecciones sobre su futuro competitivo"
-summary: "El fútbol ecuatoriano reflexiona sobre sus recientes eliminaciones en selecciones absolutas, juveniles y femeninas, apuntando a transformar el talento en resultados sostenibles."
+title: La Tricolor cierra el año con lecciones sobre su futuro competitivo
+summary: El fútbol ecuatoriano reflexiona sobre sus recientes eliminaciones en selecciones absolutas, juveniles y femeninas, apuntando a transformar el talento en resultados sostenibles.
 category: deportes
 zone: Ecuador
-badge: "Análisis Deportivo"
+badge: Análisis Deportivo
 publishedAt: 2026-12-05T05:23:00.000Z
 author: Redacción Cholofino
-sourceName: "Diario El Comercio"
+sourceName: Diario El Comercio
 sourceUrl: https://www.elcomercio.com/opinion/editorial/seleccion-ecuador-necesita-transformar-talento-resultados/
 sourceType: verified-media
-coverImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-cover.webp
-fbCardImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-fb.jpg
-imageCredit: "Archivo editorial Cholofino · Fuente: Diario El Comercio"
+coverImage: /images/news/2026-12-05-la-tricolor-cierra-el-ano-con-lecciones-sobre-su-futuro-competitivo-cover.webp
+coverImageSm: /images/news/2026-12-05-la-tricolor-cierra-el-ano-con-lecciones-sobre-su-futuro-competitivo-cover-sm.webp
+fbCardImage: /images/news/2026-12-05-la-tricolor-cierra-el-ano-con-lecciones-sobre-su-futuro-competitivo-fb.jpg
+storyCardImage: /images/news/2026-12-05-la-tricolor-cierra-el-ano-con-lecciones-sobre-su-futuro-competitivo-story.jpg
 keyPoints:
-  - "La selección absoluta, la Sub-17 y el equipo femenino sufrieron eliminaciones en torneos clave este 2026."
-  - "Solo en los Mundiales de 2006 y 2026 la Tricolor absoluta ha logrado superar la fase de grupos."
-  - "La llegada de Marcelo Gallardo en septiembre busca unificar metodologías e identidad de juego."
+  - La selección absoluta, la Sub-17 y el equipo femenino sufrieron eliminaciones en torneos clave este 2026.
+  - Solo en los Mundiales de 2006 y 2026 la Tricolor absoluta ha logrado superar la fase de grupos.
+  - La llegada de Marcelo Gallardo en septiembre busca unificar metodologías e identidad de juego.
 factBox:
-  - label: "Zona / Alcance"
-    value: "Nacional e internacional"
-  - label: "Fuente principal"
-    value: "Diario El Comercio"
-  - label: "Dato / Cifra clave"
-    value: "3 eliminaciones recientes en categorías absoluta, Sub-17 y femenina"
-  - label: "Estado / Fecha"
-    value: "Cierre de temporada 2026"
-citizenImpact: "La hinchada y la comunidad deportiva nacional deben comprender que el proceso de renovación liderado por Marcelo Gallardo requiere tiempo, planificación institucional y apoyo constante a todas las categorías formativas."
+  - label: Zona / Alcance
+    value: Nacional e internacional
+  - label: Fuente principal
+    value: Diario El Comercio
+  - label: Dato / Cifra clave
+    value: 3 eliminaciones recientes en categorías absoluta, Sub-17 y femenina
+  - label: Estado / Fecha
+    value: Cierre de temporada 2026
+citizenImpact: La hinchada y la comunidad deportiva nacional deben comprender que el proceso de renovación liderado por Marcelo Gallardo requiere tiempo, planificación institucional y apoyo constante a todas las categorías formativas.
+imageCredit: "Foto: Qenknorojo (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: Diario El Comercio"
+audioUrl: /audio/news/2026-12-05-la-tricolor-cierra-el-ano-con-lecciones-sobre-su-futuro-competitivo.mp3
 tags:
   - ecuador
   - seleccion

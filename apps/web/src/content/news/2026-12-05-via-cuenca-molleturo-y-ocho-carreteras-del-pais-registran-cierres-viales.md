@@ -29,8 +29,9 @@ factBox:
   - label: Vías parcialmente habilitadas
     value: 43 tramos
 citizenImpact: Si tiene previsto viajar desde Cuenca hacia la Costa durante este feriado, tome precauciones y evite la vía Cuenca-Molleturo-El Empalme por el cierre total en el kilómetro 92; utilice como alternativa la ruta por Girón o consulte los reportes actualizados del ECU 911.
-imageCredit: "Foto: Bernard Gagnon (CC BY-SA 3.0 · Wikimedia Commons) · Fuente informativa: Primicias"
+imageCredit: "Foto: Cayambe (CC BY-SA 3.0 · Wikimedia Commons) · Fuente informativa: Primicias"
 videoPublished: true
+audioUrl: /audio/news/2026-12-05-via-cuenca-molleturo-y-ocho-carreteras-del-pais-registran-cierres-viales.mp3
 tags:
   - cuenca
   - ecuador

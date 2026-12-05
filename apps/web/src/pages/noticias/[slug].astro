@@ -74,26 +74,43 @@ const rawCoverCandidate =
 const absCoverImage = rawCoverCandidate.startsWith('http')
   ? rawCoverCandidate
   : `${siteBase}${rawCoverCandidate.startsWith('/') ? rawCoverCandidate : `/${rawCoverCandidate}`}`;
-const videoSchema = article.facebookVideoUrl
-  ? [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'VideoObject',
-        name: article.title,
-        description: article.summary,
-        thumbnailUrl: [absCoverImage],
-        uploadDate: article.publishedAt,
-        contentUrl: article.facebookVideoUrl,
-        embedUrl: article.facebookVideoUrl,
-        inLanguage: 'es-EC',
-        publisher: {
-          '@type': 'NewsMediaOrganization',
-          name: 'Cholofino Noticias',
-          url: siteBase,
-        },
-      },
-    ]
-  : [];
+const absAudioUrl = article.audioUrl
+  ? article.audioUrl.startsWith('http')
+    ? article.audioUrl
+    : `${siteBase}${article.audioUrl.startsWith('/') ? article.audioUrl : `/${article.audioUrl}`}`
+  : '';
+const extraArticleSchemas: Record<string, unknown>[] = [];
+if (article.facebookVideoUrl) {
+  extraArticleSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: article.title,
+    description: article.summary,
+    thumbnailUrl: [absCoverImage],
+    uploadDate: article.publishedAt,
+    contentUrl: article.facebookVideoUrl,
+    embedUrl: article.facebookVideoUrl,
+    inLanguage: 'es-EC',
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      name: 'Cholofino Noticias',
+      url: siteBase,
+    },
+  });
+}
+if (absAudioUrl) {
+  extraArticleSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'AudioObject',
+    name: `${article.title} (Audio)`,
+    description: article.summary,
+    contentUrl: absAudioUrl,
+    encodingFormat: 'audio/mpeg',
+    inLanguage: 'es-EC',
+    uploadDate: article.publishedAt,
+  });
+}
+const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
 const tgBotUrl =
   import.meta.env.PUBLIC_TELEGRAM_BOT_URL ||
   'https://t.me/CholofinoSoporteBot?start=web_article';
@@ -127,7 +144,7 @@ const tgBotUrl =
     zone: article.zone,
     wordCount,
   }}
-  extraSchemas={videoSchema}
+  extraSchemas={extraArticleSchemas}
 >
   <article class="mx-auto max-w-7xl px-3 sm:px-4 pt-4 sm:pt-8">
     <!-- Migas de pan -->
@@ -207,7 +224,9 @@ const tgBotUrl =
               <button
                 type="button"
                 id="ttsToggleBtn"
-                class="hidden inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
+                data-track-event="audio_listen_click"
+                data-track-label={article.slug}
+                class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
                 aria-pressed="false"
               >
                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -279,6 +298,49 @@ const tgBotUrl =
                   <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
                 Copiar
+              </button>
+            </div>
+          </div>
+
+          <!-- Reproductor integrado con la voz editorial de los videos -->
+          <div
+            id="cholofinoAudioBar"
+            class="hidden mt-4 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2.5 shadow-sm"
+            role="region"
+            aria-label="Reproductor de audio de la noticia"
+          >
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="audioPlayPauseBtn"
+                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white hover:opacity-90 cursor-pointer transition-opacity"
+                aria-label="Reproducir o pausar"
+              >
+                <span id="audioPlayIcon" class="text-xs font-bold leading-none">▶</span>
+              </button>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                  <span id="audioStatusLabel" class="truncate text-[var(--ink)]">Voz Cholofino · Ecuador</span>
+                  <span id="audioTimeLabel" class="shrink-0 tabular-nums text-[var(--muted)]">0:00 / 0:00</span>
+                </div>
+                <input
+                  id="audioSeekInput"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.5"
+                  aria-label="Progreso del audio"
+                  class="mt-1.5 h-1.5 w-full cursor-pointer accent-[var(--accent)]"
+                />
+              </div>
+              <button
+                type="button"
+                id="audioSpeedBtn"
+                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] font-bold tabular-nums text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
+                title="Cambiar velocidad de lectura"
+              >
+                1x
               </button>
             </div>
           </div>
@@ -547,32 +609,59 @@ const tgBotUrl =
           </div>
         </section>
 
-        <!-- Bloque de captura Canal de Telegram -->
+        <!-- Comunidad Cholofino: conversión a seguidores de Facebook + WhatsApp + Telegram -->
         <section
-          aria-label="Alertas por Telegram"
-          class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-sky-500/35 bg-sky-950/15 p-5"
+          aria-label="Comunidad Cholofino Cuenca"
+          class="mt-6 rounded-xl border border-[#1877F2]/35 bg-gradient-to-br from-[#1877F2]/12 via-[var(--surface)] to-sky-950/15 p-5"
         >
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[#229ED9]">
-              Canal Directo Telegram · Ecuador
-            </p>
-            <h2 class="font-editorial mt-1 text-lg font-bold text-[var(--ink)]">
-              Recibe alertas de Cuenca y el Austro en Telegram
-            </h2>
-            <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)]">
-              Reportes ciudadanos, novedades de agua, luz, vías y economía local vía @CholofinoSoporteBot.
-            </p>
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#1877F2]">
+                Comunidad Cholofino · Cuenca y Azuay
+              </p>
+              <h2 class="font-editorial mt-1 text-lg sm:text-xl font-bold text-[var(--ink)]">
+                Sigue las noticias y videos de Cuenca en 60 segundos
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)]">
+                Reportes ciudadanos, alertas viales en vivo, cortes de agua o luz y resumen diario sin rodeos.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={fbPageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-event="fb_follow_click"
+                data-track-label="article_bottom"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1464d2] transition-colors shadow-sm"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                Seguir en Facebook →
+              </a>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${article.title} — ${shareUrl}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-event="share_click"
+                data-track-label="whatsapp_bottom"
+                class="inline-flex items-center justify-center rounded-xl bg-[#16a34a] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#15803d] transition-colors"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={tgBotUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-event="telegram_channel_click"
+                data-track-label="article_bottom"
+                class="inline-flex items-center justify-center rounded-xl border border-[#229ED9]/50 bg-[#229ED9]/15 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#229ED9] hover:bg-[#229ED9] hover:text-white transition-colors"
+              >
+                Telegram
+              </a>
+            </div>
           </div>
-          <a
-            href={tgBotUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-event="telegram_channel_click"
-            data-track-label="article_bottom"
-            class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0077b5] transition-colors"
-          >
-            Abrir @CholofinoSoporteBot →
-          </a>
         </section>
 
         <!-- Etiquetas clicables -->
@@ -623,7 +712,7 @@ const tgBotUrl =
     )}
   </article>
 
-  <script is:inline define:vars={{ articleTitle: article.title, articleSummary: article.summary }}>
+  <script is:inline define:vars={{ articleTitle: article.title, articleSummary: article.summary, articleAudioUrl: article.audioUrl || '' }}>
     (function () {
       var btn = document.getElementById('copyArticleUrlBtn');
       if (btn) {
@@ -665,34 +754,186 @@ const tgBotUrl =
 
       var ttsBtn = document.getElementById('ttsToggleBtn');
       var ttsText = document.getElementById('ttsToggleText');
+      var audioBar = document.getElementById('cholofinoAudioBar');
+      var playPauseBtn = document.getElementById('audioPlayPauseBtn');
+      var playIcon = document.getElementById('audioPlayIcon');
+      var statusLabel = document.getElementById('audioStatusLabel');
+      var timeLabel = document.getElementById('audioTimeLabel');
+      var seekInput = document.getElementById('audioSeekInput');
+      var speedBtn = document.getElementById('audioSpeedBtn');
       var prose = document.getElementById('articleBodyProse');
-      if (ttsBtn && ttsText && prose && 'speechSynthesis' in window) {
-        ttsBtn.classList.remove('hidden');
-        var speaking = false;
-        ttsBtn.addEventListener('click', function () {
-          if (speaking) {
+
+      if (ttsBtn && ttsText && prose) {
+        var activeAudio = null;
+        var activeBlobUrl = '';
+        var speechActive = false;
+        var currentRate = 1;
+
+        var fmtTime = function (sec) {
+          if (!isFinite(sec) || sec < 0) return '0:00';
+          var m = Math.floor(sec / 60);
+          var s = Math.floor(sec % 60);
+          return m + ':' + (s < 10 ? '0' : '') + s;
+        };
+
+        var setUiPlaying = function (playing, label) {
+          ttsBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+          ttsText.textContent = playing ? 'Pausar audio' : 'Escuchar';
+          if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+          if (label && statusLabel) statusLabel.textContent = label;
+        };
+
+        var stopAllAudio = function () {
+          if (activeAudio) {
+            activeAudio.pause();
+          }
+          if ('speechSynthesis' in window) {
             window.speechSynthesis.cancel();
-            speaking = false;
-            ttsText.textContent = 'Escuchar';
-            ttsBtn.setAttribute('aria-pressed', 'false');
+          }
+          speechActive = false;
+          setUiPlaying(false);
+        };
+
+        var pickSpanishVoice = function () {
+          if (!('speechSynthesis' in window)) return null;
+          var voices = window.speechSynthesis.getVoices() || [];
+          var prefs = ['es-EC', 'es-419', 'es-MX', 'es-CO', 'es-ES'];
+          for (var i = 0; i < prefs.length; i++) {
+            var found = voices.find(function (v) {
+              return v.lang && v.lang.toLowerCase().indexOf(prefs[i].toLowerCase()) === 0;
+            });
+            if (found) return found;
+          }
+          return voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().indexOf('es') === 0;
+          }) || null;
+        };
+
+        var playFallbackSpeech = function () {
+          if (!('speechSynthesis' in window)) {
+            if (statusLabel) statusLabel.textContent = 'Audio no disponible en este navegador';
             return;
           }
-          var fullText = articleTitle + '. ' + articleSummary + '. ' + (prose.innerText || '');
-          var utter = new SpeechSynthesisUtterance(fullText.slice(0, 3500));
-          utter.lang = 'es-EC';
-          utter.rate = 1.02;
+          var fullText = (articleTitle + '. ' + articleSummary + '. ' + (prose.innerText || '')).slice(0, 1800);
+          var utter = new SpeechSynthesisUtterance(fullText);
+          var chosenVoice = pickSpanishVoice();
+          if (chosenVoice) utter.voice = chosenVoice;
+          utter.lang = (chosenVoice && chosenVoice.lang) || 'es-EC';
+          utter.rate = currentRate === 1.25 ? 1.22 : 1.02;
           utter.onend = function () {
-            speaking = false;
-            ttsText.textContent = 'Escuchar';
-            ttsBtn.setAttribute('aria-pressed', 'false');
+            speechActive = false;
+            setUiPlaying(false, 'Voz Cholofino · Navegador');
           };
           utter.onerror = utter.onend;
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(utter);
-          speaking = true;
-          ttsText.textContent = 'Detener audio';
-          ttsBtn.setAttribute('aria-pressed', 'true');
-        });
+          speechActive = true;
+          setUiPlaying(true, 'Voz del navegador · Español');
+        };
+
+        var bindAudioElement = function (audioEl, labelText) {
+          activeAudio = audioEl;
+          audioEl.playbackRate = currentRate;
+          audioEl.addEventListener('timeupdate', function () {
+            if (timeLabel) timeLabel.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(audioEl.duration);
+            if (seekInput && isFinite(audioEl.duration) && audioEl.duration > 0) {
+              seekInput.value = String((audioEl.currentTime / audioEl.duration) * 100);
+            }
+          });
+          audioEl.addEventListener('loadedmetadata', function () {
+            if (timeLabel) timeLabel.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(audioEl.duration);
+          });
+          audioEl.addEventListener('ended', function () {
+            setUiPlaying(false, labelText);
+            if (seekInput) seekInput.value = '0';
+          });
+          return audioEl.play().then(function () {
+            setUiPlaying(true, labelText);
+          });
+        };
+
+        var startAudioHierarchy = function () {
+          if (audioBar) audioBar.classList.remove('hidden');
+          if (activeAudio) {
+            if (activeAudio.paused) {
+              activeAudio.play().then(function () {
+                setUiPlaying(true);
+              }).catch(function () {
+                playFallbackSpeech();
+              });
+            } else {
+              activeAudio.pause();
+              setUiPlaying(false);
+            }
+            return;
+          }
+          if (speechActive) {
+            stopAllAudio();
+            return;
+          }
+
+          ttsText.textContent = 'Cargando voz...';
+          if (statusLabel) statusLabel.textContent = 'Conectando voz Cholofino...';
+
+          var tryLevel2Api = function () {
+            var payloadText = (articleTitle + '. ' + articleSummary + '. ' + (prose.innerText || '')).slice(0, 1400);
+            fetch('/api/tts/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: payloadText }),
+            })
+              .then(function (r) {
+                if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+                return r.blob();
+              })
+              .then(function (blob) {
+                if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+                activeBlobUrl = URL.createObjectURL(blob);
+                var el = new Audio(activeBlobUrl);
+                return bindAudioElement(el, 'Voz Cholofino · Ecuador');
+              })
+              .catch(function () {
+                playFallbackSpeech();
+              });
+          };
+
+          if (articleAudioUrl) {
+            var el1 = new Audio(articleAudioUrl);
+            var fallbackTriggered = false;
+            el1.addEventListener('error', function () {
+              if (!fallbackTriggered && !activeAudio) {
+                fallbackTriggered = true;
+                tryLevel2Api();
+              }
+            });
+            bindAudioElement(el1, 'Voz Cholofino · Ecuador').catch(function () {
+              if (!fallbackTriggered) {
+                fallbackTriggered = true;
+                activeAudio = null;
+                tryLevel2Api();
+              }
+            });
+          } else {
+            tryLevel2Api();
+          }
+        };
+
+        ttsBtn.addEventListener('click', startAudioHierarchy);
+        if (playPauseBtn) playPauseBtn.addEventListener('click', startAudioHierarchy);
+        if (seekInput) {
+          seekInput.addEventListener('input', function () {
+            if (activeAudio && isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+              activeAudio.currentTime = (Number(seekInput.value) / 100) * activeAudio.duration;
+            }
+          });
+        }
+        if (speedBtn) {
+          speedBtn.addEventListener('click', function () {
+            currentRate = currentRate === 1 ? 1.25 : 1;
+            speedBtn.textContent = currentRate + 'x';
+            if (activeAudio) activeAudio.playbackRate = currentRate;
+          });
+        }
       }
       var ytFrame = document.getElementById('ytCoverageFrame');
       if (ytFrame) {

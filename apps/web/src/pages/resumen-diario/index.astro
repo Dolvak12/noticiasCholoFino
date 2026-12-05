@@ -71,9 +71,10 @@ const spokenSummaryText = digest
         <button
           type="button"
           id="listenDigestBtn"
-          class="hidden inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:border-white cursor-pointer transition-colors"
+          data-track-event="digest_listen_click"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:border-white cursor-pointer transition-colors"
         >
-          <span id="listenDigestText">Escuchar resumen (2 min)</span>
+          <span id="listenDigestText">Escuchar resumen (voz Cholofino)</span>
         </button>
       </div>
     </div>
@@ -142,28 +143,99 @@ const spokenSummaryText = digest
 
       var listenBtn = document.getElementById('listenDigestBtn');
       var listenText = document.getElementById('listenDigestText');
-      if (listenBtn && listenText && 'speechSynthesis' in window) {
-        listenBtn.classList.remove('hidden');
-        var active = false;
-        listenBtn.addEventListener('click', function () {
-          if (active) {
-            window.speechSynthesis.cancel();
-            active = false;
-            listenText.textContent = 'Escuchar resumen (2 min)';
+      if (listenBtn && listenText) {
+        var digestAudio = null;
+        var speechOn = false;
+        var defaultLabel = 'Escuchar resumen (voz Cholofino)';
+
+        var playDigestBrowser = function () {
+          if (!('speechSynthesis' in window)) {
+            listenText.textContent = 'Audio no compatible';
             return;
           }
-          var utter = new SpeechSynthesisUtterance(spokenSummaryText);
-          utter.lang = 'es-EC';
+          var utter = new SpeechSynthesisUtterance(spokenSummaryText.slice(0, 1800));
+          var voices = window.speechSynthesis.getVoices() || [];
+          var esVoice =
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('es-ec') === 0; }) ||
+            voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('es') === 0; });
+          if (esVoice) utter.voice = esVoice;
+          utter.lang = (esVoice && esVoice.lang) || 'es-EC';
           utter.rate = 1.02;
           utter.onend = function () {
-            active = false;
-            listenText.textContent = 'Escuchar resumen (2 min)';
+            speechOn = false;
+            listenText.textContent = defaultLabel;
           };
           utter.onerror = utter.onend;
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(utter);
-          active = true;
+          speechOn = true;
           listenText.textContent = 'Detener audio';
+        };
+
+        var playDigestApi = function () {
+          fetch('/api/tts/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: spokenSummaryText.slice(0, 1400) }),
+          })
+            .then(function (r) {
+              if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+              return r.blob();
+            })
+            .then(function (blob) {
+              digestAudio = new Audio(URL.createObjectURL(blob));
+              digestAudio.addEventListener('ended', function () {
+                listenText.textContent = defaultLabel;
+              });
+              return digestAudio.play().then(function () {
+                listenText.textContent = 'Pausar resumen';
+              });
+            })
+            .catch(playDigestBrowser);
+        };
+
+        listenBtn.addEventListener('click', function () {
+          if (digestAudio) {
+            if (digestAudio.paused) {
+              digestAudio.play().then(function () {
+                listenText.textContent = 'Pausar resumen';
+              }).catch(playDigestBrowser);
+            } else {
+              digestAudio.pause();
+              listenText.textContent = 'Reanudar resumen';
+            }
+            return;
+          }
+          if (speechOn && 'speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            speechOn = false;
+            listenText.textContent = defaultLabel;
+            return;
+          }
+
+          listenText.textContent = 'Cargando voz...';
+          var el1 = new Audio('/audio/resumen-diario.mp3');
+          var fellBack = false;
+          el1.addEventListener('ended', function () {
+            listenText.textContent = defaultLabel;
+          });
+          el1.addEventListener('error', function () {
+            if (!fellBack && !digestAudio) {
+              fellBack = true;
+              playDigestApi();
+            }
+          });
+          el1.play()
+            .then(function () {
+              digestAudio = el1;
+              listenText.textContent = 'Pausar resumen';
+            })
+            .catch(function () {
+              if (!fellBack) {
+                fellBack = true;
+                playDigestApi();
+              }
+            });
         });
       }
     })();

@@ -70,7 +70,8 @@ while true; do
   fi
   npm run validate || echo "WARN: validate devolvio error"
 
-  git add apps/web/src/content/news apps/web/public/images/news data/published-index.json data/used-images.json
+  mkdir -p apps/web/public/audio/news
+  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json
   if ! git diff --staged --quiet; then
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
     if [ -n "${GITHUB_TOKEN:-}" ]; then

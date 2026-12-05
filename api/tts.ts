@@ -1,0 +1,137 @@
+interface ApiRequest {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+  query?: Record<string, string | string[] | undefined>;
+  body?: unknown;
+}
+
+interface ApiResponse {
+  status: (code: number) => ApiResponse;
+  setHeader: (name: string, value: string) => void;
+  send: (body: Buffer) => void;
+  json: (body: unknown) => void;
+}
+
+function wrapPcm16MonoAsWav(pcm: Buffer, sampleRate = 24000): Buffer {
+  const header = Buffer.alloc(44);
+  const byteRate = sampleRate * 2;
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(byteRate, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
+function cleanTtsInput(raw: string): string {
+  return String(raw || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/\[[^\]]+\]/g, '')
+    .replace(/[→➔➜•|]/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 1400);
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+  }
+
+  const origin = String(req.headers.origin || req.headers.referer || '').trim();
+  if (origin) {
+    const allowed =
+      origin.includes('cholofino-noticias.vercel.app') ||
+      origin.includes('localhost') ||
+      origin.includes('127.0.0.1');
+    if (!allowed) {
+      return res.status(403).json({ ok: false, error: 'Origin not allowed' });
+    }
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    return res.status(503).json({ ok: false, error: 'TTS service not configured' });
+  }
+
+  let rawText = '';
+  if (req.method === 'GET') {
+    const q = req.query?.text;
+    rawText = Array.isArray(q) ? q[0] || '' : q || '';
+  } else if (typeof req.body === 'string') {
+    try {
+      const parsed = JSON.parse(req.body) as { text?: string };
+      rawText = parsed.text || '';
+    } catch {
+      rawText = req.body;
+    }
+  } else if (req.body && typeof req.body === 'object') {
+    rawText = String((req.body as { text?: unknown }).text || '');
+  }
+
+  const text = cleanTtsInput(rawText);
+  if (text.length < 10) {
+    return res.status(400).json({ ok: false, error: 'Texto demasiado corto para locutar' });
+  }
+
+  const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
+  for (const model of models) {
+    try {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`;
+      const upstream = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Orus' } },
+            },
+          },
+        }),
+      });
+      if (!upstream.ok) continue;
+
+      const json = (await upstream.json()) as {
+        candidates?: Array<{
+          content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> };
+        }>;
+      };
+      const inline = json.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+      if (!inline?.data) continue;
+
+      const rawAudio = Buffer.from(inline.data, 'base64');
+      const mime = (inline.mimeType || '').toLowerCase();
+      let wavBuffer: Buffer | null = null;
+      if (mime.includes('wav')) {
+        wavBuffer = rawAudio;
+      } else if (mime.includes('l16') || mime.includes('pcm')) {
+        const rateMatch = mime.match(/rate=(\d+)/);
+        const rate = Number.parseInt(rateMatch?.[1] || '24000', 10) || 24000;
+        wavBuffer = wrapPcm16MonoAsWav(rawAudio, rate);
+      }
+      if (!wavBuffer) continue;
+
+      res.setHeader('Content-Type', 'audio/wav');
+      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400');
+      return res.status(200).send(wavBuffer);
+    } catch {
+      // Probar siguiente modelo TTS
+    }
+  }
+
+  return res.status(502).json({ ok: false, error: 'TTS upstream unavailable' });
+}

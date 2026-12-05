@@ -40,6 +40,7 @@ tags:
   - navidad
 featured: false
 readingMinutes: 2
+audioUrl: /audio/news/2026-12-05-matcha-y-champagne-alternativas-en-reposteria-para-las-reuniones-de-fin-de-ano.mp3
 ---
 
 Las celebraciones de fin de año en Cuenca reencuentran a las familias alrededor de la gastronomía tradicional, donde los platos y postres forman parte esencial de los recuerdos compartidos. Sin embargo, conservar estas costumbres también abre espacio para explorar nuevas combinaciones de ingredientes, texturas y aromas que renuevan las recetas conocidas sin perder la esencia de la temporada.
