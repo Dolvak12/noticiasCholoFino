@@ -140,6 +140,8 @@ export const ArticleFrontmatterSchema = z.object({
     })
     .optional(),
   videoPublished: z.boolean().optional(),
+  fbPublished: z.boolean().optional(),
+  fbPostId: z.string().min(3).max(120).optional(),
   tags: z.array(z.string().min(2).max(40)).min(1).max(8),
   featured: z.boolean().default(false),
   readingMinutes: z.number().int().min(1).max(30).default(2),

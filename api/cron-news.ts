@@ -346,6 +346,62 @@ async function recordPublishFailure(
   }
 }
 
+async function tryPublishCronToFacebook(input: {
+  siteUrl: string;
+  slug: string;
+  title: string;
+  summary: string;
+  fbCard: string;
+}): Promise<{ published: boolean; postId?: string }> {
+  const pageId = (process.env.FB_PAGE_ID || '1540779625777323').trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v22.0').trim();
+  if (!pageId || !pageToken) {
+    return { published: false };
+  }
+
+  const base = input.siteUrl.replace(/\/$/, '');
+  const imageUrl = input.fbCard.startsWith('http') ? input.fbCard : `${base}${input.fbCard}`;
+  const articleUrl = `${base}/noticias/${input.slug}/`;
+
+  try {
+    const photoForm = new URLSearchParams();
+    photoForm.set('url', imageUrl);
+    photoForm.set('caption', `${input.title.trim()}\n\n${input.summary.trim()}\n\n#Cuenca #Azuay #CholofinoNoticias`);
+    photoForm.set('access_token', pageToken);
+
+    const photoRes = await fetch(
+      `https://graph.facebook.com/${encodeURIComponent(graphVersion)}/${encodeURIComponent(pageId)}/photos`,
+      { method: 'POST', signal: AbortSignal.timeout(10000), body: photoForm }
+    );
+    if (!photoRes.ok) {
+      return { published: false };
+    }
+
+    const photoJson = (await photoRes.json()) as { id?: string; post_id?: string };
+    const targetPostId = photoJson.post_id || photoJson.id;
+    if (!targetPostId) {
+      return { published: false };
+    }
+
+    try {
+      const commentForm = new URLSearchParams();
+      commentForm.set('message', `Lee el reporte completo y detalles en:\n${articleUrl}`);
+      commentForm.set('access_token', pageToken);
+      await fetch(
+        `https://graph.facebook.com/${encodeURIComponent(graphVersion)}/${encodeURIComponent(targetPostId)}/comments`,
+        { method: 'POST', signal: AbortSignal.timeout(8000), body: commentForm }
+      );
+    } catch {
+      // No bloquear éxito del post si falla el comentario secundario
+    }
+
+    return { published: true, postId: targetPostId };
+  } catch {
+    return { published: false };
+  }
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const cronSecret = process.env.CRON_SECRET?.trim();
   if (cronSecret) {
@@ -560,6 +616,14 @@ Texto: ${chosen.body}`;
       : 'Cuenca';
 
     const rotatedImages = await findRotatedCronFallback(githubRepo, githubToken!, cat, existingNames);
+    const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+    const fbDirect = await tryPublishCronToFacebook({
+      siteUrl,
+      slug,
+      title: parsed.title.slice(0, 125),
+      summary: parsed.summary.slice(0, 250),
+      fbCard: rotatedImages.fbCard,
+    });
 
     const mdLines = [
       '---',
@@ -588,6 +652,8 @@ Texto: ${chosen.body}`;
       'tags:',
       ...((parsed.tags && parsed.tags.length ? parsed.tags : ['cuenca', 'ecuador']).slice(0, 6).map((t) => `  - ${slugify(t) || 'cuenca'}`)),
       'featured: false',
+      ...(fbDirect.published ? ['fbPublished: true'] : []),
+      ...(fbDirect.published && fbDirect.postId ? [`fbPostId: ${yamlScalar(fbDirect.postId)}`] : []),
       'readingMinutes: 2',
       '---',
       '',
@@ -625,7 +691,13 @@ Texto: ${chosen.body}`;
       return res.status(502).json({ ok: false, error: `GitHub PUT HTTP ${putRes.status}: ${errText}` });
     }
 
-    return res.status(200).json({ ok: true, published: true, slug, source: chosen.sourceName });
+    return res.status(200).json({
+      ok: true,
+      published: true,
+      slug,
+      source: chosen.sourceName,
+      fbPublished: fbDirect.published,
+    });
   } catch (err) {
     const errMsg = (err as Error).message || String(err);
     await recordPublishFailure(githubRepo, githubToken!, 'cron-news-handler', errMsg);

@@ -199,7 +199,64 @@ export async function publishVideoToFacebookPage(
     };
   }
 
-  if ((!pageId || !pageToken) && zapierVideoWebhook) {
+  if (pageId && pageToken) {
+    try {
+      const videoBytes = readFileSync(input.videoPath);
+      const form = new FormData();
+      form.append('source', new Blob([videoBytes], { type: 'video/mp4' }), 'cholofino-noticia.mp4');
+      form.append('title', input.title.slice(0, 200));
+      form.append('description', fullDescription);
+      form.append('access_token', pageToken);
+
+      const res = await fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
+        { method: 'POST', body: form }
+      );
+
+      if (!res.ok) {
+        throw new Error(`Meta Graph API /videos HTTP ${res.status}: ${await res.text()}`);
+      }
+
+      const json = (await res.json()) as { id?: string };
+      const videoId = json.id;
+      if (!videoId) {
+        throw new Error('Meta Graph API no devolvió id al subir el video');
+      }
+
+      const videoUrl = `https://www.facebook.com/${encodeURIComponent(pageId)}/videos/${encodeURIComponent(videoId)}/`;
+
+      const commentForm = new URLSearchParams();
+      commentForm.set('message', commentText);
+      commentForm.set('access_token', pageToken);
+
+      const commentRes = await fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}/comments`,
+        { method: 'POST', body: commentForm }
+      );
+
+      let commentId: string | undefined;
+      if (commentRes.ok) {
+        const commentJson = (await commentRes.json()) as { id?: string };
+        commentId = commentJson.id;
+      }
+
+      return {
+        published: true,
+        videoId,
+        videoUrl,
+        commentId,
+      };
+    } catch (err) {
+      if (!zapierVideoWebhook) {
+        throw err;
+      }
+      console.warn(
+        `[Facebook Video] Nivel 1 (Meta Graph API) falló (${(err as Error).message}); escalando a Nivel 2 (Zapier Video Webhook)...`
+      );
+    }
+  }
+
+  if (zapierVideoWebhook) {
     const hostedAssetUrl = await uploadVideoToGitHubRelease(input.videoPath);
     const zapierRes = await fetch(zapierVideoWebhook, {
       method: 'POST',
@@ -225,64 +282,16 @@ export async function publishVideoToFacebookPage(
     };
   }
 
-  if (!pageId || !pageToken) {
-    return {
-      published: false,
-      dryRunPayload: {
-        mode: 'skipped-missing-credentials',
-        videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/videos`,
-        videoPath: input.videoPath,
-        title: input.title,
-        description: fullDescription,
-        firstComment: commentText,
-      },
-    };
-  }
-
-  const videoBytes = readFileSync(input.videoPath);
-  const form = new FormData();
-  form.append('source', new Blob([videoBytes], { type: 'video/mp4' }), 'cholofino-noticia.mp4');
-  form.append('title', input.title.slice(0, 200));
-  form.append('description', fullDescription);
-  form.append('access_token', pageToken);
-
-  const res = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
-    { method: 'POST', body: form }
-  );
-
-  if (!res.ok) {
-    throw new Error(`Meta Graph API /videos HTTP ${res.status}: ${await res.text()}`);
-  }
-
-  const json = (await res.json()) as { id?: string };
-  const videoId = json.id;
-  if (!videoId) {
-    throw new Error('Meta Graph API no devolvió id al subir el video');
-  }
-
-  const videoUrl = `https://www.facebook.com/${encodeURIComponent(pageId)}/videos/${encodeURIComponent(videoId)}/`;
-
-  const commentForm = new URLSearchParams();
-  commentForm.set('message', commentText);
-  commentForm.set('access_token', pageToken);
-
-  const commentRes = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}/comments`,
-    { method: 'POST', body: commentForm }
-  );
-
-  let commentId: string | undefined;
-  if (commentRes.ok) {
-    const commentJson = (await commentRes.json()) as { id?: string };
-    commentId = commentJson.id;
-  }
-
   return {
-    published: true,
-    videoId,
-    videoUrl,
-    commentId,
+    published: false,
+    dryRunPayload: {
+      mode: 'skipped-missing-credentials',
+      videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/videos`,
+      videoPath: input.videoPath,
+      title: input.title,
+      description: fullDescription,
+      firstComment: commentText,
+    },
   };
 }
 
@@ -314,7 +323,60 @@ export async function publishPhotoStoryToFacebookPage(input: {
     };
   }
 
-  if ((!pageId || !pageToken) && zapierStoryWebhook && input.storyImageUrl) {
+  if (pageId && pageToken) {
+    try {
+      const bytes = readFileSync(input.imagePath);
+      const isJpeg = /\.jpe?g$/i.test(input.imagePath);
+      const uploadForm = new FormData();
+      uploadForm.append(
+        'source',
+        new Blob([bytes], { type: isJpeg ? 'image/jpeg' : 'image/png' }),
+        isJpeg ? 'historia-cholofino.jpg' : 'historia-cholofino.png'
+      );
+      uploadForm.append('published', 'false');
+      uploadForm.append('access_token', pageToken);
+
+      const photoRes = await fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
+        { method: 'POST', body: uploadForm }
+      );
+      if (!photoRes.ok) {
+        throw new Error(`Meta Story /photos HTTP ${photoRes.status}: ${await photoRes.text()}`);
+      }
+
+      const photoJson = (await photoRes.json()) as { id?: string };
+      if (!photoJson.id) {
+        throw new Error('Meta Story /photos no devolvió photo_id');
+      }
+
+      const storyForm = new URLSearchParams();
+      storyForm.set('photo_id', photoJson.id);
+      storyForm.set('access_token', pageToken);
+
+      const storyRes = await fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photo_stories`,
+        { method: 'POST', body: storyForm }
+      );
+      if (!storyRes.ok) {
+        throw new Error(`Meta /photo_stories HTTP ${storyRes.status}: ${await storyRes.text()}`);
+      }
+
+      const storyJson = (await storyRes.json()) as { post_id?: string; id?: string };
+      return {
+        published: true,
+        storyId: storyJson.post_id || storyJson.id || photoJson.id,
+      };
+    } catch (err) {
+      if (!zapierStoryWebhook || !input.storyImageUrl) {
+        throw err;
+      }
+      console.warn(
+        `[Facebook Story] Nivel 1 (Meta Graph API) falló (${(err as Error).message}); escalando a Nivel 2 (Zapier Story Webhook)...`
+      );
+    }
+  }
+
+  if (zapierStoryWebhook && input.storyImageUrl) {
     const hookRes = await fetch(zapierStoryWebhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -334,52 +396,8 @@ export async function publishPhotoStoryToFacebookPage(input: {
     };
   }
 
-  if (!pageId || !pageToken) {
-    return {
-      published: false,
-      reason: 'missing-fb-page-token',
-    };
-  }
-
-  const bytes = readFileSync(input.imagePath);
-  const isJpeg = /\.jpe?g$/i.test(input.imagePath);
-  const uploadForm = new FormData();
-  uploadForm.append(
-    'source',
-    new Blob([bytes], { type: isJpeg ? 'image/jpeg' : 'image/png' }),
-    isJpeg ? 'historia-cholofino.jpg' : 'historia-cholofino.png'
-  );
-  uploadForm.append('published', 'false');
-  uploadForm.append('access_token', pageToken);
-
-  const photoRes = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
-    { method: 'POST', body: uploadForm }
-  );
-  if (!photoRes.ok) {
-    throw new Error(`Meta Story /photos HTTP ${photoRes.status}: ${await photoRes.text()}`);
-  }
-
-  const photoJson = (await photoRes.json()) as { id?: string };
-  if (!photoJson.id) {
-    throw new Error('Meta Story /photos no devolvió photo_id');
-  }
-
-  const storyForm = new URLSearchParams();
-  storyForm.set('photo_id', photoJson.id);
-  storyForm.set('access_token', pageToken);
-
-  const storyRes = await fetch(
-    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photo_stories`,
-    { method: 'POST', body: storyForm }
-  );
-  if (!storyRes.ok) {
-    throw new Error(`Meta /photo_stories HTTP ${storyRes.status}: ${await storyRes.text()}`);
-  }
-
-  const storyJson = (await storyRes.json()) as { post_id?: string; id?: string };
   return {
-    published: true,
-    storyId: storyJson.post_id || storyJson.id || photoJson.id,
+    published: false,
+    reason: 'missing-fb-page-token',
   };
 }

@@ -283,20 +283,37 @@ async function main() {
 
       // 8. Publicación de tarjeta e Historia 9:16 en Facebook Page
       if (!args.skipFb && !videoPublishedSocial) {
-        const fbRes = await publishToFacebookPage({
-          imagePath: media.fbCardAbsolutePath,
-          caption: rewritten.fbCaption,
-          articleUrl,
-          tags: rewritten.tags,
-          category: categoryLabel,
-          zone: rewritten.zone,
-          dryRun: false,
-        });
-        fbPostId = fbRes.postId;
-        if (fbRes.published) {
-          console.log(`[Facebook] Publicado post ${fbRes.postId} (comentario ${fbRes.commentId ?? 'N/A'})`);
-        } else {
-          console.log('[Facebook] Credenciales no configuradas; publicación social omitida.');
+        try {
+          const fbRes = await publishToFacebookPage({
+            imagePath: media.fbCardAbsolutePath,
+            caption: rewritten.fbCaption,
+            articleUrl,
+            tags: rewritten.tags,
+            category: categoryLabel,
+            zone: rewritten.zone,
+            dryRun: false,
+          });
+          fbPostId = fbRes.postId;
+          if (fbRes.published) {
+            frontmatter.fbPublished = true;
+            if (fbRes.postId) {
+              frontmatter.fbPostId = fbRes.postId;
+            }
+            writeArticleMarkdown({
+              repoRoot: REPO_ROOT,
+              frontmatter,
+              paragraphs: rewritten.bodyParagraphs,
+              sections: rewritten.sections,
+              siteUrl,
+            });
+            console.log(`[Facebook] Publicado post ${fbRes.postId} (comentario ${fbRes.commentId ?? 'N/A'})`);
+          } else {
+            console.log('[Facebook] Sin FB_PAGE_TOKEN; la nota queda en respaldo automático Nivel 2 (/rss-fallback.xml -> Zapier).');
+          }
+        } catch (err) {
+          console.warn(
+            `[Facebook] Nivel 1 (Meta Graph API) falló (${(err as Error).message}); la nota queda en respaldo automático Nivel 2 (/rss-fallback.xml -> Zapier).`
+          );
         }
       }
 
