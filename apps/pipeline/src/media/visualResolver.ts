@@ -3,10 +3,11 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFi
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { generateAiEditorialImage, isHardNewsSensitiveForAi } from './aiEditorialImageGenerator.js';
 import { generateUniqueEditorialCover } from './editorialFallbackCover.js';
 import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitResolver.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
-import { generateCuencaOsmMap } from './osmMapGenerator.js';
+import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
 import { fetchPixabayPhotos } from './pixabayClient.js';
 
 export interface ResolvedVisuals {
@@ -347,13 +348,58 @@ async function fetchPexelsPhotos(query: string): Promise<CandidatePhoto[]> {
   }
 }
 
-async function fetchWikimediaCommonsPhotos(query: string, gsroffset = 0): Promise<CandidatePhoto[]> {
+interface WikimediaPagesPayload {
+  query?: {
+    pages?: Record<
+      string,
+      {
+        title?: string;
+        imageinfo?: Array<{
+          url?: string;
+          thumburl?: string;
+          mime?: string;
+          width?: number;
+          height?: number;
+          extmetadata?: {
+            Artist?: { value?: string };
+            LicenseShortName?: { value?: string };
+          };
+        }>;
+      }
+    >;
+  };
+}
+
+function extractWikimediaCandidates(data: WikimediaPagesPayload): CandidatePhoto[] {
+  const pages = Object.values(data.query?.pages || {});
+  const out: CandidatePhoto[] = [];
+  for (const page of pages) {
+    const title = page.title || '';
+    if (UNWANTED_COMMONS_RE.test(title)) continue;
+    const info = page.imageinfo?.[0];
+    if (!info) continue;
+    const mime = (info.mime || '').toLowerCase();
+    if (mime !== 'image/jpeg' && mime !== 'image/png') continue;
+    if ((info.width ?? 0) < 900 || (info.height ?? 0) < 500) continue;
+
+    const url = (info.thumburl || info.url || '').trim();
+    if (!url.startsWith('https://')) continue;
+
+    const rawArtist = info.extmetadata?.Artist?.value || 'Wikimedia Commons';
+    const artist =
+      rawArtist.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'Colaborador';
+    const lic = (info.extmetadata?.LicenseShortName?.value || 'CC').trim();
+    out.push({
+      url,
+      dedupKey: title ? `commons:${title}` : url,
+      creditLabel: `Foto: ${artist} (${lic} · Wikimedia Commons)`,
+    });
+  }
+  return out;
+}
+
+async function fetchWikimediaCommonsQuery(apiUrl: string): Promise<CandidatePhoto[]> {
   try {
-    const offsetParam = gsroffset > 0 ? `&gsroffset=${gsroffset}` : '';
-    const apiUrl =
-      'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
-      `&gsrsearch=${encodeURIComponent(query)}` +
-      `&gsrnamespace=6&gsrlimit=12${offsetParam}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json`;
     const res = await fetch(apiUrl, {
       signal: AbortSignal.timeout(8500),
       headers: {
@@ -362,57 +408,34 @@ async function fetchWikimediaCommonsPhotos(query: string, gsroffset = 0): Promis
       },
     });
     if (!res.ok) return [];
-
-    const data = (await res.json()) as {
-      query?: {
-        pages?: Record<
-          string,
-          {
-            title?: string;
-            imageinfo?: Array<{
-              url?: string;
-              thumburl?: string;
-              mime?: string;
-              width?: number;
-              height?: number;
-              extmetadata?: {
-                Artist?: { value?: string };
-                LicenseShortName?: { value?: string };
-              };
-            }>;
-          }
-        >;
-      };
-    };
-
-    const pages = Object.values(data.query?.pages || {});
-    const out: CandidatePhoto[] = [];
-    for (const page of pages) {
-      const title = page.title || '';
-      if (UNWANTED_COMMONS_RE.test(title)) continue;
-      const info = page.imageinfo?.[0];
-      if (!info) continue;
-      const mime = (info.mime || '').toLowerCase();
-      if (mime !== 'image/jpeg' && mime !== 'image/png') continue;
-      if ((info.width ?? 0) < 900 || (info.height ?? 0) < 500) continue;
-
-      const url = (info.thumburl || info.url || '').trim();
-      if (!url.startsWith('https://')) continue;
-
-      const rawArtist = info.extmetadata?.Artist?.value || 'Wikimedia Commons';
-      const artist =
-        rawArtist.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'Colaborador';
-      const lic = (info.extmetadata?.LicenseShortName?.value || 'CC').trim();
-      out.push({
-        url,
-        dedupKey: title ? `commons:${title}` : url,
-        creditLabel: `Foto: ${artist} (${lic} · Wikimedia Commons)`,
-      });
-    }
-    return out;
+    const data = (await res.json()) as WikimediaPagesPayload;
+    return extractWikimediaCandidates(data);
   } catch {
     return [];
   }
+}
+
+async function fetchWikimediaCommonsPhotos(query: string, gsroffset = 0): Promise<CandidatePhoto[]> {
+  const offsetParam = gsroffset > 0 ? `&gsroffset=${gsroffset}` : '';
+  const apiUrl =
+    'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
+    `&gsrsearch=${encodeURIComponent(query)}` +
+    `&gsrnamespace=6&gsrlimit=12${offsetParam}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json`;
+  return fetchWikimediaCommonsQuery(apiUrl);
+}
+
+/**
+ * Queries Wikimedia Commons geotagged photographs near a Cuenca/Azuay location.
+ */
+export async function fetchWikimediaGeosearchPhotos(locationQuery: string): Promise<CandidatePhoto[]> {
+  const geo = await geocodeCuencaLocation(locationQuery);
+  if (!geo) return [];
+
+  const apiUrl =
+    'https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch' +
+    `&ggscoord=${encodeURIComponent(`${geo.lat}|${geo.lon}`)}` +
+    '&ggsradius=10000&ggsnamespace=6&ggslimit=12&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json';
+  return fetchWikimediaCommonsQuery(apiUrl);
 }
 
 async function fetchOpenversePhotos(query: string): Promise<CandidatePhoto[]> {
@@ -571,8 +594,12 @@ export async function resolveVisualsForArticle(input: {
   const slugHash = createHash('md5').update(input.slug).digest().readUInt32BE(0);
   const commonsOffset = (slugHash % 3) * 10;
   const pixabayAltPage = (slugHash % 3) + 1;
+  const geoLocationQuery =
+    input.locationQuery ||
+    (input.zone && !/^ecuador$/i.test(input.zone.trim()) ? input.zone : undefined);
 
   const [
+    geoCommons,
     commons1,
     commons2,
     commons3,
@@ -582,6 +609,7 @@ export async function resolveVisualsForArticle(input: {
     pexels1,
     openverse1,
   ] = await Promise.all([
+    geoLocationQuery ? fetchWikimediaGeosearchPhotos(geoLocationQuery) : Promise.resolve([]),
     fetchWikimediaCommonsPhotos(primaryQuery, 0),
     fetchWikimediaCommonsPhotos(secondaryQuery, commonsOffset),
     fetchWikimediaCommonsPhotos(tertiaryQuery, commonsOffset),
@@ -611,6 +639,7 @@ export async function resolveVisualsForArticle(input: {
   ]);
 
   const openStockCandidates: CandidatePhoto[] = [
+    ...geoCommons,
     ...commons1,
     ...pixabayEs1,
     ...pixabayEn1,
@@ -695,10 +724,22 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 3. Mapa real OpenStreetMap del sector/avenida cuando hay ubicación (o si falta portada real)
+  // 3. Mapa sectorial (satelital Esri si aplica emergencia/vialidad/parroquia, OSM en caso contrario)
+  const satHaystack = `${input.title} ${input.category} ${input.locationQuery || ''}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const useSatelliteMap =
+    /(via|carretera|derrumbe|inund|lluvia|rio|puente|cierre|choque|accidente|molleturo|desbord|incendio|deslizamiento|socav|corte de agua)/i.test(
+      satHaystack
+    );
+
   let mapImageRelativePath: string | undefined;
   let locationLabel: string | undefined;
   let generatedMapAbsPath: string | undefined;
+  let mapWebAbsPath: string | undefined;
+  let mapAttrLabel = 'OpenStreetMap';
+
   const effectiveLocationQuery = input.locationQuery || (!hasRealPrimary ? input.zone : undefined);
   if (effectiveLocationQuery) {
     const mapRes = await generateCuencaOsmMap({
@@ -706,25 +747,59 @@ export async function resolveVisualsForArticle(input: {
       slug: input.slug,
       webPublicDir: input.webPublicDir,
       repoRoot: input.repoRoot,
+      style: useSatelliteMap ? 'satellite' : 'osm',
     });
     if (mapRes) {
       mapImageRelativePath = mapRes.webMapRelativePath;
       locationLabel = mapRes.resolvedLabel;
       generatedMapAbsPath = mapRes.videoMapAbsolutePath;
+      mapWebAbsPath = mapRes.webMapAbsolutePath;
+      mapAttrLabel = (mapRes.mapAttribution || 'OpenStreetMap').replace(/^©\s*/, '');
       if (!hasRealTertiary) {
         tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
         hasRealTertiary = true;
       }
-      if (!hasRealPrimary && existsSync(mapRes.webMapAbsolutePath)) {
+      const preferMapAsCover = isHardNewsSensitiveForAi(input.title, input.category) || useSatelliteMap;
+      if (!hasRealPrimary && preferMapAsCover && existsSync(mapRes.webMapAbsolutePath)) {
         copyFileSync(mapRes.webMapAbsolutePath, targetCover);
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
-        credit = `Mapa sectorial: ${mapRes.resolvedLabel} (OpenStreetMap) · Fuente: ${input.sourceName}`;
+        credit = `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
       }
     }
   }
 
-  // 4. Fallback final único: placa editorial tipográfica (cero reciclaje de 5 imágenes genéricas)
+  // 4. Ilustración editorial IA al momento (con guardrails éticos + Gemini Vision QA + dHash)
+  if (!hasRealPrimary) {
+    const aiRes = await generateAiEditorialImage({
+      outPath: targetCover,
+      slug: input.slug,
+      title: input.title,
+      category: input.category,
+      zone: input.zone,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+    });
+    if (aiRes.ok) {
+      primaryPhotoPath = targetCover;
+      hasRealPrimary = true;
+      credit = aiRes.creditLabel || `Ilustración editorial IA (referencial) · Fuente informativa: ${input.sourceName}`;
+      if (aiRes.dhash) existingCoverIndex.dhashes.add(aiRes.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}`,
+        ...(aiRes.dhash ? { dhash: aiRes.dhash } : {}),
+      });
+    }
+  }
+
+  // 5. Respaldo final: mapa si existía o placa editorial tipográfica única Satori
+  if (!hasRealPrimary && mapWebAbsPath && existsSync(mapWebAbsPath)) {
+    copyFileSync(mapWebAbsPath, targetCover);
+    primaryPhotoPath = targetCover;
+    hasRealPrimary = true;
+    credit = `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
+  }
+
   if (!hasRealPrimary) {
     await generateUniqueEditorialCover({
       outPath: targetCover,

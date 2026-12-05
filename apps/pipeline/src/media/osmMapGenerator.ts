@@ -8,6 +8,91 @@ export interface GeneratedOsmMap {
   webMapAbsolutePath: string;
   videoMapAbsolutePath: string;
   resolvedLabel: string;
+  mapAttribution?: string;
+}
+
+export interface GeocodedCuencaLocation {
+  lat: number;
+  lon: number;
+  shortLabel: string;
+}
+
+const geocodeCache = new Map<string, GeocodedCuencaLocation | null>();
+
+/**
+ * Geocodes a Cuenca/Azuay/Ecuador location via Nominatim with in-memory memoization.
+ */
+export async function geocodeCuencaLocation(
+  locationQuery: string
+): Promise<GeocodedCuencaLocation | null> {
+  const cleanQuery = locationQuery.trim();
+  if (cleanQuery.length < 3) return null;
+
+  const cacheKey = cleanQuery.toLowerCase();
+  if (geocodeCache.has(cacheKey)) {
+    return geocodeCache.get(cacheKey) || null;
+  }
+
+  const hasGeo = /cuenca|azuay|ecuador|quito|guayaquil/i.test(cleanQuery);
+  const queryWithGeo = hasGeo ? cleanQuery : `${cleanQuery}, Cuenca, Azuay, Ecuador`;
+
+  try {
+    const nomRes = await fetch(
+      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
+        queryWithGeo
+      )}&format=json&limit=1`,
+      {
+        signal: AbortSignal.timeout(7000),
+        headers: {
+          'User-Agent': BOT_USER_AGENT,
+          Accept: 'application/json',
+        },
+      }
+    );
+    if (!nomRes.ok) {
+      geocodeCache.set(cacheKey, null);
+      return null;
+    }
+
+    const results = (await nomRes.json()) as Array<{
+      lat?: string;
+      lon?: string;
+      display_name?: string;
+    }>;
+    const first = results[0];
+    if (!first?.lat || !first?.lon) {
+      geocodeCache.set(cacheKey, null);
+      return null;
+    }
+
+    const lat = Number.parseFloat(first.lat);
+    const lon = Number.parseFloat(first.lon);
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < -5.2 ||
+      lat > 1.6 ||
+      lon < -81.2 ||
+      lon > -75.0
+    ) {
+      geocodeCache.set(cacheKey, null);
+      return null;
+    }
+
+    const shortLabel = (first.display_name || cleanQuery)
+      .split(',')
+      .slice(0, 2)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(', ')
+      .slice(0, 52);
+
+    const resolved: GeocodedCuencaLocation = { lat, lon, shortLabel };
+    geocodeCache.set(cacheKey, resolved);
+    return resolved;
+  } catch {
+    return null;
+  }
 }
 
 function latLonToTileFloat(lat: number, lon: number, zoom: number): { x: number; y: number } {
@@ -44,14 +129,60 @@ async function fetchOsmTile(zoom: number, x: number, y: number): Promise<Buffer 
   }
 }
 
+async function fetchEsriSatelliteTile(zoom: number, x: number, y: number): Promise<Buffer | null> {
+  try {
+    // ArcGIS World_Imagery usa orden /tile/{z}/{y}/{x}
+    const res = await fetch(
+      `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${y}/${x}`,
+      {
+        signal: AbortSignal.timeout(7000),
+        headers: {
+          'User-Agent': BOT_USER_AGENT,
+          Accept: 'image/jpeg,image/png',
+        },
+      }
+    );
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    return buf.byteLength > 200 ? buf : null;
+  } catch {
+    return null;
+  }
+}
+
+function resolveSmartMapZoom(cleanQuery: string): number {
+  const norm = cleanQuery
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (
+    /(av\.|avenida|calle|parque|estadio|redondel|terminal|hospital|centro historico|totoracocha|el batan|ricaurte|banos|sayausi)/i.test(
+      norm
+    )
+  ) {
+    return 15;
+  }
+  if (
+    /(molleturo|gualaceo|paute|sigsig|giron|santa isabel|nabon|ona|pucara|chordeleg|el pan|sevilla de oro|guachapala|camilo ponce|azuay|via cuenca)/i.test(
+      norm
+    )
+  ) {
+    return 13;
+  }
+  return 14;
+}
+
 function buildFramedBadgeOverlay(
   width: number,
   height: number,
   label: string,
-  bottomMargin: number
+  bottomMargin: number,
+  attributionText = '© OpenStreetMap'
 ): Buffer {
   const safeLabel = escapeXml(label);
+  const safeAttr = escapeXml(attributionText);
   const pillWidth = Math.min(width - 48, 220 + label.length * 14);
+  const attrWidth = Math.max(212, 48 + attributionText.length * 10);
   return Buffer.from(
     `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -64,65 +195,32 @@ function buildFramedBadgeOverlay(
       <rect x="24" y="24" width="${pillWidth}" height="52" rx="12" fill="#0B1120" fill-opacity="0.90" stroke="#FBBF24" stroke-opacity="0.6" stroke-width="2"/>
       <text x="42" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FBBF24">UBICACIÓN:</text>
       <text x="188" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">${safeLabel}</text>
-      <rect x="${width - 236}" y="${height - bottomMargin - 36}" width="212" height="30" rx="8" fill="#0B1120" fill-opacity="0.86"/>
-      <text x="${width - 220}" y="${height - bottomMargin - 16}" font-family="Arial, sans-serif" font-size="16" fill="#E2E8F0">© OpenStreetMap</text>
+      <rect x="${width - attrWidth - 24}" y="${height - bottomMargin - 36}" width="${attrWidth}" height="30" rx="8" fill="#0B1120" fill-opacity="0.86"/>
+      <text x="${width - attrWidth - 8}" y="${height - bottomMargin - 16}" font-family="Arial, sans-serif" font-size="16" fill="#E2E8F0">${safeAttr}</text>
     </svg>`
   );
 }
 
 /**
  * Genera mapas editoriales reales (Web 16:9 y Video 9:16) de sectores/calles de Cuenca y Ecuador
- * usando OpenStreetMap Nominatim + grilla 3x3 de tiles PNG oficiales con pin centrado y atribución.
+ * usando OpenStreetMap Nominatim + grilla 3x3 de tiles OSM o Esri World Imagery satelital.
  */
 export async function generateCuencaOsmMap(input: {
   locationQuery: string;
   slug: string;
   webPublicDir: string;
   repoRoot: string;
+  style?: 'osm' | 'satellite';
 }): Promise<GeneratedOsmMap | null> {
   const cleanQuery = input.locationQuery.trim();
   if (cleanQuery.length < 3) return null;
 
-  const hasGeo = /cuenca|azuay|ecuador|quito|guayaquil/i.test(cleanQuery);
-  const queryWithGeo = hasGeo ? cleanQuery : `${cleanQuery}, Cuenca, Azuay, Ecuador`;
-
   try {
-    const nomRes = await fetch(
-      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
-        queryWithGeo
-      )}&format=json&limit=1`,
-      {
-        signal: AbortSignal.timeout(7000),
-        headers: {
-          'User-Agent': BOT_USER_AGENT,
-          Accept: 'application/json',
-        },
-      }
-    );
-    if (!nomRes.ok) return null;
+    const geo = await geocodeCuencaLocation(cleanQuery);
+    if (!geo) return null;
 
-    const results = (await nomRes.json()) as Array<{
-      lat?: string;
-      lon?: string;
-      display_name?: string;
-    }>;
-    const first = results[0];
-    if (!first?.lat || !first?.lon) return null;
-
-    const lat = Number.parseFloat(first.lat);
-    const lon = Number.parseFloat(first.lon);
-    if (
-      !Number.isFinite(lat) ||
-      !Number.isFinite(lon) ||
-      lat < -5.2 ||
-      lat > 1.6 ||
-      lon < -81.2 ||
-      lon > -75.0
-    ) {
-      return null;
-    }
-
-    const zoom = 15;
+    const { lat, lon, shortLabel } = geo;
+    const zoom = resolveSmartMapZoom(cleanQuery);
     const { x: xFloat, y: yFloat } = latLonToTileFloat(lat, lon, zoom);
     const centerTileX = Math.floor(xFloat);
     const centerTileY = Math.floor(yFloat);
@@ -134,8 +232,19 @@ export async function generateCuencaOsmMap(input: {
       }
     }
 
-    const tileBuffers = await Promise.all(tileCoords.map((c) => fetchOsmTile(zoom, c.x, c.y)));
+    let usedSatellite = input.style === 'satellite';
+    let tileBuffers = await Promise.all(
+      tileCoords.map((c) =>
+        usedSatellite ? fetchEsriSatelliteTile(zoom, c.x, c.y) : fetchOsmTile(zoom, c.x, c.y)
+      )
+    );
+    if (usedSatellite && tileBuffers.some((b) => !b)) {
+      usedSatellite = false;
+      tileBuffers = await Promise.all(tileCoords.map((c) => fetchOsmTile(zoom, c.x, c.y)));
+    }
     if (tileBuffers.some((b) => !b)) return null;
+
+    const mapAttribution = usedSatellite ? '© Esri · World Imagery' : '© OpenStreetMap';
 
     const gridSize = 768;
     const composites = tileCoords.map((c, idx) => ({
@@ -146,14 +255,6 @@ export async function generateCuencaOsmMap(input: {
 
     const pinX = Math.round((xFloat - (centerTileX - 1)) * 256);
     const pinY = Math.round((yFloat - (centerTileY - 1)) * 256);
-
-    const shortLabel = (first.display_name || cleanQuery)
-      .split(',')
-      .slice(0, 2)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .join(', ')
-      .slice(0, 52);
 
     const pinSvg = Buffer.from(
       `<svg width="${gridSize}" height="${gridSize}" xmlns="http://www.w3.org/2000/svg">
@@ -189,7 +290,9 @@ export async function generateCuencaOsmMap(input: {
       .resize(1200, 675, { fit: 'cover', position: 'centre' })
       .toBuffer();
     await sharp(webResized)
-      .composite([{ input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18), left: 0, top: 0 }])
+      .composite([
+        { input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18, mapAttribution), left: 0, top: 0 },
+      ])
       .webp({ quality: 88 })
       .toFile(webMapAbsolutePath);
 
@@ -198,7 +301,9 @@ export async function generateCuencaOsmMap(input: {
       .resize(1240, 2200, { fit: 'cover', position: 'centre' })
       .toBuffer();
     await sharp(videoResized)
-      .composite([{ input: buildFramedBadgeOverlay(1240, 2200, shortLabel, 100), left: 0, top: 0 }])
+      .composite([
+        { input: buildFramedBadgeOverlay(1240, 2200, shortLabel, 100, mapAttribution), left: 0, top: 0 },
+      ])
       .jpeg({ quality: 88 })
       .toFile(videoMapAbsolutePath);
 
@@ -207,6 +312,7 @@ export async function generateCuencaOsmMap(input: {
       webMapAbsolutePath,
       videoMapAbsolutePath,
       resolvedLabel: shortLabel,
+      mapAttribution,
     };
   } catch {
     return null;
