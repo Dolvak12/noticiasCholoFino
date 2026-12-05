@@ -70,7 +70,7 @@ async function main() {
     `Cuenca en sesenta segundos. Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
     `Dos: ${top3[1].title}. ${firstSentence(top3[1].summary)}`,
     `Tres: ${top3[2].title}. ${firstSentence(top3[2].summary)}`,
-    'Resumen presentado por Tecñaño Solutions. Esto fue Cholofino Noticias Cuenca. Lee las notas completas en el enlace.',
+    'Esto fue Cholofino Noticias Cuenca. Lee las notas completas en el enlace.',
   ];
 
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
@@ -302,7 +302,7 @@ async function main() {
                 fontWeight: 700,
                 letterSpacing: '0.08em',
               },
-              children: 'PRESENTADO POR TECÑAÑO SOLUTIONS',
+              children: 'RESUMEN DIARIO · CUENCA Y AZUAY',
             },
           },
           {
@@ -423,7 +423,7 @@ async function main() {
           `1) ${top3[0].title}`,
           `2) ${top3[1].title}`,
           `3) ${top3[2].title}`,
-          'Presentado por Tecñaño Solutions.',
+          'Resumen informativo de Cholofino Noticias Cuenca.',
         ].join('\n'),
         articleUrl: `${(process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '')}/resumen-diario/`,
         tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
