@@ -93,10 +93,14 @@ async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
           'Content-Type': 'application/json',
         },
         signal: AbortSignal.timeout(24000),
-        body: JSON.stringify({ prompt, num_steps: 4 }),
+        body: JSON.stringify({ prompt }),
       }
     );
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      console.warn(`[AiImage] Cloudflare error ${res.status}: ${errBody.slice(0, 180)}`);
+      return null;
+    }
     const json = (await res.json()) as { success?: boolean; result?: { image?: string } };
     const b64 = json.result?.image;
     if (!b64) return null;
