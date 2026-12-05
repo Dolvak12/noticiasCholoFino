@@ -18,7 +18,7 @@ keyPoints:
   - Colisión entre una buseta y un vehículo liviano en Quito
   - Organismos de respuesta atendieron la emergencia en el lugar
   - El siniestro generó restricciones vehiculares en el sector
-imageCredit: "Gráfica editorial Cholofino · Fuente: Diario El Comercio"
+imageCredit: "Foto: Cayambe (CC BY-SA 3.0 · Wikimedia Commons) · Fuente informativa: Diario El Comercio"
 tags:
   - quito
   - choque

@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
@@ -7,6 +8,7 @@ import { ArticleFrontmatterSchema, SponsorsConfigSchema } from '@cholofino/share
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
 const NEWS_DIR = resolve(REPO_ROOT, 'apps/web/src/content/news');
+const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 const SPONSORS_PATH = resolve(REPO_ROOT, 'apps/web/src/content/sponsors.json');
 
 function extractFrontmatterAndBody(raw: string) {
@@ -24,6 +26,7 @@ function main() {
   const errors: string[] = [];
   const seenIds = new Set<string>();
   const seenSlugs = new Set<string>();
+  const coverHashToFiles = new Map<string, string[]>();
 
   const files = readdirSync(NEWS_DIR).filter((f) => f.endsWith('.md'));
   if (files.length === 0) {
@@ -48,6 +51,18 @@ function main() {
       }
       seenIds.add(parsed.id);
       seenSlugs.add(parsed.slug);
+
+      if (parsed.coverImage.startsWith('/')) {
+        const coverAbs = resolve(WEB_PUBLIC_DIR, parsed.coverImage.slice(1));
+        if (!existsSync(coverAbs)) {
+          errors.push(`${file}: coverImage no existe en disco (${parsed.coverImage})`);
+        } else {
+          const hash = createHash('md5').update(readFileSync(coverAbs)).digest('hex');
+          const arr = coverHashToFiles.get(hash) || [];
+          arr.push(file);
+          coverHashToFiles.set(hash, arr);
+        }
+      }
     } catch (err) {
       errors.push(`${file}: ${(err as Error).message}`);
     }
@@ -64,6 +79,12 @@ function main() {
     console.error('❌ Validación fallida:');
     for (const e of errors) console.error(' -', e);
     process.exit(1);
+  }
+
+  for (const [hash, list] of coverHashToFiles.entries()) {
+    if (list.length > 1) {
+      console.warn(`⚠️ Portada duplicada (MD5 ${hash.slice(0, 8)}): ${list.join(', ')}`);
+    }
   }
 
   console.log(`✅ Validación OK: ${files.length} noticias y sponsors.json cumplen Zod.`);

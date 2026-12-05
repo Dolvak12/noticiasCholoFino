@@ -35,7 +35,7 @@ additionalSources:
     url: https://www.elcomercio.com/actualidad/politica/ecuador-se-abrio-audiencia-publica/
   - name: La Hora
     url: https://www.lahora.com.ec/noticias/resultados-de-diputados-deben-esperar/
-imageCredit: "Gráfica editorial Cholofino · Fuente: Diario El Mercurio (Cuenca) / El Comercio / La Hora"
+imageCredit: "Foto: Bernard Gagnon (CC BY-SA 3.0 · Wikimedia Commons) · Fuente informativa: Diario El Mercurio (Cuenca) / El Comercio / La Hora"
 tags:
   - cuenca
   - ecuador

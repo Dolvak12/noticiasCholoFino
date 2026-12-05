@@ -18,7 +18,7 @@ keyPoints:
   - Dificultades persistentes en espacios públicos, formación y empleo para personas con discapacidad.
   - Existe un posible subregistro debido a diferencias entre datos municipales y cifras del INEC.
   - La Cafetería Inclusiva capacita a jóvenes pero carece de un local propio abierto al público.
-imageCredit: "Gráfica editorial Cholofino · Fuente: Unsión TV Cuenca"
+imageCredit: "Foto: Ymblanter (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: Unsión TV Cuenca"
 tags:
   - cuenca
   - discapacidad
