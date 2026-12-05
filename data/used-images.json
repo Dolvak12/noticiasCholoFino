@@ -1,17 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kathmandu_Rangasaala%28Football_Stadium%29_%281%29.JPG/1280px-Kathmandu_Rangasaala%28Football_Stadium%29_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T13:02:22.460Z"
-  },
-  {
-    "key": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Dasarath_Rangasala_Stadium%2C_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "usedAt": "2026-12-05T13:02:22.460Z"
-  },
-  {
-    "key": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dasarath_Rangasala_Stadium%2C_tripureshor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "usedAt": "2026-12-05T13:02:22.460Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Iglesia_de_San_Blas%2C_Cuenca_01.jpg/1280px-Iglesia_de_San_Blas%2C_Cuenca_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T13:54:22.412Z"
   },
@@ -118,5 +106,17 @@
   {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Estadio_Alejandro_Serrano_Aguilar.jpg/1280px-Estadio_Alejandro_Serrano_Aguilar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T16:37:56.293Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Cuenca_Ecuador_Catedral_Nueva_01.jpg/1280px-Cuenca_Ecuador_Catedral_Nueva_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T17:15:27.078Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Cuenca_Ecuador_Catedral_Nueva_02.jpg/1280px-Cuenca_Ecuador_Catedral_Nueva_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T17:15:27.078Z"
+  },
+  {
+    "key": "local:2026-12-04-cinco-detenidos-en-canar-durante-operativo-por-extorsion-y-reclutamiento-cover.webp",
+    "usedAt": "2026-12-05T17:15:27.078Z"
   }
 ]
