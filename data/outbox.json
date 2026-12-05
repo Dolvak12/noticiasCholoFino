@@ -164,5 +164,36 @@
     "createdAt": "2026-12-05T23:17:05.073Z",
     "updatedAt": "2026-12-05T23:17:19.893Z",
     "lastError": "cooldown-fb-11.9m"
+  },
+  {
+    "slug": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6/",
+    "mode": "video",
+    "title": "ARCSA intensifica controles sanitarios navideños en Cuenca y la zona 6",
+    "caption": "Operativos de la ARCSA vigilan panaderías, mercados y supermercados en Cuenca y la zona 6.\nSe revisan fechas de caducidad en caramelos, pan de Pascua y hornados de perniles para evitar irregularidades.\n¿Qué detalles toma en cuenta al momento de adquirir productos tradicionales en los mercados locales?",
+    "tags": [
+      "cuenca",
+      "arcsa",
+      "azuay",
+      "ecuador",
+      "salud"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
+    "id": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-05T23:47:46.261Z",
+    "updatedAt": "2026-12-05T23:47:46.261Z"
   }
 ]
