@@ -1,17 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:34.119Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_05.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:34.119Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_04.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T01:04:34.119Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Cuenca_Santo_Domingo_tram_stop_eastbound_seen_from_the_east.jpg/1280px-Cuenca_Santo_Domingo_tram_stop_eastbound_seen_from_the_east.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T01:04:40.636Z"
   },
@@ -118,5 +106,17 @@
   {
     "key": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dasarath_Rangasala_Stadium%2C_tripureshor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "usedAt": "2026-12-05T13:02:22.460Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Iglesia_de_San_Blas%2C_Cuenca_01.jpg/1280px-Iglesia_de_San_Blas%2C_Cuenca_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T13:54:22.412Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cuenca_Ecuador_1106.jpg/1280px-Cuenca_Ecuador_1106.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T13:54:22.412Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_03.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T13:54:22.412Z"
   }
 ]
