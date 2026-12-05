@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { formatDateEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
 
@@ -8,38 +9,143 @@ const sorted = allEntries
   .map((e) => e.data)
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-const videoArticles = sorted.filter((a) => Boolean(a.facebookVideoUrl));
+interface NativeReelItem {
+  slug: string;
+  mp4Url: string;
+  title: string;
+  summary: string;
+  posterImage: string;
+  zone: string;
+  sourceName: string;
+  publishedAt: string;
+  articleHref: string;
+  isDigest: boolean;
+}
+
+const nativeReels: NativeReelItem[] = [];
+const matchedSlugs = new Set<string>();
+
+try {
+  const ghHeaders: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'CholofinoWebBuild/1.0',
+  };
+  const ghToken = process.env.GITHUB_TOKEN?.trim();
+  if (ghToken) ghHeaders.Authorization = `Bearer ${ghToken}`;
+
+  const relRes = await fetch(
+    'https://api.github.com/repos/Dolvak12/noticiasCholoFino/releases/tags/videos-latest',
+    { headers: ghHeaders, signal: AbortSignal.timeout(6000) }
+  );
+  if (relRes.ok) {
+    const relJson = (await relRes.json()) as {
+      assets?: Array<{ name?: string; browser_download_url?: string; updated_at?: string }>;
+    };
+    const mp4Assets = (relJson.assets || [])
+      .filter((a) => a.name && a.name.endsWith('.mp4') && a.browser_download_url)
+      .sort(
+        (a, b) =>
+          new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime()
+      );
+
+    for (const asset of mp4Assets.slice(0, 12)) {
+      const slug = asset.name!.replace(/\.mp4$/i, '');
+      const matched = sorted.find((a) => a.slug === slug);
+      if (matched) {
+        matchedSlugs.add(matched.slug);
+        nativeReels.push({
+          slug,
+          mp4Url: asset.browser_download_url!,
+          title: matched.title,
+          summary: matched.summary,
+          posterImage: matched.coverImageSm || matched.coverImage,
+          zone: matched.zone,
+          sourceName: matched.sourceName,
+          publishedAt: matched.publishedAt,
+          articleHref: `/noticias/${matched.slug}/`,
+          isDigest: false,
+        });
+      } else {
+        const isDigest = /resumen|cuenca-en-60/i.test(slug);
+        nativeReels.push({
+          slug,
+          mp4Url: asset.browser_download_url!,
+          title: isDigest
+            ? `Resumen diario de Cuenca y el Azuay (${slug.slice(0, 10)})`
+            : slug.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/-/g, ' '),
+          summary: 'Cápsula vertical Cholofino Noticias en formato 9:16 con voz informativa.',
+          posterImage: '/images/cholofino-logo-512.png',
+          zone: 'Cuenca',
+          sourceName: 'Redacción Cholofino',
+          publishedAt: asset.updated_at || new Date().toISOString(),
+          articleHref: isDigest ? '/resumen-diario/' : '/',
+          isDigest,
+        });
+      }
+    }
+  }
+} catch {
+  // Respaldo elegante si la API de GitHub no responde en compilación
+}
+
+const fbVideoArticles = sorted.filter(
+  (a) => Boolean(a.facebookVideoUrl) && !matchedSlugs.has(a.slug)
+);
 const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
 const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 const toAbsImg = (raw: string) => {
   const clean =
-    raw.startsWith('/images/fallbacks/') && raw.endsWith('.webp') ? raw.replace(/\.webp$/, '.jpg') : raw;
+    raw.startsWith('/images/fallbacks/') && raw.endsWith('.webp')
+      ? raw.replace(/\.webp$/, '.jpg')
+      : raw;
   return clean.startsWith('http') ? clean : `${siteBase}${clean.startsWith('/') ? clean : `/${clean}`}`;
 };
+
+const schemaItems = [
+  ...nativeReels.map((r) => ({
+    name: r.title,
+    description: r.summary,
+    thumbnailUrl: toAbsImg(r.posterImage),
+    uploadDate: r.publishedAt,
+    contentUrl: r.mp4Url,
+    embedUrl: r.mp4Url,
+    url: `${siteBase}${r.articleHref}`,
+  })),
+  ...fbVideoArticles.map((a) => ({
+    name: a.title,
+    description: a.summary,
+    thumbnailUrl: toAbsImg(a.coverImage),
+    uploadDate: a.publishedAt,
+    contentUrl: a.facebookVideoUrl!,
+    embedUrl: a.facebookVideoUrl!,
+    url: `${siteBase}/noticias/${a.slug}/`,
+  })),
+].slice(0, 12);
+
 const videoCollectionSchema =
-  videoArticles.length > 0
+  schemaItems.length > 0
     ? [
         {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Videos oficiales de Cholofino Noticias',
-          description: 'Videos y cápsulas informativas oficiales de Cuenca, Azuay y Ecuador.',
+          name: 'Videos y Reels de Cholofino Noticias',
+          description: 'Videos y Reels informativos verticales (9:16) de Cuenca, Azuay y Ecuador.',
           url: `${siteBase}/videos/`,
           inLanguage: 'es-EC',
           mainEntity: {
             '@type': 'ItemList',
-            itemListElement: videoArticles.slice(0, 12).map((item, idx) => ({
+            itemListElement: schemaItems.map((item, idx) => ({
               '@type': 'ListItem',
               position: idx + 1,
               item: {
                 '@type': 'VideoObject',
-                name: item.title,
-                description: item.summary,
-                thumbnailUrl: [toAbsImg(item.coverImage)],
-                uploadDate: item.publishedAt,
-                contentUrl: item.facebookVideoUrl,
-                embedUrl: item.facebookVideoUrl,
-                url: `${siteBase}/noticias/${item.slug}/`,
+                name: item.name,
+                description: item.description,
+                thumbnailUrl: [item.thumbnailUrl],
+                uploadDate: item.uploadDate,
+                contentUrl: item.contentUrl,
+                embedUrl: item.embedUrl,
+                url: item.url,
               },
             })),
           },
@@ -49,48 +155,110 @@ const videoCollectionSchema =
 ---
 
 <BaseLayout
-  title="Videos en Facebook — Cholofino"
-  description="Videos y Reels oficiales integrados desde Facebook sobre Cuenca y Ecuador."
+  title="Reels y Videos Informativos — Cholofino Noticias"
+  description="Reels verticales 9:16 nativos y videos oficiales de noticias verificadas en Cuenca, Azuay y Ecuador."
   canonicalPath="/videos/"
   tickerItems={tickerItems}
   activeCategory="videos"
   breadcrumbs={[
     { name: 'Portada', path: '/' },
-    { name: 'Videos FB', path: '/videos/' },
+    { name: 'Videos y Reels', path: '/videos/' },
   ]}
   extraSchemas={videoCollectionSchema}
 >
-  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8 space-y-10">
     <div class="border-b-2 border-[var(--ink)] pb-4">
       <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">Multimedia</p>
       <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
-        Videos oficiales de Facebook
+        Reels y Videos Informativos
       </h1>
       <p class="mt-2 text-sm text-[var(--muted)]">
-        Reproductor nativo compatible con las políticas de Meta y carga diferida sin penalizar el rendimiento móvil.
+        Cápsulas verticales con reproducción directa en tu móvil y carga diferida sin consumir megas hasta que pulses reproducir.
       </p>
     </div>
 
-    <div class="mt-8 grid gap-8 lg:grid-cols-2">
-      {videoArticles.map((item) => (
-        <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
-          <FacebookVideoEmbed
-            url={item.facebookVideoUrl!}
-            title={item.title}
-            posterImage={item.coverImage}
-          />
-          <div class="pt-1">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              {item.zone} · {item.sourceName}
-            </span>
-            <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">
-              <a href={`/noticias/${item.slug}/`} class="hover:text-[var(--accent)]">
-                {item.title}
-              </a>
-            </h2>
-          </div>
-        </article>
-      ))}
-    </div>
+    {nativeReels.length > 0 && (
+      <div>
+        <h2 class="font-editorial text-xl sm:text-2xl font-extrabold text-[var(--ink)] mb-5">
+          Reels 9:16 nativos (reproducción rápida sin salir de la web)
+        </h2>
+        <div class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {nativeReels.map((reel) => (
+            <article class="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 shadow-sm">
+              <video
+                data-cholofino-reel
+                controls
+                playsinline
+                preload="none"
+                poster={reel.posterImage}
+                class="aspect-[9/16] w-full rounded-xl bg-slate-950 object-cover"
+              >
+                <source src={reel.mp4Url} type="video/mp4" />
+                Tu navegador no soporta video HTML5.
+              </video>
+
+              <div class="space-y-1.5 pt-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                  {reel.zone} · {reel.sourceName} · {formatDateEc(reel.publishedAt)}
+                </p>
+                <h3 class="font-editorial text-lg font-bold leading-snug text-[var(--ink)]">
+                  <a href={reel.articleHref} class="hover:text-[var(--accent)] transition-colors">
+                    {reel.title}
+                  </a>
+                </h3>
+                <a
+                  href={reel.articleHref}
+                  class="inline-block text-xs font-bold text-[var(--accent)] hover:underline"
+                >
+                  {reel.isDigest ? 'Ir al resumen diario →' : 'Leer nota completa →'}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {fbVideoArticles.length > 0 && (
+      <div>
+        <h2 class="font-editorial text-xl sm:text-2xl font-extrabold text-[var(--ink)] mb-5">
+          Videos en Facebook de Cholofino Noticias
+        </h2>
+        <div class="grid gap-8 lg:grid-cols-2">
+          {fbVideoArticles.map((item) => (
+            <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
+              <FacebookVideoEmbed
+                url={item.facebookVideoUrl!}
+                title={item.title}
+                posterImage={item.coverImage}
+              />
+              <div class="pt-1">
+                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  {item.zone} · {item.sourceName}
+                </span>
+                <h3 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">
+                  <a href={`/noticias/${item.slug}/`} class="hover:text-[var(--accent)]">
+                    {item.title}
+                  </a>
+                </h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
+
+  <script is:inline>
+    (function () {
+      var vids = document.querySelectorAll('video[data-cholofino-reel]');
+      vids.forEach(function (v) {
+        v.addEventListener('play', function () {
+          vids.forEach(function (other) {
+            if (other !== v && !other.paused) other.pause();
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

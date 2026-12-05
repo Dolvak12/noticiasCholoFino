@@ -58,6 +58,12 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
             Video FB
           </span>
         )}
+        {article.audioUrl && (
+          <span class="inline-flex items-center gap-1 rounded bg-amber-400/20 backdrop-blur-sm px-2 py-0.5 font-semibold text-amber-200">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Audio
+          </span>
+        )}
       </div>
 
       <h1 class="font-editorial text-2xl sm:text-[34px] lg:text-[38px] font-extrabold leading-[1.12] text-white text-balance group-hover:text-red-300 transition-colors">
@@ -113,9 +119,14 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
           <a href={href}>{article.title}</a>
         </h2>
       </div>
-      <p class="mt-1.5 text-[11px] text-[var(--muted)] truncate tabular-nums">
-        {article.sourceName} · {dateLabel}
-      </p>
+      <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[var(--muted)] tabular-nums">
+        <span class="truncate">{article.sourceName} · {dateLabel}</span>
+        {article.audioUrl && (
+          <span class="shrink-0 inline-flex items-center gap-1 rounded bg-[var(--accent)]/10 px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent)]">
+            Audio
+          </span>
+        )}
+      </div>
     </div>
   </article>
 )}
@@ -141,10 +152,15 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
     </a>
     <div class="sm:col-span-7 flex flex-col justify-between p-4 sm:p-6">
       <div>
-        <div class="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
           <span class="rounded bg-[var(--accent)]/10 px-2 py-0.5 text-[var(--accent)]">{categoryLabel}</span>
           <span>·</span>
           <span>{article.zone}</span>
+          {article.audioUrl && (
+            <span class="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">
+              Audio
+            </span>
+          )}
         </div>
         <h3 class="font-editorial text-xl sm:text-2xl font-extrabold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
           <a href={href}>{article.title}</a>
@@ -183,6 +199,12 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-white">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           Video FB
+        </span>
+      )}
+      {article.audioUrl && (
+        <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Audio
         </span>
       )}
     </a>

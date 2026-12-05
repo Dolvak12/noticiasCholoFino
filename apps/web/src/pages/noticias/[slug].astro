@@ -129,10 +129,24 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
           title: 'Rutas alternas Cuenca–Guayaquil y estado vial del Azuay',
           href: '/guias/rutas-cuenca-guayaquil/',
         }
-      : {
-          title: 'Cuenca Hoy: tablero en vivo de vías, agua, luz y servicios',
-          href: '/cuenca-hoy/',
-        };
+      : /\b(policia|ecu 911|911|emergencia|bombero|extorsion|detenido|seguridad|hospital|salud)\b/i.test(
+            guideMatchText
+          )
+        ? {
+            title: 'Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA, Policía)',
+            href: '/guias/telefonos-emergencia-cuenca/',
+          }
+        : /\b(municipio|alcaldia|prefectura|sri|predio|impuesto|patente|matricula|concejo)\b/i.test(
+              guideMatchText
+            )
+          ? {
+              title: 'Trámites en Municipio de Cuenca, EMOV, Prefectura y SRI',
+              href: '/guias/tramites-municipio-cuenca-azuay/',
+            }
+          : {
+              title: 'Cuenca Hoy: tablero en vivo de vías, agua, luz y servicios',
+              href: '/cuenca-hoy/',
+            };
 ---
 
 <BaseLayout

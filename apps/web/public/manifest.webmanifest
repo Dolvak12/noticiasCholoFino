@@ -1,13 +1,19 @@
 {
   "name": "Cholofino Noticias",
   "short_name": "Cholofino",
-  "description": "Diario digital de Cuenca, Azuay y Ecuador.",
+  "description": "Diario digital hiperlocal de Cuenca, Azuay y Ecuador.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f8f7f4",
   "theme_color": "#b91c1c",
   "icons": [
+    {
+      "src": "/images/cholofino-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/images/cholofino-logo-512.png",
       "sizes": "512x512",
@@ -22,10 +28,10 @@
     }
   ],
   "shortcuts": [
+    { "name": "Cuenca Hoy", "url": "/cuenca-hoy/" },
+    { "name": "Resumen en Audio", "url": "/resumen-diario/" },
+    { "name": "Videos", "url": "/videos/" },
     { "name": "Actualidad", "url": "/actualidad/" },
-    { "name": "Política", "url": "/politica/" },
-    { "name": "Negocios", "url": "/negocios/" },
-    { "name": "Deportes", "url": "/deportes/" },
-    { "name": "Cultura", "url": "/cultura/" }
+    { "name": "Política", "url": "/politica/" }
   ]
 }

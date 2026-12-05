@@ -38,6 +38,8 @@ export const GET: APIRoute = async ({ site }) => {
 - [Guía del Tranvía de Cuenca y movilidad EMOV](${baseUrl}/guias/tranvia-cuenca/)
 - [Guía ETAPA EP y Centrosur: planillas, cortes y líneas 100 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)
 - [Rutas alternas Cuenca–Guayaquil y vías del Azuay](${baseUrl}/guias/rutas-cuenca-guayaquil/)
+- [Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA 100, Centrosur 136)](${baseUrl}/guias/telefonos-emergencia-cuenca/)
+- [Trámites en Municipio de Cuenca, EMOV, Prefectura del Azuay y SRI](${baseUrl}/guias/tramites-municipio-cuenca-azuay/)
 
 ## Secciones principales
 

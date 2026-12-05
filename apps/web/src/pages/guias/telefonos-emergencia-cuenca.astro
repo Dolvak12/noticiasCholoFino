@@ -1,0 +1,215 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+
+const emergencyNews = articles
+  .filter((a) =>
+    /\b(911|ecu 911|policia|bombero|emergencia|hospital|salud|corte|agua|luz|seguridad|extorsion|detenido|accidente)\b/i.test(
+      `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
+    )
+  )
+  .slice(0, 5);
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const pageUrl = `${siteBase}/guias/telefonos-emergencia-cuenca/`;
+
+const guideArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Teléfonos de emergencia en Cuenca y Azuay: ECU 911, ETAPA, Centrosur, Bomberos y Policía',
+  description:
+    'Directorio verificado de líneas de emergencia, servicios básicos, denuncias y hospitales públicos en Cuenca y Azuay.',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  inLanguage: 'es-EC',
+  author: { '@type': 'Organization', name: 'Redacción Cholofino', url: `${siteBase}/sobre/#redaccion` },
+  publisher: { '@type': 'NewsMediaOrganization', name: 'Cholofino Noticias', url: siteBase },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuál es el número único de emergencias para ambulancia, Bomberos, Policía y tránsito en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'La línea única gratuita es el 911 (ECU 911 Austro). Desde una sola llamada se despachan unidades del Cuerpo de Bomberos de Cuenca, Policía Nacional, EMOV EP, ambulancias del MSP/IESS y Gestión de Riesgos.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué número debo marcar por fugas de agua o cortes de luz en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Para agua potable, fugas o alcantarillado urbano atiende ETAPA EP en la línea 100 (etapa.net.ec). Para daños eléctricos o alumbrado público atiende Centrosur en la línea 136 (centrosur.gob.ec).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo denunciar extorsiones o delitos de forma reservada en Azuay y Cañar?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'La Policía Nacional dispone de la línea gratuita 1800-DELITO (335486) para reportes confidenciales y el 911 para emergencias inmediatas en las subzonas Azuay y Cañar.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA 100, Centrosur 136) — Cholofino"
+  description="Directorio oficial de líneas de emergencia y servicios públicos en Cuenca y Azuay: ECU 911, Bomberos, Policía, ETAPA 100, Centrosur 136 y hospitales."
+  canonicalPath="/guias/telefonos-emergencia-cuenca/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Guías de Cuenca', path: '/guias/' },
+    { name: 'Teléfonos de emergencia', path: '/guias/telefonos-emergencia-cuenca/' },
+  ]}
+  extraSchemas={[guideArticleSchema, faqSchema]}
+>
+  <article class="mx-auto max-w-4xl px-3 sm:px-4 pt-8 space-y-8">
+    <header class="border-b-2 border-[var(--ink)] pb-5">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">
+        Guía Ciudadana · Seguridad y Servicios en Cuenca
+      </p>
+      <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
+        Teléfonos de emergencia en Cuenca y Azuay: números oficiales y atención 24 horas
+      </h1>
+      <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
+        Tener a mano las líneas correctas evita demoras en accidentes viales, emergencias médicas, incendios o cortes críticos de agua y electricidad en la ciudad y cantones del Azuay.
+      </p>
+      <div class="mt-4 rounded-xl border-l-4 border-[var(--accent)] bg-[var(--surface-alt)] p-4 text-sm text-[var(--ink-soft)] leading-relaxed">
+        <strong>Respuesta directa:</strong> ante cualquier urgencia policial, médica, de tránsito o incendios en Cuenca y Azuay llama al <strong>911</strong> (ECU 911 Austro). Para reportes de agua potable y alcantarillado marca el <strong>100</strong> (ETAPA EP), para cortes eléctricos el <strong>136</strong> (Centrosur) y para denuncias reservadas el <strong>1800-335486</strong> (Policía Nacional).
+      </div>
+    </header>
+
+    <section class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2 class="font-editorial text-lg font-bold text-[var(--ink)] mb-3">
+        Directorio oficial verificado (Cuenca y Austro)
+      </h2>
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--muted)] uppercase text-[11px]">
+            <th class="py-2 pr-3 font-bold">Entidad</th>
+            <th class="py-2 pr-3 font-bold">Línea / Portal oficial</th>
+            <th class="py-2 font-bold">Cuándo contactar</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)] text-[var(--ink-soft)]">
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">ECU 911 Austro</td>
+            <td class="py-2.5 pr-3 font-bold text-[var(--accent)]">911 · ecu911.gob.ec</td>
+            <td class="py-2.5">Emergencias médicas, Policía, Bomberos, tránsito y rescates.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">ETAPA EP</td>
+            <td class="py-2.5 pr-3 font-bold">100 · etapa.net.ec</td>
+            <td class="py-2.5">Fugas de agua, rotura de tuberías, alcantarillado y cortes en Cuenca.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Centrosur</td>
+            <td class="py-2.5 pr-3 font-bold">136 · centrosur.gob.ec</td>
+            <td class="py-2.5">Cortes de energía eléctrica, transformadores y alumbrado público.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">EMOV EP</td>
+            <td class="py-2.5 pr-3 font-bold">911 · emov.gob.ec</td>
+            <td class="py-2.5">Siniestros viales, semáforos dañados y control de tránsito urbano.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Bomberos de Cuenca</td>
+            <td class="py-2.5 pr-3 font-bold">911</td>
+            <td class="py-2.5">Incendios urbanos o forestales, fugas de GLP y rescates.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Policía (Azuay y Cañar)</td>
+            <td class="py-2.5 pr-3 font-bold">911 · 1800-DELITO (335486)</td>
+            <td class="py-2.5">Seguridad ciudadana, extorsiones y denuncias confidenciales.</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 pr-3 font-bold text-[var(--ink)]">Hospitales Públicos</td>
+            <td class="py-2.5 pr-3 font-bold">Vicente Corral Moscoso (MSP) / IESS</td>
+            <td class="py-2.5">Atención pública de urgencias médicas en Cuenca (coordinar vía 911).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">Qué datos dar al llamar al 911</h2>
+        <ul class="text-sm text-[var(--ink-soft)] leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>Parroquia, avenida principal y calles transversales exactas (o referencia visible en Cuenca).</li>
+          <li>Qué ocurrió exactamente y cuántas personas requieren ayuda o están heridas.</li>
+          <li>Riesgos activos (cables caídos, fuga de gas, vehículo obstruyendo carril o crecida de río).</li>
+          <li>No cuelgues hasta que el evaluador del ECU 911 confirme el envío de la unidad.</li>
+        </ul>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">Reportar afectaciones en tu sector</h2>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+          Si ya reportaste a la entidad oficial y persiste un cierre vial, fuga de agua o corte en tu barrio de Cuenca o Azuay, avísanos por{' '}
+          <a href="https://m.me/1540779625777323" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1877F2] hover:underline">
+            Facebook Messenger (Cholofino Noticias)
+          </a>{' '}
+          para verificar el boletín oficial y alertar a la ciudadanía.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+          Alertas recientes de seguridad y servicios en Cuenca
+        </h2>
+        <a href="/cuenca-hoy/" class="text-xs font-bold text-[var(--accent)] hover:underline">
+          Ver Cuenca Hoy →
+        </a>
+      </div>
+      {emergencyNews.length > 0 ? (
+        <ul class="mt-4 divide-y divide-[var(--border)]">
+          {emergencyNews.map((n) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <p class="text-[11px] font-semibold text-[var(--muted)]">
+                {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+              </p>
+              <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-sm text-[var(--muted)]">
+          Revisa los comunicados en tiempo real en <a href="/cuenca-hoy/" class="text-[var(--accent)] font-semibold hover:underline">Cuenca Hoy</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-5 sm:p-6 space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Preguntas frecuentes</h2>
+      {faqSchema.mainEntity.map((q) => (
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <h3 class="font-bold text-sm text-[var(--ink)]">{q.name}</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-soft)] leading-relaxed">{q.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </section>
+
+    <nav class="flex flex-wrap gap-3 text-xs font-bold">
+      <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
+      <a href="/guias/servicios-etapa-centrosur-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía ETAPA y Centrosur</a>
+      <a href="/guias/tramites-municipio-cuenca-azuay/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Trámites Municipio y EMOV</a>
+    </nav>
+  </article>
+</BaseLayout>

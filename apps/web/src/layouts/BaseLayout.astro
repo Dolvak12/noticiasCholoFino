@@ -512,6 +512,7 @@ const breadcrumbSchema =
         var deferredInstallPrompt = null;
         var installBar = document.getElementById('pwaInstallBar');
         var installBtn = document.getElementById('pwaInstallBtn');
+        var footerInstallBtn = document.getElementById('pwaFooterInstallBtn');
         var dismissBtn = document.getElementById('pwaDismissBtn');
         var dismissKey = 'cholofino.pwa_dismissed_at';
 
@@ -524,26 +525,42 @@ const breadcrumbSchema =
           }
         }
 
+        function hideInstallUi() {
+          if (installBar) installBar.classList.add('hidden');
+          if (footerInstallBtn) footerInstallBtn.classList.add('hidden');
+        }
+
+        function triggerInstallPrompt() {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice
+            .then(function (choice) {
+              deferredInstallPrompt = null;
+              if (choice && choice.outcome === 'accepted') {
+                hideInstallUi();
+              } else if (installBar) {
+                installBar.classList.add('hidden');
+              }
+            })
+            .catch(function () {});
+        }
+
         window.addEventListener('beforeinstallprompt', function (ev) {
           ev.preventDefault();
           deferredInstallPrompt = ev;
+          if (footerInstallBtn) footerInstallBtn.classList.remove('hidden');
           if (installBar && !isDismissedRecently()) {
             installBar.classList.remove('hidden');
           }
         });
 
-        if (installBtn) {
-          installBtn.addEventListener('click', function () {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            deferredInstallPrompt.userChoice
-              .then(function () {
-                deferredInstallPrompt = null;
-                if (installBar) installBar.classList.add('hidden');
-              })
-              .catch(function () {});
-          });
-        }
+        window.addEventListener('appinstalled', function () {
+          deferredInstallPrompt = null;
+          hideInstallUi();
+        });
+
+        if (installBtn) installBtn.addEventListener('click', triggerInstallPrompt);
+        if (footerInstallBtn) footerInstallBtn.addEventListener('click', triggerInstallPrompt);
 
         if (dismissBtn) {
           dismissBtn.addEventListener('click', function () {

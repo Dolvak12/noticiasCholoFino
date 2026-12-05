@@ -10,6 +10,16 @@ const sorted = allEntries
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 const digest = sorted.slice(0, 5);
+const audioPlaylist = sorted
+  .filter((a) => Boolean(a.audioUrl))
+  .slice(0, 6)
+  .map((a) => ({
+    title: a.title,
+    zone: a.zone,
+    slug: a.slug,
+    audioUrl: a.audioUrl!,
+  }));
+
 const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
 const todayLabel = formatHeaderDateEc(new Date());
 const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
@@ -31,8 +41,8 @@ const spokenSummaryText = digest
 ---
 
 <BaseLayout
-  title="El Austro en 2 minutos — Resumen diario Cholofino"
-  description="Las 5 noticias clave de Cuenca, Azuay y Ecuador resumidas para leer o escuchar en 2 minutos y compartir en WhatsApp."
+  title="El Austro en 2 minutos y Radio Cholofino — Resumen diario"
+  description="Escucha la cola continua de noticias narradas de Cuenca y Azuay en Radio Cholofino o comparte las 5 noticias clave en WhatsApp."
   canonicalPath="/resumen-diario/"
   tickerItems={tickerItems}
   activeCategory="resumen"
@@ -45,7 +55,7 @@ const spokenSummaryText = digest
     <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-6 sm:p-8 text-white">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="rounded bg-[#b91c1c] px-2.5 py-1 font-bold uppercase tracking-wider text-white">
-          Edición rápida
+          Radio Cholofino · Edición rápida
         </span>
         <span class="capitalize text-slate-400">{todayLabel}</span>
       </div>
@@ -54,7 +64,7 @@ const spokenSummaryText = digest
         El Austro en 2 minutos
       </h1>
       <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-300">
-        Las 5 noticias verificadas más recientes para ponerte al día sin gastar megas ni perder tiempo.
+        Las 5 noticias verificadas más recientes para ponerte al día o escuchar de corrido sin gastar megas.
       </p>
 
       <div class="mt-5 flex flex-wrap gap-2.5">
@@ -74,9 +84,76 @@ const spokenSummaryText = digest
           data-track-event="digest_listen_click"
           class="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:border-white cursor-pointer transition-colors"
         >
-          <span id="listenDigestText">Escuchar resumen (voz Cholofino)</span>
+          <span id="listenDigestText">Escuchar boletín completo (voz Cholofino)</span>
         </button>
       </div>
+
+      {audioPlaylist.length > 0 && (
+        <div
+          id="radioCholofinoPlayer"
+          class="mt-6 rounded-xl border border-slate-700/80 bg-slate-900/90 p-4 space-y-3"
+          aria-label="Reproductor continuo Radio Cholofino"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                Cola MP3 continua · {audioPlaylist.length} notas con voz real
+              </p>
+              <p id="radioTrackLabel" class="mt-0.5 truncate text-sm font-semibold text-white">
+                Pista 1/{audioPlaylist.length} · [{audioPlaylist[0].zone}] {audioPlaylist[0].title}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                id="radioPrevBtn"
+                aria-label="Pista anterior"
+                class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:border-white cursor-pointer"
+              >
+                ◄
+              </button>
+              <button
+                type="button"
+                id="radioPlayBtn"
+                class="rounded-lg bg-[#b91c1c] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-red-600 cursor-pointer"
+              >
+                Reproducir
+              </button>
+              <button
+                type="button"
+                id="radioNextBtn"
+                aria-label="Siguiente pista"
+                class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:border-white cursor-pointer"
+              >
+                ►
+              </button>
+              <button
+                type="button"
+                id="radioSpeedBtn"
+                aria-label="Cambiar velocidad de reproducción"
+                class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-amber-300 hover:border-amber-400 cursor-pointer tabular-nums"
+              >
+                1x
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 text-[11px] text-slate-400 tabular-nums">
+            <span id="radioTimeCur">0:00</span>
+            <input
+              type="range"
+              id="radioSeek"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Progreso del audio"
+              class="h-1.5 flex-1 cursor-pointer accent-[#b91c1c]"
+            />
+            <span id="radioTimeDur">0:00</span>
+          </div>
+        </div>
+      )}
     </div>
 
     <div class="mt-6 space-y-4">
@@ -112,9 +189,19 @@ const spokenSummaryText = digest
 
           <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
             <span>Fuente: {item.sourceName}</span>
-            <a href={`/noticias/${item.slug}/`} class="font-bold text-[var(--accent)] hover:underline">
-              Leer nota completa →
-            </a>
+            <div class="flex items-center gap-3">
+              {item.audioUrl && (
+                <a
+                  href={`/noticias/${item.slug}/#ttsToggleBtn`}
+                  class="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 font-bold text-amber-700 dark:text-amber-300 hover:underline"
+                >
+                  Escuchar nota
+                </a>
+              )}
+              <a href={`/noticias/${item.slug}/`} class="font-bold text-[var(--accent)] hover:underline">
+                Leer nota completa →
+              </a>
+            </div>
           </div>
         </article>
       ))}
@@ -125,7 +212,7 @@ const spokenSummaryText = digest
     </div>
   </section>
 
-  <script is:inline define:vars={{ whatsappDigestText, spokenSummaryText }}>
+  <script is:inline define:vars={{ whatsappDigestText, spokenSummaryText, audioPlaylist }}>
     (function () {
       var copyBtn = document.getElementById('copyWaDigestBtn');
       if (copyBtn) {
@@ -141,12 +228,117 @@ const spokenSummaryText = digest
         });
       }
 
+      function fmtSec(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      var speeds = [1, 1.25, 1.5];
+      var speedIdx = 0;
+      var trackIdx = 0;
+      var radioAudio = new Audio();
+      var playBtn = document.getElementById('radioPlayBtn');
+      var prevBtn = document.getElementById('radioPrevBtn');
+      var nextBtn = document.getElementById('radioNextBtn');
+      var speedBtn = document.getElementById('radioSpeedBtn');
+      var trackLabel = document.getElementById('radioTrackLabel');
+      var timeCur = document.getElementById('radioTimeCur');
+      var timeDur = document.getElementById('radioTimeDur');
+      var seek = document.getElementById('radioSeek');
+      var playlistLoaded = false;
+
+      function syncMediaSession(item) {
+        if (!('mediaSession' in navigator) || !item) return;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: item.title,
+            artist: 'Cholofino Noticias Cuenca (' + item.zone + ')',
+            album: 'Radio Cholofino',
+            artwork: [{ src: '/images/cholofino-logo-512.png', sizes: '512x512', type: 'image/png' }],
+          });
+          navigator.mediaSession.setActionHandler('previoustrack', function () { loadTrack(trackIdx - 1, true); });
+          navigator.mediaSession.setActionHandler('nexttrack', function () { loadTrack(trackIdx + 1, true); });
+        } catch (e) {}
+      }
+
+      function loadTrack(idx, autoplay) {
+        if (!Array.isArray(audioPlaylist) || audioPlaylist.length === 0) return;
+        trackIdx = (idx + audioPlaylist.length) % audioPlaylist.length;
+        var item = audioPlaylist[trackIdx];
+        radioAudio.src = item.audioUrl;
+        radioAudio.playbackRate = speeds[speedIdx];
+        playlistLoaded = true;
+        if (trackLabel) {
+          trackLabel.textContent =
+            'Pista ' + (trackIdx + 1) + '/' + audioPlaylist.length + ' · [' + item.zone + '] ' + item.title;
+        }
+        if (seek) seek.value = '0';
+        syncMediaSession(item);
+        if (autoplay) {
+          radioAudio.play().then(function () {
+            if (playBtn) playBtn.textContent = 'Pausar';
+          }).catch(function () {});
+        }
+      }
+
+      if (Array.isArray(audioPlaylist) && audioPlaylist.length > 0) {
+        radioAudio.addEventListener('timeupdate', function () {
+          if (timeCur) timeCur.textContent = fmtSec(radioAudio.currentTime);
+          if (timeDur) timeDur.textContent = fmtSec(radioAudio.duration);
+          if (seek && radioAudio.duration > 0) {
+            seek.value = String(Math.round((radioAudio.currentTime / radioAudio.duration) * 100));
+          }
+        });
+        radioAudio.addEventListener('ended', function () {
+          if (trackIdx + 1 < audioPlaylist.length) {
+            loadTrack(trackIdx + 1, true);
+          } else if (playBtn) {
+            playBtn.textContent = 'Reproducir';
+          }
+        });
+        radioAudio.addEventListener('play', function () {
+          if (playBtn) playBtn.textContent = 'Pausar';
+        });
+        radioAudio.addEventListener('pause', function () {
+          if (playBtn) playBtn.textContent = 'Reproducir';
+        });
+
+        if (playBtn) {
+          playBtn.addEventListener('click', function () {
+            if (!playlistLoaded) {
+              loadTrack(trackIdx, true);
+              return;
+            }
+            if (radioAudio.paused) radioAudio.play().catch(function () {});
+            else radioAudio.pause();
+          });
+        }
+        if (prevBtn) prevBtn.addEventListener('click', function () { loadTrack(trackIdx - 1, true); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { loadTrack(trackIdx + 1, true); });
+        if (speedBtn) {
+          speedBtn.addEventListener('click', function () {
+            speedIdx = (speedIdx + 1) % speeds.length;
+            radioAudio.playbackRate = speeds[speedIdx];
+            speedBtn.textContent = speeds[speedIdx] + 'x';
+          });
+        }
+        if (seek) {
+          seek.addEventListener('input', function () {
+            if (radioAudio.duration > 0) {
+              radioAudio.currentTime = (Number(seek.value) / 100) * radioAudio.duration;
+            }
+          });
+        }
+      }
+
       var listenBtn = document.getElementById('listenDigestBtn');
       var listenText = document.getElementById('listenDigestText');
       if (listenBtn && listenText) {
         var digestAudio = null;
         var speechOn = false;
-        var defaultLabel = 'Escuchar resumen (voz Cholofino)';
+        var defaultLabel = 'Escuchar boletín completo (voz Cholofino)';
 
         var playDigestBrowser = function () {
           if (!('speechSynthesis' in window)) {
@@ -188,21 +380,28 @@ const spokenSummaryText = digest
                 listenText.textContent = defaultLabel;
               });
               return digestAudio.play().then(function () {
-                listenText.textContent = 'Pausar resumen';
+                listenText.textContent = 'Pausar boletín';
               });
             })
-            .catch(playDigestBrowser);
+            .catch(function () {
+              if (Array.isArray(audioPlaylist) && audioPlaylist.length > 0) {
+                loadTrack(0, true);
+                listenText.textContent = defaultLabel;
+              } else {
+                playDigestBrowser();
+              }
+            });
         };
 
         listenBtn.addEventListener('click', function () {
           if (digestAudio) {
             if (digestAudio.paused) {
               digestAudio.play().then(function () {
-                listenText.textContent = 'Pausar resumen';
+                listenText.textContent = 'Pausar boletín';
               }).catch(playDigestBrowser);
             } else {
               digestAudio.pause();
-              listenText.textContent = 'Reanudar resumen';
+              listenText.textContent = 'Reanudar boletín';
             }
             return;
           }
@@ -228,7 +427,7 @@ const spokenSummaryText = digest
           el1.play()
             .then(function () {
               digestAudio = el1;
-              listenText.textContent = 'Pausar resumen';
+              listenText.textContent = 'Pausar boletín';
             })
             .catch(function () {
               if (!fellBack) {

@@ -36,6 +36,8 @@ export const GET: APIRoute = async ({ site }) => {
     '/guias/tranvia-cuenca/',
     '/guias/servicios-etapa-centrosur-cuenca/',
     '/guias/rutas-cuenca-guayaquil/',
+    '/guias/telefonos-emergencia-cuenca/',
+    '/guias/tramites-municipio-cuenca-azuay/',
     '/resumen-diario/',
     '/marca/',
     '/envivo/',
