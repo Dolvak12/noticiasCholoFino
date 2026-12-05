@@ -32,6 +32,9 @@ citizenImpact: Las usuarias del sistema público de salud y de la red complement
 locationLabel: Quito, Pichincha
 mapImage: /images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-map.webp
 imageCredit: "Foto: Arabsalam (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: Ministerio de Salud Pública"
+facebookVideoUrl: https://www.facebook.com/reel/1466190315649802/
+videoPublished: true
+fbPostId: "1466190315649802"
 audioUrl: /audio/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern.mp3
 tags:
   - salud materna

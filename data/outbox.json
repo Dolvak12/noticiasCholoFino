@@ -25,9 +25,12 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
     "id": "2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_comment",
+    "attempts": 1,
     "createdAt": "2026-12-05T19:47:28.913Z",
-    "updatedAt": "2026-12-05T19:47:28.913Z"
+    "updatedAt": "2026-12-05T19:49:47.793Z",
+    "postId": "1466190315649802",
+    "videoUrl": "https://www.facebook.com/reel/1466190315649802/",
+    "lastError": "comment-retry-failed: HTTP 403: {\"error\":{\"message\":\"(#200) The permission(s) pages_read_user_content are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\""
   }
 ]
