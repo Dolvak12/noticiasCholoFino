@@ -25,13 +25,14 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
     "id": "2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern",
-    "status": "posted_needs_comment",
-    "attempts": 2,
+    "status": "done",
+    "attempts": 3,
     "createdAt": "2026-12-05T19:47:28.913Z",
-    "updatedAt": "2026-12-05T21:39:09.983Z",
+    "updatedAt": "2026-12-05T22:16:21.351Z",
     "postId": "1466190315649802",
     "videoUrl": "https://www.facebook.com/reel/1466190315649802/",
-    "lastError": "comment-retry-failed: HTTP 403: {\"error\":{\"message\":\"(#200) The permission(s) pages_read_user_content are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\""
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1475627367350899"
   },
   {
     "slug": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
@@ -59,11 +60,14 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-story.jpg",
     "id": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
-    "status": "pending",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-05T21:38:15.987Z",
-    "updatedAt": "2026-12-05T21:39:09.983Z",
-    "lastError": "cooldown-fb-15.2m"
+    "updatedAt": "2026-12-05T22:19:47.455Z",
+    "postId": "1151043501177197",
+    "videoUrl": "https://www.facebook.com/reel/1151043501177197/",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1720469293051759"
   },
   {
     "slug": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
@@ -92,8 +96,9 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-story.jpg",
     "id": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-05T22:13:00.314Z",
-    "updatedAt": "2026-12-05T22:13:00.314Z"
+    "updatedAt": "2026-12-05T22:19:47.455Z",
+    "lastError": "cooldown-fb-3m"
   }
 ]

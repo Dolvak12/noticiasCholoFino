@@ -32,6 +32,9 @@ citizenImpact: Los habitantes y transportistas que transitan hacia Molleturo deb
 locationLabel: Molleturo, Cuenca
 mapImage: /images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-map.webp
 imageCredit: "Gráfica editorial Cholofino · Fuente: Alcaldía de Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1151043501177197/
+videoPublished: true
+fbPostId: "1151043501177197"
 audioUrl: /audio/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra.mp3
 tags:
   - cuenca
