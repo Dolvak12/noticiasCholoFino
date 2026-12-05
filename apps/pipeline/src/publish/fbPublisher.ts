@@ -60,11 +60,30 @@ export function buildFirstCommentText(seed: string, articleUrl: string): string 
   return `${pickNaturalCta(seed)}\n${articleUrl}`;
 }
 
+function composeSocialCaption(
+  bodyText: string,
+  articleUrl: string,
+  hashtagLine: string
+): string {
+  const cleanBody = bodyText.trim();
+  const commentOnly = process.env.FB_COMMENT_ONLY_LINK === 'true';
+  const linkBlock =
+    !commentOnly && articleUrl && !cleanBody.includes(articleUrl)
+      ? `\n\nNota completa y fuentes:\n${articleUrl}`
+      : '';
+  return `${cleanBody}${linkBlock}\n\n${hashtagLine}`;
+}
+
 export async function postFacebookCommentWithRetry(
   targetId: string,
   message: string,
   options?: { initialDelayMs?: number; maxAttempts?: number }
-): Promise<{ ok: boolean; commentId?: string; lastError?: string }> {
+): Promise<{
+  ok: boolean;
+  commentId?: string;
+  permissionDenied?: boolean;
+  lastError?: string;
+}> {
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
   if (!pageToken || !targetId) {
@@ -96,6 +115,15 @@ export async function postFacebookCommentWithRetry(
       }
       const errBody = await res.text();
       lastError = `HTTP ${res.status}: ${errBody.slice(0, 180)}`;
+      if (
+        res.status === 403 &&
+        /#200|pages_read_user_content|pages_manage_engagement/i.test(errBody)
+      ) {
+        console.warn(
+          `[Facebook Comentario] Permiso pages_read_user_content/pages_manage_engagement faltante en FB_PAGE_TOKEN; omitiendo reintentos en ${targetId}.`
+        );
+        return { ok: false, permissionDenied: true, lastError };
+      }
       console.warn(
         `[Facebook Comentario] Intento ${attempt}/${maxAttempts} falló en ${targetId}: ${lastError}`
       );
@@ -119,6 +147,7 @@ export interface FacebookPublishResult {
   published: boolean;
   postId?: string;
   commentId?: string;
+  commentPermissionDenied?: boolean;
   dryRunPayload?: Record<string, unknown>;
 }
 
@@ -135,7 +164,7 @@ export async function publishToFacebookPage(
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
-  const fullCaption = `${input.caption.trim()}\n\n${hashtagLine}`;
+  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
   const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -188,6 +217,7 @@ export async function publishToFacebookPage(
     published: true,
     postId: targetPostId,
     commentId: commentRes.commentId,
+    commentPermissionDenied: commentRes.permissionDenied,
   };
 }
 
@@ -244,7 +274,7 @@ export async function publishCarouselToFacebookPage(
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
-  const fullCaption = `${input.caption.trim()}\n\n${hashtagLine}`;
+  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
   const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -341,6 +371,7 @@ export async function publishCarouselToFacebookPage(
     published: true,
     postId: targetPostId,
     commentId: commentRes.commentId,
+    commentPermissionDenied: commentRes.permissionDenied,
   };
 }
 
@@ -361,6 +392,7 @@ export interface FacebookVideoPublishResult {
   videoUrl?: string;
   hostedAssetUrl?: string;
   commentId?: string;
+  commentPermissionDenied?: boolean;
   dryRunPayload?: Record<string, unknown>;
 }
 
@@ -439,7 +471,11 @@ export async function publishVideoToFacebookPage(
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
-  const fullDescription = `${input.description.trim()}\n\n${hashtagLine}`;
+  const fullDescription = composeSocialCaption(
+    input.description,
+    input.articleUrl,
+    hashtagLine
+  );
   const commentText = `${pickNaturalCta(input.title)}\n${input.articleUrl}`;
 
   if (input.dryRun) {
@@ -514,6 +550,7 @@ export async function publishVideoToFacebookPage(
         videoId,
         videoUrl,
         commentId: commentRes.commentId,
+        commentPermissionDenied: commentRes.permissionDenied,
       };
     } catch (err) {
       if (!zapierVideoWebhook) {

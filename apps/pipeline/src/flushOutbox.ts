@@ -123,7 +123,14 @@ async function main() {
             facebookVideoUrl: res.videoUrl,
             videoPublished: true,
           });
-          item.status = res.commentId ? 'posted_needs_story' : 'posted_needs_comment';
+          if (res.commentId) {
+            item.status = 'posted_needs_story';
+          } else if (res.commentPermissionDenied) {
+            item.commentId = 'link-in-caption-fallback';
+            item.status = 'posted_needs_story';
+          } else {
+            item.status = 'posted_needs_comment';
+          }
         } else {
           const validCarousel = (item.carouselPaths || []).filter((p) => existsSync(p));
           const res =
@@ -157,7 +164,14 @@ async function main() {
             fbPublished: true,
             fbPostId: res.postId,
           });
-          item.status = res.commentId ? 'posted_needs_story' : 'posted_needs_comment';
+          if (res.commentId) {
+            item.status = 'posted_needs_story';
+          } else if (res.commentPermissionDenied) {
+            item.commentId = 'link-in-caption-fallback';
+            item.status = 'posted_needs_story';
+          } else {
+            item.status = 'posted_needs_comment';
+          }
         }
 
         await publishToTelegramChannel({
@@ -174,20 +188,33 @@ async function main() {
 
       // Fase 2: Garantizar 1er comentario si faltó en la primera pasada
       if (item.status === 'posted_needs_comment' && item.postId && !item.commentId) {
-        const commentText = buildFirstCommentText(
-          item.mode === 'video' ? item.title : item.articleUrl,
-          item.articleUrl
-        );
-        const cRes = await postFacebookCommentWithRetry(item.postId, commentText, {
-          initialDelayMs: 4000,
-          maxAttempts: 4,
-        });
-        if (cRes.ok) {
-          item.commentId = cRes.commentId || 'confirmed';
+        if (
+          item.lastError &&
+          /#200|pages_read_user_content|pages_manage_engagement/i.test(item.lastError)
+        ) {
+          item.commentId = 'link-in-caption-fallback';
           item.status = 'posted_needs_story';
         } else {
-          item.lastError = `comment-retry-failed: ${cRes.lastError}`;
-          console.warn(`[Outbox] 1er comentario pendiente aún para ${item.slug}: ${item.lastError}`);
+          const commentText = buildFirstCommentText(
+            item.mode === 'video' ? item.title : item.articleUrl,
+            item.articleUrl
+          );
+          const cRes = await postFacebookCommentWithRetry(item.postId, commentText, {
+            initialDelayMs: 4000,
+            maxAttempts: 4,
+          });
+          if (cRes.ok) {
+            item.commentId = cRes.commentId || 'confirmed';
+            item.status = 'posted_needs_story';
+          } else if (cRes.permissionDenied) {
+            item.commentId = 'link-in-caption-fallback';
+            item.status = 'posted_needs_story';
+          } else {
+            item.lastError = `comment-retry-failed: ${cRes.lastError}`;
+            console.warn(
+              `[Outbox] 1er comentario pendiente aún para ${item.slug}: ${item.lastError}`
+            );
+          }
         }
       }
 
