@@ -1,17 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cuenca_Ecuador_Corte_sup_Just_01.jpg/1280px-Cuenca_Ecuador_Corte_sup_Just_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T16:37:40.254Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Cuenca_Ecuador_Corte_sup_Just_03.jpg/1280px-Cuenca_Ecuador_Corte_sup_Just_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T16:37:40.254Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cuenca_Ecuador_Catedral_Vieja_Jesus_and_apostles.jpg/1280px-Cuenca_Ecuador_Catedral_Vieja_Jesus_and_apostles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T16:37:40.254Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Dasarath_Stadium_during_2022_SAFF_Women%27s_Championship_Final_match.jpg/1280px-Dasarath_Stadium_during_2022_SAFF_Women%27s_Championship_Final_match.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T16:37:43.675Z"
   },
@@ -118,5 +106,17 @@
   {
     "key": "local:2026-12-04-cumbe-estrena-planta-de-lacteos-y-lanza-su-marca-nuna-warmi-cover.webp",
     "usedAt": "2026-12-05T22:06:48.000Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_08.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T22:58:15.810Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_09.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T22:58:15.810Z"
+  },
+  {
+    "key": "local:municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp",
+    "usedAt": "2026-12-05T22:58:15.810Z"
   }
 ]
