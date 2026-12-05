@@ -45,6 +45,65 @@ interface MessagingEvent {
 const PROCESSED_MIDS = new Set<string>();
 const TIP_REGEX =
   /\b(denuncia|reporte|accidente|choque|corte|agua|luz|via|vias|cerrad|desliz|inund|foto|video|noticia|emergencia|robo|trafico|sector|barrio|parroquia|etapa|centrosur|emov|tranvia|molleturo|cajas)\b/i;
+const REEL_URL_REGEX =
+  /(https?:\/\/(?:www\.|m\.|web\.|l\.)?(?:facebook\.com\/(?:reel|share\/r|watch|[^/\s]+\/videos)|fb\.watch|youtube\.com\/shorts|youtu\.be|tiktok\.com)[^\s<>"]*)/i;
+
+function extractReelUrlFromMessage(
+  text: string,
+  attachments?: MessengerAttachment[]
+): string | null {
+  const fromText = text.match(REEL_URL_REGEX)?.[1];
+  if (fromText) return fromText.trim();
+  for (const att of attachments || []) {
+    const u = att?.payload?.url || '';
+    const m = u.match(REEL_URL_REGEX)?.[1];
+    if (m) return m.trim();
+  }
+  return null;
+}
+
+async function dispatchCloudReelWorkflow(
+  reelUrl: string,
+  sourceHint = 'Medio local Cuenca'
+): Promise<{ ok: boolean; detail: string }> {
+  const githubToken = process.env.GITHUB_TOKEN?.trim();
+  const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
+  if (!githubToken) {
+    return { ok: false, detail: 'Falta GITHUB_TOKEN en Vercel para disparar la nube.' };
+  }
+
+  try {
+    const endpoint = `https://api.github.com/repos/${githubRepo}/actions/workflows/reel-ingest.yml/dispatches`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${githubToken}`,
+        'User-Agent': 'CholofinoMessenger/1.0',
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      signal: AbortSignal.timeout(7000),
+      body: JSON.stringify({
+        ref: 'main',
+        inputs: {
+          url: reelUrl,
+          source: sourceHint,
+          zone: 'Cuenca',
+        },
+      }),
+    });
+    if (res.status === 204 || res.ok) {
+      return { ok: true, detail: 'Trabajo enviado a GitHub Actions (reel-ingest.yml).' };
+    }
+    const errBody = await res.text().catch(() => '');
+    return {
+      ok: false,
+      detail: `GitHub Actions respondió HTTP ${res.status}: ${errBody.slice(0, 120) || 'revisa permiso actions:write del GITHUB_TOKEN'}.`,
+    };
+  } catch (err) {
+    return { ok: false, detail: `Error de red al despachar workflow: ${(err as Error).message}` };
+  }
+}
 
 function readQueryParam(req: ApiRequest, key: string): string {
   const fromObj = req.query?.[key];
@@ -366,6 +425,47 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       const text = (ev.message?.text || ev.postback?.title || ev.postback?.payload || '').trim();
       const attachmentCount = ev.message?.attachments?.length || 0;
       if (!text && attachmentCount === 0) continue;
+
+      // Comando de diagnóstico para obtener tu PSID de administrador sin exponer secretos
+      if (/^!mi-id$/i.test(text)) {
+        await sendMessengerReply(
+          senderId,
+          `Tu ID de Messenger (PSID) es: ${senderId}. Guárdalo como FB_ADMIN_PSID en Vercel para enviar Reels directo a la nube.`
+        );
+        processed++;
+        continue;
+      }
+
+      // Puente privado desde tu celular para procesar Reels exclusivos de Facebook en GitHub Actions
+      const adminPsid = process.env.FB_ADMIN_PSID?.trim();
+      const adminPin = process.env.FB_REEL_ADMIN_PIN?.trim();
+      const reelUrl = extractReelUrlFromMessage(text, ev.message?.attachments);
+      const isPinAuthorized = Boolean(
+        adminPin && text.toLowerCase().startsWith('!reel ') && text.includes(adminPin)
+      );
+      const isAdminSender = Boolean(adminPsid && senderId === adminPsid);
+
+      if (reelUrl && (isAdminSender || isPinAuthorized)) {
+        const cleanSource = text
+          .replace(/^!reel\s+/i, '')
+          .replace(adminPin || '', '')
+          .replace(reelUrl, '')
+          .replace(/\|/g, ' ')
+          .trim()
+          .slice(0, 50);
+        const dispatchRes = await dispatchCloudReelWorkflow(
+          reelUrl,
+          cleanSource || 'Medio local Cuenca'
+        );
+        await sendMessengerReply(
+          senderId,
+          dispatchRes.ok
+            ? `Recibido, ya mandé ese Reel a redacción en la nube (GitHub Actions). En unos minutos se publica en la web y en Facebook: ${dispatchRes.detail}`
+            : `No pude lanzar el Reel en la nube (${dispatchRes.detail})`
+        );
+        processed++;
+        continue;
+      }
 
       const newsContext = await fetchRelevantNewsContext(siteUrl, text);
       const replyText = await generateNaturalNewsroomReply({

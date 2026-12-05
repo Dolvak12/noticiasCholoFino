@@ -6,6 +6,12 @@ import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import {
+  buildAudioMixFilterGraph,
+  buildTransitionSfxInputArgs,
+  buildVideoDirectorPlan,
+  type VideoDirectorPlan,
+} from './videoDirector.js';
 
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -166,6 +172,7 @@ export interface VideoGenerateInput {
   primaryPhotoPath: string;
   secondaryPhotoPath: string;
   tertiaryPhotoPath?: string;
+  featuredPerson?: string;
   voice?: string;
 }
 
@@ -341,8 +348,13 @@ export async function renderProgressBarPng(
     .toFile(outPath);
 }
 
-export function generateSegmentedCaptionsAss(segments: CaptionSegment[], outAssPath: string): void {
-  // BorderStyle=1 (contorno + sombra limpia, sin caja opaca pesada), chunks virales de 3 palabras
+export function generateSegmentedCaptionsAss(
+  segments: CaptionSegment[],
+  outAssPath: string,
+  wordsPerChunk = 3
+): void {
+  const chunkStep = Math.max(2, Math.min(4, wordsPerChunk));
+  // BorderStyle=1 (contorno + sombra limpia, sin caja opaca pesada), chunks virales configurables
   const header = `[Script Info]
 Title: Cholofino Broadcast Captions
 ScriptType: v4.00+
@@ -384,9 +396,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const usableDuration = Math.max(0.8, seg.end - seg.start);
     let cursor = seg.start;
 
-    for (let i = 0; i < rawWords.length; i += 3) {
-      const chunkWords = rawWords.slice(i, i + 3);
-      const chunkWeights = weights.slice(i, i + 3);
+    for (let i = 0; i < rawWords.length; i += chunkStep) {
+      const chunkWords = rawWords.slice(i, i + chunkStep);
+      const chunkWeights = weights.slice(i, i + chunkStep);
       const chunkWeight = chunkWeights.reduce((a, b) => a + b, 0);
       const chunkDur = (chunkWeight / totalWeight) * usableDuration;
       const start = cursor;
@@ -780,6 +792,7 @@ export interface ComposeBroadcastVideoParams {
   /** Si true, bg2 usa zoompan sobre foto completa (digest); si false, pan suave horizontal sobre foto difuminada */
   zoomScene2?: boolean;
   transitions?: [string, string, string];
+  directorPlan?: VideoDirectorPlan;
 }
 
 /**
@@ -798,17 +811,51 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
   const fadeOutStart = Math.max(0.5, p.totalDuration - 1.4).toFixed(2);
   const hasRealBed = existsSync(NEWS_BED_PATH);
 
+  const scene1FocusY = p.directorPlan?.scene1FocusY || 'ih/2-(ih/zoom/2)';
+  const scene1MaxZoom = (p.directorPlan?.scene1MaxZoom || 1.12).toFixed(2);
+  const panExpr = p.directorPlan?.panReverseScene2
+    ? `(iw-1080)*(1-t/${p.d2.toFixed(2)})`
+    : `(iw-1080)*t/${p.d2.toFixed(2)}`;
+
   const scene2Motion = p.zoomScene2
     ? `[2:v]zoompan=z='min(zoom+0.0008,1.11)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f2}:s=1080x1920:fps=${fps},format=rgba[bg2]`
-    : `[2:v]crop=1080:1920:x='(iw-1080)*t/${p.d2.toFixed(2)}':y=0,fps=${fps},format=rgba[bg2]`;
+    : `[2:v]crop=1080:1920:x='${panExpr}':y=0,fps=${fps},format=rgba[bg2]`;
 
-  const bedMixFilter = hasRealBed
-    ? `[9:a]aresample=24000,volume=0.14,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`
-    : `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`;
+  const hasSfxStream = Boolean(p.directorPlan?.audio.enableTransitionSfx);
+  const sfxInputs =
+    hasSfxStream && p.directorPlan
+      ? buildTransitionSfxInputArgs({
+          totalSecStr,
+          transitionsSec: [p.o1, p.o2, p.o3],
+          sfxVolume: p.directorPlan.audio.sfxVolume,
+        })
+      : [];
+
+  const audioAndOverlayTail = p.directorPlan
+    ? buildAudioMixFilterGraph({
+        fps,
+        totalSecStr,
+        fadeOutStart,
+        hasRealBed,
+        hasSfxStream,
+        sfxInputIndex: 12,
+        audio: p.directorPlan.audio,
+      })
+    : [
+        `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr},aresample=24000,asplit[sp1][sp2]`,
+        `[sp2]showwaves=s=240x44:mode=cline:colors=0xFBBF24@0.94:rate=${fps},format=rgba[wave]`,
+        `[basev][wave]overlay=x=48:y=1794:shortest=1[wavev]`,
+        `[wavev][10:v]overlay=x='1080-mod(t*145,1080+w)':y=1862:shortest=1[tickv]`,
+        `[tickv][11:v]overlay=x='-1080+1080*(t/${totalSecStr})':y=0:shortest=1,ass=subtitles.ass,format=yuv420p[vout]`,
+        hasRealBed
+          ? `[9:a]aresample=24000,volume=0.14,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`
+          : `[9:a]lowpass=f=240,volume=0.015,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOutStart}:d=1.4[bed]`,
+        `[sp1][bed]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[aout]`,
+      ];
 
   const [tr1, tr2, tr3] = p.transitions || ['slideleft', 'wipeleft', 'smoothleft'];
   const filterComplex = [
-    `[0:v]zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${f1}:s=1080x1920:fps=${fps},format=rgba[bg1]`,
+    `[0:v]zoompan=z='min(zoom+0.0008,${scene1MaxZoom})':x='iw/2-(iw/zoom/2)':y='${scene1FocusY}':d=${f1}:s=1080x1920:fps=${fps},format=rgba[bg1]`,
     `[bg1][1:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v1]`,
     scene2Motion,
     `[bg2][3:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v2]`,
@@ -819,13 +866,7 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
     `[v1][v2]xfade=transition=${tr1}:duration=${p.xf.toFixed(2)}:offset=${p.o1.toFixed(2)}[x12]`,
     `[x12][v3]xfade=transition=${tr2}:duration=${p.xf.toFixed(2)}:offset=${p.o2.toFixed(2)}[x123]`,
     `[x123][v4]xfade=transition=${tr3}:duration=${p.xf.toFixed(2)}:offset=${p.o3.toFixed(2)},drawbox=x=40:y=1788:w=256:h=56:color=0x080D1A@0.72:t=fill,drawbox=x=0:y=1862:w=1080:h=58:color=0x080D1A@0.92:t=fill[basev]`,
-    `[8:a]apad=pad_dur=1.20,atrim=0:${totalSecStr},aresample=24000,asplit[sp1][sp2]`,
-    `[sp2]showwaves=s=240x44:mode=cline:colors=0xFBBF24@0.94:rate=${fps},format=rgba[wave]`,
-    `[basev][wave]overlay=x=48:y=1794:shortest=1[wavev]`,
-    `[wavev][10:v]overlay=x='1080-mod(t*145,1080+w)':y=1862:shortest=1[tickv]`,
-    `[tickv][11:v]overlay=x='-1080+1080*(t/${totalSecStr})':y=0:shortest=1,ass=subtitles.ass,format=yuv420p[vout]`,
-    bedMixFilter,
-    `[sp1][bed]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[aout]`,
+    ...audioAndOverlayTail,
   ].join(';');
 
   const bedInputs = hasRealBed
@@ -920,6 +961,7 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
       totalSecStr,
       '-i',
       'progress.png',
+      ...sfxInputs,
       '-filter_complex',
       filterComplex,
       '-map',
@@ -1029,28 +1071,28 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     { stdio: 'pipe' }
   );
 
-  // 3. Subtítulos sincronizados
+  // 3. Plan de dirección autónomo (EditorBrain-style) y subtítulos sincronizados
   const outroStart = bodyDuration + pauseSec;
+  const directorPlan = buildVideoDirectorPlan({
+    repoRoot: input.repoRoot,
+    slug: input.slug,
+    outroStart,
+    outroDuration,
+    categoryLabel: input.categoryLabel,
+    hasFeaturedPerson: Boolean(input.featuredPerson),
+  });
+
   generateSegmentedCaptionsAss(
     [
       { text: bodyNarration, start: 0.08, end: Math.max(1.0, bodyDuration - 0.05) },
       { text: outroNarration, start: outroStart, end: outroStart + outroDuration },
     ],
-    assFile
+    assFile,
+    directorPlan.wordsPerChunk
   );
 
-  // 4. Duraciones de 4 escenas compensando xfade (0.36s)
-  const xf = 0.36;
-  const bodyTargetTotal = outroStart + 3 * xf;
-  const d1 = Number((bodyTargetTotal * 0.28).toFixed(2));
-  const d2 = Number((bodyTargetTotal * 0.39).toFixed(2));
-  const d3 = Number((bodyTargetTotal - d1 - d2).toFixed(2));
-  const d4 = Number((outroDuration + 0.65).toFixed(2));
-
-  const o1 = Number((d1 - xf).toFixed(2));
-  const o2 = Number((o1 + d2 - xf).toFixed(2));
-  const o3 = Number((o2 + d3 - xf).toFixed(2));
-  const totalDuration = Number((o3 + d4).toFixed(2));
+  // 4. Duraciones rápidas de 4 escenas compensando xfade (desde data/video-brand-memory.json)
+  const { d1, d2, d3, d4, xf, o1, o2, o3, totalDuration } = directorPlan;
 
   const fonts = loadFonts();
   const logoPath = resolve(input.webPublicDir, 'images/cholofino-logo-512.png');
@@ -1080,7 +1122,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const bg4Path = resolve(workDir, 'bg4_blur.jpg');
 
   await sharp(photo1)
-    .resize(1240, 2200, { fit: 'cover', position: 'attention' })
+    .resize(1240, 2200, {
+      fit: 'cover',
+      position: input.featuredPerson ? 'north' : 'attention',
+    })
     .jpeg({ quality: 88 })
     .toFile(bg1Path);
 
@@ -1590,6 +1635,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     totalDuration,
     zoomScene2: false,
     transitions: tpl.transitions,
+    directorPlan,
   });
 
   rmSync(workDir, { recursive: true, force: true });

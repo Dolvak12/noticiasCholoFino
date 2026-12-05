@@ -81,6 +81,22 @@ export const YOUTUBE_CHANNELS: YoutubeChannelConfig[] = [
     defaultCategory: 'actualidad',
     defaultZone: 'Cuenca',
   },
+  {
+    id: 'cristian-zamora-yt',
+    name: 'Alcalde Cristian Zamora (YouTube)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC2Jjtk-xvphKEvCiGZl467w',
+    sourceType: 'official',
+    defaultCategory: 'politica',
+    defaultZone: 'Cuenca',
+  },
+  {
+    id: 'emov-cuenca-yt',
+    name: 'EMOV EP Cuenca (YouTube)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCqHnt-W7Atl83C1HiXyJZPw',
+    sourceType: 'official',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+  },
 ];
 
 const xmlParser = new XMLParser({

@@ -234,6 +234,7 @@ async function main() {
           primaryPhotoPath: media.webCoverAbsolutePath,
           secondaryPhotoPath: visuals.secondaryPhotoPath,
           tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+          featuredPerson: visuals.featuredPerson,
         });
         generatedVideoPath = videoRes.videoAbsolutePath;
         console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);

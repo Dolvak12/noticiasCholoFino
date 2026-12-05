@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitResolver.js';
 import { generateCuencaOsmMap } from './osmMapGenerator.js';
 
 export interface ResolvedVisuals {
@@ -12,6 +13,7 @@ export interface ResolvedVisuals {
   imageCredit: string;
   mapImageRelativePath?: string;
   locationLabel?: string;
+  featuredPerson?: string;
 }
 
 interface UsedImageEntry {
@@ -171,7 +173,8 @@ function loadExistingCoverHashes(outNewsDir: string, excludePath?: string): Set<
 async function downloadAndValidatePhoto(
   url: string,
   outPath: string,
-  existingHashes?: Set<string>
+  existingHashes?: Set<string>,
+  isPortrait = false
 ): Promise<boolean> {
   try {
     const res = await fetch(url, {
@@ -188,10 +191,14 @@ async function downloadAndValidatePhoto(
     if (buf.byteLength < 6000 || buf.byteLength > 8 * 1024 * 1024) return false;
 
     const meta = await sharp(buf).metadata();
-    if (!meta.width || !meta.height || meta.width < 600 || meta.height < 350) return false;
+    const minW = isPortrait ? 420 : 600;
+    const minH = isPortrait ? 350 : 350;
+    if (!meta.width || !meta.height || meta.width < minW || meta.height < minH) return false;
 
+    const cropPosition =
+      isPortrait && meta.height > meta.width ? 'north' : 'attention';
     const outBuf = await sharp(buf)
-      .resize(1200, 675, { fit: 'cover', position: 'attention' })
+      .resize(1200, 675, { fit: 'cover', position: cropPosition })
       .webp({ quality: 86 })
       .toBuffer();
 
@@ -469,6 +476,7 @@ export async function resolveVisualsForArticle(input: {
   let hasRealPrimary = false;
   let hasRealSecondary = false;
   let hasRealTertiary = false;
+  let featuredPerson: string | undefined;
   let credit = `Gráfica editorial Cholofino · Fuente: ${input.sourceName}`;
 
   // 1. Foto institucional oficial si existe y no fue usada recientemente
@@ -480,6 +488,41 @@ export async function resolveVisualsForArticle(input: {
       credit = `Foto institucional: ${input.sourceName}`;
       usedSet.add(input.officialImageUrl);
       newlyUsedKeys.push(input.officialImageUrl);
+    }
+  }
+
+  // 1.5 Retrato real de la persona o autoridad protagonista cuando aplica
+  const detectedPeople = detectFeaturedPeople(input.title, input.tags);
+  if (detectedPeople.length > 0 && (!hasRealPrimary || !hasRealSecondary)) {
+    for (const personName of detectedPeople.slice(0, 2)) {
+      if (hasRealPrimary && hasRealSecondary) break;
+      const personCandidates = await fetchPersonCandidates(personName);
+      for (const cand of personCandidates) {
+        if (hasRealPrimary && hasRealSecondary) break;
+        if (usedSet.has(cand.url)) continue;
+
+        if (!hasRealPrimary) {
+          if (await downloadAndValidatePhoto(cand.url, targetCover, existingCoverHashes, true)) {
+            primaryPhotoPath = targetCover;
+            hasRealPrimary = true;
+            featuredPerson = cand.personName;
+            credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
+            usedSet.add(cand.url);
+            newlyUsedKeys.push(cand.url);
+            continue;
+          }
+        }
+
+        if (!hasRealSecondary) {
+          if (await downloadAndValidatePhoto(cand.url, secTempPath, existingCoverHashes, true)) {
+            secondaryPhotoPath = secTempPath;
+            hasRealSecondary = true;
+            featuredPerson = featuredPerson || cand.personName;
+            usedSet.add(cand.url);
+            newlyUsedKeys.push(cand.url);
+          }
+        }
+      }
     }
   }
 
@@ -576,5 +619,6 @@ export async function resolveVisualsForArticle(input: {
     imageCredit: credit,
     mapImageRelativePath,
     locationLabel,
+    featuredPerson,
   };
 }

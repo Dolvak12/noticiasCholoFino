@@ -1,0 +1,103 @@
+name: Ingest Reel URL (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL del Reel o video (Facebook, YouTube Shorts, etc.)'
+        required: true
+        type: string
+      source:
+        description: 'Nombre del medio o fuente origen'
+        required: false
+        type: string
+        default: 'Medio local Cuenca'
+      zone:
+        description: 'Zona prioritaria (Cuenca, Azuay, Ecuador)'
+        required: false
+        type: string
+        default: 'Cuenca'
+
+permissions:
+  contents: write
+
+jobs:
+  ingest_reel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup FFmpeg, yt-dlp and TTS voices
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3 python3-pip
+          python3 -m pip install --break-system-packages -q piper-tts edge-tts youtube-transcript-api yt-dlp
+          mkdir -p apps/pipeline/assets/piper
+          python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
+
+      - name: Process Reel URL & prepare Outbox
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
+        run: |
+          npm run pipeline:reel -- --url="${{ inputs.url }}" --source="${{ inputs.source }}" --zone="${{ inputs.zone }}" --with-video --defer-social
+
+      - name: Validate & push article to trigger Vercel deploy
+        run: |
+          npm run validate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json
+          if ! git diff --staged --quiet; then
+            git commit -m "feat(reel): publicación desde nube Cholofino"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Wait for Vercel deploy & flush Outbox to Facebook
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
+          ZAPIER_VIDEO_WEBHOOK_URL: ${{ secrets.ZAPIER_VIDEO_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
+          INDEXNOW_ENABLED: 'true'
+        run: |
+          sleep 20
+          npm run pipeline:flush-outbox
+
+      - name: Sync Outbox & article social metadata back to Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/src/content/news data/outbox.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(outbox): actualizar estado social tras Reel en nube"
+            git pull --rebase origin main
+            git push origin main
+          fi

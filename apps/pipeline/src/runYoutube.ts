@@ -262,6 +262,8 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       sourceName: target.channelName,
       primaryPhotoPath: media.webCoverAbsolutePath,
       secondaryPhotoPath: visuals.secondaryPhotoPath,
+      tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+      featuredPerson: visuals.featuredPerson,
     });
     generatedVideoPath = vid.videoAbsolutePath;
     if (!args.skipFb && !args.deferSocial) {
