@@ -32,7 +32,7 @@ const KEYWORD_COVER_BANK: Array<{ match: RegExp; cover: string }> = [
     cover: 'images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp',
   },
   {
-    match: /agua|etapa|alcantarillado|lluvia|rio|riego/i,
+    match: /etapa|agua potable|alcantarillado|tuberia|planilla/i,
     cover: 'images/news/etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-cover.webp',
   },
   {
@@ -40,7 +40,8 @@ const KEYWORD_COVER_BANK: Array<{ match: RegExp; cover: string }> = [
     cover: 'images/news/tranvia-cuenca-supera-50-mil-pasajeros-feriado-cover.webp',
   },
   {
-    match: /via|vial|carretera|cierre|derrumbe|bacheo|giron|prefectura/i,
+    match:
+      /via|vial|carretera|cierre|derrumbe|bacheo|giron|prefectura|molleturo|desbordamiento|inundacion|rio|puente|lluvia|deslizamiento/i,
     cover: 'images/news/prefectura-azuay-habilita-mantenimiento-via-cuenca-giron-cover.webp',
   },
   {
@@ -145,9 +146,73 @@ function isOfficialUrl(urlStr?: string): boolean {
   if (!urlStr) return false;
   try {
     const h = new URL(urlStr).hostname.toLowerCase();
-    return h.endsWith('.gob.ec') || h.endsWith('.net.ec');
+    return h.endsWith('.gob.ec') || h.endsWith('.net.ec') || h.endsWith('.edu.ec');
   } catch {
     return false;
+  }
+}
+
+async function isStockImageRelevantToArticle(
+  imgBuf: Buffer,
+  title: string,
+  category: string
+): Promise<boolean> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return true;
+
+  try {
+    const thumb = await sharp(imgBuf)
+      .resize(512, 320, { fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 70 })
+      .toBuffer();
+
+    const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite').trim();
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const prompt = `Responde SOLO SI o NO. ¿Esta foto es visualmente coherente y apropiada para ilustrar esta noticia de Cuenca/Ecuador sin parecer fuera de lugar ni engañosa? Titular: "${title}" (Categoría: ${category})`;
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(5500),
+      body: JSON.stringify({
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: prompt },
+              {
+                inlineData: {
+                  mimeType: 'image/jpeg',
+                  data: thumb.toString('base64'),
+                },
+              },
+            ],
+          },
+        ],
+        generationConfig: {
+          temperature: 0,
+          maxOutputTokens: 16,
+        },
+      }),
+    });
+
+    if (!res.ok) return true;
+    const json = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const answer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '')
+      .trim()
+      .toUpperCase();
+    if (/^NO\b/.test(answer)) {
+      console.log(`[VisualResolver] Stock descartado por coherencia Gemini Vision para: ${title}`);
+      return false;
+    }
+    return true;
+  } catch {
+    return true;
   }
 }
 
@@ -174,7 +239,8 @@ async function downloadAndValidatePhoto(
   url: string,
   outPath: string,
   existingHashes?: Set<string>,
-  isPortrait = false
+  isPortrait = false,
+  verifyRelevance?: { title: string; category: string }
 ): Promise<boolean> {
   try {
     const res = await fetch(url, {
@@ -205,6 +271,15 @@ async function downloadAndValidatePhoto(
     const md5 = createHash('md5').update(outBuf).digest('hex');
     if (existingHashes?.has(md5)) {
       return false;
+    }
+
+    if (verifyRelevance) {
+      const relevant = await isStockImageRelevantToArticle(
+        buf,
+        verifyRelevance.title,
+        verifyRelevance.category
+      );
+      if (!relevant) return false;
     }
 
     writeFileSync(outPath, outBuf);
@@ -379,13 +454,6 @@ function pickLocalPhotos(
     }
   }
 
-  const newsDir = resolve(webPublicDir, 'images/news');
-  const dynamicPool: string[] = existsSync(newsDir)
-    ? readdirSync(newsDir)
-        .filter((f) => f.endsWith('-cover.webp'))
-        .map((f) => resolve(newsDir, f))
-    : [];
-
   const fallbacksDir = resolve(webPublicDir, 'images/fallbacks');
   const fallbackPool: string[] = existsSync(fallbacksDir)
     ? readdirSync(fallbacksDir)
@@ -397,7 +465,6 @@ function pickLocalPhotos(
   const rawAll = Array.from(
     new Set([
       ...preferredPaths,
-      ...dynamicPool,
       ...(existsSync(catFallback) ? [catFallback] : []),
       ...fallbackPool,
     ])
@@ -551,12 +618,22 @@ export async function resolveVisualsForArticle(input: {
     ...openverse1.filter((c) => !UNWANTED_COMMONS_RE.test(c.url))
   );
 
+  const relevanceInput = { title: input.title, category: input.category };
+
   for (const cand of openStockCandidates) {
     if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
     if (usedSet.has(cand.url)) continue;
 
     if (!hasRealPrimary) {
-      if (await downloadAndValidatePhoto(cand.url, targetCover, existingCoverHashes)) {
+      if (
+        await downloadAndValidatePhoto(
+          cand.url,
+          targetCover,
+          existingCoverHashes,
+          false,
+          relevanceInput
+        )
+      ) {
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
         credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
@@ -567,7 +644,15 @@ export async function resolveVisualsForArticle(input: {
     }
 
     if (!hasRealSecondary) {
-      if (await downloadAndValidatePhoto(cand.url, secTempPath, existingCoverHashes)) {
+      if (
+        await downloadAndValidatePhoto(
+          cand.url,
+          secTempPath,
+          existingCoverHashes,
+          false,
+          relevanceInput
+        )
+      ) {
         secondaryPhotoPath = secTempPath;
         hasRealSecondary = true;
         usedSet.add(cand.url);
@@ -577,7 +662,15 @@ export async function resolveVisualsForArticle(input: {
     }
 
     if (!hasRealTertiary) {
-      if (await downloadAndValidatePhoto(cand.url, tertTempPath, existingCoverHashes)) {
+      if (
+        await downloadAndValidatePhoto(
+          cand.url,
+          tertTempPath,
+          existingCoverHashes,
+          false,
+          relevanceInput
+        )
+      ) {
         tertiaryPhotoPath = tertTempPath;
         hasRealTertiary = true;
         usedSet.add(cand.url);

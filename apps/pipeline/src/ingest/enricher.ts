@@ -150,6 +150,91 @@ function extractJsonLdArticleBody(html: string): string {
   return longest;
 }
 
+function isEditorialPhotoCandidateUrl(urlStr: string): boolean {
+  if (!urlStr || !urlStr.startsWith('https://')) return false;
+  if (/\.(svg|gif|ico)(\?|$)/i.test(urlStr)) return false;
+  if (
+    /(logo|icon|ico_|favicon|avatar|banner|footer|header|escudo|sello|sprite|badge|pixel|ads|share|whatsapp|facebook|twitter|instagram|youtube|blank|spacer|default-avatar)/i.test(
+      urlStr
+    )
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function extractJsonLdImageUrl(html: string, baseUrl: string): string | undefined {
+  const blocks = Array.from(
+    html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)
+  );
+  for (const m of blocks) {
+    try {
+      const parsed = JSON.parse(m[1].trim()) as unknown;
+      const stack: unknown[] = Array.isArray(parsed) ? [...parsed] : [parsed];
+      while (stack.length > 0) {
+        const cur = stack.pop();
+        if (!cur || typeof cur !== 'object') continue;
+        const obj = cur as Record<string, unknown>;
+        const imgField = obj.image;
+        const rawCandidates: string[] = [];
+        if (typeof imgField === 'string') {
+          rawCandidates.push(imgField);
+        } else if (Array.isArray(imgField)) {
+          for (const item of imgField) {
+            if (typeof item === 'string') rawCandidates.push(item);
+            else if (item && typeof item === 'object' && typeof (item as { url?: unknown }).url === 'string') {
+              rawCandidates.push((item as { url: string }).url);
+            }
+          }
+        } else if (imgField && typeof imgField === 'object' && typeof (imgField as { url?: unknown }).url === 'string') {
+          rawCandidates.push((imgField as { url: string }).url);
+        }
+        for (const raw of rawCandidates) {
+          try {
+            const resolved = new URL(raw.trim(), baseUrl).toString();
+            if (isEditorialPhotoCandidateUrl(resolved)) return resolved;
+          } catch {
+            // ignorar URL inválida
+          }
+        }
+        if (Array.isArray(obj['@graph'])) stack.push(...(obj['@graph'] as unknown[]));
+      }
+    } catch {
+      // ignorar JSON-LD mal formado
+    }
+  }
+  return undefined;
+}
+
+function extractBodyEditorialImage(html: string, baseUrl: string): string | undefined {
+  const mainSlice =
+    html.match(/<(?:article|main)\b[^>]*>([\s\S]{0,60000}?)<\/(?:article|main)>/i)?.[1] || html;
+  const imgTags = Array.from(mainSlice.matchAll(/<img\b[^>]*>/gi)).slice(0, 35);
+  const candidates: string[] = [];
+
+  for (const tag of imgTags) {
+    const srcMatch =
+      tag[0].match(/\bdata-src=["']([^"']+)["']/i) ||
+      tag[0].match(/\bdata-lazy-src=["']([^"']+)["']/i) ||
+      tag[0].match(/\bsrc=["']([^"']+)["']/i);
+    const rawSrc = srcMatch?.[1]?.trim();
+    if (!rawSrc || rawSrc.startsWith('data:')) continue;
+    try {
+      const resolved = new URL(rawSrc, baseUrl).toString();
+      if (!/\.(jpe?g|png|webp)(\?|$)/i.test(resolved)) continue;
+      if (!isEditorialPhotoCandidateUrl(resolved)) continue;
+      candidates.push(resolved);
+    } catch {
+      // ignorar
+    }
+  }
+
+  const preferred = candidates.find((u) =>
+    /\/(noticias|uploads|files|images|media|wp-content\/uploads)\//i.test(u)
+  );
+  return preferred || candidates[0];
+}
+
 /**
  * Extractor 100% local y open-source usando @mozilla/readability + linkedom + JSON-LD.
  * Reemplaza servicios externos como Jina Reader sin límites ni errores 422.
@@ -170,10 +255,16 @@ export function extractArticleTextAndImage(
   if (ogMatch?.[1]) {
     try {
       const resolved = new URL(ogMatch[1], baseUrl).toString();
-      if (resolved.startsWith('https://')) imageUrl = resolved;
+      if (isEditorialPhotoCandidateUrl(resolved)) imageUrl = resolved;
     } catch {
       imageUrl = undefined;
     }
+  }
+  if (!imageUrl) {
+    imageUrl = extractJsonLdImageUrl(html, baseUrl);
+  }
+  if (!imageUrl) {
+    imageUrl = extractBodyEditorialImage(html, baseUrl);
   }
 
   let readabilityText = '';
@@ -214,7 +305,7 @@ export function extractArticleTextAndImage(
 function isOfficialDomain(urlStr: string): boolean {
   try {
     const host = new URL(urlStr).hostname.toLowerCase();
-    return host.endsWith('.gob.ec') || host.endsWith('.net.ec');
+    return host.endsWith('.gob.ec') || host.endsWith('.net.ec') || host.endsWith('.edu.ec');
   } catch {
     return false;
   }

@@ -24,7 +24,7 @@ const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slu
 const todayLabel = formatHeaderDateEc(new Date());
 const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
-const whatsappDigestText = [
+const shareDigestText = [
   `*CHOLOFINO — El Austro en 2 minutos* (${todayLabel})`,
   '',
   ...digest.map(
@@ -42,7 +42,7 @@ const spokenSummaryText = digest
 
 <BaseLayout
   title="El Austro en 2 minutos y Radio Cholofino — Resumen diario"
-  description="Escucha la cola continua de noticias narradas de Cuenca y Azuay en Radio Cholofino o comparte las 5 noticias clave en WhatsApp."
+  description="Escucha la cola continua de noticias narradas de Cuenca y Azuay en Radio Cholofino o comparte el boletín diario sin rodeos."
   canonicalPath="/resumen-diario/"
   tickerItems={tickerItems}
   activeCategory="resumen"
@@ -70,12 +70,12 @@ const spokenSummaryText = digest
       <div class="mt-5 flex flex-wrap gap-2.5">
         <button
           type="button"
-          id="copyWaDigestBtn"
+          id="copyDigestBtn"
           data-track-event="digest_copy"
-          data-track-label="whatsapp_summary"
+          data-track-label="daily_summary"
           class="inline-flex items-center gap-2 rounded-xl bg-[#16a34a] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#15803d] cursor-pointer transition-colors"
         >
-          Copiar boletín para WhatsApp
+          Copiar boletín del día
         </button>
 
         <button
@@ -212,16 +212,16 @@ const spokenSummaryText = digest
     </div>
   </section>
 
-  <script is:inline define:vars={{ whatsappDigestText, spokenSummaryText, audioPlaylist }}>
+  <script is:inline define:vars={{ shareDigestText, spokenSummaryText, audioPlaylist }}>
     (function () {
-      var copyBtn = document.getElementById('copyWaDigestBtn');
+      var copyBtn = document.getElementById('copyDigestBtn');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(whatsappDigestText).then(function () {
-              copyBtn.textContent = 'Boletín copiado para pegar en WhatsApp';
+            navigator.clipboard.writeText(shareDigestText).then(function () {
+              copyBtn.textContent = 'Boletín copiado para compartir';
               setTimeout(function () {
-                copyBtn.textContent = 'Copiar boletín para WhatsApp';
+                copyBtn.textContent = 'Copiar boletín del día';
               }, 2600);
             });
           }

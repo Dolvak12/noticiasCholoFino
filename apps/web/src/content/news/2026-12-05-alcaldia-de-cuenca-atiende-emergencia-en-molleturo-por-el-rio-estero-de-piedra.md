@@ -31,7 +31,7 @@ factBox:
 citizenImpact: Los habitantes y transportistas que transitan hacia Molleturo deben circular con precaución ante la presencia continua de maquinaria pesada y trabajos de limpieza en la vía.
 locationLabel: Molleturo, Cuenca
 mapImage: /images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-map.webp
-imageCredit: "Gráfica editorial Cholofino · Fuente: Alcaldía de Cuenca"
+imageCredit: "Foto institucional: Alcaldía de Cuenca"
 facebookVideoUrl: https://www.facebook.com/reel/1151043501177197/
 videoPublished: true
 fbPostId: "1151043501177197"
