@@ -1,0 +1,322 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORY_LABELS, formatDateTimeEc } from '@cholofino/shared';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+function normalizeText(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function matchesBoard(
+  article: (typeof articles)[number],
+  pattern: RegExp
+): boolean {
+  const hay = normalizeText(
+    `${article.title} ${article.summary} ${article.locationLabel || ''} ${(article.tags || []).join(' ')}`
+  );
+  return pattern.test(hay);
+}
+
+const roadAlerts = articles
+  .filter((a) =>
+    matchesBoard(a, /\b(via|vial|molleturo|cajas|giron|pasaje|cuenca-azogues|sulupali|cierre|carretera|puente|autopista|derrumbe|deslizamiento)\b/)
+  )
+  .slice(0, 4);
+
+const waterPowerAlerts = articles
+  .filter((a) =>
+    matchesBoard(a, /\b(etapa|agua potable|alcantarillado|paute|mazar|energia|electric|centrosur|apagon|corte de luz|luz)\b/)
+  )
+  .slice(0, 4);
+
+const mobilityCityAlerts = articles
+  .filter((a) =>
+    matchesBoard(a, /\b(tranvia|emov|movilidad|transito|centro historico|municipio|alcaldia|parque calderon|patrimonio|seguridad)\b/)
+  )
+  .slice(0, 4);
+
+const healthServicesAlerts = articles
+  .filter((a) =>
+    matchesBoard(a, /\b(salud|hospital|iess|sri|ecu 911|ecu911|discapacidad|empleo|feria|turismo|nino viajero)\b/)
+  )
+  .slice(0, 4);
+
+const boards = [
+  {
+    id: 'vias',
+    badge: 'Vialidad y carreteras',
+    title: 'Vías de Cuenca y el Azuay',
+    subtitle: 'Cuenca–Molleturo–El Empalme, Cuenca–Girón–Pasaje, Gualaceo y red vial estatal.',
+    color: 'border-amber-500/40',
+    accentText: 'text-amber-500',
+    items: roadAlerts,
+    tagHref: '/tema/vialidad/',
+  },
+  {
+    id: 'servicios',
+    badge: 'Agua y energía',
+    title: 'Agua potable (ETAPA) y Energía (Paute / Centrosur)',
+    subtitle: 'Trabajos programados en redes de agua potable, caudales hidroeléctricos y servicio eléctrico.',
+    color: 'border-sky-500/40',
+    accentText: 'text-sky-500',
+    items: waterPowerAlerts,
+    tagHref: '/tema/etapa/',
+  },
+  {
+    id: 'movilidad',
+    badge: 'Ciudad y movilidad',
+    title: 'Tranvía, tránsito y ordenanza municipal',
+    subtitle: 'Operación del Tranvía de Cuenca, controles de tránsito y disposiciones municipales.',
+    color: 'border-emerald-500/40',
+    accentText: 'text-emerald-500',
+    items: mobilityCityAlerts,
+    tagHref: '/tema/tranvia/',
+  },
+  {
+    id: 'tramites',
+    badge: 'Salud y trámites',
+    title: 'Salud, seguridad y trámites ciudadanos',
+    subtitle: 'Alertas ECU 911, jornadas ciudadanas, servicios del SRI e información práctica local.',
+    color: 'border-rose-500/40',
+    accentText: 'text-rose-500',
+    items: healthServicesAlerts,
+    tagHref: '/actualidad/',
+  },
+];
+
+const directory = [
+  {
+    entity: 'ECU 911 Austro',
+    channel: 'Teléfono 911',
+    detail: 'Emergencias viales, accidentes, rescates y reporte de deslizamientos en tiempo real.',
+  },
+  {
+    entity: 'ETAPA EP Cuenca',
+    channel: 'Call center 100 · etapa.net.ec',
+    detail: 'Consulta de cortes programados de agua potable, roturas de tubería y planillas.',
+  },
+  {
+    entity: 'Empresa Eléctrica Centrosur',
+    channel: 'Teléfono 136 · centrosur.gob.ec',
+    detail: 'Horarios de mantenimiento eléctrico, reportes de fallas por alimentador y alumbrado.',
+  },
+  {
+    entity: 'EMOV EP y Tranvía Cuenca',
+    channel: 'emov.gob.ec · tranvia.cuenca.gob.ec',
+    detail: 'Estado de cierres viales urbanos, operativos de movilidad y horarios de operación del tranvía.',
+  },
+];
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cómo consultar el estado de la vía Cuenca–Molleturo–El Empalme y carreteras del Azuay hoy?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'En la sección Vialidad de Cholofino Cuenca Hoy agrupamos los últimos boletines de ECU 911, Secretaría de Gestión de Riesgos, MTOP y Prefectura del Azuay sobre cierres parciales, habilitaciones y rutas alternas.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde verificar cortes programados de agua potable de ETAPA EP en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Puedes revisar las alertas de ETAPA EP publicadas en Cholofino y confirmar sectores afectados o reconexiones llamando a la línea gratuita 100 o en el portal oficial etapa.net.ec.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo revisar mantenimientos o cortes de luz de Centrosur en Cuenca y Azuay?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Para reportar fallas o consultar horarios por alimentador en Azuay, Cañar y Morona Santiago, llama al 136 de Centrosur o ingresa a centrosur.gob.ec; aquí resumimos además los avisos oficiales de alto impacto.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo enviar un reporte vial, foto o denuncia ciudadana a Cholofino Noticias?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Puedes escribir directo por Messenger de Facebook (Cholofino Noticias) o vía Telegram (@CholofinoSoporteBot) indicando el sector exacto, la hora y si deseas reserva de tu nombre.',
+      },
+    },
+  ],
+};
+const pageUrl = `${siteBase}/cuenca-hoy/`;
+const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
+const fbMessengerUrl = 'https://m.me/1540779625777323';
+const tgBotUrl = 'https://t.me/CholofinoSoporteBot?start=cuenca_hoy';
+---
+
+<BaseLayout
+  title="Cuenca Hoy: vías, agua ETAPA, energía y servicios en Azuay — Cholofino"
+  description="Monitor diario de servicio ciudadano para Cuenca y Azuay: estado de la vía Cuenca–Molleturo, cortes de agua ETAPA EP, energía Centrosur/Paute, Tranvía y directorio oficial."
+  canonicalPath="/cuenca-hoy/"
+  activeCategory="cuenca-hoy"
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Cuenca Hoy', path: '/cuenca-hoy/' },
+  ]}
+  extraSchemas={[faqSchema]}
+>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-6 sm:pt-8">
+    <div class="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[#0b1120] via-[#111c33] to-[#1f1215] p-6 sm:p-8 text-white shadow-md">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full bg-red-600/20 border border-red-400/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-red-300">
+            Servicio ciudadano · Cuenca y Azuay
+          </span>
+          <h1 class="font-editorial mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Cuenca Hoy: vías, agua ETAPA, energía y movilidad
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Tablero actualizado con las últimas alertas oficiales para planificar tu día en Cuenca y el Austro: cierres viales, trabajos en redes de agua, estado hidroeléctrico y canales directos de verificación.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href={fbPageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="fb_follow_click"
+            data-track-label="cuenca_hoy_hero"
+            class="inline-flex items-center justify-center rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1464d2] transition-colors"
+          >
+            Seguir en Facebook →
+          </a>
+          <a
+            href={fbMessengerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="messenger_tip_click"
+            data-track-label="cuenca_hoy_hero"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:border-white transition-colors"
+          >
+            Reportar novedad
+          </a>
+          <a
+            href={tgBotUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="telegram_channel_click"
+            data-track-label="cuenca_hoy_hero"
+            class="inline-flex items-center justify-center rounded-xl bg-[#229ED9] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#0077b5] transition-colors"
+          >
+            Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Tableros dinámicos de servicio ciudadano -->
+    <div class="mt-7 grid gap-6 lg:grid-cols-2">
+      {boards.map((board) => (
+        <section class={`rounded-2xl border ${board.color} bg-[var(--surface)] p-5 shadow-sm`}>
+          <div class="flex items-start justify-between gap-3 border-b border-[var(--border)] pb-3.5">
+            <div>
+              <span class={`text-[11px] font-extrabold uppercase tracking-wider ${board.accentText}`}>
+                {board.badge}
+              </span>
+              <h2 class="font-editorial mt-1 text-xl font-extrabold text-[var(--ink)]">
+                {board.title}
+              </h2>
+              <p class="mt-1 text-xs text-[var(--muted)]">{board.subtitle}</p>
+            </div>
+            <a
+              href={board.tagHref}
+              class="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 text-xs font-bold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            >
+              Ver todo →
+            </a>
+          </div>
+
+          {board.items.length > 0 ? (
+            <ul class="mt-4 divide-y divide-[var(--border)]">
+              {board.items.map((item) => (
+                <li class="py-3 first:pt-0 last:pb-0">
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted)]">
+                    <span class="font-bold uppercase text-[var(--accent)]">
+                      {CATEGORY_LABELS[item.category]}
+                    </span>
+                    <span>·</span>
+                    <span>{item.zone}</span>
+                    <span>·</span>
+                    <time datetime={item.publishedAt}>{formatDateTimeEc(item.publishedAt)}</time>
+                  </div>
+                  <a
+                    href={`/noticias/${item.slug}/`}
+                    class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)] leading-snug transition-colors"
+                  >
+                    {item.title}
+                  </a>
+                  <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)] line-clamp-2">
+                    {item.summary}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-4 text-sm text-[var(--muted)]">
+              Sin alertas recientes en esta categoría. Consulta la portada o repórtanos si detectas una novedad en tu sector.
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <!-- Directorio oficial de consulta rápida en Cuenca -->
+    <section
+      aria-label="Directorio oficial de consulta en Cuenca"
+      class="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6"
+    >
+      <h2 class="font-editorial border-l-4 border-[var(--accent)] pl-3 text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-[var(--ink)]">
+        Canales oficiales de verificación en Cuenca
+      </h2>
+      <p class="mt-2 text-xs sm:text-sm text-[var(--ink-soft)]">
+        Guarda estos números y portales institucionales para contrastar reportes de vías, agua y energía eléctrica directamente con la entidad competente.
+      </p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {directory.map((d) => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">{d.entity}</p>
+            <p class="mt-1 font-bold text-sm text-[var(--ink)]">{d.channel}</p>
+            <p class="mt-1.5 text-xs text-[var(--ink-soft)] leading-relaxed">{d.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes locales (indexable en Google / IA) -->
+    <section class="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <h2 class="font-editorial border-l-4 border-[var(--accent)] pl-3 text-xl font-extrabold uppercase tracking-tight text-[var(--ink)]">
+        Preguntas frecuentes sobre movilidad y servicios en Cuenca
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {faqSchema.mainEntity.map((q) => (
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4">
+            <h3 class="font-bold text-sm text-[var(--ink)]">{q.name}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
+              {q.acceptedAnswer.text}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-[11px] text-[var(--muted)]">
+        URL directa de monitoreo: {pageUrl}
+      </p>
+    </section>
+  </section>
+</BaseLayout>

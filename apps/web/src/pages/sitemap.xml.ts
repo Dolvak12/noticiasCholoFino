@@ -31,6 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const staticPaths = [
     '/',
+    '/cuenca-hoy/',
     '/resumen-diario/',
     '/marca/',
     '/envivo/',
@@ -58,7 +59,7 @@ export const GET: APIRoute = async ({ site }) => {
     .map(
       (p) => `  <url>
     <loc>${escapeXml(`${baseUrl}${p}`)}</loc>
-    <priority>${p === '/' ? '1.0' : '0.8'}</priority>
+    <priority>${p === '/' ? '1.0' : p === '/cuenca-hoy/' ? '0.9' : '0.8'}</priority>
   </url>`
     )
     .join('\n');

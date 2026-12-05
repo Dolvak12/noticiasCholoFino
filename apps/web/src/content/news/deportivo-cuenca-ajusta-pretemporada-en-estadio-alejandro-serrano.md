@@ -32,3 +32,11 @@ Deportivo Cuenca cerró la primera etapa de evaluaciones médicas y definió su 
 El cuerpo técnico prioriza la recuperación muscular de los titulares y ha integrado a cuatro jugadores de las divisiones formativas para disputar amistosos de preparación frente a clubes de la zona austral.
 
 La dirigencia adelantó que en las próximas semanas publicará el esquema de abonos para la hinchada morlaca, manteniendo tarifas diferenciadas para socios activos y localidades populares.
+
+## Evaluación médica y proyección del plantel
+
+Durante estas jornadas iniciales, el cuerpo médico y el área física monitorean las cargas de trabajo individuales para reducir el riesgo de lesiones musculares antes de los partidos comprobatorios y el arranque oficial de la competencia nacional.
+
+## Información oficial para socios e hinchas
+
+El club comunicará fechas de venta de abonos, horarios de partidos amistosos y novedades de plantilla a través de deportivocuenca.com y sus canales oficiales, donde los aficionados también pueden verificar el estado de su membresía activa y acceso a las distintas localidades del estadio.

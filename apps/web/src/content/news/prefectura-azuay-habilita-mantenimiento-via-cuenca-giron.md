@@ -32,3 +32,11 @@ Equipos viales del Gobierno Provincial del Azuay iniciaron limpieza de derrumbes
 La dirección de infraestructura informó que las lluvias de los últimos días saturaron taludes y taponaron pasos de agua, por lo que se priorizó el tránsito de buses intercantonales y camiones con productos lácteos y agrícolas.
 
 Las autoridades cantonales y parroquiales coordinan señalización preventiva en los tramos con maquinaria activa y pidieron circular con precaución en horas de neblina.
+
+## Impacto en el transporte intercantonal y agrícola
+
+Mantener despejadas las cunetas y alcantarillas evita empozamientos y erosiones mayores en la calzada, resguardando la conectividad diaria de viajeros, estudiantes y productores que movilizan leche y alimentos hacia los mercados de Cuenca.
+
+## Recomendaciones antes de viajar por el Azuay
+
+Los conductores deben reducir la velocidad en zonas de neblina densa o taludes húmedos, respetar el paso alternado donde operan cuadrillas viales y verificar alertas actualizadas en azuay.gob.ec o a través del servicio de emergencias 911 antes de emprender recorridos intercantonales hacia Girón, Santa Isabel o el sur provincial.

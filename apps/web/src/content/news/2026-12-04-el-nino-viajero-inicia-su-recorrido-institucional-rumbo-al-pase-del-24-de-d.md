@@ -50,3 +50,7 @@ Este lunes 7 de diciembre la imagen estará en las instalaciones de Diario El Me
 ## Contexto ciudadano
 
 Las festividades religiosas culminarán con las tradicionales vísperas programadas para el miércoles 23 de diciembre, las cuales iniciarán a las 17:00 en las calles Presidente Córdova y Estévez de Toral. La programación festiva incluirá danzas, comparsas, bandas de pueblo y la tradicional quema de castillos.
+
+## Recomendaciones para los asistentes
+
+Quienes acudan a los recibimientos institucionales o planifiquen asistir al Pase del 24 de diciembre deben considerar que las vías cercanas a la Calle Bolívar y al Parque Calderón registran cierres temporales de tránsito y alta afluencia peatonal. Se sugiere utilizar transporte público o el Tranvía de Cuenca hacia el centro y revisar con anticipación los comunicados municipales de movilidad.

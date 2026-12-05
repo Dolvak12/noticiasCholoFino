@@ -69,6 +69,7 @@ while true; do
     LAST_WAS_VIDEO=0
   fi
   npm run validate || echo "WARN: validate devolvio error"
+  find /app/apps/pipeline/out/videos -type f -name '*.mp4' -mtime +7 -delete 2>/dev/null || true
 
   mkdir -p apps/web/public/audio/news
   git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json

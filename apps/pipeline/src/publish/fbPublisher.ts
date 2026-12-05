@@ -166,10 +166,70 @@ export interface FacebookVideoPublishResult {
   dryRunPayload?: Record<string, unknown>;
 }
 
+async function publishNativeFacebookReel(
+  pageId: string,
+  pageToken: string,
+  graphVersion: string,
+  videoBytes: Buffer,
+  fullDescription: string
+): Promise<{ videoId: string; videoUrl: string }> {
+  const startForm = new URLSearchParams();
+  startForm.set('upload_phase', 'start');
+  startForm.set('access_token', pageToken);
+
+  const startRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
+    { method: 'POST', signal: AbortSignal.timeout(15000), body: startForm }
+  );
+  if (!startRes.ok) {
+    throw new Error(`Meta /video_reels start HTTP ${startRes.status}: ${await startRes.text()}`);
+  }
+
+  const startJson = (await startRes.json()) as { video_id?: string; upload_url?: string };
+  if (!startJson.video_id || !startJson.upload_url) {
+    throw new Error('Meta /video_reels start no devolvió video_id ni upload_url');
+  }
+
+  const uploadRes = await fetch(startJson.upload_url, {
+    method: 'POST',
+    signal: AbortSignal.timeout(45000),
+    headers: {
+      Authorization: `OAuth ${pageToken}`,
+      offset: '0',
+      file_size: String(videoBytes.length),
+      'Content-Type': 'application/octet-stream',
+    },
+    body: new Uint8Array(videoBytes),
+  });
+  if (!uploadRes.ok) {
+    throw new Error(`Meta /video_reels upload HTTP ${uploadRes.status}: ${await uploadRes.text()}`);
+  }
+
+  const finishForm = new URLSearchParams();
+  finishForm.set('upload_phase', 'finish');
+  finishForm.set('video_id', startJson.video_id);
+  finishForm.set('video_state', 'PUBLISHED');
+  finishForm.set('description', fullDescription);
+  finishForm.set('access_token', pageToken);
+
+  const finishRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
+    { method: 'POST', signal: AbortSignal.timeout(20000), body: finishForm }
+  );
+  if (!finishRes.ok) {
+    throw new Error(`Meta /video_reels finish HTTP ${finishRes.status}: ${await finishRes.text()}`);
+  }
+
+  return {
+    videoId: startJson.video_id,
+    videoUrl: `https://www.facebook.com/reel/${encodeURIComponent(startJson.video_id)}/`,
+  };
+}
+
 /**
  * Sube un video MP4 propio (9:16 con voz en off) a la Página de Facebook
- * vía Meta Graph API directo (si hay FB_PAGE_TOKEN) o puente automático
- * GitHub Releases + Zapier Webhook (`ZAPIER_VIDEO_WEBHOOK_URL`).
+ * vía Meta Graph API directo (Nivel 1A: Reel nativo /video_reels -> Nivel 1B: /videos)
+ * o puente automático GitHub Releases + Zapier Webhook (`ZAPIER_VIDEO_WEBHOOK_URL`, Nivel 2).
  */
 export async function publishVideoToFacebookPage(
   input: FacebookVideoPublishInput
@@ -189,7 +249,7 @@ export async function publishVideoToFacebookPage(
       published: false,
       dryRunPayload: {
         mode: 'dry-run',
-        videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/videos`,
+        videoEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/video_reels`,
         zapierWebhookConfigured: Boolean(zapierVideoWebhook),
         videoPath: input.videoPath,
         title: input.title,
@@ -202,28 +262,48 @@ export async function publishVideoToFacebookPage(
   if (pageId && pageToken) {
     try {
       const videoBytes = readFileSync(input.videoPath);
-      const form = new FormData();
-      form.append('source', new Blob([videoBytes], { type: 'video/mp4' }), 'cholofino-noticia.mp4');
-      form.append('title', input.title.slice(0, 200));
-      form.append('description', fullDescription);
-      form.append('access_token', pageToken);
+      let videoId: string | undefined;
+      let videoUrl: string | undefined;
 
-      const res = await fetch(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
-        { method: 'POST', body: form }
-      );
+      // Nivel 1A: Reel nativo (/video_reels) para máximo alcance orgánico hacia no-seguidores
+      try {
+        const reelRes = await publishNativeFacebookReel(
+          pageId,
+          pageToken,
+          graphVersion,
+          videoBytes,
+          fullDescription
+        );
+        videoId = reelRes.videoId;
+        videoUrl = reelRes.videoUrl;
+        console.log(`[Facebook Reel] Nivel 1A (/video_reels) publicado: ${videoUrl}`);
+      } catch (reelErr) {
+        console.warn(
+          `[Facebook Reel] Nivel 1A (/video_reels) falló (${(reelErr as Error).message}); cayendo a Nivel 1B (/videos)...`
+        );
 
-      if (!res.ok) {
-        throw new Error(`Meta Graph API /videos HTTP ${res.status}: ${await res.text()}`);
+        const form = new FormData();
+        form.append('source', new Blob([videoBytes], { type: 'video/mp4' }), 'cholofino-noticia.mp4');
+        form.append('title', input.title.slice(0, 200));
+        form.append('description', fullDescription);
+        form.append('access_token', pageToken);
+
+        const res = await fetch(
+          `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
+          { method: 'POST', body: form }
+        );
+
+        if (!res.ok) {
+          throw new Error(`Meta Graph API /videos HTTP ${res.status}: ${await res.text()}`);
+        }
+
+        const json = (await res.json()) as { id?: string };
+        if (!json.id) {
+          throw new Error('Meta Graph API no devolvió id al subir el video');
+        }
+        videoId = json.id;
+        videoUrl = `https://www.facebook.com/${encodeURIComponent(pageId)}/videos/${encodeURIComponent(videoId)}/`;
       }
-
-      const json = (await res.json()) as { id?: string };
-      const videoId = json.id;
-      if (!videoId) {
-        throw new Error('Meta Graph API no devolvió id al subir el video');
-      }
-
-      const videoUrl = `https://www.facebook.com/${encodeURIComponent(pageId)}/videos/${encodeURIComponent(videoId)}/`;
 
       const commentForm = new URLSearchParams();
       commentForm.set('message', commentText);

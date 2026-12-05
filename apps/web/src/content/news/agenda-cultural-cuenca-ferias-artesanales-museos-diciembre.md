@@ -32,3 +32,11 @@ La Dirección de Cultura de Cuenca presentó el calendario de exposiciones, reci
 El Centro Interamericano de Artesanías y Artes Populares (CIDAP) y las casas patrimoniales del Barranco recibirán a talleres de cerámica, tejido en paja toquilla y joyería local con ingreso libre durante los fines de semana.
 
 La programación completa incluye recorridos nocturnos guiados por museos municipales, cuyo registro previo se realiza sin costo en los puntos de información turística del Parque Calderón.
+
+## Espacios abiertos y circuitos en el Centro Histórico
+
+Las actividades se concentran en torno al Centro Histórico y el eje del río Tomebamba, facilitando que familias cuencanas y turistas recorran a pie galerías, exposiciones permanentes y muestras de oficios tradicionales durante jornadas diurnas y de fin de semana.
+
+## Cómo consultar horarios y reservas
+
+Antes de asistir, se sugiere confirmar disponibilidad de cupos y horarios específicos en cultura.cuenca.gob.ec o en las redes oficiales de la Dirección Municipal de Cultura, especialmente para los recorridos guiados con aforo limitado y presentaciones musicales al aire libre.

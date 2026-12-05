@@ -33,3 +33,11 @@ Las personas con discapacidad en Cuenca todavía enfrentan dificultades para mov
 El informe señala que existe una diferencia entre los registros municipales y las cifras del último censo del INEC, lo que apunta a un posible subregistro de este sector poblacional en la ciudad.
 
 Como iniciativa local, la Cafetería Inclusiva ofrece capacitación a jóvenes con discapacidad, aunque el proyecto afronta limitaciones al no contar todavía con un espacio propio para funcionar como un establecimiento abierto al público.
+
+## Brechas de accesibilidad y registro local
+
+Especialistas y organizaciones locales señalan que contar con un registro actualizado y homologado permite planificar mejor las adaptaciones en aceras, transporte público, semáforos sonoros y edificios de atención ciudadana en Cuenca y sus parroquias urbanas.
+
+## Canales de apoyo e inserción laboral
+
+Quienes busquen información sobre programas de formación, acreditación o inclusión laboral en el cantón pueden acercarse a las ventanillas de atención social del Municipio de Cuenca, el Consejo Cantonal de Protección de Derechos o la Red Socio Empleo, y reportar barreras arquitectónicas mediante los canales municipales habilitados.

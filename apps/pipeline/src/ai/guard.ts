@@ -37,7 +37,7 @@ const BUREAUCRATIC_BOILERPLATE_REGEX =
   /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa|resoluciones de delegacion|delegacion administrativa|procesos? de contratacion|actas de sesion ordinaria|convocatoria a concurso de meritos|infima cuantia)\b/i;
 
 const PROMOTIONAL_ADVERTORIAL_REGEX =
-  /\b(campana navidena|black friday|cyber monday|sorteo promocional|dinamica promocional|promocion imperdible|descuentos? de hasta|lanza su nueva coleccion|presenta su nueva linea|publinota|contenido patrocinado|etafashion|de prati|el minuto dorado|gana premios comprando|cupones de descuento)\b/i;
+  /\b(campana navidena|black friday|cyber monday|sorteo promocional|dinamica promocional|promocion imperdible|descuentos? de hasta|lanza su nueva coleccion|presenta su nueva linea|publinota|contenido patrocinado|etafashion|de prati|el minuto dorado|gana premios comprando|cupones de descuento|vertiv|centros? de datos|huella de calidad|reposteria|recetas? de fin de ano|presenta tecnologia|premio empresarial|publirreportaje|gastronomia de fin de ano)\b/i;
 
 const FB_ENGAGEMENT_BAIT_PATTERNS: RegExp[] = [
   /dale\s+like\s+si/i,
@@ -102,17 +102,20 @@ export function isCuencaAzuayOrHighImpact(raw: {
     };
   }
 
+  const norm = normalizeForMatch(text);
+  const explicitLocalMatches = norm.match(CUENCA_STRONG_TERMS);
+  const explicitLocalHits = explicitLocalMatches ? explicitLocalMatches.length : 0;
+  if (OTHER_CITY_HYPERLOCAL_REGEX.test(norm) && explicitLocalHits === 0) {
+    return { accepted: false, localScore: 0, reason: 'Nota hiperlocal de otra ciudad fuera del Azuay' };
+  }
+
   const localScore = scoreCuencaAzuayRelevance(text, raw.defaultZone);
-  if (localScore >= 2) {
+  if (explicitLocalHits > 0 || localScore >= 2) {
     return { accepted: true, localScore };
   }
 
   if (!isEcuadorRelevant(text) && raw.sourceType !== 'official') {
     return { accepted: false, localScore, reason: 'Nota internacional fuera de Ecuador' };
-  }
-
-  if (OTHER_CITY_HYPERLOCAL_REGEX.test(normalizeForMatch(text))) {
-    return { accepted: false, localScore, reason: 'Nota hiperlocal de otra ciudad fuera del Azuay' };
   }
 
   if (isHighImpactNational(text)) {
@@ -155,8 +158,14 @@ export function evaluateEditorialGuard(
     }
   }
 
-  if (fullText.length < 180) {
-    return { approved: false, reason: 'Contenido demasiado corto (regla anti-thin)' };
+  const bodyText = [
+    ...article.bodyParagraphs,
+    ...(article.sections || []).flatMap((s) => s.paragraphs),
+  ].join(' ');
+  const bodyWords = bodyText.trim().split(/\s+/).filter(Boolean).length;
+
+  if (fullText.length < 180 || bodyWords < 160) {
+    return { approved: false, reason: 'Contenido demasiado corto (<160 palabras, regla anti-thin)' };
   }
 
   if (raw.sourceType !== 'official' && !isEcuadorRelevant(fullText)) {

@@ -32,3 +32,11 @@ La empresa municipal ETAPA EP comunicó que ejecutará calibración de válvulas
 Las cuadrillas trabajarán entre las 23:00 y las 04:00 para reducir el impacto en hogares y locales comerciales. Durante ese lapso podría registrarse baja presión momentánea en zonas altas de Ricaurte y Ochoa León.
 
 ETAPA recordó a los moradores que el servicio recuperará su caudal habitual antes del amanecer y habilitó la línea 100 para reportar fugas puntuales tras la maniobra.
+
+## Qué sectores deben tomar precauciones
+
+Las viviendas ubicadas en partes elevadas de Ricaurte, Ochoa León y sectores aledaños podrían notar disminución temporal de presión o ligera turbiedad inicial al restablecerse la red; por ello se aconseja almacenar agua limpia suficiente para necesidades básicas nocturnas y dejar correr el grifo unos instantes si fuese necesario.
+
+## Canales oficiales de consulta y reportes
+
+Si después del horario previsto persiste falta de agua o baja presión anormal en un barrio específico, los usuarios pueden comunicarse directamente con ETAPA EP marcando la línea gratuita 100 o verificando los comunicados actualizados en etapa.net.ec antes de reportar incidencias domiciliarias.

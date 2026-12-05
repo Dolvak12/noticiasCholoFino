@@ -32,3 +32,11 @@ El Ministerio de Energía y Minas informó que las lluvias registradas en la ver
 De acuerdo con el reporte técnico del Operador Nacional de Electricidad (CENACE), la mayor disponibilidad hidráulica facilita el despacho continuo del sistema interconectado y disminuye el consumo de combustibles importados en centrales térmicas.
 
 Las autoridades energéticas señalaron que mantendrán el monitoreo hidrológico diario en la cuenca del río Paute durante las próximas semanas para planificar el cierre de año con reservas estables.
+
+## Importancia del complejo Paute para el Austro y el país
+
+El sistema integrado en la cuenca del Paute abastece una porción relevante de la generación hidroeléctrica nacional, por lo que la recuperación sostenida de sus caudales reduce la vulnerabilidad operativa frente a picos de demanda comercial y residencial.
+
+## Dónde verificar reportes eléctricos en Cuenca
+
+Ante eventuales mantenimientos programados o novedades por alimentador en Azuay, Cañar y Morona Santiago, los usuarios pueden verificar los avisos vigentes directamente en recursosyenergia.gob.ec o consultar con Empresa Eléctrica Centrosur llamando a la línea 136.

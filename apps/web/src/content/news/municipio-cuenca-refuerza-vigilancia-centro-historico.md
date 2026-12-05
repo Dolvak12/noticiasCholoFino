@@ -32,3 +32,11 @@ El Consejo de Seguridad Ciudadana de Cuenca puso en marcha una nueva ronda de vi
 El operativo combina recorridos a pie de la Guardia Ciudadana con monitoreo en tiempo real de doce cámaras enlazadas a la sala espejo del ECU-911. Los controles se concentran entre las 18:00 y la medianoche, especialmente de jueves a domingo.
 
 Comerciantes de la Calle Larga y del sector de San Sebastián confirmaron que el municipio habilitó botones de alerta conectados directamente con las patrullas del distrito centro.
+
+## Cobertura nocturna y respuesta coordinada
+
+La articulación entre los recorridos preventivos en calle y el enlace de videovigilancia permite reducir los tiempos de despacho ante incidentes menores, aglomeraciones o emergencias médicas en zonas turísticas y paradas de mayor afluencia nocturna.
+
+## Líneas de auxilio para ciudadanos y visitantes
+
+Frente a cualquier emergencia o situación de riesgo en espacios públicos del Centro Histórico o barrios cercanos, la ciudadanía debe reportar de inmediato al 911 del ECU 911 Austro o acudir al personal uniformado de la Guardia Ciudadana desplegado en el sector.

@@ -32,3 +32,11 @@ La Unidad Ejecutora del Proyecto Tranvía informó que más de 50.000 usuarios u
 Las estaciones con mayor movimiento fueron Parque Calderón, 9 de Octubre y Feria Libre. Según el reporte operativo, el intervalo entre trenes se redujo a seis minutos en las franjas de la tarde para evitar aglomeraciones en los andenes.
 
 La dirección técnica señaló que mantendrá el esquema de frecuencias reforzadas para los feriados de fin de año e instó a los pasajeros a recargar con anticipación su tarjeta electrónica en los puntos autorizados.
+
+## Movilidad eficiente hacia el Centro Histórico
+
+El uso sostenido del sistema tranviario contribuye a descongestionar el tránsito vehicular en calles céntricas durante eventos de alta convocatoria, ofreciendo tiempos de viaje previsibles entre el sur, el centro y la zona norte de la ciudad.
+
+## Consejos prácticos para usuarios del Tranvía
+
+Quienes utilicen el servicio pueden adquirir o recargar su tarjeta en las máquinas de cada parada o en los puntos de venta habilitados, validar su pasaje antes de abordar y consultar horarios actualizados y avisos operativos en tranvia.cuenca.gob.ec.

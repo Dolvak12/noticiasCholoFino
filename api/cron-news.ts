@@ -49,7 +49,7 @@ const OTHER_CITY_LOCAL_REGEX =
   /\b(en quito|municipio de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en portoviejo)\b/i;
 
 const BOILERPLATE_CRON_REGEX =
-  /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa nro|actas de sesion ordinaria|infima cuantia)\b/i;
+  /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa nro|actas de sesion ordinaria|infima cuantia|vertiv|centros? de datos|huella de calidad|reposteria|publirreportaje|publinota|etafashion|de prati|sorteo promocional|premio empresarial)\b/i;
 
 function normalizeMatch(text: string): string {
   return text
@@ -73,9 +73,11 @@ function isCronCandidateAllowed(title: string, body: string, defaultZone: string
   const combined = `${title} ${body.slice(0, 800)}`;
   const norm = normalizeMatch(combined);
   if (BOILERPLATE_CRON_REGEX.test(norm)) return false;
-  if (scoreLocalRelevance(title, body, defaultZone) >= 2) return true;
+  const explicitLocalMatches = norm.match(CUENCA_AZUAY_REGEX);
+  const explicitLocalHits = explicitLocalMatches ? explicitLocalMatches.length : 0;
+  if (OTHER_CITY_LOCAL_REGEX.test(norm) && explicitLocalHits === 0) return false;
+  if (explicitLocalHits > 0 || scoreLocalRelevance(title, body, defaultZone) >= 2) return true;
   if (!isEcuadorRelevant(combined)) return false;
-  if (OTHER_CITY_LOCAL_REGEX.test(norm)) return false;
   return HIGH_IMPACT_EC_REGEX.test(norm);
 }
 
