@@ -1,29 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Fiscal%C3%ADa_General_del_Estado%2C_Ecuador_pic_1.jpg/1280px-Fiscal%C3%ADa_General_del_Estado%2C_Ecuador_pic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-04T21:56:48.602Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Fiscal%C3%ADa_General_del_Estado%2C_Ecuador_pic_4.jpg/1280px-Fiscal%C3%ADa_General_del_Estado%2C_Ecuador_pic_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-04T21:56:48.602Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Fiscal%C3%ADa_General_del_Estado%2C_Ecuador_pic_5.jpg/1280px-Fiscal%C3%ADa_General_del_Estado%2C_Ecuador_pic_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-04T21:56:48.602Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kathmandu_Rangasaala%28Football_Stadium%29_%281%29.JPG/1280px-Kathmandu_Rangasaala%28Football_Stadium%29_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-04T22:19:53.117Z"
-  },
-  {
-    "key": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Dasarath_Rangasala_Stadium%2C_Nepal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "usedAt": "2026-12-04T22:19:53.117Z"
-  },
-  {
-    "key": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Dasarath_Rangasala_Stadium%2C_tripureshor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "usedAt": "2026-12-04T22:19:53.117Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Quito_as_from_panecillo_Basilica.jpg/1280px-Quito_as_from_panecillo_Basilica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T01:04:21.567Z"
   },
@@ -118,5 +94,29 @@
   {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Power_Line_Right_of_Way_in_Weldon_Brook_WMA_-_panoramio.jpg/1280px-Power_Line_Right_of_Way_in_Weldon_Brook_WMA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T03:02:10.469Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Interior_of_the_library_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/1280px-Interior_of_the_library_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T11:01:07.732Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/1280px-Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T11:01:07.732Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg/1280px-Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T11:01:07.732Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Cuenca_Ecuador_Catedral_Nueva_01.jpg/1280px-Cuenca_Ecuador_Catedral_Nueva_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T11:01:54.407Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Cuenca_Ecuador_Catedral_Nueva_02.jpg/1280px-Cuenca_Ecuador_Catedral_Nueva_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T11:01:54.407Z"
+  },
+  {
+    "key": "local:2026-12-04-cne-inicia-audiencia-publica-de-escrutinios-para-revisar-actas-del-cpccs-cover.webp",
+    "usedAt": "2026-12-05T11:01:54.407Z"
   }
 ]
