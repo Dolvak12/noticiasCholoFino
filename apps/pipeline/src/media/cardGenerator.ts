@@ -44,6 +44,14 @@ const CATEGORY_ACCENT: Record<string, string> = {
   Cultura: '#b45309',
 };
 
+function cleanEditorialText(str: string): string {
+  return String(str || '')
+    .replace(/[→➔➜]/g, '>>')
+    .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
  * Generador editorial 100% open source (Satori + Resvg + Sharp).
  * - Portada Web (1200x675 WebP): fotografía real limpia sin texto duplicado.
@@ -65,6 +73,9 @@ export class EditorialCardGenerator implements MediaProvider {
     publishedLabel: string;
     preserveExistingCover?: boolean;
     sourcePhotoOverride?: string;
+    keyPoints?: string[];
+    factBox?: Array<{ label: string; value: string }>;
+    carouselOutDir?: string;
   }): Promise<GeneratedMediaAssets> {
     const fonts = loadEditorialFonts();
     const outDir = resolve(this.webPublicDir, 'images/news');
@@ -579,6 +590,320 @@ export class EditorialCardGenerator implements MediaProvider {
       .jpeg({ quality: 84, mozjpeg: true })
       .toFile(storyCardAbsolutePath);
 
+    // 4. Láminas 2, 3 y 4 de Carrusel Facebook (1080x1350 JPEG) fuera de apps/web/public para no inflar el repo
+    let carouselAbsolutePaths: string[] | undefined;
+    const cleanKeys = (input.keyPoints || []).map((k) => cleanEditorialText(k)).filter(Boolean);
+    if (cleanKeys.length >= 2) {
+      const carouselDir =
+        input.carouselOutDir || resolve(this.webPublicDir, '../../pipeline/out/tmp-carousel');
+      if (!existsSync(carouselDir)) mkdirSync(carouselDir, { recursive: true });
+
+      const slideSpecs: Array<{
+        num: string;
+        header: string;
+        body: string;
+        fact?: { label: string; value: string };
+        debate?: string;
+        footer: string;
+      }> = [
+        {
+          num: '01',
+          header: `CHOLOFINO · CLAVE 01`,
+          body: cleanKeys[0],
+          footer: 'Desliza para continuar >> (2/4)',
+        },
+        {
+          num: '02',
+          header: `CHOLOFINO · CLAVE 02`,
+          body: cleanKeys[1],
+          fact: input.factBox?.[0]
+            ? {
+                label: cleanEditorialText(input.factBox[0].label),
+                value: cleanEditorialText(input.factBox[0].value),
+              }
+            : undefined,
+          footer: 'Desliza para ver el cierre >> (3/4)',
+        },
+        {
+          num: '03',
+          header: `CHOLOFINO · CLAVE 03 Y DEBATE`,
+          body: cleanKeys[2] || cleanEditorialText(input.summary),
+          debate: '¿Cómo se vive esto en tu sector de Cuenca? Te leemos en comentarios.',
+          footer: 'Nota completa en el primer comentario · Síguenos (4/4)',
+        },
+      ];
+
+      const extraSlides: string[] = [];
+      for (let idx = 0; idx < slideSpecs.length; idx++) {
+        const spec = slideSpecs[idx];
+        const slidePath = resolve(carouselDir, `${input.slug}-slide-${idx + 2}.jpg`);
+        const slideSvg = await satori(
+          {
+            type: 'div',
+            props: {
+              style: {
+                width: '1080px',
+                height: '1350px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                padding: '64px 64px 58px',
+                backgroundColor: '#0b1120',
+                color: '#f8fafc',
+                fontFamily: 'Outfit',
+                borderTop: `14px solid ${accent}`,
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      borderBottom: '2px solid rgba(255,255,255,0.14)',
+                      paddingBottom: '24px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            backgroundColor: accent,
+                            color: '#ffffff',
+                            padding: '10px 22px',
+                            borderRadius: '8px',
+                            fontSize: '22px',
+                            fontWeight: 700,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                          },
+                          children: spec.header,
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '12px',
+                          },
+                          children: [
+                            ...(logoDataUri
+                              ? [
+                                  {
+                                    type: 'img',
+                                    props: {
+                                      src: logoDataUri,
+                                      width: 42,
+                                      height: 42,
+                                      style: { width: '42px', height: '42px', borderRadius: '8px' },
+                                    },
+                                  },
+                                ]
+                              : []),
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontFamily: 'Playfair Display',
+                                  fontSize: '28px',
+                                  fontWeight: 700,
+                                  color: '#ffffff',
+                                },
+                                children: 'CHOLOFINO',
+                              },
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '28px',
+                      marginTop: '12px',
+                      marginBottom: '12px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontFamily: 'Playfair Display',
+                            fontSize: '112px',
+                            fontWeight: 700,
+                            lineHeight: 1,
+                            color: '#fbbf24',
+                          },
+                          children: spec.num,
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontFamily: 'Playfair Display',
+                            fontSize: spec.body.length > 120 ? '44px' : '52px',
+                            fontWeight: 700,
+                            lineHeight: 1.24,
+                            color: '#ffffff',
+                            borderLeft: `8px solid ${accent}`,
+                            paddingLeft: '28px',
+                          },
+                          children: spec.body,
+                        },
+                      },
+                      ...(spec.fact
+                        ? [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '8px',
+                                  backgroundColor: '#131d33',
+                                  border: '2px solid rgba(251, 191, 36, 0.45)',
+                                  borderRadius: '14px',
+                                  padding: '22px 26px',
+                                },
+                                children: [
+                                  {
+                                    type: 'div',
+                                    props: {
+                                      style: {
+                                        fontSize: '20px',
+                                        fontWeight: 700,
+                                        color: '#fbbf24',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.07em',
+                                      },
+                                      children: spec.fact.label,
+                                    },
+                                  },
+                                  {
+                                    type: 'div',
+                                    props: {
+                                      style: {
+                                        fontSize: '28px',
+                                        fontWeight: 700,
+                                        color: '#f8fafc',
+                                      },
+                                      children: spec.fact.value,
+                                    },
+                                  },
+                                ],
+                              },
+                            },
+                          ]
+                        : []),
+                      ...(spec.debate
+                        ? [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: '8px',
+                                  backgroundColor: '#131d33',
+                                  border: '2px solid rgba(56, 189, 248, 0.45)',
+                                  borderRadius: '14px',
+                                  padding: '24px 28px',
+                                },
+                                children: [
+                                  {
+                                    type: 'div',
+                                    props: {
+                                      style: {
+                                        fontSize: '20px',
+                                        fontWeight: 700,
+                                        color: '#38bdf8',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.07em',
+                                      },
+                                      children: 'OPINA CUENCA',
+                                    },
+                                  },
+                                  {
+                                    type: 'div',
+                                    props: {
+                                      style: {
+                                        fontSize: '30px',
+                                        fontWeight: 700,
+                                        lineHeight: 1.32,
+                                        color: '#ffffff',
+                                      },
+                                      children: spec.debate,
+                                    },
+                                  },
+                                ],
+                              },
+                            },
+                          ]
+                        : []),
+                    ],
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '14px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: { fontSize: '21px', color: '#94a3b8', fontWeight: 700 },
+                          children: cleanEditorialText(`${input.zone} · ${input.categoryLabel} · ${input.publishedLabel}`),
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            backgroundColor: accent,
+                            color: '#ffffff',
+                            padding: '20px 28px',
+                            borderRadius: '12px',
+                            fontSize: '24px',
+                            fontWeight: 700,
+                            textAlign: 'center',
+                          },
+                          children: spec.footer,
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+          { width: 1080, height: 1350, fonts: satoriFonts }
+        );
+
+        const slidePng = new Resvg(slideSvg, { fitTo: { mode: 'width', value: 1080 } })
+          .render()
+          .asPng();
+        await sharp(slidePng).jpeg({ quality: 85, mozjpeg: true }).toFile(slidePath);
+        extraSlides.push(slidePath);
+      }
+
+      if (extraSlides.length >= 2) {
+        carouselAbsolutePaths = [fbCardAbsolutePath, ...extraSlides];
+      }
+    }
+
     return {
       webCoverRelativePath,
       webCoverSmRelativePath,
@@ -588,6 +913,7 @@ export class EditorialCardGenerator implements MediaProvider {
       webCoverSmAbsolutePath,
       fbCardAbsolutePath,
       storyCardAbsolutePath,
+      carouselAbsolutePaths,
     };
   }
 }

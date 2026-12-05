@@ -46,7 +46,10 @@ const HIGH_IMPACT_EC_REGEX =
   /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|decreto ejecutivo|estado de excepcion|asamblea nacional|presidencia de la republica|elecciones|seleccion de ecuador|ligapro|combustibles|gasolina|subsidio|alerta sanitaria)\b/i;
 
 const OTHER_CITY_LOCAL_REGEX =
-  /\b(en quito|municipio de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en portoviejo)\b/i;
+  /\b(en quito|municipio de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en portoviejo|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
+
+const HYDROGRAPHIC_BASIN_REGEX =
+  /\b(?:la\s+)?cuenca\s+(?:del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula)|hidrografica|alta|media|baja|fluvial)\b/gi;
 
 const BOILERPLATE_CRON_REGEX =
   /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa nro|actas de sesion ordinaria|infima cuantia|vertiv|centros? de datos|huella de calidad|reposteria|publirreportaje|publinota|etafashion|de prati|sorteo promocional|premio empresarial)\b/i;
@@ -57,12 +60,16 @@ function normalizeMatch(text: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function stripHydrographicCuenca(norm: string): string {
+  return norm.replace(HYDROGRAPHIC_BASIN_REGEX, ' zona_fluvial ');
+}
+
 function isEcuadorRelevant(text: string): boolean {
   return ECUADOR_GEO_REGEX.test(normalizeMatch(text));
 }
 
 function scoreLocalRelevance(title: string, body: string, defaultZone: string): number {
-  const norm = normalizeMatch(`${title} ${body.slice(0, 800)}`);
+  const norm = stripHydrographicCuenca(normalizeMatch(`${title} ${body.slice(0, 800)}`));
   const matches = norm.match(CUENCA_AZUAY_REGEX);
   let score = matches ? new Set(matches.map((m) => m.toLowerCase())).size * 2 : 0;
   if (defaultZone === 'Cuenca' || defaultZone === 'Azuay') score += 2;
@@ -73,7 +80,8 @@ function isCronCandidateAllowed(title: string, body: string, defaultZone: string
   const combined = `${title} ${body.slice(0, 800)}`;
   const norm = normalizeMatch(combined);
   if (BOILERPLATE_CRON_REGEX.test(norm)) return false;
-  const explicitLocalMatches = norm.match(CUENCA_AZUAY_REGEX);
+  const normForLocal = stripHydrographicCuenca(norm);
+  const explicitLocalMatches = normForLocal.match(CUENCA_AZUAY_REGEX);
   const explicitLocalHits = explicitLocalMatches ? explicitLocalMatches.length : 0;
   if (OTHER_CITY_LOCAL_REGEX.test(norm) && explicitLocalHits === 0) return false;
   if (explicitLocalHits > 0 || scoreLocalRelevance(title, body, defaultZone) >= 2) return true;

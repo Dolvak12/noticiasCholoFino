@@ -22,6 +22,7 @@
     "pipeline:youtube": "npm --workspace @cholofino/pipeline run youtube",
     "pipeline:ping-seo": "npm --workspace @cholofino/pipeline run ping-seo",
     "pipeline:dedup-covers": "npm --workspace @cholofino/pipeline run dedup-covers",
+    "pipeline:community-pulse": "npm --workspace @cholofino/pipeline run community-pulse",
     "validate": "npm --workspace @cholofino/pipeline run validate",
     "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
   },

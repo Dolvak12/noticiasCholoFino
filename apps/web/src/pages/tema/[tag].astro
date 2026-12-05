@@ -60,13 +60,64 @@ const { tagSlug, tagLabel, items, allTags, tickerItems } = Astro.props;
 const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 const isThinTag = items.length < 2;
 const visibleTags = allTags.filter((t, idx) => idx < 24 || t.slug === tagSlug).slice(0, 25);
+
+const TOPIC_INTROS: Record<string, string> = {
+  cuenca:
+    'Cobertura diaria en Cuenca, Azuay: obras viales, decisiones municipales, servicios de ETAPA, movilidad urbana, seguridad barrial y agenda ciudadana verificada.',
+  azuay:
+    'Seguimiento informativo de los cantones del Azuay: Gualaceo, Paute, Girón, Santa Isabel, Ponce Enríquez y la red vial provincial del Austro.',
+  ecuador:
+    'Hechos nacionales con impacto directo en Cuenca y el Austro ecuatoriano: decretos, economía, seguridad, energía y resoluciones oficiales.',
+  vialidad:
+    'Estado actualizado de carreteras del Azuay, cierres preventivos, mantenimiento vial y alertas en las rutas Cuenca–Molleturo y Cuenca–Girón–Pasaje.',
+  etapa:
+    'Comunicados de ETAPA EP sobre trabajos en redes de agua potable, alcantarillado, cortes programados y mantenimiento en parroquias de Cuenca.',
+  movilidad:
+    'Tránsito, controles de EMOV, cambios de sentido vial, transporte público y movilidad sostenible en la capital azuaya.',
+  tranvia:
+    'Operación, frecuencias, paradas, mantenimiento y balances de pasajeros del Tranvía de Cuenca Cuatro Ríos.',
+  seguridad:
+    'Operativos preventivos, alertas del ECU 911, coordinación ciudadana y seguridad en barrios y vías de Cuenca y el Azuay.',
+  energia:
+    'Caudales del complejo hidroeléctrico Paute–Mazar, generación eléctrica nacional y avisos de servicio eléctrico para el Austro.',
+  centrosur:
+    'Mantenimientos programados, reconexiones y avisos del servicio eléctrico de Centrosur en Cuenca, Azuay, Cañar y Morona Santiago.',
+  'deportivo-cuenca':
+    'Actualidad del Club Deportivo Cuenca y el fútbol profesional en el estadio Alejandro Serrano Aguilar.',
+  economia:
+    'Indicadores comerciales, empleo, recaudación, financiamiento productivo y movimiento económico de Cuenca y Ecuador.',
+  salud:
+    'Servicios médicos públicos, campañas sanitarias, hospitales del IESS y Ministerio de Salud Pública en el Azuay.',
+  educacion:
+    'Calendarios escolares, universidades de Cuenca, programas estudiantiles y decisiones del Ministerio de Educación.',
+  cultura:
+    'Ferias artesanales, agenda de museos, patrimonio histórico y festivales tradicionales en Cuenca y el Azuay.',
+  turismo:
+    'Destinos del Azuay, Parque Nacional Cajas, gastronomía cuencana y movimiento turístico durante feriados y temporadas.',
+  gobierno:
+    'Resoluciones gubernamentales, decretos ejecutivos y políticas públicas que inciden en la ciudadanía azuaya.',
+  'municipio-de-cuenca':
+    'Ordenanzas, sesiones del Concejo Cantonal y servicios municipales de la Alcaldía de Cuenca.',
+  sri:
+    'Plazos tributarios, facturación electrónica, devoluciones y resoluciones del Servicio de Rentas Internas en Ecuador.',
+  iess:
+    'Trámites de afiliados, pensiones, prestaciones médicas y atención hospitalaria del Instituto Ecuatoriano de Seguridad Social.',
+};
+
+const latestDateLabel = items[0]?.publishedAt ? items[0].publishedAt.slice(0, 10) : '';
+const topicIntro =
+  TOPIC_INTROS[tagSlug] ||
+  `Archivo temático sobre #${tagLabel} en Cholofino Noticias: reportes verificados con fuentes oficiales para Cuenca, Azuay y Ecuador${
+    latestDateLabel ? ` (última actualización: ${latestDateLabel})` : ''
+  }.`;
+
 const collectionSchema = !isThinTag
   ? [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: `#${tagLabel} — Cholofino Noticias`,
-        description: `Noticias, boletines y seguimiento sobre #${tagLabel} en Cuenca, Azuay y Ecuador.`,
+        description: topicIntro,
         url: `${siteBase}/tema/${tagSlug}/`,
         inLanguage: 'es-EC',
         mainEntity: {
@@ -85,7 +136,7 @@ const collectionSchema = !isThinTag
 
 <BaseLayout
   title={`#${tagLabel} — Cobertura en Cholofino`}
-  description={`Noticias, boletines y seguimiento sobre #${tagLabel} en Cuenca, Azuay y Ecuador.`}
+  description={topicIntro}
   canonicalPath={`/tema/${tagSlug}/`}
   noindex={isThinTag}
   tickerItems={tickerItems}
@@ -103,8 +154,13 @@ const collectionSchema = !isThinTag
       <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
         #{tagLabel}
       </h1>
-      <p class="mt-2 text-sm text-[var(--muted)]">
-        {items.length} {items.length === 1 ? 'publicación relacionada' : 'publicaciones relacionadas'} con seguimiento verificado.
+      <p class="mt-2 max-w-3xl text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
+        {topicIntro}
+      </p>
+      <p class="mt-2 text-xs text-[var(--muted)]">
+        {items.length} {items.length === 1 ? 'publicación relacionada' : 'publicaciones relacionadas'} · Consulta también{' '}
+        <a href="/cuenca-hoy/" class="font-semibold text-[var(--accent)] hover:underline">Cuenca Hoy</a> y nuestras{' '}
+        <a href="/guias/" class="font-semibold text-[var(--accent)] hover:underline">guías locales</a>.
       </p>
     </div>
 

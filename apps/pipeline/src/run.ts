@@ -23,10 +23,13 @@ import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
 import {
+  hasRecentFacebookPost,
+  publishCarouselToFacebookPage,
   publishPhotoStoryToFacebookPage,
   publishToFacebookPage,
   publishVideoToFacebookPage,
 } from './publish/fbPublisher.js';
+import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -37,6 +40,7 @@ const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 function parseCliArgs(argv: string[]) {
   const dryRun = argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
   const skipFb = argv.includes('--skip-fb') || process.env.npm_config_skip_fb === 'true';
+  const forceFb = argv.includes('--force-fb') || process.env.npm_config_force_fb === 'true';
   const withVideo = argv.includes('--with-video') || process.env.npm_config_with_video === 'true';
   const limitArg = argv.find((a) => a.startsWith('--limit='));
   const providerArg = argv.find((a) => a.startsWith('--provider='));
@@ -49,7 +53,7 @@ function parseCliArgs(argv: string[]) {
   const providerOverride = providerArg
     ? providerArg.split('=')[1]
     : process.env.npm_config_provider || undefined;
-  return { dryRun, skipFb, withVideo, limit, providerOverride };
+  return { dryRun, skipFb, forceFb, withVideo, limit, providerOverride };
 }
 
 async function main() {
@@ -186,12 +190,26 @@ async function main() {
         sourceName: combinedSourceLabel,
         publishedLabel,
         sourcePhotoOverride: visuals.primaryPhotoPath,
+        keyPoints: rewritten.keyPoints,
+        factBox: rewritten.factBox,
+        carouselOutDir: resolve(REPO_ROOT, 'apps/pipeline/out/tmp-carousel'),
       });
 
       const articleUrl = `${siteUrl}/noticias/${slug}/`;
       let fbPostId: string | undefined;
       let facebookVideoUrl: string | undefined;
       let videoPublishedSocial = false;
+      let fbCooldownActive = false;
+
+      if (!args.skipFb && !args.dryRun && !args.forceFb) {
+        const recentFb = await hasRecentFacebookPost(25);
+        if (recentFb.recent) {
+          fbCooldownActive = true;
+          console.log(
+            `[Facebook Cooldown] Ya existe una publicación hace ${recentFb.minutesAgo} min; omitiendo publicación FB para evitar ráfaga.`
+          );
+        }
+      }
 
       // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video)
       if (args.withVideo && publishedCount === 0 && rewritten.videoScript) {
@@ -213,7 +231,7 @@ async function main() {
         });
         console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
-        if (!args.skipFb) {
+        if (!args.skipFb && !fbCooldownActive) {
           const fbVid = await publishVideoToFacebookPage({
             videoPath: videoRes.videoAbsolutePath,
             title: rewritten.title,
@@ -300,18 +318,29 @@ async function main() {
         await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
       }
 
-      // 8. Publicación de tarjeta e Historia 9:16 en Facebook Page
-      if (!args.skipFb && !videoPublishedSocial) {
+      // 8. Publicación de carrusel/tarjeta e Historia 9:16 en Facebook Page
+      if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive) {
         try {
-          const fbRes = await publishToFacebookPage({
-            imagePath: media.fbCardAbsolutePath,
-            caption: rewritten.fbCaption,
-            articleUrl,
-            tags: rewritten.tags,
-            category: categoryLabel,
-            zone: rewritten.zone,
-            dryRun: false,
-          });
+          const fbRes =
+            media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
+              ? await publishCarouselToFacebookPage({
+                  imagePaths: media.carouselAbsolutePaths,
+                  caption: rewritten.fbCaption,
+                  articleUrl,
+                  tags: rewritten.tags,
+                  category: categoryLabel,
+                  zone: rewritten.zone,
+                  dryRun: false,
+                })
+              : await publishToFacebookPage({
+                  imagePath: media.fbCardAbsolutePath,
+                  caption: rewritten.fbCaption,
+                  articleUrl,
+                  tags: rewritten.tags,
+                  category: categoryLabel,
+                  zone: rewritten.zone,
+                  dryRun: false,
+                });
           fbPostId = fbRes.postId;
           if (fbRes.published) {
             frontmatter.fbPublished = true;
@@ -336,7 +365,7 @@ async function main() {
         }
       }
 
-      if (!args.skipFb) {
+      if (!args.skipFb && !fbCooldownActive) {
         try {
           const envDelayRaw = process.env.STORY_DELAY_SECONDS;
           const baseStoryDelay =
@@ -375,6 +404,24 @@ async function main() {
         publishedAt: raw.publishedAt,
         fbPostId,
       });
+
+      try {
+        const tgRes = await publishToTelegramChannel({
+          title: rewritten.title,
+          summary: rewritten.summary,
+          keyPoints: rewritten.keyPoints,
+          zone: rewritten.zone,
+          categoryLabel,
+          articleUrl,
+          imagePath: media.fbCardAbsolutePath,
+          dryRun: args.dryRun,
+        });
+        if (tgRes.published) {
+          console.log(`[Telegram Canal] Publicado mensaje ${tgRes.messageId}`);
+        }
+      } catch (err) {
+        console.warn('[Telegram Canal] Omitido:', (err as Error).message);
+      }
 
       console.log(`[Web] Publicada nota: ${mdPath}`);
       publishedCount++;

@@ -114,6 +114,27 @@ const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
 const tgBotUrl =
   import.meta.env.PUBLIC_TELEGRAM_BOT_URL ||
   'https://t.me/CholofinoSoporteBot?start=web_article';
+
+const guideMatchText = `${article.title} ${article.summary} ${article.tags.join(' ')}`
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '');
+
+const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.test(guideMatchText)
+  ? { title: 'Guía del Tranvía y movilidad en Cuenca', href: '/guias/tranvia-cuenca/' }
+  : /\b(etapa|agua|alcantarillado|centrosur|luz|energia|paute|mazar|apagon)\b/i.test(guideMatchText)
+    ? {
+        title: 'Guía ETAPA y Centrosur: planillas, cortes y reportes',
+        href: '/guias/servicios-etapa-centrosur-cuenca/',
+      }
+    : /\b(molleturo|cajas|giron|pasaje|via|vial|carretera|derrumbe|puente)\b/i.test(guideMatchText)
+      ? {
+          title: 'Rutas alternas Cuenca–Guayaquil y estado vial del Azuay',
+          href: '/guias/rutas-cuenca-guayaquil/',
+        }
+      : {
+          title: 'Cuenca Hoy: tablero en vivo de vías, agua, luz y servicios',
+          href: '/cuenca-hoy/',
+        };
 ---
 
 <BaseLayout
@@ -143,6 +164,7 @@ const tgBotUrl =
     tags: article.tags,
     zone: article.zone,
     wordCount,
+    fbCardImage: article.fbCardImage,
   }}
   extraSchemas={extraArticleSchemas}
 >
@@ -414,6 +436,40 @@ const tgBotUrl =
         <div id="articleBodyProse" class="editorial-prose mt-7">
           <Content />
         </div>
+
+        <!-- Enlazado interno contextual estático (SEO y navegación) -->
+        <aside
+          aria-label="Lectura relacionada"
+          class="mt-6 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 sm:p-5"
+        >
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-[var(--accent)]">
+            Lee también · Cobertura relacionada
+          </p>
+          <ul class="mt-2.5 space-y-2 text-sm font-semibold text-[var(--ink)]">
+            {related.slice(0, 2).map((item) => (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="text-[var(--accent)]">→</span>
+                <a href={`/noticias/${item.slug}/`} class="hover:text-[var(--accent)] hover:underline transition-colors">
+                  {item.title}
+                </a>
+              </li>
+            ))}
+            <li class="flex items-start gap-2">
+              <span aria-hidden="true" class="text-[var(--accent)]">→</span>
+              <a href={contextualGuide.href} class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline transition-colors">
+                {contextualGuide.title}
+              </a>
+            </li>
+            {contextualGuide.href !== '/cuenca-hoy/' && (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="text-[var(--accent)]">→</span>
+                <a href="/cuenca-hoy/" class="text-[var(--ink-soft)] hover:text-[var(--accent)] hover:underline transition-colors">
+                  Ver tablero de vías, agua y energía en Cuenca Hoy
+                </a>
+              </li>
+            )}
+          </ul>
+        </aside>
 
         {article.factBox && article.factBox.length > 0 && (
           <section

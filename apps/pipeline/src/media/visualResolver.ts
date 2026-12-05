@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import sharp from 'sharp';
@@ -148,7 +149,30 @@ function isOfficialUrl(urlStr?: string): boolean {
   }
 }
 
-async function downloadAndValidatePhoto(url: string, outPath: string): Promise<boolean> {
+function loadExistingCoverHashes(outNewsDir: string, excludePath?: string): Set<string> {
+  const hashes = new Set<string>();
+  if (!existsSync(outNewsDir)) return hashes;
+  const files = readdirSync(outNewsDir)
+    .filter((f) => f.endsWith('-cover.webp'))
+    .slice(-45);
+  for (const f of files) {
+    const abs = resolve(outNewsDir, f);
+    if (excludePath && abs === excludePath) continue;
+    try {
+      const md5 = createHash('md5').update(readFileSync(abs)).digest('hex');
+      hashes.add(md5);
+    } catch {
+      // ignorar lectura parcial
+    }
+  }
+  return hashes;
+}
+
+async function downloadAndValidatePhoto(
+  url: string,
+  outPath: string,
+  existingHashes?: Set<string>
+): Promise<boolean> {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(9000),
@@ -166,10 +190,18 @@ async function downloadAndValidatePhoto(url: string, outPath: string): Promise<b
     const meta = await sharp(buf).metadata();
     if (!meta.width || !meta.height || meta.width < 600 || meta.height < 350) return false;
 
-    await sharp(buf)
+    const outBuf = await sharp(buf)
       .resize(1200, 675, { fit: 'cover', position: 'attention' })
       .webp({ quality: 86 })
-      .toFile(outPath);
+      .toBuffer();
+
+    const md5 = createHash('md5').update(outBuf).digest('hex');
+    if (existingHashes?.has(md5)) {
+      return false;
+    }
+
+    writeFileSync(outPath, outBuf);
+    existingHashes?.add(md5);
     return true;
   } catch {
     return false;
@@ -429,6 +461,7 @@ export async function resolveVisualsForArticle(input: {
   const targetCover = resolve(outNewsDir, `${input.slug}-cover.webp`);
   const secTempPath = resolve(tempVisualDir, `${input.slug}-sec.webp`);
   const tertTempPath = resolve(tempVisualDir, `${input.slug}-tert.webp`);
+  const existingCoverHashes = loadExistingCoverHashes(outNewsDir, targetCover);
 
   let primaryPhotoPath = localBank.primary;
   let secondaryPhotoPath = localBank.secondary;
@@ -440,7 +473,7 @@ export async function resolveVisualsForArticle(input: {
 
   // 1. Foto institucional oficial si existe y no fue usada recientemente
   if (input.officialImageUrl && isOfficialUrl(input.officialImageUrl) && !usedSet.has(input.officialImageUrl)) {
-    const ok = await downloadAndValidatePhoto(input.officialImageUrl, targetCover);
+    const ok = await downloadAndValidatePhoto(input.officialImageUrl, targetCover, existingCoverHashes);
     if (ok) {
       primaryPhotoPath = targetCover;
       hasRealPrimary = true;
@@ -480,7 +513,7 @@ export async function resolveVisualsForArticle(input: {
     if (usedSet.has(cand.url)) continue;
 
     if (!hasRealPrimary) {
-      if (await downloadAndValidatePhoto(cand.url, targetCover)) {
+      if (await downloadAndValidatePhoto(cand.url, targetCover, existingCoverHashes)) {
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
         credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
@@ -491,7 +524,7 @@ export async function resolveVisualsForArticle(input: {
     }
 
     if (!hasRealSecondary) {
-      if (await downloadAndValidatePhoto(cand.url, secTempPath)) {
+      if (await downloadAndValidatePhoto(cand.url, secTempPath, existingCoverHashes)) {
         secondaryPhotoPath = secTempPath;
         hasRealSecondary = true;
         usedSet.add(cand.url);
@@ -501,7 +534,7 @@ export async function resolveVisualsForArticle(input: {
     }
 
     if (!hasRealTertiary) {
-      if (await downloadAndValidatePhoto(cand.url, tertTempPath)) {
+      if (await downloadAndValidatePhoto(cand.url, tertTempPath, existingCoverHashes)) {
         tertiaryPhotoPath = tertTempPath;
         hasRealTertiary = true;
         usedSet.add(cand.url);

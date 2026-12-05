@@ -146,6 +146,168 @@ export async function publishToFacebookPage(
   };
 }
 
+export interface FacebookCarouselPublishInput {
+  imagePaths: string[];
+  caption: string;
+  articleUrl: string;
+  tags: string[];
+  category?: string;
+  zone?: string;
+  dryRun: boolean;
+}
+
+/**
+ * Consulta la última publicación de la Página de Facebook para evitar ráfagas o doble publicación entre workers.
+ */
+export async function hasRecentFacebookPost(
+  minGapMinutes = 25
+): Promise<{ recent: boolean; minutesAgo?: number }> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  if (!pageId || !pageToken) return { recent: false };
+
+  try {
+    const res = await fetch(
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=1&fields=created_time&access_token=${encodeURIComponent(pageToken)}`,
+      { signal: AbortSignal.timeout(4500) }
+    );
+    if (!res.ok) return { recent: false };
+    const json = (await res.json()) as { data?: Array<{ created_time?: string }> };
+    const latest = json.data?.[0]?.created_time;
+    if (!latest) return { recent: false };
+    const ms = new Date(latest).getTime();
+    if (!Number.isFinite(ms)) return { recent: false };
+    const minutesAgo = (Date.now() - ms) / 60000;
+    return {
+      recent: minutesAgo >= 0 && minutesAgo < minGapMinutes,
+      minutesAgo: Number(minutesAgo.toFixed(1)),
+    };
+  } catch {
+    return { recent: false };
+  }
+}
+
+/**
+ * Publica un carrusel nativo de varias láminas (attached_media) en Facebook y deja el enlace en el primer comentario.
+ */
+export async function publishCarouselToFacebookPage(
+  input: FacebookCarouselPublishInput
+): Promise<FacebookPublishResult> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+
+  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
+  const fullCaption = `${input.caption.trim()}\n\n${hashtagLine}`;
+  const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
+
+  if (input.dryRun || !pageId || !pageToken) {
+    return {
+      published: false,
+      dryRunPayload: {
+        mode: input.dryRun ? 'dry-run-carousel' : 'skipped-missing-credentials',
+        feedEndpoint: `https://graph.facebook.com/${graphVersion}/${pageId || '<FB_PAGE_ID>'}/feed`,
+        imagePaths: input.imagePaths,
+        caption: fullCaption,
+        firstComment: commentText,
+      },
+    };
+  }
+
+  const validPaths = input.imagePaths.filter(Boolean).slice(0, 6);
+  if (validPaths.length < 2) {
+    return publishToFacebookPage({
+      imagePath: validPaths[0] || '',
+      caption: input.caption,
+      articleUrl: input.articleUrl,
+      tags: input.tags,
+      category: input.category,
+      zone: input.zone,
+      dryRun: false,
+    });
+  }
+
+  const mediaIds: string[] = [];
+  for (let i = 0; i < validPaths.length; i++) {
+    const imgPath = validPaths[i];
+    const imgBytes = readFileSync(imgPath);
+    const isJpeg = /\.jpe?g$/i.test(imgPath);
+    const form = new FormData();
+    form.append(
+      'source',
+      new Blob([imgBytes], { type: isJpeg ? 'image/jpeg' : 'image/png' }),
+      isJpeg ? `cholofino-lamina-${i + 1}.jpg` : `cholofino-lamina-${i + 1}.png`
+    );
+    form.append('published', 'false');
+    form.append('access_token', pageToken);
+
+    const res = await fetch(
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
+      { method: 'POST', signal: AbortSignal.timeout(20000), body: form }
+    );
+    if (res.ok) {
+      const json = (await res.json()) as { id?: string };
+      if (json.id) mediaIds.push(json.id);
+    } else {
+      console.warn(`[Facebook Carrusel] Lámina ${i + 1} falló: HTTP ${res.status}`);
+    }
+  }
+
+  if (mediaIds.length < 2) {
+    return publishToFacebookPage({
+      imagePath: validPaths[0],
+      caption: input.caption,
+      articleUrl: input.articleUrl,
+      tags: input.tags,
+      category: input.category,
+      zone: input.zone,
+      dryRun: false,
+    });
+  }
+
+  const feedForm = new URLSearchParams();
+  feedForm.set('message', fullCaption);
+  mediaIds.forEach((id, idx) => {
+    feedForm.set(`attached_media[${idx}]`, JSON.stringify({ media_fbid: id }));
+  });
+  feedForm.set('access_token', pageToken);
+
+  const feedRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/feed`,
+    { method: 'POST', signal: AbortSignal.timeout(20000), body: feedForm }
+  );
+  if (!feedRes.ok) {
+    throw new Error(`Meta Graph API /feed carrusel HTTP ${feedRes.status}: ${await feedRes.text()}`);
+  }
+
+  const feedJson = (await feedRes.json()) as { id?: string };
+  const targetPostId = feedJson.id;
+  if (!targetPostId) {
+    throw new Error('Meta Graph API /feed no devolvió post id del carrusel');
+  }
+
+  const commentForm = new URLSearchParams();
+  commentForm.set('message', commentText);
+  commentForm.set('access_token', pageToken);
+
+  const commentRes = await fetch(
+    `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(targetPostId)}/comments`,
+    { method: 'POST', signal: AbortSignal.timeout(10000), body: commentForm }
+  );
+  let commentId: string | undefined;
+  if (commentRes.ok) {
+    const commentJson = (await commentRes.json()) as { id?: string };
+    commentId = commentJson.id;
+  }
+
+  return {
+    published: true,
+    postId: targetPostId,
+    commentId,
+  };
+}
+
 export interface FacebookVideoPublishInput {
   videoPath: string;
   title: string;

@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+
+const mobilityNews = articles
+  .filter((a) =>
+    /\b(tranvia|bus|emov|movilidad|transito|pasajero|peatonal|centro historico)\b/i.test(
+      `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
+    )
+  )
+  .slice(0, 5);
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const pageUrl = `${siteBase}/guias/tranvia-cuenca/`;
+
+const guideArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Guía del Tranvía de Cuenca y movilidad EMOV: horarios, tarjetas y canales oficiales',
+  description:
+    'Guía práctica para usar el Tranvía de Cuenca Cuatro Ríos, consultar horarios oficiales, puntos de pago y avisos de movilidad de EMOV EP.',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  inLanguage: 'es-EC',
+  author: { '@type': 'Organization', name: 'Redacción Cholofino', url: `${siteBase}/sobre/#redaccion` },
+  publisher: { '@type': 'NewsMediaOrganization', name: 'Cholofino Noticias', url: siteBase },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Dónde verificar los horarios vigentes y posibles cambios de operación del Tranvía de Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Los horarios oficiales, frecuencias por franja horaria y avisos de mantenimiento del Tranvía Cuatro Ríos se consultan directamente en el portal tranvia.cuenca.gob.ec y en los comunicados municipales que monitoreamos en Cholofino.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo funciona el pago del pasaje y las tarjetas del Tranvía en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El sistema opera con tarjeta recargable Movilizate / tarjeta ciudadana o boleto adquirido en las máquinas de las paradas antes de abordar la unidad, validando el viaje en los lectores del andén o acceso.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde consultar cierres viales urbanos y controles de tránsito en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'La Empresa Pública Municipal de Movilidad (EMOV EP) publica desvíos, operativos y ordenanzas viales en emov.gob.ec, además de los reportes agrupados en la sección Cuenca Hoy de Cholofino.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Guía del Tranvía de Cuenca y movilidad EMOV — Cholofino"
+  description="Cómo usar el Tranvía de Cuenca Cuatro Ríos, validar el pasaje, verificar horarios oficiales y revisar desvíos de tránsito de EMOV EP."
+  canonicalPath="/guias/tranvia-cuenca/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Guías de Cuenca', path: '/guias/' },
+    { name: 'Tranvía de Cuenca', path: '/guias/tranvia-cuenca/' },
+  ]}
+  extraSchemas={[guideArticleSchema, faqSchema]}
+>
+  <article class="mx-auto max-w-4xl px-3 sm:px-4 pt-8 space-y-8">
+    <header class="border-b-2 border-[var(--ink)] pb-5">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">
+        Guía Ciudadana · Movilidad en Cuenca
+      </p>
+      <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
+        Tranvía de Cuenca y movilidad urbana: cómo planificar tu viaje sin contratiempos
+      </h1>
+      <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
+        El Tranvía Cuatro Ríos conecta sectores clave desde Control Sur hasta el Parque Industrial atravesando el Centro Histórico de Cuenca. Aquí reunimos los puntos esenciales de uso y dónde confirmar horarios o desvíos en fuentes oficiales.
+      </p>
+    </header>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">1. Pago y validación antes de abordar</h2>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+          Asegúrate de contar con saldo en tu tarjeta Movilizate o adquirir el boleto en las máquinas expendedoras de la parada antes de subir al vagón. La validación es obligatoria y está sujeta a controles de inspectores municipales.
+        </p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">2. Horarios, frecuencias y feriados</h2>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+          Los horarios de primera y última salida varían entre días laborables, fines de semana, feriados o eventos masivos. Confirma siempre el esquema del día en{' '}
+          <a href="https://tranvia.cuenca.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+            tranvia.cuenca.gob.ec
+          </a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">3. Tránsito urbano y zonas de obra</h2>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+          Si te movilizas en vehículo particular o bus urbano, verifica contraflujos, cierres por eventos culturales y fotomultas activas en el portal de{' '}
+          <a href="https://www.emov.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+            emov.gob.ec
+          </a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+        <h2 class="font-editorial text-lg font-bold text-[var(--ink)]">4. Reportes ciudadanos en tiempo real</h2>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">
+          ¿Detectaste una interrupción o aglomeración en una parada? Escríbenos por{' '}
+          <a href="https://m.me/1540779625777323" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1877F2] hover:underline">
+            Messenger
+          </a>{' '}
+          o{' '}
+          <a href="https://t.me/CholofinoSoporteBot?start=guia_tranvia" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#229ED9] hover:underline">
+            Telegram
+          </a>{' '}
+          indicando la estación exacta.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+          Últimas noticias de Tranvía y movilidad en Cuenca
+        </h2>
+        <a href="/tema/tranvia/" class="text-xs font-bold text-[var(--accent)] hover:underline">
+          Ver archivo →
+        </a>
+      </div>
+      {mobilityNews.length > 0 ? (
+        <ul class="mt-4 divide-y divide-[var(--border)]">
+          {mobilityNews.map((n) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <p class="text-[11px] font-semibold text-[var(--muted)]">
+                {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+              </p>
+              <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-sm text-[var(--muted)]">
+          Consulta también nuestro tablero diario <a href="/cuenca-hoy/" class="text-[var(--accent)] font-semibold hover:underline">Cuenca Hoy</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-5 sm:p-6 space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Preguntas frecuentes</h2>
+      {faqSchema.mainEntity.map((q) => (
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <h3 class="font-bold text-sm text-[var(--ink)]">{q.name}</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-soft)] leading-relaxed">{q.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </section>
+
+    <nav class="flex flex-wrap gap-3 text-xs font-bold">
+      <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
+      <a href="/guias/rutas-cuenca-guayaquil/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Rutas Cuenca–Guayaquil</a>
+      <a href="/guias/servicios-etapa-centrosur-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía ETAPA y Centrosur</a>
+    </nav>
+  </article>
+</BaseLayout>

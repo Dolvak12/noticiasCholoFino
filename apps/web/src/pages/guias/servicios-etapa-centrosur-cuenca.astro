@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+
+const utilityNews = articles
+  .filter((a) =>
+    /\b(etapa|agua potable|alcantarillado|centrosur|energia|electric|paute|mazar|apagon|luz)\b/i.test(
+      `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
+    )
+  )
+  .slice(0, 5);
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const pageUrl = `${siteBase}/guias/servicios-etapa-centrosur-cuenca/`;
+
+const guideArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Guía ETAPA EP y Centrosur en Cuenca: cortes programados, planillas y reportes',
+  description:
+    'Canales oficiales y pasos concretos para consultar planillas, mantenimientos de agua potable en ETAPA EP y cortes o fallas eléctricas en Centrosur Cuenca.',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  inLanguage: 'es-EC',
+  author: { '@type': 'Organization', name: 'Redacción Cholofino', url: `${siteBase}/sobre/#redaccion` },
+  publisher: { '@type': 'NewsMediaOrganization', name: 'Cholofino Noticias', url: siteBase },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cómo reportar una rotura de tubería o falta de agua potable en Cuenca?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'ETAPA EP atiende reportes de agua potable, alcantarillado y verificación de cortes programados en su línea telefónica gratuita 100 y en el portal oficial etapa.net.ec.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cuál es el teléfono oficial de Centrosur para reportar cortes de luz o alumbrado público?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'La Empresa Eléctrica Regional Centro Sur (Centrosur) dispone de la línea gratuita 136 y el portal centrosur.gob.ec para consultar planillas, mantenimientos por sector y reportar daños de red o luminarias.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde veo los últimos avisos de agua y energía resumidos en Cholofino?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'En esta guía y en el monitor diario Cuenca Hoy (/cuenca-hoy/) recopilamos los boletines verificados de ETAPA EP, Centrosur y el complejo hidroeléctrico Paute–Mazar.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Guía ETAPA EP y Centrosur Cuenca: planillas y cortes — Cholofino"
+  description="Cómo consultar planillas de agua y luz, verificar cortes programados de ETAPA EP y Centrosur y usar las líneas oficiales 100 y 136 en Cuenca."
+  canonicalPath="/guias/servicios-etapa-centrosur-cuenca/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Guías de Cuenca', path: '/guias/' },
+    { name: 'ETAPA y Centrosur', path: '/guias/servicios-etapa-centrosur-cuenca/' },
+  ]}
+  extraSchemas={[guideArticleSchema, faqSchema]}
+>
+  <article class="mx-auto max-w-4xl px-3 sm:px-4 pt-8 space-y-8">
+    <header class="border-b-2 border-[var(--ink)] pb-5">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">
+        Guía Ciudadana · Servicios Básicos Cuenca
+      </p>
+      <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
+        ETAPA EP y Centrosur en Cuenca: cómo consultar planillas, cortes y reportar fallas
+      </h1>
+      <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
+        Directorio directo y actualizado para evitar intermediarios al consultar consumo de agua potable, telecomunicaciones ETAPA, servicio eléctrico de Centrosur y trabajos programados por sector.
+      </p>
+    </header>
+
+    <section class="grid gap-5 md:grid-cols-2">
+      <div class="rounded-2xl border border-sky-500/35 bg-[var(--surface)] p-5 space-y-3">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-sky-500">Agua y saneamiento</p>
+        <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">ETAPA EP Cuenca</h2>
+        <ul class="space-y-2 text-sm text-[var(--ink-soft)]">
+          <li>• <strong>Línea de atención y daños:</strong> marca al <strong>100</strong> indicando parroquia, calle principal e intersección.</li>
+          <li>• <strong>Consultas en línea:</strong> planillas, puntos de pago y avisos en{' '}
+            <a href="https://www.etapa.net.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+              etapa.net.ec
+            </a>.
+          </li>
+          <li>• <strong>Recomendación práctica:</strong> antes de un mantenimiento anunciado en tu parroquia, almacena agua limpia para 12 a 24 horas.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-amber-500/35 bg-[var(--surface)] p-5 space-y-3">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Energía eléctrica</p>
+        <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Centrosur (Azuay y Austro)</h2>
+        <ul class="space-y-2 text-sm text-[var(--ink-soft)]">
+          <li>• <strong>Línea de emergencias eléctricas:</strong> marca al <strong>136</strong> con tu número de suministro o cuenta contrato a mano.</li>
+          <li>• <strong>Portal oficial:</strong> consulta de factura electrónica y mantenimientos programados en{' '}
+            <a href="https://www.centrosur.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+              centrosur.gob.ec
+            </a>.
+          </li>
+          <li>• <strong>Alumbrado público:</strong> reporta luminarias apagadas o cables caídos de forma inmediata al 136 o ECU 911 si hay riesgo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+          Reportes recientes de agua y energía en Cuenca y Paute
+        </h2>
+        <a href="/tema/etapa/" class="text-xs font-bold text-[var(--accent)] hover:underline">
+          Ver más →
+        </a>
+      </div>
+      {utilityNews.length > 0 ? (
+        <ul class="mt-4 divide-y divide-[var(--border)]">
+          {utilityNews.map((n) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <p class="text-[11px] font-semibold text-[var(--muted)]">
+                {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+              </p>
+              <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-sm text-[var(--muted)]">
+          Revisa el estado general en <a href="/cuenca-hoy/" class="text-[var(--accent)] font-semibold hover:underline">Cuenca Hoy</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-5 sm:p-6 space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Preguntas frecuentes</h2>
+      {faqSchema.mainEntity.map((q) => (
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <h3 class="font-bold text-sm text-[var(--ink)]">{q.name}</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-soft)] leading-relaxed">{q.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </section>
+
+    <nav class="flex flex-wrap gap-3 text-xs font-bold">
+      <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
+      <a href="/guias/tranvia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía Tranvía Cuenca</a>
+      <a href="/guias/rutas-cuenca-guayaquil/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Rutas Cuenca–Guayaquil</a>
+    </nav>
+  </article>
+</BaseLayout>

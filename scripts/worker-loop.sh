@@ -6,6 +6,7 @@ cd /app
 # Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:20-21:59 ECT) y silencio nocturno anti-spam
 INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7800}"
 LAST_DIGEST_DATE=""
+LAST_PULSE_DATE=""
 CYCLE_COUNT=0
 LAST_WAS_VIDEO=0
 
@@ -72,7 +73,7 @@ while true; do
   find /app/apps/pipeline/out/videos -type f -name '*.mp4' -mtime +7 -delete 2>/dev/null || true
 
   mkdir -p apps/web/public/audio/news
-  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json
+  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json
   if ! git diff --staged --quiet; then
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
     if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -81,6 +82,15 @@ while true; do
     fi
   else
     echo "Sin notas nuevas para commit en este ciclo."
+  fi
+
+  if [ "$HOUR" -ge 16 ] && [ "$HOUR" -le 17 ] && [ "$LAST_PULSE_DATE" != "$TODAY" ]; then
+    if [ "$VIDEO_PUBLISHED_THIS_CYCLE" -eq 1 ]; then
+      echo "Pausa natural de 5 min antes de Pulso Ciudadano para no juntar dos publicaciones..."
+      sleep 300
+    fi
+    echo "Publicando Pulso Ciudadano de Cuenca ($TODAY)..."
+    npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
   fi
 
   if [ "$HOUR" -ge 19 ] && [ "$HOUR" -le 21 ] && [ "$LAST_DIGEST_DATE" != "$TODAY" ]; then

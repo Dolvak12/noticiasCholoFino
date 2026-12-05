@@ -29,13 +29,11 @@ jobs:
           STATUS=$(node -e "
             (async () => {
               if ('${{ github.event_name }}' === 'workflow_dispatch') { console.log('run=true'); return; }
-              const utcH = new Date().getUTCHours();
-              if (utcH === 1) { console.log('run=true'); return; }
               try {
                 const r = await fetch('https://cholofino-noticias.vercel.app/api/health-monitor/');
                 const j = await r.json();
                 const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
-                console.log(hrs >= 4.0 ? 'run=true' : 'run=false');
+                console.log(hrs >= 5.0 ? 'run=true' : 'run=false');
               } catch { console.log('run=true'); }
             })();
           ")
@@ -108,7 +106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/src/content/news apps/web/public/images/news data/published-index.json data/used-images.json
+          git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json
           if git diff --staged --quiet; then
             echo "Sin noticias nuevas para publicar."
           else

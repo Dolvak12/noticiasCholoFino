@@ -7,6 +7,7 @@ export interface GeneratedMediaAssets {
   webCoverSmAbsolutePath: string;
   fbCardAbsolutePath: string;
   storyCardAbsolutePath: string;
+  carouselAbsolutePaths?: string[];
 }
 
 export interface MediaProvider {
@@ -22,5 +23,8 @@ export interface MediaProvider {
     publishedLabel: string;
     preserveExistingCover?: boolean;
     sourcePhotoOverride?: string;
+    keyPoints?: string[];
+    factBox?: Array<{ label: string; value: string }>;
+    carouselOutDir?: string;
   }): Promise<GeneratedMediaAssets>;
 }

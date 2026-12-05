@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+
+const roadNews = articles
+  .filter((a) =>
+    /\b(via|vial|molleturo|cajas|giron|pasaje|cuenca-azogues|sulupali|cierre|carretera|puente|derrumbe|deslizamiento)\b/i.test(
+      `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
+    )
+  )
+  .slice(0, 5);
+
+const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const pageUrl = `${siteBase}/guias/rutas-cuenca-guayaquil/`;
+
+const guideArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Rutas alternas Cuenca–Guayaquil y estado vial del Azuay: guía práctica',
+  description:
+    'Corredores viales entre Cuenca y la Costa (Molleturo–El Empalme, Zhud–Cochancay–El Triunfo y Girón–Pasaje) y dónde verificar cierres con ECU 911 y MTOP.',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+  inLanguage: 'es-EC',
+  author: { '@type': 'Organization', name: 'Redacción Cholofino', url: `${siteBase}/sobre/#redaccion` },
+  publisher: { '@type': 'NewsMediaOrganization', name: 'Cholofino Noticias', url: siteBase },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuál es la principal ruta alterna si se cierra la vía Cuenca–Molleturo–El Empalme?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Cuando la vía Cuenca–Molleturo–El Empalme presenta deslizamientos o cierres preventivos, la ruta alterna más utilizada hacia Guayaquil es por la vía Cuenca–Azogues–Biblián–Zhud–Cochancay–El Triunfo, o en determinados tramos la conexión Cuenca–Girón–Pasaje–Machala.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo confirmar si una carretera del Azuay está habilitada antes de salir de viaje?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Consulta los reportes actualizados de estado vial del ECU 911 Ecuador (ecu911.gob.ec), los comunicados del Ministerio de Transporte y Obras Públicas (MTOP) y el monitor Cuenca Hoy de Cholofino.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Rutas alternas Cuenca–Guayaquil y vías del Azuay — Cholofino"
+  description="Qué ruta tomar entre Cuenca y Guayaquil cuando hay lluvias o cierres en Molleturo: corredores por Zhud–Cochancay y Girón–Pasaje más enlaces oficiales ECU 911."
+  canonicalPath="/guias/rutas-cuenca-guayaquil/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Guías de Cuenca', path: '/guias/' },
+    { name: 'Rutas Cuenca–Guayaquil', path: '/guias/rutas-cuenca-guayaquil/' },
+  ]}
+  extraSchemas={[guideArticleSchema, faqSchema]}
+>
+  <article class="mx-auto max-w-4xl px-3 sm:px-4 pt-8 space-y-8">
+    <header class="border-b-2 border-[var(--ink)] pb-5">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">
+        Guía Vial · Azuay y Austro
+      </p>
+      <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold text-[var(--ink)] leading-tight">
+        Rutas entre Cuenca y Guayaquil: corredores principales, alternas y verificación oficial
+      </h1>
+      <p class="mt-3 text-base text-[var(--ink-soft)] leading-relaxed">
+        Las lluvias en las zonas altas del Cajas y estribaciones de Molleturo o Girón pueden obligar a cierres temporales. Conoce los tres corredores principales y cómo verificar su estado antes de viajar.
+      </p>
+    </header>
+
+    <section class="space-y-4">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-500">Corredor directo (E582)</span>
+        <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">1. Cuenca – El Cajas – Molleturo – El Empalme – Naranjal</h2>
+        <p class="mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">
+          Es la conexión más corta hacia el Guayas. En temporada de neblina densa o lluvias en el kilómetro 49 y zonas inestables de Molleturo, maneja con luces encendidas y revisa previamente alertas de caída de rocas o paso a un carril.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-500">Ruta alterna principal (E35 / E40)</span>
+        <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">2. Cuenca – Azogues – Biblián – Zhud – Cochancay – El Triunfo</h2>
+        <p class="mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">
+          Principal alternativa para transporte liviano y pesado cuando Molleturo permanece restringida. Toma un mayor tiempo de recorrido, por lo que conviene salir con antelación y abastecer combustible en Azogues o Biblián.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-500">Conexión sur / El Oro (E59)</span>
+        <h2 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">3. Cuenca – Girón – Santa Isabel – Pasaje – Machala</h2>
+        <p class="mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">
+          Corredor clave hacia la provincia de El Oro y conexión alterna hacia la Costa sur. También requiere verificación previa cuando llueve en sectores críticos como Sulupali o el puente del río Rircay.
+        </p>
+      </div>
+    </section>
+
+    <section class="rounded-xl border border-amber-500/40 bg-[var(--surface-alt)] p-5 text-sm text-[var(--ink-soft)] leading-relaxed">
+      <strong class="text-[var(--ink)]">Verificación oficial antes de salir:</strong> consulta el reporte vial en tiempo real de{' '}
+      <a href="https://www.ecu911.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+        ecu911.gob.ec
+      </a>{' '}
+      y los avisos del Ministerio de Transporte y Obras Públicas ({' '}
+      <a href="https://www.obraspublicas.gob.ec/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">
+        obraspublicas.gob.ec
+      </a>
+      ).
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+        <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+          Últimas alertas viales en Cuenca y el Azuay
+        </h2>
+        <a href="/tema/vialidad/" class="text-xs font-bold text-[var(--accent)] hover:underline">
+          Ver archivo →
+        </a>
+      </div>
+      {roadNews.length > 0 ? (
+        <ul class="mt-4 divide-y divide-[var(--border)]">
+          {roadNews.map((n) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <p class="text-[11px] font-semibold text-[var(--muted)]">
+                {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+              </p>
+              <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 text-sm text-[var(--muted)]">
+          Revisa los boletines recientes en <a href="/cuenca-hoy/" class="text-[var(--accent)] font-semibold hover:underline">Cuenca Hoy</a>.
+        </p>
+      )}
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-alt)] p-5 sm:p-6 space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Preguntas frecuentes</h2>
+      {faqSchema.mainEntity.map((q) => (
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+          <h3 class="font-bold text-sm text-[var(--ink)]">{q.name}</h3>
+          <p class="mt-1.5 text-sm text-[var(--ink-soft)] leading-relaxed">{q.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </section>
+
+    <nav class="flex flex-wrap gap-3 text-xs font-bold">
+      <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
+      <a href="/guias/tranvia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía Tranvía Cuenca</a>
+      <a href="/guias/servicios-etapa-centrosur-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía ETAPA y Centrosur</a>
+    </nav>
+  </article>
+</BaseLayout>

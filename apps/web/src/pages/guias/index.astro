@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allEntries = await getCollection('news');
+const tickerItems = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+  .slice(0, 4)
+  .map((a) => ({ title: a.title, slug: a.slug }));
+
+const guides = [
+  {
+    badge: 'Movilidad Urbana',
+    title: 'Guía del Tranvía de Cuenca y movilidad EMOV',
+    summary:
+      'Cómo revisar horarios vigentes, puntos de recarga de tarjeta, trazado urbano y canales oficiales del Tranvía Cuatro Ríos y EMOV EP.',
+    href: '/guias/tranvia-cuenca/',
+    accent: 'border-emerald-500/40',
+  },
+  {
+    badge: 'Servicios Públicos',
+    title: 'Guía ETAPA EP y Centrosur: planillas, cortes y reportes',
+    summary:
+      'Pasos y canales directos para consultar cortes de agua potable, mantenimiento eléctrico, planillas y líneas de emergencia 100 y 136.',
+    href: '/guias/servicios-etapa-centrosur-cuenca/',
+    accent: 'border-sky-500/40',
+  },
+  {
+    badge: 'Rutas del Azuay',
+    title: 'Rutas alternas Cuenca–Guayaquil y estado vial',
+    summary:
+      'Corredores Cuenca–Molleturo–El Empalme, alterna por Zhud–Cochancay–El Triunfo y ruta Cuenca–Girón–Pasaje antes de viajar.',
+    href: '/guias/rutas-cuenca-guayaquil/',
+    accent: 'border-amber-500/40',
+  },
+];
+---
+
+<BaseLayout
+  title="Guías prácticas de Cuenca y Azuay — Cholofino Noticias"
+  description="Guías ciudadanas útiles sobre el Tranvía de Cuenca, consultas ETAPA EP y Centrosur, y rutas alternas Cuenca–Guayaquil con canales oficiales."
+  canonicalPath="/guias/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Guías de Cuenca', path: '/guias/' },
+  ]}
+>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8 space-y-8">
+    <header class="rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[#0b1120] via-[#131d33] to-[#1e1b2e] p-6 sm:p-8 text-white">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+        Utilidad permanente · Cuenca y Azuay
+      </p>
+      <h1 class="font-editorial mt-2 text-3xl sm:text-4xl font-extrabold">
+        Guías ciudadanas de Cuenca
+      </h1>
+      <p class="mt-2.5 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        Manuales prácticos de consulta rápida para residentes y visitantes del Austro ecuatoriano, conectados en tiempo real con nuestras noticias verificadas.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href="/cuenca-hoy/"
+          class="rounded-xl bg-[#b91c1c] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-red-700 transition-colors"
+        >
+          Ir al monitor Cuenca Hoy →
+        </a>
+      </div>
+    </header>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {guides.map((g) => (
+        <article class={`flex flex-col justify-between rounded-2xl border ${g.accent} bg-[var(--surface)] p-6 shadow-sm`}>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
+              {g.badge}
+            </span>
+            <h2 class="font-editorial mt-2 text-xl font-extrabold text-[var(--ink)] leading-snug">
+              <a href={g.href} class="hover:text-[var(--accent)] transition-colors">
+                {g.title}
+              </a>
+            </h2>
+            <p class="mt-2.5 text-sm text-[var(--ink-soft)] leading-relaxed">
+              {g.summary}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-[var(--border)]">
+            <a
+              href={g.href}
+              class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)] hover:underline"
+            >
+              Abrir guía completa →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

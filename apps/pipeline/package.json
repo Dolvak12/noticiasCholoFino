@@ -16,6 +16,7 @@
     "validate": "tsx src/validate.ts",
     "ping-seo": "tsx src/pingSeo.ts",
     "dedup-covers": "tsx src/dedupCovers.ts",
+    "community-pulse": "tsx src/publishCommunityPulse.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

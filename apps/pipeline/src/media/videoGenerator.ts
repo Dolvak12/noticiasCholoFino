@@ -985,17 +985,46 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   props: {
                     style: {
                       display: 'flex',
-                      alignSelf: 'flex-start',
-                      backgroundColor: '#FBBF24',
-                      color: '#080D1A',
-                      padding: '7px 16px',
-                      borderRadius: '8px',
-                      fontSize: '20px',
-                      fontWeight: 700,
-                      letterSpacing: '0.09em',
-                      textTransform: 'uppercase',
+                      alignItems: 'center',
+                      gap: '12px',
+                      flexWrap: 'wrap',
                     },
-                    children: cleanSatoriText(`${input.categoryLabel} · ${input.zone}`),
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            backgroundColor: '#DC2626',
+                            color: '#FFFFFF',
+                            padding: '7px 16px',
+                            borderRadius: '8px',
+                            fontSize: '20px',
+                            fontWeight: 700,
+                            letterSpacing: '0.09em',
+                            textTransform: 'uppercase',
+                          },
+                          children: cleanSatoriText(`ATENCION · ${input.zone}`),
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            backgroundColor: '#FBBF24',
+                            color: '#080D1A',
+                            padding: '7px 16px',
+                            borderRadius: '8px',
+                            fontSize: '20px',
+                            fontWeight: 700,
+                            letterSpacing: '0.09em',
+                            textTransform: 'uppercase',
+                          },
+                          children: cleanSatoriText(input.categoryLabel),
+                        },
+                      },
+                    ],
                   },
                 },
                 {
@@ -1012,6 +1041,24 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                     children: cleanSatoriText(input.title),
                   },
                 },
+                ...(cleanSatoriText(input.hook) &&
+                cleanSatoriText(input.hook).toLowerCase() !== cleanSatoriText(input.title).toLowerCase()
+                  ? [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '26px',
+                            fontWeight: 700,
+                            lineHeight: 1.28,
+                            color: '#FDE68A',
+                            textShadow: '0 3px 14px rgba(0,0,0,0.75)',
+                          },
+                          children: cleanSatoriText(input.hook).slice(0, 110),
+                        },
+                      },
+                    ]
+                  : []),
               ],
             },
           },
@@ -1307,16 +1354,48 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
             type: 'div',
             props: {
               style: {
-                backgroundColor: '#DC2626',
-                color: '#FFFFFF',
-                padding: '20px 32px',
-                borderRadius: '14px',
-                fontSize: '24px',
-                fontWeight: 700,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '16px',
               },
-              children: 'LEE LA NOTA COMPLETA EN EL ENLACE',
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                      border: '2px solid rgba(251, 191, 36, 0.65)',
+                      color: '#FDE68A',
+                      padding: '16px 26px',
+                      borderRadius: '14px',
+                      fontSize: '25px',
+                      fontWeight: 700,
+                      textAlign: 'center',
+                      maxWidth: '900px',
+                    },
+                    children: cleanSatoriText(
+                      `Como esta la situacion en tu sector de ${input.zone}? Comenta abajo`
+                    ),
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: '#DC2626',
+                      color: '#FFFFFF',
+                      padding: '20px 32px',
+                      borderRadius: '14px',
+                      fontSize: '24px',
+                      fontWeight: 700,
+                      letterSpacing: '0.05em',
+                      textTransform: 'uppercase',
+                    },
+                    children: 'LEE LA NOTA COMPLETA EN EL PRIMER COMENTARIO',
+                  },
+                },
+              ],
             },
           },
         ],

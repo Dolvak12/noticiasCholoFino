@@ -28,11 +28,13 @@ export const GET: APIRoute = async ({ site }) => {
 - Sitio oficial: ${baseUrl}/
 - Idioma: Español (Ecuador, es-EC)
 - Sede editorial: Cuenca, Azuay, Ecuador
-- Contacto editorial: tecnanosolution@gmail.com
+- Contacto editorial: Telegram @CholofinoSoporteBot (https://t.me/CholofinoSoporteBot) y Facebook Messenger (https://m.me/1540779625777323)
 
 ## Secciones principales
 
 ${sectionsList}
+- [Cuenca Hoy: vías, agua ETAPA y energía](${baseUrl}/cuenca-hoy/)
+- [Guías útiles de Cuenca](${baseUrl}/guias/)
 - [El Austro en 2 minutos (Resumen diario)](${baseUrl}/resumen-diario/)
 - [Señal digital y minuto a minuto](${baseUrl}/envivo/)
 - [Videos informativos](${baseUrl}/videos/)

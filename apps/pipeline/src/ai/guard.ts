@@ -31,7 +31,10 @@ const HIGH_IMPACT_NATIONAL_REGEX =
   /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|sueldo basico|decreto ejecutivo|estado de excepcion|toque de queda|emergencia nacional|seguridad nacional|asamblea nacional|presidencia de la republica|daniel noboa|elecciones|consulta popular|seleccion de ecuador|la tri|ligapro|combustibles|gasolina|subsidio|ministerio de salud|alerta sanitaria|corte constitucional)\b/i;
 
 const OTHER_CITY_HYPERLOCAL_REGEX =
-  /\b(en quito|municipio de quito|alcaldia de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en santo domingo|en portoviejo|en esmeraldas|en ibarra|en riobamba)\b/i;
+  /\b(en quito|municipio de quito|alcaldia de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en santo domingo|en portoviejo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
+
+const HYDROGRAPHIC_BASIN_REGEX =
+  /\b(?:la\s+)?cuenca\s+(?:del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula)|hidrografica|alta|media|baja|fluvial)\b/gi;
 
 const BUREAUCRATIC_BOILERPLATE_REGEX =
   /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa|resoluciones de delegacion|delegacion administrativa|procesos? de contratacion|actas de sesion ordinaria|convocatoria a concurso de meritos|infima cuantia)\b/i;
@@ -52,6 +55,10 @@ function normalizeForMatch(text: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function stripHydrographicCuenca(norm: string): string {
+  return norm.replace(HYDROGRAPHIC_BASIN_REGEX, ' zona_fluvial ');
+}
+
 export function isEcuadorRelevant(text: string): boolean {
   return ECUADOR_GEO_REGEX.test(normalizeForMatch(text));
 }
@@ -70,7 +77,7 @@ export function isHighImpactNational(text: string): boolean {
 }
 
 export function scoreCuencaAzuayRelevance(text: string, defaultZone?: string): number {
-  const norm = normalizeForMatch(text);
+  const norm = stripHydrographicCuenca(normalizeForMatch(text));
   const matches = norm.match(CUENCA_STRONG_TERMS);
   let score = matches ? new Set(matches.map((m) => m.toLowerCase())).size * 2 : 0;
   if (defaultZone === 'Cuenca' || defaultZone === 'Azuay') {
@@ -103,7 +110,8 @@ export function isCuencaAzuayOrHighImpact(raw: {
   }
 
   const norm = normalizeForMatch(text);
-  const explicitLocalMatches = norm.match(CUENCA_STRONG_TERMS);
+  const normForLocal = stripHydrographicCuenca(norm);
+  const explicitLocalMatches = normForLocal.match(CUENCA_STRONG_TERMS);
   const explicitLocalHits = explicitLocalMatches ? explicitLocalMatches.length : 0;
   if (OTHER_CITY_HYPERLOCAL_REGEX.test(norm) && explicitLocalHits === 0) {
     return { accepted: false, localScore: 0, reason: 'Nota hiperlocal de otra ciudad fuera del Azuay' };
