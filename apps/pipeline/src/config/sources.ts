@@ -278,6 +278,19 @@ export const OFFICIAL_SOURCES: NewsSource[] = [
     trustLevel: 4,
     maxItemsPerFetch: 6,
   },
+  {
+    id: 'latido-morlaco',
+    name: 'Latido Morlaco (Cuenca)',
+    url: 'https://latidomorlaco.com/feed/',
+    type: 'rss',
+    sourceType: 'verified-media',
+    defaultCategory: 'deportes',
+    defaultZone: 'Cuenca',
+    allowedHosts: ['latidomorlaco.com', 'www.latidomorlaco.com'],
+    active: true,
+    trustLevel: 4,
+    maxItemsPerFetch: 5,
+  },
 ];
 
 export const BOT_USER_AGENT =

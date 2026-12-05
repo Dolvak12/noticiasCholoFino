@@ -57,9 +57,10 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 5. Estructura la nota en:
    - "bodyParagraphs": párrafo inicial de apertura fuerte + 3 a 5 párrafos claros con los datos principales (2 a 4 oraciones por párrafo).
    - "sections": 3 secciones temáticas claras (ej. "Los hechos principales", "Contexto y datos verificados", "Qué implica para la ciudadanía") con subtítulos limpios sin numeración y 1 a 2 párrafos bien desarrollados cada una.
-   - "factBox": entre 3 y 5 pares clave-valor concretos sacados del dossier (ej. Zona / Alcance, Entidad / Vocero, Cifras o fechas, Estado actual).
-   - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca o Ecuador.
-   - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o sector específico (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
+   - "factBox": entre 3 y 5 pares clave-valor concretos sacados del dossier (ej. Zona / Sector, Entidad / Vocero, Horario o fechas, Rutas alternas o requisitos, Estado actual).
+   - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca, su barrio o Ecuador (horarios de cierre/corte, vías alternas, plazos o trámites).
+   - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o cantón específico de Cuenca o Azuay (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
+   - Prioriza siempre nombres exactos de calles, barrios, parroquias urbanas/rurales o cantones que aparezcan en el dossier para ofrecer contexto hiperlocal más útil y directo que el de los diarios tradicionales.
 6. También redacta "videoScript" para un Reel/video corto de 30-42 segundos narrado en voz en off:
    - "hook": frase inicial corta con el dato principal (máximo 95 caracteres).
    - "narration": guion ágil y natural para locutor ecuatoriano (65 a 95 palabras, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace."

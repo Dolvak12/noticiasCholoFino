@@ -3,10 +3,11 @@ set -euo pipefail
 
 cd /app
 
-# Nivel 1 de jerarquía: ritmo natural anti-spam (~3h + jitter humano de 5 a 20 min) en 06:00-21:59 ECT
-INTERVAL="${PIPELINE_INTERVAL_SECONDS:-10800}"
+# Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:20-21:59 ECT) y silencio nocturno anti-spam
+INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7800}"
 LAST_DIGEST_DATE=""
 CYCLE_COUNT=0
+LAST_WAS_VIDEO=0
 
 git config core.fileMode false || true
 
@@ -20,13 +21,25 @@ while true; do
   TODAY=$(date +%Y-%m-%d)
 
   if [ "$HOUR" -lt 6 ] || [ "$HOUR" -ge 22 ]; then
-    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa natural anti-spam hasta 06:00 ECT."
-    sleep "$INTERVAL"
+    NOW_EPOCH=$(date +%s)
+    if [ "$HOUR" -ge 22 ]; then
+      TARGET_EPOCH=$(date -d "tomorrow 06:20" +%s 2>/dev/null || echo $((NOW_EPOCH + 28800)))
+    else
+      TARGET_EPOCH=$(date -d "06:20" +%s 2>/dev/null || echo $((NOW_EPOCH + 3600)))
+    fi
+    SLEEP_NIGHT=$((TARGET_EPOCH - NOW_EPOCH))
+    if [ "$SLEEP_NIGHT" -lt 300 ]; then
+      SLEEP_NIGHT=300
+    fi
+    JITTER_NIGHT=$((RANDOM % 900))
+    TOTAL_NIGHT=$((SLEEP_NIGHT + JITTER_NIGHT))
+    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa exacta hasta ~06:20 ECT (${TOTAL_NIGHT}s)."
+    sleep "$TOTAL_NIGHT"
     continue
   fi
 
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
-  echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT ==="
+  echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
 
   if [ -n "${GITHUB_TOKEN:-}" ]; then
     OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
@@ -41,12 +54,19 @@ while true; do
     export WORKER_SELF_RELOADED=0
   fi
 
-  # Alternar formato para evitar ráfagas repetitivas: impar = Video Broadcast Pro, par = Tarjeta web/RSS
+  # Horarios pico audiovisuales en Ecuador: 07-08h, 12-13h y 18-21h (nunca dos videos seguidos)
+  IS_PEAK_VIDEO=0
+  if [ "$HOUR" -eq 7 ] || [ "$HOUR" -eq 8 ] || [ "$HOUR" -eq 12 ] || [ "$HOUR" -eq 13 ] || [ "$HOUR" -ge 18 ]; then
+    IS_PEAK_VIDEO=1
+  fi
+
   VIDEO_PUBLISHED_THIS_CYCLE=0
-  if [ $((CYCLE_COUNT % 2)) -eq 1 ]; then
+  if [ "$LAST_WAS_VIDEO" -eq 0 ] && { [ "$IS_PEAK_VIDEO" -eq 1 ] || [ $((CYCLE_COUNT % 2)) -eq 1 ]; }; then
     DEFER_SEO_PING=true npm run pipeline:run -- --limit=1 --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
+    LAST_WAS_VIDEO=1
   else
     DEFER_SEO_PING=true npm run pipeline:run -- --limit=1 || echo "WARN: pipeline:run devolvio error"
+    LAST_WAS_VIDEO=0
   fi
   npm run validate || echo "WARN: validate devolvio error"
 
@@ -70,8 +90,18 @@ while true; do
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
   fi
 
-  JITTER=$((300 + RANDOM % 900))
-  TOTAL_SLEEP=$((INTERVAL + JITTER))
-  echo "Durmiendo ${TOTAL_SLEEP}s (base=${INTERVAL}s + jitter=${JITTER}s) hasta el proximo ciclo..."
+  if [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 9 ]; then
+    STEP_BASE=7800
+  elif [ "$HOUR" -ge 10 ] && [ "$HOUR" -le 14 ]; then
+    STEP_BASE=7200
+  elif [ "$HOUR" -ge 15 ] && [ "$HOUR" -le 21 ]; then
+    STEP_BASE=7800
+  else
+    STEP_BASE="$INTERVAL"
+  fi
+
+  JITTER=$((300 + RANDOM % 600))
+  TOTAL_SLEEP=$((STEP_BASE + JITTER))
+  echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s) hasta el proximo ciclo..."
   sleep "$TOTAL_SLEEP"
 done

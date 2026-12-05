@@ -302,8 +302,25 @@ async function main() {
 
       if (!args.skipFb) {
         try {
+          const envDelayRaw = process.env.STORY_DELAY_SECONDS;
+          const baseStoryDelay =
+            envDelayRaw !== undefined
+              ? Math.max(0, Number.parseInt(envDelayRaw, 10) || 0)
+              : process.env.DEFER_SEO_PING === 'true'
+                ? 360 + Math.floor(Math.random() * 181)
+                : 0;
+          if (baseStoryDelay > 0) {
+            console.log(
+              `[Facebook Story] Esperando ${baseStoryDelay}s (escalonamiento anti-ráfaga) antes de publicar Historia 9:16...`
+            );
+            await new Promise((r) => setTimeout(r, baseStoryDelay * 1000));
+          }
+          const storyImageUrl = `${siteUrl.replace(/\/$/, '')}${media.storyCardRelativePath}`;
           const storyRes = await publishPhotoStoryToFacebookPage({
             imagePath: media.storyCardAbsolutePath,
+            storyImageUrl,
+            title: rewritten.title,
+            articleUrl,
             dryRun: false,
           });
           if (storyRes.published) {

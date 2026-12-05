@@ -296,16 +296,47 @@ export interface FacebookStoryPublishResult {
  */
 export async function publishPhotoStoryToFacebookPage(input: {
   imagePath: string;
+  storyImageUrl?: string;
+  title?: string;
+  articleUrl?: string;
   dryRun: boolean;
 }): Promise<FacebookStoryPublishResult> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const zapierStoryWebhook = process.env.ZAPIER_STORY_WEBHOOK_URL?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
-  if (input.dryRun || !pageId || !pageToken) {
+  if (input.dryRun) {
     return {
       published: false,
-      reason: input.dryRun ? 'dry-run' : 'missing-fb-page-token',
+      reason: 'dry-run',
+    };
+  }
+
+  if ((!pageId || !pageToken) && zapierStoryWebhook && input.storyImageUrl) {
+    const hookRes = await fetch(zapierStoryWebhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({
+        storyImageUrl: input.storyImageUrl,
+        title: input.title || '',
+        articleUrl: input.articleUrl || '',
+      }),
+    });
+    if (!hookRes.ok) {
+      throw new Error(`Zapier Story Webhook HTTP ${hookRes.status}: ${await hookRes.text()}`);
+    }
+    return {
+      published: true,
+      storyId: `zapier-story-${Date.now()}`,
+    };
+  }
+
+  if (!pageId || !pageToken) {
+    return {
+      published: false,
+      reason: 'missing-fb-page-token',
     };
   }
 

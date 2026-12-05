@@ -62,7 +62,9 @@ const absoluteImage = ogImageCandidate.startsWith('http')
   ? ogImageCandidate
   : `${siteBase}${ogImageCandidate.startsWith('/') ? ogImageCandidate : `/${ogImageCandidate}`}`;
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
-const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const googleSiteVerification =
+  import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  'u4-0MJS3ZnxBxhAVUfwo4YkRo9-4DYX5hnw79jIEE8s';
 const robotsContent = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
