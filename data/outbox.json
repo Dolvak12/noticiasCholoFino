@@ -96,10 +96,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-story.jpg",
     "id": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
     "status": "pending",
-    "attempts": 1,
+    "attempts": 2,
     "createdAt": "2026-12-05T22:13:00.314Z",
-    "updatedAt": "2026-12-05T22:19:47.455Z",
-    "lastError": "cooldown-fb-3m"
+    "updatedAt": "2026-12-05T23:17:19.094Z",
+    "lastError": "cooldown-fb-11.4m"
   },
   {
     "slug": "2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili",
@@ -128,9 +128,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-story.jpg",
     "id": "2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-05T23:04:46.340Z",
-    "updatedAt": "2026-12-05T23:04:46.340Z"
+    "updatedAt": "2026-12-05T23:17:19.713Z",
+    "lastError": "cooldown-fb-11.4m"
   },
   {
     "slug": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
@@ -159,8 +160,9 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
     "id": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-05T23:17:05.073Z",
-    "updatedAt": "2026-12-05T23:17:05.073Z"
+    "updatedAt": "2026-12-05T23:17:19.893Z",
+    "lastError": "cooldown-fb-11.9m"
   }
 ]
