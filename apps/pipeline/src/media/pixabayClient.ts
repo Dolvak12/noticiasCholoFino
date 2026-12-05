@@ -1,0 +1,196 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+export interface PixabayCandidate {
+  url: string;
+  creditLabel: string;
+  dedupKey: string;
+  tags: string;
+}
+
+interface PixabayCacheEntry {
+  cachedAt: number;
+  hits: PixabayCandidate[];
+}
+
+type PixabayCacheStore = Record<string, PixabayCacheEntry>;
+
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+const VALID_PIXABAY_CATEGORIES = new Set([
+  'backgrounds',
+  'fashion',
+  'nature',
+  'science',
+  'education',
+  'feelings',
+  'health',
+  'people',
+  'religion',
+  'places',
+  'animals',
+  'industry',
+  'computer',
+  'food',
+  'sports',
+  'transportation',
+  'travel',
+  'buildings',
+  'business',
+  'music',
+]);
+
+function mapArticleCategoryToPixabay(category?: string): string | undefined {
+  const c = (category || '').toLowerCase().trim();
+  if (c === 'negocios' || c === 'economia') return 'business';
+  if (c === 'deportes') return 'sports';
+  if (c === 'cultura') return 'buildings';
+  if (VALID_PIXABAY_CATEGORIES.has(c)) return c;
+  return undefined;
+}
+
+function clampPixabayQuery(raw: string): string {
+  const cleaned = raw.replace(/\s+/g, ' ').trim();
+  if (cleaned.length <= 95) return cleaned;
+  const words = cleaned.split(' ');
+  let out = '';
+  for (const w of words) {
+    const candidate = out ? `${out} ${w}` : w;
+    if (candidate.length > 95) break;
+    out = candidate;
+  }
+  return out || cleaned.slice(0, 95);
+}
+
+function getCacheFilePath(repoRoot: string): string {
+  return resolve(repoRoot, 'apps/pipeline/out/cache/pixabay-cache.json');
+}
+
+function readPixabayCache(cachePath: string): PixabayCacheStore {
+  if (!existsSync(cachePath)) return {};
+  try {
+    const raw = JSON.parse(readFileSync(cachePath, 'utf-8'));
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    return raw as PixabayCacheStore;
+  } catch {
+    return {};
+  }
+}
+
+function writePixabayCache(cachePath: string, store: PixabayCacheStore): void {
+  const now = Date.now();
+  const pruned: PixabayCacheStore = {};
+  for (const [k, entry] of Object.entries(store)) {
+    if (
+      entry &&
+      typeof entry.cachedAt === 'number' &&
+      now - entry.cachedAt < CACHE_TTL_MS &&
+      Array.isArray(entry.hits)
+    ) {
+      pruned[k] = entry;
+    }
+  }
+  const dir = resolve(cachePath, '..');
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  writeFileSync(cachePath, JSON.stringify(pruned, null, 2) + '\n', 'utf-8');
+}
+
+/**
+ * Fetches royalty-free horizontal photos from Pixabay API with mandatory 24-hour disk cache,
+ * stable image IDs (`pixabay:<id>`), and required contributor attribution.
+ */
+export async function fetchPixabayPhotos(options: {
+  query: string;
+  lang?: 'es' | 'en';
+  category?: string;
+  page?: number;
+  repoRoot?: string;
+}): Promise<PixabayCandidate[]> {
+  const apiKey = process.env.PIXABAY_API_KEY?.trim();
+  if (!apiKey) return [];
+
+  const q = clampPixabayQuery(options.query);
+  if (!q) return [];
+
+  const lang = options.lang === 'es' ? 'es' : 'en';
+  const page = Math.max(1, Math.min(25, Math.floor(options.page || 1)));
+  const pixabayCategory = mapArticleCategoryToPixabay(options.category);
+  const repoRoot = options.repoRoot || process.cwd();
+  const cachePath = getCacheFilePath(repoRoot);
+  const cacheKey = `${lang}|${pixabayCategory || ''}|${page}|${q.toLowerCase()}`;
+
+  const cache = readPixabayCache(cachePath);
+  const cached = cache[cacheKey];
+  if (cached && Date.now() - cached.cachedAt < CACHE_TTL_MS && Array.isArray(cached.hits)) {
+    return cached.hits;
+  }
+
+  try {
+    const params = new URLSearchParams({
+      key: apiKey,
+      q,
+      lang,
+      image_type: 'photo',
+      orientation: 'horizontal',
+      min_width: '900',
+      safesearch: 'true',
+      order: 'popular',
+      per_page: '20',
+      page: String(page),
+    });
+    if (pixabayCategory) {
+      params.set('category', pixabayCategory);
+    }
+
+    const res = await fetch(`https://pixabay.com/api/?${params.toString()}`, {
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+
+    if (!res.ok) {
+      if (res.status === 429) {
+        console.warn('[Pixabay] Rate limit alcanzado (429), omitiendo consulta temporalmente.');
+      }
+      return [];
+    }
+
+    const data = (await res.json()) as {
+      hits?: Array<{
+        id?: number;
+        largeImageURL?: string;
+        webformatURL?: string;
+        user?: string;
+        tags?: string;
+        imageWidth?: number;
+        imageHeight?: number;
+      }>;
+    };
+
+    const hits: PixabayCandidate[] = [];
+    for (const hit of data.hits || []) {
+      const url = (hit.largeImageURL || hit.webformatURL || '').trim();
+      if (!url.startsWith('https://') || !hit.id) continue;
+      if ((hit.imageWidth ?? 1200) < 900) continue;
+
+      const user = (hit.user || 'Colaborador').trim().slice(0, 48);
+      hits.push({
+        url,
+        creditLabel: `Foto: ${user} (Pixabay)`,
+        dedupKey: `pixabay:${hit.id}`,
+        tags: (hit.tags || '').trim(),
+      });
+    }
+
+    cache[cacheKey] = {
+      cachedAt: Date.now(),
+      hits,
+    };
+    writePixabayCache(cachePath, cache);
+
+    return hits;
+  } catch {
+    return [];
+  }
+}

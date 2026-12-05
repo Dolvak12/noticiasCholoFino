@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, resolve } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { generateUniqueEditorialCover } from './editorialFallbackCover.js';
 import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitResolver.js';
+import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { generateCuencaOsmMap } from './osmMapGenerator.js';
+import { fetchPixabayPhotos } from './pixabayClient.js';
 
 export interface ResolvedVisuals {
   primaryPhotoPath: string;
@@ -19,52 +22,21 @@ export interface ResolvedVisuals {
 interface UsedImageEntry {
   key: string;
   usedAt: string;
+  dhash?: string;
 }
 
 interface CandidatePhoto {
   url: string;
   creditLabel: string;
+  dedupKey?: string;
 }
 
-const KEYWORD_COVER_BANK: Array<{ match: RegExp; cover: string }> = [
-  {
-    match: /discapacidad|inclusion|social|cafeteria|ciudadania|atencion/i,
-    cover: 'images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp',
-  },
-  {
-    match: /etapa|agua potable|alcantarillado|tuberia|planilla/i,
-    cover: 'images/news/etapa-anuncia-trabajos-red-agua-potable-norte-cuenca-cover.webp',
-  },
-  {
-    match: /tranvia|bus|pasajero|estacion|transporte|movilidad|choque|transito|amazonas/i,
-    cover: 'images/news/tranvia-cuenca-supera-50-mil-pasajeros-feriado-cover.webp',
-  },
-  {
-    match:
-      /via|vial|carretera|cierre|derrumbe|bacheo|giron|prefectura|molleturo|desbordamiento|inundacion|rio|puente|lluvia|deslizamiento/i,
-    cover: 'images/news/prefectura-azuay-habilita-mantenimiento-via-cuenca-giron-cover.webp',
-  },
-  {
-    match: /seguridad|policia|guardia|ecu-?911|centro historico|patrullaje/i,
-    cover: 'images/news/municipio-cuenca-refuerza-vigilancia-centro-historico-cover.webp',
-  },
-  {
-    match: /energia|electric|centrosur|paute|mazar|luz|apagon/i,
-    cover: 'images/news/ministerio-energia-reporta-mejora-caudales-complejo-paute-cover.webp',
-  },
-  {
-    match: /sri|impuesto|empleo|bce|economia|empresa|ruc|negocio/i,
-    cover: 'images/news/sri-recuerda-plazos-declaracion-y-facturacion-electronica-ecuador-cover.webp',
-  },
-  {
-    match: /futbol|deportivo|liga|estadio|gol|seleccion/i,
-    cover: 'images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-cover.webp',
-  },
-  {
-    match: /cultura|museo|feria|arte|festival|patrimonio/i,
-    cover: 'images/news/agenda-cultural-cuenca-ferias-artesanales-museos-diciembre-cover.webp',
-  },
-];
+interface ExistingCoverIndex {
+  md5s: Set<string>;
+  dhashes: Set<string>;
+}
+
+const MAX_USED_IMAGES_HISTORY = 1000;
 
 const UNWANTED_COMMONS_RE =
   /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem|embassy|ambassador|diplomat|handshake|portrait_of|award|ceremony|senate|congress)/i;
@@ -81,35 +53,49 @@ function buildSmartVisualQueries(input: {
     .replace(/[\u0300-\u036f]/g, '');
 
   const topicMap: Array<[RegExp, string]> = [
-    [/puente|rio|socav|colaps|inund|lluvia/, 'river bridge andes ecuador'],
-    [/via|carretera|asfalto|bacheo|derrumbe|autopista/, 'mountain highway construction ecuador'],
-    [/agua|etapa|alcantarillado|tuberia|potable/, 'water reservoir river cuenca ecuador'],
-    [/tranvia|bus|transito|movilidad|calle|avenida/, 'Cuenca Ecuador street tram'],
-    [/energia|luz|hidroelectric|paute|mazar|centrosur/, 'hydroelectric dam ecuador'],
-    [/salud|hospital|medicina|iess|vacuna/, 'hospital clinic medical building'],
+    [/puente|rio|socav|colaps|inund|lluvia|desbord/, 'flooded mountain river bridge andes'],
+    [/via|carretera|asfalto|bacheo|derrumbe|autopista/, 'mountain highway road construction andes'],
+    [/agua|etapa|alcantarillado|tuberia|potable/, 'water treatment pipes reservoir'],
+    [/tranvia|bus|transito|movilidad|calle|avenida/, 'city light rail tram street'],
+    [/energia|luz|hidroelectric|paute|mazar|centrosur/, 'hydroelectric dam reservoir'],
+    [/salud|hospital|medicina|iess|vacuna/, 'modern hospital medical care'],
     [/escuela|colegio|universidad|educacion|infantil|ninos/, 'school classroom architecture'],
-    [/seguridad|policia|ecu.?911|delito|extorsion|operativo/, 'Cuenca Ecuador police patrol city'],
+    [/seguridad|policia|ecu.?911|delito|extorsion|operativo/, 'police patrol city street'],
     [/futbol|estadio|deportivo|liga|gol/, 'football stadium match'],
-    [/cultura|museo|arte|feria|navidad|nino viajero|iglesia/, 'Cuenca Ecuador historic center cathedral'],
+    [/cultura|museo|arte|feria|navidad|nino viajero|iglesia/, 'historic colonial church plaza'],
   ];
 
   const topicMatched = topicMap.find(([re]) => re.test(titleNorm))?.[1];
   const categoryVisuals: Record<string, string> = {
-    politica: 'Cuenca Ecuador Parque Calderon architecture',
-    actualidad: 'Cuenca Ecuador cityscape',
-    negocios: 'Cuenca Ecuador downtown commerce',
-    deportes: 'Estadio Alejandro Serrano Aguilar Cuenca',
-    cultura: 'Cuenca Ecuador historic architecture',
+    politica: 'government city hall architecture',
+    actualidad: 'andean city street architecture',
+    negocios: 'urban commerce business district',
+    deportes: 'stadium football athletics',
+    cultura: 'historic colonial city architecture',
   };
 
-  const rawList = (input.visualQueries || []).filter(
-    (q) => q && !/^(politica|actualidad|negocios|ecuador)$/i.test(q.trim())
+  const rawList = (input.visualQueries || [])
+    .map((q) => q.replace(/\s+/g, ' ').trim())
+    .filter((q) => q.length >= 4 && !/^(politica|actualidad|negocios|deportes|cultura|ecuador)$/i.test(q));
+
+  const zoneClean = input.zone?.trim() || 'Cuenca';
+  const pool = Array.from(
+    new Set(
+      [
+        ...rawList,
+        topicMatched,
+        `${zoneClean} Ecuador`,
+        categoryVisuals[input.category] || 'andean city street',
+        'Cuenca Ecuador architecture',
+      ].filter((q): q is string => Boolean(q && q.trim()))
+    )
   );
 
-  const q1 = topicMatched || rawList[0] || categoryVisuals[input.category] || 'Cuenca Ecuador';
-  const q2 = rawList[1] && !/politica/i.test(rawList[1]) ? rawList[1] : `${input.zone} Ecuador cityscape`;
-  const q3 = 'Cuenca Ecuador architecture';
-  return [q1, q2, q3];
+  return [
+    pool[0] || 'Cuenca Ecuador',
+    pool[1] || `${zoneClean} Ecuador cityscape`,
+    pool[2] || 'Cuenca Ecuador architecture',
+  ];
 }
 
 function getUsedImagesPath(repoRoot: string): string {
@@ -122,21 +108,38 @@ function loadUsedImages(repoRoot: string): UsedImageEntry[] {
   try {
     const parsed = JSON.parse(readFileSync(path, 'utf-8'));
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is UsedImageEntry =>
-        Boolean(item && typeof item.key === 'string' && typeof item.usedAt === 'string')
-    );
+    const out: UsedImageEntry[] = [];
+    for (const item of parsed) {
+      if (!item || typeof item.key !== 'string' || typeof item.usedAt !== 'string') continue;
+      out.push({
+        key: item.key,
+        usedAt: item.usedAt,
+        ...(typeof item.dhash === 'string' && item.dhash ? { dhash: item.dhash } : {}),
+      });
+    }
+    return out;
   } catch {
     return [];
   }
 }
 
-function saveUsedImages(repoRoot: string, existing: UsedImageEntry[], newKeys: string[]): void {
+function saveUsedImages(
+  repoRoot: string,
+  existing: UsedImageEntry[],
+  newEntries: Array<{ key: string; dhash?: string }>
+): void {
   const path = getUsedImagesPath(repoRoot);
   const now = new Date().toISOString();
-  const filtered = existing.filter((e) => !newKeys.includes(e.key));
-  const appended = newKeys.filter(Boolean).map((key) => ({ key, usedAt: now }));
-  const merged = [...filtered, ...appended].slice(-30);
+  const newKeySet = new Set(newEntries.map((e) => e.key).filter(Boolean));
+  const filtered = existing.filter((e) => !newKeySet.has(e.key));
+  const appended: UsedImageEntry[] = newEntries
+    .filter((e) => Boolean(e.key))
+    .map((e) => ({
+      key: e.key,
+      usedAt: now,
+      ...(e.dhash ? { dhash: e.dhash } : {}),
+    }));
+  const merged = [...filtered, ...appended].slice(-MAX_USED_IMAGES_HISTORY);
   const dir = resolve(repoRoot, 'data');
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
   writeFileSync(path, JSON.stringify(merged, null, 2) + '\n', 'utf-8');
@@ -216,32 +219,46 @@ async function isStockImageRelevantToArticle(
   }
 }
 
-function loadExistingCoverHashes(outNewsDir: string, excludePath?: string): Set<string> {
-  const hashes = new Set<string>();
-  if (!existsSync(outNewsDir)) return hashes;
-  const files = readdirSync(outNewsDir)
-    .filter((f) => f.endsWith('-cover.webp'))
-    .slice(-45);
+async function loadExistingCoverIndex(
+  outNewsDir: string,
+  usedEntries: UsedImageEntry[],
+  excludePath?: string
+): Promise<ExistingCoverIndex> {
+  const md5s = new Set<string>();
+  const dhashes = new Set<string>();
+
+  for (const entry of usedEntries) {
+    if (entry.dhash && /^[0-9a-f]{16}$/i.test(entry.dhash)) {
+      dhashes.add(entry.dhash);
+    }
+  }
+
+  if (!existsSync(outNewsDir)) return { md5s, dhashes };
+
+  const files = readdirSync(outNewsDir).filter((f) => f.endsWith('-cover.webp'));
   for (const f of files) {
     const abs = resolve(outNewsDir, f);
     if (excludePath && abs === excludePath) continue;
     try {
-      const md5 = createHash('md5').update(readFileSync(abs)).digest('hex');
-      hashes.add(md5);
+      const buf = readFileSync(abs);
+      md5s.add(createHash('md5').update(buf).digest('hex'));
+      const dhash = await computeImageDHash(buf);
+      dhashes.add(dhash);
     } catch {
       // ignorar lectura parcial
     }
   }
-  return hashes;
+
+  return { md5s, dhashes };
 }
 
 async function downloadAndValidatePhoto(
   url: string,
   outPath: string,
-  existingHashes?: Set<string>,
+  existingIndex?: ExistingCoverIndex,
   isPortrait = false,
   verifyRelevance?: { title: string; category: string }
-): Promise<boolean> {
+): Promise<{ ok: boolean; dhash?: string }> {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(9000),
@@ -250,27 +267,34 @@ async function downloadAndValidatePhoto(
         Accept: 'image/*',
       },
     });
-    if (!res.ok) return false;
+    if (!res.ok) return { ok: false };
     const mime = res.headers.get('content-type')?.toLowerCase() || '';
-    if (!mime.startsWith('image/') || mime.includes('svg')) return false;
+    if (!mime.startsWith('image/') || mime.includes('svg')) return { ok: false };
     const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.byteLength < 6000 || buf.byteLength > 8 * 1024 * 1024) return false;
+    if (buf.byteLength < 6000 || buf.byteLength > 8 * 1024 * 1024) return { ok: false };
 
     const meta = await sharp(buf).metadata();
     const minW = isPortrait ? 420 : 600;
     const minH = isPortrait ? 350 : 350;
-    if (!meta.width || !meta.height || meta.width < minW || meta.height < minH) return false;
+    if (!meta.width || !meta.height || meta.width < minW || meta.height < minH) {
+      return { ok: false };
+    }
 
-    const cropPosition =
-      isPortrait && meta.height > meta.width ? 'north' : 'attention';
+    const cropPosition = isPortrait && meta.height > meta.width ? 'north' : 'attention';
     const outBuf = await sharp(buf)
       .resize(1200, 675, { fit: 'cover', position: cropPosition })
       .webp({ quality: 86 })
       .toBuffer();
 
     const md5 = createHash('md5').update(outBuf).digest('hex');
-    if (existingHashes?.has(md5)) {
-      return false;
+    if (existingIndex?.md5s.has(md5)) {
+      return { ok: false };
+    }
+
+    const dhash = await computeImageDHash(outBuf);
+    if (existingIndex && isVisuallyDuplicate(dhash, existingIndex.dhashes, 8)) {
+      console.log(`[VisualResolver] Imagen descartada por similitud perceptual (dHash ${dhash}): ${url}`);
+      return { ok: false };
     }
 
     if (verifyRelevance) {
@@ -279,14 +303,15 @@ async function downloadAndValidatePhoto(
         verifyRelevance.title,
         verifyRelevance.category
       );
-      if (!relevant) return false;
+      if (!relevant) return { ok: false };
     }
 
     writeFileSync(outPath, outBuf);
-    existingHashes?.add(md5);
-    return true;
+    existingIndex?.md5s.add(md5);
+    existingIndex?.dhashes.add(dhash);
+    return { ok: true, dhash };
   } catch {
-    return false;
+    return { ok: false };
   }
 }
 
@@ -303,14 +328,18 @@ async function fetchPexelsPhotos(query: string): Promise<CandidatePhoto[]> {
     );
     if (!res.ok) return [];
     const data = (await res.json()) as {
-      photos?: Array<{ src?: { large2x?: string; large?: string }; photographer?: string }>;
+      photos?: Array<{ id?: number; src?: { large2x?: string; large?: string }; photographer?: string }>;
     };
     const out: CandidatePhoto[] = [];
     for (const p of data.photos || []) {
       const url = p?.src?.large2x || p?.src?.large;
       if (!url) continue;
       const author = p?.photographer || 'Pexels';
-      out.push({ url, creditLabel: `Fotografía: ${author} (Pexels)` });
+      out.push({
+        url,
+        creditLabel: `Fotografía: ${author} (Pexels)`,
+        ...(p?.id ? { dedupKey: `pexels:${p.id}` } : {}),
+      });
     }
     return out;
   } catch {
@@ -318,12 +347,13 @@ async function fetchPexelsPhotos(query: string): Promise<CandidatePhoto[]> {
   }
 }
 
-async function fetchWikimediaCommonsPhotos(query: string): Promise<CandidatePhoto[]> {
+async function fetchWikimediaCommonsPhotos(query: string, gsroffset = 0): Promise<CandidatePhoto[]> {
   try {
+    const offsetParam = gsroffset > 0 ? `&gsroffset=${gsroffset}` : '';
     const apiUrl =
       'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
       `&gsrsearch=${encodeURIComponent(query)}` +
-      '&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json';
+      `&gsrnamespace=6&gsrlimit=12${offsetParam}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json`;
     const res = await fetch(apiUrl, {
       signal: AbortSignal.timeout(8500),
       headers: {
@@ -370,10 +400,12 @@ async function fetchWikimediaCommonsPhotos(query: string): Promise<CandidatePhot
       if (!url.startsWith('https://')) continue;
 
       const rawArtist = info.extmetadata?.Artist?.value || 'Wikimedia Commons';
-      const artist = rawArtist.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'Colaborador';
+      const artist =
+        rawArtist.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 48) || 'Colaborador';
       const lic = (info.extmetadata?.LicenseShortName?.value || 'CC').trim();
       out.push({
         url,
+        dedupKey: title ? `commons:${title}` : url,
         creditLabel: `Foto: ${artist} (${lic} · Wikimedia Commons)`,
       });
     }
@@ -424,6 +456,7 @@ async function fetchOpenversePhotos(query: string): Promise<CandidatePhoto[]> {
       const author = (item.creator || 'Colaborador').trim();
       out.push({
         url,
+        dedupKey: url,
         creditLabel: `Foto: ${author} (CC ${lic.toUpperCase()} · Openverse)`,
       });
     }
@@ -433,74 +466,13 @@ async function fetchOpenversePhotos(query: string): Promise<CandidatePhoto[]> {
   }
 }
 
-function pickLocalPhotos(
-  haystack: string,
-  category: string,
-  webPublicDir: string,
-  usedKeys: string[]
-): { primary: string; secondary: string; tertiary: string } {
-  const normalizedHaystack = haystack
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-  const usedRank = new Map<string, number>();
-  usedKeys.forEach((k, idx) => usedRank.set(k, idx + 1));
-
-  const preferredPaths: string[] = [];
-  for (const entry of KEYWORD_COVER_BANK) {
-    if (entry.match.test(normalizedHaystack)) {
-      const abs = resolve(webPublicDir, entry.cover);
-      if (existsSync(abs) && !preferredPaths.includes(abs)) preferredPaths.push(abs);
-    }
-  }
-
-  const fallbacksDir = resolve(webPublicDir, 'images/fallbacks');
-  const fallbackPool: string[] = existsSync(fallbacksDir)
-    ? readdirSync(fallbacksDir)
-        .filter((f) => f.endsWith('.webp'))
-        .map((f) => resolve(fallbacksDir, f))
-    : [];
-
-  const catFallback = resolve(webPublicDir, `images/fallbacks/${category || 'actualidad'}.webp`);
-  const rawAll = Array.from(
-    new Set([
-      ...preferredPaths,
-      ...(existsSync(catFallback) ? [catFallback] : []),
-      ...fallbackPool,
-    ])
-  ).filter((p) => existsSync(p));
-
-  // Priorizar imágenes NO usadas recientemente; dentro de usadas, las más antiguas primero
-  const scored = rawAll.map((abs, origIdx) => {
-    const relKey = `local:${basename(abs)}`;
-    const rank = usedRank.get(relKey) ?? 0;
-    const isKeywordMatch = preferredPaths.includes(abs) ? 1 : 0;
-    return { abs, rank, isKeywordMatch, origIdx };
-  });
-
-  scored.sort((a, b) => {
-    const aUnseen = a.rank === 0 ? 1 : 0;
-    const bUnseen = b.rank === 0 ? 1 : 0;
-    if (aUnseen !== bUnseen) return bUnseen - aUnseen;
-    if (a.rank !== b.rank) return a.rank - b.rank;
-    if (a.isKeywordMatch !== b.isKeywordMatch) return b.isKeywordMatch - a.isKeywordMatch;
-    return a.origIdx - b.origIdx;
-  });
-
-  const primary = scored[0]?.abs || catFallback;
-  const secondary = scored[1]?.abs || scored[0]?.abs || catFallback;
-  const tertiary = scored[2]?.abs || scored[1]?.abs || scored[0]?.abs || catFallback;
-
-  return { primary, secondary, tertiary };
-}
-
 /**
- * Resuelve hasta 3 apoyos visuales distintos y sin repetición reciente para web y video:
- * 1) Fotografía institucional oficial (.gob.ec / .net.ec)
- * 2) Wikimedia Commons (gratis, sin API key, fotos reales de Cuenca/Azuay/Ecuador)
- * 3) Stock libre de Pexels (si hay API key) u Openverse (sin API key)
- * 4) Mapa real OpenStreetMap del sector/avenida
- * 5) Banco fotográfico local rotativo anti-repetición (data/used-images.json)
+ * Resuelve hasta 3 apoyos visuales distintos y sin repetición perceptual para web y video:
+ * 1) Fotografía institucional oficial (.gob.ec / .net.ec / .edu.ec)
+ * 1.5) Retrato verificado de persona protagonista
+ * 2) Wikimedia Commons + Pixabay API (caché 24h) + Pexels + Openverse con filtro dHash + Gemini Vision
+ * 3) Mapa real OpenStreetMap del sector/avenida
+ * 4) Placa tipográfica editorial única Satori (cero reciclaje de 5 fallbacks genéricos)
  */
 export async function resolveVisualsForArticle(input: {
   slug: string;
@@ -523,38 +495,31 @@ export async function resolveVisualsForArticle(input: {
 
   const usedEntries = loadUsedImages(input.repoRoot);
   const usedSet = new Set(usedEntries.map((e) => e.key));
-  const newlyUsedKeys: string[] = [];
-
-  const localBank = pickLocalPhotos(
-    `${input.title} ${input.tags.join(' ')} ${input.category}`,
-    input.category,
-    input.webPublicDir,
-    usedEntries.map((e) => e.key)
-  );
+  const newlyUsedEntries: Array<{ key: string; dhash?: string }> = [];
 
   const targetCover = resolve(outNewsDir, `${input.slug}-cover.webp`);
   const secTempPath = resolve(tempVisualDir, `${input.slug}-sec.webp`);
   const tertTempPath = resolve(tempVisualDir, `${input.slug}-tert.webp`);
-  const existingCoverHashes = loadExistingCoverHashes(outNewsDir, targetCover);
+  const existingCoverIndex = await loadExistingCoverIndex(outNewsDir, usedEntries, targetCover);
 
-  let primaryPhotoPath = localBank.primary;
-  let secondaryPhotoPath = localBank.secondary;
-  let tertiaryPhotoPath = localBank.tertiary;
+  let primaryPhotoPath = targetCover;
+  let secondaryPhotoPath = targetCover;
+  let tertiaryPhotoPath = targetCover;
   let hasRealPrimary = false;
   let hasRealSecondary = false;
   let hasRealTertiary = false;
   let featuredPerson: string | undefined;
-  let credit = `Gráfica editorial Cholofino · Fuente: ${input.sourceName}`;
+  let credit = `Gráfica editorial única Cholofino · Fuente: ${input.sourceName}`;
 
   // 1. Foto institucional oficial si existe y no fue usada recientemente
   if (input.officialImageUrl && isOfficialUrl(input.officialImageUrl) && !usedSet.has(input.officialImageUrl)) {
-    const ok = await downloadAndValidatePhoto(input.officialImageUrl, targetCover, existingCoverHashes);
-    if (ok) {
+    const res = await downloadAndValidatePhoto(input.officialImageUrl, targetCover, existingCoverIndex);
+    if (res.ok) {
       primaryPhotoPath = targetCover;
       hasRealPrimary = true;
       credit = `Foto institucional: ${input.sourceName}`;
       usedSet.add(input.officialImageUrl);
-      newlyUsedKeys.push(input.officialImageUrl);
+      newlyUsedEntries.push({ key: input.officialImageUrl, dhash: res.dhash });
     }
   }
 
@@ -569,31 +534,33 @@ export async function resolveVisualsForArticle(input: {
         if (usedSet.has(cand.url)) continue;
 
         if (!hasRealPrimary) {
-          if (await downloadAndValidatePhoto(cand.url, targetCover, existingCoverHashes, true)) {
+          const res = await downloadAndValidatePhoto(cand.url, targetCover, existingCoverIndex, true);
+          if (res.ok) {
             primaryPhotoPath = targetCover;
             hasRealPrimary = true;
             featuredPerson = cand.personName;
             credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
             usedSet.add(cand.url);
-            newlyUsedKeys.push(cand.url);
+            newlyUsedEntries.push({ key: cand.url, dhash: res.dhash });
             continue;
           }
         }
 
         if (!hasRealSecondary) {
-          if (await downloadAndValidatePhoto(cand.url, secTempPath, existingCoverHashes, true)) {
+          const res = await downloadAndValidatePhoto(cand.url, secTempPath, existingCoverIndex, true);
+          if (res.ok) {
             secondaryPhotoPath = secTempPath;
             hasRealSecondary = true;
             featuredPerson = featuredPerson || cand.personName;
             usedSet.add(cand.url);
-            newlyUsedKeys.push(cand.url);
+            newlyUsedEntries.push({ key: cand.url, dhash: res.dhash });
           }
         }
       }
     }
   }
 
-  // 2. Construir pool diverso desde Wikimedia Commons + Pexels + Openverse (evitando retratos/diplomáticos)
+  // 2. Pool diverso: Wikimedia Commons (paginado) + Pixabay API (caché 24h) + Pexels + Openverse
   const [primaryQuery, secondaryQuery, tertiaryQuery] = buildSmartVisualQueries({
     title: input.title,
     category: input.category,
@@ -601,95 +568,141 @@ export async function resolveVisualsForArticle(input: {
     visualQueries: input.visualQueries,
   });
 
-  const commonsBatch = await Promise.all([
-    fetchWikimediaCommonsPhotos(primaryQuery),
-    fetchWikimediaCommonsPhotos(secondaryQuery),
-    fetchWikimediaCommonsPhotos(tertiaryQuery),
-  ]);
-  const openStockCandidates: CandidatePhoto[] = [];
-  for (const list of commonsBatch) openStockCandidates.push(...list);
+  const slugHash = createHash('md5').update(input.slug).digest().readUInt32BE(0);
+  const commonsOffset = (slugHash % 3) * 10;
+  const pixabayAltPage = (slugHash % 3) + 1;
 
-  const [pexels1, openverse1] = await Promise.all([
+  const [
+    commons1,
+    commons2,
+    commons3,
+    pixabayEs1,
+    pixabayEn1,
+    pixabayAlt,
+    pexels1,
+    openverse1,
+  ] = await Promise.all([
+    fetchWikimediaCommonsPhotos(primaryQuery, 0),
+    fetchWikimediaCommonsPhotos(secondaryQuery, commonsOffset),
+    fetchWikimediaCommonsPhotos(tertiaryQuery, commonsOffset),
+    fetchPixabayPhotos({
+      query: primaryQuery,
+      lang: 'es',
+      category: input.category,
+      page: 1,
+      repoRoot: input.repoRoot,
+    }),
+    fetchPixabayPhotos({
+      query: primaryQuery,
+      lang: 'en',
+      category: input.category,
+      page: 1,
+      repoRoot: input.repoRoot,
+    }),
+    fetchPixabayPhotos({
+      query: secondaryQuery,
+      lang: 'en',
+      category: input.category,
+      page: pixabayAltPage,
+      repoRoot: input.repoRoot,
+    }),
     fetchPexelsPhotos(primaryQuery),
     fetchOpenversePhotos(primaryQuery),
   ]);
-  openStockCandidates.push(
+
+  const openStockCandidates: CandidatePhoto[] = [
+    ...commons1,
+    ...pixabayEs1,
+    ...pixabayEn1,
+    ...commons2,
+    ...pixabayAlt,
     ...pexels1,
-    ...openverse1.filter((c) => !UNWANTED_COMMONS_RE.test(c.url))
-  );
+    ...commons3,
+    ...openverse1.filter((c) => !UNWANTED_COMMONS_RE.test(c.url)),
+  ];
+
+  // Si todas las fotos iniciales ya estaban usadas, pedir página 2 de Pixabay antes de caer a mapa/placa
+  const unseenCount = openStockCandidates.filter(
+    (c) => !usedSet.has(c.dedupKey || c.url)
+  ).length;
+  if (unseenCount < 3) {
+    const pixabayPage2 = await fetchPixabayPhotos({
+      query: primaryQuery,
+      lang: 'en',
+      category: input.category,
+      page: 2,
+      repoRoot: input.repoRoot,
+    });
+    openStockCandidates.push(...pixabayPage2);
+  }
 
   const relevanceInput = { title: input.title, category: input.category };
 
   for (const cand of openStockCandidates) {
     if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
-    if (usedSet.has(cand.url)) continue;
+    const dedupKey = cand.dedupKey || cand.url;
+    if (usedSet.has(dedupKey) || usedSet.has(cand.url)) continue;
 
     if (!hasRealPrimary) {
-      if (
-        await downloadAndValidatePhoto(
-          cand.url,
-          targetCover,
-          existingCoverHashes,
-          false,
-          relevanceInput
-        )
-      ) {
+      const res = await downloadAndValidatePhoto(
+        cand.url,
+        targetCover,
+        existingCoverIndex,
+        false,
+        relevanceInput
+      );
+      if (res.ok) {
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
         credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
-        usedSet.add(cand.url);
-        newlyUsedKeys.push(cand.url);
+        usedSet.add(dedupKey);
+        newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
         continue;
       }
     }
 
     if (!hasRealSecondary) {
-      if (
-        await downloadAndValidatePhoto(
-          cand.url,
-          secTempPath,
-          existingCoverHashes,
-          false,
-          relevanceInput
-        )
-      ) {
+      const res = await downloadAndValidatePhoto(
+        cand.url,
+        secTempPath,
+        existingCoverIndex,
+        false,
+        relevanceInput
+      );
+      if (res.ok) {
         secondaryPhotoPath = secTempPath;
         hasRealSecondary = true;
-        usedSet.add(cand.url);
-        newlyUsedKeys.push(cand.url);
+        usedSet.add(dedupKey);
+        newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
         continue;
       }
     }
 
     if (!hasRealTertiary) {
-      if (
-        await downloadAndValidatePhoto(
-          cand.url,
-          tertTempPath,
-          existingCoverHashes,
-          false,
-          relevanceInput
-        )
-      ) {
+      const res = await downloadAndValidatePhoto(
+        cand.url,
+        tertTempPath,
+        existingCoverIndex,
+        false,
+        relevanceInput
+      );
+      if (res.ok) {
         tertiaryPhotoPath = tertTempPath;
         hasRealTertiary = true;
-        usedSet.add(cand.url);
-        newlyUsedKeys.push(cand.url);
+        usedSet.add(dedupKey);
+        newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
       }
     }
   }
 
-  // Registrar también las rutas locales seleccionadas para rotarlas y no repetirlas
-  if (!hasRealPrimary) newlyUsedKeys.push(`local:${basename(primaryPhotoPath)}`);
-  if (!hasRealSecondary) newlyUsedKeys.push(`local:${basename(secondaryPhotoPath)}`);
-  if (!hasRealTertiary) newlyUsedKeys.push(`local:${basename(tertiaryPhotoPath)}`);
-
-  // 3. Mapa real OpenStreetMap del sector/avenida si la nota tiene ubicación específica
+  // 3. Mapa real OpenStreetMap del sector/avenida cuando hay ubicación (o si falta portada real)
   let mapImageRelativePath: string | undefined;
   let locationLabel: string | undefined;
-  if (input.locationQuery) {
+  let generatedMapAbsPath: string | undefined;
+  const effectiveLocationQuery = input.locationQuery || (!hasRealPrimary ? input.zone : undefined);
+  if (effectiveLocationQuery) {
     const mapRes = await generateCuencaOsmMap({
-      locationQuery: input.locationQuery,
+      locationQuery: effectiveLocationQuery,
       slug: input.slug,
       webPublicDir: input.webPublicDir,
       repoRoot: input.repoRoot,
@@ -697,12 +710,49 @@ export async function resolveVisualsForArticle(input: {
     if (mapRes) {
       mapImageRelativePath = mapRes.webMapRelativePath;
       locationLabel = mapRes.resolvedLabel;
-      tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
+      generatedMapAbsPath = mapRes.videoMapAbsolutePath;
+      if (!hasRealTertiary) {
+        tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
+        hasRealTertiary = true;
+      }
+      if (!hasRealPrimary && existsSync(mapRes.webMapAbsolutePath)) {
+        copyFileSync(mapRes.webMapAbsolutePath, targetCover);
+        primaryPhotoPath = targetCover;
+        hasRealPrimary = true;
+        credit = `Mapa sectorial: ${mapRes.resolvedLabel} (OpenStreetMap) · Fuente: ${input.sourceName}`;
+      }
     }
   }
 
-  if (!input.dryRun && newlyUsedKeys.length > 0) {
-    saveUsedImages(input.repoRoot, usedEntries, newlyUsedKeys);
+  // 4. Fallback final único: placa editorial tipográfica (cero reciclaje de 5 imágenes genéricas)
+  if (!hasRealPrimary) {
+    await generateUniqueEditorialCover({
+      outPath: targetCover,
+      title: input.title,
+      category: input.category,
+      zone: input.zone,
+      sourceName: input.sourceName,
+    });
+    primaryPhotoPath = targetCover;
+    hasRealPrimary = true;
+    credit = `Placa editorial Cholofino · Fuente informativa: ${input.sourceName}`;
+  }
+
+  if (!hasRealSecondary) {
+    secondaryPhotoPath =
+      generatedMapAbsPath && existsSync(generatedMapAbsPath)
+        ? generatedMapAbsPath
+        : primaryPhotoPath;
+  }
+  if (!hasRealTertiary) {
+    tertiaryPhotoPath =
+      generatedMapAbsPath && existsSync(generatedMapAbsPath)
+        ? generatedMapAbsPath
+        : secondaryPhotoPath;
+  }
+
+  if (!input.dryRun && newlyUsedEntries.length > 0) {
+    saveUsedImages(input.repoRoot, usedEntries, newlyUsedEntries);
   }
 
   return {
