@@ -1,17 +1,5 @@
 [
   {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_06.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T16:37:35.953Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_08.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T16:37:35.953Z"
-  },
-  {
-    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_09.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "usedAt": "2026-12-05T16:37:35.953Z"
-  },
-  {
     "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cuenca_Ecuador_Corte_sup_Just_01.jpg/1280px-Cuenca_Ecuador_Corte_sup_Just_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "usedAt": "2026-12-05T16:37:40.254Z"
   },
@@ -118,5 +106,17 @@
   {
     "key": "local:2026-12-04-cne-inicia-audiencia-publica-de-escrutinios-para-revisar-actas-del-cpccs-cover.webp",
     "usedAt": "2026-12-05T21:32:07.694Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_05.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T22:06:48.000Z"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_04.jpg/1280px-Barrio_El_Vado_de_Cuenca_visto_desde_el_aire_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-05T22:06:48.000Z"
+  },
+  {
+    "key": "local:2026-12-04-cumbe-estrena-planta-de-lacteos-y-lanza-su-marca-nuna-warmi-cover.webp",
+    "usedAt": "2026-12-05T22:06:48.000Z"
   }
 ]

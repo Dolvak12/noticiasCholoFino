@@ -64,5 +64,36 @@
     "createdAt": "2026-12-05T21:38:15.987Z",
     "updatedAt": "2026-12-05T21:39:09.983Z",
     "lastError": "cooldown-fb-15.2m"
+  },
+  {
+    "slug": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca/",
+    "mode": "video",
+    "title": "Carneras UPS presenta sus formativas para la Copa Evolución Conmebol en Cuenca",
+    "caption": "Carneras UPS presentó las indumentarias de sus categorías Sub-14 y Sub-16 para la Copa Evolución Conmebol.\nEl evento se realizó en el auditorio de la Universidad Politécnica Salesiana en Cuenca, destacando también el título de la Sub-10 en el Ecuador Kids.\n¿Cómo evalúas el apoyo al deporte formativo femenino en la ciudad?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "carneras ups",
+      "futbol femenino",
+      "copa evolucion"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-story.jpg",
+    "id": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-05T22:13:00.314Z",
+    "updatedAt": "2026-12-05T22:13:00.314Z"
   }
 ]
