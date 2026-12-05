@@ -131,5 +131,36 @@
     "attempts": 0,
     "createdAt": "2026-12-05T23:04:46.340Z",
     "updatedAt": "2026-12-05T23:04:46.340Z"
+  },
+  {
+    "slug": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema/",
+    "mode": "video",
+    "title": "ANT mantiene emisión de licencias en Cuenca pese a fallas en el sistema",
+    "caption": "La ANT en Cuenca mantiene la emisión de licencias con cerca de 200 trámites diarios y habilitó la circulación con documentos caducados hasta fin de año.\nEl servicio operará en la institución hasta su traslado al Registro Civil en marzo de 2027.\n¿Has tenido inconvenientes para conseguir un turno en la agencia de Cuenca?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "ant",
+      "licencias",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
+    "id": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-05T23:17:05.073Z",
+    "updatedAt": "2026-12-05T23:17:05.073Z"
   }
 ]
