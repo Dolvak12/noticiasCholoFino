@@ -277,7 +277,9 @@ async function main() {
         siteUrl,
       });
 
-      await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
+      if (process.env.DEFER_SEO_PING !== 'true') {
+        await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
+      }
 
       // 8. Publicación de tarjeta e Historia 9:16 en Facebook Page
       if (!args.skipFb && !videoPublishedSocial) {
@@ -331,7 +333,9 @@ async function main() {
 
   if (!args.dryRun && publishedCount > 0) {
     store.save();
-    await pingWebSubHub(siteUrl);
+    if (process.env.DEFER_SEO_PING !== 'true') {
+      await pingWebSubHub(siteUrl);
+    }
   }
 
   store.logRun({

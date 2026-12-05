@@ -36,9 +36,9 @@ while true; do
   # Alternar formato para evitar ráfagas repetitivas: impar = Video Broadcast Pro, par = Tarjeta web/RSS
   VIDEO_PUBLISHED_THIS_CYCLE=0
   if [ $((CYCLE_COUNT % 2)) -eq 1 ]; then
-    npm run pipeline:run -- --limit=1 --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
+    DEFER_SEO_PING=true npm run pipeline:run -- --limit=1 --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
   else
-    npm run pipeline:run -- --limit=1 || echo "WARN: pipeline:run devolvio error"
+    DEFER_SEO_PING=true npm run pipeline:run -- --limit=1 || echo "WARN: pipeline:run devolvio error"
   fi
   npm run validate || echo "WARN: validate devolvio error"
 
@@ -47,7 +47,7 @@ while true; do
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
     if [ -n "${GITHUB_TOKEN:-}" ]; then
       B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push fallo"
+      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main && npm run pipeline:ping-seo || echo "WARN: git push o ping-seo fallo"
     fi
   else
     echo "Sin notas nuevas para commit en este ciclo."

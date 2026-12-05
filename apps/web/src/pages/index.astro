@@ -18,6 +18,16 @@ const rankedStories = articles.slice(0, 5);
 const videoStories = articles.filter((a) => Boolean(a.facebookVideoUrl)).slice(0, 2);
 const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.slug }));
 const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const leadSmCover = leadStory
+  ? leadStory.coverImageSm ||
+    (leadStory.coverImage.endsWith('-cover.webp')
+      ? leadStory.coverImage.replace('-cover.webp', '-cover-sm.webp')
+      : leadStory.coverImage)
+  : undefined;
+const leadSrcset =
+  leadStory && leadSmCover && leadSmCover !== leadStory.coverImage
+    ? `${leadSmCover} 600w, ${leadStory.coverImage} 1200w`
+    : undefined;
 const homeCollectionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -41,6 +51,15 @@ const homeCollectionSchema = {
 <BaseLayout
   title="Cholofino — Noticias de Cuenca, Azuay y Ecuador"
   description="Diario digital hiperlocal de Cuenca y Ecuador. Actualidad, política, negocios, deportes y cultura con fuentes oficiales verificadas."
+  image={leadStory?.coverImage}
+  imageAlt={leadStory?.title}
+  preloadImage={leadStory
+    ? {
+        href: leadStory.coverImage,
+        srcset: leadSrcset,
+        sizes: '(max-width: 1024px) 100vw, 66vw',
+      }
+    : undefined}
   canonicalPath="/"
   tickerItems={tickerItems}
   activeCategory="portada"

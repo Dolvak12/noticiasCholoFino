@@ -15,6 +15,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  preloadImage?: { href: string; srcset?: string; sizes?: string };
   canonicalPath?: string;
   articleMeta?: {
     headline?: string;
@@ -37,6 +39,8 @@ const {
   title = 'Cholofino — Diario Digital de Cuenca y Ecuador',
   description = 'Noticias verificadas de Cuenca, Azuay y Ecuador. Actualidad, política, negocios, deportes y cultura con fuentes oficiales.',
   image = '/images/seo-cover.webp',
+  imageAlt,
+  preloadImage,
   canonicalPath = '/',
   articleMeta,
   noindex = false,
@@ -151,6 +155,10 @@ const articleSchema = articleMeta
       },
       articleSection: articleMeta.section,
       keywords: articleMeta.tags.join(', '),
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['[data-speakable="headline"]', '[data-speakable="summary"]'],
+      },
       ...(articleMeta.wordCount ? { wordCount: articleMeta.wordCount } : {}),
     }
   : null;
@@ -186,6 +194,16 @@ const breadcrumbSchema =
     <link rel="apple-touch-icon" href="/images/cholofino-logo-512.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Cholofino Noticias RSS" href={`${siteBase}/rss.xml`} />
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage.href}
+        imagesrcset={preloadImage.srcset}
+        imagesizes={preloadImage.sizes}
+        fetchpriority="high"
+      />
+    )}
 
     <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
@@ -198,6 +216,7 @@ const breadcrumbSchema =
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content={imageAlt || title} />
     <meta property="og:url" content={canonicalUrl} />
     {articleMeta && (
       <>
@@ -221,6 +240,7 @@ const breadcrumbSchema =
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImage} />
+    <meta name="twitter:image:alt" content={imageAlt || title} />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
@@ -272,6 +292,12 @@ const breadcrumbSchema =
   </head>
 
   <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      Saltar al contenido principal
+    </a>
     <div id="readingProgress" aria-hidden="true"></div>
 
     <div
@@ -290,7 +316,7 @@ const breadcrumbSchema =
 
     <Header activeCategory={activeCategory} tickerItems={tickerItems} />
 
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
 

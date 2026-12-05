@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/(sitemap\\.xml|news-sitemap\\.xml|rss\\.xml|robots\\.txt)",
+      "source": "/(sitemap\\.xml|news-sitemap\\.xml|rss\\.xml|robots\\.txt|llms\\.txt)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=600" }
       ]

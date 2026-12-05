@@ -3,6 +3,7 @@ import {
   CategorySchema,
   ZoneSchema,
   sanitizeText,
+  slugify,
   type Category,
   type Zone,
 } from '@cholofino/shared';
@@ -92,6 +93,53 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
     "visualQueries": ["query 1", "query 2", "query 3"]
   }
 }`;
+
+const TAG_TYPO_MAP: Record<string, string> = {
+  azsuy: 'azuay',
+  ceunca: 'cuenca',
+  ecaudor: 'ecuador',
+  giron: 'girón',
+  canar: 'cañar',
+};
+
+function normalizeTags(
+  rawTags: unknown,
+  fallbackZone: string,
+  fallbackCategory: string
+): string[] {
+  const bySlug = new Map<string, string>();
+  const list = Array.isArray(rawTags) ? rawTags : [];
+
+  for (const item of list) {
+    if (typeof item !== 'string') continue;
+    const trimmed = sanitizeText(item).replace(/^#+/, '').trim();
+    if (trimmed.length < 2 || trimmed.length > 32) continue;
+
+    const bareKey = trimmed
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const corrected = TAG_TYPO_MAP[bareKey] || trimmed;
+    const key = slugify(corrected);
+    if (!key) continue;
+
+    const prev = bySlug.get(key);
+    if (!prev || (!/[\u00C0-\u017F]/.test(prev) && /[\u00C0-\u017F]/.test(corrected))) {
+      bySlug.set(key, corrected);
+    }
+    if (bySlug.size >= 6) break;
+  }
+
+  if (bySlug.size < 2) {
+    for (const fb of [fallbackZone.toLowerCase(), fallbackCategory.toLowerCase(), 'ecuador']) {
+      const k = slugify(fb);
+      if (k && !bySlug.has(k)) bySlug.set(k, fb);
+      if (bySlug.size >= 2) break;
+    }
+  }
+
+  return Array.from(bySlug.values()).slice(0, 6);
+}
 
 function truncateAtWord(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;
@@ -231,7 +279,7 @@ Redacta el JSON siguiendo todas las reglas.`;
   ]);
 
   const parsed = JSON.parse(jsonText) as Record<string, unknown>;
-  if (Array.isArray(parsed.tags)) parsed.tags = parsed.tags.slice(0, 6);
+  parsed.tags = normalizeTags(parsed.tags, raw.defaultZone, raw.defaultCategory);
   if (Array.isArray(parsed.keyPoints)) parsed.keyPoints = parsed.keyPoints.slice(0, 4);
   if (Array.isArray(parsed.factBox)) parsed.factBox = parsed.factBox.slice(0, 6);
   if (

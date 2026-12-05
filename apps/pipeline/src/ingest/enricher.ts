@@ -305,10 +305,19 @@ export async function enrichCluster(
           : 'Ecuador';
       const hits = await searchOpenNewsEcuador(`${queryWords.join(' ')} ${geo}`, 8);
       const primarySourceLower = primary.sourceName.toLowerCase();
+      const primaryTs = Date.parse(primary.publishedAt);
       const radarLines: string[] = [];
 
       for (const hit of hits) {
         if (radarLines.length >= 3) break;
+        const hitTs = Date.parse(hit.publishedAt);
+        if (
+          Number.isFinite(primaryTs) &&
+          Number.isFinite(hitTs) &&
+          Math.abs(primaryTs - hitTs) > 1000 * 60 * 60 * 72
+        ) {
+          continue;
+        }
         const hitSourceLower = hit.sourceName.toLowerCase();
         if (
           primarySourceLower.includes(hitSourceLower) ||
@@ -316,12 +325,13 @@ export async function enrichCluster(
         ) {
           continue;
         }
-        const hitTokens = significantTokens(`${hit.title} ${hit.snippet || ''}`);
-        let overlap = 0;
-        for (const tok of hitTokens) {
-          if (primaryTokens.has(tok)) overlap++;
+        const hitTitleTokens = significantTokens(hit.title);
+        let titleOverlap = 0;
+        for (const tok of hitTitleTokens) {
+          if (primaryTokens.has(tok)) titleOverlap++;
         }
-        if (overlap >= 2) {
+        const titleJaccard = jaccard(primaryTokens, hitTitleTokens);
+        if (titleOverlap >= 3 || (titleOverlap >= 2 && titleJaccard >= 0.25)) {
           radarLines.push(
             `- ${hit.sourceName}: ${hit.title}${hit.snippet ? ` — ${hit.snippet}` : ''}`
           );

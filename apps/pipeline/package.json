@@ -13,6 +13,7 @@
     "topic": "tsx src/runTopic.ts",
     "youtube": "tsx src/runYoutube.ts",
     "validate": "tsx src/validate.ts",
+    "ping-seo": "tsx src/pingSeo.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

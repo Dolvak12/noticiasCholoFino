@@ -3,12 +3,12 @@ id: 5f89bc6c3f168177
 slug: 2026-12-04-convocatorias-a-elecciones-en-ligas-deportivas-cantonales-del-azuay
 title: Convocatorias a elecciones en Ligas Deportivas Cantonales del Azuay
 summary: Se oficializan las convocatorias para las Asambleas Generales Extraordinarias de Elecciones en las Ligas Deportivas Cantonales de Sígsig y San Fernando.
-category: politica
+category: deportes
 zone: Azuay
 badge: Deportes
 publishedAt: 2026-12-04T22:11:10.000Z
 author: Redacción Cholofino
-sourceName: Diario El Nuevo Tiempo (Cuenca) / Yahoo Noticias en Español
+sourceName: Diario El Nuevo Tiempo (Cuenca)
 sourceUrl: https://elnuevotiempo.com/convocatoria-a-asamblea-general-extraordinaria-de-elecciones-de-la-liga-deportiva-cantonal-de-sigsig/
 sourceType: verified-media
 coverImage: /images/news/2026-12-04-convocatorias-a-elecciones-en-ligas-deportivas-cantonales-del-azuay-cover.webp
@@ -30,16 +30,12 @@ citizenImpact: Los clubes deportivos y deportistas de Sígsig y San Fernando deb
 additionalSources:
   - name: Diario El Nuevo Tiempo (Cuenca)
     url: https://elnuevotiempo.com/convocatoria-a-asamblea-general-extraordinaria-de-elecciones-de-la-liga-deportiva-cantonal-de-san-fernando/
-  - name: Yahoo Noticias en Español
-    url: https://es-us.noticias.yahoo.com/aprueban-convocatoria-elecciones-generales-ecuador-121616469.html
-  - name: Yahoo Noticias en Español
-    url: https://es-us.noticias.yahoo.com/guillermo-lasso-decreta-disoluci%C3%B3n-asamblea-121934450.html
-imageCredit: "Foto: Beemall.99 (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: Diario El Nuevo Tiempo (Cuenca) / Yahoo Noticias en Español"
+imageCredit: "Foto: Beemall.99 (CC BY-SA 4.0 · Wikimedia Commons) · Fuente informativa: Diario El Nuevo Tiempo (Cuenca)"
 videoPublished: true
 tags:
   - cuenca
   - ecuador
-  - azsuy
+  - azuay
   - sigsig
   - san fernando
 featured: true
