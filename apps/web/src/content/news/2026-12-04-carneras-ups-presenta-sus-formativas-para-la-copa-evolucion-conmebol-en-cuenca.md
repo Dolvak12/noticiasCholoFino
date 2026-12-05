@@ -32,6 +32,9 @@ citizenImpact: Las familias y la comunidad interesadas en el desarrollo del depo
 locationLabel: Universidad Politecnica Salesiana, Barrial Blanco
 mapImage: /images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-map.webp
 imageCredit: "Foto: Pablo Zuñiga (CC BY 4.0 · Wikimedia Commons) · Fuente informativa: Diario El Mercurio (Cuenca)"
+facebookVideoUrl: https://www.facebook.com/reel/1006253575889304/
+videoPublished: true
+fbPostId: "1006253575889304"
 audioUrl: /audio/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca.mp3
 tags:
   - cuenca
