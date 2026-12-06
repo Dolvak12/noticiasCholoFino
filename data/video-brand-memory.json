@@ -3,37 +3,38 @@
   "brandName": "Cholofino Noticias",
   "cityFocus": "Cuenca y Azuay",
   "pacing": {
-    "hookRatio": 0.2,
-    "hookMinSec": 3.0,
-    "hookMaxSec": 4.6,
-    "scene2Ratio": 0.34,
+    "hookRatio": 0.14,
+    "hookMinSec": 2.0,
+    "hookMaxSec": 2.8,
+    "scene2Ratio": 0.36,
     "scene3Ratio": 0.28,
-    "scene4MinSec": 3.4,
-    "transitionSec": 0.42
+    "scene4MinSec": 3.0,
+    "transitionSec": 0.16
   },
   "audio": {
     "enableSidechainDucking": true,
-    "bedBaseVolume": 0.17,
+    "bedBaseVolume": 0.18,
     "duckThreshold": 0.03,
     "duckRatio": 6,
     "enableTransitionSfx": true,
-    "sfxVolume": 0.16
+    "sfxVolume": 0.17
   },
   "captions": {
-    "wordsPerChunk": 3,
-    "highlightActiveWord": true,
-    "uppercaseEmphasis": false
+    "wordsPerChunk": 2,
+    "highlightActiveWord": false,
+    "uppercaseEmphasis": true
   },
   "camera": {
-    "portraitPunchInZoom": 1.14,
-    "landscapeMaxZoom": 1.11,
+    "portraitPunchInZoom": 1.15,
+    "landscapeMaxZoom": 1.12,
     "alternatePanDirections": true
   },
   "styleRules": [
-    "Escena 1 rápida (3.0-4.6s) para retener en los primeros 3 segundos.",
-    "Cuando hay foto de persona protagonista, enfocar rostro con zoom suave centrado arriba.",
-    "Subtítulos en bloques cortos de 3 palabras con resaltado dorado.",
-    "Ducking automático de la música de fondo mientras habla la locución y micro-SFX en cortes."
+    "Cortes ágiles cada 2.0-4.2s alternando fotografía limpia, placa tipográfica de impacto y datos clave.",
+    "Apertura de gancho visual limpia en ~2.2s seguida de placa titular cinética sobre fondo negro puro.",
+    "Rotar arquetipos de montaje (kinetic-viral, documentary-punch, editorial-flash) para evitar el mismo patrón fijo.",
+    "Lienzo respirable sin cajas pesadas ni cintillo inferior permanente: marca discreta en esquina y subtítulos de 1-2 palabras en blanco puro.",
+    "Mezcla broadcast a -14 LUFS con ducking automático y golpes sutiles en cambios de placa."
   ],
   "feedbackLog": []
 }

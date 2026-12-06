@@ -101,6 +101,7 @@ async function main() {
     hook: fm.summary,
     narration: narration.slice(0, 920),
     keyPoints,
+    factBox: fm.factBox,
     categoryLabel,
     zone: fm.zone,
     badge: fm.badge,
