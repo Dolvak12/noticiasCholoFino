@@ -39,6 +39,8 @@ additionalSources:
   - name: Primicias
     url: https://www.primicias.ec/deportes/ligapro/cuenca/envivo-delfin-resultado-partido-ver-tv-138523/
 imageCredit: "Foto: jarmoluk (Pixabay) · Fuente informativa: StudioFútbol Ecuador / Extra / Primicias"
+fbPublished: true
+fbPostId: 1540779625777323_122107827267564475
 audioUrl: /audio/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia.mp3
 tags:
   - deportivo cuenca

@@ -203,8 +203,8 @@
     "status": "pending",
     "attempts": 4,
     "createdAt": "2026-12-05T23:47:46.261Z",
-    "updatedAt": "2026-12-06T16:40:24.532Z",
-    "lastError": "cooldown-fb-2.7m"
+    "updatedAt": "2026-12-06T18:57:46.772Z",
+    "lastError": "cooldown-fb-1.9m"
   },
   {
     "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
@@ -235,8 +235,8 @@
     "status": "pending",
     "attempts": 3,
     "createdAt": "2026-12-06T02:18:06.293Z",
-    "updatedAt": "2026-12-06T16:40:24.361Z",
-    "lastError": "cooldown-fb-2.7m"
+    "updatedAt": "2026-12-06T18:57:46.610Z",
+    "lastError": "cooldown-fb-1.9m"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90",
@@ -267,8 +267,8 @@
     "status": "pending",
     "attempts": 2,
     "createdAt": "2026-12-06T11:36:32.393Z",
-    "updatedAt": "2026-12-06T16:40:24.081Z",
-    "lastError": "cooldown-fb-2.7m"
+    "updatedAt": "2026-12-06T18:57:46.473Z",
+    "lastError": "cooldown-fb-1.9m"
   },
   {
     "slug": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
@@ -298,8 +298,8 @@
     "status": "pending",
     "attempts": 1,
     "createdAt": "2026-12-06T14:02:08.390Z",
-    "updatedAt": "2026-12-06T16:40:23.841Z",
-    "lastError": "cooldown-fb-2.7m"
+    "updatedAt": "2026-12-06T18:57:46.314Z",
+    "lastError": "cooldown-fb-1.9m"
   },
   {
     "slug": "2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie",
@@ -361,9 +361,12 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-story.jpg",
     "id": "2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-06T18:53:40.489Z",
-    "updatedAt": "2026-12-06T18:53:40.489Z"
+    "updatedAt": "2026-12-06T18:57:46.069Z",
+    "postId": "1540779625777323_122107827267564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "2035161370502515"
   }
 ]
