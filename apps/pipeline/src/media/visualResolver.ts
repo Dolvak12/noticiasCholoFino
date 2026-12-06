@@ -317,7 +317,7 @@ async function downloadAndValidatePhoto(
     const cropPosition = isPortrait && meta.height > meta.width ? 'north' : 'attention';
     const outBuf = await sharp(buf)
       .resize(1200, 675, { fit: 'cover', position: cropPosition })
-      .webp({ quality: 86 })
+      .webp({ quality: 76, effort: 5 })
       .toBuffer();
 
     const md5 = createHash('md5').update(outBuf).digest('hex');

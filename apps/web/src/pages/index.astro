@@ -25,7 +25,8 @@ const heroSideStories = articles.filter((a) => a.slug !== leadStory?.slug).slice
 const heroSlugs = new Set(
   [leadStory?.slug, ...heroSideStories.map((s) => s.slug)].filter(Boolean)
 );
-const gridStories = articles.filter((a) => !heroSlugs.has(a.slug));
+const gridStoriesAll = articles.filter((a) => !heroSlugs.has(a.slug));
+const gridStories = gridStoriesAll.slice(0, 9);
 const rankedStories = (gridStories.length >= 5 ? gridStories : articles).slice(0, 5);
 const videoStories = articles.filter((a) => Boolean(a.facebookVideoUrl)).slice(0, 2);
 const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.slug }));
@@ -245,6 +246,20 @@ const homeCollectionSchema = {
         >
           No hay noticias que coincidan con ese filtro en este momento.
         </p>
+
+        {gridStoriesAll.length > gridStories.length && (
+          <div class="mt-6 flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs sm:text-sm text-[var(--ink-soft)]">
+              Mostrando las {gridStories.length + heroSlugs.size} noticias más recientes en portada.
+            </p>
+            <a
+              href="/buscar/"
+              class="inline-flex items-center justify-center rounded-lg bg-[var(--ink)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--surface)] hover:bg-[var(--accent)] transition-colors"
+            >
+              Ver todas las noticias y archivo ({articles.length}) →
+            </a>
+          </div>
+        )}
       </div>
 
       <!-- Columna derecha (Tablet 2 cols pautas, PC 1 col) -->
