@@ -25,6 +25,7 @@ import {
   loadPublishedIndexEntries,
 } from './editorial/gate.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { offloadArticleMediaToR2 } from './media/r2Storage.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
 import {
@@ -330,7 +331,23 @@ async function main() {
         }
       }
 
-      // 7. Publicación estática en apps/web/src/content/news/
+      // 7. Offload de imágenes/MP3 a Cloudflare R2 (si está configurado) y publicación estática en apps/web/src/content/news/
+      const offloadedMedia = await offloadArticleMediaToR2({
+        repoRoot: REPO_ROOT,
+        webPublicDir: WEB_PUBLIC_DIR,
+        webCoverRelativePath: media.webCoverRelativePath,
+        webCoverSmRelativePath: media.webCoverSmRelativePath,
+        fbCardRelativePath: media.fbCardRelativePath,
+        storyCardRelativePath: media.storyCardRelativePath,
+        webCoverAbsolutePath: media.webCoverAbsolutePath,
+        webCoverSmAbsolutePath: media.webCoverSmAbsolutePath,
+        fbCardAbsolutePath: media.fbCardAbsolutePath,
+        storyCardAbsolutePath: media.storyCardAbsolutePath,
+        mapImageRelativePath: visuals.mapImageRelativePath,
+        audioUrl,
+        dryRun: args.dryRun,
+      });
+
       const frontmatter: ArticleFrontmatter = {
         id: hashUrl(raw.link),
         slug,
@@ -340,7 +357,7 @@ async function main() {
         factBox: rewritten.factBox,
         citizenImpact: rewritten.citizenImpact,
         locationLabel: visuals.locationLabel,
-        mapImage: visuals.mapImageRelativePath,
+        mapImage: offloadedMedia.mapImage,
         additionalSources: enrichment.additionalSources.length
           ? enrichment.additionalSources
           : undefined,
@@ -352,14 +369,14 @@ async function main() {
         sourceName: combinedSourceLabel,
         sourceUrl: raw.link,
         sourceType: raw.sourceType,
-        coverImage: media.webCoverRelativePath,
-        coverImageSm: media.webCoverSmRelativePath,
-        fbCardImage: media.fbCardRelativePath,
-        storyCardImage: media.storyCardRelativePath,
+        coverImage: offloadedMedia.coverImage,
+        coverImageSm: offloadedMedia.coverImageSm,
+        fbCardImage: offloadedMedia.fbCardImage,
+        storyCardImage: offloadedMedia.storyCardImage,
         imageCredit: visuals.imageCredit,
         facebookVideoUrl,
         videoPublished: videoPublishedSocial ? true : undefined,
-        audioUrl,
+        audioUrl: offloadedMedia.audioUrl,
         tags: rewritten.tags,
         featured: publishedCount === 0,
         readingMinutes: 2,
@@ -379,7 +396,9 @@ async function main() {
 
       // 8. Publicación diferida vía Outbox (espera HTTP 200 en Vercel) o publicación inmediata
       if (!args.skipFb && args.deferSocial && !args.dryRun) {
-        const storyImageUrl = `${siteUrl.replace(/\/$/, '')}${media.storyCardRelativePath}`;
+        const storyImageUrl = offloadedMedia.storyCardImage.startsWith('http')
+          ? offloadedMedia.storyCardImage
+          : `${siteUrl.replace(/\/$/, '')}${offloadedMedia.storyCardImage}`;
         const outboxMode = generatedVideoPath
           ? 'video'
           : media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
@@ -396,8 +415,8 @@ async function main() {
           zone: rewritten.zone,
           ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
           ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
-          fbCardPath: media.fbCardAbsolutePath,
-          storyCardPath: media.storyCardAbsolutePath,
+          fbCardPath: offloadedMedia.fbCardLocalPath,
+          storyCardPath: offloadedMedia.storyCardLocalPath,
           storyImageUrl,
         });
         console.log(`[Outbox] Encolado ${slug} (${outboxMode}) para publicar en FB solo tras HTTP 200 en producción.`);
@@ -415,7 +434,7 @@ async function main() {
                   dryRun: false,
                 })
               : await publishToFacebookPage({
-                  imagePath: media.fbCardAbsolutePath,
+                  imagePath: offloadedMedia.fbCardLocalPath,
                   caption: rewritten.fbCaption,
                   articleUrl,
                   tags: rewritten.tags,
