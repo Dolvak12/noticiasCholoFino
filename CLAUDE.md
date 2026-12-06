@@ -1,0 +1,264 @@
+# `CLAUDE.md` — Manual Maestro de Ingeniería, Operación y Contexto de Cholofino Noticias
+
+> **Nota sobre el nombre del archivo:** El estándar oficial que leen automáticamente agentes de código (Claude Code, Antigravity, etc.) y desarrolladores al abrir el repositorio es `CLAUDE.md` en la raíz (sin punto inicial).
+
+Este documento explica **todo lo que es Cholofino Noticias hoy**, de dónde viene, cómo está construido por dentro, cómo funciona su motor editorial y visual, qué herramientas externas (MCPs, plugins y skills) se usaron para operarlo, qué reglas son intocables y cuál es su estado real al **6 de diciembre de 2026**.
+
+---
+
+## 1. Qué es Cholofino Noticias y su evolución real (Oct 2024 → Dic 2026)
+
+Cholofino Noticias (`https://cholofino-noticias.vercel.app`) es un **diario digital hiperlocal para Cuenca, Azuay y el Ecuador**, diseñado para operar de forma continua (24/7), resiliente y con bajo costo de infraestructura.
+
+| Etapa | Qué era en ese momento | Capacidad real |
+| :--- | :--- | :--- |
+| **Primer Cholofino (2024)** | Sitio estático artesanal (13 archivos HTML/CSS) | Maquetación manual sin pipeline, sin automatización ni distribución |
+| **Versión intermedia (Cholofino 2.0)** | Migración inicial a Astro + VPS + n8n + pruebas en Netlify/GitLab | Primeras automatizaciones, pero con imágenes repetidas, claves opcionales y `cholofino-n8n` consumiendo RAM en el VPS |
+| **Cholofino actual (Dic 2026, base `01fa29c`)** | **Monorepo TypeScript (`Astro 5 + Tailwind CSS v4 + Pipeline Node + 7 Serverless APIs Vercel + Worker Docker 24/7 en Oracle VPS + GitHub Actions failover`)** | Ingesta ética multi-fuente, prioridad `.gob.ec`, motor visual anti-repetición (`dHash` 1000 + Wikimedia + Pixabay + Esri + Cloudflare Workers AI + Satori), Radio Cholofino MP3 (Piper TTS), Reels 9:16 (FFmpeg), publicación a Web/Facebook, analítica sin cookies y endurecimiento fail-closed |
+
+---
+
+## 2. Arquitectura del monorepo y mapa de archivos clave
+
+```text
+cholofino/
+├── packages/shared/          # Contratos Zod, filtro geográfico, sanitización, fechas es-EC y política editorial
+├── apps/web/                 # Sitio estático Astro 5 + Tailwind CSS v4 (desplegado en Vercel)
+├── apps/pipeline/            # Pipeline editorial, IA con guardrails, motor visual, TTS, Reels y tests
+├── api/                      # 7 funciones serverless en Vercel (webhooks, cron, TTS, stories, monitor)
+├── data/                     # Estado persistente ligero (índice, outbox, hashes visuales, estado de pulso)
+├── docs/                     # Documentación de VPS y Facebook (cholofino-2.0-vps.md, FACEBOOK_SETUP_Y_AUTOMATIZACION.md)
+├── scripts/                  # Scripts de worker VPS, bootstrap Oracle, Brave CDP, Windows scheduler y Telegram
+├── .github/workflows/        # ci.yml, auto-publish.yml, reel-ingest.yml
+├── docker-compose.n8n.yml    # Definición de contenedores (solo levantar cholofino-worker; NO n8n)
+├── Dockerfile.worker         # Imagen Docker ARM/AMD64 con Node, FFmpeg y Piper TTS
+├── vercel.json               # Configuración de build estático, rutas serverless y crons
+└── CLAUDE.md                 # Este manual
+```
+
+### Desglose por módulo
+
+- **`packages/shared/src/`**
+  - `schemas/`: `article.ts`, `source.ts`, `sponsor.ts` (validación estricta con Zod).
+  - `editorial/policy.ts`: utilidades de política editorial compartida.
+  - `security/sanitize.ts`: limpieza HTML/texto y prevención de inyecciones.
+  - `utils/date.ts`: formateo de fechas en zona `America/Guayaquil`.
+- **`apps/web/src/pages/`**
+  - Portada y taxonomía: `index.astro`, `[categoria]/index.astro`, `noticias/[slug].astro`, `cuenca-hoy/index.astro`, `resumen-diario/index.astro`, `tema/[tag].astro`, `buscar/index.astro`.
+  - Multimedia y guías evergreen: `videos/index.astro`, `envivo/index.astro`, `guias/` (`tranvia-cuenca.astro`, `servicios-etapa-centrosur-cuenca.astro`, `rutas-cuenca-guayaquil.astro`, `telefonos-emergencia-cuenca.astro`, `tramites-municipio-cuenca-azuay.astro`).
+  - Transparencia, marca e institucional: `sobre.astro` (incluye sección `#ia`), `contacto.astro`, `privacidad.astro`, `terminos.astro`, `marca/index.astro`, `404.astro`.
+  - Feeds e índices máquina: `rss.xml.ts`, `rss-fallback.xml.ts`, `sitemap.xml.ts`, `news-sitemap.xml.ts`, `robots.txt.ts`, `search-index.json.ts`, `llms.txt.ts`, `llms-full.txt.ts`.
+- **`apps/pipeline/src/`**
+  - `ingest/`: `sources.ts`, `fetcher.ts`, `rssIngestor.ts`, `googleNewsRadar.ts`, `youtubeRadar.ts`, `enricher.ts`, `robots.ts`.
+  - `ai/`: `provider.ts` (multi-LLM), `paraphraser.ts`, `guard.ts`.
+  - `media/`: motor visual, tarjetas sociales, audio y video (detallado en la sección 3).
+  - `publish/`: `webPublisher.ts`, `fbPublisher.ts`, `telegramPublisher.ts`, `outbox.ts`, `videoCloudUpload.ts`.
+  - `store/stateStore.ts`: lectura/escritura del estado en `data/`.
+  - `__tests__/core.test.ts`: suite base de pruebas unitarias.
+  - **6 caminos que pueden publicar noticias en el sistema:**
+    1. `apps/pipeline/src/run.ts` (corrida estándar del worker cada `10800` s = 3 h, o bajo demanda).
+    2. `apps/pipeline/src/runYoutube.ts` (radar de videos/boletines en YouTube).
+    3. `apps/pipeline/src/runTopic.ts` (coberturas por tema específico).
+    4. `apps/pipeline/src/runReelUrl.ts` (ingesta a partir de URL/Reel).
+    5. `apps/pipeline/src/publishCommunityPulse.ts` (pulso comunitario).
+    6. `api/cron-news.ts` (endpoint serverless de respaldo en Vercel).
+- **`api/` (7 funciones serverless en Vercel)**
+  - `cron-news.ts`: respaldo editorial serverless protegido con `CRON_SECRET`.
+  - `fb-comment.ts`: primer comentario en publicaciones de Facebook protegido con secreto.
+  - `fb-story.ts`: publicación de Stories en Facebook protegida con secreto.
+  - `fb-messenger.ts`: webhook de Messenger con validación HMAC-SHA256 sobre bytes crudos.
+  - `telegram-webhook.ts`: bot editorial para aprobar/descartar notas en cuarentena.
+  - `tts.ts`: síntesis de voz con validación estricta de origen (`Origin`/`Referer`).
+  - `health-monitor.ts`: monitoreo de salud y variables cargadas en el entorno.
+- **`data/`**
+  - `published-index.json`: índice histórico de noticias publicadas (anti-duplicación y conteo diario).
+  - `used-images.json`: historial de hasta **1000** hashes `dHash` y URLs ya utilizadas.
+  - `outbox.json`: cola de salida hacia redes sociales / reintentos de primer comentario o video.
+  - `pulse-state.json` y `video-brand-memory.json`: estado operativo de pulso y memoria visual de video.
+
+---
+
+## 3. Ingeniería del pipeline editorial y motor multimedia
+
+### 3.1 Reglas editoriales e ingesta
+1. **Prioridad de fuentes (`ingest/enricher.ts`):** las fuentes oficiales ecuatorianas (`.gob.ec`, `.net.ec`, `.edu.ec`) reciben ventaja temporal (`36 h`) sobre medios comerciales.
+2. **Limpieza de atribuciones (`ingest/googleNewsRadar.ts`):** función `cleanSourceAttribution` elimina sufijos basura como `" on MSN"`.
+3. **Filtro geográfico y anti-duplicados (`packages/shared` + `data/published-index.json`):** descarta noticias ajenas a Cuenca/Azuay/interés nacional pertinente y evita repetir URLs o títulos ya publicados.
+4. **Tope diario y formato social:** `MAX_DAILY_ARTICLES` (valor base `6`) y límite de `fbCaption <= 420` caracteres (`ai/paraphraser.ts`).
+5. **Compuerta de crimen y sucesos policiales:**
+   - **En `main` (`01fa29c`):** implementada en `apps/pipeline/src/run.ts` (desactiva retratos automáticos y retiene notas sensibles para revisión en Telegram).
+   - **Ampliación en PR `#1` (`feat/t1-editorial-policy`, listo para merge):** unifica la compuerta de crimen y el tope diario compartido (`data/published-index.json`) para los **6 caminos de publicación** y amplía las raíces ecuatorianas de detección (`aprehendid`, `prision preventiva`, `sentenci`, `robo`, `asalt`, `femicid`, `violac`, `arma`, `atropell`) evaluando título + resumen.
+
+### 3.2 Motor visual anti-repetición (`apps/pipeline/src/media/`)
+Para impedir que dos noticias salgan con la misma foto de portada:
+
+1. **Deduplicación perceptual (`imageDedup.ts`):**
+   - Calcula **dHash de 64 bits** de la imagen descargada/generada.
+   - Compara con distancia de Hamming (`<= 8` se considera duplicado/reencuadre) contra todas las portadas existentes y el historial de **1000** registros en `data/used-images.json`.
+2. **Cascada visual ordenada (`visualResolver.ts`):**
+   1. Foto oficial verificada del dominio `.gob.ec` fuente (cuando aporta imagen útil).
+   2. Retrato de figura/entidad (`entityPortraitResolver.ts`) — **desactivado automáticamente** en notas de crimen, policía o sucesos.
+   3. Búsqueda de stock y archivo georreferenciado:
+      - **Wikimedia Commons `geosearch` (`provider.ts`)** usando geocodificación cacheada de barrios/lugares de Cuenca (`geocodeCuencaLocation`).
+      - **Pixabay API (`pixabayClient.ts`)** con caché obligatoria de 24 h en `apps/pipeline/out/cache/pixabay-cache.json`.
+      - **Pexels** y **Openverse** como respaldo de stock.
+   4. **Mapas satelitales reales (`osmMapGenerator.ts`):** teselas **Esri World Imagery** con zoom inteligente (`13`, `14` o `15` según escala del lugar/vía en Cuenca) y atribución `© Esri · World Imagery`, más respaldo OpenStreetMap.
+   5. **Ilustración editorial IA (`aiEditorialImageGenerator.ts`):**
+      - Proveedor principal: **Cloudflare Workers AI** modelo `@cf/black-forest-labs/flux-1-schnell` enviando payload `{ prompt }` (sin `num_steps`, que produce HTTP 400 error `5006` en ese modelo).
+      - Incluye guardrails éticos estrictos (prohibición de rostros reales, violencia explícita o placas identificables), verificación de calidad visual mediante **Gemini Vision QA** y verificación `dHash`.
+      - Gemini Image queda opt-in detrás de `ENABLE_GEMINI_IMAGE=true` (para evitar errores `429` de cuota gratuita).
+      - Pollinations sin autenticar fue **eliminado** del flujo estándar por errores `402` y marcas de agua rechazadas por Gemini Vision QA.
+   6. **Placa editorial Satori única (`editorialFallbackCover.ts`):** último recurso garantizado con tipografía y composición única (nunca deja una nota sin portada ni reutiliza un placeholder genérico).
+
+### 3.3 Audio, video y tarjetas sociales
+- **Radio Cholofino MP3 (`generateArticleAudios.ts`):** generación de audio locutado en español con **Piper TTS**.
+- **Reels 9:16 (`generateVideo.ts`, `videoDirector.ts`, `generateDigestVideo.ts`):** ensamblaje de video vertical con **FFmpeg** para noticias individuales y resumen diario.
+- **Tarjetas sociales (`cardGenerator.ts`, `generateCards.ts`, `generateSponsorAds.ts`):** renderizado vectorial con **Satori + Resvg + Sharp**.
+
+---
+
+## 4. Seguridad, privacidad y transparencia
+
+- **Endpoints Fail-Closed + comparación en tiempo constante (`timingSafeEqual`):**
+  - `api/cron-news.ts`, `api/fb-comment.ts` y `api/fb-story.ts` rechazan con `401` si falta el secreto o no coincide.
+  - `api/fb-messenger.ts` responde `503` si no está configurado `FB_APP_SECRET`, desactiva `bodyParser` (`export const config = { api: { bodyParser: false } }`) y calcula `HMAC-SHA256` sobre el **`Buffer` crudo** del request antes de parsear JSON.
+- **Protección de `/api/tts` (`api/tts.ts`):**
+  - Función `isAllowedTtsOrigin` valida coincidencia **exacta de hostname** (no `includes()`), y rechaza con `403` peticiones sin `Origin`/`Referer` o con dominios parecidos.
+- **Anti-XSS:**
+  - En `apps/web/src/layouts/BaseLayout.astro`: los 5 bloques `<script type="application/ld+json">` escapan `<` como `\u003c`.
+  - En PR `#3` (`fix/t4-remove-define-vars-xss`, pendiente de merge): se elimina todo uso de `define:vars` de Astro en `apps/web/src/pages/noticias/[slug].astro` y `resumen-diario/index.astro`, pasando los datos por atributos `data-*` y leyéndolos con `dataset` en el cliente.
+- **Privacidad de reportes ciudadanos:**
+  - En PR `#2` (`fix/t3-no-public-citizen-tips`, pendiente de merge): `api/fb-messenger.ts` deja de intentar escribir mensajes en `data/citizen-tips.json` vía API de GitHub y reenvía reportes exclusivamente al chat privado de Telegram del administrador.
+- **Transparencia editorial y analítica:**
+  - Cada artículo (`noticias/[slug].astro`) y la página `/sobre/#ia` informan explícitamente cuando el contenido fue redactado con asistencia de IA a partir de fuentes verificadas.
+  - Analítica activa en Vercel mediante **Cloudflare Web Analytics** (`PUBLIC_CF_BEACON_TOKEN`), sin cookies de seguimiento invasivas.
+
+---
+
+## 5. Ecosistema de agentes IA, MCPs, plugins y skills usados en este proyecto
+
+> **Importante:** Las herramientas listadas abajo forman parte del **entorno local del operador** (Antigravity / IDE / estación Windows), **no** corren dentro del servidor web de Vercel ni en el contenedor del VPS.
+
+### 5.1 Servidores MCP del entorno local
+- **`playwright-brave` + `scripts/abrir-brave-cholofino.ps1`:** conecta automatización Playwright al navegador **Brave real** por CDP (`puerto 9222`) con perfil persistente autenticado. Se usó para configurar y auditar dashboards sin bloqueos de sesión (Vercel, Cloudflare Workers AI, GitHub Secrets, GitHub Pull Requests, Facebook, Bing Webmaster, GitLab, Oracle Cloud).
+- **`blender`:** servidor MCP disponible en el entorno local para generación o inspección de escenas/activos 3D si se producen piezas visuales o intros especiales.
+- **Plugins / MCPs de crecimiento disponibles en Antigravity:**
+  - `semrush_mcp`: auditoría técnica SEO, investigación de palabras clave y brechas de competidores.
+  - `adspirer-analytics`: reportes de lectura sobre analítica web/publicitaria.
+  - `zapier_zapier`: integración con webhooks externos (`ZAPIER_STORY_WEBHOOK_URL`, `ZAPIER_VIDEO_WEBHOOK_URL`) — siempre confirmando acciones de escritura con el dueño antes de ejecutar.
+
+### 5.2 Skills y protocolo de trabajo aplicados
+- **Protocolo Global de Pensamiento Crítico y Calidad de Producto (regla permanente):** cero complacencia (*anti-sycophancy*), auto-vulneración antes de recomendar cambios, auditoría basada en evidencia real y prohibición de reportar como resuelto lo que sigue en PR sin merge o bloqueado externamente.
+- **Auditoría crítica y producto:** `abogado-del-diablo`, `critica-de-producto`, `investigar-y-preguntar`.
+- **SEO, GEO/AEO, conversión y copy en español:** `seo-audit`, `ai-seo`, `ai-local-search`, `local-seo-audit`, `schema`, `local-schema`, `cro`, `marketing-copy`, `copy-editing`, `social`, `short-form-video`.
+- **Despliegue y arquitectura web:** `vercel-cli-with-tokens`, `deploy-to-vercel`, `vercel-react-best-practices`, `web-design-guidelines`, además de skills de referencia `n8n-*` y `make-*`.
+
+---
+
+## 6. Variables de entorno (SOLO NOMBRES — nunca escribir valores reales)
+
+Esta tabla enumera los nombres exactos de variables usadas en el código y dónde corresponde configurarlas:
+
+| Grupo | Variable | Uso principal | Dónde va |
+| :--- | :--- | :--- | :--- |
+| **Sitio y Analítica** | `SITE_URL` | URL canónica del diario (`https://cholofino-noticias.vercel.app`) | `.env`, VPS, Vercel |
+| | `PUBLIC_CF_BEACON_TOKEN` | Token de Cloudflare Web Analytics (sin cookies) | Vercel Production, `.env` |
+| | `PUBLIC_GOOGLE_SITE_VERIFICATION` | Meta tag de verificación en Google Search Console | Vercel Production |
+| | `PUBLIC_WHATSAPP_CHANNEL_URL` | Enlace público al canal de WhatsApp | Vercel Production, `.env` |
+| **IA Texto (LLM)** | `LLM_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL` | Proveedor principal de redacción asistida y Vision QA | `.env`, VPS, GitHub Secrets, Vercel |
+| | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | LLM local alternativo | `.env` (opcional) |
+| | `GROQ_API_KEY`, `GROQ_MODEL`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Proveedores LLM secundarios compatibles | `.env` / VPS (opcional) |
+| | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Endpoint genérico OpenAI-compatible | `.env` (opcional) |
+| **Motor Visual y Audio** | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Workers AI (`flux-1-schnell`) con permiso `Workers AI: Read/Edit` | `.env`, VPS, GitHub Secrets |
+| | `PIXABAY_API_KEY`, `PEXELS_API_KEY` | Stock fotográfico con caché local 24 h | `.env`, VPS, GitHub Secrets |
+| | `ENABLE_GEMINI_IMAGE`, `GEMINI_IMAGE_MODEL` | Activa/nombra generación de imagen en Gemini (apagada por defecto por cuotas) | `.env` (opcional) |
+| | `POLLINATIONS_API_KEY`, `HF_TOKEN` | Respaldos opcionales autenticados (no usar Pollinations anónimo) | `.env` (opcional) |
+| | `TTS_VOICE` | Voz de Piper TTS para audio/Radio Cholofino | `.env`, VPS |
+| **Facebook / Meta** | `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `FB_GRAPH_VERSION` | Publicación en Página de Facebook (`v22.0`) | `.env`, VPS, GitHub Secrets, Vercel |
+| | `FB_APP_SECRET` | **Crítica:** firma HMAC en `api/fb-messenger.ts` | Vercel Production, `.env` |
+| | `FB_MESSENGER_VERIFY_TOKEN`, `FB_ADMIN_PSID`, `FB_REEL_ADMIN_PIN` | Verificación webhook Messenger y comandos admin | Vercel Production |
+| | `FB_COMMENT_ONLY_LINK` | Formato del primer comentario en FB | `.env`, VPS, Vercel |
+| **Seguridad, Cron y Telegram** | `CRON_SECRET` | **Crítica:** autorización fail-closed de `/api/cron-news`, `/api/fb-comment`, `/api/fb-story` | Vercel Production, `.env`, VPS |
+| | `GITHUB_TOKEN`, `GITHUB_REPO` | Commits automáticos desde worker/cron al repo | VPS, Vercel, `.env` |
+| | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` | Cuarentena editorial y envío privado de tips | Vercel Production, VPS, `.env` |
+| **Control de Pipeline y SEO** | `MAX_ARTICLES_PER_RUN`, `MAX_DAILY_ARTICLES`, `MIN_PUBLISH_INTERVAL_MINUTES` | Límites de publicación por corrida y por día (`6`) | `.env`, VPS |
+| | `ALLOW_AUTO_CRIME_PUBLISH`, `FORCE_DAILY_LIMIT` | Overrides controlados (no debilitar por defecto) | Solo manual |
+| | `DEFER_SEO_PING`, `DEFER_SOCIAL_PUBLISH`, `STORY_DELAY_SECONDS` | Diferido y ritmo de publicación social | `.env`, VPS |
+| | `INDEXNOW_ENABLED`, `INDEXNOW_KEY`, `WEBSUB_ENABLED` | Notificación rápida a buscadores | `.env`, VPS |
+| | `ZAPIER_STORY_WEBHOOK_URL`, `ZAPIER_VIDEO_WEBHOOK_URL` | Webhooks opcionales de automatización | `.env`, VPS |
+| **Pendientes Plan 70→80** | *(Upstash Redis / Vercel KV)* y *(Cloudflare R2)* | Cuarentena persistente (T2) y almacenamiento de imágenes fuera de Git (T7) | Por crear e inyectar |
+
+---
+
+## 7. Comandos diarios y reglas obligatorias de trabajo
+
+### 7.1 Comandos principales (desde la raíz `cholofino/`)
+
+```powershell
+# Verificación obligatoria ANTES de todo push (en PowerShell 5.1 usar ';', no '&&')
+npm run typecheck; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+npm test;          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+npm run validate;  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+npm run build;     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+# Desarrollo local de la web (http://localhost:4321)
+npm run dev
+
+# Simulacro seguro del pipeline (sin escribir archivos ni publicar en Facebook)
+npm run pipeline:run -- --dry-run --provider=extractive --limit=2
+```
+
+Otros scripts disponibles en `package.json`: `pipeline:cards`, `pipeline:sponsors`, `pipeline:brand-kit`, `pipeline:video`, `pipeline:audio`, `pipeline:digest-video`, `pipeline:topic`, `pipeline:youtube`, `pipeline:ping-seo`, `pipeline:dedup-covers`, `pipeline:community-pulse`, `pipeline:flush-outbox`, `pipeline:reel`.
+
+### 7.2 Operación del Oracle Cloud VPS (`/opt/cholofino`)
+- Para reconstruir y reiniciar el worker 24/7 en el VPS, ejecutar **únicamente** el servicio worker:
+  ```bash
+  cd /opt/cholofino
+  git pull --ff-only
+  docker compose -f docker-compose.n8n.yml up -d --build cholofino-worker
+  ```
+- **Prohibido levantar `cholofino-n8n`:** saturaba la memoria RAM de la instancia ARM gratuita; hoy solo debe correr `cholofino-video-worker`.
+- **Nota técnica de Windows:** si se escriben scripts locales con `sharp` que luego borran o sobrescriben archivos de prueba, leer el archivo vía `readFileSync(path)` y llamar `sharp.cache(false)` para evitar bloqueos `EBUSY` de Windows sobre el descriptor de archivo.
+
+### 7.3 Las 8 reglas obligatorias del Plan de Mejoras (70 → 80)
+1. **1 tarea = 1 rama = 1 PR.** Prohibido hacer commit o push directo sobre `main`.
+2. **4 checks en verde antes de cada push:** `npm run typecheck`, `npm test`, `npm run validate`, `npm run build` con salida `0`.
+3. **Prohibido debilitar controles:** no apagar filtros, validaciones ni tests para hacer pasar una rama.
+4. **Cero secretos en Git:** nunca guardar API keys, tokens, PINs ni reportes privados de usuarios en código, markdown, `data/` o mensajes de commit.
+5. **Integridad histórica:** no editar noticias ya publicadas, salvo corrección factual documentada con nota al pie.
+6. **Versionado congelado hasta T12:** no inventar etiquetas nuevas (`v9`, `3.0`, etc.) fuera de T12.
+7. **Entrega con evidencia:** toda rama/PR debe cerrar reportando archivos tocados, comandos ejecutados, salida real y criterio de aceptación cumplido.
+8. **Regla de bloqueo:** si una tarea depende de credenciales o acciones externas del dueño (Diego), pausar esa tarea, pedir exactamente lo que falta y continuar solo con tareas desbloqueadas.
+
+---
+
+## 8. Estado real del proyecto (Corte: 6 de diciembre de 2026)
+
+### A. Ya desplegado y vivo en `main` (`01fa29c`, live en Vercel)
+- Endpoints serverless endurecidos (`CRON_SECRET`, `timingSafeEqual`, firma HMAC cruda en `api/fb-messenger.ts`, validación estricta de origen en `/api/tts`).
+- Transparencia de IA en notas (`[slug].astro`) y `/sobre/#ia`, escape `\u003c` en JSON-LD (`BaseLayout.astro`).
+- Limpieza visual de portada: `Cuenca · Azuay` (en lugar de `--°C`), eliminación de duplicado en *Más leídas*, bloque TecÑaño único en sidebar y reemplazo de `"En programación"`.
+- Motor visual anti-repetición activo: `dHash` 64-bit (umbral `8`, historial `1000`), Wikimedia `geosearch`, Pixabay con caché `24 h`, mapas satelitales Esri, Cloudflare Workers AI (`flux-1-schnell`) y placas Satori únicas; retratos desactivados en notas de crimen.
+- Analítica web **Cloudflare Web Analytics** (`PUBLIC_CF_BEACON_TOKEN`) ya activa sin cookies en producción.
+
+### B. Arreglado y probado en código, pero **esperando Merge en GitHub** (PRs abiertos de Fase 1)
+- **PR `#1` (`feat/t1-editorial-policy`, `8eee920`):** T1 — compuerta de crimen ampliada (raíces H7, título + resumen) y tope diario compartido (`data/published-index.json`) en los **6 caminos de publicación**.
+- **PR `#2` (`fix/t3-no-public-citizen-tips`, `006ad4c`):** T3 — eliminación total de escritura de mensajes de Messenger en `data/citizen-tips.json` del repo.
+- **PR `#3` (`fix/t4-remove-define-vars-xss`, `5e13a68`):** T4 — eliminación de todo `define:vars` XSS hacia `data-*` + `dataset` (verificado con HTML malicioso `</script><script>alert(1)</script>` vía `linkedom`).
+- **PR `#4` (`chore/t5-upgrade-media-deps`, `4a09f55`):** T5 — actualización en `apps/pipeline` a `sharp 0.35.6`, `fast-xml-parser 5.12.1` y `satori 0.64.3` + regeneración verificada de portadas.
+- **PR `#5` (`docs/claude-handbook`):** este archivo `CLAUDE.md`.
+
+### C. Bloqueos activos y pendientes reales
+- **Bloqueo externo 1 — GitHub Actions Billing Lock:** GitHub muestra `"The job was not started because your account is locked due to a billing issue."` Mientras siga bloqueado, `ci.yml` falla en los PRs (Vercel Preview sí pasa en verde) y el respaldo Nivel 2 (`auto-publish.yml`, `reel-ingest.yml`) no se ejecuta.
+- **Bloqueo externo 2 — Oracle Cloud VPS (`129.80.107.89:22`):** SSH dio *timeout* en dos intentos seguidos tras la última publicación del worker (`3e299c4`, 21:21 ECT). Falta revisar el estado de la VM y reglas de red/puerto 22 en Oracle Cloud Console y ejecutar `git pull && docker compose -f docker-compose.n8n.yml up -d --build cholofino-worker`.
+- **Pendientes Fase 1:** completar **T2** (cuarentena persistente en Upstash Redis / Vercel KV + workflow `publish-approved.yml` conectado al botón *Aprobar* de Telegram) y cargar `FB_APP_SECRET` en Vercel Production.
+- **Pendiente de Meta:** permiso `pages_manage_engagement` para que el primer comentario de Facebook no devuelva error `403`.
+- **Pendientes Fase 2 y Fase 3 (Plan 70 → 80):**
+  - **T6:** ampliar suite a `20+` tests y escaneo automático de secretos (`gitleaks`) en CI.
+  - **T7:** mover almacenamiento de imágenes fuera de Git (Cloudflare R2) para frenar el crecimiento del repositorio (`.git` = 86 MB en pocos días).
+  - **T8:** ocultar detalle `envReady` sin auth en `api/health-monitor.ts` y volver obligatorio `TELEGRAM_WEBHOOK_SECRET` en `api/telegram-webhook.ts`.
+  - **T9:** optimización de peso para conexiones 3G (portada e imágenes).
+  - **T10:** consolidar/reducir motores y flujos redundantes.
+  - **T11:** migración mayor **Astro 7 + Zod 4** (cierra también los avisos pendientes en `astro` y su `sharp` anidado).
+  - **T12:** unificación oficial de versión y `CHANGELOG`.
+- **Pendientes editoriales, de negocio y legales:** dominio propio definitivo, 1 nota propia original por semana con fotografía propia, separación clara de marca Cholofino vs. TecÑaño, tarifario de pauta en `/contacto` y verificación legal (LOPDP / registro en Ley de Comunicación).
