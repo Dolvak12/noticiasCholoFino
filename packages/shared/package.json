@@ -10,7 +10,8 @@
     "./schemas/source": "./src/schemas/source.ts",
     "./security/sanitize": "./src/security/sanitize.ts",
     "./utils/date": "./src/utils/date.ts",
-    "./editorial/policy": "./src/editorial/policy.ts"
+    "./editorial/policy": "./src/editorial/policy.ts",
+    "./editorialPolicy": "./src/editorialPolicy.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

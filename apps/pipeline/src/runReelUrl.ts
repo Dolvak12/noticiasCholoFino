@@ -10,6 +10,7 @@ import {
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
+import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
@@ -151,6 +152,21 @@ async function main() {
 
   const slug = `${raw.publishedAt.slice(0, 10)}-${slugify(rewritten.title)}`.slice(0, 95);
   const categoryLabel = CATEGORY_LABELS[rewritten.category];
+
+  const policy = await enforcePipelinePublicationPolicy({
+    repoRoot: REPO_ROOT,
+    slug,
+    title: rewritten.title,
+    summary: rewritten.summary,
+    sourceName: args.source,
+    rawPayload: raw,
+    rewrittenPayload: rewritten,
+    dryRun: args.dryRun,
+  });
+  if (!policy.allowed && !args.dryRun) {
+    console.warn(`[Reel Ingest] Bloqueado por política editorial (${policy.reason}): ${slug}`);
+    return;
+  }
 
   if (args.dryRun) {
     console.log('[Reel Ingest DRY-RUN OK]', {

@@ -14,6 +14,7 @@ import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
+import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
@@ -115,6 +116,21 @@ async function main() {
 
   const slug = `${topCluster.primary.publishedAt.slice(0, 10)}-${slugify(rewritten.title)}`.slice(0, 95);
   const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+
+  const policy = await enforcePipelinePublicationPolicy({
+    repoRoot: REPO_ROOT,
+    slug,
+    title: rewritten.title,
+    summary: rewritten.summary,
+    sourceName: enrichment.sourceNames.join(' / '),
+    rawPayload: topCluster.primary,
+    rewrittenPayload: rewritten,
+    dryRun: args.dryRun,
+  });
+  if (!policy.allowed && !args.dryRun) {
+    console.warn(`[Radar Rápido] Bloqueado por política editorial (${policy.reason}): ${slug}`);
+    return;
+  }
 
   if (args.dryRun) {
     console.log(`[DRY-RUN OK] ${slug}`);

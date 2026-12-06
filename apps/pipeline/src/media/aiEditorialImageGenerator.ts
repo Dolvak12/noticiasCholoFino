@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import sharp from 'sharp';
+import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import { BOT_USER_AGENT } from '../config/sources.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 
@@ -11,9 +12,6 @@ export interface AiEditorialImageResult {
   provider?: string;
   creditLabel?: string;
 }
-
-const HARD_NEWS_SENSITIVE_RE =
-  /(homicid|asesin|sicariat|fallec|muert|cadaver|detenid|captur|allanamiento|secuestr|extorsion|narcotraf|herid|victima|choque fatal|siniestro|balacera|crimen|delito|policia detiene|fiscalia investiga)/i;
 
 function normalizeText(value: string): string {
   return String(value || '')
@@ -28,8 +26,8 @@ function normalizeText(value: string): string {
  * Blocks synthetic AI imagery on violent, fatal, judicial, or police hard-news stories
  * to preserve journalistic accuracy and avoid fabricated crime/accident scenes.
  */
-export function isHardNewsSensitiveForAi(title: string, _category: string): boolean {
-  return HARD_NEWS_SENSITIVE_RE.test(normalizeText(title));
+export function isHardNewsSensitiveForAi(title: string, _category: string, summary = ''): boolean {
+  return isCrimeOrPoliceNews(title, summary);
 }
 
 /**
