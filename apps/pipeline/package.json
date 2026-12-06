@@ -19,6 +19,7 @@
     "community-pulse": "tsx src/publishCommunityPulse.ts",
     "flush-outbox": "tsx src/flushOutbox.ts",
     "reel": "tsx src/runReelUrl.ts",
+    "test": "tsx --test src/__tests__/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

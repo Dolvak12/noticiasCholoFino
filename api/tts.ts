@@ -42,20 +42,46 @@ function cleanTtsInput(raw: string): string {
     .slice(0, 1400);
 }
 
+export function isAllowedTtsOrigin(
+  originHeader: string,
+  refererHeader: string,
+  siteUrl = process.env.SITE_URL
+): boolean {
+  const candidate = (originHeader || refererHeader || '').trim();
+  if (!candidate) return false;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return false;
+  }
+
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return false;
+  }
+
+  const allowedHosts = new Set(['cholofino-noticias.vercel.app', 'localhost', '127.0.0.1']);
+  if (siteUrl) {
+    try {
+      allowedHosts.add(new URL(siteUrl).hostname.toLowerCase());
+    } catch {
+      // ignore malformed SITE_URL
+    }
+  }
+
+  return allowedHosts.has(parsed.hostname.toLowerCase());
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'GET' && req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   }
 
-  const origin = String(req.headers.origin || req.headers.referer || '').trim();
-  if (origin) {
-    const allowed =
-      origin.includes('cholofino-noticias.vercel.app') ||
-      origin.includes('localhost') ||
-      origin.includes('127.0.0.1');
-    if (!allowed) {
-      return res.status(403).json({ ok: false, error: 'Origin not allowed' });
-    }
+  const originHeader = String(req.headers.origin || '').trim();
+  const refererHeader = String(req.headers.referer || '').trim();
+  if (!isAllowedTtsOrigin(originHeader, refererHeader)) {
+    return res.status(403).json({ ok: false, error: 'Origin not allowed' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();

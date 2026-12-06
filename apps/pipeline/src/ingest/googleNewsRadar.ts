@@ -16,6 +16,20 @@ const xmlParser = new XMLParser({
   trimValues: true,
 });
 
+/**
+ * Strips aggregator suffixes like "on MSN", "en MSN", "via Yahoo News", etc. from source names.
+ */
+export function cleanSourceAttribution(raw: string): string {
+  const cleaned = sanitizeText(raw)
+    .replace(
+      /\s+(?:on|en|v[ií]a)\s+(?:MSN|Yahoo(?:\s+News)?|Google\s+News|Flipboard|Bing\s+News)\b.*$/i,
+      ''
+    )
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned;
+}
+
 function cleanHeadline(rawTitle: string, sourceName: string): string {
   const clean = sanitizeText(rawTitle);
   if (!sourceName) return clean;
@@ -86,7 +100,7 @@ export async function searchGoogleNewsEcuador(
         typeof item.source === 'string'
           ? item.source
           : item.source?.['#text'] || 'Google News Ecuador';
-      const sourceName = sanitizeText(sourceRaw) || 'Google News Ecuador';
+      const sourceName = cleanSourceAttribution(sourceRaw) || 'Google News Ecuador';
       const title = cleanHeadline(String(item.title || ''), sourceName);
       const link = String(item.link || '').trim();
       if (!title || !link) continue;
@@ -152,7 +166,7 @@ export async function searchBingNewsEcuador(
         typeof sourceField === 'string'
           ? sourceField
           : (sourceField as { '#text'?: string } | undefined)?.['#text'] || 'Bing News';
-      const sourceName = sanitizeText(sourceRaw) || 'Bing News';
+      const sourceName = cleanSourceAttribution(sourceRaw) || 'Bing News';
       const title = cleanHeadline(String(item.title || ''), sourceName);
       let link = String(item.link || '').trim();
       // Bing RSS a veces envuelve ?url=https://...

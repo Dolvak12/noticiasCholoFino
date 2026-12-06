@@ -1,11 +1,18 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
+
 interface ApiRequest {
   method?: string;
   url?: string;
   headers: Record<string, string | string[] | undefined>;
   query?: Record<string, string | string[] | undefined>;
   body?: unknown;
+  [Symbol.asyncIterator]?: () => AsyncIterator<Buffer | Uint8Array | string>;
 }
 
 interface ApiResponse {
@@ -120,14 +127,33 @@ function readQueryParam(req: ApiRequest, key: string): string {
   return '';
 }
 
-function verifyMetaSignature(req: ApiRequest, rawBodyStr: string, appSecret: string): boolean {
+export function verifyMetaSignature(
+  req: ApiRequest,
+  rawBody: Buffer | string,
+  appSecret: string
+): boolean {
   const sigHeader = String(req.headers['x-hub-signature-256'] || '').trim();
   if (!sigHeader.startsWith('sha256=')) return false;
-  const expected =
-    'sha256=' + createHmac('sha256', appSecret).update(rawBodyStr, 'utf8').digest('hex');
+  const expected = 'sha256=' + createHmac('sha256', appSecret).update(rawBody).digest('hex');
   const a = Buffer.from(sigHeader, 'utf8');
   const b = Buffer.from(expected, 'utf8');
   return a.length === b.length && timingSafeEqual(a, b);
+}
+
+async function readRawBody(req: ApiRequest): Promise<Buffer> {
+  if (Buffer.isBuffer(req.body)) return req.body;
+  if (typeof req.body === 'string') return Buffer.from(req.body, 'utf8');
+  if (typeof req[Symbol.asyncIterator] === 'function') {
+    const chunks: Buffer[] = [];
+    for await (const chunk of req as AsyncIterable<Buffer | Uint8Array | string>) {
+      chunks.push(typeof chunk === 'string' ? Buffer.from(chunk, 'utf8') : Buffer.from(chunk));
+    }
+    if (chunks.length > 0) return Buffer.concat(chunks);
+  }
+  if (req.body && typeof req.body === 'object') {
+    return Buffer.from(JSON.stringify(req.body), 'utf8');
+  }
+  return Buffer.alloc(0);
 }
 
 function normalizeWords(text: string): string[] {
@@ -363,8 +389,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const token = readQueryParam(req, 'hub.verify_token');
     const challenge = readQueryParam(req, 'hub.challenge');
     const expected = process.env.FB_MESSENGER_VERIFY_TOKEN?.trim();
+    if (!expected) {
+      return res.status(503).send('FB_MESSENGER_VERIFY_TOKEN not configured');
+    }
 
-    if (mode === 'subscribe' && expected && token === expected) {
+    if (mode === 'subscribe' && token === expected) {
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');
       return res.status(200).send(challenge || 'OK');
     }
@@ -375,17 +404,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   }
 
-  const rawBodyStr = Buffer.isBuffer(req.body)
-    ? req.body.toString('utf8')
-    : typeof req.body === 'string'
-      ? req.body
-      : JSON.stringify(req.body ?? {});
-
   const appSecret = process.env.FB_APP_SECRET?.trim();
-  if (appSecret && !verifyMetaSignature(req, rawBodyStr, appSecret)) {
+  if (!appSecret) {
+    return res.status(503).json({ ok: false, error: 'FB_APP_SECRET not configured' });
+  }
+
+  const rawBodyBuf = await readRawBody(req);
+  if (!verifyMetaSignature(req, rawBodyBuf, appSecret)) {
     return res.status(403).json({ ok: false, error: 'Invalid signature' });
   }
 
+  const rawBodyStr = rawBodyBuf.toString('utf8');
   let payload: { object?: string; entry?: Array<{ messaging?: MessagingEvent[] }> } = {};
   if (typeof req.body === 'object' && req.body !== null && !Buffer.isBuffer(req.body)) {
     payload = req.body as typeof payload;

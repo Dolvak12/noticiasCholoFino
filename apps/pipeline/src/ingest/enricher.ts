@@ -4,7 +4,7 @@ import { sanitizeText } from '@cholofino/shared';
 import type { LLMProvider } from '../ai/provider.js';
 import { scoreCuencaAzuayRelevance } from '../ai/guard.js';
 import { politeFetch } from './fetcher.js';
-import { searchOpenNewsEcuador } from './googleNewsRadar.js';
+import { cleanSourceAttribution, searchOpenNewsEcuador } from './googleNewsRadar.js';
 import type { RawNewsItem } from './rssIngestor.js';
 
 export interface NewsCluster {
@@ -73,7 +73,7 @@ export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
     if (aLocal !== bLocal) return bLocal - aLocal;
 
     const tDiff = new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
-    if (Math.abs(tDiff) > 1000 * 60 * 60 * 6) return tDiff;
+    if (Math.abs(tDiff) > 1000 * 60 * 60 * 36) return tDiff;
     if (a.sourceType === 'official' && b.sourceType !== 'official') return -1;
     if (b.sourceType === 'official' && a.sourceType !== 'official') return 1;
     return tDiff;
@@ -366,10 +366,20 @@ export async function enrichCluster(
   }
 
   const additionalSources: AdditionalSourceRef[] = [];
-  const enrichedSources = [...allSourceNames];
+  const enrichedSources: string[] = [];
+  const addSourceName = (rawName: string) => {
+    const clean = cleanSourceAttribution(rawName);
+    if (clean && !enrichedSources.some((s) => s.toLowerCase() === clean.toLowerCase())) {
+      enrichedSources.push(clean);
+    }
+  };
+  for (const name of allSourceNames) {
+    addSourceName(name);
+  }
 
   for (let i = 0; i < Math.min(related.length, 2); i++) {
     const rel = related[i];
+    const relSourceName = cleanSourceAttribution(rel.sourceName) || rel.sourceName;
     let relBody = `${rel.title}. ${sanitizeText(rel.rawSummary).slice(0, 900)}`;
     if (i === 0) {
       try {
@@ -382,8 +392,11 @@ export async function enrichCluster(
         // Mantener resumen RSS del relacionado
       }
     }
-    parts.push(`FUENTE COMPLEMENTARIA (${rel.sourceName}):\n${relBody}`);
-    additionalSources.push({ name: rel.sourceName, url: rel.link });
+    parts.push(`FUENTE COMPLEMENTARIA (${relSourceName}):\n${relBody}`);
+    addSourceName(relSourceName);
+    if (!additionalSources.some((a) => a.url === rel.link)) {
+      additionalSources.push({ name: relSourceName, url: rel.link });
+    }
   }
 
   if (related.length < 3) {
@@ -409,7 +422,8 @@ export async function enrichCluster(
         ) {
           continue;
         }
-        const hitSourceLower = hit.sourceName.toLowerCase();
+        const cleanHitSource = cleanSourceAttribution(hit.sourceName) || hit.sourceName;
+        const hitSourceLower = cleanHitSource.toLowerCase();
         if (
           primarySourceLower.includes(hitSourceLower) ||
           hitSourceLower.includes(primarySourceLower)
@@ -424,16 +438,14 @@ export async function enrichCluster(
         const titleJaccard = jaccard(primaryTokens, hitTitleTokens);
         if (titleOverlap >= 3 || (titleOverlap >= 2 && titleJaccard >= 0.25)) {
           radarLines.push(
-            `- ${hit.sourceName}: ${hit.title}${hit.snippet ? ` — ${hit.snippet}` : ''}`
+            `- ${cleanHitSource}: ${hit.title}${hit.snippet ? ` — ${hit.snippet}` : ''}`
           );
-          if (!enrichedSources.some((s) => s.toLowerCase() === hitSourceLower)) {
-            enrichedSources.push(hit.sourceName);
-          }
+          addSourceName(cleanHitSource);
           if (
             additionalSources.length < 4 &&
-            !additionalSources.some((a) => a.url === hit.link)
+            !additionalSources.some((a) => a.url === hit.link || a.name.toLowerCase() === hitSourceLower)
           ) {
-            additionalSources.push({ name: hit.sourceName, url: hit.link });
+            additionalSources.push({ name: cleanHitSource, url: hit.link });
           }
         }
       }

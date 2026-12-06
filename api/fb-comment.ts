@@ -1,7 +1,15 @@
+import { timingSafeEqual } from 'node:crypto';
+
 interface ApiRequest {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
   body?: unknown;
+}
+
+function safeCompareSecret(actual: string, expected: string): boolean {
+  const a = Buffer.from(actual, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 interface ApiResponse {
@@ -15,12 +23,16 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   const cronSecret = process.env.CRON_SECRET?.trim();
-  if (cronSecret) {
-    const authHeader = String(req.headers.authorization || '');
-    const customSecret = String(req.headers['x-cholofino-secret'] || '');
-    if (authHeader !== `Bearer ${cronSecret}` && customSecret !== cronSecret) {
-      return res.status(401).json({ ok: false, error: 'Unauthorized' });
-    }
+  if (!cronSecret) {
+    return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  }
+  const authHeader = String(req.headers.authorization || '').trim();
+  const customSecret = String(req.headers['x-cholofino-secret'] || '').trim();
+  if (
+    !safeCompareSecret(authHeader, `Bearer ${cronSecret}`) &&
+    !safeCompareSecret(customSecret, cronSecret)
+  ) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized' });
   }
 
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();

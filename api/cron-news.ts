@@ -1,6 +1,23 @@
+import { timingSafeEqual } from 'node:crypto';
+
 interface ApiRequest {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
+}
+
+function safeCompareSecret(actual: string, expected: string): boolean {
+  const a = Buffer.from(actual, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+function isAuthorizedCronRequest(req: ApiRequest, cronSecret: string): boolean {
+  const authHeader = String(req.headers.authorization || '').trim();
+  const customSecret = String(req.headers['x-cholofino-secret'] || '').trim();
+  return (
+    safeCompareSecret(authHeader, `Bearer ${cronSecret}`) ||
+    safeCompareSecret(customSecret, cronSecret)
+  );
 }
 
 interface ApiResponse {
@@ -414,12 +431,11 @@ async function tryPublishCronToFacebook(input: {
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   const cronSecret = process.env.CRON_SECRET?.trim();
-  if (cronSecret) {
-    const authHeader = String(req.headers.authorization || '');
-    const customSecret = String(req.headers['x-cholofino-secret'] || '');
-    if (authHeader !== `Bearer ${cronSecret}` && customSecret !== cronSecret) {
-      return res.status(401).json({ ok: false, error: 'Unauthorized' });
-    }
+  if (!cronSecret) {
+    return res.status(503).json({ ok: false, error: 'CRON_SECRET not configured' });
+  }
+  if (!isAuthorizedCronRequest(req, cronSecret)) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized' });
   }
   const forcePublish = String(req.headers['x-force-publish'] || '') === '1';
   const minIntervalMin = Number.parseInt(

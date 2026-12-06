@@ -70,6 +70,8 @@ const robotsContent = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
+const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'NewsMediaOrganization',
@@ -271,16 +273,16 @@ const breadcrumbSchema =
     <meta name="twitter:image" content={absoluteImage} />
     <meta name="twitter:image:alt" content={imageAlt || title} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(orgSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(websiteSchema)} />
     {articleSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+      <script type="application/ld+json" set:html={safeJsonLd(articleSchema)} />
     )}
     {breadcrumbSchema && (
-      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+      <script type="application/ld+json" set:html={safeJsonLd(breadcrumbSchema)} />
     )}
     {extraSchemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      <script type="application/ld+json" set:html={safeJsonLd(schema)} />
     ))}
 
     {cfBeaconToken && (

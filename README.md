@@ -1,59 +1,52 @@
-# Cholofino v6.0 — Diario Digital Hiperlocal y Pipeline Automático Open Source
+# Cholofino Noticias — Diario Digital Hiperlocal de Cuenca y Ecuador
 
-Plataforma de noticias para **Cuenca, Azuay y Ecuador** con publicación automatizada en **Web (Astro 5 + Tailwind CSS v4)** y **Página de Facebook (Meta Graph API)**.
+Plataforma editorial automatizada para **Cuenca, Azuay y Ecuador**, desplegada en **Vercel** con **Astro 5 + Tailwind CSS v4**, pipeline TypeScript en **Oracle Cloud VPS** (worker 24/7) y respaldo automático en **GitHub Actions**.
 
-## Qué cambió frente al prototipo anterior (v5.2)
+## Arquitectura actual
 
-- **Adiós páginas HTML duplicadas y `?id=` sin SEO real:** ahora cada noticia genera su propia ruta estática (`/noticias/<slug>/`) con `og:title`, `og:description`, `og:image` (1200×675 WebP única por artículo) y datos estructurados `NewsArticle` JSON-LD reales.
-- **Seguridad real en lugar de seguridad por oscuridad:** se eliminó `mahoraga.js` (y su clave expuesta `?ritual=adm`) y `admin.html` con copy-paste manual de JSON. Ahora hay validación estricta con **Zod**, sanitización de HTML/URLs, encabezados HTTP (`_headers` / `netlify.toml`) y secretos gestionados por entorno.
-- **Imágenes editoriales automáticas:** en lugar de repetir el logo en todas las notas, **Satori + Resvg + Sharp** generan automáticamente portadas web (`1200×675`) y tarjetas para Facebook (`1080×1350`) sin necesidad de GPU ni Chrome.
-- **Embeds oficiales de Facebook Videos:** componente `FacebookVideoEmbed` con validación de dominio Meta, carga diferida (`IntersectionObserver`) y soporte para formato 16:9 y Reels 9:16.
+- **Web pública (`apps/web`):** Sitio estático Astro 5, Tailwind CSS v4, feeds (`rss.xml`, `sitemap.xml`, `news-sitemap.xml`), índices IA (`llms.txt`, `llms-full.txt`), analítica sin cookies (Cloudflare Web Analytics) y páginas de transparencia (`/sobre/#ia`, `/privacidad/`, `/terminos/`, `/contacto/`).
+- **Pipeline editorial (`apps/pipeline`):** Ingesta ética desde fuentes oficiales (`.gob.ec` / `.net.ec` / `.edu.ec`) y medios verificados, deduplicación por URL/título, filtro geográfico Cuenca/Azuay, redacción asistida por IA con guardrails, audio MP3 (Piper TTS) y video vertical 9:16 (FFmpeg).
+- **Motor visual anti-repetición:**
+  - Deduplicación perceptual `dHash` de 64 bits sobre todas las portadas existentes e historial de 1000 imágenes (`data/used-images.json`).
+  - Fotos oficiales, retratos (desactivados en crimen/sucesos), Wikimedia Commons georreferenciado (`geosearch`), Pixabay API (caché de 24 h), mapas satelitales Esri World Imagery / OpenStreetMap, Cloudflare Workers AI (`flux-1-schnell`) validado por Gemini Vision QA y placas Satori únicas.
+- **API Serverless (`api/`):** Endpoints protegidos (`cron-news`, `fb-comment`, `fb-story`, `fb-messenger` con verificación HMAC sobre bytes crudos, `tts` con validación exacta de origen, `telegram-webhook` y `health-monitor`).
 
 ## Estructura del monorepo
 
 ```text
 cholofino/
-├── packages/shared/          # Esquemas Zod, sanitización URL/FB y fechas es-EC
+├── packages/shared/          # Esquemas Zod, filtro geográfico, sanitización y fechas es-EC
 ├── apps/web/                 # Sitio estático Astro 5 + Tailwind CSS v4 + PWA
-├── apps/pipeline/            # Ingesta ética RSS, deduplicación, LLM, Satori y FB Graph API
-├── data/published-index.json # Índice persistente anti-duplicados (compatible con GitHub Actions)
-└── .github/workflows/        # CI y publicación automática cada 2 horas
+├── apps/pipeline/            # Ingesta, guardrails, motor visual, audio/video y tests
+├── api/                      # Funciones serverless en Vercel
+├── data/                     # Índice anti-duplicados, used-images y outbox
+└── .github/workflows/        # CI (typecheck, test, validate, build) y failover
 ```
 
-## Ejecución local
+## Ejecución y verificación local
 
-1. Instalar dependencias en la raíz:
-   ```bash
-   npm install
-   ```
-2. Copiar `.env.example` a `.env` y configurar tus variables (para pruebas locales con Ollama o modo `extractive`).
-3. Generar tarjetas editoriales de portada:
-   ```bash
-   npm run pipeline:cards
-   ```
-4. Probar el pipeline en modo simulación (no modifica archivos ni publica en Facebook):
-   ```bash
-   npm run pipeline:run -- --dry-run --provider=extractive --limit=2
-   ```
-   Si tienes Ollama corriendo con `qwen2.5:7b`, omite `--provider=extractive`.
-5. Validar y levantar el sitio en local:
-   ```bash
-   npm run validate
-   npm run dev
-   ```
-   Abre `http://localhost:4321`.
+```bash
+npm install
+npm run typecheck
+npm test
+npm run validate
+npm run build
+```
 
-## Automatización 24/7 en GitHub Actions
+Para levantar el servidor de desarrollo local (`http://localhost:4321`):
 
-El workflow [`.github/workflows/auto-publish.yml`](.github/workflows/auto-publish.yml) se ejecuta cada 2 horas (y permite ejecución manual desde la pestaña **Actions**).
+```bash
+npm run dev
+```
 
-Configura estos **Repository Secrets** en GitHub (`Settings → Secrets and variables → Actions`):
+Para simular el pipeline editorial sin escribir archivos ni publicar en Facebook:
 
-- `LLM_PROVIDER`: `gemini` (recomendado en nube) u `openai-compatible` (Groq/OpenRouter).
-- `GEMINI_API_KEY`: tu clave de Google AI Studio (si usas Gemini).
-- `FB_PAGE_ID`: ID numérico de tu Página de Facebook.
-- `FB_PAGE_TOKEN`: Page Access Token con permiso `pages_manage_posts`.
+```bash
+npm run pipeline:run -- --dry-run --provider=extractive --limit=2
+```
 
-Y opcionalmente en **Variables**:
-- `SITE_URL`: URL pública donde despliegas (Netlify / Cloudflare Pages), por ejemplo `https://cholofino.netlify.app`.
-- `INDEXNOW_ENABLED`: `true` si quieres ping automático a Bing/Yandex.
+## Variables principales (Vercel, `.env` local, VPS y GitHub Secrets)
+
+- **Publicación y monitoreo:** `SITE_URL`, `CRON_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`, `PUBLIC_CF_BEACON_TOKEN`.
+- **IA y multimedia:** `GEMINI_API_KEY`, `GEMINI_MODEL`, `PIXABAY_API_KEY`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`.
+- **Redes y moderación humana:** `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `FB_APP_SECRET`, `FB_MESSENGER_VERIFY_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID`.

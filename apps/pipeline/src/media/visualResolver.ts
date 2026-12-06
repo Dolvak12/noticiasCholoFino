@@ -546,8 +546,16 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 1.5 Retrato real de la persona o autoridad protagonista cuando aplica
-  const detectedPeople = detectFeaturedPeople(input.title, input.tags);
+  // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos)
+  const blockSensitivePortraits = isHardNewsSensitiveForAi(input.title, input.category);
+  if (blockSensitivePortraits) {
+    console.log(
+      '[VisualResolver] Retratos automáticos desactivados por política editorial (sucesos/crimen)'
+    );
+  }
+  const detectedPeople = blockSensitivePortraits
+    ? []
+    : detectFeaturedPeople(input.title, input.tags);
   if (detectedPeople.length > 0 && (!hasRealPrimary || !hasRealSecondary)) {
     for (const personName of detectedPeople.slice(0, 2)) {
       if (hasRealPrimary && hasRealSecondary) break;

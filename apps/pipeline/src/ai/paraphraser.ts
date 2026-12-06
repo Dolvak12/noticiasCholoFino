@@ -292,5 +292,10 @@ Redacta el JSON siguiendo todas las reglas.`;
       (parsed.videoScript as Record<string, unknown>).visualQueries as unknown[]
     ).slice(0, 3);
   }
+  if (typeof parsed.fbCaption === 'string' && parsed.fbCaption.length > 420) {
+    const cut = parsed.fbCaption.slice(0, 417);
+    const lastSpace = cut.lastIndexOf(' ');
+    parsed.fbCaption = `${lastSpace > 280 ? cut.slice(0, lastSpace) : cut}…`;
+  }
   return RewrittenArticleSchema.parse(parsed);
 }

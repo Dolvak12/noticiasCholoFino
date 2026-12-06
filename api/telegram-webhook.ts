@@ -40,6 +40,12 @@ interface TelegramUpdate {
     video?: { file_id?: string };
     document?: { file_id?: string; file_name?: string };
   };
+  callback_query?: {
+    id?: string;
+    data?: string;
+    from?: { id?: number; username?: string };
+    message?: { chat?: { id?: number }; message_id?: number };
+  };
 }
 
 const TIP_OR_PAUTA_REGEX =
@@ -204,6 +210,34 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   const update = (typeof req.body === 'object' && req.body ? req.body : {}) as TelegramUpdate;
+
+  if (update.callback_query?.id) {
+    const cb = update.callback_query;
+    const senderId = String(cb.from?.id || cb.message?.chat?.id || '');
+    const isAdmin = Boolean(adminChatId && senderId === String(adminChatId));
+    const data = String(cb.data || '');
+    const match = data.match(/^(approve|reject):([a-z0-9-]+)$/i);
+    const ackText = !isAdmin
+      ? 'Solo el administrador autorizado puede revisar notas.'
+      : match?.[1] === 'approve'
+        ? `Nota marcada como APROBADA (${match[2]}). Puedes publicarla revisando apps/pipeline/quarantine/${match[2]}*.json.`
+        : match?.[1] === 'reject'
+          ? `Nota DESCARTADA (${match[2]}). Permanece fuera de publicación.`
+          : 'Acción registrada.';
+
+    await fetch(`https://api.telegram.org/bot${botToken}/answerCallbackQuery`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(5000),
+      body: JSON.stringify({ callback_query_id: cb.id, text: ackText.slice(0, 180) }),
+    }).catch(() => {});
+
+    if (isAdmin && match) {
+      await sendTelegramMessage(botToken, adminChatId, ackText, true).catch(() => {});
+    }
+    return res.status(200).json({ ok: true });
+  }
+
   const msg = update.message;
   const chatId = msg?.chat?.id;
   if (!msg || !chatId || msg.chat?.type !== 'private') {

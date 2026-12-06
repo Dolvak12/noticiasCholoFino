@@ -26,6 +26,7 @@
     "pipeline:flush-outbox": "npm --workspace @cholofino/pipeline run flush-outbox",
     "pipeline:reel": "npm --workspace @cholofino/pipeline run reel",
     "validate": "npm --workspace @cholofino/pipeline run validate",
+    "test": "npm --workspace @cholofino/pipeline run test",
     "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
   },
   "engines": {

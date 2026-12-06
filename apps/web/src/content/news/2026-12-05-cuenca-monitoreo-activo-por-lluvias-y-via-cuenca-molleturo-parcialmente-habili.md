@@ -8,7 +8,7 @@ zone: Cuenca
 badge: Vialidad y Clima
 publishedAt: 2026-12-05T19:50:45.000Z
 author: Redacción Cholofino
-sourceName: Metro Ecuador / Metro Ecuador on MSN
+sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/05/lluvias-en-cuenca-mantienen-activos-los-monitoreos-la-via-cuenca-molleturo-esta-parcialmente-habilitada/
 sourceType: verified-media
 coverImage: /images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-cover.webp
@@ -32,11 +32,9 @@ citizenImpact: Si va a circular por la vía Cuenca-Molleturo, tome precauciones 
 locationLabel: Vía Cuenca - Molleturo - Puerto Inca, Jesús María
 mapImage: /images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-map.webp
 additionalSources:
-  - name: Metro Ecuador on MSN
+  - name: Metro Ecuador (archivo MSN)
     url: https://www.msn.com/es-xl/noticias/otras/lluvias-en-cuenca-mantienen-activos-los-monitoreos-la-v%C3%ADa-cuenca-molleturo-est%C3%A1-parcialmente-habilitada/ar-AA2iVyQm
-  - name: Metro Ecuador on MSN
-    url: https://www.msn.com/es-xl/noticias/otras/lluvias-en-cuenca-mantienen-activos-los-monitoreos-la-v%C3%ADa-cuenca-molleturo-est%C3%A1-parcialmente-habilitada/ar-AA2iVyQm
-imageCredit: "Foto: Pablo Zuñiga (CC BY 4.0 · Wikimedia Commons) · Fuente informativa: Metro Ecuador / Metro Ecuador on MSN"
+imageCredit: "Foto: Pablo Zuñiga (CC BY 4.0 · Wikimedia Commons) · Fuente informativa: Metro Ecuador"
 facebookVideoUrl: https://www.facebook.com/reel/1198890689338733/
 videoPublished: true
 fbPostId: "1198890689338733"

@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import { existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -19,6 +20,7 @@ import {
   sendToQuarantine,
 } from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
+import { isHardNewsSensitiveForAi } from './media/aiEditorialImageGenerator.js';
 import { resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
@@ -61,12 +63,79 @@ function parseCliArgs(argv: string[]) {
   return { dryRun, skipFb, forceFb, deferSocial, withVideo, limit, providerOverride };
 }
 
+function countPublishedTodayEc(repoRoot: string): number {
+  const newsDir = resolve(repoRoot, 'apps/web/src/content/news');
+  if (!existsSync(newsDir)) return 0;
+  const todayEc = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Guayaquil',
+  }).format(new Date());
+  return readdirSync(newsDir).filter(
+    (f) => f.endsWith('.md') && f.startsWith(`${todayEc}-`)
+  ).length;
+}
+
+async function notifyCrimeReviewOnTelegram(
+  slug: string,
+  title: string,
+  sourceName: string,
+  summary: string
+): Promise<void> {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
+  if (!botToken || !chatId) return;
+
+  const text =
+    `[Revisión obligatoria · Sucesos/Policía]\n\n` +
+    `${title}\n\n` +
+    `Fuente: ${sourceName}\n` +
+    `Resumen: ${summary.slice(0, 260)}\n` +
+    `Archivo retenido en quarantine/${slug}.json`;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(6000),
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: '✅ Aprobar', callback_data: `approve:${slug.slice(0, 50)}` },
+              { text: '❌ Descartar', callback_data: `reject:${slug.slice(0, 50)}` },
+            ],
+          ],
+        },
+      }),
+    });
+  } catch {
+    // No bloquear pipeline si Telegram falla
+  }
+}
+
 async function main() {
   const args = parseCliArgs(process.argv.slice(2));
   const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
   console.log('=== Cholofino Pipeline v6.0 ===');
   console.log(`Modo: ${args.dryRun ? 'DRY-RUN (sin escribir ni publicar)' : 'PRODUCCIÓN'}`);
+
+  const maxDailyArticles = Math.max(
+    1,
+    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '6', 10)
+  );
+  let publishedTodayEc = countPublishedTodayEc(REPO_ROOT);
+  if (
+    !args.dryRun &&
+    process.env.FORCE_DAILY_LIMIT !== 'true' &&
+    publishedTodayEc >= maxDailyArticles
+  ) {
+    console.log(
+      `[Ritmo diario] Tope alcanzado hoy (${publishedTodayEc}/${maxDailyArticles} notas). Omitiendo publicación automática para evitar saturación.`
+    );
+    return;
+  }
 
   const store = new StateStore(REPO_ROOT);
   const llm = createLLMProvider(args.providerOverride);
@@ -96,6 +165,14 @@ async function main() {
 
   for (const cluster of clusters) {
     if (publishedCount >= args.limit) break;
+    if (
+      !args.dryRun &&
+      process.env.FORCE_DAILY_LIMIT !== 'true' &&
+      publishedTodayEc + publishedCount >= maxDailyArticles
+    ) {
+      console.log(`[Ritmo diario] Límite diario (${maxDailyArticles}) alcanzado en esta corrida.`);
+      break;
+    }
 
     const raw = cluster.primary;
     const ageDays = (Date.now() - new Date(raw.publishedAt).getTime()) / (1000 * 60 * 60 * 24);
@@ -146,6 +223,28 @@ async function main() {
       const categoryLabel = CATEGORY_LABELS[rewritten.category];
       const publishedLabel = formatDateEc(raw.publishedAt);
       const combinedSourceLabel = enrichment.sourceNames.join(' / ');
+
+      if (
+        !args.dryRun &&
+        process.env.ALLOW_AUTO_CRIME_PUBLISH !== 'true' &&
+        isHardNewsSensitiveForAi(rewritten.title, rewritten.category)
+      ) {
+        quarantinedCount++;
+        const qPath = sendToQuarantine(
+          REPO_ROOT,
+          slug,
+          'Requiere aprobación humana (sucesos/policía)',
+          { raw, rewritten }
+        );
+        console.warn(`[Revisión Humana] ${slug} retenida en cuarentena: ${qPath}`);
+        await notifyCrimeReviewOnTelegram(
+          slug,
+          rewritten.title,
+          combinedSourceLabel,
+          rewritten.summary
+        );
+        continue;
+      }
 
       if (args.dryRun) {
         const fbPreview = await publishToFacebookPage({
