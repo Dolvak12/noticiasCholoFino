@@ -1,0 +1,131 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, it } from 'node:test';
+import { hashUrl, StateStore } from '../store/stateStore.js';
+import {
+  getOutboxMaxAgeMs,
+  isDeferralReason,
+  isTimeSensitiveAlertTitle,
+  sortOutboxForDispatch,
+} from '../publish/outboxPolicy.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '../../../..');
+
+describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => {
+  it('catches same-event paraphrase coverage within 18h across distinct media outlets', () => {
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'cholofino-evdedup-'));
+    try {
+      const store = new StateStore(tmpRoot);
+      const baseNow = new Date('2026-12-06T14:00:00.000Z');
+
+      const u1 = 'https://www.cuenca.gob.ec/boletin-molleturo-estero-piedras';
+      const t1 = 'Alcaldía de Cuenca atiende emergencia en Molleturo por el río Estero de Piedras';
+      store.recordPublished({
+        urlHash: hashUrl(u1),
+        sourceUrl: u1,
+        slug: '2026-12-05-alcaldia-molleturo-estero',
+        normalizedTitle: t1,
+        publishedAt: '2026-12-06T10:00:00.000Z',
+      });
+
+      const dupEstero = store.isDuplicate(
+        'https://www.teleamazonas.com/molleturo-estero-piedras-viviendas',
+        'Molleturo: Desbordamiento en Estero Piedras deja viviendas anegadas y afecta la vía a la Costa',
+        baseNow
+      );
+      assert.equal(dupEstero.duplicate, true, 'Debería detectar mismo evento en Estero de Piedras (<18h)');
+
+      const u2 = 'https://www.metroecuador.com.ec/via-molleturo-km92';
+      const t2 = 'Vía Cuenca-Molleturo parcialmente habilitada en el kilómetro 92 por lluvias';
+      store.recordPublished({
+        urlHash: hashUrl(u2),
+        sourceUrl: u2,
+        slug: '2026-12-05-via-cuenca-molleturo-km92',
+        normalizedTitle: t2,
+        publishedAt: '2026-12-06T12:00:00.000Z',
+      });
+
+      const dupKm92 = store.isDuplicate(
+        'https://www.elnuevotiempo.com/monitoreo-lluvias-molleturo',
+        'Cuenca: Monitoreo activo por lluvias y vía Cuenca-Molleturo parcialmente habilitada',
+        baseNow
+      );
+      assert.equal(dupKm92.duplicate, true, 'Debería detectar mismo cierre parcial en vía Molleturo (<18h)');
+
+      const distinctKm90 = store.isDuplicate(
+        'https://www.eluniverso.com/via-molleturo-km90-cerrada',
+        'Vía Cuenca-Molleturo cerrada por deslizamiento en el kilómetro 90',
+        baseNow
+      );
+      assert.equal(distinctKm90.duplicate, false, 'Kilómetro 90 vs kilómetro 92 son hechos viales distintos');
+
+      const u3 = 'https://www.etapa.net.ec/mantenimiento-sayausi';
+      store.recordPublished({
+        urlHash: hashUrl(u3),
+        sourceUrl: u3,
+        slug: '2026-12-06-etapa-sayausi',
+        normalizedTitle: 'ETAPA ejecuta mantenimiento de agua potable en Sayausí',
+        publishedAt: '2026-12-06T12:30:00.000Z',
+      });
+
+      const distinctParish = store.isDuplicate(
+        'https://www.etapa.net.ec/corte-ricaurte',
+        'ETAPA anuncia corte de agua potable en Ricaurte',
+        baseNow
+      );
+      assert.equal(distinctParish.duplicate, false, 'Sayausí vs Ricaurte son parroquias distintas');
+
+      const after24h = new Date('2026-12-07T15:00:00.000Z');
+      const staleWindow = store.isDuplicate(
+        'https://www.teleamazonas.com/molleturo-otra-nota',
+        'Molleturo: Desbordamiento en Estero Piedras deja viviendas anegadas',
+        after24h
+      );
+      assert.equal(staleWindow.duplicate, false, 'Pasadas 18-24h permite dar seguimiento nuevo');
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it('expires urgent road/weather alerts after 18h, prioritizes freshest items, and avoids burning attempts during cooldown', () => {
+    assert.equal(
+      isTimeSensitiveAlertTitle('Vía Cuenca-Molleturo cerrada por deslizamiento en el kilómetro 90'),
+      true
+    );
+    assert.equal(
+      isTimeSensitiveAlertTitle('Prefectura del Azuay inaugura puente en Girón'),
+      false
+    );
+    assert.equal(
+      getOutboxMaxAgeMs('Cierre vial por lluvias en Molleturo'),
+      18 * 60 * 60 * 1000
+    );
+    assert.equal(
+      getOutboxMaxAgeMs('Deportivo Cuenca prepara partido de Copa Ecuador'),
+      36 * 60 * 60 * 1000
+    );
+
+    assert.equal(isDeferralReason('cooldown-fb-3m'), true);
+    assert.equal(isDeferralReason('waiting-vercel-200'), true);
+    assert.equal(isDeferralReason('post-not-published'), false);
+
+    const sorted = sortOutboxForDispatch([
+      { id: 'old', createdAt: '2026-12-05T10:00:00.000Z' },
+      { id: 'newest', createdAt: '2026-12-06T14:00:00.000Z' },
+      { id: 'mid', createdAt: '2026-12-06T08:00:00.000Z' },
+    ]);
+    assert.deepEqual(
+      sorted.map((x) => x.id),
+      ['newest', 'mid', 'old']
+    );
+
+    const flushSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/flushOutbox.ts'), 'utf-8');
+    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(20)');
+    const attemptsIdx = flushSrc.indexOf('item.attempts++', flushSrc.indexOf("if (item.status === 'pending')"));
+    assert.ok(cooldownIdx > 0 && attemptsIdx > cooldownIdx, 'item.attempts++ debe ir DESPUÉS del chequeo cooldown-fb');
+  });
+});

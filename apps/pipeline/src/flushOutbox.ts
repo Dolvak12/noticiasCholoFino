@@ -16,6 +16,7 @@ import {
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
+import { getOutboxMaxAgeMs, sortOutboxForDispatch } from './publish/outboxPolicy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -54,16 +55,17 @@ async function main() {
   const force = process.argv.includes('--force') || process.env.npm_config_force === 'true';
   const items = loadOutbox(REPO_ROOT);
 
-  const maxAgeMs = 36 * 60 * 60 * 1000;
   const nowMs = Date.now();
   let changed = false;
 
-  for (const item of items) {
+  for (const item of sortOutboxForDispatch(items)) {
     if (item.status === 'done' || item.status === 'failed') continue;
+    const maxAgeMs = getOutboxMaxAgeMs(item.title);
     const ageMs = nowMs - new Date(item.createdAt).getTime();
     if (Number.isFinite(ageMs) && ageMs > maxAgeMs) {
       item.status = 'failed';
-      item.lastError = 'expired-over-36h';
+      item.lastError =
+        maxAgeMs < 36 * 60 * 60 * 1000 ? 'expired-stale-alert-18h' : 'expired-over-36h';
       item.updatedAt = new Date().toISOString();
       changed = true;
       continue;
@@ -77,16 +79,14 @@ async function main() {
       continue;
     }
 
-    item.attempts++;
-    item.updatedAt = new Date().toISOString();
-    changed = true;
-
     try {
       // Fase 1: Si está pendiente de publicación inicial, verificar HTTP 200 real en Vercel antes de tocar Facebook
       if (item.status === 'pending') {
         const liveOk = await waitForLiveUrl200(item.articleUrl, 150);
         if (!liveOk) {
           item.lastError = 'waiting-vercel-200';
+          item.updatedAt = new Date().toISOString();
+          changed = true;
           console.warn(`[Outbox] ${item.slug} aún no responde HTTP 200 en producción; se reintentará luego.`);
           continue;
         }
@@ -95,10 +95,16 @@ async function main() {
           const recentFb = await hasRecentFacebookPost(20);
           if (recentFb.recent) {
             item.lastError = `cooldown-fb-${recentFb.minutesAgo}m`;
+            item.updatedAt = new Date().toISOString();
+            changed = true;
             console.log(`[Outbox] Cooldown FB activo (${recentFb.minutesAgo}m); esperando próximo ciclo para ${item.slug}.`);
             continue;
           }
         }
+
+        item.attempts++;
+        item.updatedAt = new Date().toISOString();
+        changed = true;
 
         if (item.mode === 'video' && item.videoPath && existsSync(item.videoPath)) {
           const res = await publishVideoToFacebookPage({
@@ -188,6 +194,9 @@ async function main() {
 
       // Fase 2: Garantizar 1er comentario si faltó en la primera pasada
       if (item.status === 'posted_needs_comment' && item.postId && !item.commentId) {
+        item.attempts++;
+        item.updatedAt = new Date().toISOString();
+        changed = true;
         if (
           item.lastError &&
           /#200|pages_read_user_content|pages_manage_engagement/i.test(item.lastError)
@@ -220,6 +229,9 @@ async function main() {
 
       // Fase 3: Publicar Historia 9:16 y enviar pings SEO (IndexNow + WebSub)
       if (item.status === 'posted_needs_story') {
+        item.attempts++;
+        item.updatedAt = new Date().toISOString();
+        changed = true;
         try {
           const delayRaw = process.env.STORY_DELAY_SECONDS;
           const storyDelay =
