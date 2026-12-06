@@ -203,8 +203,8 @@
     "status": "pending",
     "attempts": 4,
     "createdAt": "2026-12-05T23:47:46.261Z",
-    "updatedAt": "2026-12-06T20:26:13.923Z",
-    "lastError": "cooldown-fb-3.1m"
+    "updatedAt": "2026-12-06T22:58:09.907Z",
+    "lastError": "cooldown-fb-1.8m"
   },
   {
     "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
@@ -267,8 +267,8 @@
     "status": "pending",
     "attempts": 2,
     "createdAt": "2026-12-06T11:36:32.393Z",
-    "updatedAt": "2026-12-06T20:26:13.728Z",
-    "lastError": "cooldown-fb-3.1m"
+    "updatedAt": "2026-12-06T22:58:09.695Z",
+    "lastError": "cooldown-fb-1.8m"
   },
   {
     "slug": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
@@ -298,8 +298,8 @@
     "status": "pending",
     "attempts": 1,
     "createdAt": "2026-12-06T14:02:08.390Z",
-    "updatedAt": "2026-12-06T20:26:13.554Z",
-    "lastError": "cooldown-fb-3.1m"
+    "updatedAt": "2026-12-06T22:58:09.489Z",
+    "lastError": "cooldown-fb-1.8m"
   },
   {
     "slug": "2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie",
@@ -429,9 +429,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-story.jpg",
     "id": "2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-06T22:54:17.889Z",
-    "updatedAt": "2026-12-06T22:54:17.889Z"
+    "updatedAt": "2026-12-06T22:58:09.220Z",
+    "postId": "1540779625777323_122107955151564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "3672396209603231"
   }
 ]

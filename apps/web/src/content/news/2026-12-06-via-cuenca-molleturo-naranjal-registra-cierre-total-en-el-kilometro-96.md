@@ -35,6 +35,8 @@ additionalSources:
   - name: Metro Ecuador
     url: https://www.metroecuador.com.ec/noticias/2026/12/06/via-cuenca-molleturo-naranjal-cerrada-asi-esta-el-estado-de-las-carreteras-este-6-de-diciembre/
 imageCredit: "Mapa sectorial: Vía Cuenca - Molleturo - Puerto Inca, Jesús María (Esri · World Imagery) · Fuente: Metro Ecuador"
+fbPublished: true
+fbPostId: 1540779625777323_122107955151564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96.mp3
 tags:
   - cuenca
