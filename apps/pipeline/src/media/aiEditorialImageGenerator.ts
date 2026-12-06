@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import { BOT_USER_AGENT } from '../config/sources.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
+import { verifyImageRelevanceWithVision } from './visionQa.js';
 
 export interface AiEditorialImageResult {
   ok: boolean;
@@ -51,8 +52,14 @@ function buildEditorialPrompt(input: { title: string; category: string; zone?: s
   let scene = 'Andean colonial plazas, tiled roofs, and Tomebamba riverbanks in Cuenca Ecuador';
   if (/(agua|etapa|alcantarillado|tuberia|reservorio|planta|caudal)/.test(norm)) {
     scene = 'Clean municipal water treatment reservoir and clear mountain river in the Ecuadorian Andes';
-  } else if (/(via|carretera|puente|asfalto|bacheo|movilidad|obra|infraestructura)/.test(norm)) {
-    scene = 'Mountain highway infrastructure winding through green Andean valleys in southern Ecuador';
+  } else if (/(reposteria|matcha|champagne|gastronomia|receta|pastel|comida|restaurante|panaderia|mercado gastron)/.test(norm)) {
+    scene = 'Artisanal Ecuadorian pastry dessert table and warm bakery cafe counter without text or logos';
+  } else if (/(hospital|salud|iess|medicina|clinica|vacuna|neumonia|respirator|cardiac|enfermedad)/.test(norm)) {
+    scene = 'Modern bright public health clinic exterior and medical consultation corridor in the Andes';
+  } else if (/(eleccion|electoral|voto|cne|contrapeso|asamblea|democracia)/.test(norm)) {
+    scene = 'Symbolic editorial press illustration of a clean ballot box with folded paper ballots beside an abstract regional map of Ecuador on a wooden civic table, warm documentary daylight';
+  } else if (/(via|carretera|puente|asfalto|bacheo|movilidad|obra|infraestructura|deslizamiento|derrumbe|cierre vial|molleturo)/.test(norm)) {
+    scene = 'Andean mountain highway winding along steep forested slopes with misty clouds in southern Ecuador';
   } else if (/(energia|electric|centrosur|paute|mazar|hidroelectric|luz)/.test(norm)) {
     scene = 'Hydroelectric dam and misty mountain canyon generating clean energy in the Andes';
   } else if (/(tranvia|bus|transporte|estacion|pasajero)/.test(norm)) {
@@ -61,8 +68,6 @@ function buildEditorialPrompt(input: { title: string; category: string; zone?: s
     scene = 'Vibrant daytime commercial street, historic balconies, and small businesses in an Andean city center';
   } else if (/(escuela|colegio|universidad|educacion|estudiante|beca)/.test(norm)) {
     scene = 'Warm sunlit university courtyard with brick arches and students walking in the Andes';
-  } else if (/(hospital|salud|iess|medicina|clinica|vacuna)/.test(norm)) {
-    scene = 'Modern bright public health center exterior with landscaped courtyard in the Andes';
   } else if (/(futbol|deporte|estadio|atletismo|torneo|equipo|medalla)/.test(norm)) {
     scene = 'Sunlit Andean municipal sports stadium surrounded by green hills and track lanes';
   } else if (/(cultura|museo|arte|feria|musica|teatro|patrimonio|festival)/.test(norm)) {
@@ -196,65 +201,6 @@ async function tryGeminiImageGeneration(prompt: string): Promise<Buffer | null> 
   }
 }
 
-async function verifyAiIllustrationQuality(imgBuf: Buffer, title: string): Promise<boolean> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) return true;
-
-  try {
-    const thumb = await sharp(imgBuf)
-      .resize(512, 288, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 72 })
-      .toBuffer();
-
-    const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite').trim();
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const prompt = `Responde SI o NO (en la primera palabra) y explica en máximo 10 palabras el motivo. ¿Esta ilustración editorial está libre de texto garabateado, marcas de agua, logos o caras deformes, y es apropiada para acompañar el titular: "${title}"?`;
-
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(6500),
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType: 'image/jpeg',
-                  data: thumb.toString('base64'),
-                },
-              },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0,
-          maxOutputTokens: 32,
-        },
-      }),
-    });
-
-    if (!res.ok) return true;
-    const json = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    const rawAnswer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
-    const answer = rawAnswer.toUpperCase();
-    if (/^NO\b/.test(answer)) {
-      console.log(`[AiImage] Descartada por Gemini Vision QA para: ${title} -> ${rawAnswer}`);
-      return false;
-    }
-    return true;
-  } catch {
-    return true;
-  }
-}
-
 /**
  * Generates an on-demand 1200x675 WebP editorial AI illustration using configured
  * watermark-free providers, protected by hard-news guardrails, dHash dedup, and Gemini Vision QA.
@@ -319,8 +265,12 @@ export async function generateAiEditorialImage(input: {
       return { ok: false };
     }
 
-    const passedQa = await verifyAiIllustrationQuality(outBuf, input.title);
-    if (!passedQa) return { ok: false };
+    const qa = await verifyImageRelevanceWithVision(outBuf, {
+      title: input.title,
+      category: input.category,
+      mode: 'ai',
+    });
+    if (!qa.ok) return { ok: false };
 
     const dir = dirname(input.outPath);
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
