@@ -45,7 +45,14 @@ export function hasConfiguredAiImageProvider(): boolean {
   return hasCloudflare || hasHf || hasPollinationsKey || hasGeminiImage;
 }
 
-function buildEditorialPrompt(input: { title: string; category: string; zone?: string }): string {
+export type AiVariantAngle = 'primary' | 'secondary' | 'tertiary';
+
+function buildEditorialPrompt(input: {
+  title: string;
+  category: string;
+  zone?: string;
+  variantAngle?: AiVariantAngle;
+}): string {
   const norm = normalizeText(input.title);
   const zoneClean = normalizeText(input.zone || 'cuenca');
 
@@ -76,7 +83,14 @@ function buildEditorialPrompt(input: { title: string; category: string; zone?: s
     scene = `Symmetric neoclassical civic architecture overlooking a peaceful central square in ${zoneClean}, Ecuador`;
   }
 
-  return `${scene}. Contemporary editorial press illustration, clean documentary visual metaphor, Andean Ecuadorian architecture and atmosphere, natural lighting, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  const angleCue =
+    input.variantAngle === 'secondary'
+      ? ' Different secondary camera angle: close-up documentary detail shot at street level with warm golden-hour contrast, distinct composition from the establishing shot.'
+      : input.variantAngle === 'tertiary'
+        ? ' Different third camera angle: wide panoramic architectural or landscape perspective showing broader context of the city and region, distinct composition.'
+        : '';
+
+  return `${scene}.${angleCue} Contemporary editorial press illustration, clean documentary visual metaphor, Andean Ecuadorian architecture and atmosphere, natural lighting, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
 async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
@@ -140,11 +154,15 @@ async function tryHuggingFaceFlux(prompt: string): Promise<Buffer | null> {
   }
 }
 
-async function tryPollinationsAuthenticated(prompt: string, slug: string): Promise<Buffer | null> {
+async function tryPollinationsAuthenticated(
+  prompt: string,
+  slug: string,
+  variantAngle: AiVariantAngle = 'primary'
+): Promise<Buffer | null> {
   const key = process.env.POLLINATIONS_API_KEY?.trim();
   if (!key) return null;
 
-  const seed = createHash('md5').update(slug).digest().readUInt32BE(0) % 1000000;
+  const seed = createHash('md5').update(`${slug}:${variantAngle}`).digest().readUInt32BE(0) % 1000000;
   const url =
     `https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}` +
     `?width=1200&height=675&model=flux&nologo=true&seed=${seed}`;
@@ -213,6 +231,7 @@ export async function generateAiEditorialImage(input: {
   zone?: string;
   sourceName: string;
   existingDHashes?: Iterable<string>;
+  variantAngle?: AiVariantAngle;
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category)) {
     console.log('[AiImage] Omitiendo generación IA por política editorial (noticia sensible)');
@@ -227,12 +246,16 @@ export async function generateAiEditorialImage(input: {
     title: input.title,
     category: input.category,
     zone: input.zone,
+    variantAngle: input.variantAngle,
   });
 
   const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
     { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt) },
     { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt) },
-    { name: 'pollinations-auth', run: () => tryPollinationsAuthenticated(prompt, input.slug) },
+    {
+      name: 'pollinations-auth',
+      run: () => tryPollinationsAuthenticated(prompt, input.slug, input.variantAngle),
+    },
     { name: 'gemini-image', run: () => tryGeminiImageGeneration(prompt) },
   ];
 

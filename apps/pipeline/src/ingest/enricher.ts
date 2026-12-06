@@ -22,6 +22,7 @@ export interface EnrichedCluster {
   cluster: NewsCluster;
   combinedSummary: string;
   officialImageUrl?: string;
+  officialImageUrls?: string[];
   visionNotes?: string;
   sourceNames: string[];
   additionalSources: AdditionalSourceRef[];
@@ -154,7 +155,7 @@ function isEditorialPhotoCandidateUrl(urlStr: string): boolean {
   if (!urlStr || !urlStr.startsWith('https://')) return false;
   if (/\.(svg|gif|ico)(\?|$)/i.test(urlStr)) return false;
   if (
-    /(logo|icon|ico_|favicon|avatar|banner|footer|header|escudo|sello|sprite|badge|pixel|ads|share|whatsapp|facebook|twitter|instagram|youtube|blank|spacer|default-avatar)/i.test(
+    /(?:^|[/._-])(logo|icon|ico|favicon|avatar|banner|footer|header|escudo|sello|sprite|badge|pixel|ads|share|whatsapp|facebook|twitter|instagram|youtube|blank|spacer|default-avatar)(?:[/._-]|$)/i.test(
       urlStr
     )
   ) {
@@ -163,7 +164,8 @@ function isEditorialPhotoCandidateUrl(urlStr: string): boolean {
   return true;
 }
 
-function extractJsonLdImageUrl(html: string, baseUrl: string): string | undefined {
+function extractJsonLdImageUrls(html: string, baseUrl: string): string[] {
+  const urls: string[] = [];
   const blocks = Array.from(
     html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)
   );
@@ -192,7 +194,9 @@ function extractJsonLdImageUrl(html: string, baseUrl: string): string | undefine
         for (const raw of rawCandidates) {
           try {
             const resolved = new URL(raw.trim(), baseUrl).toString();
-            if (isEditorialPhotoCandidateUrl(resolved)) return resolved;
+            if (isEditorialPhotoCandidateUrl(resolved) && !urls.includes(resolved)) {
+              urls.push(resolved);
+            }
           } catch {
             // ignorar URL inválida
           }
@@ -203,14 +207,15 @@ function extractJsonLdImageUrl(html: string, baseUrl: string): string | undefine
       // ignorar JSON-LD mal formado
     }
   }
-  return undefined;
+  return urls;
 }
 
-function extractBodyEditorialImage(html: string, baseUrl: string): string | undefined {
+function extractBodyEditorialImages(html: string, baseUrl: string): string[] {
   const mainSlice =
-    html.match(/<(?:article|main)\b[^>]*>([\s\S]{0,60000}?)<\/(?:article|main)>/i)?.[1] || html;
-  const imgTags = Array.from(mainSlice.matchAll(/<img\b[^>]*>/gi)).slice(0, 35);
-  const candidates: string[] = [];
+    html.match(/<(?:article|main)\b[^>]*>([\s\S]{0,80000}?)<\/(?:article|main)>/i)?.[1] || html;
+  const imgTags = Array.from(mainSlice.matchAll(/<img\b[^>]*>/gi)).slice(0, 40);
+  const preferred: string[] = [];
+  const other: string[] = [];
 
   for (const tag of imgTags) {
     const srcMatch =
@@ -223,16 +228,17 @@ function extractBodyEditorialImage(html: string, baseUrl: string): string | unde
       const resolved = new URL(rawSrc, baseUrl).toString();
       if (!/\.(jpe?g|png|webp)(\?|$)/i.test(resolved)) continue;
       if (!isEditorialPhotoCandidateUrl(resolved)) continue;
-      candidates.push(resolved);
+      if (/\/(noticias|uploads|files|images|media|wp-content\/uploads)\//i.test(resolved)) {
+        if (!preferred.includes(resolved)) preferred.push(resolved);
+      } else if (!other.includes(resolved)) {
+        other.push(resolved);
+      }
     } catch {
       // ignorar
     }
   }
 
-  const preferred = candidates.find((u) =>
-    /\/(noticias|uploads|files|images|media|wp-content\/uploads)\//i.test(u)
-  );
-  return preferred || candidates[0];
+  return [...preferred, ...other].slice(0, 6);
 }
 
 /**
@@ -245,27 +251,31 @@ export function extractArticleTextAndImage(
 ): {
   text: string;
   imageUrl?: string;
+  imageUrls: string[];
 } {
   const ogMatch =
     html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
     html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i) ||
     html.match(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i);
 
-  let imageUrl: string | undefined;
+  const imageUrls: string[] = [];
+  const pushImg = (candidate?: string) => {
+    if (candidate && isEditorialPhotoCandidateUrl(candidate) && !imageUrls.includes(candidate)) {
+      imageUrls.push(candidate);
+    }
+  };
+
   if (ogMatch?.[1]) {
     try {
-      const resolved = new URL(ogMatch[1], baseUrl).toString();
-      if (isEditorialPhotoCandidateUrl(resolved)) imageUrl = resolved;
+      pushImg(new URL(ogMatch[1], baseUrl).toString());
     } catch {
-      imageUrl = undefined;
+      // ignorar URL inválida
     }
   }
-  if (!imageUrl) {
-    imageUrl = extractJsonLdImageUrl(html, baseUrl);
-  }
-  if (!imageUrl) {
-    imageUrl = extractBodyEditorialImage(html, baseUrl);
-  }
+  for (const u of extractJsonLdImageUrls(html, baseUrl)) pushImg(u);
+  for (const u of extractBodyEditorialImages(html, baseUrl)) pushImg(u);
+
+  const imageUrl = imageUrls[0];
 
   let readabilityText = '';
   try {
@@ -299,7 +309,7 @@ export function extractArticleTextAndImage(
   const pFallback = pMatches.slice(0, 14).join('\n\n');
 
   const best = [readabilityText, jsonLdBody, pFallback].sort((a, b) => b.length - a.length)[0] || '';
-  return { text: best.slice(0, 5500), imageUrl };
+  return { text: best.slice(0, 5500), imageUrl, imageUrls: imageUrls.slice(0, 6) };
 }
 
 function isOfficialDomain(urlStr: string): boolean {
@@ -349,8 +359,18 @@ export async function enrichCluster(
     `DESPACHO PRINCIPAL (${primary.sourceName}):\n${sanitizeText(primary.rawSummary).slice(0, 1500)}`,
   ];
 
-  let officialImageUrl =
-    primary.imageUrl && isOfficialDomain(primary.imageUrl) ? primary.imageUrl : undefined;
+  const officialImageUrls: string[] = [];
+  const pushOfficialImage = (candidate?: string) => {
+    if (
+      candidate &&
+      isOfficialDomain(candidate) &&
+      !officialImageUrls.includes(candidate) &&
+      officialImageUrls.length < 4
+    ) {
+      officialImageUrls.push(candidate);
+    }
+  };
+  pushOfficialImage(primary.imageUrl);
 
   try {
     const pageRes = await politeFetch(primary.link, 1);
@@ -358,9 +378,7 @@ export async function enrichCluster(
     if (extracted.text.length > primary.rawSummary.length + 60) {
       parts[0] = `ARTÍCULO COMPLETO EXTRAÍDO (${primary.sourceName}):\n${extracted.text}`;
     }
-    if (!officialImageUrl && extracted.imageUrl && isOfficialDomain(extracted.imageUrl)) {
-      officialImageUrl = extracted.imageUrl;
-    }
+    for (const u of extracted.imageUrls) pushOfficialImage(u);
   } catch {
     // Continuar con el resumen RSS si el sitio bloquea HTML o expira
   }
@@ -380,6 +398,7 @@ export async function enrichCluster(
   for (let i = 0; i < Math.min(related.length, 2); i++) {
     const rel = related[i];
     const relSourceName = cleanSourceAttribution(rel.sourceName) || rel.sourceName;
+    pushOfficialImage(rel.imageUrl);
     let relBody = `${rel.title}. ${sanitizeText(rel.rawSummary).slice(0, 900)}`;
     if (i === 0) {
       try {
@@ -388,6 +407,7 @@ export async function enrichCluster(
         if (relExtracted.text.length > relBody.length) {
           relBody = `${rel.title}.\n${relExtracted.text.slice(0, 1800)}`;
         }
+        for (const u of relExtracted.imageUrls) pushOfficialImage(u);
       } catch {
         // Mantener resumen RSS del relacionado
       }
@@ -458,6 +478,8 @@ export async function enrichCluster(
     }
   }
 
+  const officialImageUrl = officialImageUrls[0];
+
   let visionNotes: string | undefined;
   if (primary.sourceType === 'official' && officialImageUrl && isOfficialDomain(officialImageUrl)) {
     visionNotes = await analyzeOfficialInfographic(officialImageUrl, llm);
@@ -470,6 +492,7 @@ export async function enrichCluster(
     cluster,
     combinedSummary: parts.join('\n\n').slice(0, 7500),
     officialImageUrl,
+    officialImageUrls,
     visionNotes,
     sourceNames: enrichedSources,
     additionalSources: additionalSources.slice(0, 4),

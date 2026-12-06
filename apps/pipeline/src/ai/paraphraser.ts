@@ -40,6 +40,7 @@ export const RewrittenArticleSchema = z.object({
   zone: ZoneSchema,
   badge: z.string().min(2).max(26),
   tags: z.array(z.string().min(2).max(32)).min(2).max(6),
+  featuredPeople: z.array(z.string().min(4).max(60)).max(3).optional(),
   fbCaption: z.string().min(40).max(420),
   videoScript: VideoScriptSchema.optional(),
 });
@@ -87,6 +88,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",
   "tags": ["cuenca", "ecuador"],
+  "featuredPeople": ["Nombre Apellido de autoridad o figura ecuatoriana protagonista (máx. 2, omite si no hay persona clave)"],
   "fbCaption": "Copy nativo de alto alcance orgánico (SIN URLs ni hashtags): línea 1 gancho local directo (ciudad/sector + dato concreto); líneas 2-3 con 2 datos clave verificables y escaneables; última línea con 1 pregunta natural y respetuosa para abrir conversación en Cuenca/Ecuador (PROHIBIDO usar engagement bait como 'dale like', 'comparte si' o 'comenta SÍ')",
   "videoScript": {
     "hook": "Frase de gancho informativa",

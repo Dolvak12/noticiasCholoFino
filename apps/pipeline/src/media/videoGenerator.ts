@@ -1141,7 +1141,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     .jpeg({ quality: 88 })
     .toFile(bg3Path);
 
-  await sharp(photo1)
+  const photo4 = photo3 !== photo1 ? photo3 : photo2 !== photo1 ? photo2 : photo1;
+
+  await sharp(photo4)
     .resize(1240, 1920, { fit: 'cover', position: 'attention' })
     .blur(16)
     .modulate({ brightness: 0.28, saturation: 0.85 })

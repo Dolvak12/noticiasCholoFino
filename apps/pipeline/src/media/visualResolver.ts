@@ -485,9 +485,12 @@ export async function resolveVisualsForArticle(input: {
   category: string;
   zone?: string;
   title: string;
+  summary?: string;
   sourceName: string;
   tags: string[];
+  featuredPeople?: string[];
   officialImageUrl?: string;
+  officialImageUrls?: string[];
   visualQueries?: string[];
   locationQuery?: string;
   webPublicDir: string;
@@ -517,20 +520,54 @@ export async function resolveVisualsForArticle(input: {
   let featuredPerson: string | undefined;
   let credit = `Gráfica editorial única Cholofino · Fuente: ${input.sourceName}`;
 
-  // 1. Foto institucional oficial si existe y no fue usada recientemente
-  if (input.officialImageUrl && isOfficialUrl(input.officialImageUrl) && !usedSet.has(input.officialImageUrl)) {
-    const res = await downloadAndValidatePhoto(input.officialImageUrl, targetCover, existingCoverIndex);
-    if (res.ok) {
-      primaryPhotoPath = targetCover;
-      hasRealPrimary = true;
-      credit = `Foto institucional: ${input.sourceName}`;
-      usedSet.add(input.officialImageUrl);
-      newlyUsedEntries.push({ key: input.officialImageUrl, dhash: res.dhash });
+  // 1. Galería institucional oficial si existe y no fue usada recientemente
+  const officialPool = Array.from(
+    new Set(
+      [input.officialImageUrl, ...(input.officialImageUrls || [])].filter(
+        (u): u is string => Boolean(u && isOfficialUrl(u) && !usedSet.has(u))
+      )
+    )
+  );
+  for (const offUrl of officialPool) {
+    if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    if (!hasRealPrimary) {
+      const res = await downloadAndValidatePhoto(offUrl, targetCover, existingCoverIndex);
+      if (res.ok) {
+        primaryPhotoPath = targetCover;
+        hasRealPrimary = true;
+        credit = `Foto institucional: ${input.sourceName}`;
+        usedSet.add(offUrl);
+        newlyUsedEntries.push({ key: offUrl, dhash: res.dhash });
+        continue;
+      }
+    }
+    if (!hasRealSecondary) {
+      const res = await downloadAndValidatePhoto(offUrl, secTempPath, existingCoverIndex);
+      if (res.ok) {
+        secondaryPhotoPath = secTempPath;
+        hasRealSecondary = true;
+        usedSet.add(offUrl);
+        newlyUsedEntries.push({ key: offUrl, dhash: res.dhash });
+        continue;
+      }
+    }
+    if (!hasRealTertiary) {
+      const res = await downloadAndValidatePhoto(offUrl, tertTempPath, existingCoverIndex);
+      if (res.ok) {
+        tertiaryPhotoPath = tertTempPath;
+        hasRealTertiary = true;
+        usedSet.add(offUrl);
+        newlyUsedEntries.push({ key: offUrl, dhash: res.dhash });
+      }
     }
   }
 
   // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos)
-  const blockSensitivePortraits = isHardNewsSensitiveForAi(input.title, input.category);
+  const blockSensitivePortraits = isHardNewsSensitiveForAi(
+    input.title,
+    input.category,
+    input.summary || ''
+  );
   if (blockSensitivePortraits) {
     console.log(
       '[VisualResolver] Retratos automáticos desactivados por política editorial (sucesos/crimen)'
@@ -538,7 +575,12 @@ export async function resolveVisualsForArticle(input: {
   }
   const detectedPeople = blockSensitivePortraits
     ? []
-    : detectFeaturedPeople(input.title, input.tags);
+    : detectFeaturedPeople(
+        input.title,
+        input.tags,
+        input.summary || '',
+        input.featuredPeople || []
+      );
   if (detectedPeople.length > 0 && (!hasRealPrimary || !hasRealSecondary)) {
     for (const personName of detectedPeople.slice(0, 2)) {
       if (hasRealPrimary && hasRealSecondary) break;
@@ -759,7 +801,7 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 4. Ilustración editorial IA al momento (Cloudflare Workers AI + guardrails éticos + Gemini Vision QA + dHash)
+  // 4. Ilustración editorial IA al momento (Cloudflare Workers AI + ángulos distintos para escena 2 y 3)
   if (!hasRealPrimary) {
     const aiRes = await generateAiEditorialImage({
       outPath: targetCover,
@@ -769,6 +811,7 @@ export async function resolveVisualsForArticle(input: {
       zone: input.zone,
       sourceName: input.sourceName,
       existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'primary',
     });
     if (aiRes.ok) {
       primaryPhotoPath = targetCover;
@@ -778,6 +821,50 @@ export async function resolveVisualsForArticle(input: {
       newlyUsedEntries.push({
         key: `ai:${input.slug}`,
         ...(aiRes.dhash ? { dhash: aiRes.dhash } : {}),
+      });
+    }
+  }
+
+  if (!hasRealSecondary) {
+    const aiSec = await generateAiEditorialImage({
+      outPath: secTempPath,
+      slug: input.slug,
+      title: input.title,
+      category: input.category,
+      zone: input.zone,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'secondary',
+    });
+    if (aiSec.ok) {
+      secondaryPhotoPath = secTempPath;
+      hasRealSecondary = true;
+      if (aiSec.dhash) existingCoverIndex.dhashes.add(aiSec.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}:sec`,
+        ...(aiSec.dhash ? { dhash: aiSec.dhash } : {}),
+      });
+    }
+  }
+
+  if (!hasRealTertiary) {
+    const aiTert = await generateAiEditorialImage({
+      outPath: tertTempPath,
+      slug: input.slug,
+      title: input.title,
+      category: input.category,
+      zone: input.zone,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'tertiary',
+    });
+    if (aiTert.ok) {
+      tertiaryPhotoPath = tertTempPath;
+      hasRealTertiary = true;
+      if (aiTert.dhash) existingCoverIndex.dhashes.add(aiTert.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}:tert`,
+        ...(aiTert.dhash ? { dhash: aiTert.dhash } : {}),
       });
     }
   }
