@@ -35,6 +35,9 @@ additionalSources:
   - name: Teleamazonas
     url: https://www.teleamazonas.com/actualidad/noticias/ecuador/azuay-inundaciones-estero-piedras-afectan-familias-complican-circulacion-135087/
 imageCredit: "Foto: Nyamdorj (Pixabay) · Fuente informativa: Metro Ecuador / Teleamazonas"
+facebookVideoUrl: https://www.facebook.com/reel/1863109504939672/
+videoPublished: true
+fbPostId: "1863109504939672"
 audioUrl: /audio/news/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie.mp3
 tags:
   - cuenca
