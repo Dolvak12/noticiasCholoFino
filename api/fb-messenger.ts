@@ -280,77 +280,28 @@ ${input.newsContext || '(Sin notas cargadas en este momento)'}`;
   return `Hola, gracias por comunicarte con Cholofino Noticias en Cuenca. Cuéntanos qué novedad viste o qué noticia necesitas consultar; también puedes revisar lo último en ${input.siteUrl.replace(/\/$/, '')}/`;
 }
 
-async function saveCitizenTipBestEffort(tip: {
-  senderId: string;
+export async function forwardCitizenTipPrivately(tip: {
   text: string;
   attachmentCount: number;
-  replyPreview: string;
 }): Promise<void> {
-  const githubToken = process.env.GITHUB_TOKEN?.trim();
-  const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
-  const entry = {
-    timestamp: new Date().toISOString(),
-    senderIdSuffix: tip.senderId.slice(-6),
-    text: tip.text.slice(0, 600),
-    attachmentCount: tip.attachmentCount,
-    replyPreview: tip.replyPreview.slice(0, 220),
-  };
-
-  if (githubToken) {
-    try {
-      const url = `https://api.github.com/repos/${githubRepo}/contents/data/citizen-tips.json`;
-      const headers = {
-        Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'CholofinoMessenger/1.0',
-        Accept: 'application/vnd.github+json',
-      };
-      let existing: Array<Record<string, unknown>> = [];
-      let sha: string | undefined;
-
-      const cur = await fetch(url, { headers, signal: AbortSignal.timeout(4000) });
-      if (cur.ok) {
-        const json = (await cur.json()) as { sha?: string; content?: string };
-        sha = json.sha;
-        if (json.content) {
-          const parsed = JSON.parse(Buffer.from(json.content, 'base64').toString('utf8'));
-          if (Array.isArray(parsed)) existing = parsed as Array<Record<string, unknown>>;
-        }
-      }
-
-      const nextList = [...existing, entry].slice(-100);
-      await fetch(url, {
-        method: 'PUT',
-        headers: { ...headers, 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(5000),
-        body: JSON.stringify({
-          message: 'chore(messenger): registrar reporte ciudadano',
-          content: Buffer.from(JSON.stringify(nextList, null, 2), 'utf8').toString('base64'),
-          ...(sha ? { sha } : {}),
-          branch: 'main',
-        }),
-      });
-    } catch {
-      // Nunca interrumpir la respuesta al usuario en Messenger
-    }
-  }
-
   const tgToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const tgChat = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
-  if (tgToken && tgChat) {
-    try {
-      await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(4000),
-        body: JSON.stringify({
-          chat_id: tgChat,
-          text: `[Messenger Cholofino]\nMensaje: ${entry.text || '(solo adjunto)'}\nAdjuntos: ${entry.attachmentCount}`,
-          disable_web_page_preview: true,
-        }),
-      });
-    } catch {
-      // Ignorar error secundario de Telegram
-    }
+  if (!tgToken || !tgChat) return;
+
+  const cleanText = tip.text.slice(0, 600);
+  try {
+    await fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(4000),
+      body: JSON.stringify({
+        chat_id: tgChat,
+        text: `[Messenger Cholofino]\nMensaje: ${cleanText || '(solo adjunto)'}\nAdjuntos: ${tip.attachmentCount}`,
+        disable_web_page_preview: true,
+      }),
+    });
+  } catch {
+    // Ignorar error secundario de Telegram para no interrumpir la respuesta al usuario
   }
 }
 
@@ -506,11 +457,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
       await sendMessengerReply(senderId, replyText);
       if (attachmentCount > 0 || TIP_REGEX.test(text)) {
-        await saveCitizenTipBestEffort({
-          senderId,
+        await forwardCitizenTipPrivately({
           text,
           attachmentCount,
-          replyPreview: replyText,
         });
       }
       processed++;
