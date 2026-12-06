@@ -282,6 +282,7 @@ async function main() {
           hook: rewritten.videoScript.hook,
           narration: rewritten.videoScript.narration,
           keyPoints: rewritten.keyPoints,
+          factBox: rewritten.factBox,
           categoryLabel,
           zone: rewritten.zone,
           badge: rewritten.badge,

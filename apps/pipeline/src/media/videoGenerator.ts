@@ -8,8 +8,12 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import {
   buildAudioMixFilterGraph,
+  buildDynamicAudioMixFilterGraph,
+  buildDynamicBeatPlan,
   buildTransitionSfxInputArgs,
   buildVideoDirectorPlan,
+  type DynamicVideoBeatPlan,
+  type MontageStyle,
   type VideoDirectorPlan,
 } from './videoDirector.js';
 
@@ -165,6 +169,7 @@ export interface VideoGenerateInput {
   hook: string;
   narration: string;
   keyPoints: string[];
+  factBox?: Array<{ label: string; value: string }>;
   categoryLabel: string;
   zone: string;
   badge: string;
@@ -186,6 +191,7 @@ export interface LoadedFonts {
   serifBold: Buffer;
   sansRegular: Buffer;
   sansBold: Buffer;
+  sansBlack: Buffer;
 }
 
 export interface CaptionSegment {
@@ -204,6 +210,7 @@ export function loadFonts(): LoadedFonts {
     serifBold: readFileSync(resolve(playfairPkg, 'files/playfair-display-latin-700-normal.woff')),
     sansRegular: readFileSync(resolve(outfitPkg, 'files/outfit-latin-400-normal.woff')),
     sansBold: readFileSync(resolve(outfitPkg, 'files/outfit-latin-700-normal.woff')),
+    sansBlack: readFileSync(resolve(outfitPkg, 'files/outfit-latin-900-normal.woff')),
   };
   return cachedFonts;
 }
@@ -258,6 +265,7 @@ export async function renderSatoriPng(
       { name: 'Playfair Display', data: fonts.serifBold, weight: 700, style: 'normal' },
       { name: 'Outfit', data: fonts.sansRegular, weight: 400, style: 'normal' },
       { name: 'Outfit', data: fonts.sansBold, weight: 700, style: 'normal' },
+      { name: 'Outfit', data: fonts.sansBlack, weight: 900, style: 'normal' },
     ],
   });
   const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
@@ -351,10 +359,18 @@ export async function renderProgressBarPng(
 export function generateSegmentedCaptionsAss(
   segments: CaptionSegment[],
   outAssPath: string,
-  wordsPerChunk = 3
+  wordsPerChunk = 2,
+  captionStyle: 'viral-clean' | 'karaoke' = 'viral-clean'
 ): void {
-  const chunkStep = Math.max(2, Math.min(4, wordsPerChunk));
-  // BorderStyle=1 (contorno + sombra limpia, sin caja opaca pesada), chunks virales configurables
+  const chunkStep =
+    captionStyle === 'viral-clean'
+      ? Math.max(1, Math.min(2, wordsPerChunk))
+      : Math.max(2, Math.min(4, wordsPerChunk));
+  const styleLine =
+    captionStyle === 'viral-clean'
+      ? 'Style: Default,Arial,62,&H00FFFFFF,&H00FFFFFF,&H00080D1A,&H88000000,-1,0,0,0,100,100,1.2,0,1,5,3,2,78,78,245,1'
+      : 'Style: Default,Arial,54,&H0024BFFB,&H00FFFFFF,&H00120A06,&H00000000,-1,0,0,0,100,100,0.5,0,1,5,3,2,72,72,235,1';
+
   const header = `[Script Info]
 Title: Cholofino Broadcast Captions
 ScriptType: v4.00+
@@ -365,7 +381,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial,54,&H0024BFFB,&H00FFFFFF,&H00120A06,&H00000000,-1,0,0,0,100,100,0.5,0,1,5,3,2,72,72,235,1
+${styleLine}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -404,6 +420,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const start = cursor;
       const end = Math.min(seg.end, cursor + chunkDur);
       cursor = end;
+
+      if (captionStyle === 'viral-clean') {
+        const cleanChunk = chunkWords.map((w) => w.replace(/\{|\}/g, '').toUpperCase()).join(' ');
+        lines.push(`Dialogue: 0,${toAssTime(start)},${toAssTime(end)},Default,,0,0,0,,${cleanChunk}`);
+        continue;
+      }
 
       const lineCs = Math.max(35, Math.round((end - start) * 100));
       let usedCs = 0;
@@ -992,10 +1014,600 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
 }
 
 /**
+ * Distills a headline into 3-5 short uppercase display lines for kinetic impact cards,
+ * keeping numbers/amounts intact so figures land huge on their own line.
+ */
+export function extractImpactTitleLines(title: string): string[] {
+  const clean = cleanSatoriText(title)
+    .replace(/["""'']/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+  if (!clean) return ['NOTICIA', 'DE ÚLTIMA', 'HORA'];
+
+  const words = clean.split(' ').filter(Boolean);
+  for (const maxChars of [14, 17, 21, 26]) {
+    const lines: string[] = [];
+    let current = '';
+    let overflow = false;
+    for (const w of words) {
+      const candidate = current ? `${current} ${w}` : w;
+      if (candidate.length <= maxChars || !current) {
+        current = candidate;
+      } else {
+        if (lines.length >= 4) {
+          overflow = true;
+          break;
+        }
+        lines.push(current);
+        current = w;
+      }
+    }
+    if (current) lines.push(current);
+    if (!overflow && lines.length <= 5) {
+      return lines;
+    }
+  }
+
+  return [clean.slice(0, 24), clean.slice(24, 48), clean.slice(48, 72)].filter(Boolean);
+}
+
+/**
+ * Picks a concise high-contrast figure/stat/location highlight for mid-video flash cards.
+ */
+export function extractHighlightData(input: {
+  title: string;
+  hook?: string;
+  keyPoints: string[];
+  factBox?: Array<{ label: string; value: string }>;
+  zone: string;
+}): {
+  eyebrow: string;
+  bigValue: string;
+  subLine: string;
+  contextEyebrow: string;
+  contextHeadline: string;
+} {
+  const numMatch = `${input.title} ${input.keyPoints.join(' ')}`.match(
+    /(?:USD\s*\$?\s*[\d.,]+(?:\s*(?:millones|mil))?|[\d.,]+\s*%|[\d]+\s+(?:vías|cantones|familias|horas|días|millones|obras|puntos|beneficiarios))/i
+  );
+
+  const fact0 = input.factBox?.[0];
+  const fact1 = input.factBox?.[1];
+  const bigCandidate =
+    (numMatch?.[0] || fact0?.value || input.zone).replace(/\s+/g, ' ').trim();
+
+  const eyebrow = (fact0?.label || `EN ${input.zone}`).toUpperCase().slice(0, 32);
+  const bigValue =
+    bigCandidate.length > 26 ? `${bigCandidate.slice(0, 24).trim()}…` : bigCandidate.toUpperCase();
+
+  const rawKp0 = cleanSatoriText(input.keyPoints[0] || input.title);
+  const subLine = rawKp0.length > 68 ? `${rawKp0.slice(0, 65).trim()}…` : rawKp0;
+
+  const rawKp1 = cleanSatoriText(input.keyPoints[1] || fact1?.value || input.hook || input.zone);
+  const contextHeadline =
+    rawKp1.length > 64 ? `${rawKp1.slice(0, 61).trim()}…` : rawKp1;
+  const contextEyebrow = (fact1?.label || 'IMPACTO LOCAL').toUpperCase().slice(0, 28);
+
+  return { eyebrow, bigValue, subLine, contextEyebrow, contextHeadline };
+}
+
+function cornerBrandOverlay(logoDataUri: string, tagLabel?: string) {
+  return {
+    type: 'div',
+    props: {
+      style: {
+        display: 'flex',
+        justifyContent: tagLabel ? 'space-between' : 'flex-end',
+        alignItems: 'center',
+        width: '984px',
+      },
+      children: [
+        ...(tagLabel
+          ? [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    backgroundColor: 'rgba(6, 10, 20, 0.78)',
+                    border: '1.5px solid rgba(255, 255, 255, 0.18)',
+                    color: '#F1F5F9',
+                    padding: '8px 14px',
+                    borderRadius: '8px',
+                    fontSize: '18px',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                  },
+                  children: cleanSatoriText(tagLabel).slice(0, 26),
+                },
+              },
+            ]
+          : []),
+        {
+          type: 'div',
+          props: {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              gap: '9px',
+              backgroundColor: 'rgba(6, 10, 20, 0.80)',
+              padding: '8px 16px',
+              borderRadius: '10px',
+              border: '1.5px solid rgba(251, 191, 36, 0.42)',
+              flexShrink: 0,
+            },
+            children: [
+              ...(logoDataUri
+                ? [
+                    {
+                      type: 'img',
+                      props: {
+                        src: logoDataUri,
+                        width: 32,
+                        height: 32,
+                        style: { width: '32px', height: '32px', borderRadius: '7px' },
+                      },
+                    },
+                  ]
+                : []),
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    fontFamily: 'Outfit',
+                    fontSize: '19px',
+                    fontWeight: 900,
+                    color: '#FFFFFF',
+                    letterSpacing: '0.06em',
+                  },
+                  children: 'CHOLOFINO',
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+  };
+}
+
+async function renderKineticTitleCardPng(input: {
+  outPath: string;
+  titleLines: string[];
+  tagText: string;
+  logoSmallUri: string;
+  tpl: VideoTemplateSpec;
+  style: MontageStyle;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const angled = input.style === 'kinetic-viral';
+  await renderSatoriPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1920px',
+          display: 'flex',
+          flexDirection: 'column',
+          fontFamily: 'Outfit',
+          background: '#04060A',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                width: '984px',
+                height: '1520px',
+                marginTop: '64px',
+                marginLeft: '48px',
+              },
+              children: [
+                cornerBrandOverlay(input.logoSmallUri, input.tagText),
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: angled ? 'center' : 'flex-start',
+                      gap: '14px',
+                      transform: angled ? 'rotate(-3.5deg)' : undefined,
+                    },
+                    children: input.titleLines.map((line, i) => {
+                      const isAccent = i === 0 || /\d/.test(line);
+                      return {
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            fontFamily: 'Outfit',
+                            fontSize: line.length > 16 ? '70px' : line.length > 12 ? '82px' : '94px',
+                            fontWeight: 900,
+                            lineHeight: 0.96,
+                            letterSpacing: '-0.025em',
+                            color: isAccent ? '#FFFFFF' : '#F8FAFC',
+                            backgroundColor: angled && isAccent ? input.tpl.primary : 'transparent',
+                            padding: angled && isAccent ? '8px 22px' : '2px 0',
+                            borderRadius: angled && isAccent ? '12px' : '0px',
+                            textAlign: angled ? 'center' : 'left',
+                            textShadow: angled
+                              ? '0 6px 0 rgba(15, 23, 42, 0.9)'
+                              : '0 6px 24px rgba(0, 0, 0, 0.85)',
+                          },
+                          children: line,
+                        },
+                      };
+                    }),
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '160px',
+                      height: '8px',
+                      borderRadius: '4px',
+                      backgroundColor: input.tpl.accent,
+                      alignSelf: angled ? 'center' : 'flex-start',
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts
+  );
+}
+
+async function renderKineticStatCardPng(input: {
+  outPath: string;
+  eyebrow: string;
+  bigValue: string;
+  subLine: string;
+  logoSmallUri: string;
+  tpl: VideoTemplateSpec;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const cleanBig = cleanSatoriText(input.bigValue);
+  const statFontSize =
+    cleanBig.length > 18 ? '64px' : cleanBig.length > 13 ? '78px' : cleanBig.length > 9 ? '94px' : '118px';
+  await renderSatoriPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1920px',
+          display: 'flex',
+          flexDirection: 'column',
+          fontFamily: 'Outfit',
+          background: '#04060A',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                width: '984px',
+                height: '1500px',
+                marginTop: '64px',
+                marginLeft: '48px',
+              },
+              children: [
+                cornerBrandOverlay(input.logoSmallUri),
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      textAlign: 'center',
+                      gap: '24px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            backgroundColor: input.tpl.primary,
+                            color: '#FFFFFF',
+                            padding: '10px 24px',
+                            borderRadius: '10px',
+                            fontSize: '24px',
+                            fontWeight: 700,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                          },
+                          children: cleanSatoriText(input.eyebrow),
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontFamily: 'Outfit',
+                            fontSize: statFontSize,
+                            fontWeight: 900,
+                            lineHeight: 1.0,
+                            letterSpacing: '-0.02em',
+                            color: '#FFFFFF',
+                            maxWidth: '920px',
+                            textAlign: 'center',
+                          },
+                          children: cleanBig,
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '32px',
+                            fontWeight: 400,
+                            lineHeight: 1.32,
+                            color: '#CBD5E1',
+                            maxWidth: '880px',
+                            textAlign: 'center',
+                          },
+                          children: cleanSatoriText(input.subLine),
+                        },
+                      },
+                    ],
+                  },
+                },
+                { type: 'div', props: { style: { display: 'flex' } } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts
+  );
+}
+
+async function renderPhotoCleanOverlayPng(input: {
+  outPath: string;
+  logoSmallUri: string;
+  cornerTag?: string;
+  lowerTag?: string;
+  tpl: VideoTemplateSpec;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  await renderSatoriPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1920px',
+          display: 'flex',
+          flexDirection: 'column',
+          fontFamily: 'Outfit',
+          background:
+            'linear-gradient(180deg, rgba(4,6,10,0.42) 0%, rgba(4,6,10,0.0) 16%, rgba(4,6,10,0.0) 70%, rgba(4,6,10,0.68) 100%)',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                width: '984px',
+                height: '1500px',
+                marginTop: '64px',
+                marginLeft: '48px',
+              },
+              children: [
+                cornerBrandOverlay(input.logoSmallUri, input.cornerTag),
+                input.lowerTag
+                  ? {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '12px',
+                          borderLeft: `6px solid ${input.tpl.accent}`,
+                          paddingLeft: '18px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '23px',
+                                fontWeight: 700,
+                                color: '#F8FAFC',
+                                textShadow: '0 2px 10px rgba(0,0,0,0.85)',
+                              },
+                              children: cleanSatoriText(input.lowerTag).slice(0, 56),
+                            },
+                          },
+                        ],
+                      },
+                    }
+                  : { type: 'div', props: { style: { display: 'flex' } } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts
+  );
+}
+
+/**
+ * Ensambla una escaleta multi-beat ágil (6-8 planos de 2.0-4.4s) al estilo Noticias Verticales:
+ * alterna fotografía a pantalla limpia con placas tipográficas negras y cortes dinámicos a -14 LUFS.
+ */
+export function composeDynamicBeatsMp4(input: {
+  workDir: string;
+  outMp4Path: string;
+  plan: DynamicVideoBeatPlan;
+  beatBgFiles: string[];
+  beatOverlayFiles: string[];
+}): void {
+  const fps = 25;
+  const beats = input.plan.beats;
+  const totalSecStr = input.plan.totalDuration.toFixed(2);
+  const fadeOutStart = Math.max(0.5, input.plan.totalDuration - 1.2).toFixed(2);
+  const hasRealBed = existsSync(NEWS_BED_PATH);
+
+  const ffmpegInputs: string[] = ['-y'];
+  const filterChains: string[] = [];
+
+  for (let i = 0; i < beats.length; i++) {
+    const b = beats[i];
+    const dStr = b.durationSec.toFixed(2);
+    const frames = Math.max(20, Math.round(b.durationSec * fps));
+    const bgIdx = i * 2;
+    const ovIdx = i * 2 + 1;
+    const bgFile = input.beatBgFiles[i];
+    const ovFile = input.beatOverlayFiles[i];
+
+    if (b.motion === 'zoom-in') {
+      ffmpegInputs.push('-i', bgFile);
+      filterChains.push(
+        `[${bgIdx}:v]zoompan=z='min(zoom+0.0012,1.14)':x='iw/2-(iw/zoom/2)':y='${input.plan.scene1FocusY}':d=${frames}:s=1080x1920:fps=${fps},format=rgba[bg${i}]`
+      );
+    } else if (b.motion === 'zoom-out') {
+      ffmpegInputs.push('-i', bgFile);
+      filterChains.push(
+        `[${bgIdx}:v]zoompan=z='max(1.0,1.13-0.0012*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${fps},format=rgba[bg${i}]`
+      );
+    } else if (b.motion === 'pan-left') {
+      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', dStr, '-i', bgFile);
+      filterChains.push(
+        `[${bgIdx}:v]crop=1080:1920:x='(iw-1080)*(1-t/${dStr})':y=0,fps=${fps},format=rgba[bg${i}]`
+      );
+    } else if (b.motion === 'pan-right') {
+      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', dStr, '-i', bgFile);
+      filterChains.push(
+        `[${bgIdx}:v]crop=1080:1920:x='(iw-1080)*t/${dStr}':y=0,fps=${fps},format=rgba[bg${i}]`
+      );
+    } else {
+      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', dStr, '-i', bgFile);
+      filterChains.push(`[${bgIdx}:v]setsar=1,fps=${fps},format=rgba[bg${i}]`);
+    }
+
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', dStr, '-i', ovFile);
+    filterChains.push(
+      `[bg${i}][${ovIdx}:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v${i}]`
+    );
+  }
+
+  let prevLabel = 'v0';
+  for (let i = 0; i < beats.length - 1; i++) {
+    const outLabel = i === beats.length - 2 ? 'basev' : `x${i + 1}`;
+    const cur = beats[i];
+    filterChains.push(
+      `[${prevLabel}][v${i + 1}]xfade=transition=${cur.transitionAfter}:duration=${cur.transitionDurSec.toFixed(
+        2
+      )}:offset=${cur.offsetSec.toFixed(2)}[${outLabel}]`
+    );
+    prevLabel = outLabel;
+  }
+
+  const voiceInputIndex = beats.length * 2;
+  const bedInputIndex = voiceInputIndex + 1;
+  const progressInputIndex = voiceInputIndex + 2;
+  const sfxInputIndex = voiceInputIndex + 3;
+  const hasSfxStream = Boolean(input.plan.audio.enableTransitionSfx);
+
+  ffmpegInputs.push('-i', 'voice.mp3');
+  if (hasRealBed) {
+    ffmpegInputs.push('-stream_loop', '-1', '-t', totalSecStr, '-i', NEWS_BED_PATH);
+  } else {
+    ffmpegInputs.push(
+      '-f',
+      'lavfi',
+      '-t',
+      totalSecStr,
+      '-i',
+      'aevalsrc=0.14*sin(2*PI*110*t)+0.09*sin(2*PI*164.81*t):s=24000:c=mono'
+    );
+  }
+  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', 'progress.png');
+  if (hasSfxStream) {
+    ffmpegInputs.push(
+      ...buildTransitionSfxInputArgs({
+        totalSecStr,
+        transitionsSec: input.plan.sfxOffsetsSec,
+        sfxVolume: input.plan.audio.sfxVolume,
+      })
+    );
+  }
+
+  filterChains.push(
+    ...buildDynamicAudioMixFilterGraph({
+      fps,
+      totalSecStr,
+      fadeOutStart,
+      baseVideoLabel: prevLabel,
+      voiceInputIndex,
+      bedInputIndex,
+      progressInputIndex,
+      hasRealBed,
+      hasSfxStream,
+      sfxInputIndex,
+      audio: input.plan.audio,
+    })
+  );
+
+  execFileSync(
+    'ffmpeg',
+    [
+      ...ffmpegInputs,
+      '-filter_complex',
+      filterChains.join(';'),
+      '-map',
+      '[vout]',
+      '-map',
+      '[aout]',
+      '-c:v',
+      'libx264',
+      '-preset',
+      'veryfast',
+      '-crf',
+      '23',
+      '-pix_fmt',
+      'yuv420p',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '128k',
+      '-movflags',
+      '+faststart',
+      input.outMp4Path,
+    ],
+    { cwd: input.workDir, stdio: 'pipe' }
+  );
+}
+
+/**
  * Renderiza un Reel/Video Broadcast Pro 1080x1920 (9:16):
- * - Fotografía limpia protagonista, degradado cinematográfico y movimiento continuo en las 4 escenas
- * - Voz neuronal ecuatoriana (es-EC-LuisNeural), música broadcast real y onda de audio showwaves
- * - Transiciones slideleft/wipeleft/smoothleft, subtítulos virales 3 palabras y cintillo discreto
+ * - Escaleta multi-beat ágil (6-8 planos cortos) rotando arquetipos visuales
+ * - Alterna fotografías a pantalla limpia, placas tipográficas negras de alto impacto y mapa sectorial
+ * - Subtítulos limpios de 1-2 palabras en blanco puro + mezcla broadcast a -14 LUFS
  */
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
   const voice = input.voice || process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
@@ -1071,15 +1683,23 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     { stdio: 'pipe' }
   );
 
-  // 3. Plan de dirección autónomo (EditorBrain-style) y subtítulos sincronizados
+  // 3. Plan multi-beat ágil + subtítulos limpios de 1-2 palabras
   const outroStart = bodyDuration + pauseSec;
-  const directorPlan = buildVideoDirectorPlan({
+  const highlight = extractHighlightData({
+    title: input.title,
+    hook: input.hook,
+    keyPoints: input.keyPoints,
+    factBox: input.factBox,
+    zone: input.zone,
+  });
+  const beatPlan = buildDynamicBeatPlan({
     repoRoot: input.repoRoot,
     slug: input.slug,
     outroStart,
     outroDuration,
     categoryLabel: input.categoryLabel,
     hasFeaturedPerson: Boolean(input.featuredPerson),
+    hasStatCard: Boolean(highlight.bigValue),
   });
 
   generateSegmentedCaptionsAss(
@@ -1088,11 +1708,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       { text: outroNarration, start: outroStart, end: outroStart + outroDuration },
     ],
     assFile,
-    directorPlan.wordsPerChunk
+    beatPlan.wordsPerChunk,
+    'viral-clean'
   );
-
-  // 4. Duraciones rápidas de 4 escenas compensando xfade (desde data/video-brand-memory.json)
-  const { d1, d2, d3, d4, xf, o1, o2, o3, totalDuration } = directorPlan;
 
   const fonts = loadFonts();
   const logoPath = resolve(input.webPublicDir, 'images/cholofino-logo-512.png');
@@ -1105,7 +1723,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
   }
 
-  // 3 fotos distintas para las escenas 1, 2 y 3 (nunca repetir la misma foto si hay otra)
   const photo1 = input.primaryPhotoPath;
   const photo2 =
     input.secondaryPhotoPath && existsSync(input.secondaryPhotoPath)
@@ -1115,536 +1732,283 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     input.tertiaryPhotoPath && existsSync(input.tertiaryPhotoPath)
       ? input.tertiaryPhotoPath
       : photo2;
-
-  const bg1Path = resolve(workDir, 'bg1.jpg');
-  const bg2Path = resolve(workDir, 'bg2_blur.jpg');
-  const bg3Path = resolve(workDir, 'bg3.jpg');
-  const bg4Path = resolve(workDir, 'bg4_blur.jpg');
-
-  await sharp(photo1)
-    .resize(1240, 2200, {
-      fit: 'cover',
-      position: input.featuredPerson ? 'north' : 'attention',
-    })
-    .jpeg({ quality: 88 })
-    .toFile(bg1Path);
-
-  await sharp(photo2)
-    .resize(1260, 1920, { fit: 'cover', position: 'attention' })
-    .blur(7)
-    .modulate({ brightness: 0.44, saturation: 0.92 })
-    .jpeg({ quality: 86 })
-    .toFile(bg2Path);
-
-  await sharp(photo3)
-    .resize(1240, 2200, { fit: 'cover', position: 'attention' })
-    .jpeg({ quality: 88 })
-    .toFile(bg3Path);
-
   const photo4 = photo3 !== photo1 ? photo3 : photo2 !== photo1 ? photo2 : photo1;
 
-  await sharp(photo4)
-    .resize(1240, 1920, { fit: 'cover', position: 'attention' })
-    .blur(16)
-    .modulate({ brightness: 0.28, saturation: 0.85 })
-    .jpeg({ quality: 86 })
-    .toFile(bg4Path);
+  const pickPhotoForBeat = (slot: 1 | 2 | 3 | 4) =>
+    slot === 1 ? photo1 : slot === 2 ? photo2 : slot === 3 ? photo3 : photo4;
 
-  // Escena 1: Foto protagonista + lower-third cinematográfico Breaking News
-  const overlay1Path = resolve(workDir, 'overlay1.png');
-  await renderSatoriPng(
-    {
-      type: 'div',
-      props: {
-        style: {
-          width: '1080px',
-          height: '1920px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '68px 48px 360px',
-          fontFamily: 'Outfit',
-          background:
-            'linear-gradient(180deg, rgba(8,13,26,0.52) 0%, rgba(8,13,26,0.02) 28%, rgba(8,13,26,0.08) 54%, rgba(8,13,26,0.88) 82%, rgba(8,13,26,0.96) 100%)',
-        },
-        children: [
-          watermarkHeader(logoSmallUri, `${input.badge} · ${input.zone}`, '1/3', tpl.badgeBg),
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '16px',
-                borderLeft: `10px solid ${tpl.borderAccent}`,
-                paddingLeft: '28px',
-                ...(tpl.id === 'editorial-gold'
-                  ? {
-                      backgroundColor: 'rgba(8, 13, 26, 0.45)',
-                      padding: '24px 28px',
-                      borderRadius: '18px',
-                    }
-                  : {}),
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      flexWrap: 'wrap',
-                    },
-                    children: [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            display: 'flex',
-                            backgroundColor: tpl.badgeBg,
-                            color: tpl.badgeText,
-                            padding: '7px 16px',
-                            borderRadius: '8px',
-                            fontSize: '20px',
-                            fontWeight: 700,
-                            letterSpacing: '0.09em',
-                            textTransform: 'uppercase',
-                          },
-                          children: cleanSatoriText(`${tpl.topTag} · ${input.zone}`),
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            display: 'flex',
-                            backgroundColor: tpl.accent,
-                            color: '#080D1A',
-                            padding: '7px 16px',
-                            borderRadius: '8px',
-                            fontSize: '20px',
-                            fontWeight: 700,
-                            letterSpacing: '0.09em',
-                            textTransform: 'uppercase',
-                          },
-                          children: cleanSatoriText(input.categoryLabel),
-                        },
-                      },
-                    ],
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontFamily: 'Playfair Display',
-                      fontSize: input.title.length > 82 ? '52px' : '62px',
-                      fontWeight: 700,
-                      lineHeight: 1.11,
-                      color: '#FFFFFF',
-                      textShadow: '0 4px 18px rgba(0,0,0,0.65)',
-                    },
-                    children: cleanSatoriText(input.title),
-                  },
-                },
-                ...(cleanSatoriText(input.hook) &&
-                cleanSatoriText(input.hook).toLowerCase() !== cleanSatoriText(input.title).toLowerCase()
-                  ? [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontSize: '26px',
-                            fontWeight: 700,
-                            lineHeight: 1.28,
-                            color: tpl.accent,
-                            textShadow: '0 3px 14px rgba(0,0,0,0.75)',
-                          },
-                          children: cleanSatoriText(input.hook).slice(0, 110),
-                        },
-                      },
-                    ]
-                  : []),
-              ],
-            },
-          },
-        ],
-      },
+  const darkCanvasPath = resolve(workDir, 'dark_canvas.jpg');
+  await sharp({
+    create: {
+      width: 1080,
+      height: 1920,
+      channels: 3,
+      background: { r: 4, g: 6, b: 10 },
     },
-    overlay1Path,
-    fonts
-  );
+  })
+    .jpeg({ quality: 88 })
+    .toFile(darkCanvasPath);
 
-  // Escena 2: 3 tarjetas glassmorphic limpias dejando respirar el fondo animado
-  const overlay2Path = resolve(workDir, 'overlay2.png');
-  const keys = input.keyPoints.slice(0, 3);
-  await renderSatoriPng(
-    {
-      type: 'div',
-      props: {
-        style: {
-          width: '1080px',
-          height: '1920px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'flex-start',
-          gap: '34px',
-          padding: '68px 48px 340px',
-          fontFamily: 'Outfit',
-          background:
-            'linear-gradient(180deg, rgba(8,13,26,0.58) 0%, rgba(8,13,26,0.34) 55%, rgba(8,13,26,0.86) 100%)',
+  const titleLines = extractImpactTitleLines(input.title);
+  const beatBgFiles: string[] = [];
+  const beatOverlayFiles: string[] = [];
+
+  for (let i = 0; i < beatPlan.beats.length; i++) {
+    const b = beatPlan.beats[i];
+    const bgName = `beat_bg_${i}.jpg`;
+    const ovName = `beat_ov_${i}.png`;
+    const bgPath = resolve(workDir, bgName);
+    const ovPath = resolve(workDir, ovName);
+
+    if (b.kind === 'kinetic-title' || b.kind === 'kinetic-stat' || b.kind === 'kinetic-context') {
+      copyFileSync(darkCanvasPath, bgPath);
+      if (b.kind === 'kinetic-title') {
+        await renderKineticTitleCardPng({
+          outPath: ovPath,
+          titleLines,
+          tagText: `${input.badge} · ${input.zone}`,
+          logoSmallUri,
+          tpl,
+          style: beatPlan.style,
+          fonts,
+        });
+      } else if (b.kind === 'kinetic-stat') {
+        await renderKineticStatCardPng({
+          outPath: ovPath,
+          eyebrow: highlight.eyebrow,
+          bigValue: highlight.bigValue,
+          subLine: highlight.subLine,
+          logoSmallUri,
+          tpl,
+          fonts,
+        });
+      } else {
+        await renderKineticStatCardPng({
+          outPath: ovPath,
+          eyebrow: highlight.contextEyebrow,
+          bigValue: input.zone.toUpperCase(),
+          subLine: highlight.contextHeadline,
+          logoSmallUri,
+          tpl,
+          fonts,
+        });
+      }
+    } else if (b.kind === 'photo-outro') {
+      await sharp(photo4)
+        .resize(1240, 1920, { fit: 'cover', position: 'attention' })
+        .blur(16)
+        .modulate({ brightness: 0.28, saturation: 0.85 })
+        .jpeg({ quality: 86 })
+        .toFile(bgPath);
+
+      await renderSatoriPng(
+        {
+          type: 'div',
+          props: {
+            style: {
+              width: '1080px',
+              height: '1920px',
+              display: 'flex',
+              flexDirection: 'column',
+              fontFamily: 'Outfit',
+              background:
+                'linear-gradient(180deg, rgba(4,6,10,0.68) 0%, rgba(4,6,10,0.52) 50%, rgba(4,6,10,0.92) 100%)',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    gap: '54px',
+                    width: '968px',
+                    height: '1500px',
+                    marginTop: '72px',
+                    marginLeft: '56px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          width: '140px',
+                          height: '8px',
+                          borderRadius: '6px',
+                          backgroundColor: '#FBBF24',
+                        },
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          gap: '22px',
+                          textAlign: 'center',
+                        },
+                        children: [
+                          ...(logoLargeUri
+                            ? [
+                                {
+                                  type: 'img',
+                                  props: {
+                                    src: logoLargeUri,
+                                    width: 220,
+                                    height: 220,
+                                    style: {
+                                      width: '220px',
+                                      height: '220px',
+                                      borderRadius: '48px',
+                                      border: '5px solid #FBBF24',
+                                    },
+                                  },
+                                },
+                              ]
+                            : []),
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'Playfair Display',
+                                fontSize: '70px',
+                                fontWeight: 700,
+                                color: '#FFFFFF',
+                                letterSpacing: '0.03em',
+                              },
+                              children: 'Cholofino Noticias',
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '24px',
+                                fontWeight: 700,
+                                color: '#FBBF24',
+                                letterSpacing: '0.16em',
+                                textTransform: 'uppercase',
+                              },
+                              children: 'CUENCA · AZUAY · ECUADOR',
+                            },
+                          },
+                        ],
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          gap: '18px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                display: 'flex',
+                                justifyContent: 'center',
+                                backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                                border: `2px solid ${tpl.accent}`,
+                                color: '#FDE68A',
+                                padding: '16px 26px',
+                                borderRadius: '14px',
+                                fontSize: '24px',
+                                fontWeight: 700,
+                                textAlign: 'center',
+                                maxWidth: '900px',
+                              },
+                              children: cleanSatoriText(
+                                pickClosingQuestion(input.title, input.categoryLabel, input.zone)
+                              ),
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                display: 'flex',
+                                justifyContent: 'center',
+                                backgroundColor: tpl.primary,
+                                color: '#FFFFFF',
+                                padding: '18px 30px',
+                                borderRadius: '14px',
+                                fontSize: '22px',
+                                fontWeight: 700,
+                                letterSpacing: '0.05em',
+                                textTransform: 'uppercase',
+                              },
+                              children: 'LEE LA NOTA COMPLETA EN EL PRIMER COMENTARIO',
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
         },
-        children: [
-          watermarkHeader(logoSmallUri, 'EN 3 CLAVES', '2/3', tpl.badgeBg),
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '22px',
-                marginTop: '18px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '8px',
-                      borderBottom: `4px solid ${tpl.primary}`,
-                      paddingBottom: '14px',
-                    },
-                    children: [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontFamily: 'Playfair Display',
-                            fontSize: '46px',
-                            fontWeight: 700,
-                            color: tpl.accent,
-                          },
-                          children: tpl.scene2Title,
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontSize: '24px',
-                            fontWeight: 400,
-                            color: '#E2E8F0',
-                          },
-                          children: cleanSatoriText(`${input.zone} · ${input.categoryLabel}`),
-                        },
-                      },
-                    ],
-                  },
-                },
-                ...keys.map((pt, idx) => ({
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '22px',
-                      backgroundColor: tpl.cardBg,
-                      border: '2px solid rgba(255, 255, 255, 0.18)',
-                      borderLeft: `8px solid ${tpl.borderAccent}`,
-                      borderRadius: '18px',
-                      padding: '28px 28px',
-                    },
-                    children: [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            width: '52px',
-                            height: '52px',
-                            borderRadius: tpl.id === 'civic-data' ? '12px' : '26px',
-                            backgroundColor: tpl.primary,
-                            color: '#FFFFFF',
-                            fontSize: '26px',
-                            fontWeight: 700,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0,
-                          },
-                          children: `${idx + 1}`,
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontSize: '32px',
-                            lineHeight: 1.32,
-                            color: '#F8FAFC',
-                            fontWeight: 400,
-                            flex: 1,
-                          },
-                          children: cleanSatoriText(pt),
-                        },
-                      },
-                    ],
-                  },
-                })),
-              ],
-            },
-          },
-        ],
-      },
-    },
-    overlay2Path,
-    fonts
-  );
+        ovPath,
+        fonts
+      );
+    } else {
+      const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
+      const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
+      const w = isPan ? 1240 : 1080;
+      const h = 1920;
+      const focusPos =
+        b.kind === 'photo-detail'
+          ? 'entropy'
+          : input.featuredPerson && b.sourcePhotoSlot === 1
+            ? 'north'
+            : 'attention';
 
-  // Escena 3: Contexto visual limpio (foto 3 / mapa OSM) + lower-third minimalista sin caja grande de fuente
-  const overlay3Path = resolve(workDir, 'overlay3.png');
-  await renderSatoriPng(
-    {
-      type: 'div',
-      props: {
-        style: {
-          width: '1080px',
-          height: '1920px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '68px 48px 360px',
-          fontFamily: 'Outfit',
-          background:
-            'linear-gradient(180deg, rgba(8,13,26,0.48) 0%, rgba(8,13,26,0.02) 32%, rgba(8,13,26,0.12) 56%, rgba(8,13,26,0.88) 84%, rgba(8,13,26,0.96) 100%)',
-        },
-        children: [
-          watermarkHeader(logoSmallUri, input.zone.toUpperCase(), '3/3', tpl.badgeBg),
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px',
-                borderLeft: `8px solid ${tpl.accent}`,
-                paddingLeft: '26px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontSize: '21px',
-                      fontWeight: 700,
-                      color: tpl.accent,
-                      letterSpacing: '0.11em',
-                      textTransform: 'uppercase',
-                    },
-                    children: tpl.scene3Label,
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontFamily: 'Playfair Display',
-                      fontSize: '42px',
-                      fontWeight: 700,
-                      lineHeight: 1.2,
-                      color: '#FFFFFF',
-                    },
-                    children: cleanSatoriText(input.hook),
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    },
-    overlay3Path,
-    fonts
-  );
+      let pipeline = sharp(srcPhoto).resize(w, h, { fit: 'cover', position: focusPos });
+      if (b.noirOpening) {
+        pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
+      }
+      await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
 
-  // Escena 4: Cortinilla de cierre cinematográfica Cholofino
-  const overlay4Path = resolve(workDir, 'overlay4.png');
-  await renderSatoriPng(
-    {
-      type: 'div',
-      props: {
-        style: {
-          width: '1080px',
-          height: '1920px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: '150px 56px 370px',
-          fontFamily: 'Outfit',
-          background:
-            'linear-gradient(180deg, rgba(8,13,26,0.72) 0%, rgba(8,13,26,0.58) 50%, rgba(8,13,26,0.92) 100%)',
-        },
-        children: [
-          {
-            type: 'div',
-            props: {
-              style: {
-                width: '180px',
-                height: '8px',
-                borderRadius: '6px',
-                backgroundColor: '#FBBF24',
-              },
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '24px',
-                textAlign: 'center',
-              },
-              children: [
-                ...(logoLargeUri
-                  ? [
-                      {
-                        type: 'img',
-                        props: {
-                          src: logoLargeUri,
-                          width: 240,
-                          height: 240,
-                          style: {
-                            width: '240px',
-                            height: '240px',
-                            borderRadius: '52px',
-                            border: '6px solid #FBBF24',
-                          },
-                        },
-                      },
-                    ]
-                  : []),
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontFamily: 'Playfair Display',
-                      fontSize: '72px',
-                      fontWeight: 700,
-                      color: '#FFFFFF',
-                      letterSpacing: '0.03em',
-                    },
-                    children: 'Cholofino Noticias',
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontSize: '25px',
-                      fontWeight: 700,
-                      color: '#FBBF24',
-                      letterSpacing: '0.16em',
-                      textTransform: 'uppercase',
-                    },
-                    children: 'CUENCA · AZUAY · ECUADOR',
-                  },
-                },
-              ],
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '16px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      backgroundColor: 'rgba(15, 23, 42, 0.85)',
-                      border: `2px solid ${tpl.accent}`,
-                      color: '#FDE68A',
-                      padding: '16px 26px',
-                      borderRadius: '14px',
-                      fontSize: '25px',
-                      fontWeight: 700,
-                      textAlign: 'center',
-                      maxWidth: '900px',
-                    },
-                    children: cleanSatoriText(
-                      pickClosingQuestion(input.title, input.categoryLabel, input.zone)
-                    ),
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      backgroundColor: tpl.primary,
-                      color: '#FFFFFF',
-                      padding: '20px 32px',
-                      borderRadius: '14px',
-                      fontSize: '24px',
-                      fontWeight: 700,
-                      letterSpacing: '0.05em',
-                      textTransform: 'uppercase',
-                    },
-                    children: 'LEE LA NOTA COMPLETA EN EL PRIMER COMENTARIO',
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    },
-    overlay4Path,
-    fonts
-  );
+      await renderPhotoCleanOverlayPng({
+        outPath: ovPath,
+        logoSmallUri,
+        cornerTag: i === 0 ? `${input.badge} · ${input.zone}` : undefined,
+        lowerTag: b.kind === 'photo-clean' && i <= 2 ? `Fuente: ${input.sourceName}` : undefined,
+        tpl,
+        fonts,
+      });
+    }
 
-  // 5. Cintillo inferior discreto con citas múltiples + barra de progreso + ensamblado Broadcast Pro
-  const tickerPath = resolve(workDir, 'ticker.png');
+    beatBgFiles.push(bgName);
+    beatOverlayFiles.push(ovName);
+  }
+
   const progressPath = resolve(workDir, 'progress.png');
-  await renderTickerStripPng(
-    `CHOLOFINO NOTICIAS CUENCA  ·  ${input.zone.toUpperCase()}  ·  FUENTES: ${input.sourceName}`,
-    tickerPath,
-    fonts
-  );
   await renderProgressBarPng(progressPath, tpl.rgb);
 
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
-  composeBroadcastMp4({
+  composeDynamicBeatsMp4({
     workDir,
     outMp4Path,
-    d1,
-    d2,
-    d3,
-    d4,
-    xf,
-    o1,
-    o2,
-    o3,
-    totalDuration,
-    zoomScene2: false,
-    transitions: tpl.transitions,
-    directorPlan,
+    plan: beatPlan,
+    beatBgFiles,
+    beatOverlayFiles,
   });
 
   rmSync(workDir, { recursive: true, force: true });
 
   return {
     videoAbsolutePath: outMp4Path,
-    durationSeconds: Number(totalDuration.toFixed(2)),
+    durationSeconds: beatPlan.totalDuration,
     voice: usedVoiceLabel,
   };
 }

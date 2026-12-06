@@ -36,6 +36,46 @@ export interface VideoBrandMemory {
   feedbackLog: Array<{ date: string; note: string }>;
 }
 
+export type MontageStyle = 'kinetic-viral' | 'documentary-punch' | 'editorial-flash';
+
+export type BeatKind =
+  | 'photo-hook'
+  | 'kinetic-title'
+  | 'photo-clean'
+  | 'kinetic-stat'
+  | 'photo-detail'
+  | 'kinetic-context'
+  | 'photo-outro';
+
+export type BeatMotion =
+  | 'zoom-in'
+  | 'zoom-out'
+  | 'pan-left'
+  | 'pan-right'
+  | 'static-punch';
+
+export interface DynamicBeatSpec {
+  id: string;
+  kind: BeatKind;
+  durationSec: number;
+  motion: BeatMotion;
+  transitionAfter: string;
+  transitionDurSec: number;
+  offsetSec: number;
+  noirOpening?: boolean;
+  sourcePhotoSlot: 1 | 2 | 3 | 4;
+}
+
+export interface DynamicVideoBeatPlan {
+  style: MontageStyle;
+  beats: DynamicBeatSpec[];
+  totalDuration: number;
+  wordsPerChunk: number;
+  scene1FocusY: string;
+  sfxOffsetsSec: number[];
+  audio: VideoBrandMemory['audio'];
+}
+
 export interface VideoDirectorPlan {
   d1: number;
   d2: number;
@@ -54,34 +94,34 @@ export interface VideoDirectorPlan {
 }
 
 const DEFAULT_BRAND_MEMORY: VideoBrandMemory = {
-  version: 1,
+  version: 2,
   brandName: 'Cholofino Noticias',
   cityFocus: 'Cuenca y Azuay',
   pacing: {
-    hookRatio: 0.2,
-    hookMinSec: 3.0,
-    hookMaxSec: 4.6,
-    scene2Ratio: 0.34,
+    hookRatio: 0.14,
+    hookMinSec: 2.0,
+    hookMaxSec: 2.8,
+    scene2Ratio: 0.36,
     scene3Ratio: 0.28,
-    scene4MinSec: 3.4,
-    transitionSec: 0.42,
+    scene4MinSec: 3.0,
+    transitionSec: 0.16,
   },
   audio: {
     enableSidechainDucking: true,
-    bedBaseVolume: 0.17,
+    bedBaseVolume: 0.18,
     duckThreshold: 0.03,
     duckRatio: 6,
     enableTransitionSfx: true,
-    sfxVolume: 0.16,
+    sfxVolume: 0.17,
   },
   captions: {
-    wordsPerChunk: 3,
-    highlightActiveWord: true,
-    uppercaseEmphasis: false,
+    wordsPerChunk: 2,
+    highlightActiveWord: false,
+    uppercaseEmphasis: true,
   },
   camera: {
-    portraitPunchInZoom: 1.14,
-    landscapeMaxZoom: 1.11,
+    portraitPunchInZoom: 1.15,
+    landscapeMaxZoom: 1.12,
     alternatePanDirections: true,
   },
   styleRules: [],
@@ -165,25 +205,182 @@ export function buildVideoDirectorPlan(input: {
       ? mem.camera.portraitPunchInZoom
       : mem.camera.landscapeMaxZoom,
     panReverseScene2: mem.camera.alternatePanDirections ? h % 2 === 1 : false,
-    wordsPerChunk: Math.max(2, Math.min(4, mem.captions.wordsPerChunk)),
+    wordsPerChunk: Math.max(1, Math.min(4, mem.captions.wordsPerChunk)),
     audio: mem.audio,
   };
 }
 
 /**
- * Construye la expresión aevalsrc para micro-SFX sutiles en cada transición de escena
- * más la cadena FFmpeg filter_complex de voz + showwaves + ducking sidechain.
+ * Diseña una escaleta multi-corte de 6 a 8 beats dinámicos (2.0-4.2s por plano)
+ * alternando fotografía limpia con placas tipográficas negras y rotación automática
+ * de arquetipos para evitar videos repetitivos.
+ */
+export function buildDynamicBeatPlan(input: {
+  repoRoot: string;
+  slug: string;
+  outroStart: number;
+  outroDuration: number;
+  categoryLabel: string;
+  hasFeaturedPerson?: boolean;
+  hasStatCard?: boolean;
+}): DynamicVideoBeatPlan {
+  const mem = loadVideoBrandMemory(input.repoRoot);
+  const h = hashSlug(input.slug);
+  const styles: MontageStyle[] = ['kinetic-viral', 'documentary-punch', 'editorial-flash'];
+  const style = styles[h % styles.length] || 'kinetic-viral';
+
+  const bodyDur = Math.max(10.0, input.outroStart);
+  const outroDur = Number(Math.max(mem.pacing.scene4MinSec || 3.0, input.outroDuration + 0.5).toFixed(2));
+  const snapTr = Number(Math.min(0.22, Math.max(0.10, mem.pacing.transitionSec)).toFixed(2));
+
+  // Elegir secuencia de beats según arquetipo + duración real de locución
+  const longEnoughForExtra = bodyDur >= 21.0;
+  type ProtoBeat = {
+    kind: BeatKind;
+    weight: number;
+    minSec: number;
+    maxSec: number;
+    motion: BeatMotion;
+    tr: string;
+    trDur: number;
+    noirOpening?: boolean;
+    slot: 1 | 2 | 3 | 4;
+  };
+
+  const protoBody: ProtoBeat[] =
+    style === 'editorial-flash'
+      ? [
+          { kind: 'kinetic-title', weight: 1.0, minSec: 2.1, maxSec: 2.7, motion: 'static-punch', tr: 'fadeblack', trDur: snapTr, slot: 1 },
+          { kind: 'photo-hook', weight: 1.5, minSec: 2.8, maxSec: 4.4, motion: 'zoom-in', tr: 'slideleft', trDur: snapTr, slot: 1 },
+          { kind: 'kinetic-stat', weight: 0.9, minSec: 1.9, maxSec: 2.5, motion: 'static-punch', tr: 'fadeblack', trDur: snapTr, slot: 2 },
+          { kind: 'photo-clean', weight: 1.6, minSec: 2.8, maxSec: 4.4, motion: 'pan-left', tr: 'wipeleft', trDur: snapTr, slot: 2 },
+          { kind: 'photo-detail', weight: 1.5, minSec: 2.8, maxSec: 4.4, motion: 'zoom-out', tr: 'smoothleft', trDur: snapTr, slot: 3 },
+          ...(longEnoughForExtra
+            ? [
+                { kind: 'kinetic-context' as const, weight: 0.85, minSec: 1.8, maxSec: 2.4, motion: 'static-punch' as const, tr: 'fadewhite', trDur: 0.12, slot: 2 as const },
+                { kind: 'photo-clean' as const, weight: 1.3, minSec: 2.4, maxSec: 4.2, motion: 'pan-right' as const, tr: 'fadeblack', trDur: snapTr, slot: 2 as const },
+              ]
+            : []),
+        ]
+      : [
+          {
+            kind: 'photo-hook',
+            weight: 1.0,
+            minSec: 2.0,
+            maxSec: 2.6,
+            motion: 'zoom-in',
+            tr: style === 'documentary-punch' ? 'fadewhite' : 'fadeblack',
+            trDur: 0.12,
+            noirOpening: style === 'documentary-punch',
+            slot: 1,
+          },
+          { kind: 'kinetic-title', weight: 1.05, minSec: 2.1, maxSec: 2.7, motion: 'static-punch', tr: 'fadeblack', trDur: snapTr, slot: 1 },
+          { kind: 'photo-clean', weight: 1.55, minSec: 2.8, maxSec: 4.3, motion: h % 2 === 0 ? 'pan-left' : 'pan-right', tr: 'slideleft', trDur: snapTr, slot: 2 },
+          {
+            kind: input.hasStatCard ? 'kinetic-stat' : 'kinetic-context',
+            weight: 0.9,
+            minSec: 1.8,
+            maxSec: 2.4,
+            motion: 'static-punch',
+            tr: 'fadeblack',
+            trDur: snapTr,
+            slot: 2,
+          },
+          { kind: 'photo-clean', weight: 1.55, minSec: 2.8, maxSec: 4.3, motion: 'zoom-out', tr: 'wipeleft', trDur: snapTr, slot: 3 },
+          ...(longEnoughForExtra
+            ? [
+                { kind: 'kinetic-context' as const, weight: 0.85, minSec: 1.8, maxSec: 2.4, motion: 'static-punch' as const, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
+                { kind: 'photo-detail' as const, weight: 1.4, minSec: 2.6, maxSec: 4.4, motion: (h % 2 === 0 ? 'pan-right' : 'zoom-in') as BeatMotion, tr: 'fadeblack', trDur: snapTr, slot: (style === 'documentary-punch' ? 1 : 2) as 1 | 2 },
+              ]
+            : []),
+        ];
+
+  const totalOverlapBody = protoBody.slice(0, -1).reduce((acc, b) => acc + b.trDur, 0) + snapTr;
+  const targetSum = bodyDur + totalOverlapBody;
+  const weightSum = protoBody.reduce((a, b) => a + b.weight, 0);
+
+  const durs = protoBody.map((b) =>
+    Number(Math.min(b.maxSec, Math.max(b.minSec, (b.weight / weightSum) * targetSum)).toFixed(2))
+  );
+  // Ajustar diferencia en el último beat fotográfico del cuerpo para mantener duración exacta sin desfasar subtítulos
+  const currentBodyRendered = durs.reduce((a, b) => a + b, 0) - totalOverlapBody;
+  const delta = Number((bodyDur - currentBodyRendered).toFixed(2));
+  durs[durs.length - 1] = Number(Math.max(1.8, durs[durs.length - 1] + delta).toFixed(2));
+
+  const beats: DynamicBeatSpec[] = [];
+  let cursor = 0;
+  for (let i = 0; i < protoBody.length; i++) {
+    const p = protoBody[i];
+    const dur = durs[i];
+    const offsetSec = Number(Math.max(0.4, cursor + dur - p.trDur).toFixed(2));
+    beats.push({
+      id: `b${i + 1}`,
+      kind: p.kind,
+      durationSec: dur,
+      motion: p.motion,
+      transitionAfter: p.tr,
+      transitionDurSec: p.trDur,
+      offsetSec,
+      noirOpening: p.noirOpening,
+      sourcePhotoSlot: p.slot,
+    });
+    cursor = offsetSec;
+  }
+
+  beats.push({
+    id: `b${protoBody.length + 1}`,
+    kind: 'photo-outro',
+    durationSec: outroDur,
+    motion: 'pan-right',
+    transitionAfter: 'fade',
+    transitionDurSec: 0,
+    offsetSec: Number((cursor + outroDur).toFixed(2)),
+    sourcePhotoSlot: 4,
+  });
+
+  const totalDuration = Number((cursor + outroDur).toFixed(2));
+  const sfxOffsetsSec = beats
+    .filter((b) => b.kind === 'kinetic-title' || b.kind === 'kinetic-stat' || b.kind === 'kinetic-context')
+    .map((_, idx) => beats[idx]?.offsetSec)
+    .filter((v): v is number => typeof v === 'number' && v >= 0.2);
+
+  // Obtener offsets exactos donde ENTRAN placas cinéticas
+  const impactEntries: number[] = [];
+  for (let i = 1; i < beats.length; i++) {
+    if (
+      beats[i].kind === 'kinetic-title' ||
+      beats[i].kind === 'kinetic-stat' ||
+      beats[i].kind === 'kinetic-context'
+    ) {
+      impactEntries.push(beats[i - 1].offsetSec);
+    }
+  }
+
+  return {
+    style,
+    beats,
+    totalDuration,
+    wordsPerChunk: Math.max(1, Math.min(3, mem.captions.wordsPerChunk)),
+    scene1FocusY: input.hasFeaturedPerson ? 'ih*0.28-(ih/zoom/2)' : 'ih/2-(ih/zoom/2)',
+    sfxOffsetsSec: impactEntries.length > 0 ? impactEntries : sfxOffsetsSec,
+    audio: mem.audio,
+  };
+}
+
+/**
+ * Construye la expresión aevalsrc para micro-SFX sutiles en entradas de placas/transiciones.
  */
 export function buildTransitionSfxInputArgs(input: {
   totalSecStr: string;
-  transitionsSec: [number, number, number];
+  transitionsSec: number[];
   sfxVolume: number;
 }): string[] {
   const amp = Math.min(0.25, Math.max(0.05, input.sfxVolume)).toFixed(2);
-  const terms = input.transitionsSec.map((ox) => {
+  const points = input.transitionsSec.length > 0 ? input.transitionsSec : [2.2];
+  const terms = points.slice(0, 6).map((ox) => {
     const t0 = Math.max(0.2, ox).toFixed(2);
-    const t1 = (Math.max(0.2, ox) + 0.22).toFixed(2);
-    return `between(t,${t0},${t1})*${amp}*sin(2*PI*(340+380*(t-${t0})/0.22)*t)*exp(-14*(t-${t0}))`;
+    const t1 = (Math.max(0.2, ox) + 0.18).toFixed(2);
+    return `between(t,${t0},${t1})*${amp}*sin(2*PI*(320+440*(t-${t0})/0.18)*t)*exp(-16*(t-${t0}))`;
   });
   return [
     '-f',
@@ -238,6 +435,60 @@ export function buildAudioMixFilterGraph(input: {
   } else {
     lines.push(
       `[sp1][${bedOutLabel}]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[aout]`
+    );
+  }
+
+  return lines;
+}
+
+/**
+ * Mezcla de audio viral (-14 LUFS como referencia TikTok/Reels) con barra superior limpia
+ * y subtítulos dinámicos de 1-2 palabras sin saturar la pantalla con ondas ni cintillo inferior.
+ */
+export function buildDynamicAudioMixFilterGraph(input: {
+  fps: number;
+  totalSecStr: string;
+  fadeOutStart: string;
+  baseVideoLabel: string;
+  voiceInputIndex: number;
+  bedInputIndex: number;
+  progressInputIndex: number;
+  hasRealBed: boolean;
+  hasSfxStream: boolean;
+  sfxInputIndex: number;
+  audio: VideoBrandMemory['audio'];
+}): string[] {
+  const bedBase = input.hasRealBed
+    ? `[${input.bedInputIndex}:a]aresample=24000,aformat=channel_layouts=mono,volume=${input.audio.bedBaseVolume.toFixed(
+        2
+      )},afade=t=in:st=0:d=0.6,afade=t=out:st=${input.fadeOutStart}:d=1.2[bed_pre]`
+    : `[${input.bedInputIndex}:a]aresample=24000,aformat=channel_layouts=mono,lowpass=f=240,volume=0.015,afade=t=in:st=0:d=0.6,afade=t=out:st=${input.fadeOutStart}:d=1.2[bed_pre]`;
+
+  const lines: string[] = [
+    `[${input.voiceInputIndex}:a]apad=pad_dur=0.90,atrim=0:${input.totalSecStr},aresample=24000,aformat=channel_layouts=mono,asplit=2[sp1][sp2]`,
+    `[${input.baseVideoLabel}][${input.progressInputIndex}:v]overlay=x='-1080+1080*(t/${input.totalSecStr})':y=0:shortest=1,ass=subtitles.ass,format=yuv420p[vout]`,
+    bedBase,
+  ];
+
+  const bedOutLabel = input.audio.enableSidechainDucking ? 'bed_ducked' : 'bed_pre';
+  if (input.audio.enableSidechainDucking) {
+    lines.push(
+      `[bed_pre][sp2]sidechaincompress=threshold=${input.audio.duckThreshold.toFixed(
+        3
+      )}:ratio=${input.audio.duckRatio}:attack=22:release=240[bed_ducked]`
+    );
+  } else {
+    lines.push(`[sp2]anullsink`);
+  }
+
+  if (input.hasSfxStream) {
+    lines.push(
+      `[${input.sfxInputIndex}:a]aresample=24000,aformat=channel_layouts=mono[sfx]`,
+      `[sp1][${bedOutLabel}][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=7[aout]`
+    );
+  } else {
+    lines.push(
+      `[sp1][${bedOutLabel}]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=7[aout]`
     );
   }
 
