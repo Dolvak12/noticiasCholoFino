@@ -256,7 +256,7 @@ export async function generateAiEditorialImage(input: {
 
     const outBuf = await sharp(rawBuf)
       .resize(1200, 675, { fit: 'cover', position: 'centre' })
-      .webp({ quality: 86 })
+      .webp({ quality: 76, effort: 5 })
       .toBuffer();
 
     const dhash = await computeImageDHash(outBuf);

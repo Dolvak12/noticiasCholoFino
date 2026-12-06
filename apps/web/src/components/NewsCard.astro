@@ -23,7 +23,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
   <article
     class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 h-[340px] sm:h-[460px] lg:h-[500px]"
     data-zone={article.zone}
-    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+    data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
     <a href={href} class="block h-full w-full">
       <img
@@ -89,7 +89,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
   <article
     class="group flex flex-row sm:flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
     data-zone={article.zone}
-    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+    data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
     <a
       href={href}
@@ -99,11 +99,12 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
       <img
         src={smCover}
         srcset={responsiveSrcset}
-        sizes="(max-width: 640px) 120px, 380px"
+        sizes="(max-width: 640px) 120px, 420px"
         alt={article.title}
         width="640"
         height="360"
-        loading="eager"
+        loading="lazy"
+        decoding="async"
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />
       <span class="hidden sm:inline-block absolute top-2 left-2 rounded bg-[#b91c1c] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
@@ -135,13 +136,13 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
   <article
     class="group sm:col-span-2 grid sm:grid-cols-12 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
     data-zone={article.zone}
-    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+    data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
     <a href={href} data-lite-media class="relative block sm:col-span-5 overflow-hidden bg-[var(--surface-alt)] aspect-[16/9] sm:aspect-auto sm:h-full">
       <img
         src={smCover}
         srcset={responsiveSrcset}
-        sizes="(max-width: 640px) 100vw, 420px"
+        sizes="(max-width: 640px) 100vw, 480px"
         alt={article.title}
         width="800"
         height="450"
@@ -181,13 +182,13 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
   <article
     class="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
     data-zone={article.zone}
-    data-search={`${article.title} ${article.summary} ${article.sourceName}`.toLowerCase()}
+    data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
     <a href={href} data-lite-media class="relative block overflow-hidden bg-[var(--surface-alt)] aspect-[16/9]">
       <img
         src={smCover}
         srcset={responsiveSrcset}
-        sizes="(max-width: 640px) 100vw, 420px"
+        sizes="(max-width: 640px) 100vw, 480px"
         alt={article.title}
         width="640"
         height="360"
