@@ -266,5 +266,35 @@
     "createdAt": "2026-12-06T11:36:32.393Z",
     "updatedAt": "2026-12-06T11:36:44.674Z",
     "lastError": "cooldown-fb-12.9m"
+  },
+  {
+    "slug": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias/",
+    "mode": "carousel",
+    "title": "Vía Cuenca-Molleturo parcialmente habilitada en el kilómetro 92 por lluvias",
+    "caption": "Lluvias en Cuenca activan monitoreos viales este 5 de diciembre.\nEl ECU 911 confirmó paso parcial en el kilómetro 92 de la vía Cuenca-Molleturo.\n¿Ha tenido dificultades al circular por las carreteras del Azuay debido al invierno?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "vialidad",
+      "azuay",
+      "ecu 911"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-story.jpg",
+    "id": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-06T14:02:08.390Z",
+    "updatedAt": "2026-12-06T14:02:08.390Z"
   }
 ]
