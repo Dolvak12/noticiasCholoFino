@@ -9,6 +9,7 @@ import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitRes
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
 import { fetchPixabayPhotos } from './pixabayClient.js';
+import { verifyImageRelevanceWithVision } from './visionQa.js';
 
 export interface ResolvedVisuals {
   primaryPhotoPath: string;
@@ -40,63 +41,159 @@ interface ExistingCoverIndex {
 const MAX_USED_IMAGES_HISTORY = 1000;
 
 const UNWANTED_COMMONS_RE =
-  /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem|embassy|ambassador|diplomat|handshake|portrait_of|award|ceremony|senate|congress)/i;
+  /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem|embassy|ambassador|diplomat|handshake|portrait_of|award|ceremony|senate|congress|altar|crucifix|jesus|church_interior|cathedral_interior|nave|statue|candlestick|chalice|museum|artifact|coin|stamp|bird|hummingbird|horse|insect|butterfly|flower)/i;
 
-function buildSmartVisualQueries(input: {
+const GEOSEARCH_INFRA_RE =
+  /(via|carretera|derrumbe|deslizamiento|socav|puente|rio|inund|desbord|parque|plaza|calle|avenida|tranvia|sector|parroquia|estadio|hospital|represa|embalse)/i;
+
+function isSpecificGeoLocation(locationQuery?: string): boolean {
+  const q = (locationQuery || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (q.length < 4) return false;
+  return !/^(cuenca|azuay|ecuador|cuenca,? ecuador|cuenca,? azuay)$/.test(q);
+}
+
+export function buildSmartVisualQueries(input: {
   title: string;
   category: string;
   zone: string;
   visualQueries?: string[];
-}): [string, string, string] {
+}): {
+  stockQueries: [string, string, string];
+  commonsQueries: [string, string, string];
+} {
   const titleNorm = input.title
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
-  const topicMap: Array<[RegExp, string]> = [
-    [/puente|rio|socav|colaps|inund|lluvia|desbord/, 'flooded mountain river bridge andes'],
-    [/via|carretera|asfalto|bacheo|derrumbe|autopista/, 'mountain highway road construction andes'],
-    [/agua|etapa|alcantarillado|tuberia|potable/, 'water treatment pipes reservoir'],
-    [/tranvia|bus|transito|movilidad|calle|avenida/, 'city light rail tram street'],
-    [/energia|luz|hidroelectric|paute|mazar|centrosur/, 'hydroelectric dam reservoir'],
-    [/salud|hospital|medicina|iess|vacuna/, 'modern hospital medical care'],
-    [/escuela|colegio|universidad|educacion|infantil|ninos/, 'school classroom architecture'],
-    [/seguridad|policia|ecu.?911|delito|extorsion|operativo/, 'police patrol city street'],
-    [/futbol|estadio|deportivo|liga|gol/, 'football stadium match'],
-    [/cultura|museo|arte|feria|navidad|nino viajero|iglesia/, 'historic colonial church plaza'],
+  const topicMap: Array<[RegExp, string, string]> = [
+    [
+      /matcha|reposteria|champagne|receta|gastronomia|pastel|panaderia|comida|restaurante/,
+      'artisan pastry dessert table',
+      'pastry bakery cafe kitchen',
+    ],
+    [
+      /neumonia|respirator|cardiac|salud|hospital|medicina|iess|vacuna|clinica|medicament/,
+      'modern hospital medical clinic doctor',
+      'medical stethoscope hospital care',
+    ],
+    [
+      /eleccion|electoral|voto|cne|contrapeso|asamblea|gobierno|ministerio/,
+      'election ballot voting civic building',
+      'government city hall architecture',
+    ],
+    [
+      /deslizamiento|derrumbe|cierre vial|via|carretera|asfalto|bacheo|autopista|molleturo/,
+      'mountain highway landslide road rain',
+      'wet mountain asphalt road',
+    ],
+    [
+      /puente|rio|socav|colaps|inund|lluvia|desbord/,
+      'flooded mountain river bridge rain',
+      'mountain river valley mist',
+    ],
+    [
+      /agua|etapa|alcantarillado|tuberia|potable|reservorio/,
+      'water treatment pipes reservoir',
+      'clean water reservoir plant',
+    ],
+    [
+      /tranvia|bus|transito|movilidad|calle|avenida/,
+      'city light rail tram street',
+      'modern urban public transit street',
+    ],
+    [
+      /energia|luz|hidroelectric|paute|mazar|centrosur|electric/,
+      'hydroelectric dam reservoir power',
+      'electrical power grid mountains',
+    ],
+    [
+      /escuela|colegio|universidad|educacion|infantil|ninos|beca/,
+      'university campus students classroom',
+      'school library study desk',
+    ],
+    [
+      /seguridad|policia|ecu.?911|delito|extorsion|operativo/,
+      'police patrol city street night',
+      'emergency response urban patrol',
+    ],
+    [
+      /futbol|estadio|deportivo|liga|gol|seleccion|tricolor/,
+      'football stadium match pitch',
+      'soccer stadium floodlights seats',
+    ],
+    [
+      /cultura|museo|arte|feria|navidad|nino viajero|festival|teatro/,
+      'artisan market outdoor cultural festival',
+      'traditional crafts ceramic exhibition',
+    ],
+    [
+      /sri|impuesto|econom|negocio|comercio|empresa|empleo|industria/,
+      'small business storefront commerce desk',
+      'modern commercial office workspace',
+    ],
   ];
 
-  const topicMatched = topicMap.find(([re]) => re.test(titleNorm))?.[1];
+  const topicMatch = topicMap.find(([re]) => re.test(titleNorm));
   const categoryVisuals: Record<string, string> = {
-    politica: 'government city hall architecture',
-    actualidad: 'andean city street architecture',
+    politica: 'civic government building architecture',
+    actualidad: 'urban city street daylight',
     negocios: 'urban commerce business district',
     deportes: 'stadium football athletics',
-    cultura: 'historic colonial city architecture',
+    cultura: 'artisan cultural exhibition plaza',
   };
 
-  const rawList = (input.visualQueries || [])
+  const cleanThemeQueries = (input.visualQueries || [])
     .map((q) => q.replace(/\s+/g, ' ').trim())
-    .filter((q) => q.length >= 4 && !/^(politica|actualidad|negocios|deportes|cultura|ecuador)$/i.test(q));
+    .filter(
+      (q) =>
+        q.length >= 4 &&
+        !/^(politica|actualidad|negocios|deportes|cultura|ecuador|cuenca|azuay)$/i.test(q) &&
+        !/\b(cuenca|azuay|ecuador)\b/i.test(q)
+    );
 
-  const zoneClean = input.zone?.trim() || 'Cuenca';
-  const pool = Array.from(
+  const stockPool = Array.from(
     new Set(
       [
-        ...rawList,
-        topicMatched,
-        `${zoneClean} Ecuador`,
-        categoryVisuals[input.category] || 'andean city street',
-        'Cuenca Ecuador architecture',
+        topicMatch?.[1],
+        topicMatch?.[2],
+        ...cleanThemeQueries,
+        categoryVisuals[input.category] || 'urban city street daylight',
+        'civic architecture cityscape',
       ].filter((q): q is string => Boolean(q && q.trim()))
     )
   );
 
-  return [
-    pool[0] || 'Cuenca Ecuador',
-    pool[1] || `${zoneClean} Ecuador cityscape`,
-    pool[2] || 'Cuenca Ecuador architecture',
-  ];
+  const zoneClean = input.zone?.trim() || 'Cuenca';
+  const commonsPool = Array.from(
+    new Set(
+      [
+        topicMatch?.[1],
+        ...cleanThemeQueries,
+        `${zoneClean} Ecuador architecture`,
+        categoryVisuals[input.category] || 'andean city street',
+        'Cuenca Ecuador street',
+      ].filter((q): q is string => Boolean(q && q.trim()))
+    )
+  );
+
+  return {
+    stockQueries: [
+      stockPool[0] || 'urban city street daylight',
+      stockPool[1] || 'civic building architecture',
+      stockPool[2] || 'cityscape infrastructure',
+    ],
+    commonsQueries: [
+      commonsPool[0] || 'Cuenca Ecuador architecture',
+      commonsPool[1] || `${zoneClean} Ecuador cityscape`,
+      commonsPool[2] || 'Cuenca Ecuador street',
+    ],
+  };
 }
 
 function getUsedImagesPath(repoRoot: string): string {
@@ -153,70 +250,6 @@ function isOfficialUrl(urlStr?: string): boolean {
     return h.endsWith('.gob.ec') || h.endsWith('.net.ec') || h.endsWith('.edu.ec');
   } catch {
     return false;
-  }
-}
-
-async function isStockImageRelevantToArticle(
-  imgBuf: Buffer,
-  title: string,
-  category: string
-): Promise<boolean> {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) return true;
-
-  try {
-    const thumb = await sharp(imgBuf)
-      .resize(512, 320, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 70 })
-      .toBuffer();
-
-    const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite').trim();
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const prompt = `Responde SOLO SI o NO. ¿Esta foto es visualmente coherente y apropiada para ilustrar esta noticia de Cuenca/Ecuador sin parecer fuera de lugar ni engañosa? Titular: "${title}" (Categoría: ${category})`;
-
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(5500),
-      body: JSON.stringify({
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType: 'image/jpeg',
-                  data: thumb.toString('base64'),
-                },
-              },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0,
-          maxOutputTokens: 16,
-        },
-      }),
-    });
-
-    if (!res.ok) return true;
-    const json = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    const answer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '')
-      .trim()
-      .toUpperCase();
-    if (/^NO\b/.test(answer)) {
-      console.log(`[VisualResolver] Stock descartado por coherencia Gemini Vision para: ${title}`);
-      return false;
-    }
-    return true;
-  } catch {
-    return true;
   }
 }
 
@@ -299,12 +332,12 @@ async function downloadAndValidatePhoto(
     }
 
     if (verifyRelevance) {
-      const relevant = await isStockImageRelevantToArticle(
-        buf,
-        verifyRelevance.title,
-        verifyRelevance.category
-      );
-      if (!relevant) return { ok: false };
+      const qa = await verifyImageRelevanceWithVision(outBuf, {
+        title: verifyRelevance.title,
+        category: verifyRelevance.category,
+        mode: 'stock',
+      });
+      if (!qa.ok) return { ok: false };
     }
 
     writeFileSync(outPath, outBuf);
@@ -438,64 +471,14 @@ export async function fetchWikimediaGeosearchPhotos(locationQuery: string): Prom
   return fetchWikimediaCommonsQuery(apiUrl);
 }
 
-async function fetchOpenversePhotos(query: string): Promise<CandidatePhoto[]> {
-  try {
-    const apiUrl =
-      `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}` +
-      '&license_type=commercial&page_size=15';
-    const res = await fetch(apiUrl, {
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        'User-Agent': BOT_USER_AGENT,
-        Accept: 'application/json',
-      },
-    });
-    if (!res.ok) return [];
-
-    const data = (await res.json()) as {
-      results?: Array<{
-        url?: string;
-        creator?: string;
-        license?: string;
-        width?: number;
-        height?: number;
-      }>;
-    };
-
-    const allowedLicenses = new Set(['cc0', 'pdm', 'by', 'by-sa']);
-    const out: CandidatePhoto[] = [];
-    for (const item of data.results || []) {
-      const url = item.url?.trim() || '';
-      const lic = (item.license || '').toLowerCase();
-      if (
-        !url.startsWith('https://') ||
-        /\.(svg|gif)(\?|$)/i.test(url) ||
-        !allowedLicenses.has(lic) ||
-        (item.width ?? 0) < 900 ||
-        (item.height ?? 0) < 500
-      ) {
-        continue;
-      }
-      const author = (item.creator || 'Colaborador').trim();
-      out.push({
-        url,
-        dedupKey: url,
-        creditLabel: `Foto: ${author} (CC ${lic.toUpperCase()} · Openverse)`,
-      });
-    }
-    return out;
-  } catch {
-    return [];
-  }
-}
-
 /**
  * Resuelve hasta 3 apoyos visuales distintos y sin repetición perceptual para web y video:
  * 1) Fotografía institucional oficial (.gob.ec / .net.ec / .edu.ec)
- * 1.5) Retrato verificado de persona protagonista
- * 2) Wikimedia Commons + Pixabay API (caché 24h) + Pexels + Openverse con filtro dHash + Gemini Vision
- * 3) Mapa real OpenStreetMap del sector/avenida
- * 4) Placa tipográfica editorial única Satori (cero reciclaje de 5 fallbacks genéricos)
+ * 1.5) Retrato verificado de persona protagonista (desactivado en crimen/sucesos)
+ * 2) Mapa satelital Esri / OSM prioritario en vialidad, cierres o emergencias sin foto oficial
+ * 3) Pool temático Pixabay + Pexels + Wikimedia Commons con filtro tags + dHash + Gemini Vision QA fail-closed
+ * 4) Ilustración editorial IA (Cloudflare Workers AI flux-1-schnell + Vision QA)
+ * 5) Mapa sectorial o placa tipográfica editorial única Satori
  */
 export async function resolveVisualsForArticle(input: {
   slug: string;
@@ -591,8 +574,53 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 2. Pool diverso: Wikimedia Commons (paginado) + Pixabay API (caché 24h) + Pexels + Openverse
-  const [primaryQuery, secondaryQuery, tertiaryQuery] = buildSmartVisualQueries({
+  // 2. Mapa sectorial (priorizar satelital Esri como portada cuando hay emergencia/vialidad/parroquia sin foto oficial)
+  const satHaystack = `${input.title} ${input.category} ${input.locationQuery || ''}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const useSatelliteMap =
+    /(via|carretera|derrumbe|inund|lluvia|rio|puente|cierre|choque|accidente|molleturo|desbord|incendio|deslizamiento|socav|corte de agua)/i.test(
+      satHaystack
+    );
+
+  let mapImageRelativePath: string | undefined;
+  let locationLabel: string | undefined;
+  let generatedMapAbsPath: string | undefined;
+  let mapWebAbsPath: string | undefined;
+  let mapAttrLabel = 'OpenStreetMap';
+
+  const effectiveLocationQuery = input.locationQuery || (!hasRealPrimary || useSatelliteMap ? input.zone : undefined);
+  if (effectiveLocationQuery) {
+    const mapRes = await generateCuencaOsmMap({
+      locationQuery: effectiveLocationQuery,
+      slug: input.slug,
+      webPublicDir: input.webPublicDir,
+      repoRoot: input.repoRoot,
+      style: useSatelliteMap ? 'satellite' : 'osm',
+    });
+    if (mapRes) {
+      mapImageRelativePath = mapRes.webMapRelativePath;
+      locationLabel = mapRes.resolvedLabel;
+      generatedMapAbsPath = mapRes.videoMapAbsolutePath;
+      mapWebAbsPath = mapRes.webMapAbsolutePath;
+      mapAttrLabel = (mapRes.mapAttribution || 'OpenStreetMap').replace(/^©\s*/, '');
+      if (!hasRealTertiary) {
+        tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
+        hasRealTertiary = true;
+      }
+      const preferMapAsCover = isHardNewsSensitiveForAi(input.title, input.category) || useSatelliteMap;
+      if (!hasRealPrimary && preferMapAsCover && existsSync(mapRes.webMapAbsolutePath)) {
+        copyFileSync(mapRes.webMapAbsolutePath, targetCover);
+        primaryPhotoPath = targetCover;
+        hasRealPrimary = true;
+        credit = `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
+      }
+    }
+  }
+
+  // 3. Pool temático limpio: Pixabay (con filtro anti-fauna/iglesia), Pexels y Wikimedia (solo geosearch en infraestructura real)
+  const { stockQueries, commonsQueries } = buildSmartVisualQueries({
     title: input.title,
     category: input.category,
     zone: input.zone || 'Cuenca',
@@ -602,73 +630,72 @@ export async function resolveVisualsForArticle(input: {
   const slugHash = createHash('md5').update(input.slug).digest().readUInt32BE(0);
   const commonsOffset = (slugHash % 3) * 10;
   const pixabayAltPage = (slugHash % 3) + 1;
-  const geoLocationQuery =
-    input.locationQuery ||
-    (input.zone && !/^ecuador$/i.test(input.zone.trim()) ? input.zone : undefined);
+  const allowGeosearch =
+    isSpecificGeoLocation(input.locationQuery) && GEOSEARCH_INFRA_RE.test(satHaystack);
 
   const [
     geoCommons,
-    commons1,
-    commons2,
-    commons3,
-    pixabayEs1,
     pixabayEn1,
+    pixabayEn2,
     pixabayAlt,
     pexels1,
-    openverse1,
+    commons1,
+    commons2,
   ] = await Promise.all([
-    geoLocationQuery ? fetchWikimediaGeosearchPhotos(geoLocationQuery) : Promise.resolve([]),
-    fetchWikimediaCommonsPhotos(primaryQuery, 0),
-    fetchWikimediaCommonsPhotos(secondaryQuery, commonsOffset),
-    fetchWikimediaCommonsPhotos(tertiaryQuery, commonsOffset),
+    allowGeosearch && input.locationQuery
+      ? fetchWikimediaGeosearchPhotos(input.locationQuery)
+      : Promise.resolve([]),
     fetchPixabayPhotos({
-      query: primaryQuery,
-      lang: 'es',
-      category: input.category,
-      page: 1,
-      repoRoot: input.repoRoot,
-    }),
-    fetchPixabayPhotos({
-      query: primaryQuery,
+      query: stockQueries[0],
       lang: 'en',
       category: input.category,
       page: 1,
       repoRoot: input.repoRoot,
+      articleTitle: input.title,
     }),
     fetchPixabayPhotos({
-      query: secondaryQuery,
+      query: stockQueries[1],
+      lang: 'en',
+      category: input.category,
+      page: 1,
+      repoRoot: input.repoRoot,
+      articleTitle: input.title,
+    }),
+    fetchPixabayPhotos({
+      query: stockQueries[2],
       lang: 'en',
       category: input.category,
       page: pixabayAltPage,
       repoRoot: input.repoRoot,
+      articleTitle: input.title,
     }),
-    fetchPexelsPhotos(primaryQuery),
-    fetchOpenversePhotos(primaryQuery),
+    fetchPexelsPhotos(stockQueries[0]),
+    fetchWikimediaCommonsPhotos(commonsQueries[0], 0),
+    fetchWikimediaCommonsPhotos(commonsQueries[1], commonsOffset),
   ]);
 
   const openStockCandidates: CandidatePhoto[] = [
-    ...geoCommons,
-    ...commons1,
-    ...pixabayEs1,
     ...pixabayEn1,
-    ...commons2,
-    ...pixabayAlt,
+    ...pixabayEn2,
     ...pexels1,
-    ...commons3,
-    ...openverse1.filter((c) => !UNWANTED_COMMONS_RE.test(c.url)),
+    ...geoCommons,
+    ...pixabayAlt,
+    ...commons1,
+    ...commons2,
   ];
 
-  // Si todas las fotos iniciales ya estaban usadas, pedir página 2 de Pixabay antes de caer a mapa/placa
+  // Si todas las fotos iniciales ya estaban usadas, pedir página 2 de Pixabay antes de caer a IA/placa
   const unseenCount = openStockCandidates.filter(
     (c) => !usedSet.has(c.dedupKey || c.url)
   ).length;
   if (unseenCount < 3) {
     const pixabayPage2 = await fetchPixabayPhotos({
-      query: primaryQuery,
+      query: stockQueries[0],
       lang: 'en',
       category: input.category,
       page: 2,
       repoRoot: input.repoRoot,
+      articleTitle: input.title,
     });
     openStockCandidates.push(...pixabayPage2);
   }
@@ -732,52 +759,7 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 3. Mapa sectorial (satelital Esri si aplica emergencia/vialidad/parroquia, OSM en caso contrario)
-  const satHaystack = `${input.title} ${input.category} ${input.locationQuery || ''}`
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-  const useSatelliteMap =
-    /(via|carretera|derrumbe|inund|lluvia|rio|puente|cierre|choque|accidente|molleturo|desbord|incendio|deslizamiento|socav|corte de agua)/i.test(
-      satHaystack
-    );
-
-  let mapImageRelativePath: string | undefined;
-  let locationLabel: string | undefined;
-  let generatedMapAbsPath: string | undefined;
-  let mapWebAbsPath: string | undefined;
-  let mapAttrLabel = 'OpenStreetMap';
-
-  const effectiveLocationQuery = input.locationQuery || (!hasRealPrimary ? input.zone : undefined);
-  if (effectiveLocationQuery) {
-    const mapRes = await generateCuencaOsmMap({
-      locationQuery: effectiveLocationQuery,
-      slug: input.slug,
-      webPublicDir: input.webPublicDir,
-      repoRoot: input.repoRoot,
-      style: useSatelliteMap ? 'satellite' : 'osm',
-    });
-    if (mapRes) {
-      mapImageRelativePath = mapRes.webMapRelativePath;
-      locationLabel = mapRes.resolvedLabel;
-      generatedMapAbsPath = mapRes.videoMapAbsolutePath;
-      mapWebAbsPath = mapRes.webMapAbsolutePath;
-      mapAttrLabel = (mapRes.mapAttribution || 'OpenStreetMap').replace(/^©\s*/, '');
-      if (!hasRealTertiary) {
-        tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
-        hasRealTertiary = true;
-      }
-      const preferMapAsCover = isHardNewsSensitiveForAi(input.title, input.category) || useSatelliteMap;
-      if (!hasRealPrimary && preferMapAsCover && existsSync(mapRes.webMapAbsolutePath)) {
-        copyFileSync(mapRes.webMapAbsolutePath, targetCover);
-        primaryPhotoPath = targetCover;
-        hasRealPrimary = true;
-        credit = `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
-      }
-    }
-  }
-
-  // 4. Ilustración editorial IA al momento (con guardrails éticos + Gemini Vision QA + dHash)
+  // 4. Ilustración editorial IA al momento (Cloudflare Workers AI + guardrails éticos + Gemini Vision QA + dHash)
   if (!hasRealPrimary) {
     const aiRes = await generateAiEditorialImage({
       outPath: targetCover,

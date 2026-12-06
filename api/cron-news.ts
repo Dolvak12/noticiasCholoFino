@@ -213,45 +213,108 @@ function isCronCandidateAllowed(title: string, body: string, defaultZone: string
   return HIGH_IMPACT_EC_REGEX.test(norm);
 }
 
-async function findRotatedCronFallback(
+function buildCronAiCoverPrompt(title: string, cat: string, zone: string): string {
+  const norm = `${title} ${cat}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  let scene = `Contemporary civic and urban architecture in ${zone || 'Cuenca'}, Ecuador under clear Andean daylight`;
+  if (/eleccion|electoral|voto|cne|contrapeso|politica|asamblea|gobierno/.test(norm)) {
+    scene = 'Symbolic editorial press illustration of a clean ballot box with folded paper ballots beside an abstract regional map of Ecuador on a wooden civic desk, warm daylight';
+  } else if (/via|carretera|derrumbe|deslizamiento|molleturo|puente|lluvia/.test(norm)) {
+    scene = 'Andean mountain highway winding through misty green valleys in southern Ecuador';
+  } else if (/agua|etapa|reservorio|energia|paute|centrosur/.test(norm)) {
+    scene = 'Clean Andean mountain river and hydroelectric reservoir engineering in Ecuador';
+  } else if (/hospital|salud|iess|medicina|neumonia|vacuna/.test(norm)) {
+    scene = 'Modern public hospital courtyard and clean architectural facade in the Ecuadorian Andes';
+  } else if (/futbol|estadio|deportivo|deportes|liga/.test(norm)) {
+    scene = 'Sunlit municipal football stadium surrounded by Andean mountains';
+  }
+
+  return `${scene}. Editorial press illustration, documentary atmosphere, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+}
+
+async function generateUniqueCronCover(
   githubRepo: string,
   githubToken: string,
+  slug: string,
+  title: string,
   cat: string,
-  existingArticleNames: Set<string>
-): Promise<{ webCover: string; fbCard: string }> {
-  const defaultPair = {
+  zone: string
+): Promise<{ webCover: string; fbCard: string; hasUniqueCover: boolean; creditLabel: string }> {
+  const fallbackPair = {
     webCover: `/images/fallbacks/${cat}.webp`,
     fbCard: `/images/fallbacks/${cat}.jpg`,
+    hasUniqueCover: false,
+    creditLabel: 'Gráfica institucional Cholofino',
   };
+
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const cfToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!accountId || !cfToken) {
+    return fallbackPair;
+  }
+
   try {
-    const res = await fetch(`https://api.github.com/repos/${githubRepo}/contents/apps/web/public/images/news`, {
-      signal: AbortSignal.timeout(4500),
-      headers: {
-        Authorization: `Bearer ${githubToken}`,
-        'User-Agent': 'CholofinoCron/8.4',
-        Accept: 'application/vnd.github+json',
-      },
-    });
-    if (!res.ok) return defaultPair;
-    const files = (await res.json()) as Array<{ name?: string }>;
-    const covers = files
-      .map((f) => f.name || '')
-      .filter((n) => n.endsWith('-cover.webp'))
-      .reverse();
-    const fbSet = new Set(files.map((f) => f.name || '').filter((n) => n.endsWith('-fb.jpg')));
-    const recentSlugPrefix = Array.from(existingArticleNames).slice(-6).join(' ');
-    const chosen = covers.find((c) => {
-      const slug = c.replace(/-cover\.webp$/, '');
-      return fbSet.has(`${slug}-fb.jpg`) && !recentSlugPrefix.includes(slug.slice(0, 24));
-    }) || covers[0];
-    if (!chosen) return defaultPair;
-    const slug = chosen.replace(/-cover\.webp$/, '');
+    const prompt = buildCronAiCoverPrompt(title, cat, zone);
+    const aiRes = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
+        accountId
+      )}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cfToken}`,
+          'Content-Type': 'application/json',
+        },
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ prompt }),
+      }
+    );
+    if (!aiRes.ok) return fallbackPair;
+
+    const aiJson = (await aiRes.json()) as { result?: { image?: string } };
+    const b64 = aiJson.result?.image;
+    if (!b64) return fallbackPair;
+
+    const imgBuf = Buffer.from(b64, 'base64');
+    if (imgBuf.byteLength < 10000) return fallbackPair;
+
+    const isJpeg = imgBuf[0] === 0xff && imgBuf[1] === 0xd8;
+    const isPng = imgBuf[0] === 0x89 && imgBuf[1] === 0x50;
+    const ext = isJpeg ? 'jpg' : isPng ? 'png' : 'webp';
+    const relPath = `/images/news/${slug}-cover.${ext}`;
+    const repoPath = `apps/web/public${relPath}`;
+
+    const putRes = await fetch(
+      `https://api.github.com/repos/${githubRepo}/contents/${repoPath}`,
+      {
+        method: 'PUT',
+        signal: AbortSignal.timeout(10000),
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          'User-Agent': 'CholofinoCron/8.4',
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: `chore(cron): portada unica ${slug}`,
+          content: imgBuf.toString('base64'),
+          branch: 'main',
+        }),
+      }
+    );
+
+    if (!putRes.ok) return fallbackPair;
     return {
-      webCover: `/images/news/${chosen}`,
-      fbCard: fbSet.has(`${slug}-fb.jpg`) ? `/images/news/${slug}-fb.jpg` : defaultPair.fbCard,
+      webCover: relPath,
+      fbCard: relPath,
+      hasUniqueCover: true,
+      creditLabel: 'Ilustración editorial IA (referencial)',
     };
   } catch {
-    return defaultPair;
+    return fallbackPair;
   }
 }
 
@@ -370,7 +433,9 @@ async function callQwenFallback(prompt: string): Promise<string | null> {
 }
 
 async function callGeminiWithRetry(apiKey: string, model: string, prompt: string) {
-  const candidates = Array.from(new Set([model, 'gemini-3.5-flash', 'gemini-3.1-flash-lite']));
+  const candidates = Array.from(
+    new Set([model, 'gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash'])
+  );
   let lastStatus = 0;
 
   for (const m of candidates) {
@@ -553,7 +618,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const githubToken = process.env.GITHUB_TOKEN?.trim();
   const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
-  const geminiModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  const geminiModel = (process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite').trim();
 
   const missingEnv: string[] = [];
   if (!geminiKey) missingEnv.push('GEMINI_API_KEY');
@@ -569,6 +634,44 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   try {
     if (!forcePublish && minIntervalMin > 0) {
+      try {
+        const commitsRes = await fetch(
+          `https://api.github.com/repos/${githubRepo}/commits?sha=main&per_page=8`,
+          {
+            signal: AbortSignal.timeout(4500),
+            headers: {
+              Authorization: `Bearer ${githubToken}`,
+              'User-Agent': 'CholofinoCron/8.4',
+              Accept: 'application/vnd.github+json',
+            },
+          }
+        );
+        if (commitsRes.ok) {
+          const commits = (await commitsRes.json()) as Array<{
+            commit?: { message?: string; author?: { date?: string }; committer?: { date?: string } };
+          }>;
+          const latestNewsCommit = commits.find((c) =>
+            /^chore\((worker-l1|cron)\):\s*(publicacion|publicar)/i.test(c.commit?.message || '')
+          );
+          const commitIso =
+            latestNewsCommit?.commit?.committer?.date || latestNewsCommit?.commit?.author?.date;
+          if (commitIso) {
+            const ageMin = (Date.now() - new Date(commitIso).getTime()) / 60000;
+            if (ageMin >= 0 && ageMin < minIntervalMin) {
+              return res.status(200).json({
+                ok: true,
+                published: false,
+                skipped: true,
+                reason: 'recent-worker-or-cron-commit-exists',
+                minutesSinceLast: Number(ageMin.toFixed(1)),
+              });
+            }
+          }
+        }
+      } catch {
+        // Continuar al chequeo RSS previo
+      }
+
       try {
         const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
         const rssCheck = await fetch(`${siteUrl}/rss.xml`, { signal: AbortSignal.timeout(4500) });
@@ -811,15 +914,25 @@ Texto: ${chosen.body}`;
       ? parsed.zone
       : 'Cuenca';
 
-    const rotatedImages = await findRotatedCronFallback(githubRepo, githubToken!, cat, existingNames);
-    const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
-    const fbDirect = await tryPublishCronToFacebook({
-      siteUrl,
+    const coverAssets = await generateUniqueCronCover(
+      githubRepo,
+      githubToken!,
       slug,
-      title: parsed.title.slice(0, 125),
-      summary: parsed.summary.slice(0, 250),
-      fbCard: rotatedImages.fbCard,
-    });
+      parsed.title,
+      cat,
+      zone
+    );
+    const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+    // Solo publicar en Facebook desde el cron si se generó una imagen única nueva (nunca reutilizar fallbacks repetidos)
+    const fbDirect = coverAssets.hasUniqueCover
+      ? await tryPublishCronToFacebook({
+          siteUrl,
+          slug,
+          title: parsed.title.slice(0, 125),
+          summary: parsed.summary.slice(0, 250),
+          fbCard: coverAssets.fbCard,
+        })
+      : { published: false as const };
 
     const mdLines = [
       '---',
@@ -835,9 +948,9 @@ Texto: ${chosen.body}`;
       `sourceName: ${yamlScalar(chosen.sourceName)}`,
       `sourceUrl: ${chosen.link}`,
       'sourceType: verified-media',
-      `coverImage: ${rotatedImages.webCover}`,
-      `fbCardImage: ${rotatedImages.fbCard}`,
-      `imageCredit: ${yamlScalar(`Archivo editorial Cholofino · Fuente: ${chosen.sourceName}`)}`,
+      `coverImage: ${coverAssets.webCover}`,
+      `fbCardImage: ${coverAssets.fbCard}`,
+      `imageCredit: ${yamlScalar(`${coverAssets.creditLabel} · Fuente: ${chosen.sourceName}`)}`,
       'keyPoints:',
       ...(parsed.keyPoints || []).slice(0, 4).map((k) => `  - ${yamlScalar(k.slice(0, 175))}`),
       'factBox:',

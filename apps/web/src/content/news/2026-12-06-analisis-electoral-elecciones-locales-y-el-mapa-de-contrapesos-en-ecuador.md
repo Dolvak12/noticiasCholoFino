@@ -11,9 +11,11 @@ author: Redacción Cholofino
 sourceName: "Diario El Comercio"
 sourceUrl: https://www.elcomercio.com/cartas/cartas-a-quito-6-de-diciembre-de-2026/
 sourceType: verified-media
-coverImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-cover.webp
-fbCardImage: /images/news/deportivo-cuenca-ajusta-pretemporada-en-estadio-alejandro-serrano-fb.jpg
-imageCredit: "Archivo editorial Cholofino · Fuente: Diario El Comercio"
+coverImage: /images/news/2026-12-06-analisis-electoral-elecciones-locales-y-el-mapa-de-contrapesos-en-ecuador-cover.webp
+coverImageSm: /images/news/2026-12-06-analisis-electoral-elecciones-locales-y-el-mapa-de-contrapesos-en-ecuador-cover-sm.webp
+fbCardImage: /images/news/2026-12-06-analisis-electoral-elecciones-locales-y-el-mapa-de-contrapesos-en-ecuador-fb.jpg
+storyCardImage: /images/news/2026-12-06-analisis-electoral-elecciones-locales-y-el-mapa-de-contrapesos-en-ecuador-story.jpg
+imageCredit: "Ilustración editorial IA (referencial) · Fuente informativa: Diario El Comercio"
 keyPoints:
   - "Participación electoral superior al 80% del padrón habilitado."
   - "El correísmo, junto al PSE y Unidad Popular, retuvo Quito y Pichincha, además de ganar Cuenca."

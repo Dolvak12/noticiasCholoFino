@@ -77,6 +77,28 @@ function readPixabayCache(cachePath: string): PixabayCacheStore {
   }
 }
 
+const OFF_TOPIC_STOCK_TAGS_RE =
+  /\b(bird|hummingbird|colibri|parrot|eagle|owl|horse|stallion|pony|cow|cattle|dog|cat|puppy|kitten|animal|wildlife|insect|butterfly|spider|flower|rose|church|altar|crucifix|cemetery|skull|skeleton|antique|candlestick|museum|cartoon|illustration|vector|drawing)\b/i;
+
+const ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE =
+  /(animal|mascota|perro|gato|caballo|ganado|ave|pajaro|colibri|fauna|biodivers|ecolog|zoo|veterin|iglesia|catedral|misa|cristo|virgen|nino viajero|semana santa|museo|reliquia|reino animal)/i;
+
+/**
+ * Rejects irrelevant wildlife, religious interiors, museum antiques, or cartoons
+ * unless the article headline explicitly covers those topics.
+ */
+export function isOffTopicStockCandidate(tags: string, articleTitle = ''): boolean {
+  if (!tags || !OFF_TOPIC_STOCK_TAGS_RE.test(tags)) return false;
+  const titleNorm = articleTitle
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (titleNorm && ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE.test(titleNorm)) {
+    return false;
+  }
+  return true;
+}
+
 function writePixabayCache(cachePath: string, store: PixabayCacheStore): void {
   const now = Date.now();
   const pruned: PixabayCacheStore = {};
@@ -105,6 +127,7 @@ export async function fetchPixabayPhotos(options: {
   category?: string;
   page?: number;
   repoRoot?: string;
+  articleTitle?: string;
 }): Promise<PixabayCandidate[]> {
   const apiKey = process.env.PIXABAY_API_KEY?.trim();
   if (!apiKey) return [];
@@ -122,7 +145,7 @@ export async function fetchPixabayPhotos(options: {
   const cache = readPixabayCache(cachePath);
   const cached = cache[cacheKey];
   if (cached && Date.now() - cached.cachedAt < CACHE_TTL_MS && Array.isArray(cached.hits)) {
-    return cached.hits;
+    return cached.hits.filter((h) => !isOffTopicStockCandidate(h.tags, options.articleTitle || ''));
   }
 
   try {
@@ -189,7 +212,7 @@ export async function fetchPixabayPhotos(options: {
     };
     writePixabayCache(cachePath, cache);
 
-    return hits;
+    return hits.filter((h) => !isOffTopicStockCandidate(h.tags, options.articleTitle || ''));
   } catch {
     return [];
   }
