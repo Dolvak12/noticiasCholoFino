@@ -1,13 +1,27 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 import {
+  CRIME_OR_POLICE_SENSITIVE_RE,
   evaluatePublicationPolicy,
   getEcuadorDateKey,
   isCrimeOrPoliceNews,
 } from '@cholofino/shared';
+import * as cronNewsMod from '../../../../api/cron-news.js';
+
+interface CronNewsExports {
+  CRIME_OR_POLICE_SENSITIVE_RE: RegExp;
+  isCrimeOrPoliceNews: typeof isCrimeOrPoliceNews;
+  evaluatePublicationPolicy: typeof evaluatePublicationPolicy;
+}
+
+const rawCronMod = cronNewsMod as unknown as CronNewsExports & { default?: CronNewsExports };
+const cronExports: CronNewsExports =
+  typeof rawCronMod.evaluatePublicationPolicy === 'function'
+    ? rawCronMod
+    : (rawCronMod.default as CronNewsExports);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../../..');
@@ -101,6 +115,69 @@ describe('T1 · Unified Editorial Crime Gate & Shared Daily Cap', () => {
         content.includes('enforcePipelinePublicationPolicy') ||
           content.includes('evaluatePublicationPolicy'),
         `Falta compuerta compartida en ${relPath}`
+      );
+    }
+  });
+
+  it('keeps api/cron-news.ts policy in strict parity with @cholofino/shared and avoids cross-workspace imports in api/', () => {
+    assert.equal(cronExports.CRIME_OR_POLICE_SENSITIVE_RE.source, CRIME_OR_POLICE_SENSITIVE_RE.source);
+    assert.equal(cronExports.CRIME_OR_POLICE_SENSITIVE_RE.flags, CRIME_OR_POLICE_SENSITIVE_RE.flags);
+
+    const fixedNow = new Date('2026-12-05T19:00:00.000Z');
+    const todayEc = getEcuadorDateKey(fixedNow);
+    const sixEntries = Array.from({ length: 6 }, (_, idx) => ({
+      slug: `${todayEc}-nota-${idx + 1}`,
+      publishedAt: `${todayEc}T12:0${idx}:00.000-05:00`,
+    }));
+
+    assert.deepEqual(
+      cronExports.evaluatePublicationPolicy({
+        title: 'Policía aprehende a dos por robo en Cuenca',
+        summary: 'Operativo nocturno.',
+        indexEntries: [],
+        now: fixedNow,
+      }),
+      evaluatePublicationPolicy({
+        title: 'Policía aprehende a dos por robo en Cuenca',
+        summary: 'Operativo nocturno.',
+        indexEntries: [],
+        now: fixedNow,
+      })
+    );
+
+    assert.deepEqual(
+      cronExports.evaluatePublicationPolicy({
+        title: 'ETAPA habilita reservorio',
+        summary: 'Obra en Cuenca.',
+        indexEntries: sixEntries,
+        maxDailyArticles: 6,
+        now: fixedNow,
+      }),
+      evaluatePublicationPolicy({
+        title: 'ETAPA habilita reservorio',
+        summary: 'Obra en Cuenca.',
+        indexEntries: sixEntries,
+        maxDailyArticles: 6,
+        now: fixedNow,
+      })
+    );
+
+    assert.equal(
+      cronExports.isCrimeOrPoliceNews(
+        'ARCSA realiza controles en farmacias de Cuenca',
+        'Permisos sanitarios al día.'
+      ),
+      false
+    );
+
+    const apiDir = resolve(REPO_ROOT, 'api');
+    for (const file of readdirSync(apiDir)) {
+      if (!file.endsWith('.ts')) continue;
+      const src = readFileSync(resolve(apiDir, file), 'utf-8');
+      assert.equal(
+        src.includes('../packages/'),
+        false,
+        `api/${file} no debe importar ../packages/ (rompe @vercel/node con FUNCTION_INVOCATION_FAILED 500)`
       );
     }
   });

@@ -1,7 +1,22 @@
-import {
-  isAuthorizedBearerSecret,
-  safeCompareSecret,
-} from '../packages/shared/src/security/secretCompare.js';
+import { timingSafeEqual } from 'node:crypto';
+
+function safeCompareSecret(actual: string, expected: string): boolean {
+  if (!expected || !actual) return false;
+  const a = Buffer.from(actual, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+function isAuthorizedBearerSecret(
+  authHeader: string | string[] | undefined,
+  expectedSecret: string | undefined
+): boolean {
+  const expected = expectedSecret?.trim() || '';
+  if (!expected) return false;
+  const rawHeader = Array.isArray(authHeader) ? authHeader[0] : authHeader;
+  const incoming = String(rawHeader || '').trim();
+  return safeCompareSecret(incoming, `Bearer ${expected}`);
+}
 
 interface ApiRequest {
   method?: string;
