@@ -1,3 +1,8 @@
+import {
+  isAuthorizedBearerSecret,
+  safeCompareSecret,
+} from '../packages/shared/src/security/secretCompare.js';
+
 interface ApiRequest {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
@@ -185,6 +190,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
 
   if (req.method === 'GET') {
+    const isAuthorized = isAuthorizedBearerSecret(req.headers.authorization, process.env.CRON_SECRET);
+    if (!isAuthorized) {
+      return res.status(200).json({ ok: true });
+    }
     return res.status(200).json({
       ok: true,
       botConfigured: Boolean(botToken),
@@ -198,11 +207,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   }
 
-  if (webhookSecret) {
-    const incomingSecret = String(req.headers['x-telegram-bot-api-secret-token'] || '').trim();
-    if (incomingSecret !== webhookSecret) {
-      return res.status(401).json({ ok: false, error: 'Invalid Telegram secret token' });
-    }
+  if (!webhookSecret) {
+    return res.status(503).json({
+      ok: false,
+      error: 'TELEGRAM_WEBHOOK_SECRET not configured',
+    });
+  }
+
+  const incomingSecretHeader = req.headers['x-telegram-bot-api-secret-token'];
+  const incomingSecret = String(
+    Array.isArray(incomingSecretHeader) ? incomingSecretHeader[0] : incomingSecretHeader || ''
+  ).trim();
+  if (!safeCompareSecret(incomingSecret, webhookSecret)) {
+    return res.status(401).json({ ok: false, error: 'Invalid Telegram secret token' });
   }
 
   if (!botToken) {

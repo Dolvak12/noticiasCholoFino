@@ -1,3 +1,5 @@
+import { isAuthorizedBearerSecret } from '../packages/shared/src/security/secretCompare.js';
+
 interface ApiRequest {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
@@ -49,9 +51,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
   const githubToken = process.env.GITHUB_TOKEN?.trim();
   const cronSecret = process.env.CRON_SECRET?.trim();
-  const isAuthorized = Boolean(
-    cronSecret && String(req.headers.authorization || '') === `Bearer ${cronSecret}`
-  );
+  const isAuthorized = isAuthorizedBearerSecret(req.headers.authorization, cronSecret);
 
   let rssStatus = 0;
   let rssItemCount = 0;
@@ -191,10 +191,24 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     );
   }
 
+  const checkedAt = new Date().toISOString();
+  if (!isAuthorized) {
+    return res.status(200).json({
+      ok: overallHealthy,
+      status: overallHealthy ? 'healthy' : 'degraded',
+      checkedAt,
+      rss: {
+        httpStatus: rssStatus,
+        items: rssItemCount,
+        publishedTodayEc,
+      },
+    });
+  }
+
   return res.status(200).json({
     ok: overallHealthy,
     status: overallHealthy ? 'healthy' : 'degraded',
-    checkedAt: new Date().toISOString(),
+    checkedAt,
     rss: {
       httpStatus: rssStatus,
       items: rssItemCount,
