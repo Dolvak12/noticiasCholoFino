@@ -227,9 +227,12 @@ async function main() {
         category: rewritten.category,
         zone: rewritten.zone,
         title: rewritten.title,
+        summary: rewritten.summary,
         sourceName: combinedSourceLabel,
         tags: rewritten.tags,
+        featuredPeople: rewritten.featuredPeople,
         officialImageUrl: enrichment.officialImageUrl,
+        officialImageUrls: enrichment.officialImageUrls,
         visualQueries: rewritten.videoScript?.visualQueries,
         locationQuery: rewritten.locationQuery,
         webPublicDir: WEB_PUBLIC_DIR,
@@ -481,9 +484,11 @@ async function main() {
             );
             await new Promise((r) => setTimeout(r, baseStoryDelay * 1000));
           }
-          const storyImageUrl = `${siteUrl.replace(/\/$/, '')}${media.storyCardRelativePath}`;
+          const storyImageUrl = offloadedMedia.storyCardImage.startsWith('http')
+            ? offloadedMedia.storyCardImage
+            : `${siteUrl.replace(/\/$/, '')}${offloadedMedia.storyCardImage}`;
           const storyRes = await publishPhotoStoryToFacebookPage({
-            imagePath: media.storyCardAbsolutePath,
+            imagePath: offloadedMedia.storyCardLocalPath,
             storyImageUrl,
             title: rewritten.title,
             articleUrl,
@@ -515,7 +520,7 @@ async function main() {
             zone: rewritten.zone,
             categoryLabel,
             articleUrl,
-            imagePath: media.fbCardAbsolutePath,
+            imagePath: offloadedMedia.fbCardLocalPath,
             dryRun: args.dryRun,
           });
           if (tgRes.published) {

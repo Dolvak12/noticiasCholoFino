@@ -131,36 +131,90 @@ function isLikelyPersonCandidate(phrase: string): boolean {
   return true;
 }
 
+export function isEcuadorianContext(text: string): boolean {
+  const folded = normalizeFolded(text);
+  return /\b(ecuador|ecuatorian[oa]s?|cuenca|azuay|quito|guayaquil|asamblea nacional|presidencia|ministerio|prefect|alcald)\b/.test(
+    folded
+  );
+}
+
 /**
- * Detecta personas protagonistas citadas en titular, etiquetas o resumen.
- * Prioriza autoridades locales del Azuay/Cuenca y figuras nacionales conocidas.
+ * Validates that a Wikidata entity payload represents a human (P31=Q5) linked to Ecuador
+ * (citizenship P27=Q736 or Ecuadorian Spanish description) with a valid P18 portrait filename.
+ */
+export function isVerifiedEcuadorianHumanEntity(entity: {
+  claims?: Record<string, Array<{ mainsnak?: { datavalue?: { value?: unknown } } }>>;
+  descriptions?: { es?: { value?: string } };
+}): string | undefined {
+  const claims = entity?.claims || {};
+  const isHuman = (claims.P31 || []).some((c) => {
+    const val = c?.mainsnak?.datavalue?.value as { id?: string } | undefined;
+    return val?.id === 'Q5';
+  });
+  if (!isHuman) return undefined;
+
+  const isEcuadorCitizen = (claims.P27 || []).some((c) => {
+    const val = c?.mainsnak?.datavalue?.value as { id?: string } | undefined;
+    return val?.id === 'Q736';
+  });
+  const descEs = entity?.descriptions?.es?.value || '';
+  if (!isEcuadorCitizen && !isEcuadorianContext(descEs)) {
+    return undefined;
+  }
+
+  const p18Val = claims.P18?.[0]?.mainsnak?.datavalue?.value;
+  if (typeof p18Val !== 'string') return undefined;
+  const fileName = p18Val.trim();
+  if (!fileName || /\.(svg|gif)(\?|$)/i.test(fileName) || UNWANTED_PORTRAIT_MEDIA_RE.test(fileName)) {
+    return undefined;
+  }
+  return fileName;
+}
+
+/**
+ * Detecta personas protagonistas citadas en titular, etiquetas, resumen o extracción LLM.
+ * Prioriza autoridades locales del Azuay/Cuenca y figuras nacionales conocidas, además de figuras nuevas.
  */
 export function detectFeaturedPeople(
   title: string,
   tags: string[],
-  summary = ''
+  summary = '',
+  extraPeople: string[] = []
 ): string[] {
-  const combined = `${title} ${(tags || []).join(' ')} ${summary}`;
+  const combined = `${title} ${(tags || []).join(' ')} ${summary} ${(extraPeople || []).join(' ')}`;
   const folded = normalizeFolded(combined);
 
   const found: string[] = [];
   const seen = new Set<string>();
+  const addCandidate = (name: string) => {
+    const clean = name.trim();
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      found.push(clean);
+    }
+  };
 
   for (const entry of PERSON_ALIASES) {
-    if (entry.match.test(folded) && !seen.has(entry.canonical)) {
-      seen.add(entry.canonical);
-      found.push(entry.canonical);
+    if (entry.match.test(folded)) {
+      addCandidate(entry.canonical);
+    }
+  }
+
+  for (const extra of extraPeople) {
+    if (found.length >= 3) break;
+    if (isLikelyPersonCandidate(extra)) {
+      addCandidate(extra);
     }
   }
 
   const properRe =
     /\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}){1,2})\b/g;
+  const searchSource = `${title}. ${summary}`;
   let m: RegExpExecArray | null;
-  while ((m = properRe.exec(title)) !== null) {
+  while ((m = properRe.exec(searchSource)) !== null) {
     const cand = m[1].trim();
     if (!seen.has(cand) && isLikelyPersonCandidate(cand)) {
-      seen.add(cand);
-      found.push(cand);
+      addCandidate(cand);
       if (found.length >= 3) break;
     }
   }
@@ -181,6 +235,9 @@ export async function fetchPersonCandidates(
   const out: FeaturedPersonCandidate[] = [];
   const seenUrls = new Set<string>();
 
+  const foldedName = normalizeFolded(cleanName);
+  const isKnownAlias = PERSON_ALIASES.some((entry) => entry.match.test(foldedName) || entry.canonical === cleanName);
+
   // 1. Wikipedia ES Summary API (directa y rápida para autoridades y figuras públicas)
   try {
     const wikiTitle = encodeURIComponent(cleanName.replace(/\s+/g, '_'));
@@ -196,11 +253,16 @@ export async function fetchPersonCandidates(
     );
     if (res.ok) {
       const data = (await res.json()) as {
+        description?: string;
+        extract?: string;
         originalimage?: { source?: string };
         thumbnail?: { source?: string };
       };
+      const wikiContextOk =
+        isKnownAlias || isEcuadorianContext(`${data.description || ''} ${data.extract || ''}`);
       const url = (data.originalimage?.source || data.thumbnail?.source || '').trim();
       if (
+        wikiContextOk &&
         url.startsWith('https://') &&
         !/\.(svg|gif)(\?|$)/i.test(url) &&
         !UNWANTED_PORTRAIT_MEDIA_RE.test(url)
@@ -212,6 +274,61 @@ export async function fetchPersonCandidates(
           isPortrait: true,
           personName: cleanName,
         });
+      }
+    }
+  } catch {
+    // Seguir con Wikidata / Wikimedia Commons
+  }
+
+  // 1.5 Wikidata P18 (solo humanos P31=Q5 vinculados a Ecuador Q736 o descripción ecuatoriana)
+  try {
+    const searchUrl =
+      'https://www.wikidata.org/w/api.php?action=wbsearchentities&language=es&format=json&limit=3' +
+      `&search=${encodeURIComponent(cleanName)}`;
+    const sRes = await fetch(searchUrl, {
+      signal: AbortSignal.timeout(6500),
+      headers: { 'User-Agent': BOT_USER_AGENT, Accept: 'application/json' },
+    });
+    if (sRes.ok) {
+      const sData = (await sRes.json()) as { search?: Array<{ id?: string }> };
+      const ids = (sData.search || []).map((x) => x.id).filter((x): x is string => Boolean(x));
+      if (ids.length > 0) {
+        const entUrl =
+          'https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims|descriptions&format=json' +
+          `&ids=${encodeURIComponent(ids.join('|'))}`;
+        const eRes = await fetch(entUrl, {
+          signal: AbortSignal.timeout(6500),
+          headers: { 'User-Agent': BOT_USER_AGENT, Accept: 'application/json' },
+        });
+        if (eRes.ok) {
+          const eData = (await eRes.json()) as {
+            entities?: Record<
+              string,
+              {
+                claims?: Record<string, Array<{ mainsnak?: { datavalue?: { value?: unknown } } }>>;
+                descriptions?: { es?: { value?: string } };
+              }
+            >;
+          };
+          for (const id of ids) {
+            const entity = eData.entities?.[id];
+            if (!entity) continue;
+            const fileName = isVerifiedEcuadorianHumanEntity(entity);
+            if (!fileName) continue;
+            const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(
+              fileName.replace(/ /g, '_')
+            )}?width=1280`;
+            if (!seenUrls.has(url)) {
+              seenUrls.add(url);
+              out.push({
+                url,
+                creditLabel: `Foto: ${cleanName} (Wikidata / Wikimedia Commons)`,
+                isPortrait: true,
+                personName: cleanName,
+              });
+            }
+          }
+        }
       }
     }
   } catch {
