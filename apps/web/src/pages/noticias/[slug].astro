@@ -260,6 +260,9 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
                 id="ttsToggleBtn"
                 data-track-event="audio_listen_click"
                 data-track-label={article.slug}
+                data-article-title={article.title}
+                data-article-summary={article.summary}
+                data-article-audio-url={article.audioUrl || ''}
                 class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
                 aria-pressed="false"
               >
@@ -747,7 +750,7 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
     )}
   </article>
 
-  <script is:inline define:vars={{ articleTitle: article.title, articleSummary: article.summary, articleAudioUrl: article.audioUrl || '' }}>
+  <script is:inline>
     (function () {
       var btn = document.getElementById('copyArticleUrlBtn');
       if (btn) {
@@ -788,6 +791,9 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
       }
 
       var ttsBtn = document.getElementById('ttsToggleBtn');
+      var articleTitle = (ttsBtn && ttsBtn.dataset.articleTitle) || '';
+      var articleSummary = (ttsBtn && ttsBtn.dataset.articleSummary) || '';
+      var articleAudioUrl = (ttsBtn && ttsBtn.dataset.articleAudioUrl) || '';
       var ttsText = document.getElementById('ttsToggleText');
       var audioBar = document.getElementById('cholofinoAudioBar');
       var playPauseBtn = document.getElementById('audioPlayPauseBtn');

@@ -212,8 +212,25 @@ const spokenSummaryText = digest
     </div>
   </section>
 
-  <script is:inline define:vars={{ shareDigestText, spokenSummaryText, audioPlaylist }}>
+  <div
+    id="digestClientData"
+    hidden
+    data-share-digest={shareDigestText}
+    data-spoken-summary={spokenSummaryText}
+    data-audio-playlist={JSON.stringify(audioPlaylist)}
+  ></div>
+
+  <script is:inline>
     (function () {
+      var digestDataEl = document.getElementById('digestClientData');
+      var shareDigestText = (digestDataEl && digestDataEl.dataset.shareDigest) || '';
+      var spokenSummaryText = (digestDataEl && digestDataEl.dataset.spokenSummary) || '';
+      var audioPlaylist = [];
+      try {
+        audioPlaylist = JSON.parse((digestDataEl && digestDataEl.dataset.audioPlaylist) || '[]');
+      } catch (e) {
+        audioPlaylist = [];
+      }
       var copyBtn = document.getElementById('copyDigestBtn');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
