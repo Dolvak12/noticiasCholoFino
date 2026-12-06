@@ -403,5 +403,35 @@
     "videoUrl": "https://www.facebook.com/reel/1175725808177748/",
     "commentId": "link-in-caption-fallback",
     "storyId": "1709808204056162"
+  },
+  {
+    "slug": "2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96/",
+    "mode": "carousel",
+    "title": "Vía Cuenca-Molleturo-Naranjal registra cierre total en el kilómetro 96",
+    "caption": "Cierre total en el kilómetro 96 de la vía Cuenca-Molleturo-Naranjal este domingo.\nLa ruta que conecta Azuay con la Costa bloqueó su paso vehicular tras un reporte de actualización vial.\nOtras seis carreteras se mantienen habilitadas y tres presentan restricciones parciales por mantenimiento.\n¿Tenías previsto viajar hacia la Costa este fin de semana?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "ecuador",
+      "vialidad",
+      "ecu 911"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-story.jpg",
+    "id": "2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-06T22:54:17.889Z",
+    "updatedAt": "2026-12-06T22:54:17.889Z"
   }
 ]
