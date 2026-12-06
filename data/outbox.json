@@ -335,5 +335,35 @@
     "videoUrl": "https://www.facebook.com/reel/1863109504939672/",
     "commentId": "link-in-caption-fallback",
     "storyId": "1582208907286779"
+  },
+  {
+    "slug": "2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia/",
+    "mode": "carousel",
+    "title": "Deportivo Cuenca y Delfín se enfrentan en la LigaPro 2026 por la permanencia",
+    "caption": "Deportivo Cuenca recibe a Delfín este domingo 6 de diciembre por la Fecha 9 de la LigaPro 2026 en un partido clave por el descenso.\nEl duelo se disputa en el estadio Alejandro Serrano Aguilar con la urgencia de sumar puntos para ambos clubes.\n¿Logrará el cuadro cuencano hacer respetar su localía en este cierre de temporada?",
+    "tags": [
+      "deportivo cuenca",
+      "delfin",
+      "ligapro",
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-story.jpg",
+    "id": "2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-06T18:53:40.489Z",
+    "updatedAt": "2026-12-06T18:53:40.489Z"
   }
 ]
