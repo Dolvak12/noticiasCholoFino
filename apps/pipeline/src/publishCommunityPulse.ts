@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import { evaluatePublicationPolicy } from '@cholofino/shared';
+import { loadPublishedIndexEntries } from './editorial/gate.js';
 
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -364,6 +366,24 @@ async function main() {
       ? (state.lastIndex + 1) % CUENCA_PULSE_BANK.length
       : 0;
   const prompt = CUENCA_PULSE_BANK[nextIndex];
+
+  const policy = evaluatePublicationPolicy({
+    title: prompt.topic,
+    summary: `${prompt.question} ${prompt.caption}`,
+    indexEntries: loadPublishedIndexEntries(REPO_ROOT),
+    maxDailyArticles: Math.max(
+      1,
+      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '6', 10)
+    ),
+    allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true',
+    forceDailyLimit: dryRun || force || process.env.FORCE_DAILY_LIMIT === 'true',
+  });
+  if (!policy.allowed && !dryRun) {
+    console.log(
+      `[Pulso Ciudadano] Omitido por política editorial (${policy.reason}: ${policy.publishedToday}/${policy.maxDaily}).`
+    );
+    return;
+  }
 
   const outDir = resolve(REPO_ROOT, 'apps/pipeline/out');
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });

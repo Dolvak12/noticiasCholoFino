@@ -1,4 +1,9 @@
 import { timingSafeEqual } from 'node:crypto';
+import {
+  evaluatePublicationPolicy,
+  isCrimeOrPoliceNews,
+  type PublishedIndexLike,
+} from '../packages/shared/src/editorialPolicy.js';
 
 interface ApiRequest {
   method?: string;
@@ -498,6 +503,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       comercioPosts,
       studioFutbolPosts,
       existingFilesRes,
+      publishedIndexRes,
     ] = await Promise.all([
       fetchWpPosts(
         'https://www.lavozdeltomebamba.com/wp-json/wp/v2/posts?per_page=4&_fields=id,date_gmt,link,title,excerpt,content',
@@ -540,6 +546,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           Accept: 'application/vnd.github+json',
         },
       }),
+      fetch(`https://api.github.com/repos/${githubRepo}/contents/data/published-index.json`, {
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          'User-Agent': 'CholofinoCron/8.0',
+          Accept: 'application/vnd.github+json',
+        },
+      }),
     ]);
 
     const existingNames = new Set<string>();
@@ -548,6 +561,43 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       for (const f of files) {
         if (f.name) existingNames.add(f.name.toLowerCase());
       }
+    }
+
+    let indexEntries: PublishedIndexLike[] = [];
+    if (publishedIndexRes.ok) {
+      try {
+        const idxPayload = (await publishedIndexRes.json()) as { content?: string };
+        if (idxPayload.content) {
+          const decoded = JSON.parse(Buffer.from(idxPayload.content, 'base64').toString('utf8'));
+          if (Array.isArray(decoded)) indexEntries = decoded as PublishedIndexLike[];
+        }
+      } catch {
+        indexEntries = [];
+      }
+    }
+
+    const maxDailyArticles = Math.max(
+      1,
+      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '6', 10)
+    );
+    const allowAutoCrime = process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true';
+    const forceDaily = process.env.FORCE_DAILY_LIMIT === 'true';
+
+    const dailyPreCheck = evaluatePublicationPolicy({
+      title: 'Cron diario Cholofino',
+      indexEntries,
+      maxDailyArticles,
+      allowAutoCrimePublish: true,
+      forceDailyLimit: forceDaily,
+    });
+    if (!dailyPreCheck.allowed) {
+      return res.status(200).json({
+        ok: true,
+        published: false,
+        reason: dailyPreCheck.reason,
+        publishedToday: dailyPreCheck.publishedToday,
+        maxDaily: dailyPreCheck.maxDaily,
+      });
     }
 
     const candidates = [
@@ -567,7 +617,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           p.title.length >= 18 &&
           p.link.startsWith('http') &&
           p.body.length >= 160 &&
-          isCronCandidateAllowed(p.title, p.body, p.defaultZone)
+          isCronCandidateAllowed(p.title, p.body, p.defaultZone) &&
+          (allowAutoCrime || !isCrimeOrPoliceNews(p.title, p.body))
       )
       .sort((a, b) => {
         const aLocal = scoreLocalRelevance(a.title, a.body, a.defaultZone) >= 2 ? 1 : 0;
@@ -634,6 +685,23 @@ Texto: ${chosen.body}`;
     };
 
     const slug = `${chosen.publishedAt.slice(0, 10)}-${slugify(parsed.title)}`.slice(0, 95);
+    const finalPolicy = evaluatePublicationPolicy({
+      title: parsed.title,
+      summary: parsed.summary,
+      indexEntries,
+      maxDailyArticles,
+      allowAutoCrimePublish: allowAutoCrime,
+      forceDailyLimit: forceDaily,
+    });
+    if (!finalPolicy.allowed) {
+      return res.status(200).json({
+        ok: true,
+        published: false,
+        slug,
+        reason: finalPolicy.reason,
+        publishedToday: finalPolicy.publishedToday,
+      });
+    }
     const cat = ['actualidad', 'politica', 'negocios', 'deportes', 'cultura'].includes(parsed.category)
       ? parsed.category
       : 'actualidad';

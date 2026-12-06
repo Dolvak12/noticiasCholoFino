@@ -11,6 +11,7 @@ import {
 import { createLLMProvider } from './ai/provider.js';
 import { RewrittenArticleSchema } from './ai/paraphraser.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
+import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
 import {
   fetchRecentYoutubeVideos,
@@ -204,6 +205,21 @@ Redacta el JSON completo incluyendo "videoChapters".`;
   }
 
   const slug = `${target.publishedAt.slice(0, 10)}-${slugify(parsed.title)}`.slice(0, 95);
+
+  const policy = await enforcePipelinePublicationPolicy({
+    repoRoot: REPO_ROOT,
+    slug,
+    title: parsed.title,
+    summary: parsed.summary,
+    sourceName: target.channelName,
+    rawPayload: rawCompat,
+    rewrittenPayload: parsed,
+    dryRun: args.dryRun,
+  });
+  if (!policy.allowed && !args.dryRun) {
+    console.warn(`[YouTube] Bloqueado por política editorial (${policy.reason}): ${slug}`);
+    return;
+  }
 
   if (args.dryRun) {
     console.log(`\n[DRY-RUN YOUTUBE OK] ${slug}`);
