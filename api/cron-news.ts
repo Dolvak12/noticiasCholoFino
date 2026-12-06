@@ -1,9 +1,111 @@
 import { timingSafeEqual } from 'node:crypto';
-import {
-  evaluatePublicationPolicy,
-  isCrimeOrPoliceNews,
-  type PublishedIndexLike,
-} from '../packages/shared/src/editorialPolicy.js';
+
+export interface PublishedIndexLike {
+  publishedAt?: string;
+  slug?: string;
+}
+
+export interface PublicationPolicyInput {
+  title: string;
+  summary?: string;
+  indexEntries: PublishedIndexLike[];
+  maxDailyArticles?: number;
+  allowAutoCrimePublish?: boolean;
+  forceDailyLimit?: boolean;
+  now?: Date;
+}
+
+export interface PublicationPolicyResult {
+  allowed: boolean;
+  reason?: 'crime_review_required' | 'daily_limit_reached';
+  publishedToday: number;
+  maxDaily: number;
+}
+
+/**
+ * Keep identical to packages/shared/src/editorialPolicy.ts (verified by parity test)
+ * while keeping Vercel serverless functions free of cross-workspace ESM imports.
+ */
+export const CRIME_OR_POLICE_SENSITIVE_RE =
+  /(aprehend|prision preventiva|sentenci|\brobo[s]?\b|\brobaron\b|asalt|femicid|violac|\barma[sd]?\b|\barmad[oa]s?\b|atropell|homicid|asesin|sicariat|fallec|muert|cadaver|detenid|captur|allanamiento|secuestr|extorsion|narcotraf|herid|victima|choque fatal|siniestro|balacera|crimen|delito|policia detiene|fiscalia investiga)/i;
+
+function normalizeEditorialText(value: string): string {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function isCrimeOrPoliceNews(title: string, summary = ''): boolean {
+  const combined = normalizeEditorialText(`${title} ${summary}`);
+  return CRIME_OR_POLICE_SENSITIVE_RE.test(combined);
+}
+
+function getEcuadorDateKey(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Guayaquil',
+  }).format(date);
+}
+
+function countPublishedTodayInIndex(
+  entries: PublishedIndexLike[],
+  now: Date = new Date()
+): number {
+  const todayEc = getEcuadorDateKey(now);
+  let count = 0;
+
+  for (const entry of entries) {
+    if (!entry) continue;
+    const rawDate = entry.publishedAt?.trim();
+    if (rawDate) {
+      const parsed = new Date(rawDate);
+      if (!Number.isNaN(parsed.getTime())) {
+        if (getEcuadorDateKey(parsed) === todayEc) {
+          count += 1;
+        }
+        continue;
+      }
+    }
+    if (entry.slug?.startsWith(`${todayEc}-`)) {
+      count += 1;
+    }
+  }
+
+  return count;
+}
+
+export function evaluatePublicationPolicy(
+  input: PublicationPolicyInput
+): PublicationPolicyResult {
+  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 6) || 6);
+  const publishedToday = countPublishedTodayInIndex(input.indexEntries, input.now);
+
+  if (!input.forceDailyLimit && publishedToday >= maxDaily) {
+    return {
+      allowed: false,
+      reason: 'daily_limit_reached',
+      publishedToday,
+      maxDaily,
+    };
+  }
+
+  if (!input.allowAutoCrimePublish && isCrimeOrPoliceNews(input.title, input.summary || '')) {
+    return {
+      allowed: false,
+      reason: 'crime_review_required',
+      publishedToday,
+      maxDaily,
+    };
+  }
+
+  return {
+    allowed: true,
+    publishedToday,
+    maxDaily,
+  };
+}
 
 interface ApiRequest {
   method?: string;
