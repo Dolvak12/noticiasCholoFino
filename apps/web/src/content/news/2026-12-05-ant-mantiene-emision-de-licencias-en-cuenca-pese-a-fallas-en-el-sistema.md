@@ -34,6 +34,9 @@ citizenImpact: Si tienes la licencia caducada en Cuenca, puedes circular legalme
 locationLabel: Agencia Nacional de Tránsito Cuenca, Avenida México
 mapImage: /images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-map.webp
 imageCredit: "Foto: Manuel Rivas Coronel (CC BY-SA 3.0 · Wikimedia Commons) · Fuente informativa: Unsión TV Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1332578755712283/
+videoPublished: true
+fbPostId: "1332578755712283"
 audioUrl: /audio/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema.mp3
 tags:
   - cuenca

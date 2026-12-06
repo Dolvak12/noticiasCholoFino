@@ -165,11 +165,14 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
     "id": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
-    "status": "pending",
-    "attempts": 4,
+    "status": "done",
+    "attempts": 5,
     "createdAt": "2026-12-05T23:17:05.073Z",
-    "updatedAt": "2026-12-06T11:36:43.304Z",
-    "lastError": "cooldown-fb-12.5m"
+    "updatedAt": "2026-12-06T14:05:49.464Z",
+    "postId": "1332578755712283",
+    "videoUrl": "https://www.facebook.com/reel/1332578755712283/",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1875251410161042"
   },
   {
     "slug": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
@@ -198,10 +201,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
     "id": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
     "status": "pending",
-    "attempts": 3,
+    "attempts": 4,
     "createdAt": "2026-12-05T23:47:46.261Z",
-    "updatedAt": "2026-12-06T11:36:44.273Z",
-    "lastError": "cooldown-fb-12.5m"
+    "updatedAt": "2026-12-06T14:05:49.464Z",
+    "lastError": "cooldown-fb-3m"
   },
   {
     "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
@@ -230,10 +233,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-story.jpg",
     "id": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
     "status": "pending",
-    "attempts": 2,
+    "attempts": 3,
     "createdAt": "2026-12-06T02:18:06.293Z",
-    "updatedAt": "2026-12-06T11:36:44.474Z",
-    "lastError": "cooldown-fb-12.5m"
+    "updatedAt": "2026-12-06T14:05:49.786Z",
+    "lastError": "cooldown-fb-3m"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90",
@@ -262,10 +265,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-story.jpg",
     "id": "2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90",
     "status": "pending",
-    "attempts": 1,
+    "attempts": 2,
     "createdAt": "2026-12-06T11:36:32.393Z",
-    "updatedAt": "2026-12-06T11:36:44.674Z",
-    "lastError": "cooldown-fb-12.9m"
+    "updatedAt": "2026-12-06T14:05:49.998Z",
+    "lastError": "cooldown-fb-3m"
   },
   {
     "slug": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
@@ -293,8 +296,9 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-story.jpg",
     "id": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-06T14:02:08.390Z",
-    "updatedAt": "2026-12-06T14:02:08.390Z"
+    "updatedAt": "2026-12-06T14:05:50.194Z",
+    "lastError": "cooldown-fb-3m"
   }
 ]
