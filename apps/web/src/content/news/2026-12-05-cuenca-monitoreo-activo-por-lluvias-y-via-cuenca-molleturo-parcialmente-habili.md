@@ -37,6 +37,9 @@ additionalSources:
   - name: Metro Ecuador on MSN
     url: https://www.msn.com/es-xl/noticias/otras/lluvias-en-cuenca-mantienen-activos-los-monitoreos-la-v%C3%ADa-cuenca-molleturo-est%C3%A1-parcialmente-habilitada/ar-AA2iVyQm
 imageCredit: "Foto: Pablo Zuñiga (CC BY 4.0 · Wikimedia Commons) · Fuente informativa: Metro Ecuador / Metro Ecuador on MSN"
+facebookVideoUrl: https://www.facebook.com/reel/1198890689338733/
+videoPublished: true
+fbPostId: "1198890689338733"
 audioUrl: /audio/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili.mp3
 tags:
   - cuenca

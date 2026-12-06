@@ -130,11 +130,14 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-story.jpg",
     "id": "2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili",
-    "status": "pending",
-    "attempts": 2,
+    "status": "done",
+    "attempts": 3,
     "createdAt": "2026-12-05T23:04:46.340Z",
-    "updatedAt": "2026-12-05T23:51:24.527Z",
-    "lastError": "cooldown-fb-2.8m"
+    "updatedAt": "2026-12-06T02:21:44.209Z",
+    "postId": "1198890689338733",
+    "videoUrl": "https://www.facebook.com/reel/1198890689338733/",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1757768609692991"
   },
   {
     "slug": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
@@ -163,10 +166,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
     "id": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
     "status": "pending",
-    "attempts": 2,
+    "attempts": 3,
     "createdAt": "2026-12-05T23:17:05.073Z",
-    "updatedAt": "2026-12-05T23:51:24.735Z",
-    "lastError": "cooldown-fb-2.8m"
+    "updatedAt": "2026-12-06T02:21:44.209Z",
+    "lastError": "cooldown-fb-3m"
   },
   {
     "slug": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
@@ -195,10 +198,10 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
     "id": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
     "status": "pending",
-    "attempts": 1,
+    "attempts": 2,
     "createdAt": "2026-12-05T23:47:46.261Z",
-    "updatedAt": "2026-12-05T23:51:24.965Z",
-    "lastError": "cooldown-fb-2.8m"
+    "updatedAt": "2026-12-06T02:21:44.444Z",
+    "lastError": "cooldown-fb-3m"
   },
   {
     "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
@@ -227,8 +230,9 @@
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-story.jpg",
     "id": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-06T02:18:06.293Z",
-    "updatedAt": "2026-12-06T02:18:06.293Z"
+    "updatedAt": "2026-12-06T02:21:44.624Z",
+    "lastError": "cooldown-fb-3m"
   }
 ]
