@@ -35,6 +35,9 @@ additionalSources:
   - name: Prefectura del Azuay
     url: https://www.azuay.gob.ec/mas-de-usd-55-millones-se-invierten-en-cuatro-proyectos-viales-en-cuenca-y-giron/
 imageCredit: "Mapa sectorial: Tarqui, Cuenca (Esri · World Imagery) · Fuente: Código Cuenca / Prefectura del Azuay"
+facebookVideoUrl: https://www.facebook.com/reel/1175725808177748/
+videoPublished: true
+fbPostId: "1175725808177748"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron.mp3
 tags:
   - cuenca
