@@ -199,5 +199,36 @@
     "createdAt": "2026-12-05T23:47:46.261Z",
     "updatedAt": "2026-12-05T23:51:24.965Z",
     "lastError": "cooldown-fb-2.8m"
+  },
+  {
+    "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay/",
+    "mode": "carousel",
+    "title": "Lluvias intensas provocan inundaciones, evacuaciones y cierres viales en Azuay y otras provincias",
+    "caption": "Las fuertes lluvias en Azuay provocaron inundaciones de viviendas en Molleturo, anegaciones urbanas en Cuenca y cierres viales hacia la Costa.\nEl desbordamiento de ríos destruyó cultivos y obligó a varias familias a evacuar con ayuda del Cuerpo de Bomberos.\n¿Cómo se encuentra la situación climática en tu barrio o sector de la ciudad?",
+    "tags": [
+      "cuenca",
+      "molleturo",
+      "azuay",
+      "inundaciones",
+      "ecuador",
+      "lluvias"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/web/public/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-fb.jpg",
+    "storyCardPath": "/app/apps/web/public/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-story.jpg",
+    "id": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-06T02:18:06.293Z",
+    "updatedAt": "2026-12-06T02:18:06.293Z"
   }
 ]
