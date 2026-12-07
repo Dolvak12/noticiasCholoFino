@@ -294,6 +294,56 @@ async function loadExistingCoverIndex(
   return { md5s, dhashes };
 }
 
+/**
+ * Formatea una portada editorial 1200x675 WebP preservando íntegramente rostros y cabezas
+ * en retratos verticales o cuadrados mediante encuadre de estudio centrado, y regla de tercios superior en horizontales.
+ */
+export async function formatEditorialCoverBuffer(
+  buf: Buffer,
+  isPortrait: boolean
+): Promise<Buffer> {
+  const meta = await sharp(buf).metadata();
+  if (isPortrait && meta.width && meta.height) {
+    const aspect = meta.width / meta.height;
+    if (aspect < 1.35) {
+      const backdrop = await sharp(buf)
+        .resize(1200, 675, { fit: 'cover', position: 'centre' })
+        .blur(26)
+        .modulate({ brightness: 0.34, saturation: 0.82 })
+        .png()
+        .toBuffer();
+      const fg = await sharp(buf)
+        .resize({ width: 920, height: 675, fit: 'inside', withoutEnlargement: false })
+        .png()
+        .toBuffer();
+      return sharp(backdrop)
+        .composite([{ input: fg, gravity: 'centre' }])
+        .webp({ quality: 80, effort: 5 })
+        .toBuffer();
+    }
+
+    const scaledH = Math.round((1200 * meta.height) / meta.width);
+    if (scaledH > 675) {
+      const top = Math.round((scaledH - 675) * 0.22);
+      return sharp(buf)
+        .resize({ width: 1200 })
+        .extract({ left: 0, top, width: 1200, height: 675 })
+        .webp({ quality: 78, effort: 5 })
+        .toBuffer();
+    }
+
+    return sharp(buf)
+      .resize(1200, 675, { fit: 'cover', position: 'centre' })
+      .webp({ quality: 78, effort: 5 })
+      .toBuffer();
+  }
+
+  return sharp(buf)
+    .resize(1200, 675, { fit: 'cover', position: 'attention' })
+    .webp({ quality: 76, effort: 5 })
+    .toBuffer();
+}
+
 async function downloadAndValidatePhoto(
   url: string,
   outPath: string,
@@ -322,11 +372,7 @@ async function downloadAndValidatePhoto(
       return { ok: false };
     }
 
-    const cropPosition = isPortrait && meta.height > meta.width ? 'north' : 'attention';
-    const outBuf = await sharp(buf)
-      .resize(1200, 675, { fit: 'cover', position: cropPosition })
-      .webp({ quality: 76, effort: 5 })
-      .toBuffer();
+    const outBuf = await formatEditorialCoverBuffer(buf, isPortrait);
 
     const md5 = createHash('md5').update(outBuf).digest('hex');
     if (existingIndex?.md5s.has(md5)) {

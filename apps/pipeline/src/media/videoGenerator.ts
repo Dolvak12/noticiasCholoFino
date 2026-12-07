@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import sharp from 'sharp';
+import sharp, { type Sharp } from 'sharp';
 import { fetchPixabayVideoClip } from './pixabayClient.js';
 import {
   buildAudioMixFilterGraph,
@@ -1533,6 +1533,26 @@ export async function renderKineticStatCardPng(input: {
   );
 }
 
+export async function cropTopMapHeaderIfNeeded(
+  srcPath: string,
+  stripTopMapHeader: boolean
+): Promise<Sharp> {
+  if (!stripTopMapHeader) return sharp(srcPath);
+  const meta = await sharp(srcPath).metadata();
+  if (meta.width && meta.height && meta.width > meta.height) {
+    const topCut = Math.round(meta.height * 0.13);
+    if (topCut > 0 && meta.height - topCut >= 32) {
+      return sharp(srcPath).extract({
+        left: 0,
+        top: topCut,
+        width: meta.width,
+        height: meta.height - topCut,
+      });
+    }
+  }
+  return sharp(srcPath);
+}
+
 export async function renderPhotoCleanOverlayPng(input: {
   outPath: string;
   logoSmallUri: string;
@@ -2300,13 +2320,19 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         const w = isPan ? 1240 : 1080;
         const h = 1920;
         const focusPos =
-          b.kind === 'photo-detail'
-            ? 'entropy'
-            : input.featuredPerson && b.sourcePhotoSlot === 1
-              ? 'north'
+          input.featuredPerson && b.sourcePhotoSlot === 1
+            ? 'centre'
+            : b.kind === 'photo-detail'
+              ? 'entropy'
               : 'attention';
+        const stripTopMapHeader =
+          Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(srcPhoto);
 
-        let pipeline = sharp(srcPhoto).resize(w, h, { fit: 'cover', position: focusPos });
+        let pipeline = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
+          w,
+          h,
+          { fit: 'cover', position: focusPos }
+        );
         if (b.noirOpening) {
           pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
         }

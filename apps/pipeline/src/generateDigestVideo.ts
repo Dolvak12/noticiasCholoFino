@@ -10,6 +10,7 @@ import type { DynamicBeatSpec, DynamicVideoBeatPlan } from './media/videoDirecto
 import {
   cleanSatoriText,
   composeDynamicBeatsMp4,
+  cropTopMapHeaderIfNeeded,
   ensureMusicBedForTone,
   extractImpactTitleLines,
   generateSegmentedCaptionsAss,
@@ -26,6 +27,7 @@ import {
   type CaptionSegment,
 } from './media/videoGenerator.js';
 import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
+import { isSafeIncidentMapOnlyStory } from './media/visualResolver.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -320,8 +322,11 @@ async function main() {
     const photoBg = `digest_photo_bg_${i}.jpg`;
     const photoOv = `digest_photo_ov_${i}.png`;
     const isPan = beats[i * 2 + 1].motion === 'pan-left';
-    await sharp(resolvedPhotos[i])
-      .resize(isPan ? 1240 : 1080, 1920, { fit: 'cover', position: 'attention' })
+    const stripTopMapHeader =
+      isSafeIncidentMapOnlyStory(art.title, art.category, art.summary) ||
+      /-map\.webp$/i.test(art.coverImage || art.mapImage || '');
+    await (await cropTopMapHeaderIfNeeded(resolvedPhotos[i], stripTopMapHeader))
+      .resize(isPan ? 1240 : 1080, 1920, { fit: 'cover', position: 'centre' })
       .jpeg({ quality: 88 })
       .toFile(resolve(workDir, photoBg));
     await renderPhotoCleanOverlayPng({

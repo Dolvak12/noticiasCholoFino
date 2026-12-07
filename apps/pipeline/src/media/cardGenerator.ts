@@ -120,12 +120,12 @@ export class EditorialCardGenerator implements MediaProvider {
     let photoDataUri = '';
     if (sourcePhotoPath) {
       await sharp(sourcePhotoPath)
-        .resize(600, 338, { fit: 'cover', position: 'attention' })
+        .resize(600, 338, { fit: 'cover', position: 'centre' })
         .webp({ quality: 74, effort: 5 })
         .toFile(webCoverSmAbsolutePath);
 
       const jpegBuf = await sharp(sourcePhotoPath)
-        .resize(1080, 560, { fit: 'cover', position: 'attention' })
+        .resize(1080, 560, { fit: 'cover', position: 'centre' })
         .jpeg({ quality: 84 })
         .toBuffer();
       photoDataUri = `data:image/jpeg;base64,${jpegBuf.toString('base64')}`;
@@ -372,7 +372,7 @@ export class EditorialCardGenerator implements MediaProvider {
     let storyPhotoDataUri = photoDataUri;
     if (sourcePhotoPath) {
       const storyBuf = await sharp(sourcePhotoPath)
-        .resize(1080, 920, { fit: 'cover', position: 'attention' })
+        .resize(1080, 920, { fit: 'cover', position: 'centre' })
         .jpeg({ quality: 84 })
         .toBuffer();
       storyPhotoDataUri = `data:image/jpeg;base64,${storyBuf.toString('base64')}`;
