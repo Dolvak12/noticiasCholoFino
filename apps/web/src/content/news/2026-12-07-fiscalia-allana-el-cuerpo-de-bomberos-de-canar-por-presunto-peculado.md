@@ -11,10 +11,12 @@ author: Redacción Cholofino
 sourceName: El Mercurio / Metro Ecuador
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/07/fiscalia-allana-cuerpo-bombero-canar-detenidos/
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-cover-sm.webp
-fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-fb.jpg
-storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-story.jpg
+coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-v2-cover.webp
+coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-v2-cover-sm.webp
+fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-v2-fb.jpg
+storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-v2-story.jpg
+locationLabel: Cañar, Ecuador
+mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-v2-map.webp
 keyPoints:
   - Perjuicio económico estimado en 300.000 dólares para el Estado.
   - Dos ciudadanos detenidos con fines de formulación de cargos.
@@ -32,10 +34,10 @@ citizenImpact: La ciudadanía y las instituciones locales deben vigilar que los 
 additionalSources:
   - name: Metro Ecuador
     url: https://www.metroecuador.com.ec/noticias/2026/12/07/dos-detenidos-por-presunto-peculado-en-el-cuerpo-de-bomberos-de-canar/
-imageCredit: "Placa de alerta ciudadana Cholofino · Fuente: El Mercurio / Metro Ecuador"
-facebookVideoUrl: https://www.facebook.com/reel/1177449921427705/
+imageCredit: "Mapa sectorial: Cañar, Ecuador (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: El Mercurio / Metro Ecuador"
+facebookVideoUrl: https://www.facebook.com/reel/1545313767619474/
 videoPublished: true
-fbPostId: "1177449921427705"
+fbPostId: "1545313767619474"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado.mp3
 tags:
   - cañar

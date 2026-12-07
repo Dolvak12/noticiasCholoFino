@@ -1,16 +1,34 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import sharp from 'sharp';
 
 export interface VisionQaInput {
   title: string;
   category: string;
   summary?: string;
-  mode: 'stock' | 'ai';
+  mode: 'stock' | 'ai' | 'official' | 'broll';
 }
 
 export interface VisionQaResult {
   ok: boolean;
   reason?: string;
   model?: string;
+}
+
+export type RenderedVideoDefectCode =
+  | 'TEXT_BG'
+  | 'BAD_MAP'
+  | 'OFF_TOPIC'
+  | 'BAD_CROP'
+  | 'UNKNOWN';
+
+export interface RenderedVideoQaResult {
+  ok: boolean;
+  defect?: RenderedVideoDefectCode;
+  reason?: string;
+  model?: string;
+  skipped?: boolean;
 }
 
 const BASE_VISION_MODELS = [
@@ -30,9 +48,15 @@ export function getVisionQaModels(): string[] {
 
 function buildVisionPrompt(input: VisionQaInput): string {
   if (input.mode === 'ai') {
-    return `Eres editor gráfico de un diario. Estás revisando una ilustración editorial simbólica y referencial para acompañar el titular: "${input.title}" (no requiere texto ni mapas literales). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde NO únicamente si tiene texto garabateado ilegible, marcas de agua, logos, rostros o manos deformes, o si muestra un animal/objeto totalmente absurdo y ajeno al tema.`;
+    return `Eres editor gráfico de un diario. Estás revisando una ilustración editorial simbólica y referencial para acompañar el titular: "${input.title}" (no requiere texto ni mapas literales). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde NO únicamente si tiene texto visible, letras, palabras garabateadas, marcas de agua, logos, rostros o manos deformes, o si muestra un animal/objeto totalmente absurdo y ajeno al tema.`;
   }
-  return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si la foto ilustra de forma directa, seria y coherente este titular. Responde NO si muestra animales/aves/caballos/mascotas, altares/crucifijos/interiores de iglesia, objetos de museo/antigüedades, logos/texto extraño, o algo sin relación con la noticia (salvo que el titular trate explícitamente de ese animal, iglesia o museo).`;
+  if (input.mode === 'official') {
+    return `Eres editor gráfico de un diario de Cuenca, Ecuador. Estás revisando una imagen proveniente de un portal institucional para acompañar el titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI si es una fotografía real o escena pertinente al hecho. Responde NO únicamente si es un afiche/flyer cargado de texto grande, infografía con párrafos, captura de documento o pantalla, logo gigante, o algo completamente ajeno a la noticia.`;
+  }
+  if (input.mode === 'broll') {
+    return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Estás revisando un fotograma de video B-Roll para el titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si el video ilustra de forma coherente la escena sin distraer. Responde NO si muestra texto grande incrustado, palabras o letreros dominantes, marcas de agua, logos, animales/aves/caballos/mascotas, altares/iglesias, objetos de museo o algo ajeno a la noticia (salvo que el titular trate explícitamente de ese tema).`;
+  }
+  return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si la foto ilustra de forma directa, seria y coherente este titular. Responde NO si muestra texto grande superpuesto, afiches, infografías, capturas de periódico, marcas de agua, animales/aves/caballos/mascotas, altares/crucifijos/interiores de iglesia, objetos de museo/antigüedades, rostros cortados en el borde superior, o algo sin relación con la noticia (salvo que el titular trate explícitamente de ese animal, iglesia o museo).`;
 }
 
 /**
@@ -122,5 +146,207 @@ export async function verifyImageRelevanceWithVision(
     console.warn(`[VisionQA] Modelos no disponibles para auditar stock; rechazando (fail-closed) para "${input.title}"`);
     return { ok: false, reason: 'vision_unavailable' };
   }
-  return { ok: true, reason: 'vision_unavailable_ai_fallback' };
+  return { ok: true, reason: 'vision_unavailable_fallback' };
+}
+
+/**
+ * Parses Gemini Vision post-render Reel audit responses (`OK` vs `FAIL:<CODE>:<reason>`).
+ */
+export function parseVideoQaVerdict(
+  rawAnswer: string,
+  model?: string
+): RenderedVideoQaResult | null {
+  const clean = String(rawAnswer || '').trim();
+  if (!clean) return null;
+
+  if (/^OK\b/i.test(clean)) {
+    return { ok: true, model };
+  }
+
+  const failMatch = clean.match(/^FAIL\s*[:|-]\s*([A-Z_]+)(?:\s*[:|-]\s*(.+))?$/i);
+  if (failMatch) {
+    const rawCode = failMatch[1].toUpperCase();
+    const defect: RenderedVideoDefectCode =
+      rawCode === 'TEXT_BG' ||
+      rawCode === 'BAD_MAP' ||
+      rawCode === 'OFF_TOPIC' ||
+      rawCode === 'BAD_CROP'
+        ? rawCode
+        : 'UNKNOWN';
+    return {
+      ok: false,
+      defect,
+      reason: (failMatch[2] || clean).trim(),
+      model,
+    };
+  }
+
+  if (/^NO\b/i.test(clean)) {
+    return {
+      ok: false,
+      defect: 'UNKNOWN',
+      reason: clean,
+      model,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Extracts midpoint frames of visual photo/B-Roll beats from a rendered 9:16 MP4,
+ * stitches them into one lightweight contact sheet, and audits background integrity via Gemini Vision.
+ */
+export async function auditRenderedVideoContactSheet(input: {
+  mp4Path: string;
+  beats: Array<{
+    kind: string;
+    durationSec: number;
+    offsetSec: number;
+    transitionDurSec: number;
+  }>;
+  title: string;
+  category: string;
+  zone: string;
+  safeIncidentMode?: boolean;
+  workDir: string;
+}): Promise<RenderedVideoQaResult> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    return { ok: true, skipped: true, reason: 'no_api_key_offline' };
+  }
+  if (!existsSync(input.mp4Path)) {
+    return { ok: true, skipped: true, reason: 'missing_mp4' };
+  }
+
+  const timestamps: number[] = [];
+  for (let i = 0; i < input.beats.length; i++) {
+    const b = input.beats[i];
+    if (b.kind !== 'photo-hook' && b.kind !== 'photo-clean' && b.kind !== 'photo-detail') {
+      continue;
+    }
+    if (i === 0) {
+      const mid = Math.max(0.5, Math.min(b.offsetSec * 0.6, b.durationSec * 0.55));
+      timestamps.push(Number(mid.toFixed(2)));
+    } else {
+      const prevEnd = input.beats[i - 1].offsetSec + (input.beats[i - 1].transitionDurSec || 0.16);
+      const visSpan = Math.max(0.6, b.offsetSec - prevEnd);
+      const mid = prevEnd + visSpan * 0.5;
+      timestamps.push(Number(mid.toFixed(2)));
+    }
+    if (timestamps.length >= 4) break;
+  }
+
+  if (timestamps.length === 0) {
+    return { ok: true, skipped: true, reason: 'no_photo_beats' };
+  }
+
+  const frameBuffers: Buffer[] = [];
+  for (let idx = 0; idx < timestamps.length; idx++) {
+    const tSec = timestamps[idx];
+    const framePath = resolve(input.workDir, `qa_frame_${idx}.jpg`);
+    try {
+      execFileSync(
+        'ffmpeg',
+        [
+          '-y',
+          '-ss',
+          tSec.toFixed(2),
+          '-i',
+          input.mp4Path,
+          '-vframes',
+          '1',
+          '-vf',
+          'scale=360:640',
+          '-q:v',
+          '4',
+          framePath,
+        ],
+        { stdio: 'pipe', timeout: 10000 }
+      );
+      if (existsSync(framePath)) {
+        frameBuffers.push(readFileSync(framePath));
+      }
+    } catch {
+      // Ignorar frame puntual si ffmpeg falla en algún timestamp de borde
+    }
+  }
+
+  if (frameBuffers.length === 0) {
+    return { ok: true, skipped: true, reason: 'frame_extract_failed' };
+  }
+
+  const sheetWidth = frameBuffers.length * 360;
+  const contactSheetBuf = await sharp({
+    create: {
+      width: sheetWidth,
+      height: 640,
+      channels: 3,
+      background: { r: 4, g: 6, b: 10 },
+    },
+  })
+    .composite(
+      frameBuffers.map((buf, idx) => ({
+        input: buf,
+        left: idx * 360,
+        top: 0,
+      }))
+    )
+    .jpeg({ quality: 80 })
+    .toBuffer();
+
+  writeFileSync(resolve(input.workDir, 'qa_contact_sheet.jpg'), contactSheetBuf);
+
+  const prompt = `Eres auditor visual autónomo de un diario digital en Ecuador. Estás viendo ${frameBuffers.length} fotogramas de fondo de un Reel vertical para la noticia: "${input.title}" (Zona: ${input.zone}, Categoría: ${input.category}). IGNORA el pequeño badge superior "CHOLOFINO", la etiqueta pequeña de fuente y los subtítulos inferiores de 1-2 palabras en blanco/amarillo. Audita ÚNICAMENTE las imágenes o mapas de fondo detrás de esos subtítulos. Responde EXACTAMENTE "OK" si los fondos son limpios, coherentes con la noticia y correctamente encuadrados (texturas abstractas limpias o mapas satelitales/callejeros de "${input.zone}" son válidos y OK). Responde EXACTAMENTE "FAIL:TEXT_BG:motivo" si detrás se ven palabras grandes recortadas, afiches con texto o titulares gigantes incrustados en la imagen de fondo; "FAIL:BAD_MAP:motivo" si un mapa muestra un país/región ajeno a Ecuador o a "${input.title}"; "FAIL:OFF_TOPIC:motivo" si el fondo muestra animales, iglesias u objetos absurdos ajenos al tema; o "FAIL:BAD_CROP:motivo" si un rostro humano aparece cortado en el borde superior.`;
+
+  const models = getVisionQaModels();
+  for (const model of models) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      model
+    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(10000),
+        body: JSON.stringify({
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { text: prompt },
+                {
+                  inlineData: {
+                    mimeType: 'image/jpeg',
+                    data: contactSheetBuf.toString('base64'),
+                  },
+                },
+              ],
+            },
+          ],
+          generationConfig: {
+            temperature: 0,
+            maxOutputTokens: 48,
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        console.warn(`[VideoQA] ${model} HTTP ${res.status}`);
+        continue;
+      }
+
+      const json = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const rawAnswer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+      const parsed = parseVideoQaVerdict(rawAnswer, model);
+      if (parsed) return parsed;
+    } catch (err) {
+      console.warn(`[VideoQA] Error en ${model}: ${(err as Error).message || String(err)}`);
+    }
+  }
+
+  return { ok: true, skipped: true, reason: 'vision_unavailable' };
 }

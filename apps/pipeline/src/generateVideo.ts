@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
-import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -77,7 +77,9 @@ async function main() {
   const visuals = await resolveVisualsForArticle({
     slug: fm.slug,
     category: fm.category,
+    zone: fm.zone,
     title: fm.title,
+    summary: fm.summary,
     sourceName: fm.sourceName,
     tags: fm.tags,
     locationQuery: fm.locationLabel,
@@ -86,11 +88,14 @@ async function main() {
     dryRun: true,
   });
 
-  const coverFromFm = fm.coverImage.startsWith('/images/')
-    ? resolve(WEB_PUBLIC_DIR, fm.coverImage.slice(1))
-    : '';
+  const coverFromFm =
+    fm.coverImage.startsWith('/images/') && !/Placa/i.test(fm.imageCredit || '')
+      ? resolve(WEB_PUBLIC_DIR, fm.coverImage.slice(1))
+      : '';
   const primary =
-    coverFromFm && existsSync(coverFromFm) ? coverFromFm : visuals.primaryPhotoPath;
+    coverFromFm && existsSync(coverFromFm)
+      ? coverFromFm
+      : visuals.videoPrimaryPhotoPath || visuals.primaryPhotoPath;
 
   console.log(`Generando video broadcast 9:16 para: ${fm.slug}`);
   const result = await generateNewsVideo({
@@ -109,6 +114,9 @@ async function main() {
     primaryPhotoPath: primary,
     secondaryPhotoPath: visuals.secondaryPhotoPath,
     tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+    featuredPerson: visuals.featuredPerson,
+    safeIncidentMode: isSafeIncidentMapOnlyStory(fm.title, fm.category, fm.summary),
+    primaryIsTextPlate: visuals.primaryIsTextPlate,
     voice: args.voice,
   });
 

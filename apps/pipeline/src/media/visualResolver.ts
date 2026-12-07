@@ -12,7 +12,10 @@ import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
 import { generateAiEditorialImage, isHardNewsSensitiveForAi } from './aiEditorialImageGenerator.js';
-import { generateUniqueEditorialCover } from './editorialFallbackCover.js';
+import {
+  generateCleanEditorialBackdrop,
+  generateUniqueEditorialCover,
+} from './editorialFallbackCover.js';
 import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitResolver.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
@@ -23,10 +26,64 @@ export interface ResolvedVisuals {
   primaryPhotoPath: string;
   secondaryPhotoPath: string;
   tertiaryPhotoPath: string;
+  videoPrimaryPhotoPath?: string;
+  primaryIsTextPlate?: boolean;
   imageCredit: string;
   mapImageRelativePath?: string;
   locationLabel?: string;
   featuredPerson?: string;
+}
+
+const SPECIFIC_ECUADOR_LOCATIONS: Array<[RegExp, string]> = [
+  [/\bcanar\b/, 'Cañar, Ecuador'],
+  [/\bazogues\b/, 'Azogues, Cañar, Ecuador'],
+  [/\bbiblian\b/, 'Biblián, Cañar, Ecuador'],
+  [/\bla troncal\b/, 'La Troncal, Cañar, Ecuador'],
+  [/\bel tambo\b/, 'El Tambo, Cañar, Ecuador'],
+  [/\bdeleg\b/, 'Déleg, Cañar, Ecuador'],
+  [/\bsuscal\b/, 'Suscal, Cañar, Ecuador'],
+  [/\bmolleturo\b/, 'Molleturo, Azuay, Ecuador'],
+  [/\bgualaceo\b/, 'Gualaceo, Azuay, Ecuador'],
+  [/\bpaute\b/, 'Paute, Azuay, Ecuador'],
+  [/\bsigsig\b/, 'Sígsig, Azuay, Ecuador'],
+  [/\bgiron\b/, 'Girón, Azuay, Ecuador'],
+  [/\bsanta isabel\b/, 'Santa Isabel, Azuay, Ecuador'],
+  [/\bnabon\b/, 'Nabón, Azuay, Ecuador'],
+  [/\bona\b/, 'Oña, Azuay, Ecuador'],
+  [/\bpucara\b/, 'Pucará, Azuay, Ecuador'],
+  [/\bchordeleg\b/, 'Chordeleg, Azuay, Ecuador'],
+  [/\bguachapala\b/, 'Guachapala, Azuay, Ecuador'],
+  [/\bsevilla de oro\b/, 'Sevilla de Oro, Azuay, Ecuador'],
+  [/\bel pan\b/, 'El Pan, Azuay, Ecuador'],
+  [/\bcamilo ponce enriquez\b/, 'Camilo Ponce Enríquez, Azuay, Ecuador'],
+  [/\bsayausi\b/, 'Sayausí, Cuenca, Ecuador'],
+  [/\bricaurte\b/, 'Ricaurte, Cuenca, Ecuador'],
+  [/\bbanos\b/, 'Baños, Cuenca, Ecuador'],
+  [/\bturi\b/, 'Turi, Cuenca, Ecuador'],
+  [/\btarqui\b/, 'Tarqui, Cuenca, Ecuador'],
+  [/\bcumbe\b/, 'Cumbe, Cuenca, Ecuador'],
+  [/\bloja\b/, 'Loja, Ecuador'],
+  [/\bmachala\b/, 'Machala, El Oro, Ecuador'],
+  [/\bmacas\b/, 'Macas, Morona Santiago, Ecuador'],
+  [/\bzamora\b/, 'Zamora, Ecuador'],
+];
+
+/**
+ * Extracts a specific Ecuadorian canton, parish, or city mentioned in news text
+ * so safe-incident and spatial maps pinpoint the actual locality instead of a vague province.
+ */
+export function extractSpecificEcuadorLocation(text: string): string | undefined {
+  const norm = String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!norm) return undefined;
+  for (const [re, label] of SPECIFIC_ECUADOR_LOCATIONS) {
+    if (re.test(norm)) return label;
+  }
+  return undefined;
 }
 
 interface UsedImageEntry {
@@ -129,6 +186,11 @@ export function buildSmartVisualQueries(input: {
       /escuela|colegio|universidad|educacion|infantil|ninos|beca/,
       'university campus students classroom',
       'school library study desk',
+    ],
+    [
+      /fiscalia|peculado|contraloria|juez|juzgado|tribunal|corrupcion|bomberos|allanamiento/,
+      'courthouse justice building architecture',
+      'fire station emergency building exterior',
     ],
     [
       /seguridad|policia|ecu.?911|delito|extorsion|operativo/,
@@ -354,7 +416,7 @@ async function downloadAndValidatePhoto(
   outPath: string,
   existingIndex?: ExistingCoverIndex,
   isPortrait = false,
-  verifyRelevance?: { title: string; category: string }
+  verifyRelevance?: { title: string; category: string; mode?: 'stock' | 'official' }
 ): Promise<{ ok: boolean; dhash?: string }> {
   try {
     const res = await fetch(url, {
@@ -394,7 +456,7 @@ async function downloadAndValidatePhoto(
       const qa = await verifyImageRelevanceWithVision(outBuf, {
         title: verifyRelevance.title,
         category: verifyRelevance.category,
-        mode: 'stock',
+        mode: verifyRelevance.mode || 'stock',
       });
       if (!qa.ok) return { ok: false };
     }
@@ -622,6 +684,8 @@ export async function resolveVisualsForArticle(input: {
   let primaryPhotoPath = targetCover;
   let secondaryPhotoPath = targetCover;
   let tertiaryPhotoPath = targetCover;
+  let videoPrimaryPhotoPath: string | undefined;
+  let primaryIsTextPlate = false;
   let hasRealPrimary = false;
   let hasRealSecondary = false;
   let hasRealTertiary = false;
@@ -649,10 +713,21 @@ export async function resolveVisualsForArticle(input: {
           )
         )
       );
+  const officialRelevance = {
+    title: input.title,
+    category: input.category,
+    mode: 'official' as const,
+  };
   for (const offUrl of officialPool) {
     if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
     if (!hasRealPrimary) {
-      const res = await downloadAndValidatePhoto(offUrl, targetCover, existingCoverIndex);
+      const res = await downloadAndValidatePhoto(
+        offUrl,
+        targetCover,
+        existingCoverIndex,
+        false,
+        officialRelevance
+      );
       if (res.ok) {
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
@@ -663,7 +738,13 @@ export async function resolveVisualsForArticle(input: {
       }
     }
     if (!hasRealSecondary) {
-      const res = await downloadAndValidatePhoto(offUrl, secTempPath, existingCoverIndex);
+      const res = await downloadAndValidatePhoto(
+        offUrl,
+        secTempPath,
+        existingCoverIndex,
+        false,
+        officialRelevance
+      );
       if (res.ok) {
         secondaryPhotoPath = secTempPath;
         hasRealSecondary = true;
@@ -673,7 +754,13 @@ export async function resolveVisualsForArticle(input: {
       }
     }
     if (!hasRealTertiary) {
-      const res = await downloadAndValidatePhoto(offUrl, tertTempPath, existingCoverIndex);
+      const res = await downloadAndValidatePhoto(
+        offUrl,
+        tertTempPath,
+        existingCoverIndex,
+        false,
+        officialRelevance
+      );
       if (res.ok) {
         tertiaryPhotoPath = tertTempPath;
         hasRealTertiary = true;
@@ -759,13 +846,17 @@ export async function resolveVisualsForArticle(input: {
   let mapWebAbsPath: string | undefined;
   let mapAttrLabel = 'OpenStreetMap';
 
+  const specificFromText = extractSpecificEcuadorLocation(`${input.title} ${input.summary || ''}`);
   const effectiveLocationQuery =
-    input.locationQuery ||
-    (safeIncidentMode
-      ? input.zone || 'Cuenca, Azuay'
-      : !hasRealPrimary || useSatelliteMap
-        ? input.zone
-        : undefined);
+    input.locationQuery && isSpecificGeoLocation(input.locationQuery)
+      ? input.locationQuery
+      : specificFromText ||
+        input.locationQuery ||
+        (safeIncidentMode
+          ? input.zone || 'Cuenca, Azuay'
+          : !hasRealPrimary || useSatelliteMap
+            ? input.zone
+            : undefined);
   if (allowMapVisual && effectiveLocationQuery) {
     const mapRes = await generateCuencaOsmMap({
       locationQuery: effectiveLocationQuery,
@@ -790,6 +881,9 @@ export async function resolveVisualsForArticle(input: {
         copyFileSync(mapRes.webMapAbsolutePath, targetCover);
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
+        if (existsSync(mapRes.videoMapAbsolutePath)) {
+          videoPrimaryPhotoPath = mapRes.videoMapAbsolutePath;
+        }
         credit = safeIncidentMode
           ? `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Cobertura preventiva sin imágenes sensibles · Fuente: ${input.sourceName}`
           : `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
@@ -819,12 +913,12 @@ export async function resolveVisualsForArticle(input: {
       }
 
       if (!hasRealTertiary) {
-        await generateUniqueEditorialCover({
+        await generateCleanEditorialBackdrop({
           outPath: tertTempPath,
-          title: input.title,
           category: input.category,
-          zone: input.zone,
-          sourceName: input.sourceName,
+          width: 1080,
+          height: 1920,
+          variant: 'radar',
         });
         if (existsSync(tertTempPath)) {
           tertiaryPhotoPath = tertTempPath;
@@ -1044,11 +1138,14 @@ export async function resolveVisualsForArticle(input: {
   }
   }
 
-  // 5. Respaldo final: mapa solo si tiene utilidad espacial, o placa editorial tipográfica única Satori
+  // 5. Respaldo final: mapa solo si tiene utilidad espacial, o placa editorial web + fondos limpios sin texto para video/tarjetas
   if (!hasRealPrimary && allowMapVisual && mapWebAbsPath && existsSync(mapWebAbsPath)) {
     copyFileSync(mapWebAbsPath, targetCover);
     primaryPhotoPath = targetCover;
     hasRealPrimary = true;
+    if (generatedMapAbsPath && existsSync(generatedMapAbsPath)) {
+      videoPrimaryPhotoPath = generatedMapAbsPath;
+    }
     credit = safeIncidentMode
       ? `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Cobertura preventiva sin imágenes sensibles · Fuente: ${input.sourceName}`
       : `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
@@ -1064,6 +1161,48 @@ export async function resolveVisualsForArticle(input: {
     });
     primaryPhotoPath = targetCover;
     hasRealPrimary = true;
+    primaryIsTextPlate = true;
+
+    const vidPrimaryTempPath = resolve(tempVisualDir, `${input.slug}-vid-primary.jpg`);
+    await generateCleanEditorialBackdrop({
+      outPath: vidPrimaryTempPath,
+      category: input.category,
+      width: 1080,
+      height: 1920,
+      variant: 'studio',
+    });
+    if (existsSync(vidPrimaryTempPath)) {
+      videoPrimaryPhotoPath = vidPrimaryTempPath;
+    }
+
+    if (!hasRealSecondary) {
+      await generateCleanEditorialBackdrop({
+        outPath: secTempPath,
+        category: input.category,
+        width: 1080,
+        height: 1920,
+        variant: 'radar',
+      });
+      if (existsSync(secTempPath)) {
+        secondaryPhotoPath = secTempPath;
+        hasRealSecondary = true;
+      }
+    }
+
+    if (!hasRealTertiary) {
+      await generateCleanEditorialBackdrop({
+        outPath: tertTempPath,
+        category: input.category,
+        width: 1080,
+        height: 1920,
+        variant: 'grid',
+      });
+      if (existsSync(tertTempPath)) {
+        tertiaryPhotoPath = tertTempPath;
+        hasRealTertiary = true;
+      }
+    }
+
     credit = safeIncidentMode
       ? `Placa de alerta ciudadana Cholofino · Fuente: ${input.sourceName}`
       : `Placa editorial Cholofino · Fuente informativa: ${input.sourceName}`;
@@ -1073,7 +1212,9 @@ export async function resolveVisualsForArticle(input: {
     secondaryPhotoPath =
       generatedMapAbsPath && existsSync(generatedMapAbsPath)
         ? generatedMapAbsPath
-        : primaryPhotoPath;
+        : videoPrimaryPhotoPath && existsSync(videoPrimaryPhotoPath)
+          ? videoPrimaryPhotoPath
+          : primaryPhotoPath;
   }
   if (!hasRealTertiary) {
     tertiaryPhotoPath =
@@ -1090,6 +1231,8 @@ export async function resolveVisualsForArticle(input: {
     primaryPhotoPath,
     secondaryPhotoPath,
     tertiaryPhotoPath,
+    ...(videoPrimaryPhotoPath ? { videoPrimaryPhotoPath } : {}),
+    ...(primaryIsTextPlate ? { primaryIsTextPlate: true } : {}),
     imageCredit: credit,
     mapImageRelativePath,
     locationLabel,

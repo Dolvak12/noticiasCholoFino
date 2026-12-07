@@ -139,6 +139,8 @@ async function main() {
         sourceName: fm.sourceName,
         publishedLabel,
         sourcePhotoOverride: visuals.primaryPhotoPath,
+        isTextPlateCover: visuals.primaryIsTextPlate,
+        cardBackdropOverride: visuals.videoPrimaryPhotoPath,
         preserveExistingCover: false,
       });
 
@@ -169,6 +171,8 @@ async function main() {
           sourceName: fm.sourceName,
           publishedLabel,
           sourcePhotoOverride: visuals.primaryPhotoPath,
+          isTextPlateCover: visuals.primaryIsTextPlate,
+          cardBackdropOverride: visuals.videoPrimaryPhotoPath,
           preserveExistingCover: false,
         });
 

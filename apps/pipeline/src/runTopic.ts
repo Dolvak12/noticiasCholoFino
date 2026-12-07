@@ -16,7 +16,7 @@ import { paraphraseArticle } from './ai/paraphraser.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
-import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
 import { publishToFacebookPage, publishVideoToFacebookPage } from './publish/fbPublisher.js';
@@ -143,7 +143,9 @@ async function main() {
   const visuals = await resolveVisualsForArticle({
     slug,
     category: rewritten.category,
+    zone: rewritten.zone,
     title: rewritten.title,
+    summary: rewritten.summary,
     sourceName: topCluster.primary.sourceName,
     tags: rewritten.tags,
     officialImageUrl: enrichment.officialImageUrl,
@@ -164,6 +166,8 @@ async function main() {
     sourceName: enrichment.sourceNames.join(' / '),
     publishedLabel: formatDateEc(topCluster.primary.publishedAt),
     sourcePhotoOverride: visuals.primaryPhotoPath,
+    isTextPlateCover: visuals.primaryIsTextPlate,
+    cardBackdropOverride: visuals.videoPrimaryPhotoPath,
   });
 
   const articleUrl = `${siteUrl}/noticias/${slug}/`;
@@ -178,13 +182,23 @@ async function main() {
       title: rewritten.title,
       hook: rewritten.videoScript.hook,
       narration: rewritten.videoScript.narration,
+      visualQueries: rewritten.videoScript.visualQueries,
       keyPoints: rewritten.keyPoints,
+      factBox: rewritten.factBox,
       categoryLabel: CATEGORY_LABELS[rewritten.category],
       zone: rewritten.zone,
       badge: rewritten.badge,
       sourceName: enrichment.sourceNames.join(' / '),
-      primaryPhotoPath: media.webCoverAbsolutePath,
+      primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
       secondaryPhotoPath: visuals.secondaryPhotoPath,
+      tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+      featuredPerson: visuals.featuredPerson,
+      safeIncidentMode: isSafeIncidentMapOnlyStory(
+        rewritten.title,
+        rewritten.category,
+        rewritten.summary
+      ),
+      primaryIsTextPlate: visuals.primaryIsTextPlate,
     });
     console.log(`[Video] Generado: ${vid.videoAbsolutePath}`);
 

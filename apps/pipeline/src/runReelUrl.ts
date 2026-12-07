@@ -13,7 +13,7 @@ import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
-import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { enqueueOutboxItem } from './publish/outbox.js';
 import { writeArticleMarkdown } from './publish/webPublisher.js';
@@ -184,6 +184,7 @@ async function main() {
     category: rewritten.category,
     zone: rewritten.zone,
     title: rewritten.title,
+    summary: rewritten.summary,
     sourceName: args.source,
     tags: rewritten.tags,
     visualQueries: rewritten.videoScript?.visualQueries,
@@ -203,6 +204,8 @@ async function main() {
     sourceName: args.source,
     publishedLabel: formatDateEc(raw.publishedAt),
     sourcePhotoOverride: visuals.primaryPhotoPath,
+    isTextPlateCover: visuals.primaryIsTextPlate,
+    cardBackdropOverride: visuals.videoPrimaryPhotoPath,
     keyPoints: rewritten.keyPoints,
     factBox: rewritten.factBox,
     carouselOutDir: resolve(REPO_ROOT, 'apps/pipeline/out/tmp-carousel'),
@@ -223,10 +226,16 @@ async function main() {
         zone: rewritten.zone,
         badge: rewritten.badge,
         sourceName: args.source,
-        primaryPhotoPath: media.webCoverAbsolutePath,
+        primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
         secondaryPhotoPath: visuals.secondaryPhotoPath,
         tertiaryPhotoPath: visuals.tertiaryPhotoPath,
         featuredPerson: visuals.featuredPerson,
+        safeIncidentMode: isSafeIncidentMapOnlyStory(
+          rewritten.title,
+          rewritten.category,
+          rewritten.summary
+        ),
+        primaryIsTextPlate: visuals.primaryIsTextPlate,
       });
       generatedVideoPath = videoRes.videoAbsolutePath;
       console.log(`[Reel Ingest] Video generado MP4 (${videoRes.durationSeconds}s): ${generatedVideoPath}`);
