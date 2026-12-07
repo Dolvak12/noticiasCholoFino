@@ -153,7 +153,7 @@ async function main() {
       continue;
     }
 
-    const dup = store.isDuplicate(raw.link, raw.title);
+    const dup = store.isDuplicate(raw.link, raw.title, new Date(), raw.publishedAt);
     if (dup.duplicate) {
       skippedDupCount++;
       continue;

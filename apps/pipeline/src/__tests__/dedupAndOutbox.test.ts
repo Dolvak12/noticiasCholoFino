@@ -86,6 +86,28 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
         after24h
       );
       assert.equal(staleWindow.duplicate, false, 'Pasadas 18-24h permite dar seguimiento nuevo');
+
+      store.recordPublished({
+        urlHash: hashUrl('https://www.elcomercio.com/cristian-zamora-renuncia'),
+        sourceUrl: 'https://www.elcomercio.com/cristian-zamora-renuncia',
+        slug: '2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici',
+        normalizedTitle: 'Cristian Zamora anuncia su renuncia a la Alcaldía de Cuenca para el 17 de diciembre',
+        publishedAt: '2026-12-07T02:15:45.000Z',
+      });
+      const dupStatic48h = store.isDuplicate(
+        'https://www.vistazo.com/politica/cristian-zamora-renunciara',
+        'Cristian Zamora anuncia su renuncia a la Alcaldía de Cuenca por motivos de salud',
+        new Date('2026-12-07T21:30:00.000Z'),
+        '2026-12-07T00:40:00.000Z'
+      );
+      assert.equal(dupStatic48h.duplicate, true, 'Anuncios no viales deben bloquearse hasta 48h aunque pasen 18h');
+      const dupStemmed = store.isDuplicate(
+        'https://unsion.tv/noticias/cristian-zamora-renunciara',
+        'Cristian Zamora anuncia que renunciará a la Alcaldía de Cuenca',
+        new Date('2026-12-07T21:30:00.000Z'),
+        '2026-12-07T13:42:23.000Z'
+      );
+      assert.equal(dupStemmed.duplicate, true, 'Variante verbal renunciará debe colisionar con renuncia');
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true });
     }

@@ -53,22 +53,6 @@
     },
     {
       "item": {
-        "sourceId": "radar-alcalde-cuenca",
-        "sourceName": "El Telégrafo",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Cuenca",
-        "title": "Cristian Zamora no va más en la Alcaldía de Cuenca: estas fueron sus razones",
-        "link": "https://www.eltelegrafo.com.ec/noticias/locales/232/cristian-zamora-no-va-mas-en-la-alcaldia-de-cuenca-estas-fueron-sus-razones",
-        "publishedAt": "2026-12-07T06:55:00.000Z",
-        "rawSummary": "Cristian Zamora no retomará sus funciones como alcalde de Cuenca. El funcionario anunció que presentará su renuncia el próximo 17 de diciembre, fecha en la que finaliza la suspensión de sus derechos ...",
-        "publisherLabel": "El Telégrafo"
-      },
-      "queuedAt": "2026-12-07T21:29:46.872Z",
-      "localScore": 6
-    },
-    {
-      "item": {
         "sourceId": "municipio-cuenca",
         "sourceName": "Alcaldía de Cuenca",
         "sourceType": "official",
@@ -81,23 +65,6 @@
         "publisherLabel": "Alcaldía de Cuenca"
       },
       "queuedAt": "2026-12-07T21:29:46.849Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cristian Zamora anuncia que renunciará a la Alcaldía de Cuenca",
-        "link": "https://unsion.tv/noticias/cristian-zamora-anuncia-que-renunciara-a-la-alcaldia-de-cuenca/",
-        "publishedAt": "2026-12-07T13:42:23.000Z",
-        "rawSummary": "El alcalde suspendido señaló que enfrenta al menos siete patologías y que continúa bajo atención médica. Tras un fin de semana de reflexión, aseguró que tomó la decisión de renunciar al cargo. El pronunciamiento se produce a pocos días del 17 de diciembre, fecha en la que concluye la suspensión de sus derechos políticos.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/d1mY2Tc9CfA/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-07T21:29:46.863Z",
       "localScore": 4
     },
     {
@@ -130,54 +97,6 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
       "queuedAt": "2026-12-07T21:29:46.865Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "radar-alcalde-cuenca",
-        "sourceName": "Diario La Prensa Riobamba",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Cuenca",
-        "title": "Cristian Zamora, alcalde de Cuenca, anuncia su renuncia",
-        "link": "https://laprensa.com.ec/cristian-zamora-alcalde-de-cuenca-anuncia-renuncia/",
-        "publishedAt": "2026-12-07T09:22:00.000Z",
-        "rawSummary": "La renuncia de Cristian Zamora se concretaría el 17 de diciembre, cuando termine su suspensión de seis meses, debido a recomendaciones médicas.",
-        "publisherLabel": "Diario La Prensa Riobamba"
-      },
-      "queuedAt": "2026-12-07T21:29:46.867Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "radar-vicealcaldesa-cuenca",
-        "sourceName": "Metro Ecuador on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Cuenca",
-        "title": "Cristian Zamora renunciará a la alcaldía de Cuenca el mismo día que debía regresar",
-        "link": "https://www.msn.com/es-xl/noticias/otras/cristian-zamora-renunciar%C3%A1-a-la-alcald%C3%ADa-de-cuenca-el-mismo-d%C3%ADa-que-deb%C3%ADa-regresar/ar-AA2j2iBi",
-        "publishedAt": "2026-12-07T05:58:39.000Z",
-        "rawSummary": "Cristian Zamora anunció desde México que renunciará a la Alcaldía de Cuenca el 17 de diciembre de 2026 para continuar con su recuperación médica.",
-        "publisherLabel": "Metro Ecuador on MSN"
-      },
-      "queuedAt": "2026-12-07T21:29:46.874Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "radar-alcalde-cuenca",
-        "sourceName": "El Mercurio",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Cuenca",
-        "title": "¿Qué debe pasar si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca?",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/07/cristian-zamora-renuncia-alcaldia-cuenca-quepasa/",
-        "publishedAt": "2026-12-07T04:38:00.000Z",
-        "rawSummary": "Descubre qué pasa si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca y sus implicaciones para el Concejo Cantonal.",
-        "publisherLabel": "El Mercurio"
-      },
-      "queuedAt": "2026-12-07T21:29:46.875Z",
       "localScore": 4
     },
     {

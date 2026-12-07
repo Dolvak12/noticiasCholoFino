@@ -32,8 +32,11 @@ const AZUAY_PARISH_ANCHORS = [
 ];
 
 const EVENT_WINDOW_MS = 18 * 60 * 60 * 1000;
+const STATIC_EVENT_WINDOW_MS = 48 * 60 * 60 * 1000;
 const ROAD_DISRUPTION_RE =
   /\b(cierre|cerrad[oa]|deslizamiento|derrumbe|roca|socavon|bloqueo|habilitad[oa]|paso parcial|inundacion|desbordamiento)\b/i;
+const EVOLVING_INCIDENT_RE =
+  /\b(cierre|cerrad[oa]|deslizamiento|derrumbe|roca|socavon|bloqueo|habilitad[oa]|paso parcial|inundac\w*|desbord\w*|lluvia\w*|emergencia|corte de agua|apagon\w*)\b/i;
 
 function stripAccentsLower(text: string): string {
   return text
@@ -43,6 +46,8 @@ function stripAccentsLower(text: string): string {
 }
 
 function singularizeSpanishToken(token: string): string {
+  if (/^renunci\w*/.test(token)) return 'renuncia';
+  if (/^dimit\w*/.test(token)) return 'renuncia';
   if (token.length >= 5 && token.endsWith('s') && !token.endsWith('ss')) {
     return token.slice(0, -1);
   }
@@ -195,7 +200,8 @@ export class StateStore {
   isDuplicate(
     sourceUrl: string,
     title: string,
-    now: Date = new Date()
+    now: Date = new Date(),
+    incomingPublishedAt?: string
   ): { duplicate: boolean; reason?: string } {
     const h = hashUrl(sourceUrl);
     if (this.entries.some((e) => e.urlHash === h)) {
@@ -205,6 +211,8 @@ export class StateStore {
     const incomingTokens = normalizeTitleTokens(title);
     const incomingEventTokens = extractEventTokens(title);
     const nowMs = now.getTime();
+    const incomingPubMs = incomingPublishedAt ? Date.parse(incomingPublishedAt) : Number.NaN;
+    const incomingNorm = stripAccentsLower(title);
 
     for (const existing of this.entries.slice(-150)) {
       const existingTokens = normalizeTitleTokens(existing.normalizedTitle);
@@ -217,12 +225,20 @@ export class StateStore {
       }
 
       const publishedMs = Date.parse(existing.publishedAt);
-      const within18h =
+      const isEvolvingIncident =
+        EVOLVING_INCIDENT_RE.test(incomingNorm) ||
+        EVOLVING_INCIDENT_RE.test(stripAccentsLower(existing.normalizedTitle));
+      const effectiveWindowMs = isEvolvingIncident ? EVENT_WINDOW_MS : STATIC_EVENT_WINDOW_MS;
+      const withinWindow =
         Number.isFinite(publishedMs) &&
         nowMs - publishedMs >= -3600_000 &&
-        nowMs - publishedMs <= EVENT_WINDOW_MS;
+        nowMs - publishedMs <= effectiveWindowMs;
+      const sameOriginalPubWindow =
+        Number.isFinite(incomingPubMs) &&
+        Number.isFinite(publishedMs) &&
+        Math.abs(incomingPubMs - publishedMs) <= EVENT_WINDOW_MS;
 
-      if (within18h && !hasConflictingLocationAnchor(title, existing.normalizedTitle)) {
+      if ((withinWindow || sameOriginalPubWindow) && !hasConflictingLocationAnchor(title, existing.normalizedTitle)) {
         if (
           setsOverlap(extractParishAnchors(title), extractParishAnchors(existing.normalizedTitle)) &&
           ROAD_DISRUPTION_RE.test(stripAccentsLower(title)) &&
