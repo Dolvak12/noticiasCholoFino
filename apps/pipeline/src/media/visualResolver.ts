@@ -81,6 +81,11 @@ export function buildSmartVisualQueries(input: {
 
   const topicMap: Array<[RegExp, string, string]> = [
     [
+      /migrant|aeropuerto|vuelo|viajer|retorno|maleta|avion|pasajer|aduana|terminal aerea/,
+      'airport terminal passengers luggage arrival',
+      'airplane airport travel family reunion',
+    ],
+    [
       /matcha|reposteria|champagne|receta|gastronomia|pastel|panaderia|comida|restaurante/,
       'artisan pastry dessert table',
       'pastry bakery cafe kitchen',
@@ -549,6 +554,31 @@ export function isSafeIncidentMapOnlyStory(
   return SAFE_INCIDENT_MAP_ONLY_RE.test(normalized);
 }
 
+const SPATIAL_MAP_WORTHY_RE =
+  /\b(via|vias|carretera|derrumbe|inund\w*|lluvia\w*|rio|rios|puente|cierre|choque\w*|accidente\w*|molleturo|desbord\w*|incendio\w*|deslizamiento\w*|socav\w*|corte de agua|corte de luz|apagon\w*|obra vial|repaviment\w*|bacheo|tranvia|desvio\w*|trafico|congestion)\b/i;
+
+/**
+ * Returns true only for stories with concrete spatial/infrastructure context
+ * where a sector map adds real citizen utility (roads, outages, incidents, rivers).
+ */
+export function isSpatialMapWorthyStory(
+  title: string,
+  category: string,
+  summary = '',
+  locationQuery = ''
+): boolean {
+  if (isSafeIncidentMapOnlyStory(title, category, summary)) {
+    return true;
+  }
+  const normalized = `${title} ${category} ${summary} ${locationQuery}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return SPATIAL_MAP_WORTHY_RE.test(normalized);
+}
+
 /**
  * Resuelve hasta 3 apoyos visuales distintos y sin repetición perceptual para web y video:
  * 1) Fotografía institucional oficial (.gob.ec / .net.ec / .edu.ec)
@@ -704,13 +734,22 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 2. Mapa sectorial (priorizar satelital Esri como portada cuando hay emergencia/vialidad/parroquia sin foto oficial)
+  // 2. Mapa sectorial (solo en vialidad, servicios, emergencias o sucesos con utilidad espacial real)
   const satHaystack = `${input.title} ${input.category} ${input.locationQuery || ''}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
+  const allowMapVisual =
+    safeIncidentMode ||
+    isSpatialMapWorthyStory(
+      input.title,
+      input.category,
+      input.summary || '',
+      input.locationQuery || ''
+    );
   const useSatelliteMap =
-    /(via|carretera|derrumbe|inund|lluvia|rio|puente|cierre|choque|accidente|molleturo|desbord|incendio|deslizamiento|socav|corte de agua)/i.test(
+    allowMapVisual &&
+    /\b(via|vias|carretera|derrumbe|inund\w*|lluvia\w*|rio|rios|puente|cierre|choque\w*|accidente\w*|molleturo|desbord\w*|incendio\w*|deslizamiento\w*|socav\w*|corte de agua)\b/i.test(
       satHaystack
     );
 
@@ -727,7 +766,7 @@ export async function resolveVisualsForArticle(input: {
       : !hasRealPrimary || useSatelliteMap
         ? input.zone
         : undefined);
-  if (effectiveLocationQuery) {
+  if (allowMapVisual && effectiveLocationQuery) {
     const mapRes = await generateCuencaOsmMap({
       locationQuery: effectiveLocationQuery,
       slug: input.slug,
@@ -1005,8 +1044,8 @@ export async function resolveVisualsForArticle(input: {
   }
   }
 
-  // 5. Respaldo final: mapa si existía o placa editorial tipográfica única Satori
-  if (!hasRealPrimary && mapWebAbsPath && existsSync(mapWebAbsPath)) {
+  // 5. Respaldo final: mapa solo si tiene utilidad espacial, o placa editorial tipográfica única Satori
+  if (!hasRealPrimary && allowMapVisual && mapWebAbsPath && existsSync(mapWebAbsPath)) {
     copyFileSync(mapWebAbsPath, targetCover);
     primaryPhotoPath = targetCover;
     hasRealPrimary = true;
