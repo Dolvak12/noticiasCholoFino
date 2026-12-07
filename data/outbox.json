@@ -593,5 +593,36 @@
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
     "updatedAt": "2026-12-07T15:26:49.664Z"
+  },
+  {
+    "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado/",
+    "mode": "video",
+    "title": "Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado",
+    "caption": "Fiscalía ejecuta allanamientos en el Cuerpo de Bomberos de Cañar por presunto peculado. Dos personas fueron detenidas tras una investigación iniciada en 2024 por contratos al margen de Compras Públicas que sumarían un perjuicio de 300.000 dólares. ¿Qué medidas deben adoptar los cantones para evitar irregularidades en sus entidades públicas?",
+    "tags": [
+      "cañar",
+      "cuerpo de bomberos",
+      "fiscalía general del estado",
+      "peculado",
+      "contratación pública"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-story.jpg",
+    "id": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T18:16:11.451Z",
+    "updatedAt": "2026-12-07T18:16:11.451Z"
   }
 ]
