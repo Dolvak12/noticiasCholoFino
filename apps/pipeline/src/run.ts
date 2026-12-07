@@ -24,7 +24,10 @@ import {
   enforcePipelinePublicationPolicy,
   loadPublishedIndexEntries,
 } from './editorial/gate.js';
-import { resolveVisualsForArticle } from './media/visualResolver.js';
+import {
+  isSafeIncidentMapOnlyStory,
+  resolveVisualsForArticle,
+} from './media/visualResolver.js';
 import { offloadArticleMediaToR2 } from './media/r2Storage.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
@@ -280,7 +283,10 @@ async function main() {
           slug,
           title: rewritten.title,
           hook: rewritten.videoScript.hook,
+          coverTitle: rewritten.videoScript.coverTitle,
+          closingQuestion: rewritten.videoScript.closingQuestion,
           narration: rewritten.videoScript.narration,
+          visualQueries: rewritten.videoScript.visualQueries,
           keyPoints: rewritten.keyPoints,
           factBox: rewritten.factBox,
           categoryLabel,
@@ -291,6 +297,11 @@ async function main() {
           secondaryPhotoPath: visuals.secondaryPhotoPath,
           tertiaryPhotoPath: visuals.tertiaryPhotoPath,
           featuredPerson: visuals.featuredPerson,
+          safeIncidentMode: isSafeIncidentMapOnlyStory(
+            rewritten.title,
+            rewritten.category,
+            rewritten.summary
+          ),
         });
         generatedVideoPath = videoRes.videoAbsolutePath;
         console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);

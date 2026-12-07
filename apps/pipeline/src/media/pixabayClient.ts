@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export interface PixabayCandidate {
@@ -6,6 +6,13 @@ export interface PixabayCandidate {
   creditLabel: string;
   dedupKey: string;
   tags: string;
+}
+
+export interface PixabayVideoCandidate {
+  path: string;
+  tags: string;
+  duration: number;
+  pageURL?: string;
 }
 
 interface PixabayCacheEntry {
@@ -215,5 +222,95 @@ export async function fetchPixabayPhotos(options: {
     return hits.filter((h) => !isOffTopicStockCandidate(h.tags, options.articleTitle || ''));
   } catch {
     return [];
+  }
+}
+
+/**
+ * Busca y descarga un clip MP4 corto libre de derechos en Pixabay Videos para usarlo como B-Roll real,
+ * descartando etiquetas fuera de tema y manteniendo límite de tamaño apto para ARM VPS.
+ */
+export async function fetchPixabayVideoClip(options: {
+  apiKey?: string;
+  query: string;
+  articleTitle: string;
+  outMp4Path: string;
+  minDurationSec?: number;
+  maxSizeBytes?: number;
+}): Promise<PixabayVideoCandidate | null> {
+  const apiKey = (options.apiKey || process.env.PIXABAY_API_KEY || '').trim();
+  const q = clampPixabayQuery(options.query);
+  if (!apiKey || !q) return null;
+
+  const minDur = options.minDurationSec ?? 4;
+  const maxBytes = options.maxSizeBytes ?? 15 * 1024 * 1024;
+
+  try {
+    const params = new URLSearchParams({
+      key: apiKey,
+      q,
+      lang: 'en',
+      video_type: 'film',
+      safesearch: 'true',
+      order: 'popular',
+      per_page: '10',
+    });
+
+    const res = await fetch(`https://pixabay.com/api/videos/?${params.toString()}`, {
+      signal: AbortSignal.timeout(8000),
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      hits?: Array<{
+        id?: number;
+        pageURL?: string;
+        tags?: string;
+        duration?: number;
+        videos?: {
+          small?: { url?: string; width?: number; height?: number; size?: number };
+          medium?: { url?: string; width?: number; height?: number; size?: number };
+        };
+      }>;
+    };
+
+    for (const hit of data.hits || []) {
+      const tags = (hit.tags || '').trim();
+      const duration = Number(hit.duration || 0);
+      if (duration < minDur) continue;
+      if (isOffTopicStockCandidate(tags, options.articleTitle)) continue;
+
+      const variants = [hit.videos?.small, hit.videos?.medium].filter(Boolean) as Array<{
+        url?: string;
+        size?: number;
+      }>;
+      const chosen = variants.find((v) => {
+        const u = (v.url || '').trim();
+        const s = Number(v.size || 0);
+        return u.startsWith('https://') && (s === 0 || s <= maxBytes);
+      });
+      if (!chosen?.url) continue;
+
+      const dl = await fetch(chosen.url, { signal: AbortSignal.timeout(12000) });
+      if (!dl.ok) continue;
+      const buf = Buffer.from(await dl.arrayBuffer());
+      if (buf.length < 40_000 || buf.length > maxBytes) continue;
+
+      writeFileSync(options.outMp4Path, buf);
+      if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
+        continue;
+      }
+
+      return {
+        path: options.outMp4Path,
+        tags,
+        duration,
+        pageURL: hit.pageURL,
+      };
+    }
+
+    return null;
+  } catch {
+    return null;
   }
 }

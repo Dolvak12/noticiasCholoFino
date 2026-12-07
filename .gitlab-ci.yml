@@ -83,7 +83,7 @@ cholofino_video_newsroom:
       else
         echo "Sin noticias nuevas para subir a GitHub en este ciclo."
       fi
-    - npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
+    - 'npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"'
     - |
       git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
       if ! git diff --staged --quiet; then
