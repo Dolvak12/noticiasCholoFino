@@ -1,0 +1,192 @@
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, it } from 'node:test';
+import sharp from 'sharp';
+import { enforcePipelinePublicationPolicy } from '../editorial/gate.js';
+import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from '../media/visualResolver.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '../../../..');
+
+describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () => {
+  it('flags accidents, robberies, and crime alerts for map-only safe mode while leaving normal news untouched', () => {
+    assert.equal(
+      isSafeIncidentMapOnlyStory(
+        'Choque múltiple en la avenida Ordóñez Lasso deja congestión vehicular',
+        'actualidad',
+        'Agentes de la EMOV atienden el siniestro vial.'
+      ),
+      true
+    );
+    assert.equal(
+      isSafeIncidentMapOnlyStory(
+        'Ciudadano reporta presunto asalto cerca del sector Feria Libre en Cuenca',
+        'actualidad',
+        'La Policía Nacional inició un operativo preventivo en la zona.'
+      ),
+      true
+    );
+    assert.equal(
+      isSafeIncidentMapOnlyStory(
+        'ETAPA mejora planta de agua potable en Sayausí',
+        'actualidad',
+        'La obra beneficiará a 12 barrios de Cuenca.'
+      ),
+      false
+    );
+  });
+
+  it('never downloads official photos, stock, portraits, or AI visuals on safe-incident stories', async () => {
+    const tmpRoot = join(tmpdir(), `cholofino-safe-inc-${Date.now()}`);
+    const webPublicDir = resolve(tmpRoot, 'apps/web/public');
+    mkdirSync(webPublicDir, { recursive: true });
+    mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
+    writeFileSync(resolve(tmpRoot, 'data/used-images.json'), '[]\n', 'utf-8');
+
+    const tilePng = await sharp({
+      create: { width: 256, height: 256, channels: 3, background: { r: 64, g: 92, b: 128 } },
+    })
+      .png()
+      .toBuffer();
+
+    const fetchedUrls: string[] = [];
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: string | URL | Request) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      fetchedUrls.push(url);
+
+      if (url.includes('nominatim.openstreetmap.org')) {
+        return new Response(
+          JSON.stringify([{ lat: '-2.8974', lon: '-79.0045', display_name: 'Av. Ordóñez Lasso, Cuenca, Azuay, Ecuador' }]),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url.includes('arcgisonline.com') || url.includes('tile.openstreetmap.org')) {
+        return new Response(new Uint8Array(tilePng), {
+          status: 200,
+          headers: { 'content-type': 'image/png' },
+        });
+      }
+      return new Response('unexpected external image/stock call', { status: 500 });
+    }) as typeof fetch;
+
+    try {
+      const visuals = await resolveVisualsForArticle({
+        slug: '2026-12-06-choque-ordonez-lasso',
+        category: 'actualidad',
+        zone: 'Cuenca',
+        title: 'Choque vehicular en la avenida Ordóñez Lasso genera desvío de tránsito',
+        summary: 'Reportan presunto asalto previo y congestión atendida por agentes civiles.',
+        sourceName: 'Policía Nacional / EMOV EP',
+        tags: ['cuenca', 'transito'],
+        featuredPeople: ['Daniel Noboa'],
+        officialImageUrl: 'https://www.policia.gob.ec/wp-content/uploads/detenido-rostro.jpg',
+        officialImageUrls: ['https://www.policia.gob.ec/wp-content/uploads/sospechoso-2.jpg'],
+        locationQuery: 'Avenida Ordóñez Lasso, Cuenca',
+        webPublicDir,
+        repoRoot: tmpRoot,
+        dryRun: true,
+      });
+
+      assert.equal(existsSync(visuals.primaryPhotoPath), true);
+      assert.equal(existsSync(visuals.secondaryPhotoPath), true);
+      assert.equal(existsSync(visuals.tertiaryPhotoPath), true);
+      assert.equal(visuals.featuredPerson, undefined);
+      assert.equal(
+        fetchedUrls.some((u) => u.includes('policia.gob.ec')),
+        false,
+        'No debe descargar fotos policiales/oficiales en modo seguro'
+      );
+      assert.equal(
+        fetchedUrls.some((u) => u.includes('pixabay.com') || u.includes('pexels.com') || u.includes('wikimedia.org')),
+        false,
+        'No debe consultar stock ni retratos en modo seguro'
+      );
+      assert.equal(
+        fetchedUrls.some((u) => u.includes('api.cloudflare.com')),
+        false,
+        'No debe generar imágenes IA en modo seguro'
+      );
+    } finally {
+      globalThis.fetch = origFetch;
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it('allows safe incident auto-publishing by default up to 9/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
+    const tmpRoot = join(tmpdir(), `cholofino-gate-9-${Date.now()}`);
+    mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
+    const prevAllow = process.env.ALLOW_AUTO_CRIME_PUBLISH;
+    const prevMax = process.env.MAX_DAILY_ARTICLES;
+    delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
+    delete process.env.MAX_DAILY_ARTICLES;
+
+    try {
+      const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(
+        new Date()
+      );
+      const eightToday = Array.from({ length: 8 }, (_, idx) => ({
+        slug: `${todayEc}-nota-${idx + 1}`,
+        publishedAt: new Date().toISOString(),
+      }));
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(eightToday), 'utf-8');
+
+      const allowedNine = await enforcePipelinePublicationPolicy({
+        repoRoot: tmpRoot,
+        slug: `${todayEc}-asalto-feria-libre`,
+        title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
+        summary: 'Uniformados desplegaron operativo sin novedad mayor en la zona.',
+        sourceName: 'Policía Nacional',
+        dryRun: true,
+      });
+      assert.equal(allowedNine.allowed, true);
+      assert.equal(allowedNine.maxDaily, 9);
+
+      process.env.ALLOW_AUTO_CRIME_PUBLISH = 'false';
+      const killedSwitch = await enforcePipelinePublicationPolicy({
+        repoRoot: tmpRoot,
+        slug: `${todayEc}-asalto-feria-libre-2`,
+        title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
+        summary: 'Uniformados desplegaron operativo.',
+        sourceName: 'Policía Nacional',
+        dryRun: true,
+      });
+      assert.equal(killedSwitch.allowed, false);
+      assert.equal(killedSwitch.reason, 'crime_review_required');
+
+      delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
+      const nineToday = [
+        ...eightToday,
+        { slug: `${todayEc}-nota-9`, publishedAt: new Date().toISOString() },
+      ];
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(nineToday), 'utf-8');
+      const tenthBlocked = await enforcePipelinePublicationPolicy({
+        repoRoot: tmpRoot,
+        slug: `${todayEc}-nota-10`,
+        title: 'ETAPA habilita reservorio en Cuenca',
+        summary: 'Obra hidrosanitaria.',
+        sourceName: 'ETAPA EP',
+        dryRun: false,
+      });
+      assert.equal(tenthBlocked.allowed, false);
+      assert.equal(tenthBlocked.reason, 'daily_limit_reached');
+    } finally {
+      if (prevAllow === undefined) delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
+      else process.env.ALLOW_AUTO_CRIME_PUBLISH = prevAllow;
+      if (prevMax === undefined) delete process.env.MAX_DAILY_ARTICLES;
+      else process.env.MAX_DAILY_ARTICLES = prevMax;
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it('configures 1h15m-1h25m active cadence and 30-min empty-cycle retry in scripts/worker-loop.sh', () => {
+    const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
+    assert.ok(loopSrc.includes('STEP_BASE=4500'));
+    assert.ok(loopSrc.includes('STEP_BASE=5100'));
+    assert.ok(loopSrc.includes('STEP_BASE=1800'));
+    assert.ok(loopSrc.includes('CYCLE_PUBLISHED=1'));
+  });
+});

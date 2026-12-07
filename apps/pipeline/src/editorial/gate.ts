@@ -89,7 +89,7 @@ export async function enforcePipelinePublicationPolicy(input: {
 
   const maxDailyArticles = Math.max(
     1,
-    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '6', 10)
+    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '9', 10)
   );
 
   const policy = evaluatePublicationPolicy({
@@ -97,7 +97,7 @@ export async function enforcePipelinePublicationPolicy(input: {
     summary: input.summary,
     indexEntries: effectiveEntries,
     maxDailyArticles,
-    allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true',
+    allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH !== 'false',
     forceDailyLimit: Boolean(input.dryRun) || process.env.FORCE_DAILY_LIMIT === 'true',
   });
 

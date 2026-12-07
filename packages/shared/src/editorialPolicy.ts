@@ -90,7 +90,7 @@ export function countPublishedTodayInIndex(
 export function evaluatePublicationPolicy(
   input: PublicationPolicyInput
 ): PublicationPolicyResult {
-  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 6) || 6);
+  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 9) || 9);
   const publishedToday = countPublishedTodayInIndex(input.indexEntries, input.now);
 
   if (!input.forceDailyLimit && publishedToday >= maxDaily) {
