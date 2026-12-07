@@ -115,6 +115,8 @@ async function main() {
     secondaryPhotoPath: visuals.secondaryPhotoPath,
     tertiaryPhotoPath: visuals.tertiaryPhotoPath,
     featuredPerson: visuals.featuredPerson,
+    locationLabel: visuals.locationLabel || fm.locationLabel,
+    allowThematicBroll: visuals.allowThematicBroll,
     safeIncidentMode: isSafeIncidentMapOnlyStory(fm.title, fm.category, fm.summary),
     primaryIsTextPlate: visuals.primaryIsTextPlate,
     voice: args.voice,

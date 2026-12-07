@@ -222,6 +222,7 @@ async function main() {
         hook: rewritten.videoScript.hook,
         narration: rewritten.videoScript.narration,
         keyPoints: rewritten.keyPoints,
+        factBox: rewritten.factBox,
         categoryLabel,
         zone: rewritten.zone,
         badge: rewritten.badge,
@@ -230,6 +231,8 @@ async function main() {
         secondaryPhotoPath: visuals.secondaryPhotoPath,
         tertiaryPhotoPath: visuals.tertiaryPhotoPath,
         featuredPerson: visuals.featuredPerson,
+        locationLabel: visuals.locationLabel,
+        allowThematicBroll: visuals.allowThematicBroll,
         safeIncidentMode: isSafeIncidentMapOnlyStory(
           rewritten.title,
           rewritten.category,

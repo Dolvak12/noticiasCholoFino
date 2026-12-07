@@ -12,6 +12,12 @@ import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
 import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
 import { hashUrl, StateStore } from './store/stateStore.js';
+import {
+  loadEditorialQueue,
+  mergeFreshAndQueuedItems,
+  saveEditorialQueue,
+  type QueuedEditorialItem,
+} from './store/editorialQueue.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import {
@@ -111,24 +117,27 @@ async function main() {
     }
   }
 
+  const queuedPool = loadEditorialQueue(REPO_ROOT);
+  const mergedPool = mergeFreshAndQueuedItems(rawPool, queuedPool);
+  if (queuedPool.length > 0) {
+    console.log(`[Cola Editorial] Cargadas ${queuedPool.length} notas en espera para sostener constancia.`);
+  }
+
   // Agrupar despachos de distintas fuentes que cubran el mismo hecho
-  const clusters = clusterRawItems(rawPool);
+  const clusters = clusterRawItems(mergedPool);
 
   let publishedCount = 0;
   let nationalPublishedCount = 0;
   let quarantinedCount = 0;
   let skippedDupCount = 0;
+  const deferredQueue: QueuedEditorialItem[] = [];
 
   for (const cluster of clusters) {
-    if (publishedCount >= args.limit) break;
-    if (
+    const limitReachedForRun = publishedCount >= args.limit;
+    const dailyCapReachedForRun =
       !args.dryRun &&
       process.env.FORCE_DAILY_LIMIT !== 'true' &&
-      publishedTodayEc + publishedCount >= maxDailyArticles
-    ) {
-      console.log(`[Ritmo diario] Límite diario (${maxDailyArticles}) alcanzado en esta corrida.`);
-      break;
-    }
+      publishedTodayEc + publishedCount >= maxDailyArticles;
 
     const raw = cluster.primary;
     const ageDays = (Date.now() - new Date(raw.publishedAt).getTime()) / (1000 * 60 * 60 * 24);
@@ -138,19 +147,36 @@ async function main() {
 
     const geoCheck = isCuencaAzuayOrHighImpact(raw);
     if (!geoCheck.accepted) {
-      console.log(`[Filtro Cuenca/Azuay] Omitida (${geoCheck.reason}): ${raw.title}`);
-      continue;
-    }
-
-    const isLocalAzuay = geoCheck.localScore >= 2;
-    if (!isLocalAzuay && nationalPublishedCount >= 1) {
-      console.log(`[Cuota 80%+ Local] Límite nacional por corrida alcanzado, omitiendo: ${raw.title}`);
+      if (!limitReachedForRun && !dailyCapReachedForRun) {
+        console.log(`[Filtro Cuenca/Azuay] Omitida (${geoCheck.reason}): ${raw.title}`);
+      }
       continue;
     }
 
     const dup = store.isDuplicate(raw.link, raw.title);
     if (dup.duplicate) {
       skippedDupCount++;
+      continue;
+    }
+
+    if (limitReachedForRun || dailyCapReachedForRun) {
+      deferredQueue.push({
+        item: raw,
+        queuedAt: new Date().toISOString(),
+        localScore: geoCheck.localScore,
+      });
+      if (deferredQueue.length >= 12) {
+        if (dailyCapReachedForRun) {
+          console.log(`[Ritmo diario] Límite diario (${maxDailyArticles}) alcanzado en esta corrida.`);
+        }
+        break;
+      }
+      continue;
+    }
+
+    const isLocalAzuay = geoCheck.localScore >= 2;
+    if (!isLocalAzuay && nationalPublishedCount >= 1) {
+      console.log(`[Cuota 80%+ Local] Límite nacional por corrida alcanzado, omitiendo: ${raw.title}`);
       continue;
     }
 
@@ -299,6 +325,8 @@ async function main() {
           secondaryPhotoPath: visuals.secondaryPhotoPath,
           tertiaryPhotoPath: visuals.tertiaryPhotoPath,
           featuredPerson: visuals.featuredPerson,
+          locationLabel: visuals.locationLabel,
+          allowThematicBroll: visuals.allowThematicBroll,
           safeIncidentMode: isSafeIncidentMapOnlyStory(
             rewritten.title,
             rewritten.category,
@@ -554,10 +582,13 @@ async function main() {
     }
   }
 
-  if (!args.dryRun && publishedCount > 0) {
-    store.save();
-    if (process.env.DEFER_SEO_PING !== 'true') {
-      await pingWebSubHub(siteUrl);
+  if (!args.dryRun) {
+    saveEditorialQueue(REPO_ROOT, deferredQueue, 12);
+    if (publishedCount > 0) {
+      store.save();
+      if (process.env.DEFER_SEO_PING !== 'true') {
+        await pingWebSubHub(siteUrl);
+      }
     }
   }
 

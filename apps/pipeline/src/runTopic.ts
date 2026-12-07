@@ -193,6 +193,8 @@ async function main() {
       secondaryPhotoPath: visuals.secondaryPhotoPath,
       tertiaryPhotoPath: visuals.tertiaryPhotoPath,
       featuredPerson: visuals.featuredPerson,
+      locationLabel: visuals.locationLabel,
+      allowThematicBroll: visuals.allowThematicBroll,
       safeIncidentMode: isSafeIncidentMapOnlyStory(
         rewritten.title,
         rewritten.category,

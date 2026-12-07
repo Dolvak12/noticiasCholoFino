@@ -35,9 +35,9 @@ additionalSources:
   - name: Metro Ecuador
     url: https://www.metroecuador.com.ec/noticias/2026/12/07/dos-detenidos-por-presunto-peculado-en-el-cuerpo-de-bomberos-de-canar/
 imageCredit: "Mapa sectorial: Cañar, Ecuador (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: El Mercurio / Metro Ecuador"
-facebookVideoUrl: https://www.facebook.com/reel/1545313767619474/
+facebookVideoUrl: https://www.facebook.com/reel/1127603516743472/
 videoPublished: true
-fbPostId: "1545313767619474"
+fbPostId: "1127603516743472"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado.mp3
 tags:
   - cañar

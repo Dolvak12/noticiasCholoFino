@@ -29,6 +29,7 @@ export interface ResolvedVisuals {
   tertiaryPhotoPath: string;
   videoPrimaryPhotoPath?: string;
   primaryIsTextPlate?: boolean;
+  allowThematicBroll?: boolean;
   imageCredit: string;
   mapImageRelativePath?: string;
   locationLabel?: string;
@@ -189,9 +190,18 @@ export function buildSmartVisualQueries(input: {
       'school library study desk',
     ],
     [
-      /fiscalia|peculado|contraloria|juez|juzgado|tribunal|corrupcion|bomberos|allanamiento/,
-      'courthouse justice building architecture',
-      'fire station emergency building exterior',
+      /bombero|cuerpo de bomberos|camion de bomberos/,
+      /(fiscalia|peculado|contralor|allana|corrupcion|cohecho|audiencia|juez)/.test(titleNorm)
+        ? 'firefighter helmet uniform portrait dark'
+        : 'firefighter fire hose rescue helmet',
+      /(fiscalia|peculado|contralor|allana|corrupcion|cohecho|audiencia|juez)/.test(titleNorm)
+        ? 'justice gavel legal documents office'
+        : 'firefighter protective gear rescue',
+    ],
+    [
+      /fiscalia|peculado|contraloria|juez|juzgado|tribunal|corrupcion|cohecho|allanamiento/,
+      'justice gavel legal documents office',
+      'courthouse justice architecture',
     ],
     [
       /seguridad|policia|ecu.?911|delito|extorsion|operativo/,
@@ -673,6 +683,31 @@ export function isWeatherOrInfraEmergency(title: string, summary = ''): boolean 
   return WEATHER_OR_INFRA_EMERGENCY_RE.test(norm);
 }
 
+const VIOLENT_OR_STREET_INCIDENT_RE =
+  /\b(homicid\w*|asesin\w*|sicariat\w*|femicid\w*|violac\w*|cadaver\w*|fallec\w*|muert\w*|herid\w*|balacer\w*|secuestr\w*|extorsion\w*|asalt\w*|robo[s]?|robaron|choque[s]?|colision\w*|volcamiento\w*|atropell\w*|accidente[s]?\s+de\s+transito|siniestro[s]?\s+vial\w*|narcotraf\w*|arma[sd]?)\b/i;
+
+const INSTITUTIONAL_JUDICIAL_RE =
+  /\b(peculado|contralori\w*|contratacion publica|corrupcion|cohecho|concusion|malversac\w*|enriquecimiento ilicito|auditoria|juicio politico|irregularidades|cuerpo de bomberos|consejo de la judicatura|fiscalia\b.*\b(allana|peculado|contralor|bomberos|municipio|prefectura|alcaldia|contrato|irregularidad))\b/i;
+
+/**
+ * Two-tier safe mode classifier:
+ * institutional/public-accountability investigations (peculado, Contraloría, Bomberos audits)
+ * keep suspect portraits and synthetic AI blocked, while allowing Vision-QA-verified
+ * thematic architecture/institution photography and B-Roll alongside the sector map.
+ */
+export function isInstitutionalJudicialStory(title: string, summary = ''): boolean {
+  const norm = `${title} ${summary}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (VIOLENT_OR_STREET_INCIDENT_RE.test(norm)) {
+    return false;
+  }
+  return INSTITUTIONAL_JUDICIAL_RE.test(norm);
+}
+
 /**
  * Resuelve hasta 3 apoyos visuales distintos y sin repetición perceptual para web y video:
  * 1) Fotografía institucional oficial (.gob.ec / .net.ec / .edu.ec)
@@ -729,19 +764,32 @@ export async function resolveVisualsForArticle(input: {
     input.category,
     input.summary || ''
   );
-  if (safeIncidentMode) {
+  const institutionalJudicial =
+    safeIncidentMode && isInstitutionalJudicialStory(input.title, input.summary || '');
+  const strictMapOnlySafeMode = safeIncidentMode && !institutionalJudicial;
+  if (strictMapOnlySafeMode) {
     console.log(
-      '[VisualResolver] Modo seguro activado (sucesos/choques/seguridad): solo mapa sectorial y placa preventiva sin rostros ni fotos sensibles.'
+      '[VisualResolver] Modo seguro estricto (sucesos/choques/seguridad): solo mapa sectorial y placa preventiva sin rostros ni stock.'
+    );
+  } else if (institutionalJudicial) {
+    console.log(
+      '[VisualResolver] Modo judicial institucional: sin rostros/IA, con fotos temáticas verificadas y mapa sectorial.'
     );
   }
 
-  // 1. Galería institucional oficial si existe y no fue usada recientemente (omitida en incidentes sensibles)
-  const officialPool = safeIncidentMode
+  // 1. Galería institucional oficial si existe y no fue usada recientemente (sin policia.gob.ec en incidentes/judiciales)
+  const officialPool = strictMapOnlySafeMode
     ? []
     : Array.from(
         new Set(
           [input.officialImageUrl, ...(input.officialImageUrls || [])].filter(
-            (u): u is string => Boolean(u && isOfficialUrl(u) && !usedSet.has(u))
+            (u): u is string =>
+              Boolean(
+                u &&
+                  isOfficialUrl(u) &&
+                  !usedSet.has(u) &&
+                  (!safeIncidentMode || !/policia\.gob\.ec/i.test(u))
+              )
           )
         )
       );
@@ -924,12 +972,19 @@ export async function resolveVisualsForArticle(input: {
       generatedMapAbsPath = mapRes.videoMapAbsolutePath;
       mapWebAbsPath = mapRes.webMapAbsolutePath;
       mapAttrLabel = (mapRes.mapAttribution || 'OpenStreetMap').replace(/^©\s*/, '');
-      if (!safeIncidentMode && !hasRealTertiary) {
+      if (!strictMapOnlySafeMode && !institutionalJudicial && !hasRealTertiary) {
         tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
         hasRealTertiary = true;
       }
+      if (institutionalJudicial && !hasRealSecondary && existsSync(mapRes.videoMapAbsolutePath)) {
+        copyFileSync(mapRes.videoMapAbsolutePath, secTempPath);
+        secondaryPhotoPath = secTempPath;
+        hasRealSecondary = true;
+      }
       const preferMapAsCover =
-        safeIncidentMode || isHardNewsSensitiveForAi(input.title, input.category) || useSatelliteMap;
+        strictMapOnlySafeMode ||
+        (safeIncidentMode ? false : isHardNewsSensitiveForAi(input.title, input.category)) ||
+        useSatelliteMap;
       if (!hasRealPrimary && preferMapAsCover && existsSync(mapRes.webMapAbsolutePath)) {
         copyFileSync(mapRes.webMapAbsolutePath, targetCover);
         primaryPhotoPath = targetCover;
@@ -943,7 +998,7 @@ export async function resolveVisualsForArticle(input: {
       }
     }
 
-    if (safeIncidentMode) {
+    if (strictMapOnlySafeMode) {
       if (!hasRealSecondary) {
         const osmRes = await generateCuencaOsmMap({
           locationQuery: effectiveLocationQuery,
@@ -981,7 +1036,7 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  if (!safeIncidentMode) {
+  if (!strictMapOnlySafeMode) {
   // 3. Pool temático limpio: Pixabay (con filtro anti-fauna/iglesia), Pexels y Wikimedia (solo geosearch en infraestructura real)
   const { stockQueries, commonsQueries } = buildSmartVisualQueries({
     title: input.title,
@@ -1038,13 +1093,13 @@ export async function resolveVisualsForArticle(input: {
   ]);
 
   const openStockCandidates: CandidatePhoto[] = [
-    ...pixabayEn1,
-    ...pixabayEn2,
-    ...pexels1,
-    ...geoCommons,
-    ...pixabayAlt,
-    ...commons1,
-    ...commons2,
+    ...pixabayEn1.slice(0, 6),
+    ...pixabayEn2.slice(0, 6),
+    ...pexels1.slice(0, 4),
+    ...geoCommons.slice(0, 4),
+    ...pixabayAlt.slice(0, 3),
+    ...commons1.slice(0, 3),
+    ...commons2.slice(0, 3),
   ];
 
   // Si todas las fotos iniciales ya estaban usadas, pedir página 2 de Pixabay antes de caer a IA/placa
@@ -1060,15 +1115,19 @@ export async function resolveVisualsForArticle(input: {
       repoRoot: input.repoRoot,
       articleTitle: input.title,
     });
-    openStockCandidates.push(...pixabayPage2);
+    openStockCandidates.push(...pixabayPage2.slice(0, 6));
   }
 
   const relevanceInput = { title: input.title, category: input.category };
+  const MAX_STOCK_VISION_CANDIDATES = 18;
+  let checkedStockCount = 0;
 
   for (const cand of openStockCandidates) {
     if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    if (checkedStockCount >= MAX_STOCK_VISION_CANDIDATES) break;
     const dedupKey = cand.dedupKey || cand.url;
     if (usedSet.has(dedupKey) || usedSet.has(cand.url)) continue;
+    checkedStockCount += 1;
 
     if (!hasRealPrimary) {
       const res = await downloadAndValidatePhoto(
@@ -1122,7 +1181,8 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 4. Ilustración editorial IA al momento (Cloudflare Workers AI + ángulos distintos para escena 2 y 3)
+  // 4. Ilustración editorial IA al momento (Cloudflare Workers AI + ángulos distintos para escena 2 y 3 — bloqueada en todo incidente/judicial)
+  if (!safeIncidentMode) {
   if (!hasRealPrimary) {
     const aiRes = await generateAiEditorialImage({
       outPath: targetCover,
@@ -1188,6 +1248,7 @@ export async function resolveVisualsForArticle(input: {
         ...(aiTert.dhash ? { dhash: aiTert.dhash } : {}),
       });
     }
+  }
   }
   }
 
@@ -1270,10 +1331,25 @@ export async function resolveVisualsForArticle(input: {
           : primaryPhotoPath;
   }
   if (!hasRealTertiary) {
-    tertiaryPhotoPath =
-      generatedMapAbsPath && existsSync(generatedMapAbsPath)
-        ? generatedMapAbsPath
-        : secondaryPhotoPath;
+    if (safeIncidentMode) {
+      await generateCleanEditorialBackdrop({
+        outPath: tertTempPath,
+        category: input.category,
+        width: 1080,
+        height: 1920,
+        variant: 'grid',
+      });
+      if (existsSync(tertTempPath)) {
+        tertiaryPhotoPath = tertTempPath;
+        hasRealTertiary = true;
+      }
+    }
+    if (!hasRealTertiary) {
+      tertiaryPhotoPath =
+        generatedMapAbsPath && existsSync(generatedMapAbsPath)
+          ? generatedMapAbsPath
+          : secondaryPhotoPath;
+    }
   }
 
   if (!input.dryRun && newlyUsedEntries.length > 0) {
@@ -1286,6 +1362,7 @@ export async function resolveVisualsForArticle(input: {
     tertiaryPhotoPath,
     ...(videoPrimaryPhotoPath ? { videoPrimaryPhotoPath } : {}),
     ...(primaryIsTextPlate ? { primaryIsTextPlate: true } : {}),
+    ...(!strictMapOnlySafeMode ? { allowThematicBroll: true } : {}),
     imageCredit: credit,
     mapImageRelativePath,
     locationLabel,

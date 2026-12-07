@@ -279,6 +279,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       narration: parsed.videoScript.narration,
       visualQueries: parsed.videoScript.visualQueries,
       keyPoints: parsed.keyPoints,
+      factBox: parsed.factBox,
       categoryLabel: CATEGORY_LABELS[parsed.category],
       zone: parsed.zone,
       badge: parsed.badge,
@@ -287,6 +288,8 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       secondaryPhotoPath: visuals.secondaryPhotoPath,
       tertiaryPhotoPath: visuals.tertiaryPhotoPath,
       featuredPerson: visuals.featuredPerson,
+      locationLabel: visuals.locationLabel,
+      allowThematicBroll: visuals.allowThematicBroll,
       safeIncidentMode: isSafeIncidentMapOnlyStory(parsed.title, parsed.category, parsed.summary),
       primaryIsTextPlate: visuals.primaryIsTextPlate,
     });
