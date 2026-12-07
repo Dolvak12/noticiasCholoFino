@@ -19,8 +19,141 @@ export interface GeocodedCuencaLocation {
 
 const geocodeCache = new Map<string, GeocodedCuencaLocation | null>();
 
+export interface KnownEcuadorCoord {
+  lat: number;
+  lon: number;
+  shortLabel: string;
+}
+
+export const ECUADOR_KNOWN_COORDS: Record<string, KnownEcuadorCoord> = {
+  cuenca: { lat: -2.9001, lon: -79.0059, shortLabel: 'Cuenca, Azuay' },
+  azuay: { lat: -3.0524, lon: -79.2395, shortLabel: 'Provincia del Azuay, Ecuador' },
+  canar: { lat: -2.5597, lon: -78.9383, shortLabel: 'Cañar, Ecuador' },
+  azogues: { lat: -2.7397, lon: -78.8486, shortLabel: 'Azogues, Cañar' },
+  biblian: { lat: -2.7117, lon: -78.8906, shortLabel: 'Biblián, Cañar' },
+  'la troncal': { lat: -2.4235, lon: -79.3397, shortLabel: 'La Troncal, Cañar' },
+  'el tambo': { lat: -2.5117, lon: -78.9267, shortLabel: 'El Tambo, Cañar' },
+  deleg: { lat: -2.7717, lon: -78.9189, shortLabel: 'Déleg, Cañar' },
+  suscal: { lat: -2.4375, lon: -79.0511, shortLabel: 'Suscal, Cañar' },
+  gualaceo: { lat: -2.8926, lon: -78.7781, shortLabel: 'Gualaceo, Azuay' },
+  paute: { lat: -2.7797, lon: -78.7606, shortLabel: 'Paute, Azuay' },
+  sigsig: { lat: -3.0497, lon: -78.795, shortLabel: 'Sígsig, Azuay' },
+  giron: { lat: -3.1603, lon: -79.1467, shortLabel: 'Girón, Azuay' },
+  'santa isabel': { lat: -3.2747, lon: -79.3161, shortLabel: 'Santa Isabel, Azuay' },
+  nabon: { lat: -3.3375, lon: -79.0664, shortLabel: 'Nabón, Azuay' },
+  ona: { lat: -3.4658, lon: -79.1525, shortLabel: 'Oña, Azuay' },
+  pucara: { lat: -3.2144, lon: -79.4686, shortLabel: 'Pucará, Azuay' },
+  chordeleg: { lat: -2.9197, lon: -78.7775, shortLabel: 'Chordeleg, Azuay' },
+  guachapala: { lat: -2.7731, lon: -78.7167, shortLabel: 'Guachapala, Azuay' },
+  'sevilla de oro': { lat: -2.7994, lon: -78.6558, shortLabel: 'Sevilla de Oro, Azuay' },
+  'el pan': { lat: -2.7942, lon: -78.6708, shortLabel: 'El Pan, Azuay' },
+  'camilo ponce enriquez': { lat: -3.0636, lon: -79.7406, shortLabel: 'Camilo Ponce Enríquez, Azuay' },
+  molleturo: { lat: -2.7747, lon: -79.4339, shortLabel: 'Molleturo, Azuay' },
+  sayausi: { lat: -2.8758, lon: -79.0692, shortLabel: 'Sayausí, Cuenca' },
+  ricaurte: { lat: -2.8628, lon: -78.9606, shortLabel: 'Ricaurte, Cuenca' },
+  banos: { lat: -2.9225, lon: -79.0672, shortLabel: 'Baños, Cuenca' },
+  turi: { lat: -2.9228, lon: -79.0119, shortLabel: 'Turi, Cuenca' },
+  tarqui: { lat: -3.0144, lon: -79.0442, shortLabel: 'Tarqui, Cuenca' },
+  cumbe: { lat: -3.0853, lon: -79.0072, shortLabel: 'Cumbe, Cuenca' },
+  loja: { lat: -3.9931, lon: -79.2042, shortLabel: 'Loja, Ecuador' },
+  machala: { lat: -3.2581, lon: -79.9554, shortLabel: 'Machala, El Oro' },
+  'el oro': { lat: -3.45, lon: -79.95, shortLabel: 'El Oro, Ecuador' },
+  macas: { lat: -2.3087, lon: -78.1114, shortLabel: 'Macas, Morona Santiago' },
+  'morona santiago': { lat: -2.3, lon: -78.1, shortLabel: 'Morona Santiago, Ecuador' },
+  zamora: { lat: -4.0669, lon: -78.9549, shortLabel: 'Zamora, Zamora Chinchipe' },
+  quito: { lat: -0.1807, lon: -78.4678, shortLabel: 'Quito, Pichincha' },
+  guayaquil: { lat: -2.171, lon: -79.9224, shortLabel: 'Guayaquil, Guayas' },
+  ambato: { lat: -1.2491, lon: -78.6167, shortLabel: 'Ambato, Tungurahua' },
+  riobamba: { lat: -1.6635, lon: -78.6546, shortLabel: 'Riobamba, Chimborazo' },
+  manta: { lat: -0.9677, lon: -80.7089, shortLabel: 'Manta, Manabí' },
+  portoviejo: { lat: -1.0546, lon: -80.4544, shortLabel: 'Portoviejo, Manabí' },
+  esmeraldas: { lat: 0.9592, lon: -79.654, shortLabel: 'Esmeraldas, Ecuador' },
+  ibarra: { lat: 0.3517, lon: -78.1223, shortLabel: 'Ibarra, Imbabura' },
+  latacunga: { lat: -0.9346, lon: -78.6155, shortLabel: 'Latacunga, Cotopaxi' },
+  'santo domingo': { lat: -0.2531, lon: -79.1754, shortLabel: 'Santo Domingo, Ecuador' },
+};
+
+const ECUADOR_EXPLICIT_GEO_RE =
+  /\b(ecuador|cuenca|azuay|quito|guayaquil|canar|azogues|biblian|la troncal|el tambo|deleg|suscal|loja|machala|el oro|macas|morona santiago|zamora|ambato|riobamba|latacunga|manta|portoviejo|esmeraldas|ibarra|santo domingo|manabi|pichincha|guayas|cotopaxi|tungurahua|chimborazo|imbabura|carchi|bolivar|los rios|santa elena|sucumbios|orellana|napo|pastaza|galapagos|gualaceo|paute|sigsig|giron|santa isabel|nabon|ona|pucara|chordeleg|guachapala|sevilla de oro|el pan|camilo ponce enriquez|molleturo)\b/i;
+
+const POI_INSTITUTION_PREFIX_RE =
+  /^(?:cuerpo de bomberos|estacion de bomberos|municipio|alcaldia|prefectura|hospital|clinica|escuela|colegio|universidad|estacion|cuartel|fiscalia|corte|mercado|terminal|oficinas|instalaciones|sector|parroquia|canton|provincia|via)\s+(?:de(?:l|\s+la|\s+los|\s+las)?\s+)?/i;
+
+function normalizeGeoText(str: string): string {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buildGeocodeQueryCandidates(locationQuery: string): string[] {
+  const cleanQuery = locationQuery.replace(/\s+/g, ' ').trim();
+  if (cleanQuery.length < 3) return [];
+
+  const norm = normalizeGeoText(cleanQuery);
+  const candidates: string[] = [];
+  const pushUnique = (q: string) => {
+    const trimmed = q.replace(/^[,\s]+|[,\s]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (trimmed.length >= 3 && !candidates.includes(trimmed)) {
+      candidates.push(trimmed);
+    }
+  };
+
+  if (/\becuador\b/.test(norm)) {
+    pushUnique(cleanQuery);
+  } else if (ECUADOR_EXPLICIT_GEO_RE.test(norm)) {
+    pushUnique(`${cleanQuery}, Ecuador`);
+  } else {
+    pushUnique(`${cleanQuery}, Cuenca, Azuay, Ecuador`);
+  }
+
+  // Fallback stripping institutional prefixes (e.g. "Cuerpo de Bomberos de Cañar" -> "Cañar, Ecuador")
+  const normNoPrefix = norm.replace(POI_INSTITUTION_PREFIX_RE, '').trim();
+  const strippedRaw =
+    normNoPrefix.length >= 3 && normNoPrefix.length < norm.length
+      ? cleanQuery.slice(cleanQuery.length - normNoPrefix.length).trim()
+      : '';
+  const commaParts = cleanQuery
+    .split(',')
+    .map((p) => p.trim())
+    .filter((p) => p.length >= 3);
+  const lastCommaToken = commaParts.length > 1 ? commaParts[commaParts.length - 1] : '';
+
+  for (const alt of [strippedRaw, lastCommaToken].filter(Boolean)) {
+    const altNorm = normalizeGeoText(alt);
+    if (/\becuador\b/.test(altNorm)) {
+      pushUnique(alt);
+    } else if (ECUADOR_EXPLICIT_GEO_RE.test(altNorm)) {
+      pushUnique(`${alt}, Ecuador`);
+    } else {
+      pushUnique(`${alt}, Azuay, Ecuador`);
+    }
+  }
+
+  return candidates;
+}
+
+function lookupOfflineEcuadorCoord(locationQuery: string): GeocodedCuencaLocation | null {
+  const norm = normalizeGeoText(locationQuery);
+  if (!norm) return null;
+
+  const keys = Object.keys(ECUADOR_KNOWN_COORDS).sort((a, b) => b.length - a.length);
+  for (const key of keys) {
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
+    if (re.test(norm)) {
+      const hit = ECUADOR_KNOWN_COORDS[key];
+      return { lat: hit.lat, lon: hit.lon, shortLabel: hit.shortLabel };
+    }
+  }
+  return null;
+}
+
 /**
- * Geocodes a Cuenca/Azuay/Ecuador location via Nominatim with in-memory memoization.
+ * Geocodes a Cuenca/Azuay/Ecuador location via Nominatim with institutional prefix stripping,
+ * nationwide Ecuador support, and deterministic offline fallback coordinates.
  */
 export async function geocodeCuencaLocation(
   locationQuery: string
@@ -33,66 +166,77 @@ export async function geocodeCuencaLocation(
     return geocodeCache.get(cacheKey) || null;
   }
 
-  const hasGeo = /cuenca|azuay|ecuador|quito|guayaquil/i.test(cleanQuery);
-  const queryWithGeo = hasGeo ? cleanQuery : `${cleanQuery}, Cuenca, Azuay, Ecuador`;
+  const candidates = buildGeocodeQueryCandidates(cleanQuery);
+  let sawNetworkError = false;
 
-  try {
-    const nomRes = await fetch(
-      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
-        queryWithGeo
-      )}&format=json&limit=1`,
-      {
-        signal: AbortSignal.timeout(7000),
-        headers: {
-          'User-Agent': BOT_USER_AGENT,
-          Accept: 'application/json',
-        },
+  for (const queryWithGeo of candidates) {
+    try {
+      const nomRes = await fetch(
+        `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
+          queryWithGeo
+        )}&format=json&limit=1`,
+        {
+          signal: AbortSignal.timeout(7000),
+          headers: {
+            'User-Agent': BOT_USER_AGENT,
+            Accept: 'application/json',
+          },
+        }
+      );
+      if (!nomRes.ok) {
+        sawNetworkError = true;
+        continue;
       }
-    );
-    if (!nomRes.ok) {
-      geocodeCache.set(cacheKey, null);
-      return null;
+
+      const results = (await nomRes.json()) as Array<{
+        lat?: string;
+        lon?: string;
+        display_name?: string;
+      }>;
+      const first = results[0];
+      if (!first?.lat || !first?.lon) {
+        continue;
+      }
+
+      const lat = Number.parseFloat(first.lat);
+      const lon = Number.parseFloat(first.lon);
+      if (
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lon) ||
+        lat < -5.2 ||
+        lat > 1.6 ||
+        lon < -81.2 ||
+        lon > -75.0
+      ) {
+        continue;
+      }
+
+      const shortLabel = (first.display_name || cleanQuery)
+        .split(',')
+        .slice(0, 2)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .join(', ')
+        .slice(0, 52);
+
+      const resolved: GeocodedCuencaLocation = { lat, lon, shortLabel };
+      geocodeCache.set(cacheKey, resolved);
+      return resolved;
+    } catch {
+      sawNetworkError = true;
     }
-
-    const results = (await nomRes.json()) as Array<{
-      lat?: string;
-      lon?: string;
-      display_name?: string;
-    }>;
-    const first = results[0];
-    if (!first?.lat || !first?.lon) {
-      geocodeCache.set(cacheKey, null);
-      return null;
-    }
-
-    const lat = Number.parseFloat(first.lat);
-    const lon = Number.parseFloat(first.lon);
-    if (
-      !Number.isFinite(lat) ||
-      !Number.isFinite(lon) ||
-      lat < -5.2 ||
-      lat > 1.6 ||
-      lon < -81.2 ||
-      lon > -75.0
-    ) {
-      geocodeCache.set(cacheKey, null);
-      return null;
-    }
-
-    const shortLabel = (first.display_name || cleanQuery)
-      .split(',')
-      .slice(0, 2)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .join(', ')
-      .slice(0, 52);
-
-    const resolved: GeocodedCuencaLocation = { lat, lon, shortLabel };
-    geocodeCache.set(cacheKey, resolved);
-    return resolved;
-  } catch {
-    return null;
   }
+
+  const offline = lookupOfflineEcuadorCoord(cleanQuery);
+  if (offline) {
+    geocodeCache.set(cacheKey, offline);
+    return offline;
+  }
+
+  if (!sawNetworkError) {
+    geocodeCache.set(cacheKey, null);
+  }
+  return null;
 }
 
 function latLonToTileFloat(lat: number, lon: number, zoom: number): { x: number; y: number } {
@@ -163,7 +307,7 @@ function resolveSmartMapZoom(cleanQuery: string): number {
     return 15;
   }
   if (
-    /(molleturo|gualaceo|paute|sigsig|giron|santa isabel|nabon|ona|pucara|chordeleg|el pan|sevilla de oro|guachapala|camilo ponce|azuay|via cuenca)/i.test(
+    /(molleturo|gualaceo|paute|sigsig|giron|santa isabel|nabon|ona|pucara|chordeleg|el pan|sevilla de oro|guachapala|camilo ponce|azuay|via cuenca|canar|azogues|biblian|la troncal|el tambo|deleg|suscal|loja|machala|el oro)/i.test(
       norm
     )
   ) {

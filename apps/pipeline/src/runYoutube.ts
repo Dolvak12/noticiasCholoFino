@@ -20,7 +20,7 @@ import {
   type YoutubeVideoEntry,
 } from './ingest/youtubeRadar.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
-import { resolveVisualsForArticle } from './media/visualResolver.js';
+import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
 import { enqueueOutboxItem } from './publish/outbox.js';
@@ -233,7 +233,9 @@ Redacta el JSON completo incluyendo "videoChapters".`;
   const visuals = await resolveVisualsForArticle({
     slug,
     category: parsed.category,
+    zone: parsed.zone,
     title: parsed.title,
+    summary: parsed.summary,
     sourceName: target.channelName,
     tags: parsed.tags,
     visualQueries: parsed.videoScript?.visualQueries,
@@ -253,6 +255,8 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     sourceName: target.channelName,
     publishedLabel: formatDateEc(target.publishedAt),
     sourcePhotoOverride: visuals.primaryPhotoPath,
+    isTextPlateCover: visuals.primaryIsTextPlate,
+    cardBackdropOverride: visuals.videoPrimaryPhotoPath,
     keyPoints: parsed.keyPoints,
     factBox: parsed.factBox,
     carouselOutDir: resolve(REPO_ROOT, 'apps/pipeline/out/tmp-carousel'),
@@ -279,10 +283,12 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       zone: parsed.zone,
       badge: parsed.badge,
       sourceName: target.channelName,
-      primaryPhotoPath: media.webCoverAbsolutePath,
+      primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
       secondaryPhotoPath: visuals.secondaryPhotoPath,
       tertiaryPhotoPath: visuals.tertiaryPhotoPath,
       featuredPerson: visuals.featuredPerson,
+      safeIncidentMode: isSafeIncidentMapOnlyStory(parsed.title, parsed.category, parsed.summary),
+      primaryIsTextPlate: visuals.primaryIsTextPlate,
     });
     generatedVideoPath = vid.videoAbsolutePath;
     if (!args.skipFb && !args.deferSocial) {

@@ -23,6 +23,8 @@ export interface MediaProvider {
     publishedLabel: string;
     preserveExistingCover?: boolean;
     sourcePhotoOverride?: string;
+    isTextPlateCover?: boolean;
+    cardBackdropOverride?: string;
     keyPoints?: string[];
     factBox?: Array<{ label: string; value: string }>;
     carouselOutDir?: string;

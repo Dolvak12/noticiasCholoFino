@@ -1,5 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { verifyImageRelevanceWithVision } from './visionQa.js';
 
 export interface PixabayCandidate {
   url: string;
@@ -236,6 +238,7 @@ export async function fetchPixabayVideoClip(options: {
   outMp4Path: string;
   minDurationSec?: number;
   maxSizeBytes?: number;
+  skipVisionQa?: boolean;
 }): Promise<PixabayVideoCandidate | null> {
   const apiKey = (options.apiKey || process.env.PIXABAY_API_KEY || '').trim();
   const q = clampPixabayQuery(options.query);
@@ -299,6 +302,54 @@ export async function fetchPixabayVideoClip(options: {
       writeFileSync(options.outMp4Path, buf);
       if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
         continue;
+      }
+
+      if (process.env.GEMINI_API_KEY?.trim() && options.skipVisionQa !== true) {
+        try {
+          const probeSec = Math.min(1.5, Math.max(0.2, duration / 3));
+          const frameBuf = execFileSync(
+            'ffmpeg',
+            [
+              '-y',
+              '-ss',
+              probeSec.toFixed(2),
+              '-i',
+              options.outMp4Path,
+              '-vframes',
+              '1',
+              '-f',
+              'image2pipe',
+              '-vcodec',
+              'mjpeg',
+              '-q:v',
+              '5',
+              'pipe:1',
+            ],
+            {
+              stdio: ['ignore', 'pipe', 'pipe'],
+              timeout: 8000,
+              maxBuffer: 5 * 1024 * 1024,
+            }
+          );
+          if (frameBuf && frameBuf.byteLength > 2000) {
+            const qa = await verifyImageRelevanceWithVision(frameBuf, {
+              title: options.articleTitle,
+              category: 'actualidad',
+              mode: 'broll',
+            });
+            if (!qa.ok) {
+              console.warn(`[Pixabay B-Roll] Clip rechazado por Vision QA (${qa.reason}): ${tags}`);
+              try {
+                unlinkSync(options.outMp4Path);
+              } catch {
+                // ignorar error de borrado temporal
+              }
+              continue;
+            }
+          }
+        } catch {
+          // Si ffmpeg o la decodificación de prueba fallan en un entorno sin codec, continuar con tags ya filtrados
+        }
       }
 
       return {

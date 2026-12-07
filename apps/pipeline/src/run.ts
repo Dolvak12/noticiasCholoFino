@@ -253,6 +253,8 @@ async function main() {
         sourceName: combinedSourceLabel,
         publishedLabel,
         sourcePhotoOverride: visuals.primaryPhotoPath,
+        isTextPlateCover: visuals.primaryIsTextPlate,
+        cardBackdropOverride: visuals.videoPrimaryPhotoPath,
         keyPoints: rewritten.keyPoints,
         factBox: rewritten.factBox,
         carouselOutDir: resolve(REPO_ROOT, 'apps/pipeline/out/tmp-carousel'),
@@ -293,7 +295,7 @@ async function main() {
           zone: rewritten.zone,
           badge: rewritten.badge,
           sourceName: combinedSourceLabel,
-          primaryPhotoPath: media.webCoverAbsolutePath,
+          primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
           secondaryPhotoPath: visuals.secondaryPhotoPath,
           tertiaryPhotoPath: visuals.tertiaryPhotoPath,
           featuredPerson: visuals.featuredPerson,
@@ -302,6 +304,7 @@ async function main() {
             rewritten.category,
             rewritten.summary
           ),
+          primaryIsTextPlate: visuals.primaryIsTextPlate,
         });
         generatedVideoPath = videoRes.videoAbsolutePath;
         console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);

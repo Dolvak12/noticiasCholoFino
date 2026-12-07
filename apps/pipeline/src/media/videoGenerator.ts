@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp, { type Sharp } from 'sharp';
+import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { fetchPixabayVideoClip } from './pixabayClient.js';
+import { auditRenderedVideoContactSheet } from './visionQa.js';
 import {
   buildAudioMixFilterGraph,
   buildDynamicAudioMixFilterGraph,
@@ -236,7 +238,9 @@ export interface VideoGenerateInput {
   tertiaryPhotoPath?: string;
   featuredPerson?: string;
   safeIncidentMode?: boolean;
+  primaryIsTextPlate?: boolean;
   enableBrollVideo?: boolean;
+  enableVideoVisualQa?: boolean;
   voice?: string;
 }
 
@@ -244,6 +248,8 @@ export interface VideoGenerateResult {
   videoAbsolutePath: string;
   durationSeconds: number;
   voice: string;
+  qaStatus?: 'passed' | 'repaired' | 'skipped' | 'failed';
+  qaNote?: string;
 }
 
 export interface LoadedFonts {
@@ -2041,15 +2047,55 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
   }
 
-  const photo1 = input.primaryPhotoPath;
+  let cleanSlot1: string | undefined;
+  let cleanSlot2: string | undefined;
+  let cleanSlot3: string | undefined;
+  if (input.primaryIsTextPlate) {
+    cleanSlot1 = resolve(workDir, 'clean_slot_1.jpg');
+    cleanSlot2 = resolve(workDir, 'clean_slot_2.jpg');
+    cleanSlot3 = resolve(workDir, 'clean_slot_3.jpg');
+    await Promise.all([
+      generateCleanEditorialBackdrop({
+        outPath: cleanSlot1,
+        category: input.categoryLabel,
+        width: 1080,
+        height: 1920,
+        variant: 'studio',
+      }),
+      generateCleanEditorialBackdrop({
+        outPath: cleanSlot2,
+        category: input.categoryLabel,
+        width: 1080,
+        height: 1920,
+        variant: 'radar',
+      }),
+      generateCleanEditorialBackdrop({
+        outPath: cleanSlot3,
+        category: input.categoryLabel,
+        width: 1080,
+        height: 1920,
+        variant: 'grid',
+      }),
+    ]);
+  }
+
+  const photo1 = cleanSlot1 && existsSync(cleanSlot1) ? cleanSlot1 : input.primaryPhotoPath;
   const photo2 =
-    input.secondaryPhotoPath && existsSync(input.secondaryPhotoPath)
+    input.secondaryPhotoPath &&
+    existsSync(input.secondaryPhotoPath) &&
+    !(input.primaryIsTextPlate && input.secondaryPhotoPath === input.primaryPhotoPath)
       ? input.secondaryPhotoPath
-      : photo1;
+      : cleanSlot2 && existsSync(cleanSlot2)
+        ? cleanSlot2
+        : photo1;
   const photo3 =
-    input.tertiaryPhotoPath && existsSync(input.tertiaryPhotoPath)
+    input.tertiaryPhotoPath &&
+    existsSync(input.tertiaryPhotoPath) &&
+    !(input.primaryIsTextPlate && input.tertiaryPhotoPath === input.primaryPhotoPath)
       ? input.tertiaryPhotoPath
-      : photo2;
+      : cleanSlot3 && existsSync(cleanSlot3)
+        ? cleanSlot3
+        : photo2;
   const photo4 = photo3 !== photo1 ? photo3 : photo2 !== photo1 ? photo2 : photo1;
 
   const pickPhotoForBeat = (slot: 1 | 2 | 3 | 4) =>
@@ -2298,7 +2344,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                                 letterSpacing: '0.05em',
                                 textTransform: 'uppercase',
                               },
-                              children: 'LEE LA NOTA COMPLETA EN EL PRIMER COMENTARIO',
+                              children: 'LEE LA NOTA COMPLETA EN EL ENLACE',
                             },
                           },
                         ],
@@ -2376,12 +2422,154 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     coverFlashOverlayFile: coverFlashName,
   });
 
-  rmSync(workDir, { recursive: true, force: true });
+  let qaStatus: VideoGenerateResult['qaStatus'] = 'skipped';
+  let qaNote: string | undefined;
+
+  if (input.enableVideoVisualQa !== false && process.env.GEMINI_API_KEY?.trim()) {
+    const qa = await auditRenderedVideoContactSheet({
+      mp4Path: outMp4Path,
+      beats: beatPlan.beats,
+      title: input.title,
+      category: input.categoryLabel,
+      zone: input.zone,
+      safeIncidentMode: input.safeIncidentMode,
+      workDir,
+    });
+
+    if (qa.skipped) {
+      qaStatus = 'skipped';
+      qaNote = qa.reason;
+    } else if (qa.ok) {
+      qaStatus = 'passed';
+      console.log(`[VideoQA] Auditoría visual aprobada (${qa.model || 'gemini'}) para ${input.slug}`);
+    } else {
+      console.warn(
+        `[VideoQA] Defecto visual detectado (${qa.defect || 'UNKNOWN'}): ${qa.reason}. Ejecutando auto-reparación autónoma...`
+      );
+
+      if (qa.defect === 'BAD_CROP') {
+        for (let i = 0; i < beatPlan.beats.length; i++) {
+          const b = beatPlan.beats[i];
+          if (b.kind !== 'photo-hook' && b.kind !== 'photo-clean' && b.kind !== 'photo-detail') {
+            continue;
+          }
+          const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
+          const w = isPan ? 1240 : 1080;
+          const h = 1920;
+          const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
+          const stripTopMapHeader =
+            Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(srcPhoto);
+          const repairedBgName = `beat_bg_repair_${i}.jpg`;
+          const repairedBgPath = resolve(workDir, repairedBgName);
+          let pipe = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
+            w,
+            h,
+            { fit: 'cover', position: 'centre' }
+          );
+          if (b.noirOpening) {
+            pipe = pipe.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
+          }
+          await pipe.jpeg({ quality: 88 }).toFile(repairedBgPath);
+          beatBgFiles[i] = repairedBgName;
+        }
+      } else {
+        const rep1 = resolve(workDir, 'repair_studio.jpg');
+        const rep2 = resolve(workDir, 'repair_radar.jpg');
+        const rep3 = resolve(workDir, 'repair_grid.jpg');
+        await Promise.all([
+          generateCleanEditorialBackdrop({
+            outPath: rep1,
+            category: input.categoryLabel,
+            width: 1240,
+            height: 1920,
+            variant: 'studio',
+          }),
+          generateCleanEditorialBackdrop({
+            outPath: rep2,
+            category: input.categoryLabel,
+            width: 1240,
+            height: 1920,
+            variant: 'radar',
+          }),
+          generateCleanEditorialBackdrop({
+            outPath: rep3,
+            category: input.categoryLabel,
+            width: 1240,
+            height: 1920,
+            variant: 'grid',
+          }),
+        ]);
+        const cleanPool = [rep1, rep2, rep3];
+        for (let i = 0; i < beatPlan.beats.length; i++) {
+          const b = beatPlan.beats[i];
+          if (
+            b.kind !== 'photo-hook' &&
+            b.kind !== 'photo-clean' &&
+            b.kind !== 'photo-detail' &&
+            b.kind !== 'photo-outro'
+          ) {
+            continue;
+          }
+          const chosenClean = cleanPool[(b.sourcePhotoSlot - 1) % cleanPool.length] || rep1;
+          const repairedBgName = `beat_bg_repair_${i}.jpg`;
+          const repairedBgPath = resolve(workDir, repairedBgName);
+          if (b.kind === 'photo-outro') {
+            await sharp(chosenClean)
+              .resize(1240, 1920, { fit: 'cover', position: 'centre' })
+              .blur(16)
+              .modulate({ brightness: 0.28, saturation: 0.85 })
+              .jpeg({ quality: 86 })
+              .toFile(repairedBgPath);
+          } else {
+            const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
+            const w = isPan ? 1240 : 1080;
+            let pipe = sharp(chosenClean).resize(w, 1920, { fit: 'cover', position: 'centre' });
+            if (b.noirOpening) {
+              pipe = pipe.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
+            }
+            await pipe.jpeg({ quality: 88 }).toFile(repairedBgPath);
+          }
+          beatBgFiles[i] = repairedBgName;
+        }
+      }
+
+      composeDynamicBeatsMp4({
+        workDir,
+        outMp4Path,
+        plan: beatPlan,
+        beatBgFiles,
+        beatOverlayFiles,
+        musicBedPath,
+        coverFlashOverlayFile: coverFlashName,
+      });
+
+      const recheck = await auditRenderedVideoContactSheet({
+        mp4Path: outMp4Path,
+        beats: beatPlan.beats,
+        title: input.title,
+        category: input.categoryLabel,
+        zone: input.zone,
+        safeIncidentMode: input.safeIncidentMode,
+        workDir,
+      });
+      qaStatus = recheck.ok ? 'repaired' : 'failed';
+      qaNote = recheck.ok ? qa.reason : recheck.reason;
+      console.log(`[VideoQA] Resultado tras auto-reparación (${qaStatus}): ${qaNote || 'OK'}`);
+    }
+  }
+
+  try {
+    rmSync(workDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 80 });
+  } catch {
+    // Mejor esfuerzo limpiando archivos temporales de video en Windows/CI
+  }
 
   return {
     videoAbsolutePath: outMp4Path,
     durationSeconds: beatPlan.totalDuration,
     voice: usedVoiceLabel,
+    qaStatus,
+    ...(qaNote ? { qaNote } : {}),
   };
 }
 
@@ -2425,6 +2613,10 @@ export async function generateArticleAudioMp3(input: {
       voiceUsed,
     };
   } finally {
-    rmSync(workDir, { recursive: true, force: true });
+    try {
+    rmSync(workDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 80 });
+  } catch {
+    // Mejor esfuerzo limpiando archivos temporales de video en Windows/CI
+  }
   }
 }

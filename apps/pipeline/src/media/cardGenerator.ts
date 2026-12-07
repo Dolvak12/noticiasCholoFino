@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import { renderCleanEditorialBackdropBuffer } from './editorialFallbackCover.js';
 import type { GeneratedMediaAssets, MediaProvider } from './provider.js';
 
 const require = createRequire(import.meta.url);
@@ -73,6 +74,8 @@ export class EditorialCardGenerator implements MediaProvider {
     publishedLabel: string;
     preserveExistingCover?: boolean;
     sourcePhotoOverride?: string;
+    isTextPlateCover?: boolean;
+    cardBackdropOverride?: string;
     keyPoints?: string[];
     factBox?: Array<{ label: string; value: string }>;
     carouselOutDir?: string;
@@ -123,8 +126,23 @@ export class EditorialCardGenerator implements MediaProvider {
         .resize(600, 338, { fit: 'cover', position: 'centre' })
         .webp({ quality: 74, effort: 5 })
         .toFile(webCoverSmAbsolutePath);
+    }
 
-      const jpegBuf = await sharp(sourcePhotoPath)
+    const cardVisualInput: string | Buffer | null =
+      input.cardBackdropOverride && existsSync(input.cardBackdropOverride)
+        ? input.cardBackdropOverride
+        : input.isTextPlateCover
+          ? await renderCleanEditorialBackdropBuffer({
+              category: input.category,
+              width: 1200,
+              height: 675,
+              variant: 'studio',
+              format: 'jpeg',
+            })
+          : sourcePhotoPath;
+
+    if (cardVisualInput) {
+      const jpegBuf = await sharp(cardVisualInput)
         .resize(1080, 560, { fit: 'cover', position: 'centre' })
         .jpeg({ quality: 84 })
         .toBuffer();
@@ -370,8 +388,8 @@ export class EditorialCardGenerator implements MediaProvider {
 
     // 3. Historia vertical 9:16 (1080x1920 JPEG) para Facebook / Instagram Stories
     let storyPhotoDataUri = photoDataUri;
-    if (sourcePhotoPath) {
-      const storyBuf = await sharp(sourcePhotoPath)
+    if (cardVisualInput) {
+      const storyBuf = await sharp(cardVisualInput)
         .resize(1080, 920, { fit: 'cover', position: 'centre' })
         .jpeg({ quality: 84 })
         .toBuffer();
