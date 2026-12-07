@@ -13,6 +13,8 @@ import type { LLMProvider } from './provider.js';
 
 export const VideoScriptSchema = z.object({
   hook: z.string().min(12).max(120),
+  coverTitle: z.string().min(6).max(52).optional(),
+  closingQuestion: z.string().min(12).max(120).optional(),
   narration: z.string().min(80).max(950),
   visualQueries: z.array(z.string().min(2).max(50)).min(1).max(3),
 });
@@ -66,10 +68,12 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca, su barrio o Ecuador (horarios de cierre/corte, vías alternas, plazos o trámites).
    - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o cantón específico de Cuenca o Azuay (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
    - Prioriza siempre nombres exactos de calles, barrios, parroquias urbanas/rurales o cantones que aparezcan en el dossier para ofrecer contexto hiperlocal más útil y directo que el de los diarios tradicionales.
-6. También redacta "videoScript" para un Reel/video corto de 30-42 segundos narrado en voz en off:
-   - "hook": frase inicial corta con el dato principal (máximo 95 caracteres).
-   - "narration": guion ágil y natural para locutor ecuatoriano (65 a 95 palabras, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios), cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace."
-   - "visualQueries": 3 consultas cortas y variadas en inglés para buscar fotos reales distintas entre sí del tema/lugar (ej. ["cuenca ecuador historic center", "road construction asphalt crew", "ecuador traffic street"]).
+6. También redacta "videoScript" para un Reel/video corto de 24-38 segundos narrado en voz en off (enfoque retención en 0-3s):
+   - "hook": frase de apertura directa al ciudadano en los primeros 2.5 segundos respondiendo qué afecta hoy a Cuenca/Ecuador (ejemplo: "¿Viajas hoy a la Costa? Cerraron el km 96 en Molleturo"; máximo 95 caracteres; PROHIBIDO abrir con boletín institucional plano).
+   - "coverTitle": titular corto de 3 a 5 palabras en mayúsculas/directas para la portada del frame 0 dentro de zona segura (ej. "CIERRE EN MOLLETURO KM 96", máx. 46 caracteres).
+   - "closingQuestion": pregunta concreta y respetuosa para generar debate real en comentarios en Cuenca/Ecuador (cero clickbait ni "dale like", máx. 110 caracteres).
+   - "narration": guion hablado natural para locutor ecuatoriano (60 a 90 palabras): abre directo con el gancho ciudadano, lanza una cifra o lugar concreto hacia el segundo 8, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios, cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace."
+   - "visualQueries": 3 consultas cortas y variadas en inglés para fotos o B-roll real en movimiento distintos entre sí (ej. ["mountain highway traffic rain", "road construction asphalt crew", "city street morning traffic"]).
 7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
   "title": "Titular informativo directo y claro para Google News/Discover (ideal 55-90 caracteres, máximo 105, poniendo al inicio el lugar o entidad clave)",
@@ -95,7 +99,9 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "featuredPeople": ["Nombre Apellido de autoridad o figura ecuatoriana protagonista (máx. 2, omite si no hay persona clave)"],
   "fbCaption": "Copy nativo de alto alcance orgánico (SIN URLs ni hashtags): línea 1 gancho local directo (ciudad/sector + dato concreto); líneas 2-3 con 2 datos clave verificables y escaneables; última línea con 1 pregunta natural y respetuosa para abrir conversación en Cuenca/Ecuador (PROHIBIDO usar engagement bait como 'dale like', 'comparte si' o 'comenta SÍ')",
   "videoScript": {
-    "hook": "Frase de gancho informativa",
+    "hook": "Frase de gancho ciudadana en 0-3s",
+    "coverTitle": "3 A 5 PALABRAS PORTADA",
+    "closingQuestion": "Pregunta natural de debate ciudadano sin engagement bait",
     "narration": "Locución completa terminando con: Esto fue Cholofino Noticias Cuenca. Lee la nota completa en el enlace.",
     "visualQueries": ["query 1", "query 2", "query 3"]
   }
@@ -215,6 +221,8 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     fbCaption: `${cleanTitle}\n\n${lead}`,
     videoScript: {
       hook: truncateAtWord(cleanTitle, 95),
+      coverTitle: truncateAtWord(cleanTitle, 44).toUpperCase(),
+      closingQuestion: `¿Cómo impacta esta situación en tu sector de ${raw.defaultZone}?`,
       narration: truncateAtWord(narration, 920),
       visualQueries: [
         `${raw.defaultZone.toLowerCase()} ecuador`,

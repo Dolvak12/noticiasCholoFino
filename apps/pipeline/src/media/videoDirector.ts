@@ -116,7 +116,7 @@ const DEFAULT_BRAND_MEMORY: VideoBrandMemory = {
   },
   captions: {
     wordsPerChunk: 2,
-    highlightActiveWord: false,
+    highlightActiveWord: true,
     uppercaseEmphasis: true,
   },
   camera: {
@@ -380,7 +380,7 @@ export function buildTransitionSfxInputArgs(input: {
   const terms = points.slice(0, 6).map((ox) => {
     const t0 = Math.max(0.2, ox).toFixed(2);
     const t1 = (Math.max(0.2, ox) + 0.18).toFixed(2);
-    return `between(t,${t0},${t1})*${amp}*sin(2*PI*(320+440*(t-${t0})/0.18)*t)*exp(-16*(t-${t0}))`;
+    return `between(t,${t0},${t1})*${amp}*sin(2*PI*(320+440*max(0,t-${t0})/0.18)*t)*exp(-16*max(0,t-${t0}))`;
   });
   return [
     '-f',
@@ -484,11 +484,11 @@ export function buildDynamicAudioMixFilterGraph(input: {
   if (input.hasSfxStream) {
     lines.push(
       `[${input.sfxInputIndex}:a]aresample=24000,aformat=channel_layouts=mono[sfx]`,
-      `[sp1][${bedOutLabel}][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=7[aout]`
+      `[sp1][${bedOutLabel}][sfx]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=7,aresample=48000[aout]`
     );
   } else {
     lines.push(
-      `[sp1][${bedOutLabel}]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=7[aout]`
+      `[sp1][${bedOutLabel}]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=7,aresample=48000[aout]`
     );
   }
 

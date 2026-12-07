@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import { fetchPixabayVideoClip } from './pixabayClient.js';
 import {
   buildAudioMixFilterGraph,
   buildDynamicAudioMixFilterGraph,
@@ -22,10 +23,63 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
 const EDGE_TTS_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_edge.py');
 const PIPER_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_piper.py');
+const BUILD_BED_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/build_news_bed.py');
 const ASSETS_DIR = resolve(PIPELINE_ROOT, 'assets');
 const CACHED_OUTRO_PATH = resolve(ASSETS_DIR, 'outro-cholofino.mp3');
 export const NEWS_BED_PATH = resolve(ASSETS_DIR, 'news-bed.mp3');
 export const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
+
+export type MusicTone = 'city' | 'breaking' | 'sports' | 'culture';
+
+export function pickMusicTone(
+  categoryLabel: string,
+  title: string,
+  safeIncidentMode?: boolean
+): MusicTone {
+  const hay = `${categoryLabel} ${title}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (
+    safeIncidentMode ||
+    /\b(alerta|emergencia|cierre vial|deslizamiento|socavon|inundacion|choque|asalto|incendio|urgente|siniestro)\b/.test(
+      hay
+    )
+  ) {
+    return 'breaking';
+  }
+  if (/\b(deportes|futbol|ligapro|copa|deportivo cuenca|idv|barcelona|estadio|seleccion)\b/.test(hay)) {
+    return 'sports';
+  }
+  if (/\b(cultura|festival|bienal|turismo|gastronomia|museo|concierto|patrimonio|navidad)\b/.test(hay)) {
+    return 'culture';
+  }
+  return 'city';
+}
+
+export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string {
+  if (tone === 'city') return NEWS_BED_PATH;
+  const outDir = resolve(repoRoot, 'apps/pipeline/out/audio-beds');
+  const outMp3 = resolve(outDir, `news-bed-${tone}.mp3`);
+  if (existsSync(outMp3) && statSync(outMp3).size > 10_000) {
+    return outMp3;
+  }
+  if (!existsSync(BUILD_BED_SCRIPT_PATH)) return NEWS_BED_PATH;
+  try {
+    mkdirSync(outDir, { recursive: true });
+    execFileSync(PYTHON_BIN, [BUILD_BED_SCRIPT_PATH, '--tone', tone, '--out', outMp3], {
+      stdio: 'pipe',
+      timeout: 20000,
+    });
+    if (existsSync(outMp3) && statSync(outMp3).size > 10_000) {
+      return outMp3;
+    }
+  } catch {
+    // Fallback limpio a news-bed.mp3 base
+  }
+  return NEWS_BED_PATH;
+}
 
 export const CHOLOFINO_OUTRO_TEXT =
   'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el primer comentario.';
@@ -167,7 +221,10 @@ export interface VideoGenerateInput {
   slug: string;
   title: string;
   hook: string;
+  coverTitle?: string;
+  closingQuestion?: string;
   narration: string;
+  visualQueries?: string[];
   keyPoints: string[];
   factBox?: Array<{ label: string; value: string }>;
   categoryLabel: string;
@@ -178,6 +235,8 @@ export interface VideoGenerateInput {
   secondaryPhotoPath: string;
   tertiaryPhotoPath?: string;
   featuredPerson?: string;
+  safeIncidentMode?: boolean;
+  enableBrollVideo?: boolean;
   voice?: string;
 }
 
@@ -194,10 +253,39 @@ export interface LoadedFonts {
   sansBlack: Buffer;
 }
 
+export interface WordTiming {
+  word: string;
+  start: number;
+  end: number;
+}
+
 export interface CaptionSegment {
   text: string;
   start: number;
   end: number;
+  wordTimings?: WordTiming[];
+}
+
+export function loadWordTimingsJson(timingsPath?: string): WordTiming[] | undefined {
+  if (!timingsPath || !existsSync(timingsPath)) return undefined;
+  try {
+    const parsed = JSON.parse(readFileSync(timingsPath, 'utf-8'));
+    if (!Array.isArray(parsed) || parsed.length === 0) return undefined;
+    const valid = parsed.filter(
+      (item): item is WordTiming =>
+        Boolean(item) &&
+        typeof item.word === 'string' &&
+        item.word.trim().length > 0 &&
+        typeof item.start === 'number' &&
+        typeof item.end === 'number' &&
+        Number.isFinite(item.start) &&
+        Number.isFinite(item.end) &&
+        item.end > item.start
+    );
+    return valid.length > 0 ? valid : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 let cachedFonts: LoadedFonts | null = null;
@@ -360,7 +448,8 @@ export function generateSegmentedCaptionsAss(
   segments: CaptionSegment[],
   outAssPath: string,
   wordsPerChunk = 2,
-  captionStyle: 'viral-clean' | 'karaoke' = 'viral-clean'
+  captionStyle: 'viral-clean' | 'karaoke' = 'viral-clean',
+  highlightActiveWord = true
 ): void {
   const chunkStep =
     captionStyle === 'viral-clean'
@@ -396,14 +485,69 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
   }
 
+  function sanitizeAssWord(w: string): string {
+    return w.replace(/\{|\}/g, '').toUpperCase();
+  }
+
+  function emitViralCleanChunk(
+    words: string[],
+    wordRanges: Array<{ start: number; end: number }>
+  ) {
+    const start = wordRanges[0].start;
+    const end = wordRanges[wordRanges.length - 1].end;
+    if (highlightActiveWord && words.length >= 2) {
+      for (let activeIdx = 0; activeIdx < words.length; activeIdx++) {
+        const subStart = activeIdx === 0 ? start : wordRanges[activeIdx].start;
+        const subEnd =
+          activeIdx === words.length - 1
+            ? end
+            : Math.max(subStart + 0.08, wordRanges[activeIdx + 1].start);
+        if (subEnd <= subStart) continue;
+        const rendered = words
+          .map((w, idx) =>
+            idx === activeIdx ? `{\\c&H0015CCFA&}${w}{\\c&H00FFFFFF&}` : `{\\c&H00FFFFFF&}${w}`
+          )
+          .join(' ');
+        lines.push(`Dialogue: 0,${toAssTime(subStart)},${toAssTime(subEnd)},Default,,0,0,0,,${rendered}`);
+      }
+      return;
+    }
+
+    lines.push(`Dialogue: 0,${toAssTime(start)},${toAssTime(end)},Default,,0,0,0,,${words.join(' ')}`);
+  }
+
   const lines: string[] = [];
 
   for (const seg of segments) {
+    if (seg.end <= seg.start) continue;
+
+    if (seg.wordTimings && seg.wordTimings.length > 0 && captionStyle === 'viral-clean') {
+      const timed = seg.wordTimings
+        .map((wt) => ({
+          word: sanitizeAssWord(wt.word),
+          start: Math.max(seg.start, Math.min(seg.end - 0.04, seg.start + wt.start)),
+          end: Math.max(seg.start + 0.05, Math.min(seg.end, seg.start + wt.end)),
+        }))
+        .filter((wt) => wt.word.length > 0);
+
+      if (timed.length > 0) {
+        for (let i = 0; i < timed.length; i += chunkStep) {
+          const chunk = timed.slice(i, i + chunkStep);
+          emitViralCleanChunk(
+            chunk.map((c) => c.word),
+            chunk.map((c) => ({ start: c.start, end: c.end }))
+          );
+        }
+        continue;
+      }
+    }
+
     const rawWords = seg.text.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-    if (rawWords.length === 0 || seg.end <= seg.start) continue;
+    if (rawWords.length === 0) continue;
 
     const weights = rawWords.map((w) => {
       let wt = Math.max(2, w.length);
+      if (/\d/.test(w)) wt += 3;
       if (/[.!?]$/.test(w)) wt += 6;
       else if (/[,;:]$/.test(w)) wt += 3;
       return wt;
@@ -422,15 +566,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       cursor = end;
 
       if (captionStyle === 'viral-clean') {
-        const cleanChunk = chunkWords.map((w) => w.replace(/\{|\}/g, '').toUpperCase()).join(' ');
-        lines.push(`Dialogue: 0,${toAssTime(start)},${toAssTime(end)},Default,,0,0,0,,${cleanChunk}`);
+        const cleanWords = chunkWords.map(sanitizeAssWord);
+        let wCursor = start;
+        const wordRanges = chunkWords.map((_, wIdx) => {
+          const wDur = (chunkWeights[wIdx] / Math.max(1, chunkWeight)) * Math.max(0.12, end - start);
+          const ws = wCursor;
+          const we = wIdx === chunkWords.length - 1 ? end : Math.min(end, wCursor + wDur);
+          wCursor = we;
+          return { start: ws, end: we };
+        });
+        emitViralCleanChunk(cleanWords, wordRanges);
         continue;
       }
 
       const lineCs = Math.max(35, Math.round((end - start) * 100));
       let usedCs = 0;
       const karaokeParts = chunkWords.map((word, wIdx) => {
-        const cleanW = word.replace(/\{|\}/g, '').toUpperCase();
+        const cleanW = sanitizeAssWord(word);
         const isLast = wIdx === chunkWords.length - 1;
         const wCs = isLast
           ? Math.max(10, lineCs - usedCs)
@@ -577,7 +729,8 @@ export async function synthesizeSpeechClip(
   voice: string,
   workDir: string,
   tag: string,
-  outMp3Path: string
+  outMp3Path: string,
+  outTimingsPath?: string
 ): Promise<string> {
   const scriptPath = resolve(workDir, `${tag}.txt`);
   const cleanText = cleanNarrationForTts(text);
@@ -622,15 +775,15 @@ export async function synthesizeSpeechClip(
     // Fallback a Edge TTS / SAPI5 local
   }
 
-  // 3. Edge TTS (si la red Microsoft no devuelve 403)
+  // 3. Edge TTS (si la red Microsoft no devuelve 403; captura WordBoundary si hay outTimingsPath)
   if (existsSync(EDGE_TTS_SCRIPT_PATH)) {
     try {
       const edgeRaw = resolve(workDir, `edge-${tag}.mp3`);
-      execFileSync(
-        PYTHON_BIN,
-        [EDGE_TTS_SCRIPT_PATH, '--text-file', scriptPath, '--voice', voice, '--out-mp3', edgeRaw],
-        { stdio: 'pipe', env: process.env, timeout: 15000 }
-      );
+      const edgeArgs = [EDGE_TTS_SCRIPT_PATH, '--text-file', scriptPath, '--voice', voice, '--out-mp3', edgeRaw];
+      if (outTimingsPath) {
+        edgeArgs.push('--out-timings', outTimingsPath);
+      }
+      execFileSync(PYTHON_BIN, edgeArgs, { stdio: 'pipe', env: process.env, timeout: 15000 });
       if (existsSync(edgeRaw)) {
         execFileSync(
           'ffmpeg',
@@ -1172,7 +1325,7 @@ function cornerBrandOverlay(logoDataUri: string, tagLabel?: string) {
   };
 }
 
-async function renderKineticTitleCardPng(input: {
+export async function renderKineticTitleCardPng(input: {
   outPath: string;
   titleLines: string[];
   tagText: string;
@@ -1269,7 +1422,7 @@ async function renderKineticTitleCardPng(input: {
   );
 }
 
-async function renderKineticStatCardPng(input: {
+export async function renderKineticStatCardPng(input: {
   outPath: string;
   eyebrow: string;
   bigValue: string;
@@ -1380,7 +1533,7 @@ async function renderKineticStatCardPng(input: {
   );
 }
 
-async function renderPhotoCleanOverlayPng(input: {
+export async function renderPhotoCleanOverlayPng(input: {
   outPath: string;
   logoSmallUri: string;
   cornerTag?: string;
@@ -1456,8 +1609,119 @@ async function renderPhotoCleanOverlayPng(input: {
 }
 
 /**
+ * Portada de alto contraste para el Frame 0 (0.00-0.35s) dentro de la zona segura de Reels (y: 420-1080px).
+ */
+export async function renderSafeZoneCoverOverlayPng(input: {
+  outPath: string;
+  coverTitle: string;
+  tagText: string;
+  tpl: VideoTemplateSpec;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const cleanTitle = cleanSatoriText(input.coverTitle).toUpperCase().slice(0, 56);
+  const words = cleanTitle.split(/\s+/).filter(Boolean);
+  const lineA = words.slice(0, Math.ceil(words.length / 2)).join(' ') || cleanTitle;
+  const lineB = words.slice(Math.ceil(words.length / 2)).join(' ');
+
+  await renderSatoriPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1920px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: '280px 130px 480px',
+          fontFamily: 'Outfit',
+          background:
+            'radial-gradient(circle at 50% 44%, rgba(8,13,26,0.62) 0%, rgba(4,6,10,0.82) 72%)',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '18px',
+                textAlign: 'center',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: input.tpl.primary,
+                      color: '#FFFFFF',
+                      padding: '10px 24px',
+                      borderRadius: '10px',
+                      fontSize: '23px',
+                      fontWeight: 700,
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                    },
+                    children: cleanSatoriText(input.tagText).slice(0, 30),
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontFamily: 'Outfit',
+                      fontSize: lineA.length > 15 ? '72px' : '84px',
+                      fontWeight: 900,
+                      lineHeight: 0.98,
+                      letterSpacing: '-0.02em',
+                      color: '#FFFFFF',
+                      backgroundColor: 'rgba(8, 13, 26, 0.88)',
+                      padding: '14px 28px',
+                      borderRadius: '14px',
+                      borderBottom: `6px solid ${input.tpl.accent}`,
+                      textShadow: '0 6px 20px rgba(0, 0, 0, 0.9)',
+                    },
+                    children: lineA,
+                  },
+                },
+                ...(lineB
+                  ? [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontFamily: 'Outfit',
+                            fontSize: lineB.length > 15 ? '72px' : '84px',
+                            fontWeight: 900,
+                            lineHeight: 0.98,
+                            letterSpacing: '-0.02em',
+                            color: '#FACC15',
+                            backgroundColor: 'rgba(8, 13, 26, 0.9)',
+                            padding: '12px 28px',
+                            borderRadius: '14px',
+                            textShadow: '0 6px 20px rgba(0, 0, 0, 0.9)',
+                          },
+                          children: lineB,
+                        },
+                      },
+                    ]
+                  : []),
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts
+  );
+}
+
+/**
  * Ensambla una escaleta multi-beat ágil (6-8 planos de 2.0-4.4s) al estilo Noticias Verticales:
- * alterna fotografía a pantalla limpia con placas tipográficas negras y cortes dinámicos a -14 LUFS.
+ * alterna fotografía/B-Roll MP4 en movimiento con placas tipográficas negras, portada Frame 0 y cortes a -14 LUFS.
  */
 export function composeDynamicBeatsMp4(input: {
   workDir: string;
@@ -1465,12 +1729,16 @@ export function composeDynamicBeatsMp4(input: {
   plan: DynamicVideoBeatPlan;
   beatBgFiles: string[];
   beatOverlayFiles: string[];
+  musicBedPath?: string;
+  coverFlashOverlayFile?: string;
 }): void {
   const fps = 25;
   const beats = input.plan.beats;
   const totalSecStr = input.plan.totalDuration.toFixed(2);
   const fadeOutStart = Math.max(0.5, input.plan.totalDuration - 1.2).toFixed(2);
-  const hasRealBed = existsSync(NEWS_BED_PATH);
+  const resolvedBedPath =
+    input.musicBedPath && existsSync(input.musicBedPath) ? input.musicBedPath : NEWS_BED_PATH;
+  const hasRealBed = existsSync(resolvedBedPath);
 
   const ffmpegInputs: string[] = ['-y'];
   const filterChains: string[] = [];
@@ -1483,8 +1751,14 @@ export function composeDynamicBeatsMp4(input: {
     const ovIdx = i * 2 + 1;
     const bgFile = input.beatBgFiles[i];
     const ovFile = input.beatOverlayFiles[i];
+    const isVideoClip = /\.(mp4|mov|webm|mkv)$/i.test(bgFile);
 
-    if (b.motion === 'zoom-in') {
+    if (isVideoClip) {
+      ffmpegInputs.push('-stream_loop', '-1', '-t', dStr, '-i', bgFile);
+      filterChains.push(
+        `[${bgIdx}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=${fps},format=rgba[bg${i}]`
+      );
+    } else if (b.motion === 'zoom-in') {
       ffmpegInputs.push('-i', bgFile);
       filterChains.push(
         `[${bgIdx}:v]zoompan=z='min(zoom+0.0012,1.14)':x='iw/2-(iw/zoom/2)':y='${input.plan.scene1FocusY}':d=${frames}:s=1080x1920:fps=${fps},format=rgba[bg${i}]`
@@ -1506,7 +1780,9 @@ export function composeDynamicBeatsMp4(input: {
       );
     } else {
       ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', dStr, '-i', bgFile);
-      filterChains.push(`[${bgIdx}:v]setsar=1,fps=${fps},format=rgba[bg${i}]`);
+      filterChains.push(
+        `[${bgIdx}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=${fps},format=rgba[bg${i}]`
+      );
     }
 
     ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', dStr, '-i', ovFile);
@@ -1532,10 +1808,15 @@ export function composeDynamicBeatsMp4(input: {
   const progressInputIndex = voiceInputIndex + 2;
   const sfxInputIndex = voiceInputIndex + 3;
   const hasSfxStream = Boolean(input.plan.audio.enableTransitionSfx);
+  const coverFlashFile = input.coverFlashOverlayFile;
+  const hasCoverFlash = Boolean(
+    coverFlashFile && existsSync(resolve(input.workDir, coverFlashFile))
+  );
+  const coverFlashInputIndex = hasSfxStream ? sfxInputIndex + 1 : progressInputIndex + 1;
 
   ffmpegInputs.push('-i', 'voice.mp3');
   if (hasRealBed) {
-    ffmpegInputs.push('-stream_loop', '-1', '-t', totalSecStr, '-i', NEWS_BED_PATH);
+    ffmpegInputs.push('-stream_loop', '-1', '-t', totalSecStr, '-i', resolvedBedPath);
   } else {
     ffmpegInputs.push(
       '-f',
@@ -1556,13 +1837,21 @@ export function composeDynamicBeatsMp4(input: {
       })
     );
   }
+  let baseVideoForMix = prevLabel;
+  if (hasCoverFlash && coverFlashFile) {
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', '0.50', '-i', coverFlashFile);
+    filterChains.push(
+      `[${prevLabel}][${coverFlashInputIndex}:v]overlay=0:0:eof_action=pass:enable='lt(t,0.35)'[basev_cov]`
+    );
+    baseVideoForMix = 'basev_cov';
+  }
 
   filterChains.push(
     ...buildDynamicAudioMixFilterGraph({
       fps,
       totalSecStr,
       fadeOutStart,
-      baseVideoLabel: prevLabel,
+      baseVideoLabel: baseVideoForMix,
       voiceInputIndex,
       bedInputIndex,
       progressInputIndex,
@@ -1629,6 +1918,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
   const { bodyNarration, outroNarration } = splitBodyAndOutro(input.narration, outroVariantText);
   const bodyAudioFile = resolve(workDir, 'body.mp3');
+  const bodyTimingsFile = resolve(workDir, 'body-timings.json');
   const outroWorkFile = resolve(workDir, 'outro.mp3');
   const combinedVoiceFile = resolve(workDir, 'voice.mp3');
   const assFile = resolve(workDir, 'subtitles.ass');
@@ -1639,8 +1929,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     voice,
     workDir,
     'body',
-    bodyAudioFile
+    bodyAudioFile,
+    bodyTimingsFile
   );
+  const bodyWordTimings = loadWordTimingsJson(bodyTimingsFile);
 
   // 2. Reutilizar o generar cierre de marca rotativo (4 variantes naturales)
   if (!existsSync(cachedOutroFile)) {
@@ -1704,12 +1996,18 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
   generateSegmentedCaptionsAss(
     [
-      { text: bodyNarration, start: 0.08, end: Math.max(1.0, bodyDuration - 0.05) },
+      {
+        text: bodyNarration,
+        start: 0.08,
+        end: Math.max(1.0, bodyDuration - 0.05),
+        wordTimings: bodyWordTimings,
+      },
       { text: outroNarration, start: outroStart, end: outroStart + outroDuration },
     ],
     assFile,
     beatPlan.wordsPerChunk,
-    'viral-clean'
+    'viral-clean',
+    true
   );
 
   const fonts = loadFonts();
@@ -1750,12 +2048,49 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     .toFile(darkCanvasPath);
 
   const titleLines = extractImpactTitleLines(input.title);
+  const coverTitleText = (input.coverTitle || titleLines.slice(0, 3).join(' ')).trim();
+  const closingQuestionText = (
+    input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, input.zone)
+  ).trim();
+  const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
+  const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
+
+  let brollVideoFile: string | null = null;
+  let brollAssigned = false;
+  if (
+    !input.safeIncidentMode &&
+    !input.featuredPerson &&
+    input.enableBrollVideo !== false &&
+    process.env.PIXABAY_API_KEY?.trim()
+  ) {
+    const queryCandidates =
+      input.visualQueries && input.visualQueries.length > 0
+        ? input.visualQueries
+        : [input.categoryLabel];
+    for (const q of queryCandidates.slice(0, 2)) {
+      const clip = await fetchPixabayVideoClip({
+        query: q,
+        articleTitle: input.title,
+        outMp4Path: resolve(workDir, 'broll_1.mp4'),
+      });
+      if (clip) {
+        brollVideoFile = 'broll_1.mp4';
+        console.log(`[Video B-Roll] Clip MP4 verificado (${clip.duration}s): ${clip.tags}`);
+        break;
+      }
+    }
+  }
+
   const beatBgFiles: string[] = [];
   const beatOverlayFiles: string[] = [];
 
   for (let i = 0; i < beatPlan.beats.length; i++) {
     const b = beatPlan.beats[i];
-    const bgName = `beat_bg_${i}.jpg`;
+    const isBrollBeat = Boolean(
+      brollVideoFile && !brollAssigned && i >= 2 && (b.kind === 'photo-clean' || b.kind === 'photo-detail')
+    );
+    const bgName = isBrollBeat && brollVideoFile ? brollVideoFile : `beat_bg_${i}.jpg`;
+    if (isBrollBeat) brollAssigned = true;
     const ovName = `beat_ov_${i}.png`;
     const bgPath = resolve(workDir, bgName);
     const ovPath = resolve(workDir, ovName);
@@ -1925,9 +2260,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                                 textAlign: 'center',
                                 maxWidth: '900px',
                               },
-                              children: cleanSatoriText(
-                                pickClosingQuestion(input.title, input.categoryLabel, input.zone)
-                              ),
+                              children: cleanSatoriText(closingQuestionText),
                             },
                           },
                           {
@@ -1961,22 +2294,24 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         fonts
       );
     } else {
-      const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
-      const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
-      const w = isPan ? 1240 : 1080;
-      const h = 1920;
-      const focusPos =
-        b.kind === 'photo-detail'
-          ? 'entropy'
-          : input.featuredPerson && b.sourcePhotoSlot === 1
-            ? 'north'
-            : 'attention';
+      if (!isBrollBeat) {
+        const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
+        const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
+        const w = isPan ? 1240 : 1080;
+        const h = 1920;
+        const focusPos =
+          b.kind === 'photo-detail'
+            ? 'entropy'
+            : input.featuredPerson && b.sourcePhotoSlot === 1
+              ? 'north'
+              : 'attention';
 
-      let pipeline = sharp(srcPhoto).resize(w, h, { fit: 'cover', position: focusPos });
-      if (b.noirOpening) {
-        pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
+        let pipeline = sharp(srcPhoto).resize(w, h, { fit: 'cover', position: focusPos });
+        if (b.noirOpening) {
+          pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
+        }
+        await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
       }
-      await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
 
       await renderPhotoCleanOverlayPng({
         outPath: ovPath,
@@ -1992,6 +2327,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     beatOverlayFiles.push(ovName);
   }
 
+  const coverFlashName = 'cover_flash.png';
+  await renderSafeZoneCoverOverlayPng({
+    outPath: resolve(workDir, coverFlashName),
+    coverTitle: coverTitleText,
+    tagText: `${input.badge} · ${input.zone}`,
+    tpl,
+    fonts,
+  });
+
   const progressPath = resolve(workDir, 'progress.png');
   await renderProgressBarPng(progressPath, tpl.rgb);
 
@@ -2002,6 +2346,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     plan: beatPlan,
     beatBgFiles,
     beatOverlayFiles,
+    musicBedPath,
+    coverFlashOverlayFile: coverFlashName,
   });
 
   rmSync(workDir, { recursive: true, force: true });

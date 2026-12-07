@@ -21,7 +21,7 @@
   },
   "captions": {
     "wordsPerChunk": 2,
-    "highlightActiveWord": false,
+    "highlightActiveWord": true,
     "uppercaseEmphasis": true
   },
   "camera": {

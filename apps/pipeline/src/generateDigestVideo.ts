@@ -1,22 +1,28 @@
 import dotenv from 'dotenv';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import YAML from 'yaml';
 import { ArticleFrontmatterSchema, CATEGORY_LABELS, type ArticleFrontmatter } from '@cholofino/shared';
+import type { DynamicBeatSpec, DynamicVideoBeatPlan } from './media/videoDirector.js';
 import {
   cleanSatoriText,
-  composeBroadcastMp4,
+  composeDynamicBeatsMp4,
+  ensureMusicBedForTone,
+  extractImpactTitleLines,
   generateSegmentedCaptionsAss,
   loadFonts,
+  loadWordTimingsJson,
+  pickVideoTemplate,
   probeAudioDuration,
+  renderKineticTitleCardPng,
+  renderPhotoCleanOverlayPng,
   renderProgressBarPng,
+  renderSafeZoneCoverOverlayPng,
   renderSatoriPng,
-  renderTickerStripPng,
   synthesizeSpeechClip,
-  watermarkHeader,
   type CaptionSegment,
 } from './media/videoGenerator.js';
 import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
@@ -37,6 +43,37 @@ function firstSentence(text: string): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   const match = clean.match(/^(.{25,185}?[.!?])(?:\s|$)/);
   return match?.[1] || clean.slice(0, 175);
+}
+
+/**
+ * Resuelve imágenes locales o descargadas en Cloudflare R2 CDN (https://) para las noticias del resumen.
+ */
+async function resolveDigestPhotoPath(
+  rawUrlOrPath: string,
+  workDir: string,
+  idx: number,
+  fallbackPhoto: string
+): Promise<string> {
+  const candidate = String(rawUrlOrPath || '').trim();
+  if (!candidate) return fallbackPhoto;
+  if (candidate.startsWith('https://') || candidate.startsWith('http://')) {
+    try {
+      const res = await fetch(candidate, { signal: AbortSignal.timeout(10000) });
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        if (buf.length > 4000) {
+          const localRemote = resolve(workDir, `remote_${idx}.img`);
+          writeFileSync(localRemote, buf);
+          return localRemote;
+        }
+      }
+    } catch {
+      // Fallback limpio a ruta local o portada por defecto
+    }
+  }
+  const rel = candidate.replace(/^\//, '');
+  const local = resolve(WEB_PUBLIC_DIR, rel);
+  return existsSync(local) ? local : fallbackPhoto;
 }
 
 async function main() {
@@ -64,7 +101,7 @@ async function main() {
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  console.log(`Compilando "Cuenca en 60 segundos" Broadcast Pro con ${top3.length} notas recientes...`);
+  console.log(`Compilando "Cuenca en 60 segundos" Viral v2 con ${top3.length} notas recientes...`);
 
   const texts = [
     `Cuenca en sesenta segundos. Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
@@ -76,13 +113,23 @@ async function main() {
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
   const clipFiles: string[] = [];
   const clipDurs: number[] = [];
+  const clipTimings: Array<ReturnType<typeof loadWordTimingsJson>> = [];
   let usedVoiceLabel = voice;
 
   for (let i = 0; i < texts.length; i++) {
     const outClip = resolve(workDir, `seg${i + 1}.mp3`);
-    usedVoiceLabel = await synthesizeSpeechClip(texts[i], voice, workDir, `seg${i + 1}`, outClip);
+    const outTimings = resolve(workDir, `seg${i + 1}-timings.json`);
+    usedVoiceLabel = await synthesizeSpeechClip(
+      texts[i],
+      voice,
+      workDir,
+      `seg${i + 1}`,
+      outClip,
+      outTimings
+    );
     clipFiles.push(outClip);
     clipDurs.push(probeAudioDuration(outClip));
+    clipTimings.push(loadWordTimingsJson(outTimings));
   }
 
   // Concatenar los 4 audios con 0.20s de pausa entre bloques
@@ -134,9 +181,8 @@ async function main() {
     { stdio: 'pipe' }
   );
 
-  // Calcular tiempos exactos por bloque para karaoke y xfade
   const gap = 0.2;
-  const xf = 0.36;
+  const trDur = 0.14;
   const tStarts = [
     0,
     clipDurs[0] + gap,
@@ -148,129 +194,157 @@ async function main() {
     text: t,
     start: tStarts[idx] + (idx === 0 ? 0.08 : 0),
     end: tStarts[idx] + clipDurs[idx],
+    wordTimings: clipTimings[idx],
   }));
 
   const assFile = resolve(workDir, 'subtitles.ass');
-  generateSegmentedCaptionsAss(captionSegments, assFile);
+  generateSegmentedCaptionsAss(captionSegments, assFile, 2, 'viral-clean', true);
 
-  const d1 = Number((clipDurs[0] + gap + xf).toFixed(2));
-  const d2 = Number((clipDurs[1] + gap + xf).toFixed(2));
-  const d3 = Number((clipDurs[2] + gap + xf).toFixed(2));
-  const d4 = Number((clipDurs[3] + 0.7).toFixed(2));
+  // Construir escaleta dinámica de 7 beats: 01 placa -> Foto 1 -> 02 placa -> Foto 2 -> 03 placa -> Foto 3 -> Outro
+  const beats: DynamicBeatSpec[] = [];
+  const sfxOffsetsSec: number[] = [];
+  let cursor = 0;
 
-  const o1 = Number((d1 - xf).toFixed(2));
-  const o2 = Number((o1 + d2 - xf).toFixed(2));
-  const o3 = Number((o2 + d3 - xf).toFixed(2));
-  const totalDuration = Number((o3 + d4).toFixed(2));
+  for (let i = 0; i < 3; i++) {
+    const windowDur = Number((clipDurs[i] + gap).toFixed(2));
+    const cardNominal = Number(Math.max(1.8, Math.min(2.6, windowDur * 0.34)).toFixed(2));
+    const photoNominal = Number(Math.max(2.2, windowDur - cardNominal).toFixed(2));
+    const cardOffset = Number((cursor + cardNominal).toFixed(2));
+    const photoOffset = Number((cardOffset + photoNominal).toFixed(2));
+
+    beats.push({
+      id: `digest-card-${i + 1}`,
+      kind: 'kinetic-title',
+      durationSec: Number((cardNominal + trDur).toFixed(2)),
+      motion: 'static-punch',
+      transitionAfter: 'fadeblack',
+      transitionDurSec: trDur,
+      offsetSec: cardOffset,
+      sourcePhotoSlot: 1,
+    });
+    sfxOffsetsSec.push(Math.max(0.05, Number((cardOffset - 0.04).toFixed(2))));
+
+    const motions: Array<'zoom-in' | 'pan-left' | 'zoom-out'> = ['zoom-in', 'pan-left', 'zoom-out'];
+    beats.push({
+      id: `digest-photo-${i + 1}`,
+      kind: 'photo-clean',
+      durationSec: Number((photoNominal + trDur).toFixed(2)),
+      motion: motions[i % motions.length],
+      transitionAfter: i < 2 ? 'slideleft' : 'fadeblack',
+      transitionDurSec: trDur,
+      offsetSec: photoOffset,
+      sourcePhotoSlot: 1,
+    });
+    sfxOffsetsSec.push(Math.max(0.05, Number((photoOffset - 0.04).toFixed(2))));
+    cursor = photoOffset;
+  }
+
+  const outroDur = Number(Math.max(3.2, clipDurs[3] + 0.7).toFixed(2));
+  beats.push({
+    id: 'digest-outro',
+    kind: 'photo-outro',
+    durationSec: outroDur,
+    motion: 'static-punch',
+    transitionAfter: 'fade',
+    transitionDurSec: 0,
+    offsetSec: cursor,
+    sourcePhotoSlot: 1,
+  });
+
+  const totalDuration = Number((cursor + outroDur).toFixed(2));
+  const beatPlan: DynamicVideoBeatPlan = {
+    style: 'kinetic-viral',
+    beats,
+    totalDuration,
+    wordsPerChunk: 2,
+    scene1FocusY: 'ih/2-(ih/zoom/2)',
+    sfxOffsetsSec,
+    audio: {
+      enableSidechainDucking: true,
+      bedBaseVolume: 0.18,
+      duckThreshold: 0.03,
+      duckRatio: 6,
+      enableTransitionSfx: true,
+      sfxVolume: 0.16,
+    },
+  };
 
   const fonts = loadFonts();
+  const tpl = pickVideoTemplate('Actualidad', slug);
   const logoPath = resolve(WEB_PUBLIC_DIR, 'images/cholofino-logo-512.png');
   let logoSmallUri = '';
   let logoLargeUri = '';
   if (existsSync(logoPath)) {
     const sBuf = await sharp(logoPath).resize(48, 48).png().toBuffer();
-    const lBuf = await sharp(logoPath).resize(240, 240).png().toBuffer();
+    const lBuf = await sharp(logoPath).resize(220, 220).png().toBuffer();
     logoSmallUri = `data:image/png;base64,${sBuf.toString('base64')}`;
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
   }
 
-  // Fondo único limpio por noticia con lower-third cinematográfico
   const fallbackPhoto = resolve(WEB_PUBLIC_DIR, 'images/fallbacks/actualidad.webp');
+  const resolvedPhotos: string[] = [];
   for (let i = 0; i < 3; i++) {
     const art = top3[i];
-    const rel = (art.mapImage || art.coverImage).replace(/^\//, '');
-    const srcPhoto = existsSync(resolve(WEB_PUBLIC_DIR, rel))
-      ? resolve(WEB_PUBLIC_DIR, rel)
-      : fallbackPhoto;
-
-    await sharp(srcPhoto)
-      .resize(1240, 2200, { fit: 'cover', position: 'attention' })
-      .jpeg({ quality: 88 })
-      .toFile(resolve(workDir, `bg${i + 1}.jpg`));
-
-    const ovPath = resolve(workDir, `overlay${i + 1}.png`);
-    await renderSatoriPng(
-      {
-        type: 'div',
-        props: {
-          style: {
-            width: '1080px',
-            height: '1920px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            padding: '68px 48px 360px',
-            fontFamily: 'Outfit',
-            background:
-              'linear-gradient(180deg, rgba(8,13,26,0.52) 0%, rgba(8,13,26,0.02) 30%, rgba(8,13,26,0.10) 56%, rgba(8,13,26,0.88) 82%, rgba(8,13,26,0.96) 100%)',
-          },
-          children: [
-            watermarkHeader(logoSmallUri, 'CUENCA EN 60s', `${i + 1}/3`),
-            {
-              type: 'div',
-              props: {
-                style: {
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '14px',
-                  borderLeft: '10px solid #DC2626',
-                  paddingLeft: '28px',
-                },
-                children: [
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        display: 'flex',
-                        alignSelf: 'flex-start',
-                        backgroundColor: '#FBBF24',
-                        color: '#080D1A',
-                        padding: '7px 16px',
-                        borderRadius: '8px',
-                        fontSize: '20px',
-                        fontWeight: 700,
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
-                      },
-                      children: cleanSatoriText(
-                        `CLAVE ${i + 1} · ${CATEGORY_LABELS[art.category]}`
-                      ),
-                    },
-                  },
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontFamily: 'Playfair Display',
-                        fontSize: art.title.length > 80 ? '48px' : '56px',
-                        fontWeight: 700,
-                        lineHeight: 1.13,
-                        color: '#FFFFFF',
-                      },
-                      children: cleanSatoriText(art.title),
-                    },
-                  },
-                ],
-              },
-            },
-          ],
-        },
-      },
-      ovPath,
-      fonts
+    resolvedPhotos.push(
+      await resolveDigestPhotoPath(art.mapImage || art.coverImage, workDir, i, fallbackPhoto)
     );
   }
 
-  const bg4Src = existsSync(resolve(WEB_PUBLIC_DIR, top3[0].coverImage.replace(/^\//, '')))
-    ? resolve(WEB_PUBLIC_DIR, top3[0].coverImage.replace(/^\//, ''))
-    : fallbackPhoto;
+  const darkCanvasPath = resolve(workDir, 'dark_canvas.jpg');
+  await sharp({
+    create: { width: 1080, height: 1920, channels: 3, background: { r: 4, g: 6, b: 10 } },
+  })
+    .jpeg({ quality: 88 })
+    .toFile(darkCanvasPath);
 
-  await sharp(bg4Src)
-    .resize(1240, 1920, { fit: 'cover', position: 'attention' })
+  const beatBgFiles: string[] = [];
+  const beatOverlayFiles: string[] = [];
+
+  for (let i = 0; i < 3; i++) {
+    const art = top3[i];
+    const cardBg = `digest_card_bg_${i}.jpg`;
+    const cardOv = `digest_card_ov_${i}.png`;
+    copyFileSync(darkCanvasPath, resolve(workDir, cardBg));
+    await renderKineticTitleCardPng({
+      outPath: resolve(workDir, cardOv),
+      titleLines: extractImpactTitleLines(art.title),
+      tagText: `CLAVE 0${i + 1} · ${CATEGORY_LABELS[art.category]}`,
+      logoSmallUri,
+      tpl,
+      style: i % 2 === 0 ? 'kinetic-viral' : 'documentary-punch',
+      fonts,
+    });
+    beatBgFiles.push(cardBg);
+    beatOverlayFiles.push(cardOv);
+
+    const photoBg = `digest_photo_bg_${i}.jpg`;
+    const photoOv = `digest_photo_ov_${i}.png`;
+    const isPan = beats[i * 2 + 1].motion === 'pan-left';
+    await sharp(resolvedPhotos[i])
+      .resize(isPan ? 1240 : 1080, 1920, { fit: 'cover', position: 'attention' })
+      .jpeg({ quality: 88 })
+      .toFile(resolve(workDir, photoBg));
+    await renderPhotoCleanOverlayPng({
+      outPath: resolve(workDir, photoOv),
+      logoSmallUri,
+      cornerTag: `0${i + 1}/03 · ${art.zone}`,
+      lowerTag: `Fuente: ${art.sourceName}`,
+      tpl,
+      fonts,
+    });
+    beatBgFiles.push(photoBg);
+    beatOverlayFiles.push(photoOv);
+  }
+
+  // Outro
+  const outroBg = 'digest_outro_bg.jpg';
+  const outroOv = 'digest_outro_ov.png';
+  await sharp(resolvedPhotos[0])
+    .resize(1080, 1920, { fit: 'cover', position: 'attention' })
     .blur(16)
     .modulate({ brightness: 0.26, saturation: 0.85 })
     .jpeg({ quality: 86 })
-    .toFile(resolve(workDir, 'bg4_blur.jpg'));
+    .toFile(resolve(workDir, outroBg));
 
   await renderSatoriPng(
     {
@@ -286,7 +360,7 @@ async function main() {
           padding: '150px 56px 370px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(8,13,26,0.74) 0%, rgba(8,13,26,0.58) 50%, rgba(8,13,26,0.92) 100%)',
+            'linear-gradient(180deg, rgba(4,6,10,0.70) 0%, rgba(4,6,10,0.52) 50%, rgba(4,6,10,0.92) 100%)',
         },
         children: [
           {
@@ -302,7 +376,7 @@ async function main() {
                 fontWeight: 700,
                 letterSpacing: '0.08em',
               },
-              children: 'RESUMEN DIARIO · CUENCA Y AZUAY',
+              children: cleanSatoriText('RESUMEN DIARIO · CUENCA Y AZUAY'),
             },
           },
           {
@@ -312,7 +386,7 @@ async function main() {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '24px',
+                gap: '22px',
                 textAlign: 'center',
               },
               children: [
@@ -322,13 +396,13 @@ async function main() {
                         type: 'img',
                         props: {
                           src: logoLargeUri,
-                          width: 240,
-                          height: 240,
+                          width: 220,
+                          height: 220,
                           style: {
-                            width: '240px',
-                            height: '240px',
-                            borderRadius: '52px',
-                            border: '6px solid #FBBF24',
+                            width: '220px',
+                            height: '220px',
+                            borderRadius: '48px',
+                            border: '5px solid #FBBF24',
                           },
                         },
                       },
@@ -365,53 +439,51 @@ async function main() {
             type: 'div',
             props: {
               style: {
-                backgroundColor: '#DC2626',
+                backgroundColor: tpl.primary,
                 color: '#FFFFFF',
                 padding: '20px 32px',
                 borderRadius: '14px',
                 fontSize: '24px',
                 fontWeight: 700,
               },
-              children: 'NOTAS COMPLETAS EN EL ENLACE',
+              children: 'NOTAS COMPLETAS EN EL PRIMER COMENTARIO',
             },
           },
         ],
       },
     },
-    resolve(workDir, 'overlay4.png'),
+    resolve(workDir, outroOv),
     fonts
   );
+  beatBgFiles.push(outroBg);
+  beatOverlayFiles.push(outroOv);
 
-  const combinedSources = Array.from(
-    new Set(top3.map((a) => a.sourceName))
-  ).join(' / ');
-  const tickerPath = resolve(workDir, 'ticker.png');
+  const coverFlashName = 'cover_flash.png';
+  await renderSafeZoneCoverOverlayPng({
+    outPath: resolve(workDir, coverFlashName),
+    coverTitle: 'CUENCA EN 60 SEGUNDOS',
+    tagText: 'RESUMEN DIARIO · 3 CLAVES',
+    tpl,
+    fonts,
+  });
+
   const progressPath = resolve(workDir, 'progress.png');
-  await renderTickerStripPng(
-    `CUENCA EN 60 SEGUNDOS  ·  FUENTES: ${combinedSources}  ·  RESUMEN CHOLOFINO NOTICIAS`,
-    tickerPath,
-    fonts
-  );
-  await renderProgressBarPng(progressPath);
+  await renderProgressBarPng(progressPath, tpl.rgb);
+  const musicBedPath = ensureMusicBedForTone(REPO_ROOT, 'city');
 
   const outMp4Path = resolve(videosDir, `${slug}.mp4`);
-  composeBroadcastMp4({
+  composeDynamicBeatsMp4({
     workDir,
     outMp4Path,
-    d1,
-    d2,
-    d3,
-    d4,
-    xf,
-    o1,
-    o2,
-    o3,
-    totalDuration,
-    zoomScene2: true,
+    plan: beatPlan,
+    beatBgFiles,
+    beatOverlayFiles,
+    musicBedPath,
+    coverFlashOverlayFile: coverFlashName,
   });
 
   rmSync(workDir, { recursive: true, force: true });
-  console.log(`✅ Cuenca en 60 segundos listo (${totalDuration}s, voz=${usedVoiceLabel}): ${outMp4Path}`);
+  console.log(`✅ Cuenca en 60 segundos Viral v2 listo (${totalDuration}s, voz=${usedVoiceLabel}): ${outMp4Path}`);
 
   if (!process.argv.includes('--skip-fb')) {
     try {
