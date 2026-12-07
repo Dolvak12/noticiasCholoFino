@@ -128,11 +128,11 @@ export function mergeFreshAndQueuedItems(
 }
 
 /**
- * Computes the expected cumulative number of published articles by a given Ecuador hour (06:00-21:00)
+ * Computes the expected cumulative number of published articles by a given Ecuador hour (05:00-22:00 ECT, reaching target by 21:00)
  * so the worker loop can tighten its daytime cadence cleanly after quiet morning gaps.
  */
 export function computeExpectedPublishedByHour(hourEc: number, maxDaily = 9): number {
   const cappedDaily = Math.max(1, maxDaily);
-  const elapsedHours = Math.max(0, Math.min(15, hourEc - 6));
-  return Math.min(cappedDaily, Math.max(0, Math.floor((elapsedHours / 15) * cappedDaily)));
+  const elapsedHours = Math.max(0, Math.min(16, hourEc - 5));
+  return Math.min(cappedDaily, Math.max(0, Math.floor((elapsedHours / 16) * cappedDaily)));
 }

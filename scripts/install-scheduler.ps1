@@ -10,20 +10,29 @@ $LegacySlots = @(
   "CholofinoNewsroom_0545",
   "CholofinoNewsroom_1145",
   "CholofinoNewsroom_1645",
-  "CholofinoNewsroom_1930"
+  "CholofinoNewsroom_1930",
+  "CholofinoNewsroom_0600",
+  "CholofinoNewsroom_0800",
+  "CholofinoNewsroom_1000",
+  "CholofinoNewsroom_1200",
+  "CholofinoNewsroom_1400",
+  "CholofinoNewsroom_1600",
+  "CholofinoNewsroom_1800",
+  "CholofinoNewsroom_2000",
+  "CholofinoNewsroom_2200"
 )
 
-# 9 ventanas diarias cada 2 horas (06:00 a 22:00 ECT)
+# 9 ventanas diarias cada 2 horas (05:00 a 22:00 ECT)
 $Slots = @(
-  @{ Name = "CholofinoNewsroom_0600"; Time = "06:00" },
-  @{ Name = "CholofinoNewsroom_0800"; Time = "08:00" },
-  @{ Name = "CholofinoNewsroom_1000"; Time = "10:00" },
-  @{ Name = "CholofinoNewsroom_1200"; Time = "12:00" },
-  @{ Name = "CholofinoNewsroom_1400"; Time = "14:00" },
-  @{ Name = "CholofinoNewsroom_1600"; Time = "16:00" },
-  @{ Name = "CholofinoNewsroom_1800"; Time = "18:00" },
-  @{ Name = "CholofinoNewsroom_2000"; Time = "20:00" },
-  @{ Name = "CholofinoNewsroom_2200"; Time = "22:00" }
+  @{ Name = "CholofinoNewsroom_0500"; Time = "05:00" },
+  @{ Name = "CholofinoNewsroom_0700"; Time = "07:00" },
+  @{ Name = "CholofinoNewsroom_0900"; Time = "09:00" },
+  @{ Name = "CholofinoNewsroom_1100"; Time = "11:00" },
+  @{ Name = "CholofinoNewsroom_1300"; Time = "13:00" },
+  @{ Name = "CholofinoNewsroom_1500"; Time = "15:00" },
+  @{ Name = "CholofinoNewsroom_1700"; Time = "17:00" },
+  @{ Name = "CholofinoNewsroom_1900"; Time = "19:00" },
+  @{ Name = "CholofinoNewsroom_2100"; Time = "21:00" }
 )
 
 foreach ($old in $LegacySlots) {
@@ -48,4 +57,4 @@ foreach ($s in $Slots) {
   Write-Output ("Programada $($s.Name) todos los dias a las $($s.Time) ECT")
 }
 
-Write-Output "`nListo: 9 corridas diarias cada 2h (06:00-22:00 ECT) x 2 notas = hasta 18 noticias + videos diarios."
+Write-Output "`nListo: 9 corridas diarias cada 2h (05:00-22:00 ECT) x 2 notas = hasta 18 noticias + videos diarios."

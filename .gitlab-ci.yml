@@ -27,7 +27,7 @@ cholofino_video_newsroom:
             hour12: false,
           }).format(new Date()).split(':').map(Number);
           const ecMins = (Number.isFinite(ecH) ? ecH : 12) * 60 + (Number.isFinite(ecM) ? ecM : 0);
-          if (ecMins < 7 * 60 + 15 || ecMins > 21 * 60 + 45) {
+          if (ecMins < 5 * 60 + 15 || ecMins > 21 * 60 + 45) {
             console.log('SKIP:quiet-hours-ect');
             return;
           }

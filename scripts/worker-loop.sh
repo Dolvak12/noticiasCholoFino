@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd /app
 
-# Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:20-21:59 ECT) y silencio nocturno anti-spam
+# Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (05:00-22:00 ECT) y silencio nocturno anti-spam
 INTERVAL="${PIPELINE_INTERVAL_SECONDS:-5100}"
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
@@ -22,20 +22,20 @@ while true; do
   HOUR=$((10#$(date +%H)))
   TODAY=$(date +%Y-%m-%d)
 
-  if [ "$HOUR" -lt 6 ] || [ "$HOUR" -ge 22 ]; then
+  if [ "$HOUR" -lt 5 ] || [ "$HOUR" -ge 22 ]; then
     NOW_EPOCH=$(date +%s)
     if [ "$HOUR" -ge 22 ]; then
-      TARGET_EPOCH=$(date -d "tomorrow 06:20" +%s 2>/dev/null || echo $((NOW_EPOCH + 28800)))
+      TARGET_EPOCH=$(date -d "tomorrow 05:00" +%s 2>/dev/null || echo $((NOW_EPOCH + 25200)))
     else
-      TARGET_EPOCH=$(date -d "06:20" +%s 2>/dev/null || echo $((NOW_EPOCH + 3600)))
+      TARGET_EPOCH=$(date -d "05:00" +%s 2>/dev/null || echo $((NOW_EPOCH + 3600)))
     fi
     SLEEP_NIGHT=$((TARGET_EPOCH - NOW_EPOCH))
     if [ "$SLEEP_NIGHT" -lt 300 ]; then
       SLEEP_NIGHT=300
     fi
-    JITTER_NIGHT=$((RANDOM % 900))
+    JITTER_NIGHT=$((RANDOM % 300))
     TOTAL_NIGHT=$((SLEEP_NIGHT + JITTER_NIGHT))
-    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa exacta hasta ~06:20 ECT (${TOTAL_NIGHT}s)."
+    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa exacta hasta ~05:00 ECT (${TOTAL_NIGHT}s)."
     sleep "$TOTAL_NIGHT"
     continue
   fi
@@ -131,7 +131,7 @@ while true; do
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Ciclo sin nota nueva ($PUBLISHED_TODAY/$MAX_DAILY hoy): reintentando en ${TOTAL_SLEEP}s (~30 min)..."
   else
-    if [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 9 ]; then
+    if [ "$HOUR" -ge 5 ] && [ "$HOUR" -le 9 ]; then
       STEP_BASE=4500
     elif [ "$HOUR" -ge 10 ] && [ "$HOUR" -le 14 ]; then
       STEP_BASE=4500
@@ -140,8 +140,8 @@ while true; do
     else
       STEP_BASE="$INTERVAL"
     fi
-    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-6)/15)*m))))" 2>/dev/null || echo 0)
-    if [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 20 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
+    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-5)/16)*m))))" 2>/dev/null || echo 0)
+    if [ "$HOUR" -ge 8 ] && [ "$HOUR" -le 21 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
       STEP_BASE=2700
       echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~45 min."
     fi

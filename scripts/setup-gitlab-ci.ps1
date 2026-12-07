@@ -129,15 +129,15 @@ foreach ($varName in $optionalConfigVars) {
   if ($val) { Set-GitLabCiVar $varName $val $false }
 }
 
-Write-Output "5/5 Verificando Pipeline Schedule cada 2 horas (06:15-22:15 ECT)..."
+Write-Output "5/5 Verificando Pipeline Schedule cada 2 horas (05:15-21:15 ECT)..."
 $schedules = Invoke-RestMethod -Uri "https://gitlab.com/api/v4/projects/$projId/pipeline_schedules" -Headers $glHeaders -Method Get
 $existingSched = $schedules | Where-Object { $_.description -like "*Cholofino Respaldo 2h*" } | Select-Object -First 1
 
 if (-not $existingSched) {
   $schedBody = @{
-    description   = "Cholofino Respaldo 2h (06:15-22:15 ECT)"
+    description   = "Cholofino Respaldo 2h (05:15-21:15 ECT)"
     ref           = "main"
-    cron          = "15 6,8,10,12,14,16,18,20,22 * * *"
+    cron          = "15 5,7,9,11,13,15,17,19,21 * * *"
     cron_timezone = "America/Guayaquil"
     active        = $true
   } | ConvertTo-Json
