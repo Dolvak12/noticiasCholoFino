@@ -11,10 +11,10 @@ author: Redacción Cholofino
 sourceName: Diario El Nuevo Tiempo (Cuenca)
 sourceUrl: https://elnuevotiempo.com/prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-para-acelerar-la-atencion-a-las-zonas-afectadas/
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-cover-sm.webp
-fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-fb.jpg
-storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-story.jpg
+coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-v2-cover.webp
+coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-v2-cover-sm.webp
+fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-v2-fb.jpg
+storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-v2-story.jpg
 keyPoints:
   - Declaratoria de emergencia por 60 días en Camilo Ponce Enríquez y Molleturo.
   - Afectaciones por deslizamientos, inundaciones, socavamientos y crecientes de ríos.
@@ -30,10 +30,10 @@ factBox:
     value: Vías, puentes y sistemas de riego
 citizenImpact: Las familias y transportistas que transitan por Camilo Ponce Enríquez y Molleturo deben circular con precaución ante la presencia constante de maquinaria y personal técnico en las vías.
 locationLabel: Molleturo, Cuenca
-mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-map.webp
-imageCredit: "Foto: Camilo Ponce Enríquez · Ranoutofusername (CC0 · Wikimedia Commons) · Fuente informativa: Diario El Nuevo Tiempo (Cuenca)"
+mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-v2-map.webp
+imageCredit: "Mapa sectorial: Molleturo, Cuenca (Esri · World Imagery) · Fuente: Diario El Nuevo Tiempo (Cuenca)"
 fbPublished: true
-fbPostId: 1540779625777323_122108980071564475
+fbPostId: 1540779625777323_122108991081564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo.mp3
 tags:
   - azuay

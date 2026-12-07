@@ -326,12 +326,12 @@ function buildFramedBadgeOverlay(
 ): Buffer {
   const safeLabel = escapeXml(label);
   const safeAttr = escapeXml(attributionText);
-  const pillWidth = Math.min(width - 48, 220 + label.length * 14);
+  const pillWidth = Math.min(width - 48, 232 + label.length * 14);
   const attrWidth = Math.max(212, 48 + attributionText.length * 10);
   const topBadgeXml = showTopBadge
     ? `<rect x="24" y="24" width="${pillWidth}" height="52" rx="12" fill="#0B1120" fill-opacity="0.90" stroke="#FBBF24" stroke-opacity="0.6" stroke-width="2"/>
       <text x="42" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FBBF24">UBICACIÓN:</text>
-      <text x="188" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">${safeLabel}</text>`
+      <text x="198" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">${safeLabel}</text>`
     : '';
   return Buffer.from(
     `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
@@ -411,7 +411,10 @@ export async function generateCuencaOsmMap(input: {
       </svg>`
     );
 
-    const baseGridBuf = await sharp({
+    const cropLeft = Math.max(0, Math.min(gridSize - 512, pinX - 256));
+    const cropTop = Math.max(0, Math.min(gridSize - 512, pinY - 256));
+
+    const compositedGridBuf = await sharp({
       create: {
         width: gridSize,
         height: gridSize,
@@ -420,6 +423,11 @@ export async function generateCuencaOsmMap(input: {
       },
     })
       .composite([...composites, { input: pinSvg, left: 0, top: 0 }])
+      .png()
+      .toBuffer();
+
+    const centeredGridBuf = await sharp(compositedGridBuf)
+      .extract({ left: cropLeft, top: cropTop, width: 512, height: 512 })
       .modulate({ brightness: 0.9, saturation: 0.95 })
       .png()
       .toBuffer();
@@ -433,8 +441,8 @@ export async function generateCuencaOsmMap(input: {
     const webMapAbsolutePath = resolve(outNewsDir, `${input.slug}-map.webp`);
     const videoMapAbsolutePath = resolve(tempVisualDir, `${input.slug}-map-9x16.jpg`);
 
-    // 1. Web horizontal 1200x675 con badge y atribución íntegros
-    const webResized = await sharp(baseGridBuf)
+    // 1. Web horizontal 1200x675 con pin centrado, badge y atribución íntegros
+    const webResized = await sharp(centeredGridBuf)
       .resize(1200, 675, { fit: 'cover', position: 'centre' })
       .toBuffer();
     await sharp(webResized)
@@ -444,8 +452,8 @@ export async function generateCuencaOsmMap(input: {
       .webp({ quality: 88 })
       .toFile(webMapAbsolutePath);
 
-    // 2. Video vertical 1240x2200 con atribución visible en zona limpia (sin píldora superior para no chocar con Reels)
-    const videoResized = await sharp(baseGridBuf)
+    // 2. Video vertical 1240x2200 con pin centrado y atribución visible en zona limpia
+    const videoResized = await sharp(centeredGridBuf)
       .resize(1240, 2200, { fit: 'cover', position: 'centre' })
       .toBuffer();
     await sharp(videoResized)
