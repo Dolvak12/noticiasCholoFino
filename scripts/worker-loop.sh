@@ -81,7 +81,7 @@ while true; do
 
   CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
-  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/outbox.json
+  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/outbox.json data/editorial-queue.json 2>/dev/null || true
   if ! git diff --staged --quiet; then
     CYCLE_PUBLISHED=1
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
@@ -139,6 +139,11 @@ while true; do
       STEP_BASE=5100
     else
       STEP_BASE="$INTERVAL"
+    fi
+    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-6)/15)*m))))" 2>/dev/null || echo 0)
+    if [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 20 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
+      STEP_BASE=2700
+      echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~45 min."
     fi
     JITTER=$((300 + RANDOM % 300))
     TOTAL_SLEEP=$((STEP_BASE + JITTER))

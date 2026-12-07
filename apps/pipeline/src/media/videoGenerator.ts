@@ -10,6 +10,10 @@ import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { fetchPixabayVideoClip } from './pixabayClient.js';
 import { auditRenderedVideoContactSheet } from './visionQa.js';
 import {
+  buildSmartVisualQueries,
+  extractSpecificEcuadorLocation,
+} from './visualResolver.js';
+import {
   buildAudioMixFilterGraph,
   buildDynamicAudioMixFilterGraph,
   buildDynamicBeatPlan,
@@ -203,18 +207,18 @@ export function pickClosingQuestion(title: string, categoryLabel: string, zone: 
     .replace(/[\u0300-\u036f]/g, '');
 
   if (/\b(via|molleturo|giron|cajas|transito|tranvia|emov|carretera|puente)\b/.test(hay)) {
-    return `Como viste el trafico o la via hoy en ${zone}? Te leemos`;
+    return `¿Cómo viste el tráfico o la vía hoy en ${zone}? Te leemos`;
   }
   if (/\b(agua|etapa|luz|centrosur|paute|apagon|energia)\b/.test(hay)) {
-    return `Tuviste novedades con el servicio en tu barrio de ${zone}? Comenta`;
+    return `¿Tuviste novedades con el servicio en tu barrio de ${zone}? Comenta`;
   }
   if (/\b(futbol|deportivo|copa|liga|estadio|gol)\b/.test(hay)) {
-    return `Cual es tu pronostico y opinion sobre este partido? Comenta abajo`;
+    return `¿Cuál es tu pronóstico y opinión sobre este partido? Comenta abajo`;
   }
   if (/\b(seguridad|policia|ecu 911|operativo|delito)\b/.test(hay)) {
-    return `Que zona de ${zone} requiere mayor atencion segun tu experiencia?`;
+    return `¿Qué zona de ${zone} requiere mayor atención según tu experiencia?`;
   }
-  return `Como repercute esta noticia en tu sector de ${zone}? Comenta abajo`;
+  return `¿Cómo repercute esta noticia en tu sector de ${zone}? Comenta abajo`;
 }
 
 export interface VideoGenerateInput {
@@ -237,6 +241,9 @@ export interface VideoGenerateInput {
   secondaryPhotoPath: string;
   tertiaryPhotoPath?: string;
   featuredPerson?: string;
+  locationLabel?: string;
+  entityLabel?: string;
+  allowThematicBroll?: boolean;
   safeIncidentMode?: boolean;
   primaryIsTextPlate?: boolean;
   enableBrollVideo?: boolean;
@@ -1423,11 +1430,96 @@ function cornerBrandOverlay(logoDataUri: string, tagLabel?: string) {
   };
 }
 
+/**
+ * Resolves a concise, accurate city/canton display badge (e.g. "CAÑAR", "MOLLETURO", "CUENCA")
+ * so Reels show the actual locality of the story instead of a generic province fallback.
+ */
+export function resolveVideoLocationBadge(
+  zone: string,
+  locationLabel?: string,
+  title?: string
+): string {
+  const rawLoc = cleanSatoriText(locationLabel || '');
+  const firstSeg = rawLoc.split(',')[0]?.trim() || '';
+  const firstNorm = firstSeg
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  const institutionalOrLong =
+    !firstSeg ||
+    firstSeg.length > 22 ||
+    /^(alcaldia|municipio|prefectura|cuerpo de|fiscalia|hospital|ministerio|via )\b/.test(
+      firstNorm
+    );
+
+  let chosen = '';
+  if (!institutionalOrLong && !/^(ecuador|azuay)$/i.test(firstNorm)) {
+    chosen = firstSeg;
+  } else {
+    const specific =
+      (rawLoc && extractSpecificEcuadorLocation(rawLoc)) ||
+      (title && extractSpecificEcuadorLocation(title)) ||
+      '';
+    const specFirst = specific.split(',')[0]?.trim() || '';
+    if (specFirst) {
+      chosen = specFirst;
+    } else if (/^(alcaldia|municipio)\s+de\s+/i.test(firstNorm)) {
+      chosen = cleanSatoriText(zone || 'Cuenca');
+    } else {
+      chosen = firstSeg || cleanSatoriText(zone || 'Cuenca');
+    }
+  }
+
+  if (/^(ecuador|azuay)$/i.test(chosen) && title) {
+    const specific = extractSpecificEcuadorLocation(title);
+    if (specific) {
+      chosen = specific.split(',')[0]?.trim() || chosen;
+    }
+  }
+
+  return (chosen || cleanSatoriText(zone) || 'CUENCA').toUpperCase().slice(0, 22);
+}
+
+/**
+ * Extracts a clean entity badge from explicit input, factBox metadata, or institutional headline nouns
+ * so the affected institution (e.g. "CUERPO DE BOMBEROS DE CAÑAR") is clearly anchored on screen.
+ */
+export function extractVideoEntityBadge(
+  factBox?: Array<{ label: string; value: string }>,
+  title?: string,
+  explicit?: string
+): string | undefined {
+  const direct = cleanSatoriText(explicit || '');
+  if (direct.length >= 3) return direct.toUpperCase().slice(0, 34);
+
+  const fromBox = (factBox || []).find((f) =>
+    /entidad|instituci[oó]n|organismo|autoridad|empresa|equipo|ministerio/i.test(f.label)
+  );
+  if (fromBox?.value) {
+    const val = cleanSatoriText(fromBox.value).toUpperCase();
+    if (val.length >= 3 && !/^\d+$/.test(val)) {
+      return val.length > 34 ? `${val.slice(0, 31).trim()}...` : val;
+    }
+  }
+
+  const t = cleanSatoriText(title || '');
+  const match = t.match(
+    /\b(Cuerpo de Bomberos de [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|Prefectura del Azuay|Alcald[ií]a de Cuenca|Municipio de Cuenca|Contralor[ií]a General|Fiscal[ií]a General|ETAPA(?:\s+EP)?|EMOV(?:\s+EP)?|Centrosur|Deportivo Cuenca|ECU\s*911|IESS|SRI)\b/i
+  );
+  if (match?.[1]) {
+    return match[1].toUpperCase().slice(0, 34);
+  }
+  return undefined;
+}
+
 export async function renderKineticTitleCardPng(input: {
   outPath: string;
   titleLines: string[];
   tagText: string;
   logoSmallUri: string;
+  cornerTag?: string;
+  entityTag?: string;
+  translucentBackdrop?: boolean;
   tpl: VideoTemplateSpec;
   style: MontageStyle;
   fonts: LoadedFonts;
@@ -1443,7 +1535,9 @@ export async function renderKineticTitleCardPng(input: {
           display: 'flex',
           flexDirection: 'column',
           fontFamily: 'Outfit',
-          background: '#04060A',
+          background: input.translucentBackdrop
+            ? 'linear-gradient(180deg, rgba(4,6,10,0.88) 0%, rgba(4,6,10,0.68) 48%, rgba(4,6,10,0.88) 100%)'
+            : '#04060A',
         },
         children: [
           {
@@ -1459,7 +1553,7 @@ export async function renderKineticTitleCardPng(input: {
                 marginLeft: '48px',
               },
               children: [
-                cornerBrandOverlay(input.logoSmallUri, input.tagText),
+                cornerBrandOverlay(input.logoSmallUri, input.cornerTag || input.tagText),
                 {
                   type: 'div',
                   props: {
@@ -1470,31 +1564,55 @@ export async function renderKineticTitleCardPng(input: {
                       gap: '14px',
                       transform: angled ? 'rotate(-3.5deg)' : undefined,
                     },
-                    children: input.titleLines.map((line, i) => {
-                      const isAccent = i === 0 || /\d/.test(line);
-                      return {
-                        type: 'div',
-                        props: {
-                          style: {
-                            display: 'flex',
-                            fontFamily: 'Outfit',
-                            fontSize: line.length > 16 ? '70px' : line.length > 12 ? '82px' : '94px',
-                            fontWeight: 900,
-                            lineHeight: 0.96,
-                            letterSpacing: '-0.025em',
-                            color: isAccent ? '#FFFFFF' : '#F8FAFC',
-                            backgroundColor: angled && isAccent ? input.tpl.primary : 'transparent',
-                            padding: angled && isAccent ? '8px 22px' : '2px 0',
-                            borderRadius: angled && isAccent ? '12px' : '0px',
-                            textAlign: angled ? 'center' : 'left',
-                            textShadow: angled
-                              ? '0 6px 0 rgba(15, 23, 42, 0.9)'
-                              : '0 6px 24px rgba(0, 0, 0, 0.85)',
+                    children: [
+                      ...input.titleLines.map((line, i) => {
+                        const isAccent = i === 0 || /\d/.test(line);
+                        return {
+                          type: 'div',
+                          props: {
+                            style: {
+                              display: 'flex',
+                              fontFamily: 'Outfit',
+                              fontSize: line.length > 16 ? '70px' : line.length > 12 ? '82px' : '94px',
+                              fontWeight: 900,
+                              lineHeight: 0.96,
+                              letterSpacing: '-0.025em',
+                              color: isAccent ? '#FFFFFF' : '#F8FAFC',
+                              backgroundColor: angled && isAccent ? input.tpl.primary : 'transparent',
+                              padding: angled && isAccent ? '8px 22px' : '2px 0',
+                              borderRadius: angled && isAccent ? '12px' : '0px',
+                              textAlign: angled ? 'center' : 'left',
+                              textShadow: angled
+                                ? '0 6px 0 rgba(15, 23, 42, 0.9)'
+                                : '0 6px 24px rgba(0, 0, 0, 0.85)',
+                            },
+                            children: line,
                           },
-                          children: line,
-                        },
-                      };
-                    }),
+                        };
+                      }),
+                      ...(input.entityTag
+                        ? [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  display: 'flex',
+                                  backgroundColor: 'rgba(6, 10, 20, 0.86)',
+                                  border: `2px solid ${input.tpl.accent}`,
+                                  color: input.tpl.accent,
+                                  padding: '8px 18px',
+                                  borderRadius: '10px',
+                                  fontSize: '21px',
+                                  fontWeight: 700,
+                                  letterSpacing: '0.08em',
+                                  marginTop: '10px',
+                                },
+                                children: cleanSatoriText(input.entityTag),
+                              },
+                            },
+                          ]
+                        : []),
+                    ],
                   },
                 },
                 {
@@ -1526,6 +1644,8 @@ export async function renderKineticStatCardPng(input: {
   bigValue: string;
   subLine: string;
   logoSmallUri: string;
+  cornerTag?: string;
+  translucentBackdrop?: boolean;
   tpl: VideoTemplateSpec;
   fonts: LoadedFonts;
 }): Promise<void> {
@@ -1542,7 +1662,9 @@ export async function renderKineticStatCardPng(input: {
           display: 'flex',
           flexDirection: 'column',
           fontFamily: 'Outfit',
-          background: '#04060A',
+          background: input.translucentBackdrop
+            ? 'linear-gradient(180deg, rgba(4,6,10,0.88) 0%, rgba(4,6,10,0.68) 48%, rgba(4,6,10,0.88) 100%)'
+            : '#04060A',
         },
         children: [
           {
@@ -1553,12 +1675,12 @@ export async function renderKineticStatCardPng(input: {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 width: '984px',
-                height: '1500px',
+                height: '1320px',
                 marginTop: '64px',
                 marginLeft: '48px',
               },
               children: [
-                cornerBrandOverlay(input.logoSmallUri),
+                cornerBrandOverlay(input.logoSmallUri, input.cornerTag),
                 {
                   type: 'div',
                   props: {
@@ -1682,7 +1804,7 @@ export async function renderPhotoCleanOverlayPng(input: {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 width: '984px',
-                height: '1500px',
+                height: '1320px',
                 marginTop: '64px',
                 marginLeft: '48px',
               },
@@ -1782,6 +1904,8 @@ export async function renderSafeZoneCoverOverlayPng(input: {
   outPath: string;
   coverTitle: string;
   tagText: string;
+  entityTag?: string;
+  coverBackdropDataUri?: string;
   tpl: VideoTemplateSpec;
   fonts: LoadedFonts;
 }): Promise<void> {
@@ -1789,95 +1913,157 @@ export async function renderSafeZoneCoverOverlayPng(input: {
   const words = cleanTitle.split(/\s+/).filter(Boolean);
   const lineA = words.slice(0, Math.ceil(words.length / 2)).join(' ') || cleanTitle;
   const lineB = words.slice(Math.ceil(words.length / 2)).join(' ');
+  const sizeForCoverLine = (line: string) =>
+    line.length > 22 ? '48px' : line.length > 17 ? '58px' : line.length > 13 ? '68px' : '78px';
+
+  const cardStack = {
+    type: 'div',
+    props: {
+      style: {
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '18px',
+        textAlign: 'center',
+        maxWidth: '940px',
+      },
+      children: [
+        {
+          type: 'div',
+          props: {
+            style: {
+              backgroundColor: input.tpl.primary,
+              color: '#FFFFFF',
+              padding: '10px 24px',
+              borderRadius: '10px',
+              fontSize: '23px',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            },
+            children: cleanSatoriText(input.tagText).slice(0, 30),
+          },
+        },
+        {
+          type: 'div',
+          props: {
+            style: {
+              fontFamily: 'Outfit',
+              fontSize: sizeForCoverLine(lineA),
+              fontWeight: 900,
+              lineHeight: 1.0,
+              letterSpacing: '-0.02em',
+              maxWidth: '940px',
+              color: '#FFFFFF',
+              backgroundColor: 'rgba(8, 13, 26, 0.88)',
+              padding: '12px 24px',
+              borderRadius: '14px',
+              borderBottom: `6px solid ${input.tpl.accent}`,
+              textShadow: '0 6px 20px rgba(0, 0, 0, 0.9)',
+            },
+            children: lineA,
+          },
+        },
+        ...(lineB
+          ? [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    fontFamily: 'Outfit',
+                    fontSize: sizeForCoverLine(lineB),
+                    fontWeight: 900,
+                    lineHeight: 1.0,
+                    letterSpacing: '-0.02em',
+                    maxWidth: '940px',
+                    color: '#FACC15',
+                    backgroundColor: 'rgba(8, 13, 26, 0.9)',
+                    padding: '12px 24px',
+                    borderRadius: '14px',
+                    textShadow: '0 6px 20px rgba(0, 0, 0, 0.9)',
+                  },
+                  children: lineB,
+                },
+              },
+            ]
+          : []),
+        ...(input.entityTag
+          ? [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    backgroundColor: 'rgba(8, 13, 26, 0.88)',
+                    border: `2px solid ${input.tpl.accent}`,
+                    color: '#FDE68A',
+                    padding: '10px 22px',
+                    borderRadius: '10px',
+                    fontSize: '20px',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                  },
+                  children: cleanSatoriText(input.entityTag).slice(0, 34),
+                },
+              },
+            ]
+          : []),
+      ],
+    },
+  };
 
   await renderSatoriPng(
     {
       type: 'div',
       props: {
         style: {
+          position: 'relative',
           width: '1080px',
           height: '1920px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
-          padding: '280px 130px 480px',
+          padding: '280px 70px 480px',
           fontFamily: 'Outfit',
           background:
             'radial-gradient(circle at 50% 44%, rgba(18,28,50,1) 0%, rgba(5,8,17,1) 76%)',
         },
         children: [
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '18px',
-                textAlign: 'center',
-              },
-              children: [
+          ...(input.coverBackdropDataUri
+            ? [
                 {
-                  type: 'div',
+                  type: 'img',
                   props: {
+                    src: input.coverBackdropDataUri,
+                    width: 1080,
+                    height: 1920,
                     style: {
-                      backgroundColor: input.tpl.primary,
-                      color: '#FFFFFF',
-                      padding: '10px 24px',
-                      borderRadius: '10px',
-                      fontSize: '23px',
-                      fontWeight: 700,
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '1080px',
+                      height: '1920px',
                     },
-                    children: cleanSatoriText(input.tagText).slice(0, 30),
                   },
                 },
                 {
                   type: 'div',
                   props: {
                     style: {
-                      fontFamily: 'Outfit',
-                      fontSize: lineA.length > 15 ? '72px' : '84px',
-                      fontWeight: 900,
-                      lineHeight: 0.98,
-                      letterSpacing: '-0.02em',
-                      color: '#FFFFFF',
-                      backgroundColor: 'rgba(8, 13, 26, 0.88)',
-                      padding: '14px 28px',
-                      borderRadius: '14px',
-                      borderBottom: `6px solid ${input.tpl.accent}`,
-                      textShadow: '0 6px 20px rgba(0, 0, 0, 0.9)',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '1080px',
+                      height: '1920px',
+                      background:
+                        'linear-gradient(180deg, rgba(4,6,10,0.72) 0%, rgba(4,6,10,0.58) 46%, rgba(4,6,10,0.90) 100%)',
                     },
-                    children: lineA,
                   },
                 },
-                ...(lineB
-                  ? [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontFamily: 'Outfit',
-                            fontSize: lineB.length > 15 ? '72px' : '84px',
-                            fontWeight: 900,
-                            lineHeight: 0.98,
-                            letterSpacing: '-0.02em',
-                            color: '#FACC15',
-                            backgroundColor: 'rgba(8, 13, 26, 0.9)',
-                            padding: '12px 28px',
-                            borderRadius: '14px',
-                            textShadow: '0 6px 20px rgba(0, 0, 0, 0.9)',
-                          },
-                          children: lineB,
-                        },
-                      },
-                    ]
-                  : []),
-              ],
-            },
-          },
+              ]
+            : []),
+          cardStack,
         ],
       },
     },
@@ -2278,27 +2464,37 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     .jpeg({ quality: 88 })
     .toFile(darkCanvasPath);
 
+  const displayLocation = resolveVideoLocationBadge(input.zone, input.locationLabel, input.title);
+  const readableLocation = displayLocation
+    .toLowerCase()
+    .replace(/(^|[\s\-·,/])(\p{L})/gu, (_m, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`);
+  const entityBadge = extractVideoEntityBadge(input.factBox, input.title, input.entityLabel);
   const titleLines = extractImpactTitleLines(input.title);
   const coverTitleText = (input.coverTitle || titleLines.slice(0, 3).join(' ')).trim();
   const closingQuestionText = (
-    input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, input.zone)
+    input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, readableLocation)
   ).trim();
   const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
   const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
 
   const brollFiles: string[] = [];
   if (
-    !input.safeIncidentMode &&
+    (!input.safeIncidentMode || input.allowThematicBroll) &&
     !input.featuredPerson &&
     input.enableBrollVideo !== false &&
     process.env.PIXABAY_API_KEY?.trim()
   ) {
-    const queryCandidates =
-      input.visualQueries && input.visualQueries.length > 0
-        ? input.visualQueries
-        : [input.categoryLabel];
+    const fallbackSmartQueries = buildSmartVisualQueries({
+      title: input.title,
+      category: input.categoryLabel,
+      zone: displayLocation,
+      visualQueries: input.visualQueries,
+    }).stockQueries;
+    const queryCandidates = Array.from(
+      new Set([...(input.visualQueries || []), ...fallbackSmartQueries].filter(Boolean))
+    );
     const seenBrollUrls = new Set<string>();
-    for (const q of queryCandidates.slice(0, 3)) {
+    for (const q of queryCandidates.slice(0, 4)) {
       if (brollFiles.length >= 2) break;
       const fileName = `broll_${brollFiles.length + 1}.mp4`;
       const clip = await fetchPixabayVideoClip({
@@ -2318,7 +2514,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
   const backdropDataCards: Array<{ eyebrow: string; headline: string }> = [
     ...(input.keyPoints.slice(2).map((kp, idx) => ({
-      eyebrow: `CLAVE ${idx + 3} · ${input.zone}`,
+      eyebrow: `CLAVE ${idx + 3} · ${displayLocation}`,
       headline: kp,
     }))),
     ...((input.factBox || []).slice(2).map((f) => ({
@@ -2326,7 +2522,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       headline: f.value,
     }))),
     ...(input.keyPoints.slice(1, 2).map((kp) => ({
-      eyebrow: `${input.badge} · DETALLE`,
+      eyebrow: `${input.badge} · ${displayLocation}`,
       headline: kp,
     }))),
   ];
@@ -2350,12 +2546,33 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const ovPath = resolve(workDir, ovName);
 
     if (b.kind === 'kinetic-title' || b.kind === 'kinetic-stat' || b.kind === 'kinetic-context') {
-      copyFileSync(darkCanvasPath, bgPath);
+      const kineticSrc = pickPhotoForBeat(b.sourcePhotoSlot);
+      let hasTranslucentBg = false;
+      if (kineticSrc && existsSync(kineticSrc)) {
+        try {
+          const stripMapHeader = Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(kineticSrc);
+          await (await cropTopMapHeaderIfNeeded(kineticSrc, stripMapHeader))
+            .resize(1080, 1920, { fit: 'cover', position: 'centre' })
+            .blur(18)
+            .modulate({ brightness: 0.28, saturation: 0.9 })
+            .jpeg({ quality: 84 })
+            .toFile(bgPath);
+          hasTranslucentBg = true;
+        } catch {
+          copyFileSync(darkCanvasPath, bgPath);
+        }
+      } else {
+        copyFileSync(darkCanvasPath, bgPath);
+      }
+
       if (b.kind === 'kinetic-title') {
         await renderKineticTitleCardPng({
           outPath: ovPath,
           titleLines,
-          tagText: `${input.badge} · ${input.zone}`,
+          tagText: `${input.badge} · ${displayLocation}`,
+          cornerTag: `${input.badge} · ${displayLocation}`,
+          entityTag: entityBadge,
+          translucentBackdrop: hasTranslucentBg,
           logoSmallUri,
           tpl,
           style: beatPlan.style,
@@ -2367,6 +2584,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           eyebrow: highlight.eyebrow,
           bigValue: highlight.bigValue,
           subLine: highlight.subLine,
+          cornerTag: displayLocation,
+          translucentBackdrop: hasTranslucentBg,
           logoSmallUri,
           tpl,
           fonts,
@@ -2375,8 +2594,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         await renderKineticStatCardPng({
           outPath: ovPath,
           eyebrow: highlight.contextEyebrow,
-          bigValue: input.zone.toUpperCase(),
+          bigValue: displayLocation,
           subLine: highlight.contextHeadline,
+          cornerTag: displayLocation,
+          translucentBackdrop: hasTranslucentBg,
           logoSmallUri,
           tpl,
           fonts,
@@ -2482,7 +2703,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                                 letterSpacing: '0.16em',
                                 textTransform: 'uppercase',
                               },
-                              children: 'CUENCA · AZUAY · ECUADOR',
+                              children:
+                                displayLocation === 'CUENCA' || displayLocation === 'AZUAY'
+                                  ? 'CUENCA · AZUAY · ECUADOR'
+                                  : `${displayLocation} · AUSTRO · ECUADOR`,
                             },
                           },
                         ],
@@ -2579,11 +2803,19 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
       }
 
+      const primarySourceShort = cleanSatoriText(input.sourceName.split('/')[0] || input.sourceName);
+      const lowerEntityOrSource =
+        b.kind === 'photo-clean' && i <= 2
+          ? entityBadge
+            ? `${entityBadge} · ${primarySourceShort}`
+            : `Fuente: ${primarySourceShort}`
+          : entityBadge;
+
       await renderPhotoCleanOverlayPng({
         outPath: ovPath,
         logoSmallUri,
-        cornerTag: i === 0 ? `${input.badge} · ${input.zone}` : undefined,
-        lowerTag: b.kind === 'photo-clean' && i <= 2 ? `Fuente: ${input.sourceName}` : undefined,
+        cornerTag: i === 0 ? `${input.badge} · ${displayLocation}` : displayLocation,
+        lowerTag: lowerEntityOrSource,
         centerDataCard,
         tpl,
         fonts,
@@ -2594,11 +2826,29 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     beatOverlayFiles.push(ovName);
   }
 
+  let coverBackdropDataUri: string | undefined;
+  if (!input.primaryIsTextPlate && existsSync(photo1)) {
+    try {
+      const stripCovMap = Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(photo1);
+      const covBuf = await (await cropTopMapHeaderIfNeeded(photo1, stripCovMap))
+        .resize(1080, 1920, { fit: 'cover', position: input.featuredPerson ? 'centre' : 'attention' })
+        .blur(2.5)
+        .modulate({ brightness: 0.5, saturation: 1.06 })
+        .jpeg({ quality: 78 })
+        .toBuffer();
+      coverBackdropDataUri = `data:image/jpeg;base64,${covBuf.toString('base64')}`;
+    } catch {
+      coverBackdropDataUri = undefined;
+    }
+  }
+
   const coverFlashName = 'cover_flash.png';
   await renderSafeZoneCoverOverlayPng({
     outPath: resolve(workDir, coverFlashName),
     coverTitle: coverTitleText,
-    tagText: `${input.badge} · ${input.zone}`,
+    tagText: `${input.badge} · ${displayLocation}`,
+    entityTag: entityBadge,
+    coverBackdropDataUri,
     tpl,
     fonts,
   });
@@ -2695,6 +2945,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           }),
         ]);
         const cleanPool = [rep1, rep2, rep3];
+        let repairCardCursor = 0;
+        const fallbackCardPool =
+          backdropDataCards.length > 0
+            ? backdropDataCards
+            : [{ eyebrow: `${input.badge} · ${displayLocation}`, headline: input.title }];
         for (let i = 0; i < beatPlan.beats.length; i++) {
           const b = beatPlan.beats[i];
           if (
@@ -2705,6 +2960,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           ) {
             continue;
           }
+          const origSrc = pickPhotoForBeat(b.sourcePhotoSlot);
+          const isCleanLocalMapBeat =
+            !(/\.(mp4|mov|mkv|webm)$/i.test(beatBgFiles[i])) &&
+            (/(?:-map-9x16\.jpg|-map\.webp)$/i.test(origSrc) ||
+              (Boolean(input.safeIncidentMode) && /-sec\.webp$/i.test(origSrc)));
+          if (isCleanLocalMapBeat && b.kind !== 'photo-outro') {
+            continue;
+          }
+
           const chosenClean = cleanPool[(b.sourcePhotoSlot - 1) % cleanPool.length] || rep1;
           const repairedBgName = `beat_bg_repair_${i}.jpg`;
           const repairedBgPath = resolve(workDir, repairedBgName);
@@ -2723,9 +2987,32 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               pipe = pipe.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
             }
             await pipe.jpeg({ quality: 88 }).toFile(repairedBgPath);
+
+            const repairedCard = fallbackCardPool[repairCardCursor % fallbackCardPool.length];
+            repairCardCursor += 1;
+            const ovPath = resolve(workDir, beatOverlayFiles[i]);
+            await renderPhotoCleanOverlayPng({
+              outPath: ovPath,
+              logoSmallUri,
+              cornerTag: i === 0 ? `${input.badge} · ${displayLocation}` : displayLocation,
+              lowerTag:
+                entityBadge || `Fuente: ${cleanSatoriText(input.sourceName.split('/')[0] || input.sourceName)}`,
+              centerDataCard: repairedCard,
+              tpl,
+              fonts,
+            });
           }
           beatBgFiles[i] = repairedBgName;
         }
+
+        await renderSafeZoneCoverOverlayPng({
+          outPath: resolve(workDir, coverFlashName),
+          coverTitle: coverTitleText,
+          tagText: `${input.badge} · ${displayLocation}`,
+          entityTag: entityBadge,
+          tpl,
+          fonts,
+        });
       }
 
       composeDynamicBeatsMp4({

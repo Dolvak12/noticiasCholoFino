@@ -34,15 +34,25 @@ export interface RenderedVideoQaResult {
 
 const BASE_VISION_MODELS = [
   'gemini-flash-lite-latest',
-  'gemini-2.5-flash',
   'gemini-flash-latest',
+  'gemini-2.5-flash',
 ] as const;
 
 export function getVisionQaModels(): string[] {
   const configured = process.env.GEMINI_MODEL?.trim();
-  const list: string[] = [...BASE_VISION_MODELS];
+  const list: string[] = ['gemini-flash-lite-latest'];
   if (configured && !list.includes(configured)) {
     list.push(configured);
+  }
+  for (const fallback of BASE_VISION_MODELS) {
+    if (!list.includes(fallback)) {
+      list.push(fallback);
+    }
+  }
+  const idx25 = list.indexOf('gemini-2.5-flash');
+  if (idx25 >= 0 && idx25 < list.length - 1) {
+    list.splice(idx25, 1);
+    list.push('gemini-2.5-flash');
   }
   return list;
 }
@@ -55,12 +65,12 @@ function buildVisionPrompt(input: VisionQaInput): string {
     return `Eres editor gráfico de un diario de Cuenca, Ecuador. Estás revisando una imagen proveniente de un portal institucional para acompañar el titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI si es una fotografía real o escena pertinente al hecho. Responde NO únicamente si es un afiche/flyer cargado de texto grande, infografía con párrafos, captura de documento o pantalla, logo gigante, o algo completamente ajeno a la noticia.`;
   }
   if (input.mode === 'broll') {
-    return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Estás revisando un fotograma de video B-Roll para el titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si el video ilustra de forma coherente la escena sin distraer. Responde NO si muestra texto grande incrustado, palabras o letreros dominantes, marcas de agua, logos, animales/aves/caballos/mascotas, altares/iglesias, objetos de museo o algo ajeno a la noticia (salvo que el titular trate explícitamente de ese tema).`;
+    return `Eres editor gráfico estricto de un diario digital en Ecuador. Estás revisando un fotograma de video B-Roll de archivo para el titular: "${input.title}" (Categoría: ${input.category}). El video es apoyo temático ilustrativo (NO necesita ser filmado en Ecuador), PERO debe verse neutral y profesional. Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI si ilustra de forma limpia y relacionada el tema/sector (ej. bomberos equipados sin letreros extranjeros, juzgados/documentos/mazo legal, carreteras, ciudad) sin distraer. Responde NO si muestra texto o rótulos extranjeros visibles en vehículos o edificios (ej. "HOUSTON", "LADDER", "FIRE DEPT", "FDNY", "NYPD", "FEUERWEHR", "POLIZEI", inglés/alemán grande), afiches, marcas de agua, cartoons, animales/mascotas, iglesias, museos o algo ajeno al tema.`;
   }
   if (input.mode === 'portrait') {
     return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Estás verificando un retrato fotográfico de "${input.subjectName || 'la persona protagonista'}" para el titular: "${input.title}". Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si es una fotografía real, actual y nítida de una persona viva relevante al titular. Responde NO si muestra una tumba, lápida, mausoleo, estatua, busto, monumento, placa con texto, billete, foto histórica antigua en blanco y negro, edificio, mapa, paisaje sin persona o algo ajeno a la noticia.`;
   }
-  return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si la foto ilustra de forma directa, seria y coherente este titular. Responde NO si muestra texto grande superpuesto, afiches, infografías, capturas de periódico, marcas de agua, animales/aves/caballos/mascotas, altares/crucifijos/interiores de iglesia, objetos de museo/antigüedades, rostros cortados en el borde superior, o algo sin relación con la noticia (salvo que el titular trate explícitamente de ese animal, iglesia o museo).`;
+  return `Eres editor gráfico estricto de un diario de Ecuador. Estás revisando una foto de archivo referencial para el titular: "${input.title}" (Categoría: ${input.category}). La foto es apoyo temático (NO necesita ser de Cañar o Ecuador), PERO debe parecer compatible con Ecuador sin letreros extranjeros delatores. Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI si muestra de forma limpia y relacionada el tema/institución (ej. bomberos/cascos/mangueras sin texto extranjero, mazo de juez/carpetas/oficina legal, patrulla sin siglas extranjeras, obras, aeropuertos). Responde NO si se leen textos, siglas o placas extranjeras en camiones, fachadas o uniformes (ej. "HOUSTON", "LADDER CO", "FIRE DEPT", "FEUERWEHR", "POLIZEI", "FDNY", "NYPD", "US SUPREME COURT"), texto grande superpuesto, marcas de agua, cartoons, animales/aves/caballos/mascotas, iglesias, museos, rostros cortados arriba o algo ajeno al tema.`;
 }
 
 /**
@@ -301,7 +311,7 @@ export async function auditRenderedVideoContactSheet(input: {
 
   writeFileSync(resolve(input.workDir, 'qa_contact_sheet.jpg'), contactSheetBuf);
 
-  const prompt = `Eres auditor visual autónomo de un diario digital en Ecuador. Estás viendo ${frameBuffers.length} fotogramas de fondo de un Reel vertical para la noticia: "${input.title}" (Zona: ${input.zone}, Categoría: ${input.category}). IGNORA el pequeño badge superior "CHOLOFINO", la etiqueta pequeña de fuente y los subtítulos inferiores de 1-2 palabras en blanco/amarillo. Audita ÚNICAMENTE las imágenes o mapas de fondo detrás de esos subtítulos. Responde EXACTAMENTE "OK" si los fondos son limpios, coherentes con la noticia y correctamente encuadrados (texturas abstractas limpias o mapas satelitales/callejeros de "${input.zone}" son válidos y OK). Responde EXACTAMENTE "FAIL:TEXT_BG:motivo" si detrás se ven palabras grandes recortadas, afiches con texto o titulares gigantes incrustados en la imagen de fondo; "FAIL:BAD_MAP:motivo" si un mapa muestra un país/región ajeno a Ecuador o a "${input.title}"; "FAIL:OFF_TOPIC:motivo" si el fondo muestra animales, iglesias u objetos absurdos ajenos al tema; o "FAIL:BAD_CROP:motivo" si un rostro humano aparece cortado en el borde superior.`;
+  const prompt = `Eres auditor visual autónomo de un diario digital en Ecuador. Estás viendo ${frameBuffers.length} fotogramas de fondo de un Reel vertical para la noticia: "${input.title}" (Zona: ${input.zone}, Categoría: ${input.category}). IGNORA el pequeño badge superior "CHOLOFINO", la etiqueta pequeña de fuente y los subtítulos inferiores de 1-2 palabras en blanco/amarillo. Audita ÚNICAMENTE las imágenes o mapas de fondo detrás de esos subtítulos. Responde EXACTAMENTE "OK" si los fondos son limpios, coherentes con el tema y correctamente encuadrados (texturas abstractas limpias, mapas satelitales/callejeros de "${input.zone}", o fotos/videos ilustrativos del sector o institución son válidos y OK). Responde EXACTAMENTE "FAIL:TEXT_BG:motivo" si detrás se ven palabras grandes recortadas, afiches con texto o titulares gigantes incrustados en la imagen de fondo; "FAIL:BAD_MAP:motivo" si un mapa muestra un país/región ajeno a Ecuador o a "${input.title}"; "FAIL:OFF_TOPIC:motivo" si el fondo muestra animales, iglesias u objetos absurdos ajenos al tema; o "FAIL:BAD_CROP:motivo" si un rostro humano aparece cortado en el borde superior.`;
 
   const models = getVisionQaModels();
   for (const model of models) {
