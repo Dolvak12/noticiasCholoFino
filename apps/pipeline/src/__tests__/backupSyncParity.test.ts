@@ -121,5 +121,19 @@ describe('PR #16 · Backup Sync Parity & Duplicate Suppression', () => {
 
     const winScript = readFileSync(resolve(REPO_ROOT, 'scripts/auto-newsroom.ps1'), 'utf-8');
     assert.ok(winScript.includes('$null -ne $hm.rss.hoursSinceLatestPubDate'));
+    assert.ok(winScript.includes('$hrs -lt 6.0'));
+    assert.ok(winScript.includes('/rss.xml'));
+    assert.ok(winScript.includes('git add apps/web/src/content/news data/outbox.json'));
+
+    const ghWorkflow = readFileSync(resolve(REPO_ROOT, '.github/workflows/auto-publish.yml'), 'utf-8');
+    assert.ok(ghWorkflow.includes('hrs >= 5.0'));
+    assert.ok(ghWorkflow.includes('/rss.xml'));
+    assert.ok(ghWorkflow.includes('DEFER_SOCIAL_PUBLISH=true'));
+    assert.ok(ghWorkflow.includes('pipeline:flush-outbox'));
+    assert.ok(ghWorkflow.includes('data/outbox.json'));
+
+    const cronNews = readFileSync(resolve(REPO_ROOT, 'api/cron-news.ts'), 'utf-8');
+    assert.ok(cronNews.includes("MIN_PUBLISH_INTERVAL_MINUTES || '330'"));
+    assert.ok(cronNews.includes('worker-l1|gitlab-ci-l2|github-actions-l2|cron|news'));
   });
 });

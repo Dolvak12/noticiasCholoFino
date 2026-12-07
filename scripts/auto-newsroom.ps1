@@ -63,19 +63,30 @@ if (-not $env:SITE_URL) { $env:SITE_URL = "https://cholofino-noticias.vercel.app
 Write-Log "=== Inicio corrida Cholofino Newsroom L4 (Limit=$Limit, WithVideo=$WithVideo, DryRun=$DryRun) ==="
 
 if (-not $DryRun) {
+  $hrs = $null
+  $siteBase = $env:SITE_URL.TrimEnd("/")
   try {
-    $hm = Invoke-RestMethod -Uri ($env:SITE_URL.TrimEnd("/") + "/api/health-monitor/") -TimeoutSec 10
+    $hm = Invoke-RestMethod -Uri ($siteBase + "/api/health-monitor/") -TimeoutSec 10
     if ($null -ne $hm.rss.hoursSinceLatestPubDate) {
       $hrs = [double]($hm.rss.hoursSinceLatestPubDate)
-      if ($hrs -lt 5.5) {
-        Write-Log "Nivel 1/2 nube activo (ultima nota hace ${hrs}h < 5.5h). Saltando corrida local para evitar spam y duplicados."
-        exit 0
-      }
-    } else {
-      Write-Log "Aviso: health-monitor no devolvio hoursSinceLatestPubDate; continuando respaldo local."
     }
   } catch {
-    Write-Log "Aviso: no se pudo consultar health-monitor; continuando respaldo local."
+    Write-Log "Aviso: no se pudo consultar health-monitor; probando fallback /rss.xml."
+  }
+  if ($null -eq $hrs) {
+    try {
+      $rssResp = Invoke-WebRequest -Uri ($siteBase + "/rss.xml") -UseBasicParsing -TimeoutSec 10
+      if ($rssResp.Content -match '<item>[\s\S]*?<pubDate>([^<]+)</pubDate>') {
+        $pubDto = [DateTimeOffset]::Parse($Matches[1])
+        $hrs = [Math]::Round(([Math]::Max(0, ([DateTimeOffset]::UtcNow - $pubDto).TotalHours)), 2)
+      }
+    } catch {
+      Write-Log "Aviso: tampoco se pudo leer /rss.xml; continuando respaldo local."
+    }
+  }
+  if ($null -ne $hrs -and $hrs -lt 6.0) {
+    Write-Log "Niveles 1-3 nube activos (ultima nota hace ${hrs}h < 6.0h). Saltando corrida local para evitar spam y duplicados."
+    exit 0
   }
 }
 
@@ -129,6 +140,23 @@ if ($diff) {
 
   Invoke-NativeStep "vercel deploy" { vercel deploy --prod --yes --scope dolvak12s-projects }
   Invoke-NativeStep "pipeline:flush-outbox" { npm run pipeline:flush-outbox }
+
+  Invoke-NativeStep "git add outbox sync" { git add apps/web/src/content/news data/outbox.json }
+  $prevEapOutboxDiff = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
+  $outboxDiff = & git diff --staged --name-only
+  $ErrorActionPreference = $prevEapOutboxDiff
+  if ($outboxDiff) {
+    Invoke-NativeStep "git commit outbox" { git commit -m "chore(news): actualizar outbox y estado FB" }
+    if ($tok) {
+      $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:" + $tok.Trim()))
+      Invoke-NativeStep "git pull rebase outbox (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" pull --rebase origin main }
+      Invoke-NativeStep "git push outbox (gh token)" { git -c "http.extraheader=AUTHORIZATION: basic $b64" push origin main }
+    } else {
+      Invoke-NativeStep "git pull rebase outbox" { git pull --rebase origin main }
+      Invoke-NativeStep "git push outbox" { git push origin main }
+    }
+  }
 } else {
   Write-Log "Sin noticias nuevas para publicar en esta ventana."
 }
