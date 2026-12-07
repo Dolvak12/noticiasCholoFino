@@ -561,5 +561,37 @@
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
     "updatedAt": "2026-12-07T11:26:08.930Z"
+  },
+  {
+    "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero/",
+    "mode": "video",
+    "title": "Alcaldía de Cuenca entrega ayuda humanitaria y despliega maquinaria en Estero Piedras, Molleturo",
+    "caption": "Atienden con ayuda humanitaria y maquinaria a familias afectadas por inundaciones en Estero Piedras, parroquia Molleturo.\nSe entregaron 97 kits de alimentos, aseo y bienes para dormir a 19 familias, mientras equipos municipales limpian cauces y rehabilitan vías.\n¿Qué acciones preventivas consideras prioritarias en las zonas rurales vulnerables del cantón?",
+    "tags": [
+      "cuenca",
+      "molleturo",
+      "ayuda humanitaria",
+      "alcaldia de cuenca",
+      "azuay",
+      "emergencia"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero.mp4",
+    "carouselPaths": [
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-2.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-3.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-4.jpg"
+    ],
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
+    "id": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T15:26:11.202Z",
+    "updatedAt": "2026-12-07T15:26:11.202Z"
   }
 ]
