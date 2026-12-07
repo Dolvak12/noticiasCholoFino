@@ -200,11 +200,11 @@
     "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
     "id": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
-    "status": "pending",
+    "status": "failed",
     "attempts": 6,
     "createdAt": "2026-12-05T23:47:46.261Z",
-    "updatedAt": "2026-12-07T11:26:09.219Z",
-    "lastError": "post-not-published"
+    "updatedAt": "2026-12-07T15:26:49.744Z",
+    "lastError": "expired-over-36h"
   },
   {
     "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
@@ -465,7 +465,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T03:25:25.268Z",
-    "updatedAt": "2026-12-07T11:26:09.080Z"
+    "updatedAt": "2026-12-07T15:26:49.744Z"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
@@ -493,9 +493,9 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-story.jpg",
     "id": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
     "status": "pending",
-    "attempts": 1,
+    "attempts": 2,
     "createdAt": "2026-12-07T11:03:17.047Z",
-    "updatedAt": "2026-12-07T11:26:09.079Z",
+    "updatedAt": "2026-12-07T15:26:49.743Z",
     "lastError": "post-not-published"
   },
   {
@@ -560,7 +560,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-07T11:26:08.930Z"
+    "updatedAt": "2026-12-07T15:26:49.664Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -589,9 +589,9 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
     "id": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_comment",
+    "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-07T15:26:11.202Z"
+    "updatedAt": "2026-12-07T15:26:49.664Z"
   }
 ]

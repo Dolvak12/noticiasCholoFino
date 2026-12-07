@@ -35,6 +35,7 @@ additionalSources:
   - name: Alcaldía de Cuenca
     url: https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-y-accion-social-municipal-despliega-brigadas-humanitarias-para-atender
 imageCredit: "Foto institucional: Alcaldía de Cuenca"
+videoPublished: true
 audioUrl: /audio/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero.mp3
 tags:
   - cuenca
