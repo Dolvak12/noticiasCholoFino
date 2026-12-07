@@ -37,6 +37,7 @@ additionalSources:
   - name: Primicias
     url: https://news.google.com/rss/articles/CBMimwFBVV95cUxPTXhiaHNESWgtVE9ZdGhyTzR1RnpTMDdSa2JPd0tQTnZpMVIwM0QzNjRyV0FGMm5LQUw0Tkh2N1hnN21zTWtBYzEtelJqMXlWcTFLWFE4R21Dc1cxOEc4aTdnTWxFMFFVUm5Sb1BvNWdaMzFlWC1EMGFsa1B6OG0wVnZOYUdsWGdUYndKNnFZbHVnMG5KazB5amFMSQ?oc=5
 imageCredit: "Foto: Cristian Zamora (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Comercio / Extra / Primicias"
+videoPublished: true
 audioUrl: /audio/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici.mp3
 tags:
   - cuenca
