@@ -611,7 +611,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
   const forcePublish = String(req.headers['x-force-publish'] || '') === '1';
   const minIntervalMin = Number.parseInt(
-    process.env.MIN_PUBLISH_INTERVAL_MINUTES || '180',
+    process.env.MIN_PUBLISH_INTERVAL_MINUTES || '330',
     10
   );
 
@@ -651,7 +651,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
             commit?: { message?: string; author?: { date?: string }; committer?: { date?: string } };
           }>;
           const latestNewsCommit = commits.find((c) =>
-            /^chore\((worker-l1|cron)\):\s*(publicacion|publicar)/i.test(c.commit?.message || '')
+            /^chore\((worker-l1|gitlab-ci-l2|github-actions-l2|cron|news)\):\s*(publicacion|publicar)/i.test(
+              c.commit?.message || ''
+            )
           );
           const commitIso =
             latestNewsCommit?.commit?.committer?.date || latestNewsCommit?.commit?.author?.date;

@@ -29,12 +29,32 @@ jobs:
           STATUS=$(node -e "
             (async () => {
               if ('${{ github.event_name }}' === 'workflow_dispatch') { console.log('run=true'); return; }
+              const site = 'https://cholofino-noticias.vercel.app';
+              let hrs = null;
               try {
-                const r = await fetch('https://cholofino-noticias.vercel.app/api/health-monitor/');
+                const r = await fetch(site + '/api/health-monitor/', { signal: AbortSignal.timeout(10000) });
                 const j = await r.json();
-                const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
-                console.log(hrs >= 5.0 ? 'run=true' : 'run=false');
-              } catch { console.log('run=true'); }
+                if (j && j.rss && typeof j.rss.hoursSinceLatestPubDate === 'number') {
+                  hrs = j.rss.hoursSinceLatestPubDate;
+                }
+              } catch {}
+              if (hrs === null) {
+                try {
+                  const rssRes = await fetch(site + '/rss.xml', { signal: AbortSignal.timeout(10000) });
+                  if (rssRes.ok) {
+                    const xml = await rssRes.text();
+                    const m = xml.match(/<item>[\s\S]*?<pubDate>([^<]+)<\/pubDate>/);
+                    if (m && m[1]) {
+                      const dt = new Date(m[1]).getTime();
+                      if (Number.isFinite(dt)) {
+                        hrs = Number((Math.max(0, Date.now() - dt) / 3600000).toFixed(2));
+                      }
+                    }
+                  }
+                } catch {}
+              }
+              if (hrs === null) { console.log('run=true'); return; }
+              console.log(hrs >= 5.0 ? 'run=true' : 'run=false');
             })();
           ")
           echo "$STATUS" >> "$GITHUB_OUTPUT"
@@ -94,11 +114,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             npm run pipeline:run -- --dry-run --limit=${{ inputs.max_articles || '1' }}
           else
-            npm run pipeline:run -- --limit=${{ inputs.max_articles || '1' }} --with-video
-            CURRENT_UTC_HOUR=$(date -u +%H)
-            if [ "$CURRENT_UTC_HOUR" = "01" ]; then
-              npm run pipeline:digest-video
-            fi
+            DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=${{ inputs.max_articles || '1' }} --with-video
           fi
 
       - name: Validate content & sponsors (Zod)
@@ -114,10 +130,37 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json
+          mkdir -p apps/web/public/audio/news
+          git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json
           if git diff --staged --quiet; then
             echo "Sin noticias nuevas para publicar."
           else
-            git commit -m "chore(news): publicación automática Cholofino"
-            git push
+            git commit -m "chore(github-actions-l2): publicacion automatica Cholofino"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
+
+      - name: Flush deferred social outbox & sync state
+        if: steps.failover.outputs.run == 'true' && inputs.dry_run != true
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
+          ZAPIER_VIDEO_WEBHOOK_URL: ${{ secrets.ZAPIER_VIDEO_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
+        run: |
+          npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
+          git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(github-actions-l2): actualizar outbox y estado FB"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
+          CURRENT_UTC_HOUR=$(date -u +%H)
+          if [ "$CURRENT_UTC_HOUR" = "01" ]; then
+            npm run pipeline:digest-video || echo "WARN: digest-video devolvio error"
           fi
