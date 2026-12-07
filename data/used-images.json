@@ -223,5 +223,15 @@
     "key": "pixabay:7508538",
     "usedAt": "2026-12-06T22:53:37.381Z",
     "dhash": "0a3f8f332b1b03c7"
+  },
+  {
+    "key": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Cristian_zamora_alcalde_de_cuenca.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "usedAt": "2026-12-07T03:24:14.762Z",
+    "dhash": "849468d8cece8a8e"
+  },
+  {
+    "key": "https://upload.wikimedia.org/wikipedia/commons/0/08/Cristan_Zamora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "usedAt": "2026-12-07T03:24:14.762Z",
+    "dhash": "9e0f0f0b0f0c1326"
   }
 ]
