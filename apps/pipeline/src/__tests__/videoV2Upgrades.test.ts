@@ -145,4 +145,16 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
     assert.ok(directorSrc.includes('exp(-16*max(0,t-'));
     assert.ok(directorSrc.includes('loudnorm=I=-14:TP=-1.2:LRA=7,aresample=48000[aout]'));
   });
+
+  it('uses an opaque Frame-0 cover backdrop, masks baked map headers, and prioritizes coverImage over mapImage in digest video', () => {
+    const videoGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
+    assert.ok(videoGenSrc.includes('radial-gradient(circle at 50% 44%, rgba(18,28,50,1) 0%, rgba(5,8,17,1) 76%)'));
+    assert.ok(videoGenSrc.includes('rgba(4,6,10,1) 0%, rgba(4,6,10,0.98) 8.2%'));
+    assert.equal(videoGenSrc.includes('rgba(8,13,26,0.62)'), false);
+    assert.equal(videoGenSrc.includes('rgba(4,6,10,0.82)'), false);
+
+    const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
+    assert.ok(digestSrc.includes('art.coverImage || art.mapImage'));
+    assert.equal(digestSrc.includes('art.mapImage || art.coverImage'), false);
+  });
 });

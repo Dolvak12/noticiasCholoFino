@@ -286,7 +286,7 @@ async function main() {
   for (let i = 0; i < 3; i++) {
     const art = top3[i];
     resolvedPhotos.push(
-      await resolveDigestPhotoPath(art.mapImage || art.coverImage, workDir, i, fallbackPhoto)
+      await resolveDigestPhotoPath(art.coverImage || art.mapImage || '', workDir, i, fallbackPhoto)
     );
   }
 

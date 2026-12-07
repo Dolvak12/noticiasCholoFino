@@ -1552,7 +1552,7 @@ export async function renderPhotoCleanOverlayPng(input: {
           flexDirection: 'column',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(4,6,10,0.42) 0%, rgba(4,6,10,0.0) 16%, rgba(4,6,10,0.0) 70%, rgba(4,6,10,0.68) 100%)',
+            'linear-gradient(180deg, rgba(4,6,10,1) 0%, rgba(4,6,10,0.98) 8.2%, rgba(4,6,10,0.0) 18%, rgba(4,6,10,0.0) 70%, rgba(4,6,10,0.68) 100%)',
         },
         children: [
           {
@@ -1637,7 +1637,7 @@ export async function renderSafeZoneCoverOverlayPng(input: {
           padding: '280px 130px 480px',
           fontFamily: 'Outfit',
           background:
-            'radial-gradient(circle at 50% 44%, rgba(8,13,26,0.62) 0%, rgba(4,6,10,0.82) 72%)',
+            'radial-gradient(circle at 50% 44%, rgba(18,28,50,1) 0%, rgba(5,8,17,1) 76%)',
         },
         children: [
           {
