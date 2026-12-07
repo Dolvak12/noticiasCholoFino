@@ -32,6 +32,8 @@ citizenImpact: Si planea armar el pesebre este diciembre en Cuenca, evite adquir
 locationLabel: Cuenca, Azuay
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-map.webp
 imageCredit: "Foto: Carlos Orellana · Asamblea Nacional del Ecuador (CC BY-SA 2.0 · Wikimedia Commons) · Fuente informativa: Unsión TV Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122108543625564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen.mp3
 tags:
   - cuenca
