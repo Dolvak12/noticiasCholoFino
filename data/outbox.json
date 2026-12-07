@@ -530,5 +530,36 @@
     "postId": "1540779625777323_122108543625564475",
     "commentId": "link-in-caption-fallback",
     "storyId": "1817536652843728"
+  },
+  {
+    "slug": "2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida/",
+    "mode": "video",
+    "title": "Azuay recibe a migrantes y estudiantes que retornan al país para las festividades",
+    "caption": "Azuay vive el retorno de cientos de migrantes y estudiantes que vuelven a sus hogares en Cuenca y Gualaceo para pasar la Navidad y el Año Nuevo.\n\nHistorias de reencuentro tras meses y hasta dos décadas en el exterior marcan las salas de llegada en las terminales del país.\n\n¿Tienes familiares o allegados que regresan a la provincia para estas fechas?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "gualaceo",
+      "migrantes",
+      "navidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida.mp4",
+    "carouselPaths": [
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-fb.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-slide-2.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-slide-3.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-slide-4.jpg"
+    ],
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-story.jpg",
+    "id": "2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T11:25:30.631Z",
+    "updatedAt": "2026-12-07T11:25:30.631Z"
   }
 ]
