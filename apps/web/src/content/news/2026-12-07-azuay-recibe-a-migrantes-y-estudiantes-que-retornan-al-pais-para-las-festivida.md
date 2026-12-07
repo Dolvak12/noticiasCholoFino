@@ -29,10 +29,9 @@ factBox:
   - label: Procedencias destacadas
     value: Estados Unidos y Costa Rica
 citizenImpact: Si tiene familiares que retornan desde el extranjero hacia Cuenca o Azuay, considere planificar los traslados con anticipación debido al alto flujo en terminales terrestres y aéreas. Verifique además las restricciones aduaneras sobre alimentos y productos perecibles para evitar inconvenientes o retenciones durante el control de equipaje en los aeropuertos de entrada.
-locationLabel: Gualaceo, Azuay
-mapImage: /images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-map.webp
-imageCredit: "Mapa sectorial: Gualaceo, Azuay (OpenStreetMap) · Fuente: Diario El Universo"
+imageCredit: "Foto: 652234 (Pixabay) · Fuente informativa: Diario El Universo"
 videoPublished: true
+facebookVideoUrl: https://www.facebook.com/reel/1504490068240422/
 audioUrl: /audio/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida.mp3
 tags:
   - cuenca

@@ -78,6 +78,40 @@ async function resolveDigestPhotoPath(
   return existsSync(local) ? local : fallbackPhoto;
 }
 
+/**
+ * Lee sponsors.json y resuelve un patrocinador activo para el cierre de "Cuenca en 60 segundos"
+ * (prioriza patrocinadores locales pagos y hace fallback al patrocinador house activo).
+ */
+export function resolveActiveDigestSponsor(
+  repoRoot: string
+): { name: string; headline: string } | null {
+  try {
+    const sponsorsPath = resolve(repoRoot, 'apps/web/src/content/sponsors.json');
+    if (!existsSync(sponsorsPath)) return null;
+    const raw = JSON.parse(readFileSync(sponsorsPath, 'utf-8')) as {
+      enabled?: boolean;
+      sponsors?: Array<{
+        id?: string;
+        name?: string;
+        tier?: string;
+        active?: boolean;
+        headline?: string;
+      }>;
+    };
+    if (!raw.enabled || !Array.isArray(raw.sponsors)) return null;
+    const active = raw.sponsors.filter((s) => Boolean(s && s.active && s.name));
+    const paidLocal = active.find((s) => s.tier === 'local' && s.id !== 'local-pauta-cuenca');
+    const chosen = paidLocal || active.find((s) => s.tier === 'house');
+    if (!chosen?.name) return null;
+    return {
+      name: String(chosen.name).trim(),
+      headline: String(chosen.headline || '').trim(),
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const files = readdirSync(NEWS_DIR).filter((f) => f.endsWith('.md'));
   const articles: ArticleFrontmatter[] = [];
@@ -351,6 +385,8 @@ async function main() {
     .jpeg({ quality: 86 })
     .toFile(resolve(workDir, outroBg));
 
+  const activeSponsor = resolveActiveDigestSponsor(REPO_ROOT);
+
   await renderSatoriPng(
     {
       type: 'div',
@@ -437,6 +473,27 @@ async function main() {
                     children: 'CUENCA EN 60 SEGUNDOS',
                   },
                 },
+                ...(activeSponsor
+                  ? [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            marginTop: '6px',
+                            backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                            border: '2px solid rgba(251, 191, 36, 0.4)',
+                            color: '#E2E8F0',
+                            padding: '10px 22px',
+                            borderRadius: '999px',
+                            fontSize: '19px',
+                            fontWeight: 700,
+                            letterSpacing: '0.06em',
+                          },
+                          children: cleanSatoriText(`PRESENTADO POR · ${activeSponsor.name.toUpperCase()}`),
+                        },
+                      },
+                    ]
+                  : []),
               ],
             },
           },
@@ -519,7 +576,12 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('Error generando Cuenca en 60 segundos:', err);
-  process.exit(1);
-});
+const isDirectEntry =
+  Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+
+if (isDirectEntry) {
+  main().catch((err) => {
+    console.error('Error generando Cuenca en 60 segundos:', err);
+    process.exit(1);
+  });
+}

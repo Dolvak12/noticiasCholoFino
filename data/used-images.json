@@ -258,5 +258,20 @@
     "key": "https://www.cuenca.gob.ec/sites/default/files/noticias/OQ9uRi6b.jpg",
     "usedAt": "2026-12-07T15:25:24.091Z",
     "dhash": "ba39191b17131313"
+  },
+  {
+    "key": "pixabay:2373727",
+    "usedAt": "2026-12-07T17:02:02.430Z",
+    "dhash": "d4733313975294b6"
+  },
+  {
+    "key": "pixabay:1515448",
+    "usedAt": "2026-12-07T17:02:02.430Z",
+    "dhash": "1f54858809090393"
+  },
+  {
+    "key": "pixabay:1543008",
+    "usedAt": "2026-12-07T17:02:02.430Z",
+    "dhash": "a7a7a7a525a5a5a7"
   }
 ]
