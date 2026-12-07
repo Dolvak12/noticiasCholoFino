@@ -177,12 +177,18 @@ function buildFramedBadgeOverlay(
   height: number,
   label: string,
   bottomMargin: number,
-  attributionText = '© OpenStreetMap'
+  attributionText = '© OpenStreetMap',
+  showTopBadge = true
 ): Buffer {
   const safeLabel = escapeXml(label);
   const safeAttr = escapeXml(attributionText);
   const pillWidth = Math.min(width - 48, 220 + label.length * 14);
   const attrWidth = Math.max(212, 48 + attributionText.length * 10);
+  const topBadgeXml = showTopBadge
+    ? `<rect x="24" y="24" width="${pillWidth}" height="52" rx="12" fill="#0B1120" fill-opacity="0.90" stroke="#FBBF24" stroke-opacity="0.6" stroke-width="2"/>
+      <text x="42" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FBBF24">UBICACIÓN:</text>
+      <text x="188" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">${safeLabel}</text>`
+    : '';
   return Buffer.from(
     `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -192,9 +198,7 @@ function buildFramedBadgeOverlay(
         </radialGradient>
       </defs>
       <rect width="${width}" height="${height}" fill="url(#vignette)"/>
-      <rect x="24" y="24" width="${pillWidth}" height="52" rx="12" fill="#0B1120" fill-opacity="0.90" stroke="#FBBF24" stroke-opacity="0.6" stroke-width="2"/>
-      <text x="42" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FBBF24">UBICACIÓN:</text>
-      <text x="188" y="57" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">${safeLabel}</text>
+      ${topBadgeXml}
       <rect x="${width - attrWidth - 24}" y="${height - bottomMargin - 36}" width="${attrWidth}" height="30" rx="8" fill="#0B1120" fill-opacity="0.86"/>
       <text x="${width - attrWidth - 8}" y="${height - bottomMargin - 16}" font-family="Arial, sans-serif" font-size="16" fill="#E2E8F0">${safeAttr}</text>
     </svg>`
@@ -291,18 +295,18 @@ export async function generateCuencaOsmMap(input: {
       .toBuffer();
     await sharp(webResized)
       .composite([
-        { input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18, mapAttribution), left: 0, top: 0 },
+        { input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18, mapAttribution, true), left: 0, top: 0 },
       ])
       .webp({ quality: 88 })
       .toFile(webMapAbsolutePath);
 
-    // 2. Video vertical 1240x2200 con atribución visible en zona limpia
+    // 2. Video vertical 1240x2200 con atribución visible en zona limpia (sin píldora superior para no chocar con Reels)
     const videoResized = await sharp(baseGridBuf)
       .resize(1240, 2200, { fit: 'cover', position: 'centre' })
       .toBuffer();
     await sharp(videoResized)
       .composite([
-        { input: buildFramedBadgeOverlay(1240, 2200, shortLabel, 100, mapAttribution), left: 0, top: 0 },
+        { input: buildFramedBadgeOverlay(1240, 2200, shortLabel, 100, mapAttribution, false), left: 0, top: 0 },
       ])
       .jpeg({ quality: 88 })
       .toFile(videoMapAbsolutePath);

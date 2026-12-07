@@ -4,8 +4,10 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
+import sharp from 'sharp';
 import { VideoScriptSchema } from '../ai/paraphraser.js';
 import { fetchPixabayVideoClip } from '../media/pixabayClient.js';
+import { formatEditorialCoverBuffer } from '../media/visualResolver.js';
 import { generateSegmentedCaptionsAss, pickMusicTone } from '../media/videoGenerator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -156,5 +158,61 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
     const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
     assert.ok(digestSrc.includes('art.coverImage || art.mapImage'));
     assert.equal(digestSrc.includes('art.mapImage || art.coverImage'), false);
+  });
+
+  it('preserves full centered faces on vertical portraits and removes baked map headers from vertical videos', async () => {
+    // 735x1022 synthetic vertical portrait: top 40% blue (hair/bg), middle 40% red (face), bottom 20% green (jacket)
+    const width = 735;
+    const height = 1022;
+    const topBand = await sharp({
+      create: { width, height: 409, channels: 3, background: { r: 0, g: 40, b: 230 } },
+    })
+      .png()
+      .toBuffer();
+    const faceBand = await sharp({
+      create: { width, height: 409, channels: 3, background: { r: 235, g: 25, b: 25 } },
+    })
+      .png()
+      .toBuffer();
+    const bottomBand = await sharp({
+      create: { width, height: 204, channels: 3, background: { r: 20, g: 180, b: 40 } },
+    })
+      .png()
+      .toBuffer();
+
+    const syntheticPortrait = await sharp({
+      create: { width, height, channels: 3, background: { r: 0, g: 0, b: 0 } },
+    })
+      .composite([
+        { input: topBand, left: 0, top: 0 },
+        { input: faceBand, left: 0, top: 409 },
+        { input: bottomBand, left: 0, top: 818 },
+      ])
+      .jpeg({ quality: 95 })
+      .toBuffer();
+
+    const outBuf = await formatEditorialCoverBuffer(syntheticPortrait, true);
+    const meta = await sharp(outBuf).metadata();
+    assert.equal(meta.width, 1200);
+    assert.equal(meta.height, 675);
+    assert.equal(meta.format, 'webp');
+
+    const { data, info } = await sharp(outBuf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const pxIdx = (337 * info.width + 600) * info.channels;
+    assert.ok(data[pxIdx] > 180, `Expected preserved face pixel red > 180 at center, got ${data[pxIdx]}`);
+
+    const mapGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/osmMapGenerator.ts'), 'utf-8');
+    assert.match(mapGenSrc, /buildFramedBadgeOverlay\(1240,\s*2200,[^)]+,\s*false\)/);
+
+    const videoGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
+    assert.ok(videoGenSrc.includes('cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)'));
+    assert.match(videoGenSrc, /input\.featuredPerson && b\.sourcePhotoSlot === 1\s*\?\s*'centre'/);
+
+    const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
+    assert.ok(digestSrc.includes('cropTopMapHeaderIfNeeded(resolvedPhotos[i], stripTopMapHeader)'));
+
+    const cardGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/cardGenerator.ts'), 'utf-8');
+    assert.equal(cardGenSrc.includes("resize(1080, 560, { fit: 'cover', position: 'centre' })"), true);
+    assert.equal(cardGenSrc.includes("resize(1080, 920, { fit: 'cover', position: 'centre' })"), true);
   });
 });
