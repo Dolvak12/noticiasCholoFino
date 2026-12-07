@@ -110,7 +110,93 @@ const NON_PERSON_STOPWORDS = new Set([
 ]);
 
 const UNWANTED_PORTRAIT_MEDIA_RE =
-  /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem)/i;
+  /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem|tomb|grave|tumba|lapida|mausoleo|cripta|crypt|monument|statue|estatua|busto|bust|plaque|placa|cemetery|cementerio|memorial|sepulcr|coffin|ataud|urn|urna|coin|moneda|billete|banknote|stamp|calle|street|building|edificio)/i;
+
+const ECUADOR_TOPONYM_PHRASES = new Set([
+  'camilo ponce enriquez',
+  'ponce enriquez',
+  'simon bolivar',
+  'eloy alfaro',
+  'vicente rocafuerte',
+  'alejandro serrano aguilar',
+  'vicente corral moscoso',
+  'jose carrasco arteaga',
+  'ordonez lasso',
+  'remigio crespo',
+  'antonio ante',
+  'pedro vicente maldonado',
+  'alfredo baquerizo moreno',
+  'marcelino mariduena',
+  'isidro ayora',
+  'pedro carbo',
+  'pedro moncayo',
+  'gonzalo pizarro',
+  'francisco de orellana',
+  'general villamil',
+  'santa isabel',
+  'san fernando',
+  'sevilla de oro',
+  'santa elena',
+  'santo domingo',
+  'estero piedras',
+  'parque calderon',
+  'puente roto',
+  'solano',
+  'huayna capac',
+  'molleturo',
+  'gualaceo',
+  'paute',
+  'sigsig',
+  'giron',
+  'nabon',
+  'chordeleg',
+  'azogues',
+  'biblian',
+  'la troncal',
+  'el tambo',
+  'el pan',
+  'guachapala',
+  'pucara',
+  'cuerpo de bomberos',
+]);
+
+const GEO_BEFORE_RE_PREFIX =
+  '(?:canton|parroquia|municipio de|ciudad de|sector|barrio|via|carretera|avenida|av\\.?|calle|puente|rio|estero|hospital|clinica|estadio|parque|plaza|escuela|colegio|universidad|mercado|terminal|aeropuerto|emergencia a|emergencia en|afectaciones en|lluvias en|danos en|en el canton|en la parroquia)\\s+(?:el\\s+|la\\s+|los\\s+|las\\s+)?';
+
+const GEO_AFTER_RE_SUFFIX =
+  '\\s+y\\s+(?:molleturo|cuenca|gualaceo|paute|sigsig|giron|azuay|canar|azogues|tarqui|sayausi|banos|ricaurte)\\b';
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Returns true when a capitalized phrase functions as an Ecuadorian place/institution name
+ * (e.g. "Camilo Ponce Enríquez", "Hospital Vicente Corral Moscoso") rather than a living person.
+ */
+export function isUsedAsToponymInText(candidate: string, fullText = ''): boolean {
+  const normCand = normalizeFolded(candidate).replace(/\s+/g, ' ').trim();
+  if (!normCand) return true;
+
+  if (ECUADOR_TOPONYM_PHRASES.has(normCand)) return true;
+  for (const topo of ECUADOR_TOPONYM_PHRASES) {
+    if (normCand.includes(topo) || topo.includes(normCand)) {
+      if (normCand.length >= 6 && topo.length >= 6) return true;
+    }
+  }
+
+  const normText = normalizeFolded(fullText).replace(/\s+/g, ' ').trim();
+  if (!normText) return false;
+
+  const escapedCand = escapeRegex(normCand);
+  const beforeRe = new RegExp(`${GEO_BEFORE_RE_PREFIX}${escapedCand}\\b`, 'i');
+  if (beforeRe.test(normText)) return true;
+
+  const afterRe = new RegExp(`\\b${escapedCand}${GEO_AFTER_RE_SUFFIX}`, 'i');
+  if (afterRe.test(normText)) return true;
+
+  return false;
+}
 
 function normalizeFolded(text: string): string {
   return text
@@ -139,19 +225,27 @@ export function isEcuadorianContext(text: string): boolean {
 }
 
 /**
- * Validates that a Wikidata entity payload represents a human (P31=Q5) linked to Ecuador
- * (citizenship P27=Q736 or Ecuadorian Spanish description) with a valid P18 portrait filename.
+ * Validates that a Wikidata entity payload represents a living human (P31=Q5, no P570 death date
+ * unless explicitly permitted) linked to Ecuador (P27=Q736 or Ecuadorian Spanish description)
+ * with a valid non-grave/non-emblem P18 portrait filename.
  */
-export function isVerifiedEcuadorianHumanEntity(entity: {
-  claims?: Record<string, Array<{ mainsnak?: { datavalue?: { value?: unknown } } }>>;
-  descriptions?: { es?: { value?: string } };
-}): string | undefined {
+export function isVerifiedEcuadorianHumanEntity(
+  entity: {
+    claims?: Record<string, Array<{ mainsnak?: { datavalue?: { value?: unknown } } }>>;
+    descriptions?: { es?: { value?: string } };
+  },
+  options?: { allowHistorical?: boolean }
+): string | undefined {
   const claims = entity?.claims || {};
   const isHuman = (claims.P31 || []).some((c) => {
     const val = c?.mainsnak?.datavalue?.value as { id?: string } | undefined;
     return val?.id === 'Q5';
   });
   if (!isHuman) return undefined;
+
+  if (!options?.allowHistorical && Array.isArray(claims.P570) && claims.P570.length > 0) {
+    return undefined;
+  }
 
   const isEcuadorCitizen = (claims.P27 || []).some((c) => {
     const val = c?.mainsnak?.datavalue?.value as { id?: string } | undefined;
@@ -173,7 +267,7 @@ export function isVerifiedEcuadorianHumanEntity(entity: {
 
 /**
  * Detecta personas protagonistas citadas en titular, etiquetas, resumen o extracción LLM.
- * Prioriza autoridades locales del Azuay/Cuenca y figuras nacionales conocidas, además de figuras nuevas.
+ * Filtra topónimos ecuatorianos (cantones, hospitales, vías o estadios con nombres propios).
  */
 export function detectFeaturedPeople(
   title: string,
@@ -183,6 +277,7 @@ export function detectFeaturedPeople(
 ): string[] {
   const combined = `${title} ${(tags || []).join(' ')} ${summary} ${(extraPeople || []).join(' ')}`;
   const folded = normalizeFolded(combined);
+  const searchSource = `${title}. ${summary}`;
 
   const found: string[] = [];
   const seen = new Set<string>();
@@ -195,25 +290,28 @@ export function detectFeaturedPeople(
   };
 
   for (const entry of PERSON_ALIASES) {
-    if (entry.match.test(folded)) {
+    if (entry.match.test(folded) && !isUsedAsToponymInText(entry.canonical, searchSource)) {
       addCandidate(entry.canonical);
     }
   }
 
   for (const extra of extraPeople) {
     if (found.length >= 3) break;
-    if (isLikelyPersonCandidate(extra)) {
+    if (isLikelyPersonCandidate(extra) && !isUsedAsToponymInText(extra, searchSource)) {
       addCandidate(extra);
     }
   }
 
   const properRe =
     /\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}){1,2})\b/g;
-  const searchSource = `${title}. ${summary}`;
   let m: RegExpExecArray | null;
   while ((m = properRe.exec(searchSource)) !== null) {
     const cand = m[1].trim();
-    if (!seen.has(cand) && isLikelyPersonCandidate(cand)) {
+    if (
+      !seen.has(cand) &&
+      isLikelyPersonCandidate(cand) &&
+      !isUsedAsToponymInText(cand, searchSource)
+    ) {
       addCandidate(cand);
       if (found.length >= 3) break;
     }
@@ -223,11 +321,12 @@ export function detectFeaturedPeople(
 }
 
 /**
- * Busca retratos reales con licencia abierta en Wikipedia (ES) y Wikimedia Commons
- * sin filtrar etiquetas de retrato/ceremonia.
+ * Busca retratos reales de personas vivas con licencia abierta en Wikipedia (ES), Wikidata y Wikimedia Commons,
+ * bloqueando topónimos, fallecidos históricos, tumbas o monumentos.
  */
 export async function fetchPersonCandidates(
-  personName: string
+  personName: string,
+  options?: { allowHistorical?: boolean }
 ): Promise<FeaturedPersonCandidate[]> {
   const cleanName = personName.trim();
   if (!cleanName) return [];
@@ -236,7 +335,11 @@ export async function fetchPersonCandidates(
   const seenUrls = new Set<string>();
 
   const foldedName = normalizeFolded(cleanName);
-  const isKnownAlias = PERSON_ALIASES.some((entry) => entry.match.test(foldedName) || entry.canonical === cleanName);
+  const isKnownAlias = PERSON_ALIASES.some(
+    (entry) => entry.match.test(foldedName) || entry.canonical === cleanName
+  );
+  let confirmedLivingEcuadorian = false;
+  let confirmedDeceasedHistorical = false;
 
   // 1. Wikipedia ES Summary API (directa y rápida para autoridades y figuras públicas)
   try {
@@ -258,29 +361,38 @@ export async function fetchPersonCandidates(
         originalimage?: { source?: string };
         thumbnail?: { source?: string };
       };
-      const wikiContextOk =
-        isKnownAlias || isEcuadorianContext(`${data.description || ''} ${data.extract || ''}`);
-      const url = (data.originalimage?.source || data.thumbnail?.source || '').trim();
-      if (
-        wikiContextOk &&
-        url.startsWith('https://') &&
-        !/\.(svg|gif)(\?|$)/i.test(url) &&
-        !UNWANTED_PORTRAIT_MEDIA_RE.test(url)
-      ) {
-        seenUrls.add(url);
-        out.push({
-          url,
-          creditLabel: `Foto: ${cleanName} (Wikipedia / Wikimedia Commons)`,
-          isPortrait: true,
-          personName: cleanName,
-        });
+      const wikiMeta = `${data.description || ''} ${data.extract || ''}`;
+      const isDeceasedBio =
+        /\(\s*1[789]\d\d\s*[-–—]\s*(?:1[89]\d\d|20[0-2]\d)\s*\)|\b(?:fue un|fue una|fallecid[oa]|expresidente\b.*19\d\d)/i.test(
+          wikiMeta
+        );
+      if (!options?.allowHistorical && isDeceasedBio) {
+        confirmedDeceasedHistorical = true;
+      } else {
+        const wikiContextOk = isKnownAlias || isEcuadorianContext(wikiMeta);
+        const url = (data.originalimage?.source || data.thumbnail?.source || '').trim();
+        if (
+          wikiContextOk &&
+          url.startsWith('https://') &&
+          !/\.(svg|gif)(\?|$)/i.test(url) &&
+          !UNWANTED_PORTRAIT_MEDIA_RE.test(url)
+        ) {
+          seenUrls.add(url);
+          confirmedLivingEcuadorian = true;
+          out.push({
+            url,
+            creditLabel: `Foto: ${cleanName} (Wikipedia / Wikimedia Commons)`,
+            isPortrait: true,
+            personName: cleanName,
+          });
+        }
       }
     }
   } catch {
     // Seguir con Wikidata / Wikimedia Commons
   }
 
-  // 1.5 Wikidata P18 (solo humanos P31=Q5 vinculados a Ecuador Q736 o descripción ecuatoriana)
+  // 1.5 Wikidata P18 (solo humanos vivos P31=Q5 vinculados a Ecuador Q736 o descripción ecuatoriana)
   try {
     const searchUrl =
       'https://www.wikidata.org/w/api.php?action=wbsearchentities&language=es&format=json&limit=3' +
@@ -313,8 +425,15 @@ export async function fetchPersonCandidates(
           for (const id of ids) {
             const entity = eData.entities?.[id];
             if (!entity) continue;
-            const fileName = isVerifiedEcuadorianHumanEntity(entity);
+            if (!options?.allowHistorical && Array.isArray(entity.claims?.P570) && entity.claims.P570.length > 0) {
+              confirmedDeceasedHistorical = true;
+              continue;
+            }
+            const fileName = isVerifiedEcuadorianHumanEntity(entity, {
+              allowHistorical: options?.allowHistorical,
+            });
             if (!fileName) continue;
+            confirmedLivingEcuadorian = true;
             const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(
               fileName.replace(/ /g, '_')
             )}?width=1280`;
@@ -335,7 +454,15 @@ export async function fetchPersonCandidates(
     // Seguir con Wikimedia Commons
   }
 
-  // 2. Wikimedia Commons search (permite retratos/actos oficiales)
+  if (confirmedDeceasedHistorical && !options?.allowHistorical) {
+    return [];
+  }
+
+  // 2. Wikimedia Commons search (solo si es figura verificada viva o alias conocido, evitando tumbas/estatuas)
+  if (!isKnownAlias && !confirmedLivingEcuadorian) {
+    return out;
+  }
+
   try {
     const apiUrl =
       'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +

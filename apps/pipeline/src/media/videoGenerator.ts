@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -84,13 +84,13 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 }
 
 export const CHOLOFINO_OUTRO_TEXT =
-  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el primer comentario.';
+  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el enlace de esta publicación.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
-  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el primer comentario.',
-  'Sigue las alertas de Cuenca y el Azuay en Cholofino Noticias. Enlace completo en comentarios.',
-  'Cholofino Noticias: cobertura verificada de Cuenca y Ecuador. Lee la nota completa abajo.',
-  'Mantente al día con Cholofino Noticias Cuenca. Toda la información en el enlace del comentario.',
+  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el enlace de esta publicación.',
+  'Sigue las alertas de Cuenca y el Azuay en Cholofino Noticias. Enlace completo en la descripción.',
+  'Cholofino Noticias: cobertura verificada de Cuenca y Ecuador. Lee la nota completa en el enlace.',
+  'Mantente al día con Cholofino Noticias Cuenca. Toda la información en el enlace de esta publicación.',
 ] as const;
 
 export type VideoTemplateId =
@@ -448,6 +448,98 @@ export async function renderProgressBarPng(
   })
     .png()
     .toFile(outPath);
+}
+
+export interface SilenceSpan {
+  start: number;
+  end: number;
+  mid: number;
+}
+
+/**
+ * Parses ffmpeg `silencedetect` stderr output into numeric quiet intervals.
+ */
+export function parseSilenceDetectLog(stderr: string): SilenceSpan[] {
+  const spans: SilenceSpan[] = [];
+  const lines = String(stderr || '').split(/\r?\n/);
+  let openStart: number | null = null;
+
+  for (const line of lines) {
+    const startMatch = line.match(/silence_start:\s*([\d.]+)/);
+    if (startMatch) {
+      openStart = Number.parseFloat(startMatch[1]);
+      continue;
+    }
+    const endMatch = line.match(/silence_end:\s*([\d.]+)/);
+    if (endMatch && openStart !== null) {
+      const end = Number.parseFloat(endMatch[1]);
+      if (Number.isFinite(openStart) && Number.isFinite(end) && end > openStart) {
+        spans.push({ start: openStart, end, mid: (openStart + end) / 2 });
+      }
+      openStart = null;
+    }
+  }
+  return spans;
+}
+
+/**
+ * Anchors multi-sentence captions to acoustic pauses detected in synthesized voice tracks
+ * when per-word timestamps are unavailable (e.g., Gemini TTS or offline Piper TTS).
+ */
+export function buildPauseAlignedSegments(
+  text: string,
+  totalDuration: number,
+  silences: SilenceSpan[]
+): CaptionSegment[] {
+  const safeEnd = Math.max(1.0, totalDuration - 0.05);
+  const baseStart = 0.08;
+  const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
+  const sentences = cleanText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const interior = silences
+    .filter((s) => s.mid >= 0.5 && s.mid <= totalDuration - 0.5)
+    .sort((a, b) => a.mid - b.mid);
+
+  if (sentences.length < 2 || interior.length === 0) {
+    return [{ text: cleanText, start: baseStart, end: safeEnd }];
+  }
+
+  const needed = sentences.length - 1;
+  const chosenSplits = [...interior]
+    .sort((a, b) => b.end - b.start - (a.end - a.start))
+    .slice(0, needed)
+    .sort((a, b) => a.mid - b.mid);
+
+  const bucketCount = chosenSplits.length + 1;
+  const mergedTexts: string[] = [];
+  const perBucket = Math.ceil(sentences.length / bucketCount);
+  for (let i = 0; i < bucketCount; i++) {
+    const slice =
+      i === bucketCount - 1
+        ? sentences.slice(i * perBucket)
+        : sentences.slice(i * perBucket, (i + 1) * perBucket);
+    if (slice.length > 0) mergedTexts.push(slice.join(' '));
+  }
+
+  if (mergedTexts.length !== bucketCount) {
+    return [{ text: cleanText, start: baseStart, end: safeEnd }];
+  }
+
+  const segments: CaptionSegment[] = [];
+  for (let i = 0; i < bucketCount; i++) {
+    const start =
+      i === 0 ? baseStart : Math.max(baseStart + 0.15, chosenSplits[i - 1].end - 0.04);
+    const end =
+      i === bucketCount - 1 ? safeEnd : Math.min(safeEnd - 0.1, chosenSplits[i].start + 0.04);
+    if (end > start + 0.12) {
+      segments.push({ text: mergedTexts[i], start, end });
+    }
+  }
+
+  return segments.length > 0 ? segments : [{ text: cleanText, start: baseStart, end: safeEnd }];
 }
 
 export function generateSegmentedCaptionsAss(
@@ -1564,6 +1656,7 @@ export async function renderPhotoCleanOverlayPng(input: {
   logoSmallUri: string;
   cornerTag?: string;
   lowerTag?: string;
+  centerDataCard?: { eyebrow: string; headline: string };
   tpl: VideoTemplateSpec;
   fonts: LoadedFonts;
 }): Promise<void> {
@@ -1595,6 +1688,54 @@ export async function renderPhotoCleanOverlayPng(input: {
               },
               children: [
                 cornerBrandOverlay(input.logoSmallUri, input.cornerTag),
+                input.centerDataCard
+                  ? {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '16px',
+                          backgroundColor: 'rgba(8, 13, 26, 0.78)',
+                          border: '1.5px solid rgba(255, 255, 255, 0.16)',
+                          borderLeft: `8px solid ${input.tpl.accent}`,
+                          borderRadius: '18px',
+                          padding: '32px 36px',
+                          maxWidth: '900px',
+                          alignSelf: 'center',
+                          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.55)',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '20px',
+                                fontWeight: 700,
+                                color: input.tpl.accent,
+                                letterSpacing: '0.12em',
+                                textTransform: 'uppercase',
+                              },
+                              children: cleanSatoriText(input.centerDataCard.eyebrow).slice(0, 38),
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'Playfair Display',
+                                fontSize: '42px',
+                                fontWeight: 700,
+                                lineHeight: 1.24,
+                                color: '#FFFFFF',
+                              },
+                              children: cleanSatoriText(input.centerDataCard.headline).slice(0, 118),
+                            },
+                          },
+                        ],
+                      },
+                    }
+                  : { type: 'div', props: { style: { display: 'flex' } } },
                 input.lowerTag
                   ? {
                       type: 'div',
@@ -1940,7 +2081,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   }
   const outroVariantIdx = outroHash % CHOLOFINO_OUTRO_VARIANTS.length;
   const outroVariantText = CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
-  const cachedOutroFile = resolve(ASSETS_DIR, `outro-cholofino-${outroVariantIdx}.mp3`);
+  const outroCacheDir = resolve(input.repoRoot, 'apps/pipeline/out/audio-beds');
+  if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
+  const cachedOutroFile = resolve(outroCacheDir, `outro-v2-${outroVariantIdx}.mp3`);
 
   const { bodyNarration, outroNarration } = splitBodyAndOutro(input.narration, outroVariantText);
   const bodyAudioFile = resolve(workDir, 'body.mp3');
@@ -2020,14 +2163,36 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     hasStatCard: Boolean(highlight.bigValue),
   });
 
-  generateSegmentedCaptionsAss(
-    [
+  let bodySegments: CaptionSegment[];
+  if (bodyWordTimings && bodyWordTimings.length > 0) {
+    bodySegments = [
       {
         text: bodyNarration,
         start: 0.08,
         end: Math.max(1.0, bodyDuration - 0.05),
         wordTimings: bodyWordTimings,
       },
+    ];
+  } else {
+    let silences: SilenceSpan[] = [];
+    try {
+      const sd = spawnSync(
+        'ffmpeg',
+        ['-i', bodyAudioFile, '-af', 'silencedetect=n=-32dB:d=0.18', '-f', 'null', '-'],
+        { encoding: 'utf-8', timeout: 8000 }
+      );
+      if (sd.stderr) {
+        silences = parseSilenceDetectLog(sd.stderr);
+      }
+    } catch {
+      // Fallback limpio a segmentación proporcional única
+    }
+    bodySegments = buildPauseAlignedSegments(bodyNarration, bodyDuration, silences);
+  }
+
+  generateSegmentedCaptionsAss(
+    [
+      ...bodySegments,
       { text: outroNarration, start: outroStart, end: outroStart + outroDuration },
     ],
     assFile,
@@ -2121,8 +2286,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
   const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
 
-  let brollVideoFile: string | null = null;
-  let brollAssigned = false;
+  const brollFiles: string[] = [];
   if (
     !input.safeIncidentMode &&
     !input.featuredPerson &&
@@ -2133,30 +2297,54 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       input.visualQueries && input.visualQueries.length > 0
         ? input.visualQueries
         : [input.categoryLabel];
-    for (const q of queryCandidates.slice(0, 2)) {
+    const seenBrollUrls = new Set<string>();
+    for (const q of queryCandidates.slice(0, 3)) {
+      if (brollFiles.length >= 2) break;
+      const fileName = `broll_${brollFiles.length + 1}.mp4`;
       const clip = await fetchPixabayVideoClip({
         query: q,
         articleTitle: input.title,
-        outMp4Path: resolve(workDir, 'broll_1.mp4'),
+        outMp4Path: resolve(workDir, fileName),
+        excludeUrls: seenBrollUrls,
       });
       if (clip) {
-        brollVideoFile = 'broll_1.mp4';
-        console.log(`[Video B-Roll] Clip MP4 verificado (${clip.duration}s): ${clip.tags}`);
-        break;
+        if (clip.pageURL) seenBrollUrls.add(clip.pageURL);
+        if (clip.videoUrl) seenBrollUrls.add(clip.videoUrl);
+        brollFiles.push(fileName);
+        console.log(`[Video B-Roll] Clip ${brollFiles.length} verificado (${clip.duration}s): ${clip.tags}`);
       }
     }
   }
 
+  const backdropDataCards: Array<{ eyebrow: string; headline: string }> = [
+    ...(input.keyPoints.slice(2).map((kp, idx) => ({
+      eyebrow: `CLAVE ${idx + 3} · ${input.zone}`,
+      headline: kp,
+    }))),
+    ...((input.factBox || []).slice(2).map((f) => ({
+      eyebrow: f.label,
+      headline: f.value,
+    }))),
+    ...(input.keyPoints.slice(1, 2).map((kp) => ({
+      eyebrow: `${input.badge} · DETALLE`,
+      headline: kp,
+    }))),
+  ];
+  let backdropCardCursor = 0;
+
   const beatBgFiles: string[] = [];
   const beatOverlayFiles: string[] = [];
+  let brollCursor = 0;
 
   for (let i = 0; i < beatPlan.beats.length; i++) {
     const b = beatPlan.beats[i];
     const isBrollBeat = Boolean(
-      brollVideoFile && !brollAssigned && i >= 2 && (b.kind === 'photo-clean' || b.kind === 'photo-detail')
+      brollCursor < brollFiles.length &&
+        i >= 2 &&
+        (b.kind === 'photo-clean' || b.kind === 'photo-detail')
     );
-    const bgName = isBrollBeat && brollVideoFile ? brollVideoFile : `beat_bg_${i}.jpg`;
-    if (isBrollBeat) brollAssigned = true;
+    const chosenBroll = isBrollBeat ? brollFiles[brollCursor++] : undefined;
+    const bgName = chosenBroll || `beat_bg_${i}.jpg`;
     const ovName = `beat_ov_${i}.png`;
     const bgPath = resolve(workDir, bgName);
     const ovPath = resolve(workDir, ovName);
@@ -2360,8 +2548,14 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         fonts
       );
     } else {
+      let centerDataCard: { eyebrow: string; headline: string } | undefined;
       if (!isBrollBeat) {
         const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
+        const isCleanTextFreeBackdrop = /(?:clean_slot_|repair_|-vid-primary|-tert\.)/i.test(srcPhoto);
+        if (isCleanTextFreeBackdrop && backdropDataCards.length > 0) {
+          centerDataCard = backdropDataCards[backdropCardCursor % backdropDataCards.length];
+          backdropCardCursor += 1;
+        }
         const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
         const w = isPan ? 1240 : 1080;
         const h = 1920;
@@ -2390,6 +2584,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         logoSmallUri,
         cornerTag: i === 0 ? `${input.badge} · ${input.zone}` : undefined,
         lowerTag: b.kind === 'photo-clean' && i <= 2 ? `Fuente: ${input.sourceName}` : undefined,
+        centerDataCard,
         tpl,
         fonts,
       });

@@ -18,6 +18,7 @@ import {
 } from './editorialFallbackCover.js';
 import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitResolver.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
+import { analyzeImagePixelsLocally } from './imageQuality.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
 import { fetchPixabayPhotos } from './pixabayClient.js';
 import { verifyImageRelevanceWithVision } from './visionQa.js';
@@ -416,7 +417,12 @@ async function downloadAndValidatePhoto(
   outPath: string,
   existingIndex?: ExistingCoverIndex,
   isPortrait = false,
-  verifyRelevance?: { title: string; category: string; mode?: 'stock' | 'official' }
+  verifyRelevance?: {
+    title: string;
+    category: string;
+    mode?: 'stock' | 'official' | 'portrait';
+    subjectName?: string;
+  }
 ): Promise<{ ok: boolean; dhash?: string }> {
   try {
     const res = await fetch(url, {
@@ -439,6 +445,14 @@ async function downloadAndValidatePhoto(
       return { ok: false };
     }
 
+    const pxQuality = await analyzeImagePixelsLocally(buf, { isPortrait });
+    if (!pxQuality.ok) {
+      console.log(
+        `[VisualResolver] Imagen descartada por análisis local de píxeles (${pxQuality.reason}): ${url}`
+      );
+      return { ok: false };
+    }
+
     const outBuf = await formatEditorialCoverBuffer(buf, isPortrait);
 
     const md5 = createHash('md5').update(outBuf).digest('hex');
@@ -457,6 +471,7 @@ async function downloadAndValidatePhoto(
         title: verifyRelevance.title,
         category: verifyRelevance.category,
         mode: verifyRelevance.mode || 'stock',
+        subjectName: verifyRelevance.subjectName,
       });
       if (!qa.ok) return { ok: false };
     }
@@ -641,6 +656,23 @@ export function isSpatialMapWorthyStory(
   return SPATIAL_MAP_WORTHY_RE.test(normalized);
 }
 
+const WEATHER_OR_INFRA_EMERGENCY_RE =
+  /\b(lluvia\w*|inundac\w*|deslizamiento\w*|derrumbe\w*|emergencia vial|declara en emergencia|socav\w*|crecient\w*|cierre vial|corte de agua|apagon\w*|desbord\w*)\b/i;
+
+/**
+ * Returns true when the story covers a weather/road/utility emergency where
+ * territorial/field/satellite visuals belong on screen rather than politician portraits.
+ */
+export function isWeatherOrInfraEmergency(title: string, summary = ''): boolean {
+  const norm = `${title} ${summary}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return WEATHER_OR_INFRA_EMERGENCY_RE.test(norm);
+}
+
 /**
  * Resuelve hasta 3 apoyos visuales distintos y sin repetición perceptual para web y video:
  * 1) Fotografía institucional oficial (.gob.ec / .net.ec / .edu.ec)
@@ -770,12 +802,14 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos/choques)
+  // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos/emergencias territoriales)
   const blockSensitivePortraits =
-    safeIncidentMode || isHardNewsSensitiveForAi(input.title, input.category, input.summary || '');
+    safeIncidentMode ||
+    isHardNewsSensitiveForAi(input.title, input.category, input.summary || '') ||
+    isWeatherOrInfraEmergency(input.title, input.summary || '');
   if (blockSensitivePortraits && !safeIncidentMode) {
     console.log(
-      '[VisualResolver] Retratos automáticos desactivados por política editorial (sucesos/crimen)'
+      '[VisualResolver] Retratos automáticos desactivados por política editorial (sucesos/emergencia territorial)'
     );
   }
   const detectedPeople = blockSensitivePortraits
@@ -794,8 +828,21 @@ export async function resolveVisualsForArticle(input: {
         if (hasRealPrimary && hasRealSecondary) break;
         if (usedSet.has(cand.url)) continue;
 
+        const portraitQa = {
+          title: input.title,
+          category: input.category,
+          mode: 'portrait' as const,
+          subjectName: cand.personName,
+        };
+
         if (!hasRealPrimary) {
-          const res = await downloadAndValidatePhoto(cand.url, targetCover, existingCoverIndex, true);
+          const res = await downloadAndValidatePhoto(
+            cand.url,
+            targetCover,
+            existingCoverIndex,
+            true,
+            portraitQa
+          );
           if (res.ok) {
             primaryPhotoPath = targetCover;
             hasRealPrimary = true;
@@ -808,7 +855,13 @@ export async function resolveVisualsForArticle(input: {
         }
 
         if (!hasRealSecondary) {
-          const res = await downloadAndValidatePhoto(cand.url, secTempPath, existingCoverIndex, true);
+          const res = await downloadAndValidatePhoto(
+            cand.url,
+            secTempPath,
+            existingCoverIndex,
+            true,
+            portraitQa
+          );
           if (res.ok) {
             secondaryPhotoPath = secTempPath;
             hasRealSecondary = true;

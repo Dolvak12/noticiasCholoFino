@@ -7,7 +7,8 @@ export interface VisionQaInput {
   title: string;
   category: string;
   summary?: string;
-  mode: 'stock' | 'ai' | 'official' | 'broll';
+  mode: 'stock' | 'ai' | 'official' | 'broll' | 'portrait';
+  subjectName?: string;
 }
 
 export interface VisionQaResult {
@@ -55,6 +56,9 @@ function buildVisionPrompt(input: VisionQaInput): string {
   }
   if (input.mode === 'broll') {
     return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Estás revisando un fotograma de video B-Roll para el titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si el video ilustra de forma coherente la escena sin distraer. Responde NO si muestra texto grande incrustado, palabras o letreros dominantes, marcas de agua, logos, animales/aves/caballos/mascotas, altares/iglesias, objetos de museo o algo ajeno a la noticia (salvo que el titular trate explícitamente de ese tema).`;
+  }
+  if (input.mode === 'portrait') {
+    return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Estás verificando un retrato fotográfico de "${input.subjectName || 'la persona protagonista'}" para el titular: "${input.title}". Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si es una fotografía real, actual y nítida de una persona viva relevante al titular. Responde NO si muestra una tumba, lápida, mausoleo, estatua, busto, monumento, placa con texto, billete, foto histórica antigua en blanco y negro, edificio, mapa, paisaje sin persona o algo ajeno a la noticia.`;
   }
   return `Eres editor gráfico estricto de un diario de Cuenca, Ecuador. Titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI únicamente si la foto ilustra de forma directa, seria y coherente este titular. Responde NO si muestra texto grande superpuesto, afiches, infografías, capturas de periódico, marcas de agua, animales/aves/caballos/mascotas, altares/crucifijos/interiores de iglesia, objetos de museo/antigüedades, rostros cortados en el borde superior, o algo sin relación con la noticia (salvo que el titular trate explícitamente de ese animal, iglesia o museo).`;
 }
@@ -142,8 +146,8 @@ export async function verifyImageRelevanceWithVision(
     }
   }
 
-  if (input.mode === 'stock') {
-    console.warn(`[VisionQA] Modelos no disponibles para auditar stock; rechazando (fail-closed) para "${input.title}"`);
+  if (input.mode === 'stock' || input.mode === 'portrait') {
+    console.warn(`[VisionQA] Modelos no disponibles para auditar ${input.mode}; rechazando (fail-closed) para "${input.title}"`);
     return { ok: false, reason: 'vision_unavailable' };
   }
   return { ok: true, reason: 'vision_unavailable_fallback' };

@@ -15,6 +15,7 @@ export interface PixabayVideoCandidate {
   tags: string;
   duration: number;
   pageURL?: string;
+  videoUrl?: string;
 }
 
 interface PixabayCacheEntry {
@@ -239,6 +240,7 @@ export async function fetchPixabayVideoClip(options: {
   minDurationSec?: number;
   maxSizeBytes?: number;
   skipVisionQa?: boolean;
+  excludeUrls?: Set<string>;
 }): Promise<PixabayVideoCandidate | null> {
   const apiKey = (options.apiKey || process.env.PIXABAY_API_KEY || '').trim();
   const q = clampPixabayQuery(options.query);
@@ -282,6 +284,7 @@ export async function fetchPixabayVideoClip(options: {
       const duration = Number(hit.duration || 0);
       if (duration < minDur) continue;
       if (isOffTopicStockCandidate(tags, options.articleTitle)) continue;
+      if (options.excludeUrls && hit.pageURL && options.excludeUrls.has(hit.pageURL)) continue;
 
       const variants = [hit.videos?.small, hit.videos?.medium].filter(Boolean) as Array<{
         url?: string;
@@ -290,7 +293,9 @@ export async function fetchPixabayVideoClip(options: {
       const chosen = variants.find((v) => {
         const u = (v.url || '').trim();
         const s = Number(v.size || 0);
-        return u.startsWith('https://') && (s === 0 || s <= maxBytes);
+        if (!u.startsWith('https://')) return false;
+        if (options.excludeUrls && options.excludeUrls.has(u)) return false;
+        return s === 0 || s <= maxBytes;
       });
       if (!chosen?.url) continue;
 
@@ -357,6 +362,7 @@ export async function fetchPixabayVideoClip(options: {
         tags,
         duration,
         pageURL: hit.pageURL,
+        videoUrl: chosen.url.trim(),
       };
     }
 
