@@ -233,5 +233,20 @@
     "key": "https://upload.wikimedia.org/wikipedia/commons/0/08/Cristan_Zamora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "usedAt": "2026-12-07T03:24:14.762Z",
     "dhash": "9e0f0f0b0f0c1326"
+  },
+  {
+    "key": "pixabay:1867679",
+    "usedAt": "2026-12-07T11:02:43.585Z",
+    "dhash": "8f1e190913030d1f"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/CIUDADANOS_DE_LA_COMUNIDAD_DE_SAN_CARLOS%2C_EN_LA_PROVINCIA_DE_ORELLANA_PIDEN_AGILIDAD_EN_EL_TRATAMIENTO_DE_LAS_REFORMAS_A_LA_LEY_AMAZ%C3%93NICA._ORELLANA%2C_25_DE_MARZO_DEL_2022.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-07T11:03:31.563Z",
+    "dhash": "c9ceb988c8c69821"
+  },
+  {
+    "key": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Carlos_Orellana_en_1954.jpg/1280px-Carlos_Orellana_en_1954.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "usedAt": "2026-12-07T11:03:31.563Z",
+    "dhash": "9e9e9e9e9e869686"
   }
 ]

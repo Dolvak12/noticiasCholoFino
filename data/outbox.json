@@ -466,5 +466,65 @@
     "attempts": 1,
     "createdAt": "2026-12-07T03:25:25.268Z",
     "updatedAt": "2026-12-07T03:26:03.232Z"
+  },
+  {
+    "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr/",
+    "mode": "video",
+    "title": "Vía Cuenca-Molleturo cerrada tras deslizamiento y caída de roca en el kilómetro 96",
+    "caption": "Cierran la vía Cuenca-Molleturo en el kilómetro 96 tras la caída de una roca de gran tamaño. El deslizamiento obstaculiza totalmente el paso vehicular hacia la Costa ecuatoriana, aunque no se reportan personas heridas.\n\n¿Viajas este fin de semana hacia la Costa o tenías previsto usar esta ruta principal desde Cuenca?",
+    "tags": [
+      "cuenca",
+      "molleturo",
+      "vialidad",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "videoPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\videos\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr.mp4",
+    "carouselPaths": [
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\web\\public\\images\\news\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-fb.jpg",
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-slide-2.jpg",
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-slide-3.jpg",
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-slide-4.jpg"
+    ],
+    "fbCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-fb.jpg",
+    "storyCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-story.jpg",
+    "id": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T11:03:17.047Z",
+    "updatedAt": "2026-12-07T11:03:17.047Z"
+  },
+  {
+    "slug": "2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen/",
+    "mode": "carousel",
+    "title": "Controlan la venta ilegal de musgos y bromelias por temporada navideña en Cuenca",
+    "caption": "Intensifican controles en mercados y zonas rurales de Cuenca para evitar la venta de musgos y bromelias para pesebres.\nLa Comisión de Gestión Ambiental advierte que esta actividad ilegal conlleva multas severas y hasta tres años de cárcel.\n¿Qué materiales alternativos sueles utilizar en casa para armar tu nacimiento navideño?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "ambiente",
+      "navidad",
+      "parroquias rurales"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\web\\public\\images\\news\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-fb.jpg",
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-slide-2.jpg",
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-slide-3.jpg",
+      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-slide-4.jpg"
+    ],
+    "fbCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-fb.jpg",
+    "storyCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-story.jpg",
+    "id": "2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T11:03:47.919Z",
+    "updatedAt": "2026-12-07T11:03:47.919Z"
   }
 ]
