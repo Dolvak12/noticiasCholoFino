@@ -89,7 +89,7 @@ export async function enforcePipelinePublicationPolicy(input: {
 
   const maxDailyArticles = Math.max(
     1,
-    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '9', 10)
+    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '11', 10)
   );
 
   const policy = evaluatePublicationPolicy({

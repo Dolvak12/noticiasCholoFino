@@ -79,7 +79,7 @@ function countPublishedTodayInIndex(
 export function evaluatePublicationPolicy(
   input: PublicationPolicyInput
 ): PublicationPolicyResult {
-  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 9) || 9);
+  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 11) || 11);
   const publishedToday = countPublishedTodayInIndex(input.indexEntries, input.now);
 
   if (!input.forceDailyLimit && publishedToday >= maxDaily) {
@@ -785,7 +785,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     const maxDailyArticles = Math.max(
       1,
-      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '9', 10)
+      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '11', 10)
     );
     const allowAutoCrime = process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true';
     const forceDaily = process.env.FORCE_DAILY_LIMIT === 'true';

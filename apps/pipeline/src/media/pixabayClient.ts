@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { verifyImageRelevanceWithVision } from './visionQa.js';
+import { hasCloudflareVisionConfig, verifyImageRelevanceWithVision } from './visionQa.js';
 
 export interface PixabayCandidate {
   url: string;
@@ -228,6 +228,65 @@ export async function fetchPixabayPhotos(options: {
   }
 }
 
+async function verifyDownloadedBrollClip(options: {
+  mp4Path: string;
+  duration: number;
+  articleTitle: string;
+  tags: string;
+  logLabel: string;
+  skipVisionQa?: boolean;
+}): Promise<boolean> {
+  if ((!process.env.GEMINI_API_KEY?.trim() && !hasCloudflareVisionConfig()) || options.skipVisionQa === true) {
+    return true;
+  }
+  try {
+    const probeSec = Math.min(1.5, Math.max(0.2, options.duration / 3));
+    const frameBuf = execFileSync(
+      'ffmpeg',
+      [
+        '-y',
+        '-ss',
+        probeSec.toFixed(2),
+        '-i',
+        options.mp4Path,
+        '-vframes',
+        '1',
+        '-f',
+        'image2pipe',
+        '-vcodec',
+        'mjpeg',
+        '-q:v',
+        '5',
+        'pipe:1',
+      ],
+      {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        timeout: 8000,
+        maxBuffer: 5 * 1024 * 1024,
+      }
+    );
+    if (frameBuf && frameBuf.byteLength > 2000) {
+      const qa = await verifyImageRelevanceWithVision(frameBuf, {
+        title: options.articleTitle,
+        category: 'actualidad',
+        mode: 'broll',
+      });
+      if (!qa.ok) {
+        console.warn(`[${options.logLabel}] Clip rechazado por Vision QA (${qa.reason}): ${options.tags}`);
+        try {
+          unlinkSync(options.mp4Path);
+        } catch {
+          // ignorar error de borrado temporal
+        }
+        return false;
+      }
+    }
+  } catch {
+    // Si ffmpeg o la decodificación de prueba fallan en un entorno sin codec, continuar con tags ya filtrados
+  }
+  return true;
+}
+
 /**
  * Busca y descarga un clip MP4 corto libre de derechos en Pixabay Videos para usarlo como B-Roll real,
  * descartando etiquetas fuera de tema y manteniendo límite de tamaño apto para ARM VPS.
@@ -309,53 +368,15 @@ export async function fetchPixabayVideoClip(options: {
         continue;
       }
 
-      if (process.env.GEMINI_API_KEY?.trim() && options.skipVisionQa !== true) {
-        try {
-          const probeSec = Math.min(1.5, Math.max(0.2, duration / 3));
-          const frameBuf = execFileSync(
-            'ffmpeg',
-            [
-              '-y',
-              '-ss',
-              probeSec.toFixed(2),
-              '-i',
-              options.outMp4Path,
-              '-vframes',
-              '1',
-              '-f',
-              'image2pipe',
-              '-vcodec',
-              'mjpeg',
-              '-q:v',
-              '5',
-              'pipe:1',
-            ],
-            {
-              stdio: ['ignore', 'pipe', 'pipe'],
-              timeout: 8000,
-              maxBuffer: 5 * 1024 * 1024,
-            }
-          );
-          if (frameBuf && frameBuf.byteLength > 2000) {
-            const qa = await verifyImageRelevanceWithVision(frameBuf, {
-              title: options.articleTitle,
-              category: 'actualidad',
-              mode: 'broll',
-            });
-            if (!qa.ok) {
-              console.warn(`[Pixabay B-Roll] Clip rechazado por Vision QA (${qa.reason}): ${tags}`);
-              try {
-                unlinkSync(options.outMp4Path);
-              } catch {
-                // ignorar error de borrado temporal
-              }
-              continue;
-            }
-          }
-        } catch {
-          // Si ffmpeg o la decodificación de prueba fallan en un entorno sin codec, continuar con tags ya filtrados
-        }
-      }
+      const verified = await verifyDownloadedBrollClip({
+        mp4Path: options.outMp4Path,
+        duration,
+        articleTitle: options.articleTitle,
+        tags,
+        logLabel: 'Pixabay B-Roll',
+        skipVisionQa: options.skipVisionQa,
+      });
+      if (!verified) continue;
 
       return {
         path: options.outMp4Path,
@@ -363,6 +384,119 @@ export async function fetchPixabayVideoClip(options: {
         duration,
         pageURL: hit.pageURL,
         videoUrl: chosen.url.trim(),
+      };
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Busca y descarga un clip MP4 de respaldo en Pexels Videos cuando `PEXELS_API_KEY` está configurado.
+ */
+export async function fetchPexelsVideoClip(options: {
+  apiKey?: string;
+  query: string;
+  articleTitle: string;
+  outMp4Path: string;
+  minDurationSec?: number;
+  maxSizeBytes?: number;
+  skipVisionQa?: boolean;
+  excludeUrls?: Set<string>;
+}): Promise<PixabayVideoCandidate | null> {
+  const apiKey = (options.apiKey || process.env.PEXELS_API_KEY || '').trim();
+  const q = clampPixabayQuery(options.query);
+  if (!apiKey || !q) return null;
+
+  const minDur = options.minDurationSec ?? 4;
+  const maxBytes = options.maxSizeBytes ?? 15 * 1024 * 1024;
+
+  try {
+    const params = new URLSearchParams({
+      query: q,
+      per_page: '8',
+      orientation: 'portrait',
+    });
+
+    const res = await fetch(`https://api.pexels.com/videos/search?${params.toString()}`, {
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        Authorization: apiKey,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      videos?: Array<{
+        id?: number;
+        url?: string;
+        duration?: number;
+        video_files?: Array<{
+          file_type?: string;
+          quality?: string;
+          width?: number;
+          link?: string;
+        }>;
+      }>;
+    };
+
+    for (const vid of data.videos || []) {
+      const duration = Number(vid.duration || 0);
+      if (duration < minDur) continue;
+
+      const slugTags = String(vid.url || '')
+        .replace(/^https?:\/\/[^/]+\/video\//i, '')
+        .replace(/[-/_]+/g, ' ')
+        .trim();
+      const labelTags = slugTags || q;
+      if (isOffTopicStockCandidate(labelTags, options.articleTitle)) continue;
+      if (options.excludeUrls && vid.url && options.excludeUrls.has(vid.url)) continue;
+
+      const mp4Files = (vid.video_files || []).filter(
+        (vf) =>
+          (vf.file_type || '').toLowerCase() === 'video/mp4' &&
+          typeof vf.link === 'string' &&
+          vf.link.startsWith('https://') &&
+          !(options.excludeUrls && options.excludeUrls.has(vf.link))
+      );
+      if (mp4Files.length === 0) continue;
+
+      const preferred =
+        mp4Files.find((vf) => Number(vf.width || 0) >= 480 && Number(vf.width || 0) <= 1080) ||
+        mp4Files.find((vf) => vf.quality === 'sd') ||
+        mp4Files[0];
+      const videoUrl = preferred?.link?.trim();
+      if (!videoUrl) continue;
+
+      const dl = await fetch(videoUrl, { signal: AbortSignal.timeout(12000) });
+      if (!dl.ok) continue;
+      const buf = Buffer.from(await dl.arrayBuffer());
+      if (buf.length < 40_000 || buf.length > maxBytes) continue;
+
+      writeFileSync(options.outMp4Path, buf);
+      if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
+        continue;
+      }
+
+      const verified = await verifyDownloadedBrollClip({
+        mp4Path: options.outMp4Path,
+        duration,
+        articleTitle: options.articleTitle,
+        tags: labelTags,
+        logLabel: 'Pexels B-Roll',
+        skipVisionQa: options.skipVisionQa,
+      });
+      if (!verified) continue;
+
+      return {
+        path: options.outMp4Path,
+        tags: labelTags,
+        duration,
+        pageURL: vid.url,
+        videoUrl,
       };
     }
 

@@ -174,12 +174,12 @@ export class ExtractiveFallbackProvider implements LLMProvider {
 
 /**
  * Router multi-IA con respaldo automático en cadena:
- * 1) Gemini (multi-modelo) -> 2) Qwen / OpenAI-compatible (OpenRouter / Groq) -> 3) Ollama local (qwen3.5:4b).
+ * 1) Gemini (multi-modelo) -> 2) OpenRouter -> 3) Groq (qwen3.8-27b / gpt-oss-120b) -> 4) Ollama local.
  */
 export class FallbackLLMProvider implements LLMProvider {
   readonly name = 'multi-ai-qwen-fallback';
   private readonly primaryGemini: GeminiProvider | null;
-  private readonly cloudQwen: OpenAICompatibleProvider | null;
+  private readonly cloudFallbacks: Array<{ label: string; provider: OpenAICompatibleProvider }> = [];
   private readonly localOllama: OllamaProvider;
 
   constructor() {
@@ -190,21 +190,43 @@ export class FallbackLLMProvider implements LLMProvider {
     const genericKey = process.env.LLM_API_KEY?.trim();
 
     if (openRouterKey) {
-      this.cloudQwen = new OpenAICompatibleProvider(
-        'https://openrouter.ai/api/v1',
-        openRouterKey,
-        process.env.OPENROUTER_MODEL || 'qwen/qwen3.5-27b'
-      );
-    } else if (groqKey) {
-      this.cloudQwen = new OpenAICompatibleProvider(
-        'https://api.groq.com/openai/v1',
-        groqKey,
-        process.env.GROQ_MODEL || 'qwen/qwen3-32b'
-      );
-    } else if (genericKey) {
-      this.cloudQwen = new OpenAICompatibleProvider();
-    } else {
-      this.cloudQwen = null;
+      this.cloudFallbacks.push({
+        label: 'OpenRouter',
+        provider: new OpenAICompatibleProvider(
+          'https://openrouter.ai/api/v1',
+          openRouterKey,
+          process.env.OPENROUTER_MODEL || 'qwen/qwen3.5-27b'
+        ),
+      });
+    }
+
+    if (groqKey) {
+      const groqPrimary = process.env.GROQ_MODEL?.trim() || 'qwen/qwen3.8-27b';
+      this.cloudFallbacks.push({
+        label: `Groq (${groqPrimary})`,
+        provider: new OpenAICompatibleProvider(
+          'https://api.groq.com/openai/v1',
+          groqKey,
+          groqPrimary
+        ),
+      });
+      if (groqPrimary !== 'openai/gpt-oss-120b') {
+        this.cloudFallbacks.push({
+          label: 'Groq (openai/gpt-oss-120b)',
+          provider: new OpenAICompatibleProvider(
+            'https://api.groq.com/openai/v1',
+            groqKey,
+            'openai/gpt-oss-120b'
+          ),
+        });
+      }
+    }
+
+    if (genericKey) {
+      this.cloudFallbacks.push({
+        label: 'OpenAI-compatible',
+        provider: new OpenAICompatibleProvider(),
+      });
     }
 
     this.localOllama = new OllamaProvider(
@@ -234,12 +256,12 @@ export class FallbackLLMProvider implements LLMProvider {
       }
     }
 
-    if (this.cloudQwen) {
+    for (const fb of this.cloudFallbacks) {
       try {
-        console.warn('[LLM Router] Activando respaldo Qwen nube (OpenRouter/Groq)...');
-        return await this.cloudQwen.generateJson(messages);
+        console.warn(`[LLM Router] Activando respaldo ${fb.label}...`);
+        return await fb.provider.generateJson(messages);
       } catch (err) {
-        errors.push(`Qwen Cloud: ${(err as Error).message}`);
+        errors.push(`${fb.label}: ${(err as Error).message}`);
       }
     }
 

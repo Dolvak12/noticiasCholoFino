@@ -117,13 +117,13 @@ Set-GitLabCiVar "GEMINI_API_KEY" $GeminiKey $true
 Set-GitLabCiVar "GITHUB_TOKEN" $GithubTok $true
 Set-GitLabCiVar "ZAPIER_VIDEO_WEBHOOK_URL" $WebhookUrl $false
 
-$optionalSecretVars = @("FB_PAGE_TOKEN", "CRON_SECRET", "PIXABAY_API_KEY", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
+$optionalSecretVars = @("FB_PAGE_TOKEN", "CRON_SECRET", "PIXABAY_API_KEY", "PEXELS_API_KEY", "GROQ_API_KEY", "HF_TOKEN", "CLOUDFLARE_API_TOKEN", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
 foreach ($varName in $optionalSecretVars) {
   $val = ([Environment]::GetEnvironmentVariable($varName) + "").Trim()
   if ($val) { Set-GitLabCiVar $varName $val $true }
 }
 
-$optionalConfigVars = @("FB_PAGE_ID", "FB_GRAPH_VERSION", "R2_ENDPOINT", "R2_BUCKET", "R2_PUBLIC_BASE_URL", "TTS_VOICE")
+$optionalConfigVars = @("FB_PAGE_ID", "FB_GRAPH_VERSION", "CLOUDFLARE_ACCOUNT_ID", "R2_ENDPOINT", "R2_BUCKET", "R2_PUBLIC_BASE_URL", "TTS_VOICE")
 foreach ($varName in $optionalConfigVars) {
   $val = ([Environment]::GetEnvironmentVariable($varName) + "").Trim()
   if ($val) { Set-GitLabCiVar $varName $val $false }

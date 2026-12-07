@@ -116,8 +116,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     }
   });
 
-  it('allows safe incident auto-publishing by default up to 9/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
-    const tmpRoot = join(tmpdir(), `cholofino-gate-9-${Date.now()}`);
+  it('allows safe incident auto-publishing by default up to 11/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
+    const tmpRoot = join(tmpdir(), `cholofino-gate-11-${Date.now()}`);
     mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
     const prevAllow = process.env.ALLOW_AUTO_CRIME_PUBLISH;
     const prevMax = process.env.MAX_DAILY_ARTICLES;
@@ -128,13 +128,13 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(
         new Date()
       );
-      const eightToday = Array.from({ length: 8 }, (_, idx) => ({
+      const tenToday = Array.from({ length: 10 }, (_, idx) => ({
         slug: `${todayEc}-nota-${idx + 1}`,
         publishedAt: new Date().toISOString(),
       }));
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(eightToday), 'utf-8');
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(tenToday), 'utf-8');
 
-      const allowedNine = await enforcePipelinePublicationPolicy({
+      const allowedEleven = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
         slug: `${todayEc}-asalto-feria-libre`,
         title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
@@ -142,8 +142,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
         sourceName: 'Policía Nacional',
         dryRun: true,
       });
-      assert.equal(allowedNine.allowed, true);
-      assert.equal(allowedNine.maxDaily, 9);
+      assert.equal(allowedEleven.allowed, true);
+      assert.equal(allowedEleven.maxDaily, 11);
 
       process.env.ALLOW_AUTO_CRIME_PUBLISH = 'false';
       const killedSwitch = await enforcePipelinePublicationPolicy({
@@ -158,21 +158,21 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       assert.equal(killedSwitch.reason, 'crime_review_required');
 
       delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
-      const nineToday = [
-        ...eightToday,
-        { slug: `${todayEc}-nota-9`, publishedAt: new Date().toISOString() },
+      const elevenToday = [
+        ...tenToday,
+        { slug: `${todayEc}-nota-11`, publishedAt: new Date().toISOString() },
       ];
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(nineToday), 'utf-8');
-      const tenthBlocked = await enforcePipelinePublicationPolicy({
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(elevenToday), 'utf-8');
+      const twelfthBlocked = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
-        slug: `${todayEc}-nota-10`,
+        slug: `${todayEc}-nota-12`,
         title: 'ETAPA habilita reservorio en Cuenca',
         summary: 'Obra hidrosanitaria.',
         sourceName: 'ETAPA EP',
         dryRun: false,
       });
-      assert.equal(tenthBlocked.allowed, false);
-      assert.equal(tenthBlocked.reason, 'daily_limit_reached');
+      assert.equal(twelfthBlocked.allowed, false);
+      assert.equal(twelfthBlocked.reason, 'daily_limit_reached');
     } finally {
       if (prevAllow === undefined) delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
       else process.env.ALLOW_AUTO_CRIME_PUBLISH = prevAllow;

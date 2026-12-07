@@ -122,7 +122,7 @@ while true; do
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
   fi
 
-  MAX_DAILY="${MAX_DAILY_ARTICLES:-9}"
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-11}"
   PUBLISHED_TODAY=$(node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date());console.log(d.filter(x=>x&&((x.publishedAt&&new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date(x.publishedAt))===today)||(x.slug&&x.slug.startsWith(today+'-')))).length)}catch{console.log(0)}" 2>/dev/null || echo 0)
 
   if [ "$CYCLE_PUBLISHED" -eq 0 ] && [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; then

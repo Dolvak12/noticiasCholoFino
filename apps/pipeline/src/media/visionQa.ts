@@ -38,6 +38,99 @@ const BASE_VISION_MODELS = [
   'gemini-2.5-flash',
 ] as const;
 
+const CLOUDFLARE_VISION_MODELS = [
+  '@cf/mistralai/mistral-small-3.1-24b-instruct',
+  '@cf/qwen/qwen3.8-27b',
+] as const;
+
+/**
+ * Returns true when Cloudflare Workers AI credentials are configured for multimodal Vision QA fallback.
+ */
+export function hasCloudflareVisionConfig(): boolean {
+  return Boolean(
+    process.env.CLOUDFLARE_ACCOUNT_ID?.trim() && process.env.CLOUDFLARE_API_TOKEN?.trim()
+  );
+}
+
+/**
+ * Queries Cloudflare Workers AI vision models as automatic fallback when Gemini Vision hits quota or outage.
+ */
+export async function callCloudflareVisionQa(
+  imgBuf: Buffer,
+  prompt: string,
+  maxTokens = 48
+): Promise<{ text: string; model: string } | null> {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!accountId || !apiToken) return null;
+
+  const configured = process.env.CLOUDFLARE_VISION_MODEL?.trim();
+  const models = Array.from(
+    new Set([...(configured ? [configured] : []), ...CLOUDFLARE_VISION_MODELS])
+  );
+  const dataUri = `data:image/jpeg;base64,${imgBuf.toString('base64')}`;
+
+  for (const model of models) {
+    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
+      accountId
+    )}/ai/run/${model}`;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiToken}`,
+          'Content-Type': 'application/json',
+        },
+        signal: AbortSignal.timeout(10000),
+        body: JSON.stringify({
+          messages: [
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: prompt },
+                { type: 'image_url', image_url: { url: dataUri } },
+              ],
+            },
+          ],
+          max_tokens: maxTokens,
+          temperature: 0,
+        }),
+      });
+
+      if (!res.ok) {
+        console.warn(`[VisionQA] Cloudflare ${model} HTTP ${res.status}`);
+        continue;
+      }
+
+      const json = (await res.json()) as {
+        result?: {
+          response?: string;
+          choices?: Array<{
+            message?: { content?: string | Array<{ type?: string; text?: string }> };
+          }>;
+        };
+      };
+      const rawContent = json.result?.choices?.[0]?.message?.content;
+      const textFromChoices =
+        typeof rawContent === 'string'
+          ? rawContent
+          : Array.isArray(rawContent)
+            ? rawContent.map((part) => part?.text || '').join(' ')
+            : '';
+      const answer = (textFromChoices || json.result?.response || '').trim();
+      if (answer) {
+        return { text: answer, model };
+      }
+    } catch (err) {
+      console.warn(
+        `[VisionQA] Error en Cloudflare ${model}: ${(err as Error).message || String(err)}`
+      );
+    }
+  }
+
+  return null;
+}
+
 export function getVisionQaModels(): string[] {
   const configured = process.env.GEMINI_MODEL?.trim();
   const list: string[] = ['gemini-flash-lite-latest'];
@@ -82,7 +175,8 @@ export async function verifyImageRelevanceWithVision(
   input: VisionQaInput
 ): Promise<VisionQaResult> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
+  const hasCf = hasCloudflareVisionConfig();
+  if (!apiKey && !hasCf) {
     return { ok: true, reason: 'no_api_key_offline' };
   }
 
@@ -97,62 +191,79 @@ export async function verifyImageRelevanceWithVision(
   }
 
   const prompt = buildVisionPrompt(input);
-  const models = getVisionQaModels();
 
-  for (const model of models) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  if (apiKey) {
+    const models = getVisionQaModels();
 
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(7500),
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                { text: prompt },
-                {
-                  inlineData: {
-                    mimeType: 'image/jpeg',
-                    data: thumb.toString('base64'),
+    for (const model of models) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(7500),
+          body: JSON.stringify({
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  { text: prompt },
+                  {
+                    inlineData: {
+                      mimeType: 'image/jpeg',
+                      data: thumb.toString('base64'),
+                    },
                   },
-                },
-              ],
+                ],
+              },
+            ],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 32,
             },
-          ],
-          generationConfig: {
-            temperature: 0,
-            maxOutputTokens: 32,
-          },
-        }),
-      });
+          }),
+        });
 
-      if (!res.ok) {
-        console.warn(`[VisionQA] ${model} HTTP ${res.status} para "${input.title.slice(0, 60)}"`);
-        continue;
-      }
+        if (!res.ok) {
+          console.warn(`[VisionQA] ${model} HTTP ${res.status} para "${input.title.slice(0, 60)}"`);
+          continue;
+        }
 
-      const json = (await res.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-      };
-      const rawAnswer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
-      if (!rawAnswer) continue;
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const rawAnswer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        if (!rawAnswer) continue;
 
-      if (/^NO\b/i.test(rawAnswer)) {
-        console.log(`[VisionQA] Rechazada (${model}) para "${input.title}": ${rawAnswer}`);
-        return { ok: false, reason: rawAnswer, model };
+        if (/^NO\b/i.test(rawAnswer)) {
+          console.log(`[VisionQA] Rechazada (${model}) para "${input.title}": ${rawAnswer}`);
+          return { ok: false, reason: rawAnswer, model };
+        }
+        if (/^S[IÍ]\b/i.test(rawAnswer)) {
+          return { ok: true, model };
+        }
+      } catch (err) {
+        console.warn(
+          `[VisionQA] Error en ${model}: ${(err as Error).message || String(err)}`
+        );
       }
-      if (/^S[IÍ]\b/i.test(rawAnswer)) {
-        return { ok: true, model };
+    }
+  }
+
+  if (hasCf) {
+    console.warn(`[VisionQA] Activando respaldo Cloudflare Vision para "${input.title.slice(0, 60)}"`);
+    const cf = await callCloudflareVisionQa(thumb, prompt, 32);
+    if (cf) {
+      if (/^NO\b/i.test(cf.text)) {
+        console.log(`[VisionQA] Rechazada (cloudflare:${cf.model}) para "${input.title}": ${cf.text}`);
+        return { ok: false, reason: cf.text, model: `cloudflare:${cf.model}` };
       }
-    } catch (err) {
-      console.warn(
-        `[VisionQA] Error en ${model}: ${(err as Error).message || String(err)}`
-      );
+      if (/^S[IÍ]\b/i.test(cf.text)) {
+        return { ok: true, model: `cloudflare:${cf.model}` };
+      }
     }
   }
 
@@ -226,7 +337,8 @@ export async function auditRenderedVideoContactSheet(input: {
   workDir: string;
 }): Promise<RenderedVideoQaResult> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
+  const hasCf = hasCloudflareVisionConfig();
+  if (!apiKey && !hasCf) {
     return { ok: true, skipped: true, reason: 'no_api_key_offline' };
   }
   if (!existsSync(input.mp4Path)) {
@@ -313,52 +425,63 @@ export async function auditRenderedVideoContactSheet(input: {
 
   const prompt = `Eres auditor visual autónomo de un diario digital en Ecuador. Estás viendo ${frameBuffers.length} fotogramas de fondo de un Reel vertical para la noticia: "${input.title}" (Zona: ${input.zone}, Categoría: ${input.category}). IGNORA el pequeño badge superior "CHOLOFINO", la etiqueta pequeña de fuente y los subtítulos inferiores de 1-2 palabras en blanco/amarillo. Audita ÚNICAMENTE las imágenes o mapas de fondo detrás de esos subtítulos. Responde EXACTAMENTE "OK" si los fondos son limpios, coherentes con el tema y correctamente encuadrados (texturas abstractas limpias, mapas satelitales/callejeros de "${input.zone}", o fotos/videos ilustrativos del sector o institución son válidos y OK). Responde EXACTAMENTE "FAIL:TEXT_BG:motivo" si detrás se ven palabras grandes recortadas, afiches con texto o titulares gigantes incrustados en la imagen de fondo; "FAIL:BAD_MAP:motivo" si un mapa muestra un país/región ajeno a Ecuador o a "${input.title}"; "FAIL:OFF_TOPIC:motivo" si el fondo muestra animales, iglesias u objetos absurdos ajenos al tema; o "FAIL:BAD_CROP:motivo" si un rostro humano aparece cortado en el borde superior.`;
 
-  const models = getVisionQaModels();
-  for (const model of models) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  if (apiKey) {
+    const models = getVisionQaModels();
+    for (const model of models) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                { text: prompt },
-                {
-                  inlineData: {
-                    mimeType: 'image/jpeg',
-                    data: contactSheetBuf.toString('base64'),
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(10000),
+          body: JSON.stringify({
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  { text: prompt },
+                  {
+                    inlineData: {
+                      mimeType: 'image/jpeg',
+                      data: contactSheetBuf.toString('base64'),
+                    },
                   },
-                },
-              ],
+                ],
+              },
+            ],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 48,
             },
-          ],
-          generationConfig: {
-            temperature: 0,
-            maxOutputTokens: 48,
-          },
-        }),
-      });
+          }),
+        });
 
-      if (!res.ok) {
-        console.warn(`[VideoQA] ${model} HTTP ${res.status}`);
-        continue;
+        if (!res.ok) {
+          console.warn(`[VideoQA] ${model} HTTP ${res.status}`);
+          continue;
+        }
+
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const rawAnswer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        const parsed = parseVideoQaVerdict(rawAnswer, model);
+        if (parsed) return parsed;
+      } catch (err) {
+        console.warn(`[VideoQA] Error en ${model}: ${(err as Error).message || String(err)}`);
       }
+    }
+  }
 
-      const json = (await res.json()) as {
-        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-      };
-      const rawAnswer = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
-      const parsed = parseVideoQaVerdict(rawAnswer, model);
+  if (hasCf) {
+    console.warn(`[VideoQA] Activando respaldo Cloudflare Vision para "${input.title.slice(0, 60)}"`);
+    const cf = await callCloudflareVisionQa(contactSheetBuf, prompt, 48);
+    if (cf) {
+      const parsed = parseVideoQaVerdict(cf.text, `cloudflare:${cf.model}`);
       if (parsed) return parsed;
-    } catch (err) {
-      console.warn(`[VideoQA] Error en ${model}: ${(err as Error).message || String(err)}`);
     }
   }
 

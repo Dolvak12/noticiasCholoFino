@@ -7,7 +7,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp, { type Sharp } from 'sharp';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
-import { fetchPixabayVideoClip } from './pixabayClient.js';
+import { fetchPexelsVideoClip, fetchPixabayVideoClip } from './pixabayClient.js';
 import { auditRenderedVideoContactSheet } from './visionQa.js';
 import {
   buildSmartVisualQueries,
@@ -297,6 +297,86 @@ export function loadWordTimingsJson(timingsPath?: string): WordTiming[] | undefi
     );
     return valid.length > 0 ? valid : undefined;
   } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Extracts exact word-level caption timestamps from an existing synthesized MP3
+ * using Groq Whisper (`whisper-large-v3-turbo`) when the active TTS engine did not emit timings.
+ */
+export async function alignAudioWithGroqWhisper(
+  audioMp3Path: string,
+  expectedText: string,
+  options?: { apiKey?: string; model?: string }
+): Promise<WordTiming[] | undefined> {
+  const apiKey = (options?.apiKey || process.env.GROQ_API_KEY || '').trim();
+  if (!apiKey || !audioMp3Path || !existsSync(audioMp3Path)) return undefined;
+
+  const model = (
+    options?.model ||
+    process.env.GROQ_WHISPER_MODEL ||
+    'whisper-large-v3-turbo'
+  ).trim();
+  const promptHint = String(expectedText || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 220);
+
+  try {
+    const audioBuf = readFileSync(audioMp3Path);
+    if (audioBuf.byteLength < 1024) return undefined;
+
+    const form = new FormData();
+    form.append('file', new Blob([audioBuf], { type: 'audio/mpeg' }), 'body.mp3');
+    form.append('model', model);
+    form.append('language', 'es');
+    form.append('response_format', 'verbose_json');
+    form.append('timestamp_granularities[]', 'word');
+    form.append('temperature', '0');
+    if (promptHint) form.append('prompt', promptHint);
+
+    const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}` },
+      signal: AbortSignal.timeout(15000),
+      body: form,
+    });
+    if (!res.ok) {
+      console.warn(`[Video Captions] Groq Whisper HTTP ${res.status}; usando segmentación por pausas.`);
+      return undefined;
+    }
+
+    const json = (await res.json()) as {
+      words?: Array<{ word?: string; start?: number; end?: number }>;
+    };
+    const rawWords = Array.isArray(json.words) ? json.words : [];
+    const expectedCount = promptHint ? promptHint.split(/\s+/).filter(Boolean).length : 0;
+
+    let lastEnd = 0;
+    const timings: WordTiming[] = [];
+    for (const item of rawWords) {
+      const word = String(item?.word || '').trim();
+      const rawStart = Number(item?.start);
+      const rawEnd = Number(item?.end);
+      if (!word || !Number.isFinite(rawStart) || !Number.isFinite(rawEnd) || rawStart < 0) {
+        continue;
+      }
+      const start = Math.max(lastEnd, rawStart);
+      const end = Math.max(start + 0.05, rawEnd);
+      lastEnd = end;
+      timings.push({ word, start, end });
+    }
+
+    const minAccepted = expectedCount > 0 ? Math.max(3, Math.floor(expectedCount * 0.5)) : 3;
+    if (timings.length < minAccepted) {
+      return undefined;
+    }
+    return timings;
+  } catch (err) {
+    console.warn(
+      `[Video Captions] Groq Whisper no disponible (${(err as Error).message || String(err)}); usando segmentación por pausas.`
+    );
     return undefined;
   }
 }
@@ -2287,7 +2367,13 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     bodyAudioFile,
     bodyTimingsFile
   );
-  const bodyWordTimings = loadWordTimingsJson(bodyTimingsFile);
+  let bodyWordTimings = loadWordTimingsJson(bodyTimingsFile);
+  if ((!bodyWordTimings || bodyWordTimings.length === 0) && process.env.GROQ_API_KEY?.trim()) {
+    bodyWordTimings = await alignAudioWithGroqWhisper(bodyAudioFile, bodyNarration);
+    if (bodyWordTimings?.length) {
+      console.log(`[Video Captions] ${bodyWordTimings.length} palabras sincronizadas vía Groq Whisper.`);
+    }
+  }
 
   // 2. Reutilizar o generar cierre de marca rotativo (4 variantes naturales)
   if (!existsSync(cachedOutroFile)) {
@@ -2354,7 +2440,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     bodySegments = [
       {
         text: bodyNarration,
-        start: 0.08,
+        start: 0,
         end: Math.max(1.0, bodyDuration - 0.05),
         wordTimings: bodyWordTimings,
       },
@@ -2482,7 +2568,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     (!input.safeIncidentMode || input.allowThematicBroll) &&
     !input.featuredPerson &&
     input.enableBrollVideo !== false &&
-    process.env.PIXABAY_API_KEY?.trim()
+    (process.env.PIXABAY_API_KEY?.trim() || process.env.PEXELS_API_KEY?.trim())
   ) {
     const fallbackSmartQueries = buildSmartVisualQueries({
       title: input.title,
@@ -2497,12 +2583,18 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     for (const q of queryCandidates.slice(0, 4)) {
       if (brollFiles.length >= 2) break;
       const fileName = `broll_${brollFiles.length + 1}.mp4`;
-      const clip = await fetchPixabayVideoClip({
+      const brollOpts = {
         query: q,
         articleTitle: input.title,
         outMp4Path: resolve(workDir, fileName),
         excludeUrls: seenBrollUrls,
-      });
+      };
+      let clip = process.env.PIXABAY_API_KEY?.trim()
+        ? await fetchPixabayVideoClip(brollOpts)
+        : null;
+      if (!clip && process.env.PEXELS_API_KEY?.trim()) {
+        clip = await fetchPexelsVideoClip(brollOpts);
+      }
       if (clip) {
         if (clip.pageURL) seenBrollUrls.add(clip.pageURL);
         if (clip.videoUrl) seenBrollUrls.add(clip.videoUrl);
