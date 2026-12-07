@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T21:29:46.875Z",
+  "updatedAt": "2026-12-07T23:06:30.601Z",
   "items": [
     {
       "item": {
@@ -15,7 +15,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261205-WA0033.jpg-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-07T21:29:46.856Z",
+      "queuedAt": "2026-12-07T23:06:30.383Z",
       "localScore": 8
     },
     {
@@ -31,8 +31,25 @@
         "rawSummary": "Delincuentes armados asaltaron un bus de la cooperativa Azuay que salió desde Cuenca, en la vía Cuenca - Girón - Pasaje.",
         "publisherLabel": "El Mercurio"
       },
-      "queuedAt": "2026-12-07T21:29:46.869Z",
+      "queuedAt": "2026-12-07T23:06:30.517Z",
       "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "FUT convoca a protestas contra los aportes al IESS sobre los décimos",
+        "link": "https://unsion.tv/noticias/fut-convoca-a-protestas-contra-los-aportes-al-iess-sobre-los-decimos/",
+        "publishedAt": "2026-12-07T21:20:04.000Z",
+        "rawSummary": "El Frente Unitario de Trabajadores del Azuay anunció una movilización para este jueves 10 de diciembre, a las 14:30, en Cuenca. La protesta será en rechazo al proyecto de Ley Orgánica de Alivio Financiero, presentado por el presidente Daniel Noboa, que plantea aportaciones obligatorias al IESS sobre los décimos tercero y cuarto sueldos.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/1d2NIETpfyI/maxresdefault.jpg"
+      },
+      "queuedAt": "2026-12-07T23:06:29.897Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -48,7 +65,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261207-WA0240.jpg-1024x576.jpeg"
       },
-      "queuedAt": "2026-12-07T21:29:46.850Z",
+      "queuedAt": "2026-12-07T23:06:30.278Z",
       "localScore": 6
     },
     {
@@ -64,7 +81,7 @@
         "rawSummary": "Convocatoria para Comisión Multisectorial para revisar tdr admin Lun, 07/12/2026 - 13:07 Link externo https://www.cuenca.gob.ec/sites/default/files/convocatoria-representantes-comis…",
         "publisherLabel": "Alcaldía de Cuenca"
       },
-      "queuedAt": "2026-12-07T21:29:46.849Z",
+      "queuedAt": "2026-12-07T23:06:30.087Z",
       "localScore": 4
     },
     {
@@ -80,7 +97,7 @@
         "rawSummary": "Tras la victoria alcanzada por 1-0 del Deportivo Cuenca sobre Delfín SC, el pasado domingo 6 de diciembre de 2026, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-07T21:29:46.864Z",
+      "queuedAt": "2026-12-07T23:06:30.505Z",
       "localScore": 4
     },
     {
@@ -96,7 +113,7 @@
         "rawSummary": "Con la participación de cerca de 60 deportistas, en su mayoría, niños y jóvenes, el pasado fin de semana, sábado […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-07T21:29:46.865Z",
+      "queuedAt": "2026-12-07T23:06:30.512Z",
       "localScore": 4
     },
     {
@@ -112,8 +129,42 @@
         "rawSummary": "La madrugada de este lunes 7 de diciembre de 2026, la Policía Nacional del Ecuador desarticuló una presunta estructura criminal […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-07T21:29:46.866Z",
+      "queuedAt": "2026-12-07T23:06:30.514Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "CONVOCATORIA A ASAMBLEA GENERAL EXTRAORDINARIA DE REFORMA ESTATUTARIA DE LA FEDERACIÓN ECUATORIANA DE RACQUETBALL",
+        "link": "https://elnuevotiempo.com/convocatoria-a-asamblea-general-extraordinaria-de-reforma-estatutaria-de-la-federacion-ecuatoriana-de-racquetball/",
+        "publishedAt": "2026-12-06T13:32:45.000Z",
+        "rawSummary": "racquetball",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
+        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/racquetball-210x300.png"
+      },
+      "queuedAt": "2026-12-07T23:06:30.581Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "Luis Noboa vuelve al padrón electoral de Barcelona SC y competirá por la presidencia en las elecciones",
+        "link": "https://studiofutbol.com.ec/2026/12/07/luis-noboa-vuelve-al-padron-electoral-de-barcelona-sc-y-competira-por-la-presidencia-en-las-elecciones/?utm_source=rss&utm_medium=rss&utm_campaign=luis-noboa-vuelve-al-padron-electoral-de-barcelona-sc-y-competira-por-la-presidencia-en-las-elecciones",
+        "publishedAt": "2026-12-07T17:58:49.000Z",
+        "rawSummary": "El exvicepresidente de Barcelona Sporting Club, Luis Noboa Ycaza, fue restablecido en el padrón electoral de la institución y confirmó su participación en los próximos comicios encabezando su propia lista como candidato a la presidencia. Según reveló el periodista Sergio Basantes, el exdirectivo formará parte de la contienda tras haber presentado formalmente una impugnación ordinaria […] La entrada Luis Noboa vuelve al padrón electoral de Barcelona SC y competirá por la presidencia en las elecciones se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f7e1.png"
+      },
+      "queuedAt": "2026-12-07T23:06:30.588Z",
+      "localScore": 0
     }
   ]
 }

@@ -662,5 +662,36 @@
     "postId": "1540779625777323_122108991081564475",
     "commentId": "link-in-caption-fallback",
     "storyId": "2619248785261257"
+  },
+  {
+    "slug": "2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol/",
+    "mode": "video",
+    "title": "Cuenca: Vehículo pesado se estrella contra un autolavado en San Pedro del Cebollar y deja una víctima mortal",
+    "caption": "Precaución en San Pedro del Cebollar en Cuenca por un siniestro vial registrado la tarde de este lunes. Un vehículo pesado perdió pista y se estrelló contra un autolavado y una parada de bus, dejando una víctima mortal según el reporte preliminar del ECU 911. ¿Qué medidas consideras necesarias para reforzar el control de vehículos pesados en zonas urbanas de la ciudad?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "ecu 911",
+      "seguridad vial",
+      "san pedro del cebollar"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-story.jpg",
+    "id": "2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T23:06:29.574Z",
+    "updatedAt": "2026-12-07T23:06:29.574Z"
   }
 ]
