@@ -1,5 +1,13 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
@@ -471,6 +479,30 @@ export async function fetchWikimediaGeosearchPhotos(locationQuery: string): Prom
   return fetchWikimediaCommonsQuery(apiUrl);
 }
 
+const SAFE_INCIDENT_MAP_ONLY_RE =
+  /\b(choque[s]?|colision|volcamiento|siniestro[s]?|accidente[s]?\s+de\s+transito|atropell|asalto[s]?|robo[s]?|robaron|balacera|detenid|aprehend|operativo policial|femicid|homicid|secuestr|extorsion|violac)\b/i;
+
+/**
+ * Returns true when an incident/crime/accident story must use map-only & editorial alert
+ * graphics without faces, suspect photos, crash photos, stock, or AI illustrations.
+ */
+export function isSafeIncidentMapOnlyStory(
+  title: string,
+  category: string,
+  summary = ''
+): boolean {
+  if (isHardNewsSensitiveForAi(title, category, summary)) {
+    return true;
+  }
+  const normalized = `${title} ${summary}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return SAFE_INCIDENT_MAP_ONLY_RE.test(normalized);
+}
+
 /**
  * Resuelve hasta 3 apoyos visuales distintos y sin repetición perceptual para web y video:
  * 1) Fotografía institucional oficial (.gob.ec / .net.ec / .edu.ec)
@@ -520,14 +552,27 @@ export async function resolveVisualsForArticle(input: {
   let featuredPerson: string | undefined;
   let credit = `Gráfica editorial única Cholofino · Fuente: ${input.sourceName}`;
 
-  // 1. Galería institucional oficial si existe y no fue usada recientemente
-  const officialPool = Array.from(
-    new Set(
-      [input.officialImageUrl, ...(input.officialImageUrls || [])].filter(
-        (u): u is string => Boolean(u && isOfficialUrl(u) && !usedSet.has(u))
-      )
-    )
+  const safeIncidentMode = isSafeIncidentMapOnlyStory(
+    input.title,
+    input.category,
+    input.summary || ''
   );
+  if (safeIncidentMode) {
+    console.log(
+      '[VisualResolver] Modo seguro activado (sucesos/choques/seguridad): solo mapa sectorial y placa preventiva sin rostros ni fotos sensibles.'
+    );
+  }
+
+  // 1. Galería institucional oficial si existe y no fue usada recientemente (omitida en incidentes sensibles)
+  const officialPool = safeIncidentMode
+    ? []
+    : Array.from(
+        new Set(
+          [input.officialImageUrl, ...(input.officialImageUrls || [])].filter(
+            (u): u is string => Boolean(u && isOfficialUrl(u) && !usedSet.has(u))
+          )
+        )
+      );
   for (const offUrl of officialPool) {
     if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
     if (!hasRealPrimary) {
@@ -562,13 +607,10 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos)
-  const blockSensitivePortraits = isHardNewsSensitiveForAi(
-    input.title,
-    input.category,
-    input.summary || ''
-  );
-  if (blockSensitivePortraits) {
+  // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos/choques)
+  const blockSensitivePortraits =
+    safeIncidentMode || isHardNewsSensitiveForAi(input.title, input.category, input.summary || '');
+  if (blockSensitivePortraits && !safeIncidentMode) {
     console.log(
       '[VisualResolver] Retratos automáticos desactivados por política editorial (sucesos/crimen)'
     );
@@ -632,14 +674,20 @@ export async function resolveVisualsForArticle(input: {
   let mapWebAbsPath: string | undefined;
   let mapAttrLabel = 'OpenStreetMap';
 
-  const effectiveLocationQuery = input.locationQuery || (!hasRealPrimary || useSatelliteMap ? input.zone : undefined);
+  const effectiveLocationQuery =
+    input.locationQuery ||
+    (safeIncidentMode
+      ? input.zone || 'Cuenca, Azuay'
+      : !hasRealPrimary || useSatelliteMap
+        ? input.zone
+        : undefined);
   if (effectiveLocationQuery) {
     const mapRes = await generateCuencaOsmMap({
       locationQuery: effectiveLocationQuery,
       slug: input.slug,
       webPublicDir: input.webPublicDir,
       repoRoot: input.repoRoot,
-      style: useSatelliteMap ? 'satellite' : 'osm',
+      style: safeIncidentMode || useSatelliteMap ? 'satellite' : 'osm',
     });
     if (mapRes) {
       mapImageRelativePath = mapRes.webMapRelativePath;
@@ -647,20 +695,61 @@ export async function resolveVisualsForArticle(input: {
       generatedMapAbsPath = mapRes.videoMapAbsolutePath;
       mapWebAbsPath = mapRes.webMapAbsolutePath;
       mapAttrLabel = (mapRes.mapAttribution || 'OpenStreetMap').replace(/^©\s*/, '');
-      if (!hasRealTertiary) {
+      if (!safeIncidentMode && !hasRealTertiary) {
         tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
         hasRealTertiary = true;
       }
-      const preferMapAsCover = isHardNewsSensitiveForAi(input.title, input.category) || useSatelliteMap;
+      const preferMapAsCover =
+        safeIncidentMode || isHardNewsSensitiveForAi(input.title, input.category) || useSatelliteMap;
       if (!hasRealPrimary && preferMapAsCover && existsSync(mapRes.webMapAbsolutePath)) {
         copyFileSync(mapRes.webMapAbsolutePath, targetCover);
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
-        credit = `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
+        credit = safeIncidentMode
+          ? `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Cobertura preventiva sin imágenes sensibles · Fuente: ${input.sourceName}`
+          : `Mapa sectorial: ${mapRes.resolvedLabel} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
+      }
+    }
+
+    if (safeIncidentMode) {
+      if (!hasRealSecondary) {
+        const osmRes = await generateCuencaOsmMap({
+          locationQuery: effectiveLocationQuery,
+          slug: `${input.slug}-osm`,
+          webPublicDir: input.webPublicDir,
+          repoRoot: input.repoRoot,
+          style: 'osm',
+        });
+        if (osmRes && existsSync(osmRes.videoMapAbsolutePath)) {
+          copyFileSync(osmRes.videoMapAbsolutePath, secTempPath);
+          secondaryPhotoPath = secTempPath;
+          hasRealSecondary = true;
+          try {
+            if (existsSync(osmRes.webMapAbsolutePath)) unlinkSync(osmRes.webMapAbsolutePath);
+            if (existsSync(osmRes.videoMapAbsolutePath)) unlinkSync(osmRes.videoMapAbsolutePath);
+          } catch {
+            // ignorar limpieza temporal
+          }
+        }
+      }
+
+      if (!hasRealTertiary) {
+        await generateUniqueEditorialCover({
+          outPath: tertTempPath,
+          title: input.title,
+          category: input.category,
+          zone: input.zone,
+          sourceName: input.sourceName,
+        });
+        if (existsSync(tertTempPath)) {
+          tertiaryPhotoPath = tertTempPath;
+          hasRealTertiary = true;
+        }
       }
     }
   }
 
+  if (!safeIncidentMode) {
   // 3. Pool temático limpio: Pixabay (con filtro anti-fauna/iglesia), Pexels y Wikimedia (solo geosearch en infraestructura real)
   const { stockQueries, commonsQueries } = buildSmartVisualQueries({
     title: input.title,
@@ -868,13 +957,16 @@ export async function resolveVisualsForArticle(input: {
       });
     }
   }
+  }
 
   // 5. Respaldo final: mapa si existía o placa editorial tipográfica única Satori
   if (!hasRealPrimary && mapWebAbsPath && existsSync(mapWebAbsPath)) {
     copyFileSync(mapWebAbsPath, targetCover);
     primaryPhotoPath = targetCover;
     hasRealPrimary = true;
-    credit = `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
+    credit = safeIncidentMode
+      ? `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Cobertura preventiva sin imágenes sensibles · Fuente: ${input.sourceName}`
+      : `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
   }
 
   if (!hasRealPrimary) {
@@ -887,7 +979,9 @@ export async function resolveVisualsForArticle(input: {
     });
     primaryPhotoPath = targetCover;
     hasRealPrimary = true;
-    credit = `Placa editorial Cholofino · Fuente informativa: ${input.sourceName}`;
+    credit = safeIncidentMode
+      ? `Placa de alerta ciudadana Cholofino · Fuente: ${input.sourceName}`
+      : `Placa editorial Cholofino · Fuente informativa: ${input.sourceName}`;
   }
 
   if (!hasRealSecondary) {

@@ -79,7 +79,7 @@ function countPublishedTodayInIndex(
 export function evaluatePublicationPolicy(
   input: PublicationPolicyInput
 ): PublicationPolicyResult {
-  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 6) || 6);
+  const maxDaily = Math.max(1, Number(input.maxDailyArticles ?? 9) || 9);
   const publishedToday = countPublishedTodayInIndex(input.indexEntries, input.now);
 
   if (!input.forceDailyLimit && publishedToday >= maxDaily) {
@@ -167,10 +167,10 @@ const CUENCA_AZUAY_REGEX =
   /\b(cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|gualaceo|paute|sigsig|giron|santa isabel|ponce enriquez|chordeleg|nabon|ona|san fernando|pucara|guachapala|el pan|sevilla de oro|banos|ricaurte|sayausi|totoracocha|yanuncay|monay|challuabamba|el valle|san joaquin|tarqui|cumbe|nulti|paccha|llacao|sinincay|sidcay|turi|parque calderon|cajas|molleturo|austro|tomebamba|etapa|emov|centrosur|tranvia|deportivo cuenca|ucuenca|prefectura del azuay|alcaldia de cuenca)\b/gi;
 
 const HIGH_IMPACT_EC_REGEX =
-  /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|decreto ejecutivo|estado de excepcion|asamblea nacional|presidencia de la republica|elecciones|seleccion de ecuador|ligapro|combustibles|gasolina|subsidio|alerta sanitaria)\b/i;
+  /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|sueldo basico|presupuesto general|reforma tributaria|reforma laboral|ministerio de finanzas|ministerio de trabajo|ministerio de educacion|ministerio de gobierno|aranceles|exportaciones|ano lectivo|becas nacionales|inamhi|alerta meteorologica|decreto ejecutivo|estado de excepcion|asamblea nacional|presidencia de la republica|daniel noboa|elecciones|seleccion de ecuador|ligapro|combustibles|gasolina|subsidio|alerta sanitaria)\b/i;
 
 const OTHER_CITY_LOCAL_REGEX =
-  /\b(en quito|municipio de quito|metro de quito|fiestas de quito|avenida amazonas|en guayaquil|municipio de guayaquil|metrov[ií]a|en manta|en ambato|en machala|en portoviejo|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
+  /\b(en quito|a quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
 
 const HYDROGRAPHIC_BASIN_REGEX =
   /\b(?:la\s+)?cuenca\s+(?:del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula)|hidrografica|alta|media|baja|fluvial)\b/gi;
@@ -783,7 +783,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     const maxDailyArticles = Math.max(
       1,
-      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '6', 10)
+      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '9', 10)
     );
     const allowAutoCrime = process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true';
     const forceDaily = process.env.FORCE_DAILY_LIMIT === 'true';

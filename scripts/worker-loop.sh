@@ -4,7 +4,7 @@ set -euo pipefail
 cd /app
 
 # Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:20-21:59 ECT) y silencio nocturno anti-spam
-INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7800}"
+INTERVAL="${PIPELINE_INTERVAL_SECONDS:-5100}"
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
 LAST_YT_DATE=""
@@ -77,9 +77,11 @@ while true; do
   npm run validate || echo "WARN: validate devolvio error"
   find /app/apps/pipeline/out/videos -type f -name '*.mp4' -mtime +7 -delete 2>/dev/null || true
 
+  CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
   git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/outbox.json
   if ! git diff --staged --quiet; then
+    CYCLE_PUBLISHED=1
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
     if [ -n "${GITHUB_TOKEN:-}" ]; then
       B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
@@ -118,18 +120,27 @@ while true; do
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
   fi
 
-  if [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 9 ]; then
-    STEP_BASE=7800
-  elif [ "$HOUR" -ge 10 ] && [ "$HOUR" -le 14 ]; then
-    STEP_BASE=7200
-  elif [ "$HOUR" -ge 15 ] && [ "$HOUR" -le 21 ]; then
-    STEP_BASE=7800
-  else
-    STEP_BASE="$INTERVAL"
-  fi
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-9}"
+  PUBLISHED_TODAY=$(node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date());console.log(d.filter(x=>x&&((x.publishedAt&&new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date(x.publishedAt))===today)||(x.slug&&x.slug.startsWith(today+'-')))).length)}catch{console.log(0)}" 2>/dev/null || echo 0)
 
-  JITTER=$((300 + RANDOM % 600))
-  TOTAL_SLEEP=$((STEP_BASE + JITTER))
-  echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s) hasta el proximo ciclo..."
+  if [ "$CYCLE_PUBLISHED" -eq 0 ] && [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; then
+    STEP_BASE=1800
+    JITTER=$((RANDOM % 180))
+    TOTAL_SLEEP=$((STEP_BASE + JITTER))
+    echo "Ciclo sin nota nueva ($PUBLISHED_TODAY/$MAX_DAILY hoy): reintentando en ${TOTAL_SLEEP}s (~30 min)..."
+  else
+    if [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 9 ]; then
+      STEP_BASE=4500
+    elif [ "$HOUR" -ge 10 ] && [ "$HOUR" -le 14 ]; then
+      STEP_BASE=4500
+    elif [ "$HOUR" -ge 15 ] && [ "$HOUR" -le 21 ]; then
+      STEP_BASE=5100
+    else
+      STEP_BASE="$INTERVAL"
+    fi
+    JITTER=$((300 + RANDOM % 300))
+    TOTAL_SLEEP=$((STEP_BASE + JITTER))
+    echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s, hoy=${PUBLISHED_TODAY}/${MAX_DAILY}) hasta el proximo ciclo..."
+  fi
   sleep "$TOTAL_SLEEP"
 done
