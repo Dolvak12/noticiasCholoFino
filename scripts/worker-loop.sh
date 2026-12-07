@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export TZ="${TZ:-America/Guayaquil}"
 
 cd /app
 
