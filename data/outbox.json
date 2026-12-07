@@ -628,5 +628,36 @@
     "videoUrl": "https://www.facebook.com/reel/1545313767619474/",
     "commentId": "link-in-caption-fallback",
     "storyId": "1109748952100325"
+  },
+  {
+    "slug": "2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo/",
+    "mode": "carousel",
+    "title": "Prefectura del Azuay declara en emergencia a Camilo Ponce Enríquez y Molleturo por lluvias",
+    "caption": "Declaran emergencia por 60 días en Camilo Ponce Enríquez y Molleturo tras graves daños por lluvias.\nMaquinaria y personal de la Prefectura intervienen vías, puentes y sistemas de riego afectados.\n¿Qué tan afectada se encuentra la conectividad en tu sector tras las últimas lluvias?",
+    "tags": [
+      "azuay",
+      "camilo ponce enriquez",
+      "molleturo",
+      "prefectura del azuay",
+      "emergencia vial",
+      "cuenca"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-story.jpg",
+    "id": "2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-07T19:45:26.409Z",
+    "updatedAt": "2026-12-07T19:45:26.409Z"
   }
 ]
