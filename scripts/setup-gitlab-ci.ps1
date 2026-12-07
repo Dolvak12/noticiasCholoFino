@@ -117,6 +117,18 @@ Set-GitLabCiVar "GEMINI_API_KEY" $GeminiKey $true
 Set-GitLabCiVar "GITHUB_TOKEN" $GithubTok $true
 Set-GitLabCiVar "ZAPIER_VIDEO_WEBHOOK_URL" $WebhookUrl $false
 
+$optionalSecretVars = @("FB_PAGE_TOKEN", "CRON_SECRET", "PIXABAY_API_KEY", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
+foreach ($varName in $optionalSecretVars) {
+  $val = ([Environment]::GetEnvironmentVariable($varName) + "").Trim()
+  if ($val) { Set-GitLabCiVar $varName $val $true }
+}
+
+$optionalConfigVars = @("FB_PAGE_ID", "FB_GRAPH_VERSION", "R2_ENDPOINT", "R2_BUCKET", "R2_PUBLIC_BASE_URL", "TTS_VOICE")
+foreach ($varName in $optionalConfigVars) {
+  $val = ([Environment]::GetEnvironmentVariable($varName) + "").Trim()
+  if ($val) { Set-GitLabCiVar $varName $val $false }
+}
+
 Write-Output "5/5 Verificando Pipeline Schedule cada 2 horas (06:15-22:15 ECT)..."
 $schedules = Invoke-RestMethod -Uri "https://gitlab.com/api/v4/projects/$projId/pipeline_schedules" -Headers $glHeaders -Method Get
 $existingSched = $schedules | Where-Object { $_.description -like "*Cholofino Respaldo 2h*" } | Select-Object -First 1

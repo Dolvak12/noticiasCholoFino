@@ -11,7 +11,8 @@
     "./security/sanitize": "./src/security/sanitize.ts",
     "./utils/date": "./src/utils/date.ts",
     "./editorial/policy": "./src/editorial/policy.ts",
-    "./editorialPolicy": "./src/editorialPolicy.ts"
+    "./editorialPolicy": "./src/editorialPolicy.ts",
+    "./fallbackPolicy": "./src/fallbackPolicy.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
