@@ -63,6 +63,14 @@ if (-not $env:SITE_URL) { $env:SITE_URL = "https://cholofino-noticias.vercel.app
 Write-Log "=== Inicio corrida Cholofino Newsroom L4 (Limit=$Limit, WithVideo=$WithVideo, DryRun=$DryRun) ==="
 
 if (-not $DryRun) {
+  $ecTz = [TimeZoneInfo]::FindSystemTimeZoneById("SA Pacific Standard Time")
+  $ecNow = [TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow, $ecTz)
+  $ecMins = $ecNow.Hour * 60 + $ecNow.Minute
+  if ($ecMins -lt 450 -or $ecMins -gt 1290) {
+    Write-Log ("Horario nocturno/transicion ECT (" + $ecNow.ToString("HH:mm") + " ECT). Saltando corrida local para evitar duplicados.")
+    exit 0
+  }
+
   $hrs = $null
   $siteBase = $env:SITE_URL.TrimEnd("/")
   try {

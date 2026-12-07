@@ -23,6 +23,18 @@ const REPO_ROOT = resolve(__dirname, '../../..');
 dotenv.config({ path: resolve(REPO_ROOT, '.env') });
 dotenv.config();
 
+/**
+ * Resuelve rutas guardadas en outbox.json tanto si provienen de Windows (C:\...\apps\...)
+ * como de runners Linux (/app/apps/... o /builds/.../apps/...).
+ */
+export function resolveOutboxAssetPath(repoRoot: string, rawPath?: string): string {
+  if (!rawPath) return '';
+  if (existsSync(rawPath)) return rawPath;
+  const normalized = rawPath.replace(/\\/g, '/');
+  const match = normalized.match(/(apps\/.+)$/);
+  return match?.[1] ? resolve(repoRoot, match[1]) : rawPath;
+}
+
 function markArticleSocialMetadata(
   repoRoot: string,
   slug: string,
@@ -57,6 +69,7 @@ async function main() {
 
   const nowMs = Date.now();
   let changed = false;
+  let publishedNewPostThisRun = false;
 
   for (const item of sortOutboxForDispatch(items)) {
     if (item.status === 'done' || item.status === 'failed') continue;
@@ -92,7 +105,13 @@ async function main() {
         }
 
         if (!force) {
-          const recentFb = await hasRecentFacebookPost(20);
+          if (publishedNewPostThisRun) {
+            console.log(
+              `[Outbox] Ya se publicó una nota nueva en esta corrida; diferiendo ${item.slug} para mantener espaciado.`
+            );
+            continue;
+          }
+          const recentFb = await hasRecentFacebookPost(45);
           if (recentFb.recent) {
             item.lastError = `cooldown-fb-${recentFb.minutesAgo}m`;
             item.updatedAt = new Date().toISOString();
@@ -102,13 +121,19 @@ async function main() {
           }
         }
 
+        const resolvedVideoPath = resolveOutboxAssetPath(REPO_ROOT, item.videoPath);
+        const resolvedFbCardPath = resolveOutboxAssetPath(REPO_ROOT, item.fbCardPath);
+        const resolvedCarouselPaths = (item.carouselPaths || []).map((p) =>
+          resolveOutboxAssetPath(REPO_ROOT, p)
+        );
+
         item.attempts++;
         item.updatedAt = new Date().toISOString();
         changed = true;
 
-        if (item.mode === 'video' && item.videoPath && existsSync(item.videoPath)) {
+        if (item.mode === 'video' && resolvedVideoPath && existsSync(resolvedVideoPath)) {
           const res = await publishVideoToFacebookPage({
-            videoPath: item.videoPath,
+            videoPath: resolvedVideoPath,
             title: item.title,
             description: item.caption,
             articleUrl: item.articleUrl,
@@ -121,6 +146,7 @@ async function main() {
             item.lastError = 'video-not-published';
             continue;
           }
+          publishedNewPostThisRun = true;
           item.postId = res.videoId;
           item.videoUrl = res.videoUrl;
           item.commentId = res.commentId;
@@ -138,7 +164,7 @@ async function main() {
             item.status = 'posted_needs_comment';
           }
         } else {
-          const validCarousel = (item.carouselPaths || []).filter((p) => existsSync(p));
+          const validCarousel = resolvedCarouselPaths.filter((p) => existsSync(p));
           const res =
             item.mode === 'carousel' && validCarousel.length >= 2
               ? await publishCarouselToFacebookPage({
@@ -151,7 +177,7 @@ async function main() {
                   dryRun: false,
                 })
               : await publishToFacebookPage({
-                  imagePath: item.fbCardPath,
+                  imagePath: resolvedFbCardPath,
                   caption: item.caption,
                   articleUrl: item.articleUrl,
                   tags: item.tags,
@@ -164,6 +190,7 @@ async function main() {
             item.lastError = 'post-not-published';
             continue;
           }
+          publishedNewPostThisRun = true;
           item.postId = res.postId;
           item.commentId = res.commentId;
           markArticleSocialMetadata(REPO_ROOT, item.slug, {
@@ -187,7 +214,7 @@ async function main() {
           zone: item.zone,
           categoryLabel: item.categoryLabel || CATEGORY_LABELS.actualidad,
           articleUrl: item.articleUrl,
-          imagePath: item.fbCardPath,
+          imagePath: resolvedFbCardPath,
           dryRun: false,
         }).catch(() => {});
       }
@@ -238,13 +265,14 @@ async function main() {
             delayRaw !== undefined
               ? Math.max(0, Number.parseInt(delayRaw, 10) || 0)
               : 180;
-          if (storyDelay > 0 && existsSync(item.storyCardPath)) {
+          const resolvedStoryCardPath = resolveOutboxAssetPath(REPO_ROOT, item.storyCardPath);
+          if (storyDelay > 0 && resolvedStoryCardPath && existsSync(resolvedStoryCardPath)) {
             console.log(`[Outbox] Esperando ${storyDelay}s antes de Historia 9:16 (${item.slug})...`);
             await new Promise((r) => setTimeout(r, storyDelay * 1000));
           }
-          if (existsSync(item.storyCardPath)) {
+          if (resolvedStoryCardPath && existsSync(resolvedStoryCardPath)) {
             const storyRes = await publishPhotoStoryToFacebookPage({
-              imagePath: item.storyCardPath,
+              imagePath: resolvedStoryCardPath,
               storyImageUrl: item.storyImageUrl,
               title: item.title,
               articleUrl: item.articleUrl,
@@ -278,7 +306,12 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('[Outbox] Error fatal:', err);
-  process.exit(1);
-});
+const isDirectEntry =
+  Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+
+if (isDirectEntry) {
+  main().catch((err) => {
+    console.error('[Outbox] Error fatal:', err);
+    process.exit(1);
+  });
+}

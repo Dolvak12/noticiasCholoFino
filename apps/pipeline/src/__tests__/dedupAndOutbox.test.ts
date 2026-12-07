@@ -124,7 +124,7 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
     );
 
     const flushSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/flushOutbox.ts'), 'utf-8');
-    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(20)');
+    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(45)');
     const attemptsIdx = flushSrc.indexOf('item.attempts++', flushSrc.indexOf("if (item.status === 'pending')"));
     assert.ok(cooldownIdx > 0 && attemptsIdx > cooldownIdx, 'item.attempts++ debe ir DESPUÉS del chequeo cooldown-fb');
   });

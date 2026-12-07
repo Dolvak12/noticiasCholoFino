@@ -32,6 +32,8 @@ const AZUAY_PARISH_ANCHORS = [
 ];
 
 const EVENT_WINDOW_MS = 18 * 60 * 60 * 1000;
+const ROAD_DISRUPTION_RE =
+  /\b(cierre|cerrad[oa]|deslizamiento|derrumbe|roca|socavon|bloqueo|habilitad[oa]|paso parcial|inundacion|desbordamiento)\b/i;
 
 function stripAccentsLower(text: string): string {
   return text
@@ -51,9 +53,9 @@ export function extractEventTokens(title: string): Set<string> {
   const words = stripAccentsLower(title)
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
-    .filter((w) => w.length > 2 && !STOPWORDS.has(w) && !GENERIC_EVENT_WORDS.has(w))
+    .filter((w) => (/^\d{1,3}$/.test(w) || w.length > 2) && !STOPWORDS.has(w) && !GENERIC_EVENT_WORDS.has(w))
     .map(singularizeSpanishToken)
-    .filter((w) => w.length > 2 && !GENERIC_EVENT_WORDS.has(w));
+    .filter((w) => (/^\d{1,3}$/.test(w) || w.length > 2) && !GENERIC_EVENT_WORDS.has(w));
   return new Set(words);
 }
 
@@ -221,6 +223,17 @@ export class StateStore {
         nowMs - publishedMs <= EVENT_WINDOW_MS;
 
       if (within18h && !hasConflictingLocationAnchor(title, existing.normalizedTitle)) {
+        if (
+          setsOverlap(extractParishAnchors(title), extractParishAnchors(existing.normalizedTitle)) &&
+          ROAD_DISRUPTION_RE.test(stripAccentsLower(title)) &&
+          ROAD_DISRUPTION_RE.test(stripAccentsLower(existing.normalizedTitle))
+        ) {
+          return {
+            duplicate: true,
+            reason: `Mismo incidente vial reciente (<18h) en "${existing.slug}"`,
+          };
+        }
+
         const existingEventTokens = extractEventTokens(existing.normalizedTitle);
         if (incomingEventTokens.size > 0 && existingEventTokens.size > 0) {
           let intersection = 0;

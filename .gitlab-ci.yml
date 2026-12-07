@@ -20,6 +20,17 @@ cholofino_video_newsroom:
           const src = process.env.CI_PIPELINE_SOURCE || '';
           const force = process.env.FORCE_RUN === 'true' || src === 'web';
           if (force) { console.log('RUN:forced'); return; }
+          const [ecH, ecM] = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'America/Guayaquil',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }).format(new Date()).split(':').map(Number);
+          const ecMins = (Number.isFinite(ecH) ? ecH : 12) * 60 + (Number.isFinite(ecM) ? ecM : 0);
+          if (ecMins < 7 * 60 + 15 || ecMins > 21 * 60 + 45) {
+            console.log('SKIP:quiet-hours-ect');
+            return;
+          }
           const site = (process.env.SITE_URL || '').replace(/\/$/, '');
           let hrs = null;
           try {

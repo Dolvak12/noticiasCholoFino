@@ -46,7 +46,9 @@ while true; do
   if [ -n "${GITHUB_TOKEN:-}" ]; then
     OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
     B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase origin main || echo "WARN: git pull fallo, continuando..."
+    git rebase --abort 2>/dev/null || true
+    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
+      git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
     NEW_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
     if [ -n "$OLD_LOOP_HASH" ] && [ -n "$NEW_LOOP_HASH" ] && [ "$OLD_LOOP_HASH" != "$NEW_LOOP_HASH" ] && [ "${WORKER_SELF_RELOADED:-0}" != "1" ]; then
       echo "[$(date -Iseconds)] worker-loop.sh actualizado desde GitHub: recargando proceso..."
