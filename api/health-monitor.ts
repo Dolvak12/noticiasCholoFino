@@ -219,6 +219,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         httpStatus: rssStatus,
         items: rssItemCount,
         publishedTodayEc,
+        hoursSinceLatestPubDate: rssHoursSinceLatest,
       },
     });
   }
@@ -237,15 +238,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     schedules: {
       timezone: 'America/Guayaquil (ECT, UTC-5)',
       cloudVercelCron: ['07:00 ECT (/api/cron-news/)', '13:00 ECT (/api/health-monitor/)'],
-      primaryCloudCadence: 'Cada 3h + jitter aleatorio 5-20 min (06:00-21:59 ECT, alternando video/foto)',
+      primaryCloudCadence: 'Cada 1h15m-1h35m (tope 9/dia, reintento 30m si no publica, 06:00-21:59 ECT)',
       dailyDigestWindow: '19:00-21:59 ECT (Cuenca en 60 segundos)',
       localOrWorkerVideo: [
-        '06:00-21:59 ECT (VPS cada ~3h10m)',
+        '06:00-21:59 ECT (VPS cada 1h15m-1h35m, tope 9/dia)',
         'Respaldo CI/Local solo si ultima nota >= 3.8h-4.0h',
       ],
     },
     hierarchy: [
-      { level: 1, role: 'primary-cloud-docker', stack: 'Oracle Free VPS (1 nota cada ~3h10m, alterna video/foto)' },
+      { level: 1, role: 'primary-cloud-docker', stack: 'Oracle Free VPS (9/dia, cada 1h15m-1h35m, alterna video/carrusel)' },
       { level: 2, role: 'failover-ci-cloud', stack: 'GitLab CI / GitHub Actions (si ultima nota >= 4.0h)' },
       { level: 3, role: 'failover-serverless', stack: 'Vercel Cron /api/cron-news/ (si ultima nota >= 3.0h)' },
       { level: 4, role: 'local-windows-node', stack: 'PC Windows Task Scheduler (si ultima nota >= 3.8h)' },

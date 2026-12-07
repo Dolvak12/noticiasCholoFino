@@ -1,7 +1,31 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import {
+  isSuppressedByActiveOutbox,
+  truncateCleanSentence,
+  type OutboxFallbackEntry,
+} from '@cholofino/shared';
 
 const FALLBACK_CUTOFF_MS = Date.parse('2026-12-05T16:15:00Z');
+
+function loadOutboxEntries(): OutboxFallbackEntry[] {
+  const candidates = [
+    resolve(process.cwd(), '../../data/outbox.json'),
+    resolve(process.cwd(), 'data/outbox.json'),
+  ];
+  for (const candidate of candidates) {
+    if (!existsSync(candidate)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(candidate, 'utf-8'));
+      if (Array.isArray(parsed)) return parsed as OutboxFallbackEntry[];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
 
 function safeCdata(str: string): string {
   return String(str || '').replace(/\]\]>/g, ']]]]><![CDATA[>');
@@ -42,6 +66,8 @@ function buildRssHashtags(tags: string[], category: string, zone: string): strin
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
   const entries = await getCollection('news');
+  const outboxEntries = loadOutboxEntries();
+  const nowMs = Date.now();
   const pending = entries
     .map((e) => e.data)
     .filter((n) => {
@@ -51,7 +77,8 @@ export const GET: APIRoute = async ({ site }) => {
         ts >= FALLBACK_CUTOFF_MS &&
         !n.fbPublished &&
         !n.videoPublished &&
-        !n.facebookVideoUrl
+        !n.facebookVideoUrl &&
+        !isSuppressedByActiveOutbox(n.slug, outboxEntries, nowMs)
       );
     })
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
@@ -77,7 +104,7 @@ export const GET: APIRoute = async ({ site }) => {
         n.keyPoints && n.keyPoints.length > 0
           ? `\n\nEn 3 claves:\n${n.keyPoints.map((k) => `• ${k}`).join('\n')}`
           : '';
-      const fullDesc = `${n.summary}${claves}`;
+      const fullDesc = truncateCleanSentence(`${n.summary}${claves}`, 360);
       const hashtags = buildRssHashtags(n.tags || [], n.category, n.zone);
       const storyTag = n.storyCardImage
         ? `\n    <cholofino:story>${escapeXml(

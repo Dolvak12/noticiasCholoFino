@@ -65,10 +65,14 @@ Write-Log "=== Inicio corrida Cholofino Newsroom L4 (Limit=$Limit, WithVideo=$Wi
 if (-not $DryRun) {
   try {
     $hm = Invoke-RestMethod -Uri ($env:SITE_URL.TrimEnd("/") + "/api/health-monitor/") -TimeoutSec 10
-    $hrs = [double]($hm.rss.hoursSinceLatestPubDate)
-    if ($hrs -lt 5.5) {
-      Write-Log "Nivel 1/2 nube activo (ultima nota hace ${hrs}h < 5.5h). Saltando corrida local para evitar spam y duplicados."
-      exit 0
+    if ($null -ne $hm.rss.hoursSinceLatestPubDate) {
+      $hrs = [double]($hm.rss.hoursSinceLatestPubDate)
+      if ($hrs -lt 5.5) {
+        Write-Log "Nivel 1/2 nube activo (ultima nota hace ${hrs}h < 5.5h). Saltando corrida local para evitar spam y duplicados."
+        exit 0
+      }
+    } else {
+      Write-Log "Aviso: health-monitor no devolvio hoursSinceLatestPubDate; continuando respaldo local."
     }
   } catch {
     Write-Log "Aviso: no se pudo consultar health-monitor; continuando respaldo local."

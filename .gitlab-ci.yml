@@ -1,4 +1,4 @@
-# Nivel 2 (Respaldo CI gratis: 400 min/mes en GitLab.com) con detección automática de failover
+# Nivel 2 (Respaldo CI gratis: 400 min/mes en GitLab.com) a paridad completa con Oracle L1 (PR #11-#16)
 stages:
   - newsroom
 
@@ -14,44 +14,67 @@ cholofino_video_newsroom:
     - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
     - export GITHUB_REPO="${GITHUB_REPO:-Dolvak12/noticiasCholoFino}"
     - |
-      # Failover: si Nivel 1 (VPS) publicó hace menos de 4.0h y no es corrida manual ni hora digest, no gastar minutos ni duplicar
+      # Failover estricto: usa health-monitor (con CRON_SECRET si existe) y fallback directo a /rss.xml antes de activar respaldo
       SHOULD_RUN=$(node -e "
         (async () => {
           const src = process.env.CI_PIPELINE_SOURCE || '';
           const force = process.env.FORCE_RUN === 'true' || src === 'web';
-          const utcH = new Date().getUTCHours();
-          const isDigestHour = utcH === 0 || utcH === 1;
-          if (force || isDigestHour) { console.log('RUN'); return; }
+          if (force) { console.log('RUN:forced'); return; }
+          const site = (process.env.SITE_URL || '').replace(/\/$/, '');
+          let hrs = null;
           try {
-            const r = await fetch(process.env.SITE_URL + '/api/health-monitor/');
+            const headers = process.env.CRON_SECRET ? { Authorization: 'Bearer ' + process.env.CRON_SECRET.trim() } : {};
+            const r = await fetch(site + '/api/health-monitor/', { headers, signal: AbortSignal.timeout(10000) });
             const j = await r.json();
-            const hrs = Number(j?.rss?.hoursSinceLatestPubDate ?? 99);
-            console.log(hrs >= 4.0 ? 'RUN' : 'SKIP:' + hrs);
-          } catch { console.log('RUN'); }
+            if (j && j.rss && typeof j.rss.hoursSinceLatestPubDate === 'number') {
+              hrs = j.rss.hoursSinceLatestPubDate;
+            }
+          } catch {}
+          if (hrs === null) {
+            try {
+              const rssRes = await fetch(site + '/rss.xml', { signal: AbortSignal.timeout(10000) });
+              if (rssRes.ok) {
+                const xml = await rssRes.text();
+                const m = xml.match(/<item>[\s\S]*?<pubDate>([^<]+)<\/pubDate>/);
+                if (m && m[1]) {
+                  const dt = new Date(m[1]).getTime();
+                  if (Number.isFinite(dt)) {
+                    hrs = Number((Math.max(0, Date.now() - dt) / 3600000).toFixed(2));
+                  }
+                }
+              }
+            } catch {}
+          }
+          if (hrs === null) { console.log('RUN:unknown-age'); return; }
+          console.log(hrs >= 4.0 ? 'RUN:' + hrs : 'SKIP:' + hrs);
         })();
       ")
       echo "Failover check L2: $SHOULD_RUN"
       if [ "${SHOULD_RUN#SKIP:}" != "$SHOULD_RUN" ]; then
-        echo "Nivel 1 activo (ultima nota hace ${SHOULD_RUN#SKIP:}h). Saltando respaldo para ahorrar minutos gratis."
+        echo "Nivel 1 activo (ultima nota hace ${SHOULD_RUN#SKIP:}h). Saltando respaldo para evitar duplicados y ahorrar minutos."
         exit 0
       fi
-    - apt-get update -qq && apt-get install -y -qq ffmpeg git ca-certificates python3 python3-pip fontconfig fonts-dejavu-core
+    - |
+      # Sincronizar el workspace directamente desde GitHub main (garantiza paridad R2, filtro Cuenca, Reels y sucesos sin rostros)
+      apt-get update -qq && apt-get install -y -qq ffmpeg git ca-certificates python3 python3-pip fontconfig fonts-dejavu-core
+      if [ -n "${GITHUB_TOKEN:-}" ]; then
+        B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch "https://github.com/${GITHUB_REPO}.git" main
+      else
+        git fetch "https://github.com/${GITHUB_REPO}.git" main
+      fi
+      git checkout -B main FETCH_HEAD
     - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts edge-tts youtube-transcript-api
     - npm ci
     - mkdir -p apps/pipeline/assets/piper
     - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
-    - npm run pipeline:run -- --limit=1 --with-video
-    - |
-      UTC_HOUR=$(date -u +%H)
-      if [ "${RUN_DIGEST:-false}" = "true" ] || [ "$UTC_HOUR" = "00" ] || [ "$UTC_HOUR" = "01" ]; then
-        npm run pipeline:digest-video
-      fi
+    - DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 --with-video
     - npm run validate
-    - npm run build
     - |
       git config user.name "cholofino-gitlab-runner[bot]"
       git config user.email "tecnanosolution@gmail.com"
-      git add apps/web/src/content/news apps/web/public/images/news data/published-index.json data/used-images.json
+      mkdir -p apps/web/public/audio/news
+      git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json
       if ! git diff --staged --quiet; then
         git commit -m "chore(gitlab-ci-l2): publicacion automatica Cholofino"
         B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
@@ -59,4 +82,18 @@ cholofino_video_newsroom:
         git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main
       else
         echo "Sin noticias nuevas para subir a GitHub en este ciclo."
+      fi
+    - npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
+    - |
+      git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
+      if ! git diff --staged --quiet; then
+        git commit -m "chore(gitlab-ci-l2): actualizar outbox y estado FB"
+        B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || true
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main
+      fi
+    - |
+      UTC_HOUR=$(date -u +%H)
+      if [ "${RUN_DIGEST:-false}" = "true" ] || [ "$UTC_HOUR" = "00" ] || [ "$UTC_HOUR" = "01" ]; then
+        npm run pipeline:digest-video
       fi
