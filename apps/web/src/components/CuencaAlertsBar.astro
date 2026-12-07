@@ -1,0 +1,61 @@
+---
+const whatsappChannelUrl = (import.meta.env.PUBLIC_WHATSAPP_CHANNEL_URL || '').trim();
+const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
+---
+
+<section
+  aria-label="Alertas de Cuenca y Reportes Ciudadanos"
+  class="mt-6 rounded-xl border border-emerald-500/35 bg-gradient-to-br from-emerald-500/10 via-[var(--surface)] to-slate-900/10 p-5"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">
+        Alertas de Cuenca y Reportes Ciudadanos
+      </p>
+      <h2 class="font-editorial mt-1 text-lg sm:text-xl font-bold text-[var(--ink)]">
+        Recibe cierres viales y cortes de servicio al instante
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)]">
+        Aviso rápido de vías en Molleturo y Azuay, cortes de ETAPA o Centrosur, o envíanos un reporte desde tu barrio.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      {whatsappChannelUrl && (
+        <a
+          href={whatsappChannelUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event="whatsapp_channel_click"
+          data-track-label="article_alerts_bar"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#15803d] transition-colors shadow-sm"
+        >
+          Unirme al Canal de WhatsApp
+        </a>
+      )}
+      <a
+        href="/contacto/#reporta"
+        data-track-event="citizen_report_click"
+        data-track-label="article_alerts_bar"
+        class="inline-flex items-center justify-center rounded-xl border border-[var(--accent)]/50 bg-[var(--accent)]/12 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors"
+      >
+        Reportar en tu sector
+      </a>
+      <a
+        href={fbPageUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-event="fb_follow_click"
+        data-track-label="article_alerts_bar"
+        class="inline-flex items-center justify-center rounded-xl border border-[#1877F2]/45 bg-[#1877F2]/10 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition-colors"
+      >
+        Seguir en Facebook
+      </a>
+      <a
+        href="/resumen-diario/"
+        class="inline-flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+      >
+        Resumen 2 min
+      </a>
+    </div>
+  </div>
+</section>

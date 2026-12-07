@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { CATEGORY_LABELS, formatDateTimeEc, slugify } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
+import CuencaAlertsBar from '../../components/CuencaAlertsBar.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
 import NewsCard from '../../components/NewsCard.astro';
 
@@ -656,6 +657,8 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
             </div>
           </div>
         </section>
+
+        <CuencaAlertsBar />
 
         <!-- Comunidad Cholofino: conversión a seguidores de Facebook + Messenger -->
         <section

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Anúnciate en Cholofino Noticias — Cuenca y Azuay"
+  description="Planes de pauta local y patrocinios para negocios en Cuenca y Azuay."
+  canonicalPath="/contacto/"
+  activeCategory="contacto"
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Anúnciate', path: '/contacto/' },
+  ]}
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0; url=/contacto/" />
+  </Fragment>
+
+  <section class="mx-auto max-w-3xl px-4 py-14 text-center space-y-4">
+    <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+      Pauta Comercial Cholofino
+    </p>
+    <h1 class="font-editorial text-3xl font-extrabold text-[var(--ink)]">
+      Redirigiendo a planes de pauta y contacto
+    </h1>
+    <p class="text-sm text-[var(--ink-soft)]">
+      Si tu navegador no redirige automáticamente, ingresa directamente aquí:
+    </p>
+    <a
+      href="/contacto/"
+      class="inline-flex items-center justify-center rounded-xl bg-[#b91c1c] px-5 py-3 text-sm font-bold text-white hover:bg-red-700 transition-colors"
+    >
+      Ver planes en /contacto/ →
+    </a>
+  </section>
+</BaseLayout>
