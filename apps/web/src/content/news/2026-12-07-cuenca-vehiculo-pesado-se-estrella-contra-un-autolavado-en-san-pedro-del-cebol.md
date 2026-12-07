@@ -32,6 +32,9 @@ citizenImpact: Si transitas o resides por San Pedro del Cebollar y la vía a Rac
 locationLabel: San Pedro del Cebollar, Cuenca
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-map.webp
 imageCredit: "Mapa sectorial: San Pedro del Cebollar, Cuenca (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: Metro Ecuador"
+facebookVideoUrl: https://www.facebook.com/reel/2602013730262844/
+videoPublished: true
+fbPostId: "2602013730262844"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol.mp3
 tags:
   - cuenca
