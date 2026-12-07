@@ -32,6 +32,7 @@ citizenImpact: Si tiene familiares que retornan desde el extranjero hacia Cuenca
 locationLabel: Gualaceo, Azuay
 mapImage: /images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-map.webp
 imageCredit: "Mapa sectorial: Gualaceo, Azuay (OpenStreetMap) · Fuente: Diario El Universo"
+videoPublished: true
 audioUrl: /audio/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida.mp3
 tags:
   - cuenca
