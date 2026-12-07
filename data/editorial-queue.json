@@ -1,0 +1,200 @@
+{
+  "updatedAt": "2026-12-07T21:29:46.875Z",
+  "items": [
+    {
+      "item": {
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Prefectura del Azuay y Municipio de Cuenca atienden emergencia en Estero Piedras",
+        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-y-municipio-de-cuenca-atienden-emergencia-en-estero-piedras/",
+        "publishedAt": "2026-12-07T16:40:15.000Z",
+        "rawSummary": "Desde la noche del viernes 4 de diciembre, personal y maquinaria de la Prefectura del Azuay y del Municipio de […] La entrada Prefectura del Azuay y Municipio de Cuenca atienden emergencia en Estero Piedras se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261205-WA0033.jpg-1024x768.jpeg"
+      },
+      "queuedAt": "2026-12-07T21:29:46.856Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "radar-policia-azuay",
+        "sourceName": "El Mercurio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Delincuentes armados asaltaron un bus de la cooperativa Azuay que salió de Cuenca",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/07/delincuentes-asaltaron-bus-azuay/",
+        "publishedAt": "2026-12-07T07:10:00.000Z",
+        "rawSummary": "Delincuentes armados asaltaron un bus de la cooperativa Azuay que salió desde Cuenca, en la vía Cuenca - Girón - Pasaje.",
+        "publisherLabel": "El Mercurio"
+      },
+      "queuedAt": "2026-12-07T21:29:46.869Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Prefectura del Azuay inaugura su Comunidad por la Vida número 30 en San Bartolomé",
+        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-inaugura-su-comunidad-por-la-vida-numero-30-en-san-bartolome/",
+        "publishedAt": "2026-12-07T17:26:06.000Z",
+        "rawSummary": "Con una inversión de 35.296 dólares y la atención directa a 90 niños, niñas, adolescentes, mujeres y adultos mayores, la […] La entrada Prefectura del Azuay inaugura su Comunidad por la Vida número 30 en San Bartolomé se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261207-WA0240.jpg-1024x576.jpeg"
+      },
+      "queuedAt": "2026-12-07T21:29:46.850Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "radar-alcalde-cuenca",
+        "sourceName": "El Telégrafo",
+        "sourceType": "verified-media",
+        "defaultCategory": "politica",
+        "defaultZone": "Cuenca",
+        "title": "Cristian Zamora no va más en la Alcaldía de Cuenca: estas fueron sus razones",
+        "link": "https://www.eltelegrafo.com.ec/noticias/locales/232/cristian-zamora-no-va-mas-en-la-alcaldia-de-cuenca-estas-fueron-sus-razones",
+        "publishedAt": "2026-12-07T06:55:00.000Z",
+        "rawSummary": "Cristian Zamora no retomará sus funciones como alcalde de Cuenca. El funcionario anunció que presentará su renuncia el próximo 17 de diciembre, fecha en la que finaliza la suspensión de sus derechos ...",
+        "publisherLabel": "El Telégrafo"
+      },
+      "queuedAt": "2026-12-07T21:29:46.872Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Convocatoria para Comisión Multisectorial para revisar tdr",
+        "link": "https://www.cuenca.gob.ec/content/convocatoria-para-comision-multisectorial-para-revisar-tdr",
+        "publishedAt": "2026-12-07T18:07:14.000Z",
+        "rawSummary": "Convocatoria para Comisión Multisectorial para revisar tdr admin Lun, 07/12/2026 - 13:07 Link externo https://www.cuenca.gob.ec/sites/default/files/convocatoria-representantes-comis…",
+        "publisherLabel": "Alcaldía de Cuenca"
+      },
+      "queuedAt": "2026-12-07T21:29:46.849Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cristian Zamora anuncia que renunciará a la Alcaldía de Cuenca",
+        "link": "https://unsion.tv/noticias/cristian-zamora-anuncia-que-renunciara-a-la-alcaldia-de-cuenca/",
+        "publishedAt": "2026-12-07T13:42:23.000Z",
+        "rawSummary": "El alcalde suspendido señaló que enfrenta al menos siete patologías y que continúa bajo atención médica. Tras un fin de semana de reflexión, aseguró que tomó la decisión de renunciar al cargo. El pronunciamiento se produce a pocos días del 17 de diciembre, fecha en la que concluye la suspensión de sus derechos políticos.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/d1mY2Tc9CfA/maxresdefault.jpg"
+      },
+      "queuedAt": "2026-12-07T21:29:46.863Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Jugadores del Deportivo Cuenca reclaman pago de sueldos; se sienten abandonados, dicen",
+        "link": "https://elnuevotiempo.com/jugadores-reclaman-pago-sueldos-sienten-abandonados/",
+        "publishedAt": "2026-12-07T13:41:48.000Z",
+        "rawSummary": "Tras la victoria alcanzada por 1-0 del Deportivo Cuenca sobre Delfín SC, el pasado domingo 6 de diciembre de 2026, […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-07T21:29:46.864Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Judocas del Azuay rinden examen de ascenso de cinturones",
+        "link": "https://elnuevotiempo.com/judocas-del-azuay-rinden-examen-de-ascenso-de-cinturones/",
+        "publishedAt": "2026-12-07T13:10:21.000Z",
+        "rawSummary": "Con la participación de cerca de 60 deportistas, en su mayoría, niños y jóvenes, el pasado fin de semana, sábado […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-07T21:29:46.865Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "radar-alcalde-cuenca",
+        "sourceName": "Diario La Prensa Riobamba",
+        "sourceType": "verified-media",
+        "defaultCategory": "politica",
+        "defaultZone": "Cuenca",
+        "title": "Cristian Zamora, alcalde de Cuenca, anuncia su renuncia",
+        "link": "https://laprensa.com.ec/cristian-zamora-alcalde-de-cuenca-anuncia-renuncia/",
+        "publishedAt": "2026-12-07T09:22:00.000Z",
+        "rawSummary": "La renuncia de Cristian Zamora se concretaría el 17 de diciembre, cuando termine su suspensión de seis meses, debido a recomendaciones médicas.",
+        "publisherLabel": "Diario La Prensa Riobamba"
+      },
+      "queuedAt": "2026-12-07T21:29:46.867Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "radar-vicealcaldesa-cuenca",
+        "sourceName": "Metro Ecuador on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "politica",
+        "defaultZone": "Cuenca",
+        "title": "Cristian Zamora renunciará a la alcaldía de Cuenca el mismo día que debía regresar",
+        "link": "https://www.msn.com/es-xl/noticias/otras/cristian-zamora-renunciar%C3%A1-a-la-alcald%C3%ADa-de-cuenca-el-mismo-d%C3%ADa-que-deb%C3%ADa-regresar/ar-AA2j2iBi",
+        "publishedAt": "2026-12-07T05:58:39.000Z",
+        "rawSummary": "Cristian Zamora anunció desde México que renunciará a la Alcaldía de Cuenca el 17 de diciembre de 2026 para continuar con su recuperación médica.",
+        "publisherLabel": "Metro Ecuador on MSN"
+      },
+      "queuedAt": "2026-12-07T21:29:46.874Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "radar-alcalde-cuenca",
+        "sourceName": "El Mercurio",
+        "sourceType": "verified-media",
+        "defaultCategory": "politica",
+        "defaultZone": "Cuenca",
+        "title": "¿Qué debe pasar si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca?",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/07/cristian-zamora-renuncia-alcaldia-cuenca-quepasa/",
+        "publishedAt": "2026-12-07T04:38:00.000Z",
+        "rawSummary": "Descubre qué pasa si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca y sus implicaciones para el Concejo Cantonal.",
+        "publisherLabel": "El Mercurio"
+      },
+      "queuedAt": "2026-12-07T21:29:46.875Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Operativo desarticula estructura delictiva de narcotráfico en Ecuador y Europa",
+        "link": "https://elnuevotiempo.com/operativo-desarticula-estructura-delictiva-de-narcotrafico-en-ecuador-y-europa/",
+        "publishedAt": "2026-12-07T12:40:22.000Z",
+        "rawSummary": "La madrugada de este lunes 7 de diciembre de 2026, la Policía Nacional del Ecuador desarticuló una presunta estructura criminal […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-07T21:29:46.866Z",
+      "localScore": 2
+    }
+  ]
+}
