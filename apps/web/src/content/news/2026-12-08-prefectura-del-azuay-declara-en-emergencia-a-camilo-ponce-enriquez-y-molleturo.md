@@ -37,6 +37,8 @@ additionalSources:
   - name: El Mercurio
     url: https://news.google.com/rss/articles/CBMinwFBVV95cUxQRXdjUWUzc1Y0enplNDFDWlY2YkZGVjQzUUJBZ01ZTlgzV3EzdnJ6dGNyQlUxLWU3cTNVdEhHUzRSMkpqclAtNE5zN1JIZzlTQXdXMnQzUHVFY29PVHNTS1FUcUVBSzc2cm9Ma3lSeDdIaVFveWlMWUdlZXRLck1SRWJlLUNEQm9DSHVSUVY1cDJIYWhEbUZoeGk0S1VKeUk?oc=5
 imageCredit: "Foto institucional: Prefectura del Azuay / Diario El Nuevo Tiempo (Cuenca) / El Mercurio"
+fbPublished: true
+fbPostId: 1540779625777323_122109571095564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo.mp3
 tags:
   - prefectura del azuay
