@@ -8,7 +8,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp, { type Sharp } from 'sharp';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { fetchPexelsVideoClip, fetchPixabayVideoClip } from './pixabayClient.js';
-import { auditRenderedVideoContactSheet } from './visionQa.js';
+import { auditRenderedVideoContactSheet, hasCloudflareVisionConfig } from './visionQa.js';
 import {
   buildSmartVisualQueries,
   extractSpecificEcuadorLocation,
@@ -88,14 +88,53 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 }
 
 export const CHOLOFINO_OUTRO_TEXT =
-  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el enlace de esta publicación.';
+  'Esto fue Cholofino Noticias Cuenca. Detalles en el enlace.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
-  'Esto fue Cholofino Noticias Cuenca. Revisa los detalles en el enlace de esta publicación.',
-  'Sigue las alertas de Cuenca y el Azuay en Cholofino Noticias. Enlace completo en la descripción.',
-  'Cholofino Noticias: cobertura verificada de Cuenca y Ecuador. Lee la nota completa en el enlace.',
-  'Mantente al día con Cholofino Noticias Cuenca. Toda la información en el enlace de esta publicación.',
+  'Esto fue Cholofino Noticias Cuenca. Detalles en el enlace.',
+  'Alertas de Cuenca y Azuay en Cholofino Noticias. Nota completa en el enlace.',
+  'Cholofino Noticias: cobertura local verificada. Más datos en el enlace.',
+  'Sigue informado con Cholofino Noticias Cuenca. Enlace en la publicación.',
 ] as const;
+
+export interface RotatedVideoVoice {
+  voiceId: string;
+  geminiVoice: 'Orus' | 'Aoede' | 'Puck' | 'Kore';
+  edgeVoice: 'es-EC-LuisNeural' | 'es-EC-AndreaNeural';
+}
+
+export const VIDEO_VOICE_POOL: readonly RotatedVideoVoice[] = [
+  { voiceId: 'orus', geminiVoice: 'Orus', edgeVoice: 'es-EC-LuisNeural' },
+  { voiceId: 'aoede', geminiVoice: 'Aoede', edgeVoice: 'es-EC-AndreaNeural' },
+  { voiceId: 'puck', geminiVoice: 'Puck', edgeVoice: 'es-EC-LuisNeural' },
+  { voiceId: 'kore', geminiVoice: 'Kore', edgeVoice: 'es-EC-AndreaNeural' },
+] as const;
+
+/**
+ * Rotates narrators deterministically across videos using all configured voices without merging them,
+ * while respecting explicit per-video overrides when requested.
+ */
+export function pickRotatedVideoVoice(
+  slug: string,
+  explicitVoice?: string
+): RotatedVideoVoice {
+  const raw = (explicitVoice || '').trim();
+  if (raw && !/^(auto|rotate)$/i.test(raw)) {
+    const byGeminiOrId = VIDEO_VOICE_POOL.find(
+      (v) =>
+        v.geminiVoice.toLowerCase() === raw.toLowerCase() ||
+        v.voiceId === raw.toLowerCase()
+    );
+    if (byGeminiOrId) return byGeminiOrId;
+    if (raw === 'es-EC-AndreaNeural') return VIDEO_VOICE_POOL[1];
+    if (raw === 'es-EC-LuisNeural') return VIDEO_VOICE_POOL[0];
+  }
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) {
+    h = (h * 33 + slug.charCodeAt(i)) >>> 0;
+  }
+  return VIDEO_VOICE_POOL[h % VIDEO_VOICE_POOL.length];
+}
 
 export type VideoTemplateId =
   | 'breaking-flash'
@@ -716,12 +755,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         .filter((wt) => wt.word.length > 0);
 
       if (timed.length > 0) {
-        for (let i = 0; i < timed.length; i += chunkStep) {
-          const chunk = timed.slice(i, i + chunkStep);
+        let idx = 0;
+        while (idx < timed.length) {
+          const take: typeof timed = [timed[idx]];
+          const endsSentence = /[.!?…]$/.test(timed[idx].word);
+          if (!endsSentence && chunkStep > 1 && idx + 1 < timed.length) {
+            take.push(...timed.slice(idx + 1, idx + chunkStep));
+          }
           emitViralCleanChunk(
-            chunk.map((c) => c.word),
-            chunk.map((c) => ({ start: c.start, end: c.end }))
+            take.map((c) => c.word),
+            take.map((c) => ({ start: c.start, end: c.end }))
           );
+          idx += take.length;
         }
         continue;
       }
@@ -790,14 +835,16 @@ async function synthesizeWithGeminiTts(
   voiceName: string,
   workDir: string,
   tag: string,
-  outMp3Path: string
+  outMp3Path: string,
+  geminiVoiceOverride?: string
 ): Promise<boolean> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const cleanText = cleanNarrationForTts(pureText);
   if (!apiKey || !cleanText) return false;
 
   const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
-  const geminiVoice = voiceName === 'es-EC-AndreaNeural' ? 'Aoede' : 'Orus';
+  const geminiVoice =
+    geminiVoiceOverride || (voiceName === 'es-EC-AndreaNeural' ? 'Aoede' : 'Orus');
 
   for (const model of ttsModels) {
     try {
@@ -915,19 +962,30 @@ export async function synthesizeSpeechClip(
   workDir: string,
   tag: string,
   outMp3Path: string,
-  outTimingsPath?: string
+  outTimingsPath?: string,
+  opts?: { geminiVoice?: string; preferredEngine?: 'gemini' | 'piper' | 'edge' }
 ): Promise<string> {
   const scriptPath = resolve(workDir, `${tag}.txt`);
   const cleanText = cleanNarrationForTts(text);
   writeFileSync(scriptPath, cleanText, 'utf-8');
 
-  // 1. Gemini TTS (voz de estudio natural sin bloqueos)
-  const okGemini = await synthesizeWithGeminiTts(cleanText, voice, workDir, tag, outMp3Path);
-  if (okGemini && existsSync(outMp3Path)) {
-    return 'gemini-tts-ecuador';
+  // 1. Gemini TTS (omitido si el cuerpo ya usó otro motor offline para no cambiar de locutor)
+  if (!opts?.preferredEngine || opts.preferredEngine === 'gemini') {
+    const okGemini = await synthesizeWithGeminiTts(
+      cleanText,
+      voice,
+      workDir,
+      tag,
+      outMp3Path,
+      opts?.geminiVoice
+    );
+    if (okGemini && existsSync(outMp3Path)) {
+      return `gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`;
+    }
   }
 
   // 2. Piper TTS neuronal 100% offline (cero límites de cuota o red)
+  if (!opts?.preferredEngine || opts.preferredEngine === 'piper' || opts.preferredEngine === 'gemini') {
   try {
     const piperWav = resolve(workDir, `piper-${tag}.wav`);
     execFileSync(
@@ -958,6 +1016,7 @@ export async function synthesizeSpeechClip(
     }
   } catch {
     // Fallback a Edge TTS / SAPI5 local
+  }
   }
 
   // 3. Edge TTS (si la red Microsoft no devuelve 403; captura WordBoundary si hay outTimingsPath)
@@ -1431,33 +1490,34 @@ export function extractHighlightData(input: {
 }
 
 function cornerBrandOverlay(logoDataUri: string, tagLabel?: string) {
+  const cleanCorner = tagLabel ? cleanSatoriText(tagLabel).slice(0, 34) : '';
   return {
     type: 'div',
     props: {
       style: {
         display: 'flex',
-        justifyContent: tagLabel ? 'space-between' : 'flex-end',
+        justifyContent: cleanCorner ? 'space-between' : 'flex-end',
         alignItems: 'center',
         width: '984px',
       },
       children: [
-        ...(tagLabel
+        ...(cleanCorner
           ? [
               {
                 type: 'div',
                 props: {
                   style: {
-                    backgroundColor: 'rgba(6, 10, 20, 0.78)',
-                    border: '1.5px solid rgba(255, 255, 255, 0.18)',
+                    backgroundColor: 'rgba(6, 10, 20, 0.84)',
+                    border: '1.5px solid rgba(255, 255, 255, 0.20)',
                     color: '#F1F5F9',
                     padding: '8px 14px',
                     borderRadius: '8px',
-                    fontSize: '18px',
+                    fontSize: cleanCorner.length > 24 ? '16px' : '18px',
                     fontWeight: 700,
-                    letterSpacing: '0.08em',
+                    letterSpacing: '0.07em',
                     textTransform: 'uppercase',
                   },
-                  children: cleanSatoriText(tagLabel).slice(0, 26),
+                  children: cleanCorner,
                 },
               },
             ]
@@ -1561,8 +1621,90 @@ export function resolveVideoLocationBadge(
 }
 
 /**
+ * Formats corner/cover category+location pills so long parish/neighborhood names never clip mid-word.
+ */
+export function formatVideoCornerTag(
+  badge: string,
+  location: string,
+  maxChars = 34
+): string {
+  const cleanBadge = cleanSatoriText(badge || '').toUpperCase();
+  const cleanLoc = cleanSatoriText(location || '').toUpperCase();
+  if (!cleanLoc) return cleanBadge.slice(0, maxChars);
+  const combined = cleanBadge ? `${cleanBadge} · ${cleanLoc}` : cleanLoc;
+  if (combined.length <= maxChars) return combined;
+  if (cleanLoc.length <= maxChars) return cleanLoc;
+  const trimmed = cleanLoc.slice(0, maxChars).replace(/\s+\S*$/, '').trim();
+  return trimmed || cleanLoc.slice(0, maxChars);
+}
+
+/**
+ * Condenses a headline or coverTitle into 2-3 balanced kinetic lines without stranding prefixes like SAN/DEL.
+ */
+export function buildConciseKineticTitleLines(
+  coverTitle?: string,
+  fullTitle?: string
+): string[] {
+  const rawCover = cleanSatoriText(coverTitle || '').replace(/["""'']/g, '').trim();
+  const rawTitle = cleanSatoriText(fullTitle || '')
+    .replace(/^(?:CUENCA|AZUAY|ECUADOR|ÚLTIMA HORA)\s*:\s*/i, '')
+    .replace(/["""'']/g, '')
+    .trim();
+  const source =
+    rawCover.length >= 8 && rawCover.length <= 54 ? rawCover : rawTitle || rawCover;
+  let condensed =
+    source.length > 52 ? source.slice(0, 52).replace(/\s+\S*$/, '').trim() : source;
+  condensed = condensed.replace(/\s+(?:DE|DEL|EN|Y|A|CON|POR|PARA|UN|UNA|EL|LA|SE|QUE)$/i, '').trim();
+  const words = (condensed || source).toUpperCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return ['NOTICIA', 'LOCAL'];
+
+  const NO_STRAND_END = new Set([
+    'SAN',
+    'DE',
+    'DEL',
+    'LA',
+    'EL',
+    'LOS',
+    'LAS',
+    'EN',
+    'Y',
+    'A',
+    'CON',
+    'POR',
+    'PARA',
+    'UN',
+    'UNA',
+  ]);
+  for (const maxChars of [15, 19, 23]) {
+    const lines: string[] = [];
+    let cur = '';
+    for (let idx = 0; idx < words.length; idx++) {
+      const w = words[idx];
+      const cand = cur ? `${cur} ${w}` : w;
+      const nextWord = words[idx + 1];
+      const avoidStrand = NO_STRAND_END.has(w) && Boolean(nextWord) && lines.length < 2;
+      if ((cand.length <= maxChars && !avoidStrand) || !cur) {
+        cur = cand;
+      } else {
+        lines.push(cur);
+        cur = w;
+      }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length <= 3) return lines;
+  }
+
+  const chunk = Math.ceil(words.length / 3);
+  return [
+    words.slice(0, chunk).join(' '),
+    words.slice(chunk, chunk * 2).join(' '),
+    words.slice(chunk * 2).join(' '),
+  ].filter(Boolean);
+}
+
+/**
  * Extracts a clean entity badge from explicit input, factBox metadata, or institutional headline nouns
- * so the affected institution (e.g. "CUERPO DE BOMBEROS DE CAÑAR") is clearly anchored on screen.
+ * without mid-word ellipsis when factBox lists multiple agencies.
  */
 export function extractVideoEntityBadge(
   factBox?: Array<{ label: string; value: string }>,
@@ -1576,9 +1718,20 @@ export function extractVideoEntityBadge(
     /entidad|instituci[oó]n|organismo|autoridad|empresa|equipo|ministerio/i.test(f.label)
   );
   if (fromBox?.value) {
-    const val = cleanSatoriText(fromBox.value).toUpperCase();
-    if (val.length >= 3 && !/^\d+$/.test(val)) {
-      return val.length > 34 ? `${val.slice(0, 31).trim()}...` : val;
+    const parts = fromBox.value
+      .split(/[;,/]+/)
+      .map((p) => cleanSatoriText(p).toUpperCase())
+      .filter((p) => p.length >= 2 && !/^\d+$/.test(p));
+    if (parts.length > 0) {
+      let acc =
+        parts[0].length > 34
+          ? parts[0].slice(0, 34).replace(/\s+\S*$/, '').trim() || parts[0].slice(0, 34)
+          : parts[0];
+      for (const next of parts.slice(1, 2)) {
+        const cand = `${acc} · ${next}`;
+        if (cand.length <= 34) acc = cand;
+      }
+      return acc;
     }
   }
 
@@ -1945,21 +2098,25 @@ export async function renderPhotoCleanOverlayPng(input: {
                         style: {
                           display: 'flex',
                           alignItems: 'center',
+                          alignSelf: 'flex-start',
                           gap: '12px',
+                          backgroundColor: 'rgba(6, 10, 20, 0.86)',
+                          border: '1.5px solid rgba(255, 255, 255, 0.16)',
                           borderLeft: `6px solid ${input.tpl.accent}`,
-                          paddingLeft: '18px',
+                          borderRadius: '10px',
+                          padding: '10px 18px',
                         },
                         children: [
                           {
                             type: 'div',
                             props: {
                               style: {
-                                fontSize: '23px',
+                                fontSize: '21px',
                                 fontWeight: 700,
                                 color: '#F8FAFC',
-                                textShadow: '0 2px 10px rgba(0,0,0,0.85)',
+                                letterSpacing: '0.03em',
                               },
-                              children: cleanSatoriText(input.lowerTag).slice(0, 56),
+                              children: cleanSatoriText(input.lowerTag).slice(0, 48),
                             },
                           },
                         ],
@@ -2017,12 +2174,12 @@ export async function renderSafeZoneCoverOverlayPng(input: {
               color: '#FFFFFF',
               padding: '10px 24px',
               borderRadius: '10px',
-              fontSize: '23px',
+              fontSize: cleanSatoriText(input.tagText).length > 30 ? '20px' : '23px',
               fontWeight: 700,
-              letterSpacing: '0.12em',
+              letterSpacing: '0.10em',
               textTransform: 'uppercase',
             },
-            children: cleanSatoriText(input.tagText).slice(0, 30),
+            children: cleanSatoriText(input.tagText).slice(0, 42),
           },
         },
         {
@@ -2332,7 +2489,14 @@ export function composeDynamicBeatsMp4(input: {
  * - Subtítulos limpios de 1-2 palabras en blanco puro + mezcla broadcast a -14 LUFS
  */
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
-  const voice = input.voice || process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
+  const explicitVoiceLock =
+    input.voice ||
+    (process.env.TTS_VOICE &&
+    !/^(es-EC-LuisNeural|es-EC-AndreaNeural|auto|rotate)$/i.test(process.env.TTS_VOICE.trim())
+      ? process.env.TTS_VOICE.trim()
+      : undefined);
+  const selectedVoice = pickRotatedVideoVoice(input.slug, explicitVoiceLock);
+  const voice = selectedVoice.edgeVoice;
   const videosDir = resolve(input.repoRoot, 'apps/pipeline/out/videos');
   const workDir = resolve(input.repoRoot, 'apps/pipeline/out/tmp-video', input.slug);
   if (!existsSync(videosDir)) mkdirSync(videosDir, { recursive: true });
@@ -2349,7 +2513,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const outroVariantText = CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
   const outroCacheDir = resolve(input.repoRoot, 'apps/pipeline/out/audio-beds');
   if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
-  const cachedOutroFile = resolve(outroCacheDir, `outro-v2-${outroVariantIdx}.mp3`);
 
   const { bodyNarration, outroNarration } = splitBodyAndOutro(input.narration, outroVariantText);
   const bodyAudioFile = resolve(workDir, 'body.mp3');
@@ -2358,14 +2521,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const combinedVoiceFile = resolve(workDir, 'voice.mp3');
   const assFile = resolve(workDir, 'subtitles.ass');
 
-  // 1. Sintetizar locución
+  // 1. Sintetizar locución con rotación determinista por video (misma voz en cuerpo y cierre)
   const usedVoiceLabel = await synthesizeSpeechClip(
     bodyNarration,
     voice,
     workDir,
     'body',
     bodyAudioFile,
-    bodyTimingsFile
+    bodyTimingsFile,
+    { geminiVoice: selectedVoice.geminiVoice }
   );
   let bodyWordTimings = loadWordTimingsJson(bodyTimingsFile);
   if ((!bodyWordTimings || bodyWordTimings.length === 0) && process.env.GROQ_API_KEY?.trim()) {
@@ -2375,9 +2539,29 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     }
   }
 
-  // 2. Reutilizar o generar cierre de marca rotativo (4 variantes naturales)
+  // 2. Generar o reutilizar cierre con exactamente el mismo motor + voz que el cuerpo
+  const engineKey = usedVoiceLabel.startsWith('piper')
+    ? 'piper'
+    : usedVoiceLabel.startsWith('edge')
+      ? 'edge'
+      : 'gemini';
+  const cachedOutroFile = resolve(
+    outroCacheDir,
+    `outro-v3-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
+  );
   if (!existsSync(cachedOutroFile)) {
-    await synthesizeSpeechClip(outroNarration, voice, workDir, 'outro', cachedOutroFile);
+    await synthesizeSpeechClip(
+      outroNarration,
+      voice,
+      workDir,
+      'outro',
+      cachedOutroFile,
+      undefined,
+      {
+        geminiVoice: selectedVoice.geminiVoice,
+        preferredEngine: engineKey,
+      }
+    );
   }
   copyFileSync(cachedOutroFile, outroWorkFile);
 
@@ -2551,12 +2735,14 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     .toFile(darkCanvasPath);
 
   const displayLocation = resolveVideoLocationBadge(input.zone, input.locationLabel, input.title);
+  const cornerHookTag = formatVideoCornerTag(input.badge, displayLocation, 34);
+  const coverBadgeTag = formatVideoCornerTag(input.badge, displayLocation, 42);
   const readableLocation = displayLocation
     .toLowerCase()
     .replace(/(^|[\s\-·,/])(\p{L})/gu, (_m, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`);
   const entityBadge = extractVideoEntityBadge(input.factBox, input.title, input.entityLabel);
-  const titleLines = extractImpactTitleLines(input.title);
-  const coverTitleText = (input.coverTitle || titleLines.slice(0, 3).join(' ')).trim();
+  const titleLines = buildConciseKineticTitleLines(input.coverTitle, input.title);
+  const coverTitleText = (input.coverTitle || titleLines.join(' ')).trim();
   const closingQuestionText = (
     input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, readableLocation)
   ).trim();
@@ -2623,6 +2809,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const beatBgFiles: string[] = [];
   const beatOverlayFiles: string[] = [];
   let brollCursor = 0;
+  let mapBeatShown = false;
 
   for (let i = 0; i < beatPlan.beats.length; i++) {
     const b = beatPlan.beats[i];
@@ -2642,7 +2829,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       let hasTranslucentBg = false;
       if (kineticSrc && existsSync(kineticSrc)) {
         try {
-          const stripMapHeader = Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(kineticSrc);
+          const stripMapHeader =
+            Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(kineticSrc);
           await (await cropTopMapHeaderIfNeeded(kineticSrc, stripMapHeader))
             .resize(1080, 1920, { fit: 'cover', position: 'centre' })
             .blur(18)
@@ -2661,8 +2849,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         await renderKineticTitleCardPng({
           outPath: ovPath,
           titleLines,
-          tagText: `${input.badge} · ${displayLocation}`,
-          cornerTag: `${input.badge} · ${displayLocation}`,
+          tagText: cornerHookTag,
+          cornerTag: cornerHookTag,
           entityTag: entityBadge,
           translucentBackdrop: hasTranslucentBg,
           logoSmallUri,
@@ -2866,33 +3054,59 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     } else {
       let centerDataCard: { eyebrow: string; headline: string } | undefined;
       if (!isBrollBeat) {
-        const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
-        const isCleanTextFreeBackdrop = /(?:clean_slot_|repair_|-vid-primary|-tert\.)/i.test(srcPhoto);
-        if (isCleanTextFreeBackdrop && backdropDataCards.length > 0) {
+        let srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
+        const srcIsMap = /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPhoto);
+        if (srcIsMap && mapBeatShown) {
+          const nonMapAlt = [photo1, photo2, photo3, photo4].find(
+            (cand) => existsSync(cand) && !/(?:-map-9x16\.jpg|-map\.webp)$/i.test(cand)
+          );
+          if (nonMapAlt) {
+            srcPhoto = nonMapAlt;
+          } else {
+            await generateCleanEditorialBackdrop({
+              outPath: bgPath,
+              category: input.categoryLabel,
+              width: 1080,
+              height: 1920,
+              variant: 'radar',
+            });
+            srcPhoto = '';
+          }
+        } else if (srcIsMap) {
+          mapBeatShown = true;
+        }
+
+        if (srcPhoto) {
+          const isCleanTextFreeBackdrop = /(?:clean_slot_|repair_|-vid-primary|-tert\.)/i.test(srcPhoto);
+          if (isCleanTextFreeBackdrop && backdropDataCards.length > 0) {
+            centerDataCard = backdropDataCards[backdropCardCursor % backdropDataCards.length];
+            backdropCardCursor += 1;
+          }
+          const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
+          const w = isPan ? 1240 : 1080;
+          const h = 1920;
+          const focusPos =
+            input.featuredPerson && b.sourcePhotoSlot === 1
+              ? 'centre'
+              : b.kind === 'photo-detail'
+                ? 'entropy'
+                : 'attention';
+          const stripTopMapHeader =
+            Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPhoto);
+
+          let pipeline = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
+            w,
+            h,
+            { fit: 'cover', position: focusPos }
+          );
+          if (b.noirOpening) {
+            pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
+          }
+          await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
+        } else if (backdropDataCards.length > 0) {
           centerDataCard = backdropDataCards[backdropCardCursor % backdropDataCards.length];
           backdropCardCursor += 1;
         }
-        const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
-        const w = isPan ? 1240 : 1080;
-        const h = 1920;
-        const focusPos =
-          input.featuredPerson && b.sourcePhotoSlot === 1
-            ? 'centre'
-            : b.kind === 'photo-detail'
-              ? 'entropy'
-              : 'attention';
-        const stripTopMapHeader =
-          Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(srcPhoto);
-
-        let pipeline = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
-          w,
-          h,
-          { fit: 'cover', position: focusPos }
-        );
-        if (b.noirOpening) {
-          pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
-        }
-        await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
       }
 
       const primarySourceShort = cleanSatoriText(input.sourceName.split('/')[0] || input.sourceName);
@@ -2906,7 +3120,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       await renderPhotoCleanOverlayPng({
         outPath: ovPath,
         logoSmallUri,
-        cornerTag: i === 0 ? `${input.badge} · ${displayLocation}` : displayLocation,
+        cornerTag: i === 0 ? cornerHookTag : displayLocation,
         lowerTag: lowerEntityOrSource,
         centerDataCard,
         tpl,
@@ -2921,11 +3135,12 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   let coverBackdropDataUri: string | undefined;
   if (!input.primaryIsTextPlate && existsSync(photo1)) {
     try {
-      const stripCovMap = Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(photo1);
+      const stripCovMap =
+        Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(photo1);
       const covBuf = await (await cropTopMapHeaderIfNeeded(photo1, stripCovMap))
         .resize(1080, 1920, { fit: 'cover', position: input.featuredPerson ? 'centre' : 'attention' })
-        .blur(2.5)
-        .modulate({ brightness: 0.5, saturation: 1.06 })
+        .blur(2.0)
+        .modulate({ brightness: 0.68, saturation: 1.08 })
         .jpeg({ quality: 78 })
         .toBuffer();
       coverBackdropDataUri = `data:image/jpeg;base64,${covBuf.toString('base64')}`;
@@ -2938,7 +3153,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   await renderSafeZoneCoverOverlayPng({
     outPath: resolve(workDir, coverFlashName),
     coverTitle: coverTitleText,
-    tagText: `${input.badge} · ${displayLocation}`,
+    tagText: coverBadgeTag,
     entityTag: entityBadge,
     coverBackdropDataUri,
     tpl,
@@ -2962,7 +3177,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   let qaStatus: VideoGenerateResult['qaStatus'] = 'skipped';
   let qaNote: string | undefined;
 
-  if (input.enableVideoVisualQa !== false && process.env.GEMINI_API_KEY?.trim()) {
+  if (
+    input.enableVideoVisualQa !== false &&
+    (process.env.GEMINI_API_KEY?.trim() || hasCloudflareVisionConfig())
+  ) {
     const qa = await auditRenderedVideoContactSheet({
       mp4Path: outMp4Path,
       beats: beatPlan.beats,
@@ -2995,7 +3213,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           const h = 1920;
           const srcPhoto = pickPhotoForBeat(b.sourcePhotoSlot);
           const stripTopMapHeader =
-            Boolean(input.safeIncidentMode) || /-map\.webp$/i.test(srcPhoto);
+            Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPhoto);
           const repairedBgName = `beat_bg_repair_${i}.jpg`;
           const repairedBgPath = resolve(workDir, repairedBgName);
           let pipe = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(

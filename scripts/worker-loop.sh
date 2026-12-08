@@ -112,6 +112,14 @@ while true; do
     fi
     echo "Publicando Pulso Ciudadano de Cuenca ($TODAY)..."
     npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
+    git add data/pulse-state.json 2>/dev/null || true
+    if ! git diff --staged --quiet; then
+      git commit -m "chore(worker-l1): registrar pulso ciudadano" || true
+      if [ -n "${GITHUB_TOKEN:-}" ]; then
+        B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push pulso fallo"
+      fi
+    fi
   fi
 
   if [ "$HOUR" -ge 19 ] && [ "$HOUR" -le 21 ] && [ "$LAST_DIGEST_DATE" != "$TODAY" ]; then

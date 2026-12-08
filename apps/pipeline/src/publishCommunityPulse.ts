@@ -146,13 +146,13 @@ function saveState(state: PulseState): void {
   writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + '\n', 'utf-8');
 }
 
-function getEcuadorDateKey(): string {
+function getEcuadorDateKey(date: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Guayaquil',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(new Date());
+  }).format(date);
 }
 
 async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<void> {
@@ -373,7 +373,7 @@ async function main() {
     indexEntries: loadPublishedIndexEntries(REPO_ROOT),
     maxDailyArticles: Math.max(
       1,
-      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '6', 10)
+      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '11', 10)
     ),
     allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true',
     forceDailyLimit: dryRun || force || process.env.FORCE_DAILY_LIMIT === 'true',
@@ -405,6 +405,40 @@ async function main() {
   if (!pageId || !pageToken) {
     console.log('[Pulso Ciudadano] Sin FB_PAGE_ID/FB_PAGE_TOKEN; tarjeta lista en local.');
     return;
+  }
+
+  if (!force) {
+    try {
+      const checkRes = await fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?fields=created_time,message&limit=8&access_token=${encodeURIComponent(pageToken)}`,
+        { signal: AbortSignal.timeout(8000) }
+      );
+      if (checkRes.ok) {
+        const checkJson = (await checkRes.json()) as {
+          data?: Array<{ created_time?: string; message?: string }>;
+        };
+        const alreadyPostedToday = (checkJson.data || []).some((p) => {
+          if (!p.created_time || !p.message) return false;
+          const postDay = getEcuadorDateKey(new Date(p.created_time));
+          if (postDay !== todayEc) return false;
+          return (
+            p.message.includes('#CholofinoNoticias') &&
+            !/^https?:\/\//i.test(p.message.trim()) &&
+            (/Pulso|Reporte ciudadano|Hablemos de|Estado de las v[ií]as|Apoyemos lo nuestro|Debate ciudadano|Mapa ciudadano|Cuidado de los cuatro|Conversamos sobre|Monitoreo ciudadano|Rutas, ferias/i.test(
+              p.message
+            ) ||
+              p.message.includes(prompt.caption.slice(0, 26)))
+          );
+        });
+        if (alreadyPostedToday) {
+          console.log(`[Pulso Ciudadano] Ya existe un pulso publicado hoy en Facebook (${todayEc}). Guardando estado.`);
+          saveState({ lastDate: todayEc, lastIndex: nextIndex });
+          return;
+        }
+      }
+    } catch {
+      // Continuar si el chequeo previo a Meta falla temporalmente
+    }
   }
 
   const imgBytes = readFileSync(cardPath);

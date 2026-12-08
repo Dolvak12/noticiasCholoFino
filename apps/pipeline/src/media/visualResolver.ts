@@ -140,6 +140,11 @@ export function buildSmartVisualQueries(input: {
 
   const topicMap: Array<[RegExp, string, string]> = [
     [
+      /siniestro|choque|colision|volcamiento|atropell|vehiculo pesado|perdio pista|accidente de transito/,
+      'city street traffic road evening',
+      'urban avenue intersection asphalt',
+    ],
+    [
       /migrant|aeropuerto|vuelo|viajer|retorno|maleta|avion|pasajer|aduana|terminal aerea/,
       'airport terminal passengers luggage arrival',
       'airplane airport travel family reunion',
@@ -686,8 +691,31 @@ export function isWeatherOrInfraEmergency(title: string, summary = ''): boolean 
 const VIOLENT_OR_STREET_INCIDENT_RE =
   /\b(homicid\w*|asesin\w*|sicariat\w*|femicid\w*|violac\w*|cadaver\w*|fallec\w*|muert\w*|herid\w*|balacer\w*|secuestr\w*|extorsion\w*|asalt\w*|robo[s]?|robaron|choque[s]?|colision\w*|volcamiento\w*|atropell\w*|accidente[s]?\s+de\s+transito|siniestro[s]?\s+vial\w*|narcotraf\w*|arma[sd]?)\b/i;
 
+const VIOLENT_CRIME_STRICT_RE =
+  /\b(homicid\w*|asesin\w*|sicariat\w*|femicid\w*|violac\w*|cadaver\w*|balacer\w*|secuestr\w*|extorsion\w*|asalt\w*|robo[s]?|robaron|narcotraf\w*|arma[sd]?|aprehend\w*|detenid\w*|captur\w*|prision preventiva)\b/i;
+
+const TRAFFIC_INCIDENT_RE =
+  /\b(siniestro[s]?\s+vial\w*|choque[s]?|colision\w*|volcamiento\w*|atropell\w*|accidente[s]?\s+de\s+transito|vehiculo\s+pesado|perdio\s+pista)\b/i;
+
 const INSTITUTIONAL_JUDICIAL_RE =
   /\b(peculado|contralori\w*|contratacion publica|corrupcion|cohecho|concusion|malversac\w*|enriquecimiento ilicito|auditoria|juicio politico|irregularidades|cuerpo de bomberos|consejo de la judicatura|fiscalia\b.*\b(allana|peculado|contralor|bomberos|municipio|prefectura|alcaldia|contrato|irregularidad))\b/i;
+
+/**
+ * Allows clean, Vision-QA-verified urban road/traffic visuals and B-Roll on traffic incidents
+ * when there is no violent crime/robbery/arrest context, while blocking portraits and synthetic AI.
+ */
+export function isTrafficOrRoadIncidentStory(title: string, summary = ''): boolean {
+  const norm = `${title} ${summary}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (VIOLENT_CRIME_STRICT_RE.test(norm)) {
+    return false;
+  }
+  return TRAFFIC_INCIDENT_RE.test(norm);
+}
 
 /**
  * Two-tier safe mode classifier:
@@ -766,7 +794,12 @@ export async function resolveVisualsForArticle(input: {
   );
   const institutionalJudicial =
     safeIncidentMode && isInstitutionalJudicialStory(input.title, input.summary || '');
-  const strictMapOnlySafeMode = safeIncidentMode && !institutionalJudicial;
+  const trafficIncident =
+    safeIncidentMode &&
+    !institutionalJudicial &&
+    isTrafficOrRoadIncidentStory(input.title, input.summary || '');
+  const thematicSafeIncident = institutionalJudicial || trafficIncident;
+  const strictMapOnlySafeMode = safeIncidentMode && !thematicSafeIncident;
   if (strictMapOnlySafeMode) {
     console.log(
       '[VisualResolver] Modo seguro estricto (sucesos/choques/seguridad): solo mapa sectorial y placa preventiva sin rostros ni stock.'
@@ -774,6 +807,10 @@ export async function resolveVisualsForArticle(input: {
   } else if (institutionalJudicial) {
     console.log(
       '[VisualResolver] Modo judicial institucional: sin rostros/IA, con fotos temáticas verificadas y mapa sectorial.'
+    );
+  } else if (trafficIncident) {
+    console.log(
+      '[VisualResolver] Modo vial temático: sin rostros/IA, priorizando escenas viales limpias y B-Roll sobre un mapa sectorial único.'
     );
   }
 
@@ -972,19 +1009,11 @@ export async function resolveVisualsForArticle(input: {
       generatedMapAbsPath = mapRes.videoMapAbsolutePath;
       mapWebAbsPath = mapRes.webMapAbsolutePath;
       mapAttrLabel = (mapRes.mapAttribution || 'OpenStreetMap').replace(/^©\s*/, '');
-      if (!strictMapOnlySafeMode && !institutionalJudicial && !hasRealTertiary) {
+      if (!strictMapOnlySafeMode && !hasRealTertiary && existsSync(mapRes.videoMapAbsolutePath)) {
         tertiaryPhotoPath = mapRes.videoMapAbsolutePath;
         hasRealTertiary = true;
       }
-      if (institutionalJudicial && !hasRealSecondary && existsSync(mapRes.videoMapAbsolutePath)) {
-        copyFileSync(mapRes.videoMapAbsolutePath, secTempPath);
-        secondaryPhotoPath = secTempPath;
-        hasRealSecondary = true;
-      }
-      const preferMapAsCover =
-        strictMapOnlySafeMode ||
-        (safeIncidentMode ? false : isHardNewsSensitiveForAi(input.title, input.category)) ||
-        useSatelliteMap;
+      const preferMapAsCover = strictMapOnlySafeMode;
       if (!hasRealPrimary && preferMapAsCover && existsSync(mapRes.webMapAbsolutePath)) {
         copyFileSync(mapRes.webMapAbsolutePath, targetCover);
         primaryPhotoPath = targetCover;
@@ -1323,12 +1352,26 @@ export async function resolveVisualsForArticle(input: {
   }
 
   if (!hasRealSecondary) {
-    secondaryPhotoPath =
-      generatedMapAbsPath && existsSync(generatedMapAbsPath)
-        ? generatedMapAbsPath
-        : videoPrimaryPhotoPath && existsSync(videoPrimaryPhotoPath)
+    const tertAlreadyHoldsMap = Boolean(
+      generatedMapAbsPath && tertiaryPhotoPath === generatedMapAbsPath
+    );
+    if (!tertAlreadyHoldsMap && generatedMapAbsPath && existsSync(generatedMapAbsPath)) {
+      secondaryPhotoPath = generatedMapAbsPath;
+    } else if (safeIncidentMode) {
+      await generateCleanEditorialBackdrop({
+        outPath: secTempPath,
+        category: input.category,
+        width: 1080,
+        height: 1920,
+        variant: 'radar',
+      });
+      secondaryPhotoPath = existsSync(secTempPath) ? secTempPath : primaryPhotoPath;
+    } else {
+      secondaryPhotoPath =
+        videoPrimaryPhotoPath && existsSync(videoPrimaryPhotoPath)
           ? videoPrimaryPhotoPath
           : primaryPhotoPath;
+    }
   }
   if (!hasRealTertiary) {
     if (safeIncidentMode) {

@@ -258,7 +258,7 @@ export function buildDynamicBeatPlan(input: {
           ...(longEnoughForExtra
             ? [
                 { kind: 'kinetic-context' as const, weight: 0.85, minSec: 1.8, maxSec: 2.4, motion: 'static-punch' as const, tr: 'fadewhite', trDur: 0.12, slot: 2 as const },
-                { kind: 'photo-clean' as const, weight: 1.3, minSec: 2.4, maxSec: 4.2, motion: 'pan-right' as const, tr: 'fadeblack', trDur: snapTr, slot: 2 as const },
+                { kind: 'photo-clean' as const, weight: 1.3, minSec: 2.4, maxSec: 4.2, motion: 'pan-right' as const, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
               ]
             : []),
         ]
@@ -290,7 +290,7 @@ export function buildDynamicBeatPlan(input: {
           ...(longEnoughForExtra
             ? [
                 { kind: 'kinetic-context' as const, weight: 0.85, minSec: 1.8, maxSec: 2.4, motion: 'static-punch' as const, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
-                { kind: 'photo-detail' as const, weight: 1.4, minSec: 2.6, maxSec: 4.4, motion: (h % 2 === 0 ? 'pan-right' : 'zoom-in') as BeatMotion, tr: 'fadeblack', trDur: snapTr, slot: (style === 'documentary-punch' ? 1 : 2) as 1 | 2 },
+                { kind: 'photo-detail' as const, weight: 1.4, minSec: 2.6, maxSec: 4.4, motion: (h % 2 === 0 ? 'pan-right' : 'zoom-in') as BeatMotion, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
               ]
             : []),
         ];
