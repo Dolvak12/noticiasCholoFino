@@ -561,7 +561,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T19:11:19.275Z"
+    "updatedAt": "2026-12-08T20:05:02.801Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -593,7 +593,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T19:11:19.274Z"
+    "updatedAt": "2026-12-08T20:05:02.800Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -1215,9 +1215,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-story.jpg",
     "id": "2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-08T20:04:45.301Z",
-    "updatedAt": "2026-12-08T20:04:45.301Z"
+    "updatedAt": "2026-12-08T20:09:26.808Z",
+    "postId": "2781834568906631",
+    "videoUrl": "https://www.facebook.com/reel/2781834568906631/",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1657898062736765"
   }
 ]

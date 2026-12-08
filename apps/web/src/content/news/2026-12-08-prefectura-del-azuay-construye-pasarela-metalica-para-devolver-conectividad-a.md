@@ -35,6 +35,9 @@ additionalSources:
   - name: Diario El Nuevo Tiempo (Cuenca)
     url: https://elnuevotiempo.com/prefectura-del-azuay-construye-pasarela-metalica-para-devolver-la-conectividad-a-san-vicente/
 imageCredit: "Foto institucional: Prefectura del Azuay / Diario El Nuevo Tiempo (Cuenca)"
+facebookVideoUrl: https://www.facebook.com/reel/2781834568906631/
+videoPublished: true
+fbPostId: "2781834568906631"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a.mp3
 tags:
   - azuay
