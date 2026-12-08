@@ -15,6 +15,7 @@ import {
 } from '../ingest/youtubeInbox.js';
 import { harvestOfficialPortraits, lookupPeopleBank } from '../media/peopleBank.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
+import { isSameOutlet, outletKey } from '../ingest/enricher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../../..');
@@ -322,5 +323,20 @@ describe('v7 · Banco de caras', () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe('v7 · Un medio no se confirma a sí mismo', () => {
+  it('reconoce a Unsión en YouTube, en su web y sin tilde como el mismo medio', () => {
+    assert.equal(outletKey('Unsión TV Cuenca (YouTube)'), 'unsion');
+    assert.ok(isSameOutlet('https://www.unsion.tv/noticias/cuenca-agua', 'Unsión TV Cuenca (YouTube)'));
+    assert.ok(isSameOutlet('Unsion Noticias', 'Unsión TV Cuenca (YouTube)'));
+    assert.ok(isSameOutlet('Unsión TV', 'Unsión TV Cuenca (YouTube)'));
+  });
+
+  it('no confunde medios distintos', () => {
+    assert.equal(isSameOutlet('El Mercurio', 'Unsión TV Cuenca (YouTube)'), false);
+    assert.equal(isSameOutlet('https://www.cuenca.gob.ec/boletin', 'Unsión TV Cuenca (YouTube)'), false);
+    assert.equal(isSameOutlet('https://www.elmercurio.com.ec/x', 'El Mercurio'), true);
   });
 });

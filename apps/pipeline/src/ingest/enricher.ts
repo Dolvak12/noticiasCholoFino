@@ -33,6 +33,38 @@ export function formatYoutubeAttributionSource(rawName: string): string {
   return stripped;
 }
 
+/**
+ * Clave del medio para saber si dos fuentes son el MISMO medio (Unsión TV en YouTube = unsion.tv = "Unsion Noticias").
+ * Un medio no puede confirmarse a sí mismo: eso dejaría sin "según Unsión TV" una nota que solo dio Unsión.
+ */
+export function outletKey(nameOrUrl: string): string {
+  const raw = String(nameOrUrl || '');
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      // Para URLs, la primera etiqueta del dominio es el medio (unsion.tv -> unsion, elmercurio.com.ec -> elmercurio).
+      return new URL(raw).hostname.toLowerCase().replace(/^(www|m)\./, '').split('.')[0] || '';
+    } catch {
+      return '';
+    }
+  }
+  const folded = raw
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\(youtube\)/g, ' ')
+    .replace(/\b(tv|television|canal|radio|diario|noticias|cuenca|ecuador|ec|com|el|la|los|las)\b/g, ' ')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .trim();
+  return folded.split(/\s+/)[0] || '';
+}
+
+export function isSameOutlet(a: string, b: string): boolean {
+  const ka = outletKey(a);
+  const kb = outletKey(b);
+  if (ka.length < 4 || kb.length < 4) return ka.length > 0 && ka === kb;
+  return ka === kb || ka.includes(kb) || kb.includes(ka);
+}
+
 export interface NewsCluster {
   primary: RawNewsItem;
   related: RawNewsItem[];
@@ -465,6 +497,8 @@ export async function enrichCluster(
       if (addedFromTavily >= 2) break;
       if (isYoutubeUrl(hit.url)) continue;
       if (hit.url === primary.link || workingRelated.some((r) => r.link === hit.url)) continue;
+      // El propio medio (p. ej. unsion.tv para un bloque de Unsión en YouTube) no cuenta como confirmación.
+      if (isSameOutlet(hit.url, primary.sourceName) || isSameOutlet(hit.sourceName, primary.sourceName)) continue;
       if (primaryTokens.size >= 2) {
         const hitTokens = significantTokens(`${hit.title} ${hit.content.slice(0, 300)}`);
         let overlap = 0;
@@ -555,7 +589,9 @@ export async function enrichCluster(
         const hitSourceLower = cleanHitSource.toLowerCase();
         if (
           primarySourceLower.includes(hitSourceLower) ||
-          hitSourceLower.includes(primarySourceLower)
+          hitSourceLower.includes(primarySourceLower) ||
+          isSameOutlet(cleanHitSource, primary.sourceName) ||
+          isSameOutlet(hit.link, primary.sourceName)
         ) {
           continue;
         }
@@ -588,7 +624,10 @@ export async function enrichCluster(
     }
   }
 
-  if (isYoutubePrimary && workingRelated.length === 0 && !radarConfirmed) {
+  const independentRelated = workingRelated.filter(
+    (r) => !isSameOutlet(r.sourceName, primary.sourceName) && !isSameOutlet(r.link, primary.sourceName)
+  );
+  if (isYoutubePrimary && independentRelated.length === 0 && !radarConfirmed) {
     const attrSource = formatYoutubeAttributionSource(primary.sourceName);
     parts.push(
       `ATRIBUCIÓN OBLIGATORIA SIN CONFIRMACIÓN EXTERNA: Este bloque audiovisual no tuvo confirmación de una segunda fuente independiente; redacta los hechos atribuyéndolos explícitamente "según ${attrSource}".`
