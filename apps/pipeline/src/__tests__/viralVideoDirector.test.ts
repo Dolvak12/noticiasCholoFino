@@ -10,7 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../../..');
 
 describe('PR #14 · Multi-Beat Viral Video Director & Kinetic Graphics', () => {
-  it('plans 6-8 dynamic micro-beats (2.0-4.4s) across rotating montage archetypes', () => {
+  it('plans 6-7 dynamic photo-first beats (2.4-4.4s) across rotating montage archetypes without dark text slides', () => {
     const stylesSeen = new Set<string>();
     const slugs = [
       '2026-12-06-inversion-vial-cuenca-giron',
@@ -32,14 +32,15 @@ describe('PR #14 · Multi-Beat Viral Video Director & Kinetic Graphics', () => {
       });
       stylesSeen.add(plan.style);
       assert.ok(plan.beats.length >= 6 && plan.beats.length <= 8, `Beats fuera de rango en ${slug}`);
-      assert.equal(plan.wordsPerChunk <= 2, true);
-      assert.ok(
-        plan.beats.some((b) => b.kind === 'kinetic-title'),
-        'Falta placa tipográfica titular cinética'
-      );
-      assert.ok(
-        plan.beats.some((b) => b.kind === 'kinetic-stat' || b.kind === 'kinetic-context'),
-        'Falta placa cinética de dato/contexto'
+      assert.ok(plan.wordsPerChunk >= 2 && plan.wordsPerChunk <= 4);
+      assert.equal(plan.beats[0].kind, 'photo-hook');
+      assert.notEqual(plan.beats[0].noirOpening, true);
+      assert.equal(
+        plan.beats.some(
+          (b) => b.kind === 'kinetic-title' || b.kind === 'kinetic-stat' || b.kind === 'kinetic-context'
+        ),
+        false,
+        'Motor v6 must not emit dark text-only slides'
       );
     }
 
@@ -67,11 +68,11 @@ describe('PR #14 · Multi-Beat Viral Video Director & Kinetic Graphics', () => {
     assert.equal(hi.eyebrow, 'INVERSIÓN TOTAL');
   });
 
-  it('configures clean viral captions (1-2 words) and -14 LUFS loudness without bulky bottom ticker', () => {
+  it('configures natural viral captions (2-3 words) and -14 LUFS loudness without bulky bottom ticker', () => {
     const mem = JSON.parse(
       readFileSync(resolve(REPO_ROOT, 'data/video-brand-memory.json'), 'utf-8')
     ) as { captions: { wordsPerChunk: number }; pacing: { transitionSec: number } };
-    assert.equal(mem.captions.wordsPerChunk, 2);
+    assert.equal(mem.captions.wordsPerChunk, 3);
     assert.ok(mem.pacing.transitionSec <= 0.22);
 
     const vdSrc = readFileSync(

@@ -20,7 +20,7 @@
     "sfxVolume": 0.17
   },
   "captions": {
-    "wordsPerChunk": 2,
+    "wordsPerChunk": 3,
     "highlightActiveWord": true,
     "uppercaseEmphasis": true
   },
@@ -30,11 +30,11 @@
     "alternatePanDirections": true
   },
   "styleRules": [
-    "Cortes ágiles cada 2.0-4.2s alternando fotografía limpia, placa tipográfica de impacto y datos clave.",
-    "Apertura de gancho visual limpia en ~2.2s seguida de placa titular cinética sobre fondo negro puro.",
-    "Rotar arquetipos de montaje (kinetic-viral, documentary-punch, editorial-flash) para evitar el mismo patrón fijo.",
-    "Lienzo respirable sin cajas pesadas ni cintillo inferior permanente: marca discreta en esquina y subtítulos de 1-2 palabras en blanco puro.",
-    "Mezcla broadcast a -14 LUFS con ducking automático y golpes sutiles en cambios de placa."
+    "Cortes ágiles fotográficos a todo color cada 2.5-4.4s sin placas negras de relleno ni pantallas grises.",
+    "Apertura de gancho visual a color con titular editorial superior limpio y rostro/sujeto protagonista visible.",
+    "Rotar arquetipos de montaje (kinetic-viral, documentary-punch, editorial-flash) variando cámara y transiciones.",
+    "Subtítulos en frases naturales de 2 a 3 palabras sin huérfanos en conjunciones ni preposiciones.",
+    "Mezcla broadcast a -14 LUFS con ducking automático."
   ],
   "feedbackLog": []
 }

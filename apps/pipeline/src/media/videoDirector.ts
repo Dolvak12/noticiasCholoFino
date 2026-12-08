@@ -233,8 +233,8 @@ export function buildDynamicBeatPlan(input: {
   const outroDur = Number(Math.max(mem.pacing.scene4MinSec || 3.0, input.outroDuration + 0.5).toFixed(2));
   const snapTr = Number(Math.min(0.22, Math.max(0.10, mem.pacing.transitionSec)).toFixed(2));
 
-  // Elegir secuencia de beats según arquetipo + duración real de locución
-  const longEnoughForExtra = bodyDur >= 21.0;
+  // Escaleta fotográfica a todo color (v6): elimina placas negras de relleno y secuencias en blanco y negro
+  const longEnoughForExtra = bodyDur >= 20.0;
   type ProtoBeat = {
     kind: BeatKind;
     weight: number;
@@ -250,50 +250,36 @@ export function buildDynamicBeatPlan(input: {
   const protoBody: ProtoBeat[] =
     style === 'editorial-flash'
       ? [
-          { kind: 'kinetic-title', weight: 1.0, minSec: 2.1, maxSec: 2.7, motion: 'static-punch', tr: 'fadeblack', trDur: snapTr, slot: 1 },
-          { kind: 'photo-hook', weight: 1.5, minSec: 2.8, maxSec: 4.4, motion: 'zoom-in', tr: 'slideleft', trDur: snapTr, slot: 1 },
-          { kind: 'kinetic-stat', weight: 0.9, minSec: 1.9, maxSec: 2.5, motion: 'static-punch', tr: 'fadeblack', trDur: snapTr, slot: 2 },
-          { kind: 'photo-clean', weight: 1.6, minSec: 2.8, maxSec: 4.4, motion: 'pan-left', tr: 'wipeleft', trDur: snapTr, slot: 2 },
-          { kind: 'photo-detail', weight: 1.5, minSec: 2.8, maxSec: 4.4, motion: 'zoom-out', tr: 'smoothleft', trDur: snapTr, slot: 3 },
+          { kind: 'photo-hook', weight: 1.35, minSec: 2.5, maxSec: 3.4, motion: 'zoom-in', tr: 'slideleft', trDur: snapTr, noirOpening: false, slot: 1 },
+          { kind: 'photo-clean', weight: 1.5, minSec: 2.6, maxSec: 4.4, motion: 'pan-left', tr: 'wipeleft', trDur: snapTr, slot: 2 },
+          { kind: 'photo-detail', weight: 1.45, minSec: 2.6, maxSec: 4.4, motion: 'zoom-out', tr: 'smoothleft', trDur: snapTr, slot: 3 },
+          { kind: 'photo-clean', weight: 1.45, minSec: 2.6, maxSec: 4.3, motion: 'pan-right', tr: 'fade', trDur: snapTr, slot: 1 },
+          { kind: 'photo-detail', weight: 1.4, minSec: 2.5, maxSec: 4.2, motion: 'zoom-in', tr: 'slideleft', trDur: snapTr, slot: 2 },
           ...(longEnoughForExtra
-            ? [
-                { kind: 'kinetic-context' as const, weight: 0.85, minSec: 1.8, maxSec: 2.4, motion: 'static-punch' as const, tr: 'fadewhite', trDur: 0.12, slot: 2 as const },
-                { kind: 'photo-clean' as const, weight: 1.3, minSec: 2.4, maxSec: 4.2, motion: 'pan-right' as const, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
-              ]
+            ? [{ kind: 'photo-clean' as const, weight: 1.35, minSec: 2.4, maxSec: 4.2, motion: 'zoom-out' as const, tr: 'smoothleft', trDur: snapTr, slot: 3 as const }]
             : []),
         ]
-      : [
-          {
-            kind: 'photo-hook',
-            weight: 1.0,
-            minSec: 2.0,
-            maxSec: 2.6,
-            motion: 'zoom-in',
-            tr: style === 'documentary-punch' ? 'fadewhite' : 'fadeblack',
-            trDur: 0.12,
-            noirOpening: style === 'documentary-punch',
-            slot: 1,
-          },
-          { kind: 'kinetic-title', weight: 1.05, minSec: 2.1, maxSec: 2.7, motion: 'static-punch', tr: 'fadeblack', trDur: snapTr, slot: 1 },
-          { kind: 'photo-clean', weight: 1.55, minSec: 2.8, maxSec: 4.3, motion: h % 2 === 0 ? 'pan-left' : 'pan-right', tr: 'slideleft', trDur: snapTr, slot: 2 },
-          {
-            kind: input.hasStatCard ? 'kinetic-stat' : 'kinetic-context',
-            weight: 0.9,
-            minSec: 1.8,
-            maxSec: 2.4,
-            motion: 'static-punch',
-            tr: 'fadeblack',
-            trDur: snapTr,
-            slot: 2,
-          },
-          { kind: 'photo-clean', weight: 1.55, minSec: 2.8, maxSec: 4.3, motion: 'zoom-out', tr: 'wipeleft', trDur: snapTr, slot: 3 },
-          ...(longEnoughForExtra
-            ? [
-                { kind: 'kinetic-context' as const, weight: 0.85, minSec: 1.8, maxSec: 2.4, motion: 'static-punch' as const, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
-                { kind: 'photo-detail' as const, weight: 1.4, minSec: 2.6, maxSec: 4.4, motion: (h % 2 === 0 ? 'pan-right' : 'zoom-in') as BeatMotion, tr: 'fadeblack', trDur: snapTr, slot: 1 as const },
-              ]
-            : []),
-        ];
+      : style === 'documentary-punch'
+        ? [
+            { kind: 'photo-hook', weight: 1.35, minSec: 2.5, maxSec: 3.4, motion: 'zoom-in', tr: 'fade', trDur: snapTr, noirOpening: false, slot: 1 },
+            { kind: 'photo-detail', weight: 1.5, minSec: 2.6, maxSec: 4.4, motion: 'pan-right', tr: 'smoothleft', trDur: snapTr, slot: 2 },
+            { kind: 'photo-clean', weight: 1.5, minSec: 2.6, maxSec: 4.4, motion: 'zoom-out', tr: 'slideleft', trDur: snapTr, slot: 3 },
+            { kind: 'photo-clean', weight: 1.4, minSec: 2.5, maxSec: 4.3, motion: 'pan-left', tr: 'wipeleft', trDur: snapTr, slot: 2 },
+            { kind: 'photo-detail', weight: 1.4, minSec: 2.5, maxSec: 4.2, motion: 'zoom-in', tr: 'fade', trDur: snapTr, slot: 1 },
+            ...(longEnoughForExtra
+              ? [{ kind: 'photo-clean' as const, weight: 1.35, minSec: 2.4, maxSec: 4.2, motion: 'pan-right' as const, tr: 'slideleft', trDur: snapTr, slot: 3 as const }]
+              : []),
+          ]
+        : [
+            { kind: 'photo-hook', weight: 1.35, minSec: 2.5, maxSec: 3.4, motion: 'zoom-in', tr: 'smoothleft', trDur: snapTr, noirOpening: false, slot: 1 },
+            { kind: 'photo-clean', weight: 1.5, minSec: 2.6, maxSec: 4.4, motion: h % 2 === 0 ? 'pan-left' : 'pan-right', tr: 'slideleft', trDur: snapTr, slot: 2 },
+            { kind: 'photo-clean', weight: 1.5, minSec: 2.6, maxSec: 4.4, motion: 'zoom-out', tr: 'wipeleft', trDur: snapTr, slot: 3 },
+            { kind: 'photo-detail', weight: 1.45, minSec: 2.6, maxSec: 4.3, motion: h % 2 === 0 ? 'pan-right' : 'pan-left', tr: 'fade', trDur: snapTr, slot: 1 },
+            { kind: 'photo-clean', weight: 1.4, minSec: 2.5, maxSec: 4.2, motion: 'zoom-in', tr: 'smoothleft', trDur: snapTr, slot: 2 },
+            ...(longEnoughForExtra
+              ? [{ kind: 'photo-detail' as const, weight: 1.35, minSec: 2.4, maxSec: 4.2, motion: 'zoom-out' as const, tr: 'fade', trDur: snapTr, slot: 3 as const }]
+              : []),
+          ];
 
   const totalOverlapBody = protoBody.slice(0, -1).reduce((acc, b) => acc + b.trDur, 0) + snapTr;
   const targetSum = bodyDur + totalOverlapBody;

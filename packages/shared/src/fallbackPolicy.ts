@@ -1,15 +1,18 @@
-export const DEFAULT_OUTBOX_GRACE_MS = 45 * 60 * 1000;
+export const DEFAULT_OUTBOX_GRACE_MS = 180 * 60 * 1000;
+export const DEFAULT_VIDEO_OUTBOX_GRACE_MS = 360 * 60 * 1000;
 
 export interface OutboxFallbackEntry {
   slug: string;
   status?: string;
+  mode?: string;
+  lastError?: string;
   createdAt?: string;
   updatedAt?: string;
 }
 
 /**
- * Evita que el lector RSS de respaldo (Nivel 2) republica una noticia ya despachada
- * o en proceso reciente dentro del outbox de Nivel 1 (evita duplicados a los ~80s).
+ * Evita que el lector RSS de respaldo (Nivel 2) republique una noticia ya despachada,
+ * en proceso dentro de la ventana de gracia (3h posts / 6h videos) o marcada como duplicada.
  */
 export function isSuppressedByActiveOutbox(
   slug: string,
@@ -30,9 +33,14 @@ export function isSuppressedByActiveOutbox(
     ) {
       return true;
     }
+    if (status === 'failed' && /duplicate|already-posted/i.test(String(item.lastError || ''))) {
+      return true;
+    }
     if (status === 'pending') {
+      const effectiveGraceMs =
+        item.mode === 'video' ? Math.max(graceMs, DEFAULT_VIDEO_OUTBOX_GRACE_MS) : graceMs;
       const ts = Date.parse(String(item.createdAt || item.updatedAt || ''));
-      if (Number.isFinite(ts) && nowMs - ts < graceMs) {
+      if (Number.isFinite(ts) && nowMs - ts < effectiveGraceMs) {
         return true;
       }
     }

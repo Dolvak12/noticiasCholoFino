@@ -32,3 +32,55 @@ export function sortOutboxForDispatch<T extends { createdAt: string }>(items: T[
     return msB - msA;
   });
 }
+
+const IN_FLIGHT_STATUSES = new Set(['posted_needs_comment', 'posted_needs_story']);
+const DISPATCHED_STATUSES = new Set(['done', 'posted_needs_comment', 'posted_needs_story']);
+
+/**
+ * Evita inanición de videos en corridas `--limit=2` (donde el carrusel se encola 3-4 min después del video)
+ * y garantiza alternancia 1:1 (Video -> Post/Carrusel -> Video) al despachar `outbox.json`.
+ */
+export function selectOutboxDispatchOrder<
+  T extends { createdAt: string; updatedAt?: string; status?: string; mode?: string },
+>(items: T[]): T[] {
+  const byNewest = sortOutboxForDispatch(items);
+  const inFlight: T[] = [];
+  const pending: T[] = [];
+  const rest: T[] = [];
+
+  for (const item of byNewest) {
+    const st = String(item.status || '');
+    if (IN_FLIGHT_STATUSES.has(st)) {
+      inFlight.push(item);
+    } else if (st === 'pending') {
+      pending.push(item);
+    } else {
+      rest.push(item);
+    }
+  }
+
+  if (pending.length <= 1) {
+    return [...inFlight, ...pending, ...rest];
+  }
+
+  const pendingVideos = pending.filter((p) => p.mode === 'video');
+  const pendingPosts = pending.filter((p) => p.mode !== 'video');
+  if (pendingVideos.length === 0 || pendingPosts.length === 0) {
+    return [...inFlight, ...pending, ...rest];
+  }
+
+  const latestDispatched = [...items]
+    .filter((i) => DISPATCHED_STATUSES.has(String(i.status || '')))
+    .sort((a, b) => {
+      const msA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
+      const msB = Date.parse(b.updatedAt || b.createdAt || '') || 0;
+      return msB - msA;
+    })[0];
+
+  const lastDispatchedWasVideo = latestDispatched?.mode === 'video';
+  const orderedPending = lastDispatchedWasVideo
+    ? [...pendingPosts, ...pendingVideos]
+    : [...pendingVideos, ...pendingPosts];
+
+  return [...inFlight, ...orderedPending, ...rest];
+}

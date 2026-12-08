@@ -43,6 +43,7 @@ tags:
   - azuay
 featured: true
 readingMinutes: 2
+fbPublished: true
 ---
 
 La alcaldesa subrogante de Cuenca, Marisol Peñaloza, efectuó un recorrido por el recinto Estero Piedras, ubicado en la parroquia rural Molleturo, para verificar la situación de las familias damnificadas por el desbordamiento de un río.

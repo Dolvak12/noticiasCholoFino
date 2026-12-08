@@ -48,6 +48,10 @@ count_published_today_ec() {
   node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const today=fmt.format(new Date());let n=0;for(const x of d){if(!x)continue;const raw=typeof x.publishedAt==='string'?x.publishedAt.trim():'';if(raw){const dt=new Date(raw);if(!Number.isNaN(dt.getTime())){if(fmt.format(dt)===today)n++;continue}}if(typeof x.slug==='string'&&x.slug.startsWith(today+'-'))n++}console.log(n)}catch{console.log(0)}" 2>/dev/null || echo 0
 }
 
+should_run_video_cycle() {
+  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));const arr=(Array.isArray(d)?d:[]).filter(x=>x&&x.status!=='failed');const now=Date.now();const hasPendingVid=arr.some(x=>x.status==='pending'&&x.mode==='video'&&Number.isFinite(Date.parse(x.createdAt||''))&&(now-Date.parse(x.createdAt))<6*3600000);if(hasPendingVid){console.log(0);process.exit(0)}arr.sort((a,b)=>(Date.parse(b.createdAt||'')||0)-(Date.parse(a.createdAt||'')||0));const top=arr[0];console.log(!top||top.mode!=='video'?1:0)}catch{console.log(process.argv[1]==='0'?1:0)}" "${LAST_WAS_VIDEO:-0}" 2>/dev/null || { [ "${LAST_WAS_VIDEO:-0}" -eq 0 ] && echo 1 || echo 0; }
+}
+
 while true; do
   if [ -n "${GITHUB_TOKEN:-}" ]; then
     OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
@@ -90,12 +94,6 @@ while true; do
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
   echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
 
-  # Horarios pico audiovisuales en Ecuador: 07-08h, 12-13h y 18-21h (nunca dos videos seguidos)
-  IS_PEAK_VIDEO=0
-  if [ "$HOUR" -eq 7 ] || [ "$HOUR" -eq 8 ] || [ "$HOUR" -eq 12 ] || [ "$HOUR" -eq 13 ] || [ "$HOUR" -ge 18 ]; then
-    IS_PEAK_VIDEO=1
-  fi
-
   MAX_DAILY="${MAX_DAILY_ARTICLES:-14}"
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
   PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-4)/19)*m))))" 2>/dev/null || echo 0)
@@ -105,10 +103,14 @@ while true; do
     echo "Modo pico/recuperacion: ampliando corrida a --limit=2 (${PRE_PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${PRE_TARGET_BY_HOUR})."
   fi
 
+  # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
   VIDEO_PUBLISHED_THIS_CYCLE=0
-  if [ "$LAST_WAS_VIDEO" -eq 0 ] && { [ "$IS_PEAK_VIDEO" -eq 1 ] || [ $((CYCLE_COUNT % 2)) -eq 1 ]; }; then
+  WANT_VIDEO=$(should_run_video_cycle)
+  if [ "$WANT_VIDEO" -eq 1 ]; then
     DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
-    LAST_WAS_VIDEO=1
+    if [ "$VIDEO_PUBLISHED_THIS_CYCLE" -eq 1 ]; then
+      LAST_WAS_VIDEO=1
+    fi
   else
     DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" || echo "WARN: pipeline:run devolvio error"
     LAST_WAS_VIDEO=0
@@ -131,7 +133,9 @@ while true; do
 
   CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
-  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/editorial-queue.json 2>/dev/null || true
+  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/editorial-queue.json; do
+    [ -e "$p" ] && git add -- "$p" || true
+  done
   if ! git diff --staged --quiet; then
     CYCLE_PUBLISHED=1
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
@@ -142,7 +146,9 @@ while true; do
 
   # Despachar Outbox después de subir a GitHub: espera HTTP 200 real en Vercel antes de publicar en FB + 1er comentario garantizado
   npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
-  git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
+  for p in apps/web/src/content/news data/outbox.json; do
+    [ -e "$p" ] && git add -- "$p" || true
+  done
   if ! git diff --staged --quiet; then
     git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
     push_main_safe "outbox" || true
@@ -155,7 +161,7 @@ while true; do
     fi
     echo "Publicando Pulso Ciudadano de Cuenca ($TODAY)..."
     npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
-    git add data/pulse-state.json 2>/dev/null || true
+    [ -e data/pulse-state.json ] && git add data/pulse-state.json || true
     if ! git diff --staged --quiet; then
       git commit -m "chore(worker-l1): registrar pulso ciudadano" || true
       push_main_safe "pulso" || true
@@ -169,7 +175,7 @@ while true; do
     fi
     echo "Generando y subiendo Cuenca en 60 segundos ($TODAY)..."
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
-    git add data/digest-state.json 2>/dev/null || true
+    [ -e data/digest-state.json ] && git add data/digest-state.json || true
     if ! git diff --staged --quiet; then
       git commit -m "chore(worker-l1): registrar resumen diario" || true
       push_main_safe "digest" || true

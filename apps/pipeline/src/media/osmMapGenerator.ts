@@ -135,12 +135,21 @@ export function buildGeocodeQueryCandidates(locationQuery: string): string[] {
   return candidates;
 }
 
-function lookupOfflineEcuadorCoord(locationQuery: string): GeocodedCuencaLocation | null {
-  const norm = normalizeGeoText(locationQuery);
+export function lookupOfflineEcuadorCoord(locationQuery: string): GeocodedCuencaLocation | null {
+  const norm = normalizeGeoText(locationQuery).replace(
+    /\b(?:cristian|alcalde(?:\s+de\s+cuenca)?|exalcalde|doctor|dr\.?)\s+zamora\b/g,
+    ' persona_omitida '
+  );
   if (!norm) return null;
 
   const keys = Object.keys(ECUADOR_KNOWN_COORDS).sort((a, b) => b.length - a.length);
   for (const key of keys) {
+    if (
+      key === 'zamora' &&
+      !/\b(?:zamora chinchipe|provincia de zamora|ciudad de zamora|canton zamora|en zamora)\b/.test(norm)
+    ) {
+      continue;
+    }
     const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i');
     if (re.test(norm)) {

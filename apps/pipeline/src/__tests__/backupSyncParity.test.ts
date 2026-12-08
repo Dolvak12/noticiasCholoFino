@@ -68,15 +68,18 @@ describe('PR #16 · Backup Sync Parity & Duplicate Suppression', () => {
     }
   });
 
-  it('suppresses done, in-flight, and fresh pending outbox slugs while allowing failed, stale pending, and missing slugs', () => {
+  it('suppresses done, in-flight, active pending (3h post / 6h video), and manual duplicates while allowing stale pending', () => {
     const now = Date.parse('2026-12-06T20:00:00Z');
     const outbox = [
       { slug: 'done-slug', status: 'done', createdAt: '2026-12-06T19:00:00Z' },
       { slug: 'story-slug', status: 'posted_needs_story', createdAt: '2026-12-06T19:50:00Z' },
       { slug: 'comment-slug', status: 'posted_needs_comment', createdAt: '2026-12-06T19:55:00Z' },
-      { slug: 'fresh-pending-slug', status: 'pending', createdAt: '2026-12-06T19:30:00Z' },
-      { slug: 'stale-pending-slug', status: 'pending', createdAt: '2026-12-06T19:00:00Z' },
-      { slug: 'failed-slug', status: 'failed', createdAt: '2026-12-06T19:50:00Z' },
+      { slug: 'fresh-pending-slug', status: 'pending', mode: 'carousel', createdAt: '2026-12-06T18:00:00Z' },
+      { slug: 'stale-pending-slug', status: 'pending', mode: 'carousel', createdAt: '2026-12-06T16:30:00Z' },
+      { slug: 'active-video-pending-slug', status: 'pending', mode: 'video', createdAt: '2026-12-06T16:00:00Z' },
+      { slug: 'stale-video-pending-slug', status: 'pending', mode: 'video', createdAt: '2026-12-06T13:00:00Z' },
+      { slug: 'dup-failed-slug', status: 'failed', lastError: 'duplicate-manual', createdAt: '2026-12-06T19:50:00Z' },
+      { slug: 'failed-slug', status: 'failed', lastError: 'post-not-published', createdAt: '2026-12-06T19:50:00Z' },
     ];
 
     assert.equal(isSuppressedByActiveOutbox('done-slug', outbox, now), true);
@@ -84,6 +87,9 @@ describe('PR #16 · Backup Sync Parity & Duplicate Suppression', () => {
     assert.equal(isSuppressedByActiveOutbox('comment-slug', outbox, now), true);
     assert.equal(isSuppressedByActiveOutbox('fresh-pending-slug', outbox, now), true);
     assert.equal(isSuppressedByActiveOutbox('stale-pending-slug', outbox, now), false);
+    assert.equal(isSuppressedByActiveOutbox('active-video-pending-slug', outbox, now), true);
+    assert.equal(isSuppressedByActiveOutbox('stale-video-pending-slug', outbox, now), false);
+    assert.equal(isSuppressedByActiveOutbox('dup-failed-slug', outbox, now), true);
     assert.equal(isSuppressedByActiveOutbox('failed-slug', outbox, now), false);
     assert.equal(isSuppressedByActiveOutbox('unknown-slug', outbox, now), false);
   });

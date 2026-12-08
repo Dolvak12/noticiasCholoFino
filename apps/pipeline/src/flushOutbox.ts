@@ -16,7 +16,7 @@ import {
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
-import { getOutboxMaxAgeMs, sortOutboxForDispatch } from './publish/outboxPolicy.js';
+import { getOutboxMaxAgeMs, selectOutboxDispatchOrder } from './publish/outboxPolicy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -71,7 +71,7 @@ async function main() {
   let changed = false;
   let publishedNewPostThisRun = false;
 
-  for (const item of sortOutboxForDispatch(items)) {
+  for (const item of selectOutboxDispatchOrder(items)) {
     if (item.status === 'done' || item.status === 'failed') continue;
     const maxAgeMs = getOutboxMaxAgeMs(item.title);
     const ageMs = nowMs - new Date(item.createdAt).getTime();

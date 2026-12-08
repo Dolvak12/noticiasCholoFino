@@ -243,7 +243,7 @@ describe('Zero-Bypass Image Funnel & Video Engine v3 Upgrades', () => {
     );
 
     const vgSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
-    assert.ok(vgSrc.includes('outro-v2-'));
+    assert.ok(vgSrc.includes('outro-v3-') || vgSrc.includes('outro-v2-'));
     assert.ok(vgSrc.includes('centerDataCard'));
     assert.equal(vgSrc.includes("resolve(ASSETS_DIR, `outro-cholofino-"), false);
   });

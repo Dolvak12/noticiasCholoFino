@@ -1,0 +1,161 @@
+[
+  {
+    "id": "catedral-nueva",
+    "file": "catedral-nueva-cuenca.jpg",
+    "topics": [
+      "catedral",
+      "cultura",
+      "centro",
+      "turismo",
+      "navidad",
+      "faroles",
+      "nino viajero"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Cayambe, CC BY-SA 3.0)",
+    "sourceTitle": "File:Cuenca Ecuador Catedral Nueva 01.jpg",
+    "width": 1280,
+    "height": 1138
+  },
+  {
+    "id": "rio-tomebamba",
+    "file": "rio-tomebamba-cuenca.jpg",
+    "topics": [
+      "rio",
+      "tomebamba",
+      "agua",
+      "lluvia",
+      "etapa",
+      "desbordamiento",
+      "barranco",
+      "sustag"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Photography, Scan and postprocessing by Hubertl, CC BY-SA 4.0)",
+    "sourceTitle": "File:B1 Iglesia Todos Santos, Cuenca, Ecuador 034 Rio Tomebamba.jpg",
+    "width": 1280,
+    "height": 841
+  },
+  {
+    "id": "cajas-agua",
+    "file": "cajas-agua-azuay.jpg",
+    "topics": [
+      "agua",
+      "sustag",
+      "etapa",
+      "potable",
+      "lluvia",
+      "cajas",
+      "azuay",
+      "emergencia",
+      "energia",
+      "mazar"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (amalavida.tv from Ecuador, CC BY-SA 2.0)",
+    "sourceTitle": "File:Ama la Vida - Flickr - AR PN ANDES CUENCA RESERVAS CAJAS LAGUNA TOREADORA 166 (14584742770) (2).jpg",
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "id": "estadio-cuenca",
+    "file": "estadio-cuenca.jpg",
+    "topics": [
+      "deportivo cuenca",
+      "estadio",
+      "futbol",
+      "deportes",
+      "gol",
+      "torneo"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Qenknorojo, CC BY-SA 4.0)",
+    "sourceTitle": "File:Estadiocuenca.JPG",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": "panoramica-turi",
+    "file": "panoramica-cuenca-turi.jpg",
+    "topics": [
+      "turi",
+      "cuenca",
+      "azuay",
+      "ciudad",
+      "panoramica",
+      "actualidad",
+      "economia"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0)",
+    "sourceTitle": "File:Vista de parroquia Huayna Cápac y Yanuncay desde Turi.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": "centro-historico",
+    "file": "centro-historico-cuenca.jpg",
+    "topics": [
+      "centro historico",
+      "alcaldia",
+      "calle",
+      "ciudad",
+      "cuenca",
+      "comercio",
+      "actualidad"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0)",
+    "sourceTitle": "File:Calle Larga at night.jpg",
+    "width": 1280,
+    "height": 960
+  },
+  {
+    "id": "tranvia-cuenca",
+    "file": "tranvia-cuenca.jpg",
+    "topics": [
+      "tranvia",
+      "movilidad",
+      "emov",
+      "trafico",
+      "transporte",
+      "bus",
+      "via",
+      "avenida"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Jfbeltranr, CC BY-SA 4.0)",
+    "sourceTitle": "File:Tranvía de Cuenca 01.jpg",
+    "width": 1146,
+    "height": 797
+  },
+  {
+    "id": "parque-calderon",
+    "file": "parque-calderon-cuenca.jpg",
+    "topics": [
+      "parque calderon",
+      "alcaldia",
+      "concejo",
+      "politica",
+      "municipio",
+      "plaza",
+      "centro"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Martín Vasco, CC BY-SA 4.0)",
+    "sourceTitle": "File:Cupolas of the New Cathedral of Cuenca on a cloudy day.jpg",
+    "width": 964,
+    "height": 1280
+  },
+  {
+    "id": "puente-roto-barranco",
+    "file": "puente-roto-cuenca.jpg",
+    "topics": [
+      "barranco",
+      "puente",
+      "rio",
+      "tomebamba",
+      "cuenca",
+      "ciudad",
+      "movilidad",
+      "cultura",
+      "agua"
+    ],
+    "creditLabel": "Archivo Cuenca · Wikimedia Commons (Flickr user obvio171, CC BY-SA 2.0)",
+    "sourceTitle": "File:Ao longo do Tomebamba.jpg",
+    "width": 1280,
+    "height": 960
+  }
+]

@@ -88,7 +88,7 @@ function readPixabayCache(cachePath: string): PixabayCacheStore {
 }
 
 const OFF_TOPIC_STOCK_TAGS_RE =
-  /\b(bird|hummingbird|colibri|parrot|eagle|owl|horse|stallion|pony|cow|cattle|dog|cat|puppy|kitten|animal|wildlife|insect|butterfly|spider|flower|rose|church|altar|crucifix|cemetery|skull|skeleton|antique|candlestick|museum|cartoon|illustration|vector|drawing)\b/i;
+  /\b(bird|hummingbird|colibri|parrot|eagle|owl|horse|stallion|pony|cow|cattle|dog|cat|puppy|kitten|animal|wildlife|insect|butterfly|spider|flower|rose|church|altar|crucifix|cemetery|skull|skeleton|antique|candlestick|museum|cartoon|illustration|vector|drawing|cloud|clouds|cumulus|skyscraper|highrise|manhattan|dubai|new york|paris|london|tokyo|europe|empty office|office desk|desk|chair|conference room|roundabout|aerial roundabout|alley|cafe|restaurant|black and white|monochrome|abstract|bokeh|particles|galaxy|space)\b/i;
 
 const ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE =
   /(animal|mascota|perro|gato|caballo|ganado|ave|pajaro|colibri|fauna|biodivers|ecolog|zoo|veterin|iglesia|catedral|misa|cristo|virgen|nino viajero|semana santa|museo|reliquia|reino animal)/i;

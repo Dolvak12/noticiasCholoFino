@@ -19,7 +19,7 @@ import {
   type QueuedEditorialItem,
 } from './store/editorialQueue.js';
 import { createLLMProvider } from './ai/provider.js';
-import { paraphraseArticle } from './ai/paraphraser.js';
+import { paraphraseArticle, type RewrittenArticle } from './ai/paraphraser.js';
 import {
   evaluateEditorialGuard,
   isCuencaAzuayOrHighImpact,
@@ -52,6 +52,33 @@ const REPO_ROOT = resolve(__dirname, '../../..');
 dotenv.config({ path: resolve(REPO_ROOT, '.env') });
 dotenv.config();
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
+
+export function resolveVideoScriptForRun(
+  rewritten: Pick<
+    RewrittenArticle,
+    'title' | 'summary' | 'keyPoints' | 'zone' | 'category' | 'videoScript'
+  >
+): NonNullable<RewrittenArticle['videoScript']> {
+  if (rewritten.videoScript && rewritten.videoScript.narration?.trim()) {
+    return rewritten.videoScript;
+  }
+  const points = (rewritten.keyPoints || []).slice(0, 2).join('. ');
+  let narrationRaw = `${rewritten.title}. ${rewritten.summary}${points ? ` ${points}` : ''}`.trim();
+  if (narrationRaw.length < 80) {
+    narrationRaw = `${narrationRaw} Mantente informado en Cholofino Noticias Cuenca.`.trim();
+  }
+  return {
+    hook: rewritten.title.slice(0, 95),
+    coverTitle: rewritten.title.slice(0, 44).toUpperCase(),
+    closingQuestion: `¿Cómo ves esta situación en ${rewritten.zone}? Cuéntanos en comentarios.`,
+    narration: narrationRaw.slice(0, 880),
+    visualQueries: [
+      `${rewritten.zone} ecuador`,
+      rewritten.category,
+      `cuenca ecuador ${rewritten.category}`,
+    ],
+  };
+}
 
 function parseCliArgs(argv: string[]) {
   const dryRun = argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
@@ -304,58 +331,63 @@ async function main() {
       }
 
       // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video)
-      if (args.withVideo && publishedCount === 0 && rewritten.videoScript) {
-        const videoRes = await generateNewsVideo({
-          repoRoot: REPO_ROOT,
-          webPublicDir: WEB_PUBLIC_DIR,
-          slug,
-          title: rewritten.title,
-          hook: rewritten.videoScript.hook,
-          coverTitle: rewritten.videoScript.coverTitle,
-          closingQuestion: rewritten.videoScript.closingQuestion,
-          narration: rewritten.videoScript.narration,
-          visualQueries: rewritten.videoScript.visualQueries,
-          keyPoints: rewritten.keyPoints,
-          factBox: rewritten.factBox,
-          categoryLabel,
-          zone: rewritten.zone,
-          badge: rewritten.badge,
-          sourceName: combinedSourceLabel,
-          primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
-          secondaryPhotoPath: visuals.secondaryPhotoPath,
-          tertiaryPhotoPath: visuals.tertiaryPhotoPath,
-          featuredPerson: visuals.featuredPerson,
-          locationLabel: visuals.locationLabel,
-          allowThematicBroll: visuals.allowThematicBroll,
-          safeIncidentMode: isSafeIncidentMapOnlyStory(
-            rewritten.title,
-            rewritten.category,
-            rewritten.summary
-          ),
-          primaryIsTextPlate: visuals.primaryIsTextPlate,
-        });
-        generatedVideoPath = videoRes.videoAbsolutePath;
-        console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
-
-        if (!args.skipFb && !args.deferSocial && !fbCooldownActive) {
-          const fbVid = await publishVideoToFacebookPage({
-            videoPath: videoRes.videoAbsolutePath,
+      if (args.withVideo && publishedCount === 0) {
+        const activeVideoScript = resolveVideoScriptForRun(rewritten);
+        try {
+          const videoRes = await generateNewsVideo({
+            repoRoot: REPO_ROOT,
+            webPublicDir: WEB_PUBLIC_DIR,
+            slug,
             title: rewritten.title,
-            description: rewritten.fbCaption,
-            articleUrl,
-            tags: rewritten.tags,
-            category: categoryLabel,
+            hook: activeVideoScript.hook,
+            coverTitle: activeVideoScript.coverTitle,
+            closingQuestion: activeVideoScript.closingQuestion,
+            narration: activeVideoScript.narration,
+            visualQueries: activeVideoScript.visualQueries,
+            keyPoints: rewritten.keyPoints,
+            factBox: rewritten.factBox,
+            categoryLabel,
             zone: rewritten.zone,
-            dryRun: false,
+            badge: rewritten.badge,
+            sourceName: combinedSourceLabel,
+            primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
+            secondaryPhotoPath: visuals.secondaryPhotoPath,
+            tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+            featuredPerson: visuals.featuredPerson,
+            locationLabel: visuals.locationLabel,
+            allowThematicBroll: visuals.allowThematicBroll,
+            safeIncidentMode: isSafeIncidentMapOnlyStory(
+              rewritten.title,
+              rewritten.category,
+              rewritten.summary
+            ),
+            primaryIsTextPlate: visuals.primaryIsTextPlate,
           });
-          fbPostId = fbVid.videoId;
-          facebookVideoUrl = fbVid.videoUrl;
-          videoPublishedSocial = fbVid.published;
-          if (fbVid.published) {
-            console.log(`[Facebook Video] Publicado ${fbVid.videoUrl || fbVid.hostedAssetUrl}`);
-          } else {
-            console.log('[Facebook Video] Sin ZAPIER_VIDEO_WEBHOOK_URL ni FB_PAGE_TOKEN; video guardado en local.');
+          generatedVideoPath = videoRes.videoAbsolutePath;
+          console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
+
+          if (!args.skipFb && !args.deferSocial && !fbCooldownActive) {
+            const fbVid = await publishVideoToFacebookPage({
+              videoPath: videoRes.videoAbsolutePath,
+              title: rewritten.title,
+              description: rewritten.fbCaption,
+              articleUrl,
+              tags: rewritten.tags,
+              category: categoryLabel,
+              zone: rewritten.zone,
+              dryRun: false,
+            });
+            fbPostId = fbVid.videoId;
+            facebookVideoUrl = fbVid.videoUrl;
+            videoPublishedSocial = fbVid.published;
+            if (fbVid.published) {
+              console.log(`[Facebook Video] Publicado ${fbVid.videoUrl || fbVid.hostedAssetUrl}`);
+            } else {
+              console.log('[Facebook Video] Sin ZAPIER_VIDEO_WEBHOOK_URL ni FB_PAGE_TOKEN; video guardado en local.');
+            }
           }
+        } catch (videoErr) {
+          console.error(`[Video] Error generando MP4 (${slug}):`, (videoErr as Error).message);
         }
       }
 
@@ -606,7 +638,12 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error('Fallo fatal del pipeline:', err);
-  process.exit(1);
-});
+const isDirectEntry =
+  Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+
+if (isDirectEntry) {
+  main().catch((err) => {
+    console.error('Fallo fatal del pipeline:', err);
+    process.exit(1);
+  });
+}

@@ -713,6 +713,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return w.replace(/\{|\}/g, '').toUpperCase();
   }
 
+  const SPANISH_DANGLING_TAIL_RE =
+    /^(?:de|del|la|el|los|las|un|una|unos|unas|en|a|al|y|e|o|u|que|por|para|con|sin|su|sus|se|lo|le|les|desde|hacia|entre|tras)$/i;
+
   function emitViralCleanChunk(
     words: string[],
     wordRanges: Array<{ start: number; end: number }>
@@ -760,7 +763,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           const take: typeof timed = [timed[idx]];
           const endsSentence = /[.!?…]$/.test(timed[idx].word);
           if (!endsSentence && chunkStep > 1 && idx + 1 < timed.length) {
-            take.push(...timed.slice(idx + 1, idx + chunkStep));
+            for (let k = idx + 1; k < Math.min(timed.length, idx + chunkStep); k++) {
+              take.push(timed[k]);
+              if (/[.!?…]$/.test(timed[k].word)) break;
+            }
+          }
+          const lastTok = take[take.length - 1];
+          const tailPlain = lastTok.word.replace(/[^\p{L}\p{N}]/gu, '');
+          if (!/[.!?…,;:]$/.test(lastTok.word) && SPANISH_DANGLING_TAIL_RE.test(tailPlain)) {
+            const nextIdx = idx + take.length;
+            const nextTok = timed[nextIdx];
+            if (nextTok && take.length < 4) {
+              take.push(nextTok);
+            } else if (take.length >= 2) {
+              take.pop();
+            }
           }
           emitViralCleanChunk(
             take.map((c) => c.word),
@@ -786,9 +803,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const usableDuration = Math.max(0.8, seg.end - seg.start);
     let cursor = seg.start;
 
-    for (let i = 0; i < rawWords.length; i += chunkStep) {
-      const chunkWords = rawWords.slice(i, i + chunkStep);
-      const chunkWeights = weights.slice(i, i + chunkStep);
+    let i = 0;
+    while (i < rawWords.length) {
+      const chunkRawWords = rawWords.slice(i, i + chunkStep);
+      const chunkRawWeights = weights.slice(i, i + chunkStep);
+      let chunkLen = chunkRawWords.length;
+      const tailPlain = chunkRawWords[chunkLen - 1]?.replace(/[^\p{L}\p{N}]/gu, '') || '';
+      if (
+        chunkLen > 0 &&
+        !/[.!?…,;:]$/.test(chunkRawWords[chunkLen - 1]) &&
+        SPANISH_DANGLING_TAIL_RE.test(tailPlain)
+      ) {
+        if (i + chunkLen < rawWords.length && chunkLen < 4) {
+          chunkLen += 1;
+        } else if (chunkLen >= 2) {
+          chunkLen -= 1;
+        }
+      }
+      const chunkWords = rawWords.slice(i, i + chunkLen);
+      const chunkWeights = weights.slice(i, i + chunkLen);
+      i += chunkLen;
       const chunkWeight = chunkWeights.reduce((a, b) => a + b, 0);
       const chunkDur = (chunkWeight / totalWeight) * usableDuration;
       const start = cursor;
@@ -2011,10 +2045,12 @@ export async function renderPhotoCleanOverlayPng(input: {
   logoSmallUri: string;
   cornerTag?: string;
   lowerTag?: string;
+  headlineLines?: string[];
   centerDataCard?: { eyebrow: string; headline: string };
   tpl: VideoTemplateSpec;
   fonts: LoadedFonts;
 }): Promise<void> {
+  const hasHeadline = Boolean(input.headlineLines && input.headlineLines.length > 0);
   await renderSatoriPng(
     {
       type: 'div',
@@ -2025,8 +2061,9 @@ export async function renderPhotoCleanOverlayPng(input: {
           display: 'flex',
           flexDirection: 'column',
           fontFamily: 'Outfit',
-          background:
-            'linear-gradient(180deg, rgba(4,6,10,1) 0%, rgba(4,6,10,0.98) 8.2%, rgba(4,6,10,0.0) 18%, rgba(4,6,10,0.0) 70%, rgba(4,6,10,0.68) 100%)',
+          background: hasHeadline
+            ? 'linear-gradient(180deg, rgba(4,6,10,0.92) 0%, rgba(4,6,10,0.72) 24%, rgba(4,6,10,0.0) 40%, rgba(4,6,10,0.0) 70%, rgba(4,6,10,0.74) 100%)'
+            : 'linear-gradient(180deg, rgba(4,6,10,1) 0%, rgba(4,6,10,0.98) 8.2%, rgba(4,6,10,0.0) 18%, rgba(4,6,10,0.0) 70%, rgba(4,6,10,0.68) 100%)',
         },
         children: [
           {
@@ -2042,7 +2079,56 @@ export async function renderPhotoCleanOverlayPng(input: {
                 marginLeft: '48px',
               },
               children: [
-                cornerBrandOverlay(input.logoSmallUri, input.cornerTag),
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '22px',
+                    },
+                    children: [
+                      cornerBrandOverlay(input.logoSmallUri, input.cornerTag),
+                      ...(hasHeadline && input.headlineLines
+                        ? [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  alignItems: 'flex-start',
+                                  gap: '8px',
+                                  marginTop: '12px',
+                                  maxWidth: '940px',
+                                },
+                                children: input.headlineLines.slice(0, 3).map((line, lineIdx) => ({
+                                  type: 'div',
+                                  props: {
+                                    style: {
+                                      display: 'flex',
+                                      fontFamily: 'Outfit',
+                                      fontSize: line.length > 20 ? '42px' : line.length > 14 ? '48px' : '54px',
+                                      fontWeight: 900,
+                                      lineHeight: 1.05,
+                                      letterSpacing: '-0.02em',
+                                      color: lineIdx === 0 ? '#FFFFFF' : '#FACC15',
+                                      backgroundColor:
+                                        lineIdx === 0 ? input.tpl.primary : 'rgba(8, 13, 26, 0.88)',
+                                      padding: '8px 18px',
+                                      borderRadius: '10px',
+                                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
+                                    },
+                                    children: cleanSatoriText(line),
+                                  },
+                                })),
+                              },
+                            },
+                          ]
+                        : []),
+                    ],
+                  },
+                },
                 input.centerDataCard
                   ? {
                       type: 'div',
@@ -2749,10 +2835,19 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
   const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
 
+  const normBrollHaystack = `${input.title} ${input.categoryLabel} ${input.locationLabel || ''}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const isCivicOrPoliticalStory =
+    /(politica|alcald|concejo|asamblea|tce|tribunal|elector|eleccion|renuncia|sucesion|revolucion ciudadana|fiscalia|juez|contralor|zamora|penaloza|lloret|noboa|parque calderon)/i.test(
+      normBrollHaystack
+    );
   const brollFiles: string[] = [];
   if (
     (!input.safeIncidentMode || input.allowThematicBroll) &&
     !input.featuredPerson &&
+    !isCivicOrPoliticalStory &&
     input.enableBrollVideo !== false &&
     (process.env.PIXABAY_API_KEY?.trim() || process.env.PEXELS_API_KEY?.trim())
   ) {
@@ -3077,11 +3172,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         }
 
         if (srcPhoto) {
-          const isCleanTextFreeBackdrop = /(?:clean_slot_|repair_|-vid-primary|-tert\.)/i.test(srcPhoto);
-          if (isCleanTextFreeBackdrop && backdropDataCards.length > 0) {
-            centerDataCard = backdropDataCards[backdropCardCursor % backdropDataCards.length];
-            backdropCardCursor += 1;
-          }
           const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
           const w = isPan ? 1240 : 1080;
           const h = 1920;
@@ -3094,14 +3184,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           const stripTopMapHeader =
             Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPhoto);
 
-          let pipeline = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
+          const pipeline = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
             w,
             h,
             { fit: 'cover', position: focusPos }
           );
-          if (b.noirOpening) {
-            pipeline = pipeline.grayscale().modulate({ brightness: 0.92 }).linear(1.18, -14);
-          }
           await pipeline.jpeg({ quality: 88 }).toFile(bgPath);
         } else if (backdropDataCards.length > 0) {
           centerDataCard = backdropDataCards[backdropCardCursor % backdropDataCards.length];
@@ -3122,6 +3209,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         logoSmallUri,
         cornerTag: i === 0 ? cornerHookTag : displayLocation,
         lowerTag: lowerEntityOrSource,
+        headlineLines: b.kind === 'photo-hook' ? titleLines : undefined,
         centerDataCard,
         tpl,
         fonts,

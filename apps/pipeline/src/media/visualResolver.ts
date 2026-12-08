@@ -20,6 +20,7 @@ import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitRes
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { analyzeImagePixelsLocally } from './imageQuality.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
+import { selectCuencaBankPhotos } from './cuencaPhotoBank.js';
 import { fetchPixabayPhotos } from './pixabayClient.js';
 import { verifyImageRelevanceWithVision } from './visionQa.js';
 
@@ -67,7 +68,7 @@ const SPECIFIC_ECUADOR_LOCATIONS: Array<[RegExp, string]> = [
   [/\bloja\b/, 'Loja, Ecuador'],
   [/\bmachala\b/, 'Machala, El Oro, Ecuador'],
   [/\bmacas\b/, 'Macas, Morona Santiago, Ecuador'],
-  [/\bzamora\b/, 'Zamora, Ecuador'],
+  [/\b(?:zamora chinchipe|provincia de zamora|ciudad de zamora|canton zamora|en zamora|via\s+[^,.]*zamora)\b/, 'Zamora, Ecuador'],
 ];
 
 /**
@@ -79,6 +80,7 @@ export function extractSpecificEcuadorLocation(text: string): string | undefined
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(?:cristian|alcalde(?:\s+de\s+cuenca)?|exalcalde|doctor|dr\.?)\s+zamora\b/g, ' persona_omitida ')
     .replace(/\s+/g, ' ')
     .trim();
   if (!norm) return undefined;
@@ -906,12 +908,19 @@ export async function resolveVisualsForArticle(input: {
         input.featuredPeople || []
       );
   if (detectedPeople.length > 0 && (!hasRealPrimary || !hasRealSecondary)) {
+    const usedPortraitUrlsInRun = new Set<string>();
+    // Verified public-figure portraits (Cristian Zamora, Marisol Peñaloza, etc.) are evergreen
+    // institutional visual identities and must remain available across distinct daily articles.
+    const portraitDedupeIndex: ExistingCoverIndex = {
+      md5s: new Set<string>(),
+      dhashes: new Set<string>(),
+    };
     for (const personName of detectedPeople.slice(0, 2)) {
       if (hasRealPrimary && hasRealSecondary) break;
       const personCandidates = await fetchPersonCandidates(personName);
       for (const cand of personCandidates) {
         if (hasRealPrimary && hasRealSecondary) break;
-        if (usedSet.has(cand.url)) continue;
+        if (usedPortraitUrlsInRun.has(cand.url)) continue;
 
         const portraitQa = {
           title: input.title,
@@ -924,7 +933,7 @@ export async function resolveVisualsForArticle(input: {
           const res = await downloadAndValidatePhoto(
             cand.url,
             targetCover,
-            existingCoverIndex,
+            portraitDedupeIndex,
             true,
             portraitQa
           );
@@ -933,8 +942,7 @@ export async function resolveVisualsForArticle(input: {
             hasRealPrimary = true;
             featuredPerson = cand.personName;
             credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
-            usedSet.add(cand.url);
-            newlyUsedEntries.push({ key: cand.url, dhash: res.dhash });
+            usedPortraitUrlsInRun.add(cand.url);
             continue;
           }
         }
@@ -943,7 +951,7 @@ export async function resolveVisualsForArticle(input: {
           const res = await downloadAndValidatePhoto(
             cand.url,
             secTempPath,
-            existingCoverIndex,
+            portraitDedupeIndex,
             true,
             portraitQa
           );
@@ -951,8 +959,7 @@ export async function resolveVisualsForArticle(input: {
             secondaryPhotoPath = secTempPath;
             hasRealSecondary = true;
             featuredPerson = featuredPerson || cand.personName;
-            usedSet.add(cand.url);
-            newlyUsedEntries.push({ key: cand.url, dhash: res.dhash });
+            usedPortraitUrlsInRun.add(cand.url);
           }
         }
       }
@@ -1066,7 +1073,42 @@ export async function resolveVisualsForArticle(input: {
   }
 
   if (!strictMapOnlySafeMode) {
-  // 3. Pool temático limpio: Pixabay (con filtro anti-fauna/iglesia), Pexels y Wikimedia (solo geosearch en infraestructura real)
+  // 2.5 Banco fotográfico local verificado de Cuenca/Azuay (lugares reales de la ciudad antes que stock extranjero)
+  const cuencaBankHits = selectCuencaBankPhotos({
+    title: input.title,
+    summary: input.summary,
+    category: input.category,
+    zone: input.zone,
+    slug: input.slug,
+    webPublicDir: input.webPublicDir,
+    count: 3,
+  });
+  for (const bankPhoto of cuencaBankHits) {
+    if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    if (!hasRealPrimary) {
+      const buf = await formatEditorialCoverBuffer(readFileSync(bankPhoto.filePath), false);
+      writeFileSync(targetCover, buf);
+      primaryPhotoPath = targetCover;
+      hasRealPrimary = true;
+      credit = `${bankPhoto.creditLabel} · Fuente informativa: ${input.sourceName}`;
+      continue;
+    }
+    if (!hasRealSecondary) {
+      const buf = await formatEditorialCoverBuffer(readFileSync(bankPhoto.filePath), false);
+      writeFileSync(secTempPath, buf);
+      secondaryPhotoPath = secTempPath;
+      hasRealSecondary = true;
+      continue;
+    }
+    if (!hasRealTertiary) {
+      const buf = await formatEditorialCoverBuffer(readFileSync(bankPhoto.filePath), false);
+      writeFileSync(tertTempPath, buf);
+      tertiaryPhotoPath = tertTempPath;
+      hasRealTertiary = true;
+    }
+  }
+
+  // 3. Pool temático limpio: Wikimedia Cuenca prioritario sobre stock inglés Pixabay/Pexels
   const { stockQueries, commonsQueries } = buildSmartVisualQueries({
     title: input.title,
     category: input.category,
@@ -1122,13 +1164,13 @@ export async function resolveVisualsForArticle(input: {
   ]);
 
   const openStockCandidates: CandidatePhoto[] = [
+    ...geoCommons.slice(0, 5),
+    ...commons1.slice(0, 4),
+    ...commons2.slice(0, 4),
     ...pixabayEn1.slice(0, 6),
     ...pixabayEn2.slice(0, 6),
     ...pexels1.slice(0, 4),
-    ...geoCommons.slice(0, 4),
     ...pixabayAlt.slice(0, 3),
-    ...commons1.slice(0, 3),
-    ...commons2.slice(0, 3),
   ];
 
   // Si todas las fotos iniciales ya estaban usadas, pedir página 2 de Pixabay antes de caer a IA/placa
@@ -1288,6 +1330,10 @@ export async function resolveVisualsForArticle(input: {
     hasRealPrimary = true;
     if (generatedMapAbsPath && existsSync(generatedMapAbsPath)) {
       videoPrimaryPhotoPath = generatedMapAbsPath;
+      if (tertiaryPhotoPath === generatedMapAbsPath) {
+        tertiaryPhotoPath = tertTempPath;
+        hasRealTertiary = false;
+      }
     }
     credit = safeIncidentMode
       ? `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Cobertura preventiva sin imágenes sensibles · Fuente: ${input.sourceName}`
@@ -1352,10 +1398,12 @@ export async function resolveVisualsForArticle(input: {
   }
 
   if (!hasRealSecondary) {
-    const tertAlreadyHoldsMap = Boolean(
-      generatedMapAbsPath && tertiaryPhotoPath === generatedMapAbsPath
+    const mapAlreadyUsedInPrimaryOrTert = Boolean(
+      generatedMapAbsPath &&
+        (tertiaryPhotoPath === generatedMapAbsPath ||
+          videoPrimaryPhotoPath === generatedMapAbsPath)
     );
-    if (!tertAlreadyHoldsMap && generatedMapAbsPath && existsSync(generatedMapAbsPath)) {
+    if (!mapAlreadyUsedInPrimaryOrTert && generatedMapAbsPath && existsSync(generatedMapAbsPath)) {
       secondaryPhotoPath = generatedMapAbsPath;
     } else if (safeIncidentMode) {
       await generateCleanEditorialBackdrop({
@@ -1389,7 +1437,9 @@ export async function resolveVisualsForArticle(input: {
     }
     if (!hasRealTertiary) {
       tertiaryPhotoPath =
-        generatedMapAbsPath && existsSync(generatedMapAbsPath)
+        generatedMapAbsPath &&
+        existsSync(generatedMapAbsPath) &&
+        videoPrimaryPhotoPath !== generatedMapAbsPath
           ? generatedMapAbsPath
           : secondaryPhotoPath;
     }

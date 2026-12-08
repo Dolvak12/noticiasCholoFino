@@ -858,11 +858,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-story.jpg",
     "id": "2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-08T12:27:00.633Z",
-    "updatedAt": "2026-12-08T15:57:51.343Z",
-    "lastError": "cooldown-fb-34.1m"
+    "updatedAt": "2026-12-08T16:55:46.734Z",
+    "lastError": "duplicate-manual"
   },
   {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant",
@@ -922,11 +922,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-18-700-conexiones-sin-agua-potable-por-fallas-en-planta-de-sustag-tras-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-18-700-conexiones-sin-agua-potable-por-fallas-en-planta-de-sustag-tras-story.jpg",
     "id": "2026-12-08-cuenca-18-700-conexiones-sin-agua-potable-por-fallas-en-planta-de-sustag-tras",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-08T13:26:12.718Z",
-    "updatedAt": "2026-12-08T15:57:51.128Z",
-    "lastError": "cooldown-fb-34.1m"
+    "updatedAt": "2026-12-08T16:55:46.734Z",
+    "lastError": "duplicate-manual"
   },
   {
     "slug": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -953,11 +953,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
     "id": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "status": "pending",
+    "status": "done",
     "attempts": 0,
     "createdAt": "2026-12-08T14:04:43.278Z",
-    "updatedAt": "2026-12-08T15:57:50.892Z",
-    "lastError": "cooldown-fb-34.1m"
+    "updatedAt": "2026-12-08T16:55:46.734Z",
+    "lastError": "already-posted-by-zapier"
   },
   {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
@@ -1018,11 +1018,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-story.jpg",
     "id": "2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-08T15:08:36.175Z",
-    "updatedAt": "2026-12-08T15:57:50.712Z",
-    "lastError": "cooldown-fb-34.1m"
+    "updatedAt": "2026-12-08T16:55:46.734Z",
+    "lastError": "duplicate-manual"
   },
   {
     "slug": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
@@ -1050,11 +1050,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-story.jpg",
     "id": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-08T15:13:03.938Z",
-    "updatedAt": "2026-12-08T15:57:50.483Z",
-    "lastError": "cooldown-fb-34.1m"
+    "updatedAt": "2026-12-08T16:55:46.734Z",
+    "lastError": "duplicate-manual"
   },
   {
     "slug": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
@@ -1115,10 +1115,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-story.jpg",
     "id": "2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-08T16:41:28.279Z",
-    "updatedAt": "2026-12-08T16:44:04.184Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-08T16:55:46.734Z",
+    "lastError": "duplicate-manual"
   }
 ]
