@@ -30,6 +30,8 @@ factBox:
     value: En espera de notificación formal de renuncia
 citizenImpact: La ciudadanía de Cuenca debe mantenerse atenta a los comunicados oficiales del Cabildo sobre la continuidad de los trámites y servicios municipales mientras se define la situación administrativa del despacho de la Alcaldía.
 imageCredit: "Foto: Cristian Zamora (Wikipedia / Wikimedia Commons) · Fuente informativa: Unsión TV Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122109623289564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora.mp3
 tags:
   - cuenca

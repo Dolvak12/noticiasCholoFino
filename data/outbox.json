@@ -561,7 +561,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T20:05:02.801Z"
+    "updatedAt": "2026-12-08T21:33:48.179Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -593,7 +593,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T20:05:02.800Z"
+    "updatedAt": "2026-12-08T21:33:48.178Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -1249,9 +1249,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-story.jpg",
     "id": "2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-08T21:33:24.894Z",
-    "updatedAt": "2026-12-08T21:33:24.894Z"
+    "updatedAt": "2026-12-08T21:37:34.777Z",
+    "postId": "1540779625777323_122109623289564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1176998888052728"
   }
 ]
