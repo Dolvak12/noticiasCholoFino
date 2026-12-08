@@ -462,10 +462,11 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-story.jpg",
     "id": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
-    "status": "posted_needs_comment",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-07T03:25:25.268Z",
-    "updatedAt": "2026-12-08T15:21:18.551Z"
+    "updatedAt": "2026-12-08T15:57:51.344Z",
+    "lastError": "expired-over-36h"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
@@ -560,7 +561,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T15:21:18.551Z"
+    "updatedAt": "2026-12-08T15:57:51.344Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -592,7 +593,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T15:21:18.551Z"
+    "updatedAt": "2026-12-08T15:57:51.344Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -860,8 +861,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T12:27:00.633Z",
-    "updatedAt": "2026-12-08T14:13:35.644Z",
-    "lastError": "cooldown-fb-40.3m"
+    "updatedAt": "2026-12-08T15:57:51.343Z",
+    "lastError": "cooldown-fb-34.1m"
   },
   {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant",
@@ -924,8 +925,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T13:26:12.718Z",
-    "updatedAt": "2026-12-08T14:13:35.495Z",
-    "lastError": "cooldown-fb-40.3m"
+    "updatedAt": "2026-12-08T15:57:51.128Z",
+    "lastError": "cooldown-fb-34.1m"
   },
   {
     "slug": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -955,8 +956,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T14:04:43.278Z",
-    "updatedAt": "2026-12-08T14:13:35.144Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-08T15:57:50.892Z",
+    "lastError": "cooldown-fb-34.1m"
   },
   {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
@@ -1020,8 +1021,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T15:08:36.175Z",
-    "updatedAt": "2026-12-08T15:18:01.535Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-08T15:57:50.712Z",
+    "lastError": "cooldown-fb-34.1m"
   },
   {
     "slug": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
@@ -1052,7 +1053,37 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T15:13:03.938Z",
-    "updatedAt": "2026-12-08T15:15:36.977Z",
+    "updatedAt": "2026-12-08T15:57:50.483Z",
+    "lastError": "cooldown-fb-34.1m"
+  },
+  {
+    "slug": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome/",
+    "mode": "carousel",
+    "title": "Vía Cuenca-Girón-Pasaje: tramo parcialmente habilitado por deslave en el kilómetro 32",
+    "caption": "Precaución en la vía Cuenca-Girón-Pasaje por deslizamiento en el kilómetro 32, sector El Cañaro.\n\nMaquinaria realiza trabajos de limpieza en la calzada, manteniendo el paso parcialmente habilitado.\n\nUtilice rutas alternas como Zhud–Cochancay–El Triunfo si viaja hacia la Costa.\n\n¿Ha transitado por esta ruta en las últimas horas?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "vias",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-story.jpg",
+    "id": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T15:55:17.774Z",
+    "updatedAt": "2026-12-08T15:57:50.090Z",
     "lastError": "waiting-vercel-200"
   }
 ]
