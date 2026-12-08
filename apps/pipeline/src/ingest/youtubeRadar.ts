@@ -57,6 +57,16 @@ export const YOUTUBE_CHANNELS: YoutubeChannelConfig[] = [
     defaultZone: 'Cuenca',
   },
   {
+    id: 'telerama',
+    name: 'Telerama Digital (YouTube)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCYcQRpM1pj2LK0xN6VQUD2w',
+    channelPageUrl: 'https://www.youtube.com/@TeleramaDigital',
+    channelIdEnv: 'YT_TELERAMA_CHANNEL_ID',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+  },
+  {
     id: 'alcaldia-cuenca',
     name: 'Alcaldía de Cuenca (YouTube)',
     rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC570w_aYw9IQBTYD-UOqh0Q',

@@ -339,4 +339,9 @@ describe('v7 · Un medio no se confirma a sí mismo', () => {
     assert.equal(isSameOutlet('https://www.cuenca.gob.ec/boletin', 'Unsión TV Cuenca (YouTube)'), false);
     assert.equal(isSameOutlet('https://www.elmercurio.com.ec/x', 'El Mercurio'), true);
   });
+
+  it('reconoce a Telerama en YouTube y en su web como el mismo medio', () => {
+    assert.equal(outletKey('Telerama Digital (YouTube)'), 'telerama');
+    assert.equal(isSameOutlet('https://www.telerama.ec/x', 'Telerama Digital (YouTube)'), true);
+  });
 });

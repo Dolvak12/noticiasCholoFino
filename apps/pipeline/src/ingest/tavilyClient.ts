@@ -9,6 +9,7 @@ const DEFAULT_DISCOVERY_TTL_MS = 3 * 60 * 60 * 1000; // Máx. 1 consulta de rada
 
 export const CUENCA_RESEARCH_DOMAINS = [
   'unsion.tv',
+  'telerama.ec',
   'teleamazonas.com',
   'ecuavisa.com',
   'elmercurio.com.ec',
@@ -28,6 +29,7 @@ export const CUENCA_RESEARCH_DOMAINS = [
 
 export const CUENCA_DISCOVERY_DOMAINS = [
   'unsion.tv',
+  'telerama.ec',
   'teleamazonas.com',
   'ecuavisa.com',
   'elmercurio.com.ec',
@@ -147,6 +149,7 @@ export function inferSourceNameFromUrl(urlStr: string): string {
     const host = new URL(urlStr).hostname.toLowerCase().replace(/^www\./, '');
     const known: Record<string, string> = {
       'unsion.tv': 'Unsión TV Cuenca',
+      'telerama.ec': 'Telerama Digital',
       'teleamazonas.com': 'Teleamazonas',
       'ecuavisa.com': 'Ecuavisa',
       'elmercurio.com.ec': 'Diario El Mercurio (Cuenca)',
@@ -261,7 +264,7 @@ export async function tavilySearchNews(
       const url = String(r.url || '').trim();
       const title = sanitizeText(String(r.title || ''))
         .replace(
-          /\s*\|\s*(Unsi[oó]n TV|Teleamazonas|Ecuavisa|El Mercurio|El Universo|El Comercio)\s*$/i,
+          /\s*\|\s*(Unsi[oó]n TV|Telerama(?: Digital)?|Teleamazonas|Ecuavisa|El Mercurio|El Universo|El Comercio)\s*$/i,
           ''
         )
         .trim();

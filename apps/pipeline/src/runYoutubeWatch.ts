@@ -29,7 +29,8 @@ const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 const TRANSCRIBE_SCRIPT = resolve(__dirname, '../scripts/yt_transcribe.py');
 const STATE_PATH = resolve(getYoutubeOutDir(REPO_ROOT), 'yt-state.json');
 
-const DEFAULT_WATCH_CHANNELS = 'unsion-tv,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
+const DEFAULT_WATCH_CHANNELS =
+  'unsion-tv,telerama,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
 const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '24', 10);
 const MAX_VIDEOS_PER_TICK = Number.parseInt(process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '2', 10);
 const MAX_ATTEMPTS = 8;
