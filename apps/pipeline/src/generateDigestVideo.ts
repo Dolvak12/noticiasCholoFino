@@ -36,9 +36,98 @@ dotenv.config();
 
 const NEWS_DIR = resolve(REPO_ROOT, 'apps/web/src/content/news');
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
+const DIGEST_STATE_PATH = resolve(REPO_ROOT, 'data/digest-state.json');
 
-function toDigestDateStr(d = new Date()): string {
-  return d.toISOString().slice(0, 10);
+interface DigestState {
+  lastDate?: string;
+  videoUrl?: string;
+  updatedAt?: string;
+}
+
+export function toDigestDateStr(d = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Guayaquil',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d);
+}
+
+function loadDigestState(repoRoot = REPO_ROOT): DigestState {
+  const statePath = resolve(repoRoot, 'data/digest-state.json');
+  if (!existsSync(statePath)) return {};
+  try {
+    return JSON.parse(readFileSync(statePath, 'utf-8')) as DigestState;
+  } catch {
+    return {};
+  }
+}
+
+function saveDigestState(state: DigestState, repoRoot = REPO_ROOT): void {
+  const statePath = resolve(repoRoot, 'data/digest-state.json');
+  const dir = dirname(statePath);
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+  writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n', 'utf-8');
+}
+
+async function hasDigestPublishedOnFacebookToday(todayEc: string): Promise<boolean> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  if (!pageId || !pageToken) return false;
+
+  const isDigestText = (text?: string): boolean => {
+    const raw = String(text || '');
+    return (
+      /Las 3 noticias clave de Cuenca/i.test(raw) ||
+      /Cuenca en 60 segundos/i.test(raw) ||
+      /#CuencaEn60s\b/i.test(raw)
+    );
+  };
+
+  try {
+    const [postsRes, reelsRes] = await Promise.all([
+      fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/published_posts?fields=created_time,message&limit=10&access_token=${encodeURIComponent(pageToken)}`,
+        { signal: AbortSignal.timeout(8000) }
+      ).catch(() => null),
+      fetch(
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?fields=created_time,description&limit=6&access_token=${encodeURIComponent(pageToken)}`,
+        { signal: AbortSignal.timeout(8000) }
+      ).catch(() => null),
+    ]);
+
+    if (postsRes?.ok) {
+      const json = (await postsRes.json()) as {
+        data?: Array<{ created_time?: string; message?: string }>;
+      };
+      if (
+        (json.data || []).some(
+          (p) => p.created_time && toDigestDateStr(new Date(p.created_time)) === todayEc && isDigestText(p.message)
+        )
+      ) {
+        return true;
+      }
+    }
+
+    if (reelsRes?.ok) {
+      const json = (await reelsRes.json()) as {
+        data?: Array<{ created_time?: string; description?: string }>;
+      };
+      if (
+        (json.data || []).some(
+          (r) =>
+            r.created_time && toDigestDateStr(new Date(r.created_time)) === todayEc && isDigestText(r.description)
+        )
+      ) {
+        return true;
+      }
+    }
+  } catch {
+    // Continuar si el chequeo previo a Meta falla temporalmente
+  }
+
+  return false;
 }
 
 function firstSentence(text: string): string {
@@ -113,6 +202,23 @@ export function resolveActiveDigestSponsor(
 }
 
 async function main() {
+  const skipFb = process.argv.includes('--skip-fb');
+  const force = process.argv.includes('--force');
+  const todayStr = toDigestDateStr();
+
+  if (!force) {
+    const state = loadDigestState(REPO_ROOT);
+    if (state.lastDate === todayStr) {
+      console.log(`[Cuenca en 60 segundos] Ya se registró resumen diario para ${todayStr} en ${DIGEST_STATE_PATH}. Omitiendo.`);
+      return;
+    }
+    if (!skipFb && (await hasDigestPublishedOnFacebookToday(todayStr))) {
+      console.log(`[Cuenca en 60 segundos] Ya existe un resumen diario publicado hoy en Facebook (${todayStr}). Guardando estado.`);
+      saveDigestState({ lastDate: todayStr, updatedAt: new Date().toISOString() }, REPO_ROOT);
+      return;
+    }
+  }
+
   const files = readdirSync(NEWS_DIR).filter((f) => f.endsWith('.md'));
   const articles: ArticleFrontmatter[] = [];
 
@@ -129,7 +235,6 @@ async function main() {
     throw new Error('Se requieren al menos 3 notas publicadas para compilar Cuenca en 60 segundos.');
   }
 
-  const todayStr = toDigestDateStr();
   const slug = `cuenca-en-60-segundos-${todayStr}`;
   const videosDir = resolve(REPO_ROOT, 'apps/pipeline/out/videos');
   const workDir = resolve(REPO_ROOT, 'apps/pipeline/out/tmp-video', slug);
@@ -547,7 +652,7 @@ async function main() {
   rmSync(workDir, { recursive: true, force: true });
   console.log(`✅ Cuenca en 60 segundos Viral v2 listo (${totalDuration}s, voz=${usedVoiceLabel}): ${outMp4Path}`);
 
-  if (!process.argv.includes('--skip-fb')) {
+  if (!skipFb) {
     try {
       const fbRes = await publishVideoToFacebookPage({
         videoPath: outMp4Path,
@@ -564,6 +669,14 @@ async function main() {
         dryRun: false,
       });
       if (fbRes.published) {
+        saveDigestState(
+          {
+            lastDate: todayStr,
+            videoUrl: fbRes.videoUrl || fbRes.hostedAssetUrl,
+            updatedAt: new Date().toISOString(),
+          },
+          REPO_ROOT
+        );
         console.log(
           `[Facebook Video] Enviado a Cholofino Noticias: ${fbRes.videoUrl || fbRes.hostedAssetUrl}`
         );

@@ -19,7 +19,53 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
   git config user.email "tecnanosolution@gmail.com"
 fi
 
+push_main_safe() {
+  local label="$1"
+  if [ -z "${GITHUB_TOKEN:-}" ]; then
+    return 0
+  fi
+  local b64_auth
+  b64_auth=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+  local attempt=1
+  while [ "$attempt" -le 3 ]; do
+    git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch origin main || true
+    if ! git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" pull --rebase --autostash origin main; then
+      git rebase --abort 2>/dev/null || true
+      echo "WARN: git pull --rebase fallo ($label, intento $attempt)"
+    fi
+    if git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" push origin main; then
+      return 0
+    fi
+    echo "WARN: git push fallo ($label, intento $attempt); reintentando..."
+    sleep 3
+    attempt=$((attempt + 1))
+  done
+  echo "WARN: git push $label fallo tras 3 intentos"
+  return 1
+}
+
 while true; do
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
+    B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+    git rebase --abort 2>/dev/null || true
+    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main || echo "WARN: git fetch fallo, continuando..."
+    AHEAD_COUNT=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
+    if [ "${AHEAD_COUNT:-0}" -gt 0 ]; then
+      echo "[$(date -Iseconds)] Detectados ${AHEAD_COUNT} commits locales sin subir; intentando rebase y push antes de sincronizar..."
+      push_main_safe "recuperacion" || true
+    fi
+    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
+      git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
+    NEW_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
+    if [ -n "$OLD_LOOP_HASH" ] && [ -n "$NEW_LOOP_HASH" ] && [ "$OLD_LOOP_HASH" != "$NEW_LOOP_HASH" ] && [ "${WORKER_SELF_RELOADED:-0}" != "1" ]; then
+      echo "[$(date -Iseconds)] worker-loop.sh actualizado desde GitHub: recargando proceso..."
+      export WORKER_SELF_RELOADED=1
+      exec bash /app/scripts/worker-loop.sh
+    fi
+    export WORKER_SELF_RELOADED=0
+  fi
+
   HOUR=$((10#$(date +%H)))
   TODAY=$(date +%Y-%m-%d)
 
@@ -39,21 +85,6 @@ while true; do
 
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
   echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
-
-  if [ -n "${GITHUB_TOKEN:-}" ]; then
-    OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
-    B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-    git rebase --abort 2>/dev/null || true
-    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
-      git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
-    NEW_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
-    if [ -n "$OLD_LOOP_HASH" ] && [ -n "$NEW_LOOP_HASH" ] && [ "$OLD_LOOP_HASH" != "$NEW_LOOP_HASH" ] && [ "${WORKER_SELF_RELOADED:-0}" != "1" ]; then
-      echo "[$(date -Iseconds)] worker-loop.sh actualizado desde GitHub: recargando proceso..."
-      export WORKER_SELF_RELOADED=1
-      exec bash /app/scripts/worker-loop.sh
-    fi
-    export WORKER_SELF_RELOADED=0
-  fi
 
   # Horarios pico audiovisuales en Ecuador: 07-08h, 12-13h y 18-21h (nunca dos videos seguidos)
   IS_PEAK_VIDEO=0
@@ -78,14 +109,11 @@ while true; do
 
   CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
-  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/outbox.json data/editorial-queue.json 2>/dev/null || true
+  git add apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/editorial-queue.json 2>/dev/null || true
   if ! git diff --staged --quiet; then
     CYCLE_PUBLISHED=1
     git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
-    if [ -n "${GITHUB_TOKEN:-}" ]; then
-      B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push inicial fallo"
-    fi
+    push_main_safe "inicial" || true
   else
     echo "Sin notas nuevas para commit en este ciclo."
   fi
@@ -95,10 +123,7 @@ while true; do
   git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
   if ! git diff --staged --quiet; then
     git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
-    if [ -n "${GITHUB_TOKEN:-}" ]; then
-      B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push outbox fallo"
-    fi
+    push_main_safe "outbox" || true
   fi
 
   if [ "$HOUR" -ge 16 ] && [ "$HOUR" -le 17 ] && [ "$LAST_PULSE_DATE" != "$TODAY" ]; then
@@ -111,10 +136,7 @@ while true; do
     git add data/pulse-state.json 2>/dev/null || true
     if ! git diff --staged --quiet; then
       git commit -m "chore(worker-l1): registrar pulso ciudadano" || true
-      if [ -n "${GITHUB_TOKEN:-}" ]; then
-        B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push origin main || echo "WARN: git push pulso fallo"
-      fi
+      push_main_safe "pulso" || true
     fi
   fi
 
@@ -125,6 +147,11 @@ while true; do
     fi
     echo "Generando y subiendo Cuenca en 60 segundos ($TODAY)..."
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
+    git add data/digest-state.json 2>/dev/null || true
+    if ! git diff --staged --quiet; then
+      git commit -m "chore(worker-l1): registrar resumen diario" || true
+      push_main_safe "digest" || true
+    fi
   fi
 
   MAX_DAILY="${MAX_DAILY_ARTICLES:-11}"

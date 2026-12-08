@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 import sharp from 'sharp';
+import { toDigestDateStr } from '../generateDigestVideo.js';
 import {
   buildConciseKineticTitleLines,
   extractVideoEntityBadge,
@@ -255,5 +256,21 @@ describe('Video Engine v5 · Traffic Visuals, Non-Clipped Overlays, Voice Rotati
     const pulseSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/publishCommunityPulse.ts'), 'utf-8');
     assert.ok(pulseSrc.includes("process.env.MAX_DAILY_ARTICLES || '11'"));
     assert.ok(pulseSrc.includes('alreadyPostedToday'));
+  });
+
+  it('syncs and self-reloads worker-loop.sh before night sleep, rebases before pushing, and persists digest state', () => {
+    const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
+    assert.ok(loopSrc.includes('push_main_safe()'));
+    assert.ok(loopSrc.includes('pull --rebase --autostash origin main'));
+    assert.ok(loopSrc.includes('git add data/digest-state.json'));
+
+    const syncIdx = loopSrc.indexOf('OLD_LOOP_HASH=');
+    const nightIdx = loopSrc.indexOf('if [ "$HOUR" -lt 4 ]');
+    assert.ok(syncIdx !== -1 && nightIdx !== -1 && syncIdx < nightIdx);
+
+    const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
+    assert.ok(digestSrc.includes('data/digest-state.json'));
+    assert.ok(digestSrc.includes('hasDigestPublishedOnFacebookToday'));
+    assert.equal(toDigestDateStr(new Date('2026-12-08T02:00:00.000Z')), '2026-12-07');
   });
 });
