@@ -96,7 +96,9 @@ describe('Option A · Spatial Map Guard, Cross-Platform Outbox Paths, Road Dedup
         'Vía Cuenca-Molleturo parcialmente habilitada en el kilómetro 92 por lluvias',
         now
       );
-      assert.equal(distinctKm.duplicate, false);
+      // v7: mismo tramo vial en <18h se agrupa y el nuevo km entra como actualización de la nota existente.
+      assert.equal(distinctKm.duplicate, true);
+      assert.equal(distinctKm.kind, 'event');
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true });
     }

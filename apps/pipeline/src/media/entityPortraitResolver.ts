@@ -1,4 +1,5 @@
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { lookupPeopleBank } from './peopleBank.js';
 
 export interface FeaturedPersonCandidate {
   url: string;
@@ -333,6 +334,14 @@ export async function fetchPersonCandidates(
 
   const out: FeaturedPersonCandidate[] = [];
   const seenUrls = new Set<string>();
+
+  // 0. Banco propio de caras (fotos oficiales ya verificadas por pie de foto): concejales, gerentes, directores.
+  for (const cand of lookupPeopleBank(cleanName)) {
+    if (!seenUrls.has(cand.url)) {
+      seenUrls.add(cand.url);
+      out.push(cand);
+    }
+  }
 
   const foldedName = normalizeFolded(cleanName);
   const isKnownAlias = PERSON_ALIASES.some(

@@ -61,7 +61,9 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
         'Vía Cuenca-Molleturo cerrada por deslizamiento en el kilómetro 90',
         baseNow
       );
-      assert.equal(distinctKm90.duplicate, false, 'Kilómetro 90 vs kilómetro 92 son hechos viales distintos');
+      // v7: misma vía + mismo día = UNA historia. El km 90 se anexa como "Actualización" a la nota del km 92 (no se pierde ni se duplica).
+      assert.equal(distinctKm90.duplicate, true, 'Kilómetro 90 vs 92 en la misma vía el mismo día se agrupan');
+      assert.equal(distinctKm90.kind, 'event');
 
       const u3 = 'https://www.etapa.net.ec/mantenimiento-sayausi';
       store.recordPublished({

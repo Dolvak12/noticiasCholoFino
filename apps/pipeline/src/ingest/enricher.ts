@@ -4,6 +4,8 @@ import { sanitizeText } from '@cholofino/shared';
 import type { LLMProvider } from '../ai/provider.js';
 import { scoreCuencaAzuayRelevance } from '../ai/guard.js';
 import { politeFetch } from './fetcher.js';
+import { detectFeaturedPeople } from '../media/entityPortraitResolver.js';
+import { harvestOfficialPortraits } from '../media/peopleBank.js';
 import { cleanSourceAttribution, searchOpenNewsEcuador } from './googleNewsRadar.js';
 import type { RawNewsItem } from './rssIngestor.js';
 
@@ -373,6 +375,18 @@ async function analyzeOfficialInfographic(
   }
 }
 
+/** Alimenta el banco de caras con fotos de páginas oficiales cuyo pie nombra a una persona de la nota. */
+function harvestPortraitsSafely(html: string, url: string, title: string, text: string): void {
+  try {
+    const people = detectFeaturedPeople(title, [], text.slice(0, 2000));
+    if (people.length === 0) return;
+    const added = harvestOfficialPortraits(html, url, people, { title, text });
+    if (added > 0) console.log(`[Banco de caras] +${added} foto(s) oficial(es) desde ${new URL(url).hostname}`);
+  } catch {
+    // nunca bloquear el enriquecimiento por esto
+  }
+}
+
 export async function enrichCluster(
   cluster: NewsCluster,
   llm: LLMProvider
@@ -398,6 +412,7 @@ export async function enrichCluster(
   try {
     const pageRes = await politeFetch(primary.link, 1);
     const extracted = extractArticleTextAndImage(pageRes.body, primary.link);
+    harvestPortraitsSafely(pageRes.body, primary.link, primary.title, `${primary.rawSummary} ${extracted.text}`);
     if (extracted.text.length > primary.rawSummary.length + 60) {
       parts[0] = `ARTÍCULO COMPLETO EXTRAÍDO (${primary.sourceName}):\n${extracted.text}`;
     }
@@ -426,6 +441,7 @@ export async function enrichCluster(
     if (i === 0) {
       try {
         const relRes = await politeFetch(rel.link, 1);
+        harvestPortraitsSafely(relRes.body, rel.link, rel.title, rel.rawSummary);
         const relExtracted = extractArticleTextAndImage(relRes.body, rel.link);
         if (relExtracted.text.length > relBody.length) {
           relBody = `${rel.title}.\n${relExtracted.text.slice(0, 1800)}`;

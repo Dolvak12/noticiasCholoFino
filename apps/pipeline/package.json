@@ -20,7 +20,9 @@
     "flush-outbox": "tsx src/flushOutbox.ts",
     "reel": "tsx src/runReelUrl.ts",
     "test": "tsx --test src/__tests__/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "yt-watch": "tsx src/runYoutubeWatch.ts",
+    "people-add": "tsx src/addPerson.ts"
   },
   "dependencies": {
     "@cholofino/shared": "*",

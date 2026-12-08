@@ -17,6 +17,10 @@ export interface YoutubeChannelConfig {
   sourceType: SourceType;
   defaultCategory: Category;
   defaultZone: Zone;
+  /** Página del canal para resolver su channel_id si el feed por usuario deja de responder. */
+  channelPageUrl?: string;
+  /** Variable de entorno que puede fijar el channel_id (UC...) sin tocar código. */
+  channelIdEnv?: string;
 }
 
 export interface YoutubeVideoEntry {
@@ -41,6 +45,17 @@ export interface YoutubeTranscriptResult {
 }
 
 export const YOUTUBE_CHANNELS: YoutubeChannelConfig[] = [
+  {
+    // Noticiero local clave: "Unsion Noticias Primera/Segunda Emisión" + notas sueltas.
+    id: 'unsion-tv',
+    name: 'Unsión TV Cuenca (YouTube)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?user=TVUnsion',
+    channelPageUrl: 'https://www.youtube.com/user/TVUnsion',
+    channelIdEnv: 'YT_UNSION_CHANNEL_ID',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+  },
   {
     id: 'alcaldia-cuenca',
     name: 'Alcaldía de Cuenca (YouTube)',
@@ -114,23 +129,65 @@ function extractStr(val: unknown): string {
   return '';
 }
 
+const resolvedChannelFeeds = new Map<string, string>();
+
+/**
+ * Devuelve el feed RSS del canal. Prioridad: channel_id fijado por env -> caché -> rssUrl configurado.
+ * Si el feed configurado falla y hay channelPageUrl, extrae el channel_id de la página (puenteo).
+ */
+async function fetchChannelFeed(ch: YoutubeChannelConfig): Promise<string | null> {
+  const envId = ch.channelIdEnv ? process.env[ch.channelIdEnv]?.trim() : '';
+  const candidates = [
+    envId && /^UC[\w-]{22}$/.test(envId)
+      ? `https://www.youtube.com/feeds/videos.xml?channel_id=${envId}`
+      : '',
+    resolvedChannelFeeds.get(ch.id) || '',
+    ch.rssUrl,
+  ].filter(Boolean);
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(8000),
+        headers: { 'User-Agent': BOT_USER_AGENT },
+      });
+      if (res.ok) return await res.text();
+    } catch {
+      // probar siguiente
+    }
+  }
+  if (!ch.channelPageUrl) return null;
+  try {
+    const page = await fetch(ch.channelPageUrl, {
+      signal: AbortSignal.timeout(10000),
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'es-EC,es;q=0.9' },
+    });
+    const html = page.ok ? await page.text() : '';
+    const id =
+      html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})"/)?.[1] ||
+      html.match(/"(?:externalId|channelId)":"(UC[\w-]{22})"/)?.[1];
+    if (!id) return null;
+    const feed = `https://www.youtube.com/feeds/videos.xml?channel_id=${id}`;
+    resolvedChannelFeeds.set(ch.id, feed);
+    console.log(`[YouTube] ${ch.name}: channel_id resuelto ${id} (fíjalo en ${ch.channelIdEnv || 'config'})`);
+    const res = await fetch(feed, { signal: AbortSignal.timeout(8000), headers: { 'User-Agent': BOT_USER_AGENT } });
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchRecentYoutubeVideos(
-  channelFilter?: string
+  channelFilter?: string | string[]
 ): Promise<YoutubeVideoEntry[]> {
-  const targets = channelFilter
-    ? YOUTUBE_CHANNELS.filter((c) => c.id === channelFilter)
-    : YOUTUBE_CHANNELS;
+  const wanted = Array.isArray(channelFilter) ? channelFilter : channelFilter ? [channelFilter] : null;
+  const targets = wanted ? YOUTUBE_CHANNELS.filter((c) => wanted.includes(c.id)) : YOUTUBE_CHANNELS;
 
   const entries: YoutubeVideoEntry[] = [];
 
   for (const ch of targets) {
     try {
-      const res = await fetch(ch.rssUrl, {
-        signal: AbortSignal.timeout(8000),
-        headers: { 'User-Agent': BOT_USER_AGENT },
-      });
-      if (!res.ok) continue;
-      const xml = await res.text();
+      const xml = await fetchChannelFeed(ch);
+      if (!xml) continue;
       const parsed = xmlParser.parse(xml) as {
         feed?: { entry?: Array<Record<string, unknown>> | Record<string, unknown> };
       };

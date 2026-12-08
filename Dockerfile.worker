@@ -18,7 +18,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN python3 -m pip install --no-cache-dir --break-system-packages \
     piper-tts \
     edge-tts \
-    youtube-transcript-api
+    youtube-transcript-api \
+    yt-dlp
+
+# Whisper local opcional (respaldo sin cuota si Groq falla). Activar con: --build-arg INSTALL_LOCAL_WHISPER=true
+ARG INSTALL_LOCAL_WHISPER=false
+RUN if [ "$INSTALL_LOCAL_WHISPER" = "true" ]; then python3 -m pip install --no-cache-dir --break-system-packages faster-whisper; fi
 
 COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/package.json
@@ -33,6 +38,6 @@ COPY . .
 RUN mkdir -p apps/pipeline/assets/piper \
   && python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
 
-RUN chmod +x scripts/worker-loop.sh
+RUN chmod +x scripts/worker-loop.sh scripts/yt-watch-loop.sh
 
 CMD ["bash", "scripts/worker-loop.sh"]
