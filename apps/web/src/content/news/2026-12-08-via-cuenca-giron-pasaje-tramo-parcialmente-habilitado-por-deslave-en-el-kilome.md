@@ -32,6 +32,8 @@ citizenImpact: Si viaja hoy por la vía Cuenca-Girón-Pasaje, planifique su tiem
 locationLabel: Cuenca - Girón - Pasaje, Santa Marianita
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-map.webp
 imageCredit: "Foto: dendoktoor (Pixabay) · Fuente informativa: Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122109500703564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome.mp3
 tags:
   - cuenca

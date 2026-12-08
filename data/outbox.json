@@ -561,7 +561,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T15:57:51.344Z"
+    "updatedAt": "2026-12-08T16:47:20.349Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -593,7 +593,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T15:57:51.344Z"
+    "updatedAt": "2026-12-08T16:47:20.349Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -1080,10 +1080,45 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome-story.jpg",
     "id": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
+    "status": "done",
+    "attempts": 2,
+    "createdAt": "2026-12-08T15:55:17.774Z",
+    "updatedAt": "2026-12-08T16:47:19.959Z",
+    "postId": "1540779625777323_122109500703564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "4157336054572613"
+  },
+  {
+    "slug": "2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr/",
+    "mode": "video",
+    "title": "Vía Cuenca-Girón-Pasaje registra paso parcial por deslizamiento en el kilómetro 32",
+    "caption": "¡Atención conductores en Azuay! Paso parcialmente habilitado en la vía Cuenca-Girón-Pasaje por deslizamiento de tierra en el km 32, sector El Cañaro. Maquinaria realiza labores de limpieza en la calzada. Se sugiere la ruta Cuenca-Molleturo para vehículos livianos o Zhud-Cochancay hacia El Oro.\n\n¿Ha transitado por esta vía durante las últimas precipitaciones?",
+    "tags": [
+      "cuenca",
+      "girón",
+      "pasaje",
+      "vialidad",
+      "azuay",
+      "deslave"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-story.jpg",
+    "id": "2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr",
     "status": "pending",
     "attempts": 0,
-    "createdAt": "2026-12-08T15:55:17.774Z",
-    "updatedAt": "2026-12-08T15:57:50.090Z",
+    "createdAt": "2026-12-08T16:41:28.279Z",
+    "updatedAt": "2026-12-08T16:44:04.184Z",
     "lastError": "waiting-vercel-200"
   }
 ]
