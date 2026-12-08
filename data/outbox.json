@@ -465,7 +465,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T03:25:25.268Z",
-    "updatedAt": "2026-12-08T13:32:01.706Z"
+    "updatedAt": "2026-12-08T14:13:35.645Z"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
@@ -560,7 +560,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T13:32:01.706Z"
+    "updatedAt": "2026-12-08T14:13:35.645Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -592,7 +592,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T13:32:01.706Z"
+    "updatedAt": "2026-12-08T14:13:35.645Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -860,8 +860,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T12:27:00.633Z",
-    "updatedAt": "2026-12-08T12:34:14.770Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-08T14:13:35.644Z",
+    "lastError": "cooldown-fb-40.3m"
   },
   {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant",
@@ -924,7 +924,69 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-08T13:26:12.718Z",
-    "updatedAt": "2026-12-08T13:28:46.291Z",
+    "updatedAt": "2026-12-08T14:13:35.495Z",
+    "lastError": "cooldown-fb-40.3m"
+  },
+  {
+    "slug": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero/",
+    "mode": "carousel",
+    "title": "Molleturo: Alcaldía entrega ayuda humanitaria y despliega maquinaria en Estero Piedras",
+    "caption": "Atienden emergencia por desbordamiento de río en el recinto Estero Piedras de Molleturo.\nEl Municipio de Cuenca entregó 97 kits de ayuda humanitaria y mantiene maquinaria en la zona para la limpieza de cauces y protección vial.\n¿Cómo evalúa la capacidad de respuesta ante emergencias en las parroquias rurales de Cuenca?",
+    "tags": [
+      "cuenca",
+      "molleturo",
+      "ayuda humanitaria",
+      "emergencia",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
+    "id": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T14:04:43.278Z",
+    "updatedAt": "2026-12-08T14:13:35.144Z",
+    "lastError": "waiting-vercel-200"
+  },
+  {
+    "slug": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust/",
+    "mode": "carousel",
+    "title": "18.700 conexiones sin agua potable en Cuenca por obstrucción en planta de Sústag",
+    "caption": "Unidades de ETAPA EP restablecieron el bombeo desde la planta de Sústag tras un masivo arrastre de sedimentos en el río Yanuncay. Dieciocho mil setecientas conexiones sufrieron cortes desde el viernes debido al alto nivel de turbiedad. ¿Cómo afectó la falta de agua en tu sector durante este fin de semana?",
+    "tags": [
+      "cuenca",
+      "etapa",
+      "agua potable",
+      "lluvias",
+      "sústag"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-story.jpg",
+    "id": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T14:08:36.253Z",
+    "updatedAt": "2026-12-08T14:11:10.326Z",
     "lastError": "waiting-vercel-200"
   }
 ]
