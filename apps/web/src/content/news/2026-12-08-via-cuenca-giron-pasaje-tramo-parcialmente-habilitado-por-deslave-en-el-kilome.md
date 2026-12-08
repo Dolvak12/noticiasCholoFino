@@ -7,6 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-08T15:41:04.000Z
+updatedAt: 2026-12-08T20:04:46.003Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/comunidad/ecuador/tramo-parcialmente-habilitado-en-la-via-cuenca-giron-pasaje-por-deslave-nota/
@@ -63,3 +64,7 @@ Asimismo, se habilitó el paso por la vía Cuenca–Molleturo–El Empalme exclu
 Las emergencias viales por precipitaciones también han requerido intervenciones en otras provincias del país, como en el tramo Mira-Mascarilla en Carchi y en la vía Saracay-Piñas en El Oro.
 
 Por su parte, la ruta Sozoranga-Macará en Loja permanece cerrada temporalmente por acumulación de material, manteniéndose vías alternas coordinadas para evitar la interrupción del tráfico comercial.
+
+## Actualización · 15:04
+
+Las fuertes lluvias provocaron el cierre total de la vía Girón-Pasaje y las autoridades educativas dispusieron el paso de 17 instituciones educativas de Girón a clases no presenciales. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/08/17-instituciones-educativas-de-giron-pasan-a-clases-no-presenciales-por-el-colapso-de-un-talud/))

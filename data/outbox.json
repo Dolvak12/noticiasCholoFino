@@ -1188,5 +1188,36 @@
     "postId": "1540779625777323_122109571095564475",
     "commentId": "link-in-caption-fallback",
     "storyId": "1717675019930244"
+  },
+  {
+    "slug": "2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a/",
+    "mode": "video",
+    "title": "Prefectura del Azuay construye pasarela metálica para devolver conectividad a San Vicente en Camilo Ponce Enríquez",
+    "caption": "Cerca de 2.000 habitantes de San Vicente y comunidades aledañas en Camilo Ponce Enríquez recuperan el paso seguro sobre el río Pijilí.\nLa Prefectura del Azuay levanta una pasarela provisional de 30 metros con una inversión de 40.000 dólares mientras gestiona puentes Bailey definitivos.\n¿Cómo evalúa la respuesta vial ante emergencias invernales en las zonas rurales del Azuay?",
+    "tags": [
+      "azuay",
+      "camilo ponce enriquez",
+      "prefectura del azuay",
+      "vialidad",
+      "ecuador"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Azuay",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-story.jpg",
+    "id": "2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T20:04:45.301Z",
+    "updatedAt": "2026-12-08T20:04:45.301Z"
   }
 ]

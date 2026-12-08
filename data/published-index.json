@@ -479,5 +479,32 @@
     "slug": "2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
     "normalizedTitle": "Prefectura del Azuay declara en emergencia a Camilo Ponce Enríquez y Molleturo por lluvias",
     "publishedAt": "2026-12-08T17:08:25.000Z"
+  },
+  {
+    "urlHash": "5e725834f6f0dca4",
+    "sourceUrl": "https://www.azuay.gob.ec/prefectura-del-azuay-construye-pasarela-metalica-para-devolver-la-conectividad-a-san-vicente/",
+    "slug": "2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a",
+    "normalizedTitle": "Prefectura del Azuay construye pasarela metálica para devolver conectividad a San Vicente en Camilo Ponce Enríquez",
+    "publishedAt": "2026-12-08T17:27:06.000Z",
+    "firstPublishedAt": "2026-12-08T20:04:45.305Z",
+    "summary": "Cerca de 2.000 habitantes de comunidades rurales recuperarán la movilidad segura tras la destrucción de un puente por las lluvias."
+  },
+  {
+    "urlHash": "96f8ebc53e43b341",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/08/17-instituciones-educativas-de-giron-pasan-a-clases-no-presenciales-por-el-colapso-de-un-talud/",
+    "slug": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
+    "normalizedTitle": "17 instituciones educativas de Girón pasan a clases no presenciales por el colapso de un talud",
+    "publishedAt": "2026-12-08T18:40:17.000Z",
+    "firstPublishedAt": "2026-12-08T20:04:46.043Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2eeb673c499fe31a",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/sera-alcalde-cuenca-cristian-zamora-puso-fecha-renuncia-170152.html",
+    "slug": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
+    "normalizedTitle": "¿Hasta cuándo será alcalde de Cuenca Cristian Zamora? Ya puso fecha a su renuncia",
+    "publishedAt": "2026-12-08T02:12:00.000Z",
+    "firstPublishedAt": "2026-12-08T20:04:46.174Z",
+    "isUpdate": true
   }
 ]
