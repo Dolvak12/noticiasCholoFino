@@ -31,6 +31,8 @@ additionalSources:
   - name: Studiofutbol
     url: https://news.google.com/rss/articles/CBMisgFBVV95cUxPNjE2b3c1MjUxczNVMTJMbVNtUFNxdnVqV1hLVGNrX1JmZUoxNkluODFLY2N1QUptdGVzUjI3aTM5bnE5cDB2Z1M4WXdzR01HNVhsY2RmV2dfOFRjNXpYanY4MUtmdk1ITG10bTdKeEdCTE9qMjUxcklkZHg3cE1CUmdNQXF4RlVMSldoQWVtb0NXYUQyTGl2RXM2eWhFRFFTcEdnd2FtdDRnVk5OZlE5OTNB?oc=5
 imageCredit: "Foto: Ben_Kerckx (Pixabay) · Fuente informativa: StudioFútbol Ecuador / Studiofutbol"
+fbPublished: true
+fbPostId: 1540779625777323_122109083031564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t.mp3
 tags:
   - carlos tevez
