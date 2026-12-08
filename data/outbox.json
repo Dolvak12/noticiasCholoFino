@@ -465,7 +465,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T03:25:25.268Z",
-    "updatedAt": "2026-12-08T14:13:35.645Z"
+    "updatedAt": "2026-12-08T15:21:18.551Z"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
@@ -560,7 +560,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T14:13:35.645Z"
+    "updatedAt": "2026-12-08T15:21:18.551Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -592,7 +592,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T14:13:35.645Z"
+    "updatedAt": "2026-12-08T15:21:18.551Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -983,10 +983,76 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-story.jpg",
     "id": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
+    "status": "done",
+    "attempts": 2,
+    "createdAt": "2026-12-08T14:08:36.253Z",
+    "updatedAt": "2026-12-08T15:21:18.342Z",
+    "postId": "1540779625777323_122109458919564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1830966128160794"
+  },
+  {
+    "slug": "2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce/",
+    "mode": "video",
+    "title": "RC rechaza en Cuenca extensión de 15 meses de suspensión por el TCE",
+    "caption": "Cuenca: La RC protesta en el parque Calderón contra la extensión de su suspensión por 15 meses.\n\nEl asambleísta Roque Ordóñez denuncia que la sanción previa les impidió competir en 103 municipios del país.\n\n¿Crees que esta medida afecta la democracia en Ecuador?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "revolucion-ciudadana",
+      "tce",
+      "elecciones"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-story.jpg",
+    "id": "2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce",
     "status": "pending",
     "attempts": 0,
-    "createdAt": "2026-12-08T14:08:36.253Z",
-    "updatedAt": "2026-12-08T14:11:10.326Z",
+    "createdAt": "2026-12-08T15:08:36.175Z",
+    "updatedAt": "2026-12-08T15:18:01.535Z",
+    "lastError": "waiting-vercel-200"
+  },
+  {
+    "slug": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a/",
+    "mode": "carousel",
+    "title": "Renuncia de Cristian Zamora a la Alcaldía de Cuenca: qué prevé la ley y quién asumirá el cargo",
+    "caption": "Cristian Zamora anunció su renuncia a la Alcaldía de Cuenca por motivos de salud para este 17 de diciembre.\nEl Concejo Cantonal aplicará el COOTAD para definir la titularidad y la Vicealcaldía bajo criterios de paridad de género.\nLa administración subrogante confirmó que los proyectos y obras municipales continuarán con normalidad.\n¿Cómo califica la gestión municipal y qué espera de las nuevas autoridades en Cuenca?",
+    "tags": [
+      "cuenca",
+      "alcaldia de cuenca",
+      "cristian zamora",
+      "cootad",
+      "azuay",
+      "ecuador"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-story.jpg",
+    "id": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T15:13:03.938Z",
+    "updatedAt": "2026-12-08T15:15:36.977Z",
     "lastError": "waiting-vercel-200"
   }
 ]

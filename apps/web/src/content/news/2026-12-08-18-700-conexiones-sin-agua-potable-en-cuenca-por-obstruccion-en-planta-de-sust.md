@@ -34,6 +34,8 @@ citizenImpact: Los usuarios de los sectores abastecidos por la planta de Sústag
 locationLabel: Planta de tratamiento Sustag, Sustag
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-map.webp
 imageCredit: "Foto: 3345408 (Pixabay) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122109458919564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust.mp3
 tags:
   - cuenca
