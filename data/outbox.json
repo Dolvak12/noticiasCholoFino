@@ -697,5 +697,35 @@
     "videoUrl": "https://www.facebook.com/reel/2602013730262844/",
     "commentId": "link-in-caption-fallback",
     "storyId": "4443436999255323"
+  },
+  {
+    "slug": "2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t/",
+    "mode": "carousel",
+    "title": "Giorgio Chiellini confirma su presencia en el partido de despedida de Carlos Tévez",
+    "caption": "Giorgio Chiellini confirmó su presencia en el partido de despedida de Carlos Tévez.\nEl encuentro homenaje se disputará el próximo domingo 20 de diciembre en el estadio La Bombonera.\nAmbos futbolistas compartieron una exitosa etapa en la Juventus entre 2013 y 2015.\n¿Qué otra figura histórica del fútbol mundial te gustaría ver en este partido de despedida?",
+    "tags": [
+      "carlos tevez",
+      "giorgio chiellini",
+      "deportes",
+      "futbol",
+      "ecuador"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Ecuador",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-story.jpg",
+    "id": "2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T00:49:42.054Z",
+    "updatedAt": "2026-12-08T00:49:42.054Z"
   }
 ]

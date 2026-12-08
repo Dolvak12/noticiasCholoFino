@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:06:30.601Z",
+  "updatedAt": "2026-12-08T00:49:42.191Z",
   "items": [
     {
       "item": {
@@ -15,7 +15,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261205-WA0033.jpg-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-07T23:06:30.383Z",
+      "queuedAt": "2026-12-08T00:49:42.080Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "rawSummary": "Delincuentes armados asaltaron un bus de la cooperativa Azuay que salió desde Cuenca, en la vía Cuenca - Girón - Pasaje.",
         "publisherLabel": "El Mercurio"
       },
-      "queuedAt": "2026-12-07T23:06:30.517Z",
+      "queuedAt": "2026-12-08T00:49:42.099Z",
       "localScore": 8
     },
     {
@@ -48,7 +48,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/1d2NIETpfyI/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-07T23:06:29.897Z",
+      "queuedAt": "2026-12-08T00:49:42.062Z",
       "localScore": 6
     },
     {
@@ -65,7 +65,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261207-WA0240.jpg-1024x576.jpeg"
       },
-      "queuedAt": "2026-12-07T23:06:30.278Z",
+      "queuedAt": "2026-12-08T00:49:42.076Z",
       "localScore": 6
     },
     {
@@ -81,7 +81,7 @@
         "rawSummary": "Convocatoria para Comisión Multisectorial para revisar tdr admin Lun, 07/12/2026 - 13:07 Link externo https://www.cuenca.gob.ec/sites/default/files/convocatoria-representantes-comis…",
         "publisherLabel": "Alcaldía de Cuenca"
       },
-      "queuedAt": "2026-12-07T23:06:30.087Z",
+      "queuedAt": "2026-12-08T00:49:42.064Z",
       "localScore": 4
     },
     {
@@ -97,7 +97,7 @@
         "rawSummary": "Tras la victoria alcanzada por 1-0 del Deportivo Cuenca sobre Delfín SC, el pasado domingo 6 de diciembre de 2026, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-07T23:06:30.505Z",
+      "queuedAt": "2026-12-08T00:49:42.092Z",
       "localScore": 4
     },
     {
@@ -113,7 +113,7 @@
         "rawSummary": "Con la participación de cerca de 60 deportistas, en su mayoría, niños y jóvenes, el pasado fin de semana, sábado […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-07T23:06:30.512Z",
+      "queuedAt": "2026-12-08T00:49:42.094Z",
       "localScore": 4
     },
     {
@@ -129,7 +129,7 @@
         "rawSummary": "La madrugada de este lunes 7 de diciembre de 2026, la Policía Nacional del Ecuador desarticuló una presunta estructura criminal […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-07T23:06:30.514Z",
+      "queuedAt": "2026-12-08T00:49:42.096Z",
       "localScore": 2
     },
     {
@@ -146,7 +146,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/racquetball-210x300.png"
       },
-      "queuedAt": "2026-12-07T23:06:30.581Z",
+      "queuedAt": "2026-12-08T00:49:42.111Z",
       "localScore": 2
     },
     {
@@ -163,7 +163,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f7e1.png"
       },
-      "queuedAt": "2026-12-07T23:06:30.588Z",
+      "queuedAt": "2026-12-08T00:49:42.177Z",
       "localScore": 0
     }
   ]
