@@ -32,6 +32,9 @@ citizenImpact: Los conductores y peatones deben priorizar la precaución en la v
 locationLabel: Avenida Abelardo J. Andrade, Urbanización Del Molino
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-map.webp
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Flickr user obvio171, CC BY-SA 2.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1140664455424081/
+videoPublished: true
+fbPostId: "1140664455424081"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026.mp3
 tags:
   - cuenca
