@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T17:38:47.185Z",
+  "updatedAt": "2026-12-08T19:11:09.485Z",
   "items": [
     {
       "item": {
@@ -14,25 +14,42 @@
         "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-08T17:38:47.178Z",
+      "queuedAt": "2026-12-08T19:11:09.475Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca",
-        "sourceName": "Diario El Mercurio (Cuenca)",
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Prefectura del Azuay construye pasarela metálica para devolver la conectividad a San Vicente",
+        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-construye-pasarela-metalica-para-devolver-la-conectividad-a-san-vicente/",
+        "publishedAt": "2026-12-08T17:27:06.000Z",
+        "rawSummary": "Cerca de 2.000 habitantes de las comunidades de El Recreo, San Vicente y Carmen de Pijilí recuperarán la conectividad, gracias […] La entrada Prefectura del Azuay construye pasarela metálica para devolver la conectividad a San Vicente se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261208-WA0061.jpg-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-08T19:11:09.434Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Mujer muere atropellada por camión en San Pedro del Cebollar",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/07/camion-choca-cerramiento-cebollar-cuenca/",
-        "publishedAt": "2026-12-07T21:40:41.000Z",
-        "rawSummary": "Una mujer falleció atropellada por una camión en el sector de San pedro del Cebollar, en Cuenca, según confirmó el ECU 9-1-1 este lunes, 7 de diciembre de 2026. Desde la entidad se informó que pasadas las 16:00, ingresó una alerta sobre un siniestro de tránsito en la avenida Abelardo J. Andrade y vía a Racar. Según se notificó, un camión chocó contra el cerramiento de una casa. Al lugar se movilizaron unidades y personal especializado del Cuerpo de Bomberos, de la Empresa de Movilidad y de las Cruz Roja, para atender a los heridos. Ellos confirmaron la muerte de una mujer en el lugar. Asimismo, al lugar llegó personal de la Empresa Eléctrica Centrosur, pues un poste de alumbrado público también se vio afectado. De manera preliminar, los agentes civiles de tránsito informaron que se presume que el camión perdió pista y chocó contra un poste y el cerramiento de una vivienda. Por el momento se desconoce si hay personas heridas. (I) Más noticias ¿Qué debe pasar si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca?",
-        "publisherLabel": "Diario El Mercurio (Cuenca)",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/107ce4cb-c9a9-42bb-a7cd-a3b803dd3537.jpg"
+        "defaultZone": "Ecuador",
+        "title": "17 instituciones educativas de Girón pasan a clases no presenciales por el colapso de un talud",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/08/17-instituciones-educativas-de-giron-pasan-a-clases-no-presenciales-por-el-colapso-de-un-talud/",
+        "publishedAt": "2026-12-08T18:40:17.000Z",
+        "rawSummary": "Las fuertes lluvias provocaron el cierre total de la vía Girón-Pasaje, en Azuay. Las autoridades educativas dispusieron un cambio temporal de modalidad.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/XV62EYN6NNACZPC3MVMREHSH5M.jpg?auth=cd3257afdab1f33c54cc400c45f47572c75bd40b36b18ad6b59968eced966876&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-08T17:38:47.185Z",
-      "localScore": 6
+      "queuedAt": "2026-12-08T19:11:09.445Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -47,23 +64,7 @@
         "rawSummary": "Tres hombres fueron reportados como desaparecidos en Cuenca. Las autoridades difundieron afiches con sus nombres y fotografías para solicitar la colaboración ciudadana y obtener información que permita localizarlos. Se trata de Patricio Javier Durazno Lazo, Walter Bryan Naranjo Quiñonez y Walter Alegría Quiñonez. Los tres se movilizaban en un vehículo blanco, de placas GOQ-0101, que... La entrada Tres hombres desaparecieron en Cuenca: buscan su paradero se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T17:38:47.156Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Prefectura del Azuay construye pasarela metálica para devolver la conectividad a San Vicente",
-        "link": "https://elnuevotiempo.com/prefectura-del-azuay-construye-pasarela-metalica-para-devolver-la-conectividad-a-san-vicente/",
-        "publishedAt": "2026-12-08T16:06:31.000Z",
-        "rawSummary": "Cerca de 2.000 habitantes de las comunidades de El Recreo, San Vicente y Carmen de Pijilí recuperarán la conectividad, gracias […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-08T17:38:47.159Z",
+      "queuedAt": "2026-12-08T19:11:09.452Z",
       "localScore": 4
     },
     {
@@ -79,7 +80,7 @@
         "rawSummary": "Debido a la procesión de La Inmaculada Concepción se cerrarán algunas calles en el centro histórico este martes, 8 de diciembre de 2026. El acto religioso arrancará a las 19:00 desde el parque de San Sebastián, seguirá por la calle Sucre, hasta la calle Luis Cordero en el Parque Calderón. Luego dará la vuelta al... La entrada Cierres viales en el centro histórico por la procesión de La Inmaculada Concepción se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T17:38:47.161Z",
+      "queuedAt": "2026-12-08T19:11:09.456Z",
       "localScore": 4
     },
     {
@@ -96,7 +97,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-06-at-6.45.45-PM-300x199.jpeg"
       },
-      "queuedAt": "2026-12-08T17:38:47.174Z",
+      "queuedAt": "2026-12-08T19:11:09.464Z",
       "localScore": 4
     },
     {
@@ -113,7 +114,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-08T17:38:47.144Z",
+      "queuedAt": "2026-12-08T19:11:09.466Z",
       "localScore": 4
     },
     {
@@ -129,7 +130,7 @@
         "rawSummary": "El Gobierno Autónomo Descentralizado (GAD) Parroquial de Molleturo declaró la emergencia este lunes 7 de diciembre de 2026, ante los daños que las lluvias asociadas al fenómeno de El Niño han causado en viviendas, vías, puentes y cultivos. Jonnathan Gutama, presidente del GAD parroquial, explicó que las lluvias interrumpen los trabajos de recuperación antes de... La entrada Molleturo en emergencia por lluvias, pero sin recursos para atender los daños del invierno se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T17:38:47.177Z",
+      "queuedAt": "2026-12-08T19:11:09.472Z",
       "localScore": 4
     },
     {
@@ -146,7 +147,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/FTMDvz3mHOI/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-08T17:38:47.146Z",
+      "queuedAt": "2026-12-08T19:11:09.438Z",
       "localScore": 2
     },
     {
@@ -163,7 +164,7 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Muerto-2-768x1024-1.jpg"
       },
-      "queuedAt": "2026-12-08T17:38:47.150Z",
+      "queuedAt": "2026-12-08T19:11:09.442Z",
       "localScore": 2
     },
     {
@@ -179,25 +180,24 @@
         "rawSummary": "Art. 29.2 Informacion Publica Empresas Publicas filuminar Mar, 08/12/2026 - 09:10 Conjunto de datos_875.csv (30.99 KB) Megadatos_898.csv (26.86 KB) Diccionario_1051.csv (27.36 KB) Artículo 29",
         "publisherLabel": "Alcaldía de Cuenca"
       },
-      "queuedAt": "2026-12-08T17:38:47.172Z",
+      "queuedAt": "2026-12-08T19:11:09.460Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Mujer intenta enfrentarse a delincuentes para evitar un asalto en el camino a Racar",
-        "link": "https://unsion.tv/noticias/mujer-intenta-enfrentarse-a-delincuentes-para-evitar-un-asalto-en-el-camino-a-racar/",
-        "publishedAt": "2026-12-08T11:26:21.000Z",
-        "rawSummary": "Un hecho delictivo se registró en este sector, donde una mujer intentó impedir el robo, pero los sujetos reaccionaron violentamente y sustrajeron celulares y documentos personales. Luego escaparon en una motocicleta. Se solicita a las autoridades revisar las cámaras de videovigilancia para identificar a los presuntos responsables.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/MQp4c_Hc8M8/maxresdefault.jpg"
+        "defaultZone": "Quito",
+        "title": "Daniel Noboa llega a San Vicente para constatar el avance de la atención a damnificados",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/daniel-noboa-llega-san-vicente-constatar-avance-atencion-damnificados/",
+        "publishedAt": "2026-12-08T18:16:09.000Z",
+        "rawSummary": "Las labores de búsqueda y evacuación continúan mientras cientos de familias esperan asistencia para superar la emergencia.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-08T17:38:47.153Z",
-      "localScore": 2
+      "queuedAt": "2026-12-08T19:11:09.485Z",
+      "localScore": 0
     }
   ]
 }

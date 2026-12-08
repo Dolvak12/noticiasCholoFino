@@ -313,5 +313,15 @@
     "key": "pixabay:10379008",
     "usedAt": "2026-12-08T00:48:34.475Z",
     "dhash": "78713133130b171b"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261207-WA0306.jpg-1024x768.jpeg",
+    "usedAt": "2026-12-08T19:10:34.294Z",
+    "dhash": "91b5098ac3924b0f"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261207-WA0305.jpg.jpeg",
+    "usedAt": "2026-12-08T19:10:34.294Z",
+    "dhash": "3c3131353b2d0b65"
   }
 ]
