@@ -28,6 +28,9 @@ factBox:
     value: Suspensión ampliada por 15 meses
 citizenImpact: Los ciudadanos deben mantenerse informados sobre las resoluciones de los organismos electorales y su incidencia en el escenario político nacional y local.
 imageCredit: "Foto: pixel2013 (Pixabay) · Fuente informativa: Unsión TV Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1029180200241093/
+videoPublished: true
+fbPostId: "1029180200241093"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva.mp3
 tags:
   - cuenca
