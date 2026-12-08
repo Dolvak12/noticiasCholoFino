@@ -1,3 +1,5 @@
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Readability } from '@mozilla/readability';
 import { parseHTML } from 'linkedom';
 import { sanitizeText } from '@cholofino/shared';
@@ -8,6 +10,28 @@ import { detectFeaturedPeople } from '../media/entityPortraitResolver.js';
 import { harvestOfficialPortraits } from '../media/peopleBank.js';
 import { cleanSourceAttribution, searchOpenNewsEcuador } from './googleNewsRadar.js';
 import type { RawNewsItem } from './rssIngestor.js';
+import {
+  CUENCA_RESEARCH_DOMAINS,
+  isOfficialEcuadorDomain,
+  isTavilyConfigured,
+  tavilySearchNews,
+} from './tavilyClient.js';
+
+const DEFAULT_REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
+
+export function isYoutubeUrl(urlStr: string): boolean {
+  return /(?:youtube\.com|youtu\.be)/i.test(String(urlStr || ''));
+}
+
+export function formatYoutubeAttributionSource(rawName: string): string {
+  const stripped = cleanSourceAttribution(rawName)
+    .replace(/\s*\(YouTube\)\s*$/i, '')
+    .trim();
+  if (!stripped || /unsi[oó]n/i.test(stripped)) {
+    return 'Unsión TV';
+  }
+  return stripped;
+}
 
 export interface NewsCluster {
   primary: RawNewsItem;
@@ -389,9 +413,12 @@ function harvestPortraitsSafely(html: string, url: string, title: string, text: 
 
 export async function enrichCluster(
   cluster: NewsCluster,
-  llm: LLMProvider
+  llm: LLMProvider,
+  options?: { repoRoot?: string }
 ): Promise<EnrichedCluster> {
+  const repoRoot = options?.repoRoot || DEFAULT_REPO_ROOT;
   const { primary, related, allSourceNames } = cluster;
+  const isYoutubePrimary = isYoutubeUrl(primary.link);
   const parts: string[] = [
     `DESPACHO PRINCIPAL (${primary.sourceName}):\n${sanitizeText(primary.rawSummary).slice(0, 1500)}`,
   ];
@@ -409,16 +436,57 @@ export async function enrichCluster(
   };
   pushOfficialImage(primary.imageUrl);
 
-  try {
-    const pageRes = await politeFetch(primary.link, 1);
-    const extracted = extractArticleTextAndImage(pageRes.body, primary.link);
-    harvestPortraitsSafely(pageRes.body, primary.link, primary.title, `${primary.rawSummary} ${extracted.text}`);
-    if (extracted.text.length > primary.rawSummary.length + 60) {
-      parts[0] = `ARTÍCULO COMPLETO EXTRAÍDO (${primary.sourceName}):\n${extracted.text}`;
+  if (!isYoutubePrimary) {
+    try {
+      const pageRes = await politeFetch(primary.link, 1);
+      const extracted = extractArticleTextAndImage(pageRes.body, primary.link);
+      harvestPortraitsSafely(pageRes.body, primary.link, primary.title, `${primary.rawSummary} ${extracted.text}`);
+      if (extracted.text.length > primary.rawSummary.length + 60) {
+        parts[0] = `ARTÍCULO COMPLETO EXTRAÍDO (${primary.sourceName}):\n${extracted.text}`;
+      }
+      for (const u of extracted.imageUrls) pushOfficialImage(u);
+    } catch {
+      // Continuar con el resumen RSS si el sitio bloquea HTML o expira
     }
-    for (const u of extracted.imageUrls) pushOfficialImage(u);
-  } catch {
-    // Continuar con el resumen RSS si el sitio bloquea HTML o expira
+  }
+
+  const workingRelated: RawNewsItem[] = [...related];
+  if (isYoutubePrimary && isTavilyConfigured()) {
+    const ytHits = await tavilySearchNews(repoRoot, {
+      query: primary.title,
+      includeDomains: CUENCA_RESEARCH_DOMAINS,
+      maxResults: 5,
+      timeRange: 'week',
+      topic: 'news',
+    });
+    const primaryTokens = significantTokens(primary.title);
+    let addedFromTavily = 0;
+    for (const hit of ytHits) {
+      if (addedFromTavily >= 2) break;
+      if (isYoutubeUrl(hit.url)) continue;
+      if (hit.url === primary.link || workingRelated.some((r) => r.link === hit.url)) continue;
+      if (primaryTokens.size >= 2) {
+        const hitTokens = significantTokens(`${hit.title} ${hit.content.slice(0, 300)}`);
+        let overlap = 0;
+        for (const tok of hitTokens) {
+          if (primaryTokens.has(tok)) overlap++;
+        }
+        if (overlap < 2) continue;
+      }
+      workingRelated.push({
+        sourceId: 'tavily-yt-verify',
+        sourceName: hit.sourceName,
+        sourceType: isOfficialEcuadorDomain(hit.url) ? 'official' : 'verified-media',
+        defaultCategory: primary.defaultCategory,
+        defaultZone: primary.defaultZone,
+        title: hit.title,
+        link: hit.url,
+        publishedAt: hit.publishedDate || primary.publishedAt,
+        rawSummary: hit.content,
+        publisherLabel: hit.sourceName,
+      });
+      addedFromTavily++;
+    }
   }
 
   const additionalSources: AdditionalSourceRef[] = [];
@@ -433,12 +501,13 @@ export async function enrichCluster(
     addSourceName(name);
   }
 
-  for (let i = 0; i < Math.min(related.length, 2); i++) {
-    const rel = related[i];
+  const maxRelatedToInclude = isYoutubePrimary ? 3 : 2;
+  for (let i = 0; i < Math.min(workingRelated.length, maxRelatedToInclude); i++) {
+    const rel = workingRelated[i];
     const relSourceName = cleanSourceAttribution(rel.sourceName) || rel.sourceName;
     pushOfficialImage(rel.imageUrl);
     let relBody = `${rel.title}. ${sanitizeText(rel.rawSummary).slice(0, 900)}`;
-    if (i === 0) {
+    if (i === 0 && rel.sourceId !== 'tavily-yt-verify') {
       try {
         const relRes = await politeFetch(rel.link, 1);
         harvestPortraitsSafely(relRes.body, rel.link, rel.title, rel.rawSummary);
@@ -458,7 +527,8 @@ export async function enrichCluster(
     }
   }
 
-  if (related.length < 3) {
+  let radarConfirmed = false;
+  if (workingRelated.length < 3) {
     const primaryTokens = significantTokens(primary.title);
     const queryWords = Array.from(primaryTokens).slice(0, 5);
     if (queryWords.length >= 2) {
@@ -510,11 +580,19 @@ export async function enrichCluster(
       }
 
       if (radarLines.length > 0) {
+        radarConfirmed = true;
         parts.push(
           `COBERTURA COMPLEMENTARIA EN MEDIOS (Bing + Google News):\n${radarLines.join('\n')}`
         );
       }
     }
+  }
+
+  if (isYoutubePrimary && workingRelated.length === 0 && !radarConfirmed) {
+    const attrSource = formatYoutubeAttributionSource(primary.sourceName);
+    parts.push(
+      `ATRIBUCIÓN OBLIGATORIA SIN CONFIRMACIÓN EXTERNA: Este bloque audiovisual no tuvo confirmación de una segunda fuente independiente; redacta los hechos atribuyéndolos explícitamente "según ${attrSource}".`
+    );
   }
 
   const officialImageUrl = officialImageUrls[0];

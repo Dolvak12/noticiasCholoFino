@@ -14,6 +14,7 @@ import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
+import { discoverCuencaNewsViaTavily } from './ingest/tavilyClient.js';
 import { existsSync, readFileSync } from 'node:fs';
 import {
   loadEditorialQueue,
@@ -152,6 +153,16 @@ async function main() {
     }
   }
 
+  try {
+    const tavilyItems = await discoverCuencaNewsViaTavily(REPO_ROOT);
+    if (tavilyItems.length > 0) {
+      console.log(`[Ingesta] tavily-cuenca-radar: ${tavilyItems.length} ítems`);
+      rawPool.push(...tavilyItems);
+    }
+  } catch (err) {
+    console.warn('[Ingesta] Radar Tavily Cuenca omitido:', (err as Error).message);
+  }
+
   // Bloques de noticieros de YouTube ya transcritos por el vigía (yt-watch) entran PRIMERO.
   const youtubePool = loadYoutubeInbox(REPO_ROOT);
   if (youtubePool.length > 0) {
@@ -288,7 +299,7 @@ async function main() {
 
     try {
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
-      const enrichment = await enrichCluster(cluster, llm);
+      const enrichment = await enrichCluster(cluster, llm, { repoRoot: REPO_ROOT });
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
