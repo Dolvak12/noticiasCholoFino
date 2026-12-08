@@ -66,8 +66,8 @@ if (-not $DryRun) {
   $ecTz = [TimeZoneInfo]::FindSystemTimeZoneById("SA Pacific Standard Time")
   $ecNow = [TimeZoneInfo]::ConvertTimeFromUtc([DateTime]::UtcNow, $ecTz)
   $ecMins = $ecNow.Hour * 60 + $ecNow.Minute
-  if ($ecMins -lt 315 -or $ecMins -gt 1290) {
-    Write-Log ("Horario nocturno/transicion ECT (" + $ecNow.ToString("HH:mm") + " ECT). Saltando corrida local para evitar duplicados.")
+  if ($ecMins -lt 240) {
+    Write-Log ("Horario nocturno/transicion ECT (" + $ecNow.ToString("HH:mm") + " ECT). Saltando corrida local entre 00:00 y 04:00 ECT.")
     exit 0
   }
 

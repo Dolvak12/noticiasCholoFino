@@ -2,9 +2,9 @@ name: Auto Publish News (Web + Facebook)
 
 on:
   schedule:
-    # Nivel 2 respaldo CI cada 2 horas en horario activo Ecuador (05:00 a 22:00 ECT = 10:00 a 03:00 UTC)
-    - cron: '15 10,12,14,16,18,20,22 * * *'
-    - cron: '15 0,2 * * *'
+    # Nivel 2 respaldo CI cada 2 horas en horario activo Ecuador (04:00 a 00:00 ECT = 09:00 a 05:00 UTC)
+    - cron: '15 9,11,13,15,17,19,21,23 * * *'
+    - cron: '15 1,3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

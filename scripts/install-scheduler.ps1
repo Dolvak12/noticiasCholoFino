@@ -19,20 +19,30 @@ $LegacySlots = @(
   "CholofinoNewsroom_1600",
   "CholofinoNewsroom_1800",
   "CholofinoNewsroom_2000",
-  "CholofinoNewsroom_2200"
+  "CholofinoNewsroom_2200",
+  "CholofinoNewsroom_0500",
+  "CholofinoNewsroom_0700",
+  "CholofinoNewsroom_0900",
+  "CholofinoNewsroom_1100",
+  "CholofinoNewsroom_1300",
+  "CholofinoNewsroom_1500",
+  "CholofinoNewsroom_1700",
+  "CholofinoNewsroom_1900",
+  "CholofinoNewsroom_2100"
 )
 
-# 9 ventanas diarias cada 2 horas (05:00 a 22:00 ECT)
+# 10 ventanas diarias cada 2 horas (04:00 a 00:00 ECT)
 $Slots = @(
-  @{ Name = "CholofinoNewsroom_0500"; Time = "05:00" },
-  @{ Name = "CholofinoNewsroom_0700"; Time = "07:00" },
-  @{ Name = "CholofinoNewsroom_0900"; Time = "09:00" },
-  @{ Name = "CholofinoNewsroom_1100"; Time = "11:00" },
-  @{ Name = "CholofinoNewsroom_1300"; Time = "13:00" },
-  @{ Name = "CholofinoNewsroom_1500"; Time = "15:00" },
-  @{ Name = "CholofinoNewsroom_1700"; Time = "17:00" },
-  @{ Name = "CholofinoNewsroom_1900"; Time = "19:00" },
-  @{ Name = "CholofinoNewsroom_2100"; Time = "21:00" }
+  @{ Name = "CholofinoNewsroom_0400"; Time = "04:00" },
+  @{ Name = "CholofinoNewsroom_0600"; Time = "06:00" },
+  @{ Name = "CholofinoNewsroom_0800"; Time = "08:00" },
+  @{ Name = "CholofinoNewsroom_1000"; Time = "10:00" },
+  @{ Name = "CholofinoNewsroom_1200"; Time = "12:00" },
+  @{ Name = "CholofinoNewsroom_1400"; Time = "14:00" },
+  @{ Name = "CholofinoNewsroom_1600"; Time = "16:00" },
+  @{ Name = "CholofinoNewsroom_1800"; Time = "18:00" },
+  @{ Name = "CholofinoNewsroom_2000"; Time = "20:00" },
+  @{ Name = "CholofinoNewsroom_2200"; Time = "22:00" }
 )
 
 foreach ($old in $LegacySlots) {
@@ -57,4 +67,4 @@ foreach ($s in $Slots) {
   Write-Output ("Programada $($s.Name) todos los dias a las $($s.Time) ECT")
 }
 
-Write-Output "`nListo: 9 corridas diarias cada 2h (05:00-22:00 ECT) x 2 notas = hasta 18 noticias + videos diarios."
+Write-Output "`nListo: 10 corridas diarias cada 2h (04:00-00:00 ECT) x 2 notas = hasta 20 noticias + videos diarios."

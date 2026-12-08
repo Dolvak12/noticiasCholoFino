@@ -314,10 +314,10 @@ describe('Video Engine v4, Editorial Constancy Queue & Citizen Monitor', () => {
         loaded
       );
       assert.equal(merged.length, 3);
-      assert.equal(computeExpectedPublishedByHour(5, 9), 0);
+      assert.equal(computeExpectedPublishedByHour(4, 9), 0);
       assert.ok(computeExpectedPublishedByHour(9, 9) >= 2);
       assert.ok(computeExpectedPublishedByHour(14, 9) >= 4);
-      assert.equal(computeExpectedPublishedByHour(21, 9), 9);
+      assert.equal(computeExpectedPublishedByHour(23, 9), 9);
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true });
     }
@@ -330,8 +330,8 @@ describe('Video Engine v4, Editorial Constancy Queue & Citizen Monitor', () => {
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
     assert.ok(loopSrc.includes('data/editorial-queue.json'));
     assert.ok(loopSrc.includes('STEP_BASE=2700'));
-    assert.ok(loopSrc.includes('"$HOUR" -lt 5'));
-    assert.ok(loopSrc.includes('"$HOUR" -ge 22'));
-    assert.ok(loopSrc.includes('tomorrow 05:00'));
+    assert.ok(loopSrc.includes('"$HOUR" -lt 4'));
+    assert.ok(loopSrc.includes('"$HOUR" -le 23'));
+    assert.ok(loopSrc.includes('04:00'));
   });
 });
