@@ -2,7 +2,7 @@
 id: 4e0ef3166683346d
 slug: 2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc
 title: Asambleístas y concejales de la RC rechazan desde Cuenca nueva decisión del TCE
-summary: Legisladores y ediles de la Revolución Ciudadana calificaron como una afectación a la democracia la nueva extensión de suspensión de 15 meses dispuesta por el Tribunal Contencioso Electoral.
+summary: Legisladores y ediles de la Revolución Ciudadana cuestionaron en Cuenca la ampliación de la suspensión del movimiento por parte del Tribunal Contencioso Electoral.
 category: actualidad
 zone: Cuenca
 badge: Política
@@ -16,20 +16,20 @@ coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-
 fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-fb.jpg
 storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-story.jpg
 keyPoints:
-  - La Revolución Ciudadana rechazó una nueva suspensión de 15 meses dictada por el Tribunal Contencioso Electoral.
-  - El pronunciamiento se efectuó desde la glorieta del parque Calderón en Cuenca con legisladores y concejales.
-  - El movimiento político cuestionó los efectos de una sanción previa en los comicios seccionales recientes.
+  - La Revolución Ciudadana rechazó desde Cuenca la extensión de 15 meses en su suspensión dictada por el TCE.
+  - El asambleísta Roque Ordóñez afirmó que la anterior sanción limitó su participación en los comicios seccionales recientes.
+  - El movimiento político cuestionó las actuaciones de autoridades electorales y de la Fiscalía General del Estado.
 factBox:
-  - label: Zona / Sector
-    value: Parque Calderón, Cuenca
-  - label: Entidad / Voceros
-    value: Asambleístas y concejales de la Revolución Ciudadana
-  - label: Sanción analizada
-    value: Suspensión de 15 meses del TCE
-  - label: Fuente principal
+  - label: Lugar del pronunciamiento
+    value: Glorieta del parque Calderón, Cuenca
+  - label: Medida cuestionada
+    value: Extensión de 15 meses de suspensión del TCE
+  - label: Voceros principales
+    value: Asambleístas Roque Ordóñez y Gerardo Machado
+  - label: Fuente de respaldo
     value: Unsión TV Cuenca
-citizenImpact: La ciudadanía de Cuenca y la región austral observa un nuevo episodio de tensión política nacional que impacta directamente en el tablero electoral y en la conformación de alianzas de cara a los siguientes comicios.
-imageCredit: "Foto: pixel2013 (Pixabay) · Fuente informativa: Unsión TV Cuenca"
+citizenImpact: El debate en torno a las decisiones del Tribunal Contencioso Electoral mantiene la atención sobre el escenario político nacional y su incidencia directa en la configuración de las próximas candidaturas y procesos de participación ciudadana.
+imageCredit: "Foto: Antonio_Cansino (Pixabay) · Fuente informativa: Unsión TV Cuenca"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc.mp3
 tags:
   - cuenca
@@ -40,22 +40,22 @@ featured: true
 readingMinutes: 2
 ---
 
-Asambleístas y concejales del movimiento político Revolución Ciudadana se pronunciaron desde Cuenca para rechazar la decisión del Tribunal Contencioso Electoral que extiende por 15 meses la suspensión de la organización.
+Asambleístas y concejales de la Revolución Ciudadana se pronunciaron este lunes en Cuenca para rechazar la nueva decisión del Tribunal Contencioso Electoral de extender por 15 meses la suspensión de la organización política.
 
-## Cuestionamientos en el parque Calderón
+## Cuestionamientos a las sanciones electorales
 
-Desde el centro histórico de Cuenca, el asambleísta Roque Ordóñez, acompañado por el legislador Gerardo Machado y concejales locales, cuestionó las repercusiones operativas de las medidas adoptadas por el organismo electoral. Indicaron que en los procesos recientes el movimiento solo pudo competir en un número reducido de alcaldías en comparación con el total nacional.
+Desde el parque Calderón en Cuenca, los representantes del movimiento detallaron los efectos que dejó la sanción anterior en los procesos electorales locales y nacionales. Indicaron que de los 222 municipios del país, la organización únicamente logró participar en 119 y enfrentó limitaciones similares en varias prefecturas provinciales.
 
-Los representantes criticaron directamente al juez Joaquín Viteri, del Tribunal Contencioso Electoral, y al fiscal Alarcón, exigiendo respeto a la separación de poderes e independencia institucional frente a las nuevas medidas sancionatorias.
+Pese a dichas restricciones en los comicios, el asambleísta Roque Ordóñez sostuvo que su agrupación superó en una proporción de tres a uno al movimiento oficialista ADN, defendiendo el peso político actual de su organización.
 
-## Impacto electoral previo en Azuay
+## Críticas a funcionarios de control
 
-Los dirigentes locales recordaron que las restricciones previas también modificaron la presencia del movimiento en la provincia del Azuay, donde las limitaciones administrativas redujeron su participación en varias alcaldías y prefecturas.
+Los cuestionamientos de los legisladores locales también apuntaron directamente contra el juez del Tribunal Contencioso Electoral, Joaquín Viteri, a quien atribuyeron antecedentes cuestionados, y al fiscal Alarcón, señalando presuntas afinidades con intereses gubernamentales.
 
-Asimismo, se sumaron a las alertas expresadas previamente sobre la exclusión de candidatos y situaciones adversas registradas contra autoridades locales en la capital azuaya durante los periodos electorales recientes.
+Ante este escenario, los dirigentes exigieron respeto a la independencia de las funciones del Estado y advirtieron que estas resoluciones buscan excluir a la principal fuerza política opositora de los próximos procesos democráticos.
 
-## Reacciones y panorama político
+## Reclamos sobre el impacto local en Azuay
 
-Estas posturas locales coinciden con los señalamientos emitidos por líderes nacionales de la organización política, quienes han advertido sobre los obstáculos jurídicos que enfrentan las tiendas políticas de oposición de cara a los próximos procesos democráticos en el país.
+Estos posicionamientos locales guardan sintonía con las declaraciones emitidas previamente por el expresidente Rafael Correa, quien denunció la exclusión sistemática de candidatos y el congelamiento de cuentas de postulantes en distintas provincias.
 
-Los integrantes de la organización insistieron en que continuarán defendiendo su participación institucional mediante los canales legales correspondientes para garantizar los derechos de sus coidearios y simpatizantes.
+En el caso específico de la provincia de Azuay, el líder político apuntó que las restricciones previas permitieron competir únicamente en nueve de las 15 alcaldías, logrando victorias en cuatro de ellas.

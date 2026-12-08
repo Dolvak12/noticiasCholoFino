@@ -32,6 +32,8 @@ citizenImpact: Los usuarios de los sectores abastecidos por la planta de Sústag
 locationLabel: Planta de tratamiento Sustag, Sustag
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-map.webp
 imageCredit: "Foto: Makalu (Pixabay) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122109399213564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant.mp3
 tags:
   - cuenca
