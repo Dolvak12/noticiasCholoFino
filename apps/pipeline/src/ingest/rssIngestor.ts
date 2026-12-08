@@ -45,6 +45,26 @@ function normalizeIso(rawDate: unknown): string {
   return d.toISOString();
 }
 
+/**
+ * Parses WordPress REST `date_gmt` timestamps (which omit the trailing `Z` and would otherwise
+ * be interpreted in local timezone such as America/Guayaquil) strictly as UTC.
+ */
+export function normalizeWordPressGmtIso(dateGmt?: unknown, fallbackDate?: unknown): string {
+  if (typeof dateGmt === 'string') {
+    const trimmed = dateGmt.trim();
+    if (trimmed) {
+      const normalized = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)
+        ? `${trimmed.replace(' ', 'T')}Z`
+        : trimmed;
+      const d = new Date(normalized);
+      if (!Number.isNaN(d.getTime())) {
+        return d.toISOString();
+      }
+    }
+  }
+  return normalizeIso(fallbackDate);
+}
+
 function extractTextField(field: unknown): string {
   if (!field) return '';
   if (typeof field === 'string') return sanitizeText(field);
@@ -110,7 +130,7 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
         defaultZone: source.defaultZone,
         title,
         link,
-        publishedAt: normalizeIso(post.date_gmt || post.date),
+        publishedAt: normalizeWordPressGmtIso(post.date_gmt, post.date),
         rawSummary: (content || excerpt).slice(0, 4500),
         publisherLabel: source.name,
         imageUrl: candidateImg && candidateImg.startsWith('https://') ? candidateImg : undefined,

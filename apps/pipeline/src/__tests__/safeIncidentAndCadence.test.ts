@@ -116,8 +116,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     }
   });
 
-  it('allows safe incident auto-publishing by default up to 11/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
-    const tmpRoot = join(tmpdir(), `cholofino-gate-11-${Date.now()}`);
+  it('allows safe incident auto-publishing by default up to 14/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
+    const tmpRoot = join(tmpdir(), `cholofino-gate-14-${Date.now()}`);
     mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
     const prevAllow = process.env.ALLOW_AUTO_CRIME_PUBLISH;
     const prevMax = process.env.MAX_DAILY_ARTICLES;
@@ -128,13 +128,13 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(
         new Date()
       );
-      const tenToday = Array.from({ length: 10 }, (_, idx) => ({
+      const thirteenToday = Array.from({ length: 13 }, (_, idx) => ({
         slug: `${todayEc}-nota-${idx + 1}`,
         publishedAt: new Date().toISOString(),
       }));
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(tenToday), 'utf-8');
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(thirteenToday), 'utf-8');
 
-      const allowedEleven = await enforcePipelinePublicationPolicy({
+      const allowedFourteen = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
         slug: `${todayEc}-asalto-feria-libre`,
         title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
@@ -142,8 +142,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
         sourceName: 'Policía Nacional',
         dryRun: true,
       });
-      assert.equal(allowedEleven.allowed, true);
-      assert.equal(allowedEleven.maxDaily, 11);
+      assert.equal(allowedFourteen.allowed, true);
+      assert.equal(allowedFourteen.maxDaily, 14);
 
       process.env.ALLOW_AUTO_CRIME_PUBLISH = 'false';
       const killedSwitch = await enforcePipelinePublicationPolicy({
@@ -158,21 +158,21 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       assert.equal(killedSwitch.reason, 'crime_review_required');
 
       delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
-      const elevenToday = [
-        ...tenToday,
-        { slug: `${todayEc}-nota-11`, publishedAt: new Date().toISOString() },
+      const fourteenToday = [
+        ...thirteenToday,
+        { slug: `${todayEc}-nota-14`, publishedAt: new Date().toISOString() },
       ];
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(elevenToday), 'utf-8');
-      const twelfthBlocked = await enforcePipelinePublicationPolicy({
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(fourteenToday), 'utf-8');
+      const fifteenthBlocked = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
-        slug: `${todayEc}-nota-12`,
+        slug: `${todayEc}-nota-15`,
         title: 'ETAPA habilita reservorio en Cuenca',
         summary: 'Obra hidrosanitaria.',
         sourceName: 'ETAPA EP',
         dryRun: false,
       });
-      assert.equal(twelfthBlocked.allowed, false);
-      assert.equal(twelfthBlocked.reason, 'daily_limit_reached');
+      assert.equal(fifteenthBlocked.allowed, false);
+      assert.equal(fifteenthBlocked.reason, 'daily_limit_reached');
     } finally {
       if (prevAllow === undefined) delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
       else process.env.ALLOW_AUTO_CRIME_PUBLISH = prevAllow;
@@ -196,8 +196,11 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       !loopSrc.includes('(x.slug&&x.slug.startsWith('),
       'worker-loop.sh must not OR publishedAt with UTC slug prefix'
     );
-    const match = loopSrc.match(/PUBLISHED_TODAY=\$\(node -e "([^"]+)"/);
+    const match =
+      loopSrc.match(/count_published_today_ec\(\)\s*\{\s*node -e "([^"]+)"/) ||
+      loopSrc.match(/PUBLISHED_TODAY=\$\(node -e "([^"]+)"/);
     assert.ok(match, 'PUBLISHED_TODAY node one-liner should be present in scripts/worker-loop.sh');
+    assert.ok(loopSrc.includes('PUBLISHED_TODAY=$(count_published_today_ec)'));
 
     const tmpRoot = join(tmpdir(), `cholofino-ect-count-${Date.now()}`);
     mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });

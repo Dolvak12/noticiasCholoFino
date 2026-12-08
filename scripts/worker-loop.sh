@@ -8,7 +8,7 @@ cd /app
 INTERVAL="${PIPELINE_INTERVAL_SECONDS:-5100}"
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
-LAST_YT_DATE=""
+LAST_YT_SLOT=""
 CYCLE_COUNT=0
 LAST_WAS_VIDEO=0
 
@@ -42,6 +42,10 @@ push_main_safe() {
   done
   echo "WARN: git push $label fallo tras 3 intentos"
   return 1
+}
+
+count_published_today_ec() {
+  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const today=fmt.format(new Date());let n=0;for(const x of d){if(!x)continue;const raw=typeof x.publishedAt==='string'?x.publishedAt.trim():'';if(raw){const dt=new Date(raw);if(!Number.isNaN(dt.getTime())){if(fmt.format(dt)===today)n++;continue}}if(typeof x.slug==='string'&&x.slug.startsWith(today+'-'))n++}console.log(n)}catch{console.log(0)}" 2>/dev/null || echo 0
 }
 
 while true; do
@@ -92,17 +96,35 @@ while true; do
     IS_PEAK_VIDEO=1
   fi
 
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-14}"
+  PRE_PUBLISHED_TODAY=$(count_published_today_ec)
+  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-4)/19)*m))))" 2>/dev/null || echo 0)
+  RUN_LIMIT=1
+  if { [ "$HOUR" -ge 7 ] && [ "$HOUR" -le 9 ] || [ "$HOUR" -ge 12 ] && [ "$HOUR" -le 14 ] || [ "$HOUR" -ge 18 ] && [ "$HOUR" -le 21 ]; } && [ "$((PRE_TARGET_BY_HOUR - PRE_PUBLISHED_TODAY))" -ge 2 ] && [ "$((PRE_PUBLISHED_TODAY + 2))" -le "$MAX_DAILY" ]; then
+    RUN_LIMIT=2
+    echo "Modo pico/recuperacion: ampliando corrida a --limit=2 (${PRE_PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${PRE_TARGET_BY_HOUR})."
+  fi
+
   VIDEO_PUBLISHED_THIS_CYCLE=0
   if [ "$LAST_WAS_VIDEO" -eq 0 ] && { [ "$IS_PEAK_VIDEO" -eq 1 ] || [ $((CYCLE_COUNT % 2)) -eq 1 ]; }; then
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
     LAST_WAS_VIDEO=1
   else
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 || echo "WARN: pipeline:run devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" || echo "WARN: pipeline:run devolvio error"
     LAST_WAS_VIDEO=0
   fi
-  if [ "$HOUR" -ge 11 ] && [ "$HOUR" -le 12 ] && [ "$LAST_YT_DATE" != "$TODAY" ]; then
-    echo "Ejecutando Radar YouTube/Shorts Cuenca/Ecuador ($TODAY)..."
-    DEFER_SOCIAL_PUBLISH=true npm run pipeline:youtube -- --with-video && LAST_YT_DATE="$TODAY" || echo "WARN: youtube radar fallo"
+
+  YT_SLOT=""
+  if [ "$HOUR" -ge 7 ] && [ "$HOUR" -le 8 ]; then
+    YT_SLOT="morning"
+  elif [ "$HOUR" -ge 12 ] && [ "$HOUR" -le 13 ]; then
+    YT_SLOT="noon"
+  elif [ "$HOUR" -ge 19 ] && [ "$HOUR" -le 20 ]; then
+    YT_SLOT="evening"
+  fi
+  if [ -n "$YT_SLOT" ] && [ "$LAST_YT_SLOT" != "${TODAY}-${YT_SLOT}" ]; then
+    echo "Ejecutando Radar YouTube/Shorts Cuenca/Ecuador ($TODAY · $YT_SLOT)..."
+    DEFER_SOCIAL_PUBLISH=true npm run pipeline:youtube -- --with-video && LAST_YT_SLOT="${TODAY}-${YT_SLOT}" || echo "WARN: youtube radar fallo"
   fi
   npm run validate || echo "WARN: validate devolvio error"
   find /app/apps/pipeline/out/videos -type f -name '*.mp4' -mtime +7 -delete 2>/dev/null || true
@@ -154,8 +176,7 @@ while true; do
     fi
   fi
 
-  MAX_DAILY="${MAX_DAILY_ARTICLES:-11}"
-  PUBLISHED_TODAY=$(node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const today=fmt.format(new Date());let n=0;for(const x of d){if(!x)continue;const raw=typeof x.publishedAt==='string'?x.publishedAt.trim():'';if(raw){const dt=new Date(raw);if(!Number.isNaN(dt.getTime())){if(fmt.format(dt)===today)n++;continue}}if(typeof x.slug==='string'&&x.slug.startsWith(today+'-'))n++}console.log(n)}catch{console.log(0)}" 2>/dev/null || echo 0)
+  PUBLISHED_TODAY=$(count_published_today_ec)
 
   if [ "$CYCLE_PUBLISHED" -eq 0 ] && [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; then
     STEP_BASE=1800

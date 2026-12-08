@@ -254,7 +254,7 @@ describe('Video Engine v5 · Traffic Visuals, Non-Clipped Overlays, Voice Rotati
     assert.ok(loopSrc.includes('chore(worker-l1): registrar pulso ciudadano'));
 
     const pulseSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/publishCommunityPulse.ts'), 'utf-8');
-    assert.ok(pulseSrc.includes("process.env.MAX_DAILY_ARTICLES || '11'"));
+    assert.ok(pulseSrc.includes("process.env.MAX_DAILY_ARTICLES || '14'"));
     assert.ok(pulseSrc.includes('alreadyPostedToday'));
   });
 

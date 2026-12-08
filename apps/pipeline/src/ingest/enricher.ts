@@ -58,6 +58,34 @@ function jaccard(a: Set<string>, b: Set<string>): number {
  * Agrupa ítems de distintas fuentes que cubren un mismo hecho dentro de 24 horas
  * para redactar una síntesis multi-fuente más rica sin copiar a un solo medio.
  */
+const BREAKING_URGENCY_RE =
+  /(corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|atropell|asalto|allanamiento|operativo|narcotrafico|protesta|paro|huelga|fallec|muert|tce|renunci)/i;
+
+/**
+ * Computes a priority score favoring fresh (<6h) local Cuenca/Azuay breaking stories
+ * and multi-source corroboration over stale press releases.
+ */
+export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now()): number {
+  const pubMs = new Date(cluster.primary.publishedAt).getTime();
+  const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
+  const recencyPts = ageHours <= 6 ? 6 : ageHours <= 18 ? 3 : ageHours <= 48 ? 1 : 0;
+
+  const localScore = scoreCuencaAzuayRelevance(
+    `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 400)}`,
+    cluster.primary.defaultZone
+  );
+  const localPts = localScore >= 4 ? 5 : localScore >= 2 ? 3 : 0;
+
+  const normText = `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 250)}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const urgencyPts = BREAKING_URGENCY_RE.test(normText) ? 3 : 0;
+  const consensusPts = Math.min(3, cluster.related.length) * 2;
+
+  return recencyPts + localPts + urgencyPts + consensusPts;
+}
+
 export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
   const now = Date.now();
   const isFresh48h = (iso: string) => now - new Date(iso).getTime() <= 1000 * 60 * 60 * 48;
@@ -114,13 +142,8 @@ export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
 
   const scoredClusters = clusters.map((c) => c.cluster);
   return scoredClusters.sort((a, b) => {
-    const aFresh = isFresh48h(a.primary.publishedAt) ? 1 : 0;
-    const bFresh = isFresh48h(b.primary.publishedAt) ? 1 : 0;
-    if (aFresh !== bFresh) return bFresh - aFresh;
-    const aLocal = localScoreOf(a.primary) >= 2 ? 1 : 0;
-    const bLocal = localScoreOf(b.primary) >= 2 ? 1 : 0;
-    if (aLocal !== bLocal) return bLocal - aLocal;
-    if (b.related.length !== a.related.length) return b.related.length - a.related.length;
+    const scoreDiff = computeClusterPriorityScore(b, now) - computeClusterPriorityScore(a, now);
+    if (scoreDiff !== 0) return scoreDiff;
     return new Date(b.primary.publishedAt).getTime() - new Date(a.primary.publishedAt).getTime();
   });
 }

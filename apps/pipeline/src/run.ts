@@ -85,7 +85,7 @@ async function main() {
 
   const maxDailyArticles = Math.max(
     1,
-    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '9', 10)
+    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '14', 10)
   );
   const publishedTodayEc = countPublishedTodayInIndex(loadPublishedIndexEntries(REPO_ROOT));
   if (
