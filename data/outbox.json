@@ -1223,5 +1223,35 @@
     "videoUrl": "https://www.facebook.com/reel/2781834568906631/",
     "commentId": "link-in-caption-fallback",
     "storyId": "1657898062736765"
+  },
+  {
+    "slug": "2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora/",
+    "mode": "carousel",
+    "title": "Reacciones cruzadas en Cuenca tras la anunciada renuncia de Cristian Zamora",
+    "caption": "Reacciones divididas en Cuenca tras el anuncio de renuncia del alcalde Cristian Zamora al concluir su suspensión temporal.\nMientras unos destacan la gestión municipal, sectores políticos exigen respuestas ante la justicia.\n¿Cómo evalúas el manejo administrativo del municipio durante este periodo?",
+    "tags": [
+      "cuenca",
+      "cristian zamora",
+      "alcaldia de cuenca",
+      "azuay",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora-story.jpg",
+    "id": "2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T21:33:24.894Z",
+    "updatedAt": "2026-12-08T21:33:24.894Z"
   }
 ]

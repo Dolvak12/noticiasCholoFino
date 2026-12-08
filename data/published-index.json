@@ -506,5 +506,23 @@
     "publishedAt": "2026-12-08T02:12:00.000Z",
     "firstPublishedAt": "2026-12-08T20:04:46.174Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "aa509becae2540cb",
+    "sourceUrl": "https://unsion.tv/noticias/entre-respaldo-a-su-gestion-y-cuestionamientos-judiciales-reaccionan-a-la-salida-de-zamora/",
+    "slug": "2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora",
+    "normalizedTitle": "Reacciones cruzadas en Cuenca tras la anunciada renuncia de Cristian Zamora",
+    "publishedAt": "2026-12-08T16:44:06.000Z",
+    "firstPublishedAt": "2026-12-08T21:33:24.896Z",
+    "summary": "La decisión del alcalde Cristian Zamora de no retomar el cargo tras su suspensión genera posturas divididas en Cuenca entre el respaldo a su gestión y exigencias de respuestas judiciales."
+  },
+  {
+    "urlHash": "3032c21bc8b21947",
+    "sourceUrl": "https://www.eluniverso.com/comunidad/ecuador/prefectura-de-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-e-informa-sobre-95-puntos-criticos-por-las-lluvias-nota/",
+    "slug": "2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "normalizedTitle": "Prefectura de Azuay declara en emergencia a Camilo Ponce Enríquez y Molleturo e informa sobre 95 puntos críticos por las lluvias",
+    "publishedAt": "2026-12-08T12:07:00.000Z",
+    "firstPublishedAt": "2026-12-08T21:33:25.782Z",
+    "isUpdate": true
   }
 ]

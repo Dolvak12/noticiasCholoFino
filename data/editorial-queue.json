@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-08T20:04:46.185Z",
+  "updatedAt": "2026-12-08T21:33:25.982Z",
   "items": [
     {
       "item": {
-        "sourceId": "bing-news-cuenca-azuay",
+        "sourceId": "bing-news-cuenca-servicios",
         "sourceName": "Primicias",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
@@ -14,7 +14,7 @@
         "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-08T20:04:46.110Z",
+      "queuedAt": "2026-12-08T21:33:25.880Z",
       "localScore": 8
     },
     {
@@ -31,8 +31,41 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-12.41.44-PM-300x225.jpeg"
       },
-      "queuedAt": "2026-12-08T20:04:45.326Z",
+      "queuedAt": "2026-12-08T21:33:24.907Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Baños celebrará la II edición de la Empanada Fest para poner en valor su tradición gastronómica",
+        "link": "https://elnuevotiempo.com/banos-celebrara-la-ii-edicion-de-la-empanada-fest-para-poner-en-valor-su-tradicion-gastronomica/",
+        "publishedAt": "2026-12-08T21:07:48.000Z",
+        "rawSummary": "La tradicional empanada de viento será la protagonista de la II edición de la Empanada Fest, en Baños, una iniciativa […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
+        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-2.20.50-PM-300x169.jpeg"
+      },
+      "queuedAt": "2026-12-08T21:33:24.903Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO",
+        "link": "https://www.cuenca.gob.ec/content/chatarrizacion-de-las-3-mangas-telescopicas",
+        "publishedAt": "2026-12-08T17:40:03.000Z",
+        "rawSummary": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO admin Mar, 08/12/2026 - 12:40 ACTA CONSTATACION MANGAS TELESCOPICAS.pdf (224.16 KB) ANEXO 8.pdf (255.93 KB) CERTIFICACION MANGAS INSERVIBLES.pdf (117 KB) CERTIFICADO DE PROPIEDAD MANGAS GAD (1)-signed.pdf (84.6 KB) DF-AF-0434-2026.pdf (133.23 KB) DGA-0632-2026.pdf (128.77 KB) DGA-1223-2026.pdf (132.16 KB) DGA-2541-2026_SOLICITUD_DE_INICIO.pdf (140.92 KB) DIRE-2026-0109.pdf (131.28 KB) DIRE-2026-168.pdf (133.07 KB) DIRE-2026-262.pdf (130.19 KB) EGRESO N° 7681 MANGAS TELESCOPICAS-signed-signed.pdf (126.55 KB) INFORME DE EVALUACIÓN TÉCNICA.pdf (1.64 MB) INGRESO N° 185 MANGAS TELESCOPICAS-signed.pdf (75.72 KB) Instructivo Bienes - abril 2020.pdf (3.1 MB) INVITACION_CHATARRIZACION-signed.pdf (442.15 KB) MEMO-DGCP-1517-2026_DESIGNACION_COMISION_TÉCNICA.pdf (125.14 KB) NOTIFICACION _CONTRALORIA.pdf (180.01 KB) NUEVO-LISTADO-GESTORES-CHATARRIZACION-MPCEI-30.11.2026.pdf (151.4 KB) PLIEGO-TDR_CHATARRIZACION.pdf (1.04 MB) RESOLUCION NO. C116.pdf (680.18 KB) RESPONSABILIDAD 185-signed.pdf (75.53 KB) SG-204-2026_RESOLUCION_DE_AUTORIZACION_BAJA_DE_BIENES.pdf (424.06 KB) FORMULARIO DE LA OFERTA.doc (91 KB)",
+        "publisherLabel": "Alcaldía de Cuenca"
+      },
+      "queuedAt": "2026-12-08T21:33:24.913Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -47,7 +80,7 @@
         "rawSummary": "Tres hombres fueron reportados como desaparecidos en Cuenca. Las autoridades difundieron afiches con sus nombres y fotografías para solicitar la colaboración ciudadana y obtener información que permita localizarlos. Se trata de Patricio Javier Durazno Lazo, Walter Bryan Naranjo Quiñonez y Walter Alegría Quiñonez. Los tres se movilizaban en un vehículo blanco, de placas GOQ-0101, que... La entrada Tres hombres desaparecieron en Cuenca: buscan su paradero se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T20:04:46.080Z",
+      "queuedAt": "2026-12-08T21:33:24.972Z",
       "localScore": 4
     },
     {
@@ -63,24 +96,7 @@
         "rawSummary": "Debido a la procesión de La Inmaculada Concepción se cerrarán algunas calles en el centro histórico este martes, 8 de diciembre de 2026. El acto religioso arrancará a las 19:00 desde el parque de San Sebastián, seguirá por la calle Sucre, hasta la calle Luis Cordero en el Parque Calderón. Luego dará la vuelta al... La entrada Cierres viales en el centro histórico por la procesión de La Inmaculada Concepción se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T20:04:46.086Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La quinta fecha del Infanto Juvenil AFA 2026 sigue dando espectáculo",
-        "link": "https://elnuevotiempo.com/la-quinta-fecha-del-infanto-juvenil-afa-2026-sigue-dando-espectaculo/",
-        "publishedAt": "2026-12-08T14:01:04.000Z",
-        "rawSummary": "El Torneo Infanto Juvenil AFA 2026, organizado por la Asociación de Fútbol del Azuay (AFA), a través de su Comisión […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-06-at-6.45.45-PM-300x199.jpeg"
-      },
-      "queuedAt": "2026-12-08T20:04:46.095Z",
+      "queuedAt": "2026-12-08T21:33:24.978Z",
       "localScore": 4
     },
     {
@@ -97,7 +113,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-08T20:04:46.100Z",
+      "queuedAt": "2026-12-08T21:33:25.795Z",
       "localScore": 4
     },
     {
@@ -113,8 +129,41 @@
         "rawSummary": "El Gobierno Autónomo Descentralizado (GAD) Parroquial de Molleturo declaró la emergencia este lunes 7 de diciembre de 2026, ante los daños que las lluvias asociadas al fenómeno de El Niño han causado en viviendas, vías, puentes y cultivos. Jonnathan Gutama, presidente del GAD parroquial, explicó que las lluvias interrumpen los trabajos de recuperación antes de... La entrada Molleturo en emergencia por lluvias, pero sin recursos para atender los daños del invierno se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T20:04:46.106Z",
+      "queuedAt": "2026-12-08T21:33:25.876Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Toluca vs. Palmeiras: a qué hora y dónde ver en Ecuador, México y Estados Unidos el Derbi de las Américas este miércoles 9 de diciembre",
+        "link": "https://eluniverso.com/deportes/futbol/toluca-vs-palmeiras-a-que-hora-y-donde-ver-en-ecuador-paraguay-mexico-y-estados-unidos-el-derbi-de-las-americas-este-miercoles-9-de-diciembre-nota/",
+        "publishedAt": "2026-12-08T21:10:00.000Z",
+        "rawSummary": "Toluca vs. Palmeiras se juega este 9 de diciembre: horarios y canales para ver el partido en Ecuador, México, Estados Unidos y Latinoamérica.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/kT1ZDmZPD3ZlkaDUxW6jr4i1ecI=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/TIHTWRFOIJHUZCINR7U2PA22K4.jpg"
+      },
+      "queuedAt": "2026-12-08T21:33:25.885Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Así habrían cometido peculado el primer jefe de bomberos de Cañar y otra funcionaria",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/08/peculado-cuerpo-bomberos-canar-prision-preventiva/",
+        "publishedAt": "2026-12-08T20:57:48.000Z",
+        "rawSummary": "El primer jefe del Cuerpo de Bombero de Cañar y la jefa de Gestión Financiera recibieron prisión preventiva por el presunto delito de peculado. La Fiscalía, junto con la Policía, allanaron las oficinas de la entidad pública. De acuerdo con información oficial, Jhonatan Santiago P., y Zaida Ximena N., son los presuntos autores de irregularidades... La entrada Así habrían cometido peculado el primer jefe de bomberos de Cañar y otra funcionaria se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos"
+      },
+      "queuedAt": "2026-12-08T21:33:25.891Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -129,74 +178,25 @@
         "rawSummary": "Pucará, 8 de diciembre de 2026.- Un total de 25 ganaderos de la comunidad Ñugropamba, cantón Pucará, recibieron kits de mejoramiento de pastos de trópico para incrementar la disponibilidad de forraje de calidad, optimizar la alimentación animal y fortalecer la productividad de sus unidades pecuarias. La entrega fue realizada por el Ministerio de Desarrollo Económico y Productivo (MDEP), a través del… Read more →",
         "publisherLabel": "Ministerio de Agricultura y Ganadería"
       },
-      "queuedAt": "2026-12-08T20:04:46.178Z",
+      "queuedAt": "2026-12-08T21:33:25.982Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Ésika presenta su nueva etapa en Ecuador junto al protagonista de La reina del flow",
-        "link": "https://www.elcomercio.com/empresariales/esika-relanzamiento-ecuador-carlos-torres-reina-flow/",
-        "publishedAt": "2026-12-08T19:38:53.000Z",
-        "rawSummary": "Ésika presenta su renovada propuesta de belleza en Ecuador durante un encuentro con Carlos Torres, protagonista de La reina del flow.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Ecuador",
+        "title": "Entre calles inundadas llega ayuda humanitaria a familias afectadas por El Niño en Vinces",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/08/entre-calles-inundadas-llega-ayuda-humanitaria-a-familias-afectadas-por-el-nino-en-vinces/",
+        "publishedAt": "2026-12-08T20:57:03.000Z",
+        "rawSummary": "Familias del recinto Macul, en Vinces, recibieron 120 kits de vestimenta y 200 pacas de botellas de agua tras las inundaciones en Los Ríos.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/ASDDIPW2M5ETRECJ6VGNSZNX6Y.JPG?auth=9bc4e087b49a813b8f28908c327eaa57448dd5d5c08a88151a06efbec5764b96&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-08T20:04:46.184Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Entre respaldo a su gestión y cuestionamientos judiciales, reaccionan a la salida de Zamora",
-        "link": "https://unsion.tv/noticias/entre-respaldo-a-su-gestion-y-cuestionamientos-judiciales-reaccionan-a-la-salida-de-zamora/",
-        "publishedAt": "2026-12-08T16:44:06.000Z",
-        "rawSummary": "El anuncio de renuncia de Cristian Zamora, una vez que concluya la suspensión de seis meses de sus derechos políticos, genera distintas reacciones. Mientras el concejal Gustavo Valencia destaca las obras de su gestión y el impacto de su ausencia en la administración municipal, el asambleísta Adrián Castro insiste en que debe responder ante la justicia por los procesos pendientes. Desde la bancada de la Revolución Ciudadana también piden respuestas a los cuestionamientos planteados.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/FTMDvz3mHOI/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-08T20:04:45.317Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Hallan cadáver de un hombre en un terreno de cultivo en Cañar",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/08/cadaver-hombre-terreno-canar/",
-        "publishedAt": "2026-12-08T14:48:51.000Z",
-        "rawSummary": "Un hombre fue hallado muerto en un terreno de cultivo en el sector conocido como Altar Urco, cerca de Zhud, en Cañar, la tarde de este lunes 7 de diciembre. Una mujer que llegó al sitio para cumplir labores agrícolas encontró el cuerpo, que estaba boca arriba. Alertó a los pobladores, quienes reportaron el hallazgo... La entrada Hallan cadáver de un hombre en un terreno de cultivo en Cañar se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Muerto-2-768x1024-1.jpg"
-      },
-      "queuedAt": "2026-12-08T20:04:45.322Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Art. 29.2 Informacion Publica Empresas Publicas",
-        "link": "https://www.cuenca.gob.ec/content/art-292-informacion-publica-empresas-publicas-35",
-        "publishedAt": "2026-12-08T14:10:01.000Z",
-        "rawSummary": "Art. 29.2 Informacion Publica Empresas Publicas filuminar Mar, 08/12/2026 - 09:10 Conjunto de datos_875.csv (30.99 KB) Megadatos_898.csv (26.86 KB) Diccionario_1051.csv (27.36 KB) Artículo 29",
-        "publisherLabel": "Alcaldía de Cuenca"
-      },
-      "queuedAt": "2026-12-08T20:04:46.091Z",
-      "localScore": 2
+      "queuedAt": "2026-12-08T21:33:25.977Z",
+      "localScore": 0
     }
   ]
 }
