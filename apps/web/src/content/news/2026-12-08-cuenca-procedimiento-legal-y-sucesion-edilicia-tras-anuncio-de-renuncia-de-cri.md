@@ -33,6 +33,9 @@ additionalSources:
   - name: La Prensa Ecuador
     url: https://news.google.com/rss/articles/CBMigAFBVV95cUxOMXg2dTQyUWoyS3BTLWxKaEtpLVFqOVpLcU1Xd1h3RXN2angtOWVfWU1xTVpMeThMYXBudXhHMG9IWTAzOXBDRHBSTlNhU3R3UzFBUzNmX3NOTnhnU01iVXhUT0FxcXlUTXJaQlZJV2lHeG1DX3lmUGpRN0FSQVFJUQ?oc=5
 imageCredit: "Foto: Pexels (Pixabay) · Fuente informativa: Diario El Mercurio · Cuenca / La Prensa Ecuador"
+facebookVideoUrl: https://www.facebook.com/reel/3892710707534940/
+videoPublished: true
+fbPostId: "3892710707534940"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri.mp3
 tags:
   - cuenca

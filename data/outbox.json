@@ -465,7 +465,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T03:25:25.268Z",
-    "updatedAt": "2026-12-08T10:17:37.924Z"
+    "updatedAt": "2026-12-08T11:01:28.349Z"
   },
   {
     "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
@@ -560,7 +560,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T10:17:37.924Z"
+    "updatedAt": "2026-12-08T11:01:28.349Z"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -592,7 +592,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T10:17:37.924Z"
+    "updatedAt": "2026-12-08T11:01:28.349Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -757,10 +757,44 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-story.jpg",
     "id": "2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri",
+    "status": "done",
+    "attempts": 2,
+    "createdAt": "2026-12-08T10:15:02.187Z",
+    "updatedAt": "2026-12-08T11:01:28.349Z",
+    "postId": "3892710707534940",
+    "videoUrl": "https://www.facebook.com/reel/3892710707534940/",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1708073067389400"
+  },
+  {
+    "slug": "2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can/",
+    "mode": "carousel",
+    "title": "Renuncia de Cristian Zamora: el procedimiento legal que activará el Concejo Cantonal de Cuenca",
+    "caption": "Se define el futuro político de Cuenca ante el anuncio de renuncia del alcalde Cristian Zamora por motivos de salud.\nEl Concejo Cantonal deberá aplicar el COOTAD para cubrir la vacante y asegurar la paridad de género en la Vicealcaldía.\nAutoridades y gremios piden mantener la estabilidad institucional y la ejecución de obras prioritarias.\n¿Cómo evalúas la gestión municipal en este periodo de transición?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "alcaldia",
+      "cristian zamora",
+      "cootad"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-story.jpg",
+    "id": "2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can",
     "status": "pending",
     "attempts": 0,
-    "createdAt": "2026-12-08T10:15:02.187Z",
-    "updatedAt": "2026-12-08T10:17:37.923Z",
+    "createdAt": "2026-12-08T10:55:29.655Z",
+    "updatedAt": "2026-12-08T10:58:01.115Z",
     "lastError": "waiting-vercel-200"
   }
 ]
