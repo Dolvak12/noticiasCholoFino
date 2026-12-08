@@ -524,5 +524,41 @@
     "publishedAt": "2026-12-08T12:07:00.000Z",
     "firstPublishedAt": "2026-12-08T21:33:25.782Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "1a77809994dcc37d",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/giron-suspende-las-clases-presenciales-en-17-instituciones-educativas-por-deslizamiento/",
+    "slug": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
+    "normalizedTitle": "Girón suspende las clases presenciales en 17 instituciones educativas por deslizamiento",
+    "publishedAt": "2026-12-08T21:59:23.000Z",
+    "firstPublishedAt": "2026-12-08T23:10:27.973Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "9bd343fd96853fb1",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/cuenca/renuncia-cristian-zamora-cuenca-cambia-situacion-judicial/",
+    "slug": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
+    "normalizedTitle": "¿La renuncia de Cristian Zamora en Cuenca cambia su situación judicial?",
+    "publishedAt": "2026-12-08T22:36:23.000Z",
+    "firstPublishedAt": "2026-12-08T23:10:27.980Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "471129b5c43a420a",
+    "sourceUrl": "https://elnuevotiempo.com/convocatoria-a-asamblea-general-extraordinaria-de-la-liga-deportiva-cantonal-de-sevilla-de-oro/",
+    "slug": "2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de",
+    "normalizedTitle": "Liga Deportiva Cantonal de Sígsig convoca a Asamblea General Extraordinaria de Elecciones",
+    "publishedAt": "2026-12-08T23:06:53.000Z",
+    "firstPublishedAt": "2026-12-08T23:24:04.467Z",
+    "summary": "La institución deportiva del cantón azuayo emitió la convocatoria oficial para su Asamblea General Extraordinaria destinada a renovar directiva."
+  },
+  {
+    "urlHash": "2a20f32ddaa306ad",
+    "sourceUrl": "https://elnuevotiempo.com/prision-preventiva-para-2-funcionarios-del-cuerpo-de-bomberos-de-canar-por-presunto-peculado/",
+    "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
+    "normalizedTitle": "Prisión preventiva para 2 funcionarios del Cuerpo de Bomberos de Cañar por presunto peculado",
+    "publishedAt": "2026-12-08T22:06:34.000Z",
+    "firstPublishedAt": "2026-12-08T23:24:04.483Z",
+    "isUpdate": true
   }
 ]

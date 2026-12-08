@@ -1256,5 +1256,36 @@
     "postId": "1540779625777323_122109623289564475",
     "commentId": "link-in-caption-fallback",
     "storyId": "1176998888052728"
+  },
+  {
+    "slug": "2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de/",
+    "mode": "video",
+    "title": "Liga Deportiva Cantonal de Sígsig convoca a Asamblea General Extraordinaria de Elecciones",
+    "caption": "Atención clubes deportivos de Sígsig: convocan a Asamblea General Extraordinaria para elegir nueva directiva.\nEl proceso busca renovar las autoridades de la Liga Deportiva Cantonal y fortalecer las disciplinas locales.\n¿Qué proyectos consideras prioritarios para impulsar el deporte en el cantón Sígsig?",
+    "tags": [
+      "sigsig",
+      "azuay",
+      "deporte",
+      "elecciones",
+      "cuenca"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Azuay",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-story.jpg",
+    "id": "2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T23:24:04.465Z",
+    "updatedAt": "2026-12-08T23:24:04.465Z"
   }
 ]
