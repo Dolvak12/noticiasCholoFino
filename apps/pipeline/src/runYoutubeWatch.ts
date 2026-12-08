@@ -1,0 +1,333 @@
+import dotenv from 'dotenv';
+import { execFile } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { z } from 'zod';
+import { CategorySchema, sanitizeText } from '@cholofino/shared';
+import { createLLMProvider } from './ai/provider.js';
+import { fetchRecentYoutubeVideos, YOUTUBE_CHANNELS, type YoutubeVideoEntry } from './ingest/youtubeRadar.js';
+import type { RawNewsItem } from './ingest/rssIngestor.js';
+import { getYoutubeOutDir, writeYoutubeInboxItems, type YoutubeInboxItem } from './ingest/youtubeInbox.js';
+import { canonicalizeUrl, StateStore } from './store/stateStore.js';
+
+/**
+ * Vigía rápido de YouTube (Cholofino v7).
+ * Corre cada ~5 min en paralelo al worker: detecta videos nuevos de canales locales, los transcribe en cascada
+ * (subtítulos -> yt-dlp + Groq Whisper -> Whisper local), parte el noticiero en noticias individuales y las deja
+ * en el buzón (out/yt-inbox). NO publica ni toca Git: el pipeline principal investiga, redacta y publica.
+ */
+
+const execFileAsync = promisify(execFile);
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '../../..');
+dotenv.config({ path: resolve(REPO_ROOT, '.env') });
+dotenv.config();
+
+const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
+const TRANSCRIBE_SCRIPT = resolve(__dirname, '../scripts/yt_transcribe.py');
+const STATE_PATH = resolve(getYoutubeOutDir(REPO_ROOT), 'yt-state.json');
+
+const DEFAULT_WATCH_CHANNELS =
+  'unsion-tv,telerama,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
+const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '24', 10);
+const MAX_VIDEOS_PER_TICK = Number.parseInt(process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '2', 10);
+const MAX_ATTEMPTS = 8;
+const RETRY_AFTER_MS = 10 * 60 * 1000;
+
+type VideoStatus = 'pending' | 'done' | 'skipped' | 'failed';
+interface VideoState {
+  title: string;
+  channelId: string;
+  status: VideoStatus;
+  attempts: number;
+  firstSeenAt: string;
+  lastTryAt?: string;
+  lastError?: string;
+  engine?: string;
+  segments?: number;
+  detectedToInboxSeconds?: number;
+}
+interface WatchState {
+  videos: Record<string, VideoState>;
+  lastBlockedAlertAt?: string;
+}
+
+interface TranscriptResult {
+  ok: boolean;
+  engine?: string;
+  count: number;
+  segments: Array<{ start: number; time: string; text: string }>;
+  fullText: string;
+  error?: string;
+}
+
+const StorySchema = z.object({
+  isNews: z.boolean(),
+  title: z.string().min(10).max(140),
+  summary: z.string().min(40).max(900),
+  startSec: z.number().int().min(0),
+  endSec: z.number().int().min(0),
+  category: z.string().optional(),
+  places: z.array(z.string().max(80)).max(8).default([]),
+  people: z
+    .array(z.object({ name: z.string().min(3).max(80), role: z.string().max(120).default('') }))
+    .max(8)
+    .default([]),
+});
+const SegmentationSchema = z.object({ stories: z.array(StorySchema).max(14) });
+
+function loadState(): WatchState {
+  try {
+    if (existsSync(STATE_PATH)) return JSON.parse(readFileSync(STATE_PATH, 'utf-8')) as WatchState;
+  } catch {
+    // estado corrupto: empezar de cero (el dedup por URL/hecho evita republicar)
+  }
+  return { videos: {} };
+}
+
+function saveState(state: WatchState): void {
+  mkdirSync(dirname(STATE_PATH), { recursive: true });
+  // Podar videos viejos (>7 días) para que el archivo no crezca sin fin.
+  const cutoff = Date.now() - 7 * 24 * 3600_000;
+  for (const [id, v] of Object.entries(state.videos)) {
+    if (Date.parse(v.firstSeenAt) < cutoff) delete state.videos[id];
+  }
+  writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf-8');
+}
+
+async function alertTelegram(text: string): Promise<void> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
+  if (!token || !chatId) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(6000),
+      body: JSON.stringify({ chat_id: chatId, text: `[Cholofino · YouTube] ${text}` }),
+    });
+  } catch {
+    // no bloquear
+  }
+}
+
+async function transcribe(videoId: string): Promise<TranscriptResult> {
+  try {
+    const { stdout } = await execFileAsync(PYTHON_BIN, [TRANSCRIBE_SCRIPT, '--video-id', videoId], {
+      encoding: 'utf-8',
+      timeout: 25 * 60 * 1000,
+      maxBuffer: 64 * 1024 * 1024,
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+    });
+    const lastLine = stdout.trim().split('\n').pop() || '{}';
+    return JSON.parse(lastLine) as TranscriptResult;
+  } catch (err) {
+    return { ok: false, count: 0, segments: [], fullText: '', error: (err as Error).message.slice(0, 300) };
+  }
+}
+
+function transcriptSlice(t: TranscriptResult, startSec: number, endSec: number, maxChars = 2600): string {
+  const end = endSec > startSec ? endSec : startSec + 240;
+  return t.segments
+    .filter((s) => s.start >= startSec - 2 && s.start <= end + 2)
+    .map((s) => `[${s.time}] ${s.text}`)
+    .join('\n')
+    .slice(0, maxChars);
+}
+
+async function segmentNewscast(
+  video: YoutubeVideoEntry,
+  transcript: TranscriptResult
+): Promise<z.infer<typeof StorySchema>[]> {
+  const llm = createLLMProvider();
+  const system = `Eres editor de mesa de Cholofino Noticias (Cuenca, Ecuador).
+Recibes la transcripción automática con marcas [MM:SS] de un video de un canal de noticias local.
+Tu tarea: dividirla en NOTICIAS INDEPENDIENTES (un noticiero suele traer 5 a 12).
+Para cada bloque devuelve:
+- isNews: false para saludos, publicidad, programación religiosa, promos, horóscopo, entretenimiento sin hecho noticioso.
+- title: titular informativo propio (no copies el del canal).
+- summary: 2 a 5 frases con SOLO lo que se dice en ese bloque (quién, qué, dónde, cuándo, cifras). Sin opinar ni inventar.
+- startSec / endSec: segundos donde empieza y termina el bloque.
+- category: actualidad | politica | negocios | deportes | cultura.
+- places: lugares mencionados. people: personas nombradas con su cargo si se dice.
+Corrige errores fonéticos obvios de nombres de Cuenca (barrios, parroquias, instituciones) SOLO si estás seguro.
+Responde SOLO JSON: {"stories":[...]}`;
+  const user = `CANAL: ${video.channelName}
+TÍTULO DEL VIDEO: ${video.title}
+DESCRIPCIÓN: ${(video.description || '').slice(0, 800)}
+TRANSCRIPCIÓN (${transcript.engine || 'auto'}):
+${transcript.fullText.slice(0, 48000)}`;
+  const raw = await llm.generateJson([
+    { role: 'system', content: system },
+    { role: 'user', content: user },
+  ]);
+  const parsed = SegmentationSchema.parse(JSON.parse(raw));
+  return parsed.stories.filter((s) => s.isNews);
+}
+
+function toRawItem(
+  video: YoutubeVideoEntry,
+  story: z.infer<typeof StorySchema>,
+  transcript: TranscriptResult
+): RawNewsItem {
+  const category = CategorySchema.safeParse(story.category).success
+    ? (story.category as RawNewsItem['defaultCategory'])
+    : video.defaultCategory;
+  const peopleLine = story.people.length
+    ? `\nPersonas citadas: ${story.people.map((p) => (p.role ? `${p.name} (${p.role})` : p.name)).join('; ')}.`
+    : '';
+  const placesLine = story.places.length ? `\nLugares: ${story.places.join(', ')}.` : '';
+  const said = transcriptSlice(transcript, story.startSec, story.endSec);
+  return {
+    sourceId: `${video.channelId}-yt`,
+    sourceName: video.channelName,
+    sourceType: video.sourceType,
+    defaultCategory: category,
+    defaultZone: video.defaultZone,
+    title: sanitizeText(story.title),
+    link: `https://www.youtube.com/watch?v=${video.videoId}&t=${story.startSec}s`,
+    publishedAt: video.publishedAt,
+    rawSummary: sanitizeText(
+      `${story.summary}${peopleLine}${placesLine}\n\nLo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar):\n${said}`
+    ),
+    publisherLabel: video.channelName,
+  };
+}
+
+async function main() {
+  const started = Date.now();
+  const channels = (process.env.YT_WATCH_CHANNELS || DEFAULT_WATCH_CHANNELS)
+    .split(',')
+    .map((c) => c.trim())
+    .filter(Boolean);
+  const manualId = process.argv.find((a) => a.startsWith('--video-id='))?.split('=')[1];
+  const dryRun = process.argv.includes('--dry-run');
+  const state = loadState();
+  const store = new StateStore(REPO_ROOT);
+  const nowMs = Date.now();
+
+  // Prueba manual: npm run pipeline:yt-watch -- --video-id=XXXXXXXXXXX --dry-run
+  if (manualId) {
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(manualId)) throw new Error('video-id inválido');
+    const ch = YOUTUBE_CHANNELS.find((c) => c.id === (process.env.YT_MANUAL_CHANNEL || 'unsion-tv')) || YOUTUBE_CHANNELS[0];
+    const video: YoutubeVideoEntry = {
+      videoId: manualId,
+      title: `Video ${manualId}`,
+      description: '',
+      link: `https://www.youtube.com/watch?v=${manualId}`,
+      publishedAt: new Date().toISOString(),
+      channelId: ch.id,
+      channelName: ch.name,
+      sourceType: ch.sourceType,
+      defaultCategory: ch.defaultCategory,
+      defaultZone: ch.defaultZone,
+    };
+    const t0 = Date.now();
+    const transcript = await transcribe(manualId);
+    console.log(`[yt-watch manual] transcripción ok=${transcript.ok} motor=${transcript.engine} segmentos=${transcript.count} (${Math.round((Date.now() - t0) / 1000)}s) ${transcript.error || ''}`);
+    if (!transcript.ok) return;
+    const stories = await segmentNewscast(video, transcript);
+    for (const [i, st] of stories.entries()) {
+      console.log(`  ${i + 1}. [${st.startSec}s-${st.endSec}s] ${st.title}\n     ${st.summary.slice(0, 160)}`);
+    }
+    if (!dryRun) {
+      const written = writeYoutubeInboxItems(
+        REPO_ROOT,
+        stories.map((story, i) => ({ item: toRawItem(video, story, transcript), videoId: manualId, segmentIndex: i, createdAt: new Date().toISOString() }))
+      );
+      console.log(`[yt-watch manual] ${written} noticias al buzón.`);
+    }
+    return;
+  }
+
+  const videos = await fetchRecentYoutubeVideos(channels);
+
+  const candidates = videos.filter((v) => {
+    const ageH = (nowMs - Date.parse(v.publishedAt)) / 3600_000;
+    if (!Number.isFinite(ageH) || ageH > MAX_AGE_HOURS) return false;
+    const st = state.videos[v.videoId];
+    if (!st) return true;
+    if (st.status !== 'pending') return false;
+    if (st.attempts >= MAX_ATTEMPTS) return false;
+    return !st.lastTryAt || nowMs - Date.parse(st.lastTryAt) >= RETRY_AFTER_MS;
+  });
+
+  let processed = 0;
+  for (const video of candidates) {
+    if (processed >= MAX_VIDEOS_PER_TICK) break;
+    const st: VideoState = state.videos[video.videoId] || {
+      title: video.title,
+      channelId: video.channelId,
+      status: 'pending',
+      attempts: 0,
+      firstSeenAt: new Date().toISOString(),
+    };
+    state.videos[video.videoId] = st;
+
+    // Si el video completo ya se publicó por otra vía, no gastar transcripción.
+    if (store.isDuplicate(video.link, video.title).kind === 'url') {
+      st.status = 'skipped';
+      st.lastError = 'ya-publicado';
+      continue;
+    }
+
+    processed++;
+    st.attempts++;
+    st.lastTryAt = new Date().toISOString();
+    console.log(`[yt-watch] Transcribiendo ${video.channelName}: ${video.title} (${video.videoId})`);
+    const transcript = await transcribe(video.videoId);
+
+    if (!transcript.ok) {
+      st.lastError = transcript.error || 'sin-transcripcion';
+      if (st.lastError === 'blocked') {
+        const last = Date.parse(state.lastBlockedAlertAt || '');
+        if (!Number.isFinite(last) || nowMs - last > 6 * 3600_000) {
+          state.lastBlockedAlertAt = new Date().toISOString();
+          await alertTelegram(
+            'YouTube está bloqueando la descarga de audio desde el VPS. Configura YTDLP_COOKIES o YTDLP_PROXY; mientras tanto solo se usan subtítulos.'
+          );
+        }
+      }
+      if (st.attempts >= MAX_ATTEMPTS) st.status = 'failed';
+      console.warn(`[yt-watch] Sin transcripción (${st.lastError}); reintento en 10 min.`);
+      continue;
+    }
+
+    try {
+      const stories = await segmentNewscast(video, transcript);
+      const items: YoutubeInboxItem[] = stories
+        .map((story, i) => ({
+          item: toRawItem(video, story, transcript),
+          videoId: video.videoId,
+          segmentIndex: i,
+          createdAt: new Date().toISOString(),
+        }))
+        .filter((x) => !store.isDuplicate(x.item.link, x.item.title, new Date(), x.item.publishedAt, x.item.rawSummary).duplicate)
+        .filter((x, i, arr) => arr.findIndex((y) => canonicalizeUrl(y.item.link) === canonicalizeUrl(x.item.link)) === i);
+      const written = writeYoutubeInboxItems(REPO_ROOT, items);
+      st.status = 'done';
+      st.engine = transcript.engine;
+      st.segments = written;
+      st.detectedToInboxSeconds = Math.round((Date.now() - Date.parse(st.firstSeenAt)) / 1000);
+      console.log(
+        `[yt-watch] ${video.videoId}: ${stories.length} noticias detectadas, ${written} nuevas al buzón (${transcript.engine}, ${st.detectedToInboxSeconds}s desde que se vio).`
+      );
+    } catch (err) {
+      st.lastError = `segmentacion: ${(err as Error).message.slice(0, 200)}`;
+      if (st.attempts >= MAX_ATTEMPTS) st.status = 'failed';
+      console.warn(`[yt-watch] Falló la segmentación de ${video.videoId}: ${st.lastError}`);
+    }
+  }
+
+  saveState(state);
+  console.log(
+    `[yt-watch] Tick listo en ${Math.round((Date.now() - started) / 1000)}s: ${videos.length} videos vistos, ${candidates.length} candidatos, ${processed} procesados.`
+  );
+}
+
+main().catch((err) => {
+  console.error('[yt-watch] Fallo fatal:', err);
+  process.exit(1);
+});

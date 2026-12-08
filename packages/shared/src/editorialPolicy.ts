@@ -1,5 +1,9 @@
 export interface PublishedIndexLike {
   publishedAt?: string;
+  /** Hora real de publicación en Cholofino (prioritaria sobre la fecha de la fuente). */
+  firstPublishedAt?: string;
+  /** Entrada que solo registra una actualización anexada a otra nota: no cuenta para el tope. */
+  isUpdate?: boolean;
   slug?: string;
 }
 
@@ -65,8 +69,8 @@ export function countPublishedTodayInIndex(
   let count = 0;
 
   for (const entry of entries) {
-    if (!entry) continue;
-    const rawDate = entry.publishedAt?.trim();
+    if (!entry || entry.isUpdate) continue;
+    const rawDate = (entry.firstPublishedAt || entry.publishedAt)?.trim();
     if (rawDate) {
       const parsed = new Date(rawDate);
       if (!Number.isNaN(parsed.getTime())) {

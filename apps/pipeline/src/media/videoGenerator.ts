@@ -1018,8 +1018,31 @@ export async function synthesizeSpeechClip(
     }
   }
 
-  // 2. Piper TTS neuronal 100% offline (cero límites de cuota o red)
-  if (!opts?.preferredEngine || opts.preferredEngine === 'piper' || opts.preferredEngine === 'gemini') {
+  // 2. Edge TTS con voz ECUATORIANA es-EC (Luis/Andrea) antes que Piper es_MX: un noticiero de Cuenca no debe sonar mexicano.
+  //    Se omite solo si el cuerpo ya usó Piper (preferredEngine='piper') para no cambiar de locutor.
+  if (opts?.preferredEngine !== 'piper' && existsSync(EDGE_TTS_SCRIPT_PATH)) {
+    try {
+      const edgeRaw = resolve(workDir, `edge-${tag}.mp3`);
+      const edgeArgs = [EDGE_TTS_SCRIPT_PATH, '--text-file', scriptPath, '--voice', voice, '--out-mp3', edgeRaw];
+      if (outTimingsPath) {
+        edgeArgs.push('--out-timings', outTimingsPath);
+      }
+      execFileSync(PYTHON_BIN, edgeArgs, { stdio: 'pipe', env: process.env, timeout: 60000 });
+      if (existsSync(edgeRaw)) {
+        execFileSync(
+          'ffmpeg',
+          ['-y', '-i', edgeRaw, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
+          { stdio: 'pipe' }
+        );
+        if (existsSync(outMp3Path)) return `edge-tts-${voice.startsWith('es-EC-') ? voice : 'es-EC-LuisNeural'}`;
+      }
+    } catch {
+      // Continuar a Piper offline
+    }
+  }
+
+  // 3. Piper TTS offline (respaldo final sin red; su voz es es_MX)
+  if (opts?.preferredEngine !== 'edge') {
   try {
     const piperWav = resolve(workDir, `piper-${tag}.wav`);
     execFileSync(
@@ -1051,28 +1074,6 @@ export async function synthesizeSpeechClip(
   } catch {
     // Fallback a Edge TTS / SAPI5 local
   }
-  }
-
-  // 3. Edge TTS (si la red Microsoft no devuelve 403; captura WordBoundary si hay outTimingsPath)
-  if (existsSync(EDGE_TTS_SCRIPT_PATH)) {
-    try {
-      const edgeRaw = resolve(workDir, `edge-${tag}.mp3`);
-      const edgeArgs = [EDGE_TTS_SCRIPT_PATH, '--text-file', scriptPath, '--voice', voice, '--out-mp3', edgeRaw];
-      if (outTimingsPath) {
-        edgeArgs.push('--out-timings', outTimingsPath);
-      }
-      execFileSync(PYTHON_BIN, edgeArgs, { stdio: 'pipe', env: process.env, timeout: 15000 });
-      if (existsSync(edgeRaw)) {
-        execFileSync(
-          'ffmpeg',
-          ['-y', '-i', edgeRaw, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
-          { stdio: 'pipe' }
-        );
-        if (existsSync(outMp3Path)) return `edge-tts-${voice.startsWith('es-EC-') ? voice : 'es-EC-LuisNeural'}`;
-      }
-    } catch {
-      // Continuar a SAPI5
-    }
   }
 
   synthesizeWithWindowsSapi(scriptPath, workDir, tag, outMp3Path);

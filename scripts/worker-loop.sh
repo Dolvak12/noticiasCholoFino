@@ -19,6 +19,45 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
   git config user.email "tecnanosolution@gmail.com"
 fi
 
+alert() {
+  echo "[$(date -Iseconds)] ALERTA: $1"
+  if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_ADMIN_CHAT_ID:-}" ]; then
+    ALERT_TEXT="[Cholofino worker] $1" node -e "
+      fetch('https://api.telegram.org/bot'+process.env.TELEGRAM_BOT_TOKEN+'/sendMessage',{method:'POST',
+        headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(6000),
+        body:JSON.stringify({chat_id:process.env.TELEGRAM_ADMIN_CHAT_ID,text:process.env.ALERT_TEXT})}).catch(()=>{})
+    " 2>/dev/null || true
+  fi
+}
+
+# Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake).
+sleep_or_wake() {
+  local remaining="$1"
+  local wake="/app/apps/pipeline/out/wake"
+  while [ "$remaining" -gt 0 ]; do
+    if [ -f "$wake" ]; then
+      rm -f "$wake"
+      echo "[$(date -Iseconds)] Despertado por el vigía de YouTube: hay noticias nuevas en el buzón."
+      return 0
+    fi
+    sleep 20
+    remaining=$((remaining - 20))
+  done
+}
+
+# Vigía rápido de YouTube en paralelo (una sola instancia, sobrevive al exec de recarga).
+start_yt_watch() {
+  [ "${YT_WATCH_ENABLED:-true}" = "false" ] && return 0
+  local pidfile="/app/apps/pipeline/out/yt-watch-loop.pid"
+  mkdir -p /app/apps/pipeline/out
+  if [ -f "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then
+    return 0
+  fi
+  bash /app/scripts/yt-watch-loop.sh >> /app/apps/pipeline/out/yt-watch.log 2>&1 &
+  echo $! > "$pidfile"
+  echo "[$(date -Iseconds)] Vigía YouTube iniciado (pid $!)."
+}
+
 push_main_safe() {
   local label="$1"
   if [ -z "${GITHUB_TOKEN:-}" ]; then
@@ -45,14 +84,17 @@ push_main_safe() {
 }
 
 count_published_today_ec() {
-  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const today=fmt.format(new Date());let n=0;for(const x of d){if(!x)continue;const raw=typeof x.publishedAt==='string'?x.publishedAt.trim():'';if(raw){const dt=new Date(raw);if(!Number.isNaN(dt.getTime())){if(fmt.format(dt)===today)n++;continue}}if(typeof x.slug==='string'&&x.slug.startsWith(today+'-'))n++}console.log(n)}catch{console.log(0)}" 2>/dev/null || echo 0
+  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const today=fmt.format(new Date());let n=0;for(const x of d){if(!x||x.isUpdate)continue;const raw=typeof x.firstPublishedAt==='string'?x.firstPublishedAt.trim():(typeof x.publishedAt==='string'?x.publishedAt.trim():'');if(raw){const dt=new Date(raw);if(!Number.isNaN(dt.getTime())){if(fmt.format(dt)===today)n++;continue}}if(typeof x.slug==='string'&&x.slug.startsWith(today+'-'))n++}console.log(n)}catch{console.log(0)}" 2>/dev/null || echo 0
 }
 
 should_run_video_cycle() {
   node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));const arr=(Array.isArray(d)?d:[]).filter(x=>x&&x.status!=='failed');const now=Date.now();const hasPendingVid=arr.some(x=>x.status==='pending'&&x.mode==='video'&&Number.isFinite(Date.parse(x.createdAt||''))&&(now-Date.parse(x.createdAt))<6*3600000);if(hasPendingVid){console.log(0);process.exit(0)}arr.sort((a,b)=>(Date.parse(b.createdAt||'')||0)-(Date.parse(a.createdAt||'')||0));const top=arr[0];console.log(!top||top.mode!=='video'?1:0)}catch{console.log(process.argv[1]==='0'?1:0)}" "${LAST_WAS_VIDEO:-0}" 2>/dev/null || { [ "${LAST_WAS_VIDEO:-0}" -eq 0 ] && echo 1 || echo 0; }
 }
 
+start_yt_watch
+
 while true; do
+  start_yt_watch
   if [ -n "${GITHUB_TOKEN:-}" ]; then
     OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
     B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
@@ -62,9 +104,15 @@ while true; do
     if [ "${AHEAD_COUNT:-0}" -gt 0 ]; then
       echo "[$(date -Iseconds)] Detectados ${AHEAD_COUNT} commits locales sin subir; intentando rebase y push antes de sincronizar..."
       push_main_safe "recuperacion" || true
+      AHEAD_COUNT=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
     fi
-    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
-      git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
+    if [ "${AHEAD_COUNT:-0}" -gt 0 ]; then
+      # Nunca reset --hard con trabajo sin subir: borraría notas, índice y outbox y provocaría republicaciones.
+      alert "No se pudieron subir ${AHEAD_COUNT} commits; se omite el reset para no perder el índice. Revisa conflictos en el VPS."
+    else
+      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
+        git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
+    fi
     NEW_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
     if [ -n "$OLD_LOOP_HASH" ] && [ -n "$NEW_LOOP_HASH" ] && [ "$OLD_LOOP_HASH" != "$NEW_LOOP_HASH" ] && [ "${WORKER_SELF_RELOADED:-0}" != "1" ]; then
       echo "[$(date -Iseconds)] worker-loop.sh actualizado desde GitHub: recargando proceso..."
@@ -112,7 +160,7 @@ while true; do
       LAST_WAS_VIDEO=1
     fi
   else
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" || echo "WARN: pipeline:run devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" || { echo "WARN: pipeline:run devolvio error"; alert "pipeline:run fallo en ciclo #$CYCLE_COUNT"; }
     LAST_WAS_VIDEO=0
   fi
 
@@ -124,7 +172,8 @@ while true; do
   elif [ "$HOUR" -ge 19 ] && [ "$HOUR" -le 20 ]; then
     YT_SLOT="evening"
   fi
-  if [ -n "$YT_SLOT" ] && [ "$LAST_YT_SLOT" != "${TODAY}-${YT_SLOT}" ]; then
+  # El radar viejo (3 franjas/día, 1 video = 1 nota) solo corre si el vigía v7 está apagado.
+  if [ "${YT_WATCH_ENABLED:-true}" = "false" ] && [ -n "$YT_SLOT" ] && [ "$LAST_YT_SLOT" != "${TODAY}-${YT_SLOT}" ]; then
     echo "Ejecutando Radar YouTube/Shorts Cuenca/Ecuador ($TODAY · $YT_SLOT)..."
     DEFER_SOCIAL_PUBLISH=true npm run pipeline:youtube -- --with-video && LAST_YT_SLOT="${TODAY}-${YT_SLOT}" || echo "WARN: youtube radar fallo"
   fi
@@ -133,7 +182,7 @@ while true; do
 
   CYCLE_PUBLISHED=0
   mkdir -p apps/web/public/audio/news
-  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/editorial-queue.json; do
+  for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/pulse-state.json data/digest-state.json data/outbox.json data/editorial-queue.json data/people-bank.json; do
     [ -e "$p" ] && git add -- "$p" || true
   done
   if ! git diff --staged --quiet; then
@@ -146,7 +195,8 @@ while true; do
 
   # Despachar Outbox después de subir a GitHub: espera HTTP 200 real en Vercel antes de publicar en FB + 1er comentario garantizado
   npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
-  for p in apps/web/src/content/news data/outbox.json; do
+  # published-index va también aquí: las actualizaciones anexadas registran su URL en el índice.
+  for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
     [ -e "$p" ] && git add -- "$p" || true
   done
   if ! git diff --staged --quiet; then
@@ -208,5 +258,5 @@ while true; do
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s, hoy=${PUBLISHED_TODAY}/${MAX_DAILY}) hasta el proximo ciclo..."
   fi
-  sleep "$TOTAL_SLEEP"
+  sleep_or_wake "$TOTAL_SLEEP"
 done

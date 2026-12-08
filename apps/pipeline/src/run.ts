@@ -11,7 +11,11 @@ import {
 import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
 import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
-import { hashUrl, StateStore } from './store/stateStore.js';
+import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
+import { writeUpdateParagraph } from './ai/updateWriter.js';
+import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
+import { discoverCuencaNewsViaTavily } from './ingest/tavilyClient.js';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   loadEditorialQueue,
   mergeFreshAndQueuedItems,
@@ -36,7 +40,12 @@ import {
 } from './media/visualResolver.js';
 import { offloadArticleMediaToR2 } from './media/r2Storage.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
-import { pingIndexNow, pingWebSubHub, writeArticleMarkdown } from './publish/webPublisher.js';
+import {
+  appendArticleUpdate,
+  pingIndexNow,
+  pingWebSubHub,
+  writeArticleMarkdown,
+} from './publish/webPublisher.js';
 import {
   hasRecentFacebookPost,
   publishCarouselToFacebookPage,
@@ -144,8 +153,31 @@ async function main() {
     }
   }
 
+  try {
+    const tavilyItems = await discoverCuencaNewsViaTavily(REPO_ROOT);
+    if (tavilyItems.length > 0) {
+      console.log(`[Ingesta] tavily-cuenca-radar: ${tavilyItems.length} ítems`);
+      rawPool.push(...tavilyItems);
+    }
+  } catch (err) {
+    console.warn('[Ingesta] Radar Tavily Cuenca omitido:', (err as Error).message);
+  }
+
+  // Bloques de noticieros de YouTube ya transcritos por el vigía (yt-watch) entran PRIMERO.
+  const youtubePool = loadYoutubeInbox(REPO_ROOT);
+  if (youtubePool.length > 0) {
+    console.log(`[YouTube Inbox] ${youtubePool.length} bloques de noticiero listos para investigar y redactar.`);
+  }
   const queuedPool = loadEditorialQueue(REPO_ROOT);
-  const mergedPool = mergeFreshAndQueuedItems(rawPool, queuedPool);
+  const mergedPool = [
+    ...youtubePool,
+    ...mergeFreshAndQueuedItems(rawPool, queuedPool).filter(
+      (it) => !youtubePool.some((y) => y.link === it.link)
+    ),
+  ];
+  const consumedYoutubeLinks = new Set<string>();
+  let updatedCount = 0;
+  const maxUpdatesPerRun = Math.max(0, Number.parseInt(process.env.MAX_UPDATES_PER_RUN || '3', 10));
   if (queuedPool.length > 0) {
     console.log(`[Cola Editorial] Cargadas ${queuedPool.length} notas en espera para sostener constancia.`);
   }
@@ -167,6 +199,10 @@ async function main() {
       publishedTodayEc + publishedCount >= maxDailyArticles;
 
     const raw = cluster.primary;
+    // Todo bloque de YouTube que llega a decisión (publicar, dup, filtro o cola) sale del inbox.
+    for (const member of [raw, ...(cluster.related || [])]) {
+      if (youtubePool.some((y) => y.link === member.link)) consumedYoutubeLinks.add(member.link);
+    }
     const ageDays = (Date.now() - new Date(raw.publishedAt).getTime()) / (1000 * 60 * 60 * 24);
     if (Number.isFinite(ageDays) && ageDays > 7) {
       continue;
@@ -180,9 +216,63 @@ async function main() {
       continue;
     }
 
-    const dup = store.isDuplicate(raw.link, raw.title, new Date(), raw.publishedAt);
+    const dup = store.isDuplicate(raw.link, raw.title, new Date(), raw.publishedAt, raw.rawSummary);
     if (dup.duplicate) {
       skippedDupCount++;
+      // Mismo hecho con datos nuevos => se ANEXA como "Actualización" a la nota existente (no se pierde ni se duplica).
+      if (
+        !args.dryRun &&
+        dup.kind !== 'url' &&
+        dup.matchSlug &&
+        updatedCount < maxUpdatesPerRun &&
+        process.env.DEDUP_APPEND_UPDATES !== 'false'
+      ) {
+        const mdPath = resolve(REPO_ROOT, 'apps/web/src/content/news', `${dup.matchSlug}.md`);
+        if (existsSync(mdPath)) {
+          const md = readFileSync(mdPath, 'utf-8');
+          const existingNumbers = extractNumbers(md);
+          const fresh = [...extractNumbers(`${raw.title} ${raw.rawSummary}`)].filter(
+            (n) => !existingNumbers.has(n)
+          );
+          if (fresh.length > 0) {
+            const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || dup.matchSlug;
+            const summaryMatch = md.match(/^summary:\s*(.+)$/m)?.[1] || '';
+            const body = md.split(/^---\s*$/m).slice(2).join('---');
+            try {
+              const updateText = await writeUpdateParagraph(
+                llm,
+                { title: titleMatch, summary: summaryMatch, body },
+                raw
+              );
+              if (
+                updateText &&
+                appendArticleUpdate({
+                  repoRoot: REPO_ROOT,
+                  slug: dup.matchSlug,
+                  updateText,
+                  sourceName: raw.sourceName,
+                  sourceUrl: raw.link,
+                })
+              ) {
+                updatedCount++;
+                console.log(`[Actualización] ${dup.matchSlug} <= ${raw.sourceName}: ${updateText.slice(0, 90)}...`);
+              }
+            } catch (err) {
+              console.warn('[Actualización] Omitida:', (err as Error).message);
+            }
+          }
+        }
+        // Registrar la URL para que el mismo despacho no vuelva a evaluarse.
+        store.recordPublished({
+          urlHash: hashUrl(raw.link),
+          sourceUrl: raw.link,
+          slug: dup.matchSlug,
+          normalizedTitle: raw.title,
+          publishedAt: raw.publishedAt,
+          firstPublishedAt: new Date().toISOString(),
+          isUpdate: true,
+        });
+      }
       continue;
     }
 
@@ -209,7 +299,7 @@ async function main() {
 
     try {
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
-      const enrichment = await enrichCluster(cluster, llm);
+      const enrichment = await enrichCluster(cluster, llm, { repoRoot: REPO_ROOT });
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
@@ -455,6 +545,7 @@ async function main() {
         facebookVideoUrl,
         videoPublished: videoPublishedSocial ? true : undefined,
         audioUrl: offloadedMedia.audioUrl,
+        ...(youtubeIdFromLink(raw.link) ? { youtubeVideoId: youtubeIdFromLink(raw.link) } : {}),
         tags: rewritten.tags,
         featured: publishedCount === 0,
         readingMinutes: 2,
@@ -583,6 +674,8 @@ async function main() {
         slug,
         normalizedTitle: rewritten.title,
         publishedAt: raw.publishedAt,
+        firstPublishedAt: new Date().toISOString(),
+        summary: rewritten.summary,
         fbPostId,
       });
 
@@ -616,7 +709,9 @@ async function main() {
 
   if (!args.dryRun) {
     saveEditorialQueue(REPO_ROOT, deferredQueue, 12);
-    if (publishedCount > 0) {
+    // Lo diferido por tope ya vive en la cola editorial; lo decidido (publicado, dup, filtrado) sale del inbox.
+    consumeYoutubeInbox(REPO_ROOT, consumedYoutubeLinks);
+    if (publishedCount > 0 || updatedCount > 0 || skippedDupCount > 0) {
       store.save();
       if (process.env.DEFER_SEO_PING !== 'true') {
         await pingWebSubHub(siteUrl);
@@ -634,8 +729,13 @@ async function main() {
   });
 
   console.log(
-    `\nResumen: publicadas=${publishedCount}, duplicadas=${skippedDupCount}, cuarentena=${quarantinedCount}`
+    `\nResumen: publicadas=${publishedCount}, actualizadas=${updatedCount}, duplicadas=${skippedDupCount}, cuarentena=${quarantinedCount}`
   );
+}
+
+function youtubeIdFromLink(link: string): string | undefined {
+  const m = link.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m?.[1];
 }
 
 const isDirectEntry =

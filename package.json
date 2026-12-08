@@ -24,6 +24,8 @@
     "pipeline:dedup-covers": "npm --workspace @cholofino/pipeline run dedup-covers",
     "pipeline:community-pulse": "npm --workspace @cholofino/pipeline run community-pulse",
     "pipeline:flush-outbox": "npm --workspace @cholofino/pipeline run flush-outbox",
+    "pipeline:yt-watch": "npm --workspace @cholofino/pipeline run yt-watch",
+    "pipeline:people-add": "npm --workspace @cholofino/pipeline run people-add",
     "pipeline:reel": "npm --workspace @cholofino/pipeline run reel",
     "validate": "npm --workspace @cholofino/pipeline run validate",
     "test": "npm --workspace @cholofino/pipeline run test",

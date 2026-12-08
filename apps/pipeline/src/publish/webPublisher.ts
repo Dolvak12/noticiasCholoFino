@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import YAML from 'yaml';
 import {
@@ -124,4 +124,48 @@ export async function pingWebSubHub(siteUrl: string): Promise<void> {
   } catch (err) {
     console.warn('[WebSub] Error enviando ping:', err);
   }
+}
+
+const MAX_UPDATES_PER_ARTICLE = 6;
+
+/**
+ * Anexa un bloque "Actualización" a una nota ya publicada (mismo hecho, datos nuevos) en vez de
+ * crear una nota duplicada. Marca `updatedAt` para que la web muestre "Actualizado".
+ * Devuelve false si la nota no existe, ya tiene demasiadas actualizaciones o el texto ya estaba.
+ */
+export function appendArticleUpdate(input: {
+  repoRoot: string;
+  slug: string;
+  updateText: string;
+  sourceName: string;
+  sourceUrl: string;
+  at?: Date;
+}): boolean {
+  const mdPath = resolve(input.repoRoot, 'apps/web/src/content/news', `${input.slug}.md`);
+  if (!existsSync(mdPath)) return false;
+  const raw = readFileSync(mdPath, 'utf-8');
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!m?.[1]) return false;
+
+  const body = (m[2] || '').trim();
+  const updateCount = (body.match(/^## Actualización/gm) || []).length;
+  const text = input.updateText.replace(/\s+/g, ' ').trim();
+  if (!text || updateCount >= MAX_UPDATES_PER_ARTICLE) return false;
+  if (body.toLowerCase().includes(text.slice(0, 80).toLowerCase())) return false;
+
+  const at = input.at || new Date();
+  const hhmm = new Intl.DateTimeFormat('es-EC', {
+    timeZone: 'America/Guayaquil',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(at);
+
+  const fm = YAML.parse(m[1]) as Record<string, unknown>;
+  const validated = ArticleFrontmatterSchema.parse({ ...fm, updatedAt: at.toISOString() });
+  const yamlText = YAML.stringify(validated, { lineWidth: 0 }).trim();
+  const safeSource = input.sourceName.replace(/[[\]]/g, '');
+  const block = `## Actualización · ${hhmm}\n\n${text} (Fuente: [${safeSource}](${input.sourceUrl}))`;
+  writeFileSync(mdPath, `---\n${yamlText}\n---\n\n${body}\n\n${block}\n`, 'utf-8');
+  return true;
 }

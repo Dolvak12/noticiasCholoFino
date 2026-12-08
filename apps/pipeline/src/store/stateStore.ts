@@ -9,7 +9,22 @@ export interface PublishedIndexEntry {
   slug: string;
   normalizedTitle: string;
   publishedAt: string;
+  /** Hora real en que Cholofino publicó (no la fecha de la fuente). Base del tope diario y del dedup por hecho. */
+  firstPublishedAt?: string;
+  /** Bajada guardada para comparar hechos, no solo titulares. */
+  summary?: string;
+  /** Solo registra que un despacho se anexó como actualización a `slug` (no cuenta para el tope diario). */
+  isUpdate?: boolean;
   fbPostId?: string;
+}
+
+export type DuplicateKind = 'url' | 'title' | 'event';
+
+export interface DuplicateCheck {
+  duplicate: boolean;
+  reason?: string;
+  kind?: DuplicateKind;
+  matchSlug?: string;
 }
 
 const STOPWORDS = new Set([
@@ -108,8 +123,55 @@ export function hasConflictingLocationAnchor(a: string, b: string): boolean {
   return false;
 }
 
+const TRACKING_PARAM_RE = /^(utm_\w+|fbclid|gclid|igshid|mc_cid|mc_eid|ref|amp|s)$/i;
+
+/**
+ * Normaliza una URL para que la misma nota no parezca nueva por http/https, www, slash final,
+ * anclas o parámetros de rastreo. En YouTube conserva v= y t= (cada bloque del noticiero es distinto).
+ */
+export function canonicalizeUrl(url: string): string {
+  const raw = String(url || '').trim();
+  try {
+    const u = new URL(raw);
+    u.hash = '';
+    u.protocol = 'https:';
+    u.hostname = u.hostname.toLowerCase().replace(/^(www\.|m\.)/, '');
+    const isYoutube = /(^|\.)youtube\.com$|^youtu\.be$/.test(u.hostname);
+    for (const key of [...u.searchParams.keys()]) {
+      if (isYoutube ? !['v', 't'].includes(key) : TRACKING_PARAM_RE.test(key)) {
+        u.searchParams.delete(key);
+      }
+    }
+    u.searchParams.sort();
+    const path = u.pathname.replace(/\/+$/, '') || '/';
+    const qs = u.searchParams.toString();
+    return `${u.hostname}${path}${qs ? `?${qs}` : ''}`.toLowerCase();
+  } catch {
+    return raw.toLowerCase().replace(/\/+$/, '');
+  }
+}
+
 export function hashUrl(url: string): string {
   return createHash('sha256').update(url.trim().toLowerCase()).digest('hex').slice(0, 16);
+}
+
+/** Tokens del HECHO (título + bajada): lugares, instituciones, personas y cifras. */
+export function extractFactTokens(title: string, summary = ''): Set<string> {
+  const tokens = extractEventTokens(`${title} ${summary}`);
+  for (const km of extractKmAnchors(`${title} ${summary}`)) tokens.add(`km${km}`);
+  for (const n of stripAccentsLower(`${title} ${summary}`).match(/\b\d{1,3}(?:[.,]\d{3})+\b|\b\d{2,}\b/g) || []) {
+    tokens.add(n.replace(/[.,]/g, ''));
+  }
+  return tokens;
+}
+
+/** Cifras (≥2 dígitos) que trae un texto; sirve para saber si una nota repetida aporta datos nuevos. */
+export function extractNumbers(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const n of String(text || '').match(/\b\d{1,3}(?:[.,]\d{3})+\b|\b\d{2,}\b/g) || []) {
+    out.add(n.replace(/[.,]/g, ''));
+  }
+  return out;
 }
 
 export function normalizeTitleTokens(title: string): Set<string> {
@@ -201,30 +263,42 @@ export class StateStore {
     sourceUrl: string,
     title: string,
     now: Date = new Date(),
-    incomingPublishedAt?: string
-  ): { duplicate: boolean; reason?: string } {
+    incomingPublishedAt?: string,
+    incomingSummary?: string
+  ): DuplicateCheck {
     const h = hashUrl(sourceUrl);
-    if (this.entries.some((e) => e.urlHash === h)) {
-      return { duplicate: true, reason: 'URL ya publicada anteriormente' };
+    const canon = canonicalizeUrl(sourceUrl);
+    const urlMatch = this.entries.find(
+      (e) => e.urlHash === h || (e.sourceUrl && canonicalizeUrl(e.sourceUrl) === canon)
+    );
+    if (urlMatch) {
+      return { duplicate: true, kind: 'url', matchSlug: urlMatch.slug, reason: 'URL ya publicada anteriormente' };
     }
 
     const incomingTokens = normalizeTitleTokens(title);
     const incomingEventTokens = extractEventTokens(title);
+    const incomingFacts = extractFactTokens(title, incomingSummary || '');
     const nowMs = now.getTime();
     const incomingPubMs = incomingPublishedAt ? Date.parse(incomingPublishedAt) : Number.NaN;
     const incomingNorm = stripAccentsLower(title);
+    const incomingFullNorm = stripAccentsLower(`${title} ${incomingSummary || ''}`);
 
-    for (const existing of this.entries.slice(-150)) {
+    for (const existing of this.entries.slice(-300)) {
       const existingTokens = normalizeTitleTokens(existing.normalizedTitle);
       const sim = jaccardSimilarity(incomingTokens, existingTokens);
       if (sim >= 0.65) {
         return {
           duplicate: true,
+          kind: 'title',
+          matchSlug: existing.slug,
           reason: `Titular similar (${Math.round(sim * 100)}%) a "${existing.slug}"`,
         };
       }
 
-      const publishedMs = Date.parse(existing.publishedAt);
+      // Ventana medida con la hora REAL de publicación de Cholofino cuando existe.
+      const publishedMs = Date.parse(existing.firstPublishedAt || existing.publishedAt);
+      const sourcePubMs = Date.parse(existing.publishedAt);
+      const existingFullNorm = stripAccentsLower(`${existing.normalizedTitle} ${existing.summary || ''}`);
       const isEvolvingIncident =
         EVOLVING_INCIDENT_RE.test(incomingNorm) ||
         EVOLVING_INCIDENT_RE.test(stripAccentsLower(existing.normalizedTitle));
@@ -235,41 +309,69 @@ export class StateStore {
         nowMs - publishedMs <= effectiveWindowMs;
       const sameOriginalPubWindow =
         Number.isFinite(incomingPubMs) &&
-        Number.isFinite(publishedMs) &&
-        Math.abs(incomingPubMs - publishedMs) <= EVENT_WINDOW_MS;
+        Number.isFinite(sourcePubMs) &&
+        Math.abs(incomingPubMs - sourcePubMs) <= EVENT_WINDOW_MS;
+      if (!withinWindow && !sameOriginalPubWindow) continue;
 
-      if ((withinWindow || sameOriginalPubWindow) && !hasConflictingLocationAnchor(title, existing.normalizedTitle)) {
-        if (
-          setsOverlap(extractParishAnchors(title), extractParishAnchors(existing.normalizedTitle)) &&
-          ROAD_DISRUPTION_RE.test(stripAccentsLower(title)) &&
-          ROAD_DISRUPTION_RE.test(stripAccentsLower(existing.normalizedTitle))
-        ) {
+      // Misma vía/parroquia con afectación vial en <18h = mismo tema aunque cambie el kilómetro
+      // (km 90, 92 y 96 de la Cuenca–Molleturo el mismo día son UNA historia que se actualiza).
+      if (
+        setsOverlap(extractParishAnchors(incomingFullNorm), extractParishAnchors(existingFullNorm)) &&
+        ROAD_DISRUPTION_RE.test(incomingFullNorm) &&
+        ROAD_DISRUPTION_RE.test(existingFullNorm)
+      ) {
+        return {
+          duplicate: true,
+          kind: 'event',
+          matchSlug: existing.slug,
+          reason: `Mismo incidente vial reciente (<18h) en "${existing.slug}"`,
+        };
+      }
+
+      if (hasConflictingLocationAnchor(title, existing.normalizedTitle)) continue;
+
+      const existingEventTokens = extractEventTokens(existing.normalizedTitle);
+      if (incomingEventTokens.size > 0 && existingEventTokens.size > 0) {
+        let intersection = 0;
+        for (const tok of incomingEventTokens) {
+          if (existingEventTokens.has(tok)) intersection++;
+        }
+        const minSize = Math.min(incomingEventTokens.size, existingEventTokens.size);
+        const overlap = minSize > 0 ? intersection / minSize : 0;
+        const jaccardEvent = jaccardSimilarity(incomingEventTokens, existingEventTokens);
+        if ((intersection >= 3 && overlap >= 0.5) || (intersection >= 2 && jaccardEvent >= 0.45)) {
           return {
             duplicate: true,
-            reason: `Mismo incidente vial reciente (<18h) en "${existing.slug}"`,
+            kind: 'event',
+            matchSlug: existing.slug,
+            reason: `Mismo evento reciente ya cubierto en "${existing.slug}"`,
           };
         }
+      }
 
-        const existingEventTokens = extractEventTokens(existing.normalizedTitle);
-        if (incomingEventTokens.size > 0 && existingEventTokens.size > 0) {
-          let intersection = 0;
-          for (const tok of incomingEventTokens) {
-            if (existingEventTokens.has(tok)) intersection++;
-          }
-          const minSize = Math.min(incomingEventTokens.size, existingEventTokens.size);
-          const overlap = minSize > 0 ? intersection / minSize : 0;
-          const jaccardEvent = jaccardSimilarity(incomingEventTokens, existingEventTokens);
-          if ((intersection >= 3 && overlap >= 0.5) || (intersection >= 2 && jaccardEvent >= 0.45)) {
-            return {
-              duplicate: true,
-              reason: `Mismo evento reciente (<18h) ya cubierto en "${existing.slug}"`,
-            };
-          }
+      // Hecho = título + bajada (lugares, instituciones, personas, cifras). Atrapa titulares redactados distinto.
+      if (incomingSummary && existing.summary) {
+        const existingFacts = extractFactTokens(existing.normalizedTitle, existing.summary);
+        let shared = 0;
+        for (const tok of incomingFacts) if (existingFacts.has(tok)) shared++;
+        const minFacts = Math.min(incomingFacts.size, existingFacts.size);
+        if (minFacts > 0 && shared >= 5 && shared / minFacts >= 0.45) {
+          return {
+            duplicate: true,
+            kind: 'event',
+            matchSlug: existing.slug,
+            reason: `Mismo hecho (${shared} datos en común) ya cubierto en "${existing.slug}"`,
+          };
         }
       }
     }
 
     return { duplicate: false };
+  }
+
+  /** Busca una entrada publicada por slug (para anexar actualizaciones en vez de duplicar). */
+  findBySlug(slug: string): PublishedIndexEntry | undefined {
+    return this.entries.find((e) => e.slug === slug);
   }
 
   recordPublished(entry: PublishedIndexEntry): void {
