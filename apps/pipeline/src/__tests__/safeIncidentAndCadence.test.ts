@@ -189,4 +189,56 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     assert.ok(loopSrc.includes('STEP_BASE=1800'));
     assert.ok(loopSrc.includes('CYCLE_PUBLISHED=1'));
   });
+
+  it('counts PUBLISHED_TODAY strictly by Ecuador date without double-counting UTC-dated previous-night slugs', () => {
+    const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
+    assert.ok(
+      !loopSrc.includes('(x.slug&&x.slug.startsWith('),
+      'worker-loop.sh must not OR publishedAt with UTC slug prefix'
+    );
+    const match = loopSrc.match(/PUBLISHED_TODAY=\$\(node -e "([^"]+)"/);
+    assert.ok(match, 'PUBLISHED_TODAY node one-liner should be present in scripts/worker-loop.sh');
+
+    const tmpRoot = join(tmpdir(), `cholofino-ect-count-${Date.now()}`);
+    mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
+    try {
+      const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' });
+      const now = new Date();
+      const todayEc = fmt.format(now);
+      const todayNoonIso = `${todayEc}T17:00:00.000Z`; // 12:00 ECT (same date in ECT)
+      const [y, m, d] = todayEc.split('-').map(Number);
+      // 20:00 ECT yesterday = 01:00 UTC today -> previous-day in ECT, today-prefixed UTC slug
+      const yesterdayNightUtcOfTodayIso = new Date(Date.UTC(y, m - 1, d, 1, 0, 0)).toISOString();
+      const tomorrowUtcSlugPrefix = new Date(Date.UTC(y, m - 1, d + 1, 0, 0, 0))
+        .toISOString()
+        .slice(0, 10);
+
+      writeFileSync(
+        resolve(tmpRoot, 'data/published-index.json'),
+        JSON.stringify([
+          { publishedAt: yesterdayNightUtcOfTodayIso, slug: `${todayEc}-nota-de-anoche` },
+          { publishedAt: todayNoonIso, slug: `${tomorrowUtcSlugPrefix}-nota-de-hoy-noche` },
+          { slug: `${todayEc}-legacy-sin-fecha` },
+        ]),
+        'utf-8'
+      );
+
+      let printed = '';
+      const fn = new Function(
+        'require',
+        'console',
+        match[1].replace("fs.readFileSync('data/published-index.json'", `fs.readFileSync(${JSON.stringify(resolve(tmpRoot, 'data/published-index.json'))}`)
+      );
+      fn(
+        (id: string) => {
+          if (id === 'fs') return { readFileSync };
+          throw new Error(`Unexpected require: ${id}`);
+        },
+        { log: (v: unknown) => { printed = String(v); } }
+      );
+      assert.equal(printed, '2');
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
 });

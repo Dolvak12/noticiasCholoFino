@@ -132,7 +132,7 @@ while true; do
   fi
 
   MAX_DAILY="${MAX_DAILY_ARTICLES:-11}"
-  PUBLISHED_TODAY=$(node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date());console.log(d.filter(x=>x&&((x.publishedAt&&new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(new Date(x.publishedAt))===today)||(x.slug&&x.slug.startsWith(today+'-')))).length)}catch{console.log(0)}" 2>/dev/null || echo 0)
+  PUBLISHED_TODAY=$(node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/published-index.json','utf8'));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const today=fmt.format(new Date());let n=0;for(const x of d){if(!x)continue;const raw=typeof x.publishedAt==='string'?x.publishedAt.trim():'';if(raw){const dt=new Date(raw);if(!Number.isNaN(dt.getTime())){if(fmt.format(dt)===today)n++;continue}}if(typeof x.slug==='string'&&x.slug.startsWith(today+'-'))n++}console.log(n)}catch{console.log(0)}" 2>/dev/null || echo 0)
 
   if [ "$CYCLE_PUBLISHED" -eq 0 ] && [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; then
     STEP_BASE=1800
