@@ -33,6 +33,8 @@ additionalSources:
   - name: La Prensa Ecuador
     url: https://news.google.com/rss/articles/CBMigAFBVV95cUxOMXg2dTQyUWoyS3BTLWxKaEtpLVFqOVpLcU1Xd1h3RXN2angtOWVfWU1xTVpMeThMYXBudXhHMG9IWTAzOXBDRHBSTlNhU3R3UzFBUzNmX3NOTnhnU01iVXhUT0FxcXlUTXJaQlZJV2lHeG1DX3lmUGpRN0FSQVFJUQ?oc=5
 imageCredit: "Foto: scottwebb (Pixabay) · Fuente informativa: Diario El Mercurio · Cuenca / La Prensa Ecuador"
+fbPublished: true
+fbPostId: 1540779625777323_122109344991564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can.mp3
 tags:
   - cuenca
