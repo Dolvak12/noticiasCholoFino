@@ -30,6 +30,9 @@ factBox:
     value: Deporte formativo y cantonal
 citizenImpact: Los clubes filiales y deportistas de Sígsig deben verificar sus credenciales y cumplir con la documentación reglamentaria para participar en la asamblea y asegurar una representación activa.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (amalavida.tv from Ecuador, CC BY-SA 2.0) · Fuente informativa: Diario El Nuevo Tiempo (Cuenca)"
+facebookVideoUrl: https://www.facebook.com/reel/1443110811321039/
+videoPublished: true
+fbPostId: "1443110811321039"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de.mp3
 tags:
   - sigsig
