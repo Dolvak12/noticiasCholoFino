@@ -1120,5 +1120,35 @@
     "createdAt": "2026-12-08T16:41:28.279Z",
     "updatedAt": "2026-12-08T16:55:46.734Z",
     "lastError": "duplicate-manual"
+  },
+  {
+    "slug": "2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026/",
+    "mode": "video",
+    "title": "Cuenca: 48 muertes por accidentes de tránsito en lo que va de 2026",
+    "caption": "Cuenca suma 48 muertes por tránsito en 2026. La vía a Molleturo lidera con 23 casos. ¿Qué medidas crees que frenarían esta cifra en la ciudad?",
+    "tags": [
+      "cuenca",
+      "accidentes",
+      "tránsito",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-story.jpg",
+    "id": "2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-08T17:38:47.134Z",
+    "updatedAt": "2026-12-08T17:38:47.134Z"
   }
 ]
