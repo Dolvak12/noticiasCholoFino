@@ -804,6 +804,19 @@ export const OFFICIAL_SOURCES: NewsSource[] = [
     trustLevel: 4,
     maxItemsPerFetch: 6,
   },
+  {
+    id: 'bing-news-cuenca-sucesos',
+    name: 'Radar Sucesos y Operativos Cuenca',
+    url: 'https://www.bing.com/news/search?q=Cuenca+Azuay+robo+asalto+operativo+EMOV+accidente&format=rss&mkt=es-XL',
+    type: 'rss',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+    allowedHosts: ['www.bing.com', 'bing.com'],
+    active: true,
+    trustLevel: 4,
+    maxItemsPerFetch: 8,
+  },
 ];
 
 export const BOT_USER_AGENT =

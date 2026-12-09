@@ -18,9 +18,11 @@ import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
 import {
   countDispatchedFacebookTodayEc,
+  getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
   getOutboxMaxAgeMs,
   selectOutboxDispatchOrder,
+  shouldReserveLastFacebookSlot,
 } from './publish/outboxPolicy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -75,7 +77,10 @@ async function main() {
     Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '120', 10) || 120
   );
   const fbMaxDailyRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
-  const fbMaxDaily = fbMaxDailyRaw ? Math.max(1, Number.parseInt(fbMaxDailyRaw, 10) || 0) : 0;
+  const fbMaxDaily =
+    fbMaxDailyRaw === '0'
+      ? 0
+      : Math.max(1, Number.parseInt(fbMaxDailyRaw || '5', 10) || 5);
   const items = loadOutbox(REPO_ROOT);
 
   const nowMs = Date.now();
@@ -123,13 +128,31 @@ async function main() {
             continue;
           }
           if (fbMaxDaily > 0) {
-            const dispatchedToday = countDispatchedFacebookTodayEc(items, Date.now());
+            const nowMsForCap = Date.now();
+            const dispatchedToday = countDispatchedFacebookTodayEc(items, nowMsForCap);
             if (dispatchedToday >= fbMaxDaily) {
               item.lastError = `fb-daily-cap-${dispatchedToday}/${fbMaxDaily}`;
               item.updatedAt = new Date().toISOString();
               changed = true;
               console.log(
                 `[Outbox] Tope diario FB alcanzado (${dispatchedToday}/${fbMaxDaily}); diferiendo ${item.slug}.`
+              );
+              continue;
+            }
+            if (
+              shouldReserveLastFacebookSlot({
+                dispatchedToday,
+                fbMaxDaily,
+                hourEc: getEcuadorHour(nowMsForCap),
+                isBreaking: item.isBreaking,
+                priorityScore: item.priorityScore,
+              })
+            ) {
+              item.lastError = `fb-reserved-breaking-slot-${dispatchedToday}/${fbMaxDaily}`;
+              item.updatedAt = new Date().toISOString();
+              changed = true;
+              console.log(
+                `[Outbox] Reservando último cupo FB (${dispatchedToday}/${fbMaxDaily}) antes de 18h ECT para alertas/virales; diferiendo ${item.slug}.`
               );
               continue;
             }

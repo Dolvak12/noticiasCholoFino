@@ -5,7 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 import { isCuencaAzuayOrHighImpact } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from '../config/sources.js';
-import { clusterRawItems } from '../ingest/enricher.js';
+import {
+  clusterRawItems,
+  computeClusterPriorityScore,
+  isBreakingHighImpactCluster,
+} from '../ingest/enricher.js';
 import { normalizeWordPressGmtIso, type RawNewsItem } from '../ingest/rssIngestor.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -121,9 +125,42 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
 
     const ranked = clusterRawItems([stalePress, breakingCut]);
     assert.equal(ranked[0].primary.link, breakingCut.link);
+
+    const sameHourFluff: RawNewsItem = {
+      sourceId: 'prefectura-azuay',
+      sourceName: 'Prefectura del Azuay',
+      sourceType: 'official',
+      defaultCategory: 'politica',
+      defaultZone: 'Cuenca',
+      title: 'Prefectura del Azuay inaugura taller y feria artesanal en Cuenca',
+      link: 'https://www.azuay.gob.ec/taller-feria-hoy',
+      publishedAt: new Date(now - 30 * 60_000).toISOString(),
+      rawSummary: 'Jornada de socialización para fomentar el turismo en Cuenca.',
+      publisherLabel: 'Prefectura del Azuay',
+    };
+    const sameHourRobbery: RawNewsItem = {
+      sourceId: 'extra-ecuador',
+      sourceName: 'Diario Extra Ecuador',
+      sourceType: 'verified-media',
+      defaultCategory: 'actualidad',
+      defaultZone: 'Cuenca',
+      title: 'Policía ejecuta operativo tras presunto robo e intercepta vehículo en Cuenca',
+      link: 'https://www.extra.ec/cuenca-operativo-robo-hoy',
+      publishedAt: new Date(now - 45 * 60_000).toISOString(),
+      rawSummary: 'Uniformados y agentes de la EMOV detuvieron la marcha del automotor en el centro de Cuenca.',
+      publisherLabel: 'Extra',
+    };
+    const sameHourRanked = clusterRawItems([sameHourFluff, sameHourRobbery]);
+    assert.equal(sameHourRanked[0].primary.link, sameHourRobbery.link);
+    assert.ok(
+      computeClusterPriorityScore(sameHourRanked[0], now) >
+        computeClusterPriorityScore(sameHourRanked[1], now)
+    );
+    assert.equal(isBreakingHighImpactCluster(sameHourRanked[0], now), true);
+    assert.equal(isBreakingHighImpactCluster(sameHourRanked[1], now), false);
   });
 
-  it('includes the 6 verified new feeds, upgrades El Mercurio per_page=15, deactivates frozen La Voz, and configures Option B worker loop', () => {
+  it('includes the 6 verified new feeds plus Cuenca Sucesos Bing feed and sets 8/day web cap in worker-loop', () => {
     const byId = new Map(OFFICIAL_SOURCES.map((s) => [s.id, s]));
 
     assert.equal(byId.get('lavoz-tomebamba')?.active, false);
@@ -136,6 +173,7 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
       'el-diario-ecuador',
       'bing-news-cuenca-servicios',
       'bing-news-ecuador-nacional',
+      'bing-news-cuenca-sucesos',
     ]) {
       const src = byId.get(id);
       assert.ok(src, `Falta fuente ${id}`);
@@ -145,7 +183,7 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
     }
 
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-5'));
+    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-8'));
     assert.ok(loopSrc.includes('LAST_YT_SLOT'));
     assert.ok(loopSrc.includes('RUN_LIMIT=1'));
     assert.ok(loopSrc.includes('--limit="$RUN_LIMIT"'));

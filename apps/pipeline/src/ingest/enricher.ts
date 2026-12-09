@@ -23,9 +23,13 @@ export function isYoutubeUrl(urlStr: string): boolean {
   return /(?:youtube\.com|youtu\.be)/i.test(String(urlStr || ''));
 }
 
+export function isSocialRadarUrl(urlStr: string): boolean {
+  return /(?:tiktok\.com|instagram\.com|facebook\.com)/i.test(String(urlStr || ''));
+}
+
 export function formatYoutubeAttributionSource(rawName: string): string {
   const stripped = cleanSourceAttribution(rawName)
-    .replace(/\s*\(YouTube\)\s*$/i, '')
+    .replace(/\s*\((?:YouTube|Radar Social|Radar Última Hora)\)\s*$/i, '')
     .trim();
   if (!stripped || /unsi[oó]n/i.test(stripped)) {
     return 'Unsión TV';
@@ -117,16 +121,26 @@ function jaccard(a: Set<string>, b: Set<string>): number {
  * para redactar una síntesis multi-fuente más rica sin copiar a un solo medio.
  */
 const BREAKING_URGENCY_RE =
-  /(corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|atropell|asalto|allanamiento|operativo|narcotrafico|protesta|paro|huelga|fallec|muert|tce|renunci)/i;
+  /(corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|robo[s]?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|emov|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion)/i;
+
+const INSTITUTIONAL_FLUFF_RE =
+  /\b(taller(?:es)?|capacitacion(?:es)?|feria artesanal|fomentar el turismo|receso judicial|receso administrativo|firma de convenio|suscribe convenio|mesa tecnica|jornada de socializacion|sesion solemne|rinde homenaje|entrega de certificados|reconocimiento institucional|campana (?:de sensibilizacion|navidena|solidari[oa]|regalazuay)|fortalece lazos)\b/i;
+
+function foldPriorityText(cluster: NewsCluster): string {
+  return `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 320)}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
 
 /**
- * Computes a priority score favoring fresh (<6h) local Cuenca/Azuay breaking stories
- * and multi-source corroboration over stale press releases.
+ * Computes a priority score favoring fresh (<3h-6h) local Cuenca/Azuay breaking stories
+ * (crime, EMOV/traffic, utilities, high-impact policy) while demoting ceremonial press filler.
  */
 export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now()): number {
   const pubMs = new Date(cluster.primary.publishedAt).getTime();
   const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
-  const recencyPts = ageHours <= 6 ? 6 : ageHours <= 18 ? 3 : ageHours <= 48 ? 1 : 0;
+  const recencyPts = ageHours <= 3 ? 7 : ageHours <= 6 ? 6 : ageHours <= 18 ? 3 : ageHours <= 48 ? 1 : 0;
 
   const localScore = scoreCuencaAzuayRelevance(
     `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 400)}`,
@@ -134,14 +148,23 @@ export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now
   );
   const localPts = localScore >= 4 ? 5 : localScore >= 2 ? 3 : 0;
 
-  const normText = `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 250)}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  const urgencyPts = BREAKING_URGENCY_RE.test(normText) ? 3 : 0;
+  const normText = foldPriorityText(cluster);
+  const hasBreakingImpact = BREAKING_URGENCY_RE.test(normText);
+  const urgencyPts = hasBreakingImpact ? 5 : 0;
   const consensusPts = Math.min(3, cluster.related.length) * 2;
+  const fluffPenalty = !hasBreakingImpact && INSTITUTIONAL_FLUFF_RE.test(normText) ? -5 : 0;
 
-  return recencyPts + localPts + urgencyPts + consensusPts;
+  return Math.max(0, recencyPts + localPts + urgencyPts + consensusPts + fluffPenalty);
+}
+
+/**
+ * Returns true for fresh (<=12h) high-impact breaking stories eligible to claim Facebook's reserved alert slot.
+ */
+export function isBreakingHighImpactCluster(cluster: NewsCluster, now = Date.now()): boolean {
+  const pubMs = new Date(cluster.primary.publishedAt).getTime();
+  const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
+  if (ageHours > 12) return false;
+  return BREAKING_URGENCY_RE.test(foldPriorityText(cluster)) && computeClusterPriorityScore(cluster, now) >= 13;
 }
 
 export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
@@ -159,11 +182,7 @@ export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {
     const bLocal = localScoreOf(b) >= 2 ? 1 : 0;
     if (aLocal !== bLocal) return bLocal - aLocal;
 
-    const tDiff = new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
-    if (Math.abs(tDiff) > 1000 * 60 * 60 * 36) return tDiff;
-    if (a.sourceType === 'official' && b.sourceType !== 'official') return -1;
-    if (b.sourceType === 'official' && a.sourceType !== 'official') return 1;
-    return tDiff;
+    return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
   });
 
   const clusters: Array<{ cluster: NewsCluster; tokens: Set<string>; ts: number }> = [];
@@ -451,6 +470,7 @@ export async function enrichCluster(
   const repoRoot = options?.repoRoot || DEFAULT_REPO_ROOT;
   const { primary, related, allSourceNames } = cluster;
   const isYoutubePrimary = isYoutubeUrl(primary.link);
+  const isExternalVideoOrSocial = isYoutubePrimary || isSocialRadarUrl(primary.link);
   const parts: string[] = [
     `DESPACHO PRINCIPAL (${primary.sourceName}):\n${sanitizeText(primary.rawSummary).slice(0, 1500)}`,
   ];
@@ -468,7 +488,7 @@ export async function enrichCluster(
   };
   pushOfficialImage(primary.imageUrl);
 
-  if (!isYoutubePrimary) {
+  if (!isExternalVideoOrSocial) {
     try {
       const pageRes = await politeFetch(primary.link, 1);
       const extracted = extractArticleTextAndImage(pageRes.body, primary.link);
@@ -483,7 +503,7 @@ export async function enrichCluster(
   }
 
   const workingRelated: RawNewsItem[] = [...related];
-  if (isYoutubePrimary && isTavilyConfigured()) {
+  if (isExternalVideoOrSocial && isTavilyConfigured()) {
     const ytHits = await tavilySearchNews(repoRoot, {
       query: primary.title,
       includeDomains: CUENCA_RESEARCH_DOMAINS,
@@ -495,7 +515,7 @@ export async function enrichCluster(
     let addedFromTavily = 0;
     for (const hit of ytHits) {
       if (addedFromTavily >= 2) break;
-      if (isYoutubeUrl(hit.url)) continue;
+      if (isYoutubeUrl(hit.url) || isSocialRadarUrl(hit.url)) continue;
       if (hit.url === primary.link || workingRelated.some((r) => r.link === hit.url)) continue;
       // El propio medio (p. ej. unsion.tv para un bloque de Unsión en YouTube) no cuenta como confirmación.
       if (isSameOutlet(hit.url, primary.sourceName) || isSameOutlet(hit.sourceName, primary.sourceName)) continue;
@@ -535,7 +555,7 @@ export async function enrichCluster(
     addSourceName(name);
   }
 
-  const maxRelatedToInclude = isYoutubePrimary ? 3 : 2;
+  const maxRelatedToInclude = isExternalVideoOrSocial ? 3 : 2;
   for (let i = 0; i < Math.min(workingRelated.length, maxRelatedToInclude); i++) {
     const rel = workingRelated[i];
     const relSourceName = cleanSourceAttribution(rel.sourceName) || rel.sourceName;
@@ -627,10 +647,10 @@ export async function enrichCluster(
   const independentRelated = workingRelated.filter(
     (r) => !isSameOutlet(r.sourceName, primary.sourceName) && !isSameOutlet(r.link, primary.sourceName)
   );
-  if (isYoutubePrimary && independentRelated.length === 0 && !radarConfirmed) {
+  if (isExternalVideoOrSocial && independentRelated.length === 0 && !radarConfirmed) {
     const attrSource = formatYoutubeAttributionSource(primary.sourceName);
     parts.push(
-      `ATRIBUCIÓN OBLIGATORIA SIN CONFIRMACIÓN EXTERNA: Este bloque audiovisual no tuvo confirmación de una segunda fuente independiente; redacta los hechos atribuyéndolos explícitamente "según ${attrSource}".`
+      `ATRIBUCIÓN OBLIGATORIA SIN CONFIRMACIÓN EXTERNA: Este bloque audiovisual/social no tuvo confirmación de una segunda fuente independiente; redacta los hechos atribuyéndolos explícitamente "según ${attrSource}".`
     );
   }
 
