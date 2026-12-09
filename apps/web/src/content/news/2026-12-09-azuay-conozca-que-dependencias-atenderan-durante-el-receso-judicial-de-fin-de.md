@@ -32,6 +32,9 @@ factBox:
     value: Plataforma E-SATJE solo para áreas habilitadas
 citizenImpact: Los ciudadanos que deban ingresar demandas civiles, laborales o contenciosas en Azuay deberán hacerlo antes del 23 de diciembre de 2026 o esperar a la reanudación del 7 de enero de 2027. Sin embargo, las denuncias o trámites por violencia intrafamiliar, infracciones de tránsito, temas de alimentos y procedimientos penales de flagrancia continuarán recibiéndose de manera ininterrumpida.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1209455648078195/
+videoPublished: true
+fbPostId: "1209455648078195"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de.mp3
 tags:
   - cuenca

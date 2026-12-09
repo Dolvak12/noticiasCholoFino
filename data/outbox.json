@@ -1654,10 +1654,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-story.jpg",
     "id": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T15:49:15.142Z",
-    "updatedAt": "2026-12-09T15:49:15.142Z"
+    "updatedAt": "2026-12-09T16:54:54.119Z",
+    "postId": "1209455648078195",
+    "videoUrl": "https://www.facebook.com/reel/1209455648078195/",
+    "commentId": "1209455648078195_4087576698048928",
+    "storyId": "1106708932427422"
   },
   {
     "slug": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
