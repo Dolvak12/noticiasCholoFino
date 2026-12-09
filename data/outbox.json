@@ -1556,11 +1556,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-prefectura-impulsa-la-campana-regalazuay-para-fomentar-el-turismo-y-la-a-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-prefectura-impulsa-la-campana-regalazuay-para-fomentar-el-turismo-y-la-a-story.jpg",
     "id": "2026-12-09-azuay-prefectura-impulsa-la-campana-regalazuay-para-fomentar-el-turismo-y-la-a",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T14:20:41.973Z",
-    "updatedAt": "2026-12-09T14:27:34.875Z",
-    "lastError": "cooldown-fb-37.7m"
+    "updatedAt": "2026-12-09T14:49:44.130Z",
+    "postId": "1473559071417318",
+    "videoUrl": "https://www.facebook.com/reel/1473559071417318/",
+    "commentId": "1473559071417318_2190897945129055",
+    "storyId": "28784777171201024"
   },
   {
     "slug": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",

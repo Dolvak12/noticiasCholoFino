@@ -31,6 +31,9 @@ factBox:
 citizenImpact: Los ciudadanos y empresas que busquen comprar detalles navideños pueden optar por productos elaborados por artesanos azuayos, apoyando la economía de las familias y productores locales de la provincia.
 youtubeVideoId: AQBnPIcdhDA
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Unsión TV Cuenca (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/1473559071417318/
+videoPublished: true
+fbPostId: "1473559071417318"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-azuay-prefectura-impulsa-la-campana-regalazuay-para-fomentar-el-turismo-y-la-a.mp3
 tags:
   - azuay
