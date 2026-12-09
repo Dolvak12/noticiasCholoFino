@@ -204,7 +204,7 @@ export function buildNewsReelProps(input: {
     ...(idx === Math.min(2, durations.length - 1) && lowerThird ? { lowerThird } : {}),
   }));
 
-  const bodyWords =
+  const rawBodyWords =
     input.bodyWordTimings && input.bodyWordTimings.length > 0
       ? input.bodyWordTimings.map((w) => ({
           word: w.word,
@@ -212,6 +212,12 @@ export function buildNewsReelProps(input: {
           end: Number(Math.max(w.start + 0.08, w.end).toFixed(3)),
         }))
       : buildProportionalWordTimings(input.bodyNarration, 0.05, Math.max(1, input.bodyDurationSec - 0.1));
+
+  const bodyWords = rawBodyWords.map((w, idx) =>
+    idx === rawBodyWords.length - 1 && !/[.!?;:]$/.test(w.word.trim())
+      ? { ...w, word: `${w.word.trim()}.` }
+      : w
+  );
 
   const outroWords = buildProportionalWordTimings(
     input.outroNarration,

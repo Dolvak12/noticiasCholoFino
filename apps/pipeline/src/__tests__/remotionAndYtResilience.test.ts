@@ -125,6 +125,33 @@ describe('VIDEO_ENGINE & Remotion bridge', () => {
     assert.ok(manifest.startsWith('ffconcat version 1.0\n'));
     assert.ok(manifest.trimEnd().endsWith("file 'ed_cap_000_00.png'"));
   });
+
+  it('cierra el último token del cuerpo con punto para no mezclarlo con el outro en subtítulos', () => {
+    const props = buildNewsReelProps({
+      title: 'Prueba separación cuerpo y cierre',
+      hook: 'Titular breve',
+      sourceName: 'Cholofino',
+      badge: 'Local',
+      zone: 'Cuenca',
+      keyPoints: ['Punto uno'],
+      photoPaths: ['/tmp/foto.jpg'],
+      totalDurationSec: 12,
+      bodyNarration: 'Texto base',
+      outroNarration: 'Sigue informado',
+      bodyDurationSec: 8,
+      outroStartSec: 8.15,
+      outroDurationSec: 2.5,
+      bodyWordTimings: [
+        { word: 'con', start: 7.4, end: 7.7 },
+        { word: 'cartera', start: 7.7, end: 8.05 },
+      ],
+      mixedAudioPath: '/tmp/audio.mp3',
+    });
+    const chunks = groupEditorialCaptions(props.captions);
+    assert.equal(chunks.length, 2);
+    assert.equal(chunks[0]?.words.map((w) => w.word).join(' '), 'con cartera.');
+    assert.equal(chunks[1]?.words.map((w) => w.word).join(' '), 'Sigue informado');
+  });
 });
 
 describe('Fuentes verificadas y resiliencia YouTube', () => {

@@ -305,10 +305,16 @@ export async function forwardCitizenTipPrivately(tip: {
   }
 }
 
-async function sendMessengerReply(senderId: string, replyText: string): Promise<void> {
+async function sendMessengerReply(
+  senderId: string,
+  replyText: string
+): Promise<{ ok: boolean; status?: number }> {
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = (process.env.FB_GRAPH_VERSION || 'v22.0').trim();
-  if (!pageToken) return;
+  if (!pageToken) {
+    console.error('[FB Messenger] Falta FB_PAGE_TOKEN al intentar responder mensaje.');
+    return { ok: false };
+  }
 
   const endpoint = `https://graph.facebook.com/${encodeURIComponent(graphVersion)}/me/messages?access_token=${encodeURIComponent(pageToken)}`;
 
@@ -322,16 +328,29 @@ async function sendMessengerReply(senderId: string, replyText: string): Promise<
     }),
   }).catch(() => undefined);
 
-  await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(8000),
-    body: JSON.stringify({
-      recipient: { id: senderId },
-      messaging_type: 'RESPONSE',
-      message: { text: replyText },
-    }),
-  });
+  try {
+    const msgRes = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        recipient: { id: senderId },
+        messaging_type: 'RESPONSE',
+        message: { text: replyText },
+      }),
+    });
+    if (!msgRes.ok) {
+      const errText = await msgRes.text().catch(() => '');
+      console.error(
+        `[FB Messenger] Error enviando respuesta HTTP ${msgRes.status}: ${errText.slice(0, 240)}`
+      );
+      return { ok: false, status: msgRes.status };
+    }
+    return { ok: true, status: msgRes.status };
+  } catch (err) {
+    console.error(`[FB Messenger] Error de red al responder: ${(err as Error).message}`);
+    return { ok: false };
+  }
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
