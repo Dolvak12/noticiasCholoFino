@@ -1624,5 +1624,36 @@
     "attempts": 0,
     "createdAt": "2026-12-09T14:45:58.726Z",
     "updatedAt": "2026-12-09T14:45:58.726Z"
+  },
+  {
+    "slug": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de/",
+    "mode": "video",
+    "title": "Azuay: Conozca qué dependencias atenderán durante el receso judicial de fin de año",
+    "caption": "Azuay entra en receso judicial del 23 de diciembre al 6 de enero. Se suspenden trámites en las áreas Civil, Laboral y Contencioso.\n\nSin embargo, las materias Penal, Tránsito, Familia, Flagrancias y Mediación mantendrán atención habitual en la provincia.\n\n¿Tenías planificado realizar algún trámite judicial en estas semanas?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "judicatura",
+      "receso judicial",
+      "leyes"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-story.jpg",
+    "id": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T15:49:15.142Z",
+    "updatedAt": "2026-12-09T15:49:15.142Z"
   }
 ]

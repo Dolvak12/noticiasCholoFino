@@ -1,38 +1,21 @@
 {
-  "updatedAt": "2026-12-09T14:45:58.991Z",
+  "updatedAt": "2026-12-09T15:49:15.593Z",
   "items": [
     {
       "item": {
-        "sourceId": "bing-news-cuenca-servicios",
-        "sourceName": "Primicias",
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cientos de familias en Cuenca sufren corte de agua potable por segundo día consecutivo",
-        "link": "https://www.primicias.ec/sociedad/corte-agua-cuenca-lluvias-planta-captacion-sustag-etapa-usuarios-138867/",
-        "publishedAt": "2026-12-08T07:17:00.000Z",
-        "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
-        "publisherLabel": "Primicias"
+        "title": "Encuentran a un hombre sin vida y con una herida de bala en Ponce Enríquez",
+        "link": "https://elmercurio.com.ec/sucesos/2026/12/09/ponce-enriquez-muerto-hombre-bala/",
+        "publishedAt": "2026-12-09T14:51:41.000Z",
+        "rawSummary": "Miguel Ángel Guamán González, de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, en Azuay El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su... La entrada Encuentran a un hombre sin vida y con una herida de bala en Ponce Enríquez se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-09T14:45:58.981Z",
+      "queuedAt": "2026-12-09T15:49:15.237Z",
       "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca",
-        "sourceName": "Diario El Mercurio (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Mujer muere atropellada por camión en San Pedro del Cebollar",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/07/camion-choca-cerramiento-cebollar-cuenca/",
-        "publishedAt": "2026-12-07T21:40:41.000Z",
-        "rawSummary": "Una mujer falleció atropellada por una camión en el sector de San pedro del Cebollar, en Cuenca, según confirmó el ECU 9-1-1 este lunes, 7 de diciembre de 2026. Desde la entidad se informó que pasadas las 16:00, ingresó una alerta sobre un siniestro de tránsito en la avenida Abelardo J. Andrade y vía a Racar. Según se notificó, un camión chocó contra el cerramiento de una casa. Al lugar se movilizaron unidades y personal especializado del Cuerpo de Bomberos, de la Empresa de Movilidad y de las Cruz Roja, para atender a los heridos. Ellos confirmaron la muerte de una mujer en el lugar. Asimismo, al lugar llegó personal de la Empresa Eléctrica Centrosur, pues un poste de alumbrado público también se vio afectado. De manera preliminar, los agentes civiles de tránsito informaron que se presume que el camión perdió pista y chocó contra un poste y el cerramiento de una vivienda. Por el momento se desconoce si hay personas heridas. (I) Más noticias ¿Qué debe pasar si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca?",
-        "publisherLabel": "Diario El Mercurio (Cuenca)",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/107ce4cb-c9a9-42bb-a7cd-a3b803dd3537.jpg"
-      },
-      "queuedAt": "2026-12-09T14:45:58.991Z",
-      "localScore": 6
     },
     {
       "item": {
@@ -48,25 +31,56 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/paco-el-morlaco-campana-pirotecnia-cuenca-diciembre-2026-1024x809.png"
       },
-      "queuedAt": "2026-12-09T14:45:58.778Z",
+      "queuedAt": "2026-12-09T15:49:15.382Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Banco del Austro cumple 49 años impulsando el desarrollo del Ecuador",
+        "link": "https://www.elcomercio.com/empresariales/banco-del-austro-cumple-49-anos-impulsando-el-desarrollo-del-ecuador/",
+        "publishedAt": "2026-12-09T15:26:26.000Z",
+        "rawSummary": "Banco del Austro conmemora su trayectoria de servicio. La innovación y sostenibilidad marcan su evolución institucional.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-09T15:49:15.422Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "Loor cuestionó el plan de GFI para Deportivo Cuenca: “No es una inversión, es otro préstamo”",
+        "link": "https://studiofutbol.com.ec/2026/12/09/loor-cuestiono-el-plan-de-gfi-para-deportivo-cuenca-no-es-una-inversion-es-otro-prestamo/?utm_source=rss&utm_medium=rss&utm_campaign=loor-cuestiono-el-plan-de-gfi-para-deportivo-cuenca-no-es-una-inversion-es-otro-prestamo",
+        "publishedAt": "2026-12-09T15:20:23.000Z",
+        "rawSummary": "Miguel Ángel Loor, presidente de LigaPro, se pronunció sobre el plan de USD 1 millón que Gerda Fay Investment (GFI) presentó para Deportivo Cuenca. Según su análisis, el dinero no sería una inversión, sino un nuevo crédito que elevaría la deuda del club de USD 8,2 millones a USD 9,2 millones. GFI presentó el monto […] La entrada Loor cuestionó el plan de GFI para Deportivo Cuenca: “No es una inversión, es otro préstamo” se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
+      },
+      "queuedAt": "2026-12-09T15:49:15.474Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Mujer falleció mientras esperaba un bus urbano en Cuenca",
-        "link": "https://unsion.tv/noticias/mujer-fallecio-mientras-esperaba-un-bus-urbano-en-cuenca/",
-        "publishedAt": "2026-12-08T11:26:22.000Z",
-        "rawSummary": "Una mujer que esperaba el transporte público falleció en la avenida Abelardo J. Andrade. Se espera información oficial sobre las circunstancias de este hecho.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
+        "title": "Yaku Pérez: “Hay temas que son insalvables” al referirse a Rafael Correa",
+        "link": "https://www.youtube.com/watch?v=JgUmCPMiBEk",
+        "publishedAt": "2026-12-09T15:07:23+00:00",
+        "rawSummary": "Yaku Pérez, dirigente indígena, sostiene que el pronunciamiento favorable al expresidente Rafael Correa en el caso Sobornos no dejaría sin respuesta otros cuestionamientos a su gobierno. El político menciona presuntas violaciones a los derechos humanos, restricciones a la libertad de expresión y vulneraciones a los derechos de la naturaleza.",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T14:45:58.975Z",
-      "localScore": 4
+      "queuedAt": "2026-12-09T15:49:15.483Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -81,7 +95,7 @@
         "rawSummary": "Marilyn Armijos Miss Beauty Global International Ecuador 2026 Marilyn Armijos, orgullo ecuatoriano en la belleza internacional Marilyn Armijos – Miss Beauty Global International Ecuador 2026 #MarilynArmijos #MissBeautyGlobalInternational #Ecuador2026 #BellezaInternacional #RepresentaciónEcuatoriana #MissEcuador #MujeresEcuatorianas #CeciliaVicuña #RegalAzuay #TurismoAzuay #PrefecturaDelAzuay #ArtesaníaAzuaya #EmprendimientosLocales #TurismoEcuador Facebook: https://www.facebook.com/UnsionTV X: h",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T14:45:58.791Z",
+      "queuedAt": "2026-12-09T15:49:15.496Z",
       "localScore": 2
     },
     {
@@ -98,7 +112,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/AZSZHBW5UVB45EJ5WXH3HHIJNU.png?auth=564c79668dd4af0466a2824cc54d72d74a5cffbe0d9098002aa92fbb634634c0&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-09T14:45:58.800Z",
+      "queuedAt": "2026-12-09T15:49:15.503Z",
       "localScore": 2
     },
     {
@@ -114,7 +128,7 @@
         "rawSummary": "Salud bucal en Navidad: claves para cuidar nuestra sonrisa Claudia Sojos Especialista en Odontología y vocera de Sauber #SaludBucal #Odontología #CuidadoDental #HigieneBucal #SonrisaSaludable #SaludDental #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T14:45:58.875Z",
+      "queuedAt": "2026-12-09T15:49:15.510Z",
       "localScore": 2
     },
     {
@@ -131,7 +145,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/isS6qIFHeYLp2jTD3LGGytth94U=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/DXM5NLKC75AEXPI5LPZNIGWJ3E.jpg"
       },
-      "queuedAt": "2026-12-09T14:45:58.883Z",
+      "queuedAt": "2026-12-09T15:49:15.575Z",
       "localScore": 2
     },
     {
@@ -147,7 +161,7 @@
         "rawSummary": "Durante décadas, en el Ecuador circuló una convicción difícil de rebatir. “la justicia es únicamente para los de poncho”. La justicia tenía destinatarios definidos. Llegaba rápido para el ciudadano común, para el agricultor, para el comerciante, para el trabajador sin influencias. En cambio, cuando los escándalos salpicaban presidentes, alcaldes, prefectos, ministros, autoridades, dirigentes políticos o […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-09T14:45:58.890Z",
+      "queuedAt": "2026-12-09T15:49:15.582Z",
       "localScore": 2
     },
     {
@@ -164,7 +178,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/pU_sXqL34SA/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T14:45:58.748Z",
+      "queuedAt": "2026-12-09T15:49:15.332Z",
       "localScore": 2
     },
     {
@@ -181,24 +195,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/dCH6MGhdFMc/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T14:45:58.899Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Entregan hoja de ruta para aplicar la reforma a la Ley de Diabetes",
-        "link": "https://unsion.tv/noticias/entregan-hoja-de-ruta-para-aplicar-la-reforma-a-la-ley-de-diabetes/",
-        "publishedAt": "2026-12-09T11:24:25.000Z",
-        "rawSummary": "La Casa de la Diabetes presentó la hoja de ruta para implementar la reforma a la Ley de Prevención, Protección y Atención Integral de las Personas con Diabetes, aprobada por la Asamblea Nacional. El documento establece acciones para elaborar su reglamento, garantizar espacios escolares adecuados, controles médicos preventivos en el trabajo, acceso a seguros de salud y detección temprana de la enfermedad.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/mfw0l5JmobI/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-09T14:45:58.906Z",
+      "queuedAt": "2026-12-09T15:49:15.593Z",
       "localScore": 2
     }
   ]
