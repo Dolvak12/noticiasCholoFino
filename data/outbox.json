@@ -1428,5 +1428,35 @@
     "videoUrl": "https://www.facebook.com/reel/1148537474742893/",
     "commentId": "1148537474742893_1182736811000204",
     "storyId": "1375743497878408"
+  },
+  {
+    "slug": "2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas/",
+    "mode": "carousel",
+    "title": "Azuay: Variabilidad climática pone en alerta a agricultores por plagas",
+    "caption": "Los cambios climáticos generan preocupación en el sector agrícola de San Joaquín y Molleturo ante posibles daños en los cultivos.\nEl Ministerio de Desarrollo Económico y Productivo registra 4.868 agricultores capacitados y gestiones en el seguro Agroprotege.\n¿Qué medidas preventivas aplica en su terreno o comunidad frente al invierno?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "agricultura",
+      "clima",
+      "molleturo"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-story.jpg",
+    "id": "2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T10:54:11.442Z",
+    "updatedAt": "2026-12-09T10:54:11.442Z"
   }
 ]

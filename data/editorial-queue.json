@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-09T09:23:47.979Z",
+  "updatedAt": "2026-12-09T10:54:11.690Z",
   "items": [
     {
       "item": {
-        "sourceId": "bing-news-cuenca-azuay",
+        "sourceId": "bing-news-cuenca-servicios",
         "sourceName": "Primicias",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
@@ -14,7 +14,7 @@
         "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-09T09:23:47.291Z",
+      "queuedAt": "2026-12-09T10:54:11.487Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261205-WA0033.jpg-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-09T09:23:47.480Z",
+      "queuedAt": "2026-12-09T10:54:11.506Z",
       "localScore": 8
     },
     {
@@ -48,7 +48,7 @@
         "publisherLabel": "Diario El Mercurio (Cuenca)",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/107ce4cb-c9a9-42bb-a7cd-a3b803dd3537.jpg"
       },
-      "queuedAt": "2026-12-09T09:23:47.395Z",
+      "queuedAt": "2026-12-09T10:54:11.498Z",
       "localScore": 6
     },
     {
@@ -65,8 +65,25 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Camaras-3-1024x587.jpg"
       },
-      "queuedAt": "2026-12-09T09:23:47.492Z",
+      "queuedAt": "2026-12-09T10:54:11.576Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Ministerio de Infraestructura y Transporte realiza bacheo en la vía Cuenca-Girón-Pasaje ante posibles efectos de El Niño",
+        "link": "https://eluniverso.com/comunidad/ecuador/ministerio-de-infraestructura-y-transporte-realiza-bacheo-en-la-via-cuenca-giron-pasaje-ante-posibles-efectos-de-el-nino-nota/",
+        "publishedAt": "2026-12-09T05:54:28.000Z",
+        "rawSummary": "Las intervenciones se realizan entre los kilómetros 76 y 105 de la vía E59.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/W3ys_S9wqwhHfkO9hKEOWwGDEp4=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/S26OSH7LHVFELC5I44SIIADHLE.jpeg"
+      },
+      "queuedAt": "2026-12-09T10:54:11.452Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -81,7 +98,7 @@
         "rawSummary": "El Municipio de Cuenca inicia el proceso de revisión de la tarifa del transporte público intracantonal rural. Con esto se busca establecer un modelo tarifario técnico para cada recorrido de las operadoras locales. Como primer paso, se conformará una comisión multisectorial que revisará los términos de referencia para contratar una consultoría sobre la operación, los... La entrada Inicia revisión de tarifas de buses rurales en Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T09:23:47.589Z",
+      "queuedAt": "2026-12-09T10:54:11.585Z",
       "localScore": 4
     },
     {
@@ -97,39 +114,24 @@
         "rawSummary": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO admin Mar, 08/12/2026 - 12:40 ACTA CONSTATACION MANGAS TELESCOPICAS.pdf (224.16 KB) ANEXO 8.pdf (255.93 KB) CERTIFICACION MANGAS INSERVIBLES.pdf (117 KB) CERTIFICADO DE PROPIEDAD MANGAS GAD (1)-signed.pdf (84.6 KB) DF-AF-0434-2026.pdf (133.23 KB) DGA-0632-2026.pdf (128.77 KB) DGA-1223-2026.pdf (132.16 KB) DGA-2541-2026_SOLICITUD_DE_INICIO.pdf (140.92 KB) DIRE-2026-0109.pdf (131.28 KB) DIRE-2026-168.pdf (133.07 KB) DIRE-2026-262.pdf (130.19 KB) EGRESO N° 7681 MANGAS TELESCOPICAS-signed-signed.pdf (126.55 KB) INFORME DE EVALUACIÓN TÉCNICA.pdf (1.64 MB) INGRESO N° 185 MANGAS TELESCOPICAS-signed.pdf (75.72 KB) Instructivo Bienes - abril 2020.pdf (3.1 MB) INVITACION_CHATARRIZACION-signed.pdf (442.15 KB) MEMO-DGCP-1517-2026_DESIGNACION_COMISION_TÉCNICA.pdf (125.14 KB) NOTIFICACION _CONTRALORIA.pdf (180.01 KB) NUEVO-LISTADO-GESTORES-CHATARRIZACION-MPCEI-30.11.2026.pdf (151.4 KB) PLIEGO-TDR_CHATARRIZACION.pdf (1.04 MB) RESOLUCION NO. C116.pdf (680.18 KB) RESPONSABILIDAD 185-signed.pdf (75.53 KB) SG-204-2026_RESOLUCION_DE_AUTORIZACION_BAJA_DE_BIENES.pdf (424.06 KB) FORMULARIO DE LA OFERTA.doc (91 KB)",
         "publisherLabel": "Alcaldía de Cuenca"
       },
-      "queuedAt": "2026-12-09T09:23:47.673Z",
+      "queuedAt": "2026-12-09T10:54:11.594Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Tres hombres desaparecieron en Cuenca: buscan su paradero",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/08/tres-hombres-desaparecidos-cuenca/",
-        "publishedAt": "2026-12-08T16:10:29.000Z",
-        "rawSummary": "Tres hombres fueron reportados como desaparecidos en Cuenca. Las autoridades difundieron afiches con sus nombres y fotografías para solicitar la colaboración ciudadana y obtener información que permita localizarlos. Se trata de Patricio Javier Durazno Lazo, Walter Bryan Naranjo Quiñonez y Walter Alegría Quiñonez. Los tres se movilizaban en un vehículo blanco, de placas GOQ-0101, que... La entrada Tres hombres desaparecieron en Cuenca: buscan su paradero se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Mujer falleció mientras esperaba un bus urbano en Cuenca",
+        "link": "https://unsion.tv/noticias/mujer-fallecio-mientras-esperaba-un-bus-urbano-en-cuenca/",
+        "publishedAt": "2026-12-08T11:26:22.000Z",
+        "rawSummary": "Una mujer que esperaba el transporte público falleció en la avenida Abelardo J. Andrade. Se espera información oficial sobre las circunstancias de este hecho.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T09:23:47.683Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cierres viales en el centro histórico por la procesión de La Inmaculada Concepción",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/08/cierres-viales-procesion-inmaculada-concepcion-cuenca/",
-        "publishedAt": "2026-12-08T15:57:54.000Z",
-        "rawSummary": "Debido a la procesión de La Inmaculada Concepción se cerrarán algunas calles en el centro histórico este martes, 8 de diciembre de 2026. El acto religioso arrancará a las 19:00 desde el parque de San Sebastián, seguirá por la calle Sucre, hasta la calle Luis Cordero en el Parque Calderón. Luego dará la vuelta al... La entrada Cierres viales en el centro histórico por la procesión de La Inmaculada Concepción se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-09T09:23:47.690Z",
+      "queuedAt": "2026-12-09T10:54:11.480Z",
       "localScore": 4
     },
     {
@@ -146,7 +148,7 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Muerto-2-768x1024-1.jpg"
       },
-      "queuedAt": "2026-12-09T09:23:47.978Z",
+      "queuedAt": "2026-12-09T10:54:11.690Z",
       "localScore": 2
     }
   ]
