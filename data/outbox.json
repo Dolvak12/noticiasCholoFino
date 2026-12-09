@@ -1496,5 +1496,35 @@
     "videoUrl": "https://www.facebook.com/reel/1152570184169315/",
     "commentId": "1152570184169315_1164677305951966",
     "storyId": "1503480411116626"
+  },
+  {
+    "slug": "2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e/",
+    "mode": "carousel",
+    "title": "Cuenca: Choque y vuelco en la avenida Ordóñez Lasso deja dos personas heridas en Sayausí",
+    "caption": "Siniestro de tránsito en Sayausí: un choque entre una furgoneta y un taxi causó el volcamiento de uno de los vehículos en la avenida Ordóñez Lasso, a la altura de la gasolinera Santa María.\n\nEl Cuerpo de Bomberos de Cuenca acudió a la emergencia registrada a las 07:37 y brindó primeros auxilios a dos personas heridas en el lugar.\n\n¿Qué medidas se deberían reforzar para evitar choques en los accesos de la avenida…",
+    "tags": [
+      "cuenca",
+      "sayausi",
+      "ordonez lasso",
+      "accidente de transito",
+      "bomberos cuenca"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-story.jpg",
+    "id": "2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T13:49:04.132Z",
+    "updatedAt": "2026-12-09T13:49:04.132Z"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T12:45:31.576Z",
+  "updatedAt": "2026-12-09T13:49:04.384Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-09T12:45:31.275Z",
+      "queuedAt": "2026-12-09T13:49:04.308Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261205-WA0033.jpg-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-09T12:45:31.296Z",
+      "queuedAt": "2026-12-09T13:49:04.384Z",
       "localScore": 8
     },
     {
@@ -48,25 +48,25 @@
         "publisherLabel": "Diario El Mercurio (Cuenca)",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/107ce4cb-c9a9-42bb-a7cd-a3b803dd3537.jpg"
       },
-      "queuedAt": "2026-12-09T12:45:31.284Z",
+      "queuedAt": "2026-12-09T13:49:04.376Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Militares retiraron cámaras de seguridad instaladas sin autorización en Sarayunga",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/07/militares-camara-seguridad-sarayunga/",
-        "publishedAt": "2026-12-07T16:39:12.000Z",
-        "rawSummary": "Durante un operativo de seguridad en Sarayunga, en Pucará, en Azuay, las Fuerzas Armadas (FF.AA.) identificaron y retiraron cámaras de video vigilancia instaladas de manera ilegal en el sector. Según el FF.AA, por sus características y ubicación, los dispositivos habrían servido para alertar sobre la presencia del personal militar durante el desarrollo de las operaciones... La entrada Militares retiraron cámaras de seguridad instaladas sin autorización en Sarayunga se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Camaras-3-1024x587.jpg"
+        "title": "Cuenca acoge a las futuras estrellas del atletismo sudamericano",
+        "link": "https://elnuevotiempo.com/cuenca-acoge-a-las-futuras-estrellas-del-atletismo-sudamericano/",
+        "publishedAt": "2026-12-09T12:22:09.000Z",
+        "rawSummary": "Verlo competir al campeón olímpico juvenil, Patry Iván Valdez, será todo un privilegio. Él será una de las principales figuras […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
+        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-11.15.18-PM-1-225x300.jpeg"
       },
-      "queuedAt": "2026-12-09T12:45:31.378Z",
-      "localScore": 6
+      "queuedAt": "2026-12-09T13:49:04.142Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -82,40 +82,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/paco-el-morlaco-campana-pirotecnia-cuenca-diciembre-2026-1024x809.png"
       },
-      "queuedAt": "2026-12-09T12:45:30.672Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Ministerio de Infraestructura y Transporte realiza bacheo en la vía Cuenca-Girón-Pasaje ante posibles efectos de El Niño",
-        "link": "https://eluniverso.com/comunidad/ecuador/ministerio-de-infraestructura-y-transporte-realiza-bacheo-en-la-via-cuenca-giron-pasaje-ante-posibles-efectos-de-el-nino-nota/",
-        "publishedAt": "2026-12-09T05:54:28.000Z",
-        "rawSummary": "Las intervenciones se realizan entre los kilómetros 76 y 105 de la vía E59.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/W3ys_S9wqwhHfkO9hKEOWwGDEp4=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/S26OSH7LHVFELC5I44SIIADHLE.jpeg"
-      },
-      "queuedAt": "2026-12-09T12:45:31.386Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Inicia revisión de tarifas de buses rurales en Cuenca",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/08/revision-tarifas-buses-rurales-cuenca/",
-        "publishedAt": "2026-12-08T21:36:23.000Z",
-        "rawSummary": "El Municipio de Cuenca inicia el proceso de revisión de la tarifa del transporte público intracantonal rural. Con esto se busca establecer un modelo tarifario técnico para cada recorrido de las operadoras locales. Como primer paso, se conformará una comisión multisectorial que revisará los términos de referencia para contratar una consultoría sobre la operación, los... La entrada Inicia revisión de tarifas de buses rurales en Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-09T12:45:31.395Z",
+      "queuedAt": "2026-12-09T13:49:04.178Z",
       "localScore": 4
     },
     {
@@ -132,8 +99,74 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T12:45:31.185Z",
+      "queuedAt": "2026-12-09T13:49:04.302Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Salud bucal en Navidad: claves para cuidar nuestra sonrisa",
+        "link": "https://www.youtube.com/watch?v=OpBoSLJgwAo",
+        "publishedAt": "2026-12-09T13:43:12+00:00",
+        "rawSummary": "Salud bucal en Navidad: claves para cuidar nuestra sonrisa Claudia Sojos Especialista en Odontología y vocera de Sauber #SaludBucal #Odontología #CuidadoDental #HigieneBucal #SonrisaSaludable #SaludDental #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-09T13:49:04.188Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Caso Magnicidio FV: el 15 de diciembre próximo arrancará el juicio contra Xavier Jordán, José Serrano y dos integrantes de Los Lobos",
+        "link": "https://eluniverso.com/politica/expedientes/caso-magnicidio-fv-el-15-de-diciembre-proximo-arrancara-el-juicio-contra-xavier-jordan-jose-serrano-y-dos-integrantes-de-los-lobos-nota/",
+        "publishedAt": "2026-12-09T13:41:48.000Z",
+        "rawSummary": "El Tribunal de Juicio decidió suspender la etapa de juzgamiento para Daniel Salcedo, procesado que el 29 de noviembre último fue extraditado a Estados Unidos.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/isS6qIFHeYLp2jTD3LGGytth94U=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/DXM5NLKC75AEXPI5LPZNIGWJ3E.jpg"
+      },
+      "queuedAt": "2026-12-09T13:49:04.196Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La justicia únicamente para los de poncho",
+        "link": "https://wradio.com.ec/2026/12/09/la-justicia-unicamente-para-los-de-poncho/",
+        "publishedAt": "2026-12-09T13:14:39.000Z",
+        "rawSummary": "Durante décadas, en el Ecuador circuló una convicción difícil de rebatir. “la justicia es únicamente para los de poncho”. La justicia tenía destinatarios definidos. Llegaba rápido para el ciudadano común, para el agricultor, para el comerciante, para el trabajador sin influencias. En cambio, cuando los escándalos salpicaban presidentes, alcaldes, prefectos, ministros, autoridades, dirigentes políticos o […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-09T13:49:04.272Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "ONU dispone revisar el caso Sobornos y restituir los derechos políticos de Rafael Correa",
+        "link": "https://unsion.tv/noticias/onu-dispone-revisar-el-caso-sobornos-y-restituir-los-derechos-politicos-de-rafael-correa/",
+        "publishedAt": "2026-12-09T11:24:28.000Z",
+        "rawSummary": "El Comité de Derechos Humanos de la ONU concluyó que Ecuador vulneró el debido proceso y los derechos políticos de Rafael Correa en el caso Sobornos. El dictamen dispone revisar el proceso y restituir su derecho a ser candidato; sin embargo, no anula automáticamente la sentencia ni implica su cumplimiento inmediato. El Gobierno de Daniel Noboa aún no se pronuncia sobre la resolución.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/pU_sXqL34SA/maxresdefault.jpg"
+      },
+      "queuedAt": "2026-12-09T13:49:04.152Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -149,7 +182,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/dCH6MGhdFMc/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T12:45:30.888Z",
+      "queuedAt": "2026-12-09T13:49:04.281Z",
       "localScore": 2
     },
     {
@@ -166,7 +199,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/mfw0l5JmobI/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T12:45:30.986Z",
+      "queuedAt": "2026-12-09T13:49:04.287Z",
       "localScore": 2
     }
   ]
