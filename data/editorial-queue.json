@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T23:24:04.806Z",
+  "updatedAt": "2026-12-09T01:05:32.394Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-08T23:24:04.779Z",
+      "queuedAt": "2026-12-09T01:05:32.284Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-12.41.44-PM-300x225.jpeg"
       },
-      "queuedAt": "2026-12-08T23:24:04.594Z",
+      "queuedAt": "2026-12-09T01:05:32.174Z",
       "localScore": 6
     },
     {
@@ -47,7 +47,7 @@
         "rawSummary": "El Municipio de Cuenca inicia el proceso de revisión de la tarifa del transporte público intracantonal rural. Con esto se busca establecer un modelo tarifario técnico para cada recorrido de las operadoras locales. Como primer paso, se conformará una comisión multisectorial que revisará los términos de referencia para contratar una consultoría sobre la operación, los... La entrada Inicia revisión de tarifas de buses rurales en Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T23:24:04.575Z",
+      "queuedAt": "2026-12-09T01:05:32.085Z",
       "localScore": 4
     },
     {
@@ -64,23 +64,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-2.20.50-PM-300x169.jpeg"
       },
-      "queuedAt": "2026-12-08T23:24:04.586Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO",
-        "link": "https://www.cuenca.gob.ec/content/chatarrizacion-de-las-3-mangas-telescopicas",
-        "publishedAt": "2026-12-08T17:40:03.000Z",
-        "rawSummary": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO admin Mar, 08/12/2026 - 12:40 ACTA CONSTATACION MANGAS TELESCOPICAS.pdf (224.16 KB) ANEXO 8.pdf (255.93 KB) CERTIFICACION MANGAS INSERVIBLES.pdf (117 KB) CERTIFICADO DE PROPIEDAD MANGAS GAD (1)-signed.pdf (84.6 KB) DF-AF-0434-2026.pdf (133.23 KB) DGA-0632-2026.pdf (128.77 KB) DGA-1223-2026.pdf (132.16 KB) DGA-2541-2026_SOLICITUD_DE_INICIO.pdf (140.92 KB) DIRE-2026-0109.pdf (131.28 KB) DIRE-2026-168.pdf (133.07 KB) DIRE-2026-262.pdf (130.19 KB) EGRESO N° 7681 MANGAS TELESCOPICAS-signed-signed.pdf (126.55 KB) INFORME DE EVALUACIÓN TÉCNICA.pdf (1.64 MB) INGRESO N° 185 MANGAS TELESCOPICAS-signed.pdf (75.72 KB) Instructivo Bienes - abril 2020.pdf (3.1 MB) INVITACION_CHATARRIZACION-signed.pdf (442.15 KB) MEMO-DGCP-1517-2026_DESIGNACION_COMISION_TÉCNICA.pdf (125.14 KB) NOTIFICACION _CONTRALORIA.pdf (180.01 KB) NUEVO-LISTADO-GESTORES-CHATARRIZACION-MPCEI-30.11.2026.pdf (151.4 KB) PLIEGO-TDR_CHATARRIZACION.pdf (1.04 MB) RESOLUCION NO. C116.pdf (680.18 KB) RESPONSABILIDAD 185-signed.pdf (75.53 KB) SG-204-2026_RESOLUCION_DE_AUTORIZACION_BAJA_DE_BIENES.pdf (424.06 KB) FORMULARIO DE LA OFERTA.doc (91 KB)",
-        "publisherLabel": "Alcaldía de Cuenca"
-      },
-      "queuedAt": "2026-12-08T23:24:04.679Z",
+      "queuedAt": "2026-12-09T01:05:32.090Z",
       "localScore": 4
     },
     {
@@ -97,7 +81,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-08T23:24:04.695Z",
+      "queuedAt": "2026-12-09T01:05:32.192Z",
       "localScore": 4
     },
     {
@@ -113,40 +97,87 @@
         "rawSummary": "El Gobierno Autónomo Descentralizado (GAD) Parroquial de Molleturo declaró la emergencia este lunes 7 de diciembre de 2026, ante los daños que las lluvias asociadas al fenómeno de El Niño han causado en viviendas, vías, puentes y cultivos. Jonnathan Gutama, presidente del GAD parroquial, explicó que las lluvias interrumpen los trabajos de recuperación antes de... La entrada Molleturo en emergencia por lluvias, pero sin recursos para atender los daños del invierno se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-08T23:24:04.774Z",
+      "queuedAt": "2026-12-09T01:05:32.280Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Abren proceso por enriquecimiento ilícito contra Rosa Argudo sin prisión preventiva",
-        "link": "https://elmercurio.com.ec/principal/2026/12/08/rosa-argudo-sin-prision-preventiva/",
-        "publishedAt": "2026-12-08T22:01:41.000Z",
-        "rawSummary": "Rosa Argudo, y siete personas más, podrán defenderse en libertad una vez que la jueza que lideró la audiencia de formulación de cargos por el presunto delito de enriquecimiento ilícito, determinó que no es necesario dictar medida de prisión preventiva en su contra. No obstante, se abrió el proceso penal. El abogado de Argudo, Iván... La entrada Abren proceso por enriquecimiento ilícito contra Rosa Argudo sin prisión preventiva se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Netlife recibe por quinto año consecutivo el Distintivo ESR por su compromiso con la sostenibilidad",
+        "link": "https://elnuevotiempo.com/netlife-recibe-por-quinto-ano-consecutivo-el-distintivo-esr-por-su-compromiso-con-la-sostenibilidad/",
+        "publishedAt": "2026-12-09T00:57:28.000Z",
+        "rawSummary": "Por quinto año consecutivo, Netlife recibió el Distintivo ESR® (Empresa Socialmente Responsable), un reconocimiento que destaca el compromiso de las […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-08T23:24:04.797Z",
+      "queuedAt": "2026-12-09T01:05:32.289Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Toluca vs. Palmeiras: a qué hora y dónde ver en Ecuador, México y Estados Unidos el Derbi de las Américas este miércoles 9 de diciembre",
-        "link": "https://eluniverso.com/deportes/futbol/toluca-vs-palmeiras-a-que-hora-y-donde-ver-en-ecuador-paraguay-mexico-y-estados-unidos-el-derbi-de-las-americas-este-miercoles-9-de-diciembre-nota/",
-        "publishedAt": "2026-12-08T21:10:00.000Z",
-        "rawSummary": "Toluca vs. Palmeiras se juega este 9 de diciembre: horarios y canales para ver el partido en Ecuador, México, Estados Unidos y Latinoamérica.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/kT1ZDmZPD3ZlkaDUxW6jr4i1ecI=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/TIHTWRFOIJHUZCINR7U2PA22K4.jpg"
+        "defaultZone": "Cuenca",
+        "title": "El crecimiento del comercio electrónico exige mayor eficiencia logística en la temporada navideña",
+        "link": "https://elnuevotiempo.com/el-crecimiento-del-comercio-electronico-exige-mayor-eficiencia-logistica-en-la-temporada-navidena/",
+        "publishedAt": "2026-12-09T00:51:43.000Z",
+        "rawSummary": "La temporada navideña representa uno de los períodos de mayor actividad comercial para las empresas. El incremento de las compras, […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-08T23:24:04.806Z",
+      "queuedAt": "2026-12-09T01:05:32.295Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "Anderson Julio se despidió del FC Dallas y busca un nuevo destino",
+        "link": "https://studiofutbol.com.ec/2026/12/08/anderson-julio-se-despidio-del-fc-dallas-y-busca-un-nuevo-destino/?utm_source=rss&utm_medium=rss&utm_campaign=anderson-julio-se-despidio-del-fc-dallas-y-busca-un-nuevo-destino",
+        "publishedAt": "2026-12-09T00:42:28.000Z",
+        "rawSummary": "Anderson Julio cerró oficialmente su etapa en el FC Dallas. El delantero ecuatoriano de 30 años anunció su salida del conjunto estadounidense a través de las redes sociales, poniendo fin a su vínculo con el club tras dos temporadas en Texas. “Ha llegado el momento de despedirme de este maravilloso equipo”, escribió el atacante, quien […] La entrada Anderson Julio se despidió del FC Dallas y busca un nuevo destino se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
+      },
+      "queuedAt": "2026-12-09T01:05:32.377Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Nestlé Ecuador gradúan a más de 400 agricultores en la décima promoción de las Escuelas de Agroemprendimiento",
+        "link": "https://elnuevotiempo.com/nestle-ecuador-graduan-a-mas-de-400-agricultores-en-la-decima-promocion-de-las-escuelas-de-agroemprendimiento/",
+        "publishedAt": "2026-12-09T00:26:49.000Z",
+        "rawSummary": "Producir cacao también implica saber administrar una finca, planificar una cosecha, entender sus costos y tomar decisiones sobre cuándo y […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-09T01:05:32.383Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Serenza impulsó una iniciativa médica internacional que fortaleció la capacidad de Ecuador para el tratamiento del Parkinson",
+        "link": "https://elnuevotiempo.com/serenza-impulso-una-iniciativa-medica-internacional-que-fortalecio-la-capacidad-de-ecuador-para-el-tratamiento-del-parkinson/",
+        "publishedAt": "2026-12-09T00:22:08.000Z",
+        "rawSummary": "Ecuador avanzó en el fortalecimiento de sus capacidades médicas especializadas gracias a una iniciativa impulsada por Serenza, que hizo posible […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-09T01:05:32.387Z",
       "localScore": 2
     },
     {
@@ -156,47 +187,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Xavier Jordán señala presunto financiamiento del narcotráfico a campañas de Revolución Ciudadana",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/08/xavier-jordan-senala-presunto-financiamiento-del-narcotrafico-a-campanas-de-revolucion-ciudadana/",
-        "publishedAt": "2026-12-08T22:56:42.000Z",
-        "rawSummary": "Xavier Jordán habló de reuniones en Miami y presuntos aportes del narcotráfico a Revolución Ciudadana en un interrogatorio difundido por NTN24.",
+        "title": "Gobierno plantea construir viviendas para familias que perdieron sus casas en San Vicente",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/09/gobierno-plantea-construir-viviendas-para-familias-que-perdieron-sus-casas-en-san-vicente/",
+        "publishedAt": "2026-12-09T00:14:32.000Z",
+        "rawSummary": "Daniel Noboa anunció viviendas para familias damnificadas por el aluvión en San Vicente. El proyecto depende de que el Municipio done un terreno.",
         "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/6QPS6IQG55DATJFC5M4VCFXVNU.png?auth=ca09c6f0b39513f58375ff2f92cede7fb9d2ccd3107a8058ad52dfe27de5ea11&smart=true&width=1200&height=675"
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/2OBYDI5UTNGQBAPJELG2YR6H5U.jpg?auth=c822ebfdc90e6b2678ddd5471897341ff97d03cbf89b7412fa1edf17b1544781&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-08T23:24:04.786Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Esmeraldas: Familias de 50 Casas claman por agua tras perderlo todo en las inundaciones",
-        "link": "https://www.extra.ec/noticia/ecuador/esmeraldas-familias-llevan-cinco-dias-agua-piden-tanqueros-abastecerse-170218.html",
-        "publishedAt": "2026-12-08T22:40:48.000Z",
-        "rawSummary": "Las familias del barrio 50 Casas llevan cinco días sin agua potable tras las inundaciones. Piden tanqueros para cocinar, asearse y limpiar sus viviendas",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/08/6b187ff1dd96e.jpeg"
-      },
-      "queuedAt": "2026-12-08T23:24:04.791Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Esmeraldas suma 200 emergencias por lluvias asociadas a El Niño",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/esmeraldas-suma-emergencias-lluvias-asociadas-nino/",
-        "publishedAt": "2026-12-08T21:40:49.000Z",
-        "rawSummary": "Las lluvias de El Niño mantienen a Esmeraldas bajo presión y dejan nuevos riesgos en varios cantones.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-08T23:24:04.800Z",
+      "queuedAt": "2026-12-09T01:05:32.394Z",
       "localScore": 0
     }
   ]
