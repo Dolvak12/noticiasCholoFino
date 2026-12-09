@@ -30,6 +30,9 @@ factBox:
     value: 6 concursantes y 20 emprendimientos
 citizenImpact: Si planea asistir este sábado a la parroquia Baños, tome en cuenta el horario de inicio a las 09:00 en la plaza central y aproveche la oferta gastronómica y de emprendimientos locales.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Flickr user obvio171, CC BY-SA 2.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1228528653056319/
+videoPublished: true
+fbPostId: "1228528653056319"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado.mp3
 tags:
   - cuenca

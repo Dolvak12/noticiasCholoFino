@@ -594,7 +594,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-09T01:05:42.880Z"
+    "updatedAt": "2026-12-09T03:08:13.493Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -1351,9 +1351,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-story.jpg",
     "id": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T03:08:01.895Z",
-    "updatedAt": "2026-12-09T03:08:01.895Z"
+    "updatedAt": "2026-12-09T03:12:12.999Z",
+    "postId": "1228528653056319",
+    "videoUrl": "https://www.facebook.com/reel/1228528653056319/",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1719715762847156"
   }
 ]
