@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 import { hashUrl, StateStore } from '../store/stateStore.js';
 import {
+  countDispatchedFacebookTodayEc,
+  getMinutesSinceLastDispatchedOutbox,
   getOutboxMaxAgeMs,
   isDeferralReason,
   isTimeSensitiveAlertTitle,
@@ -134,8 +136,39 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
     );
 
     assert.equal(isDeferralReason('cooldown-fb-3m'), true);
+    assert.equal(isDeferralReason('cooldown-local-18.5m'), true);
+    assert.equal(isDeferralReason('fb-daily-cap-5/5'), true);
     assert.equal(isDeferralReason('waiting-vercel-200'), true);
     assert.equal(isDeferralReason('post-not-published'), false);
+
+    const refNow = Date.parse('2026-12-09T19:00:00.000Z');
+    assert.equal(
+      getMinutesSinceLastDispatchedOutbox(
+        [
+          { status: 'pending', createdAt: '2026-12-09T18:55:00.000Z' },
+          { status: 'done', createdAt: '2026-12-09T17:00:00.000Z', updatedAt: '2026-12-09T18:00:00.000Z' },
+          { status: 'failed', createdAt: '2026-12-09T18:58:00.000Z' },
+        ],
+        refNow
+      ),
+      60
+    );
+    assert.equal(
+      getMinutesSinceLastDispatchedOutbox([{ status: 'pending', createdAt: '2026-12-09T18:00:00.000Z' }], refNow),
+      null
+    );
+    assert.equal(
+      countDispatchedFacebookTodayEc(
+        [
+          { status: 'done', updatedAt: '2026-12-09T17:41:00.000Z' },
+          { status: 'posted_needs_story', updatedAt: '2026-12-09T12:15:00.000Z' },
+          { status: 'done', updatedAt: '2026-12-09T03:00:00.000Z' }, // 22:00 ECT Dec 8 -> yesterday in Ecuador
+          { status: 'pending', updatedAt: '2026-12-09T18:30:00.000Z' },
+        ],
+        refNow
+      ),
+      2
+    );
 
     const sorted = sortOutboxForDispatch([
       { id: 'old', createdAt: '2026-12-05T10:00:00.000Z' },
@@ -148,8 +181,9 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
     );
 
     const flushSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/flushOutbox.ts'), 'utf-8');
-    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(45)');
+    const localIdx = flushSrc.indexOf('getMinutesSinceLastDispatchedOutbox(');
+    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(minFbGapMinutes)');
     const attemptsIdx = flushSrc.indexOf('item.attempts++', flushSrc.indexOf("if (item.status === 'pending')"));
-    assert.ok(cooldownIdx > 0 && attemptsIdx > cooldownIdx, 'item.attempts++ debe ir DESPUÉS del chequeo cooldown-fb');
+    assert.ok(localIdx > 0 && cooldownIdx > localIdx && attemptsIdx > cooldownIdx, 'item.attempts++ debe ir DESPUÉS del chequeo local y Graph cooldown-fb');
   });
 });

@@ -20,12 +20,18 @@ function loadFonts() {
     resolve(playfairPkg, 'files/playfair-display-latin-700-normal.woff')
   );
   const sansRegular = readFileSync(resolve(outfitPkg, 'files/outfit-latin-400-normal.woff'));
+  const sansMediumPath = resolve(outfitPkg, 'files/outfit-latin-500-normal.woff');
+  const sansMedium = existsSync(sansMediumPath) ? readFileSync(sansMediumPath) : sansRegular;
   const sansBold = readFileSync(resolve(outfitPkg, 'files/outfit-latin-700-normal.woff'));
+  const sansExtraBoldPath = resolve(outfitPkg, 'files/outfit-latin-800-normal.woff');
+  const sansExtraBold = existsSync(sansExtraBoldPath) ? readFileSync(sansExtraBoldPath) : sansBold;
 
   return [
     { name: 'Playfair Display', data: serifBold, weight: 700 as const, style: 'normal' as const },
     { name: 'Outfit', data: sansRegular, weight: 400 as const, style: 'normal' as const },
+    { name: 'Outfit', data: sansMedium, weight: 500 as const, style: 'normal' as const },
     { name: 'Outfit', data: sansBold, weight: 700 as const, style: 'normal' as const },
+    { name: 'Outfit', data: sansExtraBold, weight: 800 as const, style: 'normal' as const },
   ];
 }
 
@@ -119,43 +125,46 @@ async function main() {
     fbProfilePath
   );
 
-  // 2. Portada Facebook Page (1640x624 con zona segura centrada para PC + movil)
-  const fbCoverPath = resolve(BRAND_DIR, 'fb-cover-1640x624.png');
-  await renderPng(
+  // 2. Portada universal Facebook Page (1640x720 = 820x360@2x):
+  // Todo contenido va estrictamente dentro de x=280..1360 e y=110..520 para lucir intacto en PC (820x312) y Móvil (640x360) sin choque de avatar.
+  const backdropPath = resolve(BRAND_DIR, 'cuenca-backdrop.webp');
+  const baseBuffer = existsSync(backdropPath)
+    ? await sharp(backdropPath).resize(1640, 720, { fit: 'cover', position: 'center' }).png().toBuffer()
+    : await sharp({
+        create: { width: 1640, height: 720, channels: 4, background: { r: 11, g: 17, b: 32, alpha: 1 } },
+      })
+        .png()
+        .toBuffer();
+
+  const topics = ['ACTUALIDAD', 'MOVILIDAD', 'SERVICIOS', 'ECONOMÍA'];
+  const coverOverlaySvg = await satori(
     {
       type: 'div',
       props: {
         style: {
           width: '1640px',
-          height: '624px',
+          height: '720px',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          backgroundColor: '#0B1120',
-          color: '#F8F7F4',
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingBottom: '56px',
+          backgroundImage:
+            'linear-gradient(90deg, rgba(6,11,25,0.38) 0%, rgba(6,11,25,0.88) 26%, rgba(6,11,25,0.92) 50%, rgba(6,11,25,0.88) 74%, rgba(6,11,25,0.38) 100%)',
           fontFamily: 'Outfit',
+          color: '#F8FAFC',
         },
         children: [
           {
             type: 'div',
             props: {
               style: {
-                height: '10px',
-                width: '1640px',
-                backgroundColor: '#FBBF24',
-              },
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                flex: 1,
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '48px 180px',
-                gap: '48px',
+                justifyContent: 'center',
+                maxWidth: '1020px',
+                gap: '22px',
               },
               children: [
                 {
@@ -163,47 +172,71 @@ async function main() {
                   props: {
                     style: {
                       display: 'flex',
-                      flexDirection: 'column',
-                      gap: '16px',
-                      maxWidth: '940px',
+                      alignItems: 'center',
+                      gap: '10px',
+                      backgroundColor: 'rgba(9,15,30,0.82)',
+                      border: '1px solid rgba(255,255,255,0.18)',
+                      borderRadius: '999px',
+                      padding: '8px 22px',
                     },
                     children: [
                       {
                         type: 'div',
                         props: {
                           style: {
+                            width: '10px',
+                            height: '10px',
+                            borderRadius: '5px',
+                            backgroundColor: '#EF4444',
+                          },
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '17px',
+                            fontWeight: 700,
+                            letterSpacing: '0.16em',
+                            color: '#F8FAFC',
+                          },
+                          children: 'DIARIO DIGITAL · CUENCA · AZUAY · ECUADOR',
+                        },
+                      },
+                    ],
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '26px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            width: '116px',
+                            height: '116px',
+                            borderRadius: '26px',
+                            border: '3px solid #EF4444',
+                            backgroundColor: '#0B1120',
                             display: 'flex',
                             alignItems: 'center',
-                            gap: '14px',
+                            justifyContent: 'center',
                           },
                           children: [
                             {
-                              type: 'div',
+                              type: 'img',
                               props: {
-                                style: {
-                                  backgroundColor: '#B91C1C',
-                                  color: '#FFFFFF',
-                                  padding: '8px 18px',
-                                  borderRadius: '6px',
-                                  fontSize: '20px',
-                                  fontWeight: 700,
-                                  letterSpacing: '0.1em',
-                                  textTransform: 'uppercase',
-                                },
-                                children: 'DIARIO DIGITAL',
-                              },
-                            },
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  fontSize: '22px',
-                                  fontWeight: 700,
-                                  color: '#FBBF24',
-                                  letterSpacing: '0.08em',
-                                  textTransform: 'uppercase',
-                                },
-                                children: 'CUENCA - AZUAY - ECUADOR',
+                                src: logoDataUri,
+                                width: 92,
+                                height: 92,
+                                style: { width: '92px', height: '92px', borderRadius: '18px' },
                               },
                             },
                           ],
@@ -213,25 +246,65 @@ async function main() {
                         type: 'div',
                         props: {
                           style: {
-                            fontFamily: 'Playfair Display',
-                            fontSize: '86px',
-                            fontWeight: 700,
-                            lineHeight: 1.05,
-                            color: '#FFFFFF',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'flex-start',
+                            gap: '10px',
                           },
-                          children: 'Cholofino Noticias',
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontSize: '28px',
-                            lineHeight: 1.35,
-                            color: '#CBD5E1',
-                          },
-                          children:
-                            'Noticias verificadas al instante, servicio ciudadano y cobertura del Austro.',
+                          children: [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontFamily: 'Outfit',
+                                  fontSize: '88px',
+                                  fontWeight: 800,
+                                  lineHeight: 0.92,
+                                  letterSpacing: '-0.02em',
+                                  color: '#FFFFFF',
+                                },
+                                children: 'CHOLOFINO',
+                              },
+                            },
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: '14px',
+                                },
+                                children: [
+                                  {
+                                    type: 'div',
+                                    props: {
+                                      style: {
+                                        backgroundColor: '#DC2626',
+                                        color: '#FFFFFF',
+                                        padding: '5px 16px',
+                                        borderRadius: '6px',
+                                        fontSize: '20px',
+                                        fontWeight: 700,
+                                        letterSpacing: '0.2em',
+                                      },
+                                      children: 'NOTICIAS',
+                                    },
+                                  },
+                                  {
+                                    type: 'div',
+                                    props: {
+                                      style: {
+                                        width: '110px',
+                                        height: '3px',
+                                        borderRadius: '2px',
+                                        backgroundColor: '#FBBF24',
+                                      },
+                                    },
+                                  },
+                                ],
+                              },
+                            },
+                          ],
                         },
                       },
                     ],
@@ -241,58 +314,80 @@ async function main() {
                   type: 'div',
                   props: {
                     style: {
-                      width: '250px',
-                      height: '250px',
-                      borderRadius: '44px',
-                      border: '4px solid #B91C1C',
-                      backgroundColor: '#111827',
+                      fontSize: '25px',
+                      fontWeight: 500,
+                      lineHeight: 1.3,
+                      color: '#E2E8F0',
+                      textAlign: 'center',
+                      maxWidth: '900px',
+                    },
+                    children: 'Noticias verificadas al instante · Alertas viales y pulso del Austro',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
+                      gap: '16px',
+                      marginTop: '2px',
                     },
-                    children: [
+                    children: topics.flatMap((label, idx) => [
+                      ...(idx > 0
+                        ? [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  width: '6px',
+                                  height: '6px',
+                                  borderRadius: '3px',
+                                  backgroundColor: '#EF4444',
+                                },
+                              },
+                            },
+                          ]
+                        : []),
                       {
-                        type: 'img',
+                        type: 'div',
                         props: {
-                          src: logoDataUri,
-                          width: 210,
-                          height: 210,
-                          style: { width: '210px', height: '210px', borderRadius: '34px' },
+                          style: {
+                            fontSize: '15px',
+                            fontWeight: 700,
+                            letterSpacing: '0.16em',
+                            color: '#CBD5E1',
+                          },
+                          children: label,
                         },
                       },
-                    ],
+                    ]),
                   },
                 },
               ],
             },
           },
-          {
-            type: 'div',
-            props: {
-              style: {
-                height: '56px',
-                width: '1640px',
-                backgroundColor: '#B91C1C',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '22px',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                color: '#FFFFFF',
-                textTransform: 'uppercase',
-              },
-              children: 'FUENTES OFICIALES VERIFICADAS   |   ALERTAS EN VIVO   |   ECONOMIA Y MOVILIDAD',
-            },
-          },
         ],
       },
     },
-    1640,
-    624,
-    fonts,
-    fbCoverPath
+    { width: 1640, height: 720, fonts }
   );
+  const coverOverlayPng = new Resvg(coverOverlaySvg, { fitTo: { mode: 'width', value: 1640 } })
+    .render()
+    .asPng();
+  const fbCoverUniversalPath = resolve(BRAND_DIR, 'fb-cover-1640x720.png');
+  const fbCoverPath = resolve(BRAND_DIR, 'fb-cover-1640x624.png');
+
+  await sharp(baseBuffer)
+    .composite([{ input: coverOverlayPng, top: 0, left: 0 }])
+    .png({ compressionLevel: 9 })
+    .toFile(fbCoverUniversalPath);
+
+  await sharp(fbCoverUniversalPath)
+    .extract({ left: 0, top: 48, width: 1640, height: 624 })
+    .png({ compressionLevel: 9 })
+    .toFile(fbCoverPath);
 
   // 3. Icono Canal Oficial WhatsApp (1080x1080)
   const waIconPath = resolve(BRAND_DIR, 'whatsapp-channel-1080.png');
@@ -364,6 +459,7 @@ async function main() {
 
   console.log('Brand kit generado en apps/web/public/images/brand/:');
   console.log(' - fb-profile-1080.png');
+  console.log(' - fb-cover-1640x720.png');
   console.log(' - fb-cover-1640x624.png');
   console.log(' - whatsapp-channel-1080.png');
 }

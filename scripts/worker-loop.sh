@@ -4,8 +4,9 @@ export TZ="${TZ:-America/Guayaquil}"
 
 cd /app
 
-# Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (04:00-00:00 ECT) y silencio nocturno (00:00-04:00 ECT)
-INTERVAL="${PIPELINE_INTERVAL_SECONDS:-5100}"
+# Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:00-00:00 ECT) y silencio nocturno (00:00-06:00 ECT)
+INTERVAL="${PIPELINE_INTERVAL_SECONDS:-10800}"
+QUIET_UNTIL="${QUIET_UNTIL_HOUR:-6}"
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
 LAST_YT_SLOT=""
@@ -30,18 +31,21 @@ alert() {
   fi
 }
 
-# Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake).
+# Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake) tras el piso mínimo anti-ráfaga.
 sleep_or_wake() {
   local remaining="$1"
+  local min_wake="${2:-0}"
+  local elapsed=0
   local wake="/app/apps/pipeline/out/wake"
   while [ "$remaining" -gt 0 ]; do
-    if [ -f "$wake" ]; then
+    if [ -f "$wake" ] && [ "$elapsed" -ge "$min_wake" ]; then
       rm -f "$wake"
-      echo "[$(date -Iseconds)] Despertado por el vigía de YouTube: hay noticias nuevas en el buzón."
+      echo "[$(date -Iseconds)] Despertado por el vigía de YouTube: hay noticias nuevas en el buzón (tras ${elapsed}s)."
       return 0
     fi
     sleep 20
     remaining=$((remaining - 20))
+    elapsed=$((elapsed + 20))
   done
 }
 
@@ -125,16 +129,17 @@ while true; do
   HOUR=$((10#$(date +%H)))
   TODAY=$(date +%Y-%m-%d)
 
-  if [ "$HOUR" -lt 4 ]; then
+  if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then
     NOW_EPOCH=$(date +%s)
-    TARGET_EPOCH=$(date -d "04:00" +%s 2>/dev/null || echo $((NOW_EPOCH + (4 - HOUR) * 3600)))
+    printf -v QUIET_TARGET '%02d:00' "$QUIET_UNTIL"
+    TARGET_EPOCH=$(date -d "$QUIET_TARGET" +%s 2>/dev/null || echo $((NOW_EPOCH + (QUIET_UNTIL - HOUR) * 3600)))
     SLEEP_NIGHT=$((TARGET_EPOCH - NOW_EPOCH))
     if [ "$SLEEP_NIGHT" -lt 300 ]; then
       SLEEP_NIGHT=300
     fi
     JITTER_NIGHT=$((RANDOM % 300))
     TOTAL_NIGHT=$((SLEEP_NIGHT + JITTER_NIGHT))
-    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa exacta hasta ~04:00 ECT (${TOTAL_NIGHT}s)."
+    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa exacta hasta ~${QUIET_TARGET} ECT (${TOTAL_NIGHT}s)."
     sleep "$TOTAL_NIGHT"
     continue
   fi
@@ -142,14 +147,10 @@ while true; do
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
   echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
 
-  MAX_DAILY="${MAX_DAILY_ARTICLES:-14}"
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-5}"
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
-  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-4)/19)*m))))" 2>/dev/null || echo 0)
+  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))))" 2>/dev/null || echo 0)
   RUN_LIMIT=1
-  if { [ "$HOUR" -ge 7 ] && [ "$HOUR" -le 9 ] || [ "$HOUR" -ge 12 ] && [ "$HOUR" -le 14 ] || [ "$HOUR" -ge 18 ] && [ "$HOUR" -le 21 ]; } && [ "$((PRE_TARGET_BY_HOUR - PRE_PUBLISHED_TODAY))" -ge 2 ] && [ "$((PRE_PUBLISHED_TODAY + 2))" -le "$MAX_DAILY" ]; then
-    RUN_LIMIT=2
-    echo "Modo pico/recuperacion: ampliando corrida a --limit=2 (${PRE_PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${PRE_TARGET_BY_HOUR})."
-  fi
 
   # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
   VIDEO_PUBLISHED_THIS_CYCLE=0
@@ -233,30 +234,40 @@ while true; do
   fi
 
   PUBLISHED_TODAY=$(count_published_today_ec)
+  MIN_WAKE=0
 
   if [ "$CYCLE_PUBLISHED" -eq 0 ] && [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; then
     STEP_BASE=1800
     JITTER=$((RANDOM % 180))
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Ciclo sin nota nueva ($PUBLISHED_TODAY/$MAX_DAILY hoy): reintentando en ${TOTAL_SLEEP}s (~30 min)..."
+  elif [ "$PUBLISHED_TODAY" -ge "$MAX_DAILY" ]; then
+    if [ "$HOUR" -lt 21 ]; then
+      STEP_BASE=3600
+    else
+      STEP_BASE=5400
+    fi
+    JITTER=$((180 + RANDOM % 180))
+    MIN_WAKE=3600
+    TOTAL_SLEEP=$((STEP_BASE + JITTER))
+    echo "Tope diario alcanzado (${PUBLISHED_TODAY}/${MAX_DAILY}): manteniendo outbox y especiales cada ~1h (${TOTAL_SLEEP}s)."
   else
-    if [ "$HOUR" -ge 4 ] && [ "$HOUR" -le 9 ]; then
-      STEP_BASE=4500
-    elif [ "$HOUR" -ge 10 ] && [ "$HOUR" -le 14 ]; then
-      STEP_BASE=4500
+    if [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 14 ]; then
+      STEP_BASE=9600
     elif [ "$HOUR" -ge 15 ] && [ "$HOUR" -le 23 ]; then
-      STEP_BASE=5100
+      STEP_BASE=10800
     else
       STEP_BASE="$INTERVAL"
     fi
-    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor(((h-4)/19)*m))))" 2>/dev/null || echo 0)
-    if [ "$HOUR" -ge 7 ] && [ "$HOUR" -le 23 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
-      STEP_BASE=2700
-      echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~45 min."
+    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))))" 2>/dev/null || echo 0)
+    if [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 22 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
+      STEP_BASE=5400
+      echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~1h 30m."
     fi
     JITTER=$((300 + RANDOM % 300))
+    MIN_WAKE="${MIN_WAKE_SECONDS:-5400}"
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
-    echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s, hoy=${PUBLISHED_TODAY}/${MAX_DAILY}) hasta el proximo ciclo..."
+    echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s, min_wake=${MIN_WAKE}s, hoy=${PUBLISHED_TODAY}/${MAX_DAILY}) hasta el proximo ciclo..."
   fi
-  sleep_or_wake "$TOTAL_SLEEP"
+  sleep_or_wake "$TOTAL_SLEEP" "$MIN_WAKE"
 done

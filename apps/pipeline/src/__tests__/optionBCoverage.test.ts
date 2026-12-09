@@ -11,7 +11,7 @@ import { normalizeWordPressGmtIso, type RawNewsItem } from '../ingest/rssIngesto
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../../..');
 
-describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 14/day Cap', () => {
+describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & Daily Cap', () => {
   it('parses WordPress date_gmt without Z strictly as UTC instead of local Ecuador time', () => {
     assert.equal(
       normalizeWordPressGmtIso('2026-12-08T00:04:19', '2026-12-07T19:04:19'),
@@ -145,9 +145,9 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
     }
 
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-14'));
+    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-5'));
     assert.ok(loopSrc.includes('LAST_YT_SLOT'));
-    assert.ok(loopSrc.includes('RUN_LIMIT=2'));
+    assert.ok(loopSrc.includes('RUN_LIMIT=1'));
     assert.ok(loopSrc.includes('--limit="$RUN_LIMIT"'));
   });
 });

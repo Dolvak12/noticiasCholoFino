@@ -16,7 +16,12 @@ import {
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
-import { getOutboxMaxAgeMs, selectOutboxDispatchOrder } from './publish/outboxPolicy.js';
+import {
+  countDispatchedFacebookTodayEc,
+  getMinutesSinceLastDispatchedOutbox,
+  getOutboxMaxAgeMs,
+  selectOutboxDispatchOrder,
+} from './publish/outboxPolicy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -65,6 +70,12 @@ function markArticleSocialMetadata(
 async function main() {
   const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
   const force = process.argv.includes('--force') || process.env.npm_config_force === 'true';
+  const minFbGapMinutes = Math.max(
+    15,
+    Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '120', 10) || 120
+  );
+  const fbMaxDailyRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
+  const fbMaxDaily = fbMaxDailyRaw ? Math.max(1, Number.parseInt(fbMaxDailyRaw, 10) || 0) : 0;
   const items = loadOutbox(REPO_ROOT);
 
   const nowMs = Date.now();
@@ -111,7 +122,29 @@ async function main() {
             );
             continue;
           }
-          const recentFb = await hasRecentFacebookPost(45);
+          if (fbMaxDaily > 0) {
+            const dispatchedToday = countDispatchedFacebookTodayEc(items, Date.now());
+            if (dispatchedToday >= fbMaxDaily) {
+              item.lastError = `fb-daily-cap-${dispatchedToday}/${fbMaxDaily}`;
+              item.updatedAt = new Date().toISOString();
+              changed = true;
+              console.log(
+                `[Outbox] Tope diario FB alcanzado (${dispatchedToday}/${fbMaxDaily}); diferiendo ${item.slug}.`
+              );
+              continue;
+            }
+          }
+          const localGapMins = getMinutesSinceLastDispatchedOutbox(items, Date.now());
+          if (localGapMins !== null && localGapMins >= 0 && localGapMins < minFbGapMinutes) {
+            item.lastError = `cooldown-local-${localGapMins}m`;
+            item.updatedAt = new Date().toISOString();
+            changed = true;
+            console.log(
+              `[Outbox] Cooldown local FB activo (${localGapMins}m < ${minFbGapMinutes}m); esperando próximo ciclo para ${item.slug}.`
+            );
+            continue;
+          }
+          const recentFb = await hasRecentFacebookPost(minFbGapMinutes);
           if (recentFb.recent) {
             item.lastError = `cooldown-fb-${recentFb.minutesAgo}m`;
             item.updatedAt = new Date().toISOString();

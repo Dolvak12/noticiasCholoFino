@@ -254,7 +254,7 @@ describe('Video Engine v5 · Traffic Visuals, Non-Clipped Overlays, Voice Rotati
     assert.ok(loopSrc.includes('chore(worker-l1): registrar pulso ciudadano'));
 
     const pulseSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/publishCommunityPulse.ts'), 'utf-8');
-    assert.ok(pulseSrc.includes("process.env.MAX_DAILY_ARTICLES || '14'"));
+    assert.ok(pulseSrc.includes("process.env.MAX_DAILY_ARTICLES || '5'"));
     assert.ok(pulseSrc.includes('alreadyPostedToday'));
   });
 
@@ -265,7 +265,7 @@ describe('Video Engine v5 · Traffic Visuals, Non-Clipped Overlays, Voice Rotati
     assert.ok(loopSrc.includes('git add data/digest-state.json'));
 
     const syncIdx = loopSrc.indexOf('OLD_LOOP_HASH=');
-    const nightIdx = loopSrc.indexOf('if [ "$HOUR" -lt 4 ]');
+    const nightIdx = loopSrc.indexOf('if [ "$HOUR" -lt "$QUIET_UNTIL" ]');
     assert.ok(syncIdx !== -1 && nightIdx !== -1 && syncIdx < nightIdx);
 
     const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
