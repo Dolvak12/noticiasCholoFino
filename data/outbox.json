@@ -1561,5 +1561,34 @@
     "createdAt": "2026-12-09T14:20:41.973Z",
     "updatedAt": "2026-12-09T14:21:28.666Z",
     "lastError": "cooldown-fb-31.6m"
+  },
+  {
+    "slug": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez/",
+    "mode": "carousel",
+    "title": "Cuenca: Inicia Sudamericano de Atletismo Sub 18 en pista Jefferson Pérez",
+    "caption": "Cuenca vibra con el Sudamericano de Atletismo Sub 18. Del 11 al 13 de diciembre, la pista Jefferson Pérez en Miraflores acoge a 300 atletas de 10 países. El ingreso es gratuito y verás a figuras olímpicas juveniles en acción. ¿Te animas a apoyar a la selección ecuatoriana en vivo?",
+    "tags": [
+      "cuenca",
+      "atletismo",
+      "sudamericano",
+      "deportes"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-story.jpg",
+    "id": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T14:27:24.229Z",
+    "updatedAt": "2026-12-09T14:27:24.229Z"
   }
 ]
