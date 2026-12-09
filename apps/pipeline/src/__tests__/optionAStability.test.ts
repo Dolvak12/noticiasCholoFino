@@ -118,6 +118,7 @@ describe('Option A · Spatial Map Guard, Cross-Platform Outbox Paths, Road Dedup
 
     const flushSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/flushOutbox.ts'), 'utf-8');
     assert.ok(flushSrc.includes('publishedNewPostThisRun'));
-    assert.ok(flushSrc.includes('hasRecentFacebookPost(45)'));
+    assert.ok(flushSrc.includes('FB_MIN_POST_GAP_MINUTES'));
+    assert.ok(flushSrc.includes('hasRecentFacebookPost(minFbGapMinutes)'));
   });
 });

@@ -314,10 +314,10 @@ describe('Video Engine v4, Editorial Constancy Queue & Citizen Monitor', () => {
         loaded
       );
       assert.equal(merged.length, 3);
-      assert.equal(computeExpectedPublishedByHour(4, 9), 0);
-      assert.ok(computeExpectedPublishedByHour(9, 9) >= 2);
+      assert.equal(computeExpectedPublishedByHour(6, 9), 0);
+      assert.ok(computeExpectedPublishedByHour(10, 9) >= 2);
       assert.ok(computeExpectedPublishedByHour(14, 9) >= 4);
-      assert.equal(computeExpectedPublishedByHour(23, 9), 9);
+      assert.equal(computeExpectedPublishedByHour(22, 9), 9);
     } finally {
       rmSync(tmpRoot, { recursive: true, force: true });
     }
@@ -329,9 +329,9 @@ describe('Video Engine v4, Editorial Constancy Queue & Citizen Monitor', () => {
 
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
     assert.ok(loopSrc.includes('data/editorial-queue.json'));
-    assert.ok(loopSrc.includes('STEP_BASE=2700'));
-    assert.ok(loopSrc.includes('"$HOUR" -lt 4'));
+    assert.ok(loopSrc.includes('STEP_BASE=5400'));
+    assert.ok(loopSrc.includes('QUIET_UNTIL_HOUR:-6'));
+    assert.ok(loopSrc.includes('"$HOUR" -lt "$QUIET_UNTIL"'));
     assert.ok(loopSrc.includes('"$HOUR" -le 23'));
-    assert.ok(loopSrc.includes('04:00'));
   });
 });

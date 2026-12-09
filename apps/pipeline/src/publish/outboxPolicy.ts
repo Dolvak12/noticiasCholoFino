@@ -22,7 +22,12 @@ export function getOutboxMaxAgeMs(title: string): number {
 
 export function isDeferralReason(reason?: string): boolean {
   if (!reason) return false;
-  return reason.startsWith('cooldown-fb-') || reason === 'waiting-vercel-200';
+  return (
+    reason.startsWith('cooldown-fb-') ||
+    reason.startsWith('cooldown-local-') ||
+    reason.startsWith('fb-daily-cap-') ||
+    reason === 'waiting-vercel-200'
+  );
 }
 
 export function sortOutboxForDispatch<T extends { createdAt: string }>(items: T[]): T[] {
@@ -83,4 +88,44 @@ export function selectOutboxDispatchOrder<
     : [...pendingVideos, ...pendingPosts];
 
   return [...inFlight, ...orderedPending, ...rest];
+}
+
+function getEcuadorDateKey(ms: number): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(new Date(ms));
+}
+
+/**
+ * Returns minutes elapsed since the most recent locally dispatched outbox item
+ * (`done`, `posted_needs_comment`, or `posted_needs_story`), or null if none exist.
+ */
+export function getMinutesSinceLastDispatchedOutbox<
+  T extends { status?: string; updatedAt?: string; createdAt?: string },
+>(items: T[], nowMs = Date.now()): number | null {
+  let latestMs = Number.NEGATIVE_INFINITY;
+  for (const item of items) {
+    if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
+    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    if (Number.isFinite(ms) && ms <= nowMs && ms > latestMs) {
+      latestMs = ms;
+    }
+  }
+  if (!Number.isFinite(latestMs)) return null;
+  return Number(((nowMs - latestMs) / 60000).toFixed(1));
+}
+
+/**
+ * Counts outbox items already dispatched to Facebook during the current America/Guayaquil day.
+ */
+export function countDispatchedFacebookTodayEc<
+  T extends { status?: string; updatedAt?: string; createdAt?: string },
+>(items: T[], nowMs = Date.now()): number {
+  const todayEc = getEcuadorDateKey(nowMs);
+  let count = 0;
+  for (const item of items) {
+    if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
+    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    if (!Number.isFinite(ms)) continue;
+    if (getEcuadorDateKey(ms) === todayEc) count++;
+  }
+  return count;
 }
