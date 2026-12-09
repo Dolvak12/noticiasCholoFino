@@ -96,13 +96,13 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 }
 
 export const CHOLOFINO_OUTRO_TEXT =
-  'Esto fue Cholofino Noticias Cuenca. Detalles en el enlace.';
+  'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
-  'Esto fue Cholofino Noticias Cuenca. Detalles en el enlace.',
-  'Alertas de Cuenca y Azuay en Cholofino Noticias. Nota completa en el enlace.',
-  'Cholofino Noticias: cobertura local verificada. Más datos en el enlace.',
-  'Sigue informado con Cholofino Noticias Cuenca. Enlace en la publicación.',
+  'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.',
+  'Esto fue Cholofino Noticias Cuenca. Para ver más de esta y otras noticias, ve a nuestra página web.',
+  'Cholofino Noticias Cuenca. Si quieres leer más de esta y otras noticias locales, entra a nuestra página web.',
+  'Sigue informado con Cholofino Noticias. Mira los detalles de esta y otras noticias en nuestra página web.',
 ] as const;
 
 export interface RotatedVideoVoice {
@@ -446,28 +446,29 @@ export function loadFonts(): LoadedFonts {
 export function cleanSatoriText(str: string): string {
   return String(str || '')
     .replace(/[→➔➜]/g, '>>')
-    .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
     .trim();
 }
 
-function cleanNarrationForTts(str: string): string {
+export function cleanNarrationForTts(str: string): string {
   return String(str || '')
     .replace(/\[[^\]]+\]/g, '')
     .replace(/^(?:lee\s+en\s+espa[ñn]ol[^:]*:\s*)/i, '')
     .replace(/https?:\/\/\S+/gi, '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
     .replace(/[→➔➜•|]/g, ', ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function splitBodyAndOutro(
+export function splitBodyAndOutro(
   rawNarration: string,
   outroOverride?: string
 ): { bodyNarration: string; outroNarration: string } {
   const cleaned = cleanNarrationForTts(rawNarration);
   const stripped = cleaned
     .replace(
-      /(?:Esto fue|Sigue las alertas de|Mantente al día con)?\s*Cholofino Noticias[^.]*\.(?:\s*(?:Lee|Revisa|Toda|Enlace)[^.]*\.)?/gi,
+      /(?:Esto fue|Sigue (?:las alertas de|informado con)|Mantente al d[ií]a con)?\s*Cholofino(?:\s+Noticias)?[^.]*\.(?:\s*(?:Lee|Revisa|Toda|Enlace|Detalles|Nota|M[aá]s|Si quieres|Para ver|Visita|Mira|Entra|Ve a)[^.]*\.)?\s*$/i,
       ''
     )
     .replace(/\s+/g, ' ')
@@ -2642,7 +2643,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   const cachedOutroFile = resolve(
     outroCacheDir,
-    `outro-v3-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
+    `outro-v4-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
   );
   if (!existsSync(cachedOutroFile)) {
     await synthesizeSpeechClip(
@@ -3229,7 +3230,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                                 letterSpacing: '0.05em',
                                 textTransform: 'uppercase',
                               },
-                              children: 'LEE LA NOTA COMPLETA EN EL ENLACE',
+                              children: 'MÁS NOTICIAS EN NUESTRA PÁGINA WEB',
                             },
                           },
                         ],

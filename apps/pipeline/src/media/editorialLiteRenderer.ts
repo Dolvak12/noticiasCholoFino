@@ -35,7 +35,7 @@ export interface CaptionTimelineSegment {
 export function cleanEditorialText(str: string): string {
   return String(str || '')
     .replace(/[→➔➜]/g, '>>')
-    .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

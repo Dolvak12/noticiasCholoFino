@@ -41,12 +41,106 @@ export function buildSmartHashtags(tags: string[], category?: string, zone?: str
 }
 
 const NATURAL_CTAS = [
-  'Lee el reporte completo y detalles en:',
-  'Consulta los datos verificados aquí:',
-  'Amplía esta información en nuestra web:',
-  'Nota completa y fuentes consultadas:',
-  'Revisa qué implica para la ciudad en:',
+  '📰 Lee el reporte completo y más noticias en nuestra web 👇',
+  '🔗 Consulta los datos verificados y otras noticias aquí 👇',
+  '📲 Amplía esta y más noticias de Cuenca en nuestra web 👇',
+  '🗞️ Nota completa, detalles y fuentes consultadas aquí 👇',
+  '🔎 Revisa qué implica para Cuenca y más noticias aquí 👇',
 ];
+
+const EMOJI_TOPIC_RULES: ReadonlyArray<{ pattern: RegExp; emoji: string }> = [
+  {
+    pattern:
+      /\b(robo|asalt\w*|sicariat\w*|asesinat\w*|homicidi\w*|balacer\w*|tirote\w*|secuestr\w*|extorsi\w*|fallecid\w*|muert\w*|emergenci\w*|incendi\w*|sism\w*|terremot\w*|alerta)\b/i,
+    emoji: '🚨',
+  },
+  {
+    pattern:
+      /\b(transit\w*|emov|choque\w*|accident\w*|siniestr\w*|via|vial\w*|carreter\w*|molleturo|giron|derrumb\w*|deslizam\w*|bache\w*|tranvi\w*|congestion|cierre)\b/i,
+    emoji: '🚧',
+  },
+  {
+    pattern:
+      /\b(polici\w*|operativ\w*|detenid\w*|aprehendid\w*|fiscali\w*|allanam\w*|armas?|decomis\w*|captur\w*)\b/i,
+    emoji: '🚔',
+  },
+  {
+    pattern: /\b(lluvi\w*|inundaci\w*|crecid\w*|desbord\w*|rio|nino|inamhi|aguacer\w*|torment\w*)\b/i,
+    emoji: '🌧️',
+  },
+  {
+    pattern: /\b(agua|etapa|potable|fuga|acueduct\w*|tuberia|alcantarill\w*)\b/i,
+    emoji: '💧',
+  },
+  {
+    pattern: /\b(luz|electri\w*|apagon\w*|energia|centrosur|celec|kilovatio\w*)\b/i,
+    emoji: '⚡',
+  },
+  {
+    pattern: /\b(salud|hospital\w*|iess|msp|medic\w*|vacun\w*|dengue)\b/i,
+    emoji: '🏥',
+  },
+  {
+    pattern:
+      /\b(econom\w*|emple\w*|sri|preci\w*|tarif\w*|gasolin\w*|subsidi\w*|comerci\w*|presupuest\w*|impuest\w*|dolar\w*|multa\w*|sueldo\w*)\b/i,
+    emoji: '💰',
+  },
+  {
+    pattern:
+      /\b(alcaldi\w*|municipi\w*|prefectur\w*|asamble\w*|gobiern\w*|decret\w*|ministr\w*|concej\w*|presiden\w*|ley|eleccion\w*)\b/i,
+    emoji: '🏛️',
+  },
+  {
+    pattern: /\b(deport\w*|deportivo\s+cuenca|futbol|ligapro|partido|estadio|torneo|campeonat\w*)\b/i,
+    emoji: '⚽',
+  },
+  {
+    pattern: /\b(cultur\w*|festival\w*|bienal|teatro|conciert\w*|museo|turism\w*|feria|patrimoni\w*)\b/i,
+    emoji: '🎭',
+  },
+];
+
+const CATEGORY_EMOJI_FALLBACK: Record<string, string> = {
+  deportes: '⚽',
+  cultura: '🎭',
+  negocios: '💰',
+  politica: '🏛️',
+  actualidad: '📰',
+};
+
+export function pickContextualEmoji(text: string, category?: string): string {
+  const normText = String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  for (const rule of EMOJI_TOPIC_RULES) {
+    if (rule.pattern.test(normText)) {
+      return rule.emoji;
+    }
+  }
+
+  const normCat = String(category || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+  if (normCat.includes('deport')) return CATEGORY_EMOJI_FALLBACK.deportes;
+  if (normCat.includes('cultur')) return CATEGORY_EMOJI_FALLBACK.cultura;
+  if (normCat.includes('negoc') || normCat.includes('econom')) return CATEGORY_EMOJI_FALLBACK.negocios;
+  if (normCat.includes('polit')) return CATEGORY_EMOJI_FALLBACK.politica;
+  return CATEGORY_EMOJI_FALLBACK.actualidad;
+}
+
+export function ensureContextualEmojisInCaption(bodyText: string, category?: string): string {
+  const cleanBody = bodyText.trim();
+  if (!cleanBody) return '';
+  if (/\p{Extended_Pictographic}/u.test(cleanBody)) {
+    return cleanBody;
+  }
+  return `${pickContextualEmoji(cleanBody, category)} ${cleanBody}`;
+}
 
 export function pickNaturalCta(seed: string): string {
   let hash = 0;
@@ -60,16 +154,17 @@ export function buildFirstCommentText(seed: string, articleUrl: string): string 
   return `${pickNaturalCta(seed)}\n${articleUrl}`;
 }
 
-function composeSocialCaption(
+export function composeSocialCaption(
   bodyText: string,
   articleUrl: string,
-  hashtagLine: string
+  hashtagLine: string,
+  category?: string
 ): string {
-  const cleanBody = bodyText.trim();
+  const cleanBody = ensureContextualEmojisInCaption(bodyText, category);
   const commentOnly = process.env.FB_COMMENT_ONLY_LINK === 'true';
   const linkBlock =
     !commentOnly && articleUrl && !cleanBody.includes(articleUrl)
-      ? `\n\nNota completa y fuentes:\n${articleUrl}`
+      ? `\n\n🔗 Lee esta y más noticias en nuestra web:\n${articleUrl}`
       : '';
   return `${cleanBody}${linkBlock}\n\n${hashtagLine}`;
 }
@@ -223,7 +318,7 @@ export async function publishToFacebookPage(
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
-  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
+  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine, input.category);
   const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -333,7 +428,7 @@ export async function publishCarouselToFacebookPage(
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
-  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
+  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine, input.category);
   const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -533,7 +628,8 @@ export async function publishVideoToFacebookPage(
   const fullDescription = composeSocialCaption(
     input.description,
     input.articleUrl,
-    hashtagLine
+    hashtagLine,
+    input.category
   );
   const commentText = buildFirstCommentText(input.title, input.articleUrl);
 

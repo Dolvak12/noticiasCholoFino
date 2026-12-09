@@ -153,10 +153,10 @@ REGLAS ESTRICTAS:
   "zone": "Ecuador",
   "badge": "Audiovisual",
   "tags": ["ecuador", "noticias"],
-  "fbCaption": "Resumen breve para Facebook sin links",
+  "fbCaption": "Resumen breve para Facebook con 2 o 3 emojis contextuales acordes al hecho (sin URLs ni hashtags)",
   "videoScript": {
-    "hook": "Frase de gancho informativa",
-    "narration": "Guion breve cerrando con: Esto fue Cholofino Noticias Cuenca. Lee la nota completa y verifica la fuente en el primer comentario.",
+    "hook": "Frase de gancho informativa sin emojis",
+    "narration": "Guion breve SIN emojis cerrando con: Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.",
     "visualQueries": ["ecuador news", "quito street"]
   },
   "videoChapters": [

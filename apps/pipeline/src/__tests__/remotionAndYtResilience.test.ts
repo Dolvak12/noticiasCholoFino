@@ -10,6 +10,7 @@ import {
 } from '../ingest/tavilyClient.js';
 import {
   buildCaptionTimeline,
+  cleanEditorialText,
   formatConcatManifest,
   groupEditorialCaptions,
   parseEditorialBigNumber,
@@ -22,7 +23,10 @@ import {
 import { isFullNewscastTitle, isStandaloneNewsVideoTitle } from '../runYoutubeWatch.js';
 import {
   buildFirstCommentText,
+  composeSocialCaption,
+  ensureContextualEmojisInCaption,
   normalizeResolvedPostId,
+  pickContextualEmoji,
   postFacebookCommentWithRetry,
 } from '../publish/fbPublisher.js';
 
@@ -189,11 +193,52 @@ describe('Fuentes verificadas y resiliencia YouTube', () => {
     }
   });
 
-  it('arma buildFirstCommentText con CTA natural y enlace completo de la noticia', () => {
+  it('arma buildFirstCommentText y composeSocialCaption con emojis contextuales y enlace visible en descripción según FB_COMMENT_ONLY_LINK', () => {
     const url = 'https://cholofino-noticias.vercel.app/noticias/cuenca-ejemplo/';
     const text = buildFirstCommentText('Emergencia en Cuenca', url);
     assert.ok(text.includes(url));
-    assert.ok(text.split('\n').length === 2);
+    assert.ok(/\p{Extended_Pictographic}/u.test(text));
+    assert.equal(text.split('\n').length, 2);
+
+    assert.equal(pickContextualEmoji('Robo armado frustrado en el centro de Cuenca'), '🚨');
+    assert.equal(pickContextualEmoji('Operativo EMOV y cierre en la vía Cuenca-Molleturo'), '🚧');
+    assert.equal(pickContextualEmoji('ETAPA anuncia corte de agua potable en Ricaurte'), '💧');
+    assert.equal(pickContextualEmoji('Centrosur programa cortes de energía eléctrica hoy'), '⚡');
+    assert.equal(pickContextualEmoji('El SRI ajusta presupuesto y tarifas para 2027'), '💰');
+    assert.equal(pickContextualEmoji('Alcaldía y Concejo Cantonal aprueban ordenanza', 'politica'), '🏛️');
+
+    assert.equal(
+      ensureContextualEmojisInCaption('🚧 Cierre confirmado en el km 96.', 'actualidad'),
+      '🚧 Cierre confirmado en el km 96.'
+    );
+    assert.equal(cleanEditorialText('🚨⚡ Cierre en vía Cuenca-Girón 💧'), 'Cierre en vía Cuenca-Girón');
+
+    const prevCommentOnly = process.env.FB_COMMENT_ONLY_LINK;
+    try {
+      process.env.FB_COMMENT_ONLY_LINK = 'false';
+      const captionWithLink = composeSocialCaption(
+        'ETAPA anuncia corte de agua potable en tres parroquias de Cuenca.',
+        url,
+        '#Cuenca #ETAPA #CholofinoNoticias',
+        'actualidad'
+      );
+      assert.ok(captionWithLink.startsWith('💧 ETAPA anuncia'));
+      assert.ok(captionWithLink.includes(url));
+      assert.ok(captionWithLink.includes('🔗 Lee esta y más noticias en nuestra web:'));
+
+      process.env.FB_COMMENT_ONLY_LINK = 'true';
+      const captionOnlyComment = composeSocialCaption(
+        'ETAPA anuncia corte de agua potable en tres parroquias de Cuenca.',
+        url,
+        '#Cuenca #ETAPA #CholofinoNoticias',
+        'actualidad'
+      );
+      assert.ok(captionOnlyComment.startsWith('💧 ETAPA anuncia'));
+      assert.equal(captionOnlyComment.includes(url), false);
+    } finally {
+      if (prevCommentOnly === undefined) delete process.env.FB_COMMENT_ONLY_LINK;
+      else process.env.FB_COMMENT_ONLY_LINK = prevCommentOnly;
+    }
   });
 
   it('normaliza post_id con prefijo de página sin duplicar', () => {
