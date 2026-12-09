@@ -32,6 +32,8 @@ citizenImpact: Los productores agrícolas y pecuarios de Azuay deben informarse 
 locationLabel: San Joaquín, Cuenca
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-map.webp
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122109882297564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas.mp3
 tags:
   - cuenca
