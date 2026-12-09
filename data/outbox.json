@@ -1620,10 +1620,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-story.jpg",
     "id": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T14:45:58.726Z",
-    "updatedAt": "2026-12-09T14:45:58.726Z"
+    "updatedAt": "2026-12-09T15:52:48.941Z",
+    "postId": "1540779625777323_122110089081564475",
+    "commentId": "122110089081564475_3030410680654168",
+    "storyId": "1097714209951333"
   },
   {
     "slug": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",

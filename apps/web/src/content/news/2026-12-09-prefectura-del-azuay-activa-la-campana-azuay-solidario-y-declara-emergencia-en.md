@@ -36,6 +36,8 @@ additionalSources:
   - name: Diario El Universo
     url: https://www.eluniverso.com/comunidad/ecuador/prefectura-de-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-e-informa-sobre-95-puntos-criticos-por-las-lluvias-nota
 imageCredit: "Archivo Cuenca · Wikimedia Commons (amalavida.tv from Ecuador, CC BY-SA 2.0) · Fuente informativa: Unsión TV Cuenca (YouTube) / Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122110089081564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en.mp3
 tags:
   - cuenca
