@@ -1,0 +1,28 @@
+{
+  "name": "@cholofino/video-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/render.ts",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "remotion bundle src/index.ts --out-dir dist-bundle"
+  },
+  "dependencies": {
+    "@fontsource/outfit": "^5.2.5",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2"
+  }
+}

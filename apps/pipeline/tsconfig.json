@@ -7,7 +7,11 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "noEmit": true
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "react": ["./src/types/satori-react-compat.d.ts"]
+    }
   },
   "include": ["src/**/*.ts"]
 }

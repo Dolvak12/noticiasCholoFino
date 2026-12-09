@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import dotenv from 'dotenv';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
@@ -17,10 +18,46 @@ const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 function parseArgs(argv: string[]) {
   const slugArg = argv.find((a) => a.startsWith('--slug='));
   const voiceArg = argv.find((a) => a.startsWith('--voice='));
+  const engineArg = argv.find((a) => a.startsWith('--video-engine='));
   return {
     slug: slugArg ? slugArg.split('=')[1] : process.env.npm_config_slug,
     voice: voiceArg ? voiceArg.split('=')[1] : process.env.npm_config_voice,
+    videoEngine: engineArg ? engineArg.split('=')[1] : process.env.npm_config_video_engine,
   };
+}
+
+async function resolveArticleImageUrlToCache(
+  repoRoot: string,
+  webPublicDir: string,
+  rawUrl?: string
+): Promise<string | undefined> {
+  if (!rawUrl) return undefined;
+  const clean = rawUrl.trim();
+  if (!clean) return undefined;
+  if (clean.startsWith('/images/')) {
+    const abs = resolve(webPublicDir, clean.slice(1));
+    return existsSync(abs) ? abs : undefined;
+  }
+  if (!/^https?:\/\//i.test(clean)) return undefined;
+
+  const cacheDir = resolve(repoRoot, 'apps/pipeline/out/tmp-video/cdn-cache');
+  mkdirSync(cacheDir, { recursive: true });
+  const extMatch = clean.split('?')[0]?.match(/\.(jpg|jpeg|png|webp)$/i);
+  const ext = extMatch?.[1]?.toLowerCase() || 'img';
+  const hash = createHash('sha1').update(clean).digest('hex').slice(0, 14);
+  const dst = resolve(cacheDir, `${hash}.${ext}`);
+  if (existsSync(dst) && statSync(dst).size > 2000) return dst;
+
+  try {
+    const res = await fetch(clean, { headers: { 'User-Agent': 'CholofinoBot/1.0' } });
+    if (!res.ok) return undefined;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 2000) return undefined;
+    writeFileSync(dst, buf);
+    return dst;
+  } catch {
+    return undefined;
+  }
 }
 
 function parseArticleMarkdown(raw: string) {
@@ -51,6 +88,10 @@ async function main() {
 
   if (!targetFile) {
     throw new Error(`No se encontró noticia para slug: ${args.slug}`);
+  }
+
+  if (args.videoEngine) {
+    process.env.VIDEO_ENGINE = args.videoEngine;
   }
 
   const rawMd = readFileSync(resolve(NEWS_DIR, targetFile.file), 'utf-8');
@@ -88,14 +129,40 @@ async function main() {
     dryRun: true,
   });
 
-  const coverFromFm =
-    fm.coverImage.startsWith('/images/') && !/Placa/i.test(fm.imageCredit || '')
-      ? resolve(WEB_PUBLIC_DIR, fm.coverImage.slice(1))
-      : '';
+  const coverIsBakedMapOrPlate = /(?:Placa|Mapa sectorial)/i.test(fm.imageCredit || '');
+  const coverFromFm = !coverIsBakedMapOrPlate
+    ? await resolveArticleImageUrlToCache(REPO_ROOT, WEB_PUBLIC_DIR, fm.coverImage)
+    : undefined;
+  const mapFromFm = await resolveArticleImageUrlToCache(
+    REPO_ROOT,
+    WEB_PUBLIC_DIR,
+    fm.mapImage
+  );
+
+  const nonMapCandidates = [
+    coverFromFm,
+    visuals.videoPrimaryPhotoPath,
+    visuals.primaryPhotoPath,
+    visuals.secondaryPhotoPath,
+    visuals.tertiaryPhotoPath,
+  ].filter(
+    (p): p is string =>
+      Boolean(p && existsSync(p) && !/(?:-map-9x16\.jpg|-map\.webp|-sec\.webp)$/i.test(p))
+  );
+  const uniqueNonMap = Array.from(new Set(nonMapCandidates));
+
   const primary =
-    coverFromFm && existsSync(coverFromFm)
-      ? coverFromFm
-      : visuals.videoPrimaryPhotoPath || visuals.primaryPhotoPath;
+    uniqueNonMap[0] || visuals.videoPrimaryPhotoPath || visuals.primaryPhotoPath;
+  const secondary =
+    uniqueNonMap[1] ||
+    (mapFromFm && mapFromFm !== primary ? mapFromFm : undefined) ||
+    (visuals.secondaryPhotoPath && visuals.secondaryPhotoPath !== primary
+      ? visuals.secondaryPhotoPath
+      : primary);
+  const tertiary =
+    (mapFromFm && mapFromFm !== primary && mapFromFm !== secondary ? mapFromFm : undefined) ||
+    uniqueNonMap[2] ||
+    visuals.tertiaryPhotoPath;
 
   console.log(`Generando video broadcast 9:16 para: ${fm.slug}`);
   const result = await generateNewsVideo({
@@ -112,8 +179,8 @@ async function main() {
     badge: fm.badge,
     sourceName: fm.sourceName,
     primaryPhotoPath: primary,
-    secondaryPhotoPath: visuals.secondaryPhotoPath,
-    tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+    secondaryPhotoPath: secondary,
+    tertiaryPhotoPath: tertiary,
     featuredPerson: visuals.featuredPerson,
     locationLabel: visuals.locationLabel || fm.locationLabel,
     allowThematicBroll: visuals.allowThematicBroll,

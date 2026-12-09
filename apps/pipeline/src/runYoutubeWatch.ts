@@ -10,6 +10,7 @@ import { createLLMProvider } from './ai/provider.js';
 import { fetchRecentYoutubeVideos, YOUTUBE_CHANNELS, type YoutubeVideoEntry } from './ingest/youtubeRadar.js';
 import type { RawNewsItem } from './ingest/rssIngestor.js';
 import { getYoutubeOutDir, writeYoutubeInboxItems, type YoutubeInboxItem } from './ingest/youtubeInbox.js';
+import { CUENCA_RESEARCH_DOMAINS, isTavilyConfigured, tavilySearchNews } from './ingest/tavilyClient.js';
 import { canonicalizeUrl, StateStore } from './store/stateStore.js';
 
 /**
@@ -196,14 +197,99 @@ function toRawItem(
   };
 }
 
+export function isFullNewscastTitle(title: string): boolean {
+  const norm = title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return /\b(primera|segunda|tercera)\s+emisi[oó]n\b|\bnoticiero\b|\ben\s+la\s+comunidad\b|\bemisi[oó]n\s+(estelar|central|matinal)\b/i.test(
+    norm
+  );
+}
+
+export function isStandaloneNewsVideoTitle(title: string): boolean {
+  const norm = title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+  if (!norm || norm.length < 18) return false;
+  if (isFullNewscastTitle(norm)) return false;
+  if (/\b(cocinemos|receta|horoscopo|horóscopo|misa|rosario|en\s+vivo|promo|publicidad|sorteo)\b/i.test(norm)) {
+    return false;
+  }
+  return true;
+}
+
+async function fallbackBlockedClipViaTavily(
+  repoRoot: string,
+  video: YoutubeVideoEntry,
+  store: StateStore
+): Promise<number> {
+  if (!isStandaloneNewsVideoTitle(video.title) || !isTavilyConfigured()) return 0;
+  const hits = await tavilySearchNews(repoRoot, {
+    query: `${video.title} Cuenca Azuay`,
+    includeDomains: CUENCA_RESEARCH_DOMAINS,
+    maxResults: 3,
+    timeRange: 'week',
+    topic: 'news',
+  });
+  if (hits.length === 0 && (video.description || '').trim().length < 100) return 0;
+
+  const evidenceLines = hits
+    .slice(0, 2)
+    .map((h) => `- ${h.sourceName}: ${h.title} — ${h.content.slice(0, 260)} (${h.url})`);
+  const desc = sanitizeText((video.description || '').slice(0, 500));
+  const rawSummary = sanitizeText(
+    [
+      desc,
+      evidenceLines.length > 0
+        ? `Cobertura adicional verificada (puente ante bloqueo de audio en YouTube):\n${evidenceLines.join('\n')}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n\n')
+  );
+  if (rawSummary.length < 70) return 0;
+
+  const item: RawNewsItem = {
+    sourceId: `${video.channelId}-yt`,
+    sourceName: video.channelName,
+    sourceType: video.sourceType,
+    defaultCategory: video.defaultCategory,
+    defaultZone: video.defaultZone,
+    title: sanitizeText(video.title),
+    link: video.link,
+    publishedAt: video.publishedAt,
+    rawSummary,
+    publisherLabel: video.channelName,
+  };
+
+  if (store.isDuplicate(item.link, item.title, new Date(), item.publishedAt, item.rawSummary).duplicate) {
+    return 0;
+  }
+
+  return writeYoutubeInboxItems(repoRoot, [
+    {
+      item,
+      videoId: video.videoId,
+      segmentIndex: 0,
+      createdAt: new Date().toISOString(),
+    },
+  ]);
+}
+
 async function main() {
   const started = Date.now();
   const channels = (process.env.YT_WATCH_CHANNELS || DEFAULT_WATCH_CHANNELS)
     .split(',')
     .map((c) => c.trim())
     .filter(Boolean);
-  const manualId = process.argv.find((a) => a.startsWith('--video-id='))?.split('=')[1];
-  const dryRun = process.argv.includes('--dry-run');
+  const manualId =
+    process.argv.find((a) => a.startsWith('--video-id='))?.split('=')[1] ||
+    process.env.npm_config_video_id?.trim();
+  const dryRun =
+    process.argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
   const state = loadState();
   const store = new StateStore(REPO_ROOT);
   const nowMs = Date.now();
@@ -282,11 +368,20 @@ async function main() {
     if (!transcript.ok) {
       st.lastError = transcript.error || 'sin-transcripcion';
       if (st.lastError === 'blocked') {
+        const bridged = await fallbackBlockedClipViaTavily(REPO_ROOT, video, store);
+        if (bridged > 0) {
+          st.status = 'done';
+          st.engine = 'tavily-clip-bridge';
+          st.segments = bridged;
+          st.detectedToInboxSeconds = Math.round((Date.now() - Date.parse(st.firstSeenAt)) / 1000);
+          console.log(`[yt-watch] ${video.videoId}: puente RSS->Tavily guardó ${bridged} noticia al buzón.`);
+          continue;
+        }
         const last = Date.parse(state.lastBlockedAlertAt || '');
         if (!Number.isFinite(last) || nowMs - last > 6 * 3600_000) {
           state.lastBlockedAlertAt = new Date().toISOString();
           await alertTelegram(
-            'YouTube está bloqueando la descarga de audio desde el VPS. Configura YTDLP_COOKIES o YTDLP_PROXY; mientras tanto solo se usan subtítulos.'
+            'YouTube está bloqueando la descarga de audio desde el VPS. Configura YTDLP_COOKIES o YTDLP_PROXY; mientras tanto solo se usan subtítulos y puente Tavily para clips.'
           );
         }
       }
@@ -327,7 +422,11 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error('[yt-watch] Fallo fatal:', err);
-  process.exit(1);
-});
+const invokedScript = process.argv[1] ? resolve(process.argv[1]).toLowerCase() : '';
+const selfScript = fileURLToPath(import.meta.url).toLowerCase();
+if (invokedScript === selfScript) {
+  main().catch((err) => {
+    console.error('[yt-watch] Fallo fatal:', err);
+    process.exit(1);
+  });
+}

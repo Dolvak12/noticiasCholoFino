@@ -13,6 +13,14 @@ import {
   buildSmartVisualQueries,
   extractSpecificEcuadorLocation,
 } from './visualResolver.js';
+import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
+import {
+  buildNewsReelProps,
+  mixVoiceAndBedToMp3,
+  prepareSceneImageForRemotion,
+  renderNewsReelViaRemotion,
+  resolveVideoEngine,
+} from './remotionBridge.js';
 import {
   buildAudioMixFilterGraph,
   buildDynamicAudioMixFilterGraph,
@@ -2836,6 +2844,95 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
   const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
 
+  const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
+  const videoEngine = resolveVideoEngine();
+  if (videoEngine === 'remotion' || videoEngine === 'editorial') {
+    const rawRealPhotos = Array.from(
+      new Set(
+        [input.primaryPhotoPath, input.secondaryPhotoPath, input.tertiaryPhotoPath, photo1, photo2, photo3].filter(
+          (p): p is string => Boolean(p && existsSync(p) && !/clean_slot_|dark_canvas/i.test(p))
+        )
+      )
+    );
+    const chosenSources = rawRealPhotos.length > 0 ? rawRealPhotos : [photo1];
+    const scenePhotos: string[] = [];
+    for (let idx = 0; idx < chosenSources.length; idx++) {
+      const srcPath = chosenSources[idx]!;
+      const dstPath = resolve(workDir, `remotion_scene_${idx}.jpg`);
+      const cropHeader =
+        Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPath);
+      await prepareSceneImageForRemotion({
+        sourcePath: srcPath,
+        outPath: dstPath,
+        cropTopMapHeader: cropHeader,
+      });
+      scenePhotos.push(dstPath);
+    }
+
+    const totalEditorialDuration = Math.max(8, Number((outroStart + outroDuration + 0.5).toFixed(2)));
+    const mixedAudioPath = resolve(workDir, 'remotion-audio.mp3');
+    mixVoiceAndBedToMp3({
+      voicePath: combinedVoiceFile,
+      musicBedPath,
+      totalDurationSec: totalEditorialDuration,
+      outAudioPath: mixedAudioPath,
+      audioConfig: beatPlan.audio,
+    });
+
+    const reelProps = buildNewsReelProps({
+      title: input.title,
+      hook: input.hook,
+      sourceName: input.sourceName,
+      badge: input.badge,
+      zone: input.zone,
+      locationLabel: input.locationLabel || displayLocation,
+      featuredPerson: input.featuredPerson,
+      keyPoints: input.keyPoints,
+      factBox: input.factBox,
+      photoPaths: scenePhotos,
+      totalDurationSec: totalEditorialDuration,
+      bodyNarration,
+      outroNarration,
+      bodyDurationSec: bodyDuration,
+      outroStartSec: outroStart,
+      outroDurationSec: outroDuration,
+      bodyWordTimings: bodyWordTimings || undefined,
+      mixedAudioPath,
+    });
+
+    const renderRes =
+      videoEngine === 'remotion'
+        ? await renderNewsReelViaRemotion({
+            repoRoot: input.repoRoot,
+            props: reelProps,
+            outMp4Path,
+          })
+        : await renderNewsReelEditorialLite({
+            props: reelProps,
+            workDir,
+            outMp4Path,
+            fonts,
+          });
+    const engineLabel = videoEngine === 'remotion' ? 'Remotion' : 'Editorial-Lite';
+    console.log(
+      `[${engineLabel}] Render listo en ${(renderRes.renderMs / 1000).toFixed(1)}s: ${outMp4Path}`
+    );
+
+    try {
+      rmSync(workDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 80 });
+    } catch {
+      // Mejor esfuerzo limpiando archivos temporales
+    }
+
+    return {
+      videoAbsolutePath: outMp4Path,
+      durationSeconds: totalEditorialDuration,
+      voice: usedVoiceLabel,
+      qaStatus: 'skipped',
+      qaNote: `${videoEngine === 'remotion' ? 'remotion' : 'editorial-lite'} render ${(renderRes.renderMs / 1000).toFixed(1)}s`,
+    };
+  }
+
   const normBrollHaystack = `${input.title} ${input.categoryLabel} ${input.locationLabel || ''}`
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -3252,7 +3349,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const progressPath = resolve(workDir, 'progress.png');
   await renderProgressBarPng(progressPath, tpl.rgb);
 
-  const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
   composeDynamicBeatsMp4({
     workDir,
     outMp4Path,

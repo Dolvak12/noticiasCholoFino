@@ -74,6 +74,35 @@ function composeSocialCaption(
   return `${cleanBody}${linkBlock}\n\n${hashtagLine}`;
 }
 
+export function normalizeResolvedPostId(rawPostId: string, pageId?: string): string {
+  const trimmed = rawPostId.trim();
+  if (!trimmed) return '';
+  if (trimmed.includes('_')) return trimmed;
+  const cleanPageId = pageId?.trim();
+  return cleanPageId ? `${cleanPageId}_${trimmed}` : trimmed;
+}
+
+async function resolveVideoPostTargetId(
+  videoId: string,
+  pageId: string | undefined,
+  pageToken: string,
+  graphVersion: string
+): Promise<string | undefined> {
+  try {
+    const metaRes = await fetch(
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}?fields=post_id&access_token=${encodeURIComponent(pageToken)}`,
+      { signal: AbortSignal.timeout(8000) }
+    );
+    if (!metaRes.ok) return undefined;
+    const metaJson = (await metaRes.json()) as { post_id?: string };
+    if (!metaJson.post_id) return undefined;
+    const normalized = normalizeResolvedPostId(metaJson.post_id, pageId);
+    return normalized && normalized !== videoId ? normalized : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function postFacebookCommentWithRetry(
   targetId: string,
   message: string,
@@ -84,6 +113,7 @@ export async function postFacebookCommentWithRetry(
   permissionDenied?: boolean;
   lastError?: string;
 }> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
   if (!pageToken || !targetId) {
@@ -98,15 +128,18 @@ export async function postFacebookCommentWithRetry(
     await new Promise((r) => setTimeout(r, initialDelayMs));
   }
 
+  let currentTargetId = targetId;
+  let resolvedPostIdFallback = false;
   let lastError = 'unknown';
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let switchedTarget = false;
     try {
       const commentForm = new URLSearchParams();
       commentForm.set('message', message);
       commentForm.set('access_token', pageToken);
 
       const res = await fetch(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(targetId)}/comments`,
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(currentTargetId)}/comments`,
         { method: 'POST', signal: AbortSignal.timeout(12000), body: commentForm }
       );
       if (res.ok) {
@@ -114,28 +147,54 @@ export async function postFacebookCommentWithRetry(
         return { ok: true, commentId: json.id };
       }
       const errBody = await res.text();
-      lastError = `HTTP ${res.status}: ${errBody.slice(0, 180)}`;
-      if (
+      lastError = `HTTP ${res.status}: ${errBody.slice(0, 280)}`;
+      const isPermissionError =
         res.status === 403 &&
-        /#200|pages_read_user_content|pages_manage_engagement/i.test(errBody)
+        /#200|pages_read_user_content|pages_manage_engagement/i.test(errBody);
+      const isUnsupportedPostError =
+        res.status === 400 && /#100|Unsupported post request/i.test(errBody);
+
+      if (
+        (isPermissionError || isUnsupportedPostError) &&
+        !resolvedPostIdFallback &&
+        !currentTargetId.includes('_')
       ) {
+        resolvedPostIdFallback = true;
+        const resolved = await resolveVideoPostTargetId(
+          currentTargetId,
+          pageId,
+          pageToken,
+          graphVersion
+        );
+        if (resolved) {
+          console.log(
+            `[Facebook Comentario] Resolviendo ${currentTargetId} -> post_id=${resolved} para reintento.`
+          );
+          currentTargetId = resolved;
+          switchedTarget = true;
+        }
+      }
+
+      if (isPermissionError && !switchedTarget) {
         console.warn(
-          `[Facebook Comentario] Permiso pages_read_user_content/pages_manage_engagement faltante en FB_PAGE_TOKEN; omitiendo reintentos en ${targetId}.`
+          `[Facebook Comentario] Permiso denegado en ${currentTargetId} (${lastError}); omitiendo reintentos.`
         );
         return { ok: false, permissionDenied: true, lastError };
       }
       console.warn(
-        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} falló en ${targetId}: ${lastError}`
+        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} falló en ${currentTargetId}: ${lastError}`
       );
     } catch (err) {
       lastError = (err as Error).message;
       console.warn(
-        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} error de red en ${targetId}: ${lastError}`
+        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} error de red en ${currentTargetId}: ${lastError}`
       );
     }
 
     if (attempt < maxAttempts) {
-      const waitMs = backoffs[Math.min(attempt - 1, backoffs.length - 1)] || 10000;
+      const waitMs = switchedTarget
+        ? 250
+        : backoffs[Math.min(attempt - 1, backoffs.length - 1)] || 10000;
       await new Promise((r) => setTimeout(r, waitMs));
     }
   }
@@ -165,7 +224,7 @@ export async function publishToFacebookPage(
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
   const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
-  const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
+  const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
     return {
@@ -275,7 +334,7 @@ export async function publishCarouselToFacebookPage(
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
   const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
-  const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
+  const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
     return {
@@ -476,7 +535,7 @@ export async function publishVideoToFacebookPage(
     input.articleUrl,
     hashtagLine
   );
-  const commentText = `${pickNaturalCta(input.title)}\n${input.articleUrl}`;
+  const commentText = buildFirstCommentText(input.title, input.articleUrl);
 
   if (input.dryRun) {
     return {
