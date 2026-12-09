@@ -7,6 +7,7 @@ category: politica
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-08T17:08:25.000Z
+updatedAt: 2026-12-09T03:08:02.763Z
 author: Redacción Cholofino
 sourceName: Prefectura del Azuay / Diario El Nuevo Tiempo (Cuenca) / El Mercurio
 sourceUrl: https://www.azuay.gob.ec/prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-para-acelerar-la-atencion-a-las-zonas-afectadas/
@@ -70,3 +71,7 @@ La articulación interinstitucional resulta clave para optimizar recursos en los
 La decisión de las autoridades provinciales responde a la urgencia de salvaguardar la vida de los habitantes expuestos a riesgos por crecientes de ríos y taludes inestables. Las labores de limpieza y remoción de escombros avanzan de manera progresiva conforme las condiciones climáticas lo permiten.
 
 La ciudadanía de los sectores involucrados mantiene expectativas sobre la llegada oportuna de maquinaria y asistencia humanitaria, mientras las autoridades evalúan nuevas alertas meteorológicas en la región.
+
+## Actualización · 22:08
+
+La Prefectura de Azuay identificó 95 puntos críticos en ocho cantones y confirmó que los daños superan su capacidad operativa. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/ecuador/emergencia-azuay-lluvias-camilo-ponce-enriquez-molleturo-135348/))

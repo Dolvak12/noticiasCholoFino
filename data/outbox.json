@@ -1324,5 +1324,36 @@
     "postId": "1540779625777323_122109683895564475",
     "commentId": "link-in-caption-fallback",
     "storyId": "2257989434759979"
+  },
+  {
+    "slug": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado/",
+    "mode": "video",
+    "title": "Baños se prepara para la segunda edición del Empanada Fest este sábado",
+    "caption": "La plaza central de la parroquia Baños acoge este sábado la segunda edición del Empanada Fest desde las 09:00.\nEl evento incluye un concurso con seis participantes para elegir la mejor empanada y el mejor relleno, junto a 20 emprendimientos locales.\n¿Cuál es tu hueca favorita para comer empanadas de viento en las parroquias de Cuenca?",
+    "tags": [
+      "cuenca",
+      "baños",
+      "empanada fest",
+      "gastronomia",
+      "turismo"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-story.jpg",
+    "id": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T03:08:01.895Z",
+    "updatedAt": "2026-12-09T03:08:01.895Z"
   }
 ]

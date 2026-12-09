@@ -1,39 +1,6 @@
 {
-  "updatedAt": "2026-12-09T01:05:32.394Z",
+  "updatedAt": "2026-12-09T03:08:02.992Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-azuay",
-        "sourceName": "Primicias",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cientos de familias en Cuenca sufren corte de agua potable por segundo día consecutivo",
-        "link": "https://www.primicias.ec/sociedad/corte-agua-cuenca-lluvias-planta-captacion-sustag-etapa-usuarios-138867/",
-        "publishedAt": "2026-12-08T07:17:00.000Z",
-        "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
-        "publisherLabel": "Primicias"
-      },
-      "queuedAt": "2026-12-09T01:05:32.284Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuenca impulsa la campaña “Diciembre 0 Riesgo” para prevenir accidentes por el uso de pirotecnia",
-        "link": "https://elnuevotiempo.com/cuenca-impulsa-la-campana-diciembre-0-riesgo-para-prevenir-accidentes-por-el-uso-de-pirotecnia/",
-        "publishedAt": "2026-12-08T19:37:35.000Z",
-        "rawSummary": "La Alcaldía de Cuenca, a través del Consejo de Seguridad Ciudadana (CSC), realizó el lanzamiento de la campaña “DICIEMBRE 0 […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-12.41.44-PM-300x225.jpeg"
-      },
-      "queuedAt": "2026-12-09T01:05:32.174Z",
-      "localScore": 6
-    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -47,24 +14,7 @@
         "rawSummary": "El Municipio de Cuenca inicia el proceso de revisión de la tarifa del transporte público intracantonal rural. Con esto se busca establecer un modelo tarifario técnico para cada recorrido de las operadoras locales. Como primer paso, se conformará una comisión multisectorial que revisará los términos de referencia para contratar una consultoría sobre la operación, los... La entrada Inicia revisión de tarifas de buses rurales en Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T01:05:32.085Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Baños celebrará la II edición de la Empanada Fest para poner en valor su tradición gastronómica",
-        "link": "https://elnuevotiempo.com/banos-celebrara-la-ii-edicion-de-la-empanada-fest-para-poner-en-valor-su-tradicion-gastronomica/",
-        "publishedAt": "2026-12-08T21:07:48.000Z",
-        "rawSummary": "La tradicional empanada de viento será la protagonista de la II edición de la Empanada Fest, en Baños, una iniciativa […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-08-at-2.20.50-PM-300x169.jpeg"
-      },
-      "queuedAt": "2026-12-09T01:05:32.090Z",
+      "queuedAt": "2026-12-09T03:08:01.991Z",
       "localScore": 4
     },
     {
@@ -81,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T01:05:32.192Z",
+      "queuedAt": "2026-12-09T03:08:02.828Z",
       "localScore": 4
     },
     {
@@ -97,8 +47,73 @@
         "rawSummary": "El Gobierno Autónomo Descentralizado (GAD) Parroquial de Molleturo declaró la emergencia este lunes 7 de diciembre de 2026, ante los daños que las lluvias asociadas al fenómeno de El Niño han causado en viviendas, vías, puentes y cultivos. Jonnathan Gutama, presidente del GAD parroquial, explicó que las lluvias interrumpen los trabajos de recuperación antes de... La entrada Molleturo en emergencia por lluvias, pero sin recursos para atender los daños del invierno se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T01:05:32.280Z",
+      "queuedAt": "2026-12-09T03:08:02.879Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Pronóstico de lluvias para este miércoles 9 de diciembre: El Oro, Azuay y Loja tendrán las de mayor intensidad",
+        "link": "https://eluniverso.com/comunidad/ecuador/pronostico-de-lluvias-para-este-miercoles-9-de-diciembre-el-oro-azuay-y-loja-tendran-las-de-mayor-intensidad-nota/",
+        "publishedAt": "2026-12-09T02:49:09.000Z",
+        "rawSummary": "Las precipitaciones se prevén desde la mañana en el Litoral y durante la tarde en la Sierra y la Amazonía.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/1qFvikCjewWzoUnfZhD7kbITD_M=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JH7XG2ME4VEVNGICILN2JBFH6Y.jpg"
+      },
+      "queuedAt": "2026-12-09T03:08:02.884Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Lluvias de este 9 de diciembre afectarán a 21 provincias con distinta intensidad",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/lluvias-9-diciembre-afectaran-21-provincias-con-distinta-intensidad/",
+        "publishedAt": "2026-12-09T01:53:40.000Z",
+        "rawSummary": "El Inamhi pronostica lluvias fuertes, moderadas y leves en Ecuador este miércoles 9 de diciembre de 2026. Loja, Azuay y El Oro tendrán los mayores niveles de intensidad",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-09T03:08:02.888Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Dos jornadas de voluntariado retiran 260 kilos de residuos del río San Pedro y la playa El Murciélago",
+        "link": "https://elnuevotiempo.com/dos-jornadas-de-voluntariado-retiran-260-kilos-de-residuos-del-rio-san-pedro-y-la-playa-el-murcielago/",
+        "publishedAt": "2026-12-09T01:24:47.000Z",
+        "rawSummary": "Una tapa que queda en la calle puede terminar en un río. La lluvia arrastra parte de la basura hacia […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-09T03:08:02.907Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El 56% de los trabajadores enfrenta el riesgo de quedarse atrás en la adopción de inteligencia artificial, revela PwC",
+        "link": "https://elnuevotiempo.com/el-56-de-los-trabajadores-enfrenta-el-riesgo-de-quedarse-atras-en-la-adopcion-de-inteligencia-artificial-revela-pwc/",
+        "publishedAt": "2026-12-09T01:14:21.000Z",
+        "rawSummary": "La inteligencia artificial (IA) está transformando el mercado laboral, pero sus beneficios no llegan a todos los trabajadores por igual. […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-09T03:08:02.913Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -113,7 +128,7 @@
         "rawSummary": "Por quinto año consecutivo, Netlife recibió el Distintivo ESR® (Empresa Socialmente Responsable), un reconocimiento que destaca el compromiso de las […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T01:05:32.289Z",
+      "queuedAt": "2026-12-09T03:08:02.976Z",
       "localScore": 2
     },
     {
@@ -129,7 +144,7 @@
         "rawSummary": "La temporada navideña representa uno de los períodos de mayor actividad comercial para las empresas. El incremento de las compras, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T01:05:32.295Z",
+      "queuedAt": "2026-12-09T03:08:02.981Z",
       "localScore": 2
     },
     {
@@ -145,7 +160,7 @@
         "rawSummary": "Anderson Julio cerró oficialmente su etapa en el FC Dallas. El delantero ecuatoriano de 30 años anunció su salida del conjunto estadounidense a través de las redes sociales, poniendo fin a su vínculo con el club tras dos temporadas en Texas. “Ha llegado el momento de despedirme de este maravilloso equipo”, escribió el atacante, quien […] La entrada Anderson Julio se despidió del FC Dallas y busca un nuevo destino se publicó primero en Studiofutbol .",
         "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-09T01:05:32.377Z",
+      "queuedAt": "2026-12-09T03:08:02.987Z",
       "localScore": 2
     },
     {
@@ -161,23 +176,7 @@
         "rawSummary": "Producir cacao también implica saber administrar una finca, planificar una cosecha, entender sus costos y tomar decisiones sobre cuándo y […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T01:05:32.383Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Serenza impulsó una iniciativa médica internacional que fortaleció la capacidad de Ecuador para el tratamiento del Parkinson",
-        "link": "https://elnuevotiempo.com/serenza-impulso-una-iniciativa-medica-internacional-que-fortalecio-la-capacidad-de-ecuador-para-el-tratamiento-del-parkinson/",
-        "publishedAt": "2026-12-09T00:22:08.000Z",
-        "rawSummary": "Ecuador avanzó en el fortalecimiento de sus capacidades médicas especializadas gracias a una iniciativa impulsada por Serenza, que hizo posible […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-09T01:05:32.387Z",
+      "queuedAt": "2026-12-09T03:08:02.992Z",
       "localScore": 2
     },
     {
@@ -187,14 +186,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Gobierno plantea construir viviendas para familias que perdieron sus casas en San Vicente",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/09/gobierno-plantea-construir-viviendas-para-familias-que-perdieron-sus-casas-en-san-vicente/",
-        "publishedAt": "2026-12-09T00:14:32.000Z",
-        "rawSummary": "Daniel Noboa anunció viviendas para familias damnificadas por el aluvión en San Vicente. El proyecto depende de que el Municipio done un terreno.",
+        "title": "Carolina Lozano coordina apoyo de las Fuerzas Armadas para San Vicente",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/09/carolina-lozano-coordina-apoyo-de-las-fuerzas-armadas-para-san-vicente/",
+        "publishedAt": "2026-12-09T01:46:51.000Z",
+        "rawSummary": "Carolina Lozano se reunió con Gian Carlo Loffredo para coordinar el refuerzo militar en San Vicente, donde las inundaciones dejaron miles de afectados.",
         "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/2OBYDI5UTNGQBAPJELG2YR6H5U.jpg?auth=c822ebfdc90e6b2678ddd5471897341ff97d03cbf89b7412fa1edf17b1544781&smart=true&width=1200&height=675"
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/6DFCF4NKFRE7JJKHVJ6NU4H77U.jpg?auth=b303d20057d9eb016e3988fccb577bc7e6437cbdf9eb49dc203a6a4f25af1b0b&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-09T01:05:32.394Z",
+      "queuedAt": "2026-12-09T03:08:02.900Z",
       "localScore": 0
     }
   ]

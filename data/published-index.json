@@ -569,5 +569,32 @@
     "publishedAt": "2026-12-08T23:15:00.000Z",
     "firstPublishedAt": "2026-12-09T01:05:31.994Z",
     "summary": "La Alcaldía de Cuenca, mediante la Fundación Iluminar, fijó el cronograma de encendido de luces y alegorías navideñas en la avenida Solano, el Centro Histórico y la plaza de San Francisco."
+  },
+  {
+    "urlHash": "e026b5d18b252baa",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/08/empanada-fest-cuenca-banos-2026/",
+    "slug": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
+    "normalizedTitle": "Baños se prepara para la segunda edición del Empanada Fest este sábado",
+    "publishedAt": "2026-12-08T23:39:24.000Z",
+    "firstPublishedAt": "2026-12-09T03:08:01.972Z",
+    "summary": "La plaza central de la parroquia rural acogerá el festival gastronómico dedicado a la empanada de viento, dentro de las festividades locales y con concurso incluido."
+  },
+  {
+    "urlHash": "72ecc7e64dcdfb99",
+    "sourceUrl": "https://elnuevotiempo.com/banos-celebrara-la-ii-edicion-de-la-empanada-fest-para-poner-en-valor-su-tradicion-gastronomica/",
+    "slug": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
+    "normalizedTitle": "Baños celebrará la II edición de la Empanada Fest para poner en valor su tradición gastronómica",
+    "publishedAt": "2026-12-08T21:07:48.000Z",
+    "firstPublishedAt": "2026-12-09T03:08:02.000Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "3bdf20618a312d24",
+    "sourceUrl": "https://www.teleamazonas.com/actualidad/noticias/ecuador/emergencia-azuay-lluvias-camilo-ponce-enriquez-molleturo-135348/",
+    "slug": "2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "normalizedTitle": "Lluvias golpean Azuay: declaran en emergencia a Camilo Ponce Enríquez y Molleturo",
+    "publishedAt": "2026-12-08T12:53:00.000Z",
+    "firstPublishedAt": "2026-12-09T03:08:02.819Z",
+    "isUpdate": true
   }
 ]
