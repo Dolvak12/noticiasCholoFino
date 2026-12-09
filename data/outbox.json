@@ -1658,5 +1658,35 @@
     "attempts": 0,
     "createdAt": "2026-12-09T15:49:15.142Z",
     "updatedAt": "2026-12-09T15:49:15.142Z"
+  },
+  {
+    "slug": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen/",
+    "mode": "carousel",
+    "title": "Centrosur invierte más de USD 882 mil para modernizar redes eléctricas en Cuenca y Gualaceo",
+    "caption": "Centrosur ejecuta obras por más de 882 mil dólares para mejorar el servicio eléctrico en Cuenca y Gualaceo. Los trabajos incluyen la instalación de nuevos postes y un alimentador en Chaullayacu que beneficia a parroquias rurales como Cumbe y Tarqui. ¿Ha notado mejoras en la estabilidad del servicio eléctrico en su sector?",
+    "tags": [
+      "centrosur",
+      "cuenca",
+      "gualaceo",
+      "azuay",
+      "ecuador"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Azuay",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-story.jpg",
+    "id": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T16:51:09.996Z",
+    "updatedAt": "2026-12-09T16:51:09.996Z"
   }
 ]

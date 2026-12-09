@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:49:15.593Z",
+  "updatedAt": "2026-12-09T16:51:10.474Z",
   "items": [
     {
       "item": {
@@ -14,8 +14,40 @@
         "rawSummary": "Miguel Ángel Guamán González, de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, en Azuay El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su... La entrada Encuentran a un hombre sin vida y con una herida de bala en Ponce Enríquez se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-09T15:49:15.237Z",
+      "queuedAt": "2026-12-09T16:51:10.097Z",
       "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Azuay registra bajo cumplimiento de planes ante El Niño y la Asamblea anuncia fiscalización",
+        "link": "https://www.youtube.com/watch?v=eTjuOdQx8BU",
+        "publishedAt": "2026-12-09T16:31:56+00:00",
+        "rawSummary": "Apenas el 12,4 % de las acciones previstas en los planes de contingencia ante El Niño se ha completado en Azuay, una cifra que refleja el rezago que también se registra a escala nacional. Ante este escenario, la Asamblea Nacional anunció un proceso de fiscalización a los gobiernos locales y plantea posibles sanciones por incumplimientos. En Cuenca, los informes municipales dan cuenta de inversiones y trabajos preventivos, pero también de intervenciones que siguen pendientes. #UnsionNoticias",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-09T16:51:10.036Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuenca se alista para celebrar con fe y devoción el Pase del Niño Jesús Viajero",
+        "link": "https://elnuevotiempo.com/cuenca-se-alista-para-celebrar-con-fe-y-devocion-el-pase-del-nino-jesus-viajero/",
+        "publishedAt": "2026-12-09T16:23:19.000Z",
+        "rawSummary": "EI jueves 24 de diciembre estaremos celebrando con fe y devoción al Niño Jesús Viajero, en el gran Pase en […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-09T16:51:10.083Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -24,15 +56,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Paco el Morlaco perdió una mano por una bengala y hoy alerta sobre los riesgos de la pirotecnia",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/cuenca-campana-prevencion-accidentes-pirotecnia-diciembre/",
-        "publishedAt": "2026-12-09T10:00:00.000Z",
-        "rawSummary": "Pedro Francisco Brito, conocido como Paco el Morlaco, compartió con los estudiantes las consecuencias que puede dejar un accidente con pirotecnia. A los 12 años perdió la mano derecha tras la explosión de una bengala. Su testimonio fue parte de la presentación de la campaña “Diciembre 0 Riesgo: enciende la alegría, no la pólvora”, realizada... La entrada Paco el Morlaco perdió una mano por una bengala y hoy alerta sobre los riesgos de la pirotecnia se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/paco-el-morlaco-campana-pirotecnia-cuenca-diciembre-2026-1024x809.png"
+        "title": "Niño Viajero: esta es la programación antes y durante el día la Gran Pasada",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/09/pase-nino-viajero-cuenca-2026/",
+        "publishedAt": "2026-12-09T16:39:34.000Z",
+        "rawSummary": "Todo está a punto para el Pase Niño Viajero del 24 de diciembre. La logística, los padrinos, la novena, las liturgias y el pregón están encaminados a partir del 11 de diciembre. Precisamente esa fecha, el pregón recorrerá las calles céntricas de la ciudad hasta llegar al Monasterio del Carmen en la Asunción en donde... La entrada Niño Viajero: esta es la programación antes y durante el día la Gran Pasada se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T15:49:15.382Z",
-      "localScore": 4
+      "queuedAt": "2026-12-09T16:51:10.286Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -47,7 +78,7 @@
         "rawSummary": "Banco del Austro conmemora su trayectoria de servicio. La innovación y sostenibilidad marcan su evolución institucional.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-09T15:49:15.422Z",
+      "queuedAt": "2026-12-09T16:51:10.295Z",
       "localScore": 2
     },
     {
@@ -63,7 +94,7 @@
         "rawSummary": "Miguel Ángel Loor, presidente de LigaPro, se pronunció sobre el plan de USD 1 millón que Gerda Fay Investment (GFI) presentó para Deportivo Cuenca. Según su análisis, el dinero no sería una inversión, sino un nuevo crédito que elevaría la deuda del club de USD 8,2 millones a USD 9,2 millones. GFI presentó el monto […] La entrada Loor cuestionó el plan de GFI para Deportivo Cuenca: “No es una inversión, es otro préstamo” se publicó primero en Studiofutbol .",
         "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-09T15:49:15.474Z",
+      "queuedAt": "2026-12-09T16:51:10.378Z",
       "localScore": 2
     },
     {
@@ -79,7 +110,7 @@
         "rawSummary": "Yaku Pérez, dirigente indígena, sostiene que el pronunciamiento favorable al expresidente Rafael Correa en el caso Sobornos no dejaría sin respuesta otros cuestionamientos a su gobierno. El político menciona presuntas violaciones a los derechos humanos, restricciones a la libertad de expresión y vulneraciones a los derechos de la naturaleza.",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T15:49:15.483Z",
+      "queuedAt": "2026-12-09T16:51:10.385Z",
       "localScore": 2
     },
     {
@@ -95,7 +126,7 @@
         "rawSummary": "Marilyn Armijos Miss Beauty Global International Ecuador 2026 Marilyn Armijos, orgullo ecuatoriano en la belleza internacional Marilyn Armijos – Miss Beauty Global International Ecuador 2026 #MarilynArmijos #MissBeautyGlobalInternational #Ecuador2026 #BellezaInternacional #RepresentaciónEcuatoriana #MissEcuador #MujeresEcuatorianas #CeciliaVicuña #RegalAzuay #TurismoAzuay #PrefecturaDelAzuay #ArtesaníaAzuaya #EmprendimientosLocales #TurismoEcuador Facebook: https://www.facebook.com/UnsionTV X: h",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T15:49:15.496Z",
+      "queuedAt": "2026-12-09T16:51:10.393Z",
       "localScore": 2
     },
     {
@@ -112,7 +143,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/AZSZHBW5UVB45EJ5WXH3HHIJNU.png?auth=564c79668dd4af0466a2824cc54d72d74a5cffbe0d9098002aa92fbb634634c0&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-09T15:49:15.503Z",
+      "queuedAt": "2026-12-09T16:51:10.402Z",
       "localScore": 2
     },
     {
@@ -128,7 +159,7 @@
         "rawSummary": "Salud bucal en Navidad: claves para cuidar nuestra sonrisa Claudia Sojos Especialista en Odontología y vocera de Sauber #SaludBucal #Odontología #CuidadoDental #HigieneBucal #SonrisaSaludable #SaludDental #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T15:49:15.510Z",
+      "queuedAt": "2026-12-09T16:51:10.409Z",
       "localScore": 2
     },
     {
@@ -145,23 +176,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/isS6qIFHeYLp2jTD3LGGytth94U=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/DXM5NLKC75AEXPI5LPZNIGWJ3E.jpg"
       },
-      "queuedAt": "2026-12-09T15:49:15.575Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La justicia únicamente para los de poncho",
-        "link": "https://wradio.com.ec/2026/12/09/la-justicia-unicamente-para-los-de-poncho/",
-        "publishedAt": "2026-12-09T13:14:39.000Z",
-        "rawSummary": "Durante décadas, en el Ecuador circuló una convicción difícil de rebatir. “la justicia es únicamente para los de poncho”. La justicia tenía destinatarios definidos. Llegaba rápido para el ciudadano común, para el agricultor, para el comerciante, para el trabajador sin influencias. En cambio, cuando los escándalos salpicaban presidentes, alcaldes, prefectos, ministros, autoridades, dirigentes políticos o […]",
-        "publisherLabel": "W Radio Cuenca"
-      },
-      "queuedAt": "2026-12-09T15:49:15.582Z",
+      "queuedAt": "2026-12-09T16:51:10.472Z",
       "localScore": 2
     },
     {
@@ -178,24 +193,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/pU_sXqL34SA/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-09T15:49:15.332Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Jubilados rechazan cambios al IESS y el oficialismo defiende una reforma que considera inevitable",
-        "link": "https://unsion.tv/noticias/jubilados-rechazan-cambios-al-iess-y-el-oficialismo-defiende-una-reforma-que-considera-ine/",
-        "publishedAt": "2026-12-09T11:24:26.000Z",
-        "rawSummary": "El proyecto económico urgente del Ejecutivo, que plantea cambios en el pago de los décimos tercero y cuarto sueldos, genera el rechazo de jubilados y pensionistas y divide a las bancadas en la Asamblea Nacional. Mientras el oficialismo sostiene que es necesario tomar medidas sin trasladar la responsabilidad a futuros gobiernos, legisladores del correísmo cuestionan el endeudamiento del Estado con el Seguro Social. En medio de este debate, organizaciones sociales convocan a movilizarse este jueves en rechazo a la propuesta.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/dCH6MGhdFMc/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-09T15:49:15.593Z",
+      "queuedAt": "2026-12-09T16:51:10.191Z",
       "localScore": 2
     }
   ]
