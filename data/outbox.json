@@ -1723,10 +1723,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-story.jpg",
     "id": "2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T17:37:30.014Z",
-    "updatedAt": "2026-12-09T20:33:55.585Z",
-    "lastError": "fb-daily-cap-8/5"
+    "updatedAt": "2026-12-09T20:53:46.695Z",
+    "postId": "1655135948825072",
+    "videoUrl": "https://www.facebook.com/reel/1655135948825072/",
+    "commentId": "1655135948825072_1696654598492835",
+    "storyId": "2386754008739682"
   }
 ]

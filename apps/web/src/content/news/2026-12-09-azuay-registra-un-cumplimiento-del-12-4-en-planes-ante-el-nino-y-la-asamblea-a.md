@@ -33,6 +33,9 @@ additionalSources:
   - name: Unsión TV Cuenca (YouTube)
     url: https://www.youtube.com/watch?v=eTjuOdQx8BU
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Unsión TV Cuenca / Unsión TV Cuenca (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/1655135948825072/
+videoPublished: true
+fbPostId: "1655135948825072"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a.mp3
 tags:
   - cuenca
