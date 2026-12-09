@@ -1420,9 +1420,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-story.jpg",
     "id": "2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T09:23:47.201Z",
-    "updatedAt": "2026-12-09T09:23:47.201Z"
+    "updatedAt": "2026-12-09T09:28:06.661Z",
+    "postId": "1148537474742893",
+    "videoUrl": "https://www.facebook.com/reel/1148537474742893/",
+    "commentId": "1148537474742893_1182736811000204",
+    "storyId": "1375743497878408"
   }
 ]

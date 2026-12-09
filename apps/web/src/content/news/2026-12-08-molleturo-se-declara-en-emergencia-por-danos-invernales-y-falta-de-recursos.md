@@ -32,6 +32,9 @@ citizenImpact: Los habitantes de Molleturo y quienes transitan por la zona deben
 locationLabel: Molleturo, Cuenca
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-map.webp
 imageCredit: "Archivo Cuenca · Wikimedia Commons (amalavida.tv from Ecuador, CC BY-SA 2.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1148537474742893/
+videoPublished: true
+fbPostId: "1148537474742893"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos.mp3
 tags:
   - cuenca
