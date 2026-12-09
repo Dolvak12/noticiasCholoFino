@@ -272,7 +272,7 @@ export async function renderNewsReelEditorialLite(input: {
   captionFrames: number;
 }> {
   const t0 = Date.now();
-  const fps = input.fps ?? 24;
+  const fps = input.fps ?? 20;
   const { props, workDir, outMp4Path, fonts } = input;
 
   mkdirSync(workDir, { recursive: true });
@@ -745,45 +745,33 @@ export async function renderNewsReelEditorialLite(input: {
   const totalSecStr = totalDurationSec.toFixed(3);
 
   const chromeIdx = nextInputIdx++;
-  ffmpegInputs.push('-loop', '1', '-framerate', '4', '-t', totalSecStr, '-i', chromePath);
+  ffmpegInputs.push('-i', chromePath);
   filterChains.push(`[${baseVideoLabel}][${chromeIdx}:v]overlay=0:0:eof_action=repeat[v_chrome]`);
   let currentLabel = 'v_chrome';
 
   const hookIdx = nextInputIdx++;
-  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', (hookEndSec + 0.15).toFixed(3), '-i', hookPath);
-  const hookFadeOut = Math.max(0.2, hookEndSec - 0.25).toFixed(3);
+  ffmpegInputs.push('-i', hookPath);
   filterChains.push(
-    `[${hookIdx}:v]format=rgba,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st=${hookFadeOut}:d=0.25:alpha=1[hook_ov]`
-  );
-  filterChains.push(
-    `[${currentLabel}][hook_ov]overlay=60:288:eof_action=pass:enable='between(t,0,${hookEndSec.toFixed(3)})'[v_hook]`
+    `[${currentLabel}][${hookIdx}:v]overlay=60:288:eof_action=repeat:enable='between(t,0,${hookEndSec.toFixed(3)})'[v_hook]`
   );
   currentLabel = 'v_hook';
 
   if (bigNumInfo) {
     const bnIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', bigNumInfo.file);
-    const bnFadeOut = Math.max(bigNumInfo.startSec + 0.2, bigNumInfo.endSec - 0.22).toFixed(3);
+    ffmpegInputs.push('-i', bigNumInfo.file);
     filterChains.push(
-      `[${bnIdx}:v]format=rgba,fade=t=in:st=${bigNumInfo.startSec.toFixed(3)}:d=0.22:alpha=1,fade=t=out:st=${bnFadeOut}:d=0.22:alpha=1[bn_ov]`
-    );
-    filterChains.push(
-      `[${currentLabel}][bn_ov]overlay=60:292:eof_action=pass:enable='between(t,${bigNumInfo.startSec.toFixed(3)},${bigNumInfo.endSec.toFixed(3)})'[v_bn]`
+      `[${currentLabel}][${bnIdx}:v]overlay=60:292:eof_action=repeat:enable='between(t,${bigNumInfo.startSec.toFixed(3)},${bigNumInfo.endSec.toFixed(3)})'[v_bn]`
     );
     currentLabel = 'v_bn';
   }
 
   if (lowerThirdInfo) {
     const ltIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', lowerThirdInfo.file);
-    const ltFadeOut = Math.max(lowerThirdInfo.startSec + 0.2, lowerThirdInfo.endSec - 0.22).toFixed(3);
+    ffmpegInputs.push('-i', lowerThirdInfo.file);
     const ltSt = lowerThirdInfo.startSec.toFixed(3);
     const ltEnd = lowerThirdInfo.endSec.toFixed(3);
     filterChains.push(
-      `[${ltIdx}:v]format=rgba,fade=t=in:st=${ltSt}:d=0.20:alpha=1,fade=t=out:st=${ltFadeOut}:d=0.22:alpha=1[lt_ov]`
-    );
-    filterChains.push(
-      `[${currentLabel}][lt_ov]overlay=x='if(lt(t-${ltSt},0.22),60-(1-(t-${ltSt})/0.22)*36,60)':y=1365:eof_action=pass:enable='between(t,${ltSt},${ltEnd})'[v_lt]`
+      `[${currentLabel}][${ltIdx}:v]overlay=x='if(lt(t-${ltSt},0.22),60-(1-(t-${ltSt})/0.22)*36,60)':y=1365:eof_action=repeat:enable='between(t,${ltSt},${ltEnd})'[v_lt]`
     );
     currentLabel = 'v_lt';
   }
@@ -811,9 +799,9 @@ export async function renderNewsReelEditorialLite(input: {
       '-c:v',
       'libx264',
       '-preset',
-      'veryfast',
+      'superfast',
       '-crf',
-      '23',
+      '24',
       '-threads',
       '2',
       '-pix_fmt',
