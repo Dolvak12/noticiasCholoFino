@@ -1591,5 +1591,35 @@
     "createdAt": "2026-12-09T14:27:24.229Z",
     "updatedAt": "2026-12-09T14:28:07.347Z",
     "lastError": "cooldown-fb-38.2m"
+  },
+  {
+    "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en/",
+    "mode": "carousel",
+    "title": "Prefectura del Azuay activa la campaña 'Azuay Solidario' y declara emergencia en Molleturo y Ponce Enríquez",
+    "caption": "La Prefectura del Azuay habilitó la Casa de la Provincia en Cuenca como punto de acopio de la campaña 'Azuay Solidario' para recolectar alimentos no perecibles y kits de aseo para damnificados.\n\nAdemás, el COE Provincial declaró en emergencia a Molleturo y Camilo Ponce Enríquez debido a 95 puntos viales afectaciones por el invierno.\n\n¿Tienes previsto acudir a entregar donaciones en la Casa de la Provincia?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "molleturo",
+      "emergencia",
+      "donaciones"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-story.jpg",
+    "id": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T14:45:58.726Z",
+    "updatedAt": "2026-12-09T14:45:58.726Z"
   }
 ]
