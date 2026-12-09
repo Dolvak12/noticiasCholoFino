@@ -758,5 +758,23 @@
     "publishedAt": "2026-12-09T16:46:22.000Z",
     "firstPublishedAt": "2026-12-09T16:51:09.999Z",
     "summary": "La Empresa Eléctrica Centrosur ejecuta obras de expansión y refuerzo en redes de media tensión y subestaciones en Azuay, beneficiando a más de 2.700 usuarios."
+  },
+  {
+    "urlHash": "3917c96c6a48e0da",
+    "sourceUrl": "https://unsion.tv/noticias/prefectura-del-azuay-activa-campana-solidaria-para-damnificados-de-manabi-y-molleturo/",
+    "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
+    "normalizedTitle": "Prefectura del Azuay activa campaña solidaria para damnificados de Manabí y Molleturo",
+    "publishedAt": "2026-12-09T16:52:19.000Z",
+    "firstPublishedAt": "2026-12-09T17:32:10.487Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "83d43839bb8a73b9",
+    "sourceUrl": "https://unsion.tv/noticias/azuay-registra-bajo-cumplimiento-de-planes-ante-el-nino-y-la-asamblea-anuncia-fiscalizacio/",
+    "slug": "2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a",
+    "normalizedTitle": "Azuay registra un cumplimiento del 12,4 % en planes ante El Niño y la Asamblea anuncia fiscalización",
+    "publishedAt": "2026-12-09T16:52:22.000Z",
+    "firstPublishedAt": "2026-12-09T17:37:30.016Z",
+    "summary": "Apenas el 12,4 % de las acciones preventivas frente al fenómeno de El Niño se ha completado en Azuay. La Asamblea Nacional prepara procesos de fiscalización y posibles sanciones para los gobiernos locales."
   }
 ]

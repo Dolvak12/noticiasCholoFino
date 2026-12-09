@@ -1692,5 +1692,37 @@
     "attempts": 0,
     "createdAt": "2026-12-09T16:51:09.996Z",
     "updatedAt": "2026-12-09T16:51:09.996Z"
+  },
+  {
+    "slug": "2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a/",
+    "mode": "video",
+    "title": "Azuay registra un cumplimiento del 12,4 % en planes ante El Niño y la Asamblea anuncia fiscalización",
+    "caption": "Apenas el 12,4 % de las acciones preventivas ante El Niño se ha completado en Azuay, lo que motivó a la Asamblea Nacional a iniciar un proceso de fiscalización a los gobiernos locales.\nEl Ejecutivo señaló que el Estado debió asumir el 90 % de la asistencia humanitaria inicial ante la falta de respuesta de los GAD.\nEn Cuenca se reportan inversiones en Molleturo y Chaucha, aunque persisten trabajos pendientes en…",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "ecuador",
+      "fenomeno de el nino",
+      "asamblea nacional",
+      "gestion de riesgos"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a-story.jpg",
+    "id": "2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T17:37:30.014Z",
+    "updatedAt": "2026-12-09T17:37:30.014Z"
   }
 ]
