@@ -1,134 +1,136 @@
 {
-  "updatedAt": "2026-12-09T04:48:35.782Z",
+  "updatedAt": "2026-12-09T09:23:47.979Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Pronóstico de lluvias para este miércoles 9 de diciembre: El Oro, Azuay y Loja tendrán las de mayor intensidad",
-        "link": "https://eluniverso.com/comunidad/ecuador/pronostico-de-lluvias-para-este-miercoles-9-de-diciembre-el-oro-azuay-y-loja-tendran-las-de-mayor-intensidad-nota/",
-        "publishedAt": "2026-12-09T02:49:09.000Z",
-        "rawSummary": "Las precipitaciones se prevén desde la mañana en el Litoral y durante la tarde en la Sierra y la Amazonía.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/1qFvikCjewWzoUnfZhD7kbITD_M=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JH7XG2ME4VEVNGICILN2JBFH6Y.jpg"
-      },
-      "queuedAt": "2026-12-09T04:48:35.385Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Lluvias de este 9 de diciembre afectarán a 21 provincias con distinta intensidad",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/lluvias-9-diciembre-afectaran-21-provincias-con-distinta-intensidad/",
-        "publishedAt": "2026-12-09T01:53:40.000Z",
-        "rawSummary": "El Inamhi pronostica lluvias fuertes, moderadas y leves en Ecuador este miércoles 9 de diciembre de 2026. Loja, Azuay y El Oro tendrán los mayores niveles de intensidad",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-09T04:48:35.475Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "bing-news-cuenca-azuay",
+        "sourceName": "Primicias",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Dos jornadas de voluntariado retiran 260 kilos de residuos del río San Pedro y la playa El Murciélago",
-        "link": "https://elnuevotiempo.com/dos-jornadas-de-voluntariado-retiran-260-kilos-de-residuos-del-rio-san-pedro-y-la-playa-el-murcielago/",
-        "publishedAt": "2026-12-09T01:24:47.000Z",
-        "rawSummary": "Una tapa que queda en la calle puede terminar en un río. La lluvia arrastra parte de la basura hacia […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Cientos de familias en Cuenca sufren corte de agua potable por segundo día consecutivo",
+        "link": "https://www.primicias.ec/sociedad/corte-agua-cuenca-lluvias-planta-captacion-sustag-etapa-usuarios-138867/",
+        "publishedAt": "2026-12-08T07:17:00.000Z",
+        "rawSummary": "Las fuertes lluvias provocaron problemas en la captación de agua potable en la planta de Sústag, en la parroquia San Joaquín. Esto informa la empresa ETAPA EP sobre el restablecimiento del servicio.",
+        "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-09T04:48:35.574Z",
-      "localScore": 2
+      "queuedAt": "2026-12-09T09:23:47.291Z",
+      "localScore": 8
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Prefectura del Azuay y Municipio de Cuenca atienden emergencia en Estero Piedras",
+        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-y-municipio-de-cuenca-atienden-emergencia-en-estero-piedras/",
+        "publishedAt": "2026-12-07T16:40:15.000Z",
+        "rawSummary": "Desde la noche del viernes 4 de diciembre, personal y maquinaria de la Prefectura del Azuay y del Municipio de […] La entrada Prefectura del Azuay y Municipio de Cuenca atienden emergencia en Estero Piedras se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261205-WA0033.jpg-1024x768.jpeg"
+      },
+      "queuedAt": "2026-12-09T09:23:47.480Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "El 56% de los trabajadores enfrenta el riesgo de quedarse atrás en la adopción de inteligencia artificial, revela PwC",
-        "link": "https://elnuevotiempo.com/el-56-de-los-trabajadores-enfrenta-el-riesgo-de-quedarse-atras-en-la-adopcion-de-inteligencia-artificial-revela-pwc/",
-        "publishedAt": "2026-12-09T01:14:21.000Z",
-        "rawSummary": "La inteligencia artificial (IA) está transformando el mercado laboral, pero sus beneficios no llegan a todos los trabajadores por igual. […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Mujer muere atropellada por camión en San Pedro del Cebollar",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/07/camion-choca-cerramiento-cebollar-cuenca/",
+        "publishedAt": "2026-12-07T21:40:41.000Z",
+        "rawSummary": "Una mujer falleció atropellada por una camión en el sector de San pedro del Cebollar, en Cuenca, según confirmó el ECU 9-1-1 este lunes, 7 de diciembre de 2026. Desde la entidad se informó que pasadas las 16:00, ingresó una alerta sobre un siniestro de tránsito en la avenida Abelardo J. Andrade y vía a Racar. Según se notificó, un camión chocó contra el cerramiento de una casa. Al lugar se movilizaron unidades y personal especializado del Cuerpo de Bomberos, de la Empresa de Movilidad y de las Cruz Roja, para atender a los heridos. Ellos confirmaron la muerte de una mujer en el lugar. Asimismo, al lugar llegó personal de la Empresa Eléctrica Centrosur, pues un poste de alumbrado público también se vio afectado. De manera preliminar, los agentes civiles de tránsito informaron que se presume que el camión perdió pista y chocó contra un poste y el cerramiento de una vivienda. Por el momento se desconoce si hay personas heridas. (I) Más noticias ¿Qué debe pasar si Cristian Zamora renuncia de manera formal a la alcaldía de Cuenca?",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/107ce4cb-c9a9-42bb-a7cd-a3b803dd3537.jpg"
       },
-      "queuedAt": "2026-12-09T04:48:35.580Z",
-      "localScore": 2
+      "queuedAt": "2026-12-09T09:23:47.395Z",
+      "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Netlife recibe por quinto año consecutivo el Distintivo ESR por su compromiso con la sostenibilidad",
-        "link": "https://elnuevotiempo.com/netlife-recibe-por-quinto-ano-consecutivo-el-distintivo-esr-por-su-compromiso-con-la-sostenibilidad/",
-        "publishedAt": "2026-12-09T00:57:28.000Z",
-        "rawSummary": "Por quinto año consecutivo, Netlife recibió el Distintivo ESR® (Empresa Socialmente Responsable), un reconocimiento que destaca el compromiso de las […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Militares retiraron cámaras de seguridad instaladas sin autorización en Sarayunga",
+        "link": "https://elmercurio.com.ec/sucesos/2026/12/07/militares-camara-seguridad-sarayunga/",
+        "publishedAt": "2026-12-07T16:39:12.000Z",
+        "rawSummary": "Durante un operativo de seguridad en Sarayunga, en Pucará, en Azuay, las Fuerzas Armadas (FF.AA.) identificaron y retiraron cámaras de video vigilancia instaladas de manera ilegal en el sector. Según el FF.AA, por sus características y ubicación, los dispositivos habrían servido para alertar sobre la presencia del personal militar durante el desarrollo de las operaciones... La entrada Militares retiraron cámaras de seguridad instaladas sin autorización en Sarayunga se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Camaras-3-1024x587.jpg"
       },
-      "queuedAt": "2026-12-09T04:48:35.585Z",
-      "localScore": 2
+      "queuedAt": "2026-12-09T09:23:47.492Z",
+      "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "El crecimiento del comercio electrónico exige mayor eficiencia logística en la temporada navideña",
-        "link": "https://elnuevotiempo.com/el-crecimiento-del-comercio-electronico-exige-mayor-eficiencia-logistica-en-la-temporada-navidena/",
-        "publishedAt": "2026-12-09T00:51:43.000Z",
-        "rawSummary": "La temporada navideña representa uno de los períodos de mayor actividad comercial para las empresas. El incremento de las compras, […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Inicia revisión de tarifas de buses rurales en Cuenca",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/08/revision-tarifas-buses-rurales-cuenca/",
+        "publishedAt": "2026-12-08T21:36:23.000Z",
+        "rawSummary": "El Municipio de Cuenca inicia el proceso de revisión de la tarifa del transporte público intracantonal rural. Con esto se busca establecer un modelo tarifario técnico para cada recorrido de las operadoras locales. Como primer paso, se conformará una comisión multisectorial que revisará los términos de referencia para contratar una consultoría sobre la operación, los... La entrada Inicia revisión de tarifas de buses rurales en Cuenca se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T04:48:35.673Z",
-      "localScore": 2
+      "queuedAt": "2026-12-09T09:23:47.589Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "Anderson Julio se despidió del FC Dallas y busca un nuevo destino",
-        "link": "https://studiofutbol.com.ec/2026/12/08/anderson-julio-se-despidio-del-fc-dallas-y-busca-un-nuevo-destino/?utm_source=rss&utm_medium=rss&utm_campaign=anderson-julio-se-despidio-del-fc-dallas-y-busca-un-nuevo-destino",
-        "publishedAt": "2026-12-09T00:42:28.000Z",
-        "rawSummary": "Anderson Julio cerró oficialmente su etapa en el FC Dallas. El delantero ecuatoriano de 30 años anunció su salida del conjunto estadounidense a través de las redes sociales, poniendo fin a su vínculo con el club tras dos temporadas en Texas. “Ha llegado el momento de despedirme de este maravilloso equipo”, escribió el atacante, quien […] La entrada Anderson Julio se despidió del FC Dallas y busca un nuevo destino se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador"
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO",
+        "link": "https://www.cuenca.gob.ec/content/chatarrizacion-de-las-3-mangas-telescopicas",
+        "publishedAt": "2026-12-08T17:40:03.000Z",
+        "rawSummary": "CHATARRIZACIÓN DE LAS 3 MANGAS TELESCÓPICAS GAD CUENCA QUE SE ENCUENTRAN EN EL PARQUE BICENTENARIO DE QUITO admin Mar, 08/12/2026 - 12:40 ACTA CONSTATACION MANGAS TELESCOPICAS.pdf (224.16 KB) ANEXO 8.pdf (255.93 KB) CERTIFICACION MANGAS INSERVIBLES.pdf (117 KB) CERTIFICADO DE PROPIEDAD MANGAS GAD (1)-signed.pdf (84.6 KB) DF-AF-0434-2026.pdf (133.23 KB) DGA-0632-2026.pdf (128.77 KB) DGA-1223-2026.pdf (132.16 KB) DGA-2541-2026_SOLICITUD_DE_INICIO.pdf (140.92 KB) DIRE-2026-0109.pdf (131.28 KB) DIRE-2026-168.pdf (133.07 KB) DIRE-2026-262.pdf (130.19 KB) EGRESO N° 7681 MANGAS TELESCOPICAS-signed-signed.pdf (126.55 KB) INFORME DE EVALUACIÓN TÉCNICA.pdf (1.64 MB) INGRESO N° 185 MANGAS TELESCOPICAS-signed.pdf (75.72 KB) Instructivo Bienes - abril 2020.pdf (3.1 MB) INVITACION_CHATARRIZACION-signed.pdf (442.15 KB) MEMO-DGCP-1517-2026_DESIGNACION_COMISION_TÉCNICA.pdf (125.14 KB) NOTIFICACION _CONTRALORIA.pdf (180.01 KB) NUEVO-LISTADO-GESTORES-CHATARRIZACION-MPCEI-30.11.2026.pdf (151.4 KB) PLIEGO-TDR_CHATARRIZACION.pdf (1.04 MB) RESOLUCION NO. C116.pdf (680.18 KB) RESPONSABILIDAD 185-signed.pdf (75.53 KB) SG-204-2026_RESOLUCION_DE_AUTORIZACION_BAJA_DE_BIENES.pdf (424.06 KB) FORMULARIO DE LA OFERTA.doc (91 KB)",
+        "publisherLabel": "Alcaldía de Cuenca"
       },
-      "queuedAt": "2026-12-09T04:48:35.681Z",
-      "localScore": 2
+      "queuedAt": "2026-12-09T09:23:47.673Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Nestlé Ecuador gradúan a más de 400 agricultores en la décima promoción de las Escuelas de Agroemprendimiento",
-        "link": "https://elnuevotiempo.com/nestle-ecuador-graduan-a-mas-de-400-agricultores-en-la-decima-promocion-de-las-escuelas-de-agroemprendimiento/",
-        "publishedAt": "2026-12-09T00:26:49.000Z",
-        "rawSummary": "Producir cacao también implica saber administrar una finca, planificar una cosecha, entender sus costos y tomar decisiones sobre cuándo y […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Tres hombres desaparecieron en Cuenca: buscan su paradero",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/08/tres-hombres-desaparecidos-cuenca/",
+        "publishedAt": "2026-12-08T16:10:29.000Z",
+        "rawSummary": "Tres hombres fueron reportados como desaparecidos en Cuenca. Las autoridades difundieron afiches con sus nombres y fotografías para solicitar la colaboración ciudadana y obtener información que permita localizarlos. Se trata de Patricio Javier Durazno Lazo, Walter Bryan Naranjo Quiñonez y Walter Alegría Quiñonez. Los tres se movilizaban en un vehículo blanco, de placas GOQ-0101, que... La entrada Tres hombres desaparecieron en Cuenca: buscan su paradero se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T04:48:35.687Z",
-      "localScore": 2
+      "queuedAt": "2026-12-09T09:23:47.683Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cierres viales en el centro histórico por la procesión de La Inmaculada Concepción",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/08/cierres-viales-procesion-inmaculada-concepcion-cuenca/",
+        "publishedAt": "2026-12-08T15:57:54.000Z",
+        "rawSummary": "Debido a la procesión de La Inmaculada Concepción se cerrarán algunas calles en el centro histórico este martes, 8 de diciembre de 2026. El acto religioso arrancará a las 19:00 desde el parque de San Sebastián, seguirá por la calle Sucre, hasta la calle Luis Cordero en el Parque Calderón. Luego dará la vuelta al... La entrada Cierres viales en el centro histórico por la procesión de La Inmaculada Concepción se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-09T09:23:47.690Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -144,59 +146,8 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Muerto-2-768x1024-1.jpg"
       },
-      "queuedAt": "2026-12-09T04:48:35.776Z",
+      "queuedAt": "2026-12-09T09:23:47.978Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Mujer intenta enfrentarse a delincuentes para evitar un asalto en el camino a Racar",
-        "link": "https://unsion.tv/noticias/mujer-intenta-enfrentarse-a-delincuentes-para-evitar-un-asalto-en-el-camino-a-racar/",
-        "publishedAt": "2026-12-08T11:26:21.000Z",
-        "rawSummary": "Un hecho delictivo se registró en este sector, donde una mujer intentó impedir el robo, pero los sujetos reaccionaron violentamente y sustrajeron celulares y documentos personales. Luego escaparon en una motocicleta. Se solicita a las autoridades revisar las cámaras de videovigilancia para identificar a los presuntos responsables.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/MQp4c_Hc8M8/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-09T04:48:35.781Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Carolina Lozano coordina apoyo de las Fuerzas Armadas para San Vicente",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/09/carolina-lozano-coordina-apoyo-de-las-fuerzas-armadas-para-san-vicente/",
-        "publishedAt": "2026-12-09T01:46:51.000Z",
-        "rawSummary": "Carolina Lozano se reunió con Gian Carlo Loffredo para coordinar el refuerzo militar en San Vicente, donde las inundaciones dejaron miles de afectados.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/6DFCF4NKFRE7JJKHVJ6NU4H77U.jpg?auth=b303d20057d9eb016e3988fccb577bc7e6437cbdf9eb49dc203a6a4f25af1b0b&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-09T04:48:35.487Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Gobierno plantea construir viviendas para familias que perdieron sus casas en San Vicente",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/09/gobierno-plantea-construir-viviendas-para-familias-que-perdieron-sus-casas-en-san-vicente/",
-        "publishedAt": "2026-12-09T00:14:32.000Z",
-        "rawSummary": "Daniel Noboa anunció viviendas para familias damnificadas por el aluvión en San Vicente. El proyecto depende de que el Municipio done un terreno.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/2OBYDI5UTNGQBAPJELG2YR6H5U.jpg?auth=c822ebfdc90e6b2678ddd5471897341ff97d03cbf89b7412fa1edf17b1544781&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-09T04:48:35.694Z",
-      "localScore": 0
     }
   ]
 }
