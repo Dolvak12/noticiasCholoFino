@@ -8,6 +8,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { evaluatePublicationPolicy } from '@cholofino/shared';
 import { loadPublishedIndexEntries } from './editorial/gate.js';
+import { composeSocialCaption } from './publish/fbPublisher.js';
 
 const require = createRequire(import.meta.url);
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -442,9 +443,15 @@ async function main() {
   }
 
   const imgBytes = readFileSync(cardPath);
+  const pulseCaption = composeSocialCaption(
+    prompt.caption,
+    `${siteUrl}/cuenca-hoy/`,
+    prompt.hashtags,
+    prompt.topic
+  );
   const form = new FormData();
   form.append('source', new Blob([imgBytes], { type: 'image/jpeg' }), 'pulso-cuenca.jpg');
-  form.append('caption', `${prompt.caption}\n\n${prompt.hashtags}`);
+  form.append('caption', pulseCaption);
   form.append('access_token', pageToken);
 
   const photoRes = await fetch(
@@ -461,7 +468,7 @@ async function main() {
     const commentForm = new URLSearchParams();
     commentForm.set(
       'message',
-      `Revisa el tablero de vías, agua y luz de Cuenca hoy aquí: ${siteUrl}/cuenca-hoy/ — también puedes enviarnos tu foto o reporte por Messenger o Telegram.`
+      `📍 Revisa el tablero de vías, agua y luz de Cuenca hoy y más noticias en: ${siteUrl}/cuenca-hoy/ — también puedes enviarnos tu foto o reporte por Messenger o Telegram.`
     );
     commentForm.set('access_token', pageToken);
     await fetch(

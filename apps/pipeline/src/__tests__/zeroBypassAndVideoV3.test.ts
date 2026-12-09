@@ -16,7 +16,9 @@ import {
   buildPauseAlignedSegments,
   CHOLOFINO_OUTRO_TEXT,
   CHOLOFINO_OUTRO_VARIANTS,
+  cleanNarrationForTts,
   parseSilenceDetectLog,
+  splitBodyAndOutro,
 } from '../media/videoGenerator.js';
 import { verifyImageRelevanceWithVision } from '../media/visionQa.js';
 import { isWeatherOrInfraEmergency } from '../media/visualResolver.js';
@@ -238,12 +240,25 @@ describe('Zero-Bypass Image Funnel & Video Engine v3 Upgrades', () => {
     assert.equal(CHOLOFINO_OUTRO_TEXT.toLowerCase().includes('primer comentario'), false);
     assert.ok(
       CHOLOFINO_OUTRO_VARIANTS.every(
-        (v) => !/comentario/i.test(v) && /enlace|descripci/i.test(v)
+        (v) =>
+          !/comentario/i.test(v) &&
+          /cholofino/i.test(v) &&
+          /p[aá]gina\s+web/i.test(v) &&
+          !/\p{Extended_Pictographic}/u.test(v)
       )
     );
 
+    const strippedOutro = splitBodyAndOutro(
+      'ETAPA EP reporta cierre preventivo en Ricaurte durante seis horas hoy. Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.'
+    );
+    assert.equal(
+      strippedOutro.bodyNarration,
+      'ETAPA EP reporta cierre preventivo en Ricaurte durante seis horas hoy.'
+    );
+    assert.equal(/\p{Extended_Pictographic}/u.test(cleanNarrationForTts('🚨⚡ Alerta vial en Molleturo 💧')), false);
+
     const vgSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
-    assert.ok(vgSrc.includes('outro-v3-') || vgSrc.includes('outro-v2-'));
+    assert.ok(vgSrc.includes('outro-v4-'));
     assert.ok(vgSrc.includes('centerDataCard'));
     assert.equal(vgSrc.includes("resolve(ASSETS_DIR, `outro-cholofino-"), false);
   });

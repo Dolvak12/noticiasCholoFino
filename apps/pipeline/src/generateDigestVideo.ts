@@ -248,7 +248,7 @@ async function main() {
     `Cuenca en sesenta segundos. Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
     `Dos: ${top3[1].title}. ${firstSentence(top3[1].summary)}`,
     `Tres: ${top3[2].title}. ${firstSentence(top3[2].summary)}`,
-    'Esto fue Cholofino Noticias Cuenca. Lee las notas completas en el enlace.',
+    'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.',
   ];
 
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
@@ -613,7 +613,7 @@ async function main() {
                 fontSize: '24px',
                 fontWeight: 700,
               },
-              children: 'NOTAS COMPLETAS EN EL PRIMER COMENTARIO',
+              children: 'MÁS NOTICIAS EN NUESTRA PÁGINA WEB',
             },
           },
         ],
@@ -658,11 +658,11 @@ async function main() {
         videoPath: outMp4Path,
         title: `Cuenca en 60 segundos · Resumen diario (${todayStr})`,
         description: [
-          'Las 3 noticias clave de Cuenca y Ecuador en un minuto:',
-          `1) ${top3[0].title}`,
-          `2) ${top3[1].title}`,
-          `3) ${top3[2].title}`,
-          'Resumen informativo de Cholofino Noticias Cuenca.',
+          '🌙 Las 3 noticias clave de Cuenca y Ecuador hoy:',
+          `1️⃣ ${top3[0].title}`,
+          `2️⃣ ${top3[1].title}`,
+          `3️⃣ ${top3[2].title}`,
+          '📰 Resumen diario de Cholofino Noticias Cuenca.',
         ].join('\n'),
         articleUrl: `${(process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '')}/resumen-diario/`,
         tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],

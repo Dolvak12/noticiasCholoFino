@@ -16,6 +16,8 @@ services:
       FB_MAX_DAILY_POSTS: "${FB_MAX_DAILY_POSTS:-5}"
       FB_MIN_POST_GAP_MINUTES: "${FB_MIN_POST_GAP_MINUTES:-120}"
       QUIET_UNTIL_HOUR: "${QUIET_UNTIL_HOUR:-6}"
+      VIDEO_ENGINE: "${VIDEO_ENGINE:-editorial}"
+      FB_COMMENT_ONLY_LINK: "${FB_COMMENT_ONLY_LINK:-false}"
     volumes:
       - cholofino-out:/app/apps/pipeline/out
 
