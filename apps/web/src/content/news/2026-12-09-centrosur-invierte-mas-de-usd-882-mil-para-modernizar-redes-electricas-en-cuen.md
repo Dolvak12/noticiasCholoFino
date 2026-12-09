@@ -30,6 +30,8 @@ factBox:
     value: Más de 2.700 abonados
 citizenImpact: Los habitantes y conductores de Cuenca, Gualaceo y parroquias como Tarqui o Cumbe deben transitar con precaución en las zonas donde opera el personal técnico de Centrosur para la instalación de postes y redes eléctricas.
 imageCredit: "Foto institucional: Empresa Eléctrica Centrosur"
+fbPublished: true
+fbPostId: 1540779625777323_122110134747564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen.mp3
 tags:
   - centrosur

@@ -1688,10 +1688,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-story.jpg",
     "id": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T16:51:09.996Z",
-    "updatedAt": "2026-12-09T16:51:09.996Z"
+    "updatedAt": "2026-12-09T17:41:01.861Z",
+    "postId": "1540779625777323_122110134747564475",
+    "commentId": "122110134747564475_2041818636774267",
+    "storyId": "1646621510596359"
   },
   {
     "slug": "2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a",
