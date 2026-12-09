@@ -30,6 +30,8 @@ factBox:
     value: Gabriel González
 citizenImpact: Los aficionados que asistan al estadio Alejandro Serrano Aguilar en Cuenca deben planificar sus traslados con anticipación debido al operativo de tránsito previsto en las inmediaciones para este jueves por la noche.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Qenknorojo, CC BY-SA 4.0) · Fuente informativa: StudioFútbol Ecuador"
+fbPublished: true
+fbPostId: 1540779625777323_122109753123564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca.mp3
 tags:
   - cuenca

@@ -591,10 +591,11 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
     "id": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "status": "posted_needs_comment",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-09T03:08:13.493Z"
+    "updatedAt": "2026-12-09T04:48:56.093Z",
+    "lastError": "expired-over-36h"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -1385,9 +1386,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-story.jpg",
     "id": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T04:48:35.375Z",
-    "updatedAt": "2026-12-09T04:48:35.375Z"
+    "updatedAt": "2026-12-09T04:52:42.279Z",
+    "postId": "1540779625777323_122109753123564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "1531135838836164"
   }
 ]
