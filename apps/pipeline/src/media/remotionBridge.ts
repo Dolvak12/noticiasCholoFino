@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { buildDynamicAudioMixFilterGraph, type VideoBrandMemory } from './videoDirector.js';
 
-export type VideoEngineMode = 'legacy' | 'remotion';
+export type VideoEngineMode = 'legacy' | 'editorial' | 'remotion';
 
 export interface RemotionLowerThird {
   name: string;
@@ -36,7 +36,11 @@ export interface RemotionNewsReelProps {
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {
   const norm = (raw ?? process.env.VIDEO_ENGINE ?? 'legacy').trim().toLowerCase();
-  return norm === 'remotion' ? 'remotion' : 'legacy';
+  if (norm === 'remotion') return 'remotion';
+  if (norm === 'editorial' || norm === 'editorial-lite' || norm === 'lite') {
+    return 'editorial';
+  }
+  return 'legacy';
 }
 
 export function extractNumericStatForReel(input: {
@@ -236,12 +240,13 @@ export async function prepareSceneImageForRemotion(input: {
 
   let pipeline = sharp(input.sourcePath);
   if (input.cropTopMapHeader && h > 400) {
-    const topCrop = Math.round(h * 0.19);
+    const topCrop = Math.round(h * 0.24);
+    const bottomCrop = Math.round(h * 0.06);
     pipeline = pipeline.extract({
       left: 0,
       top: topCrop,
       width: w,
-      height: Math.max(200, h - topCrop),
+      height: Math.max(200, h - topCrop - bottomCrop),
     });
   }
 

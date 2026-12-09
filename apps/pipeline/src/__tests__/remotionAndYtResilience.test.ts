@@ -9,6 +9,12 @@ import {
   CUENCA_RESEARCH_DOMAINS,
 } from '../ingest/tavilyClient.js';
 import {
+  buildCaptionTimeline,
+  formatConcatManifest,
+  groupEditorialCaptions,
+  parseEditorialBigNumber,
+} from '../media/editorialLiteRenderer.js';
+import {
   buildNewsReelProps,
   extractNumericStatForReel,
   resolveVideoEngine,
@@ -31,6 +37,9 @@ describe('VIDEO_ENGINE & Remotion bridge', () => {
       assert.equal(resolveVideoEngine(), 'legacy');
       assert.equal(resolveVideoEngine(''), 'legacy');
       assert.equal(resolveVideoEngine('other'), 'legacy');
+      assert.equal(resolveVideoEngine('editorial'), 'editorial');
+      assert.equal(resolveVideoEngine('editorial-lite'), 'editorial');
+      assert.equal(resolveVideoEngine('lite'), 'editorial');
       assert.equal(resolveVideoEngine('remotion'), 'remotion');
       assert.equal(resolveVideoEngine(' REMOTION '), 'remotion');
     } finally {
@@ -87,6 +96,34 @@ describe('VIDEO_ENGINE & Remotion bridge', () => {
       factBox: [{ label: 'Plazo de emergencia', value: '60 días' }],
     });
     assert.ok(stat?.bigNumber.toLowerCase().includes('60 días'));
+  });
+
+  it('construye línea de tiempo de subtítulos editorial-lite sin huecos ni deriva y manifiesto concat válido', () => {
+    const parsed = parseEditorialBigNumber('48 muertes', 'Total en 2026');
+    assert.equal(parsed?.target, 48);
+    assert.equal(parsed?.label, 'Total en 2026');
+
+    const chunks = groupEditorialCaptions([
+      { word: 'Cuenca', start: 0.2, end: 0.6 },
+      { word: 'actúa', start: 0.65, end: 1.0 },
+      { word: 'hoy.', start: 1.05, end: 1.45 },
+      { word: 'Alerta', start: 2.3, end: 2.8 },
+    ]);
+    assert.equal(chunks.length, 2);
+
+    const timeline = buildCaptionTimeline(chunks, 5.0);
+    assert.ok(timeline.length >= 4);
+    assert.equal(timeline[0]?.startSec, 0);
+    assert.equal(timeline[timeline.length - 1]?.endSec, 5.0);
+    const totalSum = timeline.reduce((acc, seg) => Number((acc + seg.durationSec).toFixed(3)), 0);
+    assert.equal(totalSum, 5.0);
+
+    const manifest = formatConcatManifest([
+      { file: 'ed_cap_blank.png', durationSec: 0.2 },
+      { file: 'ed_cap_000_00.png', durationSec: 0.45 },
+    ]);
+    assert.ok(manifest.startsWith('ffconcat version 1.0\n'));
+    assert.ok(manifest.trimEnd().endsWith("file 'ed_cap_000_00.png'"));
   });
 });
 

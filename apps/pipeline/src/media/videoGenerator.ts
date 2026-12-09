@@ -13,6 +13,7 @@ import {
   buildSmartVisualQueries,
   extractSpecificEcuadorLocation,
 } from './visualResolver.js';
+import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
 import {
   buildNewsReelProps,
   mixVoiceAndBedToMp3,
@@ -2845,7 +2846,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
   const videoEngine = resolveVideoEngine();
-  if (videoEngine === 'remotion') {
+  if (videoEngine === 'remotion' || videoEngine === 'editorial') {
     const rawRealPhotos = Array.from(
       new Set(
         [input.primaryPhotoPath, input.secondaryPhotoPath, input.tertiaryPhotoPath, photo1, photo2, photo3].filter(
@@ -2854,7 +2855,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       )
     );
     const chosenSources = rawRealPhotos.length > 0 ? rawRealPhotos : [photo1];
-    const remotionPhotos: string[] = [];
+    const scenePhotos: string[] = [];
     for (let idx = 0; idx < chosenSources.length; idx++) {
       const srcPath = chosenSources[idx]!;
       const dstPath = resolve(workDir, `remotion_scene_${idx}.jpg`);
@@ -2865,16 +2866,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         outPath: dstPath,
         cropTopMapHeader: cropHeader,
       });
-      remotionPhotos.push(dstPath);
+      scenePhotos.push(dstPath);
     }
 
-    const totalRemotionDuration = Math.max(8, Number((outroStart + outroDuration + 0.5).toFixed(2)));
-    const remotionAudioPath = resolve(workDir, 'remotion-audio.mp3');
+    const totalEditorialDuration = Math.max(8, Number((outroStart + outroDuration + 0.5).toFixed(2)));
+    const mixedAudioPath = resolve(workDir, 'remotion-audio.mp3');
     mixVoiceAndBedToMp3({
       voicePath: combinedVoiceFile,
       musicBedPath,
-      totalDurationSec: totalRemotionDuration,
-      outAudioPath: remotionAudioPath,
+      totalDurationSec: totalEditorialDuration,
+      outAudioPath: mixedAudioPath,
       audioConfig: beatPlan.audio,
     });
 
@@ -2888,24 +2889,33 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       featuredPerson: input.featuredPerson,
       keyPoints: input.keyPoints,
       factBox: input.factBox,
-      photoPaths: remotionPhotos,
-      totalDurationSec: totalRemotionDuration,
+      photoPaths: scenePhotos,
+      totalDurationSec: totalEditorialDuration,
       bodyNarration,
       outroNarration,
       bodyDurationSec: bodyDuration,
       outroStartSec: outroStart,
       outroDurationSec: outroDuration,
       bodyWordTimings: bodyWordTimings || undefined,
-      mixedAudioPath: remotionAudioPath,
+      mixedAudioPath,
     });
 
-    const renderRes = await renderNewsReelViaRemotion({
-      repoRoot: input.repoRoot,
-      props: reelProps,
-      outMp4Path,
-    });
+    const renderRes =
+      videoEngine === 'remotion'
+        ? await renderNewsReelViaRemotion({
+            repoRoot: input.repoRoot,
+            props: reelProps,
+            outMp4Path,
+          })
+        : await renderNewsReelEditorialLite({
+            props: reelProps,
+            workDir,
+            outMp4Path,
+            fonts,
+          });
+    const engineLabel = videoEngine === 'remotion' ? 'Remotion' : 'Editorial-Lite';
     console.log(
-      `[Remotion] Render listo en ${(renderRes.renderMs / 1000).toFixed(1)}s (${renderRes.durationInFrames} frames): ${outMp4Path}`
+      `[${engineLabel}] Render listo en ${(renderRes.renderMs / 1000).toFixed(1)}s: ${outMp4Path}`
     );
 
     try {
@@ -2916,10 +2926,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
     return {
       videoAbsolutePath: outMp4Path,
-      durationSeconds: totalRemotionDuration,
+      durationSeconds: totalEditorialDuration,
       voice: usedVoiceLabel,
       qaStatus: 'skipped',
-      qaNote: `remotion render ${(renderRes.renderMs / 1000).toFixed(1)}s`,
+      qaNote: `${videoEngine === 'remotion' ? 'remotion' : 'editorial-lite'} render ${(renderRes.renderMs / 1000).toFixed(1)}s`,
     };
   }
 
