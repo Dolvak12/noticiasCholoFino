@@ -14,7 +14,11 @@ import {
   resolveVideoEngine,
 } from '../media/remotionBridge.js';
 import { isFullNewscastTitle, isStandaloneNewsVideoTitle } from '../runYoutubeWatch.js';
-import { buildFirstCommentText } from '../publish/fbPublisher.js';
+import {
+  buildFirstCommentText,
+  normalizeResolvedPostId,
+  postFacebookCommentWithRetry,
+} from '../publish/fbPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
@@ -126,6 +130,65 @@ describe('Fuentes verificadas y resiliencia YouTube', () => {
     const text = buildFirstCommentText('Emergencia en Cuenca', url);
     assert.ok(text.includes(url));
     assert.ok(text.split('\n').length === 2);
+  });
+
+  it('normaliza post_id con prefijo de página sin duplicar', () => {
+    assert.equal(
+      normalizeResolvedPostId('122109525981564475', '1540779625777323'),
+      '1540779625777323_122109525981564475'
+    );
+    assert.equal(
+      normalizeResolvedPostId('1540779625777323_122109525981564475', '1540779625777323'),
+      '1540779625777323_122109525981564475'
+    );
+    assert.equal(normalizeResolvedPostId('122109525981564475'), '122109525981564475');
+  });
+
+  it('resuelve {pageId}_{post_id} en Reels cuando POST /comments responde 403 (#200) o 400 (#100)', async () => {
+    const origFetch = globalThis.fetch;
+    const prevPageId = process.env.FB_PAGE_ID;
+    const prevPageToken = process.env.FB_PAGE_TOKEN;
+    try {
+      process.env.FB_PAGE_ID = '1540779625777323';
+      process.env.FB_PAGE_TOKEN = 'dummy-page-token';
+
+      for (const failStatus of [403, 400] as const) {
+        const calls: string[] = [];
+        globalThis.fetch = (async (input: string | URL | Request) => {
+          const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+          calls.push(url);
+          if (url.includes('/1140664455424081/comments')) {
+            const payload =
+              failStatus === 403
+                ? { error: { code: 200, message: '(#200) Requires pages_read_user_content' } }
+                : { error: { code: 100, message: 'Unsupported post request' } };
+            return new Response(JSON.stringify(payload), { status: failStatus });
+          }
+          if (url.includes('/1140664455424081?fields=post_id')) {
+            return new Response(JSON.stringify({ post_id: '122109525981564475' }), { status: 200 });
+          }
+          if (url.includes('/1540779625777323_122109525981564475/comments')) {
+            return new Response(JSON.stringify({ id: 'comment_ok_1' }), { status: 200 });
+          }
+          return new Response(JSON.stringify({ error: { message: 'unexpected url' } }), { status: 500 });
+        }) as typeof fetch;
+
+        const res = await postFacebookCommentWithRetry('1140664455424081', 'Nota completa', {
+          initialDelayMs: 0,
+          maxAttempts: 2,
+        });
+        assert.equal(res.ok, true);
+        assert.equal(res.commentId, 'comment_ok_1');
+        assert.equal(calls.length, 3);
+        assert.ok(calls[2]?.includes('/1540779625777323_122109525981564475/comments'));
+      }
+    } finally {
+      globalThis.fetch = origFetch;
+      if (prevPageId === undefined) delete process.env.FB_PAGE_ID;
+      else process.env.FB_PAGE_ID = prevPageId;
+      if (prevPageToken === undefined) delete process.env.FB_PAGE_TOKEN;
+      else process.env.FB_PAGE_TOKEN = prevPageToken;
+    }
   });
 
   it('distingue emisiones completas de clips noticiosos individuales para el puente RSS->Tavily', () => {
