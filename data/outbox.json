@@ -1592,8 +1592,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-09T19:02:58.973Z",
-    "lastError": "cooldown-local-82m"
+    "updatedAt": "2026-12-09T20:08:39.783Z",
+    "lastError": "fb-daily-cap-8/5"
   },
   {
     "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
@@ -1726,7 +1726,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T17:37:30.014Z",
-    "updatedAt": "2026-12-09T19:02:58.780Z",
-    "lastError": "cooldown-local-81.9m"
+    "updatedAt": "2026-12-09T20:08:39.687Z",
+    "lastError": "fb-daily-cap-8/5"
   }
 ]
