@@ -32,6 +32,8 @@ citizenImpact: Se aconseja a quienes transitan por la avenida Ordóñez Lasso co
 locationLabel: Avenida Ordoñez Lasso, Los Ramales
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-map.webp
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122110033233564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e.mp3
 tags:
   - cuenca

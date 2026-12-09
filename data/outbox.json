@@ -1522,9 +1522,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e-story.jpg",
     "id": "2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T13:49:04.132Z",
-    "updatedAt": "2026-12-09T13:49:04.132Z"
+    "updatedAt": "2026-12-09T13:53:11.105Z",
+    "postId": "1540779625777323_122110033233564475",
+    "commentId": "122110033233564475_2214111579213228",
+    "storyId": "2899696870405112"
   }
 ]
