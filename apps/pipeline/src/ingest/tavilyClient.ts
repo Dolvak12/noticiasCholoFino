@@ -23,6 +23,11 @@ export const CUENCA_RESEARCH_DOMAINS = [
   'emov.gob.ec',
   'centrosur.gob.ec',
   'emac.gob.ec',
+  'gualaceo.gob.ec',
+  'paute.gob.ec',
+  'farmasol.gob.ec',
+  'inamhi.gob.ec',
+  'cronica.com.ec',
   'primicias.ec',
   'eluniverso.com',
   'elcomercio.com',
@@ -44,6 +49,9 @@ export const CUENCA_DISCOVERY_DOMAINS = [
   'cuenca.gob.ec',
   'etapa.net.ec',
   'emac.gob.ec',
+  'gualaceo.gob.ec',
+  'paute.gob.ec',
+  'farmasol.gob.ec',
 ] as const;
 
 const AGGREGATOR_HOSTS_RE = /(?:^|\.)(?:bing\.com|news\.google\.com|google\.com|msn\.com|yahoo\.com)$/i;

@@ -98,6 +98,8 @@ export async function postFacebookCommentWithRetry(
     await new Promise((r) => setTimeout(r, initialDelayMs));
   }
 
+  let currentTargetId = targetId;
+  let resolvedPostIdFallback = false;
   let lastError = 'unknown';
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -106,7 +108,7 @@ export async function postFacebookCommentWithRetry(
       commentForm.set('access_token', pageToken);
 
       const res = await fetch(
-        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(targetId)}/comments`,
+        `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(currentTargetId)}/comments`,
         { method: 'POST', signal: AbortSignal.timeout(12000), body: commentForm }
       );
       if (res.ok) {
@@ -120,17 +122,41 @@ export async function postFacebookCommentWithRetry(
         /#200|pages_read_user_content|pages_manage_engagement/i.test(errBody)
       ) {
         console.warn(
-          `[Facebook Comentario] Permiso pages_read_user_content/pages_manage_engagement faltante en FB_PAGE_TOKEN; omitiendo reintentos en ${targetId}.`
+          `[Facebook Comentario] Permiso pages_read_user_content/pages_manage_engagement faltante en FB_PAGE_TOKEN; omitiendo reintentos en ${currentTargetId}.`
         );
         return { ok: false, permissionDenied: true, lastError };
       }
+      if (
+        res.status === 400 &&
+        !resolvedPostIdFallback &&
+        /#100|Unsupported post request/i.test(errBody)
+      ) {
+        resolvedPostIdFallback = true;
+        try {
+          const metaRes = await fetch(
+            `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(currentTargetId)}?fields=post_id&access_token=${encodeURIComponent(pageToken)}`,
+            { signal: AbortSignal.timeout(8000) }
+          );
+          if (metaRes.ok) {
+            const metaJson = (await metaRes.json()) as { post_id?: string };
+            if (metaJson.post_id && metaJson.post_id !== currentTargetId) {
+              console.log(
+                `[Facebook Comentario] Resolviendo ${currentTargetId} -> post_id=${metaJson.post_id} para reintento.`
+              );
+              currentTargetId = metaJson.post_id;
+            }
+          }
+        } catch {
+          // Seguir con los reintentos normales sobre targetId original
+        }
+      }
       console.warn(
-        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} falló en ${targetId}: ${lastError}`
+        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} falló en ${currentTargetId}: ${lastError}`
       );
     } catch (err) {
       lastError = (err as Error).message;
       console.warn(
-        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} error de red en ${targetId}: ${lastError}`
+        `[Facebook Comentario] Intento ${attempt}/${maxAttempts} error de red en ${currentTargetId}: ${lastError}`
       );
     }
 
@@ -165,7 +191,7 @@ export async function publishToFacebookPage(
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
 
   const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
-  const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
+  const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
     return {
@@ -275,7 +301,7 @@ export async function publishCarouselToFacebookPage(
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
   const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine);
-  const commentText = `${pickNaturalCta(input.articleUrl)}\n${input.articleUrl}`;
+  const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
     return {
@@ -476,7 +502,7 @@ export async function publishVideoToFacebookPage(
     input.articleUrl,
     hashtagLine
   );
-  const commentText = `${pickNaturalCta(input.title)}\n${input.articleUrl}`;
+  const commentText = buildFirstCommentText(input.title, input.articleUrl);
 
   if (input.dryRun) {
     return {

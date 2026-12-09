@@ -14,6 +14,7 @@ import {
   resolveVideoEngine,
 } from '../media/remotionBridge.js';
 import { isFullNewscastTitle, isStandaloneNewsVideoTitle } from '../runYoutubeWatch.js';
+import { buildFirstCommentText } from '../publish/fbPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
@@ -86,16 +87,45 @@ describe('VIDEO_ENGINE & Remotion bridge', () => {
 });
 
 describe('Fuentes verificadas y resiliencia YouTube', () => {
-  it('incluye lavoz-tomebamba-rss activa, wradio-cuenca y emac-cuenca en OFFICIAL_SOURCES y Tavily', () => {
-    for (const id of ['lavoz-tomebamba-rss', 'wradio-cuenca', 'emac-cuenca']) {
+  it('incluye lavoz-tomebamba-rss activa, wradio-cuenca y emac-cuenca y las 7 fuentes nuevas en OFFICIAL_SOURCES y Tavily', () => {
+    for (const id of [
+      'lavoz-tomebamba-rss',
+      'wradio-cuenca',
+      'emac-cuenca',
+      'el-mercurio-economia',
+      'el-mercurio-cultura',
+      'municipio-gualaceo',
+      'municipio-paute',
+      'farmasol-cuenca',
+      'inamhi',
+      'cronica-loja',
+    ]) {
       const src = OFFICIAL_SOURCES.find((s) => s.id === id);
       assert.ok(src, `Falta fuente ${id}`);
       assert.equal(src.active, true, `${id} debe estar activa`);
     }
-    for (const domain of ['lavozdeltomebamba.com', 'wradio.com.ec', 'emac.gob.ec']) {
+    for (const domain of [
+      'lavozdeltomebamba.com',
+      'wradio.com.ec',
+      'emac.gob.ec',
+      'gualaceo.gob.ec',
+      'paute.gob.ec',
+      'farmasol.gob.ec',
+      'inamhi.gob.ec',
+      'cronica.com.ec',
+    ]) {
       assert.ok(CUENCA_RESEARCH_DOMAINS.includes(domain as (typeof CUENCA_RESEARCH_DOMAINS)[number]));
+    }
+    for (const domain of ['lavozdeltomebamba.com', 'wradio.com.ec', 'emac.gob.ec', 'gualaceo.gob.ec', 'paute.gob.ec', 'farmasol.gob.ec']) {
       assert.ok(CUENCA_DISCOVERY_DOMAINS.includes(domain as (typeof CUENCA_DISCOVERY_DOMAINS)[number]));
     }
+  });
+
+  it('arma buildFirstCommentText con CTA natural y enlace completo de la noticia', () => {
+    const url = 'https://cholofino-noticias.vercel.app/noticias/cuenca-ejemplo/';
+    const text = buildFirstCommentText('Emergencia en Cuenca', url);
+    assert.ok(text.includes(url));
+    assert.ok(text.split('\n').length === 2);
   });
 
   it('distingue emisiones completas de clips noticiosos individuales para el puente RSS->Tavily', () => {
