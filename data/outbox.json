@@ -1559,8 +1559,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:20:41.973Z",
-    "updatedAt": "2026-12-09T14:21:28.666Z",
-    "lastError": "cooldown-fb-31.6m"
+    "updatedAt": "2026-12-09T14:27:34.875Z",
+    "lastError": "cooldown-fb-37.7m"
   },
   {
     "slug": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
@@ -1589,6 +1589,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-09T14:27:24.229Z"
+    "updatedAt": "2026-12-09T14:28:07.347Z",
+    "lastError": "cooldown-fb-38.2m"
   }
 ]
