@@ -7,10 +7,13 @@ import { describe, it } from 'node:test';
 import { hashUrl, StateStore } from '../store/stateStore.js';
 import {
   countDispatchedFacebookTodayEc,
+  getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
   getOutboxMaxAgeMs,
   isDeferralReason,
   isTimeSensitiveAlertTitle,
+  selectOutboxDispatchOrder,
+  shouldReserveLastFacebookSlot,
   sortOutboxForDispatch,
 } from '../publish/outboxPolicy.js';
 
@@ -138,8 +141,69 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
     assert.equal(isDeferralReason('cooldown-fb-3m'), true);
     assert.equal(isDeferralReason('cooldown-local-18.5m'), true);
     assert.equal(isDeferralReason('fb-daily-cap-5/5'), true);
+    assert.equal(isDeferralReason('fb-reserved-breaking-slot-4/5'), true);
     assert.equal(isDeferralReason('waiting-vercel-200'), true);
     assert.equal(isDeferralReason('post-not-published'), false);
+
+    assert.equal(getEcuadorHour(Date.parse('2026-12-09T19:00:00.000Z')), 14);
+    assert.equal(
+      shouldReserveLastFacebookSlot({
+        dispatchedToday: 4,
+        fbMaxDaily: 5,
+        hourEc: 14,
+        isBreaking: false,
+        priorityScore: 8,
+      }),
+      true
+    );
+    assert.equal(
+      shouldReserveLastFacebookSlot({
+        dispatchedToday: 4,
+        fbMaxDaily: 5,
+        hourEc: 14,
+        isBreaking: true,
+        priorityScore: 15,
+      }),
+      false
+    );
+    assert.equal(
+      shouldReserveLastFacebookSlot({
+        dispatchedToday: 4,
+        fbMaxDaily: 5,
+        hourEc: 18,
+        isBreaking: false,
+        priorityScore: 8,
+      }),
+      false
+    );
+
+    const prioOrder = selectOutboxDispatchOrder([
+      {
+        id: 'done-carousel',
+        status: 'done',
+        mode: 'carousel',
+        createdAt: '2026-12-09T12:00:00Z',
+        updatedAt: '2026-12-09T12:05:00Z',
+      },
+      {
+        id: 'routine-video',
+        status: 'pending',
+        mode: 'video',
+        priorityScore: 7,
+        isBreaking: false,
+        createdAt: '2026-12-09T14:30:00Z',
+      },
+      {
+        id: 'breaking-alert',
+        status: 'pending',
+        mode: 'carousel',
+        priorityScore: 15,
+        isBreaking: true,
+        createdAt: '2026-12-09T14:20:00Z',
+      },
+    ]);
+    assert.equal(prioOrder[0].id, 'breaking-alert');
+    assert.equal(prioOrder[1].id, 'routine-video');
 
     const refNow = Date.parse('2026-12-09T19:00:00.000Z');
     assert.equal(

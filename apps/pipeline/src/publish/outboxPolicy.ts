@@ -26,6 +26,7 @@ export function isDeferralReason(reason?: string): boolean {
     reason.startsWith('cooldown-fb-') ||
     reason.startsWith('cooldown-local-') ||
     reason.startsWith('fb-daily-cap-') ||
+    reason.startsWith('fb-reserved-breaking-slot') ||
     reason === 'waiting-vercel-200'
   );
 }
@@ -42,11 +43,18 @@ const IN_FLIGHT_STATUSES = new Set(['posted_needs_comment', 'posted_needs_story'
 const DISPATCHED_STATUSES = new Set(['done', 'posted_needs_comment', 'posted_needs_story']);
 
 /**
- * Evita inanición de videos en corridas `--limit=2` (donde el carrusel se encola 3-4 min después del video)
- * y garantiza alternancia 1:1 (Video -> Post/Carrusel -> Video) al despachar `outbox.json`.
+ * Prioritizes breaking alerts first, then higher editorial priority score, while preserving
+ * 1:1 Video/Post alternation for routine queued items so no format starves in `outbox.json`.
  */
 export function selectOutboxDispatchOrder<
-  T extends { createdAt: string; updatedAt?: string; status?: string; mode?: string },
+  T extends {
+    createdAt: string;
+    updatedAt?: string;
+    status?: string;
+    mode?: string;
+    priorityScore?: number;
+    isBreaking?: boolean;
+  },
 >(items: T[]): T[] {
   const byNewest = sortOutboxForDispatch(items);
   const inFlight: T[] = [];
@@ -64,14 +72,25 @@ export function selectOutboxDispatchOrder<
     }
   }
 
+  pending.sort((a, b) => {
+    const brk = (b.isBreaking ? 1 : 0) - (a.isBreaking ? 1 : 0);
+    if (brk !== 0) return brk;
+    const prio = (b.priorityScore ?? 0) - (a.priorityScore ?? 0);
+    if (prio !== 0) return prio;
+    return (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0);
+  });
+
   if (pending.length <= 1) {
     return [...inFlight, ...pending, ...rest];
   }
 
-  const pendingVideos = pending.filter((p) => p.mode === 'video');
-  const pendingPosts = pending.filter((p) => p.mode !== 'video');
+  const breakingPending = pending.filter((p) => p.isBreaking);
+  const routinePending = pending.filter((p) => !p.isBreaking);
+
+  const pendingVideos = routinePending.filter((p) => p.mode === 'video');
+  const pendingPosts = routinePending.filter((p) => p.mode !== 'video');
   if (pendingVideos.length === 0 || pendingPosts.length === 0) {
-    return [...inFlight, ...pending, ...rest];
+    return [...inFlight, ...breakingPending, ...routinePending, ...rest];
   }
 
   const latestDispatched = [...items]
@@ -83,11 +102,11 @@ export function selectOutboxDispatchOrder<
     })[0];
 
   const lastDispatchedWasVideo = latestDispatched?.mode === 'video';
-  const orderedPending = lastDispatchedWasVideo
+  const orderedRoutine = lastDispatchedWasVideo
     ? [...pendingPosts, ...pendingVideos]
     : [...pendingVideos, ...pendingPosts];
 
-  return [...inFlight, ...orderedPending, ...rest];
+  return [...inFlight, ...breakingPending, ...orderedRoutine, ...rest];
 }
 
 function getEcuadorDateKey(ms: number): string {
@@ -128,4 +147,35 @@ export function countDispatchedFacebookTodayEc<
     if (getEcuadorDateKey(ms) === todayEc) count++;
   }
   return count;
+}
+
+/**
+ * Returns the current hour of the day (0-23) in America/Guayaquil timezone.
+ */
+export function getEcuadorHour(nowMs = Date.now()): number {
+  const raw = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Guayaquil',
+    hour: '2-digit',
+    hour12: false,
+  }).format(new Date(nowMs));
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) ? parsed % 24 : 0;
+}
+
+/**
+ * Reserves the final daily Facebook slot prior to 18:00 ECT exclusively for breaking/viral
+ * high-impact stories (`isBreaking` or `priorityScore >= 13`) instead of burning it early on routine news.
+ */
+export function shouldReserveLastFacebookSlot(params: {
+  dispatchedToday: number;
+  fbMaxDaily: number;
+  hourEc: number;
+  isBreaking?: boolean;
+  priorityScore?: number;
+}): boolean {
+  const { dispatchedToday, fbMaxDaily, hourEc, isBreaking, priorityScore } = params;
+  if (fbMaxDaily < 3) return false;
+  if (dispatchedToday !== fbMaxDaily - 1) return false;
+  if (hourEc >= 18) return false;
+  return !isBreaking && (priorityScore ?? 0) < 13;
 }

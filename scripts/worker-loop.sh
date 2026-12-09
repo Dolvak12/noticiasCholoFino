@@ -5,7 +5,7 @@ export TZ="${TZ:-America/Guayaquil}"
 cd /app
 
 # Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:00-00:00 ECT) y silencio nocturno (00:00-06:00 ECT)
-INTERVAL="${PIPELINE_INTERVAL_SECONDS:-10800}"
+INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7200}"
 QUIET_UNTIL="${QUIET_UNTIL_HOUR:-6}"
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
@@ -147,7 +147,7 @@ while true; do
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
   echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
 
-  MAX_DAILY="${MAX_DAILY_ARTICLES:-5}"
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-8}"
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
   PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))))" 2>/dev/null || echo 0)
   RUN_LIMIT=1
@@ -253,19 +253,19 @@ while true; do
     echo "Tope diario alcanzado (${PUBLISHED_TODAY}/${MAX_DAILY}): manteniendo outbox y especiales cada ~1h (${TOTAL_SLEEP}s)."
   else
     if [ "$HOUR" -ge 6 ] && [ "$HOUR" -le 14 ]; then
-      STEP_BASE=9600
+      STEP_BASE=6600
     elif [ "$HOUR" -ge 15 ] && [ "$HOUR" -le 23 ]; then
-      STEP_BASE=10800
+      STEP_BASE=7200
     else
       STEP_BASE="$INTERVAL"
     fi
     TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))))" 2>/dev/null || echo 0)
     if [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 22 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
-      STEP_BASE=5400
-      echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~1h 30m."
+      STEP_BASE=4800
+      echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~1h 20m."
     fi
     JITTER=$((300 + RANDOM % 300))
-    MIN_WAKE="${MIN_WAKE_SECONDS:-5400}"
+    MIN_WAKE="${MIN_WAKE_SECONDS:-3600}"
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s, min_wake=${MIN_WAKE}s, hoy=${PUBLISHED_TODAY}/${MAX_DAILY}) hasta el proximo ciclo..."
   fi

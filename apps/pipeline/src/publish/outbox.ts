@@ -24,6 +24,8 @@ export interface OutboxReceipt {
   fbCardPath: string;
   storyCardPath: string;
   storyImageUrl: string;
+  priorityScore?: number;
+  isBreaking?: boolean;
   status: OutboxStatus;
   postId?: string;
   videoUrl?: string;

@@ -10,11 +10,19 @@ import {
 } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
-import { clusterRawItems, enrichCluster } from './ingest/enricher.js';
+import {
+  clusterRawItems,
+  computeClusterPriorityScore,
+  enrichCluster,
+  isBreakingHighImpactCluster,
+} from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
-import { discoverCuencaNewsViaTavily } from './ingest/tavilyClient.js';
+import {
+  discoverBreakingAndCompetitorNewsViaTavily,
+  discoverCuencaNewsViaTavily,
+} from './ingest/tavilyClient.js';
 import { existsSync, readFileSync } from 'node:fs';
 import {
   loadEditorialQueue,
@@ -121,7 +129,7 @@ async function main() {
 
   const maxDailyArticles = Math.max(
     1,
-    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '5', 10)
+    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '8', 10)
   );
   const publishedTodayEc = countPublishedTodayInIndex(loadPublishedIndexEntries(REPO_ROOT));
   if (
@@ -161,6 +169,16 @@ async function main() {
     }
   } catch (err) {
     console.warn('[Ingesta] Radar Tavily Cuenca omitido:', (err as Error).message);
+  }
+
+  try {
+    const breakingItems = await discoverBreakingAndCompetitorNewsViaTavily(REPO_ROOT);
+    if (breakingItems.length > 0) {
+      console.log(`[Ingesta] tavily-breaking-competitor: ${breakingItems.length} ítems`);
+      rawPool.push(...breakingItems);
+    }
+  } catch (err) {
+    console.warn('[Ingesta] Radar Tavily Última Hora/Competencia omitido:', (err as Error).message);
   }
 
   // Bloques de noticieros de YouTube ya transcritos por el vigía (yt-watch) entran PRIMERO.
@@ -298,6 +316,11 @@ async function main() {
     }
 
     try {
+      const clusterPriorityScore = computeClusterPriorityScore(cluster);
+      const clusterIsBreaking = isBreakingHighImpactCluster(cluster);
+      const minSocialPriority = Number.parseInt(process.env.FB_MIN_PRIORITY_SCORE || '6', 10);
+      const promoteToSocial = clusterIsBreaking || clusterPriorityScore >= minSocialPriority;
+
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
       const enrichment = await enrichCluster(cluster, llm, { repoRoot: REPO_ROOT });
 
@@ -420,8 +443,8 @@ async function main() {
         }
       }
 
-      // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video)
-      if (args.withVideo && publishedCount === 0) {
+      // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video y merece cupo social)
+      if (args.withVideo && publishedCount === 0 && promoteToSocial) {
         const activeVideoScript = resolveVideoScriptForRun(rewritten);
         try {
           const videoRes = await generateNewsVideo({
@@ -456,7 +479,7 @@ async function main() {
           generatedVideoPath = videoRes.videoAbsolutePath;
           console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
-          if (!args.skipFb && !args.deferSocial && !fbCooldownActive) {
+          if (!args.skipFb && !args.deferSocial && !fbCooldownActive && promoteToSocial) {
             const fbVid = await publishVideoToFacebookPage({
               videoPath: videoRes.videoAbsolutePath,
               title: rewritten.title,
@@ -564,7 +587,11 @@ async function main() {
       }
 
       // 8. Publicación diferida vía Outbox (espera HTTP 200 en Vercel) o publicación inmediata
-      if (!args.skipFb && args.deferSocial && !args.dryRun) {
+      if (!promoteToSocial) {
+        console.log(
+          `[Web-Only] Nota institucional (score=${clusterPriorityScore} < ${minSocialPriority}) publicada solo en Web para proteger cupo FB.`
+        );
+      } else if (!args.skipFb && args.deferSocial && !args.dryRun) {
         const storyImageUrl = offloadedMedia.storyCardImage.startsWith('http')
           ? offloadedMedia.storyCardImage
           : `${siteUrl.replace(/\/$/, '')}${offloadedMedia.storyCardImage}`;
@@ -582,13 +609,17 @@ async function main() {
           tags: rewritten.tags,
           categoryLabel,
           zone: rewritten.zone,
+          priorityScore: clusterPriorityScore,
+          isBreaking: clusterIsBreaking,
           ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
           ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
           fbCardPath: offloadedMedia.fbCardLocalPath,
           storyCardPath: offloadedMedia.storyCardLocalPath,
           storyImageUrl,
         });
-        console.log(`[Outbox] Encolado ${slug} (${outboxMode}) para publicar en FB solo tras HTTP 200 en producción.`);
+        console.log(
+          `[Outbox] Encolado ${slug} (${outboxMode}, score=${clusterPriorityScore}, breaking=${clusterIsBreaking}) para publicar en FB solo tras HTTP 200 en producción.`
+        );
       } else if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive) {
         try {
           const fbRes =
@@ -635,7 +666,7 @@ async function main() {
         }
       }
 
-      if (!args.skipFb && !args.deferSocial && !fbCooldownActive) {
+      if (!args.skipFb && !args.deferSocial && !fbCooldownActive && promoteToSocial) {
         try {
           const envDelayRaw = process.env.STORY_DELAY_SECONDS;
           const baseStoryDelay =

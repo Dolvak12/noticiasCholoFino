@@ -126,7 +126,7 @@ async function main() {
   );
 
   // 2. Portada universal Facebook Page (1640x720 = 820x360@2x):
-  // Todo contenido va estrictamente dentro de x=280..1360 e y=110..520 para lucir intacto en PC (820x312) y Móvil (640x360) sin choque de avatar.
+  // Todo contenido va en y=95..410 y x=280..1360 para lucir intacto en PC (820x312) y Móvil (640x360) sin choque con el avatar centrado.
   const backdropPath = resolve(BRAND_DIR, 'cuenca-backdrop.webp');
   const baseBuffer = existsSync(backdropPath)
     ? await sharp(backdropPath).resize(1640, 720, { fit: 'cover', position: 'center' }).png().toBuffer()
@@ -136,7 +136,6 @@ async function main() {
         .png()
         .toBuffer();
 
-  const topics = ['ACTUALIDAD', 'MOVILIDAD', 'SERVICIOS', 'ECONOMÍA'];
   const coverOverlaySvg = await satori(
     {
       type: 'div',
@@ -148,7 +147,7 @@ async function main() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          paddingBottom: '56px',
+          paddingBottom: '126px',
           backgroundImage:
             'linear-gradient(90deg, rgba(6,11,25,0.38) 0%, rgba(6,11,25,0.88) 26%, rgba(6,11,25,0.92) 50%, rgba(6,11,25,0.88) 74%, rgba(6,11,25,0.38) 100%)',
           fontFamily: 'Outfit',
@@ -322,47 +321,6 @@ async function main() {
                       maxWidth: '900px',
                     },
                     children: 'Noticias verificadas al instante · Alertas viales y pulso del Austro',
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '16px',
-                      marginTop: '2px',
-                    },
-                    children: topics.flatMap((label, idx) => [
-                      ...(idx > 0
-                        ? [
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  width: '6px',
-                                  height: '6px',
-                                  borderRadius: '3px',
-                                  backgroundColor: '#EF4444',
-                                },
-                              },
-                            },
-                          ]
-                        : []),
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontSize: '15px',
-                            fontWeight: 700,
-                            letterSpacing: '0.16em',
-                            color: '#CBD5E1',
-                          },
-                          children: label,
-                        },
-                      },
-                    ]),
                   },
                 },
               ],

@@ -116,8 +116,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     }
   });
 
-  it('allows safe incident auto-publishing by default up to 5/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
-    const tmpRoot = join(tmpdir(), `cholofino-gate-5-${Date.now()}`);
+  it('allows safe incident auto-publishing by default up to 8/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
+    const tmpRoot = join(tmpdir(), `cholofino-gate-8-${Date.now()}`);
     mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
     const prevAllow = process.env.ALLOW_AUTO_CRIME_PUBLISH;
     const prevMax = process.env.MAX_DAILY_ARTICLES;
@@ -128,13 +128,13 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       const todayEc = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(
         new Date()
       );
-      const fourToday = Array.from({ length: 4 }, (_, idx) => ({
+      const sevenToday = Array.from({ length: 7 }, (_, idx) => ({
         slug: `${todayEc}-nota-${idx + 1}`,
         publishedAt: new Date().toISOString(),
       }));
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(fourToday), 'utf-8');
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(sevenToday), 'utf-8');
 
-      const allowedFifth = await enforcePipelinePublicationPolicy({
+      const allowedEighth = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
         slug: `${todayEc}-asalto-feria-libre`,
         title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
@@ -142,8 +142,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
         sourceName: 'Policía Nacional',
         dryRun: true,
       });
-      assert.equal(allowedFifth.allowed, true);
-      assert.equal(allowedFifth.maxDaily, 5);
+      assert.equal(allowedEighth.allowed, true);
+      assert.equal(allowedEighth.maxDaily, 8);
 
       process.env.ALLOW_AUTO_CRIME_PUBLISH = 'false';
       const killedSwitch = await enforcePipelinePublicationPolicy({
@@ -158,21 +158,21 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       assert.equal(killedSwitch.reason, 'crime_review_required');
 
       delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
-      const fiveToday = [
-        ...fourToday,
-        { slug: `${todayEc}-nota-5`, publishedAt: new Date().toISOString() },
+      const eightToday = [
+        ...sevenToday,
+        { slug: `${todayEc}-nota-8`, publishedAt: new Date().toISOString() },
       ];
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(fiveToday), 'utf-8');
-      const sixthBlocked = await enforcePipelinePublicationPolicy({
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(eightToday), 'utf-8');
+      const ninthBlocked = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
-        slug: `${todayEc}-nota-6`,
+        slug: `${todayEc}-nota-9`,
         title: 'ETAPA habilita reservorio en Cuenca',
         summary: 'Obra hidrosanitaria.',
         sourceName: 'ETAPA EP',
         dryRun: false,
       });
-      assert.equal(sixthBlocked.allowed, false);
-      assert.equal(sixthBlocked.reason, 'daily_limit_reached');
+      assert.equal(ninthBlocked.allowed, false);
+      assert.equal(ninthBlocked.reason, 'daily_limit_reached');
     } finally {
       if (prevAllow === undefined) delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
       else process.env.ALLOW_AUTO_CRIME_PUBLISH = prevAllow;
@@ -182,10 +182,10 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     }
   });
 
-  it('configures ~2h40m-3h active cadence, wake floor, and 30-min empty-cycle retry in scripts/worker-loop.sh', () => {
+  it('configures ~1h50m-2h active web cadence, wake floor, and 30-min empty-cycle retry in scripts/worker-loop.sh', () => {
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('STEP_BASE=9600'));
-    assert.ok(loopSrc.includes('STEP_BASE=10800'));
+    assert.ok(loopSrc.includes('STEP_BASE=6600'));
+    assert.ok(loopSrc.includes('STEP_BASE=7200'));
     assert.ok(loopSrc.includes('STEP_BASE=1800'));
     assert.ok(loopSrc.includes('MIN_WAKE_SECONDS'));
     assert.ok(loopSrc.includes('CYCLE_PUBLISHED=1'));

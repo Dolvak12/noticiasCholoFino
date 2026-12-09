@@ -373,7 +373,7 @@ async function main() {
     indexEntries: loadPublishedIndexEntries(REPO_ROOT),
     maxDailyArticles: Math.max(
       1,
-      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '5', 10)
+      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '8', 10)
     ),
     allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true',
     forceDailyLimit: dryRun || force || process.env.FORCE_DAILY_LIMIT === 'true',

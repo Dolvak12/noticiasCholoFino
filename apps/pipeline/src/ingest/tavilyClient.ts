@@ -6,6 +6,7 @@ import type { RawNewsItem } from './rssIngestor.js';
 const TAVILY_API_BASE = 'https://api.tavily.com';
 const DEFAULT_DAILY_CREDIT_BUDGET = 28; // ~840 créditos/mes (< 1.000 del plan gratuito)
 const DEFAULT_DISCOVERY_TTL_MS = 3 * 60 * 60 * 1000; // Máx. 1 consulta de radar cada 3h (~6/día)
+const DEFAULT_BREAKING_TTL_MS = 2 * 60 * 60 * 1000; // Radar de última hora y competencia cada 2h
 
 export const CUENCA_RESEARCH_DOMAINS = [
   'unsion.tv',
@@ -13,6 +14,9 @@ export const CUENCA_RESEARCH_DOMAINS = [
   'teleamazonas.com',
   'ecuavisa.com',
   'elmercurio.com.ec',
+  'extra.ec',
+  'expreso.ec',
+  'metroecuador.com.ec',
   'lavozdeltomebamba.com',
   'wradio.com.ec',
   'elnuevotiempo.com',
@@ -35,6 +39,27 @@ export const CUENCA_RESEARCH_DOMAINS = [
   'ecu911.gob.ec',
   'policia.gob.ec',
 ] as const;
+
+export const CUENCA_BREAKING_DOMAINS = [
+  'elmercurio.com.ec',
+  'extra.ec',
+  'lavozdeltomebamba.com',
+  'wradio.com.ec',
+  'unsion.tv',
+  'telerama.ec',
+  'codigocuenca.com',
+  'ecuavisa.com',
+  'teleamazonas.com',
+  'primicias.ec',
+  'eluniverso.com',
+  'elcomercio.com',
+  'metroecuador.com.ec',
+  'expreso.ec',
+  'elnuevotiempo.com',
+] as const;
+
+export const COMPETITOR_SOCIAL_HANDLES_RE =
+  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca)\//i;
 
 export const CUENCA_DISCOVERY_DOMAINS = [
   'unsion.tv',
@@ -91,6 +116,10 @@ function getBudgetPath(repoRoot: string): string {
 
 function getDiscoveryCachePath(repoRoot: string): string {
   return resolve(repoRoot, 'apps/pipeline/out/tavily-discovery-cache.json');
+}
+
+function getBreakingCachePath(repoRoot: string): string {
+  return resolve(repoRoot, 'apps/pipeline/out/tavily-breaking-cache.json');
 }
 
 function getApiKey(): string {
@@ -162,13 +191,27 @@ function recordTavilySpend(
 
 export function inferSourceNameFromUrl(urlStr: string): string {
   try {
-    const host = new URL(urlStr).hostname.toLowerCase().replace(/^www\./, '');
+    const parsed = new URL(urlStr);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'tiktok.com') {
+      const handleMatch = parsed.pathname.match(/^\/@([a-z0-9._-]+)/i);
+      const handle = handleMatch?.[1]?.toLowerCase();
+      if (handle === 'cuenca360ec') return 'Cuenca 360 (Radar Social)';
+      if (handle) return `@${handleMatch![1]} (Radar Social)`;
+      return 'TikTok (Radar Social)';
+    }
     const known: Record<string, string> = {
       'unsion.tv': 'Unsión TV Cuenca',
       'telerama.ec': 'Telerama Digital',
       'teleamazonas.com': 'Teleamazonas',
       'ecuavisa.com': 'Ecuavisa',
       'elmercurio.com.ec': 'Diario El Mercurio (Cuenca)',
+      'extra.ec': 'Diario Extra Ecuador',
+      'expreso.ec': 'Diario Expreso',
+      'metroecuador.com.ec': 'Metro Ecuador',
+      'lavozdeltomebamba.com': 'Radio La Voz del Tomebamba',
+      'wradio.com.ec': 'W Radio Cuenca',
+      'elnuevotiempo.com': 'Diario El Nuevo Tiempo',
       'codigocuenca.com': 'Código Cuenca',
       'cuenca.gob.ec': 'Alcaldía de Cuenca',
       'azuay.gob.ec': 'Prefectura del Azuay',
@@ -421,6 +464,151 @@ export async function discoverCuencaNewsViaTavily(
       publishedAt,
       rawSummary: hit.content.slice(0, 1400),
       publisherLabel: `${hit.sourceName} (Radar Tavily Cuenca)`,
+    });
+  }
+
+  try {
+    mkdirSync(dirname(cachePath), { recursive: true });
+    writeFileSync(
+      cachePath,
+      JSON.stringify({ fetchedAt: now.toISOString(), items } satisfies TavilyDiscoveryCache, null, 2) +
+        '\n',
+      'utf-8'
+    );
+  } catch {
+    // Continuar sin caché
+  }
+
+  return items;
+}
+
+function extractCleanSocialTitle(rawTitle: string, content: string): string {
+  const genericSocialTitleRe = /^(?:.+\s+on\s+tiktok|tiktok(?:\s*-\s*make your day)?|cuenca\s*360)$/i;
+  const trimmedTitle = sanitizeText(rawTitle).trim();
+  if (trimmedTitle.length >= 24 && !genericSocialTitleRe.test(trimmedTitle)) {
+    return trimmedTitle.slice(0, 125);
+  }
+  const cleaned = sanitizeText(content)
+    .replace(/^.{1,45}\bon\s+tiktok\b[:\s-]*/i, '')
+    .replace(/\b(?:tiktok\s+log\s+in|log\s+in|search|for\s+you|explore|following|upload|profile|see\s+translation)\b/gi, ' ')
+    .replace(/\b(?:image|audio)\s+\d+:?\s*/gi, ' ')
+    .replace(/\[\.\.\.\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (cleaned.length >= 24) {
+    const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || cleaned;
+    const picked = firstSentence.length >= 24 && firstSentence.length <= 125 ? firstSentence : cleaned;
+    if (picked.length <= 120) return picked;
+    const cut = picked.slice(0, 120);
+    const space = cut.lastIndexOf(' ');
+    return (space > 60 ? cut.slice(0, space) : cut).trim();
+  }
+  return trimmedTitle || 'Reporte ciudadano Cuenca';
+}
+
+/**
+ * Radar de última hora (robos, asesinatos, EMOV, operativos, gobierno) + monitoreo pasivo
+ * de competidores locales en redes abiertas (`Cuenca 360`, medios locales) vía Tavily (caché 2h).
+ * Nota legal/copyright: NUNCA extrae videos/miniaturas de terceros (`imageUrl: undefined`);
+ * solo captura el tema para contrastarlo con medios/entidades antes de redactar.
+ */
+export async function discoverBreakingAndCompetitorNewsViaTavily(
+  repoRoot: string,
+  options: { ttlMs?: number; now?: Date } = {}
+): Promise<RawNewsItem[]> {
+  if (!isTavilyConfigured()) return [];
+
+  const now = options.now || new Date();
+  const ttlMs = options.ttlMs ?? DEFAULT_BREAKING_TTL_MS;
+  const cachePath = getBreakingCachePath(repoRoot);
+
+  if (existsSync(cachePath)) {
+    try {
+      const cached = JSON.parse(readFileSync(cachePath, 'utf-8')) as Partial<TavilyDiscoveryCache>;
+      const fetchedMs = Date.parse(String(cached.fetchedAt || ''));
+      if (
+        Number.isFinite(fetchedMs) &&
+        now.getTime() - fetchedMs < ttlMs &&
+        Array.isArray(cached.items)
+      ) {
+        return cached.items;
+      }
+    } catch {
+      // Ignorar caché corrupto
+    }
+  }
+
+  const breakingHits = await tavilySearchNews(repoRoot, {
+    query: 'Cuenca Azuay última hora robo asalto asesinato operativo policía EMOV accidente gobierno',
+    includeDomains: CUENCA_BREAKING_DOMAINS,
+    maxResults: 8,
+    timeRange: 'day',
+    topic: 'news',
+  });
+
+  const socialHits = canSpendTavilyCredits(repoRoot, 1, now)
+    ? await tavilySearchNews(repoRoot, {
+        query: 'Cuenca Azuay "Cuenca 360" OR cuenca360ec EMOV robo operativo accidente',
+        includeDomains: ['tiktok.com'],
+        maxResults: 6,
+        timeRange: 'day',
+        topic: 'general',
+      })
+    : [];
+
+  const items: RawNewsItem[] = [];
+  const seenUrls = new Set<string>();
+  const pushUnique = (item: RawNewsItem) => {
+    const normUrl = item.link.trim().replace(/\/+$/, '').toLowerCase();
+    if (!normUrl || seenUrls.has(normUrl)) return;
+    seenUrls.add(normUrl);
+    items.push(item);
+  };
+
+  for (const hit of breakingHits) {
+    const combined = `${hit.title} ${hit.content.slice(0, 450)}`;
+    if (!CUENCA_AUSTRO_SIGNAL_RE.test(combined)) continue;
+
+    const pubMs = hit.publishedDate ? Date.parse(hit.publishedDate) : Number.NaN;
+    const publishedAt = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : now.toISOString();
+    const isOfficial = isOfficialEcuadorDomain(hit.url);
+
+    pushUnique({
+      sourceId: 'tavily-breaking-radar',
+      sourceName: hit.sourceName,
+      sourceType: isOfficial ? 'official' : 'verified-media',
+      defaultCategory: 'actualidad',
+      defaultZone: 'Cuenca',
+      title: hit.title,
+      link: hit.url,
+      publishedAt,
+      rawSummary: hit.content.slice(0, 1400),
+      publisherLabel: `${hit.sourceName} (Radar Última Hora)`,
+    });
+  }
+
+  for (const hit of socialHits) {
+    if (/tiktok\.com\/(?:tag|discover|music|explore)\b/i.test(hit.url)) continue;
+    const combined = `${hit.title} ${hit.content.slice(0, 500)}`;
+    const matchesCompetitorOrLocal =
+      COMPETITOR_SOCIAL_HANDLES_RE.test(hit.url) || CUENCA_AUSTRO_SIGNAL_RE.test(combined);
+    if (!matchesCompetitorOrLocal || !CUENCA_AUSTRO_SIGNAL_RE.test(combined)) continue;
+
+    const pubMs = hit.publishedDate ? Date.parse(hit.publishedDate) : Number.NaN;
+    const publishedAt = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : now.toISOString();
+
+    pushUnique({
+      sourceId: 'tavily-competitor-social',
+      sourceName: hit.sourceName,
+      sourceType: 'verified-media',
+      defaultCategory: 'actualidad',
+      defaultZone: 'Cuenca',
+      title: extractCleanSocialTitle(hit.title, hit.content),
+      link: hit.url,
+      publishedAt,
+      rawSummary: hit.content.slice(0, 1400),
+      publisherLabel: `${hit.sourceName} (Radar Social)`,
+      imageUrl: undefined,
     });
   }
 

@@ -5,7 +5,11 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import type { LLMProvider } from '../ai/provider.js';
 import { enrichCluster } from '../ingest/enricher.js';
-import { discoverCuencaNewsViaTavily, tavilySearchNews } from '../ingest/tavilyClient.js';
+import {
+  discoverBreakingAndCompetitorNewsViaTavily,
+  discoverCuencaNewsViaTavily,
+  tavilySearchNews,
+} from '../ingest/tavilyClient.js';
 import { StateStore, hashUrl } from '../store/stateStore.js';
 
 function tmpRoot(prefix: string): string {
@@ -286,6 +290,161 @@ describe('Tavily 24/7 VPS · Investigación de bloques YouTube, Descubrimiento C
       else process.env.TAVILY_API_KEY = prevKey;
       if (prevBudget === undefined) delete process.env.TAVILY_DAILY_CREDIT_BUDGET;
       else process.env.TAVILY_DAILY_CREDIT_BUDGET = prevBudget;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('rastrea sucesos de última hora y competidores (@cuenca360ec) con caché de 2h sin robar media externa', async () => {
+    const root = tmpRoot('breaking-comp');
+    const origFetch = globalThis.fetch;
+    const prevKey = process.env.TAVILY_API_KEY;
+    const prevBudget = process.env.TAVILY_DAILY_CREDIT_BUDGET;
+    process.env.TAVILY_API_KEY = 'tvly-test-key-123456';
+    process.env.TAVILY_DAILY_CREDIT_BUDGET = '20';
+
+    let calls = 0;
+    globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+      calls++;
+      const payload = JSON.parse(String(init?.body || '{}')) as { include_domains?: string[] };
+      const isTikTokQuery = (payload.include_domains || []).includes('tiktok.com');
+      if (isTikTokQuery) {
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                title: 'Cuenca 360 on TikTok',
+                url: 'https://www.tiktok.com/@cuenca360ec/video/771234567890',
+                content:
+                  '# Cuenca 360 on TikTok\nEMOV EP retiene a conductor en presunto estado etílico en operativo en Cuenca tras alerta al ECU 911.',
+                score: 0.88,
+                published_date: '2026-12-09T14:00:00.000Z',
+              },
+              {
+                title: 'Receta viral sin relación',
+                url: 'https://www.tiktok.com/@otrouser/video/999',
+                content: 'Cómo preparar pastel en 5 minutos en Madrid.',
+                score: 0.9,
+              },
+            ],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          results: [
+            {
+              title: 'Policía frustra robo a mano armada en sector Feria Libre de Cuenca | Extra',
+              url: 'https://www.extra.ec/noticia/actualidad/policia-frustra-robo-cuenca-123.html',
+              content: 'Dos sospechosos fueron aprehendidos tras operativo policial en Cuenca.',
+              score: 0.92,
+              published_date: '2026-12-09T15:00:00.000Z',
+            },
+            {
+              title: 'Robo reportado en sector norte de Quito',
+              url: 'https://www.eluniverso.com/noticias/quito-robo-norte',
+              content: 'Hecho ocurrido en la avenida Amazonas en Quito.',
+              score: 0.7,
+            },
+          ],
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    }) as typeof fetch;
+
+    try {
+      const now = new Date('2026-12-09T16:00:00.000Z');
+      const items = await discoverBreakingAndCompetitorNewsViaTavily(root, { now });
+      assert.equal(calls, 2);
+      assert.equal(items.length, 2);
+      const breaking = items.find((i) => i.sourceId === 'tavily-breaking-radar');
+      const social = items.find((i) => i.sourceId === 'tavily-competitor-social');
+      assert.ok(breaking && social);
+      assert.equal(breaking.sourceName, 'Diario Extra Ecuador');
+      assert.equal(social.sourceName, 'Cuenca 360 (Radar Social)');
+      assert.ok(social.title.includes('EMOV EP'), 'Debe extraer titular útil del contenido TikTok');
+      assert.equal(social.imageUrl, undefined);
+
+      const cached = await discoverBreakingAndCompetitorNewsViaTavily(root, {
+        now: new Date(now.getTime() + 10 * 60_000),
+      });
+      assert.equal(calls, 2, 'La segunda consulta dentro de 2h debe usar caché');
+      assert.equal(cached.length, 2);
+    } finally {
+      globalThis.fetch = origFetch;
+      if (prevKey === undefined) delete process.env.TAVILY_API_KEY;
+      else process.env.TAVILY_API_KEY = prevKey;
+      if (prevBudget === undefined) delete process.env.TAVILY_DAILY_CREDIT_BUDGET;
+      else process.env.TAVILY_DAILY_CREDIT_BUDGET = prevBudget;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('contrasta pistas sociales (@cuenca360ec) con Tavily y exige "según Cuenca 360" si no hay confirmación', async () => {
+    const root = tmpRoot('social-enrich');
+    const origFetch = globalThis.fetch;
+    const prevKey = process.env.TAVILY_API_KEY;
+    process.env.TAVILY_API_KEY = 'tvly-test-key-123456';
+
+    let confirmWithMedia = true;
+    globalThis.fetch = (async (input: string | URL | Request) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (url === 'https://api.tavily.com/search') {
+        return new Response(
+          JSON.stringify({
+            results: confirmWithMedia
+              ? [
+                  {
+                    title: 'Otra publicación de TikTok que debe ignorarse',
+                    url: 'https://www.tiktok.com/@otra/video/111',
+                    content: 'Operativo EMOV en Cuenca presunto conductor.',
+                    score: 0.99,
+                  },
+                  {
+                    title: 'EMOV EP detiene a conductor en presunto estado etílico en Cuenca',
+                    url: 'https://elmercurio.com.ec/cuenca/emov-conductor-operativo',
+                    content: 'Agentes de la EMOV EP actuaron tras alerta del ECU 911 en Cuenca.',
+                    score: 0.91,
+                  },
+                ]
+              : [],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      return new Response('<rss><channel></channel></rss>', { status: 200 });
+    }) as typeof fetch;
+
+    try {
+      const cluster = {
+        primary: {
+          sourceId: 'tavily-competitor-social',
+          sourceName: 'Cuenca 360 (Radar Social)',
+          sourceType: 'verified-media' as const,
+          defaultCategory: 'actualidad' as const,
+          defaultZone: 'Cuenca' as const,
+          title: 'EMOV EP intercepta a conductor en presunto estado etílico tras alerta al ECU 911 en Cuenca',
+          link: 'https://www.tiktok.com/@cuenca360ec/video/771234567890',
+          publishedAt: '2026-12-09T15:00:00.000Z',
+          rawSummary: 'Operativo vial de la EMOV EP en Cuenca alertado por el ECU 911.',
+          publisherLabel: 'Cuenca 360 (Radar Social)',
+        },
+        related: [],
+        allSourceNames: ['Cuenca 360 (Radar Social)'],
+      };
+
+      const verified = await enrichCluster(cluster, dummyLlm, { repoRoot: root });
+      assert.equal(verified.additionalSources.length, 1);
+      assert.equal(verified.additionalSources[0].name, 'Diario El Mercurio (Cuenca)');
+
+      confirmWithMedia = false;
+      const unconfirmed = await enrichCluster(cluster, dummyLlm, { repoRoot: root });
+      assert.equal(unconfirmed.additionalSources.length, 0);
+      assert.ok(unconfirmed.combinedSummary.includes('según Cuenca 360'));
+    } finally {
+      globalThis.fetch = origFetch;
+      if (prevKey === undefined) delete process.env.TAVILY_API_KEY;
+      else process.env.TAVILY_API_KEY = prevKey;
       rmSync(root, { recursive: true, force: true });
     }
   });
