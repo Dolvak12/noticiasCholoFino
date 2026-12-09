@@ -1359,5 +1359,35 @@
     "videoUrl": "https://www.facebook.com/reel/1228528653056319/",
     "commentId": "link-in-caption-fallback",
     "storyId": "1719715762847156"
+  },
+  {
+    "slug": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca/",
+    "mode": "carousel",
+    "title": "Copa Ecuador 2026: Robert Cabrera arbitrará la final en Cuenca",
+    "caption": "El estadio Alejandro Serrano Aguilar de Cuenca está listo para recibir la final de la Copa Ecuador 2026 entre Independiente del Valle y Universidad Católica.\nLa terna arbitral para este jueves ya fue confirmada por los organismos competentes.\n¿Quién es tu favorito para levantar el trofeo esta noche en Cuenca?",
+    "tags": [
+      "cuenca",
+      "copa ecuador",
+      "futbol",
+      "independiente del valle",
+      "universidad catolica"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-story.jpg",
+    "id": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-09T04:48:35.375Z",
+    "updatedAt": "2026-12-09T04:48:35.375Z"
   }
 ]

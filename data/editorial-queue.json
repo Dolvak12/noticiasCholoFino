@@ -1,55 +1,6 @@
 {
-  "updatedAt": "2026-12-09T03:08:02.992Z",
+  "updatedAt": "2026-12-09T04:48:35.782Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Inicia revisión de tarifas de buses rurales en Cuenca",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/08/revision-tarifas-buses-rurales-cuenca/",
-        "publishedAt": "2026-12-08T21:36:23.000Z",
-        "rawSummary": "El Municipio de Cuenca inicia el proceso de revisión de la tarifa del transporte público intracantonal rural. Con esto se busca establecer un modelo tarifario técnico para cada recorrido de las operadoras locales. Como primer paso, se conformará una comisión multisectorial que revisará los términos de referencia para contratar una consultoría sobre la operación, los... La entrada Inicia revisión de tarifas de buses rurales en Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-09T03:08:01.991Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Mujer falleció mientras esperaba un bus urbano en Cuenca",
-        "link": "https://unsion.tv/noticias/mujer-fallecio-mientras-esperaba-un-bus-urbano-en-cuenca/",
-        "publishedAt": "2026-12-08T11:26:22.000Z",
-        "rawSummary": "Una mujer que esperaba el transporte público falleció en la avenida Abelardo J. Andrade. Se espera información oficial sobre las circunstancias de este hecho.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/GWza3vGKoEg/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-09T03:08:02.828Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Molleturo en emergencia por lluvias, pero sin recursos para atender los daños del invierno",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/08/molleturo-emergencia-lluvias-danos-falta-recursos/",
-        "publishedAt": "2026-12-08T10:00:00.000Z",
-        "rawSummary": "El Gobierno Autónomo Descentralizado (GAD) Parroquial de Molleturo declaró la emergencia este lunes 7 de diciembre de 2026, ante los daños que las lluvias asociadas al fenómeno de El Niño han causado en viviendas, vías, puentes y cultivos. Jonnathan Gutama, presidente del GAD parroquial, explicó que las lluvias interrumpen los trabajos de recuperación antes de... La entrada Molleturo en emergencia por lluvias, pero sin recursos para atender los daños del invierno se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-09T03:08:02.879Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "el-universo",
@@ -64,7 +15,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/1qFvikCjewWzoUnfZhD7kbITD_M=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JH7XG2ME4VEVNGICILN2JBFH6Y.jpg"
       },
-      "queuedAt": "2026-12-09T03:08:02.884Z",
+      "queuedAt": "2026-12-09T04:48:35.385Z",
       "localScore": 2
     },
     {
@@ -80,7 +31,7 @@
         "rawSummary": "El Inamhi pronostica lluvias fuertes, moderadas y leves en Ecuador este miércoles 9 de diciembre de 2026. Loja, Azuay y El Oro tendrán los mayores niveles de intensidad",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-09T03:08:02.888Z",
+      "queuedAt": "2026-12-09T04:48:35.475Z",
       "localScore": 2
     },
     {
@@ -96,7 +47,7 @@
         "rawSummary": "Una tapa que queda en la calle puede terminar en un río. La lluvia arrastra parte de la basura hacia […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T03:08:02.907Z",
+      "queuedAt": "2026-12-09T04:48:35.574Z",
       "localScore": 2
     },
     {
@@ -112,7 +63,7 @@
         "rawSummary": "La inteligencia artificial (IA) está transformando el mercado laboral, pero sus beneficios no llegan a todos los trabajadores por igual. […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T03:08:02.913Z",
+      "queuedAt": "2026-12-09T04:48:35.580Z",
       "localScore": 2
     },
     {
@@ -128,7 +79,7 @@
         "rawSummary": "Por quinto año consecutivo, Netlife recibió el Distintivo ESR® (Empresa Socialmente Responsable), un reconocimiento que destaca el compromiso de las […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T03:08:02.976Z",
+      "queuedAt": "2026-12-09T04:48:35.585Z",
       "localScore": 2
     },
     {
@@ -144,7 +95,7 @@
         "rawSummary": "La temporada navideña representa uno de los períodos de mayor actividad comercial para las empresas. El incremento de las compras, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T03:08:02.981Z",
+      "queuedAt": "2026-12-09T04:48:35.673Z",
       "localScore": 2
     },
     {
@@ -160,7 +111,7 @@
         "rawSummary": "Anderson Julio cerró oficialmente su etapa en el FC Dallas. El delantero ecuatoriano de 30 años anunció su salida del conjunto estadounidense a través de las redes sociales, poniendo fin a su vínculo con el club tras dos temporadas en Texas. “Ha llegado el momento de despedirme de este maravilloso equipo”, escribió el atacante, quien […] La entrada Anderson Julio se despidió del FC Dallas y busca un nuevo destino se publicó primero en Studiofutbol .",
         "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-09T03:08:02.987Z",
+      "queuedAt": "2026-12-09T04:48:35.681Z",
       "localScore": 2
     },
     {
@@ -176,7 +127,41 @@
         "rawSummary": "Producir cacao también implica saber administrar una finca, planificar una cosecha, entender sus costos y tomar decisiones sobre cuándo y […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T03:08:02.992Z",
+      "queuedAt": "2026-12-09T04:48:35.687Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Hallan cadáver de un hombre en un terreno de cultivo en Cañar",
+        "link": "https://elmercurio.com.ec/sucesos/2026/12/08/cadaver-hombre-terreno-canar/",
+        "publishedAt": "2026-12-08T14:48:51.000Z",
+        "rawSummary": "Un hombre fue hallado muerto en un terreno de cultivo en el sector conocido como Altar Urco, cerca de Zhud, en Cañar, la tarde de este lunes 7 de diciembre. Una mujer que llegó al sitio para cumplir labores agrícolas encontró el cuerpo, que estaba boca arriba. Alertó a los pobladores, quienes reportaron el hallazgo... La entrada Hallan cadáver de un hombre en un terreno de cultivo en Cañar se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Muerto-2-768x1024-1.jpg"
+      },
+      "queuedAt": "2026-12-09T04:48:35.776Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Mujer intenta enfrentarse a delincuentes para evitar un asalto en el camino a Racar",
+        "link": "https://unsion.tv/noticias/mujer-intenta-enfrentarse-a-delincuentes-para-evitar-un-asalto-en-el-camino-a-racar/",
+        "publishedAt": "2026-12-08T11:26:21.000Z",
+        "rawSummary": "Un hecho delictivo se registró en este sector, donde una mujer intentó impedir el robo, pero los sujetos reaccionaron violentamente y sustrajeron celulares y documentos personales. Luego escaparon en una motocicleta. Se solicita a las autoridades revisar las cámaras de videovigilancia para identificar a los presuntos responsables.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/MQp4c_Hc8M8/maxresdefault.jpg"
+      },
+      "queuedAt": "2026-12-09T04:48:35.781Z",
       "localScore": 2
     },
     {
@@ -193,7 +178,24 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/6DFCF4NKFRE7JJKHVJ6NU4H77U.jpg?auth=b303d20057d9eb016e3988fccb577bc7e6437cbdf9eb49dc203a6a4f25af1b0b&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-09T03:08:02.900Z",
+      "queuedAt": "2026-12-09T04:48:35.487Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Gobierno plantea construir viviendas para familias que perdieron sus casas en San Vicente",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/09/gobierno-plantea-construir-viviendas-para-familias-que-perdieron-sus-casas-en-san-vicente/",
+        "publishedAt": "2026-12-09T00:14:32.000Z",
+        "rawSummary": "Daniel Noboa anunció viviendas para familias damnificadas por el aluvión en San Vicente. El proyecto depende de que el Municipio done un terreno.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/2OBYDI5UTNGQBAPJELG2YR6H5U.jpg?auth=c822ebfdc90e6b2678ddd5471897341ff97d03cbf89b7412fa1edf17b1544781&smart=true&width=1200&height=675"
+      },
+      "queuedAt": "2026-12-09T04:48:35.694Z",
       "localScore": 0
     }
   ]
