@@ -1559,6 +1559,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:20:41.973Z",
-    "updatedAt": "2026-12-09T14:20:41.973Z"
+    "updatedAt": "2026-12-09T14:21:28.666Z",
+    "lastError": "cooldown-fb-31.6m"
   }
 ]
