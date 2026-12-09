@@ -1488,9 +1488,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-story.jpg",
     "id": "2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T12:45:30.388Z",
-    "updatedAt": "2026-12-09T12:45:30.388Z"
+    "updatedAt": "2026-12-09T12:49:54.052Z",
+    "postId": "1152570184169315",
+    "videoUrl": "https://www.facebook.com/reel/1152570184169315/",
+    "commentId": "1152570184169315_1164677305951966",
+    "storyId": "1503480411116626"
   }
 ]

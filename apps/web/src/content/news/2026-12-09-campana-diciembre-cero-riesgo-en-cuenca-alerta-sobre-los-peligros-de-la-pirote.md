@@ -32,6 +32,9 @@ citizenImpact: Las familias y los estudiantes de Cuenca deben extremar las preca
 locationLabel: Cuenca, Azuay
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-map.webp
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Unsión TV Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1152570184169315/
+videoPublished: true
+fbPostId: "1152570184169315"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote.mp3
 tags:
   - cuenca
