@@ -1,0 +1,339 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import sharp from 'sharp';
+import { buildDynamicAudioMixFilterGraph, type VideoBrandMemory } from './videoDirector.js';
+
+export type VideoEngineMode = 'legacy' | 'remotion';
+
+export interface RemotionLowerThird {
+  name: string;
+  role: string;
+}
+
+export interface RemotionSceneInput {
+  imagePath: string;
+  durationSec: number;
+  lowerThird?: RemotionLowerThird;
+  bigNumber?: string;
+  bigNumberLabel?: string;
+}
+
+export interface RemotionCaptionWord {
+  word: string;
+  start: number;
+  end: number;
+}
+
+export interface RemotionNewsReelProps {
+  hook: string;
+  scenes: RemotionSceneInput[];
+  captions: RemotionCaptionWord[];
+  audioPath: string;
+  sourceLabel: string;
+}
+
+export function resolveVideoEngine(raw?: string): VideoEngineMode {
+  const norm = (raw ?? process.env.VIDEO_ENGINE ?? 'legacy').trim().toLowerCase();
+  return norm === 'remotion' ? 'remotion' : 'legacy';
+}
+
+export function extractNumericStatForReel(input: {
+  title: string;
+  hook?: string;
+  keyPoints: readonly string[];
+  factBox?: ReadonlyArray<{ label: string; value: string }>;
+}): { bigNumber: string; bigNumberLabel?: string } | undefined {
+  const haystacks = [
+    input.title,
+    ...(input.factBox || []).map((f) => `${f.value} (${f.label})`),
+    ...input.keyPoints,
+    input.hook || '',
+  ];
+
+  const regex =
+    /(?:USD\s*\$?\s*[\d.,]+(?:\s*(?:millones|mil))?|[\d.,]+\s*%|\b\d{1,5}(?:[.,]\d+)?\s+(?:muertes|fallecidos|víctimas|personas|heridos|casos|días|horas|vías|cantones|familias|millones|obras|puntos|beneficiarios|kilómetros|km|años)\b)/i;
+
+  for (const h of haystacks) {
+    const m = h.match(regex);
+    if (m?.[0]) {
+      const value = m[0].replace(/\s+/g, ' ').trim();
+      const matchingFact = (input.factBox || []).find((f) =>
+        f.value.toLowerCase().includes(value.toLowerCase().split(' ')[0] || '')
+      );
+      const label = matchingFact?.label
+        ? `${matchingFact.label}`
+        : undefined;
+      return { bigNumber: value, bigNumberLabel: label };
+    }
+  }
+
+  for (const f of input.factBox || []) {
+    if (/\d/.test(f.value)) {
+      return {
+        bigNumber: f.value.replace(/\s+/g, ' ').trim().slice(0, 48),
+        bigNumberLabel: f.label.slice(0, 72),
+      };
+    }
+  }
+
+  return undefined;
+}
+
+export function buildProportionalWordTimings(
+  text: string,
+  startSec: number,
+  durationSec: number
+): RemotionCaptionWord[] {
+  const words = text
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean);
+  if (words.length === 0 || durationSec <= 0) return [];
+
+  const totalWeights = words.reduce((acc, w) => acc + Math.max(2, w.length), 0);
+  const out: RemotionCaptionWord[] = [];
+  let cursor = startSec;
+
+  for (const word of words) {
+    const frac = Math.max(2, word.length) / totalWeights;
+    const span = Math.max(0.08, frac * durationSec);
+    out.push({
+      word,
+      start: Number(cursor.toFixed(3)),
+      end: Number((cursor + span).toFixed(3)),
+    });
+    cursor += span;
+  }
+
+  return out;
+}
+
+export function buildCompactHook(hook: string, title: string): string {
+  const candidate = (title || hook || '').replace(/\s+/g, ' ').trim();
+  if (candidate.length <= 104) return candidate;
+  const sliced = candidate.slice(0, 102);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 50 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
+export function buildNewsReelProps(input: {
+  title: string;
+  hook: string;
+  sourceName: string;
+  badge: string;
+  zone: string;
+  locationLabel?: string;
+  featuredPerson?: string;
+  keyPoints: readonly string[];
+  factBox?: ReadonlyArray<{ label: string; value: string }>;
+  photoPaths: readonly string[];
+  totalDurationSec: number;
+  bodyNarration: string;
+  outroNarration: string;
+  bodyDurationSec: number;
+  outroStartSec: number;
+  outroDurationSec: number;
+  bodyWordTimings?: ReadonlyArray<{ word: string; start: number; end: number }>;
+  mixedAudioPath: string;
+}): RemotionNewsReelProps {
+  const uniquePhotos = Array.from(
+    new Set(input.photoPaths.filter((p) => Boolean(p)))
+  );
+  if (uniquePhotos.length === 0) {
+    throw new Error('Remotion requiere al menos una imagen válida para NewsReel.');
+  }
+
+  const totalDur = Math.max(4, Number(input.totalDurationSec.toFixed(2)));
+  const sceneCount = totalDur >= 22 ? 4 : totalDur >= 11 ? 3 : 2;
+  const hookDur = Number(Math.min(3.5, Math.max(2.6, totalDur * 0.14)).toFixed(2));
+  const remaining = Math.max(1.4, totalDur - hookDur);
+  const perBodyScene = Number((remaining / (sceneCount - 1)).toFixed(2));
+
+  const durations: number[] = [hookDur];
+  let allocated = hookDur;
+  for (let i = 1; i < sceneCount; i++) {
+    const isLast = i === sceneCount - 1;
+    const d = isLast
+      ? Number(Math.max(1.2, totalDur - allocated).toFixed(2))
+      : perBodyScene;
+    durations.push(d);
+    allocated += d;
+  }
+
+  const stat = extractNumericStatForReel({
+    title: input.title,
+    hook: input.hook,
+    keyPoints: input.keyPoints,
+    factBox: input.factBox,
+  });
+
+  const cleanSource = input.sourceName.split('/')[0]?.trim() || input.sourceName.trim();
+  const hasZoneInSource = cleanSource.toLowerCase().includes(input.zone.toLowerCase());
+  const sourceLabel = cleanSource
+    ? (hasZoneInSource ? cleanSource : `${cleanSource} · ${input.zone}`).slice(0, 96)
+    : `Cholofino · ${input.zone}`.slice(0, 96);
+
+  const lowerThird: RemotionLowerThird | undefined = input.featuredPerson
+    ? {
+        name: input.featuredPerson.slice(0, 76),
+        role: (input.locationLabel || input.badge || input.zone).slice(0, 110),
+      }
+    : input.locationLabel || input.badge
+      ? {
+          name: (input.locationLabel || input.zone).slice(0, 76),
+          role: `${input.badge} · ${cleanSource}`.slice(0, 110),
+        }
+      : undefined;
+
+  const scenes: RemotionSceneInput[] = durations.map((dur, idx) => ({
+    imagePath: uniquePhotos[idx % uniquePhotos.length]!,
+    durationSec: dur,
+    ...(idx === 1 && stat
+      ? {
+          bigNumber: stat.bigNumber,
+          ...(stat.bigNumberLabel ? { bigNumberLabel: stat.bigNumberLabel } : {}),
+        }
+      : {}),
+    ...(idx === Math.min(2, durations.length - 1) && lowerThird ? { lowerThird } : {}),
+  }));
+
+  const bodyWords =
+    input.bodyWordTimings && input.bodyWordTimings.length > 0
+      ? input.bodyWordTimings.map((w) => ({
+          word: w.word,
+          start: Number(w.start.toFixed(3)),
+          end: Number(Math.max(w.start + 0.08, w.end).toFixed(3)),
+        }))
+      : buildProportionalWordTimings(input.bodyNarration, 0.05, Math.max(1, input.bodyDurationSec - 0.1));
+
+  const outroWords = buildProportionalWordTimings(
+    input.outroNarration,
+    input.outroStartSec,
+    Math.max(0.8, input.outroDurationSec - 0.1)
+  );
+
+  return {
+    hook: buildCompactHook(input.hook, input.title),
+    scenes,
+    captions: [...bodyWords, ...outroWords],
+    audioPath: input.mixedAudioPath,
+    sourceLabel,
+  };
+}
+
+export async function prepareSceneImageForRemotion(input: {
+  sourcePath: string;
+  outPath: string;
+  cropTopMapHeader: boolean;
+}): Promise<string> {
+  const img = sharp(input.sourcePath);
+  const meta = await img.metadata();
+  const w = meta.width || 1080;
+  const h = meta.height || 1920;
+
+  let pipeline = sharp(input.sourcePath);
+  if (input.cropTopMapHeader && h > 400) {
+    const topCrop = Math.round(h * 0.19);
+    pipeline = pipeline.extract({
+      left: 0,
+      top: topCrop,
+      width: w,
+      height: Math.max(200, h - topCrop),
+    });
+  }
+
+  await pipeline
+    .resize(1080, 1920, { fit: 'cover', position: 'attention' })
+    .jpeg({ quality: 90 })
+    .toFile(input.outPath);
+
+  return input.outPath;
+}
+
+export function mixVoiceAndBedToMp3(input: {
+  voicePath: string;
+  musicBedPath: string;
+  totalDurationSec: number;
+  outAudioPath: string;
+  audioConfig: VideoBrandMemory['audio'];
+}): void {
+  const totalSecStr = input.totalDurationSec.toFixed(2);
+  const fadeOutStart = Math.max(0.5, input.totalDurationSec - 1.2).toFixed(2);
+  const hasRealBed = existsSync(input.musicBedPath);
+
+  const args: string[] = ['-y', '-i', input.voicePath];
+  if (hasRealBed) {
+    args.push('-stream_loop', '-1', '-t', totalSecStr, '-i', input.musicBedPath);
+  }
+
+  if (hasRealBed) {
+    const filterGraph = buildDynamicAudioMixFilterGraph({
+      fps: 30,
+      totalSecStr,
+      fadeOutStart,
+      baseVideoLabel: '0:v',
+      voiceInputIndex: 0,
+      bedInputIndex: 1,
+      progressInputIndex: 2,
+      hasRealBed: true,
+      hasSfxStream: false,
+      sfxInputIndex: 2,
+      audio: input.audioConfig,
+    });
+    const audioOnlyFilters = filterGraph.filter(
+      (f) => !f.includes('[basev') && !f.includes('[vout]') && !f.includes('overlay=')
+    );
+    args.push(
+      '-filter_complex',
+      audioOnlyFilters.join(';'),
+      '-map',
+      '[aout]',
+      '-c:a',
+      'libmp3lame',
+      '-b:a',
+      '160k',
+      input.outAudioPath
+    );
+  } else {
+    args.push(
+      '-af',
+      'loudnorm=I=-14:TP=-1.5:LRA=11',
+      '-c:a',
+      'libmp3lame',
+      '-b:a',
+      '160k',
+      input.outAudioPath
+    );
+  }
+
+  execFileSync('ffmpeg', args, { stdio: 'pipe' });
+}
+
+export async function renderNewsReelViaRemotion(input: {
+  repoRoot: string;
+  props: RemotionNewsReelProps;
+  outMp4Path: string;
+  concurrency?: number;
+}): Promise<{ outputPath: string; durationInFrames: number; renderMs: number }> {
+  mkdirSync(resolve(input.outMp4Path, '..'), { recursive: true });
+  const renderEntry = resolve(input.repoRoot, 'apps/video-remotion/src/render.ts');
+  if (!existsSync(renderEntry)) {
+    throw new Error(`No existe @cholofino/video-remotion en ${renderEntry}`);
+  }
+  const mod = (await import(pathToFileURL(renderEntry).href)) as {
+    renderNewsReelWithRemotion: (opts: {
+      props: RemotionNewsReelProps;
+      outputPath: string;
+      concurrency?: number;
+    }) => Promise<{ outputPath: string; durationInFrames: number; renderMs: number }>;
+  };
+
+  return mod.renderNewsReelWithRemotion({
+    props: input.props,
+    outputPath: input.outMp4Path,
+    concurrency: input.concurrency,
+  });
+}

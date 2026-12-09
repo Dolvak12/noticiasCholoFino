@@ -29,6 +29,7 @@ COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/package.json
 COPY apps/pipeline/package.json apps/pipeline/package.json
 COPY apps/web/package.json apps/web/package.json
+COPY apps/video-remotion/package.json apps/video-remotion/package.json
 
 RUN npm ci
 

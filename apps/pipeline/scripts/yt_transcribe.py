@@ -15,6 +15,7 @@ import argparse
 import json
 import mimetypes
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -58,11 +59,46 @@ def build_result(engine: str, raw_segments: list[tuple[float, str]], duration: f
     return out
 
 
+def try_relay_transcript(video_id: str) -> dict | None:
+    relay_url = os.environ.get("YT_TRANSCRIPT_RELAY_URL", "").strip()
+    if not relay_url:
+        return None
+    try:
+        payload = json.dumps({"video_id": video_id}).encode("utf-8")
+        req = urllib.request.Request(
+            relay_url,
+            data=payload,
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if data.get("ok") and isinstance(data.get("segments"), list):
+            segs = [(float(s.get("start", 0.0)), str(s.get("text", ""))) for s in data["segments"]]
+            res = build_result(str(data.get("engine") or "relay"), segs, data.get("durationSeconds"))
+            return res if res["ok"] else None
+    except Exception as exc:  # noqa: BLE001
+        print(f"[relay] fallo: {type(exc).__name__}", file=sys.stderr)
+    return None
+
+
 def try_captions(video_id: str) -> dict | None:
     try:
         from youtube_transcript_api import YouTubeTranscriptApi
 
-        api = YouTubeTranscriptApi()
+        proxy_url = (
+            os.environ.get("YT_TRANSCRIPT_PROXY", "").strip()
+            or os.environ.get("YTDLP_PROXY", "").strip()
+        )
+        if proxy_url:
+            try:
+                from youtube_transcript_api.proxies import GenericProxyConfig
+
+                api = YouTubeTranscriptApi(proxy_config=GenericProxyConfig(http_url=proxy_url, https_url=proxy_url))
+            except Exception:  # noqa: BLE001
+                api = YouTubeTranscriptApi()
+        else:
+            api = YouTubeTranscriptApi()
         transcript = api.fetch(video_id, languages=["es", "es-419", "es-ES", "es-US"])
         res = build_result(
             "youtube-captions",
@@ -74,51 +110,163 @@ def try_captions(video_id: str) -> dict | None:
         return None
 
 
+def _vtt_ts_to_seconds(ts: str) -> float:
+    parts = ts.strip().replace(",", ".").split(":")
+    try:
+        if len(parts) == 3:
+            return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+        if len(parts) == 2:
+            return int(parts[0]) * 60 + float(parts[1])
+    except ValueError:
+        return 0.0
+    return 0.0
+
+
+def parse_vtt_segments(vtt_text: str) -> list[tuple[float, str]]:
+    segments: list[tuple[float, str]] = []
+    cur_start: float | None = None
+    cur_lines: list[str] = []
+    last_text = ""
+    ts_re = re.compile(r"^(\d{1,2}:)?\d{2}:\d{2}[.,]\d{3}\s+-->\s+")
+
+    def flush() -> None:
+        nonlocal last_text
+        if cur_start is None or not cur_lines:
+            return
+        raw = " ".join(cur_lines)
+        cleaned = re.sub(r"<[^>]+>", "", raw)
+        cleaned = " ".join(cleaned.split()).strip()
+        if cleaned and cleaned != last_text:
+            segments.append((cur_start, cleaned))
+            last_text = cleaned
+
+    for raw_line in vtt_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            flush()
+            cur_start = None
+            cur_lines = []
+            continue
+        if line.startswith(("WEBVTT", "Kind:", "Language:", "NOTE")):
+            continue
+        if ts_re.match(line):
+            flush()
+            cur_start = _vtt_ts_to_seconds(line.split("-->")[0])
+            cur_lines = []
+            continue
+        if line.isdigit() and cur_start is None:
+            continue
+        if cur_start is not None:
+            cur_lines.append(line)
+    flush()
+    return segments
+
+
+def _ytdlp_base_args(client_profile: str | None) -> list[str]:
+    args: list[str] = []
+    cookies = os.environ.get("YTDLP_COOKIES", "").strip()
+    if cookies and Path(cookies).exists():
+        args += ["--cookies", cookies]
+    proxy = os.environ.get("YTDLP_PROXY", "").strip()
+    if proxy:
+        args += ["--proxy", proxy]
+    po_token = os.environ.get("YTDLP_PO_TOKEN", "").strip()
+    extractor_parts: list[str] = []
+    if client_profile:
+        extractor_parts.append(f"player_client={client_profile}")
+    if po_token:
+        extractor_parts.append(f"po_token={po_token}")
+    if extractor_parts:
+        args += ["--extractor-args", f"youtube:{';'.join(extractor_parts)}"]
+    extra = os.environ.get("YTDLP_EXTRA_ARGS", "").strip()
+    if extra:
+        args += shlex.split(extra)
+    return args
+
+
+def try_ytdlp_subtitles(video_id: str, workdir: Path) -> dict | None:
+    if not shutil.which("yt-dlp"):
+        return None
+    sub_dir = workdir / "subs"
+    sub_dir.mkdir(parents=True, exist_ok=True)
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    for profile in ("android_vr", "tv", "ios", "mweb"):
+        for old in sub_dir.glob("*"):
+            old.unlink(missing_ok=True)
+        cmd = [
+            "yt-dlp",
+            "--no-playlist",
+            "--no-progress",
+            "--skip-download",
+            "--write-auto-subs",
+            "--write-subs",
+            "--sub-langs",
+            "es.*,es",
+            "--sub-format",
+            "vtt",
+            "-o",
+            str(sub_dir / "cap.%(ext)s"),
+            *_ytdlp_base_args(profile),
+            url,
+        ]
+        try:
+            subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        except Exception:  # noqa: BLE001
+            continue
+        vtts = sorted(sub_dir.glob("*.vtt"))
+        if vtts:
+            raw_vtt = vtts[0].read_text(encoding="utf-8", errors="ignore")
+            segs = parse_vtt_segments(raw_vtt)
+            res = build_result(f"ytdlp-subs-{profile}", segs)
+            if res["ok"]:
+                return res
+    return None
+
+
 def download_audio(video_id: str, workdir: Path) -> tuple[Path | None, str | None]:
     if not shutil.which("yt-dlp"):
         return None, "yt-dlp-no-instalado"
-    out_tpl = str(workdir / "src.%(ext)s")
-    cmd = [
-        "yt-dlp",
-        "--no-playlist",
-        "--no-progress",
-        "-f",
-        "bestaudio[ext=m4a]/bestaudio/best",
-        "--match-filter",
-        f"!is_live & duration < {MAX_DURATION_SECONDS}",
-        "-o",
-        out_tpl,
-    ]
-    cookies = os.environ.get("YTDLP_COOKIES", "").strip()
-    if cookies and Path(cookies).exists():
-        cmd += ["--cookies", cookies]
-    proxy = os.environ.get("YTDLP_PROXY", "").strip()
-    if proxy:
-        cmd += ["--proxy", proxy]
-    # Ej.: YTDLP_EXTRA_ARGS="--js-runtimes node" si la versión de yt-dlp pide un runtime JS.
-    cmd += shlex.split(os.environ.get("YTDLP_EXTRA_ARGS", ""))
-    cmd.append(f"https://www.youtube.com/watch?v={video_id}")
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
-    files = [p for p in workdir.glob("src.*") if p.is_file()]
-    if proc.returncode != 0 or not files:
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    last_err = "blocked"
+    for profile in ("android_vr", "tv", "ios", "mweb", None):
+        for old in workdir.glob("src.*"):
+            old.unlink(missing_ok=True)
+        out_tpl = str(workdir / "src.%(ext)s")
+        cmd = [
+            "yt-dlp",
+            "--no-playlist",
+            "--no-progress",
+            "-f",
+            "bestaudio[ext=m4a]/bestaudio/best",
+            "--match-filter",
+            f"!is_live & duration < {MAX_DURATION_SECONDS}",
+            "-o",
+            out_tpl,
+            *_ytdlp_base_args(profile),
+            url,
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+        files = [p for p in workdir.glob("src.*") if p.is_file()]
+        if proc.returncode == 0 and files:
+            small = workdir / "audio.ogg"
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(files[0]), "-ac", "1", "-ar", "16000",
+                 "-c:a", "libopus", "-b:a", "24k", str(small)],
+                check=True,
+                timeout=600,
+            )
+            return small, None
         err = (proc.stderr or proc.stdout or "")[-400:]
         low = err.lower()
-        if "sign in to confirm" in low or "not a bot" in low or "http error 429" in low or "403" in low:
-            return None, "blocked"
         if "is_live" in low or "live event" in low or "premieres" in low:
             return None, "live"
         if "does not pass filter" in low:
             return None, "skipped-filter"
-        return None, f"yt-dlp-fallo: {err.strip()[:200]}"
-    # Mono 16 kHz Opus 24 kbps: ~11 MB por hora, ideal para Whisper.
-    small = workdir / "audio.ogg"
-    subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(files[0]), "-ac", "1", "-ar", "16000",
-         "-c:a", "libopus", "-b:a", "24k", str(small)],
-        check=True,
-        timeout=600,
-    )
-    return small, None
+        if "sign in to confirm" in low or "not a bot" in low or "http error 429" in low or "403" in low:
+            last_err = "blocked"
+        else:
+            last_err = f"yt-dlp-fallo: {err.strip()[:200]}"
+    return None, last_err
 
 
 def probe_duration(path: Path) -> float:
@@ -216,13 +364,18 @@ def main() -> None:
     args = parser.parse_args()
 
     if not args.skip_captions:
-        res = try_captions(args.video_id)
+        res = try_relay_transcript(args.video_id) or try_captions(args.video_id)
         if res:
             print(json.dumps(res, ensure_ascii=False))
             return
 
     workdir = Path(tempfile.mkdtemp(prefix="yt-"))
     try:
+        if not args.skip_captions:
+            vtt_res = try_ytdlp_subtitles(args.video_id, workdir)
+            if vtt_res:
+                print(json.dumps(vtt_res, ensure_ascii=False))
+                return
         audio, err = download_audio(args.video_id, workdir)
         if not audio:
             print(json.dumps({"ok": False, "engine": "none", "count": 0, "segments": [], "fullText": "", "error": err}))
