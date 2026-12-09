@@ -30,6 +30,8 @@ factBox:
     value: 11, 12 y 13 de diciembre
 citizenImpact: Si planea recorrer los espacios públicos iluminados este fin de semana, tome en cuenta que las actividades inician a las 19:00 y se concentrarán en la avenida Solano, el Centro Histórico y la plaza de San Francisco, por lo que se recomienda precaución peatonal y vehicular.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Martín Vasco, CC BY-SA 4.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122109683895564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-08-cuenca-encendera-su-iluminacion-navidena-desde-este-viernes-11-de-diciembre.mp3
 tags:
   - cuenca

@@ -558,10 +558,11 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-story.jpg",
     "id": "2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida",
-    "status": "posted_needs_comment",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-08T23:24:15.981Z"
+    "updatedAt": "2026-12-09T01:05:42.881Z",
+    "lastError": "expired-over-36h"
   },
   {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
@@ -593,7 +594,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-08T23:24:15.981Z"
+    "updatedAt": "2026-12-09T01:05:42.880Z"
   },
   {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
@@ -1316,9 +1317,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-encendera-su-iluminacion-navidena-desde-este-viernes-11-de-diciembre-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-encendera-su-iluminacion-navidena-desde-este-viernes-11-de-diciembre-story.jpg",
     "id": "2026-12-08-cuenca-encendera-su-iluminacion-navidena-desde-este-viernes-11-de-diciembre",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-09T01:05:31.992Z",
-    "updatedAt": "2026-12-09T01:05:31.992Z"
+    "updatedAt": "2026-12-09T01:09:40.351Z",
+    "postId": "1540779625777323_122109683895564475",
+    "commentId": "link-in-caption-fallback",
+    "storyId": "2257989434759979"
   }
 ]
