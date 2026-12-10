@@ -1449,11 +1449,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-story.jpg",
     "id": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-10T20:52:41.285Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:25:30.473Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
@@ -1619,11 +1619,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-story.jpg",
     "id": "2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-10T03:03:13.795Z",
-    "updatedAt": "2026-12-10T20:52:40.917Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:25:30.281Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no",
@@ -1651,11 +1651,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-story.jpg",
     "id": "2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-10T04:21:33.192Z",
-    "updatedAt": "2026-12-10T20:52:40.976Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:25:30.283Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
@@ -1758,11 +1758,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-story.jpg",
     "id": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-10T13:21:13.494Z",
-    "updatedAt": "2026-12-10T20:52:41.119Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:25:30.283Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
@@ -1955,11 +1955,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-story.jpg",
     "id": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-10T20:34:56.437Z",
-    "updatedAt": "2026-12-10T20:52:08.295Z",
-    "lastError": "cooldown-local-21.3m"
+    "updatedAt": "2026-12-10T21:25:30.074Z",
+    "postId": "1540779625777323_122110891695564475",
+    "commentId": "122110891695564475_1168196642840490"
   },
   {
     "slug": "2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va",
