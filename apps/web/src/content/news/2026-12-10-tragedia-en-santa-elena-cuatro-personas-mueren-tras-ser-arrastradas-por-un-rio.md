@@ -35,7 +35,10 @@ additionalSources:
   - name: Unsión TV Cuenca (YouTube)
     url: https://www.youtube.com/watch?v=lPjRnxeDjsc
 imageCredit: "Foto: Dirgon (Pixabay) · Fuente informativa: Unsión TV Cuenca / Unsión TV Cuenca (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/2158948938324558/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio.mp4
+videoPublished: true
+fbPostId: "2158948938324558"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio.mp3
 tags:
   - santa elena

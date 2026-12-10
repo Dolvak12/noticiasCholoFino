@@ -1825,9 +1825,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-story.jpg",
     "id": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-10T11:13:11.777Z",
-    "updatedAt": "2026-12-10T11:13:11.777Z"
+    "updatedAt": "2026-12-10T11:17:26.877Z",
+    "postId": "2158948938324558",
+    "videoUrl": "https://www.facebook.com/reel/2158948938324558/",
+    "commentId": "2158948938324558_2340421303415285",
+    "storyId": "906870412479879"
   }
 ]
