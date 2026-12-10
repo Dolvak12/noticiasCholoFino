@@ -18,6 +18,8 @@ import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
 import {
   countDispatchedFacebookTodayEc,
+  countOverflowDispatchedFacebookTodayEc,
+  countRegularDispatchedFacebookTodayEc,
   countStoriesPublishedTodayEc,
   countTelegramSentTodayEc,
   evaluateFacebookDailyCap,
@@ -180,40 +182,43 @@ async function main() {
           }
           if (fbMaxDaily > 0) {
             const nowMsForCap = Date.now();
-            const dispatchedToday = countDispatchedFacebookTodayEc(items, nowMsForCap);
+            const regularDispatchedToday = countRegularDispatchedFacebookTodayEc(items, nowMsForCap);
+            const overflowDispatchedToday = countOverflowDispatchedFacebookTodayEc(items, nowMsForCap);
+            const totalDispatchedToday = countDispatchedFacebookTodayEc(items, nowMsForCap);
             const capEval = evaluateFacebookDailyCap({
-              dispatchedToday,
+              dispatchedToday: regularDispatchedToday,
               fbMaxDaily,
               breakingOverflowMax: fbBreakingOverflowMax,
               breakingOverflowEligible: item.breakingOverflowEligible,
+              overflowDispatchedToday,
             });
             if (!capEval.allowed) {
-              item.lastError = `fb-daily-cap-${dispatchedToday}/${capEval.effectiveMax}`;
+              item.lastError = `fb-daily-cap-${totalDispatchedToday}/${capEval.effectiveMax}`;
               item.updatedAt = new Date().toISOString();
               changed = true;
               console.log(
-                `[Outbox] Tope diario FB alcanzado (${dispatchedToday}/${capEval.effectiveMax}); diferiendo ${item.slug}.`
+                `[Outbox] Tope diario FB alcanzado (regulares=${regularDispatchedToday}/${fbMaxDaily}, emergencia=${overflowDispatchedToday}/${fbBreakingOverflowMax}); diferiendo ${item.slug}.`
               );
               continue;
             }
             if (capEval.isOverflow) {
               console.log(
-                `[Outbox] Bypass controlado de última hora Cuenca/Azuay (${dispatchedToday + 1}/${capEval.effectiveMax}) para ${item.slug}.`
+                `[Outbox] Bypass controlado de última hora Cuenca/Azuay (${overflowDispatchedToday + 1}/${fbBreakingOverflowMax} extra, regulares=${regularDispatchedToday}/${fbMaxDaily}) para ${item.slug}.`
               );
             } else if (
               shouldReserveLastFacebookSlot({
-                dispatchedToday,
+                dispatchedToday: regularDispatchedToday,
                 fbMaxDaily,
                 hourEc: getEcuadorHour(nowMsForCap),
                 isBreaking: item.isBreaking,
                 priorityScore: item.priorityScore,
               })
             ) {
-              item.lastError = `fb-reserved-breaking-slot-${dispatchedToday}/${fbMaxDaily}`;
+              item.lastError = `fb-reserved-breaking-slot-${regularDispatchedToday}/${fbMaxDaily}`;
               item.updatedAt = new Date().toISOString();
               changed = true;
               console.log(
-                `[Outbox] Reservando último cupo FB (${dispatchedToday}/${fbMaxDaily}) antes de 18h ECT para alertas/virales; diferiendo ${item.slug}.`
+                `[Outbox] Reservando último cupo FB (${regularDispatchedToday}/${fbMaxDaily}) antes de 18h ECT para alertas/virales; diferiendo ${item.slug}.`
               );
               continue;
             }

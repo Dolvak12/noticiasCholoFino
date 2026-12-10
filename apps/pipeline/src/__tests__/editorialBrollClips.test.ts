@@ -14,7 +14,19 @@ import {
 } from '../media/brollLedger.js';
 import { renderNewsReelEditorialLite } from '../media/editorialLiteRenderer.js';
 import { buildNewsReelProps } from '../media/remotionBridge.js';
-import { loadFonts } from '../media/videoGenerator.js';
+import {
+  buildSafeContextualBrollQueries,
+  loadFonts,
+  splitBodyAndOutro,
+} from '../media/videoGenerator.js';
+import { isUnsafeFaceOrGraphicStockCandidate } from '../media/pixabayClient.js';
+import { CRITICAL_SAFETY_BREAKING_RE } from '../ingest/enricher.js';
+import {
+  countOverflowDispatchedFacebookTodayEc,
+  countRegularDispatchedFacebookTodayEc,
+  evaluateFacebookDailyCap,
+} from '../publish/outboxPolicy.js';
+import { clampVisualQuery } from '../ai/paraphraser.js';
 
 describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4', () => {
   it('gestiona dedup con cooldown de 45 días, tope de entradas, página y offset determinísticos', () => {
@@ -93,7 +105,9 @@ describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4'
       'Escena outro siempre foto real'
     );
     const assignedCount = propsPlain.scenes.filter((s) => Boolean(s.videoPath)).length;
-    assert.equal(assignedCount, 2);
+    assert.equal(assignedCount, 3);
+    assert.equal(propsPlain.badgeLabel, 'Movilidad');
+    assert.equal(propsPlain.outroStartSec, 30.2);
 
     const propsPerson = buildNewsReelProps({
       title: 'Alcalde anuncia ampliación de estaciones',
@@ -239,5 +253,71 @@ describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4'
     } finally {
       rmSync(work, { recursive: true, force: true, maxRetries: 6, retryDelay: 50 });
     }
+  });
+
+  it('evita cierre hablado duplicado, desbloquea B-roll sin rostros y separa cupo de emergencia del diario', () => {
+    const split1 = splitBodyAndOutro(
+      'Atención en Cuenca. Autoridades mantienen monitoreo vial. Si quieres ver más detalles de esta y otras noticias, visita cholofino punto com.',
+      'Esto fue Cholofino Noticias. Visita nuestra web.'
+    );
+    assert.equal(split1.bodyNarration, 'Atención en Cuenca. Autoridades mantienen monitoreo vial.');
+
+    const split2 = splitBodyAndOutro(
+      'Tribunal dictó sentencia en Azuay. Esto fue Cholofino Noticias. Para ver más detalles entra a nuestra página web.',
+      'Sigue informado en cholofino.com.'
+    );
+    assert.equal(split2.bodyNarration, 'Tribunal dictó sentencia en Azuay.');
+
+    const safeQueries = buildSafeContextualBrollQueries({
+      title: 'Cuenca: Sentencian a 13 años de prisión a adulto mayor por abuso sexual',
+      categoryLabel: 'Actualidad',
+      zone: 'Cuenca',
+      safeIncidentMode: true,
+    });
+    assert.ok(safeQueries.includes('courthouse gavel justice'));
+    assert.equal(isUnsafeFaceOrGraphicStockCandidate('child, happy, girl, smile'), true);
+    assert.equal(isUnsafeFaceOrGraphicStockCandidate('courthouse, architecture, night, city'), false);
+
+    assert.equal(
+      CRITICAL_SAFETY_BREAKING_RE.test(
+        'cuenca sentencian a 13 anos de prision a adulto mayor por abuso sexual'
+      ),
+      true
+    );
+
+    const refNow = Date.parse('2026-12-10T20:00:00.000Z');
+    const items = [
+      { status: 'done', updatedAt: '2026-12-10T15:00:00.000Z', breakingOverflowEligible: false },
+      { status: 'done', updatedAt: '2026-12-10T16:00:00.000Z', breakingOverflowEligible: true },
+      { status: 'done', updatedAt: '2026-12-10T17:00:00.000Z', breakingOverflowEligible: false },
+    ];
+    const reg = countRegularDispatchedFacebookTodayEc(items, refNow);
+    const ovf = countOverflowDispatchedFacebookTodayEc(items, refNow);
+    assert.equal(reg, 2);
+    assert.equal(ovf, 1);
+
+    assert.deepEqual(
+      evaluateFacebookDailyCap({
+        dispatchedToday: 5,
+        fbMaxDaily: 5,
+        breakingOverflowMax: 2,
+        breakingOverflowEligible: true,
+        overflowDispatchedToday: 1,
+      }),
+      { allowed: true, isOverflow: true, effectiveMax: 7 }
+    );
+    assert.deepEqual(
+      evaluateFacebookDailyCap({
+        dispatchedToday: 4,
+        fbMaxDaily: 5,
+        breakingOverflowMax: 2,
+        breakingOverflowEligible: false,
+        overflowDispatchedToday: 2,
+      }),
+      { allowed: true, isOverflow: false, effectiveMax: 5 }
+    );
+
+    const clamped = clampVisualQuery('Buscan a sujetos que roban en moto en diferentes zonas de Cuenca', 50);
+    assert.ok(clamped.length <= 50 && clamped.length >= 10);
   });
 });

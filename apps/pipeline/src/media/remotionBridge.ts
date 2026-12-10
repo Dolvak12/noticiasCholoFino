@@ -34,6 +34,9 @@ export interface RemotionNewsReelProps {
   captions: RemotionCaptionWord[];
   audioPath: string;
   sourceLabel: string;
+  badgeLabel?: string;
+  isUrgent?: boolean;
+  outroStartSec?: number;
 }
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {
@@ -153,13 +156,17 @@ export function buildNewsReelProps(input: {
     throw new Error('Remotion requiere al menos una imagen válida para NewsReel.');
   }
 
+  const validBroll = (input.brollClips || []).filter((c) => Boolean(c?.path));
   const totalDur = Math.max(4, Number(input.totalDurationSec.toFixed(2)));
   const baseSceneCount = totalDur >= 22 ? 4 : totalDur >= 11 ? 3 : 2;
   const targetByDur = totalDur >= 34 ? 6 : totalDur >= 26 ? 5 : baseSceneCount;
-  const sceneCount =
+  let sceneCount =
     uniquePhotos.length >= 4
       ? Math.min(6, Math.max(baseSceneCount, Math.min(targetByDur, uniquePhotos.length)))
       : baseSceneCount;
+  if (validBroll.length > 0 && totalDur >= 20) {
+    sceneCount = Math.max(sceneCount, Math.min(5, 2 + validBroll.length));
+  }
   const hookDur = Number(Math.min(3.5, Math.max(2.6, totalDur * 0.14)).toFixed(2));
   const remaining = Math.max(1.4, totalDur - hookDur);
   const perBodyScene = Number((remaining / (sceneCount - 1)).toFixed(2));
@@ -199,15 +206,14 @@ export function buildNewsReelProps(input: {
 
   const lowerThirdIdx = lowerThird ? Math.min(2, durations.length - 1) : -1;
   const candidateBrollIndices: number[] = [];
-  for (const idx of [1, 3, 2, 4]) {
+  for (const idx of [1, 2, 3, 4]) {
     if (idx >= 1 && idx < durations.length - 1) {
       if (input.featuredPerson && idx === lowerThirdIdx) continue;
       candidateBrollIndices.push(idx);
     }
   }
   const assignedBrollByScene = new Map<number, { path: string; startSec?: number }>();
-  const validBroll = (input.brollClips || []).filter((c) => Boolean(c?.path));
-  for (let i = 0; i < Math.min(2, validBroll.length, candidateBrollIndices.length); i++) {
+  for (let i = 0; i < Math.min(3, validBroll.length, candidateBrollIndices.length); i++) {
     assignedBrollByScene.set(candidateBrollIndices[i]!, validBroll[i]!);
   }
 
@@ -255,12 +261,23 @@ export function buildNewsReelProps(input: {
     Math.max(0.8, input.outroDurationSec - 0.1)
   );
 
+  const cleanBadge = (input.badge || '').replace(/\s+/g, ' ').trim().slice(0, 26);
+  const isUrgent =
+    /(urgente|ultima hora|alerta|justicia|seguridad|sucesos|emergencia|abuso|violacion|homicid|asesinat|robo|asalto|sentenc)/i.test(
+      `${input.badge} ${input.title}`
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+    );
+
   return {
     hook: buildCompactHook(input.hook, input.title),
     scenes,
     captions: [...bodyWords, ...outroWords],
     audioPath: input.mixedAudioPath,
     sourceLabel,
+    ...(cleanBadge ? { badgeLabel: cleanBadge } : {}),
+    isUrgent,
+    outroStartSec: Number(Math.max(0, input.outroStartSec).toFixed(2)),
   };
 }
 

@@ -309,9 +309,12 @@ export async function renderNewsReelEditorialLite(input: {
   const minSceneDur = Math.min(...scenePlacements.map((s) => s.durationSec));
   const xf = Math.min(0.28, Number((minSceneDur * 0.35).toFixed(3)));
 
-  // 1. Chrome permanente: gradiente sutil + crédito discreto arriba (zona segura >210px)
+  // 1. Chrome permanente: gradiente cinematográfico, badge de categoría + crédito arriba (>210px) y riel de barra inferior
   const chromePath = resolve(workDir, 'ed_chrome.png');
-  const sourceText = cleanEditorialText(props.sourceLabel).toUpperCase().slice(0, 72);
+  const sourceText = cleanEditorialText(props.sourceLabel).toUpperCase().slice(0, 62);
+  const badgeText = cleanEditorialText(props.badgeLabel || '').toUpperCase().slice(0, 22);
+  const accentColor = props.isUrgent ? RED_ACCENT : '#D97706';
+  const hookAccentColor = props.isUrgent ? '#F87171' : '#FBBF24';
   await renderOutfitSvgToPng(
     {
       type: 'div',
@@ -322,7 +325,7 @@ export async function renderNewsReelEditorialLite(input: {
           display: 'flex',
           position: 'relative',
           background:
-            'linear-gradient(180deg, rgba(6,8,12,0.68) 0%, rgba(6,8,12,0.16) 28%, rgba(6,8,12,0.12) 52%, rgba(6,8,12,0.66) 76%, rgba(6,8,12,0.84) 100%)',
+            'linear-gradient(180deg, rgba(6,8,12,0.74) 0%, rgba(6,8,12,0.16) 28%, rgba(6,8,12,0.10) 52%, rgba(6,8,12,0.70) 76%, rgba(6,8,12,0.88) 100%)',
         },
         children: [
           {
@@ -330,32 +333,54 @@ export async function renderNewsReelEditorialLite(input: {
             props: {
               style: {
                 position: 'absolute',
-                top: '224px',
+                top: '216px',
                 left: '60px',
-                width: '870px',
+                width: '880px',
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: '12px',
+                gap: '14px',
               },
               children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      width: '6px',
-                      height: '22px',
-                      backgroundColor: RED_ACCENT,
-                      flexShrink: 0,
-                    },
-                  },
-                },
+                ...(badgeText
+                  ? [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            backgroundColor: accentColor,
+                            color: '#FFFFFF',
+                            fontFamily: 'Outfit',
+                            fontSize: '18px',
+                            fontWeight: 900,
+                            letterSpacing: '0.08em',
+                            padding: '6px 14px',
+                            borderRadius: '6px',
+                            flexShrink: 0,
+                          },
+                          children: badgeText,
+                        },
+                      },
+                    ]
+                  : [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            width: '6px',
+                            height: '22px',
+                            backgroundColor: RED_ACCENT,
+                            flexShrink: 0,
+                          },
+                        },
+                      },
+                    ]),
                 {
                   type: 'div',
                   props: {
                     style: {
                       fontFamily: 'Outfit',
-                      fontSize: '22px',
+                      fontSize: '21px',
                       fontWeight: 700,
                       letterSpacing: '0.09em',
                       color: 'rgba(255, 255, 255, 0.94)',
@@ -367,6 +392,19 @@ export async function renderNewsReelEditorialLite(input: {
               ],
             },
           },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                top: '1542px',
+                left: '0px',
+                width: '1080px',
+                height: '6px',
+                backgroundColor: 'rgba(255, 255, 255, 0.20)',
+              },
+            },
+          },
         ],
       },
     },
@@ -376,18 +414,34 @@ export async function renderNewsReelEditorialLite(input: {
     1920
   );
 
-  // 2. Hook de apertura con barra roja
+  const progressBarPath = resolve(workDir, 'ed_progress.png');
+  await sharp({
+    create: {
+      width: 1080,
+      height: 6,
+      channels: 4,
+      background: props.isUrgent ? { r: 220, g: 38, b: 38, alpha: 1 } : { r: 245, g: 158, b: 11, alpha: 1 },
+    },
+  })
+    .png()
+    .toFile(progressBarPath);
+
+  // 2. Hook de apertura bicolor dentro de tarjeta oscura translúcida con barra lateral
   const hookPath = resolve(workDir, 'ed_hook.png');
   const hookText = cleanEditorialText(props.hook).slice(0, 125);
+  const hookWords = hookText.split(' ').filter(Boolean);
+  const splitIdx = hookWords.length >= 5 ? hookWords.length - Math.min(3, Math.ceil(hookWords.length * 0.28)) : hookWords.length;
+  const hookLead = hookWords.slice(0, splitIdx).join(' ');
+  const hookTail = hookWords.slice(splitIdx).join(' ');
   const firstSceneDur = scenePlacements[0]?.durationSec ?? 3.0;
-  const hookEndSec = Number(Math.max(1.5, Math.min(3.3, firstSceneDur - 0.15)).toFixed(3));
+  const hookEndSec = Number(Math.max(1.5, Math.min(3.5, firstSceneDur - 0.1)).toFixed(3));
   await renderOutfitSvgToPng(
     {
       type: 'div',
       props: {
         style: {
-          width: '870px',
-          height: '360px',
+          width: '890px',
+          height: '380px',
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'flex-start',
@@ -401,16 +455,18 @@ export async function renderNewsReelEditorialLite(input: {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'stretch',
-                width: '870px',
+                width: '890px',
+                backgroundColor: 'rgba(8, 11, 18, 0.72)',
+                borderRadius: '10px',
+                overflow: 'hidden',
               },
               children: [
                 {
                   type: 'div',
                   props: {
                     style: {
-                      width: '8px',
-                      backgroundColor: RED_ACCENT,
-                      marginRight: '20px',
+                      width: '10px',
+                      backgroundColor: accentColor,
                       flexShrink: 0,
                     },
                   },
@@ -419,16 +475,33 @@ export async function renderNewsReelEditorialLite(input: {
                   type: 'div',
                   props: {
                     style: {
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      flexDirection: 'row',
+                      columnGap: '12px',
+                      rowGap: '4px',
                       fontFamily: 'Outfit',
-                      fontSize: '48px',
+                      fontSize: '46px',
                       fontWeight: 900,
-                      lineHeight: 1.12,
+                      lineHeight: 1.14,
                       letterSpacing: '-0.02em',
-                      color: '#FFFFFF',
-                      textShadow: '0 4px 20px rgba(0, 0, 0, 0.88)',
+                      padding: '20px 24px',
                       flex: 1,
                     },
-                    children: hookText,
+                    children: [
+                      ...(hookLead
+                        ? hookLead.split(' ').map((w) => ({
+                            type: 'span',
+                            props: { style: { color: '#FFFFFF' }, children: w },
+                          }))
+                        : []),
+                      ...(hookTail
+                        ? hookTail.split(' ').map((w) => ({
+                            type: 'span',
+                            props: { style: { color: hookAccentColor }, children: w },
+                          }))
+                        : []),
+                    ],
                   },
                 },
               ],
@@ -439,8 +512,8 @@ export async function renderNewsReelEditorialLite(input: {
     },
     hookPath,
     fonts,
-    870,
-    360
+    890,
+    380
   );
 
   // 3. Una sola cifra grande (si aplica)
@@ -623,6 +696,93 @@ export async function renderNewsReelEditorialLite(input: {
     lowerThirdInfo = { file: 'ed_lowerthird.png', startSec: ltStart, endSec: ltEnd };
   }
 
+  // 4b. Tarjeta final CTA hacia cholofino.com durante el cierre hablado
+  let outroCtaInfo: { file: string; startSec: number; endSec: number } | null = null;
+  if (typeof props.outroStartSec === 'number' && props.outroStartSec < totalDurationSec - 0.8) {
+    const ctaPath = resolve(workDir, 'ed_outro_cta.png');
+    await renderOutfitSvgToPng(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '860px',
+            height: '130px',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: 'rgba(10, 12, 18, 0.88)',
+            borderRadius: '12px',
+            padding: '18px 24px',
+            gap: '18px',
+            fontFamily: 'Outfit',
+          },
+          children: [
+            {
+              type: 'div',
+              props: {
+                style: {
+                  backgroundColor: RED_ACCENT,
+                  color: '#FFFFFF',
+                  fontSize: '24px',
+                  fontWeight: 900,
+                  letterSpacing: '0.06em',
+                  padding: '12px 18px',
+                  borderRadius: '8px',
+                  flexShrink: 0,
+                },
+                children: 'CHOLOFINO.COM',
+              },
+            },
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '3px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '26px',
+                        fontWeight: 900,
+                        color: '#FFFFFF',
+                        lineHeight: 1.12,
+                      },
+                      children: 'Lee la nota completa en nuestra web',
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '20px',
+                        fontWeight: 400,
+                        color: '#D1D5DB',
+                      },
+                      children: 'Cobertura continua de Cuenca y el Austro',
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      ctaPath,
+      fonts,
+      860,
+      130
+    );
+    outroCtaInfo = {
+      file: 'ed_outro_cta.png',
+      startSec: Number(Math.max(0.5, props.outroStartSec).toFixed(3)),
+      endSec: Number(totalDurationSec.toFixed(3)),
+    };
+  }
+
   // 5. Subtítulos palabra por palabra en zona segura de Facebook (y=1025..1335)
   const blankCapName = 'ed_cap_blank.png';
   await sharp({
@@ -676,6 +836,9 @@ export async function renderNewsReelEditorialLite(input: {
                       rowGap: '10px',
                       alignItems: 'baseline',
                       maxWidth: '862px',
+                      backgroundColor: 'rgba(6, 9, 15, 0.52)',
+                      padding: '10px 18px',
+                      borderRadius: '12px',
                     },
                     children: chunk.words.map((w, idx) => ({
                       type: 'span',
@@ -794,7 +957,23 @@ export async function renderNewsReelEditorialLite(input: {
   ffmpegInputs.push('-f', 'concat', '-safe', '0', '-i', captionsManifestName);
   filterChains.push(`[${capIdx}:v]fps=${fps},format=rgba,settb=AVTB,setpts=PTS-STARTPTS[capv]`);
   filterChains.push(
-    `[${currentLabel}][capv]overlay=56:1025:shortest=0:eof_action=pass,format=yuv420p[vout]`
+    `[${currentLabel}][capv]overlay=56:1025:shortest=0:eof_action=pass[v_cap]`
+  );
+  currentLabel = 'v_cap';
+
+  if (outroCtaInfo) {
+    const ctaIdx = nextInputIdx++;
+    ffmpegInputs.push('-i', outroCtaInfo.file);
+    filterChains.push(
+      `[${currentLabel}][${ctaIdx}:v]overlay=60:1360:eof_action=repeat:enable='between(t,${outroCtaInfo.startSec.toFixed(3)},${outroCtaInfo.endSec.toFixed(3)})'[v_cta]`
+    );
+    currentLabel = 'v_cta';
+  }
+
+  const progIdx = nextInputIdx++;
+  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', 'ed_progress.png');
+  filterChains.push(
+    `[${currentLabel}][${progIdx}:v]overlay=x='-1080+(1080*t/${totalSecStr})':y=1542:eof_action=repeat,format=yuv420p[vout]`
   );
 
   const audioIdx = nextInputIdx++;

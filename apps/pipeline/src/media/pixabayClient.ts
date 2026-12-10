@@ -94,6 +94,16 @@ const OFF_TOPIC_STOCK_TAGS_RE =
 const ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE =
   /(animal|mascota|perro|gato|caballo|ganado|ave|pajaro|colibri|fauna|biodivers|ecolog|zoo|veterin|iglesia|catedral|misa|cristo|virgen|nino viajero|semana santa|museo|reliquia|reino animal)/i;
 
+const SENSITIVE_NO_FACE_TAGS_RE =
+  /\b(child|children|kid|kids|baby|girl|boy|toddler|teen|minor|portrait|face|selfie|smile|smiling|happy|laugh|party|dance|wedding|bikini|beach|romance|couple|kiss|cartoon|animation|blood|gore|weapon|gun|rifle|pistol|knife)\b/i;
+
+/**
+ * Rejects human faces, minors, celebrations, or graphic items on sensitive/judicial stories.
+ */
+export function isUnsafeFaceOrGraphicStockCandidate(tags: string): boolean {
+  return Boolean(tags && SENSITIVE_NO_FACE_TAGS_RE.test(tags));
+}
+
 /**
  * Rejects irrelevant wildlife, religious interiors, museum antiques, or cartoons
  * unless the article headline explicitly covers those topics.
@@ -236,6 +246,7 @@ async function verifyDownloadedBrollClip(options: {
   tags: string;
   logLabel: string;
   skipVisionQa?: boolean;
+  strictNoFaces?: boolean;
 }): Promise<boolean> {
   if ((!process.env.GEMINI_API_KEY?.trim() && !hasCloudflareVisionConfig()) || options.skipVisionQa === true) {
     return true;
@@ -267,8 +278,11 @@ async function verifyDownloadedBrollClip(options: {
       }
     );
     if (frameBuf && frameBuf.byteLength > 2000) {
+      const qaTitle = options.strictNoFaces
+        ? `${options.articleTitle} (SIN ROSTROS, SIN MENORES, SIN VIOLENCIA GRAFICA; SOLO PLANOS LIMPIOS URBANOS, ARQUITECTONICOS O JUDICIALES)`
+        : options.articleTitle;
       const qa = await verifyImageRelevanceWithVision(frameBuf, {
-        title: options.articleTitle,
+        title: qaTitle,
         category: 'actualidad',
         mode: 'broll',
       });
@@ -300,6 +314,7 @@ export async function fetchPixabayVideoClip(options: {
   minDurationSec?: number;
   maxSizeBytes?: number;
   skipVisionQa?: boolean;
+  strictNoFaces?: boolean;
   excludeUrls?: Set<string>;
   page?: number;
 }): Promise<PixabayVideoCandidate | null> {
@@ -363,6 +378,7 @@ export async function fetchPixabayVideoClip(options: {
         const dedupKey = hit.id ? `pixabay-vid:${hit.id}` : undefined;
         if (duration < minDur) continue;
         if (isOffTopicStockCandidate(tags, options.articleTitle)) continue;
+        if (options.strictNoFaces && isUnsafeFaceOrGraphicStockCandidate(tags)) continue;
         if (options.excludeUrls && hit.pageURL && options.excludeUrls.has(hit.pageURL)) continue;
         if (options.excludeUrls && dedupKey && options.excludeUrls.has(dedupKey)) continue;
 
@@ -398,6 +414,7 @@ export async function fetchPixabayVideoClip(options: {
           tags,
           logLabel: 'Pixabay B-Roll',
           skipVisionQa: options.skipVisionQa,
+          strictNoFaces: options.strictNoFaces,
         });
         if (!verified) continue;
 
@@ -429,6 +446,7 @@ export async function fetchPexelsVideoClip(options: {
   minDurationSec?: number;
   maxSizeBytes?: number;
   skipVisionQa?: boolean;
+  strictNoFaces?: boolean;
   excludeUrls?: Set<string>;
   page?: number;
 }): Promise<PixabayVideoCandidate | null> {
@@ -486,6 +504,7 @@ export async function fetchPexelsVideoClip(options: {
           .trim();
         const labelTags = slugTags || q;
         if (isOffTopicStockCandidate(labelTags, options.articleTitle)) continue;
+        if (options.strictNoFaces && isUnsafeFaceOrGraphicStockCandidate(labelTags)) continue;
         if (options.excludeUrls && vid.url && options.excludeUrls.has(vid.url)) continue;
         if (options.excludeUrls && dedupKey && options.excludeUrls.has(dedupKey)) continue;
 
@@ -522,6 +541,7 @@ export async function fetchPexelsVideoClip(options: {
           tags: labelTags,
           logLabel: 'Pexels B-Roll',
           skipVisionQa: options.skipVisionQa,
+          strictNoFaces: options.strictNoFaces,
         });
         if (!verified) continue;
 
@@ -574,6 +594,7 @@ export async function fetchWikimediaVideoClip(options: {
   minDurationSec?: number;
   maxSizeBytes?: number;
   skipVisionQa?: boolean;
+  strictNoFaces?: boolean;
   excludeUrls?: Set<string>;
   page?: number;
 }): Promise<PixabayVideoCandidate | null> {
@@ -661,6 +682,7 @@ export async function fetchWikimediaVideoClip(options: {
           }
           const tags = c.title.replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ');
           if (isOffTopicStockCandidate(tags, options.articleTitle)) return false;
+          if (options.strictNoFaces && isUnsafeFaceOrGraphicStockCandidate(tags)) return false;
           if (WIKIMEDIA_PROTEST_CLASH_RE.test(tags) && !ARTICLE_ALLOWS_PROTEST_RE.test(articleFold)) {
             return false;
           }
@@ -709,6 +731,7 @@ export async function fetchWikimediaVideoClip(options: {
           tags,
           logLabel: 'Wikimedia B-Roll',
           skipVisionQa: options.skipVisionQa,
+          strictNoFaces: options.strictNoFaces,
         });
         if (!verified) continue;
 
