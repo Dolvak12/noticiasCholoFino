@@ -1,10 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { OFFICIAL_SOURCES } from '../config/sources.js';
+import { isCuencaAzuayCriticalBreakingCluster } from '../ingest/enricher.js';
 import {
+  CUENCA_BREAKING_DOMAINS,
   CUENCA_DISCOVERY_DOMAINS,
   CUENCA_RESEARCH_DOMAINS,
 } from '../ingest/tavilyClient.js';
@@ -23,6 +26,7 @@ import {
 import { isFullNewscastTitle, isStandaloneNewsVideoTitle } from '../runYoutubeWatch.js';
 import {
   buildFirstCommentText,
+  buildSmartHashtags,
   composeSocialCaption,
   ensureContextualEmojisInCaption,
   normalizeResolvedPostId,
@@ -334,5 +338,96 @@ print(json.dumps(mod.parse_vtt_segments(vtt)))`,
     assert.equal(parsed.length, 2);
     assert.equal(parsed[0]?.[1], 'Hola Cuenca');
     assert.equal(parsed[1]?.[1], 'Segunda frase');
+  });
+
+  it('escala escenas hasta 6 con 6 fotos únicas, prioriza DINASED Cuenca, hashtags Austro/NY y robots anti-scrapers', () => {
+    const props6 = buildNewsReelProps({
+      title: 'Cuenca: 6 nuevas rutas de control vial en Azuay',
+      hook: 'Operativos continuos.',
+      sourceName: 'EMOV EP',
+      badge: 'Tránsito',
+      zone: 'Cuenca',
+      keyPoints: ['Control en seis ejes viales.'],
+      photoPaths: ['/tmp/1.jpg', '/tmp/2.jpg', '/tmp/3.jpg', '/tmp/4.jpg', '/tmp/5.jpg', '/tmp/6.jpg'],
+      totalDurationSec: 38.0,
+      bodyNarration: 'Texto de prueba.',
+      outroNarration: 'Esto fue Cholofino Noticias.',
+      bodyDurationSec: 34,
+      outroStartSec: 34.2,
+      outroDurationSec: 3.3,
+      mixedAudioPath: '/tmp/audio.mp3',
+    });
+    assert.equal(props6.scenes.length, 6);
+    assert.equal(new Set(props6.scenes.map((s) => s.imagePath)).size, 6);
+    const total6 = props6.scenes.reduce((a, b) => a + b.durationSec, 0);
+    assert.ok(Math.abs(total6 - 38.0) < 0.05);
+
+    const dinasedSrc = OFFICIAL_SOURCES.find((s) => s.id === 'bing-news-cuenca-dinased');
+    assert.ok(dinasedSrc && dinasedSrc.active);
+    const sucesosSrc = OFFICIAL_SOURCES.find((s) => s.id === 'bing-news-cuenca-sucesos');
+    assert.ok(sucesosSrc?.url.includes('+OR+'));
+    assert.ok(CUENCA_BREAKING_DOMAINS.includes('fiscalia.gob.ec'));
+    assert.ok(CUENCA_BREAKING_DOMAINS.includes('ecu911.gob.ec'));
+    assert.ok(CUENCA_BREAKING_DOMAINS.includes('policia.gob.ec'));
+
+    const fixedNow = Date.parse('2026-12-09T20:00:00.000Z');
+    assert.equal(
+      isCuencaAzuayCriticalBreakingCluster(
+        {
+          primary: {
+            sourceId: 'bing-news-cuenca-dinased',
+            sourceName: 'Radar DINASED',
+            sourceType: 'verified-media',
+            defaultCategory: 'actualidad',
+            defaultZone: 'Cuenca',
+            title: 'DINASED investiga fallecimiento tras asalto en El Vecino, Cuenca',
+            link: 'https://example.ec/1',
+            publishedAt: '2026-12-09T18:00:00.000Z',
+            rawSummary: 'Agentes de la Dinased realizaron el levantamiento en Cuenca, Azuay.',
+            publisherLabel: 'Radar DINASED',
+          },
+          related: [],
+          allSourceNames: ['Radar DINASED'],
+        },
+        fixedNow
+      ),
+      true
+    );
+    assert.equal(
+      isCuencaAzuayCriticalBreakingCluster(
+        {
+          primary: {
+            sourceId: 'ecu911',
+            sourceName: 'ECU 911',
+            sourceType: 'official',
+            defaultCategory: 'actualidad',
+            defaultZone: 'Ecuador',
+            title: 'Operativo policial en Esmeraldas deja dos detenidos',
+            link: 'https://example.ec/2',
+            publishedAt: '2026-12-09T18:00:00.000Z',
+            rawSummary: 'Incidente nacional fuera de Azuay.',
+            publisherLabel: 'ECU 911',
+          },
+          related: [],
+          allSourceNames: ['ECU 911'],
+        },
+        fixedNow
+      ),
+      false
+    );
+
+    const localTags = buildSmartHashtags(['seguridad'], 'actualidad', 'Cuenca', 'Asalto en Ricaurte');
+    assert.ok(localTags.includes('#Cuenca') && localTags.includes('#Azuay'));
+    const nyTags = buildSmartHashtags(
+      ['migracion'],
+      'actualidad',
+      'Azuay',
+      'Migrantes de Cuenca en Nueva York y Brooklyn reportan remesas'
+    );
+    assert.ok(nyTags.includes('#EcuatorianosEnNY'));
+
+    const robotsSrc = readFileSync(resolve(PIPELINE_ROOT, '../web/src/pages/robots.txt.ts'), 'utf-8');
+    assert.ok(robotsSrc.includes("'Bytespider'") && robotsSrc.includes("'YandexBot'") && robotsSrc.includes("'Baiduspider'"));
+    assert.ok(robotsSrc.includes('Googlebot-News') && robotsSrc.includes('facebookexternalhit'));
   });
 });

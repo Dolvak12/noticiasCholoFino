@@ -38,6 +38,7 @@ export const CUENCA_RESEARCH_DOMAINS = [
   'gestionderiesgos.gob.ec',
   'ecu911.gob.ec',
   'policia.gob.ec',
+  'fiscalia.gob.ec',
 ] as const;
 
 export const CUENCA_BREAKING_DOMAINS = [
@@ -56,6 +57,9 @@ export const CUENCA_BREAKING_DOMAINS = [
   'metroecuador.com.ec',
   'expreso.ec',
   'elnuevotiempo.com',
+  'fiscalia.gob.ec',
+  'ecu911.gob.ec',
+  'policia.gob.ec',
 ] as const;
 
 export const COMPETITOR_SOCIAL_HANDLES_RE =
@@ -224,6 +228,7 @@ export function inferSourceNameFromUrl(urlStr: string): string {
       'gestionderiesgos.gob.ec': 'Secretaría de Gestión de Riesgos',
       'ecu911.gob.ec': 'ECU 911',
       'policia.gob.ec': 'Policía Nacional',
+      'fiscalia.gob.ec': 'Fiscalía General del Estado',
     };
     if (known[host]) return known[host];
     return host.split('.')[0].replace(/(^|\s)\w/g, (m) => m.toUpperCase());
@@ -539,7 +544,8 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
   }
 
   const breakingHits = await tavilySearchNews(repoRoot, {
-    query: 'Cuenca Azuay última hora robo asalto asesinato operativo policía EMOV accidente gobierno',
+    query:
+      'Cuenca Azuay última hora DINASED robo asalto fallecimiento muerte violenta asesinato operativo policía EMOV accidente',
     includeDomains: CUENCA_BREAKING_DOMAINS,
     maxResults: 8,
     timeRange: 'day',

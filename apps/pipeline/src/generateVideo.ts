@@ -104,16 +104,21 @@ async function main() {
     .map((p) => p.trim())
     .filter(Boolean);
   const p1 = bodyParagraphs[0] || fm.summary;
-  const p2 = bodyParagraphs[1] || '';
-  const summaryRedundant = p1.toLowerCase().includes(fm.summary.slice(0, 30).toLowerCase());
+  const p1FirstSentence = (p1.split(/(?<=[.!?])\s+/)[0] || p1).trim();
+  const summaryRedundant = p1FirstSentence
+    .toLowerCase()
+    .includes(fm.summary.slice(0, 30).toLowerCase());
   const narrationParts = [
     fm.title.endsWith('.') ? fm.title : `${fm.title}.`,
     summaryRedundant ? '' : fm.summary,
-    p1,
-    p2,
+    p1FirstSentence,
     `Información confirmada por ${fm.sourceName}.`,
   ].filter(Boolean);
-  const narration = narrationParts.join(' ').slice(0, 820);
+  const rawNarration = narrationParts.join(' ');
+  const narration =
+    rawNarration.length <= 540
+      ? rawNarration
+      : `${rawNarration.slice(0, 535).replace(/\s+\S*$/, '')}.`;
 
   const visuals = await resolveVisualsForArticle({
     slug: fm.slug,
@@ -145,6 +150,7 @@ async function main() {
     visuals.primaryPhotoPath,
     visuals.secondaryPhotoPath,
     visuals.tertiaryPhotoPath,
+    ...(visuals.extraPhotoPaths || []),
   ].filter(
     (p): p is string =>
       Boolean(p && existsSync(p) && !/(?:-map-9x16\.jpg|-map\.webp|-sec\.webp)$/i.test(p))
@@ -163,6 +169,9 @@ async function main() {
     (mapFromFm && mapFromFm !== primary && mapFromFm !== secondary ? mapFromFm : undefined) ||
     uniqueNonMap[2] ||
     visuals.tertiaryPhotoPath;
+  const extraPhotoPaths = uniqueNonMap.filter(
+    (p) => p !== primary && p !== secondary && p !== tertiary
+  ).slice(0, 3);
 
   console.log(`Generando video broadcast 9:16 para: ${fm.slug}`);
   const result = await generateNewsVideo({
@@ -171,7 +180,7 @@ async function main() {
     slug: fm.slug,
     title: fm.title,
     hook: fm.summary,
-    narration: narration.slice(0, 920),
+    narration: narration.slice(0, 560),
     keyPoints,
     factBox: fm.factBox,
     categoryLabel,
@@ -181,6 +190,7 @@ async function main() {
     primaryPhotoPath: primary,
     secondaryPhotoPath: secondary,
     tertiaryPhotoPath: tertiary,
+    ...(extraPhotoPaths.length > 0 ? { extraPhotoPaths } : {}),
     featuredPerson: visuals.featuredPerson,
     locationLabel: visuals.locationLabel || fm.locationLabel,
     allowThematicBroll: visuals.allowThematicBroll,

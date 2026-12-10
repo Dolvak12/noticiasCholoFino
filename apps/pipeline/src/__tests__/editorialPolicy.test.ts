@@ -97,6 +97,33 @@ describe('T1 · Unified Editorial Crime Gate & Shared Daily Cap', () => {
     });
     assert.equal(allowedWithFive.allowed, true);
     assert.equal(allowedWithFive.publishedToday, 5);
+
+    assert.deepEqual(
+      evaluatePublicationPolicy({
+        title: 'ETAPA habilita nuevo reservorio continuo',
+        summary: 'Publicación continua sin tope web.',
+        indexEntries: sixEntriesToday,
+        maxDailyArticles: 0,
+        now: fixedNow,
+      }),
+      cronExports.evaluatePublicationPolicy({
+        title: 'ETAPA habilita nuevo reservorio continuo',
+        summary: 'Publicación continua sin tope web.',
+        indexEntries: sixEntriesToday,
+        maxDailyArticles: 0,
+        now: fixedNow,
+      })
+    );
+    assert.equal(
+      evaluatePublicationPolicy({
+        title: 'ETAPA habilita nuevo reservorio continuo',
+        summary: 'Publicación continua sin tope web.',
+        indexEntries: sixEntriesToday,
+        maxDailyArticles: 0,
+        now: fixedNow,
+      }).allowed,
+      true
+    );
   });
 
   it('enforces the shared policy across all 6 publication entrypoints', () => {

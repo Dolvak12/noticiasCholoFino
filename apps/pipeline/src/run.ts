@@ -15,6 +15,7 @@ import {
   computeClusterPriorityScore,
   enrichCluster,
   isBreakingHighImpactCluster,
+  isCuencaAzuayCriticalBreakingCluster,
 } from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
@@ -61,7 +62,11 @@ import {
   publishToFacebookPage,
   publishVideoToFacebookPage,
 } from './publish/fbPublisher.js';
-import { enqueueOutboxItem } from './publish/outbox.js';
+import { enqueueOutboxItem, loadOutbox } from './publish/outbox.js';
+import {
+  countDispatchedFacebookTodayEc,
+  evaluateFacebookDailyCap,
+} from './publish/outboxPolicy.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -88,7 +93,7 @@ export function resolveVideoScriptForRun(
     hook: rewritten.title.slice(0, 95),
     coverTitle: rewritten.title.slice(0, 44).toUpperCase(),
     closingQuestion: `¿Cómo ves esta situación en ${rewritten.zone}? Cuéntanos en comentarios.`,
-    narration: narrationRaw.slice(0, 880),
+    narration: narrationRaw.slice(0, 560),
     visualQueries: [
       `${rewritten.zone} ecuador`,
       rewritten.category,
@@ -127,14 +132,14 @@ async function main() {
   console.log('=== Cholofino Pipeline v6.0 ===');
   console.log(`Modo: ${args.dryRun ? 'DRY-RUN (sin escribir ni publicar)' : 'PRODUCCIÓN'}`);
 
-  const maxDailyArticles = Math.max(
-    1,
-    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '8', 10)
-  );
+  const rawMaxDaily = (process.env.MAX_DAILY_ARTICLES || '8').trim();
+  const maxDailyArticles =
+    rawMaxDaily === '0' ? 0 : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 8);
   const publishedTodayEc = countPublishedTodayInIndex(loadPublishedIndexEntries(REPO_ROOT));
   if (
     !args.dryRun &&
     process.env.FORCE_DAILY_LIMIT !== 'true' &&
+    maxDailyArticles > 0 &&
     publishedTodayEc >= maxDailyArticles
   ) {
     console.log(
@@ -214,6 +219,7 @@ async function main() {
     const dailyCapReachedForRun =
       !args.dryRun &&
       process.env.FORCE_DAILY_LIMIT !== 'true' &&
+      maxDailyArticles > 0 &&
       publishedTodayEc + publishedCount >= maxDailyArticles;
 
     const raw = cluster.primary;
@@ -318,8 +324,10 @@ async function main() {
     try {
       const clusterPriorityScore = computeClusterPriorityScore(cluster);
       const clusterIsBreaking = isBreakingHighImpactCluster(cluster);
+      const clusterBreakingOverflow = isCuencaAzuayCriticalBreakingCluster(cluster);
       const minSocialPriority = Number.parseInt(process.env.FB_MIN_PRIORITY_SCORE || '6', 10);
-      const promoteToSocial = clusterIsBreaking || clusterPriorityScore >= minSocialPriority;
+      const promoteToSocial =
+        clusterBreakingOverflow || clusterIsBreaking || clusterPriorityScore >= minSocialPriority;
 
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
       const enrichment = await enrichCluster(cluster, llm, { repoRoot: REPO_ROOT });
@@ -443,8 +451,23 @@ async function main() {
         }
       }
 
-      // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video y merece cupo social)
-      if (args.withVideo && publishedCount === 0 && promoteToSocial) {
+      const fbMaxRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
+      const fbMaxDaily =
+        fbMaxRaw === '0' ? 0 : Math.max(1, Number.parseInt(fbMaxRaw || '5', 10) || 5);
+      const fbOvfRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
+      const fbBreakingOverflowMax =
+        fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '2', 10) || 2);
+      const fbCapAllowsVideo =
+        fbMaxDaily === 0 ||
+        evaluateFacebookDailyCap({
+          dispatchedToday: countDispatchedFacebookTodayEc(loadOutbox(REPO_ROOT)),
+          fbMaxDaily,
+          breakingOverflowMax: fbBreakingOverflowMax,
+          breakingOverflowEligible: clusterBreakingOverflow,
+        }).allowed;
+
+      // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video, merece cupo social y no superó cupo diario FB)
+      if (args.withVideo && publishedCount === 0 && promoteToSocial && (args.forceFb || fbCapAllowsVideo)) {
         const activeVideoScript = resolveVideoScriptForRun(rewritten);
         try {
           const videoRes = await generateNewsVideo({
@@ -466,6 +489,7 @@ async function main() {
             primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
             secondaryPhotoPath: visuals.secondaryPhotoPath,
             tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+            extraPhotoPaths: visuals.extraPhotoPaths,
             featuredPerson: visuals.featuredPerson,
             locationLabel: visuals.locationLabel,
             allowThematicBroll: visuals.allowThematicBroll,
@@ -611,6 +635,7 @@ async function main() {
           zone: rewritten.zone,
           priorityScore: clusterPriorityScore,
           isBreaking: clusterIsBreaking,
+          ...(clusterBreakingOverflow ? { breakingOverflowEligible: true } : {}),
           ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
           ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
           fbCardPath: offloadedMedia.fbCardLocalPath,

@@ -287,6 +287,7 @@ export interface VideoGenerateInput {
   primaryPhotoPath: string;
   secondaryPhotoPath: string;
   tertiaryPhotoPath?: string;
+  extraPhotoPaths?: string[];
   featuredPerson?: string;
   locationLabel?: string;
   entityLabel?: string;
@@ -2850,11 +2851,17 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   if (videoEngine === 'remotion' || videoEngine === 'editorial') {
     const rawRealPhotos = Array.from(
       new Set(
-        [input.primaryPhotoPath, input.secondaryPhotoPath, input.tertiaryPhotoPath, photo1, photo2, photo3].filter(
-          (p): p is string => Boolean(p && existsSync(p) && !/clean_slot_|dark_canvas/i.test(p))
-        )
+        [
+          input.primaryPhotoPath,
+          input.secondaryPhotoPath,
+          input.tertiaryPhotoPath,
+          ...(input.extraPhotoPaths || []),
+          photo1,
+          photo2,
+          photo3,
+        ].filter((p): p is string => Boolean(p && existsSync(p) && !/clean_slot_|dark_canvas/i.test(p)))
       )
-    );
+    ).slice(0, 6);
     const chosenSources = rawRealPhotos.length > 0 ? rawRealPhotos : [photo1];
     const scenePhotos: string[] = [];
     for (let idx = 0; idx < chosenSources.length; idx++) {

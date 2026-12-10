@@ -368,14 +368,14 @@ async function main() {
       : 0;
   const prompt = CUENCA_PULSE_BANK[nextIndex];
 
+  const rawMaxDaily = process.env.MAX_DAILY_ARTICLES || '8';
+  const maxDailyArticles =
+    rawMaxDaily.trim() === '0' ? 0 : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 8);
   const policy = evaluatePublicationPolicy({
     title: prompt.topic,
     summary: `${prompt.question} ${prompt.caption}`,
     indexEntries: loadPublishedIndexEntries(REPO_ROOT),
-    maxDailyArticles: Math.max(
-      1,
-      Number.parseInt(process.env.MAX_DAILY_ARTICLES || '8', 10)
-    ),
+    maxDailyArticles,
     allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true',
     forceDailyLimit: dryRun || force || process.env.FORCE_DAILY_LIMIT === 'true',
   });

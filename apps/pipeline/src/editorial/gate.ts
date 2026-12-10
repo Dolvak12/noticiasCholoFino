@@ -87,10 +87,9 @@ export async function enforcePipelinePublicationPolicy(input: {
         ]
       : indexEntries;
 
-  const maxDailyArticles = Math.max(
-    1,
-    Number.parseInt(process.env.MAX_DAILY_ARTICLES || '8', 10)
-  );
+  const rawMaxDaily = (process.env.MAX_DAILY_ARTICLES || '8').trim();
+  const maxDailyArticles =
+    rawMaxDaily === '0' ? 0 : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 8);
 
   const policy = evaluatePublicationPolicy({
     title: input.title,

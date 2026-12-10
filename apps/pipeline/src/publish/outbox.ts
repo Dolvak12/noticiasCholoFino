@@ -26,6 +26,9 @@ export interface OutboxReceipt {
   storyImageUrl: string;
   priorityScore?: number;
   isBreaking?: boolean;
+  breakingOverflowEligible?: boolean;
+  telegramSent?: boolean;
+  telegramSentAt?: string;
   status: OutboxStatus;
   postId?: string;
   videoUrl?: string;

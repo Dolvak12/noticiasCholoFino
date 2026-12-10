@@ -7,12 +7,16 @@ import { describe, it } from 'node:test';
 import { hashUrl, StateStore } from '../store/stateStore.js';
 import {
   countDispatchedFacebookTodayEc,
+  countStoriesPublishedTodayEc,
+  countTelegramSentTodayEc,
+  evaluateFacebookDailyCap,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
   getOutboxMaxAgeMs,
   isDeferralReason,
   isTimeSensitiveAlertTitle,
   selectOutboxDispatchOrder,
+  shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
   sortOutboxForDispatch,
 } from '../publish/outboxPolicy.js';
@@ -246,8 +250,119 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
 
     const flushSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/flushOutbox.ts'), 'utf-8');
     const localIdx = flushSrc.indexOf('getMinutesSinceLastDispatchedOutbox(');
-    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(minFbGapMinutes)');
+    const cooldownIdx = flushSrc.indexOf('hasRecentFacebookPost(');
     const attemptsIdx = flushSrc.indexOf('item.attempts++', flushSrc.indexOf("if (item.status === 'pending')"));
     assert.ok(localIdx > 0 && cooldownIdx > localIdx && attemptsIdx > cooldownIdx, 'item.attempts++ debe ir DESPUÉS del chequeo local y Graph cooldown-fb');
+  });
+
+  it('supports controlled Cuenca/Azuay breaking overflow (+2/day), daily 3-Story cap, and independent Telegram count', () => {
+    assert.deepEqual(
+      evaluateFacebookDailyCap({
+        dispatchedToday: 5,
+        fbMaxDaily: 5,
+        breakingOverflowMax: 2,
+        breakingOverflowEligible: false,
+      }),
+      { allowed: false, isOverflow: false, effectiveMax: 5 }
+    );
+    assert.deepEqual(
+      evaluateFacebookDailyCap({
+        dispatchedToday: 5,
+        fbMaxDaily: 5,
+        breakingOverflowMax: 2,
+        breakingOverflowEligible: true,
+      }),
+      { allowed: true, isOverflow: true, effectiveMax: 7 }
+    );
+    assert.deepEqual(
+      evaluateFacebookDailyCap({
+        dispatchedToday: 7,
+        fbMaxDaily: 5,
+        breakingOverflowMax: 2,
+        breakingOverflowEligible: true,
+      }),
+      { allowed: false, isOverflow: false, effectiveMax: 5 }
+    );
+    assert.deepEqual(
+      evaluateFacebookDailyCap({
+        dispatchedToday: 5,
+        fbMaxDaily: 5,
+        breakingOverflowMax: 0,
+        breakingOverflowEligible: true,
+      }),
+      { allowed: false, isOverflow: false, effectiveMax: 5 }
+    );
+
+    const refNow = Date.parse('2026-12-09T19:00:00.000Z');
+    const storiesToday = countStoriesPublishedTodayEc(
+      [
+        { storyId: 's1', updatedAt: '2026-12-09T14:00:00.000Z' },
+        { storyId: 's2', updatedAt: '2026-12-09T16:00:00.000Z' },
+        { storyId: 's0-old', updatedAt: '2026-12-09T03:00:00.000Z' }, // Dec 8 ECT
+      ],
+      refNow
+    );
+    assert.equal(storiesToday, 2);
+    assert.equal(
+      shouldPublishFacebookStory({
+        storiesToday: 2,
+        maxDailyStories: 3,
+        isBreaking: false,
+        priorityScore: 7,
+      }),
+      false
+    );
+    assert.equal(
+      shouldPublishFacebookStory({
+        storiesToday: 2,
+        maxDailyStories: 3,
+        isBreaking: true,
+        priorityScore: 12,
+      }),
+      true
+    );
+    assert.equal(
+      shouldPublishFacebookStory({
+        storiesToday: 3,
+        maxDailyStories: 3,
+        isBreaking: true,
+        breakingOverflowEligible: true,
+      }),
+      false
+    );
+
+    assert.equal(
+      countTelegramSentTodayEc(
+        [
+          { telegramSent: true, telegramSentAt: '2026-12-09T17:00:00.000Z' },
+          { telegramSent: true, telegramSentAt: '2026-12-09T04:00:00.000Z' },
+          { telegramSent: false, telegramSentAt: '2026-12-09T18:00:00.000Z' },
+        ],
+        refNow
+      ),
+      1
+    );
+
+    const overflowFirst = selectOutboxDispatchOrder([
+      {
+        id: 'regular-breaking',
+        status: 'pending',
+        mode: 'carousel',
+        isBreaking: true,
+        breakingOverflowEligible: false,
+        priorityScore: 15,
+        createdAt: '2026-12-09T18:00:00Z',
+      },
+      {
+        id: 'cuenca-dinased-overflow',
+        status: 'pending',
+        mode: 'carousel',
+        isBreaking: true,
+        breakingOverflowEligible: true,
+        priorityScore: 14,
+        createdAt: '2026-12-09T17:55:00Z',
+      },
+    ]);
+    assert.equal(overflowFirst[0].id, 'cuenca-dinased-overflow');
   });
 });

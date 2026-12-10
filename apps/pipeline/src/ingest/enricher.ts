@@ -121,7 +121,10 @@ function jaccard(a: Set<string>, b: Set<string>): number {
  * para redactar una síntesis multi-fuente más rica sin copiar a un solo medio.
  */
 const BREAKING_URGENCY_RE =
-  /(corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|robo[s]?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|emov|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion)/i;
+  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|ecu\s*911|corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|robo[s]?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|emov|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion)/i;
+
+export const CRITICAL_SAFETY_BREAKING_RE =
+  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\s*911|allanamiento|aprehend|detenid|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon)/i;
 
 const INSTITUTIONAL_FLUFF_RE =
   /\b(taller(?:es)?|capacitacion(?:es)?|feria artesanal|fomentar el turismo|receso judicial|receso administrativo|firma de convenio|suscribe convenio|mesa tecnica|jornada de socializacion|sesion solemne|rinde homenaje|entrega de certificados|reconocimiento institucional|campana (?:de sensibilizacion|navidena|solidari[oa]|regalazuay)|fortalece lazos)\b/i;
@@ -165,6 +168,27 @@ export function isBreakingHighImpactCluster(cluster: NewsCluster, now = Date.now
   const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
   if (ageHours > 12) return false;
   return BREAKING_URGENCY_RE.test(foldPriorityText(cluster)) && computeClusterPriorityScore(cluster, now) >= 13;
+}
+
+/**
+ * Returns true strictly for fresh (<=6h) local Cuenca/Azuay critical safety/DINASED/utility
+ * breaking incidents eligible for controlled Facebook overflow (+2/day max).
+ */
+export function isCuencaAzuayCriticalBreakingCluster(
+  cluster: NewsCluster,
+  now = Date.now()
+): boolean {
+  const pubMs = new Date(cluster.primary.publishedAt).getTime();
+  const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
+  if (ageHours > 6) return false;
+
+  const localScore = scoreCuencaAzuayRelevance(
+    `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 400)}`,
+    cluster.primary.defaultZone
+  );
+  if (localScore < 3) return false;
+
+  return CRITICAL_SAFETY_BREAKING_RE.test(foldPriorityText(cluster));
 }
 
 export function clusterRawItems(items: RawNewsItem[]): NewsCluster[] {

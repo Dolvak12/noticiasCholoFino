@@ -54,6 +54,7 @@ export function selectOutboxDispatchOrder<
     mode?: string;
     priorityScore?: number;
     isBreaking?: boolean;
+    breakingOverflowEligible?: boolean;
   },
 >(items: T[]): T[] {
   const byNewest = sortOutboxForDispatch(items);
@@ -73,6 +74,8 @@ export function selectOutboxDispatchOrder<
   }
 
   pending.sort((a, b) => {
+    const ovf = (b.breakingOverflowEligible ? 1 : 0) - (a.breakingOverflowEligible ? 1 : 0);
+    if (ovf !== 0) return ovf;
     const brk = (b.isBreaking ? 1 : 0) - (a.isBreaking ? 1 : 0);
     if (brk !== 0) return brk;
     const prio = (b.priorityScore ?? 0) - (a.priorityScore ?? 0);
@@ -84,8 +87,8 @@ export function selectOutboxDispatchOrder<
     return [...inFlight, ...pending, ...rest];
   }
 
-  const breakingPending = pending.filter((p) => p.isBreaking);
-  const routinePending = pending.filter((p) => !p.isBreaking);
+  const breakingPending = pending.filter((p) => p.isBreaking || p.breakingOverflowEligible);
+  const routinePending = pending.filter((p) => !p.isBreaking && !p.breakingOverflowEligible);
 
   const pendingVideos = routinePending.filter((p) => p.mode === 'video');
   const pendingPosts = routinePending.filter((p) => p.mode !== 'video');
@@ -178,4 +181,87 @@ export function shouldReserveLastFacebookSlot(params: {
   if (dispatchedToday !== fbMaxDaily - 1) return false;
   if (hourEc >= 18) return false;
   return !isBreaking && (priorityScore ?? 0) < 13;
+}
+
+/**
+ * Evaluates Facebook daily cap with a tightly bounded overflow (+2 max) exclusively for
+ * local Cuenca/Azuay critical breaking alerts (DINASED, robberies, deaths, urgent emergencies).
+ */
+export function evaluateFacebookDailyCap(params: {
+  dispatchedToday: number;
+  fbMaxDaily: number;
+  breakingOverflowMax: number;
+  breakingOverflowEligible?: boolean;
+}): { allowed: boolean; isOverflow: boolean; effectiveMax: number } {
+  const { dispatchedToday, fbMaxDaily, breakingOverflowMax, breakingOverflowEligible } = params;
+  if (fbMaxDaily <= 0) {
+    return { allowed: true, isOverflow: false, effectiveMax: 0 };
+  }
+  if (dispatchedToday < fbMaxDaily) {
+    return { allowed: true, isOverflow: false, effectiveMax: fbMaxDaily };
+  }
+  const safeOverflow = Math.max(0, breakingOverflowMax);
+  if (breakingOverflowEligible && safeOverflow > 0 && dispatchedToday < fbMaxDaily + safeOverflow) {
+    return { allowed: true, isOverflow: true, effectiveMax: fbMaxDaily + safeOverflow };
+  }
+  return { allowed: false, isOverflow: false, effectiveMax: fbMaxDaily };
+}
+
+/**
+ * Counts Facebook Stories (`storyId`) published during the current America/Guayaquil day.
+ */
+export function countStoriesPublishedTodayEc<
+  T extends { storyId?: string; updatedAt?: string; createdAt?: string },
+>(items: T[], nowMs = Date.now()): number {
+  const todayEc = getEcuadorDateKey(nowMs);
+  let count = 0;
+  for (const item of items) {
+    if (!item.storyId) continue;
+    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    if (!Number.isFinite(ms)) continue;
+    if (getEcuadorDateKey(ms) === todayEc) count++;
+  }
+  return count;
+}
+
+/**
+ * Enforces daily Story cap (max 2-3/day) and reserves the final Story slot for high-impact news.
+ */
+export function shouldPublishFacebookStory(params: {
+  storiesToday: number;
+  maxDailyStories: number;
+  isBreaking?: boolean;
+  breakingOverflowEligible?: boolean;
+  priorityScore?: number;
+}): boolean {
+  const {
+    storiesToday,
+    maxDailyStories,
+    isBreaking,
+    breakingOverflowEligible,
+    priorityScore,
+  } = params;
+  if (maxDailyStories <= 0) return false;
+  if (storiesToday >= maxDailyStories) return false;
+  if (maxDailyStories >= 2 && storiesToday === maxDailyStories - 1) {
+    return Boolean(isBreaking || breakingOverflowEligible || (priorityScore ?? 0) >= 10);
+  }
+  return true;
+}
+
+/**
+ * Counts Telegram Channel alerts sent during the current America/Guayaquil day.
+ */
+export function countTelegramSentTodayEc<
+  T extends { telegramSent?: boolean; telegramSentAt?: string; updatedAt?: string; createdAt?: string },
+>(items: T[], nowMs = Date.now()): number {
+  const todayEc = getEcuadorDateKey(nowMs);
+  let count = 0;
+  for (const item of items) {
+    if (!item.telegramSent) continue;
+    const ms = Date.parse(item.telegramSentAt || item.updatedAt || item.createdAt || '');
+    if (!Number.isFinite(ms)) continue;
+    if (getEcuadorDateKey(ms) === todayEc) count++;
+  }
+  return count;
 }
