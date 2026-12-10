@@ -14,7 +14,12 @@ export interface FacebookPublishInput {
 /**
  * Construye hasta 6 hashtags locales y temáticos limpios (sin duplicados).
  */
-export function buildSmartHashtags(tags: string[], category?: string, zone?: string): string {
+export function buildSmartHashtags(
+  tags: string[],
+  category?: string,
+  zone?: string,
+  contextText?: string
+): string {
   const seen = new Set<string>();
   const out: string[] = [];
 
@@ -30,6 +35,23 @@ export function buildSmartHashtags(tags: string[], category?: string, zone?: str
     out.push(`#${cleaned}`);
   };
 
+  const foldedCtx = `${zone || ''} ${tags.join(' ')} ${contextText || ''}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  if (/\b(cuenca|azuay|austro|molleturo|gualaceo|paute|emov|etapa|centrosur)\b/i.test(foldedCtx)) {
+    pushTag('Cuenca');
+    pushTag('Azuay');
+  }
+  if (
+    /\b(migrant\w*|migracion|remesas?|nueva york|new york|brooklyn|queens|consulado|deportac\w*|visas?)\b/i.test(
+      foldedCtx
+    )
+  ) {
+    pushTag('EcuatorianosEnNY');
+  }
+
   if (zone) pushTag(zone);
   if (category) pushTag(category);
   for (const t of tags) pushTag(t);
@@ -37,7 +59,7 @@ export function buildSmartHashtags(tags: string[], category?: string, zone?: str
   pushTag('Ecuador');
   pushTag('CholofinoNoticias');
 
-  return out.slice(0, 3).join(' ');
+  return out.slice(0, 4).join(' ');
 }
 
 const NATURAL_CTAS = [
@@ -316,7 +338,7 @@ export async function publishToFacebookPage(
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
-  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
+  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone, input.caption);
 
   const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine, input.category);
   const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
@@ -427,7 +449,7 @@ export async function publishCarouselToFacebookPage(
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
-  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
+  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone, input.caption);
   const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine, input.category);
   const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
@@ -623,7 +645,12 @@ export async function publishVideoToFacebookPage(
   const zapierVideoWebhook = process.env.ZAPIER_VIDEO_WEBHOOK_URL?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
-  const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone);
+  const hashtagLine = buildSmartHashtags(
+    input.tags,
+    input.category,
+    input.zone,
+    `${input.title} ${input.description}`
+  );
 
   const fullDescription = composeSocialCaption(
     input.description,

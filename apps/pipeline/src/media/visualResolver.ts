@@ -28,6 +28,7 @@ export interface ResolvedVisuals {
   primaryPhotoPath: string;
   secondaryPhotoPath: string;
   tertiaryPhotoPath: string;
+  extraPhotoPaths?: string[];
   videoPrimaryPhotoPath?: string;
   primaryIsTextPlate?: boolean;
   allowThematicBroll?: boolean;
@@ -781,6 +782,8 @@ export async function resolveVisualsForArticle(input: {
   let primaryPhotoPath = targetCover;
   let secondaryPhotoPath = targetCover;
   let tertiaryPhotoPath = targetCover;
+  const extraPhotoPaths: string[] = [];
+  const MAX_EXTRA_PHOTOS = 3;
   let videoPrimaryPhotoPath: string | undefined;
   let primaryIsTextPlate = false;
   let hasRealPrimary = false;
@@ -838,7 +841,14 @@ export async function resolveVisualsForArticle(input: {
     mode: 'official' as const,
   };
   for (const offUrl of officialPool) {
-    if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    if (
+      hasRealPrimary &&
+      hasRealSecondary &&
+      hasRealTertiary &&
+      extraPhotoPaths.length >= MAX_EXTRA_PHOTOS
+    ) {
+      break;
+    }
     if (!hasRealPrimary) {
       const res = await downloadAndValidatePhoto(
         offUrl,
@@ -883,6 +893,25 @@ export async function resolveVisualsForArticle(input: {
       if (res.ok) {
         tertiaryPhotoPath = tertTempPath;
         hasRealTertiary = true;
+        usedSet.add(offUrl);
+        newlyUsedEntries.push({ key: offUrl, dhash: res.dhash });
+        continue;
+      }
+    }
+    if (extraPhotoPaths.length < MAX_EXTRA_PHOTOS) {
+      const extraPath = resolve(
+        tempVisualDir,
+        `${input.slug}-extra-${extraPhotoPaths.length + 1}.webp`
+      );
+      const res = await downloadAndValidatePhoto(
+        offUrl,
+        extraPath,
+        existingCoverIndex,
+        false,
+        officialRelevance
+      );
+      if (res.ok) {
+        extraPhotoPaths.push(extraPath);
         usedSet.add(offUrl);
         newlyUsedEntries.push({ key: offUrl, dhash: res.dhash });
       }
@@ -1190,11 +1219,18 @@ export async function resolveVisualsForArticle(input: {
   }
 
   const relevanceInput = { title: input.title, category: input.category };
-  const MAX_STOCK_VISION_CANDIDATES = 18;
+  const MAX_STOCK_VISION_CANDIDATES = 24;
   let checkedStockCount = 0;
 
   for (const cand of openStockCandidates) {
-    if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    if (
+      hasRealPrimary &&
+      hasRealSecondary &&
+      hasRealTertiary &&
+      extraPhotoPaths.length >= MAX_EXTRA_PHOTOS
+    ) {
+      break;
+    }
     if (checkedStockCount >= MAX_STOCK_VISION_CANDIDATES) break;
     const dedupKey = cand.dedupKey || cand.url;
     if (usedSet.has(dedupKey) || usedSet.has(cand.url)) continue;
@@ -1246,6 +1282,26 @@ export async function resolveVisualsForArticle(input: {
       if (res.ok) {
         tertiaryPhotoPath = tertTempPath;
         hasRealTertiary = true;
+        usedSet.add(dedupKey);
+        newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
+        continue;
+      }
+    }
+
+    if (extraPhotoPaths.length < MAX_EXTRA_PHOTOS) {
+      const extraPath = resolve(
+        tempVisualDir,
+        `${input.slug}-extra-${extraPhotoPaths.length + 1}.webp`
+      );
+      const res = await downloadAndValidatePhoto(
+        cand.url,
+        extraPath,
+        existingCoverIndex,
+        false,
+        relevanceInput
+      );
+      if (res.ok) {
+        extraPhotoPaths.push(extraPath);
         usedSet.add(dedupKey);
         newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
       }
@@ -1453,6 +1509,7 @@ export async function resolveVisualsForArticle(input: {
     primaryPhotoPath,
     secondaryPhotoPath,
     tertiaryPhotoPath,
+    ...(extraPhotoPaths.length > 0 ? { extraPhotoPaths } : {}),
     ...(videoPrimaryPhotoPath ? { videoPrimaryPhotoPath } : {}),
     ...(primaryIsTextPlate ? { primaryIsTextPlate: true } : {}),
     ...(!strictMapOnlySafeMode ? { allowThematicBroll: true } : {}),

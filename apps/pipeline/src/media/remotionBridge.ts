@@ -151,7 +151,12 @@ export function buildNewsReelProps(input: {
   }
 
   const totalDur = Math.max(4, Number(input.totalDurationSec.toFixed(2)));
-  const sceneCount = totalDur >= 22 ? 4 : totalDur >= 11 ? 3 : 2;
+  const baseSceneCount = totalDur >= 22 ? 4 : totalDur >= 11 ? 3 : 2;
+  const targetByDur = totalDur >= 34 ? 6 : totalDur >= 26 ? 5 : baseSceneCount;
+  const sceneCount =
+    uniquePhotos.length >= 4
+      ? Math.min(6, Math.max(baseSceneCount, Math.min(targetByDur, uniquePhotos.length)))
+      : baseSceneCount;
   const hookDur = Number(Math.min(3.5, Math.max(2.6, totalDur * 0.14)).toFixed(2));
   const remaining = Math.max(1.4, totalDur - hookDur);
   const perBodyScene = Number((remaining / (sceneCount - 1)).toFixed(2));

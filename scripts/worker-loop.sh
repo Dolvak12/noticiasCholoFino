@@ -149,7 +149,7 @@ while true; do
 
   MAX_DAILY="${MAX_DAILY_ARTICLES:-8}"
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
-  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))))" 2>/dev/null || echo 0)
+  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))):0)" 2>/dev/null || echo 0)
   RUN_LIMIT=1
 
   # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
@@ -236,12 +236,12 @@ while true; do
   PUBLISHED_TODAY=$(count_published_today_ec)
   MIN_WAKE=0
 
-  if [ "$CYCLE_PUBLISHED" -eq 0 ] && [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; then
+  if [ "$CYCLE_PUBLISHED" -eq 0 ] && { [ "$MAX_DAILY" -eq 0 ] || [ "$PUBLISHED_TODAY" -lt "$MAX_DAILY" ]; }; then
     STEP_BASE=1800
     JITTER=$((RANDOM % 180))
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Ciclo sin nota nueva ($PUBLISHED_TODAY/$MAX_DAILY hoy): reintentando en ${TOTAL_SLEEP}s (~30 min)..."
-  elif [ "$PUBLISHED_TODAY" -ge "$MAX_DAILY" ]; then
+  elif [ "$MAX_DAILY" -gt 0 ] && [ "$PUBLISHED_TODAY" -ge "$MAX_DAILY" ]; then
     if [ "$HOUR" -lt 21 ]; then
       STEP_BASE=3600
     else
@@ -259,8 +259,8 @@ while true; do
     else
       STEP_BASE="$INTERVAL"
     fi
-    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))))" 2>/dev/null || echo 0)
-    if [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 22 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
+    TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))):0)" 2>/dev/null || echo 0)
+    if [ "$MAX_DAILY" -gt 0 ] && [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 22 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
       STEP_BASE=4800
       echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~1h 20m."
     fi

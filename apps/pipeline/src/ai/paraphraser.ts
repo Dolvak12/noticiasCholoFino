@@ -223,7 +223,7 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
       hook: truncateAtWord(cleanTitle, 95),
       coverTitle: truncateAtWord(cleanTitle, 44).toUpperCase(),
       closingQuestion: `¿Cómo impacta esta situación en tu sector de ${raw.defaultZone}?`,
-      narration: truncateAtWord(narration, 920),
+      narration: truncateAtWord(narration, 560),
       visualQueries: [
         `${raw.defaultZone.toLowerCase()} ecuador`,
         raw.defaultCategory,

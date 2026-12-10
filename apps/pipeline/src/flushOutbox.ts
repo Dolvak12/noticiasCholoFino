@@ -18,10 +18,14 @@ import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
 import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
 import {
   countDispatchedFacebookTodayEc,
+  countStoriesPublishedTodayEc,
+  countTelegramSentTodayEc,
+  evaluateFacebookDailyCap,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
   getOutboxMaxAgeMs,
   selectOutboxDispatchOrder,
+  shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
 } from './publish/outboxPolicy.js';
 
@@ -81,6 +85,25 @@ async function main() {
     fbMaxDailyRaw === '0'
       ? 0
       : Math.max(1, Number.parseInt(fbMaxDailyRaw || '5', 10) || 5);
+  const fbOverflowRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
+  const fbBreakingOverflowMax =
+    fbOverflowRaw === '0'
+      ? 0
+      : Math.max(0, Number.parseInt(fbOverflowRaw || '2', 10) || 2);
+  const breakingMinGapMinutes = Math.max(
+    15,
+    Number.parseInt(process.env.FB_BREAKING_MIN_GAP_MINUTES || '45', 10) || 45
+  );
+  const storiesMaxRaw = process.env.FB_MAX_DAILY_STORIES?.trim();
+  const fbMaxDailyStories =
+    storiesMaxRaw === '0'
+      ? 0
+      : Math.max(0, Number.parseInt(storiesMaxRaw || '3', 10) || 3);
+  const telegramMaxRaw = process.env.TELEGRAM_MAX_DAILY_POSTS?.trim();
+  const telegramMaxDaily =
+    telegramMaxRaw === '0'
+      ? 0
+      : Math.max(0, Number.parseInt(telegramMaxRaw || '15', 10) || 15);
   const items = loadOutbox(REPO_ROOT);
 
   const nowMs = Date.now();
@@ -120,6 +143,34 @@ async function main() {
           continue;
         }
 
+        const resolvedVideoPath = resolveOutboxAssetPath(REPO_ROOT, item.videoPath);
+        const resolvedFbCardPath = resolveOutboxAssetPath(REPO_ROOT, item.fbCardPath);
+        const resolvedCarouselPaths = (item.carouselPaths || []).map((p) =>
+          resolveOutboxAssetPath(REPO_ROOT, p)
+        );
+
+        // Canal de boletín en Telegram desacoplado del tope de Facebook (corre tras HTTP 200 real)
+        if (!item.telegramSent) {
+          const telegramToday = countTelegramSentTodayEc(items, Date.now());
+          if (telegramMaxDaily === 0 || telegramToday < telegramMaxDaily) {
+            const tgRes = await publishToTelegramChannel({
+              title: item.title,
+              summary: item.caption.split('\n')[0] || item.title,
+              keyPoints: [],
+              zone: item.zone,
+              categoryLabel: item.categoryLabel || CATEGORY_LABELS.actualidad,
+              articleUrl: item.articleUrl,
+              imagePath: resolvedFbCardPath,
+              dryRun: false,
+            }).catch(() => ({ published: false as const }));
+            if (tgRes.published) {
+              item.telegramSent = true;
+              item.telegramSentAt = new Date().toISOString();
+              changed = true;
+            }
+          }
+        }
+
         if (!force) {
           if (publishedNewPostThisRun) {
             console.log(
@@ -130,16 +181,26 @@ async function main() {
           if (fbMaxDaily > 0) {
             const nowMsForCap = Date.now();
             const dispatchedToday = countDispatchedFacebookTodayEc(items, nowMsForCap);
-            if (dispatchedToday >= fbMaxDaily) {
-              item.lastError = `fb-daily-cap-${dispatchedToday}/${fbMaxDaily}`;
+            const capEval = evaluateFacebookDailyCap({
+              dispatchedToday,
+              fbMaxDaily,
+              breakingOverflowMax: fbBreakingOverflowMax,
+              breakingOverflowEligible: item.breakingOverflowEligible,
+            });
+            if (!capEval.allowed) {
+              item.lastError = `fb-daily-cap-${dispatchedToday}/${capEval.effectiveMax}`;
               item.updatedAt = new Date().toISOString();
               changed = true;
               console.log(
-                `[Outbox] Tope diario FB alcanzado (${dispatchedToday}/${fbMaxDaily}); diferiendo ${item.slug}.`
+                `[Outbox] Tope diario FB alcanzado (${dispatchedToday}/${capEval.effectiveMax}); diferiendo ${item.slug}.`
               );
               continue;
             }
-            if (
+            if (capEval.isOverflow) {
+              console.log(
+                `[Outbox] Bypass controlado de última hora Cuenca/Azuay (${dispatchedToday + 1}/${capEval.effectiveMax}) para ${item.slug}.`
+              );
+            } else if (
               shouldReserveLastFacebookSlot({
                 dispatchedToday,
                 fbMaxDaily,
@@ -157,17 +218,20 @@ async function main() {
               continue;
             }
           }
+          const effectiveGapMinutes = item.breakingOverflowEligible
+            ? Math.min(minFbGapMinutes, breakingMinGapMinutes)
+            : minFbGapMinutes;
           const localGapMins = getMinutesSinceLastDispatchedOutbox(items, Date.now());
-          if (localGapMins !== null && localGapMins >= 0 && localGapMins < minFbGapMinutes) {
+          if (localGapMins !== null && localGapMins >= 0 && localGapMins < effectiveGapMinutes) {
             item.lastError = `cooldown-local-${localGapMins}m`;
             item.updatedAt = new Date().toISOString();
             changed = true;
             console.log(
-              `[Outbox] Cooldown local FB activo (${localGapMins}m < ${minFbGapMinutes}m); esperando próximo ciclo para ${item.slug}.`
+              `[Outbox] Cooldown local FB activo (${localGapMins}m < ${effectiveGapMinutes}m); esperando próximo ciclo para ${item.slug}.`
             );
             continue;
           }
-          const recentFb = await hasRecentFacebookPost(minFbGapMinutes);
+          const recentFb = await hasRecentFacebookPost(effectiveGapMinutes);
           if (recentFb.recent) {
             item.lastError = `cooldown-fb-${recentFb.minutesAgo}m`;
             item.updatedAt = new Date().toISOString();
@@ -176,12 +240,6 @@ async function main() {
             continue;
           }
         }
-
-        const resolvedVideoPath = resolveOutboxAssetPath(REPO_ROOT, item.videoPath);
-        const resolvedFbCardPath = resolveOutboxAssetPath(REPO_ROOT, item.fbCardPath);
-        const resolvedCarouselPaths = (item.carouselPaths || []).map((p) =>
-          resolveOutboxAssetPath(REPO_ROOT, p)
-        );
 
         item.attempts++;
         item.updatedAt = new Date().toISOString();
@@ -262,17 +320,6 @@ async function main() {
             item.status = 'posted_needs_comment';
           }
         }
-
-        await publishToTelegramChannel({
-          title: item.title,
-          summary: item.caption.split('\n')[0] || item.title,
-          keyPoints: [],
-          zone: item.zone,
-          categoryLabel: item.categoryLabel || CATEGORY_LABELS.actualidad,
-          articleUrl: item.articleUrl,
-          imagePath: resolvedFbCardPath,
-          dryRun: false,
-        }).catch(() => {});
       }
 
       // Fase 2: Garantizar 1er comentario si faltó en la primera pasada
@@ -310,36 +357,52 @@ async function main() {
         }
       }
 
-      // Fase 3: Publicar Historia 9:16 y enviar pings SEO (IndexNow + WebSub)
+      // Fase 3: Publicar Historia 9:16 (máx. 2-3/día para cuidar retención) y enviar pings SEO (IndexNow + WebSub)
       if (item.status === 'posted_needs_story') {
         item.attempts++;
         item.updatedAt = new Date().toISOString();
         changed = true;
-        try {
-          const delayRaw = process.env.STORY_DELAY_SECONDS;
-          const storyDelay =
-            delayRaw !== undefined
-              ? Math.max(0, Number.parseInt(delayRaw, 10) || 0)
-              : 180;
-          const resolvedStoryCardPath = resolveOutboxAssetPath(REPO_ROOT, item.storyCardPath);
-          if (storyDelay > 0 && resolvedStoryCardPath && existsSync(resolvedStoryCardPath)) {
-            console.log(`[Outbox] Esperando ${storyDelay}s antes de Historia 9:16 (${item.slug})...`);
-            await new Promise((r) => setTimeout(r, storyDelay * 1000));
-          }
-          if (resolvedStoryCardPath && existsSync(resolvedStoryCardPath)) {
-            const storyRes = await publishPhotoStoryToFacebookPage({
-              imagePath: resolvedStoryCardPath,
-              storyImageUrl: item.storyImageUrl,
-              title: item.title,
-              articleUrl: item.articleUrl,
-              dryRun: false,
-            });
-            if (storyRes.published) {
-              item.storyId = storyRes.storyId;
+        const storiesToday = countStoriesPublishedTodayEc(items, Date.now());
+        const allowStory =
+          force ||
+          shouldPublishFacebookStory({
+            storiesToday,
+            maxDailyStories: fbMaxDailyStories,
+            isBreaking: item.isBreaking,
+            breakingOverflowEligible: item.breakingOverflowEligible,
+            priorityScore: item.priorityScore,
+          });
+        if (!allowStory) {
+          console.log(
+            `[Outbox] Historia 9:16 omitida por tope/reserva diaria (${storiesToday}/${fbMaxDailyStories}) para ${item.slug}.`
+          );
+        } else {
+          try {
+            const delayRaw = process.env.STORY_DELAY_SECONDS;
+            const storyDelay =
+              delayRaw !== undefined
+                ? Math.max(0, Number.parseInt(delayRaw, 10) || 0)
+                : 180;
+            const resolvedStoryCardPath = resolveOutboxAssetPath(REPO_ROOT, item.storyCardPath);
+            if (storyDelay > 0 && resolvedStoryCardPath && existsSync(resolvedStoryCardPath)) {
+              console.log(`[Outbox] Esperando ${storyDelay}s antes de Historia 9:16 (${item.slug})...`);
+              await new Promise((r) => setTimeout(r, storyDelay * 1000));
             }
+            if (resolvedStoryCardPath && existsSync(resolvedStoryCardPath)) {
+              const storyRes = await publishPhotoStoryToFacebookPage({
+                imagePath: resolvedStoryCardPath,
+                storyImageUrl: item.storyImageUrl,
+                title: item.title,
+                articleUrl: item.articleUrl,
+                dryRun: false,
+              });
+              if (storyRes.published) {
+                item.storyId = storyRes.storyId;
+              }
+            }
+          } catch (err) {
+            console.warn(`[Outbox] Historia 9:16 omitida para ${item.slug}:`, (err as Error).message);
           }
-        } catch (err) {
-          console.warn(`[Outbox] Historia 9:16 omitida para ${item.slug}:`, (err as Error).message);
         }
 
         await pingIndexNow(siteUrl, [item.articleUrl, `${siteUrl}/`]);

@@ -287,6 +287,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       primaryPhotoPath: visuals.videoPrimaryPhotoPath || media.webCoverAbsolutePath,
       secondaryPhotoPath: visuals.secondaryPhotoPath,
       tertiaryPhotoPath: visuals.tertiaryPhotoPath,
+      extraPhotoPaths: visuals.extraPhotoPaths,
       featuredPerson: visuals.featuredPerson,
       locationLabel: visuals.locationLabel,
       allowThematicBroll: visuals.allowThematicBroll,
