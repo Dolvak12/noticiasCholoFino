@@ -87,29 +87,47 @@ export function selectOutboxDispatchOrder<
     return [...inFlight, ...pending, ...rest];
   }
 
-  const breakingPending = pending.filter((p) => p.isBreaking || p.breakingOverflowEligible);
-  const routinePending = pending.filter((p) => !p.isBreaking && !p.breakingOverflowEligible);
-
-  const pendingVideos = routinePending.filter((p) => p.mode === 'video');
-  const pendingPosts = routinePending.filter((p) => p.mode !== 'video');
-  if (pendingVideos.length === 0 || pendingPosts.length === 0) {
-    return [...inFlight, ...breakingPending, ...routinePending, ...rest];
-  }
-
-  const latestDispatched = [...items]
+  const dispatchedSorted = [...items]
     .filter((i) => DISPATCHED_STATUSES.has(String(i.status || '')))
     .sort((a, b) => {
       const msA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
       const msB = Date.parse(b.updatedAt || b.createdAt || '') || 0;
       return msB - msA;
-    })[0];
+    });
 
-  const lastDispatchedWasVideo = latestDispatched?.mode === 'video';
+  // Si las últimas 2 publicaciones seguidas fueron tarjetas/carruseles (no video) y hay un Reel listo,
+  // promover ese Reel justo después de emergencias críticas de última hora para no dejar sin video al feed.
+  const consecutiveNonVideo =
+    dispatchedSorted.length >= 2 &&
+    dispatchedSorted[0]?.mode !== 'video' &&
+    dispatchedSorted[1]?.mode !== 'video';
+
+  const overflowPending = pending.filter((p) => p.breakingOverflowEligible);
+  const regularPending = pending.filter((p) => !p.breakingOverflowEligible);
+
+  if (consecutiveNonVideo) {
+    const regularVideos = regularPending.filter((p) => p.mode === 'video');
+    const regularNonVideos = regularPending.filter((p) => p.mode !== 'video');
+    if (regularVideos.length > 0) {
+      return [...inFlight, ...overflowPending, ...regularVideos, ...regularNonVideos, ...rest];
+    }
+  }
+
+  const breakingPending = regularPending.filter((p) => p.isBreaking);
+  const routinePending = regularPending.filter((p) => !p.isBreaking);
+
+  const pendingVideos = routinePending.filter((p) => p.mode === 'video');
+  const pendingPosts = routinePending.filter((p) => p.mode !== 'video');
+  if (pendingVideos.length === 0 || pendingPosts.length === 0) {
+    return [...inFlight, ...overflowPending, ...breakingPending, ...routinePending, ...rest];
+  }
+
+  const lastDispatchedWasVideo = dispatchedSorted[0]?.mode === 'video';
   const orderedRoutine = lastDispatchedWasVideo
     ? [...pendingPosts, ...pendingVideos]
     : [...pendingVideos, ...pendingPosts];
 
-  return [...inFlight, ...breakingPending, ...orderedRoutine, ...rest];
+  return [...inFlight, ...overflowPending, ...breakingPending, ...orderedRoutine, ...rest];
 }
 
 function getEcuadorDateKey(ms: number): string {

@@ -13,7 +13,7 @@ import {
   recordUsedBrollClips,
 } from './brollLedger.js';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
-import { fetchPexelsVideoClip, fetchPixabayVideoClip } from './pixabayClient.js';
+import { fetchPexelsVideoClip, fetchPixabayVideoClip, fetchWikimediaVideoClip } from './pixabayClient.js';
 import { auditRenderedVideoContactSheet, hasCloudflareVisionConfig } from './visionQa.js';
 import {
   buildSmartVisualQueries,
@@ -2869,8 +2869,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       (input.safeIncidentMode && !input.allowThematicBroll) ||
       input.featuredPerson ||
       isCivicOrPoliticalStory ||
-      input.enableBrollVideo === false ||
-      (!hasPexels && !hasPixabay)
+      input.enableBrollVideo === false
     ) {
       return out;
     }
@@ -2901,6 +2900,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       let clip = hasPexels ? await fetchPexelsVideoClip(brollOpts) : null;
       if (!clip && hasPixabay) {
         clip = await fetchPixabayVideoClip(brollOpts);
+      }
+      if (!clip) {
+        clip = await fetchWikimediaVideoClip(brollOpts);
       }
       if (clip) {
         const clipKeys = [clip.dedupKey, clip.pageURL, clip.videoUrl].filter((k): k is string =>

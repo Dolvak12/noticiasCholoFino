@@ -346,7 +346,18 @@ export async function fetchPixabayVideoClip(options: {
         }>;
       };
 
-      for (const hit of data.hits || []) {
+      const sortedHits = [...(data.hits || [])].sort((a, b) => {
+        const va = a.videos?.medium || a.videos?.small;
+        const vb = b.videos?.medium || b.videos?.small;
+        const vertA = (va?.height || 0) > (va?.width || 0) ? 1 : 0;
+        const vertB = (vb?.height || 0) > (vb?.width || 0) ? 1 : 0;
+        if (vertB !== vertA) return vertB - vertA;
+        const sqA = (va?.height || 0) >= (va?.width || 1) ? 1 : 0;
+        const sqB = (vb?.height || 0) >= (vb?.width || 1) ? 1 : 0;
+        return sqB - sqA;
+      });
+
+      for (const hit of sortedHits) {
         const tags = (hit.tags || '').trim();
         const duration = Number(hit.duration || 0);
         const dedupKey = hit.id ? `pixabay-vid:${hit.id}` : undefined;
@@ -355,8 +366,10 @@ export async function fetchPixabayVideoClip(options: {
         if (options.excludeUrls && hit.pageURL && options.excludeUrls.has(hit.pageURL)) continue;
         if (options.excludeUrls && dedupKey && options.excludeUrls.has(dedupKey)) continue;
 
-        const variants = [hit.videos?.small, hit.videos?.medium].filter(Boolean) as Array<{
+        const variants = [hit.videos?.medium, hit.videos?.small].filter(Boolean) as Array<{
           url?: string;
+          width?: number;
+          height?: number;
           size?: number;
         }>;
         const chosen = variants.find((v) => {
@@ -519,6 +532,193 @@ export async function fetchPexelsVideoClip(options: {
           pageURL: vid.url,
           videoUrl,
           ...(dedupKey ? { dedupKey } : {}),
+        };
+      }
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const WIKIMEDIA_PROTEST_CLASH_RE =
+  /\b(represion|clashes|protest|protesters|riot|strike|marcha|police\s+clashes|demonstration|tear\s+gas)\b/i;
+
+const ARTICLE_ALLOWS_PROTEST_RE =
+  /\b(protest\w*|marcha\w*|paro|huelga|movilizac\w*|manifestac\w*|represion|disturbio\w*)\b/i;
+
+function probeVideoDurationSec(filePath: string): number | null {
+  try {
+    const out = execFileSync(
+      'ffprobe',
+      ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', filePath],
+      { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 6000 }
+    ).trim();
+    const sec = Number.parseFloat(out);
+    return Number.isFinite(sec) && sec > 0 ? sec : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Fallback 100% open-source sin API key usando Wikimedia Commons Action API (`filetype:video`).
+ * Prefiere clips verticales / HD limpios (WebM/MP4), descarta conflictos o etiquetas fuera de tema
+ * y valida duración real con ffprobe.
+ */
+export async function fetchWikimediaVideoClip(options: {
+  query: string;
+  articleTitle: string;
+  outMp4Path: string;
+  minDurationSec?: number;
+  maxSizeBytes?: number;
+  skipVisionQa?: boolean;
+  excludeUrls?: Set<string>;
+  page?: number;
+}): Promise<PixabayVideoCandidate | null> {
+  const q = clampPixabayQuery(options.query);
+  if (!q) return null;
+
+  const minDur = options.minDurationSec ?? 4;
+  const maxBytes = options.maxSizeBytes ?? 15 * 1024 * 1024;
+  const requestedPage = options.page && options.page > 1 ? Math.floor(options.page) : 1;
+  const offsetsToTry = requestedPage > 1 ? [(requestedPage - 1) * 10, 0] : [0];
+  const articleFold = options.articleTitle
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  try {
+    for (const offset of offsetsToTry) {
+      const apiUrl =
+        'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
+        `&gsrnamespace=6&gsrsearch=${encodeURIComponent(`${q} filetype:video`)}` +
+        `&gsrlimit=12${offset > 0 ? `&gsroffset=${offset}` : ''}` +
+        '&prop=imageinfo&iiprop=url|mime|size|dimensions&format=json';
+
+      const res = await fetch(apiUrl, {
+        signal: AbortSignal.timeout(8500),
+        headers: {
+          'User-Agent': 'CholofinoNoticiasBot/1.0 (https://cholofino.com)',
+          Accept: 'application/json',
+        },
+      });
+      if (!res.ok) continue;
+
+      const payload = (await res.json()) as {
+        query?: {
+          pages?: Record<
+            string,
+            {
+              title?: string;
+              imageinfo?: Array<{
+                url?: string;
+                descriptionurl?: string;
+                mime?: string;
+                size?: number;
+                width?: number;
+                height?: number;
+                duration?: number;
+              }>;
+            }
+          >;
+        };
+      };
+
+      const rawPages = Object.values(payload.query?.pages || {});
+      const candidates = rawPages
+        .map((page) => {
+          const info = page.imageinfo?.[0];
+          const title = String(page.title || '').trim();
+          const url = String(info?.url || '').trim();
+          const mime = String(info?.mime || '').toLowerCase();
+          const size = Number(info?.size || 0);
+          const width = Number(info?.width || 0);
+          const height = Number(info?.height || 0);
+          const metaDur = Number(info?.duration || 0);
+          return {
+            title,
+            url,
+            pageURL: String(info?.descriptionurl || '').trim() || undefined,
+            mime,
+            size,
+            width,
+            height,
+            metaDur,
+            dedupKey: title ? `wikimedia-vid:${title}` : undefined,
+          };
+        })
+        .filter((c) => {
+          if (!c.url.startsWith('https://')) return false;
+          if (c.mime !== 'video/webm' && c.mime !== 'video/mp4') return false;
+          if (c.size < 40_000 || c.size > maxBytes) return false;
+          if (Math.max(c.width, c.height) < 640) return false;
+          if (options.excludeUrls) {
+            if (options.excludeUrls.has(c.url)) return false;
+            if (c.pageURL && options.excludeUrls.has(c.pageURL)) return false;
+            if (c.dedupKey && options.excludeUrls.has(c.dedupKey)) return false;
+          }
+          const tags = c.title.replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ');
+          if (isOffTopicStockCandidate(tags, options.articleTitle)) return false;
+          if (WIKIMEDIA_PROTEST_CLASH_RE.test(tags) && !ARTICLE_ALLOWS_PROTEST_RE.test(articleFold)) {
+            return false;
+          }
+          if (c.metaDur > 0 && c.metaDur < minDur) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          const vertA = a.height > a.width ? 1 : 0;
+          const vertB = b.height > b.width ? 1 : 0;
+          if (vertB !== vertA) return vertB - vertA;
+          return a.size - b.size;
+        });
+
+      for (const c of candidates) {
+        const dl = await fetch(c.url, {
+          signal: AbortSignal.timeout(14000),
+          headers: { 'User-Agent': 'CholofinoNoticiasBot/1.0 (https://cholofino.com)' },
+        });
+        if (!dl.ok) continue;
+        const buf = Buffer.from(await dl.arrayBuffer());
+        if (buf.length < 40_000 || buf.length > maxBytes) continue;
+
+        const actualOutPath =
+          c.mime === 'video/webm' ? options.outMp4Path.replace(/\.mp4$/i, '.webm') : options.outMp4Path;
+        writeFileSync(actualOutPath, buf);
+        if (!existsSync(actualOutPath) || statSync(actualOutPath).size < 40_000) {
+          continue;
+        }
+
+        const probedDur = probeVideoDurationSec(actualOutPath);
+        const duration = Number((probedDur ?? (c.metaDur > 0 ? c.metaDur : minDur + 6)).toFixed(2));
+        if (probedDur !== null && probedDur < minDur) {
+          try {
+            unlinkSync(actualOutPath);
+          } catch {
+            // ignorar
+          }
+          continue;
+        }
+
+        const tags = c.title.replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim();
+        const verified = await verifyDownloadedBrollClip({
+          mp4Path: actualOutPath,
+          duration,
+          articleTitle: options.articleTitle,
+          tags,
+          logLabel: 'Wikimedia B-Roll',
+          skipVisionQa: options.skipVisionQa,
+        });
+        if (!verified) continue;
+
+        return {
+          path: actualOutPath,
+          tags,
+          duration,
+          pageURL: c.pageURL,
+          videoUrl: c.url,
+          ...(c.dedupKey ? { dedupKey: c.dedupKey } : {}),
         };
       }
     }
