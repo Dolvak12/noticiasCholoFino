@@ -1994,10 +1994,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-story.jpg",
     "id": "2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-10T19:54:20.515Z",
-    "updatedAt": "2026-12-10T19:55:09.310Z",
-    "lastError": "cooldown-local-46.9m"
+    "updatedAt": "2026-12-10T20:30:51.543Z",
+    "breakingOverflowEligible": true,
+    "postId": "1156332473930935",
+    "videoUrl": "https://www.facebook.com/reel/1156332473930935/",
+    "commentId": "1156332473930935_1603717048184353"
   }
 ]
