@@ -115,7 +115,7 @@ async function main() {
   }
 
   const slug = `${topCluster.primary.publishedAt.slice(0, 10)}-${slugify(rewritten.title)}`.slice(0, 95);
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
 
   const policy = await enforcePipelinePublicationPolicy({
     repoRoot: REPO_ROOT,

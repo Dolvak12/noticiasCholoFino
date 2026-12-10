@@ -150,12 +150,18 @@ describe('Cholofino Core Safeguards', () => {
       false
     );
 
+    assert.equal(isAllowedTtsOrigin('https://cholofino.com', ''), true);
+    assert.equal(isAllowedTtsOrigin('', 'https://www.cholofino.com/noticias/algo/'), true);
     assert.equal(isAllowedTtsOrigin('https://cholofino-noticias.vercel.app', ''), true);
     assert.equal(isAllowedTtsOrigin('', 'https://cholofino-noticias.vercel.app/noticias/algo/'), true);
     assert.equal(isAllowedTtsOrigin('http://localhost:4321', ''), true);
     assert.equal(isAllowedTtsOrigin('', ''), false);
     assert.equal(
       isAllowedTtsOrigin('https://evil.com/?ref=cholofino-noticias.vercel.app', ''),
+      false
+    );
+    assert.equal(
+      isAllowedTtsOrigin('https://cholofino.com.attacker.com', ''),
       false
     );
     assert.equal(

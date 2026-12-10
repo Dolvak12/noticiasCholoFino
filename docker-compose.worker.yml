@@ -9,7 +9,7 @@ services:
       - .env
     environment:
       TZ: America/Guayaquil
-      SITE_URL: https://cholofino-noticias.vercel.app
+      SITE_URL: https://cholofino.com
       GITHUB_REPO: Dolvak12/noticiasCholoFino
       PIPELINE_INTERVAL_SECONDS: "${PIPELINE_INTERVAL_SECONDS:-7200}"
       MAX_DAILY_ARTICLES: "${MAX_DAILY_ARTICLES:-0}"

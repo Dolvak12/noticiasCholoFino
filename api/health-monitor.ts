@@ -65,7 +65,7 @@ function classifyFailureKind(rawError: string): 'auth' | 'rate_limit' | 'budget_
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
   const githubRepo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
   const githubToken = process.env.GITHUB_TOKEN?.trim();
   const cronSecret = process.env.CRON_SECRET?.trim();

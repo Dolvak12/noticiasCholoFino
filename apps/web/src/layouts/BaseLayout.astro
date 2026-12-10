@@ -51,7 +51,7 @@ const {
   activeCategory = 'portada',
 } = Astro.props;
 
-const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const ogImageCandidate =
   image.startsWith('/images/fallbacks/') && image.endsWith('.webp')

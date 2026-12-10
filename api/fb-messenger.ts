@@ -118,7 +118,7 @@ function readQueryParam(req: ApiRequest, key: string): string {
   if (Array.isArray(fromObj) && typeof fromObj[0] === 'string') return fromObj[0];
   if (req.url) {
     try {
-      const parsed = new URL(req.url, 'https://cholofino-noticias.vercel.app');
+      const parsed = new URL(req.url, 'https://cholofino.com');
       return parsed.searchParams.get(key) || '';
     } catch {
       return '';
@@ -400,7 +400,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(200).json({ ok: true, processed: 0 });
   }
 
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
   let processed = 0;
 
   for (const entry of payload.entry || []) {

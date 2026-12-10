@@ -202,7 +202,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const adminChatId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim() || '';
   const channelId = process.env.TELEGRAM_CHANNEL_ID?.trim() || '';
   const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET?.trim() || '';
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
 
   if (req.method === 'GET') {
     const isAuthorized = isAuthorizedBearerSecret(req.headers.authorization, process.env.CRON_SECRET);

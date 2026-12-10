@@ -833,4 +833,4 @@ export const OFFICIAL_SOURCES: NewsSource[] = [
 ];
 
 export const BOT_USER_AGENT =
-  'CholofinoNewsBot/6.0 (+https://cholofino-noticias.vercel.app/sobre; contacto@cholofino.ec)';
+  'CholofinoNewsBot/6.0 (+https://cholofino.com/sobre; contacto@cholofino.com)';

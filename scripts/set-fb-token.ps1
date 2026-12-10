@@ -45,5 +45,5 @@ $ErrorActionPreference = $prevEap
 
 Write-Output "4/4 Re-desplegando Vercel y probando estado..."
 & vercel deploy --prod --yes --scope dolvak12s-projects | Out-Null
-$health = Invoke-RestMethod -Uri "https://cholofino-noticias.vercel.app/api/health-monitor/" -Method Get
+$health = Invoke-RestMethod -Uri "https://cholofino.com/api/health-monitor/" -Method Get
 Write-Output ("fbPageToken=" + $health.envReady.fbPageToken + " | fbStoryReady=" + $health.envReady.fbStoryReady)

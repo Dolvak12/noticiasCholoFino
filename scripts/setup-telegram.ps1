@@ -4,7 +4,7 @@ param(
 
   [string]$AdminChatId = "",
   [string]$ChannelId = "",
-  [string]$SiteUrl = "https://cholofino-noticias.vercel.app"
+  [string]$SiteUrl = "https://cholofino.com"
 )
 
 $ErrorActionPreference = "Stop"

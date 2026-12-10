@@ -74,7 +74,7 @@ function markArticleSocialMetadata(
 }
 
 async function main() {
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
   const force = process.argv.includes('--force') || process.env.npm_config_force === 'true';
   const minFbGapMinutes = Math.max(
     15,

@@ -61,7 +61,7 @@ function parseArgs(argv: string[]) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(
     /\/$/,
     ''
   );

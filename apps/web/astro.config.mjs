@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://cholofino-noticias.vercel.app',
+  site: process.env.SITE_URL || 'https://cholofino.com',
   output: 'static',
   trailingSlash: 'always',
   build: {

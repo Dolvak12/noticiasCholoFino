@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { CATEGORY_LABELS, CategorySchema } from '@cholofino/shared';
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
   const entries = await getCollection('news');
   const latest = entries
     .map((e) => e.data)

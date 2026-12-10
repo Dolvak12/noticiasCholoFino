@@ -77,7 +77,7 @@ async function waitForLiveHttp200(url: string, maxAttempts = 9, delayMs = 10_000
 }
 
 async function main() {
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
   const newsDir = resolve(REPO_ROOT, 'apps/web/src/content/news');
   const latestSlugs = loadLatestSlugs(newsDir, 3);
 

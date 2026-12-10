@@ -344,7 +344,7 @@ async function fetchWpPosts(url: string, sourceName: string, defaultZone: string
     const res = await fetch(url, {
       signal: AbortSignal.timeout(7000),
       headers: {
-        'User-Agent': 'CholofinoNewsBot/8.0 (+https://cholofino-noticias.vercel.app/sobre)',
+        'User-Agent': 'CholofinoNewsBot/8.0 (+https://cholofino.com/sobre)',
       },
     });
     if (!res.ok) return [];
@@ -374,7 +374,7 @@ async function fetchRssPosts(url: string, sourceName: string, defaultZone: strin
     const res = await fetch(url, {
       signal: AbortSignal.timeout(7000),
       headers: {
-        'User-Agent': 'CholofinoNewsBot/8.3 (+https://cholofino-noticias.vercel.app/sobre)',
+        'User-Agent': 'CholofinoNewsBot/8.3 (+https://cholofino.com/sobre)',
         Accept: 'application/rss+xml, application/xml, text/xml;q=0.9',
       },
     });
@@ -676,7 +676,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }
 
       try {
-        const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+        const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
         const rssCheck = await fetch(`${siteUrl}/rss.xml`, { signal: AbortSignal.timeout(4500) });
         if (rssCheck.ok) {
           const xml = await rssCheck.text();
@@ -925,7 +925,7 @@ Texto: ${chosen.body}`;
       cat,
       zone
     );
-    const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+    const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
     // Solo publicar en Facebook desde el cron si se generó una imagen única nueva (nunca reutilizar fallbacks repetidos)
     const fbDirect = coverAssets.hasUniqueCover
       ? await tryPublishCronToFacebook({

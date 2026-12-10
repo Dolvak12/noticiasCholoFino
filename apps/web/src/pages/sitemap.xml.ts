@@ -23,7 +23,7 @@ function resolveImageUrl(baseUrl: string, coverImage: string): string {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
   const entries = await getCollection('news');
   const sorted = entries
     .map((e) => e.data)

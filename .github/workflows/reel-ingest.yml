@@ -47,7 +47,7 @@ jobs:
 
       - name: Process Reel URL & prepare Outbox
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -81,7 +81,7 @@ jobs:
 
       - name: Wait for Vercel deploy & flush Outbox to Facebook
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}

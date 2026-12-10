@@ -664,7 +664,7 @@ async function main() {
           `3️⃣ ${top3[2].title}`,
           '📰 Resumen diario de Cholofino Noticias Cuenca.',
         ].join('\n'),
-        articleUrl: `${(process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '')}/resumen-diario/`,
+        articleUrl: `${(process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '')}/resumen-diario/`,
         tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
         dryRun: false,
       });

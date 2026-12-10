@@ -65,7 +65,7 @@ function extractYoutubeId(rawUrl: string): string | null {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
 
   if (!args.url && !args.text) {
     console.error('Uso: npm run pipeline:reel -- --url="https://..." [--text="resumen o transcripcion"] [--source="Azuay Informa"] [--dry-run]');
