@@ -34,6 +34,8 @@ citizenImpact: Si transitas habitualmente por la autopista Cuenca-Azogues o sect
 locationLabel: Cuenca, Azuay
 mapImage: /images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-map.webp
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jfbeltranr, CC BY-SA 4.0) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122110645557564475
 audioUrl: /audio/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan.mp3
 tags:
   - cuenca

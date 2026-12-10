@@ -1862,11 +1862,13 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-story.jpg",
     "id": "2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-10T11:27:12.541Z",
-    "updatedAt": "2026-12-10T11:27:57.456Z",
-    "lastError": "cooldown-local-10.5m"
+    "updatedAt": "2026-12-10T13:24:46.756Z",
+    "postId": "1540779625777323_122110645557564475",
+    "commentId": "122110645557564475_1180018994490548",
+    "storyId": "1852397809220692"
   },
   {
     "slug": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
