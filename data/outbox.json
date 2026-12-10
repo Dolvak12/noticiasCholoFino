@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern/",
-    "mode": "video",
-    "title": "Ecuador adopta estrategia regional de la OPS para reducir la mortalidad materna con nueva hoja de ruta",
-    "caption": "Ecuador adoptó la estrategia de la OPS para reducir la mortalidad materna mediante una nueva hoja de ruta articulada hasta 2035. El acuerdo involucra a entidades de salud pública, seguridad social y fuerzas del orden para priorizar la atención en territorios vulnerables. ¿Qué acciones considera prioritarias para mejorar la atención en centros de salud de su localidad?",
-    "tags": [
-      "salud materna",
-      "msp",
-      "ops",
-      "quito",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Quito",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern-story.jpg",
-    "id": "2026-12-05-ecuador-adopta-estrategia-regional-de-la-ops-para-reducir-la-mortalidad-matern",
-    "status": "done",
-    "attempts": 3,
-    "createdAt": "2026-12-05T19:47:28.913Z",
-    "updatedAt": "2026-12-05T22:16:21.351Z",
-    "postId": "1466190315649802",
-    "videoUrl": "https://www.facebook.com/reel/1466190315649802/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1475627367350899"
-  },
-  {
     "slug": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra/",
     "mode": "video",
@@ -2005,5 +1970,39 @@
     "postId": "1540779625777323_122110759227564475",
     "commentId": "122110759227564475_2377473196441818",
     "storyId": "1716075293220264"
+  },
+  {
+    "slug": "2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun/",
+    "mode": "carousel",
+    "title": "Gobernador del Azuay señala que sanción contra el alcalde Cristian Zamora aún no está cumplida",
+    "caption": "🏛️ Sanción al alcalde de Cuenca: Gobernador aclara que proceso sigue en trámite\n\n📌 Xavier Bermúdez indicó que el plazo de suspensión concluye a mediados de diciembre y el CNE debe certificar el cumplimiento antes de que el Ministerio de Trabajo defina el estado del caso.\n\n📌 El gobernador también se refirió a la situación de salud del burgomaestre y al contexto de la sentencia por violencia política de…",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "cristian zamora",
+      "diana gonzalez",
+      "gobernacion del azuay",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-story.jpg",
+    "id": "2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T19:07:24.811Z",
+    "updatedAt": "2026-12-10T19:07:24.811Z"
   }
 ]
