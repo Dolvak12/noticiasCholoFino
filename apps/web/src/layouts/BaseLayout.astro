@@ -63,6 +63,10 @@ const absoluteImage = ogImageCandidate.startsWith('http')
   ? ogImageCandidate
   : `${siteBase}${ogImageCandidate.startsWith('/') ? ogImageCandidate : `/${ogImageCandidate}`}`;
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const metaPixelIdRaw = (import.meta.env.PUBLIC_META_PIXEL_ID || '2406629013443479').trim();
+const metaPixelId = /^\d{10,20}$/.test(metaPixelIdRaw) ? metaPixelIdRaw : '';
+const hasArticleMeta = Boolean(articleMeta);
+const articleSection = articleMeta?.section || '';
 const googleSiteVerification =
   import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ||
   'u4-0MJS3ZnxBxhAVUfwo4YkRo9-4DYX5hnw79jIEE8s';
@@ -293,6 +297,48 @@ const breadcrumbSchema =
       />
     )}
 
+    {metaPixelId && (
+      <script
+        is:inline
+        id="cholofinoMetaPixel"
+        data-pixel-id={metaPixelId}
+        data-has-article={hasArticleMeta ? '1' : '0'}
+        data-article-title={hasArticleMeta ? articleHeadline : ''}
+        data-article-section={articleSection}
+      >
+        (function () {
+          var scriptEl = document.getElementById('cholofinoMetaPixel');
+          var pixelId = scriptEl ? scriptEl.getAttribute('data-pixel-id') : '';
+          if (!pixelId) return;
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', pixelId);
+          fbq('track', 'PageView');
+          if (scriptEl && scriptEl.getAttribute('data-has-article') === '1') {
+            fbq('track', 'ViewContent', {
+              content_name: scriptEl.getAttribute('data-article-title') || '',
+              content_category: scriptEl.getAttribute('data-article-section') || '',
+              content_type: 'article',
+            });
+          }
+        })();
+      </script>
+    )}
+
     <script is:inline>
       (function () {
         try {
@@ -323,6 +369,17 @@ const breadcrumbSchema =
   </head>
 
   <body class="min-h-screen flex flex-col">
+    {metaPixelId && (
+      <noscript>
+        <img
+          height="1"
+          width="1"
+          style="display:none"
+          src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+          alt=""
+        />
+      </noscript>
+    )}
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
@@ -574,5 +631,30 @@ const breadcrumbSchema =
         }
       })();
     </script>
+
+    {metaPixelId && (
+      <script is:inline>
+        (function () {
+          document.addEventListener('click', function (ev) {
+            var target = ev.target;
+            var anchor = target && target.closest ? target.closest('a[href]') : null;
+            if (!anchor || typeof window.fbq !== 'function') return;
+            try {
+              var url = new URL(anchor.href, window.location.href);
+              var host = url.hostname.toLowerCase();
+              if (
+                host === 'wa.me' ||
+                host.endsWith('.wa.me') ||
+                host === 'tecnano-solutions.vercel.app' ||
+                host === 'tecnanosolutions.com' ||
+                host === 'www.tecnanosolutions.com'
+              ) {
+                window.fbq('track', 'Contact', { content_name: host });
+              }
+            } catch (e) {}
+          });
+        })();
+      </script>
+    )}
   </body>
 </html>
