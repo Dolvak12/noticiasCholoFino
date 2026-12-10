@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema/",
-    "mode": "video",
-    "title": "ANT mantiene emisión de licencias en Cuenca pese a fallas en el sistema",
-    "caption": "La ANT en Cuenca mantiene la emisión de licencias con cerca de 200 trámites diarios y habilitó la circulación con documentos caducados hasta fin de año.\nEl servicio operará en la institución hasta su traslado al Registro Civil en marzo de 2027.\n¿Has tenido inconvenientes para conseguir un turno en la agencia de Cuenca?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "ant",
-      "licencias",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema-story.jpg",
-    "id": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
-    "status": "done",
-    "attempts": 5,
-    "createdAt": "2026-12-05T23:17:05.073Z",
-    "updatedAt": "2026-12-06T14:05:49.464Z",
-    "postId": "1332578755712283",
-    "videoUrl": "https://www.facebook.com/reel/1332578755712283/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1875251410161042"
-  },
-  {
     "slug": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6/",
     "mode": "video",
@@ -1990,5 +1955,32 @@
     "createdAt": "2026-12-10T20:51:46.883Z",
     "updatedAt": "2026-12-10T21:38:06.173Z",
     "lastError": "cooldown-local-12.6m"
+  },
+  {
+    "slug": "2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad/",
+    "mode": "video",
+    "title": "UTPL destaca con Safety Ads: la iniciativa publicitaria que financia seguridad en playas del país",
+    "caption": "🏆 La Universidad Técnica Particular de Loja se convirtió en la primera marca en apostar por Safety Ads, una iniciativa que transforma la publicidad exterior en infraestructura de prevención para las playas del país. 🌊 Durante las jornadas del feriado de Carnaval en Manta, este modelo permitió financiar servicios directos de salvamento. 🎖️ La propuesta obtuvo un Grand Prix, dos oros y cuatro platas en el festival El Cóndor de Ecuador. ¿Cree que más empresas deberían enfocar su presupuesto publicitario en proyectos de impacto social?",
+    "tags": [
+      "ecuador",
+      "utpl",
+      "publicidad",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-story.jpg",
+    "id": "2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T22:56:13.492Z",
+    "updatedAt": "2026-12-10T22:56:13.492Z"
   }
 ]
