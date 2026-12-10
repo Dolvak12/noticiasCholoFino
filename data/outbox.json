@@ -1795,8 +1795,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T14:45:37.468Z",
-    "updatedAt": "2026-12-10T20:52:41.373Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:38:06.379Z",
+    "lastError": "cooldown-local-12.6m"
   },
   {
     "slug": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
@@ -1828,8 +1828,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T15:56:21.376Z",
-    "updatedAt": "2026-12-10T20:52:41.179Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:38:06.444Z",
+    "lastError": "cooldown-local-12.6m"
   },
   {
     "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
@@ -1988,7 +1988,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T20:51:46.883Z",
-    "updatedAt": "2026-12-10T20:52:40.713Z",
-    "lastError": "cooldown-local-21.8m"
+    "updatedAt": "2026-12-10T21:38:06.173Z",
+    "lastError": "cooldown-local-12.6m"
   }
 ]
