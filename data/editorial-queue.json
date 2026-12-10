@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T20:34:58.687Z",
+  "updatedAt": "2026-12-10T20:51:47.298Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "El concierto sinfónico navideño “Partituras Populares” se realizará este sábado 12 de diciembre y tendrá como protagonistas a las bandas musicales integradas por niños y adolescentes de las parroquias Paccha, del cantón Cuenca, y Zhidmad, de Gualaceo. El evento comenzará a las 18:00, en la Casa de la Provincia, ubicada en las calles Tomás Ordóñez... La entrada Niños y adolescentes de Paccha y Zhidmad llevarán su música a la Casa de la Provincia se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T20:34:58.491Z",
+      "queuedAt": "2026-12-10T20:51:47.188Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/A5wJYgaLrC4/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T20:34:58.481Z",
+      "queuedAt": "2026-12-10T20:51:47.178Z",
       "localScore": 6
     },
     {
@@ -47,7 +47,7 @@
         "rawSummary": "Miguel Ángel G., de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, Azuay. El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su propiedad para... La entrada Azuay: van 42 muertes violentas en lo que va de 2026 se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T20:34:58.186Z",
+      "queuedAt": "2026-12-10T20:51:46.996Z",
       "localScore": 6
     },
     {
@@ -63,7 +63,7 @@
         "rawSummary": "Un operativo de control de tránsito terminó con la detención de una mujer que se resistía al procedimiento y que conducía bajo los efectos del alcohol ...",
         "publisherLabel": "Extra"
       },
-      "queuedAt": "2026-12-10T20:34:58.287Z",
+      "queuedAt": "2026-12-10T20:51:47.077Z",
       "localScore": 6
     },
     {
@@ -79,7 +79,7 @@
         "rawSummary": "Históricamente, María ha sido el nombre más común en Ecuador y en la provincia de Azuay. Solo a partir de 2021, la tendencia cambia luego de más de un siglo de registros en Registro Civil. A partir de entonces, Liam destrona al nombre María y se convierte en la cifras más alta por año. Este... La entrada Ranking de nombres más comunes en Azuay. Desde 2021, ‘Liam’ destronó a ‘María’ se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T20:34:58.382Z",
+      "queuedAt": "2026-12-10T20:51:47.097Z",
       "localScore": 4
     },
     {
@@ -95,23 +95,7 @@
         "rawSummary": "Novaecuador inicia una nueva etapa de liderazgo con la designación de Michael Taunton como Gerente General, quien asume el reto […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-10T20:34:58.396Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Buscan a sujetos que roban en moto en diferentes zonas de Cuenca",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/10/sujetos-motos-roban-cuenca/",
-        "publishedAt": "2026-12-10T17:01:05.000Z",
-        "rawSummary": "Autoridades buscan en Cuenca a dos sujetos que se movilizan en una motocicleta y estarían relacionados con una serie de asaltos en diferentes sectores de la ciudad. Ambos han sido captados por cámaras de seguridad. Uno de los últimos atracos ocurrió en la ciudadela La Prensa, el pasado martes, cerca de las 10:30, cuando amenazaron... La entrada Buscan a sujetos que roban en moto en diferentes zonas de Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T20:34:57.984Z",
+      "queuedAt": "2026-12-10T20:51:47.107Z",
       "localScore": 4
     },
     {
@@ -128,7 +112,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-11.04.22-AM-2-300x237.jpeg"
       },
-      "queuedAt": "2026-12-10T20:34:58.577Z",
+      "queuedAt": "2026-12-10T20:51:47.202Z",
       "localScore": 4
     },
     {
@@ -145,8 +129,41 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/judo-4-300x200.jpg"
       },
-      "queuedAt": "2026-12-10T20:34:58.585Z",
+      "queuedAt": "2026-12-10T20:51:47.211Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "(VIDEO) César Farías tras su salida de Barcelona SC: “No todo el mundo es tan honorable”",
+        "link": "https://studiofutbol.com.ec/2026/12/10/video-cesar-farias-tras-su-salida-de-barcelona-sc-no-todo-el-mundo-es-tan-honorable/?utm_source=rss&utm_medium=rss&utm_campaign=video-cesar-farias-tras-su-salida-de-barcelona-sc-no-todo-el-mundo-es-tan-honorable",
+        "publishedAt": "2026-12-10T20:03:00.000Z",
+        "rawSummary": "César Farías rompió el silencio sobre su segunda etapa en el fútbol ecuatoriano y dejó declaraciones contundentes sobre su experiencia al frente de Barcelona SC. En una entrevista concedida a El Canal del Fútbol, el entrenador venezolano cuestionó el entorno que encontró en el club y a quienes opinaron sobre su gestión tras su salida. […] La entrada (VIDEO) César Farías tras su salida de Barcelona SC: “No todo el mundo es tan honorable” se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f525.png"
+      },
+      "queuedAt": "2026-12-10T20:51:47.288Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¿Cómo queremos vivir los próximos años? Cinco hábitos para empezar el año priorizando el bienestar",
+        "link": "https://elnuevotiempo.com/como-queremos-vivir-los-proximos-anos-cinco-habitos-para-empezar-el-ano-priorizando-el-bienestar/",
+        "publishedAt": "2026-12-10T19:44:20.000Z",
+        "rawSummary": "Con la llegada de un nuevo año, las metas personales suelen concentrarse en mejorar las finanzas, alcanzar objetivos profesionales o […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-10T20:51:47.297Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -161,7 +178,7 @@
         "rawSummary": "La Universidad Técnica Particular de Loja fue la primera marca en sumarse a Safety Ads, una iniciativa de impacto social […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-10T20:34:58.175Z",
+      "queuedAt": "2026-12-10T20:51:46.986Z",
       "localScore": 2
     },
     {
@@ -178,23 +195,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/AQxa19OBreA2hgF_dD2-ugwlWHM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/IIM3WQT4FVB2VMYT5QS4S4EGA4.jpg"
       },
-      "queuedAt": "2026-12-10T20:34:58.672Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Inundaciones y desbordamientos de quebradas dejan daños en el sur de Quito",
-        "link": "https://www.elcomercio.com/actualidad/quito/inundaciones-y-desbordamientos-quebradas-danos-sur-quito/",
-        "publishedAt": "2026-12-10T14:49:43.000Z",
-        "rawSummary": "Los equipos municipales realizaron labores de limpieza, extracción de agua e inspección para reducir riesgos en zonas afectadas.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-10T20:34:58.687Z",
+      "queuedAt": "2026-12-10T20:51:47.274Z",
       "localScore": 0
     }
   ]

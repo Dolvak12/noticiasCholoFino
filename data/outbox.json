@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili/",
-    "mode": "video",
-    "title": "Cuenca: Monitoreo activo por lluvias y vía Cuenca-Molleturo parcialmente habilitada",
-    "caption": "Las lluvias de este sábado 5 de diciembre mantienen activos los monitoreos del ECU 911 en Cuenca y la vía Cuenca-Molleturo opera parcialmente habilitada en el kilómetro 92. El Inamhi mantiene la advertencia meteorológica en el Azuay hasta el próximo lunes debido a posibles crecidas de ríos y acumulación de agua. ¿Qué precauciones ha tomado al transitar por las carreteras de la provincia durante este temporal?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "vialidad",
-      "ecu911",
-      "inamhi"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili-story.jpg",
-    "id": "2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili",
-    "status": "done",
-    "attempts": 3,
-    "createdAt": "2026-12-05T23:04:46.340Z",
-    "updatedAt": "2026-12-06T02:21:44.209Z",
-    "postId": "1198890689338733",
-    "videoUrl": "https://www.facebook.com/reel/1198890689338733/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1757768609692991"
-  },
-  {
     "slug": "2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-ant-mantiene-emision-de-licencias-en-cuenca-pese-a-fallas-en-el-sistema/",
     "mode": "video",
@@ -1995,5 +1960,33 @@
     "createdAt": "2026-12-10T20:34:56.437Z",
     "updatedAt": "2026-12-10T20:36:27.505Z",
     "lastError": "cooldown-local-5.6m"
+  },
+  {
+    "slug": "2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va/",
+    "mode": "photo",
+    "title": "Cuenca: autoridades tras la pista de sujetos en moto vinculados a asaltos en varios sectores",
+    "caption": "🚨 Sujetos a bordo de una motocicleta son buscados por las autoridades tras cometer una serie de asaltos a mano armada en varios sectores de Cuenca. 🚔 Los antisociales han sido captados por cámaras de seguridad en zonas como la ciudadela La Prensa, Monay, el Control Sur y exteriores de universidades. 🚧 Como medida de control, el Concejo Cantonal aprobó una ordenanza que prohíbe dos personas en moto, estableciendo la retención del vehículo por incumplimiento. ¿Qué medidas adicionales considera necesarias para frenar este tipo de robos en las calles de la ciudad?",
+    "tags": [
+      "cuenca",
+      "seguridad",
+      "motocicletas",
+      "delincuencia",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 16,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va-story.jpg",
+    "id": "2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T20:51:46.883Z",
+    "updatedAt": "2026-12-10T20:51:46.883Z"
   }
 ]
