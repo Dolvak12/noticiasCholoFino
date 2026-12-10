@@ -16,6 +16,7 @@ export interface PixabayVideoCandidate {
   duration: number;
   pageURL?: string;
   videoUrl?: string;
+  dedupKey?: string;
 }
 
 interface PixabayCacheEntry {
@@ -300,6 +301,7 @@ export async function fetchPixabayVideoClip(options: {
   maxSizeBytes?: number;
   skipVisionQa?: boolean;
   excludeUrls?: Set<string>;
+  page?: number;
 }): Promise<PixabayVideoCandidate | null> {
   const apiKey = (options.apiKey || process.env.PIXABAY_API_KEY || '').trim();
   const q = clampPixabayQuery(options.query);
@@ -307,84 +309,94 @@ export async function fetchPixabayVideoClip(options: {
 
   const minDur = options.minDurationSec ?? 4;
   const maxBytes = options.maxSizeBytes ?? 15 * 1024 * 1024;
+  const requestedPage = options.page && options.page > 1 ? Math.floor(options.page) : 1;
+  const pagesToTry = requestedPage > 1 ? [requestedPage, 1] : [1];
 
   try {
-    const params = new URLSearchParams({
-      key: apiKey,
-      q,
-      lang: 'en',
-      video_type: 'film',
-      safesearch: 'true',
-      order: 'popular',
-      per_page: '10',
-    });
-
-    const res = await fetch(`https://pixabay.com/api/videos/?${params.toString()}`, {
-      signal: AbortSignal.timeout(8000),
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) return null;
-
-    const data = (await res.json()) as {
-      hits?: Array<{
-        id?: number;
-        pageURL?: string;
-        tags?: string;
-        duration?: number;
-        videos?: {
-          small?: { url?: string; width?: number; height?: number; size?: number };
-          medium?: { url?: string; width?: number; height?: number; size?: number };
-        };
-      }>;
-    };
-
-    for (const hit of data.hits || []) {
-      const tags = (hit.tags || '').trim();
-      const duration = Number(hit.duration || 0);
-      if (duration < minDur) continue;
-      if (isOffTopicStockCandidate(tags, options.articleTitle)) continue;
-      if (options.excludeUrls && hit.pageURL && options.excludeUrls.has(hit.pageURL)) continue;
-
-      const variants = [hit.videos?.small, hit.videos?.medium].filter(Boolean) as Array<{
-        url?: string;
-        size?: number;
-      }>;
-      const chosen = variants.find((v) => {
-        const u = (v.url || '').trim();
-        const s = Number(v.size || 0);
-        if (!u.startsWith('https://')) return false;
-        if (options.excludeUrls && options.excludeUrls.has(u)) return false;
-        return s === 0 || s <= maxBytes;
+    for (const currentPage of pagesToTry) {
+      const params = new URLSearchParams({
+        key: apiKey,
+        q,
+        lang: 'en',
+        video_type: 'film',
+        safesearch: 'true',
+        order: 'popular',
+        per_page: '15',
       });
-      if (!chosen?.url) continue;
-
-      const dl = await fetch(chosen.url, { signal: AbortSignal.timeout(12000) });
-      if (!dl.ok) continue;
-      const buf = Buffer.from(await dl.arrayBuffer());
-      if (buf.length < 40_000 || buf.length > maxBytes) continue;
-
-      writeFileSync(options.outMp4Path, buf);
-      if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
-        continue;
+      if (currentPage > 1) {
+        params.set('page', String(currentPage));
       }
 
-      const verified = await verifyDownloadedBrollClip({
-        mp4Path: options.outMp4Path,
-        duration,
-        articleTitle: options.articleTitle,
-        tags,
-        logLabel: 'Pixabay B-Roll',
-        skipVisionQa: options.skipVisionQa,
+      const res = await fetch(`https://pixabay.com/api/videos/?${params.toString()}`, {
+        signal: AbortSignal.timeout(8000),
+        headers: { Accept: 'application/json' },
       });
-      if (!verified) continue;
+      if (!res.ok) continue;
 
-      return {
-        path: options.outMp4Path,
-        tags,
-        duration,
-        pageURL: hit.pageURL,
-        videoUrl: chosen.url.trim(),
+      const data = (await res.json()) as {
+        hits?: Array<{
+          id?: number;
+          pageURL?: string;
+          tags?: string;
+          duration?: number;
+          videos?: {
+            small?: { url?: string; width?: number; height?: number; size?: number };
+            medium?: { url?: string; width?: number; height?: number; size?: number };
+          };
+        }>;
       };
+
+      for (const hit of data.hits || []) {
+        const tags = (hit.tags || '').trim();
+        const duration = Number(hit.duration || 0);
+        const dedupKey = hit.id ? `pixabay-vid:${hit.id}` : undefined;
+        if (duration < minDur) continue;
+        if (isOffTopicStockCandidate(tags, options.articleTitle)) continue;
+        if (options.excludeUrls && hit.pageURL && options.excludeUrls.has(hit.pageURL)) continue;
+        if (options.excludeUrls && dedupKey && options.excludeUrls.has(dedupKey)) continue;
+
+        const variants = [hit.videos?.small, hit.videos?.medium].filter(Boolean) as Array<{
+          url?: string;
+          size?: number;
+        }>;
+        const chosen = variants.find((v) => {
+          const u = (v.url || '').trim();
+          const s = Number(v.size || 0);
+          if (!u.startsWith('https://')) return false;
+          if (options.excludeUrls && options.excludeUrls.has(u)) return false;
+          return s === 0 || s <= maxBytes;
+        });
+        if (!chosen?.url) continue;
+
+        const dl = await fetch(chosen.url, { signal: AbortSignal.timeout(12000) });
+        if (!dl.ok) continue;
+        const buf = Buffer.from(await dl.arrayBuffer());
+        if (buf.length < 40_000 || buf.length > maxBytes) continue;
+
+        writeFileSync(options.outMp4Path, buf);
+        if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
+          continue;
+        }
+
+        const verified = await verifyDownloadedBrollClip({
+          mp4Path: options.outMp4Path,
+          duration,
+          articleTitle: options.articleTitle,
+          tags,
+          logLabel: 'Pixabay B-Roll',
+          skipVisionQa: options.skipVisionQa,
+        });
+        if (!verified) continue;
+
+        return {
+          path: options.outMp4Path,
+          tags,
+          duration,
+          pageURL: hit.pageURL,
+          videoUrl: chosen.url.trim(),
+          ...(dedupKey ? { dedupKey } : {}),
+        };
+      }
     }
 
     return null;
@@ -405,6 +417,7 @@ export async function fetchPexelsVideoClip(options: {
   maxSizeBytes?: number;
   skipVisionQa?: boolean;
   excludeUrls?: Set<string>;
+  page?: number;
 }): Promise<PixabayVideoCandidate | null> {
   const apiKey = (options.apiKey || process.env.PEXELS_API_KEY || '').trim();
   const q = clampPixabayQuery(options.query);
@@ -412,92 +425,102 @@ export async function fetchPexelsVideoClip(options: {
 
   const minDur = options.minDurationSec ?? 4;
   const maxBytes = options.maxSizeBytes ?? 15 * 1024 * 1024;
+  const requestedPage = options.page && options.page > 1 ? Math.floor(options.page) : 1;
+  const pagesToTry = requestedPage > 1 ? [requestedPage, 1] : [1];
 
   try {
-    const params = new URLSearchParams({
-      query: q,
-      per_page: '8',
-      orientation: 'portrait',
-    });
-
-    const res = await fetch(`https://api.pexels.com/videos/search?${params.toString()}`, {
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        Authorization: apiKey,
-        Accept: 'application/json',
-      },
-    });
-    if (!res.ok) return null;
-
-    const data = (await res.json()) as {
-      videos?: Array<{
-        id?: number;
-        url?: string;
-        duration?: number;
-        video_files?: Array<{
-          file_type?: string;
-          quality?: string;
-          width?: number;
-          link?: string;
-        }>;
-      }>;
-    };
-
-    for (const vid of data.videos || []) {
-      const duration = Number(vid.duration || 0);
-      if (duration < minDur) continue;
-
-      const slugTags = String(vid.url || '')
-        .replace(/^https?:\/\/[^/]+\/video\//i, '')
-        .replace(/[-/_]+/g, ' ')
-        .trim();
-      const labelTags = slugTags || q;
-      if (isOffTopicStockCandidate(labelTags, options.articleTitle)) continue;
-      if (options.excludeUrls && vid.url && options.excludeUrls.has(vid.url)) continue;
-
-      const mp4Files = (vid.video_files || []).filter(
-        (vf) =>
-          (vf.file_type || '').toLowerCase() === 'video/mp4' &&
-          typeof vf.link === 'string' &&
-          vf.link.startsWith('https://') &&
-          !(options.excludeUrls && options.excludeUrls.has(vf.link))
-      );
-      if (mp4Files.length === 0) continue;
-
-      const preferred =
-        mp4Files.find((vf) => Number(vf.width || 0) >= 480 && Number(vf.width || 0) <= 1080) ||
-        mp4Files.find((vf) => vf.quality === 'sd') ||
-        mp4Files[0];
-      const videoUrl = preferred?.link?.trim();
-      if (!videoUrl) continue;
-
-      const dl = await fetch(videoUrl, { signal: AbortSignal.timeout(12000) });
-      if (!dl.ok) continue;
-      const buf = Buffer.from(await dl.arrayBuffer());
-      if (buf.length < 40_000 || buf.length > maxBytes) continue;
-
-      writeFileSync(options.outMp4Path, buf);
-      if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
-        continue;
+    for (const currentPage of pagesToTry) {
+      const params = new URLSearchParams({
+        query: q,
+        per_page: '12',
+        orientation: 'portrait',
+      });
+      if (currentPage > 1) {
+        params.set('page', String(currentPage));
       }
 
-      const verified = await verifyDownloadedBrollClip({
-        mp4Path: options.outMp4Path,
-        duration,
-        articleTitle: options.articleTitle,
-        tags: labelTags,
-        logLabel: 'Pexels B-Roll',
-        skipVisionQa: options.skipVisionQa,
+      const res = await fetch(`https://api.pexels.com/videos/search?${params.toString()}`, {
+        signal: AbortSignal.timeout(8000),
+        headers: {
+          Authorization: apiKey,
+          Accept: 'application/json',
+        },
       });
-      if (!verified) continue;
+      if (!res.ok) continue;
 
-      return {
-        path: options.outMp4Path,
-        tags: labelTags,
-        duration,
-        pageURL: vid.url,
-        videoUrl,
+      const data = (await res.json()) as {
+        videos?: Array<{
+          id?: number;
+          url?: string;
+          duration?: number;
+          video_files?: Array<{
+            file_type?: string;
+            quality?: string;
+            width?: number;
+            link?: string;
+          }>;
+        }>;
       };
+
+      for (const vid of data.videos || []) {
+        const duration = Number(vid.duration || 0);
+        const dedupKey = vid.id ? `pexels-vid:${vid.id}` : undefined;
+        if (duration < minDur) continue;
+
+        const slugTags = String(vid.url || '')
+          .replace(/^https?:\/\/[^/]+\/video\//i, '')
+          .replace(/[-/_]+/g, ' ')
+          .trim();
+        const labelTags = slugTags || q;
+        if (isOffTopicStockCandidate(labelTags, options.articleTitle)) continue;
+        if (options.excludeUrls && vid.url && options.excludeUrls.has(vid.url)) continue;
+        if (options.excludeUrls && dedupKey && options.excludeUrls.has(dedupKey)) continue;
+
+        const mp4Files = (vid.video_files || []).filter(
+          (vf) =>
+            (vf.file_type || '').toLowerCase() === 'video/mp4' &&
+            typeof vf.link === 'string' &&
+            vf.link.startsWith('https://') &&
+            !(options.excludeUrls && options.excludeUrls.has(vf.link))
+        );
+        if (mp4Files.length === 0) continue;
+
+        const preferred =
+          mp4Files.find((vf) => Number(vf.width || 0) >= 480 && Number(vf.width || 0) <= 1080) ||
+          mp4Files.find((vf) => vf.quality === 'sd') ||
+          mp4Files[0];
+        const videoUrl = preferred?.link?.trim();
+        if (!videoUrl) continue;
+
+        const dl = await fetch(videoUrl, { signal: AbortSignal.timeout(12000) });
+        if (!dl.ok) continue;
+        const buf = Buffer.from(await dl.arrayBuffer());
+        if (buf.length < 40_000 || buf.length > maxBytes) continue;
+
+        writeFileSync(options.outMp4Path, buf);
+        if (!existsSync(options.outMp4Path) || statSync(options.outMp4Path).size < 40_000) {
+          continue;
+        }
+
+        const verified = await verifyDownloadedBrollClip({
+          mp4Path: options.outMp4Path,
+          duration,
+          articleTitle: options.articleTitle,
+          tags: labelTags,
+          logLabel: 'Pexels B-Roll',
+          skipVisionQa: options.skipVisionQa,
+        });
+        if (!verified) continue;
+
+        return {
+          path: options.outMp4Path,
+          tags: labelTags,
+          duration,
+          pageURL: vid.url,
+          videoUrl,
+          ...(dedupKey ? { dedupKey } : {}),
+        };
+      }
     }
 
     return null;

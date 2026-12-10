@@ -1,11 +1,17 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp, { type Sharp } from 'sharp';
+import {
+  computeBrollStartOffset,
+  loadUsedBrollKeys,
+  pickBrollPage,
+  recordUsedBrollClips,
+} from './brollLedger.js';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { fetchPexelsVideoClip, fetchPixabayVideoClip } from './pixabayClient.js';
 import { auditRenderedVideoContactSheet, hasCloudflareVisionConfig } from './visionQa.js';
@@ -2846,6 +2852,76 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
   const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
 
+  const normBrollHaystack = `${input.title} ${input.categoryLabel} ${input.locationLabel || ''}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const isCivicOrPoliticalStory =
+    /(politica|alcald|concejo|asamblea|tce|tribunal|elector|eleccion|renuncia|sucesion|revolucion ciudadana|fiscalia|juez|contralor|zamora|penaloza|lloret|noboa|parque calderon)/i.test(
+      normBrollHaystack
+    );
+
+  const resolveThematicBrollClips = async (targetSceneDurSec: number) => {
+    const out: Array<{ path: string; startSec: number }> = [];
+    const hasPexels = Boolean(process.env.PEXELS_API_KEY?.trim());
+    const hasPixabay = Boolean(process.env.PIXABAY_API_KEY?.trim());
+    if (
+      (input.safeIncidentMode && !input.allowThematicBroll) ||
+      input.featuredPerson ||
+      isCivicOrPoliticalStory ||
+      input.enableBrollVideo === false ||
+      (!hasPexels && !hasPixabay)
+    ) {
+      return out;
+    }
+
+    const fallbackSmartQueries = buildSmartVisualQueries({
+      title: input.title,
+      category: input.categoryLabel,
+      zone: displayLocation,
+      visualQueries: input.visualQueries,
+    }).stockQueries;
+    const queryCandidates = Array.from(
+      new Set([...(input.visualQueries || []), ...fallbackSmartQueries].filter(Boolean))
+    );
+    const seenBrollKeys = loadUsedBrollKeys(input.repoRoot);
+    const recordedClips: Array<{ keys: string[]; slug: string; tags?: string }> = [];
+
+    for (const q of queryCandidates.slice(0, 4)) {
+      if (out.length >= 2) break;
+      const slotIndex = out.length;
+      const fileName = `broll_${slotIndex + 1}.mp4`;
+      const brollOpts = {
+        query: q,
+        articleTitle: input.title,
+        outMp4Path: resolve(workDir, fileName),
+        excludeUrls: seenBrollKeys,
+        page: pickBrollPage(input.slug, slotIndex),
+      };
+      let clip = hasPexels ? await fetchPexelsVideoClip(brollOpts) : null;
+      if (!clip && hasPixabay) {
+        clip = await fetchPixabayVideoClip(brollOpts);
+      }
+      if (clip) {
+        const clipKeys = [clip.dedupKey, clip.pageURL, clip.videoUrl].filter((k): k is string =>
+          Boolean(k)
+        );
+        for (const k of clipKeys) seenBrollKeys.add(k);
+        recordedClips.push({ keys: clipKeys, slug: input.slug, tags: clip.tags });
+        const startSec = computeBrollStartOffset(clip.duration, targetSceneDurSec, input.slug, slotIndex);
+        out.push({ path: clip.path, startSec });
+        console.log(
+          `[Video B-Roll] Clip ${out.length} verificado (${clip.duration}s, inicio ${startSec}s): ${clip.tags}`
+        );
+      }
+    }
+
+    if (recordedClips.length > 0) {
+      recordUsedBrollClips(input.repoRoot, recordedClips);
+    }
+    return out;
+  };
+
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
   const videoEngine = resolveVideoEngine();
   if (videoEngine === 'remotion' || videoEngine === 'editorial') {
@@ -2878,6 +2954,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     }
 
     const totalEditorialDuration = Math.max(8, Number((outroStart + outroDuration + 0.5).toFixed(2)));
+    const brollClips = await resolveThematicBrollClips(Math.max(4.5, totalEditorialDuration / 5));
     const mixedAudioPath = resolve(workDir, 'remotion-audio.mp3');
     mixVoiceAndBedToMp3({
       voicePath: combinedVoiceFile,
@@ -2898,6 +2975,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       keyPoints: input.keyPoints,
       factBox: input.factBox,
       photoPaths: scenePhotos,
+      brollClips,
       totalDurationSec: totalEditorialDuration,
       bodyNarration,
       outroNarration,
@@ -2941,55 +3019,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     };
   }
 
-  const normBrollHaystack = `${input.title} ${input.categoryLabel} ${input.locationLabel || ''}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  const isCivicOrPoliticalStory =
-    /(politica|alcald|concejo|asamblea|tce|tribunal|elector|eleccion|renuncia|sucesion|revolucion ciudadana|fiscalia|juez|contralor|zamora|penaloza|lloret|noboa|parque calderon)/i.test(
-      normBrollHaystack
-    );
-  const brollFiles: string[] = [];
-  if (
-    (!input.safeIncidentMode || input.allowThematicBroll) &&
-    !input.featuredPerson &&
-    !isCivicOrPoliticalStory &&
-    input.enableBrollVideo !== false &&
-    (process.env.PIXABAY_API_KEY?.trim() || process.env.PEXELS_API_KEY?.trim())
-  ) {
-    const fallbackSmartQueries = buildSmartVisualQueries({
-      title: input.title,
-      category: input.categoryLabel,
-      zone: displayLocation,
-      visualQueries: input.visualQueries,
-    }).stockQueries;
-    const queryCandidates = Array.from(
-      new Set([...(input.visualQueries || []), ...fallbackSmartQueries].filter(Boolean))
-    );
-    const seenBrollUrls = new Set<string>();
-    for (const q of queryCandidates.slice(0, 4)) {
-      if (brollFiles.length >= 2) break;
-      const fileName = `broll_${brollFiles.length + 1}.mp4`;
-      const brollOpts = {
-        query: q,
-        articleTitle: input.title,
-        outMp4Path: resolve(workDir, fileName),
-        excludeUrls: seenBrollUrls,
-      };
-      let clip = process.env.PIXABAY_API_KEY?.trim()
-        ? await fetchPixabayVideoClip(brollOpts)
-        : null;
-      if (!clip && process.env.PEXELS_API_KEY?.trim()) {
-        clip = await fetchPexelsVideoClip(brollOpts);
-      }
-      if (clip) {
-        if (clip.pageURL) seenBrollUrls.add(clip.pageURL);
-        if (clip.videoUrl) seenBrollUrls.add(clip.videoUrl);
-        brollFiles.push(fileName);
-        console.log(`[Video B-Roll] Clip ${brollFiles.length} verificado (${clip.duration}s): ${clip.tags}`);
-      }
-    }
-  }
+  const brollFiles = (await resolveThematicBrollClips(4.5)).map((c) => basename(c.path));
 
   const backdropDataCards: Array<{ eyebrow: string; headline: string }> = [
     ...(input.keyPoints.slice(2).map((kp, idx) => ({
