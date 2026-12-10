@@ -7,7 +7,8 @@
     "dev": "node scripts/run-astro.mjs dev",
     "build": "node scripts/run-astro.mjs build",
     "preview": "node scripts/run-astro.mjs preview",
-    "astro": "node scripts/run-astro.mjs"
+    "astro": "node scripts/run-astro.mjs",
+    "validate:seo": "node scripts/validate-seo-schemas.mjs"
   },
   "dependencies": {
     "@cholofino/shared": "*",

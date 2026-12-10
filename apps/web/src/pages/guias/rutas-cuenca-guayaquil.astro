@@ -2,6 +2,13 @@
 import { getCollection } from 'astro:content';
 import { formatDateTimeEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildGuideArticleSchema,
+  filterArticlesForGuide,
+  getGuideMeta,
+  getOtherGuides,
+  isOriginalArticle,
+} from '../../lib/guides';
 
 const allEntries = await getCollection('news');
 const articles = allEntries
@@ -9,29 +16,25 @@ const articles = allEntries
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
-
-const roadNews = articles
-  .filter((a) =>
-    /\b(via|vial|molleturo|cajas|giron|pasaje|cuenca-azogues|sulupali|cierre|carretera|puente|derrumbe|deslizamiento)\b/i.test(
-      `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
-    )
-  )
-  .slice(0, 5);
+const guideMeta = getGuideMeta('rutas-cuenca-guayaquil');
+const otherGuides = getOtherGuides('rutas-cuenca-guayaquil');
+const roadNews = filterArticlesForGuide(articles, 'rutas-cuenca-guayaquil', 6);
+const latestMatchDate =
+  roadNews[0]?.updatedAt || roadNews[0]?.publishedAt || '2026-12-10T15:00:00.000Z';
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-const pageUrl = `${siteBase}/guias/rutas-cuenca-guayaquil/`;
+const pageUrl = `${siteBase}${guideMeta.href}`;
 
-const guideArticleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
+const guideArticleSchema = buildGuideArticleSchema({
+  siteBase,
+  pageUrl,
   headline: 'Rutas alternas Cuenca–Guayaquil y estado vial del Azuay: guía práctica',
   description:
     'Corredores viales entre Cuenca y la Costa (Molleturo–El Empalme, Zhud–Cochancay–El Triunfo y Girón–Pasaje) y dónde verificar cierres con ECU 911 y MTOP.',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-  inLanguage: 'es-EC',
-  author: { '@type': 'Organization', name: 'Redacción Cholofino', url: `${siteBase}/sobre/#redaccion` },
-  publisher: { '@type': 'NewsMediaOrganization', name: 'Cholofino Noticias', url: siteBase },
-};
+  datePublished: '2026-12-07T12:00:00.000Z',
+  dateModified: latestMatchDate,
+  imagePath: guideMeta.imagePath,
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -60,6 +63,8 @@ const faqSchema = {
 <BaseLayout
   title="Rutas alternas Cuenca–Guayaquil y vías del Azuay — Cholofino"
   description="Qué ruta tomar entre Cuenca y Guayaquil cuando hay lluvias o cierres en Molleturo: corredores por Zhud–Cochancay y Girón–Pasaje más enlaces oficiales ECU 911."
+  image={guideMeta.imagePath}
+  imageAlt="Panorámica vial y territorial de Cuenca y el Azuay"
   canonicalPath="/guias/rutas-cuenca-guayaquil/"
   tickerItems={tickerItems}
   breadcrumbs={[
@@ -170,9 +175,16 @@ const faqSchema = {
         <ul class="mt-4 divide-y divide-[var(--border)]">
           {roadNews.map((n) => (
             <li class="py-3 first:pt-0 last:pb-0">
-              <p class="text-[11px] font-semibold text-[var(--muted)]">
-                {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
-              </p>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[var(--muted)]">
+                {isOriginalArticle(n) && (
+                  <span class="rounded border border-amber-500/40 bg-amber-500/12 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--amber)]">
+                    Investigación Propia
+                  </span>
+                )}
+                <span>
+                  {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+                </span>
+              </div>
               <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
                 {n.title}
               </a>
@@ -196,10 +208,14 @@ const faqSchema = {
       ))}
     </section>
 
-    <nav class="flex flex-wrap gap-3 text-xs font-bold">
+    <nav aria-label="Otras guías de Cuenca" class="flex flex-wrap gap-3 text-xs font-bold">
       <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
-      <a href="/guias/tranvia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía Tranvía Cuenca</a>
-      <a href="/guias/servicios-etapa-centrosur-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía ETAPA y Centrosur</a>
+      <a href="/guias/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Todas las guías</a>
+      {otherGuides.map((g) => (
+        <a href={g.href} class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+          {g.shortTitle}
+        </a>
+      ))}
     </nav>
   </article>
 </BaseLayout>

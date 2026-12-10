@@ -2,6 +2,13 @@
 import { getCollection } from 'astro:content';
 import { formatDateTimeEc } from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildGuideArticleSchema,
+  filterArticlesForGuide,
+  getGuideMeta,
+  getOtherGuides,
+  isOriginalArticle,
+} from '../../lib/guides';
 
 const allEntries = await getCollection('news');
 const articles = allEntries
@@ -9,29 +16,25 @@ const articles = allEntries
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
 const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
-
-const civicNews = articles
-  .filter((a) =>
-    /\b(municipio|alcaldia|prefectura|emov|sri|etapa|predio|impuesto|matricula|patente|tramite|inversion|concejo)\b/i.test(
-      `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
-    )
-  )
-  .slice(0, 5);
+const guideMeta = getGuideMeta('tramites-municipio-cuenca-azuay');
+const otherGuides = getOtherGuides('tramites-municipio-cuenca-azuay');
+const civicNews = filterArticlesForGuide(articles, 'tramites-municipio-cuenca-azuay', 6);
+const latestMatchDate =
+  civicNews[0]?.updatedAt || civicNews[0]?.publishedAt || '2026-12-10T15:00:00.000Z';
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-const pageUrl = `${siteBase}/guias/tramites-municipio-cuenca-azuay/`;
+const pageUrl = `${siteBase}${guideMeta.href}`;
 
-const guideArticleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
+const guideArticleSchema = buildGuideArticleSchema({
+  siteBase,
+  pageUrl,
   headline: 'Trámites en el Municipio de Cuenca, EMOV, Prefectura del Azuay, ETAPA y SRI',
   description:
     'Guía práctica con enlaces oficiales para consultar predios, citaciones de tránsito, revisión vehicular, tasa solidaria, agua potable y RUC en Cuenca.',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-  inLanguage: 'es-EC',
-  author: { '@type': 'Organization', name: 'Redacción Cholofino', url: `${siteBase}/sobre/#redaccion` },
-  publisher: { '@type': 'NewsMediaOrganization', name: 'Cholofino Noticias', url: siteBase },
-};
+  datePublished: '2026-12-07T12:00:00.000Z',
+  dateModified: latestMatchDate,
+  imagePath: guideMeta.imagePath,
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -68,6 +71,8 @@ const faqSchema = {
 <BaseLayout
   title="Trámites en Cuenca: Municipio, EMOV, Prefectura del Azuay, ETAPA y SRI — Cholofino"
   description="Enlaces oficiales y pasos para trámites en línea en Cuenca y Azuay: impuesto predial, revisión vehicular EMOV, tasa solidaria, planillas ETAPA y SRI."
+  image={guideMeta.imagePath}
+  imageAlt="Parque Abdón Calderón y gestión municipal en Cuenca"
   canonicalPath="/guias/tramites-municipio-cuenca-azuay/"
   tickerItems={tickerItems}
   breadcrumbs={[
@@ -185,9 +190,16 @@ const faqSchema = {
         <ul class="mt-4 divide-y divide-[var(--border)]">
           {civicNews.map((n) => (
             <li class="py-3 first:pt-0 last:pb-0">
-              <p class="text-[11px] font-semibold text-[var(--muted)]">
-                {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
-              </p>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[var(--muted)]">
+                {isOriginalArticle(n) && (
+                  <span class="rounded border border-amber-500/40 bg-amber-500/12 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--amber)]">
+                    Investigación Propia
+                  </span>
+                )}
+                <span>
+                  {n.zone} · <time datetime={n.publishedAt}>{formatDateTimeEc(n.publishedAt)}</time>
+                </span>
+              </div>
               <a href={`/noticias/${n.slug}/`} class="mt-1 block font-editorial text-base font-bold text-[var(--ink)] hover:text-[var(--accent)]">
                 {n.title}
               </a>
@@ -211,10 +223,14 @@ const faqSchema = {
       ))}
     </section>
 
-    <nav class="flex flex-wrap gap-3 text-xs font-bold">
+    <nav aria-label="Otras guías de Cuenca" class="flex flex-wrap gap-3 text-xs font-bold">
       <a href="/cuenca-hoy/" class="rounded-lg bg-[var(--accent)] px-4 py-2 text-white">Ir a Cuenca Hoy →</a>
-      <a href="/guias/telefonos-emergencia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Teléfonos de emergencia</a>
-      <a href="/guias/tranvia-cuenca/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Guía del Tranvía</a>
+      <a href="/guias/" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">Todas las guías</a>
+      {otherGuides.map((g) => (
+        <a href={g.href} class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[var(--ink)] hover:border-[var(--accent)]">
+          {g.shortTitle}
+        </a>
+      ))}
     </nav>
   </article>
 </BaseLayout>
