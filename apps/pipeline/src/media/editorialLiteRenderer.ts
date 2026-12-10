@@ -280,6 +280,8 @@ export async function renderNewsReelEditorialLite(input: {
 
   const scenePlacements: Array<{
     imagePath: string;
+    videoPath?: string;
+    videoStartSec?: number;
     startSec: number;
     endSec: number;
     durationSec: number;
@@ -292,6 +294,8 @@ export async function renderNewsReelEditorialLite(input: {
     const dur = Math.max(1.2, Number(s.durationSec.toFixed(3)));
     scenePlacements.push({
       imagePath: s.imagePath,
+      videoPath: s.videoPath,
+      videoStartSec: s.videoStartSec,
       startSec: Number(cursorSec.toFixed(3)),
       endSec: Number((cursorSec + dur).toFixed(3)),
       durationSec: dur,
@@ -714,6 +718,16 @@ export async function renderNewsReelEditorialLite(input: {
     const s = scenePlacements[i]!;
     const isLast = i === scenePlacements.length - 1;
     const renderDur = isLast ? s.durationSec : Number((s.durationSec + xf).toFixed(3));
+    if (s.videoPath && existsSync(s.videoPath)) {
+      const startSec = Math.max(0, Number((s.videoStartSec ?? 0).toFixed(2)));
+      const feedLimit = Number((startSec + renderDur + 1.0).toFixed(3));
+      ffmpegInputs.push('-stream_loop', '-1', '-t', feedLimit.toFixed(3), '-i', s.videoPath);
+      filterChains.push(
+        `[${i}:v]trim=start=${startSec.toFixed(2)}:duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=${fps},format=yuv420p,settb=AVTB[s${i}]`
+      );
+      continue;
+    }
+
     const frames = Math.max(12, Math.round(renderDur * fps));
     const denom = Math.max(1, frames - 1);
     const zExpr =

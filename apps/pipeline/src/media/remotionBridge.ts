@@ -14,6 +14,8 @@ export interface RemotionLowerThird {
 
 export interface RemotionSceneInput {
   imagePath: string;
+  videoPath?: string;
+  videoStartSec?: number;
   durationSec: number;
   lowerThird?: RemotionLowerThird;
   bigNumber?: string;
@@ -142,6 +144,7 @@ export function buildNewsReelProps(input: {
   outroDurationSec: number;
   bodyWordTimings?: ReadonlyArray<{ word: string; start: number; end: number }>;
   mixedAudioPath: string;
+  brollClips?: ReadonlyArray<{ path: string; startSec?: number }>;
 }): RemotionNewsReelProps {
   const uniquePhotos = Array.from(
     new Set(input.photoPaths.filter((p) => Boolean(p)))
@@ -197,17 +200,42 @@ export function buildNewsReelProps(input: {
         }
       : undefined;
 
-  const scenes: RemotionSceneInput[] = durations.map((dur, idx) => ({
-    imagePath: uniquePhotos[idx % uniquePhotos.length]!,
-    durationSec: dur,
-    ...(idx === 1 && stat
-      ? {
-          bigNumber: stat.bigNumber,
-          ...(stat.bigNumberLabel ? { bigNumberLabel: stat.bigNumberLabel } : {}),
-        }
-      : {}),
-    ...(idx === Math.min(2, durations.length - 1) && lowerThird ? { lowerThird } : {}),
-  }));
+  const lowerThirdIdx = lowerThird ? Math.min(2, durations.length - 1) : -1;
+  const candidateBrollIndices: number[] = [];
+  for (const idx of [1, 3, 2, 4]) {
+    if (idx >= 1 && idx < durations.length - 1) {
+      if (input.featuredPerson && idx === lowerThirdIdx) continue;
+      candidateBrollIndices.push(idx);
+    }
+  }
+  const assignedBrollByScene = new Map<number, { path: string; startSec?: number }>();
+  const validBroll = (input.brollClips || []).filter((c) => Boolean(c?.path));
+  for (let i = 0; i < Math.min(2, validBroll.length, candidateBrollIndices.length); i++) {
+    assignedBrollByScene.set(candidateBrollIndices[i]!, validBroll[i]!);
+  }
+
+  const scenes: RemotionSceneInput[] = durations.map((dur, idx) => {
+    const assignedBroll = assignedBrollByScene.get(idx);
+    return {
+      imagePath: uniquePhotos[idx % uniquePhotos.length]!,
+      ...(assignedBroll
+        ? {
+            videoPath: assignedBroll.path,
+            ...(typeof assignedBroll.startSec === 'number'
+              ? { videoStartSec: assignedBroll.startSec }
+              : {}),
+          }
+        : {}),
+      durationSec: dur,
+      ...(idx === 1 && stat
+        ? {
+            bigNumber: stat.bigNumber,
+            ...(stat.bigNumberLabel ? { bigNumberLabel: stat.bigNumberLabel } : {}),
+          }
+        : {}),
+      ...(idx === Math.min(2, durations.length - 1) && lowerThird ? { lowerThird } : {}),
+    };
+  });
 
   const rawBodyWords =
     input.bodyWordTimings && input.bodyWordTimings.length > 0
