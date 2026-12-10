@@ -212,6 +212,7 @@ async function main() {
         description: rewritten.fbCaption,
         articleUrl,
         tags: rewritten.tags,
+        sourceName: enrichment.sourceNames.join(' / '),
         dryRun: false,
       });
       fbVideoUrl = fbVid.videoUrl;
@@ -223,6 +224,7 @@ async function main() {
       caption: rewritten.fbCaption,
       articleUrl,
       tags: rewritten.tags,
+      sourceName: enrichment.sourceNames.join(' / '),
       dryRun: false,
     });
     fbPostId = fbRes.postId;

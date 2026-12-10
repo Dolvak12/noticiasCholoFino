@@ -54,7 +54,7 @@ Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para r
 
 REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 1. Escribe en español de Ecuador, tono periodístico claro y directo (pirámide invertida: qué pasó, dónde, quién informa, cifras concretas y qué cambia para la ciudadanía).
-2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza todos los hechos verificables del dossier en voz editorial propia de Cholofino. Evita saturar los párrafos, el caption de Facebook o la locución del video con frases repetitivas tipo "Según Diario X" o "De acuerdo con el medio Y" (las fuentes consultadas se citan de forma discreta al pie de la nota web y en el cintillo del video). Solo nombra entidades públicas o voceros cuando formen parte directa del hecho (ej. "ETAPA EP informó..."). EXCEPCIÓN OBLIGATORIA: si el dossier incluye "ATRIBUCIÓN OBLIGATORIA SIN CONFIRMACIÓN EXTERNA", atribuye los hechos claramente en el texto usando "según <medio>" (por ejemplo, "según Unsión TV").
+2. NUNCA copies ni parafrasees frase por frase un solo medio; sintetiza todos los hechos verificables del dossier en voz editorial propia de Cholofino. PROHIBIDO mencionar nombres de medios de comunicación externos (ej. "Según Diario X", "El Mercurio", "La Voz del Tomebamba", "Telerama", "Primicias", "Cuenca 360", etc.) dentro de title, summary, keyPoints, bodyParagraphs, sections, factBox, citizenImpact, fbCaption o videoScript (las fuentes consultadas se acreditan únicamente en la descripción de Facebook y al pie de la web). Solo nombra entidades públicas, organismos o voceros que actúan directamente en el hecho (ej. "ETAPA EP informó...", "EMOV EP", "DINASED", "Municipio de Cuenca").
 3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "en este sentido", "un hito histórico", "revoluciona" o "descubre cómo".
 4. PROHIBIDO inventar cifras, nombres, horarios, fechas o declaraciones que no consten en el dossier. Si un detalle falta, omítelo.
 5. BLINDAJE LEGAL Y CERO MORBO EN CHOQUES, ASALTOS Y SUCESOS:
@@ -87,7 +87,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   ],
   "factBox": [
     { "label": "Zona / Alcance", "value": "..." },
-    { "label": "Fuente principal", "value": "..." },
+    { "label": "Entidad o sector", "value": "..." },
     { "label": "Dato clave", "value": "..." }
   ],
   "citizenImpact": "Qué cambia o qué debe revisar el ciudadano...",
@@ -161,13 +161,13 @@ function truncateAtWord(text: string, maxLen: number): string {
   return (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).trimEnd() + '…';
 }
 
-function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
+export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
   const cleanTitle = sanitizeText(raw.title).slice(0, 120);
   const cleanSummary = sanitizeText(raw.rawSummary).slice(0, 900);
   const lead =
     cleanSummary.length >= 50
       ? truncateAtWord(cleanSummary, 220)
-      : `${cleanTitle}. Reporte difundido por ${raw.sourceName} para ${raw.defaultZone}.`;
+      : `${cleanTitle}. Actualización informativa registrada para ${raw.defaultZone}.`;
 
   const sentences = cleanSummary
     .split(/(?<=[.!?])\s+/)
@@ -177,24 +177,22 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
   const primaryBlock = sentences.slice(0, 2).join(' ') || lead;
   const secondaryBlock =
     sentences.slice(2, 5).join(' ') ||
-    `La información consta en el despacho emitido por ${raw.sourceName} dentro de la cobertura de ${raw.defaultCategory} en ${raw.defaultZone}.`;
+    `Los datos forman parte del monitoreo ciudadano y cobertura continua sobre ${raw.defaultCategory} en ${raw.defaultZone}.`;
   const tertiaryBlock =
     sentences.slice(5).join(' ') ||
-    `Las entidades responsables y voceros oficiales mantienen disponibles los canales de consulta en el comunicado original enlazado al cierre de esta edición.`;
+    `Las entidades competentes y canales oficiales de atención ciudadana mantienen habilitada la información operativa para el cantón y la provincia.`;
 
-  const p1 = primaryBlock.includes(raw.sourceName)
-    ? primaryBlock
-    : `${primaryBlock} Reporte verificado en el despacho de ${raw.sourceName}.`;
+  const p1 = primaryBlock;
   const p2 = secondaryBlock;
   const p3 = tertiaryBlock;
-  const p4 = `Cholofino Noticias da seguimiento continuo a los reportes operativos, servicios ciudadanos y comunicados emitidos para ${raw.defaultZone} y el Ecuador.`;
+  const p4 = `Cholofino Noticias da seguimiento continuo a los reportes operativos, servicios ciudadanos y comunicados oficiales relevantes para ${raw.defaultZone} y el Ecuador.`;
 
   const zoneTag = raw.defaultZone.toLowerCase();
   const catTag = raw.defaultCategory.toLowerCase();
   const keyPoints = [
     truncateAtWord(cleanTitle, 140),
-    `Cobertura en ${raw.defaultZone} dentro de la sección ${raw.defaultCategory}.`,
-    `Información verificada en el despacho oficial de ${raw.sourceName}.`,
+    `Cobertura territorial enfocada en ${raw.defaultZone} (${raw.defaultCategory}).`,
+    `Datos operativos recopilados por la mesa de redacción local.`,
   ];
 
   const narration = `${cleanTitle}. ${lead} Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.`;
@@ -211,7 +209,7 @@ function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     factBox: [
       { label: 'Zona / Alcance', value: raw.defaultZone },
       { label: 'Categoría', value: raw.defaultCategory },
-      { label: 'Fuente primaria', value: raw.sourceName },
+      { label: 'Cobertura', value: `Edición ${raw.defaultZone}` },
     ],
     citizenImpact: `Los habitantes de ${raw.defaultZone} pueden consultar el documento oficial adjunto para conocer horarios, disposiciones vigentes o eventuales actualizaciones.`,
     category: raw.defaultCategory,

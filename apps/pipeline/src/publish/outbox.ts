@@ -19,6 +19,7 @@ export interface OutboxReceipt {
   tags: string[];
   categoryLabel: string;
   zone: string;
+  sourceName?: string;
   videoPath?: string;
   carouselPaths?: string[];
   fbCardPath: string;

@@ -254,6 +254,7 @@ async function main() {
             tags: item.tags,
             category: item.categoryLabel,
             zone: item.zone,
+            sourceName: item.sourceName,
             dryRun: false,
           });
           if (!res.published) {
@@ -288,6 +289,7 @@ async function main() {
                   tags: item.tags,
                   category: item.categoryLabel,
                   zone: item.zone,
+                  sourceName: item.sourceName,
                   dryRun: false,
                 })
               : await publishToFacebookPage({
@@ -297,6 +299,7 @@ async function main() {
                   tags: item.tags,
                   category: item.categoryLabel,
                   zone: item.zone,
+                  sourceName: item.sourceName,
                   dryRun: false,
                 });
 

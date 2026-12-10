@@ -305,6 +305,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
         tags: parsed.tags,
         category: CATEGORY_LABELS[parsed.category],
         zone: parsed.zone,
+        sourceName: target.channelName,
         dryRun: false,
       });
       fbPostId = fbVid.videoId;
@@ -337,6 +338,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       tags: parsed.tags,
       categoryLabel: CATEGORY_LABELS[parsed.category],
       zone: parsed.zone,
+      sourceName: target.channelName,
       ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
       ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
       fbCardPath: media.fbCardAbsolutePath,
