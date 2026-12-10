@@ -33,6 +33,8 @@ factBox:
 citizenImpact: La ciudadanía de Cuenca debe considerar que el estatus legal en el sillón municipal se mantiene a la espera de las fechas de diciembre y de la posterior ratificación del Tribunal Contencioso Electoral, garantizando el desarrollo normal de los servicios e instituciones públicas de la ciudad.
 youtubeVideoId: xQGDExuiioY
 imageCredit: "Foto: Cristian Zamora (Wikipedia / Wikimedia Commons) · Fuente informativa: Unsión TV Cuenca (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122110759227564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen.mp3
 tags:
   - cuenca

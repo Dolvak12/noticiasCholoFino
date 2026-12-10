@@ -1998,9 +1998,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-story.jpg",
     "id": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-10T17:03:35.353Z",
-    "updatedAt": "2026-12-10T17:03:35.353Z"
+    "updatedAt": "2026-12-10T17:07:37.917Z",
+    "postId": "1540779625777323_122110759227564475",
+    "commentId": "122110759227564475_2377473196441818",
+    "storyId": "1716075293220264"
   }
 ]
