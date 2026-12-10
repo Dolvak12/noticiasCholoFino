@@ -83,39 +83,30 @@ El verdadero peso fiscal no está solo en la inversión inicial, sino en la oper
 Al revisar la evolución de la demanda durante 2026, los datos oficiales confirman un avance constante, pero insuficiente para cerrar la brecha sin cambios estructurales en la red de buses urbanos. En días laborables promedio, el tranvía transporta entre **27.000 y 28.000 pasajeros por día** (con picos excepcionales superiores a **42.000 usuarios** en fechas festivas de alta afluencia y un acumulado superior a **34,8 millones de viajes** hasta mediados de 2026).
 
 <figure class="data-chart" role="img" aria-label="Gráfico comparativo de demanda diaria del Tranvía de Cuenca frente al umbral de sostenibilidad y la capacidad instalada">
-  <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" style="color: var(--ink);">
-    <text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 1 · Demanda diaria real vs. sostenibilidad del Tranvía de Cuenca (2026)</text>
-    <text x="16" y="42" font-size="11" fill="var(--muted)">Pasajeros promedio por día laborable frente a la meta financiera y capacidad teórica del corredor</text>
-
-    <!-- Barra 1: Promedio 2026 -->
-    <text x="16" y="78" font-size="12" font-weight="600" fill="currentColor">Promedio laborable (2026)</text>
-    <rect x="220" y="62" width="410" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="220" y="62" width="141" height="22" rx="6" fill="#2563eb" />
-    <text x="369" y="78" font-size="12" font-weight="700" fill="currentColor">27.500 / día (~34% cap.)</text>
-
-    <!-- Barra 2: Récord pico -->
-    <text x="16" y="118" font-size="12" font-weight="600" fill="currentColor">Récord día pico (festivos)</text>
-    <rect x="220" y="102" width="410" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="220" y="102" width="215" height="22" rx="6" fill="#0f766e" />
-    <text x="443" y="118" font-size="12" font-weight="700" fill="currentColor">42.000+ / día</text>
-
-    <!-- Barra 3: Umbral sostenibilidad -->
-    <text x="16" y="158" font-size="12" font-weight="600" fill="currentColor">Umbral sostenibilidad</text>
-    <rect x="220" y="142" width="410" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="220" y="142" width="205" height="22" rx="6" fill="#d97706" />
-    <text x="433" y="158" font-size="12" font-weight="700" fill="currentColor">40.000 / día (Faltan 12.500)</text>
-
-    <!-- Barra 4: Capacidad diseño -->
-    <text x="16" y="198" font-size="12" font-weight="600" fill="currentColor">Capacidad diseñada mínima</text>
-    <rect x="220" y="182" width="410" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="220" y="182" width="410" height="22" rx="6" fill="#dc2626" />
-    <text x="228" y="197" font-size="11" font-weight="700" fill="#ffffff">80.000 – 120.000 pasajeros / día (diseño del sistema)</text>
-
-    <line x1="425" y1="54" x2="425" y2="214" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3" />
-    <text x="425" y="232" font-size="10.5" font-weight="600" text-anchor="middle" fill="#d97706">Meta 40.000/día (+45,5% vs. actual)</text>
-    <text x="16" y="250" font-size="10" fill="var(--muted)">Fuente: Cálculo propio de Cholofino Noticias sobre reportes de Dirección del Tranvía y EMOV EP (corte 2026).</text>
-  </svg>
-  <figcaption>Incluso con su récord histórico de festivos, el corredor tranviario opera por debajo de la mitad de su capacidad teórica y requiere sumar entre 12.000 y 13.000 viajes diarios permanentes.</figcaption>
+<svg viewBox="0 0 720 264" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)" style="color: var(--ink);">
+<text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 1 · Demanda diaria real vs. sostenibilidad del Tranvía de Cuenca (2026)</text>
+<text x="16" y="42" font-size="11" fill="var(--muted)">Pasajeros promedio por día laborable frente a la meta financiera y capacidad teórica del corredor</text>
+<text x="16" y="78" font-size="12" font-weight="600" fill="currentColor">Promedio laborable (2026)</text>
+<rect x="210" y="62" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="210" y="62" width="138" height="22" rx="6" fill="#2563eb" />
+<text x="356" y="78" font-size="12" font-weight="700" fill="currentColor">27.500 / día (~34% cap.)</text>
+<text x="16" y="118" font-size="12" font-weight="600" fill="currentColor">Récord día pico (festivos)</text>
+<rect x="210" y="102" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="210" y="102" width="210" height="22" rx="6" fill="#0d9488" />
+<text x="428" y="118" font-size="12" font-weight="700" fill="currentColor">42.000+ / día</text>
+<text x="16" y="158" font-size="12" font-weight="600" fill="currentColor">Umbral sostenibilidad</text>
+<rect x="210" y="142" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="210" y="142" width="200" height="22" rx="6" fill="#d97706" />
+<text x="418" y="158" font-size="12" font-weight="700" fill="currentColor">40.000 / día (Faltan 12.500)</text>
+<text x="16" y="198" font-size="12" font-weight="600" fill="currentColor">Capacidad diseñada mínima</text>
+<rect x="210" y="182" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="210" y="182" width="400" height="22" rx="6" fill="#dc2626" />
+<text x="218" y="197" font-size="11" font-weight="700" fill="#ffffff">80.000 – 120.000 pasajeros / día (diseño del sistema)</text>
+<line x1="410" y1="54" x2="410" y2="214" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3" />
+<text x="410" y="233" font-size="10.5" font-weight="600" text-anchor="middle" fill="var(--amber)">Meta 40.000/día (+45,5% vs. actual)</text>
+<text x="16" y="253" font-size="10" fill="var(--muted)">Fuente: Cálculo propio de Cholofino Noticias sobre reportes de Dirección del Tranvía y EMOV EP (corte 2026).</text>
+</svg>
+<figcaption>Incluso con su récord histórico de festivos, el corredor tranviario opera por debajo de la mitad de su capacidad teórica y requiere sumar entre 12.000 y 13.000 viajes diarios permanentes.</figcaption>
 </figure>
 
 **El cálculo clave que pocos hacen:** frente a un promedio de `27.500` viajes diarios, llegar a los `40.000` pasajeros que demanda el umbral financiero exige incorporar **12.500 usuarios nuevos todos los días laborables** (`+45,5%`). A un crecimiento vegetativo de apenas `2%` anual —ritmo observado en años recientes sin integración tarifaria completa—, Cuenca necesitaría **19 años continuos (hasta aproximadamente 2045)** para cerrar esa brecha de forma inercial. Y la licitación para la interoperabilidad del recaudo electrónico entre buses y tranvía ha tropezado con trabas administrativas y revisiones regulatorias en 2026.
@@ -138,39 +129,31 @@ Desde el rigor técnico de la planificación urbana, esta propuesta merece tres 
 Para dimensionar la magnitud económica de "alargar solo unas paradas", **Cholofino Noticias** comparó el costo histórico por kilómetro del corredor cuencano y las referencias técnicas latinoamericanas frente al costo de adquisición de buses urbanos eléctricos (BEBs de 12 metros, estimados entre `USD 250.000` y `USD 300.000` por unidad en América Latina y compras municipales referenciales, llegando a `~USD 320.000–350.000` si se prorratea infraestructura de patio de carga).
 
 <figure class="data-chart" role="img" aria-label="Comparativa de inversión de capital por kilómetro entre sistemas ferroviarios, BRT y flotas de buses eléctricos alimentadores">
-  <svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" style="color: var(--ink);">
-    <text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 2 · Costo de inversión (CAPEX) en infraestructura vs. buses eléctricos</text>
-    <text x="16" y="42" font-size="11" fill="var(--muted)">Millones de dólares por kilómetro de vía vs. inversión total de flota eléctrica alimentadora</text>
-
-    <!-- Metro Quito -->
-    <text x="16" y="78" font-size="12" font-weight="600" fill="currentColor">Metro subterráneo (Quito)</text>
-    <rect x="235" y="62" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="235" y="62" width="400" height="22" rx="6" fill="#64748b" />
-    <text x="245" y="77" font-size="11" font-weight="700" fill="#ffffff">~USD 60M / km</text>
-
-    <!-- Tranvia Cuenca / Tren ligero -->
-    <text x="16" y="118" font-size="12" font-weight="600" fill="currentColor">Tranvía Cuenca / Tren ligero</text>
-    <rect x="235" y="102" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="235" y="102" width="167" height="22" rx="6" fill="#dc2626" />
-    <text x="410" y="118" font-size="12" font-weight="700" fill="currentColor">USD 20–25M / km (hasta ~28M)</text>
-
-    <!-- Bus eléctrico BRT -->
-    <text x="16" y="158" font-size="12" font-weight="600" fill="currentColor">Corredor BRT segregado</text>
-    <rect x="235" y="142" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="235" y="142" width="37" height="22" rx="6" fill="#2563eb" />
-    <text x="280" y="158" font-size="12" font-weight="700" fill="currentColor">USD 1,4–5,5M / km</text>
-
-    <!-- Flota 25 buses -->
-    <text x="16" y="198" font-size="12" font-weight="600" fill="currentColor">25 buses eléctricos (flota total)</text>
-    <rect x="235" y="182" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
-    <rect x="235" y="182" width="52" height="22" rx="6" fill="#0f766e" />
-    <text x="295" y="198" font-size="12" font-weight="700" fill="currentColor">~USD 7–9M totales (con carga)</text>
-
-    <rect x="16" y="220" width="688" height="28" rx="6" fill="rgba(15, 118, 110, 0.12)" />
-    <text x="28" y="238" font-size="11.5" font-weight="700" fill="#0f766e">Equivalencia directa: 1 solo km nuevo de vía férrea (USD 20–25M) = comprar de 65 a 90 buses eléctricos urbanos.</text>
-    <text x="16" y="264" font-size="10" fill="var(--muted)">Fuente: Análisis propio Cholofino con datos de inversión histórica Cuenca, referencias LatAm/C40 y estudios de corredores BRT.</text>
-  </svg>
-  <figcaption>Construir apenas 3 km de extensión férrea exigiría entre USD 60 y 75 millones antes de imprevistos; una flota completa de 20 a 30 buses eléctricos cuesta menos de la séptima parte.</figcaption>
+<svg viewBox="0 0 720 274" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)" style="color: var(--ink);">
+<text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 2 · Costo de inversión (CAPEX) en infraestructura vs. buses eléctricos</text>
+<text x="16" y="42" font-size="11" fill="var(--muted)">Millones de dólares por kilómetro de vía vs. inversión total de flota eléctrica alimentadora</text>
+<text x="16" y="78" font-size="12" font-weight="600" fill="currentColor">Metro subterráneo (Quito)</text>
+<rect x="230" y="62" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="230" y="62" width="400" height="22" rx="6" fill="#64748b" />
+<text x="240" y="77" font-size="11" font-weight="700" fill="#ffffff">~USD 60M / km</text>
+<text x="16" y="118" font-size="12" font-weight="600" fill="currentColor">Tranvía Cuenca / Tren ligero</text>
+<rect x="230" y="102" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="230" y="102" width="167" height="22" rx="6" fill="#dc2626" />
+<text x="405" y="118" font-size="12" font-weight="700" fill="currentColor">USD 20–25M / km (hasta ~28M)</text>
+<text x="16" y="158" font-size="12" font-weight="600" fill="currentColor">Corredor BRT segregado</text>
+<rect x="230" y="142" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="230" y="142" width="37" height="22" rx="6" fill="#2563eb" />
+<text x="275" y="158" font-size="12" font-weight="700" fill="currentColor">USD 1,4–5,5M / km</text>
+<text x="16" y="198" font-size="12" font-weight="600" fill="currentColor">25 buses eléctricos (flota total)</text>
+<rect x="230" y="182" width="400" height="22" rx="6" fill="rgba(148,163,184,0.16)" />
+<rect x="230" y="182" width="52" height="22" rx="6" fill="#0d9488" />
+<text x="290" y="198" font-size="12" font-weight="700" fill="currentColor">~USD 7–9M totales (con carga)</text>
+<rect x="16" y="220" width="688" height="28" rx="6" fill="rgba(13, 148, 136, 0.14)" />
+<rect x="16" y="220" width="4" height="28" rx="2" fill="#0d9488" />
+<text x="30" y="238" font-size="11.5" font-weight="700" fill="currentColor">Equivalencia directa: 1 solo km nuevo de vía férrea (USD 20–25M) = comprar de 65 a 90 buses eléctricos urbanos.</text>
+<text x="16" y="265" font-size="10" fill="var(--muted)">Fuente: Análisis propio Cholofino con datos de inversión histórica Cuenca, referencias LatAm/C40 y estudios de corredores BRT.</text>
+</svg>
+<figcaption>Construir apenas 3 km de extensión férrea exigiría entre USD 60 y 75 millones antes de imprevistos; una flota completa de 20 a 30 buses eléctricos cuesta menos de la séptima parte.</figcaption>
 </figure>
 
 La conclusión presupuestaria es contundente. Un estudio académico de la **Universidad Internacional del Ecuador (UIDE)** sobre la zona sur concluyó que la solución óptima de "última milla" entre Narancay y la estación de Control Sur no es estirar las rieles, sino operar alimentadores eléctricos. Y una investigación energética de la **Universidad de Cuenca** determinó además que los buses eléctricos urbanos superan ampliamente en eficiencia por pasajero tanto a los buses de diésel como al propio tranvía en trayectos con menor densidad de ocupación.
@@ -227,37 +210,30 @@ Al proyectar los próximos ocho años de política pública en movilidad, Cuenca
 </div>
 
 <figure class="data-chart" role="img" aria-label="Proyección comparativa de carga de inversión y alcance ciudadano entre escenarios hacia 2035">
-  <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" style="color: var(--ink);">
-    <text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 3 · Relación costo–impacto de los 3 escenarios (2027–2035)</text>
-    <text x="16" y="42" font-size="11" fill="var(--muted)">Comparativa de gasto estimado vs. barrios atendidos e impacto en la ocupación del tranvía</text>
-
-    <!-- Escenario A -->
-    <rect x="16" y="60" width="218" height="122" rx="10" fill="rgba(148,163,184,0.12)" stroke="var(--border)" />
-    <text x="30" y="84" font-size="12" font-weight="700" fill="currentColor">A · Conservador</text>
-    <text x="30" y="106" font-size="11" fill="var(--muted)">CAPEX: Mínimo</text>
-    <text x="30" y="124" font-size="11" fill="var(--muted)">Subsidio: ~USD 1,5M/año fijo</text>
-    <text x="30" y="142" font-size="11" fill="var(--muted)">Equilibrio: ~2045 (al 2% anual)</text>
-    <text x="30" y="166" font-size="11" font-weight="700" fill="#64748b">Cobertura estancada</text>
-
-    <!-- Escenario B -->
-    <rect x="250" y="60" width="220" height="122" rx="10" fill="rgba(15,118,110,0.10)" stroke="#0f766e" stroke-width="1.5" />
-    <text x="264" y="84" font-size="12" font-weight="700" fill="#0f766e">B · Alimentadores + Tarjeta</text>
-    <text x="264" y="106" font-size="11" fill="currentColor">CAPEX: ~USD 6–10M (BDE–KfW)</text>
-    <text x="264" y="124" font-size="11" fill="currentColor">Plazo: 1–2 años</text>
-    <text x="264" y="142" font-size="11" fill="currentColor">Meta 40.000/día: Alcanzable</text>
-    <text x="264" y="166" font-size="11" font-weight="700" fill="#0f766e">Mejor retorno por cada dólar</text>
-
-    <!-- Escenario C -->
-    <rect x="486" y="60" width="218" height="122" rx="10" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.2" />
-    <text x="500" y="84" font-size="12" font-weight="700" fill="#dc2626">C · Extender Rieles</text>
-    <text x="500" y="106" font-size="11" fill="currentColor">CAPEX: USD 60–90M+</text>
-    <text x="500" y="124" font-size="11" fill="currentColor">Plazo: 4–7 años</text>
-    <text x="500" y="142" font-size="11" fill="currentColor">Riesgo: Nueva deuda y obras</text>
-    <text x="500" y="166" font-size="11" font-weight="700" fill="#dc2626">Solo viable tras integrar buses</text>
-
-    <text x="16" y="206" font-size="10" fill="var(--muted)">Fuente: Síntesis comparativa Cholofino Noticias sobre costos unitarios LatAm, plan PIMSC y línea BDE–KfW.</text>
-  </svg>
-  <figcaption>Desplegar buses eléctricos alimentadores convierte las paradas existentes del tranvía en nodos de conexión sin esperar cinco años ni multiplicar la deuda pública.</figcaption>
+<svg viewBox="0 0 720 224" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)" style="color: var(--ink);">
+<text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 3 · Relación costo–impacto de los 3 escenarios (2027–2035)</text>
+<text x="16" y="42" font-size="11" fill="var(--muted)">Comparativa de gasto estimado vs. barrios atendidos e impacto en la ocupación del tranvía</text>
+<rect x="16" y="60" width="218" height="122" rx="10" fill="rgba(148,163,184,0.12)" stroke="var(--border)" />
+<text x="30" y="84" font-size="12" font-weight="700" fill="currentColor">A · Conservador</text>
+<text x="30" y="106" font-size="11" fill="var(--muted)">CAPEX: Mínimo</text>
+<text x="30" y="124" font-size="11" fill="var(--muted)">Subsidio: ~USD 1,5M/año fijo</text>
+<text x="30" y="142" font-size="11" fill="var(--muted)">Equilibrio: ~2045 (al 2% anual)</text>
+<text x="30" y="166" font-size="11" font-weight="700" fill="var(--muted)">Cobertura estancada</text>
+<rect x="250" y="60" width="220" height="122" rx="10" fill="rgba(13,148,136,0.12)" stroke="#0d9488" stroke-width="1.5" />
+<text x="264" y="84" font-size="12" font-weight="700" fill="#0d9488">B · Alimentadores + Tarjeta</text>
+<text x="264" y="106" font-size="11" fill="currentColor">CAPEX: ~USD 6–10M (BDE–KfW)</text>
+<text x="264" y="124" font-size="11" fill="currentColor">Plazo: 1–2 años</text>
+<text x="264" y="142" font-size="11" fill="currentColor">Meta 40.000/día: Alcanzable</text>
+<text x="264" y="166" font-size="11" font-weight="700" fill="#0d9488">Mejor retorno por cada dólar</text>
+<rect x="486" y="60" width="218" height="122" rx="10" fill="rgba(220,38,38,0.10)" stroke="var(--accent)" stroke-width="1.2" />
+<text x="500" y="84" font-size="12" font-weight="700" fill="var(--accent)">C · Extender Rieles</text>
+<text x="500" y="106" font-size="11" fill="currentColor">CAPEX: USD 60–90M+</text>
+<text x="500" y="124" font-size="11" fill="currentColor">Plazo: 4–7 años</text>
+<text x="500" y="142" font-size="11" fill="currentColor">Riesgo: Nueva deuda y obras</text>
+<text x="500" y="166" font-size="11" font-weight="700" fill="var(--accent)">Solo viable tras integrar buses</text>
+<text x="16" y="208" font-size="10" fill="var(--muted)">Fuente: Síntesis comparativa Cholofino Noticias sobre costos unitarios LatAm, plan PIMSC y línea BDE–KfW.</text>
+</svg>
+<figcaption>Desplegar buses eléctricos alimentadores convierte las paradas existentes del tranvía en nodos de conexión sin esperar cinco años ni multiplicar la deuda pública.</figcaption>
 </figure>
 
 ## 6. Transparencia editorial: qué información falta que el Municipio publique

@@ -230,6 +230,7 @@
   display: block;
   width: 100%;
   height: auto;
+  font-family: var(--font-sans);
 }
 
 .editorial-prose p:first-of-type::first-letter {
