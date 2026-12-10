@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:45:37.707Z",
+  "updatedAt": "2026-12-10T15:56:22.782Z",
   "items": [
     {
       "item": {
@@ -15,24 +15,8 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f5e3.png"
       },
-      "queuedAt": "2026-12-10T14:45:37.500Z",
+      "queuedAt": "2026-12-10T15:56:22.598Z",
       "localScore": 10
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Concierto Sinfonía de Navidad",
-        "link": "https://www.youtube.com/watch?v=nQkV4_EXIts",
-        "publishedAt": "2026-12-10T14:12:21+00:00",
-        "rawSummary": "Concierto Sinfonía de Navidad Invitados: -Daniel Flores, organizador. -Diego Granja, organizador. -Marcelo López, organizador. Concierto Con la Misma Bandera La magia de la Navidad se vivirá a través de la música con la segunda edición de Sinfonía de Navidad, una propuesta artística de la agrupación cristiana Con la Misma Bandera. Este espectáculo reunirá a más de 120 músicos en escena, entre orquesta sinfónica, banda en vivo y coros de iglesias de la Confraternidad del Austro. La presentación s Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Metro Ecuador: Navidad en Cuenca 2026: agenda del 11 al 13 de diciembre — Viernes 11 de diciembre La música será parte de las actividades navideñas con el concierto Sinfonía de Navidad, a cargo de la Orquesta Sinfónica y el Coro (https://www.metroecuador.com.ec/noticias/2026/12/08/cuenca-enciende-la-navidad-este-fin-de-semana-con-tres-dias-de-actividades) - Diario El Mercurio (Cuenca): La Orquesta Sinfónica de Cuenca cerrará el 2026 con tres ... — La Orquesta Sinfónica de Cuenca (OSC) cerrará el 2026 con tres conciertos luego de presentar la Novena Sinfonía de Beethoven el 5 de diciembre. (https://elmercurio.com.ec/cuenca/2026/12/07/orquesta-sinfonica-cuenca-conciertos-diciembre-2026)",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-10T14:45:37.680Z",
-      "localScore": 6
     },
     {
       "item": {
@@ -48,7 +32,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Concierto-Llacta-Navidad-con-villancicos-tradicionales-y-cantos-canaris-en-el-Teatro-Pumapungo-de-Cuenca-1024x546.png"
       },
-      "queuedAt": "2026-12-10T14:45:37.490Z",
+      "queuedAt": "2026-12-10T15:56:22.586Z",
       "localScore": 6
     },
     {
@@ -64,8 +48,24 @@
         "rawSummary": "La Alcaldía de Nabón y la Prefectura del Azuay convocan a una minga comunitaria para realizar trabajos de conservación y preservación del patrimonio arqueológico de Dumapara. La jornada se desarrollará el sábado 12 de diciembre de 2026, desde las 08:00. La actividad está dirigida a los habitantes de la zona y a la ciudadanía interesada... La entrada Nabón convoca a una minga en el sitio arqueológico de Dumapara se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T14:45:37.508Z",
+      "queuedAt": "2026-12-10T15:56:22.671Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Intercambiador de Gapal comenzaría a construirse el 21 de diciembre: habrá cambios viales durante 18 meses",
+        "link": "https://wradio.com.ec/2026/12/10/intercambiador-de-gapal-comenzaria-a-construirse-el-21-de-diciembre-habra-cambios-viales-durante-18-meses/",
+        "publishedAt": "2026-12-10T15:11:32.000Z",
+        "rawSummary": "La construcción del intercambiador de Gapal, en la autopista Cuenca-Azogues, comenzaría tentativamente el lunes 21 de diciembre de 2026. La ejecución del proyecto implicará el cierre de un tramo de la vía y modificaciones en los recorridos de vehículos livianos y pesados durante los próximos 18 meses. La fecha fue anunciada el 9 de diciembre […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-10T15:56:22.496Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -80,7 +80,7 @@
         "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T14:45:37.594Z",
+      "queuedAt": "2026-12-10T15:56:22.687Z",
       "localScore": 4
     },
     {
@@ -97,7 +97,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
       },
-      "queuedAt": "2026-12-10T14:45:37.602Z",
+      "queuedAt": "2026-12-10T15:56:22.695Z",
       "localScore": 4
     },
     {
@@ -107,30 +107,46 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cuenca se iluminó con 5 000 faroles en honor a la Virgen Morenica del Rosario",
-        "link": "https://wradio.com.ec/2026/12/08/cuenca-se-ilumino-con-5-000-faroles-en-honor-a-la-virgen-morenica-del-rosario/",
-        "publishedAt": "2026-12-08T15:01:36.000Z",
-        "rawSummary": "El Centro Histórico de Cuenca se llenó de luz, fe y tradición durante la decimonovena edición del Festival de Luces, una celebración que congregó a cientos de ciudadanos, fieles y turistas para conmemorar los 93 años de coronación de la Virgen Morenica del Rosario. La noche del lunes 7 de diciembre de 2026, el entorno […]",
+        "title": "Ecuador e Israel coordinan proyectos agrícolas y de acceso a agua potable para comunidades vulnerables",
+        "link": "https://wradio.com.ec/2026/12/10/ecuador-e-israel-coordinan-proyectos-agricolas-y-de-acceso-a-agua-potable-para-comunidades-vulnerables/",
+        "publishedAt": "2026-12-10T15:21:41.000Z",
+        "rawSummary": "Ecuador e Israel fortalecen su cooperación bilateral con proyectos de asistencia técnica para pequeños productores agrícolas y la posible donación de sistemas de purificación de agua potable destinados a comunidades afectadas por el fenómeno de El Niño. Las iniciativas fueron revisadas durante una reunión entre representantes diplomáticos de ambos países, informó la Cancillería ecuatoriana este […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-10T14:45:37.613Z",
-      "localScore": 4
+      "queuedAt": "2026-12-10T15:56:22.711Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "telerama-yt",
+        "sourceName": "Telerama Digital (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "70.000 pizzas, una misma causa: Papa Johns Ecuador moviliza al país para apoyar a la niñez",
-        "link": "https://elnuevotiempo.com/70-000-pizzas-una-misma-causa-papa-johns-ecuador-moviliza-al-pais-para-apoyar-a-la-ninez/",
-        "publishedAt": "2026-12-10T12:51:32.000Z",
-        "rawSummary": "¿Cuánto puede cambiar una pizza? Para Papa Johns Ecuador, mucho más de lo que imaginamos. Bajo el lema “Hoy lo […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-7.36.54-PM-1-240x300.jpeg"
+        "title": "Entrenamiento con pesas: Beneficios para el cuerpo",
+        "link": "https://www.youtube.com/watch?v=Vng4a_oEDyw",
+        "publishedAt": "2026-12-10T14:48:26+00:00",
+        "rawSummary": "Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Primicias Ecuador: tags.title — Usamos cookies para ayudarte a navegar de manera eficiente y realizar ciertas funciones. A continuación, encontrarás información detallada sobre todas las (https://www.primicias.ec/tags/)",
+        "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-10T14:45:37.688Z",
+      "queuedAt": "2026-12-10T15:56:22.772Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "(VIDEO) Palmeiras también ganó fuera de la cancha: Abel reconoció el respaldo de Leila Pereira",
+        "link": "https://studiofutbol.com.ec/2026/12/10/video-palmeiras-tambien-gano-fuera-de-la-cancha-abel-reconocio-el-respaldo-de-leila-pereira/?utm_source=rss&utm_medium=rss&utm_campaign=video-palmeiras-tambien-gano-fuera-de-la-cancha-abel-reconocio-el-respaldo-de-leila-pereira",
+        "publishedAt": "2026-12-10T14:44:34.000Z",
+        "rawSummary": "Después del triunfo 2-1 sobre Toluca en el Derbi de las Américas, Abel Ferreira destacó el aporte de la presidenta de Palmeiras, Leila Pereira. El entrenador señaló que el viaje a Qatar en un avión fletado por la dirigencia ayudó a que el plantel llegara con mejores condiciones físicas para afrontar el partido. “Yo simplemente […] La entrada (VIDEO) Palmeiras también ganó fuera de la cancha: Abel reconoció el respaldo de Leila Pereira se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f44f-1f3fc.png"
+      },
+      "queuedAt": "2026-12-10T15:56:22.781Z",
       "localScore": 2
     },
     {
@@ -146,24 +162,41 @@
         "rawSummary": "El Gobierno del presidente Daniel Noboa reunió a más de 50 pequeñas y medianas empresas, emprendimientos y actores del ecosistema productivo de las provincias de Azuay, Cañar y Morona Santiago en PYMES ECUADOR 2026, una iniciativa del Ministerio de Desarrollo Económico y Productivo. El evento fue un espacio de encuentro, promoción y articulación empresarial, orientado a fortalecer las capacidades productivas,… Read more →",
         "publisherLabel": "Ministerio de Producción y Comercio Exterior"
       },
-      "queuedAt": "2026-12-10T14:45:37.580Z",
+      "queuedAt": "2026-12-10T15:56:22.681Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Identifican los dos cadáveres hallados en Cañar",
-        "link": "https://elmercurio.com.ec/nacional/2026/12/09/identifican-cadaveres-hallados-canar/",
-        "publishedAt": "2026-12-09T21:28:14.000Z",
-        "rawSummary": "Los dos cadáveres encontrados en la zona de Zhud, en Cañar, ya fueron identificados. La Policía Nacional continúa con las investigaciones para localizar a los responsables. El primer hallazgo ocurrió el lunes 7 de diciembre, en un terreno de cultivo del sector Altar Urco, cerca de Zhud. Una mujer que llegó al sitio para cumplir... La entrada Identifican los dos cadáveres hallados en Cañar se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos"
+        "defaultZone": "Ecuador",
+        "title": "Lluvias dejan cinco emergencias en el sur de Quito: desde agosto se registran 144 eventos",
+        "link": "https://eluniverso.com/comunidad/quito/quito-emergencias-por-lluvias-quebrada-caupicho-eventos-atendidos-por-el-clima-desde-agosto-nota/",
+        "publishedAt": "2026-12-10T15:22:12.000Z",
+        "rawSummary": "El desbordamiento de la quebrada Caupicho, inundaciones en viviendas y un deslizamiento de tierra movilizaron a los equipos durante la noche.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/AQxa19OBreA2hgF_dD2-ugwlWHM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/IIM3WQT4FVB2VMYT5QS4S4EGA4.jpg"
       },
-      "queuedAt": "2026-12-10T14:45:37.588Z",
-      "localScore": 2
+      "queuedAt": "2026-12-10T15:56:21.975Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Inundaciones y desbordamientos de quebradas dejan daños en el sur de Quito",
+        "link": "https://www.elcomercio.com/actualidad/quito/inundaciones-y-desbordamientos-quebradas-danos-sur-quito/",
+        "publishedAt": "2026-12-10T14:49:43.000Z",
+        "rawSummary": "Los equipos municipales realizaron labores de limpieza, extracción de agua e inspección para reducir riesgos en zonas afectadas.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-10T15:56:22.502Z",
+      "localScore": 0
     }
   ]
 }
