@@ -135,11 +135,11 @@ describe('PR #9 · 18h Event Deduplication & Outbox Cooldown Accounting', () => 
     );
     assert.equal(
       getOutboxMaxAgeMs('Cierre vial por lluvias en Molleturo'),
-      18 * 60 * 60 * 1000
+      8 * 60 * 60 * 1000
     );
     assert.equal(
       getOutboxMaxAgeMs('Deportivo Cuenca prepara partido de Copa Ecuador'),
-      36 * 60 * 60 * 1000
+      12 * 60 * 60 * 1000
     );
 
     assert.equal(isDeferralReason('cooldown-fb-3m'), true);

@@ -18,6 +18,7 @@ import {
   clusterRawItems,
   computeClusterPriorityScore,
   enrichCluster,
+  isAustroViolenceBreakingStory,
   isBreakingHighImpactCluster,
   isCuencaAzuayCriticalBreakingCluster,
 } from './ingest/enricher.js';
@@ -214,6 +215,7 @@ async function main() {
   const clusters = clusterRawItems(mergedPool);
 
   let publishedCount = 0;
+  let videosGeneratedThisRun = 0;
   let nationalPublishedCount = 0;
   let quarantinedCount = 0;
   let skippedDupCount = 0;
@@ -412,7 +414,17 @@ async function main() {
         !isCuencaAzuayFinal &&
         OTHER_CITY_HYPERLOCAL_REGEX.test(normRewritten) &&
         !hasCuencaInRewritten;
-      const effectiveBreakingOverflow = clusterBreakingOverflow && isCuencaAzuayFinal;
+      const isAustroFinal =
+        rewritten.zone === 'Cuenca' ||
+        rewritten.zone === 'Azuay' ||
+        /\b(cuenca|azuay|canar|azogues|biblian|gualaceo|paute|giron|sigsig|molleturo|austro)\b/i.test(
+          normRewritten
+        );
+      const isCriticalAustroViolence =
+        isAustroViolenceBreakingStory(rewritten.title, rewritten.summary, rewritten.zone) &&
+        !isOtherProvinceLocal;
+      const effectiveBreakingOverflow =
+        (clusterBreakingOverflow || isCriticalAustroViolence) && isAustroFinal && !isOtherProvinceLocal;
       const effectivePromoteToSocial = promoteToSocial && !isOtherProvinceLocal;
       const baseSlug = slugify(rewritten.title);
       const datePrefix = raw.publishedAt.slice(0, 10);
@@ -537,7 +549,7 @@ async function main() {
         fbMaxRaw === '0' ? 0 : Math.max(1, Number.parseInt(fbMaxRaw || '5', 10) || 5);
       const fbOvfRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
       const fbBreakingOverflowMax =
-        fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '2', 10) || 2);
+        fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '4', 10) || 4);
       const outboxSnapshot = loadOutbox(REPO_ROOT);
       const fbCapAllowsVideo =
         fbMaxDaily === 0 ||
@@ -548,9 +560,15 @@ async function main() {
           breakingOverflowEligible: effectiveBreakingOverflow,
           overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
         }).allowed;
+      const forceViolenceVideo =
+        isCriticalAustroViolence && process.env.FORCE_VIDEO_ON_CRITICAL_CRIME !== 'false';
 
-      // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video, merece cupo social y no superó cupo diario FB)
-      if (args.withVideo && publishedCount === 0 && effectivePromoteToSocial && (args.forceFb || fbCapAllowsVideo)) {
+      // 6. Video broadcast 9:16 para la nota principal de la corrida o alertas críticas de violencia en el Austro (siempre Video/Reel)
+      if (
+        ((args.withVideo && publishedCount === 0) || (forceViolenceVideo && videosGeneratedThisRun < 2)) &&
+        effectivePromoteToSocial &&
+        (args.forceFb || fbCapAllowsVideo)
+      ) {
         const activeVideoScript = resolveVideoScriptForRun(rewritten);
         try {
           const videoRes = await generateNewsVideo({
@@ -584,6 +602,7 @@ async function main() {
             primaryIsTextPlate: visuals.primaryIsTextPlate,
           });
           generatedVideoPath = videoRes.videoAbsolutePath;
+          videosGeneratedThisRun++;
           console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
           if (!args.skipFb && !args.deferSocial && !fbCooldownActive && effectivePromoteToSocial) {

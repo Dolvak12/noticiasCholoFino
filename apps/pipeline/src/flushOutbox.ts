@@ -23,9 +23,9 @@ import {
   countStoriesPublishedTodayEc,
   countTelegramSentTodayEc,
   evaluateFacebookDailyCap,
+  evaluateOutboxStaleness,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
-  getOutboxMaxAgeMs,
   selectOutboxDispatchOrder,
   shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
@@ -91,7 +91,7 @@ async function main() {
   const fbBreakingOverflowMax =
     fbOverflowRaw === '0'
       ? 0
-      : Math.max(0, Number.parseInt(fbOverflowRaw || '2', 10) || 2);
+      : Math.max(0, Number.parseInt(fbOverflowRaw || '4', 10) || 4);
   const breakingMinGapMinutes = Math.max(
     15,
     Number.parseInt(process.env.FB_BREAKING_MIN_GAP_MINUTES || '45', 10) || 45
@@ -112,14 +112,12 @@ async function main() {
   let changed = false;
   let publishedNewPostThisRun = false;
 
-  for (const item of selectOutboxDispatchOrder(items)) {
+  for (const item of selectOutboxDispatchOrder(items, nowMs)) {
     if (item.status === 'done' || item.status === 'failed') continue;
-    const maxAgeMs = getOutboxMaxAgeMs(item.title);
-    const ageMs = nowMs - new Date(item.createdAt).getTime();
-    if (Number.isFinite(ageMs) && ageMs > maxAgeMs) {
+    const staleness = evaluateOutboxStaleness(item, nowMs);
+    if (staleness.stale) {
       item.status = 'failed';
-      item.lastError =
-        maxAgeMs < 36 * 60 * 60 * 1000 ? 'expired-stale-alert-18h' : 'expired-over-36h';
+      item.lastError = staleness.reason || 'expired-stale';
       item.updatedAt = new Date().toISOString();
       changed = true;
       continue;

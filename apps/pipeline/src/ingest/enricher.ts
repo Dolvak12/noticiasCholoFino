@@ -130,7 +130,41 @@ const BREAKING_URGENCY_RE =
   /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|ecu\s*911|corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|robo[s]?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|abuso sexual|violacion|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|desaparecid[oa]|incendio\s+(?:estructural|forestal|en)|emov|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion)/i;
 
 export const CRITICAL_SAFETY_BREAKING_RE =
-  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|desaparecid[oa]|incendio\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon)/i;
+  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|atentado|violencia armada|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|desaparecid[oa]|incendio\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon)/i;
+
+export const CRITICAL_VIOLENCE_CRIME_RE =
+  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|abuso sexual|violacion|violencia|atentado|cadaver|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|allanamiento|aprehend|detenid)/i;
+
+const AUSTRO_REGION_RE =
+  /\b(cuenca|azuay|canar|azogues|biblian|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|camilo ponce|chordeleg|nabon|sayausi|ricaurte|austro)\b/i;
+
+/**
+ * Returns true for violent crime, robbery, murder, kidnapping, abuse, or DINASED alerts
+ * occurring in the Austro (Cuenca/Azuay/Cañar) so they bypass regular daily caps as Video/Reels.
+ */
+export function isAustroViolenceBreakingStory(
+  title: string,
+  summary: string,
+  zone: string
+): boolean {
+  const norm = `${title} ${summary.slice(0, 320)}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (!CRITICAL_VIOLENCE_CRIME_RE.test(norm)) return false;
+
+  const hasNonAustroCity = OTHER_CITY_HYPERLOCAL_REGEX.test(norm);
+  const titleHasAustro = AUSTRO_REGION_RE.test(
+    stripHydrographicCuenca(normalizeForMatch(title))
+  );
+  if (hasNonAustroCity && !titleHasAustro) return false;
+
+  return (
+    zone === 'Cuenca' ||
+    zone === 'Azuay' ||
+    AUSTRO_REGION_RE.test(stripHydrographicCuenca(norm))
+  );
+}
 
 const INSTITUTIONAL_FLUFF_RE =
   /\b(taller(?:es)?|capacitacion(?:es)?|feria artesanal|fomentar el turismo|receso judicial|receso administrativo|firma de convenio|suscribe convenio|mesa tecnica|jornada de socializacion|sesion solemne|rinde homenaje|entrega de certificados|reconocimiento institucional|campana (?:de sensibilizacion|navidena|solidari[oa]|regalazuay)|fortalece lazos)\b/i;

@@ -1,8 +1,8 @@
 const TIME_SENSITIVE_ALERT_RE =
   /(cierre vial|cerrad[oa]|parcialmente habilitad[oa]|corte de agua|corte de luz|deslizamiento|derrumbe|inundacion|desbordamiento|alerta|lluvias)/i;
 
-const OUTBOX_ALERT_MAX_AGE_MS = 18 * 60 * 60 * 1000;
-const OUTBOX_GENERAL_MAX_AGE_MS = 36 * 60 * 60 * 1000;
+const OUTBOX_ALERT_MAX_AGE_MS = 8 * 60 * 60 * 1000;
+const OUTBOX_GENERAL_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
 function normalizeText(value: string): string {
   return String(value || '')
@@ -46,6 +46,66 @@ const DISPATCHED_STATUSES = new Set(['done', 'posted_needs_comment', 'posted_nee
  * Prioritizes breaking alerts first, then higher editorial priority score, while preserving
  * 1:1 Video/Post alternation for routine queued items so no format starves in `outbox.json`.
  */
+/**
+ * Returns true if an outbox item belongs to a previous Ecuador calendar day and was created
+ * before 19:00 ECT (so old daytime news expires automatically overnight instead of spilling over).
+ */
+export function isStaleFromPreviousEcuadorDay(createdAtIso: string, nowMs = Date.now()): boolean {
+  const createdMs = Date.parse(createdAtIso || '');
+  if (!Number.isFinite(createdMs)) return false;
+  const itemDate = getEcuadorDateKey(createdMs);
+  const todayDate = getEcuadorDateKey(nowMs);
+  if (itemDate >= todayDate) return false;
+  const [iy, im, id] = itemDate.split('-').map((n) => Number.parseInt(n, 10));
+  const [ty, tm, td] = todayDate.split('-').map((n) => Number.parseInt(n, 10));
+  const diffDays = Math.round(
+    (Date.UTC(ty, tm - 1, td) - Date.UTC(iy, im - 1, id)) / (24 * 60 * 60 * 1000)
+  );
+  if (diffDays >= 2) return true;
+  return getEcuadorHour(createdMs) < 19;
+}
+
+/**
+ * Evaluates daily freshness for queued outbox items (previous-day pre-19h items and >8h alerts / >12h general expire).
+ */
+export function evaluateOutboxStaleness(
+  item: {
+    title: string;
+    createdAt: string;
+    isBreaking?: boolean;
+    breakingOverflowEligible?: boolean;
+  },
+  nowMs = Date.now()
+): { stale: boolean; reason?: string } {
+  if (isStaleFromPreviousEcuadorDay(item.createdAt, nowMs)) {
+    return { stale: true, reason: 'expired-stale-prev-day' };
+  }
+  const isAlert =
+    isTimeSensitiveAlertTitle(item.title) ||
+    Boolean(item.isBreaking) ||
+    Boolean(item.breakingOverflowEligible);
+  const maxAgeMs = isAlert ? OUTBOX_ALERT_MAX_AGE_MS : OUTBOX_GENERAL_MAX_AGE_MS;
+  const ageMs = nowMs - Date.parse(item.createdAt || '');
+  if (Number.isFinite(ageMs) && ageMs > maxAgeMs) {
+    return { stale: true, reason: isAlert ? 'expired-stale-alert-8h' : 'expired-over-12h' };
+  }
+  return { stale: false };
+}
+
+/**
+ * Computes effective outbox dispatch priority combining editorial score and recency bonus (<2h: +4, <4h: +2, >=8h: -4).
+ */
+export function computeEffectiveOutboxPriority(
+  item: { createdAt: string; priorityScore?: number },
+  nowMs = Date.now()
+): number {
+  const base = item.priorityScore ?? 0;
+  const createdMs = Date.parse(item.createdAt || '');
+  const ageHours = Number.isFinite(createdMs) ? Math.max(0, (nowMs - createdMs) / 3600_000) : 999;
+  const freshnessBonus = ageHours < 2 ? 4 : ageHours < 4 ? 2 : ageHours < 8 ? 0 : -4;
+  return base + freshnessBonus;
+}
+
 export function selectOutboxDispatchOrder<
   T extends {
     createdAt: string;
@@ -56,7 +116,7 @@ export function selectOutboxDispatchOrder<
     isBreaking?: boolean;
     breakingOverflowEligible?: boolean;
   },
->(items: T[]): T[] {
+>(items: T[], nowMs = Date.now()): T[] {
   const byNewest = sortOutboxForDispatch(items);
   const inFlight: T[] = [];
   const pending: T[] = [];
@@ -78,7 +138,8 @@ export function selectOutboxDispatchOrder<
     if (ovf !== 0) return ovf;
     const brk = (b.isBreaking ? 1 : 0) - (a.isBreaking ? 1 : 0);
     if (brk !== 0) return brk;
-    const prio = (b.priorityScore ?? 0) - (a.priorityScore ?? 0);
+    const prio =
+      computeEffectiveOutboxPriority(b, nowMs) - computeEffectiveOutboxPriority(a, nowMs);
     if (prio !== 0) return prio;
     return (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0);
   });
