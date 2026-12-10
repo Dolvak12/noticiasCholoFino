@@ -3,6 +3,19 @@
   "buildCommand": "npm run build",
   "outputDirectory": "apps/web/dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/((?!api/|api$|_vercel/|google[a-z0-9]+\\.html$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "cholofino-noticias.vercel.app"
+        }
+      ],
+      "destination": "https://cholofino.com/$1",
+      "permanent": true
+    }
+  ],
   "crons": [
     {
       "path": "/api/cron-news/",

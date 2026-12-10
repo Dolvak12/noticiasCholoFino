@@ -112,7 +112,7 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
-          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'true' }}
           MAX_ARTICLES_PER_RUN: ${{ inputs.max_articles || '1' }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -155,7 +155,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY || '4de76885df404c009951119532889243' }}
-          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'false' }}
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED || 'true' }}
         run: |
           npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
           git add apps/web/src/content/news data/outbox.json 2>/dev/null || true
