@@ -21,21 +21,47 @@ function normalizeQueueLink(link: string): string {
   return String(link || '').trim().replace(/\/+$/, '').toLowerCase();
 }
 
-function isQueueItemFresh(entry: QueuedEditorialItem, maxAgeMs: number, nowMs: number): boolean {
+function isPrevDayPreEveningEc(refMs: number, nowMs: number): boolean {
+  const fmtDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' });
+  const itemDate = fmtDate.format(new Date(refMs));
+  const todayDate = fmtDate.format(new Date(nowMs));
+  if (itemDate >= todayDate) return false;
+  const [iy, im, id] = itemDate.split('-').map((n) => Number.parseInt(n, 10));
+  const [ty, tm, td] = todayDate.split('-').map((n) => Number.parseInt(n, 10));
+  const diffDays = Math.round(
+    (Date.UTC(ty, tm - 1, td) - Date.UTC(iy, im - 1, id)) / (24 * 60 * 60 * 1000)
+  );
+  if (diffDays >= 2) return true;
+  const rawHour = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Guayaquil',
+    hour: '2-digit',
+    hour12: false,
+  }).format(new Date(refMs));
+  const hourEc = Number.parseInt(rawHour, 10) % 24;
+  return Number.isFinite(hourEc) && hourEc < 19;
+}
+
+function isQueueItemFresh(
+  entry: QueuedEditorialItem,
+  maxAgeMs: number,
+  nowMs: number,
+  enforceDailyTurnover = false
+): boolean {
   const pubMs = Date.parse(entry.item?.publishedAt || '');
   const queuedMs = Date.parse(entry.queuedAt || '');
   const refMs = Number.isFinite(pubMs) ? pubMs : queuedMs;
   if (!Number.isFinite(refMs)) return false;
+  if (enforceDailyTurnover && isPrevDayPreEveningEc(refMs, nowMs)) return false;
   return nowMs - refMs <= maxAgeMs;
 }
 
 /**
  * Loads non-expired vetted news items waiting in the daytime constancy backlog
- * so scheduled worker slots still publish high-quality local stories during quiet RSS hours.
+ * so scheduled worker slots still publish fresh same-day local stories.
  */
 export function loadEditorialQueue(
   repoRoot: string,
-  maxAgeHours = 48,
+  maxAgeHours = 14,
   nowMs = Date.now()
 ): RawNewsItem[] {
   const queuePath = getEditorialQueuePath(repoRoot);
@@ -46,11 +72,12 @@ export function loadEditorialQueue(
     if (!parsed || !Array.isArray(parsed.items)) return [];
 
     const maxAgeMs = Math.max(1, maxAgeHours) * 60 * 60 * 1000;
+    const enforceDailyTurnover = maxAgeHours <= 24;
     const valid = parsed.items
       .filter(
         (entry): entry is QueuedEditorialItem =>
           Boolean(entry && entry.item && entry.item.link && entry.item.title) &&
-          isQueueItemFresh(entry, maxAgeMs, nowMs)
+          isQueueItemFresh(entry, maxAgeMs, nowMs, enforceDailyTurnover)
       )
       .sort((a, b) => {
         if (b.localScore !== a.localScore) return b.localScore - a.localScore;
@@ -65,19 +92,21 @@ export function loadEditorialQueue(
 
 /**
  * Persists unique, non-expired backlog candidates sorted by local Azuay/Cuenca relevance
- * so unused clusters from peak feed bursts smooth out quieter publication windows.
+ * so unused clusters from peak feed bursts stay fresh without dragging stale yesterday news.
  */
 export function saveEditorialQueue(
   repoRoot: string,
   candidates: QueuedEditorialItem[],
   maxItems = 12,
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  maxAgeHours = 14
 ): void {
   const queuePath = getEditorialQueuePath(repoRoot);
   const dir = dirname(queuePath);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
-  const maxAgeMs = 48 * 60 * 60 * 1000;
+  const maxAgeMs = Math.max(1, maxAgeHours) * 60 * 60 * 1000;
+  const enforceDailyTurnover = maxAgeHours <= 24;
   const seenLinks = new Set<string>();
   const deduped: QueuedEditorialItem[] = [];
 
@@ -85,7 +114,7 @@ export function saveEditorialQueue(
     .filter(
       (entry) =>
         Boolean(entry?.item?.link && entry.item.title) &&
-        isQueueItemFresh(entry, maxAgeMs, nowMs)
+        isQueueItemFresh(entry, maxAgeMs, nowMs, enforceDailyTurnover)
     )
     .sort((a, b) => {
       if (b.localScore !== a.localScore) return b.localScore - a.localScore;
