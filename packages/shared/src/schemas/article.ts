@@ -33,6 +33,7 @@ export const SourceTypeSchema = z.enum([
   'official',
   'bulletin',
   'verified-media',
+  'original',
 ]);
 
 export type SourceType = z.infer<typeof SourceTypeSchema>;
@@ -57,6 +58,10 @@ export const ArticleFrontmatterSchema = z.object({
   publishedAt: IsoDateField,
   updatedAt: IsoDateField.optional(),
   author: z.string().min(2).max(80).default('Redacción Cholofino'),
+  authorRole: z.string().min(2).max(120).optional(),
+  authorUrl: z.string().min(1).max(200).optional(),
+  methodologyNote: z.string().min(20).max(600).optional(),
+  isOriginalInvestigation: z.boolean().optional(),
   sourceName: z.string().min(2).max(120),
   sourceUrl: z
     .string()

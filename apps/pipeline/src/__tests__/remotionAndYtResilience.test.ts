@@ -416,6 +416,28 @@ print(json.dumps(mod.parse_vtt_segments(vtt)))`,
       ),
       false
     );
+    assert.equal(
+      isCuencaAzuayCriticalBreakingCluster(
+        {
+          primary: {
+            sourceId: 'yt-unsion',
+            sourceName: 'Unsión TV Cuenca',
+            sourceType: 'verified-media',
+            defaultCategory: 'actualidad',
+            defaultZone: 'Cuenca',
+            title: 'Tragedia en Santa Elena y Salinas: cuatro fallecidos tras crecida de río',
+            link: 'https://example.ec/3',
+            publishedAt: '2026-12-09T18:00:00.000Z',
+            rawSummary: 'Emergencia vial ocurrida en la provincia de Santa Elena.',
+            publisherLabel: 'Unsión TV Cuenca',
+          },
+          related: [],
+          allSourceNames: ['Unsión TV Cuenca'],
+        },
+        fixedNow
+      ),
+      false
+    );
 
     const localTags = buildSmartHashtags(['seguridad'], 'actualidad', 'Cuenca', 'Asalto en Ricaurte');
     assert.ok(localTags.includes('#Cuenca') && localTags.includes('#Azuay'));

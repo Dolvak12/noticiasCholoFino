@@ -3,9 +3,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   CATEGORY_LABELS,
+  CUENCA_STRONG_TERMS,
+  OTHER_CITY_HYPERLOCAL_REGEX,
   countPublishedTodayInIndex,
   formatDateEc,
+  normalizeForMatch,
   slugify,
+  stripHydrographicCuenca,
   type ArticleFrontmatter,
 } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from './config/sources.js';
@@ -334,6 +338,16 @@ async function main() {
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
+      const isCuencaAzuayFinal = rewritten.zone === 'Cuenca' || rewritten.zone === 'Azuay';
+      const normRewritten = normalizeForMatch(`${rewritten.title} ${rewritten.summary}`);
+      const hasCuencaInRewritten =
+        (stripHydrographicCuenca(normRewritten).match(CUENCA_STRONG_TERMS) || []).length > 0;
+      const isOtherProvinceLocal =
+        !isCuencaAzuayFinal &&
+        OTHER_CITY_HYPERLOCAL_REGEX.test(normRewritten) &&
+        !hasCuencaInRewritten;
+      const effectiveBreakingOverflow = clusterBreakingOverflow && isCuencaAzuayFinal;
+      const effectivePromoteToSocial = promoteToSocial && !isOtherProvinceLocal;
       const baseSlug = slugify(rewritten.title);
       const datePrefix = raw.publishedAt.slice(0, 10);
       const slug = `${datePrefix}-${baseSlug}`.slice(0, 95);
@@ -463,11 +477,11 @@ async function main() {
           dispatchedToday: countDispatchedFacebookTodayEc(loadOutbox(REPO_ROOT)),
           fbMaxDaily,
           breakingOverflowMax: fbBreakingOverflowMax,
-          breakingOverflowEligible: clusterBreakingOverflow,
+          breakingOverflowEligible: effectiveBreakingOverflow,
         }).allowed;
 
       // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video, merece cupo social y no superó cupo diario FB)
-      if (args.withVideo && publishedCount === 0 && promoteToSocial && (args.forceFb || fbCapAllowsVideo)) {
+      if (args.withVideo && publishedCount === 0 && effectivePromoteToSocial && (args.forceFb || fbCapAllowsVideo)) {
         const activeVideoScript = resolveVideoScriptForRun(rewritten);
         try {
           const videoRes = await generateNewsVideo({
@@ -503,7 +517,7 @@ async function main() {
           generatedVideoPath = videoRes.videoAbsolutePath;
           console.log(`[Video] Generado MP4 (${videoRes.durationSeconds}s): ${videoRes.videoAbsolutePath}`);
 
-          if (!args.skipFb && !args.deferSocial && !fbCooldownActive && promoteToSocial) {
+          if (!args.skipFb && !args.deferSocial && !fbCooldownActive && effectivePromoteToSocial) {
             const fbVid = await publishVideoToFacebookPage({
               videoPath: videoRes.videoAbsolutePath,
               title: rewritten.title,
@@ -613,9 +627,9 @@ async function main() {
       }
 
       // 8. Publicación diferida vía Outbox (espera HTTP 200 en Vercel) o publicación inmediata
-      if (!promoteToSocial) {
+      if (!effectivePromoteToSocial) {
         console.log(
-          `[Web-Only] Nota institucional (score=${clusterPriorityScore} < ${minSocialPriority}) publicada solo en Web para proteger cupo FB.`
+          `[Web-Only] Nota (${isOtherProvinceLocal ? 'otra-provincia' : `score=${clusterPriorityScore} < ${minSocialPriority}`}) publicada solo en Web para proteger cupo FB.`
         );
       } else if (!args.skipFb && args.deferSocial && !args.dryRun) {
         const storyImageUrl = offloadedMedia.storyCardImage.startsWith('http')
@@ -637,7 +651,7 @@ async function main() {
           zone: rewritten.zone,
           priorityScore: clusterPriorityScore,
           isBreaking: clusterIsBreaking,
-          ...(clusterBreakingOverflow ? { breakingOverflowEligible: true } : {}),
+          ...(effectiveBreakingOverflow ? { breakingOverflowEligible: true } : {}),
           ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
           ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
           fbCardPath: offloadedMedia.fbCardLocalPath,
@@ -693,7 +707,7 @@ async function main() {
         }
       }
 
-      if (!args.skipFb && !args.deferSocial && !fbCooldownActive && promoteToSocial) {
+      if (!args.skipFb && !args.deferSocial && !fbCooldownActive && effectivePromoteToSocial) {
         try {
           const envDelayRaw = process.env.STORY_DELAY_SECONDS;
           const baseStoryDelay =
