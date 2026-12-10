@@ -358,9 +358,77 @@ function buildFramedBadgeOverlay(
   );
 }
 
+const TILE_PX = 256;
+const HD_GRID_HALF_X = 2; // 5 cols = 1280px
+const HD_GRID_HALF_Y = 4; // 9 rows = 2304px
+const HD_GRID_W = (HD_GRID_HALF_X * 2 + 1) * TILE_PX; // 1280
+const HD_GRID_H = (HD_GRID_HALF_Y * 2 + 1) * TILE_PX; // 2304
+
+export interface HdMapCropBox {
+  left: number;
+  top: number;
+  pinInCropX: number;
+  pinInCropY: number;
+}
+
 /**
- * Genera mapas editoriales reales (Web 16:9 y Video 9:16) de sectores/calles de Cuenca y Ecuador
- * usando OpenStreetMap Nominatim + grilla 3x3 de tiles OSM o Esri World Imagery satelital.
+ * Computes a clamped pixel crop box inside the HD tile mosaic keeping the pin centered.
+ */
+export function computeHdMapCropBox(
+  gridW: number,
+  gridH: number,
+  pinX: number,
+  pinY: number,
+  cropW: number,
+  cropH: number
+): HdMapCropBox {
+  const safeW = Math.min(cropW, gridW);
+  const safeH = Math.min(cropH, gridH);
+  const left = Math.max(0, Math.min(gridW - safeW, Math.round(pinX - safeW / 2)));
+  const top = Math.max(0, Math.min(gridH - safeH, Math.round(pinY - safeH / 2)));
+  return {
+    left,
+    top,
+    pinInCropX: Math.round(pinX - left),
+    pinInCropY: Math.round(pinY - top),
+  };
+}
+
+/**
+ * Builds a razor-sharp vector marker pin SVG directly at final canvas resolution so strokes
+ * and concentric radar rings never get blurred or pixelated during image compositing.
+ */
+export function buildSharpPinSvg(
+  width: number,
+  height: number,
+  pinX: number,
+  pinY: number,
+  scale = 1
+): Buffer {
+  const outerR = Math.round(78 * scale);
+  const midR = Math.round(44 * scale);
+  const dotR = Math.round(16 * scale);
+  const strokeOuter = Math.max(2, Math.round(3 * scale));
+  const strokeDot = Math.max(3, Math.round(4 * scale));
+  const crossInner = Math.round(24 * scale);
+  const crossOuter = Math.round(62 * scale);
+
+  return Buffer.from(
+    `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="${pinX}" cy="${pinY}" r="${outerR}" fill="#DC2626" fill-opacity="0.16" stroke="#DC2626" stroke-width="${strokeOuter}" stroke-opacity="0.65"/>
+      <circle cx="${pinX}" cy="${pinY}" r="${midR}" fill="#DC2626" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.45"/>
+      <line x1="${pinX - crossOuter}" y1="${pinY}" x2="${pinX - crossInner}" y2="${pinY}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.72"/>
+      <line x1="${pinX + crossInner}" y1="${pinY}" x2="${pinX + crossOuter}" y2="${pinY}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.72"/>
+      <line x1="${pinX}" y1="${pinY - crossOuter}" x2="${pinX}" y2="${pinY - crossInner}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.72"/>
+      <line x1="${pinX}" y1="${pinY + crossInner}" x2="${pinX}" y2="${pinY + crossOuter}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.72"/>
+      <circle cx="${pinX}" cy="${pinY}" r="${dotR}" fill="#DC2626" stroke="#FFFFFF" stroke-width="${strokeDot}"/>
+    </svg>`
+  );
+}
+
+/**
+ * Genera mapas editoriales reales HD (Web 16:9 1200x675 y Video 9:16 1240x2200) de Cuenca y Ecuador
+ * usando grilla 5x9 (1280x2304 px nativos) a alta resolución con marcador vectorial sin pixelado.
  */
 export async function generateCuencaOsmMap(input: {
   locationQuery: string;
@@ -377,67 +445,85 @@ export async function generateCuencaOsmMap(input: {
     if (!geo) return null;
 
     const { lat, lon, shortLabel } = geo;
-    const zoom = resolveSmartMapZoom(cleanQuery);
-    const { x: xFloat, y: yFloat } = latLonToTileFloat(lat, lon, zoom);
-    const centerTileX = Math.floor(xFloat);
-    const centerTileY = Math.floor(yFloat);
+    const baseZoom = resolveSmartMapZoom(cleanQuery);
+    const zoomCandidates = Array.from(new Set([Math.min(16, baseZoom + 1), baseZoom]));
 
-    const tileCoords: Array<{ dx: number; dy: number; x: number; y: number }> = [];
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        tileCoords.push({ dx, dy, x: centerTileX + dx, y: centerTileY + dy });
+    let chosenZoom = baseZoom;
+    let usedSatellite = input.style === 'satellite';
+    let tileBuffers: Array<Buffer | null> = [];
+    let tileCoords: Array<{ dx: number; dy: number; x: number; y: number }> = [];
+    let xFloat = 0;
+    let yFloat = 0;
+    let centerTileX = 0;
+    let centerTileY = 0;
+
+    const loadMosaicAt = async (z: number, satellite: boolean) => {
+      const xf = latLonToTileFloat(lat, lon, z);
+      const cx = Math.floor(xf.x);
+      const cy = Math.floor(xf.y);
+      const coords: Array<{ dx: number; dy: number; x: number; y: number }> = [];
+      for (let dy = -HD_GRID_HALF_Y; dy <= HD_GRID_HALF_Y; dy++) {
+        for (let dx = -HD_GRID_HALF_X; dx <= HD_GRID_HALF_X; dx++) {
+          coords.push({ dx, dy, x: cx + dx, y: cy + dy });
+        }
+      }
+      const bufs = await Promise.all(
+        coords.map((c) => (satellite ? fetchEsriSatelliteTile(z, c.x, c.y) : fetchOsmTile(z, c.x, c.y)))
+      );
+      return { coords, bufs, xFloat: xf.x, yFloat: xf.y, cx, cy };
+    };
+
+    for (const z of zoomCandidates) {
+      const attempt = await loadMosaicAt(z, usedSatellite);
+      if (attempt.bufs.every(Boolean)) {
+        chosenZoom = z;
+        tileCoords = attempt.coords;
+        tileBuffers = attempt.bufs;
+        xFloat = attempt.xFloat;
+        yFloat = attempt.yFloat;
+        centerTileX = attempt.cx;
+        centerTileY = attempt.cy;
+        break;
       }
     }
 
-    let usedSatellite = input.style === 'satellite';
-    let tileBuffers = await Promise.all(
-      tileCoords.map((c) =>
-        usedSatellite ? fetchEsriSatelliteTile(zoom, c.x, c.y) : fetchOsmTile(zoom, c.x, c.y)
-      )
-    );
-    if (usedSatellite && tileBuffers.some((b) => !b)) {
+    if (tileBuffers.length === 0 && usedSatellite) {
       usedSatellite = false;
-      tileBuffers = await Promise.all(tileCoords.map((c) => fetchOsmTile(zoom, c.x, c.y)));
+      const osmAttempt = await loadMosaicAt(baseZoom, false);
+      if (osmAttempt.bufs.every(Boolean)) {
+        chosenZoom = baseZoom;
+        tileCoords = osmAttempt.coords;
+        tileBuffers = osmAttempt.bufs;
+        xFloat = osmAttempt.xFloat;
+        yFloat = osmAttempt.yFloat;
+        centerTileX = osmAttempt.cx;
+        centerTileY = osmAttempt.cy;
+      }
     }
-    if (tileBuffers.some((b) => !b)) return null;
+
+    if (tileBuffers.length === 0 || tileBuffers.some((b) => !b)) return null;
+    void chosenZoom;
 
     const mapAttribution = usedSatellite ? '© Esri · World Imagery' : '© OpenStreetMap';
-
-    const gridSize = 768;
     const composites = tileCoords.map((c, idx) => ({
       input: tileBuffers[idx] as Buffer,
-      left: (c.dx + 1) * 256,
-      top: (c.dy + 1) * 256,
+      left: (c.dx + HD_GRID_HALF_X) * TILE_PX,
+      top: (c.dy + HD_GRID_HALF_Y) * TILE_PX,
     }));
 
-    const pinX = Math.round((xFloat - (centerTileX - 1)) * 256);
-    const pinY = Math.round((yFloat - (centerTileY - 1)) * 256);
+    const pinX = Math.round((xFloat - (centerTileX - HD_GRID_HALF_X)) * TILE_PX);
+    const pinY = Math.round((yFloat - (centerTileY - HD_GRID_HALF_Y)) * TILE_PX);
 
-    const pinSvg = Buffer.from(
-      `<svg width="${gridSize}" height="${gridSize}" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="${pinX}" cy="${pinY}" r="42" fill="#DC2626" fill-opacity="0.24" stroke="#DC2626" stroke-width="3" stroke-opacity="0.72"/>
-        <circle cx="${pinX}" cy="${pinY}" r="14" fill="#DC2626" stroke="#FFFFFF" stroke-width="4"/>
-      </svg>`
-    );
-
-    const cropLeft = Math.max(0, Math.min(gridSize - 512, pinX - 256));
-    const cropTop = Math.max(0, Math.min(gridSize - 512, pinY - 256));
-
-    const compositedGridBuf = await sharp({
+    const compositedMosaicBuf = await sharp({
       create: {
-        width: gridSize,
-        height: gridSize,
+        width: HD_GRID_W,
+        height: HD_GRID_H,
         channels: 4,
         background: { r: 11, g: 17, b: 32, alpha: 1 },
       },
     })
-      .composite([...composites, { input: pinSvg, left: 0, top: 0 }])
-      .png()
-      .toBuffer();
-
-    const centeredGridBuf = await sharp(compositedGridBuf)
-      .extract({ left: cropLeft, top: cropTop, width: 512, height: 512 })
-      .modulate({ brightness: 0.9, saturation: 0.95 })
+      .composite(composites)
+      .modulate({ brightness: 0.92, saturation: 0.96 })
       .png()
       .toBuffer();
 
@@ -450,26 +536,32 @@ export async function generateCuencaOsmMap(input: {
     const webMapAbsolutePath = resolve(outNewsDir, `${input.slug}-map.webp`);
     const videoMapAbsolutePath = resolve(tempVisualDir, `${input.slug}-map-9x16.jpg`);
 
-    // 1. Web horizontal 1200x675 con pin centrado, badge y atribución íntegros
-    const webResized = await sharp(centeredGridBuf)
-      .resize(1200, 675, { fit: 'cover', position: 'centre' })
+    // 1. Web horizontal 1200x675 (recorte nativo 1:1 sin reescalado) + pin vectorial en resolución final
+    const webCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1200, 675);
+    const webBase = await sharp(compositedMosaicBuf)
+      .extract({ left: webCrop.left, top: webCrop.top, width: 1200, height: 675 })
+      .sharpen({ sigma: 0.7 })
       .toBuffer();
-    await sharp(webResized)
+    await sharp(webBase)
       .composite([
+        { input: buildSharpPinSvg(1200, 675, webCrop.pinInCropX, webCrop.pinInCropY, 1), left: 0, top: 0 },
         { input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18, mapAttribution, true), left: 0, top: 0 },
       ])
-      .webp({ quality: 88 })
+      .webp({ quality: 92 })
       .toFile(webMapAbsolutePath);
 
-    // 2. Video vertical 1240x2200 con pin centrado y atribución visible en zona limpia
-    const videoResized = await sharp(centeredGridBuf)
-      .resize(1240, 2200, { fit: 'cover', position: 'centre' })
+    // 2. Video vertical 1240x2200 (recorte nativo 1:1 sin pixelado) + pin vectorial HD
+    const vidCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1240, 2200);
+    const vidBase = await sharp(compositedMosaicBuf)
+      .extract({ left: vidCrop.left, top: vidCrop.top, width: 1240, height: 2200 })
+      .sharpen({ sigma: 0.8 })
       .toBuffer();
-    await sharp(videoResized)
+    await sharp(vidBase)
       .composite([
+        { input: buildSharpPinSvg(1240, 2200, vidCrop.pinInCropX, vidCrop.pinInCropY, 1.35), left: 0, top: 0 },
         { input: buildFramedBadgeOverlay(1240, 2200, shortLabel, 100, mapAttribution, false), left: 0, top: 0 },
       ])
-      .jpeg({ quality: 88 })
+      .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
       .toFile(videoMapAbsolutePath);
 
     return {

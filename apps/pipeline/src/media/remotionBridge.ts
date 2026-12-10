@@ -292,7 +292,7 @@ export async function prepareSceneImageForRemotion(input: {
   const h = meta.height || 1920;
 
   let pipeline = sharp(input.sourcePath);
-  if (input.cropTopMapHeader && h > 400) {
+  if (input.cropTopMapHeader && h > 400 && w >= h) {
     const topCrop = Math.round(h * 0.24);
     const bottomCrop = Math.round(h * 0.06);
     pipeline = pipeline.extract({
@@ -304,8 +304,8 @@ export async function prepareSceneImageForRemotion(input: {
   }
 
   await pipeline
-    .resize(1080, 1920, { fit: 'cover', position: 'attention' })
-    .jpeg({ quality: 90 })
+    .resize(1080, 1920, { fit: 'cover', position: 'attention', kernel: 'lanczos3' })
+    .jpeg({ quality: 92 })
     .toFile(input.outPath);
 
   return input.outPath;

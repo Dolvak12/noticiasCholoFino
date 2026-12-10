@@ -49,6 +49,42 @@ const PERSON_ALIASES: Array<{ match: RegExp; canonical: string }> = [
     match: /\brichard carapaz\b/i,
     canonical: 'Richard Carapaz',
   },
+  {
+    match: /\brafael correa\b/i,
+    canonical: 'Rafael Correa',
+  },
+  {
+    match: /\bjorge glas\b/i,
+    canonical: 'Jorge Glas',
+  },
+  {
+    match: /\bdiana salazar\b/i,
+    canonical: 'Diana Salazar',
+  },
+  {
+    match: /\bpaola pabon\b/i,
+    canonical: 'Paola Pabón',
+  },
+  {
+    match: /\bpabel munoz\b/i,
+    canonical: 'Pabel Muñoz',
+  },
+  {
+    match: /\baquiles alvarez\b/i,
+    canonical: 'Aquiles Álvarez',
+  },
+  {
+    match: /\bwilman teran\b/i,
+    canonical: 'Wilman Terán',
+  },
+  {
+    match: /\bmarcelo cabrera\b/i,
+    canonical: 'Marcelo Cabrera',
+  },
+  {
+    match: /\bpedro palacios\b/i,
+    canonical: 'Pedro Palacios',
+  },
 ];
 
 const NON_PERSON_STOPWORDS = new Set([
@@ -319,6 +355,51 @@ export function detectFeaturedPeople(
   }
 
   return found.slice(0, 3);
+}
+
+const PUBLIC_OFFICIAL_ROLE_RE =
+  /(?:alcald(?:e|esa)|vicealcald(?:e|esa)|prefect[oa]|president[ea]|expresident[ea]|vicepresident[ea]|exvicepresident[ea]|ministr[oa]|exministr[oa]|asamble[ií]sta|concejal[a]?|gobernador[a]?|fiscal\s+general|contralor[a]?|defensor(?:a)?\s+del\s+pueblo|juez\s+nacional)/i;
+
+/**
+ * Returns only verified public officials/authorities mentioned in sensitive judicial or serious-crime
+ * stories (never private citizens, victims, or minors) so verified institutional portraits can appear.
+ */
+export function detectVerifiedPublicOfficials(
+  title: string,
+  _tags: string[],
+  summary = '',
+  _extraPeople: string[] = []
+): string[] {
+  // Solo se admiten figuras públicas o autoridades nombradas directamente en el titular o bajada real.
+  const candidates = detectFeaturedPeople(title, [], summary, []);
+  if (candidates.length === 0) return [];
+
+  const searchFolded = normalizeFolded(`${title}. ${summary}`);
+  const out: string[] = [];
+
+  for (const name of candidates) {
+    const foldedName = normalizeFolded(name);
+    const isKnownPublicAlias = PERSON_ALIASES.some(
+      (entry) => entry.match.test(foldedName) || entry.canonical === name
+    );
+    const hasBankPhoto = lookupPeopleBank(name).length > 0;
+
+    let hasExplicitOfficeTitle = false;
+    if (!isKnownPublicAlias && !hasBankPhoto) {
+      const esc = escapeRegex(foldedName);
+      const roleNearName = new RegExp(
+        `(?:${PUBLIC_OFFICIAL_ROLE_RE.source}[^.]{0,45}\\b${esc}\\b|\\b${esc}\\b[^.]{0,45}${PUBLIC_OFFICIAL_ROLE_RE.source})`,
+        'i'
+      );
+      hasExplicitOfficeTitle = roleNearName.test(searchFolded);
+    }
+
+    if (isKnownPublicAlias || hasBankPhoto || hasExplicitOfficeTitle) {
+      out.push(name);
+    }
+  }
+
+  return out;
 }
 
 /**

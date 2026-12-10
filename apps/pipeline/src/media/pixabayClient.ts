@@ -95,7 +95,7 @@ const ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE =
   /(animal|mascota|perro|gato|caballo|ganado|ave|pajaro|colibri|fauna|biodivers|ecolog|zoo|veterin|iglesia|catedral|misa|cristo|virgen|nino viajero|semana santa|museo|reliquia|reino animal)/i;
 
 const SENSITIVE_NO_FACE_TAGS_RE =
-  /\b(child|children|kid|kids|baby|girl|boy|toddler|teen|minor|portrait|face|selfie|smile|smiling|happy|laugh|party|dance|wedding|bikini|beach|romance|couple|kiss|cartoon|animation|blood|gore|weapon|gun|rifle|pistol|knife)\b/i;
+  /\b(child|children|kid|kids|baby|girl|boy|toddler|teen|minor|portrait|face|selfie|smile|smiling|happy|laugh|party|dance|wedding|bikini|beach|romance|couple|kiss|cartoon|animation|blood|gore|weapon|gun|rifle|pistol|knife|bible|scripture|holy-book|christianity)\b/i;
 
 /**
  * Rejects human faces, minors, celebrations, or graphic items on sensitive/judicial stories.

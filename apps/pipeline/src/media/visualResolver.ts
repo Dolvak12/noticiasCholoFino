@@ -16,7 +16,11 @@ import {
   generateCleanEditorialBackdrop,
   generateUniqueEditorialCover,
 } from './editorialFallbackCover.js';
-import { detectFeaturedPeople, fetchPersonCandidates } from './entityPortraitResolver.js';
+import {
+  detectFeaturedPeople,
+  detectVerifiedPublicOfficials,
+  fetchPersonCandidates,
+} from './entityPortraitResolver.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { analyzeImagePixelsLocally } from './imageQuality.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
@@ -927,24 +931,36 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 1.5 Retrato real de la persona o autoridad protagonista (desactivado en crimen/sucesos/emergencias territoriales)
-  const blockSensitivePortraits =
-    safeIncidentMode ||
-    isHardNewsSensitiveForAi(input.title, input.category, input.summary || '') ||
-    isWeatherOrInfraEmergency(input.title, input.summary || '');
-  if (blockSensitivePortraits && !safeIncidentMode) {
-    console.log(
-      '[VisualResolver] Retratos automáticos desactivados por política editorial (sucesos/emergencia territorial)'
-    );
-  }
-  const detectedPeople = blockSensitivePortraits
+  // 1.5 Retrato real de la persona o autoridad protagonista (en crimen/sucesos SOLO figuras públicas o autoridades verificadas)
+  const isWeatherEmergency = isWeatherOrInfraEmergency(input.title, input.summary || '');
+  const onlyVerifiedPublicOfficials =
+    safeIncidentMode || isHardNewsSensitiveForAi(input.title, input.category, input.summary || '');
+  const detectedPeople = isWeatherEmergency
     ? []
-    : detectFeaturedPeople(
-        input.title,
-        input.tags,
-        input.summary || '',
-        input.featuredPeople || []
+    : onlyVerifiedPublicOfficials
+      ? detectVerifiedPublicOfficials(
+          input.title,
+          input.tags,
+          input.summary || '',
+          input.featuredPeople || []
+        )
+      : detectFeaturedPeople(
+          input.title,
+          input.tags,
+          input.summary || '',
+          input.featuredPeople || []
+        );
+  if (onlyVerifiedPublicOfficials && !isWeatherEmergency) {
+    if (detectedPeople.length > 0) {
+      console.log(
+        `[VisualResolver] Autoridad/figura pública verificada habilitada en nota judicial/grave: ${detectedPeople.join(', ')}`
       );
+    } else if (!safeIncidentMode) {
+      console.log(
+        '[VisualResolver] Retrato omitido en suceso sensible (sin autoridad/figura pública verificada)'
+      );
+    }
+  }
   if (detectedPeople.length > 0 && (!hasRealPrimary || !hasRealSecondary)) {
     const usedPortraitUrlsInRun = new Set<string>();
     // Verified public-figure portraits (Cristian Zamora, Marisol Peñaloza, etc.) are evergreen
