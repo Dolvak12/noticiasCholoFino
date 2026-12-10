@@ -31,6 +31,8 @@ locationLabel: Cuenca, Azuay
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-map.webp
 youtubeVideoId: pXVsVTHFFts
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: Unsión TV Cuenca (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122110891695564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena.mp3
 tags:
   - cuenca

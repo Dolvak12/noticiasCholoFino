@@ -920,5 +920,32 @@
     "publishedAt": "2026-12-10T17:01:05.000Z",
     "firstPublishedAt": "2026-12-10T20:51:46.888Z",
     "summary": "Cámaras de seguridad registran una serie de robos perpetrados por dos personas a bordo de una motocicleta en diversos puntos urbanos de Cuenca."
+  },
+  {
+    "urlHash": "c6dc18b2c3321d7c",
+    "sourceUrl": "https://unsion.tv/noticias/roban-celulares-dinero-y-prendas-de-vestir-en-un-aula-de-colegio-en-cuenca/",
+    "slug": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
+    "normalizedTitle": "Roban celulares, dinero y prendas de vestir en un aula de colegio en Cuenca",
+    "publishedAt": "2026-12-10T21:17:11.000Z",
+    "firstPublishedAt": "2026-12-10T21:36:29.000Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1f641dc3409d7b43",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/mundo/expiloto-ecuatoriano-acusado-en-eeuu-de-servir-al-ejercito-chino-y-lavado-2026/",
+    "slug": "2026-12-10-expiloto-ecuatoriano-requerido-por-ee-uu-por-entrenar-al-ejercito-chino-fue-de",
+    "normalizedTitle": "Expiloto ecuatoriano requerido por EE.UU. por entrenar al ejército chino fue detenido en Quito",
+    "publishedAt": "2026-12-10T20:46:48.000Z",
+    "firstPublishedAt": "2026-12-10T21:37:51.078Z",
+    "summary": "Un operativo conjunto en Calacalí permitió la captura de un exoficial de la FAE solicitado por la Corte Nacional de Justicia para su extradición bajo cargos de conspiración y lavado de activos."
+  },
+  {
+    "urlHash": "de2c2bd7ebc0a626",
+    "sourceUrl": "https://www.elcomercio.com/deportes/futbol/copa-ecuador-final-independiente-catolica-transmision/",
+    "slug": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
+    "normalizedTitle": "¿A qué hora y dónde ver la final de la Copa Ecuador entre Independiente y Católica?",
+    "publishedAt": "2026-12-10T20:52:55.000Z",
+    "firstPublishedAt": "2026-12-10T21:37:51.889Z",
+    "isUpdate": true
   }
 ]

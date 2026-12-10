@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T20:51:47.298Z",
+  "updatedAt": "2026-12-10T21:37:52.073Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "El concierto sinfónico navideño “Partituras Populares” se realizará este sábado 12 de diciembre y tendrá como protagonistas a las bandas musicales integradas por niños y adolescentes de las parroquias Paccha, del cantón Cuenca, y Zhidmad, de Gualaceo. El evento comenzará a las 18:00, en la Casa de la Provincia, ubicada en las calles Tomás Ordóñez... La entrada Niños y adolescentes de Paccha y Zhidmad llevarán su música a la Casa de la Provincia se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T20:51:47.188Z",
+      "queuedAt": "2026-12-10T21:37:51.690Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/A5wJYgaLrC4/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T20:51:47.178Z",
+      "queuedAt": "2026-12-10T21:37:51.675Z",
       "localScore": 6
     },
     {
@@ -47,23 +47,7 @@
         "rawSummary": "Miguel Ángel G., de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, Azuay. El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su propiedad para... La entrada Azuay: van 42 muertes violentas en lo que va de 2026 se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T20:51:46.996Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "radar-movilidad-emov",
-        "sourceName": "Extra",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "¿No sabes quién soy yo? Así respondió conductora en Cuenca en operativo de EMOV",
-        "link": "https://www.extra.ec/noticia/ecuador/no-asi-respondio-conductora-cuenca-operativo-emov-170440.html",
-        "publishedAt": "2026-12-10T07:09:00.000Z",
-        "rawSummary": "Un operativo de control de tránsito terminó con la detención de una mujer que se resistía al procedimiento y que conducía bajo los efectos del alcohol ...",
-        "publisherLabel": "Extra"
-      },
-      "queuedAt": "2026-12-10T20:51:47.077Z",
+      "queuedAt": "2026-12-10T21:37:51.284Z",
       "localScore": 6
     },
     {
@@ -79,7 +63,7 @@
         "rawSummary": "Históricamente, María ha sido el nombre más común en Ecuador y en la provincia de Azuay. Solo a partir de 2021, la tendencia cambia luego de más de un siglo de registros en Registro Civil. A partir de entonces, Liam destrona al nombre María y se convierte en la cifras más alta por año. Este... La entrada Ranking de nombres más comunes en Azuay. Desde 2021, ‘Liam’ destronó a ‘María’ se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T20:51:47.097Z",
+      "queuedAt": "2026-12-10T21:37:51.575Z",
       "localScore": 4
     },
     {
@@ -95,7 +79,7 @@
         "rawSummary": "Novaecuador inicia una nueva etapa de liderazgo con la designación de Michael Taunton como Gerente General, quien asume el reto […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-10T20:51:47.107Z",
+      "queuedAt": "2026-12-10T21:37:51.586Z",
       "localScore": 4
     },
     {
@@ -112,7 +96,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-11.04.22-AM-2-300x237.jpeg"
       },
-      "queuedAt": "2026-12-10T20:51:47.202Z",
+      "queuedAt": "2026-12-10T21:37:51.779Z",
       "localScore": 4
     },
     {
@@ -129,8 +113,24 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/judo-4-300x200.jpg"
       },
-      "queuedAt": "2026-12-10T20:51:47.211Z",
+      "queuedAt": "2026-12-10T21:37:51.790Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Las compras navideñas que permiten participar por 8 millones de puntos BDA Rewards",
+        "link": "https://www.elcomercio.com/empresariales/las-compras-navidenas-que-permiten-participar-por-8-millones-de-puntos-bda-rewards/",
+        "publishedAt": "2026-12-10T21:16:48.000Z",
+        "rawSummary": "Las compras navideñas pueden convertirse en grandes premios. Banco del Austro sorteará ocho millones de puntos.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-10T21:37:51.883Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -146,7 +146,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f525.png"
       },
-      "queuedAt": "2026-12-10T20:51:47.288Z",
+      "queuedAt": "2026-12-10T21:37:51.983Z",
       "localScore": 2
     },
     {
@@ -162,7 +162,7 @@
         "rawSummary": "Con la llegada de un nuevo año, las metas personales suelen concentrarse en mejorar las finanzas, alcanzar objetivos profesionales o […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-10T20:51:47.297Z",
+      "queuedAt": "2026-12-10T21:37:52.072Z",
       "localScore": 2
     },
     {
@@ -178,25 +178,8 @@
         "rawSummary": "La Universidad Técnica Particular de Loja fue la primera marca en sumarse a Safety Ads, una iniciativa de impacto social […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-10T20:51:46.986Z",
+      "queuedAt": "2026-12-10T21:37:51.194Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Lluvias causan cinco emergencias en el sur de Quito: desde agosto se registran 144 eventos",
-        "link": "https://eluniverso.com/comunidad/quito/quito-emergencias-por-lluvias-quebrada-caupicho-eventos-atendidos-por-el-clima-desde-agosto-nota/",
-        "publishedAt": "2026-12-10T15:22:12.000Z",
-        "rawSummary": "El desbordamiento de la quebrada Caupicho, inundaciones en viviendas y un deslizamiento de tierra movilizaron a los equipos durante la noche.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/AQxa19OBreA2hgF_dD2-ugwlWHM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/IIM3WQT4FVB2VMYT5QS4S4EGA4.jpg"
-      },
-      "queuedAt": "2026-12-10T20:51:47.274Z",
-      "localScore": 0
     }
   ]
 }
