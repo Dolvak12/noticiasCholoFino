@@ -1867,5 +1867,38 @@
     "createdAt": "2026-12-10T11:27:12.541Z",
     "updatedAt": "2026-12-10T11:27:57.456Z",
     "lastError": "cooldown-local-10.5m"
+  },
+  {
+    "slug": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion/",
+    "mode": "carousel",
+    "title": "Alcaldía de Cuenca: Marisol Peñaloza asume administración y alista transición",
+    "caption": "🏛️ Cambios en la administración municipal de Cuenca marcan la recta final del actual periodo de gestión.\n\nMarisol Peñaloza asumirá la Alcaldía de forma definitiva y el Concejo Cantonal elegirá a un nuevo vicealcalde bajo el principio de alternabilidad de género, mientras se planifican sesiones extraordinarias para tratar ordenanzas pendientes.\n\n¿Consideras que el Concejo logrará aprobar todas las ordenanzas…",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "alcaldia de cuenca",
+      "marisol penaloza",
+      "concejo cantonal",
+      "transicion municipal"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "priorityScore": 13,
+    "isBreaking": true,
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-story.jpg",
+    "id": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T13:21:13.494Z",
+    "updatedAt": "2026-12-10T13:21:13.494Z"
   }
 ]
