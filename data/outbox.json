@@ -1833,5 +1833,38 @@
     "videoUrl": "https://www.facebook.com/reel/2158948938324558/",
     "commentId": "2158948938324558_2340421303415285",
     "storyId": "906870412479879"
+  },
+  {
+    "slug": "2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan/",
+    "mode": "video",
+    "title": "Intercambiador de Gapal en la autopista Cuenca-Azogues: fecha de inicio y plan de movilidad",
+    "caption": "🚧 Arrancan los trabajos del nuevo intercambiador de Gapal en la autopista Cuenca-Azogues con un presupuesto de 21 millones de dólares.\n\n🚗 Las obras iniciarán tentativamente el 21 de diciembre e incluirán un paso elevado de tres carriles y un paso deprimido para mejorar la movilidad.\n\n⏱️ El proyecto tomará 18 meses y contará con desvíos vehiculares específicos para transporte pesado y liviano.\n\n¿Qué rutas…",
+    "tags": [
+      "cuenca",
+      "autopista cuenca azogues",
+      "gapal",
+      "obras viales",
+      "tránsito"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan.mp4",
+    "carouselPaths": [
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-fb.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-slide-2.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-slide-3.jpg",
+      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-slide-4.jpg"
+    ],
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-story.jpg",
+    "id": "2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T11:27:12.541Z",
+    "updatedAt": "2026-12-10T11:27:12.541Z"
   }
 ]
