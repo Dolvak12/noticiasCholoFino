@@ -693,6 +693,7 @@ async function main() {
         await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
       }
 
+      const enableCarousel = process.env.FB_ENABLE_CAROUSEL === 'true';
       // 8. Publicación diferida vía Outbox (espera HTTP 200 en Vercel) o publicación inmediata
       if (!effectivePromoteToSocial) {
         console.log(
@@ -704,7 +705,7 @@ async function main() {
           : `${siteUrl.replace(/\/$/, '')}${offloadedMedia.storyCardImage}`;
         const outboxMode = generatedVideoPath
           ? 'video'
-          : media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
+          : enableCarousel && media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
             ? 'carousel'
             : 'photo';
         enqueueOutboxItem(REPO_ROOT, {
@@ -721,7 +722,9 @@ async function main() {
           isBreaking: clusterIsBreaking,
           ...(effectiveBreakingOverflow ? { breakingOverflowEligible: true } : {}),
           ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
-          ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
+          ...(enableCarousel && media.carouselAbsolutePaths
+            ? { carouselPaths: media.carouselAbsolutePaths }
+            : {}),
           fbCardPath: offloadedMedia.fbCardLocalPath,
           storyCardPath: offloadedMedia.storyCardLocalPath,
           storyImageUrl,
@@ -732,7 +735,7 @@ async function main() {
       } else if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive) {
         try {
           const fbRes =
-            media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
+            enableCarousel && media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
               ? await publishCarouselToFacebookPage({
                   imagePaths: media.carouselAbsolutePaths,
                   caption: rewritten.fbCaption,

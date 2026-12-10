@@ -325,12 +325,13 @@ Redacta el JSON completo incluyendo "videoChapters".`;
   }
 
   if (!args.skipFb && args.deferSocial) {
+    const enableCarousel = process.env.FB_ENABLE_CAROUSEL === 'true';
     enqueueOutboxItem(REPO_ROOT, {
       slug,
       articleUrl,
       mode: generatedVideoPath
         ? 'video'
-        : media.carouselAbsolutePaths?.length
+        : enableCarousel && media.carouselAbsolutePaths?.length
           ? 'carousel'
           : 'photo',
       title: parsed.title,
@@ -340,7 +341,9 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       zone: parsed.zone,
       sourceName: target.channelName,
       ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
-      ...(media.carouselAbsolutePaths ? { carouselPaths: media.carouselAbsolutePaths } : {}),
+      ...(enableCarousel && media.carouselAbsolutePaths
+        ? { carouselPaths: media.carouselAbsolutePaths }
+        : {}),
       fbCardPath: media.fbCardAbsolutePath,
       storyCardPath: media.storyCardAbsolutePath,
       storyImageUrl: `${siteUrl}${media.storyCardRelativePath}`,

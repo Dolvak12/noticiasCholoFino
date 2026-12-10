@@ -280,8 +280,9 @@ async function main() {
           }
         } else {
           const validCarousel = resolvedCarouselPaths.filter((p) => existsSync(p));
+          const enableCarousel = process.env.FB_ENABLE_CAROUSEL === 'true';
           const res =
-            item.mode === 'carousel' && validCarousel.length >= 2
+            enableCarousel && item.mode === 'carousel' && validCarousel.length >= 2
               ? await publishCarouselToFacebookPage({
                   imagePaths: validCarousel,
                   caption: item.caption,

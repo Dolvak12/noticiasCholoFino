@@ -628,6 +628,12 @@ export async function fetchWikimediaGeosearchPhotos(locationQuery: string): Prom
 const SAFE_INCIDENT_MAP_ONLY_RE =
   /\b(choque[s]?|colision|volcamiento|siniestro[s]?|accidente[s]?\s+de\s+transito|atropell|asalto[s]?|robo[s]?|robaron|balacera|detenid|aprehend|operativo policial|femicid|homicid|secuestr|extorsion|violac)\b/i;
 
+const ELECTORAL_POLITICAL_SANCTION_RE =
+  /\b(tce|tribunal\s+contencioso\s+electoral|violencia\s+politica(?:\s+de\s+genero)?|sancion\s+electoral|cne|concejo\s+cantonal)\b/i;
+
+const HARD_VIOLENT_OR_CRIMINAL_RE =
+  /\b(choque[s]?|colision|volcamiento|siniestro[s]?|accidente[s]?\s+de\s+transito|atropell|asalto[s]?|robo[s]?|robaron|balacera|detenid|aprehend|prision\s+preventiva|operativo\s+policial|femicid|homicid|asesin|sicariat|fallec|muert|cadaver|secuestr|extorsion|violac|allanamiento|narcotraf|arma[sd]?)\b/i;
+
 /**
  * Returns true when an incident/crime/accident story must use map-only & editorial alert
  * graphics without faces, suspect photos, crash photos, stock, or AI illustrations.
@@ -637,15 +643,18 @@ export function isSafeIncidentMapOnlyStory(
   category: string,
   summary = ''
 ): boolean {
-  if (isHardNewsSensitiveForAi(title, category, summary)) {
-    return true;
-  }
   const normalized = `${title} ${summary}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+  if (ELECTORAL_POLITICAL_SANCTION_RE.test(normalized) && !HARD_VIOLENT_OR_CRIMINAL_RE.test(normalized)) {
+    return false;
+  }
+  if (isHardNewsSensitiveForAi(title, category, summary)) {
+    return true;
+  }
   return SAFE_INCIDENT_MAP_ONLY_RE.test(normalized);
 }
 
