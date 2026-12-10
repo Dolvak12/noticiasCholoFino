@@ -1764,5 +1764,36 @@
     "createdAt": "2026-12-10T03:03:13.795Z",
     "updatedAt": "2026-12-10T03:22:26.817Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no/",
+    "mode": "carousel",
+    "title": "Minera canadiense invertirá 300 millones de dólares para expandir Fruta del Norte en Ecuador",
+    "caption": "💰 Minera canadiense invertirá 300 millones de dólares entre 2027 y 2029 para expandir la mina de oro Fruta del Norte en Zamora Chinchipe.\n\n⚙️ El plan contempla elevar el procesamiento a 7 000 toneladas diarias y arrancar el frente sur en 2029.\n⚡ Además, se aseguró un contrato de energía hidroeléctrica desde Morona Santiago por cinco años.\n\n¿De qué manera considera que estos proyectos mineros a gran escala…",
+    "tags": [
+      "ecuador",
+      "minería",
+      "zamora chinchipe",
+      "economía"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Quito",
+    "priorityScore": 15,
+    "isBreaking": true,
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no-story.jpg",
+    "id": "2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T04:21:33.192Z",
+    "updatedAt": "2026-12-10T04:21:33.192Z"
   }
 ]

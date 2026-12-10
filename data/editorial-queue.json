@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:03:14.383Z",
+  "updatedAt": "2026-12-10T04:21:33.472Z",
   "items": [
     {
       "item": {
@@ -14,8 +14,24 @@
         "rawSummary": "Por tercera ocasión se suspendió la audiencia que busca frenar el proyecto minero Silver 1 en el Bosque Protector Aguarongo. Mientras el proceso judicial sigue sin instalarse, el activista Yaku Pérez compara el caso con Quimsacocha y advierte sobre los posibles efectos de la actividad minera en más de 300 vertientes que abastecen de agua a 66 comunidades de Cuenca, Sígsig y Gualaceo. #UnsionNoticias",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-10T03:03:14.292Z",
+      "queuedAt": "2026-12-10T04:21:33.388Z",
       "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "ministerio-agricultura",
+        "sourceName": "Ministerio de Agricultura y Ganadería",
+        "sourceType": "official",
+        "defaultCategory": "negocios",
+        "defaultZone": "Ecuador",
+        "title": "28 productores de San Fernando y Santa Isabel fortalecen sus conocimientos en producción sustentable",
+        "link": "https://www.agricultura.gob.ec/28-productores-de-san-fernando-y-santa-isabel-fortalecen-sus-conocimientos-en-produccion-sustentable/",
+        "publishedAt": "2026-12-10T01:10:00.000Z",
+        "rawSummary": "Azuay, 9 de diciembre de 2026.- Un total de 28 productores y productoras de los cantones San Fernando y Santa Isabel recibieron sus certificados tras culminar el proceso de formación en producción sustentable, a través de las Comunidades de Aprendizaje impulsadas por el Ministerio de Desarrollo Económico y Productivo (MDEP). Las jornadas de graduación se desarrollaron en dos localidades: en… Read more →",
+        "publisherLabel": "Ministerio de Agricultura y Ganadería"
+      },
+      "queuedAt": "2026-12-10T04:21:33.395Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -30,7 +46,7 @@
         "rawSummary": "El río Estero Piedras volvió a desbordarse este miércoles 9 de diciembre de 2026 e inundó el centro poblado de esta comunidad de la parroquia rural de Molleturo, en Cuenca. La crecida también afectó varios tramos de la vía Zona Costanera Norte, por lo que se advirtió sobre las dificultades para la circulación de buses... La entrada Río Estero Piedras vuelve a desbordarse e inunda comunidad de Molleturo se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T03:03:14.383Z",
+      "queuedAt": "2026-12-10T04:21:33.412Z",
       "localScore": 6
     },
     {
@@ -46,7 +62,7 @@
         "rawSummary": "🏛️ Cambios en la Alcaldía de Cuenca y ordenanzas pendientes marcan los últimos meses de gestión A cinco meses de concluir el actual período municipal y tras el anuncio de renuncia de Cristian Zamora, Cuenca se prepara para cambios en su administración. Marisol Peñaloza deberá asumir la Alcaldía de manera definitiva y el Concejo Cantonal elegir a un nuevo vicealcalde, mientras quedan pendientes el tratamiento y aprobación de varias ordenanzas. #UnsionNoticias #UnsionElCanalDeCuenca #Cuenca #Cris",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-10T03:03:13.878Z",
+      "queuedAt": "2026-12-10T04:21:33.280Z",
       "localScore": 6
     },
     {
@@ -62,7 +78,7 @@
         "rawSummary": "🕊️ Cuatro personas fallecieron tras ser arrastradas por la creciente de un río en Santa Elena La tragedia ocurrió en la parroquia Simón Bolívar, donde un vehículo fue arrastrado por la fuerza de la corriente. Entre los fallecidos se encuentran tres profesionales de la salud y un acompañante, quienes regresaban a sus hogares luego de cumplir su jornada laboral en el centro de salud de Julio Moreno. Las víctimas fueron identificadas como Madelyn Preciado, Paola Solano, Ana Cruz y Luis Solano. Su",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-10T03:03:13.976Z",
+      "queuedAt": "2026-12-10T04:21:33.207Z",
       "localScore": 4
     },
     {
@@ -78,7 +94,23 @@
         "rawSummary": "🎄 Municipio de Cuenca presenta agenda de Navidad y fin de año con más de 40 actividades Cuenca se prepara para celebrar la Navidad y despedir el año con una programación que reúne más de 40 actividades gastronómicas, culturales y tradicionales. La agenda municipal incluye el programa social “Navidad que nos une”, dirigido a niños de la ciudad, además del encendido de la iluminación navideña en distintos puntos, con el apoyo de la empresa privada. #UnsionNoticias #UnsionElCanalDeCuenca #NavidadE",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-10T03:03:14.376Z",
+      "queuedAt": "2026-12-10T04:21:33.408Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "10.000 litros de chicha y 5.000 panes se repartirán gratis en el Pase del Niño",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/chicha-pase-del-nino-2026-cuenca/",
+        "publishedAt": "2026-12-09T23:06:54.000Z",
+        "rawSummary": "La familia Poveda Pulla, una vez más, empezó a preparar la tradicional chicha de jora que se repartirá en el Pase del Niño Viajero 2026 de Cuenca. Desde el domingo 6 de diciembre, la familia, liderada por Patricia Pulla, trabaja para tener lista la bebida. En total serán 10.000 litros de chicha los que se... La entrada 10.000 litros de chicha y 5.000 panes se repartirán gratis en el Pase del Niño se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T04:21:33.472Z",
       "localScore": 4
     },
     {
@@ -94,7 +126,7 @@
         "rawSummary": "Una agenda festiva por Navidad y fin de año propone el Municipio para propios y visitantes. A partir del 11 de diciembre, la ciudad se iluminará por la Navidad. Luego, el Fin de Año se tomará las calles y espacios de Cuenca. Para Marisol Peñaloza, alcaldesa subrogante de Cuenca, la ciudad se vuelve más cálida... La entrada Qué hacer en Cuenca por Navidad y fin de año se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T03:03:14.174Z",
+      "queuedAt": "2026-12-10T04:21:33.288Z",
       "localScore": 4
     },
     {
@@ -110,7 +142,7 @@
         "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T03:03:14.185Z",
+      "queuedAt": "2026-12-10T04:21:33.293Z",
       "localScore": 4
     },
     {
@@ -127,7 +159,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
       },
-      "queuedAt": "2026-12-10T03:03:14.192Z",
+      "queuedAt": "2026-12-10T04:21:33.302Z",
       "localScore": 4
     },
     {
@@ -144,7 +176,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Daniel-Orellana-investigador-Universidad-de-Cuenca-Llactalab-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-10T03:03:14.276Z",
+      "queuedAt": "2026-12-10T04:21:33.375Z",
       "localScore": 4
     },
     {
@@ -160,39 +192,7 @@
         "rawSummary": "El Gobierno del presidente Daniel Noboa reunió a más de 50 pequeñas y medianas empresas, emprendimientos y actores del ecosistema productivo de las provincias de Azuay, Cañar y Morona Santiago en PYMES ECUADOR 2026, una iniciativa del Ministerio de Desarrollo Económico y Productivo. El evento fue un espacio de encuentro, promoción y articulación empresarial, orientado a fortalecer las capacidades productivas,… Read more →",
         "publisherLabel": "Ministerio de Producción y Comercio Exterior"
       },
-      "queuedAt": "2026-12-10T03:03:13.992Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Identifican los dos cadáveres hallados en Cañar",
-        "link": "https://elmercurio.com.ec/nacional/2026/12/09/identifican-cadaveres-hallados-canar/",
-        "publishedAt": "2026-12-09T21:28:14.000Z",
-        "rawSummary": "Los dos cadáveres encontrados en la zona de Zhud, en Cañar, ya fueron identificados. La Policía Nacional continúa con las investigaciones para localizar a los responsables. El primer hallazgo ocurrió el lunes 7 de diciembre, en un terreno de cultivo del sector Altar Urco, cerca de Zhud. Una mujer que llegó al sitio para cumplir... La entrada Identifican los dos cadáveres hallados en Cañar se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos"
-      },
-      "queuedAt": "2026-12-10T03:03:14.079Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Oxigenoterapia durante las fiestas: recomendaciones para garantizar la continuidad del tratamiento",
-        "link": "https://elnuevotiempo.com/oxigenoterapia-durante-las-fiestas-recomendaciones-para-garantizar-la-continuidad-del-tratamiento/",
-        "publishedAt": "2026-12-09T21:20:55.000Z",
-        "rawSummary": "Para las personas que viven con enfermedades respiratorias como la enfermedad pulmonar obstructiva crónica, la fibrosis pulmonar o la insuficiencia […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-10T03:03:14.088Z",
+      "queuedAt": "2026-12-10T04:21:33.218Z",
       "localScore": 2
     }
   ]
