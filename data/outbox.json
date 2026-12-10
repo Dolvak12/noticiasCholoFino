@@ -1592,8 +1592,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-10T11:27:57.872Z",
-    "lastError": "cooldown-local-10.5m"
+    "updatedAt": "2026-12-10T14:45:50.841Z",
+    "lastError": "cooldown-local-81.1m"
   },
   {
     "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
@@ -1762,8 +1762,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T03:03:13.795Z",
-    "updatedAt": "2026-12-10T11:27:57.593Z",
-    "lastError": "cooldown-local-10.5m"
+    "updatedAt": "2026-12-10T14:45:50.576Z",
+    "lastError": "cooldown-local-81.1m"
   },
   {
     "slug": "2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no",
@@ -1794,8 +1794,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T04:21:33.192Z",
-    "updatedAt": "2026-12-10T11:27:57.790Z",
-    "lastError": "cooldown-local-10.5m"
+    "updatedAt": "2026-12-10T14:45:50.702Z",
+    "lastError": "cooldown-local-81.1m"
   },
   {
     "slug": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
@@ -1901,7 +1901,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T13:21:13.494Z",
-    "updatedAt": "2026-12-10T13:21:13.494Z"
+    "updatedAt": "2026-12-10T14:45:50.773Z",
+    "lastError": "cooldown-local-81.1m"
   },
   {
     "slug": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
@@ -1934,6 +1935,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T14:45:37.468Z",
-    "updatedAt": "2026-12-10T14:45:37.468Z"
+    "updatedAt": "2026-12-10T14:46:23.335Z",
+    "lastError": "cooldown-local-81.6m"
   }
 ]
