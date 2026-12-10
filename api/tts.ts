@@ -31,15 +31,32 @@ function wrapPcm16MonoAsWav(pcm: Buffer, sampleRate = 24000): Buffer {
   return Buffer.concat([header, pcm]);
 }
 
-function cleanTtsInput(raw: string): string {
-  return String(raw || '')
+export function cleanTtsInput(raw: string, maxChars = 1800): string {
+  const cleaned = String(raw || '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/https?:\/\/\S+/gi, '')
     .replace(/\[[^\]]+\]/g, '')
-    .replace(/[→➔➜•|]/g, ', ')
+    .replace(/[→➔➜•|★·]/g, ', ')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 1400);
+    .trim();
+
+  if (cleaned.length <= maxChars) {
+    return cleaned;
+  }
+
+  const sliced = cleaned.slice(0, maxChars);
+  const minSentenceCut = Math.floor(maxChars * 0.6);
+  const sentenceMatch = Math.max(
+    sliced.lastIndexOf('. '),
+    sliced.lastIndexOf('! '),
+    sliced.lastIndexOf('? ')
+  );
+  if (sentenceMatch >= minSentenceCut) {
+    return sliced.slice(0, sentenceMatch + 1).trim();
+  }
+
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > minSentenceCut ? sliced.slice(0, lastSpace) : sliced).trim();
 }
 
 export function isAllowedTtsOrigin(
@@ -115,7 +132,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(400).json({ ok: false, error: 'Texto demasiado corto para locutar' });
   }
 
-  const models = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
+  const promptText =
+    'Lee en voz alta el siguiente texto informativo en español de Ecuador con un solo locutor, tono periodístico claro y natural, sin agregar comentarios ni cambiar de voz:\n\n' +
+    text;
+  const models = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
   for (const model of models) {
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
@@ -126,7 +146,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(25000),
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text }] }],
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
           generationConfig: {
             responseModalities: ['AUDIO'],
             speechConfig: {
@@ -155,7 +175,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const rate = Number.parseInt(rateMatch?.[1] || '24000', 10) || 24000;
         wavBuffer = wrapPcm16MonoAsWav(rawAudio, rate);
       }
-      if (!wavBuffer) continue;
+      if (!wavBuffer || wavBuffer.length <= 44) continue;
 
       res.setHeader('Content-Type', 'audio/wav');
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400');

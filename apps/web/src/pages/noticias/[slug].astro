@@ -854,8 +854,12 @@ const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción 
       if (ttsBtn && ttsText && prose) {
         var activeAudio = null;
         var activeBlobUrl = '';
+        var activeAbort = null;
+        var isLoading = false;
         var speechActive = false;
+        var requestSeq = 0;
         var currentRate = 1;
+        var activeLabel = 'Voz Cholofino · Ecuador';
 
         var fmtTime = function (sec) {
           if (!isFinite(sec) || sec < 0) return '0:00';
@@ -871,16 +875,87 @@ const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción 
           if (label && statusLabel) statusLabel.textContent = label;
         };
 
-        var stopAllAudio = function () {
-          if (activeAudio) {
-            activeAudio.pause();
+        var buildSpeechText = function (maxChars) {
+          var clone = prose.cloneNode(true);
+          var excluded = clone.querySelectorAll('figure.data-chart, svg, table, .table-scroll, figcaption, script, style, nav, aside');
+          for (var i = 0; i < excluded.length; i++) {
+            if (excluded[i].parentNode) excluded[i].parentNode.removeChild(excluded[i]);
+          }
+          var bodyText = ((clone.textContent || '').replace(/\s+/g, ' ').trim());
+          var combined = [articleTitle, articleSummary, bodyText]
+            .filter(Boolean)
+            .join('. ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          var outro = ' Para revisar los gráficos, tablas y el análisis completo, continúa leyendo en Cholofino punto com.';
+          var limit = Math.max(300, maxChars - outro.length);
+          if (combined.length <= maxChars) {
+            return combined;
+          }
+          var sliced = combined.slice(0, limit);
+          var minCut = Math.floor(limit * 0.6);
+          var sentenceEnd = Math.max(
+            sliced.lastIndexOf('. '),
+            sliced.lastIndexOf('! '),
+            sliced.lastIndexOf('? ')
+          );
+          var head =
+            sentenceEnd >= minCut
+              ? sliced.slice(0, sentenceEnd + 1)
+              : sliced.slice(0, sliced.lastIndexOf(' ') > minCut ? sliced.lastIndexOf(' ') : limit);
+          return head.trim().replace(/[.,;:!?]?$/, '.') + outro;
+        };
+
+        var hardStopAudio = function (resetLoaded, label) {
+          requestSeq += 1;
+          isLoading = false;
+          if (activeAbort) {
+            try {
+              activeAbort.abort();
+            } catch (e) {}
+            activeAbort = null;
           }
           if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
+            try {
+              window.speechSynthesis.cancel();
+            } catch (e) {}
           }
           speechActive = false;
-          setUiPlaying(false);
+          if (activeAudio) {
+            try {
+              activeAudio.pause();
+            } catch (e) {}
+            if (resetLoaded) {
+              activeAudio.ontimeupdate = null;
+              activeAudio.onloadedmetadata = null;
+              activeAudio.onended = null;
+              activeAudio.onerror = null;
+              try {
+                activeAudio.src = '';
+                activeAudio.load();
+              } catch (e) {}
+              activeAudio = null;
+              if (activeBlobUrl) {
+                URL.revokeObjectURL(activeBlobUrl);
+                activeBlobUrl = '';
+              }
+              if (timeLabel) timeLabel.textContent = '0:00 / 0:00';
+              if (seekInput) seekInput.value = '0';
+            }
+          }
+          setUiPlaying(false, label);
         };
+
+        window.__cholofinoStopAudio = function () {
+          hardStopAudio(true);
+        };
+        window.addEventListener('pagehide', function () {
+          hardStopAudio(true);
+        });
+        window.addEventListener('beforeunload', function () {
+          hardStopAudio(true);
+        });
 
         var pickSpanishVoice = function () {
           if (!('speechSynthesis' in window)) return null;
@@ -897,104 +972,183 @@ const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción 
           }) || null;
         };
 
-        var playFallbackSpeech = function () {
+        var playFallbackSpeech = function (expectedSeq) {
+          if (typeof expectedSeq === 'number' && expectedSeq !== requestSeq) return;
           if (!('speechSynthesis' in window)) {
-            if (statusLabel) statusLabel.textContent = 'Audio no disponible en este navegador';
+            isLoading = false;
+            setUiPlaying(false, 'Audio no disponible en este navegador');
             return;
           }
-          var fullText = (articleTitle + '. ' + articleSummary + '. ' + (prose.innerText || '')).slice(0, 1800);
+          hardStopAudio(true);
+          var speechSeq = requestSeq;
+          var fullText = buildSpeechText(2100);
           var utter = new SpeechSynthesisUtterance(fullText);
           var chosenVoice = pickSpanishVoice();
           if (chosenVoice) utter.voice = chosenVoice;
           utter.lang = (chosenVoice && chosenVoice.lang) || 'es-EC';
           utter.rate = currentRate === 1.25 ? 1.22 : 1.02;
           utter.onend = function () {
+            if (speechSeq !== requestSeq) return;
             speechActive = false;
             setUiPlaying(false, 'Voz Cholofino · Navegador');
           };
           utter.onerror = utter.onend;
-          window.speechSynthesis.cancel();
           window.speechSynthesis.speak(utter);
           speechActive = true;
-          setUiPlaying(true, 'Voz del navegador · Español');
+          activeLabel = 'Voz del navegador · Español';
+          setUiPlaying(true, activeLabel);
         };
 
-        var bindAudioElement = function (audioEl, labelText) {
+        var bindAudioElement = function (audioEl, labelText, mySeq) {
+          if (mySeq !== requestSeq) {
+            try {
+              audioEl.pause();
+              audioEl.src = '';
+            } catch (e) {}
+            return Promise.resolve();
+          }
+          if (activeAudio && activeAudio !== audioEl) {
+            try {
+              activeAudio.pause();
+              activeAudio.ontimeupdate = null;
+              activeAudio.onloadedmetadata = null;
+              activeAudio.onended = null;
+              activeAudio.onerror = null;
+              activeAudio.src = '';
+            } catch (e) {}
+          }
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+            } catch (e) {}
+          }
+          speechActive = false;
           activeAudio = audioEl;
+          activeLabel = labelText;
           audioEl.playbackRate = currentRate;
-          audioEl.addEventListener('timeupdate', function () {
+          audioEl.ontimeupdate = function () {
+            if (mySeq !== requestSeq) return;
             if (timeLabel) timeLabel.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(audioEl.duration);
             if (seekInput && isFinite(audioEl.duration) && audioEl.duration > 0) {
               seekInput.value = String((audioEl.currentTime / audioEl.duration) * 100);
             }
-          });
-          audioEl.addEventListener('loadedmetadata', function () {
+          };
+          audioEl.onloadedmetadata = function () {
+            if (mySeq !== requestSeq) return;
             if (timeLabel) timeLabel.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(audioEl.duration);
-          });
-          audioEl.addEventListener('ended', function () {
-            setUiPlaying(false, labelText);
+          };
+          audioEl.onended = function () {
+            if (mySeq !== requestSeq) return;
+            audioEl.currentTime = 0;
             if (seekInput) seekInput.value = '0';
-          });
+            if (timeLabel) timeLabel.textContent = '0:00 / ' + fmtTime(audioEl.duration);
+            setUiPlaying(false, labelText);
+          };
           return audioEl.play().then(function () {
+            if (mySeq !== requestSeq) {
+              try {
+                audioEl.pause();
+                audioEl.src = '';
+              } catch (e) {}
+              return;
+            }
+            isLoading = false;
             setUiPlaying(true, labelText);
           });
         };
 
         var startAudioHierarchy = function () {
           if (audioBar) audioBar.classList.remove('hidden');
+
+          if (isLoading) {
+            hardStopAudio(true, 'Carga cancelada · Toca Escuchar para reintentar');
+            return;
+          }
+
           if (activeAudio) {
             if (activeAudio.paused) {
+              if ('speechSynthesis' in window) {
+                try {
+                  window.speechSynthesis.cancel();
+                } catch (e) {}
+              }
+              speechActive = false;
+              if (isFinite(activeAudio.duration) && activeAudio.currentTime >= activeAudio.duration - 0.25) {
+                activeAudio.currentTime = 0;
+              }
+              activeAudio.playbackRate = currentRate;
               activeAudio.play().then(function () {
-                setUiPlaying(true);
-              }).catch(function () {
-                playFallbackSpeech();
+                setUiPlaying(true, activeLabel);
+              }).catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                hardStopAudio(true);
+                playFallbackSpeech(requestSeq);
               });
             } else {
               activeAudio.pause();
-              setUiPlaying(false);
+              setUiPlaying(false, activeLabel);
             }
             return;
           }
+
           if (speechActive) {
-            stopAllAudio();
+            hardStopAudio(false, 'Voz pausada · Toca Escuchar para reiniciar');
             return;
           }
 
+          hardStopAudio(true);
+          var mySeq = requestSeq;
+          isLoading = true;
+          ttsBtn.setAttribute('aria-pressed', 'true');
           ttsText.textContent = 'Cargando voz...';
+          if (playIcon) playIcon.textContent = '…';
           if (statusLabel) statusLabel.textContent = 'Conectando voz Cholofino...';
 
           var tryLevel2Api = function () {
-            var payloadText = (articleTitle + '. ' + articleSummary + '. ' + (prose.innerText || '')).slice(0, 1400);
+            if (mySeq !== requestSeq) return;
+            var payloadText = buildSpeechText(1750);
+            activeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
             fetch('/api/tts/', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ text: payloadText }),
+              signal: activeAbort ? activeAbort.signal : undefined,
             })
               .then(function (r) {
                 if (!r.ok) throw new Error('TTS HTTP ' + r.status);
                 return r.blob();
               })
               .then(function (blob) {
+                activeAbort = null;
+                if (mySeq !== requestSeq) return;
                 if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
                 activeBlobUrl = URL.createObjectURL(blob);
                 var el = new Audio(activeBlobUrl);
-                return bindAudioElement(el, 'Voz Cholofino · Ecuador');
+                return bindAudioElement(el, 'Voz Cholofino · Ecuador', mySeq);
               })
-              .catch(function () {
-                playFallbackSpeech();
+              .catch(function (err) {
+                activeAbort = null;
+                if (mySeq !== requestSeq) return;
+                if (err && err.name === 'AbortError') return;
+                isLoading = false;
+                playFallbackSpeech(mySeq);
               });
           };
 
           if (articleAudioUrl) {
             var el1 = new Audio(articleAudioUrl);
             var fallbackTriggered = false;
-            el1.addEventListener('error', function () {
-              if (!fallbackTriggered && !activeAudio) {
+            el1.onerror = function () {
+              if (mySeq !== requestSeq) return;
+              if (!fallbackTriggered && (!activeAudio || activeAudio === el1)) {
                 fallbackTriggered = true;
+                activeAudio = null;
                 tryLevel2Api();
               }
-            });
-            bindAudioElement(el1, 'Voz Cholofino · Ecuador').catch(function () {
+            };
+            bindAudioElement(el1, 'Voz Cholofino · Ecuador', mySeq).catch(function (err) {
+              if (mySeq !== requestSeq) return;
+              if (err && err.name === 'AbortError') return;
               if (!fallbackTriggered) {
                 fallbackTriggered = true;
                 activeAudio = null;
