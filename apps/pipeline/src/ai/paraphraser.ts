@@ -43,7 +43,7 @@ export const RewrittenArticleSchema = z.object({
   badge: z.string().min(2).max(26),
   tags: z.array(z.string().min(2).max(32)).min(2).max(6),
   featuredPeople: z.array(z.string().min(4).max(60)).max(3).optional(),
-  fbCaption: z.string().min(40).max(420),
+  fbCaption: z.string().min(40).max(620),
   videoScript: VideoScriptSchema.optional(),
 });
 
@@ -97,7 +97,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",
   "tags": ["cuenca", "ecuador"],
   "featuredPeople": ["Nombre Apellido de autoridad o figura ecuatoriana protagonista (máx. 2, omite si no hay persona clave)"],
-  "fbCaption": "Copy nativo de alto alcance orgánico (SIN URLs ni hashtags): incluye 2 a 4 emojis contextuales acordes al hecho (🚨 alertas/robos/emergencias, 🚔 policía/operativos, 🚧 tránsito/vías/EMOV, 🌧️ lluvias, 💧 agua, ⚡ luz, 🏛️ gobierno/alcaldía, 💰 economía, ⚽ deportes, 🎭 cultura) al inicio del gancho y en datos clave; línea 1 gancho ciudadano directo que arranque por el hecho, cifra, sector o impacto al bolsillo (PROHIBIDO abrir con 'La Alcaldía/Prefectura/Ministerio informa...'); líneas 2-3 con 2 datos clave verificables y escaneables; última línea con 1 pregunta natural y respetuosa para abrir conversación en Cuenca/Ecuador (PROHIBIDO usar engagement bait como 'dale like', 'comparte si' o 'comenta SÍ')",
+  "fbCaption": "Copy nativo de alto alcance orgánico (260 a 500 caracteres, máximo 580; cierra todas las oraciones completas sin cortar frases; SIN URLs ni hashtags): incluye 2 a 4 emojis contextuales acordes al hecho (🚨 alertas/robos/emergencias, 🚔 policía/operativos, 🚧 tránsito/vías/EMOV, 🌧️ lluvias, 💧 agua, ⚡ luz, 🏛️ gobierno/alcaldía, 💰 economía, ⚽ deportes, 🎭 cultura) al inicio del gancho y en datos clave; línea 1 gancho ciudadano directo que arranque por el hecho, cifra, sector o impacto al bolsillo (PROHIBIDO abrir con 'La Alcaldía/Prefectura/Ministerio informa...'); líneas 2-3 con 2 datos clave verificables y escaneables; última línea con 1 pregunta natural y respetuosa para abrir conversación en Cuenca/Ecuador (PROHIBIDO usar engagement bait como 'dale like', 'comparte si' o 'comenta SÍ')",
   "videoScript": {
     "hook": "Frase de gancho ciudadana en 0-3s sin emojis",
     "coverTitle": "3 A 5 PALABRAS PORTADA",
@@ -152,6 +152,78 @@ function normalizeTags(
   }
 
   return Array.from(bySlug.values()).slice(0, 6);
+}
+
+function extractCompleteSentencesWithinLimit(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sentences = clean.match(/[^.!?]+[.!?]+(?:\s|$)/g)?.map((s) => s.trim()) || [];
+  let acc = '';
+  for (const s of sentences) {
+    const candidate = acc ? `${acc} ${s}` : s;
+    if (candidate.length <= maxLen) {
+      acc = candidate;
+    } else {
+      break;
+    }
+  }
+  return acc;
+}
+
+/**
+ * Recorta captions largos de Facebook cerrando siempre oraciones completas (y conservando la pregunta final
+ * cuando el presupuesto lo permite) en lugar de truncar a mitad de frase con "…".
+ */
+export function clampFacebookCaption(raw: string, maxLen = 600): string {
+  const normalized = String(raw || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (normalized.length <= maxLen) return normalized;
+
+  const paragraphs = normalized
+    .split(/\n{2,}/)
+    .map((p) => p.replace(/[ \t]+/g, ' ').trim())
+    .filter(Boolean);
+  if (paragraphs.length === 0) return truncateAtWord(normalized, maxLen);
+
+  const first = paragraphs[0]!;
+  if (paragraphs.length === 1) {
+    return extractCompleteSentencesWithinLimit(first, maxLen) || truncateAtWord(first, maxLen);
+  }
+
+  const last = paragraphs[paragraphs.length - 1]!;
+  const hasClosingQuestion = last.startsWith('¿') || last.endsWith('?');
+  const closing = hasClosingQuestion ? last : '';
+  const middle = paragraphs.slice(1, hasClosingQuestion ? -1 : undefined);
+
+  const firstFitted =
+    first.length <= maxLen
+      ? first
+      : extractCompleteSentencesWithinLimit(first, maxLen) || truncateAtWord(first, maxLen);
+
+  const keepClosing =
+    Boolean(closing) && firstFitted.length + 2 + closing.length <= maxLen;
+  let budgetLeft = maxLen - firstFitted.length - (keepClosing ? closing.length + 2 : 0);
+
+  const keptMiddle: string[] = [];
+  for (const para of middle) {
+    if (para.length + 2 <= budgetLeft) {
+      keptMiddle.push(para);
+      budgetLeft -= para.length + 2;
+      continue;
+    }
+    const partial = extractCompleteSentencesWithinLimit(para, budgetLeft - 2);
+    if (partial && partial.length >= 24) {
+      keptMiddle.push(partial);
+    }
+    break;
+  }
+
+  const assembled = [firstFitted, ...keptMiddle, ...(keepClosing ? [closing] : [])].join('\n\n');
+  if (assembled.length <= maxLen) return assembled;
+  return extractCompleteSentencesWithinLimit(assembled, maxLen) || truncateAtWord(assembled, maxLen);
 }
 
 function truncateAtWord(text: string, maxLen: number): string {
@@ -304,11 +376,8 @@ Redacta el JSON siguiendo todas las reglas.`;
       (parsed.videoScript as Record<string, unknown>).visualQueries as unknown[]
     ).slice(0, 3);
   }
-  if (typeof parsed.fbCaption === 'string' && parsed.fbCaption.length > 420) {
-    const cut = parsed.fbCaption.slice(0, 417);
-    const lastSpace = cut.lastIndexOf(' ');
-    const baseCut = (lastSpace > 280 ? cut.slice(0, lastSpace) : cut).replace(/[\uD800-\uDBFF]$/, '');
-    parsed.fbCaption = `${baseCut}…`;
+  if (typeof parsed.fbCaption === 'string') {
+    parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
   return RewrittenArticleSchema.parse(parsed);
 }
