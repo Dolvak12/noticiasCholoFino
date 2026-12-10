@@ -333,5 +333,20 @@
     "key": "https://www.centrosur.gob.ec/wp-content/uploads/2026/12/Captura-de-pantalla-2026-12-09-114141.png",
     "usedAt": "2026-12-09T16:49:53.638Z",
     "dhash": "1a789ecc3e3690a9"
+  },
+  {
+    "key": "pixabay:5975962",
+    "usedAt": "2026-12-10T03:02:34.216Z",
+    "dhash": "6345672764246c64"
+  },
+  {
+    "key": "pixabay:10378566",
+    "usedAt": "2026-12-10T03:02:34.216Z",
+    "dhash": "3b39796d2d4c4f27"
+  },
+  {
+    "key": "pixabay:2507752",
+    "usedAt": "2026-12-10T03:02:34.216Z",
+    "dhash": "8e91071fdf27a7c7"
   }
 ]

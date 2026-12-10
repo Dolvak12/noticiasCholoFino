@@ -1,37 +1,117 @@
 {
-  "updatedAt": "2026-12-09T17:37:30.399Z",
+  "updatedAt": "2026-12-10T03:03:14.383Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Encuentran a un hombre sin vida y con una herida de bala en Ponce Enríquez",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/09/ponce-enriquez-muerto-hombre-bala/",
-        "publishedAt": "2026-12-09T14:51:41.000Z",
-        "rawSummary": "Miguel Ángel Guamán González, de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, en Azuay El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su... La entrada Encuentran a un hombre sin vida y con una herida de bala en Ponce Enríquez se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos"
+        "title": "Yaku Pérez compara posible minería en el Aguarongo con el caso Quimsacocha",
+        "link": "https://www.youtube.com/watch?v=94V0doK2vb8",
+        "publishedAt": "2026-12-10T01:46:15+00:00",
+        "rawSummary": "Por tercera ocasión se suspendió la audiencia que busca frenar el proyecto minero Silver 1 en el Bosque Protector Aguarongo. Mientras el proceso judicial sigue sin instalarse, el activista Yaku Pérez compara el caso con Quimsacocha y advierte sobre los posibles efectos de la actividad minera en más de 300 vertientes que abastecen de agua a 66 comunidades de Cuenca, Sígsig y Gualaceo. #UnsionNoticias",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-09T17:37:30.283Z",
+      "queuedAt": "2026-12-10T03:03:14.292Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cuenca se une y se ilumina: encendidos navideños el 11, 12 y 13 de diciembre",
-        "link": "https://elnuevotiempo.com/cuenca-se-une-y-se-ilumina-encendidos-navidenos-el-11-12-y-13-de-diciembre/",
-        "publishedAt": "2026-12-09T16:47:42.000Z",
-        "rawSummary": "La Alcaldía de Cuenca presentó este miércoles, en el patio de la Antigua Escuela Central, la Agenda de Navidad y […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Río Estero Piedras vuelve a desbordarse e inunda comunidad de Molleturo",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/rio-estero-piedras-desbordamiento-inundacion-molleturo/",
+        "publishedAt": "2026-12-09T23:15:00.000Z",
+        "rawSummary": "El río Estero Piedras volvió a desbordarse este miércoles 9 de diciembre de 2026 e inundó el centro poblado de esta comunidad de la parroquia rural de Molleturo, en Cuenca. La crecida también afectó varios tramos de la vía Zona Costanera Norte, por lo que se advirtió sobre las dificultades para la circulación de buses... La entrada Río Estero Piedras vuelve a desbordarse e inunda comunidad de Molleturo se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-09T17:37:30.227Z",
+      "queuedAt": "2026-12-10T03:03:14.383Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cambios en la Alcaldía de Cuenca y ordenanzas pendientes marcan los últimos meses de gestión",
+        "link": "https://www.youtube.com/watch?v=UYv3kpd-gsg",
+        "publishedAt": "2026-12-09T22:05:10+00:00",
+        "rawSummary": "🏛️ Cambios en la Alcaldía de Cuenca y ordenanzas pendientes marcan los últimos meses de gestión A cinco meses de concluir el actual período municipal y tras el anuncio de renuncia de Cristian Zamora, Cuenca se prepara para cambios en su administración. Marisol Peñaloza deberá asumir la Alcaldía de manera definitiva y el Concejo Cantonal elegir a un nuevo vicealcalde, mientras quedan pendientes el tratamiento y aprobación de varias ordenanzas. #UnsionNoticias #UnsionElCanalDeCuenca #Cuenca #Cris",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-10T03:03:13.878Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuatro personas fallecieron tras ser arrastradas por la creciente de un río en Santa Elena",
+        "link": "https://www.youtube.com/watch?v=lPjRnxeDjsc",
+        "publishedAt": "2026-12-10T01:07:46+00:00",
+        "rawSummary": "🕊️ Cuatro personas fallecieron tras ser arrastradas por la creciente de un río en Santa Elena La tragedia ocurrió en la parroquia Simón Bolívar, donde un vehículo fue arrastrado por la fuerza de la corriente. Entre los fallecidos se encuentran tres profesionales de la salud y un acompañante, quienes regresaban a sus hogares luego de cumplir su jornada laboral en el centro de salud de Julio Moreno. Las víctimas fueron identificadas como Madelyn Preciado, Paola Solano, Ana Cruz y Luis Solano. Su",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-10T03:03:13.976Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Municipio de Cuenca presenta agenda de Navidad y fin de año con más de 40 actividades",
+        "link": "https://www.youtube.com/watch?v=AgYcoiJ4Uys",
+        "publishedAt": "2026-12-10T00:05:48+00:00",
+        "rawSummary": "🎄 Municipio de Cuenca presenta agenda de Navidad y fin de año con más de 40 actividades Cuenca se prepara para celebrar la Navidad y despedir el año con una programación que reúne más de 40 actividades gastronómicas, culturales y tradicionales. La agenda municipal incluye el programa social “Navidad que nos une”, dirigido a niños de la ciudad, además del encendido de la iluminación navideña en distintos puntos, con el apoyo de la empresa privada. #UnsionNoticias #UnsionElCanalDeCuenca #NavidadE",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-10T03:03:14.376Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Qué hacer en Cuenca por Navidad y fin de año",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/navidad-fin-ano-cuenca-2026/",
+        "publishedAt": "2026-12-09T19:30:00.000Z",
+        "rawSummary": "Una agenda festiva por Navidad y fin de año propone el Municipio para propios y visitantes. A partir del 11 de diciembre, la ciudad se iluminará por la Navidad. Luego, el Fin de Año se tomará las calles y espacios de Cuenca. Para Marisol Peñaloza, alcaldesa subrogante de Cuenca, la ciudad se vuelve más cálida... La entrada Qué hacer en Cuenca por Navidad y fin de año se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T03:03:14.174Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Construyen zanjas para mitigar deslizamiento en Santa Ana",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/construyen-zanjas-mitigar-deslizamiento-santa-ana/",
+        "publishedAt": "2026-12-09T18:24:41.000Z",
+        "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T03:03:14.185Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -47,74 +127,8 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
       },
-      "queuedAt": "2026-12-09T17:37:30.100Z",
+      "queuedAt": "2026-12-10T03:03:14.192Z",
       "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "En sesión de Pleno el Consejo Cantonal de Salud de Cuenca presentó los resultados de su gestión 2026",
-        "link": "https://www.cuenca.gob.ec/content/en-sesion-de-pleno-el-consejo-cantonal-de-salud-de-cuenca-presento-los-resultados-de-su",
-        "publishedAt": "2026-12-09T17:25:47.000Z",
-        "rawSummary": "En sesión de Pleno el Consejo Cantonal de Salud de Cuenca presentó los resultados de su gestión 2026 rpublicas Mié, 09/12/2026 - 12:25 Si Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/yrBgbHal.jpg"
-      },
-      "queuedAt": "2026-12-09T17:37:30.138Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuenca se alista para celebrar con fe y devoción el Pase del Niño Jesús Viajero",
-        "link": "https://elnuevotiempo.com/cuenca-se-alista-para-celebrar-con-fe-y-devocion-el-pase-del-nino-jesus-viajero/",
-        "publishedAt": "2026-12-09T16:23:19.000Z",
-        "rawSummary": "EI jueves 24 de diciembre estaremos celebrando con fe y devoción al Niño Jesús Viajero, en el gran Pase en […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-09T17:37:30.272Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Palmeiras y Toluca se enfrentan por un lugar en la semifinal de la Copa Intercontinental",
-        "link": "https://www.elcomercio.com/deportes/futbol/toluca-palmeiras-copa-intercontinental-donde-ver-hora/",
-        "publishedAt": "2026-12-09T17:03:03.000Z",
-        "rawSummary": "Palmeiras llega con dos títulos recientes y Toluca busca dar el golpe en el Derbi de las Américas",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-09T17:37:30.293Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Yaku Pérez: “Hay temas que son insalvables” al referirse a Rafael Correa",
-        "link": "https://unsion.tv/noticias/yaku-perez-hay-temas-que-son-insalvables-al-referirse-a-rafael-correa/",
-        "publishedAt": "2026-12-09T16:52:20.000Z",
-        "rawSummary": "Yaku Pérez, dirigente indígena, sostiene que el pronunciamiento favorable al expresidente Rafael Correa en el caso Sobornos no dejaría sin respuesta otros cuestionamientos a su gobierno. El político menciona presuntas violaciones a los derechos humanos, restricciones a la libertad de expresión y vulneraciones a los derechos de la naturaleza.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/JgUmCPMiBEk/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-09T17:37:30.199Z",
-      "localScore": 2
     },
     {
       "item": {
@@ -123,77 +137,62 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Niño Viajero: esta es la programación antes y durante el día la Gran Pasada",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/09/pase-nino-viajero-cuenca-2026/",
-        "publishedAt": "2026-12-09T16:39:34.000Z",
-        "rawSummary": "Todo está a punto para el Pase Niño Viajero del 24 de diciembre. La logística, los padrinos, la novena, las liturgias y el pregón están encaminados a partir del 11 de diciembre. Precisamente esa fecha, el pregón recorrerá las calles céntricas de la ciudad hasta llegar al Monasterio del Carmen en la Asunción en donde... La entrada Niño Viajero: esta es la programación antes y durante el día la Gran Pasada se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Calles, parques y escuelas: los 7 criterios que Cuenca incorpora a planificación urbana para la niñez",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/cuenca-criterios-planificacion-urbana-ninez-resolucion/",
+        "publishedAt": "2026-12-09T16:55:11.000Z",
+        "rawSummary": "El Concejo Cantonal de Cuenca aprobó la Resolución para Priorizar los Derechos, las Necesidades, Intereses y Perspectivas de las Niñas, Niños y Adolescentes en la Planificación y Gestión Territorial del Cantón Cuenca, que incorpora a la infancia en las decisiones sobre movilidad y espacio público. La normativa, que se aprobó en sesión extraordinaria el 26... La entrada Calles, parques y escuelas: los 7 criterios que Cuenca incorpora a planificación urbana para la niñez se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Daniel-Orellana-investigador-Universidad-de-Cuenca-Llactalab-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-09T17:37:30.301Z",
-      "localScore": 2
+      "queuedAt": "2026-12-10T03:03:14.276Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Banco del Austro cumple 49 años impulsando el desarrollo del Ecuador",
-        "link": "https://www.elcomercio.com/empresariales/banco-del-austro-cumple-49-anos-impulsando-el-desarrollo-del-ecuador/",
-        "publishedAt": "2026-12-09T15:26:26.000Z",
-        "rawSummary": "Banco del Austro conmemora su trayectoria de servicio. La innovación y sostenibilidad marcan su evolución institucional.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-09T17:37:30.373Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
+        "sourceId": "ministerio-produccion",
+        "sourceName": "Ministerio de Producción y Comercio Exterior",
+        "sourceType": "official",
+        "defaultCategory": "negocios",
         "defaultZone": "Ecuador",
-        "title": "Loor cuestionó el plan de GFI para Deportivo Cuenca: “No es una inversión, es otro préstamo”",
-        "link": "https://studiofutbol.com.ec/2026/12/09/loor-cuestiono-el-plan-de-gfi-para-deportivo-cuenca-no-es-una-inversion-es-otro-prestamo/?utm_source=rss&utm_medium=rss&utm_campaign=loor-cuestiono-el-plan-de-gfi-para-deportivo-cuenca-no-es-una-inversion-es-otro-prestamo",
-        "publishedAt": "2026-12-09T15:20:23.000Z",
-        "rawSummary": "Miguel Ángel Loor, presidente de LigaPro, se pronunció sobre el plan de USD 1 millón que Gerda Fay Investment (GFI) presentó para Deportivo Cuenca. Según su análisis, el dinero no sería una inversión, sino un nuevo crédito que elevaría la deuda del club de USD 8,2 millones a USD 9,2 millones. GFI presentó el monto […] La entrada Loor cuestionó el plan de GFI para Deportivo Cuenca: “No es una inversión, es otro préstamo” se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador"
+        "title": "PYMES ECUADOR 2026: Gobierno del presidente Daniel Noboa conecta a 30 pymes y 14 emprendimientos turísticos con compradores, academia y banca.",
+        "link": "https://www.produccion.gob.ec/pymes-ecuador-2026-gobierno-del-presidente-daniel-noboa-conecta-a-30-pymes-y-14-emprendimientos-turisticos-con-compradores-academia-y-banca/",
+        "publishedAt": "2026-12-09T23:07:30.000Z",
+        "rawSummary": "El Gobierno del presidente Daniel Noboa reunió a más de 50 pequeñas y medianas empresas, emprendimientos y actores del ecosistema productivo de las provincias de Azuay, Cañar y Morona Santiago en PYMES ECUADOR 2026, una iniciativa del Ministerio de Desarrollo Económico y Productivo. El evento fue un espacio de encuentro, promoción y articulación empresarial, orientado a fortalecer las capacidades productivas,… Read more →",
+        "publisherLabel": "Ministerio de Producción y Comercio Exterior"
       },
-      "queuedAt": "2026-12-09T17:37:30.382Z",
+      "queuedAt": "2026-12-10T03:03:13.992Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Marilyn Armijos – Miss Beauty Global International Ecuador 2026",
-        "link": "https://www.youtube.com/watch?v=MZt0raAW1Oo",
-        "publishedAt": "2026-12-09T14:18:41+00:00",
-        "rawSummary": "Marilyn Armijos Miss Beauty Global International Ecuador 2026 Marilyn Armijos, orgullo ecuatoriano en la belleza internacional Marilyn Armijos – Miss Beauty Global International Ecuador 2026 #MarilynArmijos #MissBeautyGlobalInternational #Ecuador2026 #BellezaInternacional #RepresentaciónEcuatoriana #MissEcuador #MujeresEcuatorianas #CeciliaVicuña #RegalAzuay #TurismoAzuay #PrefecturaDelAzuay #ArtesaníaAzuaya #EmprendimientosLocales #TurismoEcuador Facebook: https://www.facebook.com/UnsionTV X: h",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "title": "Identifican los dos cadáveres hallados en Cañar",
+        "link": "https://elmercurio.com.ec/nacional/2026/12/09/identifican-cadaveres-hallados-canar/",
+        "publishedAt": "2026-12-09T21:28:14.000Z",
+        "rawSummary": "Los dos cadáveres encontrados en la zona de Zhud, en Cañar, ya fueron identificados. La Policía Nacional continúa con las investigaciones para localizar a los responsables. El primer hallazgo ocurrió el lunes 7 de diciembre, en un terreno de cultivo del sector Altar Urco, cerca de Zhud. Una mujer que llegó al sitio para cumplir... La entrada Identifican los dos cadáveres hallados en Cañar se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-09T17:37:30.390Z",
+      "queuedAt": "2026-12-10T03:03:14.079Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Salud bucal en Navidad: claves para cuidar nuestra sonrisa",
-        "link": "https://www.youtube.com/watch?v=OpBoSLJgwAo",
-        "publishedAt": "2026-12-09T13:43:12+00:00",
-        "rawSummary": "Salud bucal en Navidad: claves para cuidar nuestra sonrisa Claudia Sojos Especialista en Odontología y vocera de Sauber #SaludBucal #Odontología #CuidadoDental #HigieneBucal #SonrisaSaludable #SaludDental #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "title": "Oxigenoterapia durante las fiestas: recomendaciones para garantizar la continuidad del tratamiento",
+        "link": "https://elnuevotiempo.com/oxigenoterapia-durante-las-fiestas-recomendaciones-para-garantizar-la-continuidad-del-tratamiento/",
+        "publishedAt": "2026-12-09T21:20:55.000Z",
+        "rawSummary": "Para las personas que viven con enfermedades respiratorias como la enfermedad pulmonar obstructiva crónica, la fibrosis pulmonar o la insuficiencia […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-09T17:37:30.398Z",
+      "queuedAt": "2026-12-10T03:03:14.088Z",
       "localScore": 2
     }
   ]

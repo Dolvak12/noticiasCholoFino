@@ -1731,5 +1731,37 @@
     "videoUrl": "https://www.facebook.com/reel/1655135948825072/",
     "commentId": "1655135948825072_1696654598492835",
     "storyId": "2386754008739682"
+  },
+  {
+    "slug": "2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027/",
+    "mode": "carousel",
+    "title": "Cuenca cierra su sistema catastral este viernes por procesos del predial 2027",
+    "caption": "🏛️ La Alcaldía de Cuenca cerrará su sistema catastral urbano y rural desde este viernes 11 de diciembre de 2026 para organizar las bases de datos del impuesto predial 2027. 📋 La medida incluye el respaldo legal del COOTAD y busca depurar la información territorial del cantón. 🔍 Aunque el sistema cierra, la dependencia mantendrá abiertas las consultas y la emisión de certificados en su horario habitual. ¿Tienes…",
+    "tags": [
+      "cuenca",
+      "impuesto predial",
+      "catastro",
+      "municipio de cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "priorityScore": 16,
+    "isBreaking": true,
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027-story.jpg",
+    "id": "2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T03:03:13.795Z",
+    "updatedAt": "2026-12-10T03:03:13.795Z"
   }
 ]
