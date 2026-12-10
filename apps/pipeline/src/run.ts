@@ -338,6 +338,71 @@ async function main() {
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
+      // Revalidar duplicado de hecho usando titular y bajada finales redactados (evita publicar el mismo suceso redactado distinto)
+      const postDup = store.isDuplicate(
+        raw.link,
+        rewritten.title,
+        new Date(),
+        raw.publishedAt,
+        rewritten.summary
+      );
+      if (postDup.duplicate && postDup.matchSlug) {
+        skippedDupCount++;
+        console.log(`[Dedup post-redacción] ${raw.title} => ${postDup.reason || postDup.matchSlug}`);
+        if (
+          !args.dryRun &&
+          postDup.kind !== 'url' &&
+          updatedCount < maxUpdatesPerRun &&
+          process.env.DEDUP_APPEND_UPDATES !== 'false'
+        ) {
+          const mdPath = resolve(REPO_ROOT, 'apps/web/src/content/news', `${postDup.matchSlug}.md`);
+          if (existsSync(mdPath)) {
+            const md = readFileSync(mdPath, 'utf-8');
+            const existingNumbers = extractNumbers(md);
+            const fresh = [...extractNumbers(`${rewritten.title} ${rewritten.summary}`)].filter(
+              (n) => !existingNumbers.has(n)
+            );
+            if (fresh.length > 0) {
+              const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || postDup.matchSlug;
+              const summaryMatch = md.match(/^summary:\s*(.+)$/m)?.[1] || '';
+              const body = md.split(/^---\s*$/m).slice(2).join('---');
+              try {
+                const updateText = await writeUpdateParagraph(
+                  llm,
+                  { title: titleMatch, summary: summaryMatch, body },
+                  raw
+                );
+                if (
+                  updateText &&
+                  appendArticleUpdate({
+                    repoRoot: REPO_ROOT,
+                    slug: postDup.matchSlug,
+                    updateText,
+                    sourceName: raw.sourceName,
+                    sourceUrl: raw.link,
+                  })
+                ) {
+                  updatedCount++;
+                  console.log(`[Actualización] ${postDup.matchSlug} <= ${raw.sourceName}: ${updateText.slice(0, 90)}...`);
+                }
+              } catch (err) {
+                console.warn('[Actualización post-redacción] Omitida:', (err as Error).message);
+              }
+            }
+          }
+          store.recordPublished({
+            urlHash: hashUrl(raw.link),
+            sourceUrl: raw.link,
+            slug: postDup.matchSlug,
+            normalizedTitle: raw.title,
+            publishedAt: raw.publishedAt,
+            firstPublishedAt: new Date().toISOString(),
+            summary: raw.rawSummary.slice(0, 260),
+            isUpdate: true,
+          });
+        }
+        continue;
+      }
       const isCuencaAzuayFinal = rewritten.zone === 'Cuenca' || rewritten.zone === 'Azuay';
       const normRewritten = normalizeForMatch(`${rewritten.title} ${rewritten.summary}`);
       const hasCuencaInRewritten =

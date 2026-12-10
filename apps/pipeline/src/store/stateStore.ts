@@ -63,6 +63,14 @@ function stripAccentsLower(text: string): string {
 function singularizeSpanishToken(token: string): string {
   if (/^renunci\w*/.test(token)) return 'renuncia';
   if (/^dimit\w*/.test(token)) return 'renuncia';
+  if (/^gobern\w*/.test(token)) return 'gobern';
+  if (/^alcald\w*/.test(token)) return 'alcald';
+  if (/^certific\w*/.test(token)) return 'certific';
+  if (/^cumpl\w*/.test(token)) return 'cumpl';
+  if (/^(?:suspend|suspens)\w*/.test(token)) return 'suspend';
+  if (/^sancion\w*/.test(token)) return 'sancion';
+  if (/^investig\w*/.test(token)) return 'investig';
+  if (/^deten\w*/.test(token)) return 'deten';
   if (token.length >= 5 && token.endsWith('s') && !token.endsWith('ss')) {
     return token.slice(0, -1);
   }
@@ -355,7 +363,11 @@ export class StateStore {
         let shared = 0;
         for (const tok of incomingFacts) if (existingFacts.has(tok)) shared++;
         const minFacts = Math.min(incomingFacts.size, existingFacts.size);
-        if (minFacts > 0 && shared >= 5 && shared / minFacts >= 0.45) {
+        if (
+          minFacts > 0 &&
+          ((shared >= 5 && shared / minFacts >= 0.45) ||
+            (shared >= 7 && shared / minFacts >= 0.28))
+        ) {
           return {
             duplicate: true,
             kind: 'event',
