@@ -24,6 +24,10 @@ interface Props {
     modifiedTime?: string;
     section: string;
     author: string;
+    authorRole?: string;
+    authorUrl?: string;
+    isOriginalInvestigation?: boolean;
+    additionalSources?: Array<{ name: string; url: string }>;
     tags: string[];
     zone?: string;
     wordCount?: number;
@@ -160,13 +164,36 @@ const articleSchema = articleMeta
       dateModified: articleMeta.modifiedTime || articleMeta.publishedTime,
       inLanguage: 'es-EC',
       isAccessibleForFree: true,
-      author: [
-        {
-          '@type': 'Organization',
-          name: articleMeta.author,
-          url: `${siteBase}/sobre/#redaccion`,
-        },
-      ],
+      author:
+        articleMeta.author && articleMeta.author !== 'Redacción Cholofino'
+          ? [
+              {
+                '@type': 'Person',
+                name: articleMeta.author,
+                ...(articleMeta.authorRole ? { jobTitle: articleMeta.authorRole } : {}),
+                url: `${siteBase}${articleMeta.authorUrl || '/sobre/#equipo'}`,
+                worksFor: {
+                  '@type': 'NewsMediaOrganization',
+                  name: 'Cholofino Noticias',
+                  url: siteBase,
+                },
+              },
+            ]
+          : [
+              {
+                '@type': 'Organization',
+                name: articleMeta.author,
+                url: `${siteBase}/sobre/#redaccion`,
+              },
+            ],
+      ...(articleMeta.isOriginalInvestigation
+        ? {
+            genre: 'Investigación periodística',
+            ...(articleMeta.additionalSources && articleMeta.additionalSources.length > 0
+              ? { citation: articleMeta.additionalSources.map((s) => s.url) }
+              : {}),
+          }
+        : {}),
       publisher: {
         '@type': 'NewsMediaOrganization',
         name: 'Cholofino Noticias',

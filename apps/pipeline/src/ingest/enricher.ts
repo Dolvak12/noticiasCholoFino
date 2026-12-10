@@ -2,9 +2,15 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readability } from '@mozilla/readability';
 import { parseHTML } from 'linkedom';
-import { sanitizeText } from '@cholofino/shared';
+import {
+  CUENCA_STRONG_TERMS,
+  OTHER_CITY_HYPERLOCAL_REGEX,
+  normalizeForMatch,
+  sanitizeText,
+  scoreCuencaAzuayRelevance,
+  stripHydrographicCuenca,
+} from '@cholofino/shared';
 import type { LLMProvider } from '../ai/provider.js';
-import { scoreCuencaAzuayRelevance } from '../ai/guard.js';
 import { politeFetch } from './fetcher.js';
 import { detectFeaturedPeople } from '../media/entityPortraitResolver.js';
 import { harvestOfficialPortraits } from '../media/peopleBank.js';
@@ -182,11 +188,18 @@ export function isCuencaAzuayCriticalBreakingCluster(
   const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
   if (ageHours > 6) return false;
 
+  const titleNorm = normalizeForMatch(cluster.primary.title);
+  const titleHasCuenca = (stripHydrographicCuenca(titleNorm).match(CUENCA_STRONG_TERMS) || []).length > 0;
+  if (OTHER_CITY_HYPERLOCAL_REGEX.test(titleNorm) && !titleHasCuenca) {
+    return false;
+  }
+
+  // No usar defaultZone para evitar que medios cuencanos cubriendo otras provincias (ej. Santa Elena/Salinas)
+  // reciban puntos locales artificiales ni activen overflow de última hora en Facebook.
   const localScore = scoreCuencaAzuayRelevance(
-    `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 400)}`,
-    cluster.primary.defaultZone
+    `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 400)}`
   );
-  if (localScore < 3) return false;
+  if (localScore < 2) return false;
 
   return CRITICAL_SAFETY_BREAKING_RE.test(foldPriorityText(cluster));
 }
