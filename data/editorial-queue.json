@@ -1,36 +1,21 @@
 {
-  "updatedAt": "2026-12-10T19:07:25.190Z",
+  "updatedAt": "2026-12-10T19:54:20.910Z",
   "items": [
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "La seguridad de Cuenca pondrá a prueba la coordinación entre Lloret y Bermúdez",
-        "link": "https://www.youtube.com/watch?v=A5wJYgaLrC4",
-        "publishedAt": "2026-12-10T18:46:57+00:00",
-        "rawSummary": "La seguridad es uno de los principales desafíos de la nueva administración municipal, en medio de varios hechos violentos y delictivos registrados en distintos puntos de Cuenca. Frente a este escenario, el gobernador del Azuay plantea trabajar de manera coordinada y pide planificación en el uso de los recursos de la tasa de seguridad. Por su parte, el alcalde electo, Juan Cristóbal Lloret, anuncia una inversión millonaria para sus cuatro años de gestión y asegura que mantendrá el diálogo con el",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "link": "https://unsion.tv/noticias/la-seguridad-de-cuenca-pondra-a-prueba-la-coordinacion-entre-lloret-y-bermudez/",
+        "publishedAt": "2026-12-10T19:16:01.000Z",
+        "rawSummary": "La seguridad es uno de los principales desafíos de la nueva administración municipal, en medio de varios hechos violentos y delictivos registrados en distintos puntos de Cuenca. Frente a este escenario, el gobernador del Azuay plantea trabajar de manera coordinada y pide planificación en el uso de los recursos de la tasa de seguridad. Por su parte, el alcalde electo, Juan Cristóbal Lloret, anuncia una inversión millonaria para sus cuatro años de gestión y asegura que mantendrá el diálogo con el Gobierno Nacional, más allá de las diferencias políticas.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/A5wJYgaLrC4/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T19:07:24.996Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Adulto mayor sentenciado por abusar de una niña en Cuenca",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/10/adulto-mayor-abuso-sexual-cuenca/",
-        "publishedAt": "2026-12-10T14:18:47.000Z",
-        "rawSummary": "Carlos Medardo O., de 74 años, fue sentenciado a 13 años y cuatro meses de privación de libertad por el delito de abuso sexual cometido contra una niña en Cuenca. De acuerdo con un comunicado de la Fiscalía de Azuay, la pena se incrementó por la aplicación de circunstancias agravantes, según el Código Orgánico Integral... La entrada Adulto mayor sentenciado por abusar de una niña en Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T19:07:24.888Z",
+      "queuedAt": "2026-12-10T19:54:20.682Z",
       "localScore": 6
     },
     {
@@ -46,24 +31,8 @@
         "rawSummary": "Miguel Ángel G., de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, Azuay. El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su propiedad para... La entrada Azuay: van 42 muertes violentas en lo que va de 2026 se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T19:07:24.980Z",
+      "queuedAt": "2026-12-10T19:54:20.598Z",
       "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Buscan a sujetos que roban en moto en diferentes zonas de Cuenca",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/10/sujetos-motos-roban-cuenca/",
-        "publishedAt": "2026-12-10T17:01:05.000Z",
-        "rawSummary": "Autoridades buscan en Cuenca a dos sujetos que se movilizan en una motocicleta y estarían relacionados con una serie de asaltos en diferentes sectores de la ciudad. Ambos han sido captados por cámaras de seguridad. Uno de los últimos atracos ocurrió en la ciudadela La Prensa, el pasado martes, cerca de las 10:30, cuando amenazaron... La entrada Buscan a sujetos que roban en moto en diferentes zonas de Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T19:07:24.829Z",
-      "localScore": 4
     },
     {
       "item": {
@@ -79,7 +48,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-11.04.22-AM-2-300x237.jpeg"
       },
-      "queuedAt": "2026-12-10T19:07:25.073Z",
+      "queuedAt": "2026-12-10T19:54:20.775Z",
       "localScore": 4
     },
     {
@@ -96,23 +65,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/judo-4-300x200.jpg"
       },
-      "queuedAt": "2026-12-10T19:07:25.081Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Intercambiador de Gapal comenzaría a construirse el 21 de diciembre: habrá cambios viales durante 18 meses",
-        "link": "https://wradio.com.ec/2026/12/10/intercambiador-de-gapal-comenzaria-a-construirse-el-21-de-diciembre-habra-cambios-viales-durante-18-meses/",
-        "publishedAt": "2026-12-10T15:11:32.000Z",
-        "rawSummary": "La construcción del intercambiador de Gapal, en la autopista Cuenca-Azogues, comenzaría tentativamente el lunes 21 de diciembre de 2026. La ejecución del proyecto implicará el cierre de un tramo de la vía y modificaciones en los recorridos de vehículos livianos y pesados durante los próximos 18 meses. La fecha fue anunciada el 9 de diciembre […]",
-        "publisherLabel": "W Radio Cuenca"
-      },
-      "queuedAt": "2026-12-10T19:07:25.099Z",
+      "queuedAt": "2026-12-10T19:54:20.783Z",
       "localScore": 4
     },
     {
@@ -128,7 +81,7 @@
         "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T19:07:25.111Z",
+      "queuedAt": "2026-12-10T19:54:20.814Z",
       "localScore": 4
     },
     {
@@ -145,8 +98,56 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
       },
-      "queuedAt": "2026-12-10T19:07:25.179Z",
+      "queuedAt": "2026-12-10T19:54:20.879Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¿Cómo queremos vivir los próximos años? Cinco hábitos para empezar el año priorizando el bienestar",
+        "link": "https://elnuevotiempo.com/como-queremos-vivir-los-proximos-anos-cinco-habitos-para-empezar-el-ano-priorizando-el-bienestar/",
+        "publishedAt": "2026-12-10T19:44:20.000Z",
+        "rawSummary": "Con la llegada de un nuevo año, las metas personales suelen concentrarse en mejorar las finanzas, alcanzar objetivos profesionales o […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-10T19:54:20.890Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "UTPL, la primera marca en apostar por una iniciativa publicitaria que salva vida",
+        "link": "https://elnuevotiempo.com/utpl-la-primera-marca-en-apostar-por-una-iniciativa-publicitaria-que-salva-vida/",
+        "publishedAt": "2026-12-10T19:37:07.000Z",
+        "rawSummary": "La Universidad Técnica Particular de Loja fue la primera marca en sumarse a Safety Ads, una iniciativa de impacto social […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-10T19:54:20.582Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La Generación Z y su próxima aventura en Perú",
+        "link": "https://elnuevotiempo.com/la-generacion-z-y-su-proxima-aventura-en-peru/",
+        "publishedAt": "2026-12-10T19:27:41.000Z",
+        "rawSummary": "Descubrir un oasis en medio del desierto, desafiar las alturas de los Andes o recorrer valles y volcanes son algunas […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-10T19:54:20.899Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -161,7 +162,7 @@
         "rawSummary": "A través de BanEcuador, el Gobierno Nacional impulsa una línea de crédito dirigida a mujeres que buscan cristalizar sus emprendimientos y fortalecer sus negocios. Se trata del producto financiero “Emprende Violeta Micro”, que ofrece una tasa de interés del 9,8 %. Cristina Pineda, gerenta provincial de BanEcuador, explicó que esta iniciativa está dirigida a mujeres... La entrada Mujeres emprendedoras pueden acceder a créditos sin garantes ni la firma del cónyuge se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T19:07:25.190Z",
+      "queuedAt": "2026-12-10T19:54:20.909Z",
       "localScore": 2
     },
     {
@@ -178,7 +179,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/AQxa19OBreA2hgF_dD2-ugwlWHM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/IIM3WQT4FVB2VMYT5QS4S4EGA4.jpg"
       },
-      "queuedAt": "2026-12-10T19:07:25.090Z",
+      "queuedAt": "2026-12-10T19:54:20.791Z",
       "localScore": 0
     },
     {
@@ -194,7 +195,7 @@
         "rawSummary": "Los equipos municipales realizaron labores de limpieza, extracción de agua e inspección para reducir riesgos en zonas afectadas.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-10T19:07:25.104Z",
+      "queuedAt": "2026-12-10T19:54:20.807Z",
       "localScore": 0
     }
   ]

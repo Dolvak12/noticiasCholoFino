@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra/",
-    "mode": "video",
-    "title": "Alcaldía de Cuenca atiende emergencia en Molleturo por el río Estero de Piedras",
-    "caption": "Atención municipal en Molleturo tras el desbordamiento del río Estero de Piedras. Diez familias recibieron kits de asistencia humanitaria y maquinaria pesada despeja la zona afectada. ¿Cómo evalúa la capacidad de respuesta ante emergencias en las parroquias rurales de Cuenca?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "ecuador",
-      "emergencia",
-      "alcaldia de cuenca"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra-story.jpg",
-    "id": "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-05T21:38:15.987Z",
-    "updatedAt": "2026-12-05T22:19:47.455Z",
-    "postId": "1151043501177197",
-    "videoUrl": "https://www.facebook.com/reel/1151043501177197/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1720469293051759"
-  },
-  {
     "slug": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca/",
     "mode": "video",
@@ -2006,5 +1971,32 @@
     "updatedAt": "2026-12-10T19:08:14.895Z",
     "postId": "1540779625777323_122110856787564475",
     "commentId": "122110856787564475_1175620771881105"
+  },
+  {
+    "slug": "2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual/",
+    "mode": "video",
+    "title": "Cuenca: Sentencian a 13 años de prisión a adulto mayor por abuso sexual",
+    "caption": "⚖️ Sentencian a 13 años de prisión a un ciudadano por delito de abuso sexual cometido contra una niña en Cuenca. 🏛️ La Fiscalía de Azuay presentó pruebas periciales y testimonios que confirmaron la agresión sistemática en el domicilio del procesado. ¿Cómo fortalecer la red de protección y confianza para prevenir casos de violencia infantil en los barrios?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "fiscalia",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca / El Diario Ecuador",
+    "priorityScore": 16,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-story.jpg",
+    "id": "2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T19:54:20.515Z",
+    "updatedAt": "2026-12-10T19:54:20.515Z"
   }
 ]
