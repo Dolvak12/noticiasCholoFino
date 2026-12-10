@@ -1902,5 +1902,38 @@
     "attempts": 0,
     "createdAt": "2026-12-10T13:21:13.494Z",
     "updatedAt": "2026-12-10T13:21:13.494Z"
+  },
+  {
+    "slug": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r/",
+    "mode": "video",
+    "title": "Pesebre patrimonial en la Catedral Antigua de Cuenca mezcla tradición y arte religioso",
+    "caption": "🏛️ El pesebre de la Catedral Antigua abre sus puertas con figuras patrimoniales de los siglos XVIII y XX vestidas con trajes tradicionales de chola y cholo cuencano 🎄\n\nLa exposición incluye escenas de la vida local, maquetas históricas de 1904 y una muestra fotográfica del Pase del Niño Viajero.\n\nEl ingreso a la muestra navideña es completamente gratuito y estará disponible hasta el 10 de enero en horarios de…",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "cultura",
+      "catedral antigua",
+      "azuay"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "priorityScore": 11,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-story.jpg",
+    "id": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T14:45:37.468Z",
+    "updatedAt": "2026-12-10T14:45:37.468Z"
   }
 ]

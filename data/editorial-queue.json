@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T13:21:13.782Z",
+  "updatedAt": "2026-12-10T14:45:37.707Z",
   "items": [
     {
       "item": {
@@ -15,24 +15,23 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f5e3.png"
       },
-      "queuedAt": "2026-12-10T13:21:13.583Z",
+      "queuedAt": "2026-12-10T14:45:37.500Z",
       "localScore": 10
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Pesebre en la Catedral Antigua de Cuenca reúne arte religioso y tradiciones: horarios y entrada libre",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/borrador-automatico-pesebre-catedral-antigua-cuenca-navidad-2026/",
-        "publishedAt": "2026-12-10T10:00:00.000Z",
-        "rawSummary": "El pesebre del Museo Catedral Antigua se abre este jueves 10 de diciembre de 2026, a las 09:00. La representación recrea escenas de la vida cuencana con personajes vestidos con indumentaria tradicional, artesanías, danzas populares y piezas patrimoniales de los siglos XVIII y XX. Nataly Vásquez, coordinadora del Departamento de Turismo y Cultura de la... La entrada Pesebre en la Catedral Antigua de Cuenca reúne arte religioso y tradiciones: horarios y entrada libre se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Pesebre-con-figuras-vestidas-de-chola-y-cholo-en-el-Museo-Catedral-Antigua-de-Cuenca-banda-de-pueblo-1024x682.jpeg"
+        "title": "Concierto Sinfonía de Navidad",
+        "link": "https://www.youtube.com/watch?v=nQkV4_EXIts",
+        "publishedAt": "2026-12-10T14:12:21+00:00",
+        "rawSummary": "Concierto Sinfonía de Navidad Invitados: -Daniel Flores, organizador. -Diego Granja, organizador. -Marcelo López, organizador. Concierto Con la Misma Bandera La magia de la Navidad se vivirá a través de la música con la segunda edición de Sinfonía de Navidad, una propuesta artística de la agrupación cristiana Con la Misma Bandera. Este espectáculo reunirá a más de 120 músicos en escena, entre orquesta sinfónica, banda en vivo y coros de iglesias de la Confraternidad del Austro. La presentación s Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Metro Ecuador: Navidad en Cuenca 2026: agenda del 11 al 13 de diciembre — Viernes 11 de diciembre La música será parte de las actividades navideñas con el concierto Sinfonía de Navidad, a cargo de la Orquesta Sinfónica y el Coro (https://www.metroecuador.com.ec/noticias/2026/12/08/cuenca-enciende-la-navidad-este-fin-de-semana-con-tres-dias-de-actividades) - Diario El Mercurio (Cuenca): La Orquesta Sinfónica de Cuenca cerrará el 2026 con tres ... — La Orquesta Sinfónica de Cuenca (OSC) cerrará el 2026 con tres conciertos luego de presentar la Novena Sinfonía de Beethoven el 5 de diciembre. (https://elmercurio.com.ec/cuenca/2026/12/07/orquesta-sinfonica-cuenca-conciertos-diciembre-2026)",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-10T13:21:13.515Z",
+      "queuedAt": "2026-12-10T14:45:37.680Z",
       "localScore": 6
     },
     {
@@ -49,7 +48,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Concierto-Llacta-Navidad-con-villancicos-tradicionales-y-cantos-canaris-en-el-Teatro-Pumapungo-de-Cuenca-1024x546.png"
       },
-      "queuedAt": "2026-12-10T13:21:13.575Z",
+      "queuedAt": "2026-12-10T14:45:37.490Z",
       "localScore": 6
     },
     {
@@ -65,7 +64,7 @@
         "rawSummary": "La Alcaldía de Nabón y la Prefectura del Azuay convocan a una minga comunitaria para realizar trabajos de conservación y preservación del patrimonio arqueológico de Dumapara. La jornada se desarrollará el sábado 12 de diciembre de 2026, desde las 08:00. La actividad está dirigida a los habitantes de la zona y a la ciudadanía interesada... La entrada Nabón convoca a una minga en el sitio arqueológico de Dumapara se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T13:21:13.592Z",
+      "queuedAt": "2026-12-10T14:45:37.508Z",
       "localScore": 6
     },
     {
@@ -81,7 +80,7 @@
         "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T13:21:13.690Z",
+      "queuedAt": "2026-12-10T14:45:37.594Z",
       "localScore": 4
     },
     {
@@ -98,7 +97,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
       },
-      "queuedAt": "2026-12-10T13:21:13.697Z",
+      "queuedAt": "2026-12-10T14:45:37.602Z",
       "localScore": 4
     },
     {
@@ -114,7 +113,7 @@
         "rawSummary": "El Centro Histórico de Cuenca se llenó de luz, fe y tradición durante la decimonovena edición del Festival de Luces, una celebración que congregó a cientos de ciudadanos, fieles y turistas para conmemorar los 93 años de coronación de la Virgen Morenica del Rosario. La noche del lunes 7 de diciembre de 2026, el entorno […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-10T13:21:13.709Z",
+      "queuedAt": "2026-12-10T14:45:37.613Z",
       "localScore": 4
     },
     {
@@ -131,7 +130,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-7.36.54-PM-1-240x300.jpeg"
       },
-      "queuedAt": "2026-12-10T13:21:13.718Z",
+      "queuedAt": "2026-12-10T14:45:37.688Z",
       "localScore": 2
     },
     {
@@ -147,7 +146,7 @@
         "rawSummary": "El Gobierno del presidente Daniel Noboa reunió a más de 50 pequeñas y medianas empresas, emprendimientos y actores del ecosistema productivo de las provincias de Azuay, Cañar y Morona Santiago en PYMES ECUADOR 2026, una iniciativa del Ministerio de Desarrollo Económico y Productivo. El evento fue un espacio de encuentro, promoción y articulación empresarial, orientado a fortalecer las capacidades productivas,… Read more →",
         "publisherLabel": "Ministerio de Producción y Comercio Exterior"
       },
-      "queuedAt": "2026-12-10T13:21:13.604Z",
+      "queuedAt": "2026-12-10T14:45:37.580Z",
       "localScore": 2
     },
     {
@@ -163,23 +162,7 @@
         "rawSummary": "Los dos cadáveres encontrados en la zona de Zhud, en Cañar, ya fueron identificados. La Policía Nacional continúa con las investigaciones para localizar a los responsables. El primer hallazgo ocurrió el lunes 7 de diciembre, en un terreno de cultivo del sector Altar Urco, cerca de Zhud. Una mujer que llegó al sitio para cumplir... La entrada Identifican los dos cadáveres hallados en Cañar se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-10T13:21:13.676Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Rosa Argudo y sus familiares, investigados por presunto enriquecimiento ilícito; defensa cuestiona",
-        "link": "https://www.youtube.com/watch?v=KKHQWD2WaNU",
-        "publishedAt": "2026-12-09T20:05:05+00:00",
-        "rawSummary": "Rosa Argudo y siete familiares enfrentan un proceso penal por presunto enriquecimiento ilícito. La jueza dispuso que se defiendan en libertad mientras Fiscalía cuenta con 90 días para completar la investigación. La defensa de la exdirigente sindical cuestiona la acusación y sostiene que los recursos observados provienen de sus ingresos laborales y de su actividad sindical, no de fondos públicos ni del IESS. Además, señala presuntas inconsistencias en las pericias contables. Liliana Llanes tiene",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-10T13:21:13.684Z",
+      "queuedAt": "2026-12-10T14:45:37.588Z",
       "localScore": 2
     }
   ]
