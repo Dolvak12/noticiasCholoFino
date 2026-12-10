@@ -239,10 +239,12 @@ describe('T7 · Cloudflare R2 Media Offload Storage', () => {
     }
   });
 
-  it('allows HTTPS audio assets in vercel.json CSP media-src directive', () => {
+  it('allows HTTPS audio assets and Meta Pixel origins in vercel.json CSP directives', () => {
     const vercelRaw = readFileSync(resolve(REPO_ROOT, 'vercel.json'), 'utf-8');
     assert.ok(vercelRaw.includes("media-src 'self' blob: data: https:;"));
     assert.ok(vercelRaw.includes('https://m.facebook.com'));
+    assert.ok(vercelRaw.includes('https://connect.facebook.net'));
+    assert.ok(vercelRaw.includes('https://www.facebook.com https://connect.facebook.net'));
   });
 
   it('uploads MP4 Reel to R2 videos/ and preserves the local MP4 file for Facebook Outbox', async () => {
