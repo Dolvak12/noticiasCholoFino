@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca/",
-    "mode": "video",
-    "title": "Carneras UPS presenta sus formativas para la Copa Evolución Conmebol en Cuenca",
-    "caption": "Carneras UPS presentó las indumentarias de sus categorías Sub-14 y Sub-16 para la Copa Evolución Conmebol.\nEl evento se realizó en el auditorio de la Universidad Politécnica Salesiana en Cuenca, destacando también el título de la Sub-10 en el Ecuador Kids.\n¿Cómo evalúas el apoyo al deporte formativo femenino en la ciudad?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "carneras ups",
-      "futbol femenino",
-      "copa evolucion"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca-story.jpg",
-    "id": "2026-12-04-carneras-ups-presenta-sus-formativas-para-la-copa-evolucion-conmebol-en-cuenca",
-    "status": "done",
-    "attempts": 3,
-    "createdAt": "2026-12-05T22:13:00.314Z",
-    "updatedAt": "2026-12-05T23:51:24.527Z",
-    "postId": "1006253575889304",
-    "videoUrl": "https://www.facebook.com/reel/1006253575889304/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1689593182813423"
-  },
-  {
     "slug": "2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-cuenca-monitoreo-activo-por-lluvias-y-via-cuenca-molleturo-parcialmente-habili/",
     "mode": "video",
@@ -2002,5 +1967,32 @@
     "postId": "1156332473930935",
     "videoUrl": "https://www.facebook.com/reel/1156332473930935/",
     "commentId": "1156332473930935_1603717048184353"
+  },
+  {
+    "slug": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena/",
+    "mode": "photo",
+    "title": "Cuenca: Estudiantes de la Unidad Educativa Manuel J. Calle sufren robo en plena clase",
+    "caption": "🚨 Robo en aulas de la Unidad Educativa Manuel J. Calle en Cuenca alarma a padres de familia. 🎒 Delincuentes se llevaron celulares, dinero y ropa de los estudiantes mientras cumplían clases de Educación Física. 🚔 La Coordinación Zonal 6 informó que el caso está en indagación. ¿Consideras que los colegios locales cuentan con la seguridad necesaria para proteger a los alumnos?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "seguridad",
+      "educacion"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-story.jpg",
+    "id": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T20:34:56.437Z",
+    "updatedAt": "2026-12-10T20:34:56.437Z"
   }
 ]

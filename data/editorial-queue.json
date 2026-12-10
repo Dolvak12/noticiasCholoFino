@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-12-10T19:54:20.910Z",
+  "updatedAt": "2026-12-10T20:34:58.687Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Niños y adolescentes de Paccha y Zhidmad llevarán su música a la Casa de la Provincia",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/ninos-adolescentes-paccha-zhidmad-musica-casa-provincia/",
+        "publishedAt": "2026-12-10T19:07:18.000Z",
+        "rawSummary": "El concierto sinfónico navideño “Partituras Populares” se realizará este sábado 12 de diciembre y tendrá como protagonistas a las bandas musicales integradas por niños y adolescentes de las parroquias Paccha, del cantón Cuenca, y Zhidmad, de Gualaceo. El evento comenzará a las 18:00, en la Casa de la Provincia, ubicada en las calles Tomás Ordóñez... La entrada Niños y adolescentes de Paccha y Zhidmad llevarán su música a la Casa de la Provincia se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T20:34:58.491Z",
+      "localScore": 8
+    },
     {
       "item": {
         "sourceId": "unsion-tv",
@@ -15,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/A5wJYgaLrC4/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T19:54:20.682Z",
+      "queuedAt": "2026-12-10T20:34:58.481Z",
       "localScore": 6
     },
     {
@@ -31,8 +47,72 @@
         "rawSummary": "Miguel Ángel G., de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, Azuay. El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su propiedad para... La entrada Azuay: van 42 muertes violentas en lo que va de 2026 se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T19:54:20.598Z",
+      "queuedAt": "2026-12-10T20:34:58.186Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "radar-movilidad-emov",
+        "sourceName": "Extra",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¿No sabes quién soy yo? Así respondió conductora en Cuenca en operativo de EMOV",
+        "link": "https://www.extra.ec/noticia/ecuador/no-asi-respondio-conductora-cuenca-operativo-emov-170440.html",
+        "publishedAt": "2026-12-10T07:09:00.000Z",
+        "rawSummary": "Un operativo de control de tránsito terminó con la detención de una mujer que se resistía al procedimiento y que conducía bajo los efectos del alcohol ...",
+        "publisherLabel": "Extra"
+      },
+      "queuedAt": "2026-12-10T20:34:58.287Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ranking de nombres más comunes en Azuay. Desde 2021, ‘Liam’ destronó a ‘María’",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/ranking-nombres-comunes-azuay-liam-maria/",
+        "publishedAt": "2026-12-10T20:28:47.000Z",
+        "rawSummary": "Históricamente, María ha sido el nombre más común en Ecuador y en la provincia de Azuay. Solo a partir de 2021, la tendencia cambia luego de más de un siglo de registros en Registro Civil. A partir de entonces, Liam destrona al nombre María y se convierte en la cifras más alta por año. Este... La entrada Ranking de nombres más comunes en Azuay. Desde 2021, ‘Liam’ destronó a ‘María’ se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T20:34:58.382Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Nova Ecuador fortalece su estrategia de crecimiento bajo el liderazgo de Michael Taunton",
+        "link": "https://elnuevotiempo.com/nova-ecuador-fortalece-su-estrategia-de-crecimiento-bajo-el-liderazgo-de-michael-taunton/",
+        "publishedAt": "2026-12-10T19:50:44.000Z",
+        "rawSummary": "Novaecuador inicia una nueva etapa de liderazgo con la designación de Michael Taunton como Gerente General, quien asume el reto […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-10T20:34:58.396Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Buscan a sujetos que roban en moto en diferentes zonas de Cuenca",
+        "link": "https://elmercurio.com.ec/sucesos/2026/12/10/sujetos-motos-roban-cuenca/",
+        "publishedAt": "2026-12-10T17:01:05.000Z",
+        "rawSummary": "Autoridades buscan en Cuenca a dos sujetos que se movilizan en una motocicleta y estarían relacionados con una serie de asaltos en diferentes sectores de la ciudad. Ambos han sido captados por cámaras de seguridad. Uno de los últimos atracos ocurrió en la ciudadela La Prensa, el pasado martes, cerca de las 10:30, cuando amenazaron... La entrada Buscan a sujetos que roban en moto en diferentes zonas de Cuenca se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T20:34:57.984Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -48,7 +128,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-11.04.22-AM-2-300x237.jpeg"
       },
-      "queuedAt": "2026-12-10T19:54:20.775Z",
+      "queuedAt": "2026-12-10T20:34:58.577Z",
       "localScore": 4
     },
     {
@@ -65,57 +145,8 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/judo-4-300x200.jpg"
       },
-      "queuedAt": "2026-12-10T19:54:20.783Z",
+      "queuedAt": "2026-12-10T20:34:58.585Z",
       "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Construyen zanjas para mitigar deslizamiento en Santa Ana",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/construyen-zanjas-mitigar-deslizamiento-santa-ana/",
-        "publishedAt": "2026-12-09T18:24:41.000Z",
-        "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T19:54:20.814Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Acción Social Municipal activa campaña de recolección de insumos médicos para jornadas de atención en Molleturo",
-        "link": "https://www.cuenca.gob.ec/content/accion-social-municipal-activa-campana-de-recoleccion-de-insumos-medicos-para-jornadas-de",
-        "publishedAt": "2026-12-09T17:27:36.000Z",
-        "rawSummary": "Acción Social Municipal activa campaña de recolección de insumos médicos para jornadas de atención en Molleturo rpublicas Mié, 09/12/2026 - 12:27 Si Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
-      },
-      "queuedAt": "2026-12-10T19:54:20.879Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "¿Cómo queremos vivir los próximos años? Cinco hábitos para empezar el año priorizando el bienestar",
-        "link": "https://elnuevotiempo.com/como-queremos-vivir-los-proximos-anos-cinco-habitos-para-empezar-el-ano-priorizando-el-bienestar/",
-        "publishedAt": "2026-12-10T19:44:20.000Z",
-        "rawSummary": "Con la llegada de un nuevo año, las metas personales suelen concentrarse en mejorar las finanzas, alcanzar objetivos profesionales o […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-10T19:54:20.890Z",
-      "localScore": 2
     },
     {
       "item": {
@@ -130,39 +161,7 @@
         "rawSummary": "La Universidad Técnica Particular de Loja fue la primera marca en sumarse a Safety Ads, una iniciativa de impacto social […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-10T19:54:20.582Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La Generación Z y su próxima aventura en Perú",
-        "link": "https://elnuevotiempo.com/la-generacion-z-y-su-proxima-aventura-en-peru/",
-        "publishedAt": "2026-12-10T19:27:41.000Z",
-        "rawSummary": "Descubrir un oasis en medio del desierto, desafiar las alturas de los Andes o recorrer valles y volcanes son algunas […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-10T19:54:20.899Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Mujeres emprendedoras pueden acceder a créditos sin garantes ni la firma del cónyuge",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/mujeres-emprendedoras-pueden-acceder-creditos-garantes-conyuge/",
-        "publishedAt": "2026-12-10T18:40:16.000Z",
-        "rawSummary": "A través de BanEcuador, el Gobierno Nacional impulsa una línea de crédito dirigida a mujeres que buscan cristalizar sus emprendimientos y fortalecer sus negocios. Se trata del producto financiero “Emprende Violeta Micro”, que ofrece una tasa de interés del 9,8 %. Cristina Pineda, gerenta provincial de BanEcuador, explicó que esta iniciativa está dirigida a mujeres... La entrada Mujeres emprendedoras pueden acceder a créditos sin garantes ni la firma del cónyuge se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T19:54:20.909Z",
+      "queuedAt": "2026-12-10T20:34:58.175Z",
       "localScore": 2
     },
     {
@@ -179,7 +178,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/AQxa19OBreA2hgF_dD2-ugwlWHM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/IIM3WQT4FVB2VMYT5QS4S4EGA4.jpg"
       },
-      "queuedAt": "2026-12-10T19:54:20.791Z",
+      "queuedAt": "2026-12-10T20:34:58.672Z",
       "localScore": 0
     },
     {
@@ -195,7 +194,7 @@
         "rawSummary": "Los equipos municipales realizaron labores de limpieza, extracción de agua e inspección para reducir riesgos en zonas afectadas.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-10T19:54:20.807Z",
+      "queuedAt": "2026-12-10T20:34:58.687Z",
       "localScore": 0
     }
   ]
