@@ -61,7 +61,13 @@ export function isAllowedTtsOrigin(
     return false;
   }
 
-  const allowedHosts = new Set(['cholofino-noticias.vercel.app', 'localhost', '127.0.0.1']);
+  const allowedHosts = new Set([
+    'cholofino.com',
+    'www.cholofino.com',
+    'cholofino-noticias.vercel.app',
+    'localhost',
+    '127.0.0.1',
+  ]);
   if (siteUrl) {
     try {
       allowedHosts.add(new URL(siteUrl).hostname.toLowerCase());

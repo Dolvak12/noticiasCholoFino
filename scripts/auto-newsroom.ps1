@@ -58,7 +58,7 @@ if (Test-Path $EnvPath) {
 
 if (-not $env:LLM_PROVIDER) { $env:LLM_PROVIDER = "gemini" }
 if (-not $env:GEMINI_MODEL) { $env:GEMINI_MODEL = "gemini-3.5-flash-lite" }
-if (-not $env:SITE_URL) { $env:SITE_URL = "https://cholofino-noticias.vercel.app" }
+if (-not $env:SITE_URL) { $env:SITE_URL = "https://cholofino.com" }
 
 Write-Log "=== Inicio corrida Cholofino Newsroom L4 (Limit=$Limit, WithVideo=$WithVideo, DryRun=$DryRun) ==="
 

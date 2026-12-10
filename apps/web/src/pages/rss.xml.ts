@@ -38,7 +38,7 @@ function buildRssHashtags(tags: string[], category: string, zone: string): strin
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
   const entries = await getCollection('news');
   const sorted = entries
     .map((e) => e.data)
@@ -98,7 +98,7 @@ export const GET: APIRoute = async ({ site }) => {
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:cholofino="https://cholofino-noticias.vercel.app/ns">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:cholofino="https://cholofino.com/ns">
 <channel>
   <title>Cholofino Noticias</title>
   <link>${escapeXml(baseUrl)}/</link>

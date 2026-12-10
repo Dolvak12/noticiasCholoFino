@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = async ({ site }) => {
-  const baseUrl = (site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 
   const disallowedBots = [
     'Bytespider',

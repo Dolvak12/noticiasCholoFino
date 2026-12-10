@@ -401,7 +401,7 @@ async function main() {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
-  const siteUrl = (process.env.SITE_URL || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+  const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
 
   if (!pageId || !pageToken) {
     console.log('[Pulso Ciudadano] Sin FB_PAGE_ID/FB_PAGE_TOKEN; tarjeta lista en local.');

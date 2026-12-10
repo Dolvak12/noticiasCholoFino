@@ -9,7 +9,7 @@ cholofino_video_newsroom:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
   script:
-    - export SITE_URL="${SITE_URL:-https://cholofino-noticias.vercel.app}"
+    - export SITE_URL="${SITE_URL:-https://cholofino.com}"
     - export LLM_PROVIDER="${LLM_PROVIDER:-gemini}"
     - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
     - export GITHUB_REPO="${GITHUB_REPO:-Dolvak12/noticiasCholoFino}"

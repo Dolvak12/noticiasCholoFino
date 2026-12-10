@@ -55,7 +55,7 @@ const latestServiceAlert = articles.find((a) =>
   )
 );
 const latestReelStory = videoStories[0];
-const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const leadSmCover = leadStory
   ? leadStory.coverImageSm ||
     (leadStory.coverImage.endsWith('-cover.webp')

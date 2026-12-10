@@ -57,7 +57,7 @@ const sourceTypeLabels = {
 } as const;
 const sourceTypeLabel = sourceTypeLabels[article.sourceType];
 const publishedLabel = formatDateTimeEc(article.publishedAt);
-const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const shareUrl = `${siteBase}/noticias/${article.slug}/`;
 const smCover =
   article.coverImageSm ||

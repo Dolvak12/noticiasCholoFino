@@ -29,7 +29,7 @@ jobs:
           STATUS=$(node -e "
             (async () => {
               if ('${{ github.event_name }}' === 'workflow_dispatch') { console.log('run=true'); return; }
-              const site = 'https://cholofino-noticias.vercel.app';
+              const site = 'https://cholofino.com';
               let hrs = null;
               try {
                 const r = await fetch(site + '/api/health-monitor/', { signal: AbortSignal.timeout(10000) });
@@ -86,7 +86,7 @@ jobs:
       - name: Run automated news & video pipeline
         if: steps.failover.outputs.run == 'true'
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -147,7 +147,7 @@ jobs:
       - name: Flush deferred social outbox & sync state
         if: steps.failover.outputs.run == 'true' && inputs.dry_run != true
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino-noticias.vercel.app' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FB_GRAPH_VERSION: ${{ vars.FB_GRAPH_VERSION || 'v22.0' }}

@@ -9,7 +9,7 @@ const tickerItems = allEntries
   .slice(0, 4)
   .map((a) => ({ title: a.title, slug: a.slug }));
 
-const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 
 const palette = [
   { name: 'Azul Medianoche', hex: '#0B1120', usage: 'Cabecera, pie de página y tarjetas oscuras' },

@@ -57,7 +57,7 @@ interface Props {
 }
 
 const { tagSlug, tagLabel, items, allTags, tickerItems } = Astro.props;
-const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 const isThinTag = items.length < 2;
 const visibleTags = allTags.filter((t, idx) => idx < 24 || t.slug === tagSlug).slice(0, 25);
 

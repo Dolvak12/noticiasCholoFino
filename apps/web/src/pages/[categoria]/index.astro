@@ -28,7 +28,7 @@ const { categoria } = Astro.params;
 const cat = categoria as Category;
 const label = CATEGORY_LABELS[cat];
 const sectionDescription = CATEGORY_DESCRIPTIONS[cat];
-const siteBase = (Astro.site?.toString() || 'https://cholofino-noticias.vercel.app').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
 
 const allEntries = await getCollection('news');
 const allSorted = allEntries
