@@ -1,44 +1,45 @@
 ---
 id: inv_tranvia_cuenca_20261210
 slug: 2026-12-10-tranvia-cuenca-ampliacion-o-alimentadores-electricos-investigacion
-title: "Tranvía de Cuenca en cifras: por qué ampliar rieles cuesta 15 veces más que una red de buses eléctricos alimentadores"
-summary: "Investigación de datos de Cholofino Noticias sobre el déficit operativo, los más de USD 34 millones en laudos y la ampliación hacia Ricaurte y Terminal Sur frente a alimentadores eléctricos."
+title: "Tranvía de Cuenca en cifras: buses eléctricos hoy y la fórmula ‘Quitumbe’ para una ampliación viable en Terminal Sur"
+summary: "Investigación de Cholofino Noticias sobre el déficit del Tranvía, los USD 34M en laudos y la fórmula ‘Quitumbe’ por fases: alimentadores hoy y ampliación de 1 km hacia la Terminal Sur."
 category: actualidad
 zone: Cuenca
 badge: Investigación
 publishedAt: 2026-12-10T14:30:00.000Z
+updatedAt: 2026-12-10T15:10:00.000Z
 author: Antonio Álvarez
 authorRole: Director Editorial y Análisis de Datos · Cholofino Noticias
 authorUrl: /sobre/#equipo
 isOriginalInvestigation: true
-methodologyNote: "Análisis propio elaborado en Cuenca con corte a diciembre de 2026 a partir de cifras oficiales del Municipio de Cuenca, Dirección del Tranvía (Haydée López), contrato de crédito BDE–KfW (USD 24,27 millones), reportes verificados de prensa local y referencias regionales C40/CAF. Las proyecciones de brecha y equivalencias CAPEX son cálculos propios de Cholofino Noticias y se detallan los vacíos de información pública."
+methodologyNote: "Análisis propio elaborado en Cuenca con corte a diciembre de 2026 con cifras del Municipio de Cuenca, Dirección del Tranvía (Haydée López), crédito BDE–KfW (USD 24,27M), reportes de la Terminal Sur en Narancay y boletines de afluencia de la Estación Quitumbe del Metro de Quito. Las brechas de demanda y equivalencias CAPEX son cálculos propios de Cholofino Noticias."
 sourceName: Investigación Propia · Cholofino Noticias
 sourceUrl: https://cholofino.com/sobre/#principios
 sourceType: original
 coverImage: /images/news/2026-12-10-tranvia-cuenca-ampliacion-o-alimentadores-electricos-investigacion-cover.webp
 coverImageSm: /images/news/2026-12-10-tranvia-cuenca-ampliacion-o-alimentadores-electricos-investigacion-cover-sm.webp
 fbCardImage: /images/news/2026-12-10-tranvia-cuenca-ampliacion-o-alimentadores-electricos-investigacion-fb.jpg
-imageCredit: "Ilustración editorial: Cholofino Noticias · Datos: Municipio de Cuenca, BDE–KfW y análisis propio"
+imageCredit: "Ilustración editorial: Cholofino Noticias · Datos: Municipio de Cuenca, BDE–KfW, Metro de Quito y análisis propio"
 keyPoints:
-  - "El Tranvía mueve entre 27.000 y 28.000 pasajeros diarios, pero necesita 40.000 para ser sostenible: faltan 12.000 a 13.000 viajes al día."
-  - "El Municipio arrastra más de USD 34 millones en laudos arbitrales y subsidia entre USD 1,5 y 2 millones al año para sostener la operación."
-  - "Cada kilómetro de nuevo riel cuesta USD 20–25 millones: equivale a comprar entre 65 y 90 buses eléctricos alimentadores para barrios."
-  - "Cuenca ya firmó USD 24,27 millones con el BDE y KfW (incluidos USD 10 millones no reembolsables) para electrificación e integración modal."
+  - "El Tranvía mueve 27.000–28.000 pasajeros diarios, pero necesita 40.000 para ser sostenible: faltan unos 12.500 viajes al día."
+  - "Cada km nuevo de riel cuesta USD 20–25M (65 a 90 buses eléctricos) y el Municipio ya arrastra más de USD 34M en laudos arbitrales."
+  - "En el Metro de Quito, la Estación Quitumbe aporta 14%–19% de viajes totales al unir terminal interprovincial, alimentadores y riel."
+  - "En Cuenca, Terminal Sur (Narancay) queda a ~1 km de Control Sur: conviene Fase 1 con lanzaderas eléctricas y Fase 2 férrea si supera la demanda."
 factBox:
   - label: Corredor actual
     value: "10,7 km comerciales (20,4 km de riel), 27 estaciones, 14 Alstom Citadis"
   - label: Demanda vs. equilibrio
     value: "27.000–28.000 diarios vs. 40.000 requeridos (brecha de ~45%)"
-  - label: Subsidio municipal
-    value: "~USD 2M (2024–2025) a ~USD 1,5M proyectado (2026)"
-  - label: Deuda arbitral acumulada
-    value: "> USD 34 millones en juicios con consorcios constructores"
-  - label: Equivalencia CAPEX (propio)
-    value: "1 km de vía férrea ≈ 65 a 90 buses eléctricos urbanos"
+  - label: Deuda y subsidio anual
+    value: "> USD 34M en laudos arbitrales y ~USD 1,5M–2M de subsidio al año"
+  - label: Nodo Terminal Sur (Narancay)
+    value: "27.000 m² a ~1 km de Control Sur; candidato al 'efecto Quitumbe'"
+  - label: Referencia Quito (Quitumbe)
+    value: "14%–19% de viajes del Metro (46%–48% desde el sur) por intermodalidad"
   - label: Crédito verde ya aprobado
     value: "USD 24,27 millones (BDE + USD 10M no reembolsables KfW)"
-citizenImpact: "Con tarifa electrónica de USD 0,35 (USD 0,30 multiviaje y USD 1,00 boleto ocasional), cubrir el costo real sin subsidio exigiría cerca de USD 1,00 por viaje. Integrar buses eléctricos alimentadores en Ricaurte, Narancay, Sayausí y Terminal Sur define si tu pasaje y los impuestos municipales pagan servicio real o nueva deuda."
-locationLabel: Corredor Tranvía de Cuenca (Control Sur – Parque Industrial)
+citizenImpact: "Con tarifa electrónica de USD 0,35 (USD 0,30 multiviaje y USD 1,00 ocasional), sostener el tranvía sin subir el subsidio requiere unir Control Sur con la Terminal Sur en Narancay (a ~1 km) y barrios con buses eléctricos hoy, dejando la extensión de riel para cuando la demanda probada la financie."
+locationLabel: Corredor Tranvía de Cuenca (Control Sur – Narancay / Parque Industrial)
 additionalSources:
   - name: Alcaldía de Cuenca · Crédito BDE–KfW USD 24,2M
     url: https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-firma-credito-por-hasta-usd-242-millones-para-programa-de-movilidad
@@ -48,22 +49,24 @@ additionalSources:
     url: https://elmercurio.com.ec/elecciones-seccionales-2027/2026/12/05/juan-cristobal-lloret-alcalde-cuenca-2/
   - name: La Voz del Tomebamba · Deuda por arbitrajes > USD 34M
     url: https://www.lavozdeltomebamba.com/2025/03/20/municipio-de-cuenca-aun-debe-pagar-mas-de-usd-34-millones-en-juicios-perdidos-por-el-tranvia/
-  - name: CAF · Crédito concesional CAF–KfW movilidad sostenible
-    url: https://www.caf.com/es/actualidad/noticias/caf-y-kfw-suscriben-una-linea-de-credito-por-eur-140-millones-para-promover-la-movilidad-urbana-sostenible/
+  - name: Metro de Quito · Afluencia y operación Estación Quitumbe
+    url: https://metrodequito.gob.ec/
 tags:
   - tranvia
   - cuenca
   - movilidad
   - buses-electricos
+  - terminal-sur
+  - quitumbe
   - investigacion
   - azuay
 featured: true
-readingMinutes: 9
+readingMinutes: 10
 ---
 
 Cuenca vuelve a discutir el futuro de su columna vertebral de transporte público, pero la conversación política corre el riesgo de adelantarse a la calculadora fiscal. Con más de seis años de operación comercial desde 2020, el **Tranvía de Cuenca** ha evitado congestión en el Centro Histórico y moviliza a decenas de miles de ciudadanos cada semana, pero sigue atrapado en dos tensiones estructurales: **una brecha diaria de entre 12.000 y 13.000 pasajeros para alcanzar su punto de equilibrio** y **más de USD 34 millones en pasivos por laudos arbitrales** heredados de su construcción.
 
-Mientras el alcalde electo para el período 2027–2031, **Juan Cristóbal Lloret Valdivieso**, pone sobre la mesa estudiar la extensión de los rieles hacia Ricaurte y Las Cholas de Piedra en el norte y hacia el proyectado Terminal Terrestre Sur, los números comparados de infraestructura y las líneas de crédito ya firmadas por la ciudad apuntan en otra dirección. Este análisis de datos de **Cholofino Noticias** cruza cifras municipales, reportes técnicos locales y benchmarks latinoamericanos para responder una pregunta concreta que afecta el bolsillo de cada cuencano: **¿conviene endeudarse en kilómetros nuevos de vía férrea o desplegar una red de buses eléctricos alimentadores con integración tarifaria?**
+Mientras el alcalde electo para el período 2027–2031, **Juan Cristóbal Lloret Valdivieso**, pone sobre la mesa estudiar la extensión de los rieles hacia Ricaurte y Las Cholas de Piedra en el norte y hacia el proyectado Terminal Terrestre Sur, los números comparados de infraestructura y la experiencia del **Metro de Quito** apuntan a una distinción crucial. No se trata solo de decir "sí" o "no" a ampliar el tranvía, sino de responder **qué tramo puede funcionar como motor real de pasajeros —y en qué orden— sin quebrar el presupuesto municipal**: **¿endeudarse en una mega-extensión simultánea sin demanda probada o activar primero un corredor de buses eléctricos alimentadores y reservar una ampliación férrea quirúrgica de ~1 kilómetro hacia la Terminal Sur al estilo de la Estación Quitumbe?**
 
 ## 1. Diagnóstico financiero y operativo: la factura real del corredor actual
 
@@ -160,9 +163,61 @@ La conclusión presupuestaria es contundente. Un estudio académico de la **Univ
 
 Más importante aún: **el dinero verde para alimentadores ya está encaminado, pero no para ampliar vía férrea**. La Alcaldía de Cuenca firmó con el **Banco de Desarrollo del Ecuador (BDE)** un paquete de financiamiento de hasta **USD 24,27 millones** (*Programa de Movilidad Urbana Sostenible*), que incluye cerca de **USD 10 millones no reembolsables** provenientes de un canje de deuda con el banco alemán **KfW**, enfocado precisamente en electrificación del transporte público, ciclovías (20 km) y estaciones de bicicleta pública. A nivel regional, **CAF** y KfW mantienen además una línea de **EUR 140 millones** dirigida a movilidad urbana sostenible.
 
-## 5. Comparativa de escenarios 2027–2035 para Cuenca
+## 5. El "efecto Quitumbe" en Cuenca: por qué la Terminal Sur (a ~1 km) es la única ampliación viable por fases
 
-Al proyectar los próximos ocho años de política pública en movilidad, Cuenca no enfrenta un debate binario ("dejar morir al tranvía" vs. "extender rieles"), sino tres trayectorias fiscales y operativas concretas:
+Descartar una mega-extensión simultánea de decenas de millones hacia el norte y el sur no significa cerrar la puerta a **toda** ampliación futura del Tranvía. Cuando se observa cómo sobreviven financieramente los sistemas férreos en Ecuador, emerge una excepción estratégica clara en el extremo sur de Cuenca: **conectar Control Sur con la proyectada Terminal Terrestre Sur en Narancay**, un complejo de alrededor de **27.000 metros cuadrados** ubicado en el terreno de la ex plataforma itinerante municipal, a **aproximadamente 1 kilómetro de distancia** de la actual última estación tranviaria.
+
+El mejor benchmark ecuatoriano está en el **Metro de Quito** y su **Estación Quitumbe**. Según boletines estadísticos oficiales de la Empresa Pública Metropolitana Metro de Quito, Quitumbe funciona como intercambiador directo entre la terminal terrestre interprovincial, las rutas urbanas y parroquiales de buses alimentadores del sur y la línea férrea subterránea. El resultado es contundente:
+
+- **Concentración de demanda en un solo nodo:** Por sí sola, la Estación Quitumbe suele aportar entre el **14% y el 19% del total de viajes iniciados** en todo el Metro de Quito, compitiendo cada mes como la estación de mayor afluencia del sistema.
+- **El sur sostiene casi la mitad de la red:** Gracias a esa convergencia física y tarifaria entre terminal interprovincial y alimentadores de parroquias del sur (Guamaní, Chillogallo, Turubamba y valles circundantes), alrededor del **46% al 48% de los usuarios totales del Metro de Quito** abordan desde el sur de la capital.
+
+Trasladar esa lección a Cuenca convierte a la **Terminal Terrestre Sur** en una **gran alimentadora natural del Tranvía**, capaz de inyectar miles de pasajeros diarios provenientes de cantones del Azuay (Girón, Santa Isabel, San Fernando, Nabón, Ponce Enríquez), Loja, El Oro y parroquias del sur cuencano (Baños, Tarqui, Victoria del Portete, Narancay). Sin embargo, para que ese enlace sea realizable hoy y no termine en otro litigio multimillonario, **Cholofino Noticias** propone ejecutarlo en **dos fases condicionadas**:
+
+1. **Fase 1 (2027–2028 · Inmediata, con USD 6–10 millones del crédito BDE–KfW):** Desplegar desde el día uno de operación de la Terminal Sur **lanzaderas eléctricas exclusivas de alta frecuencia** (cada 3 a 5 minutos) cubriendo el **~1 kilómetro** entre el andén de la Terminal en Narancay y la estación **Control Sur**, integradas con **tarjeta única** sin recargo de transbordo y acompañadas de buses eléctricos alimentadores hacia Baños, Narancay, Sayausí y Ricaurte. Esto conecta el nodo inmediatamente en 12 a 24 meses, a menos de la mitad del costo de un solo kilómetro de riel.
+2. **Fase 2 (2029–2032 · Extensión férrea quirúrgica de ~1 km, ~USD 20–25 millones condicionada a KPIs):** Solo si durante la Fase 1 la Terminal Sur y su red alimentadora demuestran en campo un flujo sostenido de transbordo (por ejemplo, **más de 6.000 a 8.000 viajes diarios vinculados al nodo sur** y una demanda global del tranvía acercándose o superando los **40.000 pasajeros al día**), justificaría extender **únicamente ese kilómetro decisivo** de riel desde Control Sur hasta la puerta misma de la Terminal Terrestre Sur con crédito concesional internacional (como las líneas verdes de [CAF y KfW](https://www.caf.com/es/actualidad/noticias/caf-y-kfw-suscriben-una-linea-de-credito-por-eur-140-millones-para-promover-la-movilidad-urbana-sostenible/)).
+
+<figure class="data-chart" role="img" aria-label="Diagrama de estrategia en dos fases inspirado en la Estación Quitumbe para conectar Control Sur con la Terminal Terrestre Sur de Cuenca">
+<svg viewBox="0 0 720 264" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)" style="color: var(--ink);">
+<text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 3 · El "efecto Quitumbe" en Cuenca: hoja de ruta en 2 fases (Terminal Sur)</text>
+<text x="16" y="42" font-size="11" fill="var(--muted)">Cómo transformar la Terminal Terrestre Sur (Narancay, ~1 km de Control Sur) en un nodo alimentador rentable</text>
+<rect x="16" y="58" width="218" height="172" rx="10" fill="rgba(148,163,184,0.12)" stroke="var(--border)" />
+<text x="28" y="80" font-size="11.5" font-weight="700" fill="currentColor">Referencia · Quitumbe (Quito)</text>
+<text x="28" y="102" font-size="10.5" fill="var(--muted)">Aporta 14%–19% de los viajes</text>
+<text x="28" y="118" font-size="10.5" fill="var(--muted)">totales del Metro de Quito.</text>
+<text x="28" y="140" font-size="10.5" fill="var(--muted)">El sur genera 46%–48% de la</text>
+<text x="28" y="156" font-size="10.5" fill="var(--muted)">demanda al unir terminal + bus.</text>
+<text x="28" y="178" font-size="10.5" fill="currentColor">Clave: el bus alimenta al riel,</text>
+<text x="28" y="194" font-size="10.5" fill="currentColor">no compite en paralelo.</text>
+<text x="28" y="218" font-size="10.5" font-weight="700" fill="var(--amber)">Modelo intermodal probado</text>
+<rect x="251" y="58" width="218" height="172" rx="10" fill="rgba(13,148,136,0.12)" stroke="#0d9488" stroke-width="1.5" />
+<text x="263" y="80" font-size="11.5" font-weight="700" fill="#0d9488">Fase 1 · 2027–2028 (Inmediata)</text>
+<text x="263" y="102" font-size="10.5" fill="currentColor">CAPEX: USD 6–10M (BDE–KfW)</text>
+<text x="263" y="118" font-size="10.5" fill="currentColor">Lanzaderas eléctricas (~1 km):</text>
+<text x="263" y="134" font-size="10.5" fill="currentColor">Terminal Sur ↔ Control Sur.</text>
+<text x="263" y="156" font-size="10.5" fill="currentColor">Alimentadores en Baños, Tarqui,</text>
+<text x="263" y="172" font-size="10.5" fill="currentColor">Narancay + Tarjeta Única.</text>
+<text x="263" y="194" font-size="10.5" fill="var(--muted)">Valida demanda sin deuda férrea.</text>
+<text x="263" y="218" font-size="10.5" font-weight="700" fill="#0d9488">Empuja rumbo a 40.000/día</text>
+<rect x="486" y="58" width="218" height="172" rx="10" fill="rgba(37,99,235,0.10)" stroke="#3b82f6" stroke-width="1.3" />
+<text x="498" y="80" font-size="11.5" font-weight="700" fill="#3b82f6">Fase 2 · 2029–2032 (Por KPIs)</text>
+<text x="498" y="102" font-size="10.5" fill="currentColor">CAPEX: ~USD 20–25M concesional</text>
+<text x="498" y="118" font-size="10.5" fill="currentColor">Condición: superar meta en Fase 1</text>
+<text x="498" y="134" font-size="10.5" fill="currentColor">(&gt;6.000–8.000 transbordos/día).</text>
+<text x="498" y="156" font-size="10.5" fill="currentColor">Extiende ~1 km de riel hasta el</text>
+<text x="498" y="172" font-size="10.5" fill="currentColor">andén de la Terminal Sur.</text>
+<text x="498" y="194" font-size="10.5" fill="var(--muted)">Cero bus puente en la conexión.</text>
+<text x="498" y="218" font-size="10.5" font-weight="700" fill="#3b82f6">Consolida el "Quitumbe del Austro"</text>
+<text x="16" y="252" font-size="10" fill="var(--muted)">Fuente: Análisis propio Cholofino con boletines Metro de Quito, Alcaldía de Cuenca (Narancay 27.000 m²) y línea BDE–KfW.</text>
+</svg>
+<figcaption>A diferencia de prometer varios kilómetros nuevos sin estudios, conectar Control Sur con Narancay mediante buses eléctricos hoy y extender solo 1 km de riel tras validar demanda replica el éxito de Quitumbe sin asfixiar las finanzas municipales.</figcaption>
+</figure>
+
+**La salvedad técnica que Cuenca no puede pasar por alto:** incluso ese kilómetro único entre Control Sur y Narancay exige resolver tres nudos críticos antes de colocar un solo riel en Fase 2: **(a)** la ingeniería de cruce sobre la intersección vial de **Control Sur / Panamericana Sur** (para evitar congestión o choques en superficie), **(b)** la reorganización de las líneas de buses convencionales que hoy operan en paralelo hacia el Centro Histórico (si el bus sigue yendo paralelo, el pasajero de la Terminal Sur no se sube al tranvía), y **(c)** estudios definitivos de suelo y expropiaciones para que no se repitan los fallos arbitrales de la obra original.
+
+## 6. Comparativa de escenarios 2027–2035 para Cuenca
+
+Al proyectar los próximos ocho años de política pública en movilidad, Cuenca no enfrenta un debate binario ("dejar morir al tranvía" vs. "extender rieles sin límite"), sino tres trayectorias fiscales y operativas concretas:
 
 <div class="table-scroll">
   <table>
@@ -170,73 +225,73 @@ Al proyectar los próximos ocho años de política pública en movilidad, Cuenca
       <tr>
         <th>Criterio técnico / fiscal</th>
         <th>Escenario A · Conservador (sin cambios)</th>
-        <th>Escenario B · Alimentadores + Tarjeta Única (Recomendado)</th>
-        <th>Escenario C · Extensión ferroviaria (Norte + Sur)</th>
+        <th>Escenario B · Híbrido "Quitumbe" por fases (Recomendado)</th>
+        <th>Escenario C · Mega-extensión simultánea (Norte + Sur)</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Inversión inicial (CAPEX)</strong></td>
         <td>Mínima (mantenimiento anual de vía y flota).</td>
-        <td><strong>USD 6–10 millones</strong> (20–30 buses eléctricos + carga rápida + software de recaudo), apalancable en el crédito BDE–KfW de USD 24,27M.</td>
-        <td><strong>USD 60–90 millones+</strong> estimados (3 a 4 km adicionales de vía, catenaria, subestaciones, señalización y expropiaciones).</td>
+        <td><strong>Fase 1: USD 6–10M</strong> (20–30 buses eléctricos + lanzaderas Terminal Sur + tarjeta única, vía BDE–KfW). <strong>Fase 2 opcional:</strong> ~USD 20–25M por 1 km férreo a Narancay.</td>
+        <td><strong>USD 60–90 millones+</strong> estimados (3 a 4 km adicionales en ambos extremos, catenaria, subestaciones y expropiaciones).</td>
       </tr>
       <tr>
         <td><strong>Plazo de entrada en servicio</strong></td>
         <td>Inmediato (statu quo).</td>
-        <td><strong>12 a 24 meses</strong> (compra escalonada de unidades y rediseño de rutas alimentadoras).</td>
+        <td><strong>12 a 24 meses (Fase 1)</strong> con operación intermodal inmediata; 2029–2032 para el tramo corto férreo si cumple KPIs.</td>
         <td><strong>4 a 7 años</strong> (factibilidad, financiamiento internacional, licitación y obra civil).</td>
       </tr>
       <tr>
         <td><strong>Demanda estimada al 2030</strong></td>
         <td>~29.000 – 30.000 pasajeros/día (sigue bajo el equilibrio).</td>
-        <td><strong>36.000 – 43.000 pasajeros/día</strong> al conectar barrios periféricos sin doble pasaje.</td>
-        <td>Incierta: capta polos puntuales (Ricaurte / Terminal Sur) tras años de congestión en obra.</td>
+        <td><strong>38.000 – 45.000 pasajeros/día</strong> al convertir la Terminal Sur en nodo captador ("efecto Quitumbe") y conectar parroquias sin doble pasaje.</td>
+        <td>Incierta: capta polos puntuales tras años de congestión en obra, sin resolver la alimentación parroquial.</td>
       </tr>
       <tr>
         <td><strong>Impacto fiscal y riesgo</strong></td>
         <td>Subsidio fijo (~USD 1,5M/año) + deuda arbitral sigue pesando.</td>
-        <td><strong>Bajo riesgo fiscal:</strong> usa líneas concesionales existentes y reduce déficit relativo al subir la ocupación.</td>
-        <td><strong>Riesgo alto:</strong> nueva deuda a tasas de mercado, posibles retrasos y riesgo de nuevos arbitrajes.</td>
+        <td><strong>Riesgo controlado:</strong> prueba la demanda real del sur con buses antes de comprometer 1 km de riel y reduce el déficit relativo.</td>
+        <td><strong>Riesgo alto:</strong> nueva deuda a tasas de mercado, sobrecostos por obra simultánea y riesgo de nuevos arbitrajes.</td>
       </tr>
       <tr>
         <td><strong>Flexibilidad territorial</strong></td>
         <td>Baja (solo eje central de 10,7 km).</td>
-        <td><strong>Alta:</strong> llega a Sayausí, Ricaurte, Narancay, Baños, Totoracocha y Terminal Sur ajustando rutas según demanda.</td>
-        <td>Rígida: limitada estrictamente al trazado fijo de rieles.</td>
+        <td><strong>Máxima:</strong> alimenta Sayausí, Ricaurte, Baños, Totoracocha y Terminal Sur hoy, y suma riel directo al gran hub interprovincial del sur después.</td>
+        <td>Rígida: limitada estrictamente al trazado fijo de rieles sin cobertura capilar barrial.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
 <figure class="data-chart" role="img" aria-label="Proyección comparativa de carga de inversión y alcance ciudadano entre escenarios hacia 2035">
-<svg viewBox="0 0 720 224" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)" style="color: var(--ink);">
-<text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 3 · Relación costo–impacto de los 3 escenarios (2027–2035)</text>
-<text x="16" y="42" font-size="11" fill="var(--muted)">Comparativa de gasto estimado vs. barrios atendidos e impacto en la ocupación del tranvía</text>
-<rect x="16" y="60" width="218" height="122" rx="10" fill="rgba(148,163,184,0.12)" stroke="var(--border)" />
+<svg viewBox="0 0 720 228" xmlns="http://www.w3.org/2000/svg" font-family="var(--font-sans)" style="color: var(--ink);">
+<text x="16" y="24" font-size="14" font-weight="700" fill="currentColor">Benchmark 4 · Relación costo–impacto de los 3 escenarios (2027–2035)</text>
+<text x="16" y="42" font-size="11" fill="var(--muted)">Comparativa de gasto estimado vs. estrategia híbrida en Terminal Sur y ocupación del tranvía</text>
+<rect x="16" y="60" width="218" height="126" rx="10" fill="rgba(148,163,184,0.12)" stroke="var(--border)" />
 <text x="30" y="84" font-size="12" font-weight="700" fill="currentColor">A · Conservador</text>
 <text x="30" y="106" font-size="11" fill="var(--muted)">CAPEX: Mínimo</text>
 <text x="30" y="124" font-size="11" fill="var(--muted)">Subsidio: ~USD 1,5M/año fijo</text>
 <text x="30" y="142" font-size="11" fill="var(--muted)">Equilibrio: ~2045 (al 2% anual)</text>
-<text x="30" y="166" font-size="11" font-weight="700" fill="var(--muted)">Cobertura estancada</text>
-<rect x="250" y="60" width="220" height="122" rx="10" fill="rgba(13,148,136,0.12)" stroke="#0d9488" stroke-width="1.5" />
-<text x="264" y="84" font-size="12" font-weight="700" fill="#0d9488">B · Alimentadores + Tarjeta</text>
-<text x="264" y="106" font-size="11" fill="currentColor">CAPEX: ~USD 6–10M (BDE–KfW)</text>
-<text x="264" y="124" font-size="11" fill="currentColor">Plazo: 1–2 años</text>
-<text x="264" y="142" font-size="11" fill="currentColor">Meta 40.000/día: Alcanzable</text>
-<text x="264" y="166" font-size="11" font-weight="700" fill="#0d9488">Mejor retorno por cada dólar</text>
-<rect x="486" y="60" width="218" height="122" rx="10" fill="rgba(220,38,38,0.10)" stroke="var(--accent)" stroke-width="1.2" />
-<text x="500" y="84" font-size="12" font-weight="700" fill="var(--accent)">C · Extender Rieles</text>
-<text x="500" y="106" font-size="11" fill="currentColor">CAPEX: USD 60–90M+</text>
-<text x="500" y="124" font-size="11" fill="currentColor">Plazo: 4–7 años</text>
-<text x="500" y="142" font-size="11" fill="currentColor">Riesgo: Nueva deuda y obras</text>
-<text x="500" y="166" font-size="11" font-weight="700" fill="var(--accent)">Solo viable tras integrar buses</text>
-<text x="16" y="208" font-size="10" fill="var(--muted)">Fuente: Síntesis comparativa Cholofino Noticias sobre costos unitarios LatAm, plan PIMSC y línea BDE–KfW.</text>
+<text x="30" y="168" font-size="11" font-weight="700" fill="var(--muted)">Cobertura estancada</text>
+<rect x="250" y="60" width="220" height="126" rx="10" fill="rgba(13,148,136,0.12)" stroke="#0d9488" stroke-width="1.5" />
+<text x="264" y="84" font-size="12" font-weight="700" fill="#0d9488">B · Híbrido "Quitumbe"</text>
+<text x="264" y="106" font-size="11" fill="currentColor">Fase 1: USD 6–10M (1–2 años)</text>
+<text x="264" y="124" font-size="11" fill="currentColor">Fase 2: +1 km Terminal Sur</text>
+<text x="264" y="142" font-size="11" fill="currentColor">Solo si supera KPIs de demanda</text>
+<text x="264" y="168" font-size="11" font-weight="700" fill="#0d9488">Gradual, viable y sin sobredeuda</text>
+<rect x="486" y="60" width="218" height="126" rx="10" fill="rgba(220,38,38,0.10)" stroke="var(--accent)" stroke-width="1.2" />
+<text x="500" y="84" font-size="12" font-weight="700" fill="var(--accent)">C · Mega-extensión</text>
+<text x="500" y="106" font-size="11" fill="currentColor">CAPEX: USD 60–90M+ de golpe</text>
+<text x="500" y="124" font-size="11" fill="currentColor">Plazo: 4–7 años sin estudios</text>
+<text x="500" y="142" font-size="11" fill="currentColor">Riesgo: Deuda y arbitrajes</text>
+<text x="500" y="168" font-size="11" font-weight="700" fill="var(--accent)">Desproporcionado sin integrar</text>
+<text x="16" y="212" font-size="10" fill="var(--muted)">Fuente: Síntesis comparativa Cholofino Noticias sobre costos unitarios LatAm, Quitumbe (Quito) y línea BDE–KfW.</text>
 </svg>
-<figcaption>Desplegar buses eléctricos alimentadores convierte las paradas existentes del tranvía en nodos de conexión sin esperar cinco años ni multiplicar la deuda pública.</figcaption>
+<figcaption>El modelo híbrido por fases convierte primero a la Terminal Sur en un polo alimentador con buses eléctricos y deja la extensión corta de ~1 km de riel sujeta a resultados medibles.</figcaption>
 </figure>
 
-## 6. Transparencia editorial: qué información falta que el Municipio publique
+## 7. Transparencia editorial: qué información falta que el Municipio publique
 
 Para que el debate en Cuenca pase del discurso de campaña a decisiones auditables, todavía existen cuatro vacíos documentales que las autoridades salientes y entrantes deberían hacer públicos antes de aprobar cualquier trazado ferroviario nuevo:
 
@@ -251,9 +306,9 @@ Para que el debate en Cuenca pase del discurso de campaña a decisiones auditabl
     </thead>
     <tbody>
       <tr>
-        <td><strong>Presupuesto detallado de las 3 paradas nuevas</strong> (Ricaurte, Las Cholas, Terminal Sur)</td>
-        <td><strong>No publicado.</strong> Solo existe mención de perfil preliminar sin cifra oficial por kilómetro.</td>
-        <td>Impide saber si costará USD 60 millones o más de USD 100 millones y qué obras barriales dejarían de ejecutarse.</td>
+        <td><strong>Presupuesto separado por tramo</strong> (tramo corto ~1 km a Terminal Sur vs. extensión norte a Ricaurte/Las Cholas)</td>
+        <td><strong>No publicado.</strong> Solo existe mención de perfil preliminar sin desglose oficial por kilómetro ni ingeniería de cruce en Panamericana Sur.</td>
+        <td>Permite evaluar por separado un tramo quirúrgico a Terminal Sur (~USD 20–25M) frente a prometer una mega-obra de USD 60–100M.</td>
       </tr>
       <tr>
         <td><strong>Fuente de financiamiento y tasa estimada</strong></td>
@@ -261,21 +316,21 @@ Para que el debate en Cuenca pase del discurso de campaña a decisiones auditabl
         <td>A diferencia del crédito francés inicial al 0%, un préstamo comercial o SOFR dispara el costo anual de intereses.</td>
       </tr>
       <tr>
-        <td><strong>Desglose de demanda por estación y reordenamiento de buses</strong></td>
-        <td>Se conoce el total diario (~27.500), no la matriz origen–destino ni las rutas exactas a reestructurar.</td>
-        <td>Sin eliminar rutas de buses que compiten en paralelo, alargar rieles solo traslada el déficit a otro tramo.</td>
+        <td><strong>Matriz origen–destino en Narancay y reordenamiento de buses</strong></td>
+        <td>Se conoce el total diario (~27.500), no cuántos pasajeros proyectados de la Terminal Sur cruzarán hacia el tranvía ni qué líneas urbanas se reestructurarán.</td>
+        <td>Sin eliminar rutas paralelas ni fijar tarjeta única, ni las lanzaderas eléctricas ni 1 km adicional de riel logran el efecto Quitumbe.</td>
       </tr>
       <tr>
         <td><strong>Calendario completo de pago de laudos y pasivos</strong></td>
         <td>Se conocen montos globales (>USD 34M) y pagos parciales, no el cronograma auditado hasta saldo cero.</td>
-        <td>Define cuánto margen real queda en el presupuesto de movilidad de Cuenca para 2027–2031.</td>
+        <td>Define cuánto margen real queda en el presupuesto de movilidad de Cuenca para cofinanciar la Fase 1 y evaluar la Fase 2.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-## Conclusión: integrar primero, ampliar después (solo si los números cierran)
+## Conclusión: integrar primero, activar Terminal Sur y ampliar solo donde cierre la caja
 
-Los datos revisados conducen a un veredicto técnico claro: **Cuenca no necesita destruir ni abandonar su tranvía, pero tampoco debería endeudarse en kilómetros nuevos de vía férrea antes de hacer funcionar la línea actual como una red integrada**. La inversión de más de USD 270 millones ya está enterrada; protegerla exige subir la pasajería de `27.500` a más de `40.000` usuarios diarios mediante **alimentadores eléctricos en parroquias y barrios periféricos**, **reordenamiento real de las rutas urbanas de bus** (para que alimenten y no compitan en paralelo) y **una tarjeta única de pago** sin penalización por transbordo.
+Los datos revisados conducen a una síntesis práctica y realizable para Cuenca: **el rechazo técnico a prometer kilómetros de riel sin estudios ni dinero no invalida que exista una ampliación puntual con sentido estratégico**. La inversión de más de USD 270 millones en el eje actual exige subir la pasajería de `27.500` a más de `40.000` usuarios diarios mediante **buses eléctricos alimentadores en barrios y parroquias**, **reordenamiento real de líneas urbanas que hoy compiten en paralelo** y **tarjeta única** sin doble pasaje.
 
-Si en el futuro el Terminal Terrestre Sur y el corredor norte alcanzan una saturación verificada que el alimentador eléctrico no logre cubrir, habrá base técnica real para evaluar una extensión ferroviaria acotada. Hacerlo hoy al revés —prometer rieles sin estudios definitivos, sin recaudo integrado y con más de USD 34 millones en arbitrajes abiertos— repetiría la misma ecuación que hoy mantiene al sistema dependiendo del subsidio municipal.
+En ese esquema, la **Terminal Terrestre Sur en Narancay (a ~1 km de Control Sur)** es el mejor candidato de la ciudad para replicar el **"efecto Quitumbe"** del Metro de Quito: arrancar en **Fase 1** con lanzaderas eléctricas rápidas y exclusivas conectando terminal, parroquias del sur y tranvía desde el primer día; y solo en **Fase 2**, cuando los registros diarios de transbordo confirmen la demanda y exista crédito concesional verde, evaluar la extensión quirúrgica de ese último kilómetro de vía férrea hasta la puerta de la terminal. Es la diferencia entre gobernar con calculadora intermodal o repetir la historia de promesas y laudos arbitrales.
