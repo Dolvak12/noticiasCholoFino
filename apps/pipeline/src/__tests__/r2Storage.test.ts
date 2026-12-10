@@ -242,5 +242,70 @@ describe('T7 · Cloudflare R2 Media Offload Storage', () => {
   it('allows HTTPS audio assets in vercel.json CSP media-src directive', () => {
     const vercelRaw = readFileSync(resolve(REPO_ROOT, 'vercel.json'), 'utf-8');
     assert.ok(vercelRaw.includes("media-src 'self' blob: data: https:;"));
+    assert.ok(vercelRaw.includes('https://m.facebook.com'));
+  });
+
+  it('uploads MP4 Reel to R2 videos/ and preserves the local MP4 file for Facebook Outbox', async () => {
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'cholofino-r2-vid-'));
+    const origFetch = globalThis.fetch;
+    try {
+      const webPublicDir = resolve(tmpRoot, 'apps/web/public');
+      const newsDir = resolve(webPublicDir, 'images/news');
+      const videosDir = resolve(tmpRoot, 'apps/pipeline/out/videos');
+      mkdirSync(newsDir, { recursive: true });
+      mkdirSync(videosDir, { recursive: true });
+
+      const coverAbs = resolve(newsDir, 'reel1-cover.webp');
+      const fbAbs = resolve(newsDir, 'reel1-fb.jpg');
+      const videoAbs = resolve(videosDir, 'reel1.mp4');
+      writeFileSync(coverAbs, Buffer.from('cover'));
+      writeFileSync(fbAbs, Buffer.from('fb'));
+      writeFileSync(videoAbs, Buffer.from('fake-mp4-bytes'));
+
+      const requests: Array<{ url: string; method: string; contentType?: string }> = [];
+      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+        const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+        const headers = (init?.headers || {}) as Record<string, string>;
+        requests.push({
+          url,
+          method: init?.method || 'GET',
+          contentType: headers['Content-Type'] ?? headers['content-type'],
+        });
+        return new Response('', { status: 200 });
+      }) as typeof fetch;
+
+      await withR2Env(
+        {
+          R2_ENDPOINT: 'https://acc.r2.cloudflarestorage.com',
+          R2_BUCKET: 'cholofino-media',
+          R2_ACCESS_KEY_ID: 'key_id',
+          R2_SECRET_ACCESS_KEY: 'secret_key',
+          R2_PUBLIC_BASE_URL: 'https://pub-test.r2.dev',
+        },
+        async () => {
+          const out = await offloadArticleMediaToR2({
+            repoRoot: tmpRoot,
+            webPublicDir,
+            webCoverAbsolutePath: coverAbs,
+            webCoverRelativePath: '/images/news/reel1-cover.webp',
+            webCoverSmAbsolutePath: resolve(newsDir, 'reel1-cover-sm.webp'),
+            webCoverSmRelativePath: '/images/news/reel1-cover-sm.webp',
+            fbCardAbsolutePath: fbAbs,
+            fbCardRelativePath: '/images/news/reel1-fb.jpg',
+            storyCardAbsolutePath: resolve(newsDir, 'reel1-story.jpg'),
+            storyCardRelativePath: '/images/news/reel1-story.jpg',
+            videoAbsolutePath: videoAbs,
+          });
+
+          assert.equal(out.nativeVideoUrl, 'https://pub-test.r2.dev/videos/reel1.mp4');
+          assert.equal(existsSync(videoAbs), true, 'MP4 local no debe borrarse porque Outbox FB lo necesita');
+          const vidPut = requests.find((r) => r.method === 'PUT' && r.url.endsWith('/videos/reel1.mp4'));
+          assert.equal(vidPut?.contentType, 'video/mp4');
+        }
+      );
+    } finally {
+      globalThis.fetch = origFetch;
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
   });
 });

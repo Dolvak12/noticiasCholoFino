@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { parseFacebookVideoUrl } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from '../config/sources.js';
 import { isCuencaAzuayCriticalBreakingCluster } from '../ingest/enricher.js';
 import {
@@ -429,5 +430,16 @@ print(json.dumps(mod.parse_vtt_segments(vtt)))`,
     const robotsSrc = readFileSync(resolve(PIPELINE_ROOT, '../web/src/pages/robots.txt.ts'), 'utf-8');
     assert.ok(robotsSrc.includes("'Bytespider'") && robotsSrc.includes("'YandexBot'") && robotsSrc.includes("'Baiduspider'"));
     assert.ok(robotsSrc.includes('Googlebot-News') && robotsSrc.includes('facebookexternalhit'));
+
+    const parsedReel = parseFacebookVideoUrl('https://www.facebook.com/reel/1655135948825072/');
+    assert.ok(parsedReel && parsedReel.isReel);
+    assert.ok(parsedReel.embedUrl.includes('width=360&height=640'));
+
+    const embedSrc = readFileSync(
+      resolve(PIPELINE_ROOT, '../web/src/components/FacebookVideoEmbed.astro'),
+      'utf-8'
+    );
+    assert.ok(embedSrc.includes('nativeVideoUrl') && embedSrc.includes('<video'));
+    assert.ok(embedSrc.includes('Ver Reel directo en Facebook'));
   });
 });

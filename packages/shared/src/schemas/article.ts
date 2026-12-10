@@ -139,6 +139,13 @@ export const ArticleFrontmatterSchema = z.object({
       message: 'facebookVideoUrl debe apuntar a un dominio oficial de Facebook (facebook.com / fb.watch)',
     })
     .optional(),
+  nativeVideoUrl: z
+    .string()
+    .url()
+    .refine((v) => v.startsWith('https://'), {
+      message: 'nativeVideoUrl debe ser una URL HTTPS segura',
+    })
+    .optional(),
   videoPublished: z.boolean().optional(),
   fbPublished: z.boolean().optional(),
   fbPostId: z.string().min(3).max(120).optional(),

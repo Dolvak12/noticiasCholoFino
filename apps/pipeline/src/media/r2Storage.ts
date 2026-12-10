@@ -28,6 +28,7 @@ export interface OffloadArticleMediaInput {
   storyCardAbsolutePath: string;
   mapImageRelativePath?: string;
   audioUrl?: string;
+  videoAbsolutePath?: string;
   dryRun?: boolean;
 }
 
@@ -38,6 +39,7 @@ export interface OffloadArticleMediaResult {
   storyCardImage: string;
   mapImage?: string;
   audioUrl?: string;
+  nativeVideoUrl?: string;
   fbCardLocalPath: string;
   storyCardLocalPath: string;
   uploadedCount: number;
@@ -265,7 +267,40 @@ async function uploadAndCleanupLocalAsset(
 }
 
 /**
- * Offloads newly generated article images and audio MP3 to Cloudflare R2
+ * Uploads an article MP4 Reel to Cloudflare R2 (`videos/<file>.mp4`) if R2 is configured
+ * and publicly accessible, preserving the local file so Facebook Outbox can upload it too.
+ */
+export async function uploadVideoToR2IfConfigured(
+  videoAbsolutePath?: string,
+  dryRun = false
+): Promise<string | undefined> {
+  if (dryRun || !videoAbsolutePath || !existsSync(videoAbsolutePath) || !isR2Configured()) {
+    return undefined;
+  }
+  try {
+    const videoBuf = readFileSync(videoAbsolutePath);
+    const videoUrl = await uploadBufferToR2(
+      videoBuf,
+      `videos/${basename(videoAbsolutePath)}`,
+      'video/mp4'
+    );
+    if (!videoUrl) return undefined;
+    const probe = await verifyPublicR2Url(videoUrl);
+    if (!probe.ok) {
+      console.warn(
+        `[R2] Video MP4 no accesible públicamente (HTTP ${probe.status}); usando respaldo Facebook.`
+      );
+      return undefined;
+    }
+    return videoUrl;
+  } catch (err) {
+    console.warn(`[R2] Error subiendo video MP4 (${(err as Error).message}); usando respaldo.`);
+    return undefined;
+  }
+}
+
+/**
+ * Offloads newly generated article images, audio MP3, and optional MP4 video to Cloudflare R2
  * while staging copies for Facebook Outbox inside `apps/pipeline/out/r2-staged/` (gitignored).
  */
 export async function offloadArticleMediaToR2(
@@ -372,6 +407,14 @@ export async function offloadArticleMediaToR2(
     );
     if (audioUp.publicUrl) {
       defaultOut.audioUrl = audioUp.publicUrl;
+      uploadedCount++;
+    }
+  }
+
+  if (input.videoAbsolutePath) {
+    const nativeVideoUrl = await uploadVideoToR2IfConfigured(input.videoAbsolutePath, input.dryRun);
+    if (nativeVideoUrl) {
+      defaultOut.nativeVideoUrl = nativeVideoUrl;
       uploadedCount++;
     }
   }

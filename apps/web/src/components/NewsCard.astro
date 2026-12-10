@@ -52,10 +52,10 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         <span class="font-semibold uppercase tracking-wider text-red-300">{categoryLabel}</span>
         <span class="text-slate-400">·</span>
         <span class="text-slate-200">{article.zone}</span>
-        {article.facebookVideoUrl && (
+        {(article.nativeVideoUrl || article.facebookVideoUrl) && (
           <span class="inline-flex items-center gap-1 rounded bg-white/15 backdrop-blur-sm px-2 py-0.5 font-semibold text-white">
             <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Video FB
+            {article.nativeVideoUrl ? 'Reel' : 'Video FB'}
           </span>
         )}
         {article.audioUrl && (
@@ -196,10 +196,10 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         decoding="async"
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
       />
-      {article.facebookVideoUrl && (
+      {(article.nativeVideoUrl || article.facebookVideoUrl) && (
         <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-white">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          Video FB
+          {article.nativeVideoUrl ? 'Reel' : 'Video FB'}
         </span>
       )}
       {article.audioUrl && (

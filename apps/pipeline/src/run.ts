@@ -560,6 +560,7 @@ async function main() {
         storyCardAbsolutePath: media.storyCardAbsolutePath,
         mapImageRelativePath: visuals.mapImageRelativePath,
         audioUrl,
+        videoAbsolutePath: generatedVideoPath,
         dryRun: args.dryRun,
       });
 
@@ -590,6 +591,7 @@ async function main() {
         storyCardImage: offloadedMedia.storyCardImage,
         imageCredit: visuals.imageCredit,
         facebookVideoUrl,
+        nativeVideoUrl: offloadedMedia.nativeVideoUrl,
         videoPublished: videoPublishedSocial ? true : undefined,
         audioUrl: offloadedMedia.audioUrl,
         ...(youtubeIdFromLink(raw.link) ? { youtubeVideoId: youtubeIdFromLink(raw.link) } : {}),

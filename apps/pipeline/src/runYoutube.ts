@@ -20,6 +20,7 @@ import {
   type YoutubeVideoEntry,
 } from './ingest/youtubeRadar.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
+import { uploadVideoToR2IfConfigured } from './media/r2Storage.js';
 import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
 import { pingIndexNow, writeArticleMarkdown } from './publish/webPublisher.js';
@@ -350,6 +351,8 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     .slice(0, 3)
     .map((h) => ({ name: h.sourceName, url: h.link }));
 
+  const nativeVideoUrl = await uploadVideoToR2IfConfigured(generatedVideoPath);
+
   const frontmatter: ArticleFrontmatter = {
     id: hashUrl(target.link),
     slug,
@@ -376,6 +379,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     fbCardImage: media.fbCardRelativePath,
     imageCredit: visuals.imageCredit,
     facebookVideoUrl: fbVideoUrl,
+    ...(nativeVideoUrl ? { nativeVideoUrl } : {}),
     tags: parsed.tags,
     featured: false,
     readingMinutes: 2,

@@ -88,7 +88,8 @@ export function parseFacebookVideoUrl(rawUrl: string): ParsedFacebookVideo | nul
     if (!isVideo) return null;
 
     const canonicalUrl = u.toString();
-    const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(canonicalUrl)}&show_text=false&t=0`;
+    const sizeParams = isReel ? '&width=360&height=640' : '';
+    const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(canonicalUrl)}&show_text=false${sizeParams}&t=0`;
 
     return {
       canonicalUrl,

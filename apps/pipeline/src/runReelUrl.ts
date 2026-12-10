@@ -13,6 +13,7 @@ import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
+import { uploadVideoToR2IfConfigured } from './media/r2Storage.js';
 import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import { enqueueOutboxItem } from './publish/outbox.js';
@@ -263,6 +264,8 @@ async function main() {
     // Opcional
   }
 
+  const nativeVideoUrl = await uploadVideoToR2IfConfigured(generatedVideoPath);
+
   const frontmatter: ArticleFrontmatter = {
     id: hashUrl(`${sourceUrl}#${slug}`),
     slug,
@@ -286,6 +289,7 @@ async function main() {
     fbCardImage: media.fbCardRelativePath,
     storyCardImage: media.storyCardRelativePath,
     imageCredit: visuals.imageCredit,
+    ...(nativeVideoUrl ? { nativeVideoUrl } : {}),
     audioUrl,
     tags: rewritten.tags,
     featured: false,
