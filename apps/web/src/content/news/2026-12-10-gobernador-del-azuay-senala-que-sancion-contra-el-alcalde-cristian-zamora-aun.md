@@ -30,6 +30,8 @@ citizenImpact: Los habitantes de Cuenca deben mantenerse informados sobre los ca
 locationLabel: Cuenca, Azuay
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: Unsión TV Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122110856787564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun.mp3
 tags:
   - cuenca
