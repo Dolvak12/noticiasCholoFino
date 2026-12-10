@@ -21,11 +21,15 @@ describe('T21 · TTS Audio Player Single-Voice Lock & Sentence-Safe Truncation',
     assert.ok(cleaned.endsWith('.') || cleaned.endsWith('!'));
   });
 
-  it('uses valid Gemini TTS models with single-narrator directive in api/tts.ts', () => {
+  it('uses fast Gemini 2.5 Flash TTS without slow prompt wrappers, handles 429 cleanly, and validates WAV payload', () => {
     const apiSrc = readFileSync(resolve(REPO_ROOT, 'api/tts.ts'), 'utf-8');
     assert.equal(apiSrc.includes('gemini-3.8-flash-lite-tts'), false);
+    assert.equal(apiSrc.includes('gemini-2.5-pro-preview-tts'), false);
+    assert.equal(apiSrc.includes('Lee en voz alta'), false);
     assert.ok(apiSrc.includes('gemini-2.5-flash-preview-tts'));
-    assert.ok(apiSrc.includes('con un solo locutor'));
+    assert.ok(apiSrc.includes('parts: [{ text }]'));
+    assert.ok(apiSrc.includes('upstream.status === 429'));
+    assert.ok(apiSrc.includes('Retry-After'));
     assert.ok(apiSrc.includes('wavBuffer.length <= 44'));
   });
 

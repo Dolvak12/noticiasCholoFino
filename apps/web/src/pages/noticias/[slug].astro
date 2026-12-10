@@ -1106,7 +1106,7 @@ const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción 
 
           var tryLevel2Api = function () {
             if (mySeq !== requestSeq) return;
-            var payloadText = buildSpeechText(1750);
+            var payloadText = buildSpeechText(1250);
             activeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
             fetch('/api/tts/', {
               method: 'POST',

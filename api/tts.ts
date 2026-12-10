@@ -31,7 +31,7 @@ function wrapPcm16MonoAsWav(pcm: Buffer, sampleRate = 24000): Buffer {
   return Buffer.concat([header, pcm]);
 }
 
-export function cleanTtsInput(raw: string, maxChars = 1800): string {
+export function cleanTtsInput(raw: string, maxChars = 1300): string {
   const cleaned = String(raw || '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/https?:\/\/\S+/gi, '')
@@ -132,10 +132,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(400).json({ ok: false, error: 'Texto demasiado corto para locutar' });
   }
 
-  const promptText =
-    'Lee en voz alta el siguiente texto informativo en español de Ecuador con un solo locutor, tono periodístico claro y natural, sin agregar comentarios ni cambiar de voz:\n\n' +
-    text;
-  const models = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
+  let sawRateLimit = false;
+  const models = ['gemini-2.5-flash-preview-tts'];
   for (const model of models) {
     try {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
@@ -146,7 +144,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(25000),
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          contents: [{ role: 'user', parts: [{ text }] }],
           generationConfig: {
             responseModalities: ['AUDIO'],
             speechConfig: {
@@ -155,6 +153,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           },
         }),
       });
+      if (upstream.status === 429) {
+        sawRateLimit = true;
+        continue;
+      }
       if (!upstream.ok) continue;
 
       const json = (await upstream.json()) as {
@@ -183,6 +185,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     } catch {
       // Probar siguiente modelo TTS
     }
+  }
+
+  if (sawRateLimit) {
+    res.setHeader('Retry-After', '20');
+    return res.status(429).json({ ok: false, error: 'TTS rate limited' });
   }
 
   return res.status(502).json({ ok: false, error: 'TTS upstream unavailable' });
