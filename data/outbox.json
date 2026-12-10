@@ -1592,7 +1592,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-10T02:47:14.382Z",
+    "updatedAt": "2026-12-10T03:04:04.201Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1762,6 +1762,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T03:03:13.795Z",
-    "updatedAt": "2026-12-10T03:03:13.795Z"
+    "updatedAt": "2026-12-10T03:04:04.106Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
