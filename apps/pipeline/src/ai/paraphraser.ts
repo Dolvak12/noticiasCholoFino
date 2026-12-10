@@ -11,6 +11,18 @@ import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { EnrichedCluster } from '../ingest/enricher.js';
 import type { LLMProvider } from './provider.js';
 
+/**
+ * Clamps a stock visual search query cleanly at a word boundary within Zod's max length.
+ */
+export function clampVisualQuery(raw: string, maxChars = 50): string {
+  const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  const sliced = clean.slice(0, maxChars);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const candidate = (lastSpace >= 8 ? sliced.slice(0, lastSpace) : sliced).trim();
+  return candidate.length >= 2 ? candidate : clean.slice(0, maxChars).trim();
+}
+
 export const VideoScriptSchema = z.object({
   hook: z.string().min(12).max(120),
   coverTitle: z.string().min(6).max(52).optional(),
@@ -372,9 +384,14 @@ Redacta el JSON siguiendo todas las reglas.`;
     typeof parsed.videoScript === 'object' &&
     Array.isArray((parsed.videoScript as Record<string, unknown>).visualQueries)
   ) {
-    (parsed.videoScript as Record<string, unknown>).visualQueries = (
+    const cleanedQueries = (
       (parsed.videoScript as Record<string, unknown>).visualQueries as unknown[]
-    ).slice(0, 3);
+    )
+      .slice(0, 3)
+      .map((q) => clampVisualQuery(typeof q === 'string' ? q : String(q ?? ''), 50))
+      .filter((q) => q.length >= 2);
+    (parsed.videoScript as Record<string, unknown>).visualQueries =
+      cleanedQueries.length > 0 ? cleanedQueries : ['cuenca ecuador street'];
   }
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);

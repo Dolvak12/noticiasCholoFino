@@ -68,7 +68,8 @@ import {
 } from './publish/fbPublisher.js';
 import { enqueueOutboxItem, loadOutbox } from './publish/outbox.js';
 import {
-  countDispatchedFacebookTodayEc,
+  countOverflowDispatchedFacebookTodayEc,
+  countRegularDispatchedFacebookTodayEc,
   evaluateFacebookDailyCap,
 } from './publish/outboxPolicy.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
@@ -537,13 +538,15 @@ async function main() {
       const fbOvfRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
       const fbBreakingOverflowMax =
         fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '2', 10) || 2);
+      const outboxSnapshot = loadOutbox(REPO_ROOT);
       const fbCapAllowsVideo =
         fbMaxDaily === 0 ||
         evaluateFacebookDailyCap({
-          dispatchedToday: countDispatchedFacebookTodayEc(loadOutbox(REPO_ROOT)),
+          dispatchedToday: countRegularDispatchedFacebookTodayEc(outboxSnapshot),
           fbMaxDaily,
           breakingOverflowMax: fbBreakingOverflowMax,
           breakingOverflowEligible: effectiveBreakingOverflow,
+          overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
         }).allowed;
 
       // 6. Video broadcast 9:16 para la nota principal de la corrida (si --with-video, merece cupo social y no superó cupo diario FB)

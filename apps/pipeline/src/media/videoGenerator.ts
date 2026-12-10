@@ -468,19 +468,28 @@ export function cleanNarrationForTts(str: string): string {
     .trim();
 }
 
+const TRAILING_OUTRO_SENTENCE_RE =
+  /\b(?:cholofino|p[aá]gina\s+web|sitio\s+web|nuestra\s+web|visita\s+(?:nuestra\s+)?web|si\s+quieres\s+(?:ver|leer)\s+m[aá]s|para\s+(?:ver|leer)\s+m[aá]s|m[aá]s\s+detalles\s+(?:de\s+esta|en)|esto\s+fue\s+cholofino|sigue\s+informado\s+con|mantente\s+al\s+d[ií]a\s+con)\b/i;
+
 export function splitBodyAndOutro(
   rawNarration: string,
   outroOverride?: string
 ): { bodyNarration: string; outroNarration: string } {
   const cleaned = cleanNarrationForTts(rawNarration);
-  const stripped = cleaned
-    .replace(
-      /(?:Esto fue|Sigue (?:las alertas de|informado con)|Mantente al d[ií]a con)?\s*Cholofino(?:\s+Noticias)?[^.]*\.(?:\s*(?:Lee|Revisa|Toda|Enlace|Detalles|Nota|M[aá]s|Si quieres|Para ver|Visita|Mira|Entra|Ve a)[^.]*\.)?\s*$/i,
-      ''
-    )
-    .replace(/\s+/g, ' ')
-    .trim();
+  const sentences = cleaned
+    .split(/(?<=[.!?…])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 
+  while (sentences.length > 1) {
+    const tail = sentences[sentences.length - 1]!;
+    if (!TRAILING_OUTRO_SENTENCE_RE.test(tail)) break;
+    const candidate = sentences.slice(0, -1).join(' ').trim();
+    if (candidate.length < 25) break;
+    sentences.pop();
+  }
+
+  const stripped = sentences.join(' ').replace(/\s+/g, ' ').trim();
   return {
     bodyNarration: stripped.length >= 25 ? stripped : cleaned,
     outroNarration: outroOverride || CHOLOFINO_OUTRO_TEXT,
@@ -2591,6 +2600,75 @@ export function composeDynamicBeatsMp4(input: {
  * - Alterna fotografías a pantalla limpia, placas tipográficas negras de alto impacto y mapa sectorial
  * - Subtítulos limpios de 1-2 palabras en blanco puro + mezcla broadcast a -14 LUFS
  */
+export function buildSafeContextualBrollQueries(input: {
+  title: string;
+  categoryLabel: string;
+  zone: string;
+  safeIncidentMode?: boolean;
+  isCivicOrPolitical?: boolean;
+  hasFeaturedPerson?: boolean;
+  visualQueries?: string[];
+}): string[] {
+  const norm = `${input.title} ${input.categoryLabel}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  if (input.safeIncidentMode) {
+    if (
+      /(sentenc|prision|conden|tribunal|juez|fiscalia|abuso|violacion|proceso|audiencia|justicia)/i.test(
+        norm
+      )
+    ) {
+      return [
+        'courthouse gavel justice',
+        'law books legal scales',
+        'courthouse architecture columns',
+        'city street night lights',
+        'urban road night aerial',
+      ];
+    }
+    if (
+      /(robo|asalto|homicid|asesinat|sicariat|balacer|dinased|policia|operativo|allanamiento|detenid|aprehend)/i.test(
+        norm
+      )
+    ) {
+      return [
+        'police flashing lights night',
+        'city street night traffic',
+        'emergency lights dark street',
+        'urban night aerial road',
+      ];
+    }
+    if (/(choque|siniestro|accidente|via|carretera|transito|atropell|deslizamiento|derrumbe)/i.test(norm)) {
+      return [
+        'night highway traffic lights',
+        'wet asphalt road traffic',
+        'mountain highway traffic',
+        'city highway aerial traffic',
+      ];
+    }
+    return [
+      'city street night lights',
+      'urban night aerial road',
+      'emergency lights dark street',
+    ];
+  }
+
+  if (input.isCivicOrPolitical || input.hasFeaturedPerson) {
+    return [
+      'city architecture aerial',
+      'historic city plaza street',
+      'courthouse building exterior',
+      'urban traffic street',
+    ];
+  }
+
+  return Array.from(new Set((input.visualQueries || []).filter(Boolean)));
+}
+
+const MAX_EDITORIAL_BROLL_CLIPS = 3;
+
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
   const explicitVoiceLock =
     input.voice ||
@@ -2865,29 +2943,48 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const out: Array<{ path: string; startSec: number }> = [];
     const hasPexels = Boolean(process.env.PEXELS_API_KEY?.trim());
     const hasPixabay = Boolean(process.env.PIXABAY_API_KEY?.trim());
-    if (
-      (input.safeIncidentMode && !input.allowThematicBroll) ||
-      input.featuredPerson ||
-      isCivicOrPoliticalStory ||
-      input.enableBrollVideo === false
-    ) {
+    if (input.enableBrollVideo === false) {
       return out;
     }
 
-    const fallbackSmartQueries = buildSmartVisualQueries({
-      title: input.title,
-      category: input.categoryLabel,
-      zone: displayLocation,
-      visualQueries: input.visualQueries,
-    }).stockQueries;
+    const strictNoFaces = Boolean(input.safeIncidentMode);
+    const useContextualSafeQueries =
+      strictNoFaces || isCivicOrPoliticalStory || Boolean(input.featuredPerson);
+
+    const safeContextualQueries = useContextualSafeQueries
+      ? buildSafeContextualBrollQueries({
+          title: input.title,
+          categoryLabel: input.categoryLabel,
+          zone: displayLocation,
+          safeIncidentMode: strictNoFaces,
+          isCivicOrPolitical: isCivicOrPoliticalStory,
+          hasFeaturedPerson: Boolean(input.featuredPerson),
+          visualQueries: input.visualQueries,
+        })
+      : [];
+
+    const fallbackSmartQueries = useContextualSafeQueries
+      ? []
+      : buildSmartVisualQueries({
+          title: input.title,
+          category: input.categoryLabel,
+          zone: displayLocation,
+          visualQueries: input.visualQueries,
+        }).stockQueries;
     const queryCandidates = Array.from(
-      new Set([...(input.visualQueries || []), ...fallbackSmartQueries].filter(Boolean))
+      new Set(
+        [
+          ...safeContextualQueries,
+          ...(useContextualSafeQueries ? [] : input.visualQueries || []),
+          ...fallbackSmartQueries,
+        ].filter(Boolean)
+      )
     );
     const seenBrollKeys = loadUsedBrollKeys(input.repoRoot);
     const recordedClips: Array<{ keys: string[]; slug: string; tags?: string }> = [];
 
-    for (const q of queryCandidates.slice(0, 4)) {
-      if (out.length >= 2) break;
+    for (const q of queryCandidates.slice(0, 6)) {
+      if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
       const slotIndex = out.length;
       const fileName = `broll_${slotIndex + 1}.mp4`;
       const brollOpts = {
@@ -2896,6 +2993,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         outMp4Path: resolve(workDir, fileName),
         excludeUrls: seenBrollKeys,
         page: pickBrollPage(input.slug, slotIndex),
+        strictNoFaces,
       };
       let clip = hasPexels ? await fetchPexelsVideoClip(brollOpts) : null;
       if (!clip && hasPixabay) {

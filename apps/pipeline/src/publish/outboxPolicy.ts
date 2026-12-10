@@ -171,6 +171,43 @@ export function countDispatchedFacebookTodayEc<
 }
 
 /**
+ * Counts routine (non-overflow) Facebook posts dispatched today in America/Guayaquil so
+ * emergency breaking overflow posts never eat regular daily quota slots.
+ */
+export function countRegularDispatchedFacebookTodayEc<
+  T extends { status?: string; updatedAt?: string; createdAt?: string; breakingOverflowEligible?: boolean },
+>(items: T[], nowMs = Date.now()): number {
+  const todayEc = getEcuadorDateKey(nowMs);
+  let count = 0;
+  for (const item of items) {
+    if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
+    if (item.breakingOverflowEligible) continue;
+    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    if (!Number.isFinite(ms)) continue;
+    if (getEcuadorDateKey(ms) === todayEc) count++;
+  }
+  return count;
+}
+
+/**
+ * Counts emergency breaking overflow posts dispatched today in America/Guayaquil.
+ */
+export function countOverflowDispatchedFacebookTodayEc<
+  T extends { status?: string; updatedAt?: string; createdAt?: string; breakingOverflowEligible?: boolean },
+>(items: T[], nowMs = Date.now()): number {
+  const todayEc = getEcuadorDateKey(nowMs);
+  let count = 0;
+  for (const item of items) {
+    if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
+    if (!item.breakingOverflowEligible) continue;
+    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    if (!Number.isFinite(ms)) continue;
+    if (getEcuadorDateKey(ms) === todayEc) count++;
+  }
+  return count;
+}
+
+/**
  * Returns the current hour of the day (0-23) in America/Guayaquil timezone.
  */
 export function getEcuadorHour(nowMs = Date.now()): number {
@@ -210,15 +247,37 @@ export function evaluateFacebookDailyCap(params: {
   fbMaxDaily: number;
   breakingOverflowMax: number;
   breakingOverflowEligible?: boolean;
+  overflowDispatchedToday?: number;
 }): { allowed: boolean; isOverflow: boolean; effectiveMax: number } {
-  const { dispatchedToday, fbMaxDaily, breakingOverflowMax, breakingOverflowEligible } = params;
+  const {
+    dispatchedToday,
+    fbMaxDaily,
+    breakingOverflowMax,
+    breakingOverflowEligible,
+    overflowDispatchedToday,
+  } = params;
   if (fbMaxDaily <= 0) {
     return { allowed: true, isOverflow: false, effectiveMax: 0 };
+  }
+  const safeOverflow = Math.max(0, breakingOverflowMax);
+  if (overflowDispatchedToday !== undefined) {
+    if (breakingOverflowEligible) {
+      if (safeOverflow > 0 && overflowDispatchedToday < safeOverflow) {
+        return { allowed: true, isOverflow: true, effectiveMax: fbMaxDaily + safeOverflow };
+      }
+      if (dispatchedToday < fbMaxDaily) {
+        return { allowed: true, isOverflow: false, effectiveMax: fbMaxDaily };
+      }
+      return { allowed: false, isOverflow: false, effectiveMax: fbMaxDaily };
+    }
+    if (dispatchedToday < fbMaxDaily) {
+      return { allowed: true, isOverflow: false, effectiveMax: fbMaxDaily };
+    }
+    return { allowed: false, isOverflow: false, effectiveMax: fbMaxDaily };
   }
   if (dispatchedToday < fbMaxDaily) {
     return { allowed: true, isOverflow: false, effectiveMax: fbMaxDaily };
   }
-  const safeOverflow = Math.max(0, breakingOverflowMax);
   if (breakingOverflowEligible && safeOverflow > 0 && dispatchedToday < fbMaxDaily + safeOverflow) {
     return { allowed: true, isOverflow: true, effectiveMax: fbMaxDaily + safeOverflow };
   }
