@@ -1796,5 +1796,38 @@
     "createdAt": "2026-12-10T04:21:33.192Z",
     "updatedAt": "2026-12-10T04:22:11.790Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio/",
+    "mode": "video",
+    "title": "Tragedia en Santa Elena: cuatro personas mueren tras ser arrastradas por un río",
+    "caption": "🚨 Cuatro personas fallecieron tras ser arrastradas por la crecida de un río en la parroquia Simón Bolívar, en la provincia de Santa Elena.\n\n🚗 El vehículo en el que se movilizaban intentó cruzar un tramo vial cubierto por el agua, siendo superado por la fuerza de la corriente.\n\n🏥 Entre las víctimas figuran tres profesionales de la salud que regresaban a sus hogares tras cumplir su jornada laboral.\n\n¿Qué medidas…",
+    "tags": [
+      "santa elena",
+      "ecuador",
+      "actualidad",
+      "sucesos"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "priorityScore": 18,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio.mp4",
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-story.jpg",
+    "id": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T11:13:11.777Z",
+    "updatedAt": "2026-12-10T11:13:11.777Z"
   }
 ]

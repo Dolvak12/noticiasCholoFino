@@ -1,36 +1,55 @@
 {
-  "updatedAt": "2026-12-10T04:21:33.472Z",
+  "updatedAt": "2026-12-10T11:13:12.185Z",
   "items": [
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Brigadas móviles del SRI en Azuay: fechas, horarios y lugares de atención en diciembre",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/brigadas-sri-azuay-diciembre-2026-donde-cuando/",
+        "publishedAt": "2026-12-10T10:00:00.000Z",
+        "rawSummary": "El Servicio de Rentas Internas (SRI) llevará sus brigadas móviles a tres localidades de Azuay durante diciembre de 2026. Los equipos de atención estarán en Gualaceo, Paute y la parroquia Chiquintad, del cantón Cuenca. El cronograma incluye jornadas en diferentes fechas y puntos de atención para acercar los servicios a los contribuyentes. ¿Qué trámites se... La entrada Brigadas móviles del SRI en Azuay: fechas, horarios y lugares de atención en diciembre se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f5e3.png"
+      },
+      "queuedAt": "2026-12-10T11:13:12.100Z",
+      "localScore": 10
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "Yaku Pérez compara posible minería en el Aguarongo con el caso Quimsacocha",
-        "link": "https://www.youtube.com/watch?v=94V0doK2vb8",
-        "publishedAt": "2026-12-10T01:46:15+00:00",
-        "rawSummary": "Por tercera ocasión se suspendió la audiencia que busca frenar el proyecto minero Silver 1 en el Bosque Protector Aguarongo. Mientras el proceso judicial sigue sin instalarse, el activista Yaku Pérez compara el caso con Quimsacocha y advierte sobre los posibles efectos de la actividad minera en más de 300 vertientes que abastecen de agua a 66 comunidades de Cuenca, Sígsig y Gualaceo. #UnsionNoticias",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "link": "https://unsion.tv/noticias/yaku-perez-compara-posible-mineria-en-el-aguarongo-con-el-caso-quimsacocha/",
+        "publishedAt": "2026-12-10T05:09:54.000Z",
+        "rawSummary": "Por tercera ocasión se suspendió la audiencia que busca frenar el proyecto minero Silver 1 en el Bosque Protector Aguarongo. Mientras el proceso judicial sigue sin instalarse, el activista Yaku Pérez compara el caso con Quimsacocha y advierte sobre los posibles efectos de la actividad minera en más de 300 vertientes que abastecen de agua a 66 comunidades de Cuenca, Sígsig y Gualaceo.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/94V0doK2vb8/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T04:21:33.388Z",
+      "queuedAt": "2026-12-10T11:13:11.952Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "ministerio-agricultura",
-        "sourceName": "Ministerio de Agricultura y Ganadería",
-        "sourceType": "official",
-        "defaultCategory": "negocios",
-        "defaultZone": "Ecuador",
-        "title": "28 productores de San Fernando y Santa Isabel fortalecen sus conocimientos en producción sustentable",
-        "link": "https://www.agricultura.gob.ec/28-productores-de-san-fernando-y-santa-isabel-fortalecen-sus-conocimientos-en-produccion-sustentable/",
-        "publishedAt": "2026-12-10T01:10:00.000Z",
-        "rawSummary": "Azuay, 9 de diciembre de 2026.- Un total de 28 productores y productoras de los cantones San Fernando y Santa Isabel recibieron sus certificados tras culminar el proceso de formación en producción sustentable, a través de las Comunidades de Aprendizaje impulsadas por el Ministerio de Desarrollo Económico y Productivo (MDEP). Las jornadas de graduación se desarrollaron en dos localidades: en… Read more →",
-        "publisherLabel": "Ministerio de Agricultura y Ganadería"
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Pesebre en la Catedral Antigua de Cuenca reúne arte religioso y tradiciones: horarios y entrada libre",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/borrador-automatico-pesebre-catedral-antigua-cuenca-navidad-2026/",
+        "publishedAt": "2026-12-10T10:00:00.000Z",
+        "rawSummary": "El pesebre del Museo Catedral Antigua se abre este jueves 10 de diciembre de 2026, a las 09:00. La representación recrea escenas de la vida cuencana con personajes vestidos con indumentaria tradicional, artesanías, danzas populares y piezas patrimoniales de los siglos XVIII y XX. Nataly Vásquez, coordinadora del Departamento de Turismo y Cultura de la... La entrada Pesebre en la Catedral Antigua de Cuenca reúne arte religioso y tradiciones: horarios y entrada libre se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Pesebre-con-figuras-vestidas-de-chola-y-cholo-en-el-Museo-Catedral-Antigua-de-Cuenca-banda-de-pueblo-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-10T04:21:33.395Z",
+      "queuedAt": "2026-12-10T11:13:12.084Z",
       "localScore": 6
     },
     {
@@ -40,93 +59,81 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Río Estero Piedras vuelve a desbordarse e inunda comunidad de Molleturo",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/rio-estero-piedras-desbordamiento-inundacion-molleturo/",
-        "publishedAt": "2026-12-09T23:15:00.000Z",
-        "rawSummary": "El río Estero Piedras volvió a desbordarse este miércoles 9 de diciembre de 2026 e inundó el centro poblado de esta comunidad de la parroquia rural de Molleturo, en Cuenca. La crecida también afectó varios tramos de la vía Zona Costanera Norte, por lo que se advirtió sobre las dificultades para la circulación de buses... La entrada Río Estero Piedras vuelve a desbordarse e inunda comunidad de Molleturo se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Llacta Navidad en Cuenca: villancicos en español y kichwa en el Pumapungo",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/llacta-navidad-concierto-villancicos-teatro-pumapungo-cuenca/",
+        "publishedAt": "2026-12-10T10:00:00.000Z",
+        "rawSummary": "El concierto Llacta Navidad llega al Teatro Pumapungo con un repertorio de villancicos tradicionales cuencanos, cantos de raíz cañari y composiciones inéditas en español y kichwa. La presentación reunirá a más de 100 artistas este viernes 11 de diciembre de 2026, a las 19:30, en un espectáculo que combinará música, canto coral y danza bajo... La entrada Llacta Navidad en Cuenca: villancicos en español y kichwa en el Pumapungo se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Concierto-Llacta-Navidad-con-villancicos-tradicionales-y-cantos-canaris-en-el-Teatro-Pumapungo-de-Cuenca-1024x546.png"
       },
-      "queuedAt": "2026-12-10T04:21:33.412Z",
+      "queuedAt": "2026-12-10T11:13:12.091Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Nabón convoca a una minga en el sitio arqueológico de Dumapara",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/minga-conservacion-sitio-arqueologico-dumapara-nabon/",
+        "publishedAt": "2026-12-10T10:00:00.000Z",
+        "rawSummary": "La Alcaldía de Nabón y la Prefectura del Azuay convocan a una minga comunitaria para realizar trabajos de conservación y preservación del patrimonio arqueológico de Dumapara. La jornada se desarrollará el sábado 12 de diciembre de 2026, desde las 08:00. La actividad está dirigida a los habitantes de la zona y a la ciudadanía interesada... La entrada Nabón convoca a una minga en el sitio arqueológico de Dumapara se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-10T11:13:12.107Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "Cambios en la Alcaldía de Cuenca y ordenanzas pendientes marcan los últimos meses de gestión",
-        "link": "https://www.youtube.com/watch?v=UYv3kpd-gsg",
-        "publishedAt": "2026-12-09T22:05:10+00:00",
-        "rawSummary": "🏛️ Cambios en la Alcaldía de Cuenca y ordenanzas pendientes marcan los últimos meses de gestión A cinco meses de concluir el actual período municipal y tras el anuncio de renuncia de Cristian Zamora, Cuenca se prepara para cambios en su administración. Marisol Peñaloza deberá asumir la Alcaldía de manera definitiva y el Concejo Cantonal elegir a un nuevo vicealcalde, mientras quedan pendientes el tratamiento y aprobación de varias ordenanzas. #UnsionNoticias #UnsionElCanalDeCuenca #Cuenca #Cris",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "link": "https://unsion.tv/noticias/cambios-en-la-alcaldia-de-cuenca-y-ordenanzas-pendientes-marcan-los-ultimos-meses-de-gesti/",
+        "publishedAt": "2026-12-10T05:09:48.000Z",
+        "rawSummary": "A cinco meses de concluir el actual período municipal y tras el anuncio de renuncia de Cristian Zamora, Cuenca se prepara para cambios en su administración. Marisol Peñaloza deberá asumir la Alcaldía de manera definitiva y el Concejo Cantonal elegir a un nuevo vicealcalde, mientras quedan pendientes el tratamiento y aprobación de varias ordenanzas.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/UYv3kpd-gsg/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T04:21:33.280Z",
+      "queuedAt": "2026-12-10T11:13:11.796Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cuatro personas fallecieron tras ser arrastradas por la creciente de un río en Santa Elena",
-        "link": "https://www.youtube.com/watch?v=lPjRnxeDjsc",
-        "publishedAt": "2026-12-10T01:07:46+00:00",
-        "rawSummary": "🕊️ Cuatro personas fallecieron tras ser arrastradas por la creciente de un río en Santa Elena La tragedia ocurrió en la parroquia Simón Bolívar, donde un vehículo fue arrastrado por la fuerza de la corriente. Entre los fallecidos se encuentran tres profesionales de la salud y un acompañante, quienes regresaban a sus hogares luego de cumplir su jornada laboral en el centro de salud de Julio Moreno. Las víctimas fueron identificadas como Madelyn Preciado, Paola Solano, Ana Cruz y Luis Solano. Su",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "title": "Obras del intercambiador de Gapal con fecha de inicio y plan de movilidad",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/obras-intercambiador-gapal-fecha-inicio-plan-movilidad/",
+        "publishedAt": "2026-12-10T10:00:00.000Z",
+        "rawSummary": "La construcción del intercambiador de Gapal, en la autopista Cuenca-Azogues, ya tiene fecha tentativa de inicio y un plan de movilidad para reducir las molestias que ocasionarán los trabajos en el tránsito vehicular. Los representantes del Ministerio de Infraestructura y Tecnología (MIT) y de la empresa contratista Consorcio Gapal AR informaron ayer que las primeras... La entrada Obras del intercambiador de Gapal con fecha de inicio y plan de movilidad se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-1.38.44-PM-1-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-10T04:21:33.207Z",
+      "queuedAt": "2026-12-10T11:13:11.911Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "Municipio de Cuenca presenta agenda de Navidad y fin de año con más de 40 actividades",
-        "link": "https://www.youtube.com/watch?v=AgYcoiJ4Uys",
-        "publishedAt": "2026-12-10T00:05:48+00:00",
-        "rawSummary": "🎄 Municipio de Cuenca presenta agenda de Navidad y fin de año con más de 40 actividades Cuenca se prepara para celebrar la Navidad y despedir el año con una programación que reúne más de 40 actividades gastronómicas, culturales y tradicionales. La agenda municipal incluye el programa social “Navidad que nos une”, dirigido a niños de la ciudad, además del encendido de la iluminación navideña en distintos puntos, con el apoyo de la empresa privada. #UnsionNoticias #UnsionElCanalDeCuenca #NavidadE",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "link": "https://unsion.tv/noticias/municipio-de-cuenca-presenta-agenda-de-navidad-y-fin-de-ano-con-mas-de-40-actividades/",
+        "publishedAt": "2026-12-10T05:09:51.000Z",
+        "rawSummary": "Cuenca se prepara para celebrar la Navidad y despedir el año con una programación que reúne más de 40 actividades gastronómicas, culturales y tradicionales. La agenda municipal incluye el programa social “Navidad que nos une”, dirigido a niños de la ciudad, además del encendido de la iluminación navideña en distintos puntos, con el apoyo de la empresa privada.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/AgYcoiJ4Uys/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-10T04:21:33.408Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "10.000 litros de chicha y 5.000 panes se repartirán gratis en el Pase del Niño",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/chicha-pase-del-nino-2026-cuenca/",
-        "publishedAt": "2026-12-09T23:06:54.000Z",
-        "rawSummary": "La familia Poveda Pulla, una vez más, empezó a preparar la tradicional chicha de jora que se repartirá en el Pase del Niño Viajero 2026 de Cuenca. Desde el domingo 6 de diciembre, la familia, liderada por Patricia Pulla, trabaja para tener lista la bebida. En total serán 10.000 litros de chicha los que se... La entrada 10.000 litros de chicha y 5.000 panes se repartirán gratis en el Pase del Niño se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T04:21:33.472Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Qué hacer en Cuenca por Navidad y fin de año",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/navidad-fin-ano-cuenca-2026/",
-        "publishedAt": "2026-12-09T19:30:00.000Z",
-        "rawSummary": "Una agenda festiva por Navidad y fin de año propone el Municipio para propios y visitantes. A partir del 11 de diciembre, la ciudad se iluminará por la Navidad. Luego, el Fin de Año se tomará las calles y espacios de Cuenca. Para Marisol Peñaloza, alcaldesa subrogante de Cuenca, la ciudad se vuelve más cálida... La entrada Qué hacer en Cuenca por Navidad y fin de año se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-10T04:21:33.288Z",
+      "queuedAt": "2026-12-10T11:13:12.011Z",
       "localScore": 4
     },
     {
@@ -142,7 +149,7 @@
         "rawSummary": "Tras un deslizamiento de tierra que puso en riesgo una vivienda en el sector Santa Bárbara, de la parroquia Santa Ana, el Gobierno Parroquial, con la asistencia de la Prefectura del Azuay, ejecuta trabajos para construir zanjas de desfogue de aguas lluvias que estarían provocando la inestabilidad del terreno. Durante la madrugada del pasado martes... La entrada Construyen zanjas para mitigar deslizamiento en Santa Ana se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-10T04:21:33.293Z",
+      "queuedAt": "2026-12-10T11:13:12.024Z",
       "localScore": 4
     },
     {
@@ -159,24 +166,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/89-bNcLr.jpg"
       },
-      "queuedAt": "2026-12-10T04:21:33.302Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Calles, parques y escuelas: los 7 criterios que Cuenca incorpora a planificación urbana para la niñez",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/09/cuenca-criterios-planificacion-urbana-ninez-resolucion/",
-        "publishedAt": "2026-12-09T16:55:11.000Z",
-        "rawSummary": "El Concejo Cantonal de Cuenca aprobó la Resolución para Priorizar los Derechos, las Necesidades, Intereses y Perspectivas de las Niñas, Niños y Adolescentes en la Planificación y Gestión Territorial del Cantón Cuenca, que incorpora a la infancia en las decisiones sobre movilidad y espacio público. La normativa, que se aprobó en sesión extraordinaria el 26... La entrada Calles, parques y escuelas: los 7 criterios que Cuenca incorpora a planificación urbana para la niñez se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Daniel-Orellana-investigador-Universidad-de-Cuenca-Llactalab-1024x768.jpeg"
-      },
-      "queuedAt": "2026-12-10T04:21:33.375Z",
+      "queuedAt": "2026-12-10T11:13:12.075Z",
       "localScore": 4
     },
     {
@@ -192,7 +182,23 @@
         "rawSummary": "El Gobierno del presidente Daniel Noboa reunió a más de 50 pequeñas y medianas empresas, emprendimientos y actores del ecosistema productivo de las provincias de Azuay, Cañar y Morona Santiago en PYMES ECUADOR 2026, una iniciativa del Ministerio de Desarrollo Económico y Productivo. El evento fue un espacio de encuentro, promoción y articulación empresarial, orientado a fortalecer las capacidades productivas,… Read more →",
         "publisherLabel": "Ministerio de Producción y Comercio Exterior"
       },
-      "queuedAt": "2026-12-10T04:21:33.218Z",
+      "queuedAt": "2026-12-10T11:13:12.176Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Identifican los dos cadáveres hallados en Cañar",
+        "link": "https://elmercurio.com.ec/nacional/2026/12/09/identifican-cadaveres-hallados-canar/",
+        "publishedAt": "2026-12-09T21:28:14.000Z",
+        "rawSummary": "Los dos cadáveres encontrados en la zona de Zhud, en Cañar, ya fueron identificados. La Policía Nacional continúa con las investigaciones para localizar a los responsables. El primer hallazgo ocurrió el lunes 7 de diciembre, en un terreno de cultivo del sector Altar Urco, cerca de Zhud. Una mujer que llegó al sitio para cumplir... La entrada Identifican los dos cadáveres hallados en Cañar se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos"
+      },
+      "queuedAt": "2026-12-10T11:13:12.185Z",
       "localScore": 2
     }
   ]
