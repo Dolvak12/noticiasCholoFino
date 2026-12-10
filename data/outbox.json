@@ -1592,8 +1592,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-10T04:22:11.889Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-10T11:27:57.872Z",
+    "lastError": "cooldown-local-10.5m"
   },
   {
     "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
@@ -1762,8 +1762,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T03:03:13.795Z",
-    "updatedAt": "2026-12-10T04:21:47.192Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-10T11:27:57.593Z",
+    "lastError": "cooldown-local-10.5m"
   },
   {
     "slug": "2026-12-10-minera-canadiense-invertira-300-millones-de-dolares-para-expandir-fruta-del-no",
@@ -1794,8 +1794,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T04:21:33.192Z",
-    "updatedAt": "2026-12-10T04:22:11.790Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-10T11:27:57.790Z",
+    "lastError": "cooldown-local-10.5m"
   },
   {
     "slug": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
@@ -1865,6 +1865,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T11:27:12.541Z",
-    "updatedAt": "2026-12-10T11:27:12.541Z"
+    "updatedAt": "2026-12-10T11:27:57.456Z",
+    "lastError": "cooldown-local-10.5m"
   }
 ]
