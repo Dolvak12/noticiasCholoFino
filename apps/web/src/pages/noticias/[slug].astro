@@ -6,6 +6,7 @@ import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
 import CuencaAlertsBar from '../../components/CuencaAlertsBar.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import { isOriginalArticle, matchContextualGuides } from '../../lib/guides';
 
 export async function getStaticPaths() {
   const entries = await getCollection('news');
@@ -115,40 +116,27 @@ if (absAudioUrl) {
 const fbPageUrl = 'https://www.facebook.com/profile.php?id=61596934272297';
 const fbMessengerUrl = 'https://m.me/1540779625777323';
 
-const guideMatchText = `${article.title} ${article.summary} ${article.tags.join(' ')}`
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '');
+const isCurrentOriginal = isOriginalArticle(article);
+const relatedInvestigation = !isCurrentOriginal
+  ? sorted.find(
+      (cand) =>
+        cand.slug !== article.slug &&
+        isOriginalArticle(cand) &&
+        (cand.category === article.category ||
+          cand.tags.some((t) => {
+            const s = slugify(t);
+            return Boolean(s && currentTagSlugs.has(s));
+          }))
+    )
+  : undefined;
 
-const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.test(guideMatchText)
-  ? { title: 'Guía del Tranvía y movilidad en Cuenca', href: '/guias/tranvia-cuenca/' }
-  : /\b(etapa|agua|alcantarillado|centrosur|luz|energia|paute|mazar|apagon)\b/i.test(guideMatchText)
-    ? {
-        title: 'Guía ETAPA y Centrosur: planillas, cortes y reportes',
-        href: '/guias/servicios-etapa-centrosur-cuenca/',
-      }
-    : /\b(molleturo|cajas|giron|pasaje|via|vial|carretera|derrumbe|puente)\b/i.test(guideMatchText)
-      ? {
-          title: 'Rutas alternas Cuenca–Guayaquil y estado vial del Azuay',
-          href: '/guias/rutas-cuenca-guayaquil/',
-        }
-      : /\b(policia|ecu 911|911|emergencia|bombero|extorsion|detenido|seguridad|hospital|salud)\b/i.test(
-            guideMatchText
-          )
-        ? {
-            title: 'Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA, Policía)',
-            href: '/guias/telefonos-emergencia-cuenca/',
-          }
-        : /\b(municipio|alcaldia|prefectura|sri|predio|impuesto|patente|matricula|concejo)\b/i.test(
-              guideMatchText
-            )
-          ? {
-              title: 'Trámites en Municipio de Cuenca, EMOV, Prefectura y SRI',
-              href: '/guias/tramites-municipio-cuenca-azuay/',
-            }
-          : {
-              title: 'Cuenca Hoy: tablero en vivo de vías, agua, luz y servicios',
-              href: '/cuenca-hoy/',
-            };
+const displayRelated = related
+  .filter((cand) => cand.slug !== relatedInvestigation?.slug)
+  .slice(0, 2);
+
+const contextualGuides = matchContextualGuides(article, 2);
+const hasCuencaHoyGuide = contextualGuides.some((g) => g.href === '/cuenca-hoy/');
+const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción Cholofino');
 ---
 
 <BaseLayout
@@ -403,12 +391,12 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
 
         {article.keyPoints && article.keyPoints.length > 0 && (
           <section
-            aria-label="Resumen en 3 claves"
+            aria-label={`Resumen en ${article.keyPoints.length} claves`}
             class="mt-6 rounded-xl border-l-4 border-[var(--accent)] border-y border-r border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
           >
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-xs font-extrabold uppercase tracking-widest text-[var(--accent)]">
-                En 3 claves · Lectura rápida
+                En {article.keyPoints.length} claves · Lectura rápida
               </h2>
               <span class="text-[11px] font-medium text-[var(--muted)]">10 seg</span>
             </div>
@@ -458,7 +446,15 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
             Lee también · Cobertura relacionada
           </p>
           <ul class="mt-2.5 space-y-2 text-sm font-semibold text-[var(--ink)]">
-            {related.slice(0, 2).map((item) => (
+            {relatedInvestigation && (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="text-[var(--amber)]">★</span>
+                <a href={`/noticias/${relatedInvestigation.slug}/`} class="hover:text-[var(--accent)] hover:underline transition-colors">
+                  <span class="text-[var(--amber)] font-extrabold">Investigación:</span> {relatedInvestigation.title}
+                </a>
+              </li>
+            )}
+            {displayRelated.map((item) => (
               <li class="flex items-start gap-2">
                 <span aria-hidden="true" class="text-[var(--accent)]">→</span>
                 <a href={`/noticias/${item.slug}/`} class="hover:text-[var(--accent)] hover:underline transition-colors">
@@ -466,13 +462,15 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
                 </a>
               </li>
             ))}
-            <li class="flex items-start gap-2">
-              <span aria-hidden="true" class="text-[var(--accent)]">→</span>
-              <a href={contextualGuide.href} class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline transition-colors">
-                {contextualGuide.title}
-              </a>
-            </li>
-            {contextualGuide.href !== '/cuenca-hoy/' && (
+            {contextualGuides.map((guide) => (
+              <li class="flex items-start gap-2">
+                <span aria-hidden="true" class="text-[var(--accent)]">→</span>
+                <a href={guide.href} class="text-[var(--ink)] hover:text-[var(--accent)] hover:underline transition-colors">
+                  {guide.title}
+                </a>
+              </li>
+            ))}
+            {!hasCuencaHoyGuide && (
               <li class="flex items-start gap-2">
                 <span aria-hidden="true" class="text-[var(--accent)]">→</span>
                 <a href="/cuenca-hoy/" class="text-[var(--ink-soft)] hover:text-[var(--accent)] hover:underline transition-colors">
@@ -671,18 +669,22 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
-                Redacción Cholofino · Cuenca, Ecuador
+                {hasNamedAuthor
+                  ? `${article.author} · ${article.authorRole || 'Mesa de Investigación Cholofino'}`
+                  : 'Redacción Cholofino · Cuenca, Ecuador'}
               </p>
               <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
-                Información contrastada con comunicados oficiales y cobertura local de Cuenca, el Austro y Ecuador.
+                {hasNamedAuthor
+                  ? 'Reportaje de análisis documental y datos públicos elaborado para la audiencia de Cuenca, el Austro y Ecuador bajo nuestros estándares editoriales.'
+                  : 'Información contrastada con comunicados oficiales y cobertura local de Cuenca, el Austro y Ecuador.'}
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs font-semibold">
               <a
-                href="/sobre/#redaccion"
+                href={hasNamedAuthor ? article.authorUrl || '/sobre/#equipo' : '/sobre/#redaccion'}
                 class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
-                Redacción
+                {hasNamedAuthor ? 'Perfil editorial' : 'Redacción'}
               </a>
               <a
                 href="/sobre/#principios"
