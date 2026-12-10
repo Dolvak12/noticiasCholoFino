@@ -1950,11 +1950,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va-story.jpg",
     "id": "2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-10T20:51:46.883Z",
-    "updatedAt": "2026-12-10T21:38:06.173Z",
-    "lastError": "cooldown-local-12.6m"
+    "updatedAt": "2026-12-10T22:56:38.664Z",
+    "postId": "1540779625777323_122110918947564475",
+    "commentId": "122110918947564475_1701904824680487"
   },
   {
     "slug": "2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad",

@@ -32,6 +32,8 @@ citizenImpact: La ciudadanía debe mantenerse alerta al transitar por sectores c
 locationLabel: Cuenca, Azuay
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122110918947564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va.mp3
 tags:
   - cuenca
