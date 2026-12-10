@@ -569,11 +569,12 @@ const contextualGuide = /\b(tranvia|bus|emov|movilidad|transito|pasajero)\b/i.te
           </section>
         )}
 
-        <!-- Video oficial de Facebook embebido con carga diferida -->
-        {article.facebookVideoUrl && (
-          <section class="mt-8" aria-label="Video relacionado en Facebook">
+        <!-- Video / Reel oficial (MP4 nativo en R2 o respaldo Facebook) -->
+        {(article.nativeVideoUrl || article.facebookVideoUrl) && (
+          <section class="mt-8" aria-label="Video relacionado">
             <FacebookVideoEmbed
               url={article.facebookVideoUrl}
+              nativeVideoUrl={article.nativeVideoUrl}
               title={article.title}
               posterImage={article.coverImage}
             />

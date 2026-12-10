@@ -28,7 +28,9 @@ const heroSlugs = new Set(
 const gridStoriesAll = articles.filter((a) => !heroSlugs.has(a.slug));
 const gridStories = gridStoriesAll.slice(0, 9);
 const rankedStories = (gridStories.length >= 5 ? gridStories : articles).slice(0, 5);
-const videoStories = articles.filter((a) => Boolean(a.facebookVideoUrl)).slice(0, 2);
+const videoStories = articles
+  .filter((a) => Boolean(a.nativeVideoUrl || a.facebookVideoUrl))
+  .slice(0, 2);
 const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.slug }));
 const normalizeForPulse = (text: string) =>
   text
@@ -403,7 +405,8 @@ const homeCollectionSchema = {
             {videoStories.map((vid, idx) => (
               <div data-signal-panel={idx} class:list={[idx === 0 ? 'block' : 'hidden']}>
                 <FacebookVideoEmbed
-                  url={vid.facebookVideoUrl!}
+                  url={vid.facebookVideoUrl}
+                  nativeVideoUrl={vid.nativeVideoUrl}
                   title={vid.title}
                   posterImage={vid.coverImage}
                 />
