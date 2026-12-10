@@ -1970,5 +1970,37 @@
     "createdAt": "2026-12-10T15:56:21.376Z",
     "updatedAt": "2026-12-10T15:57:26.313Z",
     "lastError": "cooldown-fb-75.4m"
+  },
+  {
+    "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen/",
+    "mode": "carousel",
+    "title": "Gobernación del Azuay afirma que sanción del TCE a Cristian Zamora sigue vigente",
+    "caption": "🏛️ Sanción del TCE contra el alcalde Cristian Zamora sigue vigente y concluye a mediados de diciembre, afirmó el gobernador del Azuay, Xavier Bermúdez, según reportó Unsión TV.\n📌 La autoridad provincial recordó que la suspensión impuesta finaliza entre el 16 y 17 de diciembre y que únicamente el Tribunal Contencioso Electoral puede certificar su cumplimiento formal por el caso de violencia política de…",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "cristian zamora",
+      "xavier bermudez",
+      "tce"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "carouselPaths": [
+      "/app/apps/web/public/images/news/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-fb.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-slide-2.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-slide-3.jpg",
+      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-slide-4.jpg"
+    ],
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-story.jpg",
+    "id": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-10T17:03:35.353Z",
+    "updatedAt": "2026-12-10T17:03:35.353Z"
   }
 ]

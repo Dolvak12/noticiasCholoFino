@@ -857,5 +857,23 @@
     "publishedAt": "2026-12-10T15:28:10.000Z",
     "firstPublishedAt": "2026-12-10T15:56:22.703Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "12bd19abe687230d",
+    "sourceUrl": "https://www.youtube.com/watch?v=xQGDExuiioY",
+    "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
+    "normalizedTitle": "Gobernación del Azuay afirma que sanción del TCE a Cristian Zamora sigue vigente",
+    "publishedAt": "2026-12-10T16:32:46+00:00",
+    "firstPublishedAt": "2026-12-10T17:03:35.356Z",
+    "summary": "El gobernador Xavier Bermúdez sostuvo que la suspensión del alcalde de Cuenca concluye a mediados de diciembre y requiere la certificación oficial del TCE, según reportó Unsión TV."
+  },
+  {
+    "urlHash": "c1c8748a6f3d97b3",
+    "sourceUrl": "https://elnuevotiempo.com/sistema-catastral-urbano-y-rural-cerrara-a-partir-del-11-de-diciembre-para-consolidar-informacion-del-impuesto-predial-2027/",
+    "slug": "2026-12-09-cuenca-cierra-su-sistema-catastral-este-viernes-por-procesos-del-predial-2027",
+    "normalizedTitle": "Sistema catastral urbano y rural cerrará a partir del 11 de diciembre para consolidar información del impuesto predial 2027",
+    "publishedAt": "2026-12-10T16:07:57.000Z",
+    "firstPublishedAt": "2026-12-10T17:03:35.385Z",
+    "isUpdate": true
   }
 ]
