@@ -396,6 +396,7 @@ async function main() {
           caption: rewritten.fbCaption,
           articleUrl: `${siteUrl}/noticias/${slug}/`,
           tags: rewritten.tags,
+          sourceName: combinedSourceLabel,
           dryRun: true,
         });
 
@@ -526,6 +527,7 @@ async function main() {
               tags: rewritten.tags,
               category: categoryLabel,
               zone: rewritten.zone,
+              sourceName: combinedSourceLabel,
               dryRun: false,
             });
             fbPostId = fbVid.videoId;
@@ -649,6 +651,7 @@ async function main() {
           tags: rewritten.tags,
           categoryLabel,
           zone: rewritten.zone,
+          sourceName: combinedSourceLabel,
           priorityScore: clusterPriorityScore,
           isBreaking: clusterIsBreaking,
           ...(effectiveBreakingOverflow ? { breakingOverflowEligible: true } : {}),
@@ -672,6 +675,7 @@ async function main() {
                   tags: rewritten.tags,
                   category: categoryLabel,
                   zone: rewritten.zone,
+                  sourceName: combinedSourceLabel,
                   dryRun: false,
                 })
               : await publishToFacebookPage({
@@ -681,6 +685,7 @@ async function main() {
                   tags: rewritten.tags,
                   category: categoryLabel,
                   zone: rewritten.zone,
+                  sourceName: combinedSourceLabel,
                   dryRun: false,
                 });
           fbPostId = fbRes.postId;

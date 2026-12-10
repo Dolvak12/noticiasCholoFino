@@ -8,6 +8,7 @@ export interface FacebookPublishInput {
   tags: string[];
   category?: string;
   zone?: string;
+  sourceName?: string;
   dryRun: boolean;
 }
 
@@ -176,19 +177,66 @@ export function buildFirstCommentText(seed: string, articleUrl: string): string 
   return `${pickNaturalCta(seed)}\n${articleUrl}`;
 }
 
+const PROPRIETARY_SOURCE_PATTERNS: ReadonlyArray<RegExp> = [
+  /^cholofino/i,
+  /^redacci[oó]n\s+cholofino/i,
+  /^investigaci[oó]n\s+(?:propia|especial)/i,
+  /^especial\s+(?:cholofino|editorial)/i,
+  /^fuente\s+propia$/i,
+  /^radar\s+/i,
+  /^google\s+news/i,
+  /^bing\s+news/i,
+];
+
+/**
+ * Formatea una línea discreta de atribución de fuente únicamente para la descripción de Facebook,
+ * omitiendo etiquetas internas o contenido 100% propio de Cholofino.
+ */
+export function formatExternalSourceLine(sourceName?: string): string {
+  const raw = String(sourceName || '').trim();
+  if (!raw) return '';
+
+  const parts = raw
+    .split(/\s*\/\s*|\s*;\s*/)
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+  const seen = new Set<string>();
+  const kept: string[] = [];
+  for (const part of parts) {
+    const clean = part.replace(/\s*\((?:youtube|rss|oficial|radar)\)$/i, '').trim();
+    if (!clean) continue;
+    if (PROPRIETARY_SOURCE_PATTERNS.some((re) => re.test(clean))) continue;
+    const key = clean
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    kept.push(clean);
+  }
+
+  if (kept.length === 0) return '';
+  const joined = kept.join(' · ');
+  const clipped = joined.length > 92 ? `${joined.slice(0, 89).trimEnd()}…` : joined;
+  return `\n\n📌 Fuente: ${clipped}`;
+}
+
 export function composeSocialCaption(
   bodyText: string,
   articleUrl: string,
   hashtagLine: string,
-  category?: string
+  category?: string,
+  sourceName?: string
 ): string {
   const cleanBody = ensureContextualEmojisInCaption(bodyText, category);
+  const sourceBlock = /📌\s*fuente:/i.test(cleanBody) ? '' : formatExternalSourceLine(sourceName);
   const commentOnly = process.env.FB_COMMENT_ONLY_LINK === 'true';
   const linkBlock =
     !commentOnly && articleUrl && !cleanBody.includes(articleUrl)
       ? `\n\n🔗 Lee esta y más noticias en nuestra web:\n${articleUrl}`
       : '';
-  return `${cleanBody}${linkBlock}\n\n${hashtagLine}`;
+  return `${cleanBody}${sourceBlock}${linkBlock}\n\n${hashtagLine}`;
 }
 
 export function normalizeResolvedPostId(rawPostId: string, pageId?: string): string {
@@ -340,7 +388,13 @@ export async function publishToFacebookPage(
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone, input.caption);
 
-  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine, input.category);
+  const fullCaption = composeSocialCaption(
+    input.caption,
+    input.articleUrl,
+    hashtagLine,
+    input.category,
+    input.sourceName
+  );
   const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -404,6 +458,7 @@ export interface FacebookCarouselPublishInput {
   tags: string[];
   category?: string;
   zone?: string;
+  sourceName?: string;
   dryRun: boolean;
 }
 
@@ -450,7 +505,13 @@ export async function publishCarouselToFacebookPage(
   const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
 
   const hashtagLine = buildSmartHashtags(input.tags, input.category, input.zone, input.caption);
-  const fullCaption = composeSocialCaption(input.caption, input.articleUrl, hashtagLine, input.category);
+  const fullCaption = composeSocialCaption(
+    input.caption,
+    input.articleUrl,
+    hashtagLine,
+    input.category,
+    input.sourceName
+  );
   const commentText = buildFirstCommentText(input.articleUrl, input.articleUrl);
 
   if (input.dryRun || !pageId || !pageToken) {
@@ -559,6 +620,7 @@ export interface FacebookVideoPublishInput {
   tags: string[];
   category?: string;
   zone?: string;
+  sourceName?: string;
   dryRun: boolean;
 }
 
@@ -656,7 +718,8 @@ export async function publishVideoToFacebookPage(
     input.description,
     input.articleUrl,
     hashtagLine,
-    input.category
+    input.category,
+    input.sourceName
   );
   const commentText = buildFirstCommentText(input.title, input.articleUrl);
 

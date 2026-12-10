@@ -212,7 +212,7 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
     assert.ok(digestSrc.includes('cropTopMapHeaderIfNeeded(resolvedPhotos[i], stripTopMapHeader)'));
 
     const cardGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/cardGenerator.ts'), 'utf-8');
-    assert.equal(cardGenSrc.includes("resize(1080, 560, { fit: 'cover', position: 'centre' })"), true);
-    assert.equal(cardGenSrc.includes("resize(1080, 920, { fit: 'cover', position: 'centre' })"), true);
+    assert.equal(cardGenSrc.includes("resize(1080, targetHeight, { fit: 'cover', position: 'centre' })"), true);
+    assert.equal(cardGenSrc.includes("resize(1080, 1920, { fit: 'cover', position: 'centre' })"), true);
   });
 });

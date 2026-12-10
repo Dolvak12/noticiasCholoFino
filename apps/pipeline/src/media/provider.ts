@@ -28,5 +28,6 @@ export interface MediaProvider {
     keyPoints?: string[];
     factBox?: Array<{ label: string; value: string }>;
     carouselOutDir?: string;
+    templateOverride?: 'editorial-dark' | 'impact-bicolor' | 'editorial-light';
   }): Promise<GeneratedMediaAssets>;
 }

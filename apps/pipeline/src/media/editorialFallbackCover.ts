@@ -227,7 +227,6 @@ export async function generateUniqueEditorialCover(input: {
   const palette = CATEGORY_PALETTE[key] || CATEGORY_PALETTE.actualidad;
   const headline = clampHeadline(input.title);
   const zoneLabel = cleanPlateText(input.zone || 'Cuenca · Azuay').toUpperCase().slice(0, 28);
-  const sourceLabel = cleanPlateText(input.sourceName || 'Cholofino Noticias').slice(0, 48);
   const dateStamp =
     cleanPlateText(input.dateLabel || '') ||
     new Date().toLocaleDateString('es-EC', {
@@ -399,7 +398,7 @@ export async function generateUniqueEditorialCover(input: {
                 type: 'div',
                 props: {
                   style: { fontWeight: 700, color: '#cbd5e1' },
-                  children: `Fuente informativa: ${sourceLabel}`,
+                  children: 'Cobertura local · Redacción Cholofino',
                 },
               },
               {

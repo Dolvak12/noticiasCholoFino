@@ -182,12 +182,9 @@ export function buildNewsReelProps(input: {
     factBox: input.factBox,
   });
 
-  const cleanSource = input.sourceName.split('/')[0]?.trim() || input.sourceName.trim();
-  const hasZoneInSource = cleanSource.toLowerCase().includes(input.zone.toLowerCase());
-  const sourceLabel = cleanSource
-    ? (hasZoneInSource ? cleanSource : `${cleanSource} · ${input.zone}`).slice(0, 96)
-    : `Cholofino · ${input.zone}`.slice(0, 96);
+  const sourceLabel = `Cholofino Noticias · ${input.zone}`.slice(0, 96);
 
+  const sameBadgeZone = input.badge.trim().toLowerCase() === input.zone.trim().toLowerCase();
   const lowerThird: RemotionLowerThird | undefined = input.featuredPerson
     ? {
         name: input.featuredPerson.slice(0, 76),
@@ -196,7 +193,7 @@ export function buildNewsReelProps(input: {
     : input.locationLabel || input.badge
       ? {
           name: (input.locationLabel || input.zone).slice(0, 76),
-          role: `${input.badge} · ${cleanSource}`.slice(0, 110),
+          role: (sameBadgeZone ? input.badge : `${input.badge} · ${input.zone}`).slice(0, 110),
         }
       : undefined;
 
