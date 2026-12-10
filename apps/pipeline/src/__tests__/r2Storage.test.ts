@@ -247,6 +247,25 @@ describe('T7 · Cloudflare R2 Media Offload Storage', () => {
     assert.ok(vercelRaw.includes('https://www.facebook.com https://connect.facebook.net'));
   });
 
+  it('configures permanent 308 redirect from vercel.app to cholofino.com excluding api/ and google verification HTML', () => {
+    const vercelConfig = JSON.parse(readFileSync(resolve(REPO_ROOT, 'vercel.json'), 'utf-8')) as {
+      redirects?: Array<{
+        source: string;
+        destination: string;
+        permanent: boolean;
+        has?: Array<{ type: string; value: string }>;
+      }>;
+    };
+    const redirect = vercelConfig.redirects?.find((r) =>
+      r.has?.some((h) => h.type === 'host' && h.value === 'cholofino-noticias.vercel.app')
+    );
+    assert.ok(redirect);
+    assert.equal(redirect.permanent, true);
+    assert.equal(redirect.destination, 'https://cholofino.com/$1');
+    assert.ok(redirect.source.includes('api/'));
+    assert.ok(redirect.source.includes('google'));
+  });
+
   it('uploads MP4 Reel to R2 videos/ and preserves the local MP4 file for Facebook Outbox', async () => {
     const tmpRoot = mkdtempSync(join(tmpdir(), 'cholofino-r2-vid-'));
     const origFetch = globalThis.fetch;
