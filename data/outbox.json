@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6/",
-    "mode": "video",
-    "title": "ARCSA intensifica controles sanitarios navideños en Cuenca y la zona 6",
-    "caption": "Operativos de la ARCSA vigilan panaderías, mercados y supermercados en Cuenca y la zona 6.\nSe revisan fechas de caducidad en caramelos, pan de Pascua y hornados de perniles para evitar irregularidades.\n¿Qué detalles toma en cuenta al momento de adquirir productos tradicionales en los mercados locales?",
-    "tags": [
-      "cuenca",
-      "arcsa",
-      "azuay",
-      "ecuador",
-      "salud"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6-story.jpg",
-    "id": "2026-12-05-arcsa-intensifica-controles-sanitarios-navidenos-en-cuenca-y-la-zona-6",
-    "status": "failed",
-    "attempts": 6,
-    "createdAt": "2026-12-05T23:47:46.261Z",
-    "updatedAt": "2026-12-07T15:26:49.744Z",
-    "lastError": "expired-over-36h"
-  },
-  {
     "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay/",
     "mode": "carousel",
@@ -1983,5 +1951,32 @@
     "attempts": 0,
     "createdAt": "2026-12-10T22:56:13.492Z",
     "updatedAt": "2026-12-10T22:56:13.492Z"
+  },
+  {
+    "slug": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess/",
+    "mode": "video",
+    "title": "Cuenca: Colectivos marchan en el centro contra propuesta de aportes al IESS",
+    "caption": "🚨 Marcha en el centro de Cuenca en rechazo a la propuesta gubernamental sobre los décimos y el IESS. 🚔 Según Unsión TV, varios colectivos salieron a las calles para expresar su oposición a esta medida. 🚧 Se recomienda precaución al circular por el casco urbano. ¿Cree que estas propuestas afectan la economía de los hogares ecuatorianos?",
+    "tags": [
+      "cuenca",
+      "iess",
+      "protesta",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess-story.jpg",
+    "id": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T00:05:41.159Z",
+    "updatedAt": "2026-12-11T00:05:41.159Z"
   }
 ]
