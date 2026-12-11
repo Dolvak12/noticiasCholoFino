@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida/",
-    "mode": "video",
-    "title": "Azuay recibe a migrantes y estudiantes que retornan al país para las festividades",
-    "caption": "Azuay vive el retorno de cientos de migrantes y estudiantes que vuelven a sus hogares en Cuenca y Gualaceo para pasar la Navidad y el Año Nuevo.\n\nHistorias de reencuentro tras meses y hasta dos décadas en el exterior marcan las salas de llegada en las terminales del país.\n\n¿Tienes familiares o allegados que regresan a la provincia para estas fechas?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "gualaceo",
-      "migrantes",
-      "navidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida.mp4",
-    "carouselPaths": [
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-fb.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-slide-2.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-slide-3.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-slide-4.jpg"
-    ],
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida-story.jpg",
-    "id": "2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida",
-    "status": "failed",
-    "attempts": 1,
-    "createdAt": "2026-12-07T11:25:30.631Z",
-    "updatedAt": "2026-12-09T01:05:42.881Z",
-    "lastError": "expired-over-36h"
-  },
-  {
     "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero/",
     "mode": "video",
@@ -1947,5 +1915,32 @@
     "postId": "1790862078671979",
     "videoUrl": "https://www.facebook.com/reel/1790862078671979/",
     "commentId": "1790862078671979_1927667315067653"
+  },
+  {
+    "slug": "2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de/",
+    "mode": "photo",
+    "title": "Fiscalía convoca a nuevas versiones por contrato publicitario del Municipio de Cuenca",
+    "caption": "🏛️ Nuevas versiones fueron convocadas por la Fiscalía del Azuay dentro de la investigación por un contrato de pauta publicitaria en el Municipio de Cuenca.\n\n💰 El proceso analiza un fondo de 600.000 dólares tras los reclamos de varios medios digitales por falta de pagos.\n\n📅 Las comparecencias están previstas para el 17 y 28 de diciembre en el centro de la ciudad.\n\n¿Cómo cree que este tipo de procesos afecta la gestión institucional en el cantón?",
+    "tags": [
+      "cuenca",
+      "fiscalia",
+      "azuay",
+      "municipio de cuenca",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de-story.jpg",
+    "id": "2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T20:05:43.392Z",
+    "updatedAt": "2026-12-11T20:05:43.392Z"
   }
 ]

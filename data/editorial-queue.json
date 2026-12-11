@@ -1,22 +1,6 @@
 {
-  "updatedAt": "2026-12-11T18:00:55.396Z",
+  "updatedAt": "2026-12-11T20:05:44.282Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Navidad con ritmos ecuatorianos y latinoamericanos se toma los campus de la U. de Cuenca",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/conciertos-navidad-campus-universidad-cuenca/",
-        "publishedAt": "2026-12-11T14:02:43.000Z",
-        "rawSummary": "El ensamble ‘UCuenca Folk’ llevará la música tradicional ecuatoriana y latinoamericana a los campus de la Universidad de Cuenca como parte de su programación por Navidad. El martes 15 y el miércoles 16 de diciembre de 2026, los músicos de la universidad llevará un repertorio de 10 piezas que incluye sanjuanitos, yumbos, sayas, huaynos, fandangos,... La entrada Navidad con ritmos ecuatorianos y latinoamericanos se toma los campus de la U. de Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-11T18:00:55.376Z",
-      "localScore": 8
-    },
     {
       "item": {
         "sourceId": "el-mercurio-sucesos",
@@ -30,24 +14,25 @@
         "rawSummary": "Dos estudiantes de la Universidad Católica de Cuenca (UCACUE), campus La Troncal, murieron en un violento accidente de tránsito ocurrido la noche de este jueves 10 de diciembre de 2026, en el sector del Ingenio Astra, en La Troncal, en Cañar. Las universitarias fueron identificadas como Melanie Armijos y Beatriz León, quienes cursaban la carrera... La entrada Mueren dos estudiantes de la Universidad Católica de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-11T18:00:55.221Z",
+      "queuedAt": "2026-12-11T20:05:44.186Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Situación de los ríos en Cuenca este viernes 11 de diciembre",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/situacion-rios-cuenca-viernes/",
-        "publishedAt": "2026-12-11T13:31:04.000Z",
-        "rawSummary": "Desde la Red Hidrometeorológica de la Empresa de Telecomunicaciones, Agua Potable, Alcantarillado y Saneamiento (ETAPA EP), informó sobre la situación de los ríos en Cuenca el viernes, 11 de diciembre de 2026. La noche del jueves 10, y madrugada del viernes 11 de diciembre de 2026, se registraron incrementos repentinos de los caudales, principalmente, en... La entrada Situación de los ríos en Cuenca este viernes 11 de diciembre se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Niños y jóvenes de la ruralidad protagonizarán el concierto navideño “Partituras Populares”",
+        "link": "https://elnuevotiempo.com/ninos-y-jovenes-de-la-ruralidad-protagonizaran-el-concierto-navideno-partituras-populares/",
+        "publishedAt": "2026-12-11T19:45:42.000Z",
+        "rawSummary": "El talento de las niñas, niños y jóvenes de las parroquias rurales de Paccha y Zhidmad será el protagonista del […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
+        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-7.45.06-PM-300x200.jpeg"
       },
-      "queuedAt": "2026-12-11T18:00:46.183Z",
-      "localScore": 6
+      "queuedAt": "2026-12-11T20:05:44.026Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -62,7 +47,7 @@
         "rawSummary": "El Coro Infantil de Difusión Cultural y el Coro Juvenil del Conservatorio Superior “José María Rodríguez”, junto con Voces Doradas, ofrecerán el concierto navideño «Tres Generaciones cantan al Niño Jesús». La presentación se realizará este sábado 12 de diciembre de 2026, a las 19:30, en la iglesia de Todos Santos, en Cuenca. El evento reunirá... La entrada «Tres Generaciones cantan al Niño Jesús» en concierto en la iglesia de Todos Santos se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T18:00:55.277Z",
+      "queuedAt": "2026-12-11T20:05:44.197Z",
       "localScore": 4
     },
     {
@@ -78,7 +63,7 @@
         "rawSummary": "Su caída desnuda el engaño a la que fue sometida una población entera. Él ha dejado al descubierto la diferencia entre gobernar una ciudad y administrar varias cuentas de redes sociales. Durante años Cuenca se movió al ritmo de sus videos, sus transmisiones en vivo y sus publicaciones cuidadosamente producidas. Sin embargo, la realidad terminó […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-11T18:00:55.288Z",
+      "queuedAt": "2026-12-11T20:05:44.280Z",
       "localScore": 4
     },
     {
@@ -88,15 +73,47 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Hospital Vicente Corral Moscoso en Cuenca cuenta con una centrífuga refrigerada de 12 vasos para el Banco de Sangre",
-        "link": "https://elnuevotiempo.com/hospital-vicente-corral-moscoso-en-cuenca-cuenta-con-una-centrifuga-refrigerada-de-12-vasos-para-el-banco-de-sangre/",
-        "publishedAt": "2026-12-11T14:00:43.000Z",
-        "rawSummary": "El Gobierno Nacional destinó USD 60.000 para la adquisición de una centrífuga refrigerada de 12 vasos para el Banco de […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-8.46.22-AM-300x169.jpeg"
+        "title": "Laboratorio de Letras amplía su impacto y llega a cinco instituciones educativas en 2026",
+        "link": "https://elnuevotiempo.com/laboratorio-de-letras-amplia-su-impacto-y-llega-a-cinco-instituciones-educativas-en-2026/",
+        "publishedAt": "2026-12-11T19:11:03.000Z",
+        "rawSummary": "La iniciativa de DK contempla cuatro nuevos laboratorios de letras y la repotenciación de uno existente. Este año, el programa […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T18:00:55.396Z",
-      "localScore": 4
+      "queuedAt": "2026-12-11T20:05:43.747Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Dos muertos y cinco heridos deja deslave en campamento minero de Paquisha",
+        "link": "https://elmercurio.com.ec/nacional/2026/12/11/dos-muertos-minero-paquisha/",
+        "publishedAt": "2026-12-11T17:51:34.000Z",
+        "rawSummary": "Dos muertos y cinco heridos dejó un deslizamiento de tierra en un campamento minero de Chinapintza, en el sector conocido como Puerto Minero, en Paquisha, en Zamora Chinchipe. De acuerdo con Paúl Rodríguez, alcalde de Paquisha, alrededor de las 04:30 de este viernes 11 de diciembre de 2026, el Servicio Integrado de Seguridad (SIS) ECU... La entrada Dos muertos y cinco heridos deja deslave en campamento minero de Paquisha se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-11-at-12.36.44.mp4"
+      },
+      "queuedAt": "2026-12-11T20:05:43.931Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Apagón afecta a varios sectores del norte y centro de Guayaquil este 11 de diciembre",
+        "link": "https://www.elcomercio.com/actualidad/guayaquil/apagon-guayaquil-norte-centro-11-diciembre-2026/",
+        "publishedAt": "2026-12-11T18:34:25.000Z",
+        "rawSummary": "Varios sectores del norte y centro de Guayaquil se quedaron sin electricidad este viernes 11 de diciembre.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-11T20:05:44.076Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -112,7 +129,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/oKQenFP4oLWaoqFz9KaNyQcF098=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/G5MFVUHANNHWBMSFT7XEIHANMM.jpg"
       },
-      "queuedAt": "2026-12-11T18:00:46.395Z",
+      "queuedAt": "2026-12-11T20:05:44.083Z",
       "localScore": 0
     },
     {
@@ -129,7 +146,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/GFMY2L5VSRDIRCBMHXEKTTOKHE.png?auth=360c9b645b7739199eacbffcdcc651e8b1a00019374b934e43fbff671bd3114c&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-11T18:00:46.486Z",
+      "queuedAt": "2026-12-11T20:05:44.090Z",
       "localScore": 0
     },
     {
@@ -146,7 +163,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/3hTxQZ1ssZXF_djnKWz9mUF5jMM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/MQ4BEMF5WVGDXFPP57NY3FRPB4.jpg"
       },
-      "queuedAt": "2026-12-11T18:00:46.497Z",
+      "queuedAt": "2026-12-11T20:05:44.101Z",
       "localScore": 0
     },
     {
@@ -163,7 +180,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/l52jlc9A5zC7cifsPz3zm6CPMtY=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/5TCPAWH67ND25GERGOOQ6ZN3VA.jpg"
       },
-      "queuedAt": "2026-12-11T18:00:46.578Z",
+      "queuedAt": "2026-12-11T20:05:44.109Z",
       "localScore": 0
     },
     {
@@ -180,7 +197,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/QGL0Z8OOYXx1xBLqot-AfiFui2E=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/VN6JUZQT4ZAYJKRWNHOYCJT26A.jpeg"
       },
-      "queuedAt": "2026-12-11T18:00:46.588Z",
+      "queuedAt": "2026-12-11T20:05:44.175Z",
       "localScore": 0
     }
   ]
