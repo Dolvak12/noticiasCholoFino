@@ -1730,8 +1730,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T13:18:56.615Z",
-    "updatedAt": "2026-12-11T16:50:47.628Z",
-    "lastError": "cooldown-local-70.1m"
+    "updatedAt": "2026-12-11T22:27:56.099Z",
+    "lastError": "cooldown-local-70.8m"
   },
   {
     "slug": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
@@ -1755,11 +1755,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas-story.jpg",
     "id": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-11T14:26:46.657Z",
-    "updatedAt": "2026-12-11T16:50:06.886Z",
-    "lastError": "cooldown-local-69.4m"
+    "updatedAt": "2026-12-11T22:27:56.013Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso",
@@ -1815,8 +1815,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T16:49:50.923Z",
-    "updatedAt": "2026-12-11T16:50:47.490Z",
-    "lastError": "cooldown-local-70.1m"
+    "updatedAt": "2026-12-11T22:27:56.013Z",
+    "lastError": "cooldown-local-70.8m"
   },
   {
     "slug": "2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas",
@@ -1933,6 +1933,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T22:26:59.796Z",
-    "updatedAt": "2026-12-11T22:26:59.796Z"
+    "updatedAt": "2026-12-11T22:27:55.926Z",
+    "lastError": "cooldown-local-70.8m"
   }
 ]
