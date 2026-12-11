@@ -30,6 +30,8 @@ factBox:
     value: Investigación en curso
 citizenImpact: Las autoridades mantienen habilitados los canales oficiales de denuncia para aportar cualquier información sobre el paradero del tercer ciudadano desaparecido en este caso.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Diario El Mercurio · Sucesos"
+fbPublished: true
+fbPostId: 1540779625777323_122111394003564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-hallan-sin-vida-y-decapitado-en-jambeli-a-ciudadano-reportado-como-desaparecid.mp3
 tags:
   - cuenca
