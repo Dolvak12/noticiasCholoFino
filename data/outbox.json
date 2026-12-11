@@ -1936,9 +1936,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca-story.jpg",
     "id": "2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T21:15:45.316Z",
-    "updatedAt": "2026-12-11T21:15:45.316Z"
+    "updatedAt": "2026-12-11T21:17:07.819Z",
+    "postId": "1515440200475492",
+    "videoUrl": "https://www.facebook.com/reel/1515440200475492/",
+    "commentId": "1515440200475492_3385992108257729"
   }
 ]

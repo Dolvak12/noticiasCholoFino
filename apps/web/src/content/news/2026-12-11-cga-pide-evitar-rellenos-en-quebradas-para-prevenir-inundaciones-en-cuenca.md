@@ -33,7 +33,10 @@ locationLabel: Cuenca, Azuay
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca-map.webp
 youtubeVideoId: BiqC7f0EYRQ
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Unsión TV Cuenca (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/1515440200475492/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca.mp4
+videoPublished: true
+fbPostId: "1515440200475492"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca.mp3
 tags:
   - cuenca
