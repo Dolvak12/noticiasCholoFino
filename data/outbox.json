@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90/",
-    "mode": "video",
-    "title": "Vía Cuenca-Molleturo-El Empalme cerrada por deslizamiento en el kilómetro 90",
-    "caption": "Cierran la vía Cuenca-Molleturo-El Empalme en el kilómetro 90 por un nuevo deslizamiento.\nEl Ministerio de Infraestructura indicó que las labores de limpieza están suspendidas debido al mal clima en la zona.\nUtilice como ruta alterna la vía E40 por Zhud, Cochancay y El Triunfo.\n¿Qué tan frecuentes considera que son los problemas en este tramo vial durante el invierno?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "molleturo",
-      "vias",
-      "transporte"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90-story.jpg",
-    "id": "2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90",
-    "status": "failed",
-    "attempts": 3,
-    "createdAt": "2026-12-06T11:36:32.393Z",
-    "updatedAt": "2026-12-07T11:08:17.355Z",
-    "lastError": "expired-stale-alert-18h"
-  },
-  {
     "slug": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias/",
     "mode": "carousel",
@@ -1978,5 +1946,32 @@
     "attempts": 0,
     "createdAt": "2026-12-11T01:27:26.859Z",
     "updatedAt": "2026-12-11T01:27:26.859Z"
+  },
+  {
+    "slug": "2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de/",
+    "mode": "photo",
+    "title": "IESS: Exigen estudios actuariales públicos y más tiempo para debatir reforma de pensiones",
+    "caption": "🏛️ Debate abierto sobre el futuro del IESS y el cálculo de pensiones en el país. 📊 Según Unsión TV, existen cuestionamientos desde Azuay sobre la rapidez del trámite legislativo y la necesidad de transparentar los estudios actuariales. ⏳ La Asamblea tiene un plazo de treinta días para definir la reforma que incluye los décimos en los aportes. ¿Considera que se deben socializar más estos cambios antes de su aprobación?",
+    "tags": [
+      "iess",
+      "azuay",
+      "cuenca",
+      "pensiones",
+      "asamblea"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Azuay",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de-story.jpg",
+    "id": "2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T02:44:49.654Z",
+    "updatedAt": "2026-12-11T02:44:49.654Z"
   }
 ]

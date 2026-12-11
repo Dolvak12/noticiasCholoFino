@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:27:27.109Z",
+  "updatedAt": "2026-12-11T02:44:49.992Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "La Prefectura del Azuay puso en marcha una campaña de recolección de ayuda humanitaria destinada a las familias afectadas por los estragos climáticos asociados al fenómeno de El Niño en la provincia, con especial énfasis en las zonas golpeadas de los cantones Camilo Ponce Enríquez y la parroquia Molleturo. Constanza Jáuregui, promotora social de la […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T01:27:27.081Z",
+      "queuedAt": "2026-12-11T02:44:49.980Z",
       "localScore": 10
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/giron-pasaje-vale.jpg"
       },
-      "queuedAt": "2026-12-11T01:27:26.972Z",
+      "queuedAt": "2026-12-11T02:44:49.787Z",
       "localScore": 8
     },
     {
@@ -47,7 +47,7 @@
         "rawSummary": "Ciudadanos denuncian que, para evitar la congestión vehicular de la avenida 24 de Mayo, varios conductores circulan a excesiva velocidad e invaden el carril contrario en los alrededores del colegio Garaicoa, en Cuenca.",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T01:27:26.876Z",
+      "queuedAt": "2026-12-11T02:44:49.688Z",
       "localScore": 4
     },
     {
@@ -63,7 +63,7 @@
         "rawSummary": "Ante la persistencia del tráfico ilícito de musgos, bromelias, líquenes y demás material vegetal extraído de los páramos para la elaboración de nacimientos y arreglos navideños, la Comisión de Gestión Ambiental (CGA) del Municipio de Cuenca, junto a otras instituciones de control, intensificará los operativos en las principales zonas de comercio de la ciudad con […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T01:27:26.888Z",
+      "queuedAt": "2026-12-11T02:44:49.699Z",
       "localScore": 4
     },
     {
@@ -79,23 +79,7 @@
         "rawSummary": "de las Carmelitas Descal en el Pasde La imagen del Niño Viajero lucirá este 24 de diciembre una vestimenta confeccionada en colores café, blanco y dorado durante la tradicional pasada en Cuenca, tonalidades y diseño que corresponden al hábito de la congregación de las Carmelitas Descalzas, religiosas encargadas de su custodia. El anuncio fue realizado […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T01:27:27.091Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Comunidad: Denuncian deterioro vial y constante circulación de tráileres en Racar",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/comunidad-denuncian-deterioro-vial-y-constante-circulacion-de-traileres-en-racar/?utm_source=rss&utm_medium=rss&utm_campaign=comunidad-denuncian-deterioro-vial-y-constante-circulacion-de-traileres-en-racar",
-        "publishedAt": "2026-12-11T00:16:21.000Z",
-        "rawSummary": "Moradores del sector de Racar, en Cuenca, denuncian que, desde la apertura de un centro comercial, se ha intensificado la circulación y el estacionamiento de vehículos pesados, generando problemas de movilidad, deterioro vial e insalubridad. Solicitan la intervención de las autoridades.",
-        "publisherLabel": "Radio La Voz del Tomebamba"
-      },
-      "queuedAt": "2026-12-11T01:27:27.101Z",
+      "queuedAt": "2026-12-11T02:44:49.992Z",
       "localScore": 4
     },
     {
@@ -111,23 +95,39 @@
         "rawSummary": "Personal de la Guardia Municipal Ciudadana aprehendió a un sujeto por presuntamente robar en el centro histórico de Cuenca. Los agentes actuaron luego de recibir una denuncia ciudadana la tarde del jueves, 10 de diciembre de 2026. Tras un seguimiento, los uniformados retuvieron al sujeto. Al hacerlo, revisaron entre sus pertenencias y encontraron: Dinero en... La entrada Ciudadano es detenido por presunto robo en el centro de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T01:27:26.898Z",
+      "queuedAt": "2026-12-11T02:44:49.774Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "«El décimo de este diciembre no se tocará», aseguró la presidenta del Consejo Directivo del IESS sobre la propuesta de reforma",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/el-decimo-de-este-diciembre-no-se-tocara-aseguro-la-presidenta-del-consejo-directivo-del-iess-sobre-la-propuesta-de-reforma/?utm_source=rss&utm_medium=rss&utm_campaign=el-decimo-de-este-diciembre-no-se-tocara-aseguro-la-presidenta-del-consejo-directivo-del-iess-sobre-la-propuesta-de-reforma",
-        "publishedAt": "2026-12-11T00:10:51.000Z",
-        "rawSummary": "La presidenta del Consejo Directivo del Instituto Ecuatoriano de Seguridad Social (IESS), Nataly Morillo, compareció el 9 de diciembre de 2026 ante la Comisión de Desarrollo Económico de la Asamblea Nacional, en la que se debate el proyecto de Ley Orgánica de Alivio Financiero para las Personas Afectadas por el Fenómeno El Niño, que incluye […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
+        "title": "Naranja se convierte en el primer centro metabólico integral privado del Ecuador certificado como Centro de Excelencia en Prevención Metabólica",
+        "link": "https://elnuevotiempo.com/naranja-se-convierte-en-el-primer-centro-metabolico-integral-privado-del-ecuador-certificado-como-centro-de-excelencia-en-prevencion-metabolica/",
+        "publishedAt": "2026-12-11T02:17:54.000Z",
+        "rawSummary": "Naranja marca un hito en la medicina preventiva del país al convertirse en el primer centro metabólico integral privado del […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T01:27:26.983Z",
+      "queuedAt": "2026-12-11T02:44:49.797Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Gases y detenidos durante las protestas en el centro de Quito.",
+        "link": "https://www.youtube.com/watch?v=Bps4c32WboQ",
+        "publishedAt": "2026-12-11T01:32:53+00:00",
+        "rawSummary": "🔴 #Quito | Se registran enfrentamientos entre manifestantes y miembros de la Policía Nacional en el centro de la capital, durante las protestas contra la propuesta de ley económica del Gobierno Nacional. Durante las manifestaciones se reportó el uso de gases, golpes y personas detenidas. #UnsionNoticias #UnsionelCanaldeCuenca #Quito #Protestas #Manifestaciones #PolicíaNacional #Ecuador",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-11T02:44:49.678Z",
       "localScore": 2
     },
     {
@@ -143,7 +143,7 @@
         "rawSummary": "Un operativo contra una presunta estructura vinculada a Los Lobos dejó 10 personas detenidas y 16.226 municiones decomisadas, según informó este jueves 10 de diciembre de 2026 el ministro del Interior, John Reimberg. La intervención estuvo dirigida contra el supuesto brazo armado de alias ‘Kiko’ y contó con la participación de la Policía Nacional y […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T01:27:26.994Z",
+      "queuedAt": "2026-12-11T02:44:49.875Z",
       "localScore": 2
     },
     {
@@ -160,23 +160,24 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/RDhb7cH33os/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-11T01:27:27.016Z",
+      "queuedAt": "2026-12-11T02:44:49.895Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "salud-ecuador",
-        "sourceName": "Ministerio de Salud Pública",
-        "sourceType": "official",
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Gobierno Nacional ha movilizado más de 19 millones de unidades de medicamentos e insumos para atender la emergencia por el Fenómeno de El Niño",
-        "link": "https://www.salud.gob.ec/gobierno-nacional-ha-movilizado-mas-de-19-millones-de-unidades-de-medicamentos-e-insumos-para-atender-la-emergencia-por-el-fenomeno-de-el-nino/",
-        "publishedAt": "2026-12-11T00:12:13.000Z",
-        "rawSummary": "10 de diciembre de 2026 Desde octubre pasado, el Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), mantiene activa la respuesta sanitaria en nueve provincias afectadas por las lluvias e inundaciones asociadas al Fenómeno de El Niño. Como resultado de esta intervención se registran 19.451.496 millones de unidades de medicamentos e insumos médicos movilizadas para atender la emergencia.… Read more →",
-        "publisherLabel": "Ministerio de Salud Pública"
+        "title": "¿Habrá descuentos en el décimo tercer sueldo de diciembre de 2026? El IESS aclara qué pasará",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/habra-descuentos-en-el-decimo-tercer-sueldo-de-diciembre-de-2026-el-iess-aclara-que-pasara/",
+        "publishedAt": "2026-12-11T01:55:58.000Z",
+        "rawSummary": "Nataly Morillo aclaró si habrá descuentos del IESS en el décimo tercer sueldo de diciembre de 2026 y desde cuándo se aplicarían los nuevos aportes.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/LGHRGFPXAZB45AU345RRJ4IH7I.png?auth=d6fb429da1136617904f38a815e21d85cc690ac23112c61a1c53e781a3dca574&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-11T01:27:27.109Z",
+      "queuedAt": "2026-12-11T02:44:49.973Z",
       "localScore": 0
     }
   ]
