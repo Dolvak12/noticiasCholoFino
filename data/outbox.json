@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen/",
-    "mode": "carousel",
-    "title": "Controlan la venta ilegal de musgos y bromelias por temporada navideña en Cuenca",
-    "caption": "Intensifican controles en mercados y zonas rurales de Cuenca para evitar la venta de musgos y bromelias para pesebres.\nLa Comisión de Gestión Ambiental advierte que esta actividad ilegal conlleva multas severas y hasta tres años de cárcel.\n¿Qué materiales alternativos sueles utilizar en casa para armar tu nacimiento navideño?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "ambiente",
-      "navidad",
-      "parroquias rurales"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\web\\public\\images\\news\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-fb.jpg",
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-slide-2.jpg",
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-slide-3.jpg",
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-slide-4.jpg"
-    ],
-    "fbCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-fb.jpg",
-    "storyCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen-story.jpg",
-    "id": "2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-07T11:03:47.919Z",
-    "updatedAt": "2026-12-07T11:08:16.398Z",
-    "postId": "1540779625777323_122108543625564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1817536652843728"
-  },
-  {
     "slug": "2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-azuay-recibe-a-migrantes-y-estudiantes-que-retornan-al-pais-para-las-festivida/",
     "mode": "video",
@@ -1950,5 +1917,32 @@
     "createdAt": "2026-12-11T16:49:50.923Z",
     "updatedAt": "2026-12-11T16:50:47.490Z",
     "lastError": "cooldown-local-70.1m"
+  },
+  {
+    "slug": "2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas/",
+    "mode": "video",
+    "title": "Sony lanza en Ecuador su línea de altavoces ULT POWER SOUND para fiestas",
+    "caption": "🎵 Dispositivos de audio y tecnología para las reuniones de fin de año en el país. 🔊 La marca presentó su línea ULT POWER SOUND con alternativas de potencia y portabilidad para diferentes espacios. 💡 ¿Qué características buscas en un altavoz para tus celebraciones navideñas?",
+    "tags": [
+      "tecnologia",
+      "navidad",
+      "ecuador",
+      "audio"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 15,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas-story.jpg",
+    "id": "2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T18:00:45.998Z",
+    "updatedAt": "2026-12-11T18:00:45.998Z"
   }
 ]

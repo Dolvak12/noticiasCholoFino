@@ -7,7 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-07T18:17:04.000Z
-updatedAt: 2026-12-08T21:33:25.593Z
+updatedAt: 2026-12-11T18:00:55.175Z
 author: Redacción Cholofino
 sourceName: Diario El Nuevo Tiempo (Cuenca)
 sourceUrl: https://elnuevotiempo.com/prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-para-acelerar-la-atencion-a-las-zonas-afectadas/
@@ -68,3 +68,7 @@ El eje central de la declaratoria es salvaguardar la vida de los habitantes y mi
 ## Actualización · 16:33
 
 La prefecta Alexandra Quintanilla señaló que la maquinaria disponible resulta insuficiente para atender las afectaciones registradas, mientras se reportan 95 puntos críticos por las lluvias. (Fuente: [El Universo](https://www.eluniverso.com/comunidad/ecuador/prefectura-de-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo-e-informa-sobre-95-puntos-criticos-por-las-lluvias-nota/))
+
+## Actualización · 13:00
+
+El río Machángara se desbordó la noche del jueves 10 de diciembre en el sector de las ciudadelas Buenaventura y Los Arquitectos en Cuenca, mientras cinco de las diez vías estatales en Azuay y Cañar se encuentran parcialmente habilitadas. (Fuente: [Telerama Digital (YouTube)](https://www.youtube.com/watch?v=Mbjmg-eyioA))
