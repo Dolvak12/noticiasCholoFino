@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Ambiente
 publishedAt: 2026-12-11T00:37:30.000Z
+updatedAt: 2026-12-11T21:09:55.706Z
 author: Redacción Cholofino
 sourceName: Radio La Voz del Tomebamba
 sourceUrl: https://www.lavozdeltomebamba.com/2026/12/11/45890/?utm_source=rss&utm_medium=rss&utm_campaign=45890
@@ -64,3 +65,7 @@ Las autoridades municipales enfatizan que la corresponsabilidad ciudadana result
 Para mantener las tradiciones festivas sin perjudicar el entorno natural, se recomienda utilizar papel arrugado, telas, viruta de madera u otros elementos reciclados en la elaboración de los nacimientos navideños.
 
 La ciudadanía puede reportar la venta ilegal de flora silvestre a través de los canales oficiales del Municipio de Cuenca.
+
+## Actualización · 16:09
+
+El 10 de diciembre se ejecutó un operativo interinstitucional en las ferias navideñas dentro de la campaña nacional «No arranques la piel de los bosques», donde se retuvieron 17 kilogramos de especies vegetales como bromelias, musgo y paja. La intervención estuvo a cargo del director de la CGA, Carlos Orellana, en coordinación con el Ministerio de Ambiente y Energía, la UPMA de la Policía Nacional y la Arquidiócesis de Cuenca. (Fuente: [Código Cuenca](https://www.codigocuenca.com/2026/12/11/cuenca-fortalece-el-control-del-trafico-ilegal-de-flora-silvestre-en-ferias-navidenas17-kilogramos-de-flora-silvestre-fueron-retenidos-durante-un-operativo-interinstitucional-desarrollado-en-el-marco/))

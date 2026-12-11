@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero/",
-    "mode": "video",
-    "title": "Alcaldía de Cuenca entrega ayuda humanitaria y despliega maquinaria en Estero Piedras, Molleturo",
-    "caption": "Atienden con ayuda humanitaria y maquinaria a familias afectadas por inundaciones en Estero Piedras, parroquia Molleturo.\nSe entregaron 97 kits de alimentos, aseo y bienes para dormir a 19 familias, mientras equipos municipales limpian cauces y rehabilitan vías.\n¿Qué acciones preventivas consideras prioritarias en las zonas rurales vulnerables del cantón?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "ayuda humanitaria",
-      "alcaldia de cuenca",
-      "azuay",
-      "emergencia"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero.mp4",
-    "carouselPaths": [
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-2.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-3.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-4.jpg"
-    ],
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
-    "id": "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "status": "failed",
-    "attempts": 1,
-    "createdAt": "2026-12-07T15:26:11.202Z",
-    "updatedAt": "2026-12-09T04:48:56.093Z",
-    "lastError": "expired-over-36h"
-  },
-  {
     "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado/",
     "mode": "video",
@@ -1944,5 +1911,34 @@
     "updatedAt": "2026-12-11T20:06:49.265Z",
     "postId": "1540779625777323_122111337693564475",
     "commentId": "122111337693564475_1461842299057418"
+  },
+  {
+    "slug": "2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca/",
+    "mode": "video",
+    "title": "CGA pide evitar rellenos en quebradas para prevenir inundaciones en Cuenca",
+    "caption": "🌧️ La Comisión de Gestión Ambiental emitió un llamado urgente a la ciudadanía para evitar el relleno de quebradas y construcciones en zonas prohibidas frente a la temporada invernal en Cuenca. 🚧 Estas prácticas aumentan drásticamente el riesgo de inundaciones y deslizamientos ante los efectos del fenómeno de El Niño. 💧 ¿Qué medidas considera necesarias para proteger los cauces naturales en su sector?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "ambiente",
+      "inundaciones",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca-story.jpg",
+    "id": "2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T21:15:45.316Z",
+    "updatedAt": "2026-12-11T21:15:45.316Z"
   }
 ]
