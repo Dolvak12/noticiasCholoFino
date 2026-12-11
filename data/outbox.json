@@ -1963,6 +1963,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T11:27:18.123Z",
-    "updatedAt": "2026-12-11T11:27:18.123Z"
+    "updatedAt": "2026-12-11T11:27:55.935Z",
+    "lastError": "cooldown-local-11.3m"
   }
 ]
