@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96/",
-    "mode": "carousel",
-    "title": "Vía Cuenca-Molleturo-Naranjal registra cierre total en el kilómetro 96",
-    "caption": "Cierre total en el kilómetro 96 de la vía Cuenca-Molleturo-Naranjal este domingo.\nLa ruta que conecta Azuay con la Costa bloqueó su paso vehicular tras un reporte de actualización vial.\nOtras seis carreteras se mantienen habilitadas y tres presentan restricciones parciales por mantenimiento.\n¿Tenías previsto viajar hacia la Costa este fin de semana?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "ecuador",
-      "vialidad",
-      "ecu 911"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96-story.jpg",
-    "id": "2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-06T22:54:17.889Z",
-    "updatedAt": "2026-12-06T22:58:09.220Z",
-    "postId": "1540779625777323_122107955151564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "3672396209603231"
-  },
-  {
     "slug": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici/",
     "mode": "video",
@@ -1959,5 +1926,32 @@
     "attempts": 0,
     "createdAt": "2026-12-11T13:18:56.615Z",
     "updatedAt": "2026-12-11T13:18:56.615Z"
+  },
+  {
+    "slug": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas/",
+    "mode": "photo",
+    "title": "ETAPA pide cuidar el agua en Cuenca ante alta turbiedad en las plantas",
+    "caption": "💧 🚨 ATENCIÓN CUENCA: ETAPA solicita un consumo responsable de agua potable debido a los altos niveles de turbiedad en los ríos causados por las recientes lluvias. 🚔 🚧 El servicio opera con normalidad gracias a las reservas internas, pero un uso excesivo podría generar intermitencias en la ciudad. Se prohíbe lavar vehículos, patios y aceras con agua de la red. ¿Has notado cambios en la presión del agua en tu sector?",
+    "tags": [
+      "cuenca",
+      "etapa",
+      "agua",
+      "lluvias",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas-story.jpg",
+    "id": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T14:26:46.657Z",
+    "updatedAt": "2026-12-11T14:26:46.657Z"
   }
 ]

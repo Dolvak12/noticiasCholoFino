@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-11T13:18:56.979Z",
+  "updatedAt": "2026-12-11T14:26:46.979Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Navidad con ritmos ecuatorianos y latinoamericanos se toma los campus de la U. de Cuenca",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/conciertos-navidad-campus-universidad-cuenca/",
+        "publishedAt": "2026-12-11T14:02:43.000Z",
+        "rawSummary": "El ensamble ‘UCuenca Folk’ llevará la música tradicional ecuatoriana y latinoamericana a los campus de la Universidad de Cuenca como parte de su programación por Navidad. El martes 15 y el miércoles 16 de diciembre de 2026, los músicos de la universidad llevará un repertorio de 10 piezas que incluye sanjuanitos, yumbos, sayas, huaynos, fandangos,... La entrada Navidad con ritmos ecuatorianos y latinoamericanos se toma los campus de la U. de Cuenca se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-11T14:26:46.783Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Situación de los ríos en Cuenca este viernes 11 de diciembre",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/situacion-rios-cuenca-viernes/",
+        "publishedAt": "2026-12-11T13:31:04.000Z",
+        "rawSummary": "Desde la Red Hidrometeorológica de la Empresa de Telecomunicaciones, Agua Potable, Alcantarillado y Saneamiento (ETAPA EP), informó sobre la situación de los ríos en Cuenca el viernes, 11 de diciembre de 2026. La noche del jueves 10, y madrugada del viernes 11 de diciembre de 2026, se registraron incrementos repentinos de los caudales, principalmente, en... La entrada Situación de los ríos en Cuenca este viernes 11 de diciembre se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-11T14:26:46.811Z",
+      "localScore": 6
+    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -14,7 +46,7 @@
         "rawSummary": "La noche del 11 de diciembre, el río Machángara se salió de su cauce tras el aumento de su caudal en la avenida del Migrante. El agua cubrió gran parte de uno de los carriles que dan hacia la avenida 25 de Marzo. De acuerdo a un reporte del Municipio de Cuenca, el agua ingresó... La entrada Desbordamiento del río Machángara deja una vivienda afectada se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T13:18:56.690Z",
+      "queuedAt": "2026-12-11T14:26:46.891Z",
       "localScore": 6
     },
     {
@@ -31,7 +63,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elenco-de-la-pelicula-ecuatoriana-Nusta-ganadora-del-premio-a-Mejor-Pelicula-en-el-Festival-Internacional-de-Cine-de-Cuenca-2026-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-11T13:18:56.700Z",
+      "queuedAt": "2026-12-11T14:26:46.900Z",
       "localScore": 6
     },
     {
@@ -48,8 +80,42 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-12.37.32-PM-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-11T13:18:56.711Z",
+      "queuedAt": "2026-12-11T14:26:46.910Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Hospital Vicente Corral Moscoso en Cuenca cuenta con una centrífuga refrigerada de 12 vasos para el Banco de Sangre",
+        "link": "https://elnuevotiempo.com/hospital-vicente-corral-moscoso-en-cuenca-cuenta-con-una-centrifuga-refrigerada-de-12-vasos-para-el-banco-de-sangre/",
+        "publishedAt": "2026-12-11T14:00:43.000Z",
+        "rawSummary": "El Gobierno Nacional destinó USD 60.000 para la adquisición de una centrífuga refrigerada de 12 vasos para el Banco de […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
+        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-8.46.22-AM-300x169.jpeg"
+      },
+      "queuedAt": "2026-12-11T14:26:46.792Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "248 personas del Azuay se gradúan en Gastronomía, Panadería y Bocaditos de Fiesta",
+        "link": "https://elnuevotiempo.com/248-personas-del-azuay-se-graduan-en-gastronomia-panaderia-y-bocaditos-de-fiesta/",
+        "publishedAt": "2026-12-11T13:48:21.000Z",
+        "rawSummary": "Con nuevas herramientas para emprender, generar ingresos propios y mejorar la calidad de vida de sus familias, 248 personas, entre […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
+        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-11.04.09-PM-300x200.jpeg"
+      },
+      "queuedAt": "2026-12-11T14:26:46.801Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -64,7 +130,7 @@
         "rawSummary": "Equipos municipales ejecutaron trabajos de bombeo, limpieza y retiro de sedimentos para atender las afectaciones en la zona.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-11T13:18:56.682Z",
+      "queuedAt": "2026-12-11T14:26:46.884Z",
       "localScore": 4
     },
     {
@@ -80,55 +146,41 @@
         "rawSummary": "Los comerciantes y transportistas de la Terminal Terrestre de Cuenca realizarán este sábado 12 de diciembre de 2026 la tradicional Pasada del Niño Andariego. La celebración religiosa conmemora la víspera del nacimiento del Niño Jesús y reúne a devotos que participan revestidos como personajes de la Navidad para representar escenas de Belén. El encuentro también... La entrada Pase del Niño Andariego se realizará en la Terminal Terrestre de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T13:18:56.779Z",
+      "queuedAt": "2026-12-11T14:26:46.978Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Quienes reciban remesas en Ecuador podrán ganar hasta 10 000 dólares esta Navidad",
-        "link": "https://www.elcomercio.com/empresariales/quienes-reciban-remesas-en-ecuador-podran-ganar-hasta-10-000-dolares-esta-navidad/",
-        "publishedAt": "2026-12-11T13:00:00.000Z",
-        "rawSummary": "Banco del Austro premiará las remesas esta Navidad. La campaña repartirá 20 000 dólares entre once ganadores.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-11T13:18:56.884Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Naranja se convierte en el primer centro metabólico integral privado del Ecuador certificado como Centro de Excelencia en Prevención Metabólica",
-        "link": "https://elnuevotiempo.com/naranja-se-convierte-en-el-primer-centro-metabolico-integral-privado-del-ecuador-certificado-como-centro-de-excelencia-en-prevencion-metabolica/",
-        "publishedAt": "2026-12-11T02:17:54.000Z",
-        "rawSummary": "Naranja marca un hito en la medicina preventiva del país al convertirse en el primer centro metabólico integral privado del […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Gases y detenidos durante las protestas en el centro de Quito",
+        "link": "https://unsion.tv/noticias/gases-y-detenidos-durante-las-protestas-en-el-centro-de-quito/",
+        "publishedAt": "2026-12-11T11:23:50.000Z",
+        "rawSummary": "Se registran enfrentamientos entre manifestantes y miembros de la Policía Nacional en el centro de la capital, durante las protestas contra la propuesta de ley económica del Gobierno Nacional. Durante las manifestaciones se reportó el uso de gases, golpes y personas detenidas.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/aLm0hpui9YQ/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-11T13:18:56.801Z",
+      "queuedAt": "2026-12-11T14:26:46.690Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "cronica-loja",
-        "sourceName": "Diario Crónica (Región Sur)",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Productores lojanos buscan posicionar su café en el mercado chino",
-        "link": "https://cronica.com.ec/2026/12/11/productores-lojanos-buscan-posicionar-su-cafe-en-el-mercado-chino/",
-        "publishedAt": "2026-12-11T08:00:00.000Z",
-        "rawSummary": "Seis productores de café de la provincia de Loja regresaron de China con nuevos contactos, conocimientos sobre las exigencias de ese mercado y la expectativa de concretar nuevas exportaciones. La experiencia también dejó en evidencia uno de los desafíos del sector: aunque Ecuador produce café de especialidad de alta calidad, todavía tiene poco reconocimiento internacional frente a países como Colombia y Panamá. Mercado En diálogo …",
-        "publisherLabel": "Diario Crónica (Región Sur)"
+        "title": "Xavier Jordán suma un tercer proceso activo en Ecuador: en enero irá a juicio por presuntos actos de corrupción en contratos de hospitales del IESS",
+        "link": "https://eluniverso.com/politica/expedientes/xavier-jordan-suma-un-tercer-proceso-activo-en-ecuador-en-enero-ira-a-juicio-por-presuntos-actos-de-corrupcion-en-contratos-de-hospitales-del-iess-nota/",
+        "publishedAt": "2026-12-11T13:15:00.000Z",
+        "rawSummary": "Tribunal estableció fechas para el juicio de Xavier Jordán por delincuencia organizada relacionada con presuntos actos de corrupción en hospitales del IESS.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/5i1oqr_HGkwEcv4G4GJwNdyJrVE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/SNLUNOLXXZE3RND7WYFUTFD7LQ.png"
       },
-      "queuedAt": "2026-12-11T13:18:56.791Z",
+      "queuedAt": "2026-12-11T14:26:46.878Z",
       "localScore": 0
     }
   ]
