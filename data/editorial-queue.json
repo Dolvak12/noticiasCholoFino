@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T21:15:45.694Z",
+  "updatedAt": "2026-12-11T22:27:02.687Z",
   "items": [
     {
       "item": {
@@ -14,8 +14,58 @@
         "rawSummary": "Un concierto navideño con dos bandas de pueblo de escuelas de dos parroquias rurales de Azuay se alista en la Casa de la Provincia el sábado, 12 de diciembre de 2026. A través del proyecto ‘Partituras Populares’, se propone un recital popular con las escuelas de banda de pueblo de las parroquias Paccha, de Cuenca,... La entrada Concierto navideño con dos bandas de pueblo de escuelas de Paccha y Zhidmad se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T21:15:45.500Z",
+      "queuedAt": "2026-12-11T22:27:02.387Z",
       "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "ONU Cuenca 2026 reúne a 250 estudiantes en una simulación diplomática internacional",
+        "link": "https://unsion.tv/noticias/onu-cuenca-2026-reune-a-250-estudiantes-en-una-simulacion-diplomatica-internacional/",
+        "publishedAt": "2026-12-11T21:25:39.000Z",
+        "rawSummary": "Alrededor de 250 estudiantes de colegios y universidades de distintas ciudades del país participan en la primera edición de ONU Cuenca 2026, un modelo de Naciones Unidas desarrollado en la Universidad de Cuenca. Los jóvenes representan a cerca de 30 países en nueve comités, donde durante tres jornadas debaten y negocian acuerdos frente a desafíos globales. La iniciativa busca convertirse en un espacio anual que promueva el diálogo y la cooperación internacional entre las nuevas generaciones.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/gkyoqU_hqBc/maxresdefault.jpg"
+      },
+      "queuedAt": "2026-12-11T22:27:00.575Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¿Le pesa llegar a los 50? contundente respuesta de Shakira sobre su edad que sorprendió a sus fans",
+        "link": "https://wradio.com.ec/2026/12/11/le-pesa-llegar-a-los-50-contundente-respuesta-de-shakira-sobre-su-edad-que-sorprendio-a-sus-fans/",
+        "publishedAt": "2026-12-11T22:11:30.000Z",
+        "rawSummary": "La cantante colombiana Shakira, de 49 años, sorprendió a sus seguidores al hablar con sinceridad sobre el paso del tiempo y la cercanía de sus 50 años. En una entrevista con Billboard Español, la artista aseguró sentirse orgullosa de la etapa que vive y destacó que la madurez le ha permitido alcanzar mayor aceptación, tolerancia […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-11T22:27:01.091Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Registro de la Propiedad del cantón Cuenca anuncia fechas de cierre anual 2026 y mantenimiento del sistema registral",
+        "link": "https://www.cuenca.gob.ec/content/registro-de-la-propiedad-del-canton-cuenca-anuncia-fechas-de-cierre-anual-2026-y",
+        "publishedAt": "2026-12-11T22:03:54.000Z",
+        "rawSummary": "Registro de la Propiedad del cantón Cuenca anuncia fechas de cierre anual 2026 y mantenimiento del sistema registral rpublicas Vie, 11/12/2026 - 17:03 Si Siempre primera No",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/P1xo0JKp.jpg"
+      },
+      "queuedAt": "2026-12-11T22:27:01.099Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -24,14 +74,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Mueren dos estudiantes de la Universidad Católica de Cuenca",
-        "link": "https://elmercurio.com.ec/sucesos/2026/12/11/mueren-estudiantes-universidad-catolica-cuenca/",
-        "publishedAt": "2026-12-11T15:18:07.000Z",
-        "rawSummary": "Dos estudiantes de la Universidad Católica de Cuenca (UCACUE), campus La Troncal, murieron en un violento accidente de tránsito ocurrido la noche de este jueves 10 de diciembre de 2026, en el sector del Ingenio Astra, en La Troncal, en Cañar. Las universitarias fueron identificadas como Melanie Armijos y Beatriz León, quienes cursaban la carrera... La entrada Mueren dos estudiantes de la Universidad Católica de Cuenca se publicó primero en Diario El Mercurio .",
+        "title": "En Jambelí hallan decapitado a otro de los desaparecido en Cuenca",
+        "link": "https://elmercurio.com.ec/nacional/2026/12/11/jambeli-hallan-desaparecido-cuenca/",
+        "publishedAt": "2026-12-11T21:19:21.000Z",
+        "rawSummary": "Patricio Javier Durazno Lazo, otro de los tres ciudadanos reportados como desaparecidos en Cuenca el último 5 de diciembre, fue encontrado muerto y decapitado. El cadáver, en avanzado estado de descomposición, apareció en la orilla del mar, en el sector El Faro, en la isla Jambelí, en El Oro, jurisdicción de Santa Rosa, cerca del... La entrada En Jambelí hallan decapitado a otro de los desaparecido en Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-11T21:15:45.680Z",
-      "localScore": 6
+      "queuedAt": "2026-12-11T22:27:00.382Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -47,23 +97,7 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-7.45.06-PM-300x200.jpeg"
       },
-      "queuedAt": "2026-12-11T21:15:45.398Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "«Tres Generaciones cantan al Niño Jesús» en concierto en la iglesia de Todos Santos",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/11/concierto-navideno-tres-generaciones-nino-jesus-cuenca/",
-        "publishedAt": "2026-12-11T15:10:02.000Z",
-        "rawSummary": "El Coro Infantil de Difusión Cultural y el Coro Juvenil del Conservatorio Superior “José María Rodríguez”, junto con Voces Doradas, ofrecerán el concierto navideño «Tres Generaciones cantan al Niño Jesús». La presentación se realizará este sábado 12 de diciembre de 2026, a las 19:30, en la iglesia de Todos Santos, en Cuenca. El evento reunirá... La entrada «Tres Generaciones cantan al Niño Jesús» en concierto en la iglesia de Todos Santos se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-11T21:15:45.694Z",
+      "queuedAt": "2026-12-11T22:27:00.596Z",
       "localScore": 4
     },
     {
@@ -79,7 +113,7 @@
         "rawSummary": "La iniciativa de DK contempla cuatro nuevos laboratorios de letras y la repotenciación de uno existente. Este año, el programa […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T21:15:45.381Z",
+      "queuedAt": "2026-12-11T22:27:00.686Z",
       "localScore": 2
     },
     {
@@ -96,8 +130,24 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-11-at-12.36.44.mp4"
       },
-      "queuedAt": "2026-12-11T21:15:45.472Z",
+      "queuedAt": "2026-12-11T22:27:00.780Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Precio de los combustibles en Ecuador baja desde el 12 de diciembre",
+        "link": "https://www.elcomercio.com/actualidad/negocios/precio-de-los-combustibles-en-ecuador-baja-desde-el-12-de-diciembre/",
+        "publishedAt": "2026-12-11T21:22:46.000Z",
+        "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-11T22:27:02.374Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -112,7 +162,7 @@
         "rawSummary": "Varios sectores del norte y centro de Guayaquil se quedaron sin electricidad este viernes 11 de diciembre.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-11T21:15:45.508Z",
+      "queuedAt": "2026-12-11T22:27:02.574Z",
       "localScore": 0
     },
     {
@@ -129,7 +179,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/oKQenFP4oLWaoqFz9KaNyQcF098=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/G5MFVUHANNHWBMSFT7XEIHANMM.jpg"
       },
-      "queuedAt": "2026-12-11T21:15:45.574Z",
+      "queuedAt": "2026-12-11T22:27:02.672Z",
       "localScore": 0
     },
     {
@@ -146,58 +196,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/GFMY2L5VSRDIRCBMHXEKTTOKHE.png?auth=360c9b645b7739199eacbffcdcc651e8b1a00019374b934e43fbff671bd3114c&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-11T21:15:45.581Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "El dinero que se lava en Ecuador, cada año, supera al presupuesto de ministerios, del IESS y hasta al plan anual de inversiones",
-        "link": "https://eluniverso.com/politica/seguridad/lavado-dinero-ecuador-supera-presupuesto-ministerios-iess-hasta-plan-anual-inversiones-nota/",
-        "publishedAt": "2026-12-11T16:14:12.000Z",
-        "rawSummary": "Todo este dinero supera al plan anual de inversiones de 2026, previsto en $ 2.181 millones, que abarca varios proyectos y programas.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/3hTxQZ1ssZXF_djnKWz9mUF5jMM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/MQ4BEMF5WVGDXFPP57NY3FRPB4.jpg"
-      },
-      "queuedAt": "2026-12-11T21:15:45.592Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Dos personas fallecen tras un deslizamiento en un campamento minero de Paquisha",
-        "link": "https://eluniverso.com/comunidad/ecuador/tres-personas-fallecen-tras-un-deslizamiento-en-un-campamento-minero-de-paquisha-nota/",
-        "publishedAt": "2026-12-11T16:03:54.000Z",
-        "rawSummary": "Se coordinó con el Gobierno Provincial de Zamora Chinchipe el envío de maquinaria para retirar los escombros.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/l52jlc9A5zC7cifsPz3zm6CPMtY=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/5TCPAWH67ND25GERGOOQ6ZN3VA.jpg"
-      },
-      "queuedAt": "2026-12-11T21:15:45.599Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Obligaciones pendientes del impuesto vehicular ya se pueden consultar en el portal del SRI",
-        "link": "https://eluniverso.com/economia/finanzas/sri-deudas-pendientes-impuestos-vehiculares-ecuador-2026-nota/",
-        "publishedAt": "2026-12-11T16:00:00.000Z",
-        "rawSummary": "La actualización permite consultar las deudas vehiculares sin esperar el proceso de matriculación.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/QGL0Z8OOYXx1xBLqot-AfiFui2E=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/VN6JUZQT4ZAYJKRWNHOYCJT26A.jpeg"
-      },
-      "queuedAt": "2026-12-11T21:15:45.610Z",
+      "queuedAt": "2026-12-11T22:27:02.687Z",
       "localScore": 0
     }
   ]

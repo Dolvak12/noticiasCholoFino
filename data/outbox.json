@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado/",
-    "mode": "video",
-    "title": "Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado",
-    "caption": "Fiscalía ejecuta allanamientos en el Cuerpo de Bomberos de Cañar por presunto peculado. Dos personas fueron detenidas tras una investigación iniciada en 2024 por contratos al margen de Compras Públicas que sumarían un perjuicio de 300.000 dólares. ¿Qué medidas deben adoptar los cantones para evitar irregularidades en sus entidades públicas?",
-    "tags": [
-      "cañar",
-      "cuerpo de bomberos",
-      "fiscalía general del estado",
-      "peculado",
-      "contratación pública"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado-v2-story.jpg",
-    "id": "2026-12-07-fiscalia-allana-el-cuerpo-de-bomberos-de-canar-por-presunto-peculado",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-07T18:16:11.451Z",
-    "updatedAt": "2026-12-07T18:41:00.000Z",
-    "postId": "1127603516743472",
-    "videoUrl": "https://www.facebook.com/reel/1127603516743472/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1109748952100325"
-  },
-  {
     "slug": "2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo/",
     "mode": "carousel",
@@ -1943,5 +1908,31 @@
     "postId": "1515440200475492",
     "videoUrl": "https://www.facebook.com/reel/1515440200475492/",
     "commentId": "1515440200475492_3385992108257729"
+  },
+  {
+    "slug": "2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales/",
+    "mode": "photo",
+    "title": "Azuay: Cruce de versiones entre Prefectura y Gobernación por emergencias viales e invernales",
+    "caption": "🚧 Azuay enfrenta 95 emergencias viales y 38 familias en riesgo en Camilo Ponce Enríquez por la temporada invernal 🚨.\n\nSurgieron diferencias entre la Prefectura y la Gobernación sobre la coordinación, trámites en el SERCOP y asignación de recursos presupuestarios 🏛️.\n\n¿Consideras que la articulación entre autoridades provinciales y nacionales es suficiente para atender la red vial en esta temporada?",
+    "tags": [
+      "azuay",
+      "emergencias",
+      "vias",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales-story.jpg",
+    "id": "2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T22:26:59.796Z",
+    "updatedAt": "2026-12-11T22:26:59.796Z"
   }
 ]

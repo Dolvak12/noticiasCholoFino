@@ -1193,5 +1193,50 @@
     "publishedAt": "2026-12-11T20:05:00+00:00",
     "firstPublishedAt": "2026-12-11T21:15:45.321Z",
     "summary": "Ante la temporada invernal y los efectos del fenómeno de El Niño, la Comisión de Gestión Ambiental exhorta a la ciudadanía a no rellenar quebradas ni construir en zonas de riesgo."
+  },
+  {
+    "urlHash": "2cc826dd002116b9",
+    "sourceUrl": "https://www.youtube.com/watch?v=947N6noEy-E",
+    "slug": "2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales",
+    "normalizedTitle": "Azuay: Cruce de versiones entre Prefectura y Gobernación por emergencias viales e invernales",
+    "publishedAt": "2026-12-11T22:04:41+00:00",
+    "firstPublishedAt": "2026-12-11T22:26:59.873Z",
+    "summary": "Surgen diferencias entre la Prefectura del Azuay y la Gobernación respecto a la coordinación frente a las 95 emergencias viales y familias en riesgo."
+  },
+  {
+    "urlHash": "40a4da5f4464dfcf",
+    "sourceUrl": "https://unsion.tv/noticias/cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca/",
+    "slug": "2026-12-11-cga-pide-evitar-rellenos-en-quebradas-para-prevenir-inundaciones-en-cuenca",
+    "normalizedTitle": "CGA pide evitar rellenos en quebradas para prevenir inundaciones en Cuenca",
+    "publishedAt": "2026-12-11T21:25:37.000Z",
+    "firstPublishedAt": "2026-12-11T22:27:00.278Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "c3097349d2fd11e4",
+    "sourceUrl": "https://www.eluniverso.com/politica/expedientes/fiscalia-llama-a-rendir-versiones-a-mas-personas-por-contrato-de-publicidad-en-alcaldia-de-cristian-zamora-nota/",
+    "slug": "2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de",
+    "normalizedTitle": "Fiscalía llama a rendir versiones a más personas por contrato de publicidad en alcaldía de Cristian Zamora",
+    "publishedAt": "2026-12-11T13:16:00.000Z",
+    "firstPublishedAt": "2026-12-11T22:27:00.881Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0c40c4663a1e5e0c",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/fiscalia-llama-personas-contrato-publicidad-alcalde-cuenca-170587.html",
+    "slug": "2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de",
+    "normalizedTitle": "Fiscalía llama a más personas por contrato de publicidad de alcalde de Cuenca",
+    "publishedAt": "2026-12-11T08:46:00.000Z",
+    "firstPublishedAt": "2026-12-11T22:27:01.072Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "7d937b0606334c19",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/cuenca-fortalece-el-control-del-trafico-ilegal-de-flora-silvestre-en-ferias-navidenas",
+    "slug": "2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias",
+    "normalizedTitle": "Cuenca fortalece el control del tráfico ilegal de flora silvestre en ferias navideñas",
+    "publishedAt": "2026-12-11T21:53:00.000Z",
+    "firstPublishedAt": "2026-12-11T22:27:02.091Z",
+    "isUpdate": true
   }
 ]
