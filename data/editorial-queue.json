@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-12-11T00:05:41.685Z",
+  "updatedAt": "2026-12-11T01:27:27.109Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Prefectura del Azuay inicia colecta solidaria para damnificados por lluvias en Ponce Enríquez y Molleturo",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/45896/?utm_source=rss&utm_medium=rss&utm_campaign=45896",
+        "publishedAt": "2026-12-11T00:38:53.000Z",
+        "rawSummary": "La Prefectura del Azuay puso en marcha una campaña de recolección de ayuda humanitaria destinada a las familias afectadas por los estragos climáticos asociados al fenómeno de El Niño en la provincia, con especial énfasis en las zonas golpeadas de los cantones Camilo Ponce Enríquez y la parroquia Molleturo. Constanza Jáuregui, promotora social de la […]",
+        "publisherLabel": "Radio La Voz del Tomebamba"
+      },
+      "queuedAt": "2026-12-11T01:27:27.081Z",
+      "localScore": 10
+    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -15,56 +31,71 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/giron-pasaje-vale.jpg"
       },
-      "queuedAt": "2026-12-11T00:05:41.297Z",
+      "queuedAt": "2026-12-11T01:27:26.972Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Brigada de Salud llegará a Tutupali Chico el domingo 13 de diciembre. Habrá servicios gratuitos",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/brigada-salud-tutupali-cuenca/",
-        "publishedAt": "2026-12-10T21:58:09.000Z",
-        "rawSummary": "Una Brigada de Salud llegará hasta la comunidad de Tutupali Chico, en la parroquia Tarqui, al Sur de Cuenca. En ella se brindarán servicios médicos gratuitos. De acuerdo con las entidades que organizan la brigada, médicos y especialista brindarán al menos nueve servicios gratuitos, entre ellos: Atención Médica Toma de signos vitales Control de glicemia... La entrada Brigada de Salud llegará a Tutupali Chico el domingo 13 de diciembre. Habrá servicios gratuitos se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Comunidad: Denuncian maniobras peligrosas de conductores en la calle Quito",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/comunidad-denuncian-maniobras-peligrosas-de-conductores-en-la-calle-quito/?utm_source=rss&utm_medium=rss&utm_campaign=comunidad-denuncian-maniobras-peligrosas-de-conductores-en-la-calle-quito",
+        "publishedAt": "2026-12-11T00:43:39.000Z",
+        "rawSummary": "Ciudadanos denuncian que, para evitar la congestión vehicular de la avenida 24 de Mayo, varios conductores circulan a excesiva velocidad e invaden el carril contrario en los alrededores del colegio Garaicoa, en Cuenca.",
+        "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T00:05:41.672Z",
-      "localScore": 6
+      "queuedAt": "2026-12-11T01:27:26.876Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Azuay: van 42 muertes violentas en lo que va de 2026",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/azuay-muertes-violentas-2026-2/",
-        "publishedAt": "2026-12-10T10:30:00.000Z",
-        "rawSummary": "Miguel Ángel G., de 57 años, fue hallado sin vida en el río Fermín, en el sector San Francisco, detrás de la conocida planta de El Español, en Camilo Ponce Enríquez, Azuay. El hallazgo se reportó cerca de las 11:00 del 8 de diciembre de 2026. Un ciudadano que se dirigía a su propiedad para... La entrada Azuay: van 42 muertes violentas en lo que va de 2026 se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos"
+        "title": "CGA intensificará operativos contra la venta ilegal de musgos, bromelias y material vegetal de páramo",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/45890/?utm_source=rss&utm_medium=rss&utm_campaign=45890",
+        "publishedAt": "2026-12-11T00:37:30.000Z",
+        "rawSummary": "Ante la persistencia del tráfico ilícito de musgos, bromelias, líquenes y demás material vegetal extraído de los páramos para la elaboración de nacimientos y arreglos navideños, la Comisión de Gestión Ambiental (CGA) del Municipio de Cuenca, junto a otras instituciones de control, intensificará los operativos en las principales zonas de comercio de la ciudad con […]",
+        "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T00:05:41.488Z",
-      "localScore": 6
+      "queuedAt": "2026-12-11T01:27:26.888Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "CityCom abre nuevas oficinas en Cuenca al cumplir 10 años de actividad",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/10/citycom-nueva-sede-cuenca-10-anos/",
-        "publishedAt": "2026-12-10T23:00:00.000Z",
-        "rawSummary": "La sede atenderá requerimientos de internet, videovigilancia, soporte técnico y otros servicios de telecomunicaciones para clientes residenciales y corporativos. CityCom abrió sus nuevas oficinas en las calles Luis Moreno Mora y Cornelia Merchán. La sede matriz de la empresa fue inaugurada la noche del 9 de diciembre de 2026, como parte de la conmemoración de... La entrada CityCom abre nuevas oficinas en Cuenca al cumplir 10 años de actividad se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/corte-de-cinta-de-CityCom-en-inuguracion-de-oficina-en-Cuenca-1024x682.png"
+        "title": "Imagen del Niño Viajero vestirá traje con los colores del hábito de las Carmelitas Descalzas en el Pase del Niño del 24 de diciembre",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/45889/?utm_source=rss&utm_medium=rss&utm_campaign=45889",
+        "publishedAt": "2026-12-11T00:29:51.000Z",
+        "rawSummary": "de las Carmelitas Descal en el Pasde La imagen del Niño Viajero lucirá este 24 de diciembre una vestimenta confeccionada en colores café, blanco y dorado durante la tradicional pasada en Cuenca, tonalidades y diseño que corresponden al hábito de la congregación de las Carmelitas Descalzas, religiosas encargadas de su custodia. El anuncio fue realizado […]",
+        "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T00:05:41.595Z",
+      "queuedAt": "2026-12-11T01:27:27.091Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Comunidad: Denuncian deterioro vial y constante circulación de tráileres en Racar",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/comunidad-denuncian-deterioro-vial-y-constante-circulacion-de-traileres-en-racar/?utm_source=rss&utm_medium=rss&utm_campaign=comunidad-denuncian-deterioro-vial-y-constante-circulacion-de-traileres-en-racar",
+        "publishedAt": "2026-12-11T00:16:21.000Z",
+        "rawSummary": "Moradores del sector de Racar, en Cuenca, denuncian que, desde la apertura de un centro comercial, se ha intensificado la circulación y el estacionamiento de vehículos pesados, generando problemas de movilidad, deterioro vial e insalubridad. Solicitan la intervención de las autoridades.",
+        "publisherLabel": "Radio La Voz del Tomebamba"
+      },
+      "queuedAt": "2026-12-11T01:27:27.101Z",
       "localScore": 4
     },
     {
@@ -80,40 +111,24 @@
         "rawSummary": "Personal de la Guardia Municipal Ciudadana aprehendió a un sujeto por presuntamente robar en el centro histórico de Cuenca. Los agentes actuaron luego de recibir una denuncia ciudadana la tarde del jueves, 10 de diciembre de 2026. Tras un seguimiento, los uniformados retuvieron al sujeto. Al hacerlo, revisaron entre sus pertenencias y encontraron: Dinero en... La entrada Ciudadano es detenido por presunto robo en el centro de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T00:05:41.276Z",
+      "queuedAt": "2026-12-11T01:27:26.898Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Gobierno entrega ayuda humanitaria a comunidades afectadas por las lluvias en Ponce Enríquez",
-        "link": "https://www.youtube.com/watch?v=tFS-f7NQ7cc",
-        "publishedAt": "2026-12-10T22:07:59+00:00",
-        "rawSummary": "🤝 Gobierno entrega ayuda humanitaria a comunidades afectadas por las lluvias en Ponce Enríquez El Gobierno Nacional, en coordinación con el Municipio de Ponce Enríquez y varias instituciones estatales, entregó ayuda humanitaria a las comunidades de Shumiral y San Vicente de Carmen de Pijilí, afectadas por las fuertes lluvias asociadas al fenómeno de El Niño. La asistencia, coordinada por la Secretaría Nacional de Gestión de Riesgos, busca atender las necesidades de las familias damnificadas en",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "title": "«El décimo de este diciembre no se tocará», aseguró la presidenta del Consejo Directivo del IESS sobre la propuesta de reforma",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/el-decimo-de-este-diciembre-no-se-tocara-aseguro-la-presidenta-del-consejo-directivo-del-iess-sobre-la-propuesta-de-reforma/?utm_source=rss&utm_medium=rss&utm_campaign=el-decimo-de-este-diciembre-no-se-tocara-aseguro-la-presidenta-del-consejo-directivo-del-iess-sobre-la-propuesta-de-reforma",
+        "publishedAt": "2026-12-11T00:10:51.000Z",
+        "rawSummary": "La presidenta del Consejo Directivo del Instituto Ecuatoriano de Seguridad Social (IESS), Nataly Morillo, compareció el 9 de diciembre de 2026 ante la Comisión de Desarrollo Económico de la Asamblea Nacional, en la que se debate el proyecto de Ley Orgánica de Alivio Financiero para las Personas Afectadas por el Fenómeno El Niño, que incluye […]",
+        "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T00:05:41.618Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Tres últimos días para vivir ‘Lirón Lirón’, festival escénico para niñas y niños",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/10/agenda-festival-liron-liron-cuenca/",
-        "publishedAt": "2026-12-10T21:38:57.000Z",
-        "rawSummary": "Del 11 al 13 de diciembre de 2026 se prevén las tres últimas fechas para disfrutar del festival de artes escénicas ‘Lirón Lirón’ en Cuenca, que llegó a su XI edición bajo el lema ‘Raíces del cuidado’. ‘Lirón Lirón’ es un festival solo apto para niños o con alma de niños. La agenda de esta... La entrada Tres últimos días para vivir ‘Lirón Lirón’, festival escénico para niñas y niños se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-11T00:05:41.684Z",
-      "localScore": 4
+      "queuedAt": "2026-12-11T01:27:26.983Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -128,7 +143,7 @@
         "rawSummary": "Un operativo contra una presunta estructura vinculada a Los Lobos dejó 10 personas detenidas y 16.226 municiones decomisadas, según informó este jueves 10 de diciembre de 2026 el ministro del Interior, John Reimberg. La intervención estuvo dirigida contra el supuesto brazo armado de alias ‘Kiko’ y contó con la participación de la Policía Nacional y […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T00:05:41.384Z",
+      "queuedAt": "2026-12-11T01:27:26.994Z",
       "localScore": 2
     },
     {
@@ -145,41 +160,23 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/RDhb7cH33os/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-11T00:05:41.477Z",
+      "queuedAt": "2026-12-11T01:27:27.016Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
+        "sourceType": "official",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "El dinero que se lava en Ecuador, cada año, supera al presupuesto de ministerios, del IESS y hasta al plan anual de inversiones",
-        "link": "https://eluniverso.com/politica/seguridad/lavado-dinero-ecuador-supera-presupuesto-ministerios-iess-hasta-plan-anual-inversiones-nota/",
-        "publishedAt": "2026-12-10T23:12:03.000Z",
-        "rawSummary": "Todo este dinero supera al plan anual de inversiones de 2026, previsto en $ 2.181 millones, que abarca varios proyectos y programas.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/3hTxQZ1ssZXF_djnKWz9mUF5jMM=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/MQ4BEMF5WVGDXFPP57NY3FRPB4.jpg"
+        "title": "Gobierno Nacional ha movilizado más de 19 millones de unidades de medicamentos e insumos para atender la emergencia por el Fenómeno de El Niño",
+        "link": "https://www.salud.gob.ec/gobierno-nacional-ha-movilizado-mas-de-19-millones-de-unidades-de-medicamentos-e-insumos-para-atender-la-emergencia-por-el-fenomeno-de-el-nino/",
+        "publishedAt": "2026-12-11T00:12:13.000Z",
+        "rawSummary": "10 de diciembre de 2026 Desde octubre pasado, el Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), mantiene activa la respuesta sanitaria en nueve provincias afectadas por las lluvias e inundaciones asociadas al Fenómeno de El Niño. Como resultado de esta intervención se registran 19.451.496 millones de unidades de medicamentos e insumos médicos movilizadas para atender la emergencia.… Read more →",
+        "publisherLabel": "Ministerio de Salud Pública"
       },
-      "queuedAt": "2026-12-11T00:05:41.585Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Biess logra la mayor colocación de su historia bajo el liderazgo del Gobierno del presidente Daniel Noboa, con más de USD 5.184 millones en créditos",
-        "link": "https://www.metroecuador.com.ec/empresarial/2026/12/10/biess-logra-la-mayor-colocacion-de-su-historia-bajo-el-liderazgo-del-gobierno-del-presidente-daniel-noboa-con-mas-de-usd-5184-millones-en-creditos/",
-        "publishedAt": "2026-12-10T22:58:03.000Z",
-        "rawSummary": "Del 01 de enero al 08 de diciembre de 2026, el Banco colocó USD 5.184.599.493,21 en 2.891.524 créditos hipotecarios, quirografarios y prendarios.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/XJBFUH32CBG5PNOQWEO6JWUYDA.jpeg?auth=8133bcb443ab96ff2655b0041abe7cc95f8382585e6238c0991bf843eefc8a0a&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-11T00:05:41.606Z",
+      "queuedAt": "2026-12-11T01:27:27.109Z",
       "localScore": 0
     }
   ]

@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay/",
-    "mode": "carousel",
-    "title": "Lluvias intensas provocan inundaciones, evacuaciones y cierres viales en Azuay y otras provincias",
-    "caption": "Las fuertes lluvias en Azuay provocaron inundaciones de viviendas en Molleturo, anegaciones urbanas en Cuenca y cierres viales hacia la Costa.\nEl desbordamiento de ríos destruyó cultivos y obligó a varias familias a evacuar con ayuda del Cuerpo de Bomberos.\n¿Cómo se encuentra la situación climática en tu barrio o sector de la ciudad?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "azuay",
-      "inundaciones",
-      "ecuador",
-      "lluvias"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay-story.jpg",
-    "id": "2026-12-04-lluvias-intensas-provocan-inundaciones-evacuaciones-y-cierres-viales-en-azuay",
-    "status": "failed",
-    "attempts": 3,
-    "createdAt": "2026-12-06T02:18:06.293Z",
-    "updatedAt": "2026-12-06T20:26:13.728Z",
-    "lastError": "expired-stale-alert-18h"
-  },
-  {
     "slug": "2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-el-empalme-cerrada-por-deslizamiento-en-el-kilometro-90/",
     "mode": "video",
@@ -1980,5 +1948,33 @@
     "createdAt": "2026-12-11T00:05:41.159Z",
     "updatedAt": "2026-12-11T00:06:33.513Z",
     "lastError": "cooldown-local-69.9m"
+  },
+  {
+    "slug": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion/",
+    "mode": "photo",
+    "title": "Cuenca: Estudiantes universitarios se suman a protestas frente a la Gobernación del Azuay",
+    "caption": "🏛️ Estudiantes universitarios se sumaron a una jornada de protesta en Cuenca este día, instalando una concentración en los exteriores de la Gobernación del Azuay. 🚨 La movilización responde al rechazo ciudadano ante la propuesta del Gobierno Nacional de descontar aportes al IESS de los décimos sueldos. 🚧 Se recomienda tomar precauciones viales si transita por el centro de la ciudad. ¿Consideras que estas medidas afectan de forma directa los ingresos de los ciudadanos?",
+    "tags": [
+      "cuenca",
+      "universitarios",
+      "iess",
+      "protesta",
+      "azuay",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-story.jpg",
+    "id": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T01:27:26.859Z",
+    "updatedAt": "2026-12-11T01:27:26.859Z"
   }
 ]
