@@ -34,6 +34,8 @@ additionalSources:
   - name: Diario El Nuevo Tiempo
     url: https://elnuevotiempo.com/judocas-del-azuay-rinden-examen-de-ascenso-de-cinturones
 imageCredit: "Archivo Cuenca · Wikimedia Commons (amalavida.tv from Ecuador, CC BY-SA 2.0) · Fuente informativa: Telerama Digital (YouTube) / Diario El Nuevo Tiempo"
+fbPublished: true
+fbPostId: 1540779625777323_122111231289564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso.mp3
 tags:
   - judo
