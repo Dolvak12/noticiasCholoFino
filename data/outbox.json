@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron/",
-    "mode": "video",
-    "title": "Inversión vial de USD 5,5 millones avanza en Cuenca y Girón",
-    "caption": "La Prefectura del Azuay supervisa cuatro proyectos viales en Cuenca y Girón con una inversión superior a los USD 5,5 millones. Los trabajos incluyen tramos en Tarqui, Victoria del Portete y La Asunción para mejorar la movilidad productiva.\n¿De qué manera considera que estas obras viales impulsarán el desarrollo agrícola de las parroquias rurales?",
-    "tags": [
-      "cuenca",
-      "girón",
-      "azuay",
-      "vialidad",
-      "prefectura del azuay"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron-story.jpg",
-    "id": "2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-06T20:22:01.155Z",
-    "updatedAt": "2026-12-06T20:26:13.286Z",
-    "postId": "1175725808177748",
-    "videoUrl": "https://www.facebook.com/reel/1175725808177748/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1709808204056162"
-  },
-  {
     "slug": "2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-naranjal-registra-cierre-total-en-el-kilometro-96/",
     "mode": "carousel",
@@ -1965,5 +1930,32 @@
     "createdAt": "2026-12-11T11:27:18.123Z",
     "updatedAt": "2026-12-11T11:27:55.935Z",
     "lastError": "cooldown-local-11.3m"
+  },
+  {
+    "slug": "2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion/",
+    "mode": "photo",
+    "title": "Vía Cuenca – Girón – Pasaje: amplían plazo para presentar ofertas de rehabilitación",
+    "caption": "🚧 Amplían el plazo hasta el 20 de enero de 2027 para la presentación de ofertas destinadas a rehabilitar la vía Cuenca – Girón – Pasaje.\n\n🚗 Este corredor vial clave soporta el paso diario de 13.000 vehículos y recibirá una inversión superior a los 55 millones de dólares financiada por el Banco Mundial.\n\n¿Qué tan urgente consideras que es la intervención en los 41 puntos críticos de esta carretera que conecta Azuay con El Oro?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "el oro",
+      "vialidad",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 13,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion-story.jpg",
+    "id": "2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T13:18:56.615Z",
+    "updatedAt": "2026-12-11T13:18:56.615Z"
   }
 ]

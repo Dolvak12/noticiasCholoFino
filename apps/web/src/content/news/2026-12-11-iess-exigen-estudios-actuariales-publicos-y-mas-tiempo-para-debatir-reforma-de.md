@@ -7,6 +7,7 @@ category: politica
 zone: Azuay
 badge: Seguridad Social
 publishedAt: 2026-12-11T02:03:54+00:00
+updatedAt: 2026-12-11T13:17:05.650Z
 author: Redacción Cholofino
 sourceName: Unsión TV Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=R3WQ8MDo6ns
@@ -59,3 +60,7 @@ Conocer estas proyecciones permitiría a la ciudadanía y a los sectores gremial
 Mientras los sectores críticos demandan mayor apertura y socialización técnica, desde las instancias directivas nacionales se emiten advertencias sobre la urgencia de tomar decisiones frente a los retos económicos del fondo de pensiones.
 
 Este contraste de criterios mantiene en expectativa a los asegurados de la región austral, quienes siguen de cerca las resoluciones que adopte el Parlamento en el plazo establecido.
+
+## Actualización · 08:17
+
+La Asamblea tiene un plazo de 30 días para resolver la reforma que plantea incluir los décimos en el cálculo de los aportes. La exdirectora del Seguro Social en Azuay, Viviana Bueno, abordó el tema, mientras que la presidenta del Consejo Directivo, Nataly Morillo, advirtió que sin estos nuevos ingresos para 2031 apenas se cubriría el 47 % del valor de cada pensión. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/el-futuro-del-iess-requiere-mas-tiempo-y-estudios-actuariales-publicos-plantea-experta/))

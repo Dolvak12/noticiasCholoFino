@@ -1029,5 +1029,50 @@
     "publishedAt": "2026-12-10T22:22:35.000Z",
     "firstPublishedAt": "2026-12-11T11:27:18.124Z",
     "summary": "Un operativo de la Guardia Ciudadana permitió aprehender a un individuo señalado por presuntamente cometer un robo en el sector céntrico."
+  },
+  {
+    "urlHash": "434a2cf479245107",
+    "sourceUrl": "https://unsion.tv/noticias/el-futuro-del-iess-requiere-mas-tiempo-y-estudios-actuariales-publicos-plantea-experta/",
+    "slug": "2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de",
+    "normalizedTitle": "El futuro del IESS requiere más tiempo y estudios actuariales públicos, plantea experta",
+    "publishedAt": "2026-12-11T11:23:51.000Z",
+    "firstPublishedAt": "2026-12-11T13:17:05.685Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "623532799ca5b7fb",
+    "sourceUrl": "https://unsion.tv/noticias/universitarios-se-suman-a-las-protestas-en-cuenca/",
+    "slug": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
+    "normalizedTitle": "Universitarios se suman a las protestas en Cuenca",
+    "publishedAt": "2026-12-11T11:23:48.000Z",
+    "firstPublishedAt": "2026-12-11T13:17:31.576Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0a46c8972fd76921",
+    "sourceUrl": "https://unsion.tv/noticias/continua-la-protesta-en-cuenca-contra-propuesta-sobre-los-decimos/",
+    "slug": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
+    "normalizedTitle": "Continúa la protesta en Cuenca contra propuesta sobre los décimos",
+    "publishedAt": "2026-12-11T11:23:46.000Z",
+    "firstPublishedAt": "2026-12-11T13:17:31.591Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "64e7d4d0a1194adf",
+    "sourceUrl": "https://unsion.tv/noticias/protesta-en-cuenca-contra-propuesta-de-descuentos-a-los-decimos/",
+    "slug": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
+    "normalizedTitle": "Protesta en Cuenca contra propuesta de descuentos a los décimos",
+    "publishedAt": "2026-12-11T11:23:44.000Z",
+    "firstPublishedAt": "2026-12-11T13:17:31.600Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "16b5826f5ac329c4",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/10/plazo-rehabilitar-via-cuenca-giron-pasaje/",
+    "slug": "2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion",
+    "normalizedTitle": "Vía Cuenca – Girón – Pasaje: amplían plazo para presentar ofertas de rehabilitación",
+    "publishedAt": "2026-12-10T20:59:38.000Z",
+    "firstPublishedAt": "2026-12-11T13:18:56.618Z",
+    "summary": "El Ministerio de Infraestructura y Tecnología extendió el plazo hasta el 20 de enero de 2027 para la recepción de propuestas de este corredor vial."
   }
 ]

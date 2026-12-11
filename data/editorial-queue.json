@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T11:12:17.784Z",
+  "updatedAt": "2026-12-11T13:18:56.979Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "La noche del 11 de diciembre, el río Machángara se salió de su cauce tras el aumento de su caudal en la avenida del Migrante. El agua cubrió gran parte de uno de los carriles que dan hacia la avenida 25 de Marzo. De acuerdo a un reporte del Municipio de Cuenca, el agua ingresó... La entrada Desbordamiento del río Machángara deja una vivienda afectada se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T11:12:17.596Z",
+      "queuedAt": "2026-12-11T13:18:56.690Z",
       "localScore": 6
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elenco-de-la-pelicula-ecuatoriana-Nusta-ganadora-del-premio-a-Mejor-Pelicula-en-el-Festival-Internacional-de-Cine-de-Cuenca-2026-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-11T11:12:17.606Z",
+      "queuedAt": "2026-12-11T13:18:56.700Z",
       "localScore": 6
     },
     {
@@ -48,8 +48,24 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-12.37.32-PM-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-11T11:12:17.615Z",
+      "queuedAt": "2026-12-11T13:18:56.711Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Lluvias causan el desbordamiento del río Machángara en Cuenca",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/lluvias-causan-desbordamiento-rio-machangara-cuenca/",
+        "publishedAt": "2026-12-11T13:02:34.000Z",
+        "rawSummary": "Equipos municipales ejecutaron trabajos de bombeo, limpieza y retiro de sedimentos para atender las afectaciones en la zona.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-11T13:18:56.682Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -64,8 +80,24 @@
         "rawSummary": "Los comerciantes y transportistas de la Terminal Terrestre de Cuenca realizarán este sábado 12 de diciembre de 2026 la tradicional Pasada del Niño Andariego. La celebración religiosa conmemora la víspera del nacimiento del Niño Jesús y reúne a devotos que participan revestidos como personajes de la Navidad para representar escenas de Belén. El encuentro también... La entrada Pase del Niño Andariego se realizará en la Terminal Terrestre de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T11:12:17.679Z",
+      "queuedAt": "2026-12-11T13:18:56.779Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Quienes reciban remesas en Ecuador podrán ganar hasta 10 000 dólares esta Navidad",
+        "link": "https://www.elcomercio.com/empresariales/quienes-reciban-remesas-en-ecuador-podran-ganar-hasta-10-000-dolares-esta-navidad/",
+        "publishedAt": "2026-12-11T13:00:00.000Z",
+        "rawSummary": "Banco del Austro premiará las remesas esta Navidad. La campaña repartirá 20 000 dólares entre once ganadores.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-11T13:18:56.884Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -80,23 +112,7 @@
         "rawSummary": "Naranja marca un hito en la medicina preventiva del país al convertirse en el primer centro metabólico integral privado del […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T11:12:17.709Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Gases y detenidos durante las protestas en el centro de Quito.",
-        "link": "https://www.youtube.com/watch?v=Bps4c32WboQ",
-        "publishedAt": "2026-12-11T01:32:53+00:00",
-        "rawSummary": "🔴 #Quito | Se registran enfrentamientos entre manifestantes y miembros de la Policía Nacional en el centro de la capital, durante las protestas contra la propuesta de ley económica del Gobierno Nacional. Durante las manifestaciones se reportó el uso de gases, golpes y personas detenidas. #UnsionNoticias #UnsionelCanaldeCuenca #Quito #Protestas #Manifestaciones #PolicíaNacional #Ecuador",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-11T11:12:17.773Z",
+      "queuedAt": "2026-12-11T13:18:56.801Z",
       "localScore": 2
     },
     {
@@ -112,24 +128,7 @@
         "rawSummary": "Seis productores de café de la provincia de Loja regresaron de China con nuevos contactos, conocimientos sobre las exigencias de ese mercado y la expectativa de concretar nuevas exportaciones. La experiencia también dejó en evidencia uno de los desafíos del sector: aunque Ecuador produce café de especialidad de alta calidad, todavía tiene poco reconocimiento internacional frente a países como Colombia y Panamá. Mercado En diálogo …",
         "publisherLabel": "Diario Crónica (Región Sur)"
       },
-      "queuedAt": "2026-12-11T11:12:17.692Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Lluvia, IESS y la urgencia de dar soluciones",
-        "link": "https://eluniverso.com/opinion/editoriales/lluvia-iess-y-la-urgencia-de-dar-soluciones-nota/",
-        "publishedAt": "2026-12-11T05:05:49.000Z",
-        "rawSummary": "Cada jubilado cobra catorce pensiones en el año, y sin embargo solo hay doce aportaciones al año.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/N0SITD29Pu4mEAf9_go68In2pRw=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/3KMEGYU45NCEXJ2FVP7G3QCQCU.jpg"
-      },
-      "queuedAt": "2026-12-11T11:12:17.699Z",
+      "queuedAt": "2026-12-11T13:18:56.791Z",
       "localScore": 0
     }
   ]
