@@ -1938,9 +1938,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de-story.jpg",
     "id": "2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T20:05:43.392Z",
-    "updatedAt": "2026-12-11T20:05:43.392Z"
+    "updatedAt": "2026-12-11T20:06:49.265Z",
+    "postId": "1540779625777323_122111337693564475",
+    "commentId": "122111337693564475_1461842299057418"
   }
 ]

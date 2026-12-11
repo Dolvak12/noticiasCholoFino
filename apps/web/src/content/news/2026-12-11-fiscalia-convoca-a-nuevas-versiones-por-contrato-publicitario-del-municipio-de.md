@@ -30,6 +30,8 @@ factBox:
     value: 600.000 dólares
 citizenImpact: La ciudadanía y los actores locales afectados siguen de cerca el avance de las indagaciones para esclarecer el manejo de los recursos públicos destinados a la pauta publicitaria municipal.
 imageCredit: "Foto: Cristian Zamora (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122111337693564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-fiscalia-convoca-a-nuevas-versiones-por-contrato-publicitario-del-municipio-de.mp3
 tags:
   - cuenca
