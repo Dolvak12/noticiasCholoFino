@@ -29,7 +29,10 @@ factBox:
 citizenImpact: Tome precauciones al circular por el centro de Cuenca ante posibles intermitencias en el tránsito vehicular por el paso de marchas ciudadanas.
 youtubeVideoId: yLtTv-wwEb4
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Unsión TV Cuenca (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/1489518936651132/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess.mp4
+videoPublished: true
+fbPostId: "1489518936651132"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess.mp3
 tags:
   - cuenca

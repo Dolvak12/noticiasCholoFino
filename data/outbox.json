@@ -1943,11 +1943,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess-story.jpg",
     "id": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T00:05:41.159Z",
-    "updatedAt": "2026-12-11T00:06:33.513Z",
-    "lastError": "cooldown-local-69.9m"
+    "updatedAt": "2026-12-11T01:28:06.825Z",
+    "postId": "1489518936651132",
+    "videoUrl": "https://www.facebook.com/reel/1489518936651132/",
+    "commentId": "1489518936651132_1028435479667449"
   },
   {
     "slug": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
