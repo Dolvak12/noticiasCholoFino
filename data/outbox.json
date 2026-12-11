@@ -1630,11 +1630,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-story.jpg",
     "id": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-10T14:45:37.468Z",
-    "updatedAt": "2026-12-11T02:46:06.200Z",
-    "lastError": "cooldown-local-78m"
+    "updatedAt": "2026-12-11T04:59:04.981Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
@@ -1663,11 +1663,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-story.jpg",
     "id": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-10T15:56:21.376Z",
-    "updatedAt": "2026-12-11T02:46:06.146Z",
-    "lastError": "cooldown-local-78m"
+    "updatedAt": "2026-12-11T04:59:04.981Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
@@ -1966,9 +1966,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores-story.jpg",
     "id": "2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T04:57:58.373Z",
-    "updatedAt": "2026-12-11T04:57:58.373Z"
+    "updatedAt": "2026-12-11T04:59:04.673Z",
+    "postId": "1540779625777323_122110997607564475",
+    "commentId": "122110997607564475_1627577885790341"
   }
 ]

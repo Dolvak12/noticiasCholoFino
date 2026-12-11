@@ -28,6 +28,8 @@ factBox:
     value: Mayor control y medidas viales
 citizenImpact: Si transitas habitualmente por la calle Quito o resides en zonas aledañas, mantén la máxima precaución al cruzar las vías y reporta cualquier infracción grave a las líneas de emergencia del municipio.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Radio La Voz del Tomebamba"
+fbPublished: true
+fbPostId: 1540779625777323_122110997607564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores.mp3
 tags:
   - cuenca
