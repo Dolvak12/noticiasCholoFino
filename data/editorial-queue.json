@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T22:27:02.687Z",
+  "updatedAt": "2026-12-11T23:32:25.777Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "Un concierto navideño con dos bandas de pueblo de escuelas de dos parroquias rurales de Azuay se alista en la Casa de la Provincia el sábado, 12 de diciembre de 2026. A través del proyecto ‘Partituras Populares’, se propone un recital popular con las escuelas de banda de pueblo de las parroquias Paccha, de Cuenca,... La entrada Concierto navideño con dos bandas de pueblo de escuelas de Paccha y Zhidmad se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T22:27:02.387Z",
+      "queuedAt": "2026-12-11T23:32:25.689Z",
       "localScore": 8
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/gkyoqU_hqBc/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-11T22:27:00.575Z",
+      "queuedAt": "2026-12-11T23:32:25.493Z",
       "localScore": 6
     },
     {
@@ -47,7 +47,7 @@
         "rawSummary": "La cantante colombiana Shakira, de 49 años, sorprendió a sus seguidores al hablar con sinceridad sobre el paso del tiempo y la cercanía de sus 50 años. En una entrevista con Billboard Español, la artista aseguró sentirse orgullosa de la etapa que vive y destacó que la madurez le ha permitido alcanzar mayor aceptación, tolerancia […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-11T22:27:01.091Z",
+      "queuedAt": "2026-12-11T23:32:25.394Z",
       "localScore": 4
     },
     {
@@ -64,23 +64,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/P1xo0JKp.jpg"
       },
-      "queuedAt": "2026-12-11T22:27:01.099Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "En Jambelí hallan decapitado a otro de los desaparecido en Cuenca",
-        "link": "https://elmercurio.com.ec/nacional/2026/12/11/jambeli-hallan-desaparecido-cuenca/",
-        "publishedAt": "2026-12-11T21:19:21.000Z",
-        "rawSummary": "Patricio Javier Durazno Lazo, otro de los tres ciudadanos reportados como desaparecidos en Cuenca el último 5 de diciembre, fue encontrado muerto y decapitado. El cadáver, en avanzado estado de descomposición, apareció en la orilla del mar, en el sector El Faro, en la isla Jambelí, en El Oro, jurisdicción de Santa Rosa, cerca del... La entrada En Jambelí hallan decapitado a otro de los desaparecido en Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos"
-      },
-      "queuedAt": "2026-12-11T22:27:00.382Z",
+      "queuedAt": "2026-12-11T23:32:25.477Z",
       "localScore": 4
     },
     {
@@ -97,8 +81,24 @@
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
         "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-7.45.06-PM-300x200.jpeg"
       },
-      "queuedAt": "2026-12-11T22:27:00.596Z",
+      "queuedAt": "2026-12-11T23:32:25.278Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Visor, una aplicación gratuita para reportar emergencias y prevenir delitos",
+        "link": "https://www.youtube.com/watch?v=9dkvTjvX1sQ",
+        "publishedAt": "2026-12-11T23:04:24+00:00",
+        "rawSummary": "📱 Visor, una aplicación gratuita para reportar emergencias y prevenir delitos La aplicación móvil Visor permite reportar en tiempo real robos, accidentes y casos de violencia de género. Entre sus funciones incluye mapas de calor para identificar zonas de riesgo, un botón SOS que comparte la ubicación del usuario con tres contactos de emergencia y una herramienta de búsqueda solidaria para ayudar a localizar personas desaparecidas y vehículos robados en todo el país. #UnsionNoticias #UnsionElCan",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-11T23:32:25.090Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -113,7 +113,7 @@
         "rawSummary": "La iniciativa de DK contempla cuatro nuevos laboratorios de letras y la repotenciación de uno existente. Este año, el programa […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T22:27:00.686Z",
+      "queuedAt": "2026-12-11T23:32:25.175Z",
       "localScore": 2
     },
     {
@@ -130,8 +130,25 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-11-at-12.36.44.mp4"
       },
-      "queuedAt": "2026-12-11T22:27:00.780Z",
+      "queuedAt": "2026-12-11T23:32:25.192Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Baja el precio de los combustibles en Ecuador: ¿cuánto cuesta tanquear desde el 12 de diciembre?",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/baja-el-precio-de-los-combustibles-en-ecuador-cuanto-cuesta-tanquear-desde-el-12-de-diciembre/",
+        "publishedAt": "2026-12-11T22:43:59.000Z",
+        "rawSummary": "La rebaja en Extra, Ecopaís y diésel automotor supera por poco los cuatro centavos por galón. Los nuevos precios rigen hasta el 11 de enero de 2027.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/UD6A6OTCCJFVVMOOW75FKVQI6Q.jpg?auth=433e88264f567e3279de588523932f0b2ce022745e6938ae1af24f448006bf0f&smart=true&width=1200&height=675"
+      },
+      "queuedAt": "2026-12-11T23:32:25.382Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -146,7 +163,7 @@
         "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-11T22:27:02.374Z",
+      "queuedAt": "2026-12-11T23:32:25.676Z",
       "localScore": 0
     },
     {
@@ -162,7 +179,7 @@
         "rawSummary": "Varios sectores del norte y centro de Guayaquil se quedaron sin electricidad este viernes 11 de diciembre.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-11T22:27:02.574Z",
+      "queuedAt": "2026-12-11T23:32:25.696Z",
       "localScore": 0
     },
     {
@@ -179,24 +196,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/oKQenFP4oLWaoqFz9KaNyQcF098=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/G5MFVUHANNHWBMSFT7XEIHANMM.jpg"
       },
-      "queuedAt": "2026-12-11T22:27:02.672Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Fuerte deslizamiento de tierra afecta un campamento minero en Zamora Chinchipe",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/fuerte-deslizamiento-de-tierra-afecta-un-campamento-minero-en-zamora-chinchipe/",
-        "publishedAt": "2026-12-11T17:06:45.000Z",
-        "rawSummary": "Un fuerte deslizamiento de tierra afectó un campamento minero en Chinapintza, Zamora Chinchipe, este 11 de diciembre. Hay reportes preliminares de víctimas",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/GFMY2L5VSRDIRCBMHXEKTTOKHE.png?auth=360c9b645b7739199eacbffcdcc651e8b1a00019374b934e43fbff671bd3114c&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-11T22:27:02.687Z",
+      "queuedAt": "2026-12-11T23:32:25.777Z",
       "localScore": 0
     }
   ]
