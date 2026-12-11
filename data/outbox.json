@@ -1863,8 +1863,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T13:18:56.615Z",
-    "updatedAt": "2026-12-11T14:27:29.670Z",
-    "lastError": "cooldown-local-65.1m"
+    "updatedAt": "2026-12-11T16:50:47.628Z",
+    "lastError": "cooldown-local-70.1m"
   },
   {
     "slug": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
@@ -1891,8 +1891,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T14:26:46.657Z",
-    "updatedAt": "2026-12-11T14:27:29.634Z",
-    "lastError": "cooldown-local-65.1m"
+    "updatedAt": "2026-12-11T16:50:06.886Z",
+    "lastError": "cooldown-local-69.4m"
   },
   {
     "slug": "2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso",
@@ -1948,6 +1948,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T16:49:50.923Z",
-    "updatedAt": "2026-12-11T16:49:50.923Z"
+    "updatedAt": "2026-12-11T16:50:47.490Z",
+    "lastError": "cooldown-local-70.1m"
   }
 ]
