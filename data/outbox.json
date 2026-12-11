@@ -1728,8 +1728,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T14:45:37.468Z",
-    "updatedAt": "2026-12-10T21:38:06.379Z",
-    "lastError": "cooldown-local-12.6m"
+    "updatedAt": "2026-12-11T00:06:33.714Z",
+    "lastError": "cooldown-local-69.9m"
   },
   {
     "slug": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
@@ -1761,8 +1761,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T15:56:21.376Z",
-    "updatedAt": "2026-12-10T21:38:06.444Z",
-    "lastError": "cooldown-local-12.6m"
+    "updatedAt": "2026-12-11T00:06:33.780Z",
+    "lastError": "cooldown-local-69.9m"
   },
   {
     "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
@@ -1950,7 +1950,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-10T22:56:13.492Z",
-    "updatedAt": "2026-12-10T22:56:13.492Z"
+    "updatedAt": "2026-12-11T00:06:33.608Z",
+    "lastError": "cooldown-local-69.9m"
   },
   {
     "slug": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
@@ -1977,6 +1978,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-11T00:05:41.159Z",
-    "updatedAt": "2026-12-11T00:05:41.159Z"
+    "updatedAt": "2026-12-11T00:06:33.513Z",
+    "lastError": "cooldown-local-69.9m"
   }
 ]
