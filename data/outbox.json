@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia/",
-    "mode": "carousel",
-    "title": "Deportivo Cuenca y Delfín se enfrentan en la LigaPro 2026 por la permanencia",
-    "caption": "Deportivo Cuenca recibe a Delfín este domingo 6 de diciembre por la Fecha 9 de la LigaPro 2026 en un partido clave por el descenso.\nEl duelo se disputa en el estadio Alejandro Serrano Aguilar con la urgencia de sumar puntos para ambos clubes.\n¿Logrará el cuadro cuencano hacer respetar su localía en este cierre de temporada?",
-    "tags": [
-      "deportivo cuenca",
-      "delfin",
-      "ligapro",
-      "cuenca",
-      "ecuador"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia-story.jpg",
-    "id": "2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-06T18:53:40.489Z",
-    "updatedAt": "2026-12-06T18:57:46.069Z",
-    "postId": "1540779625777323_122107827267564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "2035161370502515"
-  },
-  {
     "slug": "2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-04-inversion-vial-de-usd-5-5-millones-avanza-en-cuenca-y-giron/",
     "mode": "video",
@@ -1969,5 +1936,33 @@
     "videoUrl": "https://www.facebook.com/reel/1503198768568598/",
     "commentId": "1503198768568598_2384189135732514",
     "storyId": "2042669559748366"
+  },
+  {
+    "slug": "2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun/",
+    "mode": "video",
+    "title": "Centro histórico de Cuenca: Guardia Ciudadana detiene a un ciudadano por presunto robo",
+    "caption": "🚨 Guardia Ciudadana aprehendió a un ciudadano por presunto robo en el centro histórico de Cuenca.\n\n🚔 El operativo se ejecutó la tarde del jueves tras una alerta ciudadana que permitió ubicar al sospechoso con dinero y evidencias.\n\n¿Ha notado mayor presencia de control municipal en las calles comerciales de la ciudad?",
+    "tags": [
+      "cuenca",
+      "guardia ciudadana",
+      "seguridad",
+      "centro historico"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 13,
+    "isBreaking": false,
+    "breakingOverflowEligible": true,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun-story.jpg",
+    "id": "2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T11:27:18.123Z",
+    "updatedAt": "2026-12-11T11:27:18.123Z"
   }
 ]
