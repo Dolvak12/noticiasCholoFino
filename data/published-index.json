@@ -1001,5 +1001,24 @@
     "publishedAt": "2026-12-11T00:43:39.000Z",
     "firstPublishedAt": "2026-12-11T04:57:58.375Z",
     "summary": "Habitantes del sector de la calle Quito reportan constantes maniobras imprudentes al volante que ponen en riesgo a transeúntes y residentes locales."
+  },
+  {
+    "urlHash": "9f7f65902885bb6d",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/11/emergencia-molleturo-inundaciones-desbordamientos/",
+    "slug": "2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "normalizedTitle": "Comunidades de Molleturo, aisladas y sin poder sacar su producción",
+    "publishedAt": "2026-12-11T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-11T11:05:53.408Z",
+    "summary": "Las lluvias mantienen en alerta a varias comunidades de Molleturo, en Cuenca, donde crecientes de ríos y quebradas afectan casas, caminos y puentes. La Prefectura del Azuay declaró la emergencia por 60 días. La medida, adoptada el 8 de diciembre, comprende a M",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "56ba14c97cbc6437",
+    "sourceUrl": "https://www.lavozdeltomebamba.com/2026/12/11/45890/?utm_source=rss&utm_medium=rss&utm_campaign=45890",
+    "slug": "2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias",
+    "normalizedTitle": "Cuenca: CGA intensifica controles contra la venta ilegal de musgos y bromelias navideñas",
+    "publishedAt": "2026-12-11T00:37:30.000Z",
+    "firstPublishedAt": "2026-12-11T11:12:17.474Z",
+    "summary": "La Comisión de Gestión Ambiental del Municipio de Cuenca despliega operativos de control para frenar la comercialización ilícita de especies vegetales de páramo."
   }
 ]

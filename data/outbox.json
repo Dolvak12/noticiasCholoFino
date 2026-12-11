@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie/",
-    "mode": "video",
-    "title": "Molleturo bajo el agua: 47 familias afectadas por inundaciones en Estero de Piedras",
-    "caption": "Cerca de 47 familias resultaron afectadas por inundaciones de hasta 80 centímetros en el sector Estero de Piedras, parroquia Molleturo.\nPersonal municipal y de bomberos ejecutan labores de limpieza, habilitación vial y entrega de asistencia en la zona.\n¿Qué medidas preventivas considera necesarias para proteger a las comunidades rurales ante la temporada de lluvias en Azuay?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "inundaciones",
-      "azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie-story.jpg",
-    "id": "2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-06T16:35:41.411Z",
-    "updatedAt": "2026-12-06T16:40:23.523Z",
-    "postId": "1863109504939672",
-    "videoUrl": "https://www.facebook.com/reel/1863109504939672/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1582208907286779"
-  },
-  {
     "slug": "2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-deportivo-cuenca-y-delfin-se-enfrentan-en-la-ligapro-2026-por-la-permanencia/",
     "mode": "carousel",
@@ -1972,5 +1937,33 @@
     "updatedAt": "2026-12-11T04:59:04.673Z",
     "postId": "1540779625777323_122110997607564475",
     "commentId": "122110997607564475_1627577885790341"
+  },
+  {
+    "slug": "2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias/",
+    "mode": "video",
+    "title": "Cuenca: CGA intensifica controles contra la venta ilegal de musgos y bromelias navideñas",
+    "caption": "🌿 Operativos en mercados de Cuenca buscan frenar la venta ilegal de musgos y bromelias extraídas de los páramos.\n\n🚔 La Comisión de Gestión Ambiental ejecuta decomisos y sanciones a quienes comercialicen flora protegida.\n\n💡 Las autoridades recuerdan la importancia de utilizar materiales alternativos y sostenibles en los nacimientos navideños.\n\n¿Qué alternativas utilizas para armar tu pesebre sin afectar la naturaleza?",
+    "tags": [
+      "cuenca",
+      "cga",
+      "navidad",
+      "ecuador",
+      "ambiente"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Radio La Voz del Tomebamba",
+    "priorityScore": 13,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias-story.jpg",
+    "id": "2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T11:12:17.472Z",
+    "updatedAt": "2026-12-11T11:12:17.472Z"
   }
 ]

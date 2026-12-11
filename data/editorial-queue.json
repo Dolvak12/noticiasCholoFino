@@ -1,22 +1,6 @@
 {
-  "updatedAt": "2026-12-11T04:57:58.777Z",
+  "updatedAt": "2026-12-11T11:12:17.784Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "codigo-cuenca",
-        "sourceName": "Código Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Se fortalece la gestión en la movilidad de Cuenca con la entrega del “Policy Paper” y el proyecto “Movidata”.",
-        "link": "https://www.codigocuenca.com/2026/12/10/se-fortalece-la-gestion-en-la-movilidad-de-cuenca-con-la-entrega-del-policy-paper-y-el-proyecto-movidata/",
-        "publishedAt": "2026-12-11T03:25:37.000Z",
-        "rawSummary": "Se hizo la entrega del Policy Paper “Desafíos del incremento del parque automotor en Ecuador” y se presentaron los avances del proyecto de investigación “MOVIDATA: Estadísticas de movilidad para una ciudad sostenible”, impulsado por la Universidad de Cuenca, a través del Grupo de Investigación CITMOV, en cooperación interinstitucional con la Alcaldía de Cuenca, mediante la EMOV EP. El Policy Paper y MOVIDATA son dos resultados complementarios del trabajo de investigación de CITMOV, orientados a generar conocimiento, aportar evidencia y fortalecer la toma de decisiones en favor de una movilidad más sostenible en el cantón Cuenca. Marisol Peñaloza, Alcaldesa Subrogante de Cuenca, señaló que este es un gran aporte para la ciudad, la movilidad y el progreso. “Este documento de política pública nos permite al Municipio de Cuenca, Concejo Cantonal y EMOV EP, tomar decisiones de una manera técnica, con data, estadística”, se refirió la primera autoridad. Por parte de MOVIDATA, se trata de un proyecto de investigación ganador del XXI Concurso de Proyectos de la Universidad de Cuenca. Consiste en una plataforma de datos abiertos que integra y sistematiza información sobre movilidad sostenible. Su propósito es generar un sistema de información estructurado que facilite el análisis de las dinámicas de movilidad, la comparación entre territorios y el seguimiento de su evolución a lo largo del tiempo. Para ello, incorpora métricas estandarizadas y mapas interactivos que permiten consultar, visualizar e interpretar los resultados. El proyecto se estructura en tres fases complementarias. La primera corresponde a la definición de métricas estandarizadas de movilidad sostenible, que comprende un conjunto de 27 indicadores validados mediante un Taller Nacional. Estos abordan tres problemáticas prioritarias de la movilidad en Ecuador: la siniestralidad vial, el cambio climático asociado a la movilidad y la inequidad en el uso del espacio público vial. La segunda fase contempla el cálculo de métricas de movilidad, mediante la estimación de indicadores sobre el estado actual e histórico de la movilidad a escala cantonal. Esta etapa incluye un plan piloto en el cantón Cuenca. Finalmente, la tercera fase comprende el desarrollo de una plataforma web de acceso abierto, orientada a facilitar la consulta, visualización y análisis de las métricas mediante herramientas interactivas.",
-        "publisherLabel": "Código Cuenca"
-      },
-      "queuedAt": "2026-12-11T04:57:58.706Z",
-      "localScore": 10
-    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -24,63 +8,31 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Amplían plazo para presentar ofertas para rehabilitar la vía Cuenca – Girón – Pasaje",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/10/plazo-rehabilitar-via-cuenca-giron-pasaje/",
-        "publishedAt": "2026-12-10T20:59:38.000Z",
-        "rawSummary": "El Ministerio de Infraestructura y Tecnología (MIT), extendió el plazo para que las empresas interesadas en rehabilitar la vía Cuenca – Girón – Pasaje, corredor vial E59, presenten sus ofertas. Esta es la principal carretera que une Azuay con la provincia de El Oro y ha sido golpeada, principalmente, por las condiciones climáticas y otros... La entrada Amplían plazo para presentar ofertas para rehabilitar la vía Cuenca – Girón – Pasaje se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/giron-pasaje-vale.jpg"
+        "title": "Desbordamiento del río Machángara deja una vivienda afectada",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/11/desbordamiento-del-rio-machangara-deja-una-vivienda-afectada/",
+        "publishedAt": "2026-12-11T10:18:40.000Z",
+        "rawSummary": "La noche del 11 de diciembre, el río Machángara se salió de su cauce tras el aumento de su caudal en la avenida del Migrante. El agua cubrió gran parte de uno de los carriles que dan hacia la avenida 25 de Marzo. De acuerdo a un reporte del Municipio de Cuenca, el agua ingresó... La entrada Desbordamiento del río Machángara deja una vivienda afectada se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T04:57:58.597Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Desbordamiento del río Machángara genera alerta en el norte de Cuenca",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/desbordamiento-del-rio-machangara-genera-alerta-en-el-norte-de-cuenca/?utm_source=rss&utm_medium=rss&utm_campaign=desbordamiento-del-rio-machangara-genera-alerta-en-el-norte-de-cuenca",
-        "publishedAt": "2026-12-11T04:09:47.000Z",
-        "rawSummary": "#Urgente | Desbordamiento del río Machángara genera alerta en el norte de Cuenca ​El río Machángara se desbordó en el sector de la avenida del Migrante, al norte de Cuenca, tras un incremento en el caudal del afluente. ​Moradores de los condominios aledaños reportaron la salida del agua y se mantienen en vigilancia ante el […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
-      },
-      "queuedAt": "2026-12-11T04:57:58.685Z",
+      "queuedAt": "2026-12-11T11:12:17.596Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Independiente del Valle vence en penales a Universidad Católica en Cuenca y gana la Copa Ecuador 2026",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/independiente-del-valle-vence-en-penales-a-universidad-catolica-en-cuenca-y-gana-la-copa-ecuador-2026/?utm_source=rss&utm_medium=rss&utm_campaign=independiente-del-valle-vence-en-penales-a-universidad-catolica-en-cuenca-y-gana-la-copa-ecuador-2026",
-        "publishedAt": "2026-12-11T04:14:55.000Z",
-        "rawSummary": "Independiente del Valle obtuvo el título de la Copa Ecuador 2026 tras superar 4-3 en la tanda de penales a Universidad Católica, luego de igualar 1-1 en el tiempo reglamentario. La final a partido único se disputó la noche de este jueves 10 de diciembre en el estadio Alejandro Serrano Aguilar, en Cuenca. ​Independiente del […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
+        "title": "“Ñusta”, de Christian Rojas, gana el premio a Mejor Película en Festival de Cine de Cuenca",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/11/nusta-christian-rojas-premio-festival-cine-cuenca-2026/",
+        "publishedAt": "2026-12-11T10:00:00.000Z",
+        "rawSummary": "“Ñusta”, escrita y dirigida por el cineasta cuencano Christian Rojas, ganó el premio a Mejor Película en la sección Visión Latinoamericana del XXV Festival Internacional de Cine de Cuenca. Es la primera producción ecuatoriana en obtener este reconocimiento en los 25 años del certamen, que se desarrolló del 2 al 6 de diciembre de 2026.... La entrada “Ñusta”, de Christian Rojas, gana el premio a Mejor Película en Festival de Cine de Cuenca se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elenco-de-la-pelicula-ecuatoriana-Nusta-ganadora-del-premio-a-Mejor-Pelicula-en-el-Festival-Internacional-de-Cine-de-Cuenca-2026-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-11T04:57:58.677Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "CGA intensificará operativos contra la venta ilegal de musgos, bromelias y material vegetal de páramo",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/45890/?utm_source=rss&utm_medium=rss&utm_campaign=45890",
-        "publishedAt": "2026-12-11T00:37:30.000Z",
-        "rawSummary": "Ante la persistencia del tráfico ilícito de musgos, bromelias, líquenes y demás material vegetal extraído de los páramos para la elaboración de nacimientos y arreglos navideños, la Comisión de Gestión Ambiental (CGA) del Municipio de Cuenca, junto a otras instituciones de control, intensificará los operativos en las principales zonas de comercio de la ciudad con […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
-      },
-      "queuedAt": "2026-12-11T04:57:58.474Z",
-      "localScore": 4
+      "queuedAt": "2026-12-11T11:12:17.606Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -89,13 +41,30 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Ciudadano es detenido por presunto robo en el centro de Cuenca",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/10/sujeto-detenido-guardias-robo-centro-cuenca/",
-        "publishedAt": "2026-12-10T22:22:35.000Z",
-        "rawSummary": "Personal de la Guardia Municipal Ciudadana aprehendió a un sujeto por presuntamente robar en el centro histórico de Cuenca. Los agentes actuaron luego de recibir una denuncia ciudadana la tarde del jueves, 10 de diciembre de 2026. Tras un seguimiento, los uniformados retuvieron al sujeto. Al hacerlo, revisaron entre sus pertenencias y encontraron: Dinero en... La entrada Ciudadano es detenido por presunto robo en el centro de Cuenca se publicó primero en Diario El Mercurio .",
+        "title": "A los 40 años bajo cuidado carmelita, el Niño Viajero viste su hábito",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/11/nino-viajero-lucira-habito-carmelita/",
+        "publishedAt": "2026-12-11T10:00:00.000Z",
+        "rawSummary": "El atuendo del Niño Viajero está listo para el tradicional Pase del 24 de diciembre. Por primera vez, la sagrada imagen recorrerá las calles de Cuenca luciendo un hábito carmelita, como parte de una celebración que cada año congrega a miles de personas de Azuay y de otros rincones del país. Seis hermanas de la... La entrada A los 40 años bajo cuidado carmelita, el Niño Viajero viste su hábito se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-12.37.32-PM-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-11T11:12:17.615Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Pase del Niño Andariego se realizará en la Terminal Terrestre de Cuenca",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/11/pase-nino-andariego-terminal-terrestre-cuenca/",
+        "publishedAt": "2026-12-11T10:00:00.000Z",
+        "rawSummary": "Los comerciantes y transportistas de la Terminal Terrestre de Cuenca realizarán este sábado 12 de diciembre de 2026 la tradicional Pasada del Niño Andariego. La celebración religiosa conmemora la víspera del nacimiento del Niño Jesús y reúne a devotos que participan revestidos como personajes de la Navidad para representar escenas de Belén. El encuentro también... La entrada Pase del Niño Andariego se realizará en la Terminal Terrestre de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T04:57:58.583Z",
+      "queuedAt": "2026-12-11T11:12:17.679Z",
       "localScore": 4
     },
     {
@@ -111,7 +80,7 @@
         "rawSummary": "Naranja marca un hito en la medicina preventiva del país al convertirse en el primer centro metabólico integral privado del […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T04:57:58.487Z",
+      "queuedAt": "2026-12-11T11:12:17.709Z",
       "localScore": 2
     },
     {
@@ -127,56 +96,40 @@
         "rawSummary": "🔴 #Quito | Se registran enfrentamientos entre manifestantes y miembros de la Policía Nacional en el centro de la capital, durante las protestas contra la propuesta de ley económica del Gobierno Nacional. Durante las manifestaciones se reportó el uso de gases, golpes y personas detenidas. #UnsionNoticias #UnsionelCanaldeCuenca #Quito #Protestas #Manifestaciones #PolicíaNacional #Ecuador",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-11T04:57:58.500Z",
+      "queuedAt": "2026-12-11T11:12:17.773Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El ministro John Reimberg anuncia captura de alias Kiko y más de 16.000 municiones decomisadas en operativo contra Los Lobos",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/10/el-ministro-john-reimberg-anuncia-captura-de-alias-kiko-y-mas-de-16-000-municiones-decomisadas-en-operativo-contra-los-lobos/?utm_source=rss&utm_medium=rss&utm_campaign=el-ministro-john-reimberg-anuncia-captura-de-alias-kiko-y-mas-de-16-000-municiones-decomisadas-en-operativo-contra-los-lobos",
-        "publishedAt": "2026-12-10T23:50:46.000Z",
-        "rawSummary": "Un operativo contra una presunta estructura vinculada a Los Lobos dejó 10 personas detenidas y 16.226 municiones decomisadas, según informó este jueves 10 de diciembre de 2026 el ministro del Interior, John Reimberg. La intervención estuvo dirigida contra el supuesto brazo armado de alias ‘Kiko’ y contó con la participación de la Policía Nacional y […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
-      },
-      "queuedAt": "2026-12-11T04:57:58.512Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
+        "sourceId": "cronica-loja",
+        "sourceName": "Diario Crónica (Región Sur)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "¿Cómo saber si tiene dinero disponible en sus fondos de reserva del IESS?",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/como-saber-si-tiene-dinero-disponible-en-sus-fondos-de-reserva-del-iess/",
-        "publishedAt": "2026-12-11T02:45:06.000Z",
-        "rawSummary": "Conozca cómo consultar cuánto dinero tiene disponible en sus fondos de reserva del IESS y cuáles son los requisitos para solicitar su retiro por internet.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/L4UT3QOZX5DTBHPN3H2WGDRAGY.jpg?auth=4a403691eb3fc0f114856746587749408a08cf960b4b55cea4468af4d38d668e&smart=true&width=1200&height=675"
+        "title": "Productores lojanos buscan posicionar su café en el mercado chino",
+        "link": "https://cronica.com.ec/2026/12/11/productores-lojanos-buscan-posicionar-su-cafe-en-el-mercado-chino/",
+        "publishedAt": "2026-12-11T08:00:00.000Z",
+        "rawSummary": "Seis productores de café de la provincia de Loja regresaron de China con nuevos contactos, conocimientos sobre las exigencias de ese mercado y la expectativa de concretar nuevas exportaciones. La experiencia también dejó en evidencia uno de los desafíos del sector: aunque Ecuador produce café de especialidad de alta calidad, todavía tiene poco reconocimiento internacional frente a países como Colombia y Panamá. Mercado En diálogo …",
+        "publisherLabel": "Diario Crónica (Región Sur)"
       },
-      "queuedAt": "2026-12-11T04:57:58.723Z",
+      "queuedAt": "2026-12-11T11:12:17.692Z",
       "localScore": 0
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Independiente y Católica llevan la Copa Ecuador hasta el último penal",
-        "link": "https://www.elcomercio.com/uncategorized/independiente-catolica-copa-ecuador-penales-triplete/",
-        "publishedAt": "2026-12-11T02:43:55.000Z",
-        "rawSummary": "Independiente y Católica definieron la Copa Ecuador 2026 en una tanda de penales que se resolvió en el décimo lanzamiento.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Ecuador",
+        "title": "Lluvia, IESS y la urgencia de dar soluciones",
+        "link": "https://eluniverso.com/opinion/editoriales/lluvia-iess-y-la-urgencia-de-dar-soluciones-nota/",
+        "publishedAt": "2026-12-11T05:05:49.000Z",
+        "rawSummary": "Cada jubilado cobra catorce pensiones en el año, y sin embargo solo hay doce aportaciones al año.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/N0SITD29Pu4mEAf9_go68In2pRw=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/3KMEGYU45NCEXJ2FVP7G3QCQCU.jpg"
       },
-      "queuedAt": "2026-12-11T04:57:58.777Z",
+      "queuedAt": "2026-12-11T11:12:17.699Z",
       "localScore": 0
     }
   ]
