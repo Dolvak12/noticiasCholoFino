@@ -1817,11 +1817,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-story.jpg",
     "id": "2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-10T22:56:13.492Z",
-    "updatedAt": "2026-12-11T02:46:06.093Z",
-    "lastError": "cooldown-local-78m"
+    "updatedAt": "2026-12-11T11:16:37.334Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
@@ -1876,11 +1876,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-story.jpg",
     "id": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-11T01:27:26.859Z",
-    "updatedAt": "2026-12-11T02:46:06.044Z",
-    "lastError": "cooldown-local-78m"
+    "updatedAt": "2026-12-11T11:16:37.334Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de",
@@ -1904,11 +1904,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de-story.jpg",
     "id": "2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-11T02:44:49.654Z",
-    "updatedAt": "2026-12-11T02:46:05.951Z",
-    "lastError": "cooldown-local-78m"
+    "updatedAt": "2026-12-11T11:16:37.333Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores",
@@ -1961,9 +1961,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias-story.jpg",
     "id": "2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T11:12:17.472Z",
-    "updatedAt": "2026-12-11T11:12:17.472Z"
+    "updatedAt": "2026-12-11T11:16:37.332Z",
+    "postId": "1503198768568598",
+    "videoUrl": "https://www.facebook.com/reel/1503198768568598/",
+    "commentId": "1503198768568598_2384189135732514",
+    "storyId": "2042669559748366"
   }
 ]

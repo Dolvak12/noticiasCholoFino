@@ -30,7 +30,10 @@ factBox:
     value: Decomiso y sanciones por venta ilegal
 citizenImpact: Evita comprar musgos, bromelias o líquenes para adornos navideños y opta por materiales reciclados o sintéticos para proteger las fuentes de agua en Cuenca.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Radio La Voz del Tomebamba"
+facebookVideoUrl: https://www.facebook.com/reel/1503198768568598/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias.mp4
+videoPublished: true
+fbPostId: "1503198768568598"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-cuenca-cga-intensifica-controles-contra-la-venta-ilegal-de-musgos-y-bromelias.mp3
 tags:
   - cuenca
