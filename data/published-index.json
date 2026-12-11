@@ -1101,5 +1101,43 @@
     "publishedAt": "2026-12-11T01:30:00.000Z",
     "firstPublishedAt": "2026-12-11T15:36:07.600Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "8080a48e9251069d",
+    "sourceUrl": "https://www.youtube.com/watch?v=fNKIjpnx2bg",
+    "slug": "2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "normalizedTitle": "Adopción: todo lo que debes saber",
+    "publishedAt": "2026-12-11T16:14:02+00:00",
+    "firstPublishedAt": "2026-12-11T16:43:56.632Z",
+    "summary": "Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Diario El Mercurio (Cuenca): El Niño: Prefectura declara en emergencia a Ponce Enríquez y Molleturo - Diario El Mercurio — La Prefectura del Azuay declaró en emergencia al cantón Camil",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d9a204c322d386c8",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/cierre-vial-cuenca-giron-pasaje-lunes-martes/",
+    "slug": "2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion",
+    "normalizedTitle": "Dos días se cerrará la vía Cuenca – Girón – Pasaje a la altura del kilómetro 41 ¿Cuáles son las alternativas?",
+    "publishedAt": "2026-12-11T14:54:06.000Z",
+    "firstPublishedAt": "2026-12-11T16:44:26.489Z",
+    "summary": "Los días lunes 14 y martes 15 de diciembre de 2026 se cerrará la vía Cuenca – Girón – Pasaje a la altura del kilómetro 41. El Ministerio de Infraestructura y Tecnología (MIT) habilitó dos rutas alternas. El cierre al tránsito vehicular se dará debido a trabajo",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2d6c3f0b9b9a67d9",
+    "sourceUrl": "https://unsion.tv/noticias/gases-y-detenidos-durante-las-protestas-en-el-centro-de-quito/",
+    "slug": "2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica",
+    "normalizedTitle": "Centro de Quito: Enfrentamientos y detenidos en protestas contra ley económica",
+    "publishedAt": "2026-12-11T11:23:50.000Z",
+    "firstPublishedAt": "2026-12-11T16:49:50.925Z",
+    "summary": "Se registran incidentes y detenciones en el centro de la capital durante las movilizaciones ciudadanas en rechazo a la nueva propuesta de ley económica del Gobierno."
+  },
+  {
+    "urlHash": "14752c0003358017",
+    "sourceUrl": "https://www.youtube.com/watch?v=NOQpgxi5XqY",
+    "slug": "2026-12-07-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "normalizedTitle": "🎄 ¡Cuenca se llena de luz y espíritu navideño!",
+    "publishedAt": "2026-12-11T14:34:28+00:00",
+    "firstPublishedAt": "2026-12-11T16:49:52.046Z",
+    "isUpdate": true
   }
 ]

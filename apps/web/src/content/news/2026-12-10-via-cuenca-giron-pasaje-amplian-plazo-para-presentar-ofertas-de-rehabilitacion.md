@@ -7,6 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-10T20:59:38.000Z
+updatedAt: 2026-12-11T16:44:26.443Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/10/plazo-rehabilitar-via-cuenca-giron-pasaje/
@@ -60,3 +61,7 @@ Los canales oficiales de comunicación técnica permanecen abiertos a través de
 ## Qué implica para la ciudadanía
 
 Para los conductores, transportistas y habitantes que utilizan regularmente esta carretera, el avance del proceso de licitación representa un paso hacia la solución definitiva de los problemas de conectividad en el Austro. Se recomienda a los usuarios mantenerse informados sobre los futuros cronogramas de intervención y tomar precauciones durante sus viajes por la zona.
+
+## Actualización · 11:44
+
+El Ministerio de Infraestructura y Tecnología cerrará la vía Cuenca – Girón – Pasaje los días lunes 14 y martes 15 de diciembre de 2026 a la altura del kilómetro 41, debido a trabajos de desfogue de aguas y recuperación, para lo cual se habilitaron dos rutas alternas. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/ultimas-noticias/2026/12/11/cierre-vial-cuenca-giron-pasaje-lunes-martes/))

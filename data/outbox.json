@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr/",
-    "mode": "video",
-    "title": "Vía Cuenca-Molleturo cerrada tras deslizamiento y caída de roca en el kilómetro 96",
-    "caption": "Cierran la vía Cuenca-Molleturo en el kilómetro 96 tras la caída de una roca de gran tamaño. El deslizamiento obstaculiza totalmente el paso vehicular hacia la Costa ecuatoriana, aunque no se reportan personas heridas.\n\n¿Viajas este fin de semana hacia la Costa o tenías previsto usar esta ruta principal desde Cuenca?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "vialidad",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\videos\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr.mp4",
-    "carouselPaths": [
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\web\\public\\images\\news\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-fb.jpg",
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-slide-2.jpg",
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-slide-3.jpg",
-      "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\tmp-carousel\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-slide-4.jpg"
-    ],
-    "fbCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-fb.jpg",
-    "storyCardPath": "C:\\Users\\USER\\Desktop\\espacio de trabajo\\cholofino\\apps\\pipeline\\out\\r2-staged\\2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr-story.jpg",
-    "id": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
-    "status": "failed",
-    "attempts": 2,
-    "createdAt": "2026-12-07T11:03:17.047Z",
-    "updatedAt": "2026-12-08T10:17:37.924Z",
-    "lastError": "expired-stale-alert-18h"
-  },
-  {
     "slug": "2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-controlan-la-venta-ilegal-de-musgos-y-bromelias-por-temporada-navidena-en-cuen/",
     "mode": "carousel",
@@ -1953,5 +1922,32 @@
     "postId": "1540779625777323_122111231289564475",
     "commentId": "122111231289564475_1878772759977487",
     "storyId": "1020322521147395"
+  },
+  {
+    "slug": "2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica/",
+    "mode": "video",
+    "title": "Centro de Quito: Enfrentamientos y detenidos en protestas contra ley económica",
+    "caption": "🚨 Enfrentamientos y detenidos se reportan en el centro de Quito durante las protestas contra la nueva ley económica del Gobierno.\n\n🚔 Miembros de la Policía Nacional desplegaron operativos con uso de gases lacrimógenos para contener a los manifestantes en el casco colonial.\n\n🚧 Las vías principales registran cierres temporales y restricciones para el tránsito vehicular y peatonal.\n\n¿Consideras que el diálogo entre Ejecutivo y sectores sociales evitará nuevas movilizaciones en el país?",
+    "tags": [
+      "quito",
+      "protestas",
+      "ecuador",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Quito",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica-story.jpg",
+    "id": "2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T16:49:50.923Z",
+    "updatedAt": "2026-12-11T16:49:50.923Z"
   }
 ]
