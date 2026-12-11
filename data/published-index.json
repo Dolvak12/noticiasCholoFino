@@ -1083,5 +1083,23 @@
     "publishedAt": "2026-12-11T13:13:10.000Z",
     "firstPublishedAt": "2026-12-11T14:26:46.659Z",
     "summary": "Las intensas lluvias en las partes altas de Cuenca elevaron la turbiedad en los ríos, dificultando el proceso de potabilización del agua."
+  },
+  {
+    "urlHash": "faea2266c97622d9",
+    "sourceUrl": "https://www.youtube.com/watch?v=xmFlG_1FUTo",
+    "slug": "2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso",
+    "normalizedTitle": "Cerca de 60 judocas de Federación Deportiva del Azuay rinden examen de ascenso de cinturones",
+    "publishedAt": "2026-12-11T14:23:28+00:00",
+    "firstPublishedAt": "2026-12-11T15:36:07.539Z",
+    "summary": "Unos 60 deportistas de la Escuela de Judo participaron en la evaluación oficial para el cambio de categoría."
+  },
+  {
+    "urlHash": "d4f98000e35ae7c6",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/11/etapa-pide-mesura-consumo-agua-captacion-planta-chulco-soroche/",
+    "slug": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
+    "normalizedTitle": "ETAPA EP pide mesura en consumo de agua tras derrumbe en captación de planta Chulco-Soroche",
+    "publishedAt": "2026-12-11T01:30:00.000Z",
+    "firstPublishedAt": "2026-12-11T15:36:07.600Z",
+    "isUpdate": true
   }
 ]

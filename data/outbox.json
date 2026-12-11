@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici/",
-    "mode": "video",
-    "title": "Cristian Zamora anuncia su renuncia a la Alcaldía de Cuenca para el 17 de diciembre",
-    "caption": "Cristian Zamora anunció que renunciará a la Alcaldía de Cuenca el próximo 17 de diciembre.\nEl personero municipal debía retomar sus funciones tras una suspensión de seis meses, pero indicó que dejará el cargo por motivos de salud.\n¿Cómo evalúa la gestión municipal durante este periodo de transición en el cabildo cuencano?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "alcaldia de cuenca",
-      "cristian zamora"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici.mp4",
-    "carouselPaths": [
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-fb.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-slide-2.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-slide-3.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-slide-4.jpg"
-    ],
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici-story.jpg",
-    "id": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
-    "status": "failed",
-    "attempts": 1,
-    "createdAt": "2026-12-07T03:25:25.268Z",
-    "updatedAt": "2026-12-08T15:57:51.344Z",
-    "lastError": "expired-over-36h"
-  },
-  {
     "slug": "2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-via-cuenca-molleturo-cerrada-tras-deslizamiento-y-caida-de-roca-en-el-kilometr/",
     "mode": "video",
@@ -1955,5 +1924,31 @@
     "createdAt": "2026-12-11T14:26:46.657Z",
     "updatedAt": "2026-12-11T14:27:29.634Z",
     "lastError": "cooldown-local-65.1m"
+  },
+  {
+    "slug": "2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso/",
+    "mode": "photo",
+    "title": "Cerca de 60 judocas de Federación Deportiva del Azuay rinden examen de ascenso de cinturones",
+    "caption": "🥋 Cerca de 60 deportistas de la Escuela de Judo de la Federación Deportiva del Azuay cumplieron con el examen oficial de ascenso de cinturones. 👦 La evaluación reunió principalmente a niños y jóvenes en las instalaciones provinciales. 📈 Estos procesos buscan fortalecer el desarrollo de las disciplinas formativas en la localidad. ¿Qué tan importante consideras el apoyo al deporte formativo en la provincia?",
+    "tags": [
+      "judo",
+      "federacion deportiva del azuay",
+      "cuenca",
+      "deportes"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Azuay",
+    "sourceName": "Telerama Digital (YouTube) / Diario El Nuevo Tiempo",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso-story.jpg",
+    "id": "2026-12-11-cerca-de-60-judocas-de-federacion-deportiva-del-azuay-rinden-examen-de-ascenso",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T15:36:07.538Z",
+    "updatedAt": "2026-12-11T15:36:07.538Z"
   }
 ]
