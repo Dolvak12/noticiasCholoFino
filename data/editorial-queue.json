@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-11T02:44:49.992Z",
+  "updatedAt": "2026-12-11T04:57:58.777Z",
   "items": [
     {
       "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
+        "sourceId": "codigo-cuenca",
+        "sourceName": "Código Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Prefectura del Azuay inicia colecta solidaria para damnificados por lluvias en Ponce Enríquez y Molleturo",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/45896/?utm_source=rss&utm_medium=rss&utm_campaign=45896",
-        "publishedAt": "2026-12-11T00:38:53.000Z",
-        "rawSummary": "La Prefectura del Azuay puso en marcha una campaña de recolección de ayuda humanitaria destinada a las familias afectadas por los estragos climáticos asociados al fenómeno de El Niño en la provincia, con especial énfasis en las zonas golpeadas de los cantones Camilo Ponce Enríquez y la parroquia Molleturo. Constanza Jáuregui, promotora social de la […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
+        "title": "Se fortalece la gestión en la movilidad de Cuenca con la entrega del “Policy Paper” y el proyecto “Movidata”.",
+        "link": "https://www.codigocuenca.com/2026/12/10/se-fortalece-la-gestion-en-la-movilidad-de-cuenca-con-la-entrega-del-policy-paper-y-el-proyecto-movidata/",
+        "publishedAt": "2026-12-11T03:25:37.000Z",
+        "rawSummary": "Se hizo la entrega del Policy Paper “Desafíos del incremento del parque automotor en Ecuador” y se presentaron los avances del proyecto de investigación “MOVIDATA: Estadísticas de movilidad para una ciudad sostenible”, impulsado por la Universidad de Cuenca, a través del Grupo de Investigación CITMOV, en cooperación interinstitucional con la Alcaldía de Cuenca, mediante la EMOV EP. El Policy Paper y MOVIDATA son dos resultados complementarios del trabajo de investigación de CITMOV, orientados a generar conocimiento, aportar evidencia y fortalecer la toma de decisiones en favor de una movilidad más sostenible en el cantón Cuenca. Marisol Peñaloza, Alcaldesa Subrogante de Cuenca, señaló que este es un gran aporte para la ciudad, la movilidad y el progreso. “Este documento de política pública nos permite al Municipio de Cuenca, Concejo Cantonal y EMOV EP, tomar decisiones de una manera técnica, con data, estadística”, se refirió la primera autoridad. Por parte de MOVIDATA, se trata de un proyecto de investigación ganador del XXI Concurso de Proyectos de la Universidad de Cuenca. Consiste en una plataforma de datos abiertos que integra y sistematiza información sobre movilidad sostenible. Su propósito es generar un sistema de información estructurado que facilite el análisis de las dinámicas de movilidad, la comparación entre territorios y el seguimiento de su evolución a lo largo del tiempo. Para ello, incorpora métricas estandarizadas y mapas interactivos que permiten consultar, visualizar e interpretar los resultados. El proyecto se estructura en tres fases complementarias. La primera corresponde a la definición de métricas estandarizadas de movilidad sostenible, que comprende un conjunto de 27 indicadores validados mediante un Taller Nacional. Estos abordan tres problemáticas prioritarias de la movilidad en Ecuador: la siniestralidad vial, el cambio climático asociado a la movilidad y la inequidad en el uso del espacio público vial. La segunda fase contempla el cálculo de métricas de movilidad, mediante la estimación de indicadores sobre el estado actual e histórico de la movilidad a escala cantonal. Esta etapa incluye un plan piloto en el cantón Cuenca. Finalmente, la tercera fase comprende el desarrollo de una plataforma web de acceso abierto, orientada a facilitar la consulta, visualización y análisis de las métricas mediante herramientas interactivas.",
+        "publisherLabel": "Código Cuenca"
       },
-      "queuedAt": "2026-12-11T02:44:49.980Z",
+      "queuedAt": "2026-12-11T04:57:58.706Z",
       "localScore": 10
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/giron-pasaje-vale.jpg"
       },
-      "queuedAt": "2026-12-11T02:44:49.787Z",
+      "queuedAt": "2026-12-11T04:57:58.597Z",
       "localScore": 8
     },
     {
@@ -41,13 +41,29 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Comunidad: Denuncian maniobras peligrosas de conductores en la calle Quito",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/comunidad-denuncian-maniobras-peligrosas-de-conductores-en-la-calle-quito/?utm_source=rss&utm_medium=rss&utm_campaign=comunidad-denuncian-maniobras-peligrosas-de-conductores-en-la-calle-quito",
-        "publishedAt": "2026-12-11T00:43:39.000Z",
-        "rawSummary": "Ciudadanos denuncian que, para evitar la congestión vehicular de la avenida 24 de Mayo, varios conductores circulan a excesiva velocidad e invaden el carril contrario en los alrededores del colegio Garaicoa, en Cuenca.",
+        "title": "Desbordamiento del río Machángara genera alerta en el norte de Cuenca",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/desbordamiento-del-rio-machangara-genera-alerta-en-el-norte-de-cuenca/?utm_source=rss&utm_medium=rss&utm_campaign=desbordamiento-del-rio-machangara-genera-alerta-en-el-norte-de-cuenca",
+        "publishedAt": "2026-12-11T04:09:47.000Z",
+        "rawSummary": "#Urgente | Desbordamiento del río Machángara genera alerta en el norte de Cuenca ​El río Machángara se desbordó en el sector de la avenida del Migrante, al norte de Cuenca, tras un incremento en el caudal del afluente. ​Moradores de los condominios aledaños reportaron la salida del agua y se mantienen en vigilancia ante el […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T02:44:49.688Z",
+      "queuedAt": "2026-12-11T04:57:58.685Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "lavoz-tomebamba-rss",
+        "sourceName": "Radio La Voz del Tomebamba",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Independiente del Valle vence en penales a Universidad Católica en Cuenca y gana la Copa Ecuador 2026",
+        "link": "https://www.lavozdeltomebamba.com/2026/12/11/independiente-del-valle-vence-en-penales-a-universidad-catolica-en-cuenca-y-gana-la-copa-ecuador-2026/?utm_source=rss&utm_medium=rss&utm_campaign=independiente-del-valle-vence-en-penales-a-universidad-catolica-en-cuenca-y-gana-la-copa-ecuador-2026",
+        "publishedAt": "2026-12-11T04:14:55.000Z",
+        "rawSummary": "Independiente del Valle obtuvo el título de la Copa Ecuador 2026 tras superar 4-3 en la tanda de penales a Universidad Católica, luego de igualar 1-1 en el tiempo reglamentario. La final a partido único se disputó la noche de este jueves 10 de diciembre en el estadio Alejandro Serrano Aguilar, en Cuenca. ​Independiente del […]",
+        "publisherLabel": "Radio La Voz del Tomebamba"
+      },
+      "queuedAt": "2026-12-11T04:57:58.677Z",
       "localScore": 4
     },
     {
@@ -63,23 +79,7 @@
         "rawSummary": "Ante la persistencia del tráfico ilícito de musgos, bromelias, líquenes y demás material vegetal extraído de los páramos para la elaboración de nacimientos y arreglos navideños, la Comisión de Gestión Ambiental (CGA) del Municipio de Cuenca, junto a otras instituciones de control, intensificará los operativos en las principales zonas de comercio de la ciudad con […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T02:44:49.699Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-rss",
-        "sourceName": "Radio La Voz del Tomebamba",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Imagen del Niño Viajero vestirá traje con los colores del hábito de las Carmelitas Descalzas en el Pase del Niño del 24 de diciembre",
-        "link": "https://www.lavozdeltomebamba.com/2026/12/11/45889/?utm_source=rss&utm_medium=rss&utm_campaign=45889",
-        "publishedAt": "2026-12-11T00:29:51.000Z",
-        "rawSummary": "de las Carmelitas Descal en el Pasde La imagen del Niño Viajero lucirá este 24 de diciembre una vestimenta confeccionada en colores café, blanco y dorado durante la tradicional pasada en Cuenca, tonalidades y diseño que corresponden al hábito de la congregación de las Carmelitas Descalzas, religiosas encargadas de su custodia. El anuncio fue realizado […]",
-        "publisherLabel": "Radio La Voz del Tomebamba"
-      },
-      "queuedAt": "2026-12-11T02:44:49.992Z",
+      "queuedAt": "2026-12-11T04:57:58.474Z",
       "localScore": 4
     },
     {
@@ -95,7 +95,7 @@
         "rawSummary": "Personal de la Guardia Municipal Ciudadana aprehendió a un sujeto por presuntamente robar en el centro histórico de Cuenca. Los agentes actuaron luego de recibir una denuncia ciudadana la tarde del jueves, 10 de diciembre de 2026. Tras un seguimiento, los uniformados retuvieron al sujeto. Al hacerlo, revisaron entre sus pertenencias y encontraron: Dinero en... La entrada Ciudadano es detenido por presunto robo en el centro de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-11T02:44:49.774Z",
+      "queuedAt": "2026-12-11T04:57:58.583Z",
       "localScore": 4
     },
     {
@@ -111,7 +111,7 @@
         "rawSummary": "Naranja marca un hito en la medicina preventiva del país al convertirse en el primer centro metabólico integral privado del […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-11T02:44:49.797Z",
+      "queuedAt": "2026-12-11T04:57:58.487Z",
       "localScore": 2
     },
     {
@@ -127,7 +127,7 @@
         "rawSummary": "🔴 #Quito | Se registran enfrentamientos entre manifestantes y miembros de la Policía Nacional en el centro de la capital, durante las protestas contra la propuesta de ley económica del Gobierno Nacional. Durante las manifestaciones se reportó el uso de gases, golpes y personas detenidas. #UnsionNoticias #UnsionelCanaldeCuenca #Quito #Protestas #Manifestaciones #PolicíaNacional #Ecuador",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-11T02:44:49.678Z",
+      "queuedAt": "2026-12-11T04:57:58.500Z",
       "localScore": 2
     },
     {
@@ -143,24 +143,7 @@
         "rawSummary": "Un operativo contra una presunta estructura vinculada a Los Lobos dejó 10 personas detenidas y 16.226 municiones decomisadas, según informó este jueves 10 de diciembre de 2026 el ministro del Interior, John Reimberg. La intervención estuvo dirigida contra el supuesto brazo armado de alias ‘Kiko’ y contó con la participación de la Policía Nacional y […]",
         "publisherLabel": "Radio La Voz del Tomebamba"
       },
-      "queuedAt": "2026-12-11T02:44:49.875Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Colectivos de mujeres exigen justicia y atención integral frente a la violencia de género",
-        "link": "https://unsion.tv/noticias/colectivos-de-mujeres-exigen-justicia-y-atencion-integral-frente-a-la-violencia-de-genero/",
-        "publishedAt": "2026-12-10T21:17:12.000Z",
-        "rawSummary": "Con un acto simbólico en el puente «Vivas Nos Queremos», colectivos de mujeres y familiares de víctimas cerraron la agenda de actividades por el Día Internacional de la Eliminación de la Violencia contra la Mujer. El encuentro permitió honrar la memoria de las víctimas de femicidio y reiterar el llamado al Estado para fortalecer las políticas de prevención, garantizar justicia y brindar acompañamiento integral a las mujeres y sus familias.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/RDhb7cH33os/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-11T02:44:49.895Z",
+      "queuedAt": "2026-12-11T04:57:58.512Z",
       "localScore": 2
     },
     {
@@ -170,14 +153,30 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "¿Habrá descuentos en el décimo tercer sueldo de diciembre de 2026? El IESS aclara qué pasará",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/habra-descuentos-en-el-decimo-tercer-sueldo-de-diciembre-de-2026-el-iess-aclara-que-pasara/",
-        "publishedAt": "2026-12-11T01:55:58.000Z",
-        "rawSummary": "Nataly Morillo aclaró si habrá descuentos del IESS en el décimo tercer sueldo de diciembre de 2026 y desde cuándo se aplicarían los nuevos aportes.",
+        "title": "¿Cómo saber si tiene dinero disponible en sus fondos de reserva del IESS?",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/como-saber-si-tiene-dinero-disponible-en-sus-fondos-de-reserva-del-iess/",
+        "publishedAt": "2026-12-11T02:45:06.000Z",
+        "rawSummary": "Conozca cómo consultar cuánto dinero tiene disponible en sus fondos de reserva del IESS y cuáles son los requisitos para solicitar su retiro por internet.",
         "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/LGHRGFPXAZB45AU345RRJ4IH7I.png?auth=d6fb429da1136617904f38a815e21d85cc690ac23112c61a1c53e781a3dca574&smart=true&width=1200&height=675"
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/L4UT3QOZX5DTBHPN3H2WGDRAGY.jpg?auth=4a403691eb3fc0f114856746587749408a08cf960b4b55cea4468af4d38d668e&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-11T02:44:49.973Z",
+      "queuedAt": "2026-12-11T04:57:58.723Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Independiente y Católica llevan la Copa Ecuador hasta el último penal",
+        "link": "https://www.elcomercio.com/uncategorized/independiente-catolica-copa-ecuador-penales-triplete/",
+        "publishedAt": "2026-12-11T02:43:55.000Z",
+        "rawSummary": "Independiente y Católica definieron la Copa Ecuador 2026 en una tanda de penales que se resolvió en el décimo lanzamiento.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-11T04:57:58.777Z",
       "localScore": 0
     }
   ]

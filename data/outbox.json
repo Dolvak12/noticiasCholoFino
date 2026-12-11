@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias/",
-    "mode": "carousel",
-    "title": "Vía Cuenca-Molleturo parcialmente habilitada en el kilómetro 92 por lluvias",
-    "caption": "Lluvias en Cuenca activan monitoreos viales este 5 de diciembre.\nEl ECU 911 confirmó paso parcial en el kilómetro 92 de la vía Cuenca-Molleturo.\n¿Ha tenido dificultades al circular por las carreteras del Azuay debido al invierno?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "vialidad",
-      "azuay",
-      "ecu 911"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/web/public/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-fb.jpg",
-    "storyCardPath": "/app/apps/web/public/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias-story.jpg",
-    "id": "2026-12-05-via-cuenca-molleturo-parcialmente-habilitada-en-el-kilometro-92-por-lluvias",
-    "status": "failed",
-    "attempts": 2,
-    "createdAt": "2026-12-06T14:02:08.390Z",
-    "updatedAt": "2026-12-07T11:08:17.355Z",
-    "lastError": "expired-stale-alert-18h"
-  },
-  {
     "slug": "2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie/",
     "mode": "video",
@@ -1975,5 +1944,31 @@
     "createdAt": "2026-12-11T02:44:49.654Z",
     "updatedAt": "2026-12-11T02:46:05.951Z",
     "lastError": "cooldown-local-78m"
+  },
+  {
+    "slug": "2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores/",
+    "mode": "photo",
+    "title": "Calle Quito en Cuenca: vecinos denuncian maniobras peligrosas de conductores",
+    "caption": "🚨 Vecinos de la calle Quito en Cuenca denuncian constantes maniobras peligrosas de conductores que ponen en riesgo la seguridad peatonal.\n\n🚔 Habitantes exigen mayor control y operativos de tránsito en el sector ante el irrespeto a las normas viales.\n\n¿Consideras que faltan sanciones más drásticas para los malos conductores en las calles residenciales?",
+    "tags": [
+      "cuenca",
+      "seguridad vial",
+      "transito",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Radio La Voz del Tomebamba",
+    "priorityScore": 16,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores-story.jpg",
+    "id": "2026-12-11-calle-quito-en-cuenca-vecinos-denuncian-maniobras-peligrosas-de-conductores",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-11T04:57:58.373Z",
+    "updatedAt": "2026-12-11T04:57:58.373Z"
   }
 ]
