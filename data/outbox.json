@@ -1925,11 +1925,13 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun-story.jpg",
     "id": "2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T11:27:18.123Z",
-    "updatedAt": "2026-12-11T11:27:55.935Z",
-    "lastError": "cooldown-local-11.3m"
+    "updatedAt": "2026-12-11T13:22:24.775Z",
+    "postId": "1540779625777323_122111168661564475",
+    "commentId": "122111168661564475_1027606346435413",
+    "storyId": "1148080587846351"
   },
   {
     "slug": "2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion",

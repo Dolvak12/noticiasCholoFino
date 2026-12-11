@@ -32,6 +32,8 @@ citizenImpact: Se recomienda a la ciudadanía mantenerse alerta al transitar por
 locationLabel: Centro Comercial Granda, Cuenca
 mapImage: /images/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun-map.webp
 imageCredit: "Mapa sectorial: Centro Comercial Granda, Cuenca (Esri · World Imagery) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122111168661564475
 audioUrl: /audio/news/2026-12-10-centro-historico-de-cuenca-guardia-ciudadana-detiene-a-un-ciudadano-por-presun.mp3
 tags:
   - cuenca
