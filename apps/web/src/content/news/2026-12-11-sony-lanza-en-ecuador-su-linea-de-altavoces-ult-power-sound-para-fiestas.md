@@ -28,7 +28,10 @@ factBox:
     value: ULT TOWER MAX, 7, 5 y FIELD 1
 citizenImpact: Quienes planeen adquirir equipos de sonido para las celebraciones de fin de año pueden evaluar las características de potencia y portabilidad de estos dispositivos según el espacio de sus reuniones.
 imageCredit: "Foto: Beeki (Pixabay) · Fuente informativa: Diario El Nuevo Tiempo (Cuenca)"
+facebookVideoUrl: https://www.facebook.com/reel/1790862078671979/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas.mp4
+videoPublished: true
+fbPostId: "1790862078671979"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas.mp3
 tags:
   - tecnologia

@@ -1940,9 +1940,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas-story.jpg",
     "id": "2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T18:00:45.998Z",
-    "updatedAt": "2026-12-11T18:00:45.998Z"
+    "updatedAt": "2026-12-11T18:02:14.904Z",
+    "postId": "1790862078671979",
+    "videoUrl": "https://www.facebook.com/reel/1790862078671979/",
+    "commentId": "1790862078671979_1927667315067653"
   }
 ]
