@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t/",
-    "mode": "carousel",
-    "title": "Giorgio Chiellini confirma su presencia en el partido de despedida de Carlos Tévez",
-    "caption": "Giorgio Chiellini confirmó su presencia en el partido de despedida de Carlos Tévez.\nEl encuentro homenaje se disputará el próximo domingo 20 de diciembre en el estadio La Bombonera.\nAmbos futbolistas compartieron una exitosa etapa en la Juventus entre 2013 y 2015.\n¿Qué otra figura histórica del fútbol mundial te gustaría ver en este partido de despedida?",
-    "tags": [
-      "carlos tevez",
-      "giorgio chiellini",
-      "deportes",
-      "futbol",
-      "ecuador"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Ecuador",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t-story.jpg",
-    "id": "2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T00:49:42.054Z",
-    "updatedAt": "2026-12-08T00:53:39.760Z",
-    "postId": "1540779625777323_122109083031564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "2285189145389202"
-  },
-  {
     "slug": "2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri/",
     "mode": "video",
@@ -1925,5 +1892,33 @@
     "attempts": 0,
     "createdAt": "2026-12-12T03:10:10.382Z",
     "updatedAt": "2026-12-12T03:10:10.382Z"
+  },
+  {
+    "slug": "2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero/",
+    "mode": "video",
+    "title": "Calle Bolívar de Cuenca vivió el pregón que anuncia el Pase del Niño Viajero",
+    "caption": "🏛️ El pregón por la calle Bolívar marcó el inicio oficial de las actividades rumbo al tradicional Pase del Niño Viajero en Cuenca. 🎒 Menores de edad representaron a los personajes principales en medio de muestras de fe y algarabía ciudadana. 🚧 Revisa las rutas alternas en el centro histórico ante los cierres viales programados para estas fechas. ¿Qué recuerdos tienes de esta celebración tradicional en la ciudad?",
+    "tags": [
+      "cuenca",
+      "pase del niño",
+      "actualidad",
+      "azuay",
+      "tradicciones"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca / Metro Ecuador",
+    "priorityScore": 15,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero-story.jpg",
+    "id": "2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T11:10:16.162Z",
+    "updatedAt": "2026-12-12T11:10:16.162Z"
   }
 ]

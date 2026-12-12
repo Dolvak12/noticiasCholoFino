@@ -1,170 +1,22 @@
 {
-  "updatedAt": "2026-12-12T03:10:10.904Z",
+  "updatedAt": "2026-12-12T11:10:16.775Z",
   "items": [
     {
       "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "ONU Cuenca 2026 reúne a 250 estudiantes en una simulación diplomática internacional",
-        "link": "https://unsion.tv/noticias/onu-cuenca-2026-reune-a-250-estudiantes-en-una-simulacion-diplomatica-internacional/",
-        "publishedAt": "2026-12-11T21:25:39.000Z",
-        "rawSummary": "Alrededor de 250 estudiantes de colegios y universidades de distintas ciudades del país participan en la primera edición de ONU Cuenca 2026, un modelo de Naciones Unidas desarrollado en la Universidad de Cuenca. Los jóvenes representan a cerca de 30 países en nueve comités, donde durante tres jornadas debaten y negocian acuerdos frente a desafíos globales. La iniciativa busca convertirse en un espacio anual que promueva el diálogo y la cooperación internacional entre las nuevas generaciones.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/gkyoqU_hqBc/maxresdefault.jpg"
+        "title": "Baños celebra su tradición gastronómica con el Empanada Fest",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/12/empanadas-viento-banos-cuenca/",
+        "publishedAt": "2026-12-12T10:00:00.000Z",
+        "rawSummary": "Las empanadas de viento forman parte de la identidad gastronómica de la parroquia Baños. Durante todo el año, su preparación y venta en los alrededores de la iglesia atraen a visitantes y representan una fuente de ingresos para varias familias. En 2026, esta tradición tendrá nuevamente un espacio de difusión con la segunda edición del... La entrada Baños celebra su tradición gastronómica con el Empanada Fest se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elaboracion-de-empanadas-de-viento-en-la-parroquia-Banos-en-Cuenca-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-12T03:10:10.596Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "¿Le pesa llegar a los 50? contundente respuesta de Shakira sobre su edad que sorprendió a sus fans",
-        "link": "https://wradio.com.ec/2026/12/11/le-pesa-llegar-a-los-50-contundente-respuesta-de-shakira-sobre-su-edad-que-sorprendio-a-sus-fans/",
-        "publishedAt": "2026-12-11T22:11:30.000Z",
-        "rawSummary": "La cantante colombiana Shakira, de 49 años, sorprendió a sus seguidores al hablar con sinceridad sobre el paso del tiempo y la cercanía de sus 50 años. En una entrevista con Billboard Español, la artista aseguró sentirse orgullosa de la etapa que vive y destacó que la madurez le ha permitido alcanzar mayor aceptación, tolerancia […]",
-        "publisherLabel": "W Radio Cuenca"
-      },
-      "queuedAt": "2026-12-12T03:10:10.512Z",
+      "queuedAt": "2026-12-12T11:10:16.199Z",
       "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Registro de la Propiedad del cantón Cuenca anuncia fechas de cierre anual 2026 y mantenimiento del sistema registral",
-        "link": "https://www.cuenca.gob.ec/content/registro-de-la-propiedad-del-canton-cuenca-anuncia-fechas-de-cierre-anual-2026-y",
-        "publishedAt": "2026-12-11T22:03:54.000Z",
-        "rawSummary": "Registro de la Propiedad del cantón Cuenca anuncia fechas de cierre anual 2026 y mantenimiento del sistema registral rpublicas Vie, 11/12/2026 - 17:03 Si Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/P1xo0JKp.jpg"
-      },
-      "queuedAt": "2026-12-12T03:10:10.578Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cinco riesgos que deben evaluar los negocios ecuatorianos antes de 2027",
-        "link": "https://elnuevotiempo.com/cinco-riesgos-que-deben-evaluar-los-negocios-ecuatorianos-antes-de-2027/",
-        "publishedAt": "2026-12-12T00:23:46.000Z",
-        "rawSummary": "El costo de un daño en una empresa se mide también en los días que tarda en volver a operar. […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-12T03:10:10.893Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Ecuador compra más y gasta menos: el consumo masivo acumula un año de caída en valor",
-        "link": "https://elnuevotiempo.com/ecuador-compra-mas-y-gasta-menos-el-consumo-masivo-acumula-un-ano-de-caida-en-valor/",
-        "publishedAt": "2026-12-12T00:18:21.000Z",
-        "rawSummary": "Los ecuatorianos están comprando más productos de consumo masivo, pero gastando menos dinero. En el tercer trimestre de 2026, el […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-12T03:10:10.904Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos muertos y cinco heridos deja deslave en campamento minero de Paquisha",
-        "link": "https://elmercurio.com.ec/nacional/2026/12/11/dos-muertos-minero-paquisha/",
-        "publishedAt": "2026-12-11T17:51:34.000Z",
-        "rawSummary": "Dos muertos y cinco heridos dejó un deslizamiento de tierra en un campamento minero de Chinapintza, en el sector conocido como Puerto Minero, en Paquisha, en Zamora Chinchipe. De acuerdo con Paúl Rodríguez, alcalde de Paquisha, alrededor de las 04:30 de este viernes 11 de diciembre de 2026, el Servicio Integrado de Seguridad (SIS) ECU... La entrada Dos muertos y cinco heridos deja deslave en campamento minero de Paquisha se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-11-at-12.36.44.mp4"
-      },
-      "queuedAt": "2026-12-12T03:10:10.685Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Gasolina súper baja de precio en Ecuador ¿Cuánto podrás ahorrar desde este 12 de diciembre?",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/gasolina-super-baja-de-precio-en-ecuador-cuanto-podras-ahorrar-desde-este-12-de-diciembre/",
-        "publishedAt": "2026-12-11T23:51:48.000Z",
-        "rawSummary": "El precio referencial de la gasolina súper pasaría de USD 5,45 a USD 4,70 por galón.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/WB6DPXVLHBA5ZITCGXV5DK7UOA.jpg?auth=122767c77f7275d18f8d8ab538de858fe9ac670c753b894bc59f243d5567a939&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-12T03:10:10.473Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Papa León XIV expresa solidaridad con Ecuador por las inundaciones y pide ayuda para los damnificados",
-        "link": "https://www.elcomercio.com/actualidad/mundo/papa-leon-expresa-solidaridad-ecuador-inundaciones-pide-ayuda-para-damnificados/",
-        "publishedAt": "2026-12-11T23:47:27.000Z",
-        "rawSummary": "El papa León XIV expresó solidaridad con Ecuador por las inundaciones y pidió a instituciones y ciudadanos ayuda para las familias damnificadas",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-12T03:10:10.483Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Baja el precio de los combustibles en Ecuador: ¿cuánto cuesta tanquear desde el 12 de diciembre?",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/11/baja-el-precio-de-los-combustibles-en-ecuador-cuanto-cuesta-tanquear-desde-el-12-de-diciembre/",
-        "publishedAt": "2026-12-11T22:43:59.000Z",
-        "rawSummary": "La rebaja en Extra, Ecopaís y diésel automotor supera por poco los cuatro centavos por galón. Los nuevos precios rigen hasta el 11 de enero de 2027.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/UD6A6OTCCJFVVMOOW75FKVQI6Q.jpg?auth=433e88264f567e3279de588523932f0b2ce022745e6938ae1af24f448006bf0f&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-12T03:10:10.498Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Precio de los combustibles en Ecuador baja desde el 12 de diciembre",
-        "link": "https://www.elcomercio.com/actualidad/negocios/precio-de-los-combustibles-en-ecuador-baja-desde-el-12-de-diciembre/",
-        "publishedAt": "2026-12-11T21:22:46.000Z",
-        "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-12T03:10:10.673Z",
-      "localScore": 0
     }
   ]
 }
