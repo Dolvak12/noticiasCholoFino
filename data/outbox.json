@@ -1905,6 +1905,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-12T20:47:37.126Z",
-    "updatedAt": "2026-12-12T20:47:37.126Z"
+    "updatedAt": "2026-12-12T20:48:20.062Z",
+    "lastError": "fb-reserved-breaking-slot-4/5"
   }
 ]
