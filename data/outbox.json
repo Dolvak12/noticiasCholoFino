@@ -1910,9 +1910,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca-story.jpg",
     "id": "2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-12T14:30:30.993Z",
-    "updatedAt": "2026-12-12T14:30:30.993Z"
+    "updatedAt": "2026-12-12T14:34:57.595Z",
+    "postId": "1186631630479783",
+    "videoUrl": "https://www.facebook.com/reel/1186631630479783/",
+    "commentId": "1186631630479783_1799507187822559",
+    "storyId": "2181229395838348"
   }
 ]

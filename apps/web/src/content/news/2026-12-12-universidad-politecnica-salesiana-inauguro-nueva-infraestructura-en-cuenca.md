@@ -30,7 +30,10 @@ factBox:
     value: Más de 400 vehículos
 citizenImpact: La comunidad universitaria y los visitantes del campus cuentan con nuevas facilidades de movilidad, áreas de parqueo subterráneo y espacios integrales de atención y aprendizaje.
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Diario El Nuevo Tiempo (Cuenca)"
+facebookVideoUrl: https://www.facebook.com/reel/1186631630479783/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca.mp4
+videoPublished: true
+fbPostId: "1186631630479783"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca.mp3
 tags:
   - cuenca
