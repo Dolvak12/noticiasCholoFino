@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol/",
-    "mode": "video",
-    "title": "Cuenca: Vehículo pesado se estrella contra un autolavado en San Pedro del Cebollar y deja una víctima mortal",
-    "caption": "Precaución en San Pedro del Cebollar en Cuenca por un siniestro vial registrado la tarde de este lunes. Un vehículo pesado perdió pista y se estrelló contra un autolavado y una parada de bus, dejando una víctima mortal según el reporte preliminar del ECU 911. ¿Qué medidas consideras necesarias para reforzar el control de vehículos pesados en zonas urbanas de la ciudad?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "ecu 911",
-      "seguridad vial",
-      "san pedro del cebollar"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol-story.jpg",
-    "id": "2026-12-07-cuenca-vehiculo-pesado-se-estrella-contra-un-autolavado-en-san-pedro-del-cebol",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-07T23:06:29.574Z",
-    "updatedAt": "2026-12-07T23:10:48.362Z",
-    "postId": "2602013730262844",
-    "videoUrl": "https://www.facebook.com/reel/2602013730262844/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "4443436999255323"
-  },
-  {
     "slug": "2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-giorgio-chiellini-confirma-su-presencia-en-el-partido-de-despedida-de-carlos-t/",
     "mode": "carousel",
@@ -1931,5 +1896,33 @@
     "updatedAt": "2026-12-11T23:33:19.573Z",
     "postId": "1540779625777323_122111394003564475",
     "commentId": "122111394003564475_2709968426109104"
+  },
+  {
+    "slug": "2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana/",
+    "mode": "video",
+    "title": "Agenda en Cuenca: Conciertos, ferias y desfiles navideños para el fin de semana del 12 y 13 de diciembre",
+    "caption": "🎄 Conciertos, ferias gastronómicas y carreras atléticas forman parte de la agenda cultural y navideña programada para este fin de semana en Cuenca.\n\n✨ Entre los atractivos principales consta el encendido de 20.000 luces LED en el Parque Calderón, la segunda edición del Empanada Fest en Baños y la competencia atlética 7K por la Humanidad en el Parque El Paraíso.\n\n¿Qué actividad planea visitar con su familia durante estos días en la ciudad?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "agenda",
+      "cultura",
+      "eventos"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca / Ociocuenca.es",
+    "priorityScore": 11,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana-story.jpg",
+    "id": "2026-12-12-agenda-en-cuenca-conciertos-ferias-y-desfiles-navidenos-para-el-fin-de-semana",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T03:10:10.382Z",
+    "updatedAt": "2026-12-12T03:10:10.382Z"
   }
 ]

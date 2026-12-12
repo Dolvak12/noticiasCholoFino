@@ -1,22 +1,6 @@
 {
-  "updatedAt": "2026-12-12T00:39:35.029Z",
+  "updatedAt": "2026-12-12T03:10:10.904Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Concierto navideño con dos bandas de pueblo de escuelas de Paccha y Zhidmad",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/concierto-navideno-bandas-paccha-zhidmad/",
-        "publishedAt": "2026-12-11T20:09:28.000Z",
-        "rawSummary": "Un concierto navideño con dos bandas de pueblo de escuelas de dos parroquias rurales de Azuay se alista en la Casa de la Provincia el sábado, 12 de diciembre de 2026. A través del proyecto ‘Partituras Populares’, se propone un recital popular con las escuelas de banda de pueblo de las parroquias Paccha, de Cuenca,... La entrada Concierto navideño con dos bandas de pueblo de escuelas de Paccha y Zhidmad se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-12T00:39:34.993Z",
-      "localScore": 8
-    },
     {
       "item": {
         "sourceId": "unsion-tv",
@@ -31,24 +15,8 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/gkyoqU_hqBc/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-12T00:39:34.897Z",
+      "queuedAt": "2026-12-12T03:10:10.596Z",
       "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Qué hacer en Cuenca el 12 y 13 de diciembre",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/11/que-hacer-cuenca-12-13-diciembre-2026/",
-        "publishedAt": "2026-12-12T00:00:00.000Z",
-        "rawSummary": "Cuenca tendrá este sábado 12 y domingo 13 de diciembre de 2026 una agenda de actividades culturales, recreativas y navideñas en distintos espacios públicos y centros culturales. Las propuestas convocan a familias, niños, jóvenes y adultos a participar en encuentros comunitarios, espectáculos musicales, recorridos por las tradiciones de la ciudad y actividades vinculadas con la... La entrada Qué hacer en Cuenca el 12 y 13 de diciembre se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-12T00:39:34.686Z",
-      "localScore": 4
     },
     {
       "item": {
@@ -63,7 +31,7 @@
         "rawSummary": "La cantante colombiana Shakira, de 49 años, sorprendió a sus seguidores al hablar con sinceridad sobre el paso del tiempo y la cercanía de sus 50 años. En una entrevista con Billboard Español, la artista aseguró sentirse orgullosa de la etapa que vive y destacó que la madurez le ha permitido alcanzar mayor aceptación, tolerancia […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-12T00:39:34.796Z",
+      "queuedAt": "2026-12-12T03:10:10.512Z",
       "localScore": 4
     },
     {
@@ -80,7 +48,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/P1xo0JKp.jpg"
       },
-      "queuedAt": "2026-12-12T00:39:34.804Z",
+      "queuedAt": "2026-12-12T03:10:10.578Z",
       "localScore": 4
     },
     {
@@ -90,15 +58,30 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Niños y jóvenes de la ruralidad protagonizarán el concierto navideño “Partituras Populares”",
-        "link": "https://elnuevotiempo.com/ninos-y-jovenes-de-la-ruralidad-protagonizaran-el-concierto-navideno-partituras-populares/",
-        "publishedAt": "2026-12-11T19:45:42.000Z",
-        "rawSummary": "El talento de las niñas, niños y jóvenes de las parroquias rurales de Paccha y Zhidmad será el protagonista del […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-7.45.06-PM-300x200.jpeg"
+        "title": "Cinco riesgos que deben evaluar los negocios ecuatorianos antes de 2027",
+        "link": "https://elnuevotiempo.com/cinco-riesgos-que-deben-evaluar-los-negocios-ecuatorianos-antes-de-2027/",
+        "publishedAt": "2026-12-12T00:23:46.000Z",
+        "rawSummary": "El costo de un daño en una empresa se mide también en los días que tarda en volver a operar. […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-12T00:39:34.596Z",
-      "localScore": 4
+      "queuedAt": "2026-12-12T03:10:10.893Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ecuador compra más y gasta menos: el consumo masivo acumula un año de caída en valor",
+        "link": "https://elnuevotiempo.com/ecuador-compra-mas-y-gasta-menos-el-consumo-masivo-acumula-un-ano-de-caida-en-valor/",
+        "publishedAt": "2026-12-12T00:18:21.000Z",
+        "rawSummary": "Los ecuatorianos están comprando más productos de consumo masivo, pero gastando menos dinero. En el tercer trimestre de 2026, el […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-12T03:10:10.904Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -114,24 +97,7 @@
         "publisherLabel": "Diario El Mercurio · Sucesos",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-11-at-12.36.44.mp4"
       },
-      "queuedAt": "2026-12-12T00:39:35.015Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Interceptan vehículo con 1.400 cajas de cerveza sin documentación habilitante en Santo Domingo",
-        "link": "https://www.eldiario.ec/seguridad/interceptan-vehiculo-con-1400-cajas-de-cerveza-sin-documentacion-habilitante-en-santo-domingo-11122026/",
-        "publishedAt": "2026-12-11T12:20:34.000Z",
-        "rawSummary": "Un operativo conjunto del ejército y el SENAE en Santo Domingo interceptó un vehículo con 1.400 cajas de cerveza sin documentación habilitante.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14170F55564945791F121A1852424577121E-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-12T00:39:35.029Z",
+      "queuedAt": "2026-12-12T03:10:10.685Z",
       "localScore": 2
     },
     {
@@ -148,7 +114,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/WB6DPXVLHBA5ZITCGXV5DK7UOA.jpg?auth=122767c77f7275d18f8d8ab538de858fe9ac670c753b894bc59f243d5567a939&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-12T00:39:34.700Z",
+      "queuedAt": "2026-12-12T03:10:10.473Z",
       "localScore": 0
     },
     {
@@ -164,7 +130,7 @@
         "rawSummary": "El papa León XIV expresó solidaridad con Ecuador por las inundaciones y pidió a instituciones y ciudadanos ayuda para las familias damnificadas",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T00:39:34.772Z",
+      "queuedAt": "2026-12-12T03:10:10.483Z",
       "localScore": 0
     },
     {
@@ -181,7 +147,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/UD6A6OTCCJFVVMOOW75FKVQI6Q.jpg?auth=433e88264f567e3279de588523932f0b2ce022745e6938ae1af24f448006bf0f&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-12T00:39:34.784Z",
+      "queuedAt": "2026-12-12T03:10:10.498Z",
       "localScore": 0
     },
     {
@@ -197,7 +163,7 @@
         "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T00:39:34.982Z",
+      "queuedAt": "2026-12-12T03:10:10.673Z",
       "localScore": 0
     }
   ]
