@@ -1843,8 +1843,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-12T20:47:37.126Z",
-    "updatedAt": "2026-12-12T20:48:20.062Z",
-    "lastError": "fb-reserved-breaking-slot-4/5"
+    "updatedAt": "2026-12-12T23:38:33.707Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-12-iess-fija-fechas-para-reactivar-radioterapia-y-resonancia-magnetica-en-cuenca",
@@ -1899,6 +1899,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-12T23:37:43.608Z",
-    "updatedAt": "2026-12-12T23:37:43.608Z"
+    "updatedAt": "2026-12-12T23:38:33.578Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
