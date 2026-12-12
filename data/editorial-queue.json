@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-12T18:47:06.211Z",
+  "updatedAt": "2026-12-12T20:47:37.619Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Baños celebra su tradición gastronómica con el Empanada Fest",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/12/empanadas-viento-banos-cuenca/",
+        "publishedAt": "2026-12-12T10:00:00.000Z",
+        "rawSummary": "Las empanadas de viento forman parte de la identidad gastronómica de la parroquia Baños. Durante todo el año, su preparación y venta en los alrededores de la iglesia atraen a visitantes y representan una fuente de ingresos para varias familias. En 2026, esta tradición tendrá nuevamente un espacio de difusión con la segunda edición del... La entrada Baños celebra su tradición gastronómica con el Empanada Fest se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elaboracion-de-empanadas-de-viento-en-la-parroquia-Banos-en-Cuenca-1024x768.jpeg"
+      },
+      "queuedAt": "2026-12-12T20:47:37.619Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Donaciones para familias afectadas por el fenómeno de El Niño en San Vicente se reciben en una universidad de Guayaquil y en otras ciudades del país",
+        "link": "https://eluniverso.com/comunidad/guayaquil/donaciones-para-familias-afectadas-por-el-fenomeno-de-el-nino-en-san-vicente-se-reciben-en-una-universidad-de-guayaquil-y-en-otras-ciudades-del-pais-nota/",
+        "publishedAt": "2026-12-12T19:54:32.000Z",
+        "rawSummary": "El punto de acopio temporal funciona hasta las 16:00 de este sábado. Hay otros centros en Guayaquil, Samborondón, Durán, Manabí y Cuenca.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/jkLsuUoPfOEAgsZUcQ-E6TNiiSk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EMEY6BZWANBAHHAQZO5ZPTT7RA.jpg"
+      },
+      "queuedAt": "2026-12-12T20:47:37.275Z",
+      "localScore": 2
+    },
     {
       "item": {
         "sourceId": "el-universo",
@@ -15,7 +49,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/M-YapXjwQnxcSKgOjK8-70GQEmE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/XZWRNYKSQFCBBGI2XYEDIRP7E4.jpg"
       },
-      "queuedAt": "2026-12-12T18:47:05.774Z",
+      "queuedAt": "2026-12-12T20:47:37.286Z",
       "localScore": 2
     },
     {
@@ -32,40 +66,8 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/DMbrkVzphfyb7CtR0LWgjQb8kYQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JRFDRZ4A3FCVPFHNOVQEEWMFYE.jpeg"
       },
-      "queuedAt": "2026-12-12T18:47:06.200Z",
+      "queuedAt": "2026-12-12T20:47:37.595Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Quito despliega 22 tanqueros este sábado 12 mientras repara tubería del Machángara",
-        "link": "https://www.elcomercio.com/actualidad/quito/quito-despliega-22-tanqueros-este-sabado-12-mientras-repara-tuberia-del-machangara/",
-        "publishedAt": "2026-12-12T13:30:00.000Z",
-        "rawSummary": "El Municipio halló dos puntos de rotura en la tubería del río Machángara. Desde las 05:30 circulan 22 tanqueros por 10 parroquias.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-12T18:47:06.210Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Para el Inamhi, las lluvias serán leves y moderadas en 23 provincias de Ecuador este sábado",
-        "link": "https://www.elcomercio.com/actualidad/inamhi-pronostico-lluvias-ecuador-sabado-12-diciembre-2026/",
-        "publishedAt": "2026-12-12T17:06:11.000Z",
-        "rawSummary": "Conozca las provincias y localidades de Ecuador donde el Inamhi prevé lluvias leves y moderadas este sábado 12 de diciembre de 2026.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-12T18:47:06.191Z",
-      "localScore": 0
     }
   ]
 }

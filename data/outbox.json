@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant/",
-    "mode": "carousel",
-    "title": "18.700 conexiones sin agua en Cuenca por acumulación de sedimentos en la planta de Sústag",
-    "caption": "Corte de agua potable en Cuenca afecta a 18.700 conexiones por sedimentos en la planta de Sústag. Personal de ETAPA EP trabaja en la limpieza de la captación del río Yanuncay y la recuperación del servicio es progresiva. ¿Cómo ha afectado este corte en tu sector y pudiste abastecerte a tiempo?",
-    "tags": [
-      "cuenca",
-      "etapa",
-      "agua potable",
-      "lluvias",
-      "sústag"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant-story.jpg",
-    "id": "2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T12:28:39.575Z",
-    "updatedAt": "2026-12-08T13:32:01.515Z",
-    "postId": "1540779625777323_122109399213564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "30881170024805084"
-  },
-  {
     "slug": "2026-12-08-cuenca-18-700-conexiones-sin-agua-potable-por-fallas-en-planta-de-sustag-tras",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-18-700-conexiones-sin-agua-potable-por-fallas-en-planta-de-sustag-tras/",
     "mode": "carousel",
@@ -1913,5 +1880,31 @@
     "postId": "2260906591187728",
     "videoUrl": "https://www.facebook.com/reel/2260906591187728/",
     "commentId": "2260906591187728_1641382790541702"
+  },
+  {
+    "slug": "2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp/",
+    "mode": "photo",
+    "title": "Devolución del IVA en Ecuador: quiénes pueden recuperar el impuesto de sus compras",
+    "caption": "💰 El Servicio de Rentas Internas detalla los requisitos vigentes para la devolución del IVA en compras personales efectuadas en el país. 👵 Los adultos mayores y personas con discapacidad son los únicos grupos habilitados para recuperar este impuesto en bienes de primera necesidad. 📋 El límite mensual establecido para adultos mayores alcanza los USD 144,60 y el trámite se realiza mediante canales digitales. ¿Considera que este beneficio debería ampliarse a más sectores de la ciudadanía?",
+    "tags": [
+      "ecuador",
+      "sri",
+      "impuestos",
+      "economia"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Ecuador",
+    "sourceName": "Metro Ecuador",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp-story.jpg",
+    "id": "2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T20:47:37.126Z",
+    "updatedAt": "2026-12-12T20:47:37.126Z"
   }
 ]
