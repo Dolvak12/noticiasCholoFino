@@ -568,5 +568,25 @@
     "key": "pixabay:3482282",
     "usedAt": "2026-12-11T23:32:01.565Z",
     "dhash": "372f676559034f17"
+  },
+  {
+    "key": "commons:File:Studying books.jpg",
+    "usedAt": "2026-12-12T00:38:46.166Z",
+    "dhash": "f868e0e0c1129a90"
+  },
+  {
+    "key": "pixabay:2596809",
+    "usedAt": "2026-12-12T00:38:46.166Z",
+    "dhash": "0541978b03052d0d"
+  },
+  {
+    "key": "pixabay:841171",
+    "usedAt": "2026-12-12T00:38:46.166Z",
+    "dhash": "0f1b0f0f2f271e7e"
+  },
+  {
+    "key": "pixabay:4600757",
+    "usedAt": "2026-12-12T00:38:46.166Z",
+    "dhash": "6e1e1f0f0725333b"
   }
 ]
