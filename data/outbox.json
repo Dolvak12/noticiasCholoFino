@@ -1913,9 +1913,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo-story.jpg",
     "id": "2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-12T12:19:29.486Z",
-    "updatedAt": "2026-12-12T12:19:29.486Z"
+    "updatedAt": "2026-12-12T12:23:36.200Z",
+    "postId": "1540779625777323_122111582421564475",
+    "commentId": "122111582421564475_1858866611852886",
+    "storyId": "40727342546881000"
   }
 ]

@@ -38,6 +38,8 @@ additionalSources:
   - name: Diario Extra Ecuador
     url: https://www.extra.ec/noticia/ecuador/carreteras-ecuador-deslaves-socavones-lluvias-mantenimiento-vial-170058.html
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Unsión TV Cuenca (YouTube) / Diario Extra Ecuador"
+fbPublished: true
+fbPostId: 1540779625777323_122111582421564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo.mp3
 tags:
   - cuenca
