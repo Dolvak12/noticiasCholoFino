@@ -30,7 +30,10 @@ factBox:
     value: Sábado 12 y domingo 13 de diciembre
 citizenImpact: Revise el punto de vacunación más cercano a su domicilio y el horario de atención para acudir con su familia portando la cédula y el carné de inmunización.
 imageCredit: "Foto: Johan_Benitez99co (Pixabay) · Fuente informativa: Diario El Universo"
+facebookVideoUrl: https://www.facebook.com/reel/2260906591187728/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad.mp4
+videoPublished: true
+fbPostId: "2260906591187728"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad.mp3
 tags:
   - guayaquil

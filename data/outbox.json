@@ -1906,9 +1906,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad-story.jpg",
     "id": "2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-12T18:47:05.488Z",
-    "updatedAt": "2026-12-12T18:47:05.488Z"
+    "updatedAt": "2026-12-12T18:48:21.484Z",
+    "postId": "2260906591187728",
+    "videoUrl": "https://www.facebook.com/reel/2260906591187728/",
+    "commentId": "2260906591187728_1641382790541702"
   }
 ]
