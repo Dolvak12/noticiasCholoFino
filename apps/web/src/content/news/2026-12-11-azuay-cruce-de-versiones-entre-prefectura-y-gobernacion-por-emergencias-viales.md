@@ -29,6 +29,8 @@ factBox:
 citizenImpact: La ciudadanía y los transportistas que circulan por las vías del Azuay deben mantenerse informados sobre el estado de las carreteras y extremar precauciones ante posibles cierres o habilitaciones parciales.
 youtubeVideoId: 947N6noEy-E
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Mihai DSCF1208, CC BY 2.0) · Fuente informativa: Unsión TV Cuenca (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122111436615564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales.mp3
 tags:
   - azuay

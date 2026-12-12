@@ -1658,11 +1658,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion-story.jpg",
     "id": "2026-12-10-via-cuenca-giron-pasaje-amplian-plazo-para-presentar-ofertas-de-rehabilitacion",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-11T13:18:56.615Z",
-    "updatedAt": "2026-12-12T00:39:45.692Z",
-    "lastError": "cooldown-local-66.4m"
+    "updatedAt": "2026-12-12T03:10:57.339Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-11-etapa-pide-cuidar-el-agua-en-cuenca-ante-alta-turbiedad-en-las-plantas",
@@ -1743,11 +1743,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica-story.jpg",
     "id": "2026-12-11-centro-de-quito-enfrentamientos-y-detenidos-en-protestas-contra-ley-economica",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-11T16:49:50.923Z",
-    "updatedAt": "2026-12-12T00:39:45.591Z",
-    "lastError": "cooldown-local-66.4m"
+    "updatedAt": "2026-12-12T03:10:32.914Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-11-sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound-para-fiestas",
@@ -1861,11 +1861,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales-story.jpg",
     "id": "2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-11T22:26:59.796Z",
-    "updatedAt": "2026-12-12T00:39:45.481Z",
-    "lastError": "cooldown-local-66.4m"
+    "updatedAt": "2026-12-12T03:10:32.913Z",
+    "postId": "1540779625777323_122111436615564475",
+    "commentId": "122111436615564475_30005688579015521"
   },
   {
     "slug": "2026-12-11-hallan-sin-vida-y-decapitado-en-jambeli-a-ciudadano-reportado-como-desaparecid",
