@@ -37,6 +37,8 @@ additionalSources:
   - name: El Comercio
     url: https://news.google.com/rss/articles/CBMikAFBVV95cUxNbWd1emQwTzFLTkxYclg3SDBmN2VhV1hma1ZzMy1LUlhtbTF2dDBkOGlXdG81bld5all2R0VHLW95RXdHOG5GYmo5Q3p0d2tEZ2NTOUN2OG9rd1Q3bUZJX0NvOG04Qkhjenp6ZnZOTk9CTVQ3VlV5ejk1ek9FS1owUXdNeGR3REFoVUlHWjE5SFQ?oc=5
 imageCredit: "Foto: 8385 (Pixabay) · Fuente informativa: Diario El Universo / Diario Correo / Vistazo / El Comercio"
+fbPublished: true
+fbPostId: 1540779625777323_122111700057564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador.mp3
 tags:
   - cne
