@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-12T14:30:31.590Z",
+  "updatedAt": "2026-12-12T16:41:29.999Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Baños celebra su tradición gastronómica con el Empanada Fest",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/12/empanadas-viento-banos-cuenca/",
-        "publishedAt": "2026-12-12T10:00:00.000Z",
-        "rawSummary": "Las empanadas de viento forman parte de la identidad gastronómica de la parroquia Baños. Durante todo el año, su preparación y venta en los alrededores de la iglesia atraen a visitantes y representan una fuente de ingresos para varias familias. En 2026, esta tradición tendrá nuevamente un espacio de difusión con la segunda edición del... La entrada Baños celebra su tradición gastronómica con el Empanada Fest se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elaboracion-de-empanadas-de-viento-en-la-parroquia-Banos-en-Cuenca-1024x768.jpeg"
+        "defaultZone": "Ecuador",
+        "title": "22 tanqueros abastecen a los barrios de Quito que siguen sin agua por rotura en tubería en el Machángara",
+        "link": "https://eluniverso.com/comunidad/quito/quito-ecuador-tanqueros-de-agua-potable-en-barrios-afectados-sin-agua-en-quito-rotura-de-tuberia-en-quito-barrios-sin-agua-barrios-que-siguen-sin-agua-en-el-rio-machangara-nota/",
+        "publishedAt": "2026-12-12T15:42:44.000Z",
+        "rawSummary": "La interrupción del servicio se generó por la rotura de dos tuberías en un lugar de difícil acceso en el río Machángara .",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/DMbrkVzphfyb7CtR0LWgjQb8kYQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JRFDRZ4A3FCVPFHNOVQEEWMFYE.jpeg"
       },
-      "queuedAt": "2026-12-12T14:30:31.095Z",
-      "localScore": 4
+      "queuedAt": "2026-12-12T16:41:29.681Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -31,7 +31,7 @@
         "rawSummary": "El Municipio halló dos puntos de rotura en la tubería del río Machángara. Desde las 05:30 circulan 22 tanqueros por 10 parroquias.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T14:30:31.196Z",
+      "queuedAt": "2026-12-12T16:41:29.999Z",
       "localScore": 2
     },
     {
@@ -47,7 +47,7 @@
         "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T14:30:31.080Z",
+      "queuedAt": "2026-12-12T16:41:29.572Z",
       "localScore": 0
     }
   ]

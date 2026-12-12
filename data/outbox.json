@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva/",
-    "mode": "video",
-    "title": "Asambleístas y concejales de la Revolución Ciudadana rechazan en Cuenca nueva decisión del TCE",
-    "caption": "Desde el parque Calderón, legisladores y concejales de Cuenca rechazaron la ampliación de la suspensión del movimiento Revolución Ciudadana dispuesta por el TCE. Las autoridades locales cuestionaron el impacto de estas medidas en los procesos electorales pasados. ¿Consideras que estas decisiones afectan la participación democrática en el país?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "revolucion ciudadana",
-      "tce"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva-story.jpg",
-    "id": "2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T11:43:35.829Z",
-    "updatedAt": "2026-12-08T12:37:41.759Z",
-    "postId": "1029180200241093",
-    "videoUrl": "https://www.facebook.com/reel/1029180200241093/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1106372835788857"
-  },
-  {
     "slug": "2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc/",
     "mode": "carousel",
@@ -1918,5 +1884,31 @@
     "videoUrl": "https://www.facebook.com/reel/1186631630479783/",
     "commentId": "1186631630479783_1799507187822559",
     "storyId": "2181229395838348"
+  },
+  {
+    "slug": "2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador/",
+    "mode": "photo",
+    "title": "CNE habilita la emisión de certificados de votación provisionales en Ecuador",
+    "caption": "📄 El Consejo Nacional Electoral habilitó la emisión de certificados de votación provisionales en todo el país tras las últimas elecciones seccionales. 💻 El documento se puede obtener de forma digital en su portal web o de manera presencial en las 24 delegaciones provinciales. ⏱️ El certificado temporal tiene una vigencia de 90 días y requiere no registrar multas pendientes. ¿Has tenido inconvenientes para realizar tus trámites sin este documento?",
+    "tags": [
+      "cne",
+      "elecciones",
+      "ecuador",
+      "tramites"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo / Diario Correo / Vistazo / El Comercio",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador-story.jpg",
+    "id": "2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T16:41:29.513Z",
+    "updatedAt": "2026-12-12T16:41:29.513Z"
   }
 ]

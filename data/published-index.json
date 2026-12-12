@@ -1292,5 +1292,23 @@
     "publishedAt": "2026-12-12T14:09:49.000Z",
     "firstPublishedAt": "2026-12-12T14:30:30.997Z",
     "summary": "La sede Cuenca de la Universidad Politécnica Salesiana inauguró modernos edificios administrativos, académicos, una plaza central y parqueaderos subterráneos."
+  },
+  {
+    "urlHash": "7b635c7eac4e45d1",
+    "sourceUrl": "https://eluniverso.com/politica/elecciones/cne-activa-emision-de-certificados-de-votacion-provisionales-tras-elecciones-seccionales-nota/",
+    "slug": "2026-12-12-cne-habilita-la-emision-de-certificados-de-votacion-provisionales-en-ecuador",
+    "normalizedTitle": "CNE habilita la emisión de certificados de votación provisionales en Ecuador",
+    "publishedAt": "2026-12-12T15:21:55.000Z",
+    "firstPublishedAt": "2026-12-12T16:41:29.514Z",
+    "summary": "El Consejo Nacional Electoral activó la entrega de certificados de votación provisionales en línea y en sus 24 delegaciones provinciales para quienes no sufragaron o perdieron el documento."
+  },
+  {
+    "urlHash": "4708804540676b6d",
+    "sourceUrl": "https://www.eltelegrafo.com.ec/noticias/locales/232/cristian-zamora-no-va-mas-en-la-alcaldia-de-cuenca-estas-fueron-sus-razones",
+    "slug": "2026-12-07-cristian-zamora-anuncia-su-renuncia-a-la-alcaldia-de-cuenca-para-el-17-de-dici",
+    "normalizedTitle": "Cristian Zamora no va más en la Alcaldía de Cuenca: estas fueron sus razones",
+    "publishedAt": "2026-12-07T06:55:00.000Z",
+    "firstPublishedAt": "2026-12-12T16:41:29.986Z",
+    "isUpdate": true
   }
 ]
