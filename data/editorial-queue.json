@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2026-12-12T20:47:37.619Z",
+  "updatedAt": "2026-12-12T23:01:46.901Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Baños celebra su tradición gastronómica con el Empanada Fest",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/12/empanadas-viento-banos-cuenca/",
-        "publishedAt": "2026-12-12T10:00:00.000Z",
-        "rawSummary": "Las empanadas de viento forman parte de la identidad gastronómica de la parroquia Baños. Durante todo el año, su preparación y venta en los alrededores de la iglesia atraen a visitantes y representan una fuente de ingresos para varias familias. En 2026, esta tradición tendrá nuevamente un espacio de difusión con la segunda edición del... La entrada Baños celebra su tradición gastronómica con el Empanada Fest se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elaboracion-de-empanadas-de-viento-en-la-parroquia-Banos-en-Cuenca-1024x768.jpeg"
+        "defaultZone": "Quito",
+        "title": "Cortes de agua en Quito suman 19 nuevos barrios afectados este sábado",
+        "link": "https://www.elcomercio.com/actualidad/quito/cortes-de-agua-en-quito-suman-19-nuevos-barrios-afectados-este-sabado-2026/",
+        "publishedAt": "2026-12-12T21:07:25.000Z",
+        "rawSummary": "Los cortes de agua en Quito se amplían este sábado 12 de diciembre a 19 barrios más por la reparación de una tubería en el río Machángara.",
+        "publisherLabel": "Diario El Comercio",
+        "imageUrl": "https://media.elcomercio.com/wp-content/uploads/2026/12/cortes-de-agua-sabado-616x1024.jpeg"
       },
-      "queuedAt": "2026-12-12T20:47:37.619Z",
-      "localScore": 4
+      "queuedAt": "2026-12-12T23:01:46.403Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -32,7 +32,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/jkLsuUoPfOEAgsZUcQ-E6TNiiSk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EMEY6BZWANBAHHAQZO5ZPTT7RA.jpg"
       },
-      "queuedAt": "2026-12-12T20:47:37.275Z",
+      "queuedAt": "2026-12-12T23:01:46.882Z",
       "localScore": 2
     },
     {
@@ -49,25 +49,24 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/M-YapXjwQnxcSKgOjK8-70GQEmE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/XZWRNYKSQFCBBGI2XYEDIRP7E4.jpg"
       },
-      "queuedAt": "2026-12-12T20:47:37.286Z",
+      "queuedAt": "2026-12-12T23:01:46.899Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "22 tanqueros abastecen a los barrios de Quito que siguen sin agua por rotura en tubería en el Machángara",
-        "link": "https://eluniverso.com/comunidad/quito/quito-ecuador-tanqueros-de-agua-potable-en-barrios-afectados-sin-agua-en-quito-rotura-de-tuberia-en-quito-barrios-sin-agua-barrios-que-siguen-sin-agua-en-el-rio-machangara-nota/",
-        "publishedAt": "2026-12-12T15:42:44.000Z",
-        "rawSummary": "La interrupción del servicio se generó por la rotura de dos tuberías en un lugar de difícil acceso en el río Machángara .",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/DMbrkVzphfyb7CtR0LWgjQb8kYQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JRFDRZ4A3FCVPFHNOVQEEWMFYE.jpeg"
+        "defaultZone": "Quito",
+        "title": "El Estado indemnizará con 3 000 dólares a tres presos por abusos en las cárceles",
+        "link": "https://www.elcomercio.com/actualidad/seguridad/estado-indemnizara-tres-presos-abusos-carceles-ecuador-2026/",
+        "publishedAt": "2026-12-12T21:56:24.000Z",
+        "rawSummary": "Un fallo constitucional confirma agresiones militares durante el estado de excepción en Ecuador y ordena indemnizar a presos.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T20:47:37.595Z",
-      "localScore": 2
+      "queuedAt": "2026-12-12T23:01:46.297Z",
+      "localScore": 0
     }
   ]
 }

@@ -708,5 +708,20 @@
     "key": "pixabay:593341",
     "usedAt": "2026-12-12T20:47:17.356Z",
     "dhash": "0c385357b6be0d4c"
+  },
+  {
+    "key": "commons:File:Hospital José Carrasco Arteaga.jpg",
+    "usedAt": "2026-12-12T23:01:24.022Z",
+    "dhash": "3316063e3e2530ff"
+  },
+  {
+    "key": "pixabay:563428",
+    "usedAt": "2026-12-12T23:01:24.022Z",
+    "dhash": "6a6e662637363767"
+  },
+  {
+    "key": "pixabay:10562969",
+    "usedAt": "2026-12-12T23:01:24.022Z",
+    "dhash": "1e1e1f3f7f9e1e1e"
   }
 ]
