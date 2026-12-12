@@ -30,6 +30,8 @@ factBox:
     value: Meta superior al 80 % en 15 días
 citizenImpact: Los pacientes oncológicos y afiliados del IESS en Cuenca deben verificar la reprogramación de sus citas y tratamientos a partir de las fechas establecidas para la reactivación de equipos médicos.
 imageCredit: "Foto: Nataly Morillo (Wikidata / Wikimedia Commons) · Fuente informativa: Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122111780355564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-12-iess-fija-fechas-para-reactivar-radioterapia-y-resonancia-magnetica-en-cuenca.mp3
 tags:
   - cuenca
