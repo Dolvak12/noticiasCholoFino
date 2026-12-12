@@ -8,6 +8,10 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { evaluatePublicationPolicy } from '@cholofino/shared';
 import { loadPublishedIndexEntries } from './editorial/gate.js';
+import {
+  splitBicolorHeadline,
+  type EditorialCardVariant,
+} from './media/cardGenerator.js';
 import { composeSocialCaption } from './publish/fbPublisher.js';
 
 const require = createRequire(import.meta.url);
@@ -19,14 +23,14 @@ dotenv.config();
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 const STATE_PATH = resolve(REPO_ROOT, 'data/pulse-state.json');
 
-interface PulsePrompt {
+export interface PulsePrompt {
   topic: string;
   question: string;
   caption: string;
   hashtags: string;
 }
 
-const CUENCA_PULSE_BANK: PulsePrompt[] = [
+export const CUENCA_PULSE_BANK: PulsePrompt[] = [
   {
     topic: 'VIALIDAD Y BACHEO',
     question: '¿Qué calle o avenida de Cuenca necesita bacheo urgente esta semana?',
@@ -156,7 +160,63 @@ function getEcuadorDateKey(date: Date = new Date()): string {
   }).format(date);
 }
 
-async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<void> {
+const PULSE_ROTATION: readonly EditorialCardVariant[] = [
+  'editorial-dark',
+  'impact-bicolor',
+  'editorial-light',
+];
+
+const PULSE_URGENT_TOPIC_RE = /(SEGURIDAD|CLIMA|LLUVIAS|VÍA\s+CUENCA|VIALIDAD|AGUA)/i;
+const PULSE_SECURITY_ACCENT_RE = /(SEGURIDAD|CLIMA|LLUVIAS)/i;
+const PULSE_LIGHT_TOPIC_RE = /(COMERCIO|PARQUES|CENTRO\s+HISTÓRICO|FIN\s+DE\s+SEMANA)/i;
+
+/**
+ * Selecciona la plantilla visual Cholofino (impact-bicolor, editorial-dark o editorial-light)
+ * según la urgencia ciudadana del tema o rotación diaria.
+ */
+export function selectPulseCardVariant(promptIndex: number, topic: string): EditorialCardVariant {
+  if (PULSE_URGENT_TOPIC_RE.test(topic)) {
+    return 'impact-bicolor';
+  }
+  if (PULSE_LIGHT_TOPIC_RE.test(topic)) {
+    return 'editorial-light';
+  }
+  const idx = ((Math.trunc(promptIndex) % PULSE_ROTATION.length) + PULSE_ROTATION.length) % PULSE_ROTATION.length;
+  return PULSE_ROTATION[idx]!;
+}
+
+/**
+ * Asigna una fotografía real de Cuenca o Azuay del banco local según el tema del Pulso Ciudadano.
+ */
+export function selectPulseBackdropFile(topic: string): string {
+  if (/(VIALIDAD|TRÁNSITO|TRANVÍA|SEMÁFOROS|CENTRO\s+HISTÓRICO)/i.test(topic)) {
+    return 'actualidad.webp';
+  }
+  if (/(VÍA\s+CUENCA|AGUA|PARQUES|CLIMA|LLUVIAS|FIN\s+DE\s+SEMANA)/i.test(topic)) {
+    return 'politica.webp';
+  }
+  if (/COMERCIO\s+LOCAL/i.test(topic)) {
+    return 'cultura.webp';
+  }
+  return 'negocios.webp';
+}
+
+export interface RenderPulseCardOptions {
+  variant?: EditorialCardVariant;
+  promptIndex?: number;
+  webPublicDir?: string;
+  dateLabel?: string;
+}
+
+export async function renderPulseCard(
+  prompt: PulsePrompt,
+  outPath: string,
+  options: RenderPulseCardOptions = {}
+): Promise<{ variant: EditorialCardVariant; backdropFile: string }> {
+  const webPublicDir = options.webPublicDir || WEB_PUBLIC_DIR;
+  const variant = options.variant || selectPulseCardVariant(options.promptIndex ?? 0, prompt.topic);
+  const backdropFile = selectPulseBackdropFile(prompt.topic);
+
   const playfairPkg = dirname(require.resolve('@fontsource/playfair-display/package.json'));
   const outfitPkg = dirname(require.resolve('@fontsource/outfit/package.json'));
 
@@ -179,17 +239,45 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
       weight: 700 as const,
       style: 'normal' as const,
     },
+    {
+      name: 'Outfit',
+      data: readFileSync(resolve(outfitPkg, 'files/outfit-latin-900-normal.woff')),
+      weight: 900 as const,
+      style: 'normal' as const,
+    },
   ];
 
-  const logoPath = resolve(WEB_PUBLIC_DIR, 'images/cholofino-logo-512.png');
+  const logoPath = resolve(webPublicDir, 'images/cholofino-logo-512.png');
   let logoUri = '';
   if (existsSync(logoPath)) {
     const logoBuf = await sharp(logoPath).resize(48, 48).png().toBuffer();
     logoUri = `data:image/png;base64,${logoBuf.toString('base64')}`;
   }
 
-  const svg = await satori(
-    {
+  const backdropPath = resolve(webPublicDir, 'images/fallbacks', backdropFile);
+  let backdropUri = '';
+  if (existsSync(backdropPath)) {
+    const targetHeight = variant === 'editorial-light' ? 1040 : 1350;
+    const bgBuf = await sharp(backdropPath)
+      .resize(1080, targetHeight, { fit: 'cover', position: 'attention' })
+      .jpeg({ quality: 86, mozjpeg: true })
+      .toBuffer();
+    backdropUri = `data:image/jpeg;base64,${bgBuf.toString('base64')}`;
+  }
+
+  const qLen = prompt.question.length;
+  const isSecurityTopic = PULSE_SECURITY_ACCENT_RE.test(prompt.topic);
+  const impactAccent = isSecurityTopic ? '#ef4444' : '#f59e0b';
+  const impactHighlight = isSecurityTopic ? '#fca5a5' : '#fbbf24';
+  const lightAccent = isSecurityTopic ? '#dc2626' : '#b45309';
+
+  let tree: Record<string, unknown>;
+
+  if (variant === 'impact-bicolor') {
+    const tokens = splitBicolorHeadline(prompt.question);
+    const questionSize = qLen > 95 ? 42 : qLen > 74 ? 48 : 54;
+
+    tree = {
       type: 'div',
       props: {
         style: {
@@ -198,33 +286,85 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '68px 64px 62px',
-          background: 'linear-gradient(155deg, #0b1120 0%, #172554 58%, #0b1120 100%)',
-          color: '#f8fafc',
+          position: 'relative',
+          overflow: 'hidden',
+          backgroundColor: '#070b16',
           fontFamily: 'Outfit',
-          borderTop: '14px solid #fbbf24',
         },
         children: [
+          ...(backdropUri
+            ? [
+                {
+                  type: 'img',
+                  props: {
+                    src: backdropUri,
+                    width: 1080,
+                    height: 1350,
+                    style: {
+                      position: 'absolute',
+                      top: '0',
+                      left: '0',
+                      width: '1080px',
+                      height: '1350px',
+                      objectFit: 'cover',
+                    },
+                  },
+                },
+              ]
+            : []),
           {
             type: 'div',
             props: {
               style: {
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '1080px',
+                height: '250px',
+                background:
+                  'linear-gradient(180deg, rgba(7, 11, 22, 0.78) 0%, rgba(7, 11, 22, 0.30) 58%, rgba(7, 11, 22, 0) 100%)',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                bottom: '0',
+                left: '0',
+                width: '1080px',
+                height: '900px',
+                background:
+                  'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.62) 32%, rgba(7, 11, 22, 0.92) 68%, rgba(7, 11, 22, 0.98) 100%)',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'relative',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                padding: '44px 56px 0',
+                width: '1080px',
+                boxSizing: 'border-box',
               },
               children: [
                 {
                   type: 'div',
                   props: {
                     style: {
-                      backgroundColor: '#dc2626',
-                      color: '#ffffff',
+                      backgroundColor: impactAccent,
+                      color: isSecurityTopic ? '#ffffff' : '#090d18',
                       padding: '10px 22px',
-                      borderRadius: '8px',
-                      fontSize: '22px',
-                      fontWeight: 700,
-                      letterSpacing: '0.07em',
+                      borderRadius: '10px',
+                      fontSize: '20px',
+                      fontWeight: 900,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
                     },
                     children: `PULSO CIUDADANO · ${prompt.topic}`,
                   },
@@ -232,7 +372,15 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
                 {
                   type: 'div',
                   props: {
-                    style: { display: 'flex', alignItems: 'center', gap: '12px' },
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      backgroundColor: 'rgba(7, 11, 22, 0.78)',
+                      border: '1px solid rgba(255, 255, 255, 0.22)',
+                      padding: '8px 18px',
+                      borderRadius: '12px',
+                    },
                     children: [
                       ...(logoUri
                         ? [
@@ -240,9 +388,9 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
                               type: 'img',
                               props: {
                                 src: logoUri,
-                                width: 48,
-                                height: 48,
-                                style: { width: '48px', height: '48px', borderRadius: '10px' },
+                                width: 38,
+                                height: 38,
+                                style: { width: '38px', height: '38px', borderRadius: '8px' },
                               },
                             },
                           ]
@@ -252,8 +400,9 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
                         props: {
                           style: {
                             fontFamily: 'Playfair Display',
-                            fontSize: '28px',
+                            fontSize: '24px',
                             fontWeight: 700,
+                            letterSpacing: '0.08em',
                             color: '#ffffff',
                           },
                           children: 'CHOLOFINO',
@@ -269,11 +418,14 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
             type: 'div',
             props: {
               style: {
+                position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '26px',
-                borderLeft: '10px solid #fbbf24',
-                paddingLeft: '32px',
+                alignItems: 'center',
+                padding: '0 58px 40px',
+                gap: '18px',
+                width: '1080px',
+                boxSizing: 'border-box',
               },
               children: [
                 {
@@ -282,11 +434,262 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
                     style: {
                       fontSize: '24px',
                       fontWeight: 700,
-                      color: '#fbbf24',
-                      letterSpacing: '0.09em',
+                      letterSpacing: '0.20em',
+                      color: '#f8fafc',
                       textTransform: 'uppercase',
                     },
-                    children: 'CUENCA Y AZUAY OPINAN HOY',
+                    children: options.dateLabel ? `AZUAY OPINA HOY · ${options.dateLabel}` : 'AZUAY OPINA HOY',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '100%',
+                      height: '4px',
+                      backgroundColor: impactAccent,
+                      borderRadius: '2px',
+                    },
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      justifyContent: 'center',
+                      alignItems: 'baseline',
+                      columnGap: '14px',
+                      rowGap: '4px',
+                      paddingTop: '4px',
+                      paddingBottom: '6px',
+                    },
+                    children: tokens.map((tok) => ({
+                      type: 'span',
+                      props: {
+                        style: {
+                          fontFamily: 'Outfit',
+                          fontSize: `${questionSize}px`,
+                          fontWeight: 900,
+                          lineHeight: 1.09,
+                          letterSpacing: '-0.015em',
+                          color: tok.highlight ? impactHighlight : '#ffffff',
+                          textShadow: '0 4px 18px rgba(0, 0, 0, 0.78)',
+                        },
+                        children: tok.text,
+                      },
+                    })),
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: 'rgba(255, 255, 255, 0.12)',
+                      border: '1px solid rgba(255, 255, 255, 0.24)',
+                      color: '#f8fafc',
+                      padding: '12px 26px',
+                      borderRadius: '999px',
+                      fontSize: '22px',
+                      fontWeight: 700,
+                    },
+                    children: 'Cuéntanos tu reporte en los comentarios',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      width: '100%',
+                      borderTop: '1px solid rgba(255, 255, 255, 0.18)',
+                      paddingTop: '18px',
+                      marginTop: '4px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '18px',
+                            fontWeight: 700,
+                            letterSpacing: '0.12em',
+                            color: '#cbd5e1',
+                            textTransform: 'uppercase',
+                          },
+                          children: 'CHOLOFINO NOTICIAS · CUENCA',
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '23px',
+                            fontWeight: 900,
+                            letterSpacing: '0.03em',
+                            color: '#fbbf24',
+                          },
+                          children: 'cholofino.com',
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+  } else if (variant === 'editorial-light') {
+    const questionSize = qLen > 95 ? 44 : qLen > 74 ? 50 : 56;
+
+    tree = {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1350px',
+          display: 'flex',
+          flexDirection: 'column',
+          backgroundColor: '#f7f6f2',
+          color: '#0f172a',
+          fontFamily: 'Outfit',
+          overflow: 'hidden',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '40px 62px 28px',
+                gap: '20px',
+                backgroundColor: '#f7f6f2',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '8px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: { display: 'flex', alignItems: 'center', gap: '12px' },
+                          children: [
+                            ...(logoUri
+                              ? [
+                                  {
+                                    type: 'img',
+                                    props: {
+                                      src: logoUri,
+                                      width: 44,
+                                      height: 44,
+                                      style: { width: '46px', height: '46px', borderRadius: '10px' },
+                                    },
+                                  },
+                                ]
+                              : []),
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontFamily: 'Playfair Display',
+                                  fontSize: '34px',
+                                  fontWeight: 700,
+                                  letterSpacing: '0.10em',
+                                  color: '#0f172a',
+                                },
+                                children: 'CHOLOFINO',
+                              },
+                            },
+                          ],
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            width: '54px',
+                            height: '4px',
+                            backgroundColor: lightAccent,
+                            borderRadius: '2px',
+                          },
+                        },
+                      },
+                    ],
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '16px',
+                      paddingTop: '6px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: { display: 'flex', alignItems: 'center', gap: '12px' },
+                          children: [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  width: '5px',
+                                  height: '26px',
+                                  backgroundColor: lightAccent,
+                                  borderRadius: '2px',
+                                },
+                              },
+                            },
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontSize: '21px',
+                                  fontWeight: 700,
+                                  letterSpacing: '0.06em',
+                                  color: '#475569',
+                                  textTransform: 'uppercase',
+                                },
+                                children: options.dateLabel ? `AZUAY OPINA HOY · ${options.dateLabel}` : 'AZUAY OPINA HOY',
+                              },
+                            },
+                          ],
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            backgroundColor: lightAccent,
+                            color: '#ffffff',
+                            padding: '8px 18px',
+                            borderRadius: '8px',
+                            fontSize: '17px',
+                            fontWeight: 700,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                          },
+                          children: `PULSO CIUDADANO · ${prompt.topic}`,
+                        },
+                      },
+                    ],
                   },
                 },
                 {
@@ -294,12 +697,27 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
                   props: {
                     style: {
                       fontFamily: 'Playfair Display',
-                      fontSize: prompt.question.length > 90 ? '58px' : '66px',
+                      fontSize: `${questionSize}px`,
                       fontWeight: 700,
-                      lineHeight: 1.15,
-                      color: '#ffffff',
+                      lineHeight: 1.12,
+                      letterSpacing: '-0.015em',
+                      color: '#0f172a',
                     },
                     children: prompt.question,
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      fontSize: '22px',
+                      fontWeight: 700,
+                      color: lightAccent,
+                    },
+                    children: 'Participa en los comentarios · Tu reporte alerta al barrio',
                   },
                 },
               ],
@@ -309,31 +727,101 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
             type: 'div',
             props: {
               style: {
+                flex: 1,
+                width: '1080px',
                 display: 'flex',
-                flexDirection: 'column',
-                gap: '16px',
+                position: 'relative',
+                overflow: 'hidden',
+                backgroundColor: '#1e293b',
               },
               children: [
+                ...(backdropUri
+                  ? [
+                      {
+                        type: 'img',
+                        props: {
+                          src: backdropUri,
+                          width: 1080,
+                          height: 1040,
+                          style: {
+                            position: 'absolute',
+                            top: '0',
+                            left: '0',
+                            width: '1080px',
+                            height: '1040px',
+                            objectFit: 'cover',
+                          },
+                        },
+                      },
+                    ]
+                  : []),
                 {
                   type: 'div',
                   props: {
-                    style: { fontSize: '23px', color: '#cbd5e1', fontWeight: 400 },
-                    children: 'Tu reporte ayuda a alertar a más vecinos en Cuenca y Azuay.',
+                    style: {
+                      position: 'absolute',
+                      top: '0',
+                      left: '0',
+                      width: '1080px',
+                      height: '74px',
+                      background:
+                        'linear-gradient(180deg, rgba(247, 246, 242, 1) 0%, rgba(247, 246, 242, 0.55) 45%, rgba(247, 246, 242, 0) 100%)',
+                    },
                   },
                 },
                 {
                   type: 'div',
                   props: {
                     style: {
-                      backgroundColor: '#fbbf24',
-                      color: '#0b1120',
-                      padding: '22px 28px',
-                      borderRadius: '12px',
-                      fontSize: '25px',
-                      fontWeight: 700,
-                      textAlign: 'center',
+                      position: 'absolute',
+                      bottom: '0',
+                      left: '0',
+                      width: '1080px',
+                      height: '165px',
+                      background:
+                        'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.30) 42%, rgba(7, 11, 22, 0.76) 76%, rgba(7, 11, 22, 0.92) 100%)',
                     },
-                    children: 'Cuéntanos en los comentarios · Cholofino Noticias Cuenca',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      position: 'absolute',
+                      bottom: '28px',
+                      left: '62px',
+                      right: '62px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '18px',
+                            fontWeight: 700,
+                            letterSpacing: '0.12em',
+                            color: '#e2e8f0',
+                            textTransform: 'uppercase',
+                          },
+                          children: 'CHOLOFINO NOTICIAS · CUENCA',
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '23px',
+                            fontWeight: 900,
+                            letterSpacing: '0.03em',
+                            color: '#fbbf24',
+                          },
+                          children: 'cholofino.com',
+                        },
+                      },
+                    ],
                   },
                 },
               ],
@@ -341,18 +829,318 @@ async function renderPulseCard(prompt: PulsePrompt, outPath: string): Promise<vo
           },
         ],
       },
-    },
-    { width: 1080, height: 1350, fonts }
-  );
+    };
+  } else {
+    // 'editorial-dark'
+    const questionSize = qLen > 95 ? 46 : qLen > 74 ? 52 : 58;
+
+    tree = {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1350px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          position: 'relative',
+          overflow: 'hidden',
+          backgroundColor: '#070b16',
+          color: '#f8fafc',
+          fontFamily: 'Outfit',
+        },
+        children: [
+          ...(backdropUri
+            ? [
+                {
+                  type: 'img',
+                  props: {
+                    src: backdropUri,
+                    width: 1080,
+                    height: 1350,
+                    style: {
+                      position: 'absolute',
+                      top: '0',
+                      left: '0',
+                      width: '1080px',
+                      height: '1350px',
+                      objectFit: 'cover',
+                    },
+                  },
+                },
+              ]
+            : []),
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '1080px',
+                height: '260px',
+                background:
+                  'linear-gradient(180deg, rgba(7, 11, 22, 0.84) 0%, rgba(7, 11, 22, 0.36) 55%, rgba(7, 11, 22, 0) 100%)',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                bottom: '0',
+                left: '0',
+                width: '1080px',
+                height: '860px',
+                background:
+                  'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.56) 32%, rgba(7, 11, 22, 0.92) 68%, rgba(7, 11, 22, 0.98) 100%)',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'relative',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '44px 62px 0',
+                width: '1080px',
+                boxSizing: 'border-box',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: '#dc2626',
+                      color: '#ffffff',
+                      padding: '10px 22px',
+                      borderRadius: '10px',
+                      fontSize: '20px',
+                      fontWeight: 700,
+                      letterSpacing: '0.07em',
+                      textTransform: 'uppercase',
+                    },
+                    children: `PULSO CIUDADANO · ${prompt.topic}`,
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      backgroundColor: 'rgba(7, 11, 22, 0.78)',
+                      border: '1px solid rgba(255, 255, 255, 0.22)',
+                      padding: '8px 18px',
+                      borderRadius: '12px',
+                    },
+                    children: [
+                      ...(logoUri
+                        ? [
+                            {
+                              type: 'img',
+                              props: {
+                                src: logoUri,
+                                width: 38,
+                                height: 38,
+                                style: { width: '38px', height: '38px', borderRadius: '8px' },
+                              },
+                            },
+                          ]
+                        : []),
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontFamily: 'Playfair Display',
+                            fontSize: '24px',
+                            fontWeight: 700,
+                            letterSpacing: '0.08em',
+                            color: '#ffffff',
+                          },
+                          children: 'CHOLOFINO',
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '0 62px 42px',
+                gap: '20px',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            width: '6px',
+                            height: '28px',
+                            backgroundColor: '#fbbf24',
+                            borderRadius: '3px',
+                          },
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '23px',
+                            fontWeight: 700,
+                            color: '#fbbf24',
+                            letterSpacing: '0.10em',
+                            textTransform: 'uppercase',
+                          },
+                          children: options.dateLabel
+                            ? `CUENCA Y AZUAY OPINAN HOY · ${options.dateLabel}`
+                            : 'CUENCA Y AZUAY OPINAN HOY',
+                        },
+                      },
+                    ],
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontFamily: 'Playfair Display',
+                      fontSize: `${questionSize}px`,
+                      fontWeight: 700,
+                      lineHeight: 1.13,
+                      letterSpacing: '-0.015em',
+                      color: '#ffffff',
+                      textShadow: '0 4px 18px rgba(0, 0, 0, 0.70)',
+                    },
+                    children: prompt.question,
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontSize: '25px',
+                      fontWeight: 400,
+                      lineHeight: 1.38,
+                      color: '#cbd5e1',
+                    },
+                    children: 'Tu reporte ayuda a alertar a más vecinos en Cuenca y Azuay.',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: 'rgba(251, 191, 36, 0.16)',
+                      border: '1px solid rgba(251, 191, 36, 0.55)',
+                      color: '#fde68a',
+                      padding: '15px 26px',
+                      borderRadius: '12px',
+                      fontSize: '23px',
+                      fontWeight: 700,
+                    },
+                    children: 'Deja tu opinión en comentarios',
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      borderTop: '1px solid rgba(255, 255, 255, 0.18)',
+                      paddingTop: '18px',
+                      marginTop: '4px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '18px',
+                            fontWeight: 700,
+                            letterSpacing: '0.12em',
+                            color: '#94a3b8',
+                            textTransform: 'uppercase',
+                          },
+                          children: 'CHOLOFINO NOTICIAS · AZUAY',
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '23px',
+                            fontWeight: 900,
+                            letterSpacing: '0.03em',
+                            color: '#fbbf24',
+                          },
+                          children: 'cholofino.com',
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+  }
+
+  const svg = await satori(tree as unknown as Parameters<typeof satori>[0], {
+    width: 1080,
+    height: 1350,
+    fonts,
+  });
 
   const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
-  await sharp(pngBuf).jpeg({ quality: 86, mozjpeg: true }).toFile(outPath);
+  await sharp(pngBuf).jpeg({ quality: 88, mozjpeg: true }).toFile(outPath);
+
+  return { variant, backdropFile };
 }
 
 async function main() {
   const argv = process.argv.slice(2);
   const dryRun = argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
   const force = argv.includes('--force') || process.env.npm_config_force === 'true';
+  const variantArg =
+    argv.find((a) => a.startsWith('--variant='))?.split('=')[1] ||
+    process.env.npm_config_variant;
+  const requestedVariant: EditorialCardVariant | undefined =
+    variantArg === 'editorial-dark' || variantArg === 'impact-bicolor' || variantArg === 'editorial-light'
+      ? variantArg
+      : undefined;
+  const indexArgRaw =
+    argv.find((a) => a.startsWith('--index='))?.split('=')[1] ||
+    process.env.npm_config_index;
+  const requestedIndex = indexArgRaw !== undefined ? Number.parseInt(indexArgRaw, 10) : Number.NaN;
 
   const todayEc = getEcuadorDateKey();
   const state = loadState();
@@ -362,11 +1150,12 @@ async function main() {
     return;
   }
 
-  const nextIndex =
-    typeof state.lastIndex === 'number'
+  const nextIndex = Number.isFinite(requestedIndex)
+    ? ((requestedIndex % CUENCA_PULSE_BANK.length) + CUENCA_PULSE_BANK.length) % CUENCA_PULSE_BANK.length
+    : typeof state.lastIndex === 'number'
       ? (state.lastIndex + 1) % CUENCA_PULSE_BANK.length
       : 0;
-  const prompt = CUENCA_PULSE_BANK[nextIndex];
+  const prompt = CUENCA_PULSE_BANK[nextIndex]!;
 
   const rawMaxDaily = process.env.MAX_DAILY_ARTICLES || '8';
   const maxDailyArticles =
@@ -390,8 +1179,13 @@ async function main() {
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
   const cardPath = resolve(outDir, 'community-pulse-latest.jpg');
 
-  await renderPulseCard(prompt, cardPath);
-  console.log(`[Pulso Ciudadano] Tarjeta renderizada (${prompt.topic}): ${cardPath}`);
+  const rendered = await renderPulseCard(prompt, cardPath, {
+    variant: requestedVariant,
+    promptIndex: nextIndex,
+  });
+  console.log(
+    `[Pulso Ciudadano] Tarjeta renderizada (${prompt.topic} · ${rendered.variant} · ${rendered.backdropFile}): ${cardPath}`
+  );
 
   if (dryRun) {
     console.log('[Pulso Ciudadano] DRY-RUN OK:', JSON.stringify(prompt, null, 2));
@@ -481,7 +1275,13 @@ async function main() {
   console.log(`[Pulso Ciudadano] Publicado en Facebook (${targetPostId}) para ${todayEc}`);
 }
 
-main().catch((err) => {
-  console.error('[Pulso Ciudadano] Error:', err);
-  process.exit(1);
-});
+const isDirectRun = Boolean(
+  process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+);
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error('[Pulso Ciudadano] Error:', err);
+    process.exit(1);
+  });
+}
