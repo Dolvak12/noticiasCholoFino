@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T11:10:16.775Z",
+  "updatedAt": "2026-12-12T12:19:30.104Z",
   "items": [
     {
       "item": {
@@ -15,8 +15,25 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elaboracion-de-empanadas-de-viento-en-la-parroquia-Banos-en-Cuenca-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-12T11:10:16.199Z",
+      "queuedAt": "2026-12-12T12:19:29.580Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Independiente del Valle y sus entrenadores: ¿el éxito está en los técnicos o en el modelo del club?",
+        "link": "https://eluniverso.com/deportes/campeonato-ecuatoriano/independiente-del-valle-y-sus-entrenadores-el-exito-esta-en-los-tecnicos-o-en-el-modelo-del-club-nota/",
+        "publishedAt": "2026-12-12T11:00:01.000Z",
+        "rawSummary": "Entre 2019 y 2026, seis entrenadores dirigieron al primer equipo de IDV y contribuyeron a una etapa en la que el club alcanzó 10 títulos profesionales.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/vuMVfSBegs_EKDjsx7gIrSubglo=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ZZ3TS2D6SNGJPK4AY4VMNYIMDQ.jpg"
+      },
+      "queuedAt": "2026-12-12T12:19:29.686Z",
+      "localScore": 2
     }
   ]
 }

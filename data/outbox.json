@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri/",
-    "mode": "video",
-    "title": "Cuenca: Procedimiento legal y sucesión edilicia tras anuncio de renuncia de Cristian Zamora",
-    "caption": "Cuenca | Proceso de sucesión en la Alcaldía tras anuncio de Cristian Zamora.\n\nLa alcaldesa subrogante Marisol Peñaloza asumirá la titularidad una vez que la renuncia ingrese formalmente al Concejo Cantonal.\nEl Municipio elegirá posteriormente una nueva vicealcaldía cumpliendo la paridad de género del COOTAD.\n\n¿Qué temas de la ciudad considera que deben priorizarse durante esta transición?",
-    "tags": [
-      "cuenca",
-      "alcaldia",
-      "cootad",
-      "azuay",
-      "politica"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri-story.jpg",
-    "id": "2026-12-08-cuenca-procedimiento-legal-y-sucesion-edilicia-tras-anuncio-de-renuncia-de-cri",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T10:15:02.187Z",
-    "updatedAt": "2026-12-08T11:01:28.349Z",
-    "postId": "3892710707534940",
-    "videoUrl": "https://www.facebook.com/reel/3892710707534940/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1708073067389400"
-  },
-  {
     "slug": "2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can/",
     "mode": "carousel",
@@ -1924,5 +1889,33 @@
     "videoUrl": "https://www.facebook.com/reel/2472532193153862/",
     "commentId": "2472532193153862_2195333157858172",
     "storyId": "1383518797085252"
+  },
+  {
+    "slug": "2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo/",
+    "mode": "photo",
+    "title": "Vías de Azuay: Lluvias y deslaves complican el tránsito en la Cuenca-Molleturo y Cuenca-Girón",
+    "caption": "🚧 Lluvias y deslizamientos complican el tránsito vehicular en las principales vías estatales que conectan la provincia de Azuay con la Costa ecuatoriana 🌧️ La ruta Cuenca-Molleturo-Naranjal registra novedades y cierres intermitentes entre los kilómetros 49 y 101, mientras que el eje vial Cuenca-Girón-Pasaje opera de forma parcial por mantenimiento y prevé una intervención de 57 millones de dólares 🛣️ ¿Has tenido que viajar hacia la Costa en los últimos días y cómo calificarías el estado actual de estas carreteras?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "ecuador",
+      "vias",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Unsión TV Cuenca (YouTube) / Diario Extra Ecuador",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo-story.jpg",
+    "id": "2026-12-12-vias-de-azuay-lluvias-y-deslaves-complican-el-transito-en-la-cuenca-molleturo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T12:19:29.486Z",
+    "updatedAt": "2026-12-12T12:19:29.486Z"
   }
 ]
