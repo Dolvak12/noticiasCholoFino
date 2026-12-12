@@ -1,6 +1,23 @@
 {
-  "updatedAt": "2026-12-12T16:41:29.999Z",
+  "updatedAt": "2026-12-12T18:47:06.211Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Bomberos de Quito se unen al abastecimiento de agua potable en barrios afectados por rotura de tubería del río Machángara",
+        "link": "https://eluniverso.com/comunidad/quito/quito-ecuador-bomberos-de-quito-abastecimiento-de-agua-potable-rio-machangara-bomberos-de-quito-rotura-de-tuberia-en-el-rio-machangara-nota/",
+        "publishedAt": "2026-12-12T18:12:07.000Z",
+        "rawSummary": "Diez tanqueros se destinaron desde la entidad para atender a sectores, locales comerciales, casas de salud y otros establecimientos.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/M-YapXjwQnxcSKgOjK8-70GQEmE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/XZWRNYKSQFCBBGI2XYEDIRP7E4.jpg"
+      },
+      "queuedAt": "2026-12-12T18:47:05.774Z",
+      "localScore": 2
+    },
     {
       "item": {
         "sourceId": "el-universo",
@@ -15,7 +32,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/DMbrkVzphfyb7CtR0LWgjQb8kYQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JRFDRZ4A3FCVPFHNOVQEEWMFYE.jpeg"
       },
-      "queuedAt": "2026-12-12T16:41:29.681Z",
+      "queuedAt": "2026-12-12T18:47:06.200Z",
       "localScore": 2
     },
     {
@@ -31,7 +48,7 @@
         "rawSummary": "El Municipio halló dos puntos de rotura en la tubería del río Machángara. Desde las 05:30 circulan 22 tanqueros por 10 parroquias.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T16:41:29.999Z",
+      "queuedAt": "2026-12-12T18:47:06.210Z",
       "localScore": 2
     },
     {
@@ -41,13 +58,13 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Quito",
-        "title": "Precio de los combustibles en Ecuador baja desde este 12 de diciembre",
-        "link": "https://www.elcomercio.com/actualidad/negocios/precio-de-los-combustibles-en-ecuador-baja-desde-el-12-de-diciembre/",
-        "publishedAt": "2026-12-12T12:30:00.000Z",
-        "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
+        "title": "Para el Inamhi, las lluvias serán leves y moderadas en 23 provincias de Ecuador este sábado",
+        "link": "https://www.elcomercio.com/actualidad/inamhi-pronostico-lluvias-ecuador-sabado-12-diciembre-2026/",
+        "publishedAt": "2026-12-12T17:06:11.000Z",
+        "rawSummary": "Conozca las provincias y localidades de Ecuador donde el Inamhi prevé lluvias leves y moderadas este sábado 12 de diciembre de 2026.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T16:41:29.572Z",
+      "queuedAt": "2026-12-12T18:47:06.191Z",
       "localScore": 0
     }
   ]

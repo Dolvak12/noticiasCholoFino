@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc/",
-    "mode": "carousel",
-    "title": "Asambleístas y concejales de la RC rechazan desde Cuenca nueva decisión del TCE",
-    "caption": "Desde el parque Calderón en Cuenca, asambleístas y concejales de la Revolución Ciudadana rechazaron la nueva suspensión de 15 meses dictada por el Tribunal Contencioso Electoral. Los legisladores señalaron que estas medidas limitan la participación democrática y recordaron las restricciones sufridas en los comicios seccionales pasados. ¿Consideras que este tipo de decisiones afectan la estabilidad política del país?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "revolucion ciudadana",
-      "tce"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc-story.jpg",
-    "id": "2026-12-08-asambleistas-y-concejales-de-la-rc-rechazan-desde-cuenca-nueva-decision-del-tc",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-08T12:27:00.633Z",
-    "updatedAt": "2026-12-08T16:55:46.734Z",
-    "lastError": "duplicate-manual"
-  },
-  {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-18-700-conexiones-sin-agua-en-cuenca-por-acumulacion-de-sedimentos-en-la-plant/",
     "mode": "carousel",
@@ -1913,5 +1883,32 @@
     "updatedAt": "2026-12-12T16:42:32.078Z",
     "postId": "1540779625777323_122111700057564475",
     "commentId": "122111700057564475_2597687224070402"
+  },
+  {
+    "slug": "2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad/",
+    "mode": "video",
+    "title": "Guayaquil habilita 33 puntos de vacunación en jornada especial contra temporada invernal",
+    "caption": "🏥 Brigadas del Ministerio de Salud habilitaron 33 puestos de vacunación en Guayaquil para este fin de semana. 💉 La campaña busca proteger a la ciudadanía ante la temporada invernal con atención en centros comerciales y recorridos casa por casa. 📋 ¿Ya revisó qué puesto de salud queda cerca de su barrio para completar sus dosis?",
+    "tags": [
+      "guayaquil",
+      "ecuador",
+      "salud",
+      "vacunacion"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Guayaquil",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad-story.jpg",
+    "id": "2026-12-12-guayaquil-habilita-33-puntos-de-vacunacion-en-jornada-especial-contra-temporad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T18:47:05.488Z",
+    "updatedAt": "2026-12-12T18:47:05.488Z"
   }
 ]
