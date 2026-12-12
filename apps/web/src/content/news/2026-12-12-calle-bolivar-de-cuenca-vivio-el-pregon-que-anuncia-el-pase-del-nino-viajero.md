@@ -31,7 +31,10 @@ additionalSources:
   - name: Metro Ecuador
     url: https://news.google.com/rss/articles/CBMiygFBVV95cUxOaXpuTllRd0Z1VDQxNWlLQXIzVjl2dXVPWGFiYVFKSmhGb3FCUllkSUFXZHk1SGotV3FZTHpGemlHTWtBXzYxb1AyYWl6TEwzTHV4ODJ6WEVla0NDeHFSQ1lhazVHVzIyeGx0b0JQQ1ZTZUNOX3c4VThNMnY5OF9wOHhNbmliaUZLb1hkc1o5eC10Tzl2LW8tclRJbE54ZDBiQ3J0X2k1STl2Z1Zqcl84c1kyMTh4M2o2WmNYNjZXVnVWRHlwU29yN2Z3?oc=5
 imageCredit: "Archivo Cuenca · Wikimedia Commons (Jen, CC BY-SA 3.0) · Fuente informativa: Diario El Mercurio · Cuenca / Metro Ecuador"
+facebookVideoUrl: https://www.facebook.com/reel/2472532193153862/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero.mp4
+videoPublished: true
+fbPostId: "2472532193153862"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-12-calle-bolivar-de-cuenca-vivio-el-pregon-que-anuncia-el-pase-del-nino-viajero.mp3
 tags:
   - cuenca
