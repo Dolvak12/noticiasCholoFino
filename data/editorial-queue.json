@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:01:46.901Z",
+  "updatedAt": "2026-12-12T23:37:44.512Z",
   "items": [
     {
       "item": {
@@ -15,7 +15,7 @@
         "publisherLabel": "Diario El Comercio",
         "imageUrl": "https://media.elcomercio.com/wp-content/uploads/2026/12/cortes-de-agua-sabado-616x1024.jpeg"
       },
-      "queuedAt": "2026-12-12T23:01:46.403Z",
+      "queuedAt": "2026-12-12T23:37:44.105Z",
       "localScore": 2
     },
     {
@@ -32,7 +32,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/jkLsuUoPfOEAgsZUcQ-E6TNiiSk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EMEY6BZWANBAHHAQZO5ZPTT7RA.jpg"
       },
-      "queuedAt": "2026-12-12T23:01:46.882Z",
+      "queuedAt": "2026-12-12T23:37:44.493Z",
       "localScore": 2
     },
     {
@@ -49,24 +49,8 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/M-YapXjwQnxcSKgOjK8-70GQEmE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/XZWRNYKSQFCBBGI2XYEDIRP7E4.jpg"
       },
-      "queuedAt": "2026-12-12T23:01:46.899Z",
+      "queuedAt": "2026-12-12T23:37:44.502Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "El Estado indemnizará con 3 000 dólares a tres presos por abusos en las cárceles",
-        "link": "https://www.elcomercio.com/actualidad/seguridad/estado-indemnizara-tres-presos-abusos-carceles-ecuador-2026/",
-        "publishedAt": "2026-12-12T21:56:24.000Z",
-        "rawSummary": "Un fallo constitucional confirma agresiones militares durante el estado de excepción en Ecuador y ordena indemnizar a presos.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-12T23:01:46.297Z",
-      "localScore": 0
     }
   ]
 }

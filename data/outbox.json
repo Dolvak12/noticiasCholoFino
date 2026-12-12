@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero/",
-    "mode": "carousel",
-    "title": "Molleturo: Alcaldía entrega ayuda humanitaria y despliega maquinaria en Estero Piedras",
-    "caption": "Atienden emergencia por desbordamiento de río en el recinto Estero Piedras de Molleturo.\nEl Municipio de Cuenca entregó 97 kits de ayuda humanitaria y mantiene maquinaria en la zona para la limpieza de cauces y protección vial.\n¿Cómo evalúa la capacidad de respuesta ante emergencias en las parroquias rurales de Cuenca?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "ayuda humanitaria",
-      "emergencia",
-      "azuay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero-story.jpg",
-    "id": "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
-    "status": "done",
-    "attempts": 0,
-    "createdAt": "2026-12-08T14:04:43.278Z",
-    "updatedAt": "2026-12-08T16:55:46.734Z",
-    "lastError": "already-posted-by-zapier"
-  },
-  {
     "slug": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust/",
     "mode": "carousel",
@@ -1904,5 +1873,32 @@
     "updatedAt": "2026-12-12T23:02:40.312Z",
     "postId": "1540779625777323_122111780355564475",
     "commentId": "122111780355564475_1634896524540322"
+  },
+  {
+    "slug": "2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del/",
+    "mode": "photo",
+    "title": "Estado indemnizará con 3 000 dólares a tres presos por abusos en cárceles del país",
+    "caption": "🚨 El Estado ecuatoriano deberá indemnizar con 3 000 dólares a tres presos que sufrieron abusos y maltratos durante intervenciones militares en las cárceles de Turi y Santo Domingo realizadas en el año 2024. ⚖️ Un fallo judicial determinó que las fuerzas del orden vulneraron la integridad de los internos y ordenó disculpas públicas del Ministerio de Defensa, además de atención médica y psicológica gratuita. ¿Consideras que estas medidas de reparación son suficientes para prevenir abusos en las prisiones?",
+    "tags": [
+      "ecuador",
+      "carceles",
+      "derechos humanos",
+      "turi",
+      "ministerio de defensa"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del-story.jpg",
+    "id": "2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T23:37:43.608Z",
+    "updatedAt": "2026-12-12T23:37:43.608Z"
   }
 ]
