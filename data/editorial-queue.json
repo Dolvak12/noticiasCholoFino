@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:19:30.104Z",
+  "updatedAt": "2026-12-12T14:30:31.590Z",
   "items": [
     {
       "item": {
@@ -15,25 +15,40 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Elaboracion-de-empanadas-de-viento-en-la-parroquia-Banos-en-Cuenca-1024x768.jpeg"
       },
-      "queuedAt": "2026-12-12T12:19:29.580Z",
+      "queuedAt": "2026-12-12T14:30:31.095Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Independiente del Valle y sus entrenadores: ¿el éxito está en los técnicos o en el modelo del club?",
-        "link": "https://eluniverso.com/deportes/campeonato-ecuatoriano/independiente-del-valle-y-sus-entrenadores-el-exito-esta-en-los-tecnicos-o-en-el-modelo-del-club-nota/",
-        "publishedAt": "2026-12-12T11:00:01.000Z",
-        "rawSummary": "Entre 2019 y 2026, seis entrenadores dirigieron al primer equipo de IDV y contribuyeron a una etapa en la que el club alcanzó 10 títulos profesionales.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/vuMVfSBegs_EKDjsx7gIrSubglo=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ZZ3TS2D6SNGJPK4AY4VMNYIMDQ.jpg"
+        "defaultZone": "Quito",
+        "title": "Quito despliega 22 tanqueros este sábado 12 mientras repara tubería del Machángara",
+        "link": "https://www.elcomercio.com/actualidad/quito/quito-despliega-22-tanqueros-este-sabado-12-mientras-repara-tuberia-del-machangara/",
+        "publishedAt": "2026-12-12T13:30:00.000Z",
+        "rawSummary": "El Municipio halló dos puntos de rotura en la tubería del río Machángara. Desde las 05:30 circulan 22 tanqueros por 10 parroquias.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-12T12:19:29.686Z",
+      "queuedAt": "2026-12-12T14:30:31.196Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Precio de los combustibles en Ecuador baja desde este 12 de diciembre",
+        "link": "https://www.elcomercio.com/actualidad/negocios/precio-de-los-combustibles-en-ecuador-baja-desde-el-12-de-diciembre/",
+        "publishedAt": "2026-12-12T12:30:00.000Z",
+        "rawSummary": "El precio de los combustibles en Ecuador tendrá una nueva reducción desde este 12 de diciembre de 2026. Las gasolinas Extra y Ecopaís y el diésel bajarán cuatro centavos por galón, mientras que la gasolina Súper podría registrar una disminución de hasta 65 centavos.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-12T14:30:31.080Z",
+      "localScore": 0
     }
   ]
 }

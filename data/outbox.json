@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can/",
-    "mode": "carousel",
-    "title": "Renuncia de Cristian Zamora: el procedimiento legal que activará el Concejo Cantonal de Cuenca",
-    "caption": "Se define el futuro político de Cuenca ante el anuncio de renuncia del alcalde Cristian Zamora por motivos de salud.\nEl Concejo Cantonal deberá aplicar el COOTAD para cubrir la vacante y asegurar la paridad de género en la Vicealcaldía.\nAutoridades y gremios piden mantener la estabilidad institucional y la ejecución de obras prioritarias.\n¿Cómo evalúas la gestión municipal en este periodo de transición?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "alcaldia",
-      "cristian zamora",
-      "cootad"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can-story.jpg",
-    "id": "2026-12-08-renuncia-de-cristian-zamora-el-procedimiento-legal-que-activara-el-concejo-can",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T10:55:29.655Z",
-    "updatedAt": "2026-12-08T11:49:28.938Z",
-    "postId": "1540779625777323_122109344991564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1795724244826364"
-  },
-  {
     "slug": "2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-asambleistas-y-concejales-de-la-revolucion-ciudadana-rechazan-en-cuenca-nueva/",
     "mode": "video",
@@ -1920,5 +1887,32 @@
     "postId": "1540779625777323_122111582421564475",
     "commentId": "122111582421564475_1858866611852886",
     "storyId": "40727342546881000"
+  },
+  {
+    "slug": "2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca/",
+    "mode": "video",
+    "title": "Universidad Politécnica Salesiana inauguró nueva infraestructura en Cuenca",
+    "caption": "🏛️ 🎓 La Universidad Politécnica Salesiana inauguró nueva infraestructura administrativa y académica en su sede Cuenca. 📐 El proyecto incluye edificios modernos, una plaza central de 12.665 m² y parqueaderos subterráneos para más de 400 vehículos. 🏢 ¿Cómo evalúa el impacto de estos espacios en el desarrollo educativo de la ciudad?",
+    "tags": [
+      "cuenca",
+      "universidad",
+      "educacion",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca-story.jpg",
+    "id": "2026-12-12-universidad-politecnica-salesiana-inauguro-nueva-infraestructura-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-12T14:30:30.993Z",
+    "updatedAt": "2026-12-12T14:30:30.993Z"
   }
 ]
