@@ -205,6 +205,8 @@ while true; do
     push_main_safe "outbox" || true
   fi
 
+  npm run pipeline:healthcheck || echo "WARN: healthcheck fallo"
+
   if [ "$HOUR" -ge 16 ] && [ "$HOUR" -le 17 ] && [ "$LAST_PULSE_DATE" != "$TODAY" ]; then
     if [ "$VIDEO_PUBLISHED_THIS_CYCLE" -eq 1 ]; then
       echo "Pausa natural de 5 min antes de Pulso Ciudadano para no juntar dos publicaciones..."
