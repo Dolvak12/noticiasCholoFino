@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import satori from 'satori';
@@ -73,12 +73,50 @@ function hashSeed(input: string): number {
   return h >>> 0;
 }
 
+const TRAILING_CONNECTOR_RE =
+  /[\s,;:]+(?:de|del|a|al|en|y|o|e|u|la|el|los|las|un|una|unos|unas|para|por|con|sin|sobre|que|se|su|sus)$/i;
+
 function truncateAtWordBoundary(text: string, maxLen: number): string {
   const clean = cleanEditorialText(text);
   if (clean.length <= maxLen) return clean;
   const sliced = clean.slice(0, maxLen - 1);
   const lastSpace = sliced.lastIndexOf(' ');
-  return (lastSpace > Math.floor(maxLen * 0.55) ? sliced.slice(0, lastSpace) : sliced).trimEnd() + '…';
+  let trimmed = (lastSpace > Math.floor(maxLen * 0.55) ? sliced.slice(0, lastSpace) : sliced).trimEnd();
+  while (TRAILING_CONNECTOR_RE.test(trimmed) && trimmed.length > 24) {
+    trimmed = trimmed.replace(TRAILING_CONNECTOR_RE, '').trimEnd();
+  }
+  return `${trimmed}…`;
+}
+
+function resolveRealFallbackBackdropPhoto(
+  webPublicDir: string,
+  slug: string,
+  category: string
+): string | null {
+  const bankDir = resolve(webPublicDir, 'images/cuenca-bank');
+  if (existsSync(bankDir)) {
+    try {
+      const files = readdirSync(bankDir)
+        .filter((f) => /\.(jpe?g|webp|png)$/i.test(f))
+        .sort();
+      if (files.length > 0) {
+        const picked = files[hashSeed(slug || 'cuenca') % files.length]!;
+        const abs = resolve(bankDir, picked);
+        if (existsSync(abs)) return abs;
+      }
+    } catch {
+      // seguir al respaldo por categoría
+    }
+  }
+  const cleanCat = (category || 'actualidad').toLowerCase().trim();
+  for (const cand of [
+    resolve(webPublicDir, 'images/fallbacks', `${cleanCat}.jpg`),
+    resolve(webPublicDir, 'images/fallbacks', `${cleanCat}.webp`),
+    resolve(webPublicDir, 'images/fallbacks/actualidad.jpg'),
+  ]) {
+    if (existsSync(cand)) return cand;
+  }
+  return null;
 }
 
 function foldAscii(text: string): string {
@@ -109,16 +147,14 @@ export function selectEditorialCardVariant(input: {
     return 'impact-bicolor';
   }
   if (input.isTextPlateCover) {
-    return 'editorial-dark';
+    return 'editorial-light';
   }
   if (foldAscii(input.categoryLabel) === 'cultura') {
     return 'editorial-light';
   }
 
   const bucket = hashSeed(input.slug || input.title) % 3;
-  if (bucket === 0) return 'editorial-dark';
-  if (bucket === 1) return 'editorial-light';
-  return 'impact-bicolor';
+  return bucket === 2 ? 'impact-bicolor' : 'editorial-light';
 }
 
 const STOPWORDS_ES = new Set([
@@ -347,20 +383,30 @@ export class EditorialCardGenerator implements MediaProvider {
         isTextPlateCover: input.isTextPlateCover,
       });
 
+    const realPlateFallback = input.isTextPlateCover
+      ? (input.cardBackdropOverride && existsSync(input.cardBackdropOverride)
+          ? input.cardBackdropOverride
+          : resolveRealFallbackBackdropPhoto(this.webPublicDir, input.slug, input.category))
+      : null;
+
     const fbPhotoSource: string | Buffer | null = input.isTextPlateCover
-      ? await renderCleanEditorialBackdropBuffer({
-          category: input.category,
-          width: 1080,
-          height: fbVariant === 'editorial-light' ? 1040 : 1350,
-          variant: 'studio',
-          format: 'jpeg',
-        })
+      ? (realPlateFallback ??
+          (await renderCleanEditorialBackdropBuffer({
+            category: input.category,
+            width: 1080,
+            height: fbVariant === 'editorial-light' ? 1040 : 1350,
+            variant: 'studio',
+            format: 'jpeg',
+          })))
       : rawPhotoPreferred;
+
+    const hasRealFbPhoto = Boolean(!input.isTextPlateCover ? rawPhotoPreferred : realPlateFallback);
 
     let fbPhotoDataUri = '';
     if (fbPhotoSource) {
       const targetHeight = fbVariant === 'editorial-light' ? 1040 : 1350;
-      const jpegBuf = await sharp(fbPhotoSource)
+      const fbInput = typeof fbPhotoSource === 'string' ? readFileSync(fbPhotoSource) : fbPhotoSource;
+      const jpegBuf = await sharp(fbInput)
         .resize(1080, targetHeight, { fit: 'cover', position: 'centre' })
         .jpeg({ quality: 86 })
         .toBuffer();
@@ -371,7 +417,7 @@ export class EditorialCardGenerator implements MediaProvider {
     const logoPath = resolve(this.webPublicDir, 'images/cholofino-logo-512.png');
     let logoDataUri = '';
     if (existsSync(logoPath)) {
-      const logoBuf = await sharp(logoPath).resize(52, 52).png().toBuffer();
+      const logoBuf = await sharp(readFileSync(logoPath)).resize(52, 52).png().toBuffer();
       logoDataUri = `data:image/png;base64,${logoBuf.toString('base64')}`;
     }
 
@@ -899,6 +945,55 @@ export class EditorialCardGenerator implements MediaProvider {
                       },
                     },
                   },
+                  ...(!hasRealFbPhoto && (cleanSummary.length > 0 || (input.keyPoints || []).length > 0)
+                    ? [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              position: 'relative',
+                              flex: 1,
+                              alignSelf: 'center',
+                              margin: '64px 62px 96px',
+                              padding: '44px 48px',
+                              borderRadius: '20px',
+                              backgroundColor: 'rgba(15, 23, 42, 0.88)',
+                              border: `2px solid ${accent}`,
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'center',
+                              gap: '24px',
+                            },
+                            children: [
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontSize: '32px',
+                                    fontWeight: 700,
+                                    lineHeight: 1.38,
+                                    color: '#f8fafc',
+                                  },
+                                  children: cleanSummary,
+                                },
+                              },
+                              ...(input.keyPoints || []).slice(0, 3).map((pt) => ({
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontSize: '25px',
+                                    fontWeight: 400,
+                                    lineHeight: 1.35,
+                                    color: '#cbd5e1',
+                                  },
+                                  children: `• ${truncateAtWordBoundary(pt, 110)}`,
+                                },
+                              })),
+                            ],
+                          },
+                        },
+                      ]
+                    : []),
                   {
                     type: 'div',
                     props: {
@@ -1254,18 +1349,20 @@ export class EditorialCardGenerator implements MediaProvider {
 
     // 3. Historia vertical 9:16 (1080x1920 JPEG) full-bleed limpio hacia cholofino.com
     const storyPhotoSource: string | Buffer | null = input.isTextPlateCover
-      ? await renderCleanEditorialBackdropBuffer({
-          category: input.category,
-          width: 1080,
-          height: 1920,
-          variant: 'studio',
-          format: 'jpeg',
-        })
+      ? (realPlateFallback ??
+          (await renderCleanEditorialBackdropBuffer({
+            category: input.category,
+            width: 1080,
+            height: 1920,
+            variant: 'studio',
+            format: 'jpeg',
+          })))
       : rawPhotoPreferred;
 
     let storyPhotoDataUri = fbPhotoDataUri;
     if (storyPhotoSource) {
-      const storyBuf = await sharp(storyPhotoSource)
+      const storyInput = typeof storyPhotoSource === 'string' ? readFileSync(storyPhotoSource) : storyPhotoSource;
+      const storyBuf = await sharp(storyInput)
         .resize(1080, 1920, { fit: 'cover', position: 'centre' })
         .jpeg({ quality: 84 })
         .toBuffer();

@@ -149,6 +149,11 @@ export function buildSmartVisualQueries(input: {
 
   const topicMap: Array<[RegExp, string, string]> = [
     [
+      /aplicacion|app\b|tecnolog|software|digital|smartphone|celular|plataforma/,
+      'smartphone mobile app city street',
+      'person using smartphone modern city',
+    ],
+    [
       /siniestro|choque|colision|volcamiento|atropell|vehiculo pesado|perdio pista|accidente de transito/,
       'city street traffic road evening',
       'urban avenue intersection asphalt',
@@ -637,6 +642,9 @@ const SAFE_INCIDENT_MAP_ONLY_RE =
 const ELECTORAL_POLITICAL_SANCTION_RE =
   /\b(tce|tribunal\s+contencioso\s+electoral|violencia\s+politica(?:\s+de\s+genero)?|sancion\s+electoral|cne|concejo\s+cantonal)\b/i;
 
+const NON_INCIDENT_TOOL_OR_CAMPAIGN_RE =
+  /\b(aplicacion\s+(?:movil|gratuita)|app\s+para\s+reportar|herramienta\s+tecnologica|plataforma\s+digital|campana\s+de\s+prevencion|taller\s+de\s+seguridad)\b/i;
+
 const HARD_VIOLENT_OR_CRIMINAL_RE =
   /\b(choque[s]?|colision|volcamiento|siniestro[s]?|accidente[s]?\s+de\s+transito|atropell|asalto[s]?|robo[s]?|robaron|balacera|detenid|aprehend|prision\s+preventiva|operativo\s+policial|femicid|homicid|asesin|sicariat|fallec|muert|cadaver|secuestr|extorsion|violac|allanamiento|narcotraf|arma[sd]?)\b/i;
 
@@ -649,12 +657,26 @@ export function isSafeIncidentMapOnlyStory(
   category: string,
   summary = ''
 ): boolean {
+  const normTitle = title
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   const normalized = `${title} ${summary}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+  if (
+    NON_INCIDENT_TOOL_OR_CAMPAIGN_RE.test(normalized) &&
+    !/\b(robaron|asaltaron|asesin\w*|homicid\w*|fallecid\w*|muerte\s+violenta|cadaver|choque\s+fatal|atropell\w*|balacer\w*|tiroteo|secuestr\w*|allanamiento)\b/i.test(
+      normTitle
+    )
+  ) {
+    return false;
+  }
   if (ELECTORAL_POLITICAL_SANCTION_RE.test(normalized) && !HARD_VIOLENT_OR_CRIMINAL_RE.test(normalized)) {
     return false;
   }
