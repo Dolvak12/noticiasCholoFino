@@ -160,7 +160,7 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
     assert.equal(isBreakingHighImpactCluster(sameHourRanked[1], now), false);
   });
 
-  it('includes the 6 verified new feeds plus Cuenca Sucesos Bing feed and sets 8/day web cap in worker-loop', () => {
+  it('includes the 6 verified new feeds plus Cuenca Sucesos Bing feed and sets unlimited 24/7 web cadence in worker-loop', () => {
     const byId = new Map(OFFICIAL_SOURCES.map((s) => [s.id, s]));
 
     assert.equal(byId.get('lavoz-tomebamba')?.active, false);
@@ -183,9 +183,9 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
     }
 
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-8'));
+    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-0'));
     assert.ok(loopSrc.includes('LAST_YT_SLOT'));
-    assert.ok(loopSrc.includes('RUN_LIMIT=1'));
+    assert.ok(loopSrc.includes('WEB_MAX_ARTICLES_PER_CYCLE:-3'));
     assert.ok(loopSrc.includes('--limit="$RUN_LIMIT"'));
   });
 });

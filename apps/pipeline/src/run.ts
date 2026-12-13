@@ -150,9 +150,11 @@ async function main() {
   console.log('=== Cholofino Pipeline v6.0 ===');
   console.log(`Modo: ${args.dryRun ? 'DRY-RUN (sin escribir ni publicar)' : 'PRODUCCIÓN'}`);
 
-  const rawMaxDaily = (process.env.MAX_DAILY_ARTICLES || '8').trim();
+  const rawMaxDaily = (process.env.MAX_DAILY_ARTICLES ?? '0').trim();
   const maxDailyArticles =
-    rawMaxDaily === '0' ? 0 : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 8);
+    !rawMaxDaily || rawMaxDaily === '0'
+      ? 0
+      : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 0);
   const publishedTodayEc = countPublishedTodayInIndex(loadPublishedIndexEntries(REPO_ROOT));
   if (
     !args.dryRun &&
