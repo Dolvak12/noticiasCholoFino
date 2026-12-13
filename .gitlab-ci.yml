@@ -32,6 +32,29 @@ cholofino_video_newsroom:
             console.log('SKIP:quiet-hours-ect');
             return;
           }
+          const repo = process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino';
+          try {
+            const ghHeaders = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'cholofino-gitlab-l2' };
+            if (process.env.GITHUB_TOKEN) ghHeaders['Authorization'] = 'Bearer ' + process.env.GITHUB_TOKEN.trim();
+            const ghRes = await fetch('https://api.github.com/repos/' + repo + '/commits?sha=main&per_page=15', {
+              headers: ghHeaders,
+              signal: AbortSignal.timeout(8000),
+            });
+            if (ghRes.ok) {
+              const commits = await ghRes.json();
+              const latestWorker = Array.isArray(commits)
+                ? commits.find((c) => c && c.commit && typeof c.commit.message === 'string' && c.commit.message.startsWith('chore(worker-l1):'))
+                : null;
+              const workerDateMs = latestWorker && latestWorker.commit && latestWorker.commit.committer ? Date.parse(latestWorker.commit.committer.date || '') : NaN;
+              if (Number.isFinite(workerDateMs)) {
+                const workerAgeHrs = Math.max(0, (Date.now() - workerDateMs) / 3600000);
+                if (workerAgeHrs < 3.5) {
+                  console.log('SKIP:worker-l1-active-' + workerAgeHrs.toFixed(2) + 'h');
+                  return;
+                }
+              }
+            }
+          } catch {}
           const site = (process.env.SITE_URL || '').replace(/\/$/, '');
           let hrs = null;
           let publishedToday = 0;
@@ -88,7 +111,13 @@ cholofino_video_newsroom:
     - npm ci
     - mkdir -p apps/pipeline/assets/piper
     - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
-    - DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 --with-video
+    - |
+      if [ -n "${R2_ACCOUNT_ID:-}" ] && [ -n "${R2_ACCESS_KEY_ID:-}" ] && [ -n "${R2_SECRET_ACCESS_KEY:-}" ]; then
+        DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 --with-video
+      else
+        echo "[GitLab L2] R2 no configurado en este runner; generando nota sin video local huérfano para que Oracle L1 procese Reels."
+        DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1
+      fi
     - npm run validate
     - |
       git config user.name "cholofino-gitlab-runner[bot]"

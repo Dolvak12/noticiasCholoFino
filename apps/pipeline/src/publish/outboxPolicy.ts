@@ -440,3 +440,26 @@ export function countTelegramSentTodayEc<
   }
   return count;
 }
+
+/**
+ * Resolves the minimum cooldown gap in minutes before dispatching the next Facebook post.
+ * Violent crimes (`videoOnly` / `strictViolenceCrime`) use the shortest window (default 5 min),
+ * breaking news uses `breakingMinGapMinutes` (default 30 min), and routine posts use `minFbGapMinutes` (default 90 min).
+ */
+export function resolveEffectiveFacebookGapMinutes(params: {
+  minFbGapMinutes: number;
+  breakingMinGapMinutes: number;
+  violenceMinGapMinutes?: number;
+  isBreaking?: boolean;
+  breakingOverflowEligible?: boolean;
+  videoOnly?: boolean;
+  strictViolenceCrime?: boolean;
+}): number {
+  if (params.videoOnly || params.strictViolenceCrime) {
+    return Math.max(0, Math.min(params.minFbGapMinutes, params.violenceMinGapMinutes ?? 5));
+  }
+  if (params.breakingOverflowEligible || params.isBreaking) {
+    return Math.max(5, Math.min(params.minFbGapMinutes, params.breakingMinGapMinutes));
+  }
+  return Math.max(15, params.minFbGapMinutes);
+}
