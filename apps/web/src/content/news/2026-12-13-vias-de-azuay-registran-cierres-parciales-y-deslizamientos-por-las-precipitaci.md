@@ -34,7 +34,10 @@ mapLat: -2.7785
 mapLon: -79.3542
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-map.webp
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+facebookVideoUrl: https://www.facebook.com/reel/2145248826355570/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci.mp4
+videoPublished: true
+fbPostId: "2145248826355570"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci.mp3
 tags:
   - cuenca

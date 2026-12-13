@@ -1743,11 +1743,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp-story.jpg",
     "id": "2026-12-12-devolucion-del-iva-en-ecuador-quienes-pueden-recuperar-el-impuesto-de-sus-comp",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-12T20:47:37.126Z",
-    "updatedAt": "2026-12-13T03:14:14.672Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-13T11:18:35.955Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-12-iess-fija-fechas-para-reactivar-radioterapia-y-resonancia-magnetica-en-cuenca",
@@ -1799,11 +1799,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del-story.jpg",
     "id": "2026-12-12-estado-indemnizara-con-3-000-dolares-a-tres-presos-por-abusos-en-carceles-del",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-12T23:37:43.608Z",
-    "updatedAt": "2026-12-13T03:14:14.600Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-13T11:18:35.955Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en",
@@ -1885,9 +1885,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-story.jpg",
     "id": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T11:14:17.146Z",
-    "updatedAt": "2026-12-13T11:14:17.146Z"
+    "updatedAt": "2026-12-13T11:18:35.953Z",
+    "postId": "2145248826355570",
+    "videoUrl": "https://www.facebook.com/reel/2145248826355570/",
+    "commentId": "2145248826355570_1166367796150307",
+    "storyId": "1183543597974803"
   }
 ]
