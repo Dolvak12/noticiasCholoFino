@@ -33,8 +33,10 @@ import {
 import {
   detectStaleEventDateInArticle,
   evaluateFreshnessIso,
+  evaluateSocialFreshnessForFacebook,
   extractDateFromUrl,
   isArchiveOrPaginationUrl,
+  isOpinionOrEditorialColumn,
 } from './ingest/freshnessGuard.js';
 import { existsSync, readFileSync } from 'node:fs';
 import {
@@ -244,18 +246,26 @@ async function main() {
       publishedTodayEc + publishedCount >= maxDailyArticles;
 
     const raw = cluster.primary;
-    // Todo bloque de YouTube que llega a decisión (publicar, dup, filtro o cola) sale del inbox.
-    for (const member of [raw, ...(cluster.related || [])]) {
-      if (youtubePool.some((y) => y.link === member.link)) consumedYoutubeLinks.add(member.link);
-    }
+    const markYoutubeConsumed = () => {
+      for (const member of [raw, ...(cluster.related || [])]) {
+        if (youtubePool.some((y) => y.link === member.link)) consumedYoutubeLinks.add(member.link);
+      }
+    };
     if (isArchiveOrPaginationUrl(raw.link)) {
+      markYoutubeConsumed();
       console.log(`[Filtro Vigencia URL] Omitida URL de archivo/paginación: ${raw.link}`);
+      continue;
+    }
+    if (isOpinionOrEditorialColumn(raw.link, raw.title, raw.rawSummary)) {
+      markYoutubeConsumed();
+      console.log(`[Filtro Opinión] Omitida columna/opinión/marketing: ${raw.title}`);
       continue;
     }
     const urlDateIso = extractDateFromUrl(raw.link);
     if (urlDateIso) {
       const urlFreshness = evaluateFreshnessIso(urlDateIso);
       if (!urlFreshness.fresh) {
+        markYoutubeConsumed();
         console.log(
           `[Filtro Vigencia URL] Omitida nota por fecha en enlace (${urlDateIso}, ${urlFreshness.reason}): ${raw.title}`
         );
@@ -264,6 +274,7 @@ async function main() {
     }
     const feedFreshness = evaluateFreshnessIso(raw.publishedAt);
     if (!feedFreshness.fresh) {
+      markYoutubeConsumed();
       console.log(
         `[Filtro Vigencia] Omitida nota antigua (${raw.publishedAt}, ${feedFreshness.reason}): ${raw.title}`
       );
@@ -272,6 +283,7 @@ async function main() {
 
     const geoCheck = isCuencaAzuayOrHighImpact(raw);
     if (!geoCheck.accepted) {
+      markYoutubeConsumed();
       if (!limitReachedForRun && !dailyCapReachedForRun) {
         console.log(`[Filtro Cuenca/Azuay] Omitida (${geoCheck.reason}): ${raw.title}`);
       }
@@ -285,6 +297,7 @@ async function main() {
       sourceName: raw.sourceName,
     });
     if (advertorialCheck.rejected) {
+      markYoutubeConsumed();
       if (!args.dryRun) {
         logRejectedAdvertorial(
           REPO_ROOT,
@@ -305,6 +318,7 @@ async function main() {
 
     const dup = store.isDuplicate(raw.link, raw.title, new Date(), raw.publishedAt, raw.rawSummary);
     if (dup.duplicate) {
+      markYoutubeConsumed();
       skippedDupCount++;
       // Mismo hecho con datos nuevos => se ANEXA como "Actualización" a la nota existente (no se pierde ni se duplica).
       if (
@@ -364,6 +378,7 @@ async function main() {
     }
 
     if (limitReachedForRun || dailyCapReachedForRun) {
+      markYoutubeConsumed();
       deferredQueue.push({
         item: raw,
         queuedAt: new Date().toISOString(),
@@ -380,6 +395,7 @@ async function main() {
 
     const isLocalAzuay = geoCheck.localScore >= 2;
     if (!isLocalAzuay && nationalPublishedCount >= 1) {
+      markYoutubeConsumed();
       console.log(`[Cuota 80%+ Local] Límite nacional por corrida alcanzado, omitiendo: ${raw.title}`);
       continue;
     }
@@ -397,6 +413,7 @@ async function main() {
       if (enrichment.extractedPublishedAt) {
         const htmlFreshness = evaluateFreshnessIso(enrichment.extractedPublishedAt);
         if (!htmlFreshness.fresh) {
+          markYoutubeConsumed();
           console.log(
             `[Filtro Vigencia HTML] Omitida nota con fecha original antigua (${enrichment.extractedPublishedAt}, ${htmlFreshness.reason}): ${raw.title}`
           );
@@ -406,14 +423,19 @@ async function main() {
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
-      const staleCopy = detectStaleEventDateInArticle({
-        title: rewritten.title,
-        summary: rewritten.summary,
-        factBox: rewritten.factBox,
-        keyPoints: rewritten.keyPoints,
-        body: rewritten.bodyParagraphs.slice(0, 3).join('\n\n'),
-      });
+      const staleCopy = detectStaleEventDateInArticle(
+        {
+          title: rewritten.title,
+          summary: rewritten.summary,
+          factBox: rewritten.factBox,
+          keyPoints: rewritten.keyPoints,
+          body: rewritten.bodyParagraphs.slice(0, 3).join('\n\n'),
+        },
+        Date.now(),
+        2
+      );
       if (staleCopy.stale) {
+        markYoutubeConsumed();
         quarantinedCount++;
         const qPath = sendToQuarantine(
           REPO_ROOT,
@@ -435,6 +457,7 @@ async function main() {
         rewritten.summary
       );
       if (postDup.duplicate && postDup.matchSlug) {
+        markYoutubeConsumed();
         skippedDupCount++;
         console.log(`[Dedup post-redacción] ${raw.title} => ${postDup.reason || postDup.matchSlug}`);
         if (
@@ -526,7 +549,12 @@ async function main() {
         (clusterBreakingOverflow || isCriticalAustroViolence || forceViolenceVideo) &&
         isAustroFinal &&
         !isOtherProvinceLocal;
-      const effectivePromoteToSocial = promoteToSocial && !isOtherProvinceLocal;
+      const socialFreshness = evaluateSocialFreshnessForFacebook({
+        publishedAtIso: enrichment.extractedPublishedAt || raw.publishedAt,
+        isBreakingOrViolence: forceViolenceVideo || effectiveBreakingOverflow || clusterIsBreaking,
+      });
+      const effectivePromoteToSocial =
+        promoteToSocial && !isOtherProvinceLocal && socialFreshness.eligible;
       const baseSlug = slugify(rewritten.title);
       const datePrefix = raw.publishedAt.slice(0, 10);
       const slug = `${datePrefix}-${baseSlug}`.slice(0, 95);
@@ -534,6 +562,7 @@ async function main() {
       // 4. Compuerta de seguridad editorial (anti-slop, anti-thin, riesgo legal)
       const guard = evaluateEditorialGuard(raw, rewritten);
       if (!guard.approved) {
+        markYoutubeConsumed();
         quarantinedCount++;
         const qPath = sendToQuarantine(REPO_ROOT, slug, guard.reason || 'Rechazada', {
           raw,
@@ -825,8 +854,13 @@ async function main() {
       const enableCarousel = process.env.FB_ENABLE_CAROUSEL === 'true';
       // 8. Publicación diferida vía Outbox (espera HTTP 200 en Vercel) o publicación inmediata
       if (!effectivePromoteToSocial) {
+        const webOnlyReason = isOtherProvinceLocal
+          ? 'otra-provincia'
+          : !socialFreshness.eligible
+            ? `${socialFreshness.reason} (${socialFreshness.ageHours.toFixed(1)}h)`
+            : `score=${clusterPriorityScore} < ${minSocialPriority}`;
         console.log(
-          `[Web-Only] Nota (${isOtherProvinceLocal ? 'otra-provincia' : `score=${clusterPriorityScore} < ${minSocialPriority}`}) publicada solo en Web para proteger cupo FB.`
+          `[Web-Only] Nota (${webOnlyReason}) publicada solo en Web para proteger cupo FB.`
         );
       } else if (!args.skipFb && args.deferSocial && !args.dryRun) {
         if (forceViolenceVideo && !generatedVideoPath) {
@@ -982,6 +1016,7 @@ async function main() {
       }
 
       console.log(`[Web] Publicada nota: ${mdPath}`);
+      markYoutubeConsumed();
       publishedCount++;
       if (!isLocalAzuay) nationalPublishedCount++;
     } catch (err) {

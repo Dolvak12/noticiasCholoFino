@@ -42,7 +42,7 @@ const STATE_PATH = resolve(getYoutubeOutDir(REPO_ROOT), 'yt-state.json');
 
 export const DEFAULT_WATCH_CHANNELS =
   'unsion-tv,telerama,lavoz-tomebamba-yt,el-mercurio-yt,wradio-cuenca-yt,radio-vision-cuenca-yt,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
-const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '14', 10);
+const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '8', 10);
 export const MAX_VIDEOS_PER_TICK = Number.parseInt(
   process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '4',
   10
@@ -317,6 +317,90 @@ export function isStandaloneNewsVideoTitle(title: string): boolean {
   return true;
 }
 
+/**
+ * Returns true when a YouTube video entry has enough title/description context
+ * to extract a real news item via Gemini API + Tavily if audio/video transcription fails.
+ */
+export function canUseYoutubeDescriptionFallback(
+  video: Pick<YoutubeVideoEntry, 'title' | 'description'>
+): boolean {
+  if (shouldSkipNonNewsYoutubeVideoTitle(video.title)) return false;
+  const descLen = String(video.description || '').trim().length;
+  return descLen >= 80 || isStandaloneNewsVideoTitle(video.title);
+}
+
+async function extractNewsFromYoutubeMetadataWithGemini(
+  repoRoot: string,
+  video: YoutubeVideoEntry,
+  store: StateStore
+): Promise<number> {
+  if (!canUseYoutubeDescriptionFallback(video)) return 0;
+
+  let evidenceLines: string[] = [];
+  if (isTavilyConfigured()) {
+    try {
+      const hits = await tavilySearchNews(repoRoot, {
+        query: `${video.title} Cuenca Azuay`,
+        includeDomains: CUENCA_RESEARCH_DOMAINS,
+        maxResults: 3,
+        timeRange: 'day',
+        topic: 'news',
+      });
+      evidenceLines = hits
+        .slice(0, 3)
+        .map((h) => `- ${h.sourceName}: ${h.title} — ${h.content.slice(0, 260)} (${h.url})`);
+    } catch {
+      // continuar solo con título y descripción oficial del canal
+    }
+  }
+
+  const desc = sanitizeText((video.description || '').slice(0, 2000));
+  if (desc.length < 80 && evidenceLines.length === 0) return 0;
+
+  try {
+    const llm = createLLMProvider();
+    const system = `Eres editor de mesa de Cholofino Noticias (Cuenca, Azuay, Ecuador).
+No pudimos transcribir el audio del video, pero tenemos el TÍTULO y la DESCRIPCIÓN OFICIAL del canal de YouTube${evidenceLines.length > 0 ? ' más notas del día' : ''}.
+Extrae SOLO si corresponde a una noticia real actual de Cuenca/Azuay/Austro o impacto nacional Ecuador (de lo contrario devuelve isNews:false).
+Usa startSec:0 y endSec:60. NO inventes cifras ni datos fuera del texto dado.
+Responde SOLO JSON: {"stories":[...]}`;
+    const user = [
+      `CANAL: ${video.channelName}`,
+      `TÍTULO DEL VIDEO: ${video.title}`,
+      `DESCRIPCIÓN DE YOUTUBE:\n${desc || '(sin descripción larga)'}`,
+      evidenceLines.length > 0 ? `COBERTURA VERIFICADA DEL DÍA:\n${evidenceLines.join('\n')}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+
+    const raw = await llm.generateJson([
+      { role: 'system', content: system },
+      { role: 'user', content: user },
+    ]);
+    const parsed = SegmentationSchema.parse(JSON.parse(raw));
+    const stories = parsed.stories.filter((s) => s.isNews);
+    if (stories.length === 0) return 0;
+
+    const syntheticText = [desc, evidenceLines.join('\n')].filter(Boolean).join('\n\n');
+    const syntheticTranscript: TranscriptResult = {
+      ok: true,
+      engine: 'gemini-description-bridge',
+      count: 1,
+      segments: [{ start: 0, time: '00:00', text: syntheticText.slice(0, 2600) }],
+      fullText: syntheticText.slice(0, 2600),
+    };
+    const filtered = buildFilteredYoutubeItems(video, stories, syntheticTranscript);
+    const items = filtered.filter(
+      (x) => !store.isDuplicate(x.item.link, x.item.title, new Date(), x.item.publishedAt, x.item.rawSummary).duplicate
+    );
+    if (items.length === 0) return 0;
+    return writeYoutubeInboxItems(repoRoot, items);
+  } catch (err) {
+    console.warn(`[yt-watch] Puente descripción Gemini omitido (${video.videoId}): ${(err as Error).message.slice(0, 140)}`);
+    return 0;
+  }
+}
+
 async function fallbackBlockedClipViaTavily(
   repoRoot: string,
   video: YoutubeVideoEntry,
@@ -327,7 +411,7 @@ async function fallbackBlockedClipViaTavily(
     query: `${video.title} Cuenca Azuay`,
     includeDomains: CUENCA_RESEARCH_DOMAINS,
     maxResults: 3,
-    timeRange: 'week',
+    timeRange: 'day',
     topic: 'news',
   });
   if (hits.length === 0 && (video.description || '').trim().length < 100) return 0;
@@ -497,6 +581,15 @@ async function main() {
 
     if (!transcript.ok) {
       st.lastError = transcript.error || 'sin-transcripcion';
+      const geminiDescCount = await extractNewsFromYoutubeMetadataWithGemini(REPO_ROOT, video, store);
+      if (geminiDescCount > 0) {
+        st.status = 'done';
+        st.engine = 'gemini-description-bridge';
+        st.segments = geminiDescCount;
+        st.detectedToInboxSeconds = Math.round((Date.now() - Date.parse(st.firstSeenAt)) / 1000);
+        console.log(`[yt-watch] ${video.videoId}: puente descripción+Gemini guardó ${geminiDescCount} noticia(s) al buzón.`);
+        continue;
+      }
       if (st.lastError === 'blocked') {
         const bridged = await fallbackBlockedClipViaTavily(REPO_ROOT, video, store);
         if (bridged > 0) {
@@ -511,7 +604,7 @@ async function main() {
         if (!Number.isFinite(last) || nowMs - last > 6 * 3600_000) {
           state.lastBlockedAlertAt = new Date().toISOString();
           await alertTelegram(
-            'YouTube está bloqueando la descarga de audio desde el VPS. Configura YTDLP_COOKIES o YTDLP_PROXY; mientras tanto solo se usan subtítulos y puente Tavily para clips.'
+            'YouTube está bloqueando la descarga de audio desde el VPS. Configura YTDLP_COOKIES o YTDLP_PROXY; mientras tanto solo se usan subtítulos, Gemini y descripción.'
           );
         }
       }

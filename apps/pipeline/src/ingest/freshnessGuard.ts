@@ -216,6 +216,93 @@ export function evaluateFreshnessIso(
   return { fresh: true, ageHours };
 }
 
+const OPINION_OR_COLUMN_URL_RE =
+  /(?:^|\/)(?:opinion|cartas-al-director|cartas-de-lectores|editorial|editoriales|columnistas?|columnas|blogs?|empresas-marketing)(?:\/|$|\?)/i;
+
+const OPINION_OR_COLUMN_HEADLINE_RE =
+  /^(?:opinion|columna|editorial|carta\s+al\s+director)\s*[:|–-]/i;
+
+const OPINION_OR_PROMO_PHRASE_RE =
+  /\b(?:cartas\s+al\s+director|revela\s+el\s+error\s+que\s+cometen\s+las\s+empresas)\b/i;
+
+/**
+ * Returns true if the URL or headline belongs to opinion, letters to the editor,
+ * editorials, or generic marketing columns rather than hard local news.
+ */
+export function isOpinionOrEditorialColumn(
+  url: string,
+  title = '',
+  summary = ''
+): boolean {
+  const cleanUrl = String(url || '').trim();
+  if (cleanUrl && OPINION_OR_COLUMN_URL_RE.test(foldPlain(cleanUrl))) {
+    return true;
+  }
+  const cleanTitle = foldPlain(title).trim();
+  if (cleanTitle && OPINION_OR_COLUMN_HEADLINE_RE.test(cleanTitle)) {
+    return true;
+  }
+  const combined = `${cleanTitle} ${foldPlain(summary).slice(0, 300)}`.trim();
+  return Boolean(combined && OPINION_OR_PROMO_PHRASE_RE.test(combined));
+}
+
+/**
+ * Returns true when an ISO timestamp falls in the overnight CMS/print batch-dump
+ * window in Ecuador (00:00-05:30 ECT), when TV/print outlets bulk-upload older features.
+ */
+export function isOvernightBatchDumpTimestamp(publishedAtIso: string | undefined): boolean {
+  if (!publishedAtIso || !String(publishedAtIso).trim()) return false;
+  const ms = Date.parse(String(publishedAtIso).trim());
+  if (!Number.isFinite(ms)) return false;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Guayaquil',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date(ms));
+  const hour = (Number.parseInt(parts.find((p) => p.type === 'hour')?.value || '', 10) || 0) % 24;
+  const minute = Number.parseInt(parts.find((p) => p.type === 'minute')?.value || '', 10) || 0;
+  return hour < 5 || (hour === 5 && minute <= 30);
+}
+
+/**
+ * Evaluates whether an article is fresh enough for Facebook distribution (strict <=6h for routine
+ * posts and blocks aged overnight 00:00-05:30 ECT batch dumps), while allowing <=8h for violent/breaking news.
+ */
+export function evaluateSocialFreshnessForFacebook(params: {
+  publishedAtIso?: string;
+  nowMs?: number;
+  maxRoutineHours?: number;
+  maxBreakingHours?: number;
+  isBreakingOrViolence?: boolean;
+}): { eligible: boolean; ageHours: number; reason?: string } {
+  const iso = String(params.publishedAtIso || '').trim();
+  if (!iso) return { eligible: true, ageHours: 0 };
+  const pubMs = Date.parse(iso);
+  if (!Number.isFinite(pubMs)) return { eligible: true, ageHours: 0 };
+
+  const nowMs = params.nowMs ?? Date.now();
+  const envRoutine = Number.parseInt(process.env.FB_MAX_SOCIAL_AGE_HOURS || '', 10);
+  const maxRoutineHours =
+    params.maxRoutineHours ?? (Number.isFinite(envRoutine) && envRoutine > 0 ? envRoutine : 6);
+  const maxBreakingHours = params.maxBreakingHours ?? 8;
+  const ageHours = Math.max(0, (nowMs - pubMs) / 3600_000);
+
+  if (params.isBreakingOrViolence) {
+    return ageHours <= maxBreakingHours
+      ? { eligible: true, ageHours }
+      : { eligible: false, ageHours, reason: 'social-stale-breaking' };
+  }
+
+  if (isOvernightBatchDumpTimestamp(iso) && ageHours > 4) {
+    return { eligible: false, ageHours, reason: 'overnight-batch-dump' };
+  }
+  if (ageHours > maxRoutineHours) {
+    return { eligible: false, ageHours, reason: 'social-stale-over-6h' };
+  }
+  return { eligible: true, ageHours };
+}
+
 function findExplicitDatesWithIndices(
   text: string
 ): Array<{ year: number; month: number; day: number; isoDate: string; index: number; endIndex: number }> {

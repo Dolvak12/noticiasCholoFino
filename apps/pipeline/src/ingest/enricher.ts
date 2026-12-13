@@ -15,7 +15,10 @@ import { politeFetch } from './fetcher.js';
 import { detectFeaturedPeople } from '../media/entityPortraitResolver.js';
 import { harvestOfficialPortraits } from '../media/peopleBank.js';
 import { cleanSourceAttribution, searchOpenNewsEcuador } from './googleNewsRadar.js';
-import { extractPublishedDateFromHtml } from './freshnessGuard.js';
+import {
+  extractPublishedDateFromHtml,
+  isOvernightBatchDumpTimestamp,
+} from './freshnessGuard.js';
 import type { RawNewsItem } from './rssIngestor.js';
 import {
   CUENCA_RESEARCH_DOMAINS,
@@ -213,7 +216,8 @@ function foldPriorityText(cluster: NewsCluster): string {
 export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now()): number {
   const pubMs = new Date(cluster.primary.publishedAt).getTime();
   const ageHours = Number.isFinite(pubMs) ? Math.max(0, (now - pubMs) / 3600_000) : 999;
-  const recencyPts = ageHours <= 3 ? 7 : ageHours <= 6 ? 6 : ageHours <= 18 ? 3 : ageHours <= 48 ? 1 : 0;
+  const recencyPts =
+    ageHours <= 2 ? 9 : ageHours <= 4 ? 7 : ageHours <= 6 ? 5 : ageHours <= 12 ? 2 : ageHours <= 24 ? 1 : 0;
 
   const localScore = scoreCuencaAzuayRelevance(
     `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 400)}`,
@@ -225,9 +229,22 @@ export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now
   const hasBreakingImpact = BREAKING_URGENCY_RE.test(normText);
   const urgencyPts = hasBreakingImpact ? 5 : 0;
   const consensusPts = Math.min(3, cluster.related.length) * 2;
+  const isYoutubeCluster =
+    isYoutubeUrl(cluster.primary.link) || String(cluster.primary.sourceId || '').endsWith('-yt');
+  const ytFreshBonus = ageHours <= 6 && isYoutubeCluster ? 3 : 0;
   const fluffPenalty = !hasBreakingImpact && INSTITUTIONAL_FLUFF_RE.test(normText) ? -5 : 0;
+  const overnightDumpPenalty =
+    !hasBreakingImpact &&
+    cluster.primary.sourceType !== 'official' &&
+    isOvernightBatchDumpTimestamp(cluster.primary.publishedAt) &&
+    ageHours > 4
+      ? -3
+      : 0;
 
-  return Math.max(0, recencyPts + localPts + urgencyPts + consensusPts + fluffPenalty);
+  return Math.max(
+    0,
+    recencyPts + localPts + urgencyPts + consensusPts + ytFreshBonus + fluffPenalty + overnightDumpPenalty
+  );
 }
 
 /**
@@ -619,7 +636,7 @@ export async function enrichCluster(
       query: primary.title,
       includeDomains: CUENCA_RESEARCH_DOMAINS,
       maxResults: 5,
-      timeRange: 'week',
+      timeRange: 'day',
       topic: 'news',
     });
     const primaryTokens = significantTokens(primary.title);
