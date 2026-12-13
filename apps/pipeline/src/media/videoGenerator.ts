@@ -49,6 +49,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
 const EDGE_TTS_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_edge.py');
 const PIPER_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_piper.py');
+const REZE_RVC_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/tts_reze_rvc.py');
 const BUILD_BED_SCRIPT_PATH = resolve(PIPELINE_ROOT, 'scripts/build_news_bed.py');
 const ASSETS_DIR = resolve(PIPELINE_ROOT, 'assets');
 const CACHED_OUTRO_PATH = resolve(ASSETS_DIR, 'outro-cholofino.mp3');
@@ -905,6 +906,157 @@ export function toTtsSpokenText(cleanText: string): string {
     .replace(/\bcholofino\b/gi, 'Cholo Fino');
 }
 
+export interface RezeRvcConfig {
+  pythonBin: string;
+  modelPath: string;
+  indexPath?: string;
+  rvcDir: string;
+  jarvisDir: string;
+  semitones: number;
+  indexRate: number;
+  protect: number;
+}
+
+export function resolveRezeRvcConfig(): RezeRvcConfig | null {
+  if (!existsSync(REZE_RVC_SCRIPT_PATH)) return null;
+  const pythonBin =
+    process.env.REZE_RVC_PYTHON?.trim() || 'C:\\Users\\USER\\jarvis-ia\\.venv\\Scripts\\python.exe';
+  const modelPath =
+    process.env.REZE_RVC_MODEL?.trim() ||
+    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\afinado\\reze_afinado_700.pth';
+  const indexPath =
+    process.env.REZE_RVC_INDEX?.trim() || 'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeCSM40k.index';
+  const rvcDir = process.env.REZE_RVC_CORE_DIR?.trim() || 'C:\\Users\\USER\\rvc-core';
+  const jarvisDir = process.env.REZE_RVC_JARVIS_DIR?.trim() || 'C:\\Users\\USER\\jarvis-ia';
+  const rmvpePt = resolve(rvcDir, 'assets/rmvpe/rmvpe.pt');
+
+  if (!existsSync(pythonBin) || !existsSync(modelPath) || !existsSync(rmvpePt) || !existsSync(jarvisDir)) {
+    return null;
+  }
+
+  return {
+    pythonBin,
+    modelPath,
+    ...(existsSync(indexPath) ? { indexPath } : {}),
+    rvcDir,
+    jarvisDir,
+    semitones: 7.0,
+    indexRate: 0.3,
+    protect: 0.33,
+  };
+}
+
+export function isLightEditorialStoryForReze(input: {
+  title: string;
+  categoryLabel: string;
+  badge?: string;
+  safeIncidentMode?: boolean;
+}): boolean {
+  if (input.safeIncidentMode) return false;
+  const hay = `${input.categoryLabel} ${input.badge || ''} ${input.title}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  const heavyOrHardNewsRe =
+    /\b(asalto|robo|robos|homicid|asesinat|sicariat|muert|fallecid|cadaver|violaci|abuso|secuestr|extorsion|balacera|herido|heridos|choque|accidente|siniestro|tragedia|luto|policia|ecu\s*911|fiscalia|juez|carcel|sentencia|detenido|delincuenc|inseguridad|desaparecid|incendio|deslizamiento|socavon|emergencia|alerta|corte|paro|protesta|corrupcion|peculado|contraloria|eleccion|tce|asamblea|alcalde|prefect|gobierno)\b/;
+  if (heavyOrHardNewsRe.test(hay)) return false;
+
+  const lightFeatureRe =
+    /\b(cultura|festival|gastronomia|feria|turismo|patrimonio|arte|musica|concierto|teatro|museo|tradicion|navidad|pesebre|artesania|barranco|evento|curiosidad|tecnologia|innovacion|ciencia|cine|entretenimiento|libro|desfile)\b/;
+  return lightFeatureRe.test(hay);
+}
+
+export function shouldUseRezeVoiceForVideo(input: {
+  slug: string;
+  title: string;
+  categoryLabel: string;
+  badge?: string;
+  safeIncidentMode?: boolean;
+  explicitVoice?: string;
+  rvcConfig?: RezeRvcConfig | null;
+}): boolean {
+  if (!input.rvcConfig) return false;
+  if (input.safeIncidentMode) return false;
+  const rawVoice = (input.explicitVoice || '').trim().toLowerCase();
+  if (rawVoice === 'no-reze') return false;
+  if (rawVoice === 'reze') return true;
+  if (!isLightEditorialStoryForReze(input)) return false;
+
+  let h = 0;
+  for (let i = 0; i < input.slug.length; i++) {
+    h = (h * 33 + input.slug.charCodeAt(i)) >>> 0;
+  }
+  return h % 4 === 0;
+}
+
+export function enhanceBroadcastVoiceMp3(
+  inMp3Path: string,
+  outMp3Path: string,
+  preset: 'broadcast' | 'reze' = 'broadcast'
+): void {
+  const filterChain =
+    preset === 'reze'
+      ? 'highpass=f=95,equalizer=f=300:t=q:w=1.2:g=-3.0,equalizer=f=1400:t=q:w=1.2:g=1.6,equalizer=f=3400:t=q:w=1.3:g=2.8,highshelf=f=8000:g=2.0,acompressor=threshold=-20dB:ratio=2.8:attack=8:release=135:makeup=2.5,alimiter=limit=0.95'
+      : 'highpass=f=85,equalizer=f=260:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.3:g=3.2,highshelf=f=7800:g=2.0,acompressor=threshold=-20dB:ratio=3.0:attack=8:release=140:makeup=3.0,alimiter=limit=0.95';
+  execFileSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-i',
+      inMp3Path,
+      '-af',
+      filterChain,
+      '-ar',
+      '24000',
+      '-ac',
+      '1',
+      '-c:a',
+      'libmp3lame',
+      '-b:a',
+      '128k',
+      outMp3Path,
+    ],
+    { stdio: 'pipe' }
+  );
+}
+
+export function convertSpeechWithRezeRvc(input: {
+  inputAudioPath: string;
+  outMp3Path: string;
+  config: RezeRvcConfig;
+}): boolean {
+  try {
+    const args = [
+      REZE_RVC_SCRIPT_PATH,
+      '--input-audio',
+      input.inputAudioPath,
+      '--out-mp3',
+      input.outMp3Path,
+      '--model',
+      input.config.modelPath,
+      '--rvc-dir',
+      input.config.rvcDir,
+      '--jarvis-dir',
+      input.config.jarvisDir,
+      '--semitones',
+      input.config.semitones.toFixed(1),
+      '--index-rate',
+      input.config.indexRate.toFixed(2),
+      '--protect',
+      input.config.protect.toFixed(2),
+    ];
+    if (input.config.indexPath) {
+      args.push('--index', input.config.indexPath);
+    }
+    execFileSync(input.config.pythonBin, args, { stdio: 'pipe', timeout: 120000 });
+    return existsSync(input.outMp3Path) && statSync(input.outMp3Path).size > 1000;
+  } catch (err) {
+    console.warn('[Reze RVC] Fallback a voz broadcast:', (err as Error).message);
+    return false;
+  }
+}
+
 async function synthesizeWithGeminiTts(
   pureText: string,
   voiceName: string,
@@ -917,86 +1069,97 @@ async function synthesizeWithGeminiTts(
   const cleanText = toTtsSpokenText(cleanNarrationForTts(pureText));
   if (!apiKey || !cleanText) return false;
 
-  const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
+  const ttsModels = ['gemini-2.5-flash-preview-tts'];
   const geminiVoice =
     geminiVoiceOverride || (voiceName === 'es-EC-AndreaNeural' ? 'Aoede' : 'Orus');
 
   for (const model of ttsModels) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-        apiKey
-      )}`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(45000),
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: cleanText }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoice } },
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+          apiKey
+        )}`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(45000),
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: cleanText }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoice } },
+              },
             },
-          },
-        }),
-      });
+          }),
+        });
 
-      if (!res.ok) continue;
-      const json = (await res.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> };
-        }>;
-      };
-      const inline = json.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-      if (!inline?.data) continue;
+        if (!res.ok) {
+          if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+            await new Promise((r) => setTimeout(r, attempt === 1 ? 1500 : 3500));
+            continue;
+          }
+          break;
+        }
+        const json = (await res.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> };
+          }>;
+        };
+        const inline = json.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+        if (!inline?.data) break;
 
-      const audioBuf = Buffer.from(inline.data, 'base64');
-      const mime = (inline.mimeType || '').toLowerCase();
+        const audioBuf = Buffer.from(inline.data, 'base64');
+        const mime = (inline.mimeType || '').toLowerCase();
 
-      if (mime.includes('wav')) {
-        const rawWav = resolve(workDir, `raw-gemini-${tag}.wav`);
-        writeFileSync(rawWav, audioBuf);
-        execFileSync(
-          'ffmpeg',
-          ['-y', '-i', rawWav, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
-          { stdio: 'pipe' }
-        );
-        return true;
+        if (mime.includes('wav')) {
+          const rawWav = resolve(workDir, `raw-gemini-${tag}.wav`);
+          writeFileSync(rawWav, audioBuf);
+          execFileSync(
+            'ffmpeg',
+            ['-y', '-i', rawWav, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
+            { stdio: 'pipe' }
+          );
+          return true;
+        }
+
+        if (mime.includes('l16') || mime.includes('pcm')) {
+          const rateMatch = mime.match(/rate=(\d+)/);
+          const rate = rateMatch?.[1] || '24000';
+          const rawPcm = resolve(workDir, `raw-gemini-${tag}.pcm`);
+          writeFileSync(rawPcm, audioBuf);
+          execFileSync(
+            'ffmpeg',
+            [
+              '-y',
+              '-f',
+              's16le',
+              '-ar',
+              rate,
+              '-ac',
+              '1',
+              '-i',
+              rawPcm,
+              '-ar',
+              '24000',
+              '-ac',
+              '1',
+              '-c:a',
+              'libmp3lame',
+              '-b:a',
+              '128k',
+              outMp3Path,
+            ],
+            { stdio: 'pipe' }
+          );
+          return true;
+        }
+      } catch {
+        if (attempt < 3) {
+          await new Promise((r) => setTimeout(r, attempt === 1 ? 1500 : 3500));
+          continue;
+        }
       }
-
-      if (mime.includes('l16') || mime.includes('pcm')) {
-        const rateMatch = mime.match(/rate=(\d+)/);
-        const rate = rateMatch?.[1] || '24000';
-        const rawPcm = resolve(workDir, `raw-gemini-${tag}.pcm`);
-        writeFileSync(rawPcm, audioBuf);
-        execFileSync(
-          'ffmpeg',
-          [
-            '-y',
-            '-f',
-            's16le',
-            '-ar',
-            rate,
-            '-ac',
-            '1',
-            '-i',
-            rawPcm,
-            '-ar',
-            '24000',
-            '-ac',
-            '1',
-            '-c:a',
-            'libmp3lame',
-            '-b:a',
-            '128k',
-            outMp3Path,
-          ],
-          { stdio: 'pipe' }
-        );
-        return true;
-      }
-    } catch {
-      // Probar siguiente modelo TTS
     }
   }
   return false;
@@ -1038,12 +1201,30 @@ export async function synthesizeSpeechClip(
   tag: string,
   outMp3Path: string,
   outTimingsPath?: string,
-  opts?: { geminiVoice?: string; preferredEngine?: 'gemini' | 'piper' | 'edge' }
+  opts?: {
+    geminiVoice?: string;
+    preferredEngine?: 'gemini' | 'piper' | 'edge';
+    skipEnhance?: boolean;
+    enhancePreset?: 'broadcast' | 'reze';
+  }
 ): Promise<string> {
   const scriptPath = resolve(workDir, `${tag}.txt`);
   const cleanText = cleanNarrationForTts(text);
   const spokenText = toTtsSpokenText(cleanText);
   writeFileSync(scriptPath, spokenText, 'utf-8');
+  const synthTarget = resolve(workDir, `synth-${tag}.mp3`);
+  const finalizeClip = (label: string): string => {
+    if (opts?.skipEnhance) {
+      copyFileSync(synthTarget, outMp3Path);
+      return label;
+    }
+    try {
+      enhanceBroadcastVoiceMp3(synthTarget, outMp3Path, opts?.enhancePreset ?? 'broadcast');
+    } catch {
+      copyFileSync(synthTarget, outMp3Path);
+    }
+    return label;
+  };
 
   // 1. Gemini TTS (omitido si el cuerpo ya usó otro motor offline para no cambiar de locutor)
   if (!opts?.preferredEngine || opts.preferredEngine === 'gemini') {
@@ -1052,11 +1233,11 @@ export async function synthesizeSpeechClip(
       voice,
       workDir,
       tag,
-      outMp3Path,
+      synthTarget,
       opts?.geminiVoice
     );
-    if (okGemini && existsSync(outMp3Path)) {
-      return `gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`;
+    if (okGemini && existsSync(synthTarget)) {
+      return finalizeClip(`gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`);
     }
   }
 
@@ -1073,56 +1254,58 @@ export async function synthesizeSpeechClip(
       if (existsSync(edgeRaw)) {
         execFileSync(
           'ffmpeg',
-          ['-y', '-i', edgeRaw, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
+          ['-y', '-i', edgeRaw, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', synthTarget],
           { stdio: 'pipe' }
         );
-        if (existsSync(outMp3Path)) return `edge-tts-${voice.startsWith('es-EC-') ? voice : 'es-EC-LuisNeural'}`;
+        if (existsSync(synthTarget)) {
+          return finalizeClip(`edge-tts-${voice.startsWith('es-EC-') ? voice : 'es-EC-LuisNeural'}`);
+        }
       }
     } catch {
       // Continuar a Piper offline
     }
   }
 
-  // 3. Piper TTS offline (respaldo final sin red; su voz es es_MX)
+  // 3. Piper TTS offline (respaldo final sin red; acelerado a 0.86 + EQ para mantener vitalidad)
   if (opts?.preferredEngine !== 'edge') {
-  try {
-    const piperWav = resolve(workDir, `piper-${tag}.wav`);
-    execFileSync(
-      PYTHON_BIN,
-      [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--out-wav', piperWav],
-      { stdio: 'pipe', env: process.env }
-    );
-    if (existsSync(piperWav)) {
+    try {
+      const piperWav = resolve(workDir, `piper-${tag}.wav`);
       execFileSync(
-        'ffmpeg',
-        [
-          '-y',
-          '-i',
-          piperWav,
-          '-ar',
-          '24000',
-          '-ac',
-          '1',
-          '-c:a',
-          'libmp3lame',
-          '-b:a',
-          '128k',
-          outMp3Path,
-        ],
-        { stdio: 'pipe' }
+        PYTHON_BIN,
+        [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--length-scale', '0.86', '--out-wav', piperWav],
+        { stdio: 'pipe', env: process.env }
       );
-      if (existsSync(outMp3Path)) return 'piper-tts-offline';
+      if (existsSync(piperWav)) {
+        execFileSync(
+          'ffmpeg',
+          [
+            '-y',
+            '-i',
+            piperWav,
+            '-ar',
+            '24000',
+            '-ac',
+            '1',
+            '-c:a',
+            'libmp3lame',
+            '-b:a',
+            '128k',
+            synthTarget,
+          ],
+          { stdio: 'pipe' }
+        );
+        if (existsSync(synthTarget)) return finalizeClip('piper-tts-offline');
+      }
+    } catch {
+      // Fallback a SAPI5 local
     }
-  } catch {
-    // Fallback a Edge TTS / SAPI5 local
-  }
   }
 
-  synthesizeWithWindowsSapi(scriptPath, workDir, tag, outMp3Path);
-  if (!existsSync(outMp3Path)) {
+  synthesizeWithWindowsSapi(scriptPath, workDir, tag, synthTarget);
+  if (!existsSync(synthTarget)) {
     throw new Error(`No se pudo sintetizar pista de voz (${tag})`);
   }
-  return 'windows-sapi-es';
+  return finalizeClip('windows-sapi-es');
 }
 
 export function probeAudioDuration(audioPath: string): number {
@@ -2693,7 +2876,19 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     !/^(es-EC-LuisNeural|es-EC-AndreaNeural|auto|rotate)$/i.test(process.env.TTS_VOICE.trim())
       ? process.env.TTS_VOICE.trim()
       : undefined);
-  const selectedVoice = pickRotatedVideoVoice(input.slug, explicitVoiceLock);
+  const rvcConfig = resolveRezeRvcConfig();
+  const useRezeRvc = shouldUseRezeVoiceForVideo({
+    slug: input.slug,
+    title: input.title,
+    categoryLabel: input.categoryLabel,
+    badge: input.badge,
+    safeIncidentMode: input.safeIncidentMode,
+    explicitVoice: explicitVoiceLock,
+    rvcConfig,
+  });
+  const selectedVoice = useRezeRvc
+    ? VIDEO_VOICE_POOL[1]
+    : pickRotatedVideoVoice(input.slug, explicitVoiceLock);
   const voice = selectedVoice.edgeVoice;
   const videosDir = resolve(input.repoRoot, 'apps/pipeline/out/videos');
   const workDir = resolve(input.repoRoot, 'apps/pipeline/out/tmp-video', input.slug);
@@ -2719,16 +2914,39 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const combinedVoiceFile = resolve(workDir, 'voice.mp3');
   const assFile = resolve(workDir, 'subtitles.ass');
 
-  // 1. Sintetizar locución con rotación determinista por video (misma voz en cuerpo y cierre)
-  const usedVoiceLabel = await synthesizeSpeechClip(
-    bodyNarration,
-    voice,
-    workDir,
-    'body',
-    bodyAudioFile,
-    bodyTimingsFile,
-    { geminiVoice: selectedVoice.geminiVoice }
-  );
+  // 1. Sintetizar locución con rotación determinista + cadena vocal broadcast o adaptador Reze RVC (TV RCA)
+  let usedBaseVoiceLabel = '';
+  let rezeApplied = false;
+  if (useRezeRvc && rvcConfig) {
+    const bodyRawFile = resolve(workDir, 'body-raw-base.mp3');
+    usedBaseVoiceLabel = await synthesizeSpeechClip(
+      bodyNarration,
+      voice,
+      workDir,
+      'body',
+      bodyRawFile,
+      bodyTimingsFile,
+      { geminiVoice: selectedVoice.geminiVoice, skipEnhance: true }
+    );
+    const bodyRvcRaw = resolve(workDir, 'body-reze-raw.mp3');
+    if (convertSpeechWithRezeRvc({ inputAudioPath: bodyRawFile, outMp3Path: bodyRvcRaw, config: rvcConfig })) {
+      enhanceBroadcastVoiceMp3(bodyRvcRaw, bodyAudioFile, 'reze');
+      rezeApplied = true;
+    } else {
+      enhanceBroadcastVoiceMp3(bodyRawFile, bodyAudioFile, 'broadcast');
+    }
+  } else {
+    usedBaseVoiceLabel = await synthesizeSpeechClip(
+      bodyNarration,
+      voice,
+      workDir,
+      'body',
+      bodyAudioFile,
+      bodyTimingsFile,
+      { geminiVoice: selectedVoice.geminiVoice }
+    );
+  }
+  const usedVoiceLabel = rezeApplied ? `reze-rvc+${usedBaseVoiceLabel}` : usedBaseVoiceLabel;
   let bodyWordTimings = loadWordTimingsJson(bodyTimingsFile);
   if ((!bodyWordTimings || bodyWordTimings.length === 0) && process.env.GROQ_API_KEY?.trim()) {
     bodyWordTimings = await alignAudioWithGroqWhisper(bodyAudioFile, bodyNarration);
@@ -2737,29 +2955,48 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     }
   }
 
-  // 2. Generar o reutilizar cierre con exactamente el mismo motor + voz que el cuerpo
-  const engineKey = usedVoiceLabel.startsWith('piper')
+  // 2. Generar o reutilizar cierre con exactamente el mismo motor + timbre que el cuerpo
+  const engineKey = usedBaseVoiceLabel.startsWith('piper')
     ? 'piper'
-    : usedVoiceLabel.startsWith('edge')
+    : usedBaseVoiceLabel.startsWith('edge')
       ? 'edge'
       : 'gemini';
   const cachedOutroFile = resolve(
     outroCacheDir,
-    `outro-v5-cta-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
+    `outro-v6-cta-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
   );
   if (!existsSync(cachedOutroFile)) {
-    await synthesizeSpeechClip(
-      outroNarration,
-      voice,
-      workDir,
-      'outro',
-      cachedOutroFile,
-      undefined,
-      {
-        geminiVoice: selectedVoice.geminiVoice,
-        preferredEngine: engineKey,
+    if (rezeApplied && rvcConfig) {
+      const outroRawBase = resolve(workDir, 'outro-raw-base.mp3');
+      await synthesizeSpeechClip(
+        outroNarration,
+        voice,
+        workDir,
+        'outro',
+        outroRawBase,
+        undefined,
+        { geminiVoice: selectedVoice.geminiVoice, preferredEngine: engineKey, skipEnhance: true }
+      );
+      const outroRvcRaw = resolve(workDir, 'outro-reze-raw.mp3');
+      if (convertSpeechWithRezeRvc({ inputAudioPath: outroRawBase, outMp3Path: outroRvcRaw, config: rvcConfig })) {
+        enhanceBroadcastVoiceMp3(outroRvcRaw, cachedOutroFile, 'reze');
+      } else {
+        enhanceBroadcastVoiceMp3(outroRawBase, cachedOutroFile, 'broadcast');
       }
-    );
+    } else {
+      await synthesizeSpeechClip(
+        outroNarration,
+        voice,
+        workDir,
+        'outro',
+        cachedOutroFile,
+        undefined,
+        {
+          geminiVoice: selectedVoice.geminiVoice,
+          preferredEngine: engineKey,
+        }
+      );
+    }
   }
   copyFileSync(cachedOutroFile, outroWorkFile);
 
