@@ -1859,9 +1859,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-story.jpg",
     "id": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-13T18:53:57.870Z",
-    "updatedAt": "2026-12-13T18:53:57.870Z"
+    "updatedAt": "2026-12-13T18:54:38.783Z",
+    "postId": "1171535872400892",
+    "videoUrl": "https://www.facebook.com/reel/1171535872400892/",
+    "commentId": "1171535872400892_1183386444023243"
   }
 ]

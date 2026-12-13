@@ -34,7 +34,10 @@ mapLat: -2.8869473
 mapLon: -78.9625723
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-map.webp
 imageCredit: "Mapa sectorial: Quinta Chica Baja, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Universo"
+facebookVideoUrl: https://www.facebook.com/reel/1171535872400892/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca.mp4
+videoPublished: true
+fbPostId: "1171535872400892"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca.mp3
 tags:
   - cuenca
