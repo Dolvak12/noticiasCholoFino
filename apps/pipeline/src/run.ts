@@ -630,6 +630,12 @@ async function main() {
             secondaryPhotoPath: visuals.secondaryPhotoPath,
             tertiaryPhotoPath: visuals.tertiaryPhotoPath,
             extraPhotoPaths: visuals.extraPhotoPaths,
+            ...(typeof visuals.mapLat === 'number' && typeof visuals.mapLon === 'number'
+              ? { mapLat: visuals.mapLat, mapLon: visuals.mapLon }
+              : {}),
+            ...(visuals.mapImageRelativePath
+              ? { mapImagePath: resolve(WEB_PUBLIC_DIR, visuals.mapImageRelativePath.replace(/^\/+/, '')) }
+              : {}),
             featuredPerson: visuals.featuredPerson,
             locationLabel: visuals.locationLabel,
             allowThematicBroll: visuals.allowThematicBroll,

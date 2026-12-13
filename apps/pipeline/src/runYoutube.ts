@@ -157,7 +157,7 @@ REGLAS ESTRICTAS:
   "fbCaption": "Resumen breve para Facebook con 2 o 3 emojis contextuales acordes al hecho (sin URLs ni hashtags)",
   "videoScript": {
     "hook": "Frase de gancho informativa sin emojis",
-    "narration": "Guion breve SIN emojis cerrando con: Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.",
+    "narration": "Guion breve SIN emojis cerrando con: Para más noticias, visita nuestra página web cholofino.com.",
     "visualQueries": ["ecuador news", "quito street"]
   },
   "videoChapters": [
@@ -289,6 +289,12 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       secondaryPhotoPath: visuals.secondaryPhotoPath,
       tertiaryPhotoPath: visuals.tertiaryPhotoPath,
       extraPhotoPaths: visuals.extraPhotoPaths,
+      ...(typeof visuals.mapLat === 'number' && typeof visuals.mapLon === 'number'
+        ? { mapLat: visuals.mapLat, mapLon: visuals.mapLon }
+        : {}),
+      ...(visuals.mapImageRelativePath
+        ? { mapImagePath: resolve(WEB_PUBLIC_DIR, visuals.mapImageRelativePath.replace(/^\/+/, '')) }
+        : {}),
       featuredPerson: visuals.featuredPerson,
       locationLabel: visuals.locationLabel,
       allowThematicBroll: visuals.allowThematicBroll,

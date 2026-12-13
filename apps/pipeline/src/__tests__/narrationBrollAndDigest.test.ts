@@ -37,7 +37,7 @@ describe('PR #52 · Variedad narrativa en Reels, filtro B-roll, digest moderno y
     // No repite "Suspenden el servicio de agua en diez barrios del sur" dos veces al inicio
     const occurrences = narration.match(/suspenden el servicio de agua/gi) || [];
     assert.equal(occurrences.length, 1);
-    assert.ok(narration.endsWith('visita nuestra página web.'));
+    assert.ok(narration.endsWith('página web cholofino.com.'));
   });
 
   it('isOffTopicStockCandidate bloquea grúas/construcción en notas sociales y bloquea megaciudades extranjeras siempre', () => {

@@ -665,7 +665,7 @@ export function isSafeIncidentMapOnlyStory(
 }
 
 const SPATIAL_MAP_WORTHY_RE =
-  /\b(via|vias|carretera|derrumbe|inund\w*|lluvia\w*|rio|rios|puente|cierre|choque\w*|accidente\w*|molleturo|desbord\w*|incendio\w*|deslizamiento\w*|socav\w*|corte de agua|corte de luz|apagon\w*|obra vial|repaviment\w*|bacheo|tranvia|desvio\w*|trafico|congestion)\b/i;
+  /\b(via|vias|carretera|derrumbe|inund\w*|lluvia\w*|rio|rios|puente|cierre|choque\w*|accidente\w*|molleturo|desbord\w*|incendio\w*|deslizamiento\w*|socav\w*|corte de agua|corte de luz|apagon\w*|obra vial|repaviment\w*|bacheo|tranvia|desvio\w*|trafico|congestion|subestaci[oó]n\w*|mantenimiento\s+(?:el[eé]ctric\w*|vial|hidr\w*|de\s+redes)|red\s+el[eé]ctrica|intercambiador)\b/i;
 
 /**
  * Returns true only for stories with concrete spatial/infrastructure context
@@ -1037,7 +1037,7 @@ export async function resolveVisualsForArticle(input: {
     );
   const useSatelliteMap =
     allowMapVisual &&
-    /\b(via|vias|carretera|derrumbe|inund\w*|lluvia\w*|rio|rios|puente|cierre|choque\w*|accidente\w*|molleturo|desbord\w*|incendio\w*|deslizamiento\w*|socav\w*|corte de agua)\b/i.test(
+    /\b(via|vias|carretera|derrumbe|inund\w*|lluvia\w*|rio|rios|puente|cierre|choque\w*|accidente\w*|molleturo|desbord\w*|incendio\w*|deslizamiento\w*|socav\w*|corte de agua|subestacion\w*|electric\w*|mantenimiento|intercambiador|ordonez lasso)\b/i.test(
       satHaystack
     );
 

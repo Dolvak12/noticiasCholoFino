@@ -636,6 +636,7 @@ export async function renderNewsReelEditorialLite(input: {
     imagePath: string;
     videoPath?: string;
     videoStartSec?: number;
+    videoDurationSec?: number;
     startSec: number;
     endSec: number;
     durationSec: number;
@@ -650,6 +651,7 @@ export async function renderNewsReelEditorialLite(input: {
       imagePath: s.imagePath,
       videoPath: s.videoPath,
       videoStartSec: s.videoStartSec,
+      videoDurationSec: s.videoDurationSec,
       startSec: Number(cursorSec.toFixed(3)),
       endSec: Number((cursorSec + dur).toFixed(3)),
       durationSec: dur,
@@ -798,13 +800,19 @@ export async function renderNewsReelEditorialLite(input: {
     fonts,
   });
 
-  // 3. Una sola cifra grande (si aplica)
+  const hasOutroCtaWindow =
+    typeof props.outroStartSec === 'number' && props.outroStartSec < totalDurationSec - 0.8;
+  const maxPreOutroSec = hasOutroCtaWindow
+    ? Math.max(1.2, props.outroStartSec! - 0.14)
+    : totalDurationSec - 0.2;
+
+  // 3. Una sola cifra grande (si aplica, siempre cerrando antes del CTA final)
   const bigNumScene = scenePlacements.find((s) => Boolean(s.bigNumber));
   const parsedBig = bigNumScene?.bigNumber
     ? parseEditorialBigNumber(bigNumScene.bigNumber, bigNumScene.bigNumberLabel)
     : null;
   let bigNumInfo: { file: string; startSec: number; endSec: number } | null = null;
-  if (bigNumScene && parsedBig) {
+  if (bigNumScene && parsedBig && bigNumScene.startSec < maxPreOutroSec - 0.8) {
     const bigNumPath = resolve(workDir, 'ed_bignum.png');
     const formattedNum =
       parsedBig.decimals > 0
@@ -878,14 +886,16 @@ export async function renderNewsReelEditorialLite(input: {
       420
     );
     const bnStart = Number((bigNumScene.startSec + 0.08).toFixed(3));
-    const bnEnd = Number(Math.max(bnStart + 1.0, bigNumScene.endSec - 0.15).toFixed(3));
+    const bnEnd = Number(
+      Math.max(bnStart + 0.9, Math.min(bigNumScene.endSec - 0.15, maxPreOutroSec)).toFixed(3)
+    );
     bigNumInfo = { file: 'ed_bignum.png', startSec: bnStart, endSec: bnEnd };
   }
 
-  // 4. Rótulo inferior limpio con barra roja (si aplica)
+  // 4. Rótulo inferior limpio con barra roja (si aplica, nunca chocando con el CTA de cierre)
   const ltScene = scenePlacements.find((s) => Boolean(s.lowerThird));
   let lowerThirdInfo: { file: string; startSec: number; endSec: number } | null = null;
-  if (ltScene?.lowerThird) {
+  if (ltScene?.lowerThird && ltScene.startSec < maxPreOutroSec - 0.8) {
     const ltPath = resolve(workDir, 'ed_lowerthird.png');
     const ltName = cleanEditorialText(ltScene.lowerThird.name).slice(0, 76);
     const ltRole = cleanEditorialText(ltScene.lowerThird.role).slice(0, 110);
@@ -974,28 +984,32 @@ export async function renderNewsReelEditorialLite(input: {
       185
     );
     const ltStart = Number((ltScene.startSec + 0.15).toFixed(3));
-    const ltEnd = Number(Math.max(ltStart + 1.0, ltScene.endSec - 0.2).toFixed(3));
+    const ltEnd = Number(
+      Math.max(ltStart + 0.8, Math.min(ltScene.endSec - 0.2, maxPreOutroSec)).toFixed(3)
+    );
     lowerThirdInfo = { file: 'ed_lowerthird.png', startSec: ltStart, endSec: ltEnd };
   }
 
-  // 4b. Tarjeta final CTA hacia cholofino.com durante el cierre hablado
-  let outroCtaInfo: { file: string; startSec: number; endSec: number } | null = null;
+  // 4b. Tarjeta final CTA con revelado horizontal + paralaje en 2 planos hacia cholofino.com
+  let outroCtaInfo: { file: string; subFile: string; startSec: number; endSec: number } | null = null;
   if (typeof props.outroStartSec === 'number' && props.outroStartSec < totalDurationSec - 0.8) {
     const ctaPath = resolve(workDir, 'ed_outro_cta.png');
+    const ctaSubPath = resolve(workDir, 'ed_outro_cta_sub.png');
     await renderOutfitSvgToPng(
       {
         type: 'div',
         props: {
           style: {
             width: '860px',
-            height: '130px',
+            height: '106px',
             display: 'flex',
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: 'rgba(10, 12, 18, 0.88)',
+            backgroundColor: 'rgba(10, 12, 18, 0.90)',
+            borderLeft: `8px solid ${RED_ACCENT}`,
             borderRadius: '12px',
-            padding: '18px 24px',
-            gap: '18px',
+            padding: '14px 22px',
+            gap: '16px',
             fontFamily: 'Outfit',
           },
           children: [
@@ -1005,10 +1019,10 @@ export async function renderNewsReelEditorialLite(input: {
                 style: {
                   backgroundColor: RED_ACCENT,
                   color: '#FFFFFF',
-                  fontSize: '24px',
+                  fontSize: '22px',
                   fontWeight: 900,
                   letterSpacing: '0.06em',
-                  padding: '12px 18px',
+                  padding: '10px 16px',
                   borderRadius: '8px',
                   flexShrink: 0,
                 },
@@ -1021,26 +1035,26 @@ export async function renderNewsReelEditorialLite(input: {
                 style: {
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '3px',
+                  gap: '2px',
                 },
                 children: [
                   {
                     type: 'div',
                     props: {
                       style: {
-                        fontSize: '26px',
+                        fontSize: '25px',
                         fontWeight: 900,
                         color: '#FFFFFF',
                         lineHeight: 1.12,
                       },
-                      children: 'Lee la nota completa en nuestra web',
+                      children: 'Para más noticias, visita nuestra web',
                     },
                   },
                   {
                     type: 'div',
                     props: {
                       style: {
-                        fontSize: '20px',
+                        fontSize: '19px',
                         fontWeight: 400,
                         color: '#D1D5DB',
                       },
@@ -1056,10 +1070,95 @@ export async function renderNewsReelEditorialLite(input: {
       ctaPath,
       fonts,
       860,
-      130
+      106
+    );
+    await renderOutfitSvgToPng(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '860px',
+            height: '44px',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            backgroundColor: 'rgba(220, 38, 38, 0.94)',
+            borderRadius: '8px',
+            padding: '0 24px',
+            boxSizing: 'border-box',
+            fontFamily: 'Outfit',
+          },
+          children: [
+            {
+              type: 'div',
+              props: {
+                style: {
+                  fontSize: '17px',
+                  fontWeight: 900,
+                  letterSpacing: '0.09em',
+                  color: '#FFFFFF',
+                },
+                children: 'VISITA NUESTRA PÁGINA WEB · CHOLOFINO.COM',
+              },
+            },
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: '8px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '17px',
+                        fontWeight: 900,
+                        letterSpacing: '0.06em',
+                        color: '#FDE68A',
+                      },
+                      children: 'VER NOTAS',
+                    },
+                  },
+                  {
+                    type: 'svg',
+                    props: {
+                      width: 18,
+                      height: 18,
+                      viewBox: '0 0 24 24',
+                      fill: 'none',
+                      children: [
+                        {
+                          type: 'path',
+                          props: {
+                            d: 'M5 12h14M13 5l7 7-7 7',
+                            stroke: '#FDE68A',
+                            strokeWidth: 3,
+                            strokeLinecap: 'round',
+                            strokeLinejoin: 'round',
+                          },
+                        },
+                      ],
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      ctaSubPath,
+      fonts,
+      860,
+      44
     );
     outroCtaInfo = {
       file: 'ed_outro_cta.png',
+      subFile: 'ed_outro_cta_sub.png',
       startSec: Number(Math.max(0.5, props.outroStartSec).toFixed(3)),
       endSec: Number(totalDurationSec.toFixed(3)),
     };
@@ -1165,24 +1264,39 @@ export async function renderNewsReelEditorialLite(input: {
     const renderDur = isLast ? s.durationSec : Number((s.durationSec + xf).toFixed(3));
     if (s.videoPath && existsSync(s.videoPath)) {
       const startSec = Math.max(0, Number((s.videoStartSec ?? 0).toFixed(2)));
-      const feedLimit = Number((startSec + renderDur + 1.0).toFixed(3));
-      ffmpegInputs.push('-stream_loop', '-1', '-t', feedLimit.toFixed(3), '-i', s.videoPath);
-      filterChains.push(
-        `[${i}:v]trim=start=${startSec.toFixed(2)}:duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=${fps},format=yuv420p,settb=AVTB[s${i}]`
-      );
+      const hasKnownDur =
+        typeof s.videoDurationSec === 'number' && Number.isFinite(s.videoDurationSec);
+      const fitsWithoutLoop = hasKnownDur && startSec + renderDur <= s.videoDurationSec! + 0.08;
+      if (fitsWithoutLoop) {
+        const readDur = Number((renderDur + 0.25).toFixed(3));
+        ffmpegInputs.push('-ss', startSec.toFixed(2), '-t', readDur.toFixed(3), '-i', s.videoPath);
+        filterChains.push(
+          `[${i}:v]trim=duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=${fps},format=yuv420p,settb=AVTB[s${i}]`
+        );
+      } else {
+        const feedLimit = Number((startSec + renderDur + 1.0).toFixed(3));
+        ffmpegInputs.push('-stream_loop', '-1', '-t', feedLimit.toFixed(3), '-i', s.videoPath);
+        filterChains.push(
+          `[${i}:v]trim=start=${startSec.toFixed(2)}:duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=${fps},format=yuv420p,settb=AVTB[s${i}]`
+        );
+      }
       continue;
     }
 
     const frames = Math.max(12, Math.round(renderDur * fps));
     const denom = Math.max(1, frames - 1);
-    const zExpr =
-      i % 2 === 0
+    const zExpr = isLast
+      ? `min(1.09,1.045+0.045*on/${denom})`
+      : i % 2 === 0
         ? `min(1.065,1+0.065*on/${denom})`
         : `max(1.0,1.065-0.065*on/${denom})`;
+    const xExpr = isLast
+      ? `(iw-iw/zoom)/2-((iw-iw/zoom)/2)*0.7*(on/${denom}*2-1)`
+      : 'iw/2-(iw/zoom/2)';
 
     ffmpegInputs.push('-i', s.imagePath);
     filterChains.push(
-      `[${i}:v]zoompan=z='${zExpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[s${i}]`
+      `[${i}:v]zoompan=z='${zExpr}':x='${xExpr}':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[s${i}]`
     );
   }
 
@@ -1244,12 +1358,28 @@ export async function renderNewsReelEditorialLite(input: {
   currentLabel = 'v_cap';
 
   if (outroCtaInfo) {
+    const st = outroCtaInfo.startSec;
+    const end = outroCtaInfo.endSec;
+    const rem = Math.max(0.45, end - st - 0.55).toFixed(3);
+    const stStr = st.toFixed(3);
+    const endStr = end.toFixed(3);
+
     const ctaIdx = nextInputIdx++;
-    ffmpegInputs.push('-i', outroCtaInfo.file);
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroCtaInfo.file);
     filterChains.push(
-      `[${currentLabel}][${ctaIdx}:v]overlay=60:1360:eof_action=repeat:enable='between(t,${outroCtaInfo.startSec.toFixed(3)},${outroCtaInfo.endSec.toFixed(3)})'[v_cta]`
+      `[${currentLabel}][${ctaIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.55)\\,68+1012*(1-(t-${stStr})/0.55)*(1-(t-${stStr})/0.55)\\,68-14*(t-${stStr}-0.55)/${rem})':y=1344:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_cta]`
     );
     currentLabel = 'v_cta';
+
+    const st2 = Math.min(end - 0.35, st + 0.12);
+    const st2Str = st2.toFixed(3);
+    const rem2 = Math.max(0.4, end - st2 - 0.58).toFixed(3);
+    const ctaSubIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroCtaInfo.subFile);
+    filterChains.push(
+      `[${currentLabel}][${ctaSubIdx}:v]overlay=x='if(lt(t-${st2Str}\\,0.58)\\,84+1056*(1-(t-${st2Str})/0.58)*(1-(t-${st2Str})/0.58)\\,84-30*(t-${st2Str}-0.58)/${rem2})':y=1456:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'[v_ctasub]`
+    );
+    currentLabel = 'v_ctasub';
   }
 
   const progIdx = nextInputIdx++;

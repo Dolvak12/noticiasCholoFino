@@ -25,7 +25,7 @@ import {
   extractSpecificEcuadorLocation,
 } from './visualResolver.js';
 import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
-import { generateIncidentEditorialIllustration } from './aiEditorialImageGenerator.js';
+import { generateIncidentEditorialIllustration, renderEditorialFactsInfogramScene } from './aiEditorialImageGenerator.js';
 import {
   buildNewsReelProps,
   mixVoiceAndBedToMp3,
@@ -108,13 +108,13 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 }
 
 export const CHOLOFINO_OUTRO_TEXT =
-  'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.';
+  'Para más noticias, visita nuestra página web cholofino.com.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
-  'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.',
-  'Esto fue Cholofino Noticias Cuenca. Para ver más de esta y otras noticias, ve a nuestra página web.',
-  'Cholofino Noticias Cuenca. Si quieres leer más de esta y otras noticias locales, entra a nuestra página web.',
-  'Sigue informado con Cholofino Noticias. Mira los detalles de esta y otras noticias en nuestra página web.',
+  'Para más noticias, visita nuestra página web cholofino.com.',
+  'Esto fue Cholofino Noticias Cuenca. Para más detalles, visita nuestra página web cholofino.com.',
+  'Si quieres seguir la cobertura de Cuenca y el Austro, visita nuestra página web cholofino.com.',
+  'Infórmate con más reportes y alertas locales en nuestra página web cholofino.com.',
 ] as const;
 
 export interface RotatedVideoVoice {
@@ -300,6 +300,9 @@ export interface VideoGenerateInput {
   secondaryPhotoPath: string;
   tertiaryPhotoPath?: string;
   extraPhotoPaths?: string[];
+  mapLat?: number;
+  mapLon?: number;
+  mapImagePath?: string;
   featuredPerson?: string;
   locationLabel?: string;
   entityLabel?: string;
@@ -895,6 +898,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   writeFileSync(outAssPath, header + lines.join('\n') + '\n', 'utf-8');
 }
 
+function toTtsSpokenText(cleanText: string): string {
+  return cleanText.replace(/\bcholofino\.com\b/gi, 'cholo fino punto com');
+}
+
 async function synthesizeWithGeminiTts(
   pureText: string,
   voiceName: string,
@@ -904,7 +911,7 @@ async function synthesizeWithGeminiTts(
   geminiVoiceOverride?: string
 ): Promise<boolean> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const cleanText = cleanNarrationForTts(pureText);
+  const cleanText = toTtsSpokenText(cleanNarrationForTts(pureText));
   if (!apiKey || !cleanText) return false;
 
   const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'];
@@ -1032,12 +1039,13 @@ export async function synthesizeSpeechClip(
 ): Promise<string> {
   const scriptPath = resolve(workDir, `${tag}.txt`);
   const cleanText = cleanNarrationForTts(text);
-  writeFileSync(scriptPath, cleanText, 'utf-8');
+  const spokenText = toTtsSpokenText(cleanText);
+  writeFileSync(scriptPath, spokenText, 'utf-8');
 
   // 1. Gemini TTS (omitido si el cuerpo ya usó otro motor offline para no cambiar de locutor)
   if (!opts?.preferredEngine || opts.preferredEngine === 'gemini') {
     const okGemini = await synthesizeWithGeminiTts(
-      cleanText,
+      spokenText,
       voice,
       workDir,
       tag,
@@ -2734,7 +2742,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   const cachedOutroFile = resolve(
     outroCacheDir,
-    `outro-v4-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
+    `outro-v4-cta-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
   );
   if (!existsSync(cachedOutroFile)) {
     await synthesizeSpeechClip(
@@ -2946,7 +2954,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     );
 
   const resolveThematicBrollClips = async (targetSceneDurSec: number) => {
-    const out: Array<{ path: string; startSec: number }> = [];
+    const out: Array<{ path: string; startSec: number; durationSec?: number }> = [];
     const hasPexels = Boolean(process.env.PEXELS_API_KEY?.trim());
     const hasPixabay = Boolean(process.env.PIXABAY_API_KEY?.trim());
     if (input.enableBrollVideo === false) {
@@ -2956,6 +2964,17 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const strictNoFaces = Boolean(input.safeIncidentMode);
     const useContextualSafeQueries =
       strictNoFaces || isCivicOrPoliticalStory || Boolean(input.featuredPerson);
+
+    const timeHaystack = `${input.title} ${input.hook} ${input.narration.slice(0, 260)}`
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const isExplicitlyNight =
+      /\b(noche|madrugada|nocturn|velada|anoche|0[0-5]:\d{2}|2[0-3]:\d{2})\b/i.test(timeHaystack);
+    const preferDaytime =
+      !isExplicitlyNight &&
+      /\b(0?[6-9]:\d{2}|1[0-7]:\d{2}|ma[nñ]ana|diurn|jornada|mantenimiento|escuela|clases|colegio|tramite|municipio|obra)\b/i.test(
+        timeHaystack
+      );
 
     const safeContextualQueries = useContextualSafeQueries
       ? buildSafeContextualBrollQueries({
@@ -2979,17 +2998,18 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         }).stockQueries;
     const queryCandidates = Array.from(
       new Set(
-        [
-          ...safeContextualQueries,
-          ...(useContextualSafeQueries ? [] : input.visualQueries || []),
-          ...fallbackSmartQueries,
-        ].filter(Boolean)
+        (useContextualSafeQueries
+          ? safeContextualQueries
+          : (input.visualQueries || []).length > 0
+            ? input.visualQueries || []
+            : fallbackSmartQueries
+        ).filter(Boolean)
       )
     );
     const seenBrollKeys = loadUsedBrollKeys(input.repoRoot);
     const recordedClips: Array<{ keys: string[]; slug: string; tags?: string }> = [];
 
-    // 0. Priorizar clips reales propios de Cuenca (alojados en R2) antes que stock extranjero
+    // 0. Priorizar máximo 1 clip real propio de Cuenca aprobado por Vision (para no agotar ni repetir tomas nocturnas)
     try {
       const localCuencaClips = await selectCuencaLocalBrollClips({
         title: input.title,
@@ -2998,7 +3018,13 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         slug: input.slug,
         repoRoot: input.repoRoot,
         excludeKeys: seenBrollKeys,
-        maxClips: Math.min(2, MAX_EDITORIAL_BROLL_CLIPS),
+        maxClips: 1,
+        articleLat: input.mapLat,
+        articleLon: input.mapLon,
+        strictRelevance: true,
+        minDurationSec: 4.2,
+        preferDaytime,
+        excludeCloseFaces: strictNoFaces,
       });
       for (const localClip of localCuencaClips) {
         if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
@@ -3012,7 +3038,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         );
         const destBrollPath = resolve(workDir, `cuenca_broll_${out.length + 1}.mp4`);
         copyFileSync(localClip.path, destBrollPath);
-        out.push({ path: destBrollPath, startSec });
+        out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });
         console.log(
           `[Video B-Roll] Clip propio Cuenca (${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
         );
@@ -3047,7 +3073,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         for (const k of clipKeys) seenBrollKeys.add(k);
         recordedClips.push({ keys: clipKeys, slug: input.slug, tags: clip.tags });
         const startSec = computeBrollStartOffset(clip.duration, targetSceneDurSec, input.slug, slotIndex);
-        out.push({ path: clip.path, startSec });
+        out.push({ path: clip.path, startSec, durationSec: clip.duration });
         console.log(
           `[Video B-Roll] Clip ${out.length} verificado (${clip.duration}s, inicio ${startSec}s): ${clip.tags}`
         );
@@ -3080,15 +3106,42 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const scenePhotos: string[] = [];
     for (let idx = 0; idx < chosenSources.length; idx++) {
       const srcPath = chosenSources[idx]!;
-      const dstPath = resolve(workDir, `remotion_scene_${idx}.jpg`);
+      const isMapSource = /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPath);
+      const dstPath = resolve(
+        workDir,
+        isMapSource && idx > 0 ? `remotion_scene_map_${idx}.jpg` : `remotion_scene_${idx}.jpg`
+      );
       const cropHeader =
-        Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPath);
+        Boolean(input.safeIncidentMode) || isMapSource;
       await prepareSceneImageForRemotion({
         sourcePath: srcPath,
         outPath: dstPath,
         cropTopMapHeader: cropHeader,
       });
       scenePhotos.push(dstPath);
+    }
+
+    // Asegurar inclusión del mapa híbrido HD cuando existe y aún no está en las escenas del video
+    const candidateVideoMap9x16 = resolve(input.repoRoot, 'apps/pipeline/out/tmp-visuals', `${input.slug}-map-9x16.jpg`);
+    const explicitMapSrc =
+      existsSync(candidateVideoMap9x16)
+        ? candidateVideoMap9x16
+        : input.mapImagePath && existsSync(input.mapImagePath)
+          ? input.mapImagePath
+          : undefined;
+    const alreadyHasMapInChosen = chosenSources.some((p) => /(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
+    if (explicitMapSrc && !alreadyHasMapInChosen && scenePhotos.length < 6) {
+      try {
+        const mapSceneDst = resolve(workDir, 'remotion_scene_map.jpg');
+        await prepareSceneImageForRemotion({
+          sourcePath: explicitMapSrc,
+          outPath: mapSceneDst,
+          cropTopMapHeader: true,
+        });
+        scenePhotos.splice(Math.min(1, scenePhotos.length), 0, mapSceneDst);
+      } catch (err) {
+        console.warn('[Video Mapa] Omitida escena de mapa sectorial:', (err as Error).message);
+      }
     }
 
     // Escena independiente de reconstrucción esquemática (si aplica robo, homicidio, choque o allanamiento),
@@ -3122,6 +3175,27 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
       } catch (err) {
         console.warn('[Video Diagrama] Omitida escena esquemática:', (err as Error).message);
+      }
+    }
+
+    // Escena infográfica editorial independiente con puntos clave ("DATOS CLAVE" / "CLAVES DEL CASO")
+    if (scenePhotos.length < 6 && input.keyPoints.filter((k) => k.trim().length >= 10).length >= 2) {
+      try {
+        const factsCardPath = resolve(workDir, 'editorial_facts_card.jpg');
+        const factsOk = await renderEditorialFactsInfogramScene({
+          outPath: factsCardPath,
+          badge: input.badge,
+          title: input.title,
+          locationLabel: input.locationLabel || displayLocation,
+          keyPoints: input.keyPoints,
+          isUrgent: Boolean(input.safeIncidentMode),
+          fonts,
+        });
+        if (factsOk) {
+          scenePhotos.splice(Math.min(scenePhotos.length, 3), 0, factsCardPath);
+        }
+      } catch (err) {
+        console.warn('[Video Infograma] Omitida tarjeta de datos clave:', (err as Error).message);
       }
     }
 
@@ -3785,8 +3859,8 @@ export async function generateArticleAudioMp3(input: {
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  const baseBody = truncateAtSentenceBoundary(`${input.title}. ${input.summary}. ${input.bodyText}`, 1100);
-  const script = `${baseBody} Esto fue Cholofino Noticias Cuenca.`.replace(/\.\s*\./g, '.');
+  const baseBody = truncateAtSentenceBoundary(`${input.title}. ${input.summary}. ${input.bodyText}`, 1060);
+  const script = `${baseBody} Para más noticias, visita nuestra página web cholofino.com.`.replace(/\.\s*\./g, '.');
   const voice = input.voice?.trim() || process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
   const outMp3Path = resolve(audioDir, `${input.slug}.mp3`);
 

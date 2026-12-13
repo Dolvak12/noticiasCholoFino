@@ -470,6 +470,40 @@ async function fetchEsriSatelliteTile(
   }
 }
 
+async function fetchSatelliteLabelOverlayTile(
+  source: 'esri_roads' | 'esri_places',
+  zoom: number,
+  x: number,
+  y: number,
+  cacheDir = getOsmTileCacheDir()
+): Promise<Buffer | null> {
+  const cacheKey = `${source}_${zoom}_${x}_${y}`;
+  const cached = readCachedTile(cacheDir, cacheKey);
+  if (cached) return cached;
+
+  const url =
+    source === 'esri_roads'
+      ? `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/${zoom}/${y}/${x}`
+      : `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${zoom}/${y}/${x}`;
+
+  try {
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(5500),
+      headers: {
+        'User-Agent': BOT_USER_AGENT,
+        Accept: 'image/png',
+      },
+    });
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.byteLength <= 200) return null;
+    writeCachedTile(cacheDir, cacheKey, buf);
+    return buf;
+  } catch {
+    return null;
+  }
+}
+
 function resolveSmartMapZoom(cleanQuery: string): number {
   const norm = cleanQuery
     .toLowerCase()
@@ -571,7 +605,8 @@ export function buildSharpPinSvg(
   height: number,
   pinX: number,
   pinY: number,
-  scale = 1
+  scale = 1,
+  pinLabel?: string
 ): Buffer {
   const outerR = Math.round(78 * scale);
   const midR = Math.round(44 * scale);
@@ -580,6 +615,18 @@ export function buildSharpPinSvg(
   const strokeDot = Math.max(3, Math.round(4 * scale));
   const crossInner = Math.round(24 * scale);
   const crossOuter = Math.round(62 * scale);
+
+  const cleanLabel = pinLabel ? pinLabel.replace(/\s+/g, ' ').trim().slice(0, 42) : '';
+  let labelOverlayXml = '';
+  if (cleanLabel) {
+    const pillW = Math.min(width - 80, Math.max(240, cleanLabel.length * 16 + 52));
+    const pillX = Math.max(40, Math.min(width - pillW - 40, Math.round(pinX - pillW / 2)));
+    const pillY = Math.min(height - 96, pinY + outerR + 16);
+    const pillCenterX = pillX + Math.round(pillW / 2);
+    labelOverlayXml =
+      `<rect x="${pillX}" y="${pillY}" width="${pillW}" height="48" rx="12" fill="#0B1120" fill-opacity="0.92" stroke="#F87171" stroke-width="2.5"/>` +
+      `<text x="${pillCenterX}" y="${pillY + 32}" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">${escapeXml(cleanLabel)}</text>`;
+  }
 
   return Buffer.from(
     `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
@@ -590,6 +637,7 @@ export function buildSharpPinSvg(
       <line x1="${pinX}" y1="${pinY - crossOuter}" x2="${pinX}" y2="${pinY - crossInner}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.72"/>
       <line x1="${pinX}" y1="${pinY + crossInner}" x2="${pinX}" y2="${pinY + crossOuter}" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.72"/>
       <circle cx="${pinX}" cy="${pinY}" r="${dotR}" fill="#DC2626" stroke="#FFFFFF" stroke-width="${strokeDot}"/>
+      ${labelOverlayXml}
     </svg>`
   );
 }
@@ -675,9 +723,32 @@ export async function generateCuencaOsmMap(input: {
     }
 
     if (tileBuffers.length === 0 || tileBuffers.some((b) => !b)) return null;
-    void chosenZoom;
 
-    const mapAttribution = usedSatellite ? '© Esri · World Imagery' : '© OpenStreetMap';
+    const tileCacheDir = getOsmTileCacheDir(input.repoRoot);
+    let labelComposites: Array<{ input: Buffer; left: number; top: number }> = [];
+    if (usedSatellite) {
+      const roadAndLabelLayers = await Promise.all(
+        tileCoords.map(async (c) => {
+          const left = (c.dx + HD_GRID_HALF_X) * TILE_PX;
+          const top = (c.dy + HD_GRID_HALF_Y) * TILE_PX;
+          const [roads, places] = await Promise.all([
+            fetchSatelliteLabelOverlayTile('esri_roads', chosenZoom, c.x, c.y, tileCacheDir),
+            fetchSatelliteLabelOverlayTile('esri_places', chosenZoom, c.x, c.y, tileCacheDir),
+          ]);
+          const items: Array<{ input: Buffer; left: number; top: number }> = [];
+          if (roads) items.push({ input: roads, left, top });
+          if (places) items.push({ input: places, left, top });
+          return items;
+        })
+      );
+      labelComposites = roadAndLabelLayers.flat();
+    }
+
+    const mapAttribution = usedSatellite
+      ? labelComposites.length > 0
+        ? '© Esri · World Imagery · Hybrid'
+        : '© Esri · World Imagery'
+      : '© OpenStreetMap';
     const composites = tileCoords.map((c, idx) => ({
       input: tileBuffers[idx] as Buffer,
       left: (c.dx + HD_GRID_HALF_X) * TILE_PX,
@@ -687,7 +758,7 @@ export async function generateCuencaOsmMap(input: {
     const pinX = Math.round((xFloat - (centerTileX - HD_GRID_HALF_X)) * TILE_PX);
     const pinY = Math.round((yFloat - (centerTileY - HD_GRID_HALF_Y)) * TILE_PX);
 
-    const compositedMosaicBuf = await sharp({
+    const baseMosaicBuf = await sharp({
       create: {
         width: HD_GRID_W,
         height: HD_GRID_H,
@@ -696,9 +767,14 @@ export async function generateCuencaOsmMap(input: {
       },
     })
       .composite(composites)
-      .modulate({ brightness: 0.92, saturation: 0.96 })
+      .modulate({ brightness: 0.9, saturation: 0.95 })
       .png()
       .toBuffer();
+
+    const compositedMosaicBuf =
+      labelComposites.length > 0
+        ? await sharp(baseMosaicBuf).composite(labelComposites).png().toBuffer()
+        : baseMosaicBuf;
 
     const outNewsDir = resolve(input.webPublicDir, 'images/news');
     const tempVisualDir = resolve(input.repoRoot, 'apps/pipeline/out/tmp-visuals');
@@ -731,7 +807,11 @@ export async function generateCuencaOsmMap(input: {
       .toBuffer();
     await sharp(vidBase)
       .composite([
-        { input: buildSharpPinSvg(1240, 2200, vidCrop.pinInCropX, vidCrop.pinInCropY, 1.35), left: 0, top: 0 },
+        {
+          input: buildSharpPinSvg(1240, 2200, vidCrop.pinInCropX, vidCrop.pinInCropY, 1.35, shortLabel),
+          left: 0,
+          top: 0,
+        },
         { input: buildFramedBadgeOverlay(1240, 2200, shortLabel, 100, mapAttribution, false), left: 0, top: 0 },
       ])
       .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })

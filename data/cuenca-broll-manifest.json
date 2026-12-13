@@ -6,19 +6,19 @@
     "durationSec": 5.2,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "Centro Histórico / Bici Pública EMOV",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "emov",
-      "movilidad",
+      "peatones",
       "centro historico",
-      "calle",
-      "cuenca",
+      "alumbrado",
       "trafico",
-      "transporte",
-      "ciudad",
-      "actualidad"
+      "calle colonial"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "good",
+    "hasCloseFaces": true,
+    "description": "Peatones caminando por una vereda colonial iluminada de noche en el centro de la ciudad."
   },
   {
     "id": "cuenca-vid-20261211_193917",
@@ -27,19 +27,18 @@
     "durationSec": 3.24,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "Centro Histórico / Bici Pública EMOV",
+    "neighborhood": "Parque Calderón",
     "topics": [
-      "emov",
-      "movilidad",
+      "parque calderon",
       "centro historico",
-      "calle",
-      "cuenca",
-      "trafico",
-      "transporte",
-      "ciudad",
-      "actualidad"
+      "alumbrado",
+      "peatones",
+      "arboles"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Primer plano nocturno del tronco de un árbol en un parque urbano con vegetación oscura y poca visibilidad."
   },
   {
     "id": "cuenca-vid-20261211_193953",
@@ -48,19 +47,18 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "Centro Histórico / Bici Pública EMOV",
+    "neighborhood": "Parque Calderón",
     "topics": [
-      "emov",
-      "movilidad",
+      "peatones",
       "centro historico",
-      "calle",
-      "cuenca",
-      "trafico",
-      "transporte",
-      "ciudad",
-      "actualidad"
+      "alumbrado",
+      "parque"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "good",
+    "hasCloseFaces": true,
+    "description": "Peatones caminando por los senderos iluminados del parque durante la noche."
   },
   {
     "id": "cuenca-vid-20261211_194443",
@@ -69,19 +67,18 @@
     "durationSec": 4,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "Centro Histórico / Bici Pública EMOV",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "emov",
-      "movilidad",
       "centro historico",
-      "calle",
-      "cuenca",
-      "trafico",
-      "transporte",
-      "ciudad",
-      "actualidad"
+      "vehiculos estacionados",
+      "calles coloniales",
+      "trafico nocturno",
+      "vias urbanas"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna de una calle angosta del centro histórico con vehículos estacionados y bolsas de basura en la acera."
   },
   {
     "id": "cuenca-vid-20261211_194554",
@@ -90,19 +87,17 @@
     "durationSec": 5.6,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "Centro Histórico / Bici Pública EMOV",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "emov",
-      "movilidad",
+      "peatones",
       "centro historico",
-      "calle",
-      "cuenca",
-      "trafico",
-      "transporte",
-      "ciudad",
-      "actualidad"
+      "vereda",
+      "alumbrado"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Personas caminando por una vereda estrecha junto a la calle durante la noche con baja calidad de imagen."
   },
   {
     "id": "cuenca-vid-20261211_194826",
@@ -111,20 +106,18 @@
     "durationSec": 4.5,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "barranco",
       "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "peatones",
+      "calle colonial",
+      "alumbrado",
+      "arquitectura"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Primer plano nocturno de reja metálica con grafitis en vereda del centro histórico."
   },
   {
     "id": "cuenca-vid-20261211_194918",
@@ -133,20 +126,19 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "El Barranco / Calle Larga",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "escalinatas",
+      "el barranco",
+      "adoquinado",
+      "peatones",
+      "vida nocturna",
+      "alumbrado"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Descenso nocturno por escalinatas de piedra junto a Café Wunderbar con tomas desenfocadas y movidas."
   },
   {
     "id": "cuenca-vid-20261211_195044",
@@ -155,20 +147,18 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "El Barranco / Río Tomebamba",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "graffiti",
+      "nocturno",
+      "luces vehiculares",
+      "trafico nocturno",
+      "muro"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna oscura y desenfocada en primer plano de un muro con grafitis y luces lejanas de tráfico."
   },
   {
     "id": "cuenca-vid-20261211_195116",
@@ -177,20 +167,19 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "El Barranco",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "rio tomebamba",
+      "cauce",
+      "caudal",
+      "orilla",
+      "crecida",
+      "barranco"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna oscura y borrosa enfocada en un río caudaloso con vegetación en la orilla y un muro de piedra al fondo."
   },
   {
     "id": "cuenca-vid-20261211_195150",
@@ -199,20 +188,18 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "El Barranco / Calle Larga",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
+      "ciclovia",
       "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "alumbrado",
+      "trafico",
+      "peatones"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "good",
+    "description": "Ciclista circulando por un sendero peatonal iluminado junto a una vía con tráfico vehicular nocturno."
   },
   {
     "id": "cuenca-vid-20261211_195218",
@@ -221,20 +208,18 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Paseo de los Cañaris / Río Tomebamba",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "rio tomebamba",
+      "alumbrado publico",
+      "paseo de los canaris",
+      "parque lineal",
+      "arboles nocturnos"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna oscura con fuerte destello de luz artificial y césped borroso sin sujeto informativo."
   },
   {
     "id": "cuenca-vid-20261211_195257",
@@ -243,20 +228,19 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "El Barranco",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "rio tomebamba",
+      "cauce",
+      "crecida",
+      "agua",
+      "naturaleza"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "good",
+    "hasCloseFaces": false,
+    "description": "Plano inclinado del río Tomebamba crecido fluyendo de noche entre vegetación urbana."
   },
   {
     "id": "cuenca-vid-20261211_195613",
@@ -265,20 +249,17 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "barranco",
-      "centro historico",
+      "peatones",
       "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "alumbrado",
+      "movilidad"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "good",
+    "description": "Peatones caminando por la acera y vehículos transitando por la calle iluminada de noche."
   },
   {
     "id": "cuenca-vid-20261211_195700",
@@ -287,20 +268,17 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "alumbrado",
+      "peatones",
+      "vereda",
+      "calle"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna de una acera vacía junto a escalinatas con iluminación pública."
   },
   {
     "id": "cuenca-vid-20261211_200343",
@@ -309,20 +287,17 @@
     "durationSec": 6.27,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Av. Del Estadio",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
+      "estadio",
       "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "bici publica",
+      "alumbrado"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Plano nocturno enfocado en vegetación oscura y cicloparqueadero cerca de una calle iluminada."
   },
   {
     "id": "cuenca-vid-20261211_200817",
@@ -331,20 +306,18 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "El Barranco / Calle Larga",
     "topics": [
-      "barranco",
+      "alumbrado",
       "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "barranco",
+      "calle larga",
+      "peatones"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna de una acera vacía junto a un muro de piedra y barandilla con iluminación artificial."
   },
   {
     "id": "cuenca-vid-20261211_200905",
@@ -353,20 +326,17 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Centro Histórico",
     "topics": [
-      "barranco",
+      "peatones",
+      "alumbrado",
       "centro historico",
-      "trafico",
-      "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "parque"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma en ángulo picado de unas escalinatas de piedra iluminadas de noche en un parque urbano."
   },
   {
     "id": "cuenca-vid-20261211_201225",
@@ -375,20 +345,18 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Bici Pública EMOV",
     "topics": [
-      "barranco",
-      "centro historico",
-      "trafico",
+      "bici publica",
+      "emov",
       "movilidad",
-      "bus",
-      "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "estacionamiento",
+      "alumbrado"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "good",
+    "description": "Estación de bicicletas públicas EMOV junto a una acera iluminada por la noche."
   },
   {
     "id": "cuenca-vid-20261211_201357",
@@ -397,20 +365,17 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Avenida Las Américas",
     "topics": [
-      "barranco",
-      "centro historico",
+      "alumbrado",
       "trafico",
-      "movilidad",
-      "bus",
       "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "peatones"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Plano nocturno con reflejos fuertes de luces y una acera oscura poco informativa."
   },
   {
     "id": "cuenca-vid-20261211_201851",
@@ -419,19 +384,17 @@
     "durationSec": 7,
     "lat": -2.8973261,
     "lon": -79.0053972,
-    "neighborhood": "El Barranco / Centro Histórico de Cuenca",
+    "neighborhood": "Avenida Loja",
     "topics": [
-      "barranco",
-      "centro historico",
       "trafico",
-      "movilidad",
-      "bus",
+      "alumbrado",
+      "vehiculos",
       "calle",
-      "cuenca",
-      "seguridad",
-      "noche",
-      "actualidad"
+      "noche"
     ],
-    "creditLabel": "Video propio · Cholofino Cuenca"
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "night",
+    "quality": "reject",
+    "description": "Toma nocturna borrosa y oscura de una calle con tráfico y reflejos fuertes de luces."
   }
 ]

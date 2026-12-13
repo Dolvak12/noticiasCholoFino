@@ -771,7 +771,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
         <!-- Comunidad Cholofino: conversión a seguidores de Facebook + Messenger -->
         <section
           aria-label="Comunidad Cholofino Cuenca"
-          class="mt-6 rounded-xl border border-[#1877F2]/35 bg-gradient-to-br from-[#1877F2]/12 via-[var(--surface)] to-sky-950/15 p-5"
+          class="cholofino-scroll-cta mt-6 rounded-xl border border-[#1877F2]/35 bg-gradient-to-br from-[#1877F2]/12 via-[var(--surface)] to-sky-950/15 p-5"
         >
           <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -952,8 +952,11 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
             .replace(/\s+/g, ' ')
             .trim();
 
-          var outro = ' Para revisar los gráficos, tablas y el análisis completo, continúa leyendo en Cholofino punto com.';
+          var outro = ' Para más noticias, visita nuestra página web Cholo Fino punto com.';
           var limit = Math.max(300, maxChars - outro.length);
+          if (combined.length + outro.length <= maxChars) {
+            return combined.replace(/[.,;:!?]?$/, '.') + outro;
+          }
           if (combined.length <= maxChars) {
             return combined;
           }
@@ -1281,4 +1284,32 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
       }
     })();
   </script>
+  <style>
+    @keyframes cholofinoHorizontalScrollReveal {
+      from {
+        opacity: 0;
+        transform: translateX(42px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .cholofino-scroll-cta {
+        animation: cholofinoHorizontalScrollReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cholofino-scroll-cta {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </BaseLayout>

@@ -16,6 +16,7 @@ export interface RemotionSceneInput {
   imagePath: string;
   videoPath?: string;
   videoStartSec?: number;
+  videoDurationSec?: number;
   durationSec: number;
   lowerThird?: RemotionLowerThird;
   bigNumber?: string;
@@ -147,7 +148,7 @@ export function buildNewsReelProps(input: {
   outroDurationSec: number;
   bodyWordTimings?: ReadonlyArray<{ word: string; start: number; end: number }>;
   mixedAudioPath: string;
-  brollClips?: ReadonlyArray<{ path: string; startSec?: number }>;
+  brollClips?: ReadonlyArray<{ path: string; startSec?: number; durationSec?: number }>;
 }): RemotionNewsReelProps {
   const uniquePhotos = Array.from(
     new Set(input.photoPaths.filter((p) => Boolean(p)))
@@ -158,14 +159,14 @@ export function buildNewsReelProps(input: {
 
   const validBroll = (input.brollClips || []).filter((c) => Boolean(c?.path));
   const totalDur = Math.max(4, Number(input.totalDurationSec.toFixed(2)));
-  const baseSceneCount = totalDur >= 22 ? 4 : totalDur >= 11 ? 3 : 2;
-  const targetByDur = totalDur >= 34 ? 6 : totalDur >= 26 ? 5 : baseSceneCount;
+  const baseSceneCount = totalDur >= 20 ? 5 : totalDur >= 14 ? 4 : totalDur >= 9 ? 3 : 2;
+  const targetByDur = totalDur >= 26 ? 6 : totalDur >= 15 ? 5 : baseSceneCount;
   let sceneCount =
     uniquePhotos.length >= 4
       ? Math.min(6, Math.max(baseSceneCount, Math.min(targetByDur, uniquePhotos.length)))
       : baseSceneCount;
-  if (validBroll.length > 0 && totalDur >= 20) {
-    sceneCount = Math.max(sceneCount, Math.min(5, 2 + validBroll.length));
+  if (validBroll.length > 0 && totalDur >= 14) {
+    sceneCount = Math.max(sceneCount, Math.min(5, Math.max(baseSceneCount, 2 + validBroll.length)));
   }
   const hookDur = Number(Math.min(3.5, Math.max(2.6, totalDur * 0.14)).toFixed(2));
   const remaining = Math.max(1.4, totalDur - hookDur);
@@ -204,24 +205,71 @@ export function buildNewsReelProps(input: {
         }
       : undefined;
 
-  const lowerThirdIdx = lowerThird ? Math.min(2, durations.length - 1) : -1;
+  const protectedGraphicRe = /incident_diagram_scene|editorial_facts_card|remotion_scene_map/i;
+  const lowerThirdIdx = lowerThird && durations.length >= 4 ? Math.min(2, durations.length - 2) : -1;
   const candidateBrollIndices: number[] = [];
   for (const idx of [1, 2, 3, 4]) {
     if (idx >= 1 && idx < durations.length - 1) {
       if (input.featuredPerson && idx === lowerThirdIdx) continue;
-      if (/incident_diagram_scene/i.test(uniquePhotos[idx % uniquePhotos.length] || '')) continue;
+      if (protectedGraphicRe.test(uniquePhotos[idx % uniquePhotos.length] || '')) continue;
       candidateBrollIndices.push(idx);
     }
   }
-  const assignedBrollByScene = new Map<number, { path: string; startSec?: number }>();
+  const assignedBrollByScene = new Map<
+    number,
+    { path: string; startSec?: number; durationSec?: number }
+  >();
   for (let i = 0; i < Math.min(3, validBroll.length, candidateBrollIndices.length); i++) {
     assignedBrollByScene.set(candidateBrollIndices[i]!, validBroll[i]!);
   }
 
-  const statSceneIdx = uniquePhotos.findIndex((p, idx) => idx >= 1 && !/incident_diagram_scene/i.test(p));
+  // Anti-bucle: si un clip B-roll es más corto que la escena asignada, acorta la escena al tramo útil real
+  // del clip y redistribuye ese tiempo entre escenas de imagen fija/mapa/infografía sin alterar totalDur.
+  let reclaimedSec = 0;
+  const clampedBrollIndices = new Set<number>();
+  for (const [idx, broll] of assignedBrollByScene.entries()) {
+    if (typeof broll.durationSec === 'number' && Number.isFinite(broll.durationSec)) {
+      const startSec = Math.max(0, broll.startSec ?? 0);
+      const maxUseful = Math.max(2.6, Number((broll.durationSec - startSec - 0.15).toFixed(2)));
+      const currentDur = durations[idx] ?? 0;
+      if (currentDur > maxUseful) {
+        reclaimedSec += Number((currentDur - maxUseful).toFixed(2));
+        durations[idx] = maxUseful;
+        clampedBrollIndices.add(idx);
+      }
+    }
+  }
+  if (reclaimedSec > 0.05) {
+    const nonBrollIndices: number[] = [];
+    for (let i = 1; i < durations.length; i++) {
+      if (!assignedBrollByScene.has(i) && !clampedBrollIndices.has(i)) {
+        nonBrollIndices.push(i);
+      }
+    }
+    const recipients = nonBrollIndices.length > 0 ? nonBrollIndices : [0];
+    const extraEach = Number((reclaimedSec / recipients.length).toFixed(2));
+    let distributed = 0;
+    for (let k = 0; k < recipients.length; k++) {
+      const rIdx = recipients[k]!;
+      const share = k === recipients.length - 1 ? Number((reclaimedSec - distributed).toFixed(2)) : extraEach;
+      durations[rIdx] = Number(((durations[rIdx] ?? 0) + share).toFixed(2));
+      distributed += share;
+    }
+  }
+
+  const statSceneIdx = uniquePhotos.findIndex(
+    (p, idx) =>
+      idx >= 1 &&
+      idx < durations.length - 1 &&
+      !/incident_diagram_scene|editorial_facts_card/i.test(p)
+  );
   const scenes: RemotionSceneInput[] = durations.map((dur, idx) => {
     const assignedBroll = assignedBrollByScene.get(idx);
-    const imgPath = uniquePhotos[idx % uniquePhotos.length]!;
+    let photoIdx = idx % uniquePhotos.length;
+    if (idx > 0 && photoIdx === 0 && uniquePhotos.length > 1) {
+      photoIdx = ((idx - 1) % (uniquePhotos.length - 1)) + 1;
+    }
+    const imgPath = uniquePhotos[photoIdx]!;
     return {
       imagePath: imgPath,
       ...(assignedBroll
@@ -230,16 +278,19 @@ export function buildNewsReelProps(input: {
             ...(typeof assignedBroll.startSec === 'number'
               ? { videoStartSec: assignedBroll.startSec }
               : {}),
+            ...(typeof assignedBroll.durationSec === 'number'
+              ? { videoDurationSec: assignedBroll.durationSec }
+              : {}),
           }
         : {}),
       durationSec: dur,
-      ...(idx === statSceneIdx && stat && !/incident_diagram_scene/i.test(imgPath)
+      ...(idx === statSceneIdx && stat && !/incident_diagram_scene|editorial_facts_card/i.test(imgPath)
         ? {
             bigNumber: stat.bigNumber,
             ...(stat.bigNumberLabel ? { bigNumberLabel: stat.bigNumberLabel } : {}),
           }
         : {}),
-      ...(idx === Math.min(2, durations.length - 1) && lowerThird ? { lowerThird } : {}),
+      ...(lowerThirdIdx >= 0 && idx === lowerThirdIdx && lowerThird ? { lowerThird } : {}),
     };
   });
 
