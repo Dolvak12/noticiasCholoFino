@@ -1,3 +1,5 @@
+import { canonicalizeUrl, computeEventSimilarity } from '../store/stateStore.js';
+
 const TIME_SENSITIVE_ALERT_RE =
   /(cierre vial|cerrad[oa]|parcialmente habilitad[oa]|corte de agua|corte de luz|deslizamiento|derrumbe|inundacion|desbordamiento|alerta|lluvias)/i;
 
@@ -462,4 +464,48 @@ export function resolveEffectiveFacebookGapMinutes(params: {
     return Math.max(5, Math.min(params.minFbGapMinutes, params.breakingMinGapMinutes));
   }
   return Math.max(15, params.minFbGapMinutes);
+}
+
+/**
+ * Checks whether a candidate outbox receipt duplicates the canonical URL or event headline
+ * of another non-failed item within `windowHours` (default 36h) in `outbox.json`.
+ */
+export function findOutboxDuplicateEvent<
+  T extends {
+    slug: string;
+    articleUrl?: string;
+    title?: string;
+    status?: string;
+    createdAt?: string;
+    updatedAt?: string;
+  },
+>(
+  candidate: { slug: string; articleUrl?: string; title?: string },
+  existingItems: T[],
+  options?: { windowHours?: number; nowMs?: number; onlyDispatched?: boolean }
+): { duplicate: boolean; matchedSlug?: string; reason?: string } {
+  const windowMs = Math.max(1, options?.windowHours ?? 36) * 3600_000;
+  const nowMs = options?.nowMs ?? Date.now();
+  const candUrl = candidate.articleUrl ? canonicalizeUrl(candidate.articleUrl) : '';
+  const candTitle = String(candidate.title || '').trim();
+
+  for (const existing of existingItems) {
+    if (!existing || existing.slug === candidate.slug || existing.status === 'failed') continue;
+    if (options?.onlyDispatched && !DISPATCHED_STATUSES.has(String(existing.status || ''))) {
+      continue;
+    }
+    const refMs = Date.parse(existing.updatedAt || existing.createdAt || '');
+    if (Number.isFinite(refMs) && nowMs - refMs > windowMs) continue;
+
+    if (candUrl && existing.articleUrl && canonicalizeUrl(existing.articleUrl) === candUrl) {
+      return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-url' };
+    }
+    if (candTitle && existing.title) {
+      const sim = computeEventSimilarity(candTitle, existing.title);
+      if ((sim.intersection >= 3 && sim.overlap >= 0.55) || (sim.intersection >= 3 && sim.jaccard >= 0.45)) {
+        return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
+      }
+    }
+  }
+  return { duplicate: false };
 }

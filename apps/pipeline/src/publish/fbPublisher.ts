@@ -4,6 +4,7 @@ import {
   fetchWithRetry,
 } from '../utils/retryPolicy.js';
 import { createTraceId } from '../utils/structuredLogger.js';
+import { canonicalizeUrl, computeEventSimilarity } from '../store/stateStore.js';
 import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
 
 /**
@@ -256,6 +257,53 @@ export function formatExternalSourceLine(sourceName?: string): string {
   return `\n\n📌 Fuente: ${clipped}`;
 }
 
+const FACEBOOK_ANTI_SPAM_ACRONYMS = [
+  'EMOV', 'ETAPA', 'IESS', 'SRI', 'ECU', 'UPC', 'DINASED', 'GAD', 'CGA', 'MTOP',
+  'ATM', 'MSP', 'INAMHI', 'COIP', 'EMAC', 'CELEC', 'CTE', 'ANT', 'CNE', 'TCE',
+  'ONU', 'IDV', 'BSC', 'LDU', 'EP', 'IVA', 'USD', 'RUC',
+];
+
+const ENGAGEMENT_BAIT_LINE_RE =
+  /(?:^|\s)(?:dale\s+like|deja\s+tu\s+like|reg[aá]lanos\s+un\s+like|comparte\s+(?:esta\s+nota\s+)?(?:si|con\s+tus\s+amigos)|comenta\s+(?:si|abajo|qu[eé]\s+opinas)|etiqueta\s+a\s+un\s+amigo|s[ií]guenos\s+para\s+m[aá]s)[^.!?\n]*[.!?]?/gi;
+
+function calmAllCapsLine(line: string): string {
+  if (line.length < 24) return line;
+  const letters = line.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
+  if (letters.length < 18) return line;
+  const upperCount = (letters.match(/[A-ZÁÉÍÓÚÜÑ]/g) || []).length;
+  if (upperCount / letters.length < 0.7) return line;
+  let lowered = line.toLowerCase();
+  lowered = lowered.charAt(0).toUpperCase() + lowered.slice(1);
+  lowered = lowered.replace(/\b(cuenca|azuay|ecuador|quito|guayaquil|molleturo|gualaceo|paute)\b/gi, (m) =>
+    m.charAt(0).toUpperCase() + m.slice(1)
+  );
+  for (const acr of FACEBOOK_ANTI_SPAM_ACRONYMS) {
+    lowered = lowered.replace(new RegExp(`\\b${acr.toLowerCase()}\\b`, 'g'), acr);
+  }
+  return lowered;
+}
+
+/**
+ * Sanitizes Facebook captions against Meta engagement-bait, excessive shouting ALL-CAPS lines,
+ * repeated punctuation (`!!!`), and extra blank lines.
+ */
+export function sanitizeFacebookCaptionAntiSpam(text: string): string {
+  const normalized = String(text || '')
+    .replace(ENGAGEMENT_BAIT_LINE_RE, ' ')
+    .replace(/!{2,}/g, '!')
+    .replace(/\?{2,}/g, '?')
+    .replace(/[ \t]{2,}/g, ' ');
+
+  const cleanedLines = normalized
+    .split(/\r?\n/)
+    .map((line) => calmAllCapsLine(line.trim()))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return cleanedLines;
+}
+
 export function composeSocialCaption(
   bodyText: string,
   articleUrl: string,
@@ -263,14 +311,24 @@ export function composeSocialCaption(
   category?: string,
   sourceName?: string
 ): string {
-  const cleanBody = ensureContextualEmojisInCaption(bodyText, category);
+  const sanitized = sanitizeFacebookCaptionAntiSpam(bodyText);
+  const cleanBody = ensureContextualEmojisInCaption(sanitized, category);
   const sourceBlock = /📌\s*fuente:/i.test(cleanBody) ? '' : formatExternalSourceLine(sourceName);
   const commentOnly = process.env.FB_COMMENT_ONLY_LINK === 'true';
   const linkBlock =
     !commentOnly && articleUrl && !cleanBody.includes(articleUrl)
       ? `\n\n🔗 Lee esta y más noticias en nuestra web:\n${articleUrl}`
       : '';
-  return `${cleanBody}${sourceBlock}${linkBlock}\n\n${hashtagLine}`;
+  const bodyHashtagCount = (cleanBody.match(/#[A-Za-z0-9_]+/g) || []).length;
+  const remainingTagSlots = Math.max(0, 4 - bodyHashtagCount);
+  const cappedHashtags = hashtagLine
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, remainingTagSlots)
+    .join(' ');
+  return cappedHashtags
+    ? `${cleanBody}${sourceBlock}${linkBlock}\n\n${cappedHashtags}`
+    : `${cleanBody}${sourceBlock}${linkBlock}`;
 }
 
 export function normalizeResolvedPostId(rawPostId: string, pageId?: string): string {
@@ -537,6 +595,84 @@ export async function hasRecentFacebookPost(
     };
   } catch {
     return { recent: false };
+  }
+}
+
+export interface LiveFacebookPostSummary {
+  id?: string;
+  created_time?: string;
+  message?: string;
+}
+
+/**
+ * Pure check matching a candidate article URL or headline against live recent Facebook Page posts
+ * within `windowHours` (default 36h) to prevent L1/L2 double-posts or same-event spam.
+ */
+export function isDuplicateAgainstLiveFacebookPosts(
+  articleUrl: string,
+  title: string,
+  recentPosts: LiveFacebookPostSummary[],
+  nowMs = Date.now(),
+  windowHours = 36
+): { duplicate: boolean; matchedPostId?: string; reason?: string } {
+  const candUrl = articleUrl ? canonicalizeUrl(articleUrl) : '';
+  const candTitle = String(title || '').trim();
+  const windowMs = Math.max(1, windowHours) * 3600_000;
+
+  for (const post of recentPosts) {
+    if (!post?.message) continue;
+    if (post.created_time) {
+      const postMs = Date.parse(post.created_time);
+      if (Number.isFinite(postMs) && nowMs - postMs > windowMs) continue;
+    }
+
+    const urlsInMsg = post.message.match(/https?:\/\/[^\s)\]]+/gi) || [];
+    if (candUrl && urlsInMsg.some((u) => canonicalizeUrl(u) === candUrl)) {
+      return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-url' };
+    }
+
+    const msgHead = post.message
+      .replace(/https?:\/\/[^\s]+/gi, ' ')
+      .replace(/#[A-Za-z0-9_]+/g, ' ')
+      .slice(0, 260)
+      .trim();
+    if (candTitle && msgHead) {
+      const sim = computeEventSimilarity(candTitle, msgHead);
+      if ((sim.intersection >= 4 && sim.overlap >= 0.55) || (sim.intersection >= 4 && sim.jaccard >= 0.45)) {
+        return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-event' };
+      }
+    }
+  }
+  return { duplicate: false };
+}
+
+/**
+ * Fetches recent posts from the Facebook Page Graph API (`limit` posts with `message`)
+ * to catch duplicates published outside local state (e.g., L2 failover or manual posts).
+ */
+export async function findDuplicateInRecentFacebookPosts(
+  articleUrl: string,
+  title: string,
+  lookbackLimit = 10
+): Promise<{ duplicate: boolean; matchedPostId?: string; reason?: string }> {
+  const pageId = process.env.FB_PAGE_ID?.trim();
+  const pageToken = process.env.FB_PAGE_TOKEN?.trim();
+  const graphVersion = process.env.FB_GRAPH_VERSION?.trim() || 'v22.0';
+  if (!pageId || !pageToken) return { duplicate: false };
+
+  try {
+    const res = await metaGraphFetch(
+      'check_recent_posts_dedup',
+      `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=${Math.max(1, Math.min(25, lookbackLimit))}&fields=id,created_time,message&access_token=${encodeURIComponent(pageToken)}`,
+      {},
+      6000,
+      2
+    );
+    if (!res.ok) return { duplicate: false };
+    const json = (await res.json()) as { data?: LiveFacebookPostSummary[] };
+    return isDuplicateAgainstLiveFacebookPosts(articleUrl, title, json.data || []);
+  } catch {
+    return { duplicate: false };
   }
 }
 

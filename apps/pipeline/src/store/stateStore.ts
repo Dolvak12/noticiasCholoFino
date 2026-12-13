@@ -71,6 +71,15 @@ function singularizeSpanishToken(token: string): string {
   if (/^sancion\w*/.test(token)) return 'sancion';
   if (/^investig\w*/.test(token)) return 'investig';
   if (/^deten\w*/.test(token)) return 'deten';
+  if (/^desbord\w*/.test(token)) return 'desbord';
+  if (/^inundac\w*/.test(token)) return 'inundac';
+  if (/^desliz\w*/.test(token)) return 'desliz';
+  if (/^aprehend\w*/.test(token)) return 'aprehend';
+  if (/^asalt\w*/.test(token)) return 'asalt';
+  if (/^homicidi\w*/.test(token)) return 'homicidi';
+  if (/^asesin\w*/.test(token)) return 'asesin';
+  if (/^entrad\w*/.test(token)) return 'entrad';
+  if (/^bolet\w*/.test(token)) return 'bolet';
   if (token.length >= 5 && token.endsWith('s') && !token.endsWith('ss')) {
     return token.slice(0, -1);
   }
@@ -204,6 +213,33 @@ function jaccardSimilarity(a: Set<string>, b: Set<string>): number {
 }
 
 /**
+ * Computes normalized Spanish event-token overlap and Jaccard similarity between two headlines,
+ * honoring conflicting kilometer/parish anchors.
+ */
+export function computeEventSimilarity(
+  aText: string,
+  bText: string
+): { intersection: number; overlap: number; jaccard: number; conflictingLocation: boolean } {
+  const conflictingLocation = hasConflictingLocationAnchor(aText, bText);
+  if (conflictingLocation) {
+    return { intersection: 0, overlap: 0, jaccard: 0, conflictingLocation: true };
+  }
+  const tokensA = extractEventTokens(aText);
+  const tokensB = extractEventTokens(bText);
+  if (tokensA.size === 0 || tokensB.size === 0) {
+    return { intersection: 0, overlap: 0, jaccard: 0, conflictingLocation: false };
+  }
+  let intersection = 0;
+  for (const tok of tokensA) {
+    if (tokensB.has(tok)) intersection++;
+  }
+  const minSize = Math.min(tokensA.size, tokensB.size);
+  const overlap = minSize > 0 ? intersection / minSize : 0;
+  const jaccard = jaccardSimilarity(tokensA, tokensB);
+  return { intersection, overlap, jaccard, conflictingLocation: false };
+}
+
+/**
  * Almacén ligero y portable (JSON atómico rastreable en Git) para deduplicación
  * persistente entre ejecuciones locales y runners efímeros de GitHub Actions.
  */
@@ -306,6 +342,20 @@ export class StateStore {
       // Ventana medida con la hora REAL de publicación de Cholofino cuando existe.
       const publishedMs = Date.parse(existing.firstPublishedAt || existing.publishedAt);
       const sourcePubMs = Date.parse(existing.publishedAt);
+      if (
+        !hasConflictingLocationAnchor(title, existing.normalizedTitle) &&
+        Number.isFinite(publishedMs) &&
+        nowMs - publishedMs >= -3600_000 &&
+        nowMs - publishedMs <= 72 * 3600_000 &&
+        sim >= 0.55
+      ) {
+        return {
+          duplicate: true,
+          kind: 'title',
+          matchSlug: existing.slug,
+          reason: `Titular muy parecido en <72h (${Math.round(sim * 100)}%) a "${existing.slug}"`,
+        };
+      }
       const existingFullNorm = stripAccentsLower(`${existing.normalizedTitle} ${existing.summary || ''}`);
       const isEvolvingIncident =
         EVOLVING_INCIDENT_RE.test(incomingNorm) ||
@@ -336,25 +386,18 @@ export class StateStore {
         };
       }
 
-      if (hasConflictingLocationAnchor(title, existing.normalizedTitle)) continue;
-
-      const existingEventTokens = extractEventTokens(existing.normalizedTitle);
-      if (incomingEventTokens.size > 0 && existingEventTokens.size > 0) {
-        let intersection = 0;
-        for (const tok of incomingEventTokens) {
-          if (existingEventTokens.has(tok)) intersection++;
-        }
-        const minSize = Math.min(incomingEventTokens.size, existingEventTokens.size);
-        const overlap = minSize > 0 ? intersection / minSize : 0;
-        const jaccardEvent = jaccardSimilarity(incomingEventTokens, existingEventTokens);
-        if ((intersection >= 3 && overlap >= 0.5) || (intersection >= 2 && jaccardEvent >= 0.45)) {
-          return {
-            duplicate: true,
-            kind: 'event',
-            matchSlug: existing.slug,
-            reason: `Mismo evento reciente ya cubierto en "${existing.slug}"`,
-          };
-        }
+      const { intersection, overlap, jaccard: jaccardEvent, conflictingLocation } = computeEventSimilarity(
+        title,
+        existing.normalizedTitle
+      );
+      if (conflictingLocation) continue;
+      if (intersection > 0 && ((intersection >= 3 && overlap >= 0.5) || (intersection >= 2 && jaccardEvent >= 0.45))) {
+        return {
+          duplicate: true,
+          kind: 'event',
+          matchSlug: existing.slug,
+          reason: `Mismo evento reciente ya cubierto en "${existing.slug}"`,
+        };
       }
 
       // Hecho = título + bajada (lugares, instituciones, personas, cifras). Atrapa titulares redactados distinto.

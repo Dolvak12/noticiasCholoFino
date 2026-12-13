@@ -8,6 +8,7 @@ import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
 import { isStrictVideoOnlyCrimeStory } from './ingest/enricher.js';
 import {
   buildFirstCommentText,
+  findDuplicateInRecentFacebookPosts,
   hasRecentFacebookPost,
   postFacebookCommentWithRetry,
   publishCarouselToFacebookPage,
@@ -26,6 +27,7 @@ import {
   countTelegramSentTodayEc,
   evaluateFacebookDailyCap,
   evaluateOutboxStaleness,
+  findOutboxDuplicateEvent,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
   resolveEffectiveFacebookGapMinutes,
@@ -198,6 +200,16 @@ async function main() {
           continue;
         }
 
+        const outboxDup = findOutboxDuplicateEvent(item, items, { onlyDispatched: true });
+        if (outboxDup.duplicate) {
+          item.status = 'failed';
+          item.lastError = `${outboxDup.reason || 'duplicate-outbox'}-${(outboxDup.matchedSlug || '').slice(0, 28)}`;
+          item.updatedAt = new Date().toISOString();
+          changed = true;
+          console.warn(`[Outbox Dedup] Descartando ${item.slug}: duplica despacho reciente ${outboxDup.matchedSlug}.`);
+          continue;
+        }
+
         const resolvedVideoPath = resolveOutboxAssetPath(REPO_ROOT, item.videoPath);
         const resolvedFbCardPath = resolveOutboxAssetPath(REPO_ROOT, item.fbCardPath);
         const resolvedCarouselPaths = (item.carouselPaths || []).map((p) =>
@@ -303,6 +315,15 @@ async function main() {
             item.updatedAt = new Date().toISOString();
             changed = true;
             console.log(`[Outbox] Cooldown FB activo (${recentFb.minutesAgo}m); esperando próximo ciclo para ${item.slug}.`);
+            continue;
+          }
+          const liveFbDup = await findDuplicateInRecentFacebookPosts(item.articleUrl, item.title);
+          if (liveFbDup.duplicate) {
+            item.status = 'failed';
+            item.lastError = `${liveFbDup.reason || 'duplicate-already-on-fb'}-${liveFbDup.matchedPostId || ''}`;
+            item.updatedAt = new Date().toISOString();
+            changed = true;
+            console.warn(`[Outbox Live FB Dedup] Omitiendo ${item.slug}: evento/enlace ya publicado en Página FB (${liveFbDup.matchedPostId || 'post'}).`);
             continue;
           }
         }
