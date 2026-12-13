@@ -1,5 +1,39 @@
 import { readFileSync } from 'node:fs';
+import {
+  CircuitBreaker,
+  fetchWithRetry,
+} from '../utils/retryPolicy.js';
+import { createTraceId } from '../utils/structuredLogger.js';
 import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
+
+/**
+ * Shared circuit breaker for Meta Graph API endpoints to prevent hammering Facebook during outages.
+ */
+export const fbGraphCircuitBreaker = new CircuitBreaker({
+  failureThreshold: 5,
+  cooldownMs: 300_000,
+  service: 'facebook',
+});
+
+async function metaGraphFetch(
+  operation: string,
+  url: string,
+  init: RequestInit,
+  timeoutMs = 20_000,
+  maxAttempts = 3,
+  traceId?: string
+): Promise<Response> {
+  return fetchWithRetry(url, init, {
+    operation,
+    service: 'facebook',
+    timeoutMs,
+    maxAttempts,
+    baseDelayMs: 1200,
+    maxDelayMs: 20_000,
+    circuitBreaker: fbGraphCircuitBreaker,
+    traceId: traceId || createTraceId('fb'),
+  });
+}
 
 export interface FacebookPublishInput {
   imagePath: string;
@@ -254,9 +288,12 @@ async function resolveVideoPostTargetId(
   graphVersion: string
 ): Promise<string | undefined> {
   try {
-    const metaRes = await fetch(
+    const metaRes = await metaGraphFetch(
+      'resolve_video_post_id',
       `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(videoId)}?fields=post_id&access_token=${encodeURIComponent(pageToken)}`,
-      { signal: AbortSignal.timeout(8000) }
+      {},
+      8000,
+      2
     );
     if (!metaRes.ok) return undefined;
     const metaJson = (await metaRes.json()) as { post_id?: string };
@@ -303,9 +340,12 @@ export async function postFacebookCommentWithRetry(
       commentForm.set('message', message);
       commentForm.set('access_token', pageToken);
 
-      const res = await fetch(
+      const res = await metaGraphFetch(
+        'comment_post',
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(currentTargetId)}/comments`,
-        { method: 'POST', signal: AbortSignal.timeout(12000), body: commentForm }
+        { method: 'POST', body: commentForm },
+        12_000,
+        1
       );
       if (res.ok) {
         const json = (await res.json()) as { id?: string };
@@ -422,9 +462,12 @@ export async function publishToFacebookPage(
   form.append('caption', fullCaption);
   form.append('access_token', pageToken);
 
-  const photoRes = await fetch(
+  const photoRes = await metaGraphFetch(
+    'publish_photo',
     `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
-    { method: 'POST', body: form }
+    { method: 'POST', body: form },
+    20_000,
+    3
   );
 
   if (!photoRes.ok) {
@@ -474,9 +517,12 @@ export async function hasRecentFacebookPost(
   if (!pageId || !pageToken) return { recent: false };
 
   try {
-    const res = await fetch(
+    const res = await metaGraphFetch(
+      'check_recent_post',
       `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/posts?limit=1&fields=created_time&access_token=${encodeURIComponent(pageToken)}`,
-      { signal: AbortSignal.timeout(4500) }
+      {},
+      5000,
+      2
     );
     if (!res.ok) return { recent: false };
     const json = (await res.json()) as { data?: Array<{ created_time?: string }> };
@@ -554,9 +600,12 @@ export async function publishCarouselToFacebookPage(
     form.append('published', 'false');
     form.append('access_token', pageToken);
 
-    const res = await fetch(
+    const res = await metaGraphFetch(
+      'carousel_upload_photo',
       `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
-      { method: 'POST', signal: AbortSignal.timeout(20000), body: form }
+      { method: 'POST', body: form },
+      20_000,
+      3
     );
     if (res.ok) {
       const json = (await res.json()) as { id?: string };
@@ -585,9 +634,12 @@ export async function publishCarouselToFacebookPage(
   });
   feedForm.set('access_token', pageToken);
 
-  const feedRes = await fetch(
+  const feedRes = await metaGraphFetch(
+    'carousel_publish_feed',
     `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/feed`,
-    { method: 'POST', signal: AbortSignal.timeout(20000), body: feedForm }
+    { method: 'POST', body: feedForm },
+    20_000,
+    3
   );
   if (!feedRes.ok) {
     throw new Error(`Meta Graph API /feed carrusel HTTP ${feedRes.status}: ${await feedRes.text()}`);
@@ -641,13 +693,18 @@ async function publishNativeFacebookReel(
   videoBytes: Buffer,
   fullDescription: string
 ): Promise<{ videoId: string; videoUrl: string }> {
+  const reelTraceId = createTraceId('reel');
   const startForm = new URLSearchParams();
   startForm.set('upload_phase', 'start');
   startForm.set('access_token', pageToken);
 
-  const startRes = await fetch(
+  const startRes = await metaGraphFetch(
+    'reel_start',
     `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
-    { method: 'POST', signal: AbortSignal.timeout(15000), body: startForm }
+    { method: 'POST', body: startForm },
+    15_000,
+    3,
+    reelTraceId
   );
   if (!startRes.ok) {
     throw new Error(`Meta /video_reels start HTTP ${startRes.status}: ${await startRes.text()}`);
@@ -658,17 +715,23 @@ async function publishNativeFacebookReel(
     throw new Error('Meta /video_reels start no devolvió video_id ni upload_url');
   }
 
-  const uploadRes = await fetch(startJson.upload_url, {
-    method: 'POST',
-    signal: AbortSignal.timeout(45000),
-    headers: {
-      Authorization: `OAuth ${pageToken}`,
-      offset: '0',
-      file_size: String(videoBytes.length),
-      'Content-Type': 'application/octet-stream',
+  const uploadRes = await metaGraphFetch(
+    'reel_upload',
+    startJson.upload_url,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `OAuth ${pageToken}`,
+        offset: '0',
+        file_size: String(videoBytes.length),
+        'Content-Type': 'application/octet-stream',
+      },
+      body: new Uint8Array(videoBytes),
     },
-    body: new Uint8Array(videoBytes),
-  });
+    45_000,
+    2,
+    reelTraceId
+  );
   if (!uploadRes.ok) {
     throw new Error(`Meta /video_reels upload HTTP ${uploadRes.status}: ${await uploadRes.text()}`);
   }
@@ -680,9 +743,13 @@ async function publishNativeFacebookReel(
   finishForm.set('description', fullDescription);
   finishForm.set('access_token', pageToken);
 
-  const finishRes = await fetch(
+  const finishRes = await metaGraphFetch(
+    'reel_finish',
     `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels`,
-    { method: 'POST', signal: AbortSignal.timeout(20000), body: finishForm }
+    { method: 'POST', body: finishForm },
+    20_000,
+    3,
+    reelTraceId
   );
   if (!finishRes.ok) {
     throw new Error(`Meta /video_reels finish HTTP ${finishRes.status}: ${await finishRes.text()}`);
@@ -767,9 +834,12 @@ export async function publishVideoToFacebookPage(
         form.append('description', fullDescription);
         form.append('access_token', pageToken);
 
-        const res = await fetch(
+        const res = await metaGraphFetch(
+          'publish_video_fallback',
           `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/videos`,
-          { method: 'POST', body: form }
+          { method: 'POST', body: form },
+          45_000,
+          2
         );
 
         if (!res.ok) {
@@ -887,9 +957,12 @@ export async function publishPhotoStoryToFacebookPage(input: {
       uploadForm.append('published', 'false');
       uploadForm.append('access_token', pageToken);
 
-      const photoRes = await fetch(
+      const photoRes = await metaGraphFetch(
+        'story_upload_photo',
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`,
-        { method: 'POST', body: uploadForm }
+        { method: 'POST', body: uploadForm },
+        20_000,
+        3
       );
       if (!photoRes.ok) {
         throw new Error(`Meta Story /photos HTTP ${photoRes.status}: ${await photoRes.text()}`);
@@ -904,9 +977,12 @@ export async function publishPhotoStoryToFacebookPage(input: {
       storyForm.set('photo_id', photoJson.id);
       storyForm.set('access_token', pageToken);
 
-      const storyRes = await fetch(
+      const storyRes = await metaGraphFetch(
+        'story_publish',
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photo_stories`,
-        { method: 'POST', body: storyForm }
+        { method: 'POST', body: storyForm },
+        20_000,
+        3
       );
       if (!storyRes.ok) {
         throw new Error(`Meta /photo_stories HTTP ${storyRes.status}: ${await storyRes.text()}`);

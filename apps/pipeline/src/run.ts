@@ -49,6 +49,10 @@ import {
   loadPublishedIndexEntries,
 } from './editorial/gate.js';
 import {
+  evaluateAdvertorialFilter,
+  logRejectedAdvertorial,
+} from './editorial/advertorialFilter.js';
+import {
   isSafeIncidentMapOnlyStory,
   resolveVisualsForArticle,
 } from './media/visualResolver.js';
@@ -244,6 +248,31 @@ async function main() {
       if (!limitReachedForRun && !dailyCapReachedForRun) {
         console.log(`[Filtro Cuenca/Azuay] Omitida (${geoCheck.reason}): ${raw.title}`);
       }
+      continue;
+    }
+
+    const advertorialCheck = evaluateAdvertorialFilter({
+      title: raw.title,
+      summary: raw.rawSummary,
+      url: raw.link,
+      sourceName: raw.sourceName,
+    });
+    if (advertorialCheck.rejected) {
+      if (!args.dryRun) {
+        logRejectedAdvertorial(
+          REPO_ROOT,
+          {
+            title: raw.title,
+            summary: raw.rawSummary,
+            url: raw.link,
+            sourceName: raw.sourceName,
+          },
+          advertorialCheck
+        );
+      }
+      console.log(
+        `[Filtro Anti-Publicidad] Omitida (score=${advertorialCheck.score}): ${raw.title}`
+      );
       continue;
     }
 
