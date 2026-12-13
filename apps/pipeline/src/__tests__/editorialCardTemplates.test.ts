@@ -47,7 +47,7 @@ describe('Rediseño de tarjetas Cholofino (3 estilos) y atribución limpia en de
         categoryLabel: 'Política',
         isTextPlateCover: true,
       }),
-      'editorial-dark'
+      'editorial-light'
     );
 
     assert.equal(
