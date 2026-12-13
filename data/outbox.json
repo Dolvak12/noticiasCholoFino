@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a/",
-    "mode": "video",
-    "title": "Prefectura del Azuay construye pasarela metálica para devolver conectividad a San Vicente en Camilo Ponce Enríquez",
-    "caption": "Cerca de 2.000 habitantes de San Vicente y comunidades aledañas en Camilo Ponce Enríquez recuperan el paso seguro sobre el río Pijilí.\nLa Prefectura del Azuay levanta una pasarela provisional de 30 metros con una inversión de 40.000 dólares mientras gestiona puentes Bailey definitivos.\n¿Cómo evalúa la respuesta vial ante emergencias invernales en las zonas rurales del Azuay?",
-    "tags": [
-      "azuay",
-      "camilo ponce enriquez",
-      "prefectura del azuay",
-      "vialidad",
-      "ecuador"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Azuay",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a-story.jpg",
-    "id": "2026-12-08-prefectura-del-azuay-construye-pasarela-metalica-para-devolver-conectividad-a",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T20:04:45.301Z",
-    "updatedAt": "2026-12-08T20:09:26.808Z",
-    "postId": "2781834568906631",
-    "videoUrl": "https://www.facebook.com/reel/2781834568906631/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1657898062736765"
-  },
-  {
     "slug": "2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-reacciones-cruzadas-en-cuenca-tras-la-anunciada-renuncia-de-cristian-zamora/",
     "mode": "carousel",
@@ -1878,5 +1843,33 @@
     "postId": "1540779625777323_122112009441564475",
     "commentId": "122112009441564475_1514578826703733",
     "storyId": "3396822523849923"
+  },
+  {
+    "slug": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec/",
+    "mode": "video",
+    "title": "Debate constitucional y laboral por propuesta de aportes al IESS sobre los décimos",
+    "caption": "🏛️ Propuesta del Ejecutivo de aportar al IESS sobre los décimos sueldos genera debate constitucional y económico en el país. ⚖️ Especialistas advierten sobre normas de no regresividad de derechos laborales, mientras se analizan alternativas de financiamiento para el sistema de seguridad social. ¿Considera que existen otras vías para rescatar financieramente al IESS sin afectar los ingresos de los trabajadores?",
+    "tags": [
+      "iess",
+      "ecuador",
+      "empleo",
+      "economia",
+      "derechos laborales"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
+    "id": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T15:28:33.175Z",
+    "updatedAt": "2026-12-13T15:28:33.175Z"
   }
 ]
