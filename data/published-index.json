@@ -1445,5 +1445,32 @@
     "publishedAt": "2026-12-13T17:34:31.000Z",
     "firstPublishedAt": "2026-12-13T18:53:57.882Z",
     "summary": "Un juez dictó prisión preventiva contra un ciudadano aprehendido en Ricaurte, señalado como presunto responsable de una muerte violenta con arma blanca en Quinta Chica."
+  },
+  {
+    "urlHash": "09c6e814c86878a3",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/13/comunicado-joaquin-papa-concluye-su-ciclo-en-idv-tras-el-triplete-nacional/?utm_source=rss&utm_medium=rss&utm_campaign=comunicado-joaquin-papa-concluye-su-ciclo-en-idv-tras-el-triplete-nacional",
+    "slug": "2026-12-13-joaquin-papa-cierra-su-ciclo-en-independiente-del-valle-tras-historico-triplet",
+    "normalizedTitle": "Joaquín Papa cierra su ciclo en Independiente del Valle tras histórico triplete",
+    "publishedAt": "2026-12-13T19:08:09.000Z",
+    "firstPublishedAt": "2026-12-13T21:01:19.572Z",
+    "summary": "El director técnico uruguayo culmina su etapa al frente del club de Sangolquí tras alcanzar un triplete inédito en el fútbol nacional y dirigir su último encuentro ante Barcelona Sporting Club."
+  },
+  {
+    "urlHash": "01c4db4557d42e49",
+    "sourceUrl": "https://www.extra.ec/noticia/economia/dinero-decimos-asamblea-debate-aportes-iess-170705.html",
+    "slug": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
+    "normalizedTitle": "¿Menos dinero en los décimos? Asamblea debate aportes al IESS",
+    "publishedAt": "2026-12-13T07:31:00.000Z",
+    "firstPublishedAt": "2026-12-13T21:01:20.276Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2f2b7eb2d423b53b",
+    "sourceUrl": "https://ecuador221.com.ec/comunidades-de-molleturo-aisladas-y-sin-poder-sacar-su-produccion/",
+    "slug": "2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
+    "normalizedTitle": "Comunidades de Molleturo, aisladas y sin poder sacar su producción",
+    "publishedAt": "2026-12-13T09:02:00.000Z",
+    "firstPublishedAt": "2026-12-13T21:01:20.479Z",
+    "isUpdate": true
   }
 ]

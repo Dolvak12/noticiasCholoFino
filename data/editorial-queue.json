@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:53:59.092Z",
+  "updatedAt": "2026-12-13T21:01:20.500Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "La Alcaldía de Cuenca y la Fundación Iluminar encendieron las luces navideñas del Centro Histórico. El acto se realizó en […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-13T18:53:58.194Z",
+      "queuedAt": "2026-12-13T21:01:19.888Z",
       "localScore": 6
     },
     {
@@ -30,7 +30,7 @@
         "rawSummary": "Los hechos denunciados ocurrieron el 14 de enero del 2024, cinco días después de que el presidente Daniel Noboa declaró el conflicto armado interno y ordenó la militarización de las cárceles, ante los motines; en ese marco, personal militar masculino ingresó al pabellón de mujeres del Centro de Rehabilitación Social de Turi y dos detenidas... La entrada Corte determinó torturas y violencia sexual en la cárcel de Turi se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-13T18:53:58.504Z",
+      "queuedAt": "2026-12-13T21:01:20.410Z",
       "localScore": 4
     },
     {
@@ -47,7 +47,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/KrHXz901nW1shROqdKOR_tDxXxE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/M3RYDJMGDZFMZHE3HTMD4ZXHHE.png"
       },
-      "queuedAt": "2026-12-13T18:53:58.304Z",
+      "queuedAt": "2026-12-13T21:01:19.782Z",
       "localScore": 2
     },
     {
@@ -63,8 +63,25 @@
         "rawSummary": "Daniel Cadavid, de 17 años, representó a Ecuador en los 400 metros con vallas del Sudamericano de atletismo en Cuenca.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-13T18:53:58.383Z",
+      "queuedAt": "2026-12-13T21:01:19.800Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "LigaPro define al último clasificado a la Copa Libertadores 2027: Liga de Quito y Aucas se juegan el cupo",
+        "link": "https://www.metroecuador.com.ec/deportes/2026/12/13/ligapro-define-al-ultimo-clasificado-a-la-copa-libertadores-2027-liga-de-quito-y-aucas-se-juegan-el-cupo/",
+        "publishedAt": "2026-12-13T20:06:26.000Z",
+        "rawSummary": "Liga de Quito y Aucas se disputan el último cupo de Ecuador a la Copa Libertadores 2027. Conoce los horarios, partidos y escenarios de clasificación.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/E3JOF3DESVDV7MC3OSXLEEPYWM.jpg?auth=6ea45d443679711a189511dcf96d13f5d81d5176f89ccd6978264332a658bd83&smart=true&width=1200&height=675"
+      },
+      "queuedAt": "2026-12-13T21:01:19.983Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -79,7 +96,7 @@
         "rawSummary": "Los jugadores del Barcelona Sporting Club tuvieron que tomar taxis para llegar al Estadio Banco Guayaquil, sede de Independiente del Valle, debido a que el bus del equipo arribó con retraso. La situación se produjo en la previa del duelo correspondiente a la fecha 10 y última del primer hexagonal de la LigaPro Serie A […] La entrada Reportan que el plantel de BSC tuvo que llegar en taxi al Estadio Banco Guayaquil se publicó primero en Studiofutbol .",
         "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-13T18:53:58.642Z",
+      "queuedAt": "2026-12-13T21:01:20.083Z",
       "localScore": 0
     },
     {
@@ -95,7 +112,7 @@
         "rawSummary": "El pronóstico de lluvias en Ecuador marca una jornada con precipitaciones distribuidas en las cuatro regiones naturales durante este domingo 13 de diciembre de 2026. La actividad abarca distintos horarios entre la mañana y el final de la tarde, en un escenario donde el país amanece con cuerpos hídricos desbordados en la Costa y variaciones […]",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-13T18:53:58.075Z",
+      "queuedAt": "2026-12-13T21:01:19.592Z",
       "localScore": 0
     },
     {
@@ -112,7 +129,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/EKIB4C3TOZDGLNL3TGWLKPWQU4.jpg?auth=1f88e969b61ec1b2426ba7927e3919b9a034185e24ae1d731b205f8280f47f4e&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T18:53:58.119Z",
+      "queuedAt": "2026-12-13T21:01:19.609Z",
       "localScore": 0
     },
     {
@@ -129,7 +146,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/NdXY3cPWEU5dy-llYbZzJnN7S_Q=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/65KMBQ2ZGNDZPOQJO4DDOILN3Y.jpeg"
       },
-      "queuedAt": "2026-12-13T18:53:58.698Z",
+      "queuedAt": "2026-12-13T21:01:20.178Z",
       "localScore": 0
     },
     {
@@ -146,24 +163,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f7e1.png"
       },
-      "queuedAt": "2026-12-13T18:53:58.782Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Propaganda electoral sigue visible en avenidas de Manta pese a solicitudes de retiro",
-        "link": "https://www.eldiario.ec/manta/propaganda-electoral-sigue-visible-en-avenidas-de-manta-pese-a-solicitudes-de-retiro-13122026/",
-        "publishedAt": "2026-12-13T05:30:00.000Z",
-        "rawSummary": "Propaganda electoral de las elecciones del 29 de noviembre aún se observa en postes y avenidas de Manta.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14140F55534944761F17161852424578141E-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-13T18:53:59.092Z",
+      "queuedAt": "2026-12-13T21:01:20.376Z",
       "localScore": 0
     }
   ]
