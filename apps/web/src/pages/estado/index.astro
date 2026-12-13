@@ -1,0 +1,246 @@
+---
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildPipelineStatusSnapshot } from '../../lib/pipelineStatus';
+
+const snapshot = buildPipelineStatusSnapshot();
+
+const statusMeta =
+  snapshot.overallStatus === 'critical'
+    ? {
+        label: 'Atención requerida',
+        badgeClass: 'bg-red-600 text-white',
+        borderClass: 'border-red-500/60',
+        dotClass: 'bg-red-500',
+      }
+    : snapshot.overallStatus === 'degraded'
+      ? {
+          label: 'Con retrasos en cola',
+          badgeClass: 'bg-amber-400 text-slate-950',
+          borderClass: 'border-amber-400/60',
+          dotClass: 'bg-amber-400',
+        }
+      : {
+          label: 'Operativo',
+          badgeClass: 'bg-emerald-500 text-slate-950',
+          borderClass: 'border-emerald-500/50',
+          dotClass: 'bg-emerald-400',
+        };
+
+const maxArticles = Math.max(1, ...snapshot.throughput7d.map((d) => d.articles));
+const modeLabel: Record<string, string> = {
+  video: 'Reel 9:16',
+  carousel: 'Carrusel',
+  photo: 'Tarjeta 4:5',
+};
+
+const statusBadge = (status: string): string => {
+  if (status === 'done') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+  if (status === 'failed') return 'bg-slate-700/60 text-slate-300 border-slate-600';
+  if (status.startsWith('posted_')) return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+  return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+};
+---
+
+<BaseLayout
+  title="Estado del Pipeline — Cholofino Noticias"
+  description="Monitor operativo interno de publicaciones, cola de Facebook, banco visual de Cuenca y throughput de los últimos 7 días."
+  canonicalPath="/estado/"
+  noindex={true}
+  activeCategory="estado"
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Estado operativo', path: '/estado/' },
+  ]}
+>
+  <section class="mx-auto max-w-6xl px-3 sm:px-5 pt-8 pb-14">
+    <div class={`rounded-2xl border ${statusMeta.borderClass} bg-[#0b1120] p-6 sm:p-8 text-white shadow-xl`}>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class={`inline-block h-3 w-3 rounded-full ${statusMeta.dotClass}`} />
+          <span class={`rounded-lg px-3 py-1 text-xs font-extrabold uppercase tracking-wider ${statusMeta.badgeClass}`}>
+            {statusMeta.label}
+          </span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            Monitor interno (no indexado)
+          </span>
+        </div>
+        <div class="text-xs text-slate-400">
+          Último corte de despliegue: <span class="font-semibold text-slate-200">{formatDateTimeEc(snapshot.generatedAt)}</span>
+        </div>
+      </div>
+
+      <h1 class="font-editorial mt-4 text-3xl sm:text-4xl font-extrabold leading-tight">
+        Estado Operativo de Cholofino
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-slate-300">
+        Salud de la cola de despacho, caducidad diaria (<code class="text-amber-300">5 regulares + 4 emergencias Austro</code>), filtro anti-publirreportajes y banco visual propio de Cuenca.
+      </p>
+
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Publicadas 24h (Web)</p>
+          <p class="mt-1 text-3xl font-black text-white">{snapshot.editorial.publishedLast24h}</p>
+          <p class="mt-1 text-xs text-slate-400">Total histórico: {snapshot.editorial.totalPublished}</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Despachos FB 24h</p>
+          <p class="mt-1 text-3xl font-black text-emerald-400">{snapshot.queue.doneLast24h}</p>
+          <p class="mt-1 text-xs text-slate-400">Expiradas / fallidas: {snapshot.queue.failedCount}</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cola Pendiente</p>
+          <p class="mt-1 text-3xl font-black text-amber-300">{snapshot.queue.pendingCount}</p>
+          <p class="mt-1 text-xs text-slate-400">
+            En espera por tope: {snapshot.queue.deferredCapCount} · Atascadas: {snapshot.queue.stuckCount}
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Banco Local Cuenca</p>
+          <p class="mt-1 text-2xl sm:text-3xl font-black text-sky-300">
+            {snapshot.editorial.cuencaPhotosCount} fotos
+          </p>
+          <p class="mt-1 text-xs text-slate-400">{snapshot.editorial.cuencaBrollCount} cápsulas B-roll en R2</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold">Throughput últimos 7 días (Hora Ecuador)</h2>
+            <p class="text-xs text-slate-400">Artículos nuevos publicados en web vs Reels despachados en Facebook</p>
+          </div>
+          <a
+            href="/estado-stats.json"
+            class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-bold text-amber-300 hover:border-amber-400"
+          >
+            Ver JSON
+          </a>
+        </div>
+
+        <svg viewBox="0 0 700 220" class="w-full h-52" role="img" aria-label="Gráfico de publicaciones de los últimos 7 días">
+          <line x1="20" y1="180" x2="680" y2="180" stroke="#334155" stroke-width="1.5" />
+          {snapshot.throughput7d.map((day, idx) => {
+            const colX = 48 + idx * 92;
+            const artH = Math.max(4, Math.round((day.articles / maxArticles) * 130));
+            const vidH = day.videos > 0 ? Math.max(4, Math.round((day.videos / maxArticles) * 130)) : 0;
+            return (
+              <g>
+                <rect
+                  x={colX}
+                  y={180 - artH}
+                  width="24"
+                  height={artH}
+                  rx="4"
+                  fill="#38bdf8"
+                />
+                {vidH > 0 && (
+                  <rect
+                    x={colX + 28}
+                    y={180 - vidH}
+                    width="24"
+                    height={vidH}
+                    rx="4"
+                    fill="#f59e0b"
+                  />
+                )}
+                <text x={colX + 12} y={174 - artH} fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">
+                  {day.articles}
+                </text>
+                {day.videos > 0 && (
+                  <text x={colX + 40} y={174 - vidH} fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle">
+                    {day.videos}
+                  </text>
+                )}
+                <text x={colX + 26} y="200" fill="#94a3b8" font-size="12" text-anchor="middle">
+                  {day.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+
+        <div class="mt-2 flex flex-wrap gap-4 text-xs text-slate-300">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block h-2.5 w-2.5 rounded-sm bg-sky-400" /> Artículos publicados
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block h-2.5 w-2.5 rounded-sm bg-amber-500" /> Reels 9:16 despachados
+          </span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white flex flex-col justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">Reglas Activas de Producción</h2>
+          <ul class="mt-4 space-y-3 text-sm text-slate-300">
+            <li class="flex justify-between border-b border-slate-800 pb-2">
+              <span>Tope Facebook diario</span>
+              <strong class="text-white">5 regulares + 4 Austro</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-800 pb-2">
+              <span>Caducidad de notas</span>
+              <strong class="text-white">8h alertas / 12h gral</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-800 pb-2">
+              <span>Filtro anti-publicidad</span>
+              <strong class="text-emerald-400">Activo (&lt;1 ms)</strong>
+            </li>
+            <li class="flex justify-between border-b border-slate-800 pb-2">
+              <span>Meta Graph Retry</span>
+              <strong class="text-emerald-400">Backoff + Breaker</strong>
+            </li>
+            <li class="flex justify-between">
+              <span>Antigüedad máx. cola</span>
+              <strong class="text-amber-300">{snapshot.queue.oldestPendingHours} h</strong>
+            </li>
+          </ul>
+        </div>
+        <p class="mt-5 rounded-xl bg-slate-900/90 p-3 text-xs text-slate-400">
+          Esta pantalla se regenera en cada publicación automática enviada a GitHub/Vercel. Para alertas instantáneas en tiempo real, activa tu webhook/bot en Telegram.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white overflow-x-auto">
+      <h2 class="text-lg font-extrabold mb-4">Últimos 15 movimientos en Outbox</h2>
+      <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
+        <thead>
+          <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+            <th class="py-2.5 pr-4">Noticia</th>
+            <th class="py-2.5 pr-4">Formato</th>
+            <th class="py-2.5 pr-4">Estado</th>
+            <th class="py-2.5 pr-4">Motivo / Nota</th>
+            <th class="py-2.5">Actualización (ECT)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/70">
+          {snapshot.recentOutbox.map((item) => (
+            <tr>
+              <td class="py-3 pr-4 max-w-md">
+                <a href={`/noticias/${item.slug}/`} class="font-semibold text-slate-100 hover:text-amber-300 line-clamp-2">
+                  {item.title}
+                </a>
+              </td>
+              <td class="py-3 pr-4 whitespace-nowrap text-slate-300">{modeLabel[item.mode] || item.mode}</td>
+              <td class="py-3 pr-4 whitespace-nowrap">
+                <span class={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase ${statusBadge(item.status)}`}>
+                  {item.status}
+                </span>
+              </td>
+              <td class="py-3 pr-4 text-slate-300 whitespace-nowrap">{item.reasonLabel}</td>
+              <td class="py-3 text-slate-400 whitespace-nowrap">
+                {item.updatedAt ? formatDateTimeEc(item.updatedAt) : '—'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
