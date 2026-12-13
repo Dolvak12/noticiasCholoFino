@@ -43,6 +43,15 @@ const GIFT_GUIDE_RE =
 const AGGRESSIVE_CTA_RE =
   /\b(comprar\s+ahora|oferta\s+imperdible|link\s+en\s+bio|codigo\s+promocional|usa\s+el\s+codigo|envio\s+gratis|aprovecha\s+el\s+descuento)\b|\b\d{1,2}%\s*(?:off|de\s+descuento)\b/i;
 
+const CLICKBAIT_HOROSCOPE_SPAM_RE =
+  /\b(horoscopo\s+de\s+hoy|numeros\s+de\s+la\s+suerte|signos\s+del\s+zodiaco|no\s+podras\s+creer|lo\s+que\s+paso\s+despues\s+te\s+sorprendera|haz\s+clic\s+aqui\s+para\s+ver)\b/i;
+
+const BETTING_GAMBLING_SPAM_RE =
+  /\b(bet365|1xbet|betcris|ecuabet|betano|coolbet|latribet|casa\s+de\s+apuestas|bono\s+de\s+bienvenida|pronostico\s+y\s+cuotas|cuotas\s+de\s+apuesta|casino\s+online|tragamonedas)\b/i;
+
+const CRYPTO_SCAM_SPAM_RE =
+  /\b(gana\s+dinero\s+desde\s+casa|ingresos\s+pasivos\s+garantizados|duplica\s+tu\s+inversion|trading\s+garantizado|senales\s+de\s+forex|criptomoneda\s+prometedora)\b/i;
+
 const TECH_SPECS_PATTERNS: readonly RegExp[] = [
   /\b\d+\s*(?:w|mah|gb|tb|hz|mp)\b/i,
   /\b(?:usb-c|bluetooth|xlr|rca|wifi)\b/i,
@@ -88,6 +97,21 @@ export function evaluateAdvertorialFilter(input: AdvertorialFilterInput): Advert
   if (AGGRESSIVE_CTA_RE.test(foldedText)) {
     score += 0.35;
     reasons.push('aggressive_commercial_cta');
+  }
+
+  if (BETTING_GAMBLING_SPAM_RE.test(foldedText)) {
+    score += 0.85;
+    reasons.push('betting_or_gambling_spam');
+  }
+
+  if (CRYPTO_SCAM_SPAM_RE.test(foldedText)) {
+    score += 0.85;
+    reasons.push('crypto_or_get_rich_quick_spam');
+  }
+
+  if (CLICKBAIT_HOROSCOPE_SPAM_RE.test(foldedText)) {
+    score += 0.80;
+    reasons.push('clickbait_or_horoscope_spam');
   }
 
   const specHits = TECH_SPECS_PATTERNS.reduce((acc, re) => acc + (re.test(foldedText) ? 1 : 0), 0);

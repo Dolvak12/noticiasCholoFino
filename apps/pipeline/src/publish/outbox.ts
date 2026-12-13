@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { findOutboxDuplicateEvent } from './outboxPolicy.js';
 
 export type OutboxMode = 'video' | 'carousel' | 'photo';
 export type OutboxStatus =
@@ -74,6 +75,14 @@ export function enqueueOutboxItem(
   const existing = items.find((i) => i.slug === item.slug);
   if (existing) {
     return existing;
+  }
+  const dup = findOutboxDuplicateEvent({ slug: item.slug, articleUrl: item.articleUrl, title: item.title }, items);
+  if (dup.duplicate && dup.matchedSlug) {
+    const matched = items.find((i) => i.slug === dup.matchedSlug);
+    if (matched) {
+      console.log(`[Outbox] Duplicado evitado al encolar ${item.slug} => coincide con ${matched.slug} (${dup.reason}).`);
+      return matched;
+    }
   }
 
   const now = new Date().toISOString();
