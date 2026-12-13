@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust/",
-    "mode": "carousel",
-    "title": "18.700 conexiones sin agua potable en Cuenca por obstrucción en planta de Sústag",
-    "caption": "Unidades de ETAPA EP restablecieron el bombeo desde la planta de Sústag tras un masivo arrastre de sedimentos en el río Yanuncay. Dieciocho mil setecientas conexiones sufrieron cortes desde el viernes debido al alto nivel de turbiedad. ¿Cómo afectó la falta de agua en tu sector durante este fin de semana?",
-    "tags": [
-      "cuenca",
-      "etapa",
-      "agua potable",
-      "lluvias",
-      "sústag"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust-story.jpg",
-    "id": "2026-12-08-18-700-conexiones-sin-agua-potable-en-cuenca-por-obstruccion-en-planta-de-sust",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T14:08:36.253Z",
-    "updatedAt": "2026-12-08T15:21:18.342Z",
-    "postId": "1540779625777323_122109458919564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1830966128160794"
-  },
-  {
     "slug": "2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce/",
     "mode": "video",
@@ -1901,5 +1868,32 @@
     "createdAt": "2026-12-12T23:37:43.608Z",
     "updatedAt": "2026-12-12T23:38:33.578Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en/",
+    "mode": "photo",
+    "title": "Deportivo Cuenca lidera el hexagonal del descenso y asegura su permanencia en la LigaPro 2026",
+    "caption": "⚽ Deportivo Cuenca cerró como líder del hexagonal del descenso de la LigaPro 2026 con 54 puntos tras igualar ante Mushuc Runa. 📉 En la parte baja de la tabla, Delfín y Manta perdieron la categoría y jugarán en la Serie B en 2027, mientras que Orense aseguró la permanencia. ¿Cómo califica el rendimiento del equipo morlaco durante esta temporada?",
+    "tags": [
+      "deportivo cuenca",
+      "ligapro 2026",
+      "futbol ecuatoriano",
+      "cuenca",
+      "azuay"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "Diario Extra Ecuador",
+    "priorityScore": 10,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en-story.jpg",
+    "id": "2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T01:49:56.059Z",
+    "updatedAt": "2026-12-13T01:49:56.059Z"
   }
 ]

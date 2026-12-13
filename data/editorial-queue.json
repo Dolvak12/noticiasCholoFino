@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:37:44.512Z",
+  "updatedAt": "2026-12-13T01:49:56.503Z",
   "items": [
     {
       "item": {
@@ -15,7 +15,7 @@
         "publisherLabel": "Diario El Comercio",
         "imageUrl": "https://media.elcomercio.com/wp-content/uploads/2026/12/cortes-de-agua-sabado-616x1024.jpeg"
       },
-      "queuedAt": "2026-12-12T23:37:44.105Z",
+      "queuedAt": "2026-12-13T01:49:56.416Z",
       "localScore": 2
     },
     {
@@ -32,24 +32,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/jkLsuUoPfOEAgsZUcQ-E6TNiiSk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EMEY6BZWANBAHHAQZO5ZPTT7RA.jpg"
       },
-      "queuedAt": "2026-12-12T23:37:44.493Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Bomberos de Quito se unen al abastecimiento de agua potable en barrios afectados por rotura de tubería del río Machángara",
-        "link": "https://eluniverso.com/comunidad/quito/quito-ecuador-bomberos-de-quito-abastecimiento-de-agua-potable-rio-machangara-bomberos-de-quito-rotura-de-tuberia-en-el-rio-machangara-nota/",
-        "publishedAt": "2026-12-12T18:12:07.000Z",
-        "rawSummary": "Diez tanqueros se destinaron desde la entidad para atender a sectores, locales comerciales, casas de salud y otros establecimientos.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/M-YapXjwQnxcSKgOjK8-70GQEmE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/XZWRNYKSQFCBBGI2XYEDIRP7E4.jpg"
-      },
-      "queuedAt": "2026-12-12T23:37:44.502Z",
+      "queuedAt": "2026-12-13T01:49:56.480Z",
       "localScore": 2
     }
   ]
