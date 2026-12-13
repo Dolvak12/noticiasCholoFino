@@ -1,12 +1,13 @@
 """Transcripción en cascada para noticieros de YouTube (Cholofino v7).
 
 Orden (se detiene en el primero que funcione):
-  1. Subtítulos de YouTube (youtube-transcript-api)          -> rápido, pero casi nunca existen en videos recién subidos.
-  2. Audio con yt-dlp + Groq Whisper (whisper-large-v3-turbo) -> segundos por cada 10 min de audio. Necesita GROQ_API_KEY.
-  3. Audio con yt-dlp + faster-whisper local (CPU, int8)       -> sin cuota, más lento. Necesita `pip install faster-whisper`.
+  1. Relay local/residencial open source (YT_TRANSCRIPT_RELAY_URL + yt_relay_server.py)
+  2. Subtítulos de YouTube (youtube-transcript-api)          -> rápido, pero casi nunca existen en videos recién subidos.
+  3. API oficial nativa de Gemini sobre URL pública de YouTube (`file_uri`) -> inmune a bloqueos de IP nube/VPS.
+  4. Audio con yt-dlp + Groq Whisper (whisper-large-v3-turbo) o `faster-whisper` local (CPU, int8) + subtítulos `yt-dlp`.
 
-Puenteo de bloqueo de IP: si YouTube bloquea al VPS, define YTDLP_COOKIES (archivo cookies.txt exportado)
-y/o YTDLP_PROXY (proxy residencial). Sin eso, el error se reporta como `blocked` para que el vigía alerte.
+Puenteo opcional en VPS: define `YT_TRANSCRIPT_RELAY_URL` (apuntando a `yt_relay_server.py` en PC/Raspberry/Tailscale),
+`YTDLP_COOKIES`, `YTDLP_PROXY` o simplemente `GEMINI_API_KEY` para la ruta nativa libre de bloqueo IP.
 
 Salida (stdout, JSON): {ok, engine, count, segments:[{start,time,text}], fullText, durationSeconds?, error?}
 """
@@ -21,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -29,6 +31,16 @@ from pathlib import Path
 GROQ_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 GROQ_MAX_BYTES = 24 * 1024 * 1024
 MAX_DURATION_SECONDS = int(os.environ.get("YT_MAX_DURATION_SECONDS", "5400"))
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+DEFAULT_GEMINI_YT_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-flash-lite-latest",
+)
+GEMINI_WINDOW_SECONDS = max(180, int(os.environ.get("YT_GEMINI_WINDOW_SECONDS", "720")))
+GEMINI_MAX_WINDOWS = max(1, min(8, int(os.environ.get("YT_GEMINI_MAX_WINDOWS", "5"))))
+GEMINI_VIDEO_FPS = float(os.environ.get("YT_GEMINI_VIDEO_FPS", "0.25"))
 
 
 def fmt_time(sec: float) -> str:
@@ -65,13 +77,17 @@ def try_relay_transcript(video_id: str) -> dict | None:
         return None
     try:
         payload = json.dumps({"video_id": video_id}).encode("utf-8")
+        headers = {"Content-Type": "application/json"}
+        relay_token = os.environ.get("YT_RELAY_TOKEN", "").strip()
+        if relay_token:
+            headers["Authorization"] = f"Bearer {relay_token}"
         req = urllib.request.Request(
             relay_url,
             data=payload,
             method="POST",
-            headers={"Content-Type": "application/json"},
+            headers=headers,
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=180) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         if data.get("ok") and isinstance(data.get("segments"), list):
             segs = [(float(s.get("start", 0.0)), str(s.get("text", ""))) for s in data["segments"]]
@@ -355,12 +371,182 @@ def try_local_whisper(audio: Path) -> dict | None:
         return None
 
 
+def parse_gemini_timestamped_lines(raw_text: str, window_start_sec: float = 0.0) -> list[tuple[float, str]]:
+    """Parsea líneas [MM:SS] o [HH:MM:SS] devueltas por Gemini ajustando offsets relativos."""
+    line_re = re.compile(r"^\[?(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\]?\s*[-:–—]?\s*(.+)$")
+    parsed: list[tuple[float, str]] = []
+    for raw_line in str(raw_text or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        m = line_re.match(line)
+        if not m:
+            continue
+        h_raw, m_raw, s_raw, body = m.groups()
+        hours = int(h_raw) if h_raw is not None else 0
+        minutes = int(m_raw)
+        seconds = int(s_raw)
+        ts = float(hours * 3600 + minutes * 60 + seconds)
+        clean_body = " ".join(body.split()).strip()
+        if not clean_body or clean_body.upper().startswith("SIN_AUDIO"):
+            continue
+        if re.fullmatch(r"\d+(?:[.,]\d+)?", clean_body):
+            continue
+        if len(re.sub(r"[^A-Za-zÀ-ÿ0-9]", "", clean_body)) < 4:
+            continue
+        parsed.append((ts, clean_body))
+
+    if not parsed:
+        return []
+
+    if window_start_sec >= 60.0 and all(ts < window_start_sec - 15.0 for ts, _ in parsed):
+        parsed = [(ts + window_start_sec, text) for ts, text in parsed]
+
+    deduped: list[tuple[float, str]] = []
+    last_text = ""
+    for ts, text in parsed:
+        if text == last_text:
+            continue
+        deduped.append((ts, text))
+        last_text = text
+    return deduped
+
+
+def _call_gemini_youtube_window(
+    video_id: str,
+    api_key: str,
+    start_sec: int,
+    end_sec: int,
+    models: list[str],
+) -> tuple[str | None, str | None, bool]:
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {
+                        "file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"},
+                        "video_metadata": {
+                            "start_offset": f"{start_sec}s",
+                            "end_offset": f"{end_sec}s",
+                            "fps": GEMINI_VIDEO_FPS,
+                        },
+                    },
+                    {
+                        "text": (
+                            "Transcribe en espanol las noticias habladas en este fragmento usando marcas de tiempo "
+                            "[MM:SS] absolutas del video al inicio de cada frase. Omite cortinillas musicales, "
+                            "promociones o cifras sueltas en pantalla sin locucion. Devuelve SOLO lineas "
+                            "[MM:SS] texto hablado exacto. Si no hay locucion o excede el video, responde SIN_AUDIO."
+                        )
+                    },
+                ]
+            }
+        ],
+        "generationConfig": {"temperature": 0.0, "maxOutputTokens": 4096},
+    }
+    raw_body = json.dumps(payload).encode("utf-8")
+
+    for model in models:
+        url = f"{GEMINI_API_BASE}/{model}:generateContent?key={api_key}"
+        for attempt in range(2):
+            req = urllib.request.Request(
+                url,
+                data=raw_body,
+                method="POST",
+                headers={"Content-Type": "application/json"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                candidates = data.get("candidates") or []
+                parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+                text = "\n".join(str(p.get("text", "")) for p in parts if isinstance(p, dict) and p.get("text"))
+                return text.strip() or None, model, False
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="ignore")[:300]
+                if exc.code == 400 and start_sec > 0 and (
+                    "empty, corrupted, or malformed" in err_body.lower()
+                    or "invalid_argument" in err_body.lower()
+                ):
+                    return None, model, True
+                if exc.code in (429, 503) and attempt == 0:
+                    time.sleep(2.5)
+                    continue
+                print(f"[gemini-yt] {model} HTTP {exc.code}", file=sys.stderr)
+                break
+            except Exception as exc:  # noqa: BLE001
+                print(f"[gemini-yt] {model} fallo: {type(exc).__name__}", file=sys.stderr)
+                break
+    return None, None, False
+
+
+def try_gemini_youtube(video_id: str) -> dict | None:
+    if os.environ.get("YT_DISABLE_GEMINI_NATIVE", "").strip().lower() == "true":
+        return None
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    env_models = os.environ.get("YT_GEMINI_MODELS", "").strip()
+    models = (
+        [m.strip() for m in env_models.split(",") if m.strip()]
+        if env_models
+        else list(DEFAULT_GEMINI_YT_MODELS)
+    )
+
+    all_segments: list[tuple[float, str]] = []
+    used_model: str | None = None
+    last_global_text = ""
+
+    for w in range(GEMINI_MAX_WINDOWS):
+        start_sec = w * GEMINI_WINDOW_SECONDS
+        end_sec = start_sec + GEMINI_WINDOW_SECONDS
+        raw_text, model_ok, is_eof = _call_gemini_youtube_window(
+            video_id, api_key, start_sec, end_sec, models
+        )
+        if is_eof:
+            break
+        if not raw_text:
+            if w == 0:
+                return None
+            break
+        if "SIN_AUDIO" in raw_text.upper() and len(raw_text.splitlines()) <= 2:
+            if w == 0:
+                return None
+            break
+
+        if model_ok:
+            used_model = model_ok
+        parsed = parse_gemini_timestamped_lines(raw_text, float(start_sec))
+        if not parsed:
+            if w == 0:
+                return None
+            break
+
+        for ts, txt in parsed:
+            if txt == last_global_text:
+                continue
+            all_segments.append((ts, txt))
+            last_global_text = txt
+
+        max_window_ts = max(ts for ts, _ in parsed)
+        if max_window_ts < float(end_sec - 45):
+            break
+
+    if not all_segments:
+        return None
+    max_ts = max(ts for ts, _ in all_segments)
+    res = build_result(f"gemini-native-{used_model or models[0]}", all_segments, max_ts)
+    return res if res["ok"] else None
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Transcripción en cascada de un video de YouTube.")
     parser.add_argument("--video-id", required=True)
     parser.add_argument("--skip-captions", action="store_true")
+    parser.add_argument("--skip-gemini", action="store_true")
     args = parser.parse_args()
 
     if not args.skip_captions:
@@ -375,6 +561,11 @@ def main() -> None:
             vtt_res = try_ytdlp_subtitles(args.video_id, workdir)
             if vtt_res:
                 print(json.dumps(vtt_res, ensure_ascii=False))
+                return
+        if not args.skip_gemini:
+            gemini_res = try_gemini_youtube(args.video_id)
+            if gemini_res:
+                print(json.dumps(gemini_res, ensure_ascii=False))
                 return
         audio, err = download_audio(args.video_id, workdir)
         if not audio:
