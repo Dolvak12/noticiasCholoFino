@@ -1745,8 +1745,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T13:30:17.688Z",
-    "updatedAt": "2026-12-13T18:31:30.091Z",
-    "lastError": "cooldown-local-105.9m"
+    "updatedAt": "2026-12-13T19:10:16.288Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
@@ -1802,8 +1802,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T15:28:33.175Z",
-    "updatedAt": "2026-12-13T18:31:29.978Z",
-    "lastError": "cooldown-local-105.9m"
+    "updatedAt": "2026-12-13T19:10:16.097Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-la-bitacora-familiar-que-preserva-la-receta-de-la-chicha-del-nino-viajero-en-c",
@@ -1830,8 +1830,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-13T18:31:30.191Z",
-    "lastError": "cooldown-local-105.9m"
+    "updatedAt": "2026-12-13T19:10:15.984Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
@@ -1859,10 +1859,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-story.jpg",
     "id": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T18:53:57.870Z",
-    "updatedAt": "2026-12-13T18:54:38.783Z",
+    "updatedAt": "2026-12-13T19:10:15.789Z",
     "postId": "1171535872400892",
     "videoUrl": "https://www.facebook.com/reel/1171535872400892/",
     "commentId": "1171535872400892_1183386444023243"
