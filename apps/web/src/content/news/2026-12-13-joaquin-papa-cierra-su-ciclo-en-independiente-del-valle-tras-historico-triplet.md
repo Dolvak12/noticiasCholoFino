@@ -30,6 +30,8 @@ factBox:
     value: Flamengo de Brasil
 citizenImpact: El club de Sangolquí inicia un periodo de transición institucional y deportiva con miras a la próxima temporada, mientras la afición despide a un cuerpo técnico que marcó un hito histórico en el balompié nacional.
 imageCredit: "Foto: 3093594 (Pixabay) · Archivo visual Cholofino"
+fbPublished: true
+fbPostId: 1540779625777323_122112133995564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-13-joaquin-papa-cierra-su-ciclo-en-independiente-del-valle-tras-historico-triplet.mp3
 tags:
   - independiente del valle

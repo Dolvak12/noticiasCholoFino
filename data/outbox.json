@@ -1855,10 +1855,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-joaquin-papa-cierra-su-ciclo-en-independiente-del-valle-tras-historico-triplet-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-joaquin-papa-cierra-su-ciclo-en-independiente-del-valle-tras-historico-triplet-story.jpg",
     "id": "2026-12-13-joaquin-papa-cierra-su-ciclo-en-independiente-del-valle-tras-historico-triplet",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T21:01:19.502Z",
-    "updatedAt": "2026-12-13T21:02:16.791Z",
-    "lastError": "cooldown-local-112m"
+    "updatedAt": "2026-12-13T21:17:46.036Z",
+    "postId": "1540779625777323_122112133995564475",
+    "commentId": "122112133995564475_1473150111001776"
   }
 ]
