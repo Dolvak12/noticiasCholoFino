@@ -1746,11 +1746,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti-story.jpg",
     "id": "2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T12:23:45.793Z",
-    "updatedAt": "2026-12-13T15:28:37.942Z",
-    "lastError": "cooldown-local-54m"
+    "updatedAt": "2026-12-13T16:45:33.773Z",
+    "postId": "1540779625777323_122112047823564475",
+    "commentId": "122112047823564475_3675954152578691",
+    "storyId": "1705382444563814"
   },
   {
     "slug": "2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo",
@@ -1811,7 +1813,7 @@
   },
   {
     "slug": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec/",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec/",
     "mode": "video",
     "title": "Debate constitucional y laboral por propuesta de aportes al IESS sobre los décimos",
     "caption": "🏛️ Propuesta del Ejecutivo de aportar al IESS sobre los décimos sueldos genera debate constitucional y económico en el país. ⚖️ Especialistas advierten sobre normas de no regresividad de derechos laborales, mientras se analizan alternativas de financiamiento para el sistema de seguridad social. ¿Considera que existen otras vías para rescatar financieramente al IESS sin afectar los ingresos de los trabajadores?",
@@ -1830,7 +1832,7 @@
     "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
     "id": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
     "status": "pending",
     "attempts": 0,

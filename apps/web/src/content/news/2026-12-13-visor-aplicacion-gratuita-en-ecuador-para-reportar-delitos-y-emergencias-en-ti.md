@@ -30,6 +30,8 @@ factBox:
     value: Mapas de calor, botón SOS y búsqueda solidaria
 citizenImpact: La ciudadanía puede descargar la aplicación de forma gratuita para configurar sus contactos de emergencia y revisar los mapas de riesgo antes de movilizarse por los barrios del país.
 imageCredit: "Placa de alerta ciudadana Cholofino · Fuente: Unsión TV Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122112047823564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti.mp3
 tags:
   - cuenca
