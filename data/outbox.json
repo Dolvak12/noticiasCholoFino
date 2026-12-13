@@ -1798,8 +1798,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T01:49:56.059Z",
-    "updatedAt": "2026-12-13T03:14:14.546Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-13T11:28:29.535Z",
+    "lastError": "cooldown-local-9.9m"
   },
   {
     "slug": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
@@ -1826,8 +1826,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T03:13:11.081Z",
-    "updatedAt": "2026-12-13T03:14:14.483Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-13T11:28:29.472Z",
+    "lastError": "cooldown-local-9.9m"
   },
   {
     "slug": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
@@ -1889,6 +1889,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T11:27:51.921Z",
-    "updatedAt": "2026-12-13T11:27:51.921Z"
+    "updatedAt": "2026-12-13T11:28:29.366Z",
+    "lastError": "cooldown-local-9.9m"
   }
 ]
