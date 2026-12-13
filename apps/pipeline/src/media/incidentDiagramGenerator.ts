@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
+import { loadBackdropDataUri, truncateAtWordBoundary } from './aiEditorialImageGenerator.js';
 import type { LoadedFonts } from './videoGenerator.js';
 
 export type IncidentDiagramArchetype =
@@ -195,6 +196,7 @@ export async function renderIncidentDiagramScene(input: {
   locationLabel: string;
   keyPoints?: readonly string[];
   zone: string;
+  backgroundPhotoPath?: string;
   outPath: string;
   fonts: LoadedFonts;
 }): Promise<string> {
@@ -205,9 +207,10 @@ export async function renderIncidentDiagramScene(input: {
   const rawSvg = buildSchematicIllustrationSvg(input.archetype);
   const diagramPng = await sharp(Buffer.from(rawSvg)).png().toBuffer();
   const diagramUri = `data:image/png;base64,${diagramPng.toString('base64')}`;
+  const backdropUri = await loadBackdropDataUri(input.backgroundPhotoPath);
 
-  const sectorText = escapeXml(input.locationLabel || input.zone || 'Cuenca').slice(0, 56);
-  const summaryLine = (input.keyPoints?.[0] || input.title || '').replace(/\s+/g, ' ').trim().slice(0, 110);
+  const sectorText = truncateAtWordBoundary(input.locationLabel || input.zone || 'Cuenca', 48);
+  const summaryLine = truncateAtWordBoundary(input.keyPoints?.[0] || input.title || '', 104);
 
   const svg = await satori(
     {
@@ -218,25 +221,76 @@ export async function renderIncidentDiagramScene(input: {
           height: '1920px',
           display: 'flex',
           flexDirection: 'column',
-          background: 'linear-gradient(180deg, #070b14 0%, #0b1120 55%, #070b14 100%)',
+          position: 'relative',
+          overflow: 'hidden',
+          background: 'linear-gradient(180deg, #111827 0%, #1c2434 50%, #090d16 100%)',
           color: '#f8fafc',
           fontFamily: 'Outfit',
-          padding: '278px 72px 80px',
+          padding: '292px 56px 0',
           boxSizing: 'border-box',
         },
         children: [
+          ...(backdropUri
+            ? [
+                {
+                  type: 'img',
+                  props: {
+                    src: backdropUri,
+                    width: 1080,
+                    height: 1920,
+                    style: {
+                      position: 'absolute',
+                      top: '0',
+                      left: '0',
+                      width: '1080px',
+                      height: '1920px',
+                      objectFit: 'cover',
+                    },
+                  },
+                },
+              ]
+            : []),
           {
             type: 'div',
             props: {
               style: {
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '1080px',
+                height: '320px',
+                background:
+                  'linear-gradient(180deg, rgba(6, 9, 16, 0.90) 0%, rgba(6, 9, 16, 0.68) 65%, rgba(6, 9, 16, 0) 100%)',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'absolute',
+                bottom: '0',
+                left: '0',
+                width: '1080px',
+                height: '920px',
+                background:
+                  'linear-gradient(180deg, rgba(6, 9, 16, 0) 0%, rgba(6, 9, 16, 0.56) 24%, rgba(6, 9, 16, 0.86) 60%, rgba(6, 9, 16, 0.96) 100%)',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '16px',
-                backgroundColor: 'rgba(15, 23, 42, 0.85)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                gap: '14px',
+                backgroundColor: 'rgba(11, 15, 25, 0.92)',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
                 borderTop: `6px solid ${meta.accent}`,
-                borderRadius: '20px',
-                padding: '34px 38px',
+                borderRadius: '6px',
+                padding: '24px 32px 26px',
               },
               children: [
                 {
@@ -252,15 +306,47 @@ export async function renderIncidentDiagramScene(input: {
                         type: 'div',
                         props: {
                           style: {
-                            backgroundColor: meta.accent,
-                            color: input.archetype === 'traffic_crash' ? '#090d16' : '#ffffff',
-                            padding: '8px 18px',
-                            borderRadius: '8px',
-                            fontSize: '18px',
-                            fontWeight: 900,
-                            letterSpacing: '0.07em',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
                           },
-                          children: meta.badge,
+                          children: [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  width: '4px',
+                                  height: '20px',
+                                  backgroundColor: meta.accent,
+                                },
+                              },
+                            },
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontSize: '18px',
+                                  fontWeight: 900,
+                                  letterSpacing: '0.12em',
+                                  color: input.archetype === 'traffic_crash' ? '#fbbf24' : '#f87171',
+                                },
+                                children: `${meta.badge} · ${sectorText.toUpperCase()}`,
+                              },
+                            },
+                          ],
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontFamily: 'Playfair Display',
+                            fontSize: '21px',
+                            fontWeight: 700,
+                            letterSpacing: '0.10em',
+                            color: '#f8fafc',
+                          },
+                          children: 'CHOLOFINO',
                         },
                       },
                     ],
@@ -270,9 +356,10 @@ export async function renderIncidentDiagramScene(input: {
                   type: 'div',
                   props: {
                     style: {
-                      fontSize: '42px',
-                      fontWeight: 900,
-                      lineHeight: 1.1,
+                      fontFamily: 'Playfair Display',
+                      fontSize: '33px',
+                      fontWeight: 700,
+                      lineHeight: 1.14,
                       color: '#ffffff',
                     },
                     children: `${meta.heading} · ${sectorText}`,
@@ -284,9 +371,9 @@ export async function renderIncidentDiagramScene(input: {
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: '25px',
+                            fontSize: '22px',
                             fontWeight: 400,
-                            lineHeight: 1.32,
+                            lineHeight: 1.28,
                             color: '#cbd5e1',
                           },
                           children: summaryLine,
@@ -298,13 +385,13 @@ export async function renderIncidentDiagramScene(input: {
                   type: 'img',
                   props: {
                     src: diagramUri,
-                    width: 860,
-                    height: 486,
+                    width: 896,
+                    height: 430,
                     style: {
-                      width: '860px',
-                      height: '486px',
-                      marginTop: '10px',
-                      borderRadius: '14px',
+                      width: '896px',
+                      height: '430px',
+                      marginTop: '4px',
+                      borderRadius: '4px',
                     },
                   },
                 },
@@ -318,6 +405,9 @@ export async function renderIncidentDiagramScene(input: {
       width: 1080,
       height: 1920,
       fonts: [
+        ...(input.fonts.serifBold
+          ? [{ name: 'Playfair Display', data: input.fonts.serifBold, weight: 700 as const, style: 'normal' as const }]
+          : []),
         { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
         { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
         { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },

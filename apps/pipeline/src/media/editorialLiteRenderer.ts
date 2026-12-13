@@ -1527,14 +1527,18 @@ export async function renderNewsReelEditorialLite(input: {
 
     const frames = Math.max(12, Math.round(renderDur * fps));
     const denom = Math.max(1, frames - 1);
-    const zExpr = isLast
-      ? `min(1.09,1.045+0.045*on/${denom})`
-      : i % 2 === 0
-        ? `min(1.065,1+0.065*on/${denom})`
-        : `max(1.0,1.065-0.065*on/${denom})`;
-    const xExpr = isLast
-      ? `(iw-iw/zoom)/2-((iw-iw/zoom)/2)*0.7*(on/${denom}*2-1)`
-      : 'iw/2-(iw/zoom/2)';
+    const isGraphicPlate = /editorial_facts_card|incident_diagram_scene/i.test(s.imagePath);
+    const zExpr = isGraphicPlate
+      ? `min(1.015,1+0.015*on/${denom})`
+      : isLast
+        ? `min(1.09,1.045+0.045*on/${denom})`
+        : i % 2 === 0
+          ? `min(1.065,1+0.065*on/${denom})`
+          : `max(1.0,1.065-0.065*on/${denom})`;
+    const xExpr =
+      isLast && !isGraphicPlate
+        ? `(iw-iw/zoom)/2-((iw-iw/zoom)/2)*0.7*(on/${denom}*2-1)`
+        : 'iw/2-(iw/zoom/2)';
 
     ffmpegInputs.push('-i', s.imagePath);
     filterChains.push(
