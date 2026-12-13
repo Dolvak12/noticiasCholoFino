@@ -133,7 +133,35 @@ export const CRITICAL_SAFETY_BREAKING_RE =
   /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|atentado|violencia armada|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|desaparecid[oa]|incendio\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon)/i;
 
 export const CRITICAL_VIOLENCE_CRIME_RE =
-  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|abuso sexual|violacion|violencia|atentado|cadaver|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|allanamiento|aprehend|detenid)/i;
+  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roban|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\w*|sicariat\w*|femicid\w*|balacer\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|violencia|atentado|cadaver|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|allanamiento|aprehend|detenid)/i;
+
+const STRICT_VIDEO_ONLY_CRIME_RE =
+  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roban|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\w*|sicariat\w*|femicid\w*|balacer\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado)/i;
+
+const NON_INCIDENT_CRIME_TOOL_RE =
+  /\b(aplicacion\s+(?:movil|gratuita)|app\s+para\s+reportar|campana\s+de\s+prevencion|taller\s+de\s+seguridad)\b/i;
+
+/**
+ * Returns true when a story reports a violent/property crime incident (robbery, assault, murder,
+ * attempted murder, kidnapping, sexual/child abuse) that MUST strictly publish as Video/Reel only.
+ */
+export function isStrictVideoOnlyCrimeStory(title: string, summary = ''): boolean {
+  const normTitle = String(title || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (NON_INCIDENT_CRIME_TOOL_RE.test(normTitle) && !STRICT_VIDEO_ONLY_CRIME_RE.test(normTitle)) {
+    return false;
+  }
+  const norm = `${title} ${summary.slice(0, 260)}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (NON_INCIDENT_CRIME_TOOL_RE.test(normTitle) && !/\brobaron|asalt|asesin|homicid|secuestr|abuso\b/.test(normTitle)) {
+    return false;
+  }
+  return STRICT_VIDEO_ONLY_CRIME_RE.test(norm);
+}
 
 const AUSTRO_REGION_RE =
   /\b(cuenca|azuay|canar|azogues|biblian|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|camilo ponce|chordeleg|nabon|sayausi|ricaurte|austro)\b/i;

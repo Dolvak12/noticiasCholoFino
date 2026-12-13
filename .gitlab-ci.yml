@@ -9,7 +9,7 @@ cholofino_video_newsroom:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
     - if: '$CI_PIPELINE_SOURCE == "web"'
   script:
-    - export SITE_URL="${SITE_URL:-https://cholofino.com}"
+    - 'if [ -z "${SITE_URL:-}" ] || echo "$SITE_URL" | grep -qi "vercel\.app"; then export SITE_URL="https://cholofino.com"; fi'
     - export VIDEO_ENGINE="${VIDEO_ENGINE:-editorial}"
     - export LLM_PROVIDER="${LLM_PROVIDER:-gemini}"
     - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"

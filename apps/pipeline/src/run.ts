@@ -21,6 +21,7 @@ import {
   isAustroViolenceBreakingStory,
   isBreakingHighImpactCluster,
   isCuencaAzuayCriticalBreakingCluster,
+  isStrictVideoOnlyCrimeStory,
 } from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
@@ -459,11 +460,18 @@ async function main() {
         /\b(cuenca|azuay|canar|azogues|biblian|gualaceo|paute|giron|sigsig|molleturo|austro)\b/i.test(
           normRewritten
         );
+      const isStrictViolenceCrime = isStrictVideoOnlyCrimeStory(rewritten.title, rewritten.summary);
       const isCriticalAustroViolence =
-        isAustroViolenceBreakingStory(rewritten.title, rewritten.summary, rewritten.zone) &&
+        (isAustroViolenceBreakingStory(rewritten.title, rewritten.summary, rewritten.zone) ||
+          (isStrictViolenceCrime && isAustroFinal)) &&
         !isOtherProvinceLocal;
+      const forceViolenceVideo =
+        (isCriticalAustroViolence || (isStrictViolenceCrime && isAustroFinal && !isOtherProvinceLocal)) &&
+        process.env.FORCE_VIDEO_ON_CRITICAL_CRIME !== 'false';
       const effectiveBreakingOverflow =
-        (clusterBreakingOverflow || isCriticalAustroViolence) && isAustroFinal && !isOtherProvinceLocal;
+        (clusterBreakingOverflow || isCriticalAustroViolence || forceViolenceVideo) &&
+        isAustroFinal &&
+        !isOtherProvinceLocal;
       const effectivePromoteToSocial = promoteToSocial && !isOtherProvinceLocal;
       const baseSlug = slugify(rewritten.title);
       const datePrefix = raw.publishedAt.slice(0, 10);
@@ -599,12 +607,9 @@ async function main() {
           breakingOverflowEligible: effectiveBreakingOverflow,
           overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
         }).allowed;
-      const forceViolenceVideo =
-        isCriticalAustroViolence && process.env.FORCE_VIDEO_ON_CRITICAL_CRIME !== 'false';
-
       // 6. Video broadcast 9:16 para la nota principal de la corrida o alertas críticas de violencia en el Austro (siempre Video/Reel)
       if (
-        ((args.withVideo && publishedCount === 0) || (forceViolenceVideo && videosGeneratedThisRun < 2)) &&
+        ((args.withVideo && publishedCount === 0) || (forceViolenceVideo && videosGeneratedThisRun < 5)) &&
         effectivePromoteToSocial &&
         (args.forceFb || args.deferSocial || fbCapAllowsVideo)
       ) {
@@ -770,39 +775,47 @@ async function main() {
           `[Web-Only] Nota (${isOtherProvinceLocal ? 'otra-provincia' : `score=${clusterPriorityScore} < ${minSocialPriority}`}) publicada solo en Web para proteger cupo FB.`
         );
       } else if (!args.skipFb && args.deferSocial && !args.dryRun) {
-        const storyImageUrl = offloadedMedia.storyCardImage.startsWith('http')
-          ? offloadedMedia.storyCardImage
-          : `${siteUrl.replace(/\/$/, '')}${offloadedMedia.storyCardImage}`;
-        const outboxMode = generatedVideoPath
-          ? 'video'
-          : enableCarousel && media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
-            ? 'carousel'
-            : 'photo';
-        enqueueOutboxItem(REPO_ROOT, {
-          slug,
-          articleUrl,
-          mode: outboxMode,
-          title: rewritten.title,
-          caption: rewritten.fbCaption,
-          tags: rewritten.tags,
-          categoryLabel,
-          zone: rewritten.zone,
-          sourceName: combinedSourceLabel,
-          priorityScore: clusterPriorityScore,
-          isBreaking: clusterIsBreaking,
-          ...(effectiveBreakingOverflow ? { breakingOverflowEligible: true } : {}),
-          ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
-          ...(enableCarousel && media.carouselAbsolutePaths
-            ? { carouselPaths: media.carouselAbsolutePaths }
-            : {}),
-          fbCardPath: offloadedMedia.fbCardLocalPath,
-          storyCardPath: offloadedMedia.storyCardLocalPath,
-          storyImageUrl,
-        });
-        console.log(
-          `[Outbox] Encolado ${slug} (${outboxMode}, score=${clusterPriorityScore}, breaking=${clusterIsBreaking}) para publicar en FB solo tras HTTP 200 en producción.`
-        );
-      } else if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive) {
+        if (forceViolenceVideo && !generatedVideoPath) {
+          console.warn(
+            `[Video-Only Guard] Bloqueado fallback a foto en FB para suceso violento (${slug}) porque no se generó MP4.`
+          );
+        } else {
+          const storyImageUrl = offloadedMedia.storyCardImage.startsWith('http')
+            ? offloadedMedia.storyCardImage
+            : `${siteUrl.replace(/\/$/, '')}${offloadedMedia.storyCardImage}`;
+          const outboxMode = generatedVideoPath
+            ? 'video'
+            : enableCarousel && media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
+              ? 'carousel'
+              : 'photo';
+          enqueueOutboxItem(REPO_ROOT, {
+            slug,
+            articleUrl,
+            mode: outboxMode,
+            title: rewritten.title,
+            caption: rewritten.fbCaption,
+            tags: rewritten.tags,
+            categoryLabel,
+            zone: rewritten.zone,
+            sourceName: combinedSourceLabel,
+            priorityScore: clusterPriorityScore,
+            isBreaking: clusterIsBreaking,
+            ...(effectiveBreakingOverflow ? { breakingOverflowEligible: true } : {}),
+            ...(forceViolenceVideo ? { videoOnly: true } : {}),
+            ...(generatedVideoPath ? { videoPath: generatedVideoPath } : {}),
+            ...(offloadedMedia.nativeVideoUrl ? { nativeVideoUrl: offloadedMedia.nativeVideoUrl } : {}),
+            ...(enableCarousel && media.carouselAbsolutePaths
+              ? { carouselPaths: media.carouselAbsolutePaths }
+              : {}),
+            fbCardPath: offloadedMedia.fbCardLocalPath,
+            storyCardPath: offloadedMedia.storyCardLocalPath,
+            storyImageUrl,
+          });
+          console.log(
+            `[Outbox] Encolado ${slug} (${outboxMode}, score=${clusterPriorityScore}, breaking=${clusterIsBreaking}) para publicar en FB solo tras HTTP 200 en producción.`
+          );
+        }
+      } else if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive && !forceViolenceVideo) {
         try {
           const fbRes =
             enableCarousel && media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2

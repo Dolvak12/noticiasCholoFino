@@ -1,9 +1,11 @@
 import dotenv from 'dotenv';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
+import { isStrictVideoOnlyCrimeStory } from './ingest/enricher.js';
 import {
   buildFirstCommentText,
   hasRecentFacebookPost,
@@ -15,7 +17,7 @@ import {
 } from './publish/fbPublisher.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 import { pingIndexNow, pingWebSubHub } from './publish/webPublisher.js';
-import { loadOutbox, saveOutbox, waitForLiveUrl200 } from './publish/outbox.js';
+import { loadOutbox, saveOutbox, waitForLiveUrl200, type OutboxReceipt } from './publish/outbox.js';
 import {
   countDispatchedFacebookTodayEc,
   countOverflowDispatchedFacebookTodayEc,
@@ -26,6 +28,7 @@ import {
   evaluateOutboxStaleness,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
+  resolveOutboxVideoDispatchDecision,
   selectOutboxDispatchOrder,
   shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
@@ -46,6 +49,45 @@ export function resolveOutboxAssetPath(repoRoot: string, rawPath?: string): stri
   const normalized = rawPath.replace(/\\/g, '/');
   const match = normalized.match(/(apps\/.+)$/);
   return match?.[1] ? resolve(repoRoot, match[1]) : rawPath;
+}
+
+function resolveCanonicalUrl(rawUrl: string, siteUrl: string): string {
+  if (!rawUrl) return rawUrl;
+  return rawUrl.replace(/^https?:\/\/cholofino-noticias\.vercel\.app(?=\/|$)/i, siteUrl);
+}
+
+function resolveRemoteVideoUrlForItem(repoRoot: string, item: OutboxReceipt): string | undefined {
+  if (item.nativeVideoUrl?.startsWith('https://')) return item.nativeVideoUrl;
+  const mdPath = resolve(repoRoot, 'apps/web/src/content/news', `${item.slug}.md`);
+  if (!existsSync(mdPath)) return undefined;
+  try {
+    const raw = readFileSync(mdPath, 'utf-8');
+    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!m?.[1]) return undefined;
+    const parsedFm = YAML.parse(m[1]) as { nativeVideoUrl?: unknown };
+    if (typeof parsedFm?.nativeVideoUrl === 'string' && parsedFm.nativeVideoUrl.startsWith('https://')) {
+      return parsedFm.nativeVideoUrl;
+    }
+  } catch {
+    // ignorar si el markdown no es legible
+  }
+  return undefined;
+}
+
+async function downloadRemoteVideoToTemp(url: string, slug: string): Promise<string | null> {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
+    if (!res.ok) return null;
+    const contentLen = Number(res.headers.get('content-length') || '0');
+    if (contentLen > 120 * 1024 * 1024) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 16384 || buf.length > 120 * 1024 * 1024) return null;
+    const tmpPath = resolve(tmpdir(), `cholofino-outbox-${slug.slice(0, 48)}-${Date.now()}.mp4`);
+    writeFileSync(tmpPath, buf);
+    return tmpPath;
+  } catch {
+    return null;
+  }
 }
 
 function markArticleSocialMetadata(
@@ -114,6 +156,16 @@ async function main() {
 
   for (const item of selectOutboxDispatchOrder(items, nowMs)) {
     if (item.status === 'done' || item.status === 'failed') continue;
+    const normalizedArticleUrl = resolveCanonicalUrl(item.articleUrl, siteUrl);
+    if (normalizedArticleUrl !== item.articleUrl) {
+      item.articleUrl = normalizedArticleUrl;
+      changed = true;
+    }
+    const normalizedStoryUrl = resolveCanonicalUrl(item.storyImageUrl, siteUrl);
+    if (normalizedStoryUrl !== item.storyImageUrl) {
+      item.storyImageUrl = normalizedStoryUrl;
+      changed = true;
+    }
     const staleness = evaluateOutboxStaleness(item, nowMs);
     if (staleness.stale) {
       item.status = 'failed';
@@ -248,40 +300,100 @@ async function main() {
         item.updatedAt = new Date().toISOString();
         changed = true;
 
-        if (item.mode === 'video' && resolvedVideoPath && existsSync(resolvedVideoPath)) {
-          const res = await publishVideoToFacebookPage({
-            videoPath: resolvedVideoPath,
-            title: item.title,
-            description: item.caption,
-            articleUrl: item.articleUrl,
-            tags: item.tags,
-            category: item.categoryLabel,
-            zone: item.zone,
-            sourceName: item.sourceName,
-            dryRun: false,
-          });
-          if (!res.published) {
-            item.lastError = 'video-not-published';
+        const strictViolenceCrime = isStrictVideoOnlyCrimeStory(item.title, item.caption);
+        const remoteVideoUrl = resolveRemoteVideoUrlForItem(REPO_ROOT, item);
+        const dispatchDecision = resolveOutboxVideoDispatchDecision({
+          mode: item.mode,
+          videoOnly: item.videoOnly,
+          strictViolenceCrime,
+          localVideoExists: Boolean(resolvedVideoPath && existsSync(resolvedVideoPath)),
+          remoteVideoUrl,
+        });
+
+        if (dispatchDecision === 'block_photo_fallback') {
+          item.lastError = 'video-missing-strict-no-photo-fallback';
+          console.warn(
+            `[Outbox Video-Only Guard] Bloqueado envío en foto para ${item.slug}: robo/asalto/violencia exige Video/Reel obligatorio.`
+          );
+          continue;
+        }
+
+        if (dispatchDecision === 'publish_local_video' || dispatchDecision === 'download_and_publish_video') {
+          let videoPathForPublish = resolvedVideoPath;
+          let tempDownloadedPath: string | null = null;
+          if (dispatchDecision === 'download_and_publish_video' && remoteVideoUrl) {
+            tempDownloadedPath = await downloadRemoteVideoToTemp(remoteVideoUrl, item.slug);
+            if (!tempDownloadedPath) {
+              if (item.videoOnly || strictViolenceCrime) {
+                item.lastError = 'video-download-failed-no-photo-fallback';
+                console.warn(
+                  `[Outbox Video-Only Guard] No se pudo recuperar MP4 remoto para ${item.slug}; bloqueado fallback a foto.`
+                );
+                continue;
+              }
+            } else {
+              videoPathForPublish = tempDownloadedPath;
+            }
+          }
+
+          if (videoPathForPublish && existsSync(videoPathForPublish)) {
+            let res: Awaited<ReturnType<typeof publishVideoToFacebookPage>>;
+            try {
+              res = await publishVideoToFacebookPage({
+                videoPath: videoPathForPublish,
+                title: item.title,
+                description: item.caption,
+                articleUrl: item.articleUrl,
+                tags: item.tags,
+                category: item.categoryLabel,
+                zone: item.zone,
+                sourceName: item.sourceName,
+                dryRun: false,
+              });
+            } finally {
+              if (tempDownloadedPath) {
+                try {
+                  unlinkSync(tempDownloadedPath);
+                } catch {
+                  // ignorar fallo al limpiar temporal
+                }
+              }
+            }
+            if (!res.published) {
+              item.lastError = 'video-not-published';
+              continue;
+            }
+            publishedNewPostThisRun = true;
+            item.postId = res.videoId;
+            item.videoUrl = res.videoUrl;
+            item.commentId = res.commentId;
+            markArticleSocialMetadata(REPO_ROOT, item.slug, {
+              fbPostId: res.videoId,
+              facebookVideoUrl: res.videoUrl,
+              videoPublished: true,
+            });
+            if (res.commentId) {
+              item.status = 'posted_needs_story';
+            } else if (res.commentPermissionDenied) {
+              item.commentId = 'link-in-caption-fallback';
+              item.status = 'posted_needs_story';
+            } else {
+              item.status = 'posted_needs_comment';
+            }
             continue;
           }
-          publishedNewPostThisRun = true;
-          item.postId = res.videoId;
-          item.videoUrl = res.videoUrl;
-          item.commentId = res.commentId;
-          markArticleSocialMetadata(REPO_ROOT, item.slug, {
-            fbPostId: res.videoId,
-            facebookVideoUrl: res.videoUrl,
-            videoPublished: true,
-          });
-          if (res.commentId) {
-            item.status = 'posted_needs_story';
-          } else if (res.commentPermissionDenied) {
-            item.commentId = 'link-in-caption-fallback';
-            item.status = 'posted_needs_story';
-          } else {
-            item.status = 'posted_needs_comment';
+          if (item.videoOnly || strictViolenceCrime) {
+            item.lastError = 'video-missing-strict-no-photo-fallback';
+            continue;
           }
-        } else {
+        }
+
+        if (item.videoOnly || strictViolenceCrime) {
+          item.lastError = 'video-missing-strict-no-photo-fallback';
+          continue;
+        }
+
+        {
           const validCarousel = resolvedCarouselPaths.filter((p) => existsSync(p));
           const enableCarousel = process.env.FB_ENABLE_CAROUSEL === 'true';
           const res =
