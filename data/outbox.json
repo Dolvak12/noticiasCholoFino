@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca/",
-    "mode": "carousel",
-    "title": "Copa Ecuador 2026: Robert Cabrera arbitrará la final en Cuenca",
-    "caption": "El estadio Alejandro Serrano Aguilar de Cuenca está listo para recibir la final de la Copa Ecuador 2026 entre Independiente del Valle y Universidad Católica.\nLa terna arbitral para este jueves ya fue confirmada por los organismos competentes.\n¿Quién es tu favorito para levantar el trofeo esta noche en Cuenca?",
-    "tags": [
-      "cuenca",
-      "copa ecuador",
-      "futbol",
-      "independiente del valle",
-      "universidad catolica"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca-story.jpg",
-    "id": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T04:48:35.375Z",
-    "updatedAt": "2026-12-09T04:52:42.279Z",
-    "postId": "1540779625777323_122109753123564475",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1531135838836164"
-  },
-  {
     "slug": "2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos/",
     "mode": "video",
@@ -1856,5 +1823,34 @@
     "createdAt": "2026-12-13T21:41:51.575Z",
     "updatedAt": "2026-12-13T22:03:15.790Z",
     "lastError": "cooldown-local-45.5m"
+  },
+  {
+    "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales/",
+    "mode": "video",
+    "title": "Historia y memoria del puente Republicano en Cuenca según relatos radiales",
+    "caption": "🏛️ La historia y memoria del tradicional puente Republicano en Cuenca fue abordada en el espacio de crónica urbana Descubriendo Cuenca bajo la conducción de Jaime López Novillo 📻 El programa recopila datos sobre la evolución de la infraestructura local y su impacto en la movilidad 🌉 ¿Qué otros monumentos o puentes históricos de la ciudad considera que deberían tener mayor difusión?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "historia",
+      "cultura",
+      "ecuador"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-story.jpg",
+    "id": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T22:11:59.505Z",
+    "updatedAt": "2026-12-13T22:11:59.505Z"
   }
 ]

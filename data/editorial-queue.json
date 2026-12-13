@@ -1,22 +1,6 @@
 {
-  "updatedAt": "2026-12-13T21:41:52.501Z",
+  "updatedAt": "2026-12-13T22:12:00.673Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuenca ilumina sus espacios más emblemáticos con motivo de la Navidad",
-        "link": "https://elnuevotiempo.com/cuenca-ilumina-sus-espacios-mas-emblematicos-con-motivo-de-la-navidad/",
-        "publishedAt": "2026-12-13T15:38:54.000Z",
-        "rawSummary": "La Alcaldía de Cuenca y la Fundación Iluminar encendieron las luces navideñas del Centro Histórico. El acto se realizó en […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-13T21:41:52.188Z",
-      "localScore": 6
-    },
     {
       "item": {
         "sourceId": "bing-news-cuenca-hoy",
@@ -30,7 +14,7 @@
         "rawSummary": "La vía Cuenca–Girón–Pasaje estará cerrada del 14 al 15 de diciembre. Conoce los horarios y las rutas alternas para vehículos livianos y pesados.",
         "publisherLabel": "Metro Ecuador"
       },
-      "queuedAt": "2026-12-13T21:41:52.019Z",
+      "queuedAt": "2026-12-13T22:11:59.984Z",
       "localScore": 6
     },
     {
@@ -47,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GipCBXfjL_g/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-13T21:41:51.795Z",
+      "queuedAt": "2026-12-13T22:11:59.799Z",
       "localScore": 4
     },
     {
@@ -64,7 +48,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/Hkc1cjrJ7nY/hqdefault.jpg"
       },
-      "queuedAt": "2026-12-13T21:41:51.892Z",
+      "queuedAt": "2026-12-13T22:11:59.898Z",
       "localScore": 4
     },
     {
@@ -81,7 +65,7 @@
         "publisherLabel": "Diario El Comercio",
         "imageUrl": "https://media.elcomercio.com/wp-content/uploads/2026/12/IMG_1715-573x1024.jpg"
       },
-      "queuedAt": "2026-12-13T21:41:51.687Z",
+      "queuedAt": "2026-12-13T22:11:59.689Z",
       "localScore": 2
     },
     {
@@ -98,8 +82,41 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/KrHXz901nW1shROqdKOR_tDxXxE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/M3RYDJMGDZFMZHE3HTMD4ZXHHE.png"
       },
-      "queuedAt": "2026-12-13T21:41:52.093Z",
+      "queuedAt": "2026-12-13T22:12:00.500Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Daniel Cadavid, el juvenil de Ecuador que desafió al cronómetro en el Sudamericano de Atletismo",
+        "link": "https://www.elcomercio.com/deportes/atletismo/cadavid-ecuador-sudamericano-vallas-cronometro-cuenca/",
+        "publishedAt": "2026-12-13T17:28:23.000Z",
+        "rawSummary": "Daniel Cadavid, de 17 años, representó a Ecuador en los 400 metros con vallas del Sudamericano de atletismo en Cuenca.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-13T22:12:00.594Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Más de 4.000 estudiantes de Quito se unen para ayudar a comunidades afectadas por El Niño",
+        "link": "https://eluniverso.com/comunidad/quito/quito-estudiantes-se-unen-para-ayudar-a-familias-damnificadas-por-el-fenomeno-de-el-nino-nota/",
+        "publishedAt": "2026-12-13T22:00:00.000Z",
+        "rawSummary": "La solidaridad también se hizo presente en el Festival de Bandas de Paz y Batucadas de Quito.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/d9tggKytfX2TakByVlodEPVFKRQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/7GSX6HZFYRE37PJTL3CFBNTPHY.jpg"
+      },
+      "queuedAt": "2026-12-13T22:12:00.198Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -115,7 +132,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/RW2FLKKWVBGHDE43AKQ7JU2XLM.jpg?auth=9c0b3b7aee97eb5d11bce51deea1536d295bfa514ebd8d0d54ed6bac7547b3fb&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T21:41:52.305Z",
+      "queuedAt": "2026-12-13T22:12:00.295Z",
       "localScore": 0
     },
     {
@@ -132,7 +149,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/MKBFLEPARBHZXFRGSU3TR66CKU.jpg?auth=aace000a8b04babae38742058710f56501f2e47291d0b56255b169ed3620655f&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T21:41:52.376Z",
+      "queuedAt": "2026-12-13T22:12:00.382Z",
       "localScore": 0
     },
     {
@@ -149,24 +166,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f44a-1f3fb.png"
       },
-      "queuedAt": "2026-12-13T21:41:52.399Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "LigaPro define al último clasificado a la Copa Libertadores 2027: Liga de Quito y Aucas se juegan el cupo",
-        "link": "https://www.metroecuador.com.ec/deportes/2026/12/13/ligapro-define-al-ultimo-clasificado-a-la-copa-libertadores-2027-liga-de-quito-y-aucas-se-juegan-el-cupo/",
-        "publishedAt": "2026-12-13T20:06:26.000Z",
-        "rawSummary": "Liga de Quito y Aucas se disputan el último cupo de Ecuador a la Copa Libertadores 2027. Conoce los horarios, partidos y escenarios de clasificación.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/E3JOF3DESVDV7MC3OSXLEEPYWM.jpg?auth=6ea45d443679711a189511dcf96d13f5d81d5176f89ccd6978264332a658bd83&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-13T21:41:52.500Z",
+      "queuedAt": "2026-12-13T22:12:00.407Z",
       "localScore": 0
     },
     {
@@ -182,7 +182,7 @@
         "rawSummary": "El pronóstico de lluvias en Ecuador marca una jornada con precipitaciones distribuidas en las cuatro regiones naturales durante este domingo 13 de diciembre de 2026. La actividad abarca distintos horarios entre la mañana y el final de la tarde, en un escenario donde el país amanece con cuerpos hídricos desbordados en la Costa y variaciones […]",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-13T21:41:51.995Z",
+      "queuedAt": "2026-12-13T22:12:00.084Z",
       "localScore": 0
     },
     {
@@ -199,7 +199,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/EKIB4C3TOZDGLNL3TGWLKPWQU4.jpg?auth=1f88e969b61ec1b2426ba7927e3919b9a034185e24ae1d731b205f8280f47f4e&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T21:41:52.112Z",
+      "queuedAt": "2026-12-13T22:12:00.104Z",
       "localScore": 0
     }
   ]

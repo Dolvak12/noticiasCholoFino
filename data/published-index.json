@@ -1490,5 +1490,32 @@
     "publishedAt": "2026-12-13T21:29:26.000Z",
     "firstPublishedAt": "2026-12-13T21:41:52.280Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "394718a1b4b5b4aa",
+    "sourceUrl": "https://www.youtube.com/watch?v=vTHZ9ytOJXc",
+    "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
+    "normalizedTitle": "Historia y memoria del puente Republicano en Cuenca según relatos radiales",
+    "publishedAt": "2026-12-13T21:49:58+00:00",
+    "firstPublishedAt": "2026-12-13T22:11:59.516Z",
+    "summary": "Un recorrido por la memoria histórica de Cuenca repasa los detalles sobre la emblemática estructura del puente Republicano en el espacio radial del cantón."
+  },
+  {
+    "urlHash": "2c425dab612bfaf1",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/13/radioterapia-y-resonancia-magnetica-en-cuenca-iess-fija-plazos-para-su-reactivacion/",
+    "slug": "2026-12-12-iess-fija-fechas-para-reactivar-radioterapia-y-resonancia-magnetica-en-cuenca",
+    "normalizedTitle": "Radioterapia y resonancia magnética en Cuenca: IESS fija plazos para su reactivación",
+    "publishedAt": "2026-12-13T21:29:28.000Z",
+    "firstPublishedAt": "2026-12-13T22:11:59.672Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6da4f7d330310f91",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/13/en-vivo-macara-vs-aucas-ligapro-primer-hexagonal/?utm_source=rss&utm_medium=rss&utm_campaign=en-vivo-macara-vs-aucas-ligapro-primer-hexagonal",
+    "slug": "2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li",
+    "normalizedTitle": "(EN VIVO) Macará vs Aucas | LigaPro | Primer Hexagonal",
+    "publishedAt": "2026-12-13T21:31:10.000Z",
+    "firstPublishedAt": "2026-12-13T22:12:00.017Z",
+    "isUpdate": true
   }
 ]

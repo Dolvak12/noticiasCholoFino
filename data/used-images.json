@@ -783,5 +783,15 @@
     "key": "pixabay:1848562",
     "usedAt": "2026-12-13T21:35:59.474Z",
     "dhash": "703c3181840b4bcf"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_195444",
+    "usedAt": "2026-12-13T22:07:08.772Z",
+    "dhash": "d93f8f8343c3d9b9"
+  },
+  {
+    "key": "cuenca-bank:puente-roto-barranco",
+    "usedAt": "2026-12-13T22:07:08.772Z",
+    "dhash": "07e3733373838707"
   }
 ]
