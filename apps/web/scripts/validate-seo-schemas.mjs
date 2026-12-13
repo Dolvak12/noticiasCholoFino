@@ -155,6 +155,21 @@ function validateJsonLdSchema(relPage, schema) {
     if (!isValidHttpUrl(schema.publishingPrinciples)) addError(relPage, 'NewsMediaOrganization: falta publishingPrinciples.');
     if (!isValidHttpUrl(schema.correctionsPolicy)) addError(relPage, 'NewsMediaOrganization: falta correctionsPolicy.');
     if (!isValidHttpUrl(schema.masthead)) addError(relPage, 'NewsMediaOrganization: falta masthead.');
+  } else if (type === 'VideoObject') {
+    if (!schema.name) addError(relPage, 'VideoObject: falta name.');
+    if (!schema.description) addError(relPage, 'VideoObject: falta description.');
+    if (!schema.uploadDate) addError(relPage, 'VideoObject: falta uploadDate.');
+    const thumbs = Array.isArray(schema.thumbnailUrl)
+      ? schema.thumbnailUrl
+      : schema.thumbnailUrl
+        ? [schema.thumbnailUrl]
+        : [];
+    if (thumbs.length === 0 || !thumbs.every(isValidHttpUrl)) {
+      addError(relPage, 'VideoObject: thumbnailUrl inválido.');
+    }
+    if (!isValidHttpUrl(schema.contentUrl) && !isValidHttpUrl(schema.embedUrl)) {
+      addError(relPage, 'VideoObject: falta contentUrl o embedUrl válido.');
+    }
   } else if (type === 'CollectionPage') {
     if (!Array.isArray(schema.mainEntity?.itemListElement) || schema.mainEntity.itemListElement.length === 0) {
       addError(relPage, 'CollectionPage: mainEntity.itemListElement vacío.');
@@ -215,6 +230,7 @@ for (const filePath of htmlFiles) {
   let match;
   let foundOrg = false;
   let foundArticleOnNews = false;
+  let foundVideoOnWatch = false;
 
   while ((match = ldJsonRegex.exec(html)) !== null) {
     schemaCount += 1;
@@ -231,6 +247,7 @@ for (const filePath of htmlFiles) {
       validateJsonLdSchema(relPage, item);
       if (item?.['@type'] === 'NewsMediaOrganization') foundOrg = true;
       if (item?.['@type'] === 'NewsArticle') foundArticleOnNews = true;
+      if (item?.['@type'] === 'VideoObject') foundVideoOnWatch = true;
     }
   }
 
@@ -239,6 +256,9 @@ for (const filePath of htmlFiles) {
   }
   if (relPage.startsWith('noticias/') && relPage !== 'noticias/index.html' && !foundArticleOnNews) {
     addError(relPage, 'Página de noticia sin schema NewsArticle.');
+  }
+  if (relPage.startsWith('videos/') && relPage !== 'videos/index.html' && !foundVideoOnWatch) {
+    addError(relPage, 'Página dedicada de video sin schema VideoObject.');
   }
   if (relPage.startsWith('guias/') && !html.includes('"@type":"CollectionPage"') && !html.includes('"@type":"Article"')) {
     addError(relPage, 'Página de guía sin schema Article ni CollectionPage.');
@@ -266,6 +286,24 @@ for (const filePath of htmlFiles) {
     if (!internalHrefExistsInDist(href)) {
       addError(relPage, `Enlace interno roto en dist/: ${href}`);
     }
+  }
+}
+
+const videoSitemapPath = path.join(DIST_DIR, 'video-sitemap.xml');
+if (!fs.existsSync(videoSitemapPath)) {
+  addError('video-sitemap.xml', 'Falta dist/video-sitemap.xml generado.');
+} else {
+  const vsXml = fs.readFileSync(videoSitemapPath, 'utf8');
+  if (!vsXml.includes('<video:video>') || !vsXml.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"')) {
+    addError('video-sitemap.xml', 'video-sitemap.xml inválido o sin entradas <video:video>.');
+  }
+}
+
+const robotsDistPath = path.join(DIST_DIR, 'robots.txt');
+if (fs.existsSync(robotsDistPath)) {
+  const robotsTxt = fs.readFileSync(robotsDistPath, 'utf8');
+  if (!robotsTxt.includes('https://cholofino.com/video-sitemap.xml')) {
+    addError('robots.txt', 'Falta Sitemap: https://cholofino.com/video-sitemap.xml en robots.txt.');
   }
 }
 

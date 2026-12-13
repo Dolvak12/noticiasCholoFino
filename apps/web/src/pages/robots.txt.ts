@@ -74,6 +74,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...disallowedBots.flatMap((ua) => [`User-agent: ${ua}`, 'Disallow: /', '']),
     `Sitemap: ${baseUrl}/sitemap.xml`,
     `Sitemap: ${baseUrl}/news-sitemap.xml`,
+    `Sitemap: ${baseUrl}/video-sitemap.xml`,
     '',
   ].join('\n');
 

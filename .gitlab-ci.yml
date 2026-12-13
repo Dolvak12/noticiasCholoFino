@@ -10,6 +10,7 @@ cholofino_video_newsroom:
     - if: '$CI_PIPELINE_SOURCE == "web"'
   script:
     - export SITE_URL="${SITE_URL:-https://cholofino.com}"
+    - export VIDEO_ENGINE="${VIDEO_ENGINE:-editorial}"
     - export LLM_PROVIDER="${LLM_PROVIDER:-gemini}"
     - export GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
     - export GITHUB_REPO="${GITHUB_REPO:-Dolvak12/noticiasCholoFino}"
@@ -27,12 +28,13 @@ cholofino_video_newsroom:
             hour12: false,
           }).format(new Date()).split(':').map(Number);
           const ecMins = (Number.isFinite(ecH) ? ecH : 12) * 60 + (Number.isFinite(ecM) ? ecM : 0);
-          if (ecMins < 4 * 60) {
+          if (ecMins < 6 * 60) {
             console.log('SKIP:quiet-hours-ect');
             return;
           }
           const site = (process.env.SITE_URL || '').replace(/\/$/, '');
           let hrs = null;
+          let publishedToday = 0;
           try {
             const headers = process.env.CRON_SECRET ? { Authorization: 'Bearer ' + process.env.CRON_SECRET.trim() } : {};
             const r = await fetch(site + '/api/health-monitor/', { headers, signal: AbortSignal.timeout(10000) });
@@ -40,7 +42,14 @@ cholofino_video_newsroom:
             if (j && j.rss && typeof j.rss.hoursSinceLatestPubDate === 'number') {
               hrs = j.rss.hoursSinceLatestPubDate;
             }
+            if (j && j.rss && typeof j.rss.publishedTodayEc === 'number') {
+              publishedToday = j.rss.publishedTodayEc;
+            }
           } catch {}
+          if (hrs !== null && publishedToday >= 1 && hrs < 7.0) {
+            console.log('SKIP:active-today-' + publishedToday);
+            return;
+          }
           if (hrs === null) {
             try {
               const rssRes = await fetch(site + '/rss.xml', { signal: AbortSignal.timeout(10000) });
@@ -75,7 +84,7 @@ cholofino_video_newsroom:
         git fetch "https://github.com/${GITHUB_REPO}.git" main
       fi
       git checkout -B main FETCH_HEAD
-    - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts edge-tts youtube-transcript-api
+    - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts "edge-tts>=7.4.2" youtube-transcript-api yt-dlp
     - npm ci
     - mkdir -p apps/pipeline/assets/piper
     - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium

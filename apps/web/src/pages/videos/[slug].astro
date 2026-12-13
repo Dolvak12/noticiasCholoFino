@@ -1,0 +1,204 @@
+---
+import { getCollection } from 'astro:content';
+import { CATEGORY_LABELS, formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('news');
+  return entries
+    .filter((entry) => Boolean(entry.data.nativeVideoUrl || entry.data.facebookVideoUrl))
+    .map((entry) => ({
+      params: { slug: entry.data.slug },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const article = entry.data;
+
+const allEntries = await getCollection('news');
+const sorted = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const relatedVideos = sorted
+  .filter((a) => a.slug !== article.slug && Boolean(a.nativeVideoUrl || a.facebookVideoUrl))
+  .slice(0, 4);
+
+const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+const categoryLabel = CATEGORY_LABELS[article.category];
+const publishedLabel = formatDateTimeEc(article.publishedAt);
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
+const watchUrl = `${siteBase}/videos/${article.slug}/`;
+const articleHref = `/noticias/${article.slug}/`;
+
+const rawCoverCandidate =
+  article.coverImage.startsWith('/images/fallbacks/') && article.coverImage.endsWith('.webp')
+    ? article.coverImage.replace(/\.webp$/, '.jpg')
+    : article.coverImage;
+const absCoverImage = rawCoverCandidate.startsWith('http')
+  ? rawCoverCandidate
+  : `${siteBase}${rawCoverCandidate.startsWith('/') ? rawCoverCandidate : `/${rawCoverCandidate}`}`;
+
+const cleanNativeVideo = article.nativeVideoUrl?.startsWith('https://')
+  ? article.nativeVideoUrl
+  : undefined;
+const cleanFbVideo = article.facebookVideoUrl?.startsWith('https://')
+  ? article.facebookVideoUrl
+  : undefined;
+const primaryContentUrl = cleanNativeVideo || cleanFbVideo!;
+const primaryEmbedUrl = cleanFbVideo || cleanNativeVideo!;
+
+const watchSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: article.title,
+    description: article.summary,
+    thumbnailUrl: [absCoverImage],
+    uploadDate: article.publishedAt,
+    url: watchUrl,
+    contentUrl: primaryContentUrl,
+    embedUrl: primaryEmbedUrl,
+    inLanguage: 'es-EC',
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      name: 'Cholofino Noticias',
+      url: siteBase,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteBase}/images/cholofino-logo-512.png`,
+        width: 512,
+        height: 512,
+      },
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={`${article.title} — Video Cholofino Noticias`}
+  description={article.summary}
+  image={rawCoverCandidate}
+  imageAlt={article.title}
+  canonicalPath={`/videos/${article.slug}/`}
+  tickerItems={tickerItems}
+  activeCategory="videos"
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Videos y Reels', path: '/videos/' },
+    { name: article.title, path: `/videos/${article.slug}/` },
+  ]}
+  extraSchemas={watchSchemas}
+>
+  <article class="mx-auto max-w-5xl px-3 sm:px-4 pt-6 pb-12 space-y-8">
+    <!-- Reproductor principal above-the-fold (Video Watch Page para Google Search) -->
+    <section aria-label="Reproductor principal de video" class="rounded-2xl bg-slate-950 p-4 sm:p-6 shadow-xl border border-slate-800">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+        <span class="inline-flex items-center gap-2 font-bold uppercase tracking-wider text-amber-400">
+          <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+          Video Informativo · {categoryLabel} · {article.zone}
+        </span>
+        <time datetime={article.publishedAt} class="text-slate-400">{publishedLabel}</time>
+      </div>
+
+      {cleanNativeVideo ? (
+        <div class="flex flex-col items-center gap-3">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={rawCoverCandidate}
+            class="aspect-[9/16] max-h-[78vh] w-full max-w-[420px] rounded-xl bg-black object-cover shadow-lg"
+          >
+            <source src={cleanNativeVideo} type="video/mp4" />
+            Tu navegador no soporta video HTML5.
+          </video>
+          {cleanFbVideo && (
+            <a
+              href={cleanFbVideo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-red-400 hover:text-red-300 hover:underline"
+            >
+              También disponible en Facebook Watch ↗
+            </a>
+          )}
+        </div>
+      ) : (
+        <FacebookVideoEmbed
+          url={cleanFbVideo}
+          nativeVideoUrl={cleanNativeVideo}
+          title={article.title}
+          posterImage={rawCoverCandidate}
+        />
+      )}
+    </section>
+
+    <!-- Información editorial y enlace directo al reportaje completo -->
+    <header class="space-y-4 border-b border-[var(--border)] pb-6">
+      <h1 class="font-editorial text-2xl sm:text-4xl font-extrabold leading-tight text-[var(--ink)]">
+        {article.title}
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed text-[var(--ink-soft)]">
+        {article.summary}
+      </p>
+
+      {article.keyPoints && article.keyPoints.length > 0 && (
+        <ul class="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--ink)]">
+          {article.keyPoints.slice(0, 3).map((point) => (
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href={articleHref}
+          class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-bold text-white hover:opacity-90 transition-opacity"
+        >
+          Leer noticia completa en texto →
+        </a>
+        <a
+          href="/videos/"
+          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--accent)] transition-colors"
+        >
+          Ver todos los videos →
+        </a>
+      </div>
+    </header>
+
+    {relatedVideos.length > 0 && (
+      <section aria-label="Más videos informativos" class="space-y-4">
+        <h2 class="font-editorial text-xl font-bold text-[var(--ink)]">Más videos recientes de Cuenca y Azuay</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {relatedVideos.map((other) => (
+            <a
+              href={`/videos/${other.slug}/`}
+              class="group flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 hover:border-[var(--accent)] transition-colors"
+            >
+              <img
+                src={other.coverImageSm || other.coverImage}
+                alt={other.title}
+                width="120"
+                height="68"
+                loading="lazy"
+                class="h-16 w-28 shrink-0 rounded-lg object-cover bg-slate-900"
+              />
+              <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">{other.zone}</p>
+                <p class="font-editorial text-sm font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] line-clamp-2">
+                  {other.title}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

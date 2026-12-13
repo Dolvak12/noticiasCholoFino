@@ -131,7 +131,7 @@ const schemaItems = [
     uploadDate: r.publishedAt,
     contentUrl: r.mp4Url,
     embedUrl: r.mp4Url,
-    url: `${siteBase}${r.articleHref}`,
+    url: `${siteBase}${r.isDigest ? '/resumen-diario/' : `/videos/${r.slug}/`}`,
   })),
   ...fbVideoArticles.map((a) => ({
     name: a.title,
@@ -140,7 +140,7 @@ const schemaItems = [
     uploadDate: a.publishedAt,
     contentUrl: a.facebookVideoUrl!,
     embedUrl: a.facebookVideoUrl!,
-    url: `${siteBase}/noticias/${a.slug}/`,
+    url: `${siteBase}/videos/${a.slug}/`,
   })),
 ].slice(0, 12);
 
@@ -224,16 +224,29 @@ const videoCollectionSchema =
                   {reel.zone} · {reel.sourceName} · {formatDateEc(reel.publishedAt)}
                 </p>
                 <h3 class="font-editorial text-lg font-bold leading-snug text-[var(--ink)]">
-                  <a href={reel.articleHref} class="hover:text-[var(--accent)] transition-colors">
+                  <a
+                    href={reel.isDigest ? reel.articleHref : `/videos/${reel.slug}/`}
+                    class="hover:text-[var(--accent)] transition-colors"
+                  >
                     {reel.title}
                   </a>
                 </h3>
-                <a
-                  href={reel.articleHref}
-                  class="inline-block text-xs font-bold text-[var(--accent)] hover:underline"
-                >
-                  {reel.isDigest ? 'Ir al resumen diario →' : 'Leer nota completa →'}
-                </a>
+                <div class="flex flex-wrap items-center gap-3">
+                  {!reel.isDigest && (
+                    <a
+                      href={`/videos/${reel.slug}/`}
+                      class="inline-block text-xs font-bold text-[var(--accent)] hover:underline"
+                    >
+                      Ver página del video →
+                    </a>
+                  )}
+                  <a
+                    href={reel.articleHref}
+                    class="inline-block text-xs font-semibold text-[var(--ink-soft)] hover:underline"
+                  >
+                    {reel.isDigest ? 'Ir al resumen diario →' : 'Leer nota completa →'}
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -259,10 +272,24 @@ const videoCollectionSchema =
                   {item.zone} · {item.sourceName}
                 </span>
                 <h3 class="font-editorial mt-1 text-xl font-bold text-[var(--ink)]">
-                  <a href={`/noticias/${item.slug}/`} class="hover:text-[var(--accent)]">
+                  <a href={`/videos/${item.slug}/`} class="hover:text-[var(--accent)]">
                     {item.title}
                   </a>
                 </h3>
+                <div class="mt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href={`/videos/${item.slug}/`}
+                    class="text-xs font-bold text-[var(--accent)] hover:underline"
+                  >
+                    Ver página del video →
+                  </a>
+                  <a
+                    href={`/noticias/${item.slug}/`}
+                    class="text-xs font-semibold text-[var(--ink-soft)] hover:underline"
+                  >
+                    Leer nota completa →
+                  </a>
+                </div>
               </div>
             </article>
           ))}
