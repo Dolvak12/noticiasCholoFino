@@ -606,7 +606,7 @@ async function main() {
       if (
         ((args.withVideo && publishedCount === 0) || (forceViolenceVideo && videosGeneratedThisRun < 2)) &&
         effectivePromoteToSocial &&
-        (args.forceFb || fbCapAllowsVideo)
+        (args.forceFb || args.deferSocial || fbCapAllowsVideo)
       ) {
         const activeVideoScript = resolveVideoScriptForRun(rewritten);
         try {

@@ -79,13 +79,14 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg python3 python3-pip
-          python3 -m pip install --break-system-packages -q piper-tts edge-tts youtube-transcript-api
+          python3 -m pip install --break-system-packages -q piper-tts "edge-tts>=7.4.2" youtube-transcript-api yt-dlp
           mkdir -p apps/pipeline/assets/piper
           python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
 
       - name: Run automated news & video pipeline
         if: steps.failover.outputs.run == 'true'
         env:
+          VIDEO_ENGINE: editorial
           SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -147,6 +148,7 @@ jobs:
       - name: Flush deferred social outbox & sync state
         if: steps.failover.outputs.run == 'true' && inputs.dry_run != true
         env:
+          VIDEO_ENGINE: editorial
           SITE_URL: ${{ vars.SITE_URL || 'https://cholofino.com' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
