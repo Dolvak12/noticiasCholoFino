@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-12-13T16:42:00.011Z",
+  "updatedAt": "2026-12-13T18:53:59.092Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuenca ilumina sus espacios más emblemáticos con motivo de la Navidad",
+        "link": "https://elnuevotiempo.com/cuenca-ilumina-sus-espacios-mas-emblematicos-con-motivo-de-la-navidad/",
+        "publishedAt": "2026-12-13T15:38:54.000Z",
+        "rawSummary": "La Alcaldía de Cuenca y la Fundación Iluminar encendieron las luces navideñas del Centro Histórico. El acto se realizó en […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-13T18:53:58.194Z",
+      "localScore": 6
+    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -15,7 +31,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1-3A-4coles-xca-682x1024.jpeg"
       },
-      "queuedAt": "2026-12-13T16:41:59.600Z",
+      "queuedAt": "2026-12-13T18:53:58.490Z",
       "localScore": 4
     },
     {
@@ -31,8 +47,41 @@
         "rawSummary": "Los hechos denunciados ocurrieron el 14 de enero del 2024, cinco días después de que el presidente Daniel Noboa declaró el conflicto armado interno y ordenó la militarización de las cárceles, ante los motines; en ese marco, personal militar masculino ingresó al pabellón de mujeres del Centro de Rehabilitación Social de Turi y dos detenidas... La entrada Corte determinó torturas y violencia sexual en la cárcel de Turi se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-13T16:41:59.673Z",
+      "queuedAt": "2026-12-13T18:53:58.504Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Botellones y bidones de agua se agotan en supermercados tras tres días sin agua en diez parroquias de Quito",
+        "link": "https://eluniverso.com/comunidad/quito/quito-ecuador-botellones-y-bidones-de-agua-en-supermercados-escasez-de-botellones-quito-sin-agua-potable-botellones-escasean-en-quito-nota/",
+        "publishedAt": "2026-12-13T18:00:00.000Z",
+        "rawSummary": "La escasez temporal de estos implementos se generó a raíz del corte del servicio por la rotura de una tubería en el río Machángara.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/KrHXz901nW1shROqdKOR_tDxXxE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/M3RYDJMGDZFMZHE3HTMD4ZXHHE.png"
+      },
+      "queuedAt": "2026-12-13T18:53:58.304Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Daniel Cadavid, el juvenil de Ecuador que desafió al cronómetro en el Sudamericano de Atletismo",
+        "link": "https://www.elcomercio.com/deportes/atletismo/cadavid-ecuador-sudamericano-vallas-cronometro-cuenca/",
+        "publishedAt": "2026-12-13T17:28:23.000Z",
+        "rawSummary": "Daniel Cadavid, de 17 años, representó a Ecuador en los 400 metros con vallas del Sudamericano de atletismo en Cuenca.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-13T18:53:58.383Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -48,8 +97,74 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/7w3YWsHY3eo/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-13T16:41:59.977Z",
+      "queuedAt": "2026-12-13T18:53:58.890Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "Reportan que el plantel de BSC tuvo que llegar en taxi al Estadio Banco Guayaquil",
+        "link": "https://studiofutbol.com.ec/2026/12/13/reportan-que-el-plantel-de-bsc-tuvo-que-llegar-en-taxi-al-estadio-banco-guayaquil/?utm_source=rss&utm_medium=rss&utm_campaign=reportan-que-el-plantel-de-bsc-tuvo-que-llegar-en-taxi-al-estadio-banco-guayaquil",
+        "publishedAt": "2026-12-13T17:52:45.000Z",
+        "rawSummary": "Los jugadores del Barcelona Sporting Club tuvieron que tomar taxis para llegar al Estadio Banco Guayaquil, sede de Independiente del Valle, debido a que el bus del equipo arribó con retraso. La situación se produjo en la previa del duelo correspondiente a la fecha 10 y última del primer hexagonal de la LigaPro Serie A […] La entrada Reportan que el plantel de BSC tuvo que llegar en taxi al Estadio Banco Guayaquil se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
+      },
+      "queuedAt": "2026-12-13T18:53:58.642Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Pronóstico de lluvias en Ecuador, se reportan 13 ríos desbordados este domingo",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/pronostico-de-lluvias-en-ecuador-se-reportan-13-rios-desbordados-este-domingo-2026/",
+        "publishedAt": "2026-12-13T17:45:33.000Z",
+        "rawSummary": "El pronóstico de lluvias en Ecuador marca una jornada con precipitaciones distribuidas en las cuatro regiones naturales durante este domingo 13 de diciembre de 2026. La actividad abarca distintos horarios entre la mañana y el final de la tarde, en un escenario donde el país amanece con cuerpos hídricos desbordados en la Costa y variaciones […]",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-13T18:53:58.075Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Inundaciones en Caluma: 16 familias permanecen en alojamiento temporal",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/13/inundaciones-en-caluma-16-familias-permanecen-en-alojamiento-temporal/",
+        "publishedAt": "2026-12-13T17:04:38.000Z",
+        "rawSummary": "Carolina Lozano visitó un alojamiento temporal en Caluma, Bolívar, para verificar las condiciones de atención a 16 familias afectadas por las inundaciones.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/EKIB4C3TOZDGLNL3TGWLKPWQU4.jpg?auth=1f88e969b61ec1b2426ba7927e3919b9a034185e24ae1d731b205f8280f47f4e&smart=true&width=1200&height=675"
+      },
+      "queuedAt": "2026-12-13T18:53:58.119Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Niñas, niños y adolescentes podrían cambiar el orden de sus apellidos después de la inscripción del nacimiento",
+        "link": "https://eluniverso.com/politica/asamblea-nacional/ninos-y-adolescentes-podran-modificar-el-orden-de-sus-apellidos-en-ecuador-nota/",
+        "publishedAt": "2026-12-13T17:03:46.000Z",
+        "rawSummary": "La modificación se ejecutaría si la Asamblea Nacional aprueba en dos debates el proyecto que da cumplimiento a una sentencia de la Corte Constitucional.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/NdXY3cPWEU5dy-llYbZzJnN7S_Q=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/65KMBQ2ZGNDZPOQJO4DDOILN3Y.jpeg"
+      },
+      "queuedAt": "2026-12-13T18:53:58.698Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -65,7 +180,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f7e1.png"
       },
-      "queuedAt": "2026-12-13T16:41:59.898Z",
+      "queuedAt": "2026-12-13T18:53:58.782Z",
       "localScore": 0
     },
     {
@@ -82,24 +197,7 @@
         "publisherLabel": "El Diario Ecuador",
         "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14140F55534944761F17161852424578141E-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-13T16:42:00.001Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "SRI amplía hasta julio de 2027 el plazo de declaración y pago de impuestos a afectados por lluvias",
-        "link": "https://www.eldiario.ec/negocios/sri-amplia-hasta-julio-2027-plazo-impuestos-afectados-lluvias-13122026/",
-        "publishedAt": "2026-12-13T03:57:00.000Z",
-        "rawSummary": "El Ejecutivo presentó una propuesta legal para otorgar un respiro tributario mediante la extensión de fechas de pago y la condonación de recargos ante el SRI.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D15110F55534946781F121618524245721D16-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-13T16:41:59.698Z",
+      "queuedAt": "2026-12-13T18:53:59.092Z",
       "localScore": 0
     }
   ]

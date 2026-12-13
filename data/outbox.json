@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de/",
-    "mode": "video",
-    "title": "Liga Deportiva Cantonal de Sígsig convoca a Asamblea General Extraordinaria de Elecciones",
-    "caption": "Atención clubes deportivos de Sígsig: convocan a Asamblea General Extraordinaria para elegir nueva directiva.\nEl proceso busca renovar las autoridades de la Liga Deportiva Cantonal y fortalecer las disciplinas locales.\n¿Qué proyectos consideras prioritarios para impulsar el deporte en el cantón Sígsig?",
-    "tags": [
-      "sigsig",
-      "azuay",
-      "deporte",
-      "elecciones",
-      "cuenca"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Azuay",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de-story.jpg",
-    "id": "2026-12-08-liga-deportiva-cantonal-de-sigsig-convoca-a-asamblea-general-extraordinaria-de",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T23:24:04.465Z",
-    "updatedAt": "2026-12-08T23:28:30.572Z",
-    "postId": "1443110811321039",
-    "videoUrl": "https://www.facebook.com/reel/1443110811321039/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1507166118029374"
-  },
-  {
     "slug": "2026-12-08-cuenca-encendera-su-iluminacion-navidena-desde-este-viernes-11-de-diciembre",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-encendera-su-iluminacion-navidena-desde-este-viernes-11-de-diciembre/",
     "mode": "carousel",
@@ -1867,5 +1832,36 @@
     "createdAt": "2026-12-13T16:41:59.494Z",
     "updatedAt": "2026-12-13T18:31:30.191Z",
     "lastError": "cooldown-local-105.9m"
+  },
+  {
+    "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca/",
+    "mode": "video",
+    "title": "Prisión preventiva para presunto implicado en homicidio tras riña en Cuenca",
+    "caption": "🚨 Prisión preventiva para el presunto implicado en una muerte violenta registrada tras una riña en el sector Quinta Chica, en Cuenca.\n\n🚔 La aprehensión del sospechoso se ejecutó en la parroquia Ricaurte mediante un operativo de flagrancia desplegado por la Policía Nacional.\n\n⚖️ El procesado fue trasladado a un centro de privación de libertad mientras continúan las diligencias investigativas.\n\n¿Qué medidas urgentes considera necesarias para frenar los hechos de violencia en los barrios de la ciudad?",
+    "tags": [
+      "cuenca",
+      "policia nacional",
+      "inseguridad",
+      "ricaurte",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca-story.jpg",
+    "id": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T18:53:57.870Z",
+    "updatedAt": "2026-12-13T18:53:57.870Z"
   }
 ]
