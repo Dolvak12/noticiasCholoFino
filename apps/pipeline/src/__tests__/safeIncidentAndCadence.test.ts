@@ -116,7 +116,7 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     }
   });
 
-  it('allows safe incident auto-publishing by default up to 8/day and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
+  it('allows unlimited 24/7 web publishing by default, enforces explicit MAX_DAILY_ARTICLES=8 when set, and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
     const tmpRoot = join(tmpdir(), `cholofino-gate-8-${Date.now()}`);
     mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
     const prevAllow = process.env.ALLOW_AUTO_CRIME_PUBLISH;
@@ -132,8 +132,25 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
         slug: `${todayEc}-nota-${idx + 1}`,
         publishedAt: new Date().toISOString(),
       }));
-      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(sevenToday), 'utf-8');
+      const eightToday = [
+        ...sevenToday,
+        { slug: `${todayEc}-nota-8`, publishedAt: new Date().toISOString() },
+      ];
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(eightToday), 'utf-8');
 
+      const unlimitedNinth = await enforcePipelinePublicationPolicy({
+        repoRoot: tmpRoot,
+        slug: `${todayEc}-nota-9-unlimited`,
+        title: 'ETAPA habilita nuevo reservorio en sector sur de Cuenca',
+        summary: 'Obra hidrosanitaria entra en operación sin tope diario en la web.',
+        sourceName: 'ETAPA EP',
+        dryRun: false,
+      });
+      assert.equal(unlimitedNinth.allowed, true);
+      assert.equal(unlimitedNinth.maxDaily, 0);
+
+      process.env.MAX_DAILY_ARTICLES = '8';
+      writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(sevenToday), 'utf-8');
       const allowedEighth = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
         slug: `${todayEc}-asalto-feria-libre`,
@@ -158,10 +175,6 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       assert.equal(killedSwitch.reason, 'crime_review_required');
 
       delete process.env.ALLOW_AUTO_CRIME_PUBLISH;
-      const eightToday = [
-        ...sevenToday,
-        { slug: `${todayEc}-nota-8`, publishedAt: new Date().toISOString() },
-      ];
       writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(eightToday), 'utf-8');
       const ninthBlocked = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,

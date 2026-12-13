@@ -40,10 +40,13 @@ const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 const TRANSCRIBE_SCRIPT = resolve(__dirname, '../scripts/yt_transcribe.py');
 const STATE_PATH = resolve(getYoutubeOutDir(REPO_ROOT), 'yt-state.json');
 
-const DEFAULT_WATCH_CHANNELS =
-  'unsion-tv,telerama,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
+export const DEFAULT_WATCH_CHANNELS =
+  'unsion-tv,telerama,lavoz-tomebamba-yt,el-mercurio-yt,wradio-cuenca-yt,radio-vision-cuenca-yt,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
 const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '14', 10);
-const MAX_VIDEOS_PER_TICK = Number.parseInt(process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '2', 10);
+export const MAX_VIDEOS_PER_TICK = Number.parseInt(
+  process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '4',
+  10
+);
 const MAX_ATTEMPTS = 8;
 const RETRY_AFTER_MS = 10 * 60 * 1000;
 
@@ -269,6 +272,27 @@ function toRawItem(
   };
 }
 
+/**
+ * Returns true for non-news YouTube broadcasts (masses, promos, horoscopes, recipes, giveaways)
+ * to save Gemini transcription calls while preserving news live-archive streams (`#envivo` + Noticias).
+ */
+export function shouldSkipNonNewsYoutubeVideoTitle(title: string): boolean {
+  const norm = String(title || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+  if (!norm) return true;
+  if (
+    /\b(misa\s+del|santa\s+misa|eucaristia|santo\s+rosario|horoscopo|cocinemos|receta\s+de|sorteo\s+en\s+vivo)\b/i.test(
+      norm
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export function isFullNewscastTitle(title: string): boolean {
   const norm = title
     .toLowerCase()
@@ -450,6 +474,13 @@ async function main() {
       firstSeenAt: new Date().toISOString(),
     };
     state.videos[video.videoId] = st;
+
+    // Omitir transmisiones religiosas/promos antes de gastar transcripción en Gemini.
+    if (shouldSkipNonNewsYoutubeVideoTitle(video.title)) {
+      st.status = 'skipped';
+      st.lastError = 'no-noticioso';
+      continue;
+    }
 
     // Si el video completo ya se publicó por otra vía, no gastar transcripción.
     if (store.isDuplicate(video.link, video.title).kind === 'url') {

@@ -173,27 +173,35 @@ while true; do
   TODAY=$(date +%Y-%m-%d)
 
   if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then
-    NOW_EPOCH=$(date +%s)
-    printf -v QUIET_TARGET '%02d:00' "$QUIET_UNTIL"
-    TARGET_EPOCH=$(date -d "$QUIET_TARGET" +%s 2>/dev/null || echo $((NOW_EPOCH + (QUIET_UNTIL - HOUR) * 3600)))
-    SLEEP_NIGHT=$((TARGET_EPOCH - NOW_EPOCH))
-    if [ "$SLEEP_NIGHT" -lt 300 ]; then
-      SLEEP_NIGHT=300
+    CYCLE_COUNT=$((CYCLE_COUNT + 1))
+    echo "[$(date -Iseconds)] === Nivel 1 (Modo Nocturno Web 24/7) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-2}" || echo "WARN: pipeline:run nocturno devolvio error"
+    npm run validate || echo "WARN: validate nocturno devolvio error"
+    mkdir -p apps/web/public/audio/news
+    for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/editorial-queue.json data/people-bank.json; do
+      [ -e "$p" ] && git add -- "$p" || true
+    done
+    if ! git diff --staged --quiet; then
+      git commit -m "chore(worker-l1): publicacion nocturna web 24/7" || true
+      push_main_safe "nocturno" || true
+    else
+      echo "Sin notas nuevas en ciclo nocturno 24/7 ($HOUR:00 ECT)."
     fi
-    JITTER_NIGHT=$((RANDOM % 300))
+    SLEEP_NIGHT=3600
+    JITTER_NIGHT=$((120 + RANDOM % 180))
     TOTAL_NIGHT=$((SLEEP_NIGHT + JITTER_NIGHT))
-    echo "[$(date -Iseconds)] Descanso nocturno ($HOUR:00 ECT): pausa exacta hasta ~${QUIET_TARGET} ECT (${TOTAL_NIGHT}s)."
-    sleep "$TOTAL_NIGHT"
+    echo "[$(date -Iseconds)] Web 24/7 nocturno ($HOUR:00 ECT · FB en pausa hasta ${QUIET_UNTIL}:00 ECT): proximo chequeo en ${TOTAL_NIGHT}s."
+    sleep_or_wake "$TOTAL_NIGHT" 600
     continue
   fi
 
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
   echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
 
-  MAX_DAILY="${MAX_DAILY_ARTICLES:-8}"
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-0}"
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
   PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))):0)" 2>/dev/null || echo 0)
-  RUN_LIMIT=1
+  RUN_LIMIT="${WEB_MAX_ARTICLES_PER_CYCLE:-3}"
 
   # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
   VIDEO_PUBLISHED_THIS_CYCLE=0
@@ -303,6 +311,9 @@ while true; do
       STEP_BASE=7200
     else
       STEP_BASE="$INTERVAL"
+    fi
+    if [ "$MAX_DAILY" -eq 0 ]; then
+      STEP_BASE="${WEB_DAY_INTERVAL_SECONDS:-2400}"
     fi
     TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))):0)" 2>/dev/null || echo 0)
     if [ "$MAX_DAILY" -gt 0 ] && [ "$HOUR" -ge 9 ] && [ "$HOUR" -le 22 ] && [ "$((TARGET_BY_HOUR - PUBLISHED_TODAY))" -ge 2 ]; then
