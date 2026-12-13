@@ -33,7 +33,10 @@ mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-map.webp
 youtubeVideoId: vTHZ9ytOJXc
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+facebookVideoUrl: https://www.facebook.com/reel/2364295791091474/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales.mp4
+videoPublished: true
+fbPostId: "2364295791091474"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales.mp3
 tags:
   - cuenca

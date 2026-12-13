@@ -1848,10 +1848,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-story.jpg",
     "id": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-13T22:11:59.505Z",
-    "updatedAt": "2026-12-13T23:43:42.394Z",
-    "lastError": "cooldown-fb-115.7m"
+    "updatedAt": "2026-12-13T23:58:51.236Z",
+    "lastError": "cooldown-fb-115.7m",
+    "postId": "2364295791091474",
+    "videoUrl": "https://www.facebook.com/reel/2364295791091474/",
+    "commentId": "2364295791091474_1487908419348919"
   }
 ]
