@@ -58,7 +58,7 @@ def build_result(engine: str, raw_segments: list[tuple[float, str]], duration: f
         segments.append({"start": int(start), "time": fmt_time(start), "text": text})
         lines.append(f"[{fmt_time(start)}] {text}")
     out = {
-        "ok": len(segments) >= 4,
+        "ok": len(segments) >= 4 or (len(segments) >= 1 and sum(len(s["text"]) for s in segments) >= 100),
         "engine": engine,
         "count": len(segments),
         "segments": segments,
@@ -555,17 +555,18 @@ def main() -> None:
             print(json.dumps(res, ensure_ascii=False))
             return
 
+    if not args.skip_gemini:
+        gemini_res = try_gemini_youtube(args.video_id)
+        if gemini_res:
+            print(json.dumps(gemini_res, ensure_ascii=False))
+            return
+
     workdir = Path(tempfile.mkdtemp(prefix="yt-"))
     try:
         if not args.skip_captions:
             vtt_res = try_ytdlp_subtitles(args.video_id, workdir)
             if vtt_res:
                 print(json.dumps(vtt_res, ensure_ascii=False))
-                return
-        if not args.skip_gemini:
-            gemini_res = try_gemini_youtube(args.video_id)
-            if gemini_res:
-                print(json.dumps(gemini_res, ensure_ascii=False))
                 return
         audio, err = download_audio(args.video_id, workdir)
         if not audio:

@@ -830,6 +830,19 @@ export const OFFICIAL_SOURCES: NewsSource[] = [
     trustLevel: 4,
     maxItemsPerFetch: 8,
   },
+  {
+    id: 'bing-news-cuenca-hoy',
+    name: 'Cuenca y Azuay Hoy (Radar 24h)',
+    url: 'https://www.bing.com/news/search?q=Cuenca+Azuay+Ecuador&format=rss&mkt=es-XL&qft=interval%3d%227%22',
+    type: 'rss',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+    allowedHosts: ['www.bing.com', 'bing.com'],
+    active: true,
+    trustLevel: 4,
+    maxItemsPerFetch: 8,
+  },
 ];
 
 export const BOT_USER_AGENT =

@@ -56,7 +56,7 @@ export async function searchGoogleNewsEcuador(
 
   try {
     const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(
-      `${trimmed} when:3d`
+      `${trimmed} when:1d`
     )}&hl=es-419&gl=EC&ceid=EC:es-419`;
 
     const res = await fetch(rssUrl, {
