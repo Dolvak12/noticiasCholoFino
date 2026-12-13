@@ -10,6 +10,360 @@ import type { LoadedFonts } from './videoGenerator.js';
 const RED_ACCENT = '#DC2626';
 const RED_WORD = '#EF4444';
 
+export type ReelOpeningStyle = 'bicolor-card' | 'breaking-banner' | 'editorial-headline';
+
+function hashOpeningSeed(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Rotates between 3 clean editorial Reel opening styles so consecutive Reels
+ * never open with the exact same boxed headline chrome.
+ */
+export function selectReelOpeningStyle(input: {
+  hook: string;
+  badgeLabel?: string;
+  isUrgent?: boolean;
+}): ReelOpeningStyle {
+  const seed = hashOpeningSeed(`${input.hook}|${input.badgeLabel || ''}`);
+  if (input.isUrgent) {
+    return seed % 2 === 0 ? 'breaking-banner' : 'bicolor-card';
+  }
+  const styles: readonly ReelOpeningStyle[] = [
+    'bicolor-card',
+    'breaking-banner',
+    'editorial-headline',
+  ];
+  return styles[seed % styles.length]!;
+}
+
+async function renderReelOpeningGraphic(input: {
+  style: ReelOpeningStyle;
+  hook: string;
+  badgeLabel?: string;
+  isUrgent?: boolean;
+  outPath: string;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const accentColor = input.isUrgent ? RED_ACCENT : '#D97706';
+  const hookAccentColor = input.isUrgent ? '#F87171' : '#FBBF24';
+  const hookText = cleanEditorialText(input.hook).slice(0, 125);
+  const hookWords = hookText.split(' ').filter(Boolean);
+  const splitIdx =
+    hookWords.length >= 5
+      ? hookWords.length - Math.min(3, Math.ceil(hookWords.length * 0.28))
+      : hookWords.length;
+  const hookLead = hookWords.slice(0, splitIdx).join(' ');
+  const hookTail = hookWords.slice(splitIdx).join(' ');
+  const wordSize = hookText.length > 90 ? 38 : hookText.length > 62 ? 42 : 44;
+  const sectionLabel =
+    cleanEditorialText(input.badgeLabel || (input.isUrgent ? 'ÚLTIMA HORA' : 'CUENCA HOY'))
+      .toUpperCase()
+      .slice(0, 26) || 'CUENCA HOY';
+
+  let tree: Parameters<typeof satori>[0];
+
+  if (input.style === 'breaking-banner') {
+    tree = {
+      type: 'div',
+      props: {
+        style: {
+          width: '890px',
+          height: '380px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          gap: '14px',
+          backgroundColor: 'transparent',
+          fontFamily: 'Outfit',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: '12px',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      backgroundColor: accentColor,
+                      color: input.isUrgent ? '#FFFFFF' : '#090D16',
+                      fontSize: '20px',
+                      fontWeight: 900,
+                      letterSpacing: '0.10em',
+                      padding: '8px 18px',
+                      borderRadius: '6px',
+                    },
+                    children: input.isUrgent ? `ÚLTIMA HORA · ${sectionLabel}` : sectionLabel,
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexWrap: 'wrap',
+                flexDirection: 'row',
+                columnGap: '12px',
+                rowGap: '4px',
+                fontFamily: 'Outfit',
+                fontSize: `${wordSize}px`,
+                fontWeight: 900,
+                lineHeight: 1.1,
+                letterSpacing: '-0.02em',
+                background:
+                  'linear-gradient(180deg, rgba(8,11,18,0.68) 0%, rgba(8,11,18,0.34) 100%)',
+                borderRadius: '10px',
+                padding: '16px 22px',
+              },
+              children: [
+                ...(hookLead
+                  ? hookLead.split(' ').map((w) => ({
+                      type: 'span',
+                      props: {
+                        style: {
+                          color: '#FFFFFF',
+                          textShadow: '0 4px 18px rgba(0, 0, 0, 0.92)',
+                        },
+                        children: w,
+                      },
+                    }))
+                  : []),
+                ...(hookTail
+                  ? hookTail.split(' ').map((w) => ({
+                      type: 'span',
+                      props: {
+                        style: {
+                          color: hookAccentColor,
+                          textShadow: '0 4px 18px rgba(0, 0, 0, 0.92)',
+                        },
+                        children: w,
+                      },
+                    }))
+                  : []),
+              ],
+            },
+          },
+        ],
+      },
+    };
+  } else if (input.style === 'editorial-headline') {
+    tree = {
+      type: 'div',
+      props: {
+        style: {
+          width: '890px',
+          height: '380px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          backgroundColor: 'transparent',
+          fontFamily: 'Outfit',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                width: '890px',
+                gap: '12px',
+                background:
+                  'linear-gradient(180deg, rgba(8, 11, 18, 0.76) 0%, rgba(8, 11, 18, 0.44) 100%)',
+                borderRadius: '12px',
+                padding: '20px 30px',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: '14px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            width: '72px',
+                            height: '5px',
+                            backgroundColor: hookAccentColor,
+                            borderRadius: '3px',
+                          },
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '19px',
+                            fontWeight: 700,
+                            letterSpacing: '0.14em',
+                            color: hookAccentColor,
+                          },
+                          children: sectionLabel,
+                        },
+                      },
+                    ],
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      flexDirection: 'row',
+                      columnGap: '12px',
+                      rowGap: '4px',
+                      fontFamily: 'Outfit',
+                      fontSize: `${wordSize}px`,
+                      fontWeight: 900,
+                      lineHeight: 1.14,
+                      letterSpacing: '-0.02em',
+                    },
+                    children: [
+                      ...(hookLead
+                        ? hookLead.split(' ').map((w) => ({
+                            type: 'span',
+                            props: { style: { color: '#F8FAFC' }, children: w },
+                          }))
+                        : []),
+                      ...(hookTail
+                        ? hookTail.split(' ').map((w) => ({
+                            type: 'span',
+                            props: { style: { color: hookAccentColor }, children: w },
+                          }))
+                        : []),
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+  } else {
+    // 'bicolor-card'
+    tree = {
+      type: 'div',
+      props: {
+        style: {
+          width: '890px',
+          height: '380px',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'flex-start',
+          backgroundColor: 'transparent',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'stretch',
+                width: '890px',
+                backgroundColor: 'rgba(8, 11, 18, 0.72)',
+                borderRadius: '10px',
+                overflow: 'hidden',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '10px',
+                      backgroundColor: accentColor,
+                      flexShrink: 0,
+                    },
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      flexDirection: 'row',
+                      columnGap: '12px',
+                      rowGap: '4px',
+                      fontFamily: 'Outfit',
+                      fontSize: `${wordSize}px`,
+                      fontWeight: 900,
+                      lineHeight: 1.14,
+                      letterSpacing: '-0.02em',
+                      padding: '20px 24px',
+                      flex: 1,
+                    },
+                    children: [
+                      ...(hookLead
+                        ? hookLead.split(' ').map((w) => ({
+                            type: 'span',
+                            props: { style: { color: '#FFFFFF' }, children: w },
+                          }))
+                        : []),
+                      ...(hookTail
+                        ? hookTail.split(' ').map((w) => ({
+                            type: 'span',
+                            props: { style: { color: hookAccentColor }, children: w },
+                          }))
+                        : []),
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    };
+  }
+
+  await renderOutfitSvgToPng(tree, input.outPath, input.fonts, 890, 380);
+}
+
+/**
+ * Generates a standalone 890x380 PNG preview of one of the 3 Reel opening headline styles.
+ */
+export async function renderReelOpeningPreview(
+  input: { hook: string; badgeLabel?: string; isUrgent?: boolean; style?: ReelOpeningStyle },
+  outPath: string,
+  fonts: LoadedFonts
+): Promise<ReelOpeningStyle> {
+  const style = input.style || selectReelOpeningStyle(input);
+  mkdirSync(dirname(outPath), { recursive: true });
+  await renderReelOpeningGraphic({
+    style,
+    hook: input.hook,
+    badgeLabel: input.badgeLabel,
+    isUrgent: input.isUrgent,
+    outPath,
+    fonts,
+  });
+  return style;
+}
+
 export interface ParsedEditorialBigNumber {
   target: number;
   decimals: number;
@@ -426,95 +780,23 @@ export async function renderNewsReelEditorialLite(input: {
     .png()
     .toFile(progressBarPath);
 
-  // 2. Hook de apertura bicolor dentro de tarjeta oscura translúcida con barra lateral
+  // 2. Hook de apertura variado (rotación entre 3 estilos editoriales para no repetir el arranque visual)
   const hookPath = resolve(workDir, 'ed_hook.png');
-  const hookText = cleanEditorialText(props.hook).slice(0, 125);
-  const hookWords = hookText.split(' ').filter(Boolean);
-  const splitIdx = hookWords.length >= 5 ? hookWords.length - Math.min(3, Math.ceil(hookWords.length * 0.28)) : hookWords.length;
-  const hookLead = hookWords.slice(0, splitIdx).join(' ');
-  const hookTail = hookWords.slice(splitIdx).join(' ');
+  const openingStyle = selectReelOpeningStyle({
+    hook: props.hook,
+    badgeLabel: props.badgeLabel,
+    isUrgent: props.isUrgent,
+  });
   const firstSceneDur = scenePlacements[0]?.durationSec ?? 3.0;
   const hookEndSec = Number(Math.max(1.5, Math.min(3.5, firstSceneDur - 0.1)).toFixed(3));
-  await renderOutfitSvgToPng(
-    {
-      type: 'div',
-      props: {
-        style: {
-          width: '890px',
-          height: '380px',
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'flex-start',
-          backgroundColor: 'transparent',
-        },
-        children: [
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'stretch',
-                width: '890px',
-                backgroundColor: 'rgba(8, 11, 18, 0.72)',
-                borderRadius: '10px',
-                overflow: 'hidden',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      width: '10px',
-                      backgroundColor: accentColor,
-                      flexShrink: 0,
-                    },
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      flexDirection: 'row',
-                      columnGap: '12px',
-                      rowGap: '4px',
-                      fontFamily: 'Outfit',
-                      fontSize: '46px',
-                      fontWeight: 900,
-                      lineHeight: 1.14,
-                      letterSpacing: '-0.02em',
-                      padding: '20px 24px',
-                      flex: 1,
-                    },
-                    children: [
-                      ...(hookLead
-                        ? hookLead.split(' ').map((w) => ({
-                            type: 'span',
-                            props: { style: { color: '#FFFFFF' }, children: w },
-                          }))
-                        : []),
-                      ...(hookTail
-                        ? hookTail.split(' ').map((w) => ({
-                            type: 'span',
-                            props: { style: { color: hookAccentColor }, children: w },
-                          }))
-                        : []),
-                    ],
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    },
-    hookPath,
+  await renderReelOpeningGraphic({
+    style: openingStyle,
+    hook: props.hook,
+    badgeLabel: props.badgeLabel,
+    isUrgent: props.isUrgent,
+    outPath: hookPath,
     fonts,
-    890,
-    380
-  );
+  });
 
   // 3. Una sola cifra grande (si aplica)
   const bigNumScene = scenePlacements.find((s) => Boolean(s.bigNumber));

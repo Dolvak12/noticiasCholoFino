@@ -1,0 +1,137 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+export interface CuencaBrollEntry {
+  id: string;
+  file: string;
+  r2Url: string;
+  durationSec: number;
+  lat?: number;
+  lon?: number;
+  neighborhood: string;
+  topics: string[];
+  creditLabel: string;
+}
+
+const CUENCA_ZONE_OR_TEXT_RE =
+  /\b(cuenca|azuay|etapa|emov|centrosur|tranvia|tomebamba|yanuncay|machangara|parque calderon|catedral|alcaldia de cuenca|concejo cantonal|prefectura del azuay|deportivo cuenca|sayausi|molleturo|sustag|gualaceo|paute|giron|turi|cajas|banos|ricaurte|ordonez lasso|remigio crespo|feria libre|gapal)\b/i;
+
+function normalizeText(text: string): string {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stableHash(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export function loadCuencaBrollManifest(repoRoot: string): CuencaBrollEntry[] {
+  const manifestPath = resolve(repoRoot, 'data/cuenca-broll-manifest.json');
+  if (!existsSync(manifestPath)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+    return Array.isArray(parsed) ? (parsed as CuencaBrollEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export interface SelectedCuencaBrollClip {
+  id: string;
+  path: string;
+  duration: number;
+  dedupKey: string;
+  tags: string;
+}
+
+/**
+ * Selects real vertical Cuenca B-roll clips recorded by Cholofino (hosted on Cloudflare R2)
+ * before falling back to foreign stock video providers, respecting the shared 45-day cooldown ledger.
+ */
+export async function selectCuencaLocalBrollClips(input: {
+  title: string;
+  summary?: string;
+  zone?: string;
+  slug: string;
+  repoRoot: string;
+  excludeKeys?: ReadonlySet<string>;
+  maxClips?: number;
+}): Promise<SelectedCuencaBrollClip[]> {
+  const isCuencaZone = input.zone === 'Cuenca' || input.zone === 'Azuay';
+  const haystack = normalizeText(`${input.title} ${input.summary || ''}`);
+  if (!isCuencaZone && !CUENCA_ZONE_OR_TEXT_RE.test(haystack)) {
+    return [];
+  }
+
+  const entries = loadCuencaBrollManifest(input.repoRoot);
+  if (entries.length === 0) return [];
+
+  const maxClips = Math.max(1, input.maxClips ?? 2);
+  const h = stableHash(input.slug || input.title);
+
+  const ranked = entries
+    .map((entry, idx) => {
+      const dedupKey = `cuenca-broll:${entry.id}`;
+      if (
+        input.excludeKeys?.has(dedupKey) ||
+        input.excludeKeys?.has(entry.r2Url) ||
+        !entry.r2Url
+      ) {
+        return null;
+      }
+
+      let topicHits = 0;
+      for (const kw of entry.topics || []) {
+        if (haystack.includes(normalizeText(kw))) {
+          topicHits += 1;
+        }
+      }
+      const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
+      return {
+        entry,
+        dedupKey,
+        score: topicHits * 2 + tieOffset,
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+    .sort((a, b) => b.score - a.score);
+
+  const cacheDir = resolve(input.repoRoot, 'apps/pipeline/out/cache/cuenca-broll');
+  if (!existsSync(cacheDir)) mkdirSync(cacheDir, { recursive: true });
+
+  const out: SelectedCuencaBrollClip[] = [];
+  for (const item of ranked) {
+    if (out.length >= maxClips) break;
+    const localPath = resolve(cacheDir, `${item.entry.id}.mp4`);
+    if (!existsSync(localPath)) {
+      try {
+        const res = await fetch(item.entry.r2Url, { signal: AbortSignal.timeout(20_000) });
+        if (!res.ok) continue;
+        const buf = Buffer.from(await res.arrayBuffer());
+        if (buf.byteLength < 10_000) continue;
+        writeFileSync(localPath, buf);
+      } catch {
+        continue;
+      }
+    }
+
+    out.push({
+      id: item.entry.id,
+      path: localPath,
+      duration: Math.max(3, item.entry.durationSec || 6),
+      dedupKey: item.dedupKey,
+      tags: `cuenca_propio, ${item.entry.neighborhood}, ${item.entry.topics.slice(0, 3).join(', ')}`,
+    });
+  }
+
+  return out;
+}

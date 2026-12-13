@@ -1,7 +1,16 @@
-import { existsSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const DEFAULT_REPO_ROOT = resolve(__dirname, '../../../..');
+const TILE_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+export function getOsmTileCacheDir(repoRoot = DEFAULT_REPO_ROOT): string {
+  return resolve(repoRoot, 'apps/pipeline/out/cache/osm-tiles');
+}
 
 export interface GeneratedOsmMap {
   webMapRelativePath: string;
@@ -55,6 +64,39 @@ export const ECUADOR_KNOWN_COORDS: Record<string, KnownEcuadorCoord> = {
   turi: { lat: -2.9228, lon: -79.0119, shortLabel: 'Turi, Cuenca' },
   tarqui: { lat: -3.0144, lon: -79.0442, shortLabel: 'Tarqui, Cuenca' },
   cumbe: { lat: -3.0853, lon: -79.0072, shortLabel: 'Cumbe, Cuenca' },
+  'parque calderon': { lat: -2.8974, lon: -79.0045, shortLabel: 'Parque Calderón, Cuenca' },
+  'catedral nueva': { lat: -2.8975, lon: -79.0048, shortLabel: 'Catedral Nueva, Cuenca' },
+  'centro historico': { lat: -2.8974, lon: -79.005, shortLabel: 'Centro Histórico, Cuenca' },
+  'rio tomebamba': { lat: -2.9016, lon: -79.0052, shortLabel: 'Río Tomebamba, Cuenca' },
+  'puente roto': { lat: -2.9036, lon: -79.0022, shortLabel: 'Puente Roto, Cuenca' },
+  'ordonez lasso': { lat: -2.8919, lon: -79.0282, shortLabel: 'Av. Ordóñez Lasso, Cuenca' },
+  'remigio crespo': { lat: -2.9061, lon: -79.0079, shortLabel: 'Av. Remigio Crespo, Cuenca' },
+  'las americas': { lat: -2.8955, lon: -79.0185, shortLabel: 'Av. De las Américas, Cuenca' },
+  'av. loja': { lat: -2.9096, lon: -79.0178, shortLabel: 'Av. Loja, Cuenca' },
+  'av. espana': { lat: -2.8906, lon: -78.9937, shortLabel: 'Av. España, Cuenca' },
+  'av. huayna capac': { lat: -2.8998, lon: -78.9963, shortLabel: 'Av. Huayna Cápac, Cuenca' },
+  'av. 12 de abril': { lat: -2.9022, lon: -79.0085, shortLabel: 'Av. 12 de Abril, Cuenca' },
+  'av. solano': { lat: -2.9069, lon: -79.0045, shortLabel: 'Av. Fray Vicente Solano, Cuenca' },
+  'feria libre': { lat: -2.8965, lon: -79.0243, shortLabel: 'Feria Libre / El Arenal, Cuenca' },
+  'mercado 9 de octubre': { lat: -2.895, lon: -79.0074, shortLabel: 'Mercado 9 de Octubre, Cuenca' },
+  'mercado 10 de agosto': { lat: -2.8996, lon: -79.0071, shortLabel: 'Mercado 10 de Agosto, Cuenca' },
+  'terminal terrestre': { lat: -2.8919, lon: -78.9922, shortLabel: 'Terminal Terrestre, Cuenca' },
+  'aeropuerto mariscal lamar': { lat: -2.8895, lon: -78.9844, shortLabel: 'Aeropuerto Mariscal Lamar, Cuenca' },
+  gapal: { lat: -2.9221, lon: -78.9794, shortLabel: 'Sector Gapal, Cuenca' },
+  'el batan': { lat: -2.9041, lon: -79.0182, shortLabel: 'El Batán, Cuenca' },
+  totoracocha: { lat: -2.8947, lon: -78.9869, shortLabel: 'Totoracocha, Cuenca' },
+  'el vecino': { lat: -2.892, lon: -79.001, shortLabel: 'El Vecino, Cuenca' },
+  'el vergel': { lat: -2.9046, lon: -78.9958, shortLabel: 'El Vergel, Cuenca' },
+  'san sebastian': { lat: -2.8968, lon: -79.0114, shortLabel: 'San Sebastián, Cuenca' },
+  'san blas': { lat: -2.898, lon: -78.9985, shortLabel: 'San Blas, Cuenca' },
+  yanuncay: { lat: -2.9125, lon: -79.024, shortLabel: 'Yanuncay, Cuenca' },
+  monay: { lat: -2.9095, lon: -78.9825, shortLabel: 'Monay, Cuenca' },
+  challuabamba: { lat: -2.8477, lon: -78.9212, shortLabel: 'Challuabamba, Cuenca' },
+  narancay: { lat: -2.9369, lon: -79.032, shortLabel: 'Narancay, Cuenca' },
+  'estadio alejandro serrano aguilar': { lat: -2.9066, lon: -79.0061, shortLabel: 'Estadio Alejandro Serrano Aguilar, Cuenca' },
+  'hospital vicente corral moscoso': { lat: -2.9144, lon: -79.0042, shortLabel: 'Hospital Vicente Corral Moscoso, Cuenca' },
+  'hospital jose carrasco arteaga': { lat: -2.9114, lon: -78.9788, shortLabel: 'Hospital IESS José Carrasco Arteaga, Cuenca' },
+  'parque nacional cajas': { lat: -2.838, lon: -79.2225, shortLabel: 'Parque Nacional Cajas, Azuay' },
   loja: { lat: -3.9931, lon: -79.2042, shortLabel: 'Loja, Ecuador' },
   machala: { lat: -3.2581, lon: -79.9554, shortLabel: 'Machala, El Oro' },
   'el oro': { lat: -3.45, lon: -79.95, shortLabel: 'El Oro, Ecuador' },
@@ -265,7 +307,38 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
-async function fetchOsmTile(zoom: number, x: number, y: number): Promise<Buffer | null> {
+function readCachedTile(cacheDir: string, key: string): Buffer | null {
+  try {
+    const filePath = resolve(cacheDir, `${key}.img`);
+    if (!existsSync(filePath)) return null;
+    const st = statSync(filePath);
+    if (Date.now() - st.mtimeMs > TILE_CACHE_TTL_MS) return null;
+    const buf = readFileSync(filePath);
+    return buf.byteLength > 200 ? buf : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedTile(cacheDir: string, key: string, buf: Buffer): void {
+  try {
+    if (!existsSync(cacheDir)) mkdirSync(cacheDir, { recursive: true });
+    writeFileSync(resolve(cacheDir, `${key}.img`), buf);
+  } catch {
+    // Cache en disco es best-effort; nunca falla generación de mapa
+  }
+}
+
+async function fetchOsmTile(
+  zoom: number,
+  x: number,
+  y: number,
+  cacheDir = getOsmTileCacheDir()
+): Promise<Buffer | null> {
+  const cacheKey = `osm_${zoom}_${x}_${y}`;
+  const cached = readCachedTile(cacheDir, cacheKey);
+  if (cached) return cached;
+
   try {
     const res = await fetch(`https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`, {
       signal: AbortSignal.timeout(7000),
@@ -276,13 +349,24 @@ async function fetchOsmTile(zoom: number, x: number, y: number): Promise<Buffer 
     });
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    return buf.byteLength > 200 ? buf : null;
+    if (buf.byteLength <= 200) return null;
+    writeCachedTile(cacheDir, cacheKey, buf);
+    return buf;
   } catch {
     return null;
   }
 }
 
-async function fetchEsriSatelliteTile(zoom: number, x: number, y: number): Promise<Buffer | null> {
+async function fetchEsriSatelliteTile(
+  zoom: number,
+  x: number,
+  y: number,
+  cacheDir = getOsmTileCacheDir()
+): Promise<Buffer | null> {
+  const cacheKey = `esri_${zoom}_${x}_${y}`;
+  const cached = readCachedTile(cacheDir, cacheKey);
+  if (cached) return cached;
+
   try {
     // ArcGIS World_Imagery usa orden /tile/{z}/{y}/{x}
     const res = await fetch(
@@ -297,7 +381,9 @@ async function fetchEsriSatelliteTile(zoom: number, x: number, y: number): Promi
     );
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    return buf.byteLength > 200 ? buf : null;
+    if (buf.byteLength <= 200) return null;
+    writeCachedTile(cacheDir, cacheKey, buf);
+    return buf;
   } catch {
     return null;
   }
@@ -309,7 +395,7 @@ function resolveSmartMapZoom(cleanQuery: string): number {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
   if (
-    /(av\.|avenida|calle|parque|estadio|redondel|terminal|hospital|centro historico|totoracocha|el batan|ricaurte|banos|sayausi)/i.test(
+    /(av\.|avenida|calle|parque|estadio|redondel|terminal|hospital|centro historico|totoracocha|el batan|ricaurte|banos|sayausi|ordonez lasso|remigio crespo|las americas|huayna capac|12 de abril|solano|feria libre|mercado|gapal|el vecino|el vergel|san sebastian|san blas|yanuncay|monay|challuabamba|narancay|puente roto|catedral nueva)/i.test(
       norm
     )
   ) {
@@ -467,8 +553,13 @@ export async function generateCuencaOsmMap(input: {
           coords.push({ dx, dy, x: cx + dx, y: cy + dy });
         }
       }
+      const tileCacheDir = getOsmTileCacheDir(input.repoRoot);
       const bufs = await Promise.all(
-        coords.map((c) => (satellite ? fetchEsriSatelliteTile(z, c.x, c.y) : fetchOsmTile(z, c.x, c.y)))
+        coords.map((c) =>
+          satellite
+            ? fetchEsriSatelliteTile(z, c.x, c.y, tileCacheDir)
+            : fetchOsmTile(z, c.x, c.y, tileCacheDir)
+        )
       );
       return { coords, bufs, xFloat: xf.x, yFloat: xf.y, cx, cy };
     };
