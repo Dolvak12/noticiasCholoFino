@@ -75,7 +75,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
       </p>
 
       <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-300 tabular-nums">
-        <span>Fuente: <strong class="text-white">{article.sourceName}</strong></span>
+        <span><strong class="text-white">Cholofino Noticias</strong> · {article.zone}</span>
         <span aria-hidden="true">·</span>
         <span>{dateLabel}</span>
         <span aria-hidden="true">·</span>
@@ -121,7 +121,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         </h2>
       </div>
       <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[var(--muted)] tabular-nums">
-        <span class="truncate">{article.sourceName} · {dateLabel}</span>
+        <span class="truncate">Cholofino Noticias · {dateLabel}</span>
         {article.audioUrl && (
           <span class="shrink-0 inline-flex items-center gap-1 rounded bg-[var(--accent)]/10 px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent)]">
             Audio
@@ -171,7 +171,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         </p>
       </div>
       <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] tabular-nums">
-        <span class="truncate max-w-[68%]">Fuente: {article.sourceName}</span>
+        <span class="truncate max-w-[68%]">Cholofino Noticias · {article.zone}</span>
         <span>{dateLabel}</span>
       </div>
     </div>
@@ -224,7 +224,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         </p>
       </div>
       <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs text-[var(--muted)] tabular-nums">
-        <span class="truncate max-w-[65%]">{article.sourceName}</span>
+        <span class="truncate max-w-[65%]">Cholofino Noticias</span>
         <span>{dateLabel}</span>
       </div>
     </div>
@@ -258,7 +258,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
       <a href={href}>{article.title}</a>
     </h3>
     <p class="mt-1 text-xs text-[var(--muted)] truncate">
-      Fuente: {article.sourceName}
+      Cholofino Noticias · {article.zone}
     </p>
   </article>
 )}

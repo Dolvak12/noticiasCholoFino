@@ -209,6 +209,7 @@ export function buildNewsReelProps(input: {
   for (const idx of [1, 2, 3, 4]) {
     if (idx >= 1 && idx < durations.length - 1) {
       if (input.featuredPerson && idx === lowerThirdIdx) continue;
+      if (/incident_diagram_scene/i.test(uniquePhotos[idx % uniquePhotos.length] || '')) continue;
       candidateBrollIndices.push(idx);
     }
   }
@@ -217,10 +218,12 @@ export function buildNewsReelProps(input: {
     assignedBrollByScene.set(candidateBrollIndices[i]!, validBroll[i]!);
   }
 
+  const statSceneIdx = uniquePhotos.findIndex((p, idx) => idx >= 1 && !/incident_diagram_scene/i.test(p));
   const scenes: RemotionSceneInput[] = durations.map((dur, idx) => {
     const assignedBroll = assignedBrollByScene.get(idx);
+    const imgPath = uniquePhotos[idx % uniquePhotos.length]!;
     return {
-      imagePath: uniquePhotos[idx % uniquePhotos.length]!,
+      imagePath: imgPath,
       ...(assignedBroll
         ? {
             videoPath: assignedBroll.path,
@@ -230,7 +233,7 @@ export function buildNewsReelProps(input: {
           }
         : {}),
       durationSec: dur,
-      ...(idx === 1 && stat
+      ...(idx === statSceneIdx && stat && !/incident_diagram_scene/i.test(imgPath)
         ? {
             bigNumber: stat.bigNumber,
             ...(stat.bigNumberLabel ? { bigNumberLabel: stat.bigNumberLabel } : {}),
@@ -303,8 +306,10 @@ export async function prepareSceneImageForRemotion(input: {
     });
   }
 
+  const isMapAsset =
+    input.cropTopMapHeader || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(input.sourcePath);
   await pipeline
-    .resize(1080, 1920, { fit: 'cover', position: 'attention', kernel: 'lanczos3' })
+    .resize(1080, 1920, { fit: 'cover', position: isMapAsset ? 'centre' : 'attention', kernel: 'lanczos3' })
     .jpeg({ quality: 92 })
     .toFile(input.outPath);
 

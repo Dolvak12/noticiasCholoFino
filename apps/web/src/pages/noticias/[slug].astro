@@ -7,6 +7,11 @@ import CuencaAlertsBar from '../../components/CuencaAlertsBar.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { isOriginalArticle, matchContextualGuides } from '../../lib/guides';
+import {
+  buildOsmEmbedUrl,
+  buildOsmPermalinkUrl,
+  resolveArticleMapCoords,
+} from '../../lib/cuencaCoords';
 
 export async function getStaticPaths() {
   const entries = await getCollection('news');
@@ -137,6 +142,14 @@ const displayRelated = related
 const contextualGuides = matchContextualGuides(article, 2);
 const hasCuencaHoyGuide = contextualGuides.some((g) => g.href === '/cuenca-hoy/');
 const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción Cholofino');
+const mapCoords = resolveArticleMapCoords({
+  mapLat: article.mapLat,
+  mapLon: article.mapLon,
+  locationLabel: article.locationLabel,
+  zone: article.zone,
+});
+const osmEmbedUrl = mapCoords ? buildOsmEmbedUrl(mapCoords) : '';
+const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
 ---
 
 <BaseLayout
@@ -518,25 +531,76 @@ const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción 
           </section>
         )}
 
-        {article.mapImage && (
+        {(article.mapImage || mapCoords) && (
           <section
             aria-label="Mapa de ubicación del sector"
             class="mt-8 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
           >
-            <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
               <h2 class="font-editorial border-l-4 border-[var(--accent)] pl-2.5 text-sm sm:text-base font-extrabold uppercase tracking-tight text-[var(--ink)]">
-                Ubicación reportada · {article.locationLabel || article.zone}
+                Ubicación reportada · {article.locationLabel || mapCoords?.label || article.zone}
               </h2>
-              <span class="text-[11px] font-medium text-[var(--muted)]">Mapa OpenStreetMap</span>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                {osmEmbedUrl && article.mapImage && (
+                  <button
+                    type="button"
+                    id="toggleInteractiveMapBtn"
+                    data-embed-src={osmEmbedUrl}
+                    aria-expanded="false"
+                    class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer transition-colors"
+                  >
+                    Ver mapa interactivo
+                  </button>
+                )}
+                {osmPermalinkUrl && (
+                  <a
+                    href={osmPermalinkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2.5 py-1 text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    Abrir en mapa ↗
+                  </a>
+                )}
+                {!osmPermalinkUrl && (
+                  <span class="text-[var(--muted)]">Mapa OpenStreetMap</span>
+                )}
+              </div>
             </div>
-            <img
-              src={article.mapImage}
-              alt={`Mapa del sector ${article.locationLabel || article.zone}`}
-              width="1200"
-              height="675"
-              loading="lazy"
-              class="w-full h-auto object-cover"
-            />
+            {article.mapImage ? (
+              <>
+                <img
+                  id="staticSectorMapImg"
+                  src={article.mapImage}
+                  alt={`Mapa del sector ${article.locationLabel || mapCoords?.label || article.zone}`}
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  class="w-full h-auto object-cover"
+                />
+                {osmEmbedUrl && (
+                  <div id="interactiveMapWrapper" class="hidden aspect-video w-full bg-[var(--surface-alt)]">
+                    <iframe
+                      id="interactiveOsmFrame"
+                      title={`Mapa interactivo de ${article.locationLabel || mapCoords?.label || article.zone}`}
+                      loading="lazy"
+                      class="h-full w-full border-0"
+                    ></iframe>
+                  </div>
+                )}
+              </>
+            ) : (
+              osmEmbedUrl && (
+                <div class="aspect-video w-full bg-[var(--surface-alt)]">
+                  <iframe
+                    src={osmEmbedUrl}
+                    title={`Mapa interactivo de ${article.locationLabel || mapCoords?.label || article.zone}`}
+                    loading="lazy"
+                    class="h-full w-full border-0"
+                  ></iframe>
+                </div>
+              )
+            )}
           </section>
         )}
 
@@ -1176,6 +1240,29 @@ const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción 
             if (activeAudio) activeAudio.playbackRate = currentRate;
           });
         }
+      }
+      var mapBtn = document.getElementById('toggleInteractiveMapBtn');
+      var mapImg = document.getElementById('staticSectorMapImg');
+      var mapWrap = document.getElementById('interactiveMapWrapper');
+      var mapFrame = document.getElementById('interactiveOsmFrame');
+      if (mapBtn && mapImg && mapWrap && mapFrame) {
+        mapBtn.addEventListener('click', function () {
+          var showingInteractive = !mapWrap.classList.contains('hidden');
+          if (showingInteractive) {
+            mapWrap.classList.add('hidden');
+            mapImg.classList.remove('hidden');
+            mapBtn.setAttribute('aria-expanded', 'false');
+            mapBtn.textContent = 'Ver mapa interactivo';
+          } else {
+            if (!mapFrame.getAttribute('src')) {
+              mapFrame.setAttribute('src', mapBtn.getAttribute('data-embed-src') || '');
+            }
+            mapImg.classList.add('hidden');
+            mapWrap.classList.remove('hidden');
+            mapBtn.setAttribute('aria-expanded', 'true');
+            mapBtn.textContent = 'Ver mapa HD';
+          }
+        });
       }
       var ytFrame = document.getElementById('ytCoverageFrame');
       if (ytFrame) {

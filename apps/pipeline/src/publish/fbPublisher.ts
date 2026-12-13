@@ -582,6 +582,7 @@ export async function publishCarouselToFacebookPage(
       tags: input.tags,
       category: input.category,
       zone: input.zone,
+      sourceName: input.sourceName,
       dryRun: false,
     });
   }

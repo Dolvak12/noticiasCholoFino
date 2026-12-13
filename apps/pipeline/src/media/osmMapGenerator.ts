@@ -17,6 +17,8 @@ export interface GeneratedOsmMap {
   webMapAbsolutePath: string;
   videoMapAbsolutePath: string;
   resolvedLabel: string;
+  lat: number;
+  lon: number;
   mapAttribution?: string;
 }
 
@@ -64,14 +66,41 @@ export const ECUADOR_KNOWN_COORDS: Record<string, KnownEcuadorCoord> = {
   turi: { lat: -2.9228, lon: -79.0119, shortLabel: 'Turi, Cuenca' },
   tarqui: { lat: -3.0144, lon: -79.0442, shortLabel: 'Tarqui, Cuenca' },
   cumbe: { lat: -3.0853, lon: -79.0072, shortLabel: 'Cumbe, Cuenca' },
+  nulti: { lat: -2.8528, lon: -78.9022, shortLabel: 'Nulti, Cuenca' },
+  llacao: { lat: -2.8511, lon: -78.9389, shortLabel: 'Llacao, Cuenca' },
+  sinincay: { lat: -2.8467, lon: -79.0208, shortLabel: 'Sinincay, Cuenca' },
+  paccha: { lat: -2.9058, lon: -78.9333, shortLabel: 'Paccha, Cuenca' },
+  sidcay: { lat: -2.8256, lon: -78.9694, shortLabel: 'Sidcay, Cuenca' },
+  'el valle': { lat: -2.9361, lon: -78.9669, shortLabel: 'El Valle, Cuenca' },
+  'san joaquin': { lat: -2.8936, lon: -79.0456, shortLabel: 'San Joaquín, Cuenca' },
+  'victoria del portete': { lat: -3.0631, lon: -79.0764, shortLabel: 'Victoria del Portete, Cuenca' },
+  'via cuenca molleturo': { lat: -2.7785, lon: -79.3542, shortLabel: 'Vía Cuenca–Molleturo, Azuay' },
+  'cuenca-molleturo': { lat: -2.7785, lon: -79.3542, shortLabel: 'Vía Cuenca–Molleturo, Azuay' },
+  'via cuenca giron': { lat: -3.1125, lon: -79.1042, shortLabel: 'Vía Cuenca–Girón, Azuay' },
+  'cuenca-giron': { lat: -3.1125, lon: -79.1042, shortLabel: 'Vía Cuenca–Girón, Azuay' },
+  'via cuenca azogues': { lat: -2.8205, lon: -78.8961, shortLabel: 'Autopista Cuenca–Azogues' },
+  'autopista cuenca azogues': { lat: -2.8205, lon: -78.8961, shortLabel: 'Autopista Cuenca–Azogues' },
+  'circunvalacion sur': { lat: -2.9278, lon: -79.0195, shortLabel: 'Av. Circunvalación Sur, Cuenca' },
+  'parque de la madre': { lat: -2.9041, lon: -79.0002, shortLabel: 'Parque de la Madre, Cuenca' },
+  'el ejido': { lat: -2.9056, lon: -79.0085, shortLabel: 'Sector El Ejido, Cuenca' },
+  miraflores: { lat: -2.8886, lon: -79.0092, shortLabel: 'Miraflores, Cuenca' },
+  misicata: { lat: -2.9195, lon: -79.0445, shortLabel: 'Misicata, Cuenca' },
+  'el arenal': { lat: -2.8965, lon: -79.0243, shortLabel: 'El Arenal / Feria Libre, Cuenca' },
+  'control sur': { lat: -2.9318, lon: -79.0352, shortLabel: 'Control Sur, Cuenca' },
+  'puente del vado': { lat: -2.9012, lon: -79.0111, shortLabel: 'Puente del Vado, Cuenca' },
+  'calle larga': { lat: -2.9011, lon: -79.0042, shortLabel: 'Calle Larga, Cuenca' },
+  'paseo 3 de noviembre': { lat: -2.9015, lon: -79.0072, shortLabel: 'Paseo 3 de Noviembre, Cuenca' },
   'parque calderon': { lat: -2.8974, lon: -79.0045, shortLabel: 'Parque Calderón, Cuenca' },
   'catedral nueva': { lat: -2.8975, lon: -79.0048, shortLabel: 'Catedral Nueva, Cuenca' },
   'centro historico': { lat: -2.8974, lon: -79.005, shortLabel: 'Centro Histórico, Cuenca' },
   'rio tomebamba': { lat: -2.9016, lon: -79.0052, shortLabel: 'Río Tomebamba, Cuenca' },
   'puente roto': { lat: -2.9036, lon: -79.0022, shortLabel: 'Puente Roto, Cuenca' },
   'ordonez lasso': { lat: -2.8919, lon: -79.0282, shortLabel: 'Av. Ordóñez Lasso, Cuenca' },
+  'av. ordonez lasso': { lat: -2.8919, lon: -79.0282, shortLabel: 'Av. Ordóñez Lasso, Cuenca' },
   'remigio crespo': { lat: -2.9061, lon: -79.0079, shortLabel: 'Av. Remigio Crespo, Cuenca' },
+  'av. remigio crespo': { lat: -2.9061, lon: -79.0079, shortLabel: 'Av. Remigio Crespo, Cuenca' },
   'las americas': { lat: -2.8955, lon: -79.0185, shortLabel: 'Av. De las Américas, Cuenca' },
+  'av. de las americas': { lat: -2.8955, lon: -79.0185, shortLabel: 'Av. De las Américas, Cuenca' },
   'av. loja': { lat: -2.9096, lon: -79.0178, shortLabel: 'Av. Loja, Cuenca' },
   'av. espana': { lat: -2.8906, lon: -78.9937, shortLabel: 'Av. España, Cuenca' },
   'av. huayna capac': { lat: -2.8998, lon: -78.9963, shortLabel: 'Av. Huayna Cápac, Cuenca' },
@@ -117,6 +146,35 @@ export const ECUADOR_KNOWN_COORDS: Record<string, KnownEcuadorCoord> = {
 
 const ECUADOR_EXPLICIT_GEO_RE =
   /\b(ecuador|cuenca|azuay|quito|guayaquil|canar|azogues|biblian|la troncal|el tambo|deleg|suscal|loja|machala|el oro|macas|morona santiago|zamora|ambato|riobamba|latacunga|manta|portoviejo|esmeraldas|ibarra|santo domingo|manabi|pichincha|guayas|cotopaxi|tungurahua|chimborazo|imbabura|carchi|bolivar|los rios|santa elena|sucumbios|orellana|napo|pastaza|galapagos|gualaceo|paute|sigsig|giron|santa isabel|nabon|ona|pucara|chordeleg|guachapala|sevilla de oro|el pan|camilo ponce enriquez|molleturo)\b/i;
+
+const OUTSIDE_ECUADOR_PROVINCE_RE =
+  /\b(canar|azogues|biblian|la troncal|el tambo|deleg|suscal|quito|guayaquil|pichincha|guayas|manabi|manta|portoviejo|loja|machala|el oro|macas|morona santiago|zamora|ambato|riobamba|latacunga|esmeraldas|ibarra|santo domingo|babahoyo|quevedo|galapagos|imbabura|carchi|cotopaxi|tungurahua|chimborazo|sucumbios|orellana|napo|pastaza)\b/i;
+
+const HIGH_PRECISION_CUENCA_CORRIDORS: ReadonlySet<string> = new Set([
+  'via cuenca molleturo',
+  'cuenca-molleturo',
+  'via cuenca giron',
+  'cuenca-giron',
+  'via cuenca azogues',
+  'autopista cuenca azogues',
+  'circunvalacion sur',
+  'ordonez lasso',
+  'av. ordonez lasso',
+  'remigio crespo',
+  'av. remigio crespo',
+  'las americas',
+  'av. de las americas',
+  'parque calderon',
+  'catedral nueva',
+  'centro historico',
+  'feria libre',
+  'el arenal',
+  'puente roto',
+  'rio tomebamba',
+]);
+
+const GENERIC_COUNTRY_ONLY_RE =
+  /^(?:ecuador|el\s+pais|pais|nacional|todo\s+el\s+pais|republica\s+del\s+ecuador|a\s+escala\s+nacional)$/i;
 
 const POI_INSTITUTION_PREFIX_RE =
   /^(?:cuerpo de bomberos|estacion de bomberos|municipio|alcaldia|prefectura|hospital|clinica|escuela|colegio|universidad|estacion|cuartel|fiscalia|corte|mercado|terminal|oficinas|instalaciones|sector|parroquia|canton|provincia|via)\s+(?:de(?:l|\s+la|\s+los|\s+las)?\s+)?/i;
@@ -177,7 +235,10 @@ export function buildGeocodeQueryCandidates(locationQuery: string): string[] {
   return candidates;
 }
 
-export function lookupOfflineEcuadorCoord(locationQuery: string): GeocodedCuencaLocation | null {
+export function lookupOfflineEcuadorCoord(
+  locationQuery: string,
+  onlyHighPrecisionCorridors = false
+): GeocodedCuencaLocation | null {
   const norm = normalizeGeoText(locationQuery).replace(
     /\b(?:cristian|alcalde(?:\s+de\s+cuenca)?|exalcalde|doctor|dr\.?)\s+zamora\b/g,
     ' persona_omitida '
@@ -186,6 +247,9 @@ export function lookupOfflineEcuadorCoord(locationQuery: string): GeocodedCuenca
 
   const keys = Object.keys(ECUADOR_KNOWN_COORDS).sort((a, b) => b.length - a.length);
   for (const key of keys) {
+    if (onlyHighPrecisionCorridors && !HIGH_PRECISION_CUENCA_CORRIDORS.has(key)) {
+      continue;
+    }
     if (
       key === 'zamora' &&
       !/\b(?:zamora chinchipe|provincia de zamora|ciudad de zamora|canton zamora|en zamora)\b/.test(norm)
@@ -203,8 +267,8 @@ export function lookupOfflineEcuadorCoord(locationQuery: string): GeocodedCuenca
 }
 
 /**
- * Geocodes a Cuenca/Azuay/Ecuador location via Nominatim with institutional prefix stripping,
- * nationwide Ecuador support, and deterministic offline fallback coordinates.
+ * Geocodes a Cuenca/Azuay/Ecuador location prioritizing exact offline Cuenca/Azuay roads & barrios,
+ * bounded Nominatim queries inside Azuay/Ecuador, and rejecting ambiguous country-only strings.
  */
 export async function geocodeCuencaLocation(
   locationQuery: string
@@ -212,20 +276,37 @@ export async function geocodeCuencaLocation(
   const cleanQuery = locationQuery.trim();
   if (cleanQuery.length < 3) return null;
 
+  const normQuery = normalizeGeoText(cleanQuery);
+  if (GENERIC_COUNTRY_ONLY_RE.test(normQuery)) {
+    return null;
+  }
+
   const cacheKey = cleanQuery.toLowerCase();
   if (geocodeCache.has(cacheKey)) {
     return geocodeCache.get(cacheKey) || null;
   }
 
+  // Exact Cuenca/Azuay highway corridors & avenues win immediately so multi-canton routes
+  // like "Vía Cuenca - Molleturo - Puerto Inca, Jesús María" never drift toward Guayas.
+  const corridorOffline = lookupOfflineEcuadorCoord(cleanQuery, true);
+  if (corridorOffline) {
+    geocodeCache.set(cacheKey, corridorOffline);
+    return corridorOffline;
+  }
+
   const candidates = buildGeocodeQueryCandidates(cleanQuery);
+  const keepBoundedToCuencaAzuay = !OUTSIDE_ECUADOR_PROVINCE_RE.test(normQuery);
   let sawNetworkError = false;
 
   for (const queryWithGeo of candidates) {
     try {
+      const viewboxParam = keepBoundedToCuencaAzuay
+        ? '&viewbox=-79.55,-2.55,-78.55,-3.45&bounded=1'
+        : '';
       const nomRes = await fetch(
         `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
           queryWithGeo
-        )}&format=json&limit=1`,
+        )}&format=json&limit=1&countrycodes=ec${viewboxParam}`,
         {
           signal: AbortSignal.timeout(7000),
           headers: {
@@ -458,7 +539,7 @@ export interface HdMapCropBox {
 }
 
 /**
- * Computes a clamped pixel crop box inside the HD tile mosaic keeping the pin centered.
+ * Computes a clamped pixel crop box inside the HD tile mosaic keeping the pin centered (with optional vertical framing offset).
  */
 export function computeHdMapCropBox(
   gridW: number,
@@ -466,12 +547,13 @@ export function computeHdMapCropBox(
   pinX: number,
   pinY: number,
   cropW: number,
-  cropH: number
+  cropH: number,
+  pinOffsetY = 0
 ): HdMapCropBox {
   const safeW = Math.min(cropW, gridW);
   const safeH = Math.min(cropH, gridH);
   const left = Math.max(0, Math.min(gridW - safeW, Math.round(pinX - safeW / 2)));
-  const top = Math.max(0, Math.min(gridH - safeH, Math.round(pinY - safeH / 2)));
+  const top = Math.max(0, Math.min(gridH - safeH, Math.round(pinY - safeH / 2 - pinOffsetY)));
   return {
     left,
     top,
@@ -641,8 +723,8 @@ export async function generateCuencaOsmMap(input: {
       .webp({ quality: 92 })
       .toFile(webMapAbsolutePath);
 
-    // 2. Video vertical 1240x2200 (recorte nativo 1:1 sin pixelado) + pin vectorial HD
-    const vidCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1240, 2200);
+    // 2. Video vertical 1240x2200 (recorte nativo 1:1 sin pixelado) + pin vectorial HD centrado en zona segura superior-media
+    const vidCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1240, 2200, -120);
     const vidBase = await sharp(compositedMosaicBuf)
       .extract({ left: vidCrop.left, top: vidCrop.top, width: 1240, height: 2200 })
       .sharpen({ sigma: 0.8 })
@@ -660,6 +742,8 @@ export async function generateCuencaOsmMap(input: {
       webMapAbsolutePath,
       videoMapAbsolutePath,
       resolvedLabel: shortLabel,
+      lat,
+      lon,
       mapAttribution,
     };
   } catch {

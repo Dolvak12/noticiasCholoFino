@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { haversineDistanceKm, matchesTopicKeyword, WILDCARD_BANK_TOPICS } from './cuencaPhotoBank.js';
 
 export interface CuencaBrollEntry {
   id: string;
@@ -65,6 +66,8 @@ export async function selectCuencaLocalBrollClips(input: {
   repoRoot: string;
   excludeKeys?: ReadonlySet<string>;
   maxClips?: number;
+  articleLat?: number;
+  articleLon?: number;
 }): Promise<SelectedCuencaBrollClip[]> {
   const isCuencaZone = input.zone === 'Cuenca' || input.zone === 'Azuay';
   const haystack = normalizeText(`${input.title} ${input.summary || ''}`);
@@ -75,6 +78,11 @@ export async function selectCuencaLocalBrollClips(input: {
   const entries = loadCuencaBrollManifest(input.repoRoot);
   if (entries.length === 0) return [];
 
+  const hasCoords =
+    typeof input.articleLat === 'number' &&
+    Number.isFinite(input.articleLat) &&
+    typeof input.articleLon === 'number' &&
+    Number.isFinite(input.articleLon);
   const maxClips = Math.max(1, input.maxClips ?? 2);
   const h = stableHash(input.slug || input.title);
 
@@ -91,15 +99,29 @@ export async function selectCuencaLocalBrollClips(input: {
 
       let topicHits = 0;
       for (const kw of entry.topics || []) {
-        if (haystack.includes(normalizeText(kw))) {
+        const kwNorm = normalizeText(kw);
+        if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
+        if (matchesTopicKeyword(haystack, kwNorm)) {
           topicHits += 1;
+        }
+      }
+      let gpsBonus = 0;
+      if (
+        hasCoords &&
+        typeof entry.lat === 'number' &&
+        Number.isFinite(entry.lat) &&
+        typeof entry.lon === 'number' &&
+        Number.isFinite(entry.lon)
+      ) {
+        if (haversineDistanceKm(input.articleLat!, input.articleLon!, entry.lat, entry.lon) <= 1.2) {
+          gpsBonus = 1.5;
         }
       }
       const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
       return {
         entry,
         dedupKey,
-        score: topicHits * 2 + tieOffset,
+        score: topicHits * 2 + gpsBonus + tieOffset,
       };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x))

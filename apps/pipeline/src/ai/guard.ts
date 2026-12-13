@@ -5,6 +5,7 @@ import {
   isCuencaAzuayOrHighImpact,
   isEcuadorRelevant,
   isHighImpactNational,
+  isOtherCityMunicipalStory,
   isPromotionalAdvertorial,
   scoreCuencaAzuayRelevance,
 } from '@cholofino/shared';
@@ -16,6 +17,7 @@ export {
   isCuencaAzuayOrHighImpact,
   isEcuadorRelevant,
   isHighImpactNational,
+  isOtherCityMunicipalStory,
   isPromotionalAdvertorial,
   scoreCuencaAzuayRelevance,
 };
@@ -66,6 +68,17 @@ export function evaluateEditorialGuard(
 
   if (isPromotionalAdvertorial(article.title, article.summary)) {
     return { approved: false, reason: 'Publinota o campaña comercial descartada' };
+  }
+
+  if (
+    isOtherCityMunicipalStory(article.title, article.summary) ||
+    ((article.zone === 'Guayaquil' || article.zone === 'Quito') &&
+      !/\b(cuenca|azuay|austro|ecuador)\b/i.test(article.title))
+  ) {
+    return {
+      approved: false,
+      reason: 'Nota municipal o hiperlocal de otra ciudad fuera de Cuenca/Azuay',
+    };
   }
 
   for (const pattern of FB_ENGAGEMENT_BAIT_PATTERNS) {

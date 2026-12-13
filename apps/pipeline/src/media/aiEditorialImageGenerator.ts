@@ -1,10 +1,14 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { Resvg } from '@resvg/resvg-js';
+import satori from 'satori';
 import sharp from 'sharp';
 import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import { BOT_USER_AGENT } from '../config/sources.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
+import type { IncidentDiagramArchetype } from './incidentDiagramGenerator.js';
+import type { LoadedFonts } from './videoGenerator.js';
 import { verifyImageRelevanceWithVision } from './visionQa.js';
 
 export interface AiEditorialImageResult {
@@ -219,6 +223,96 @@ async function tryGeminiImageGeneration(prompt: string): Promise<Buffer | null> 
   }
 }
 
+async function buildDynamicEditorialPrompt(input: {
+  title: string;
+  summary?: string;
+  category: string;
+  zone?: string;
+  locationLabel?: string;
+  variantAngle?: AiVariantAngle;
+}): Promise<string> {
+  const angleCue =
+    input.variantAngle === 'secondary'
+      ? 'Close-up documentary detail composition from street level, distinct from wide shot.'
+      : input.variantAngle === 'tertiary'
+        ? 'Wide atmospheric landscape architectural perspective showing surrounding Cuenca/Andean hills.'
+        : 'Strong balanced editorial 16:9 establishing composition.';
+
+  const userMsg = `Headline: ${input.title}
+Summary: ${(input.summary || '').slice(0, 260)}
+Sector/Zone: ${input.locationLabel || input.zone || 'Cuenca, Azuay, Ecuador'}
+Category: ${input.category}
+Camera framing: ${angleCue}
+
+Write a 35-50 word English image generation prompt describing a realistic/illustrative Andean Ecuador editorial visual metaphor that specifically represents this news topic (avoiding generic unrelated streets). Output ONLY the prompt text.`;
+
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+
+  if (geminiKey) {
+    try {
+      const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(7000),
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+            generationConfig: { temperature: 0.45, maxOutputTokens: 140 },
+          }),
+        }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\s+/g, ' ').trim();
+        if (text && text.length >= 25) {
+          return `${text.slice(0, 320)}. Strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+        }
+      }
+    } catch {
+      // Fallback limpio abajo
+    }
+  }
+
+  if (groqKey) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${groqKey}`,
+        },
+        signal: AbortSignal.timeout(7000),
+        body: JSON.stringify({
+          model: 'llama-3.1-8b-instant',
+          messages: [{ role: 'user', content: userMsg }],
+          temperature: 0.45,
+          max_tokens: 140,
+        }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const text = json.choices?.[0]?.message?.content?.replace(/\s+/g, ' ').trim();
+        if (text && text.length >= 25) {
+          return `${text.slice(0, 320)}. Strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+        }
+      }
+    } catch {
+      // Fallback limpio abajo
+    }
+  }
+
+  return buildEditorialPrompt(input);
+}
+
 /**
  * Generates an on-demand 1200x675 WebP editorial AI illustration using configured
  * watermark-free providers, protected by hard-news guardrails, dHash dedup, and Gemini Vision QA.
@@ -227,13 +321,15 @@ export async function generateAiEditorialImage(input: {
   outPath: string;
   slug: string;
   title: string;
+  summary?: string;
   category: string;
   zone?: string;
+  locationLabel?: string;
   sourceName: string;
   existingDHashes?: Iterable<string>;
   variantAngle?: AiVariantAngle;
 }): Promise<AiEditorialImageResult> {
-  if (isHardNewsSensitiveForAi(input.title, input.category)) {
+  if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
     console.log('[AiImage] Omitiendo generación IA por política editorial (noticia sensible)');
     return { ok: false };
   }
@@ -242,10 +338,12 @@ export async function generateAiEditorialImage(input: {
     return { ok: false };
   }
 
-  const prompt = buildEditorialPrompt({
+  const prompt = await buildDynamicEditorialPrompt({
     title: input.title,
+    summary: input.summary,
     category: input.category,
     zone: input.zone,
+    locationLabel: input.locationLabel,
     variantAngle: input.variantAngle,
   });
 
@@ -303,9 +401,208 @@ export async function generateAiEditorialImage(input: {
       ok: true,
       dhash,
       provider,
-      creditLabel: `Ilustración editorial IA (referencial) · Fuente informativa: ${input.sourceName}`,
+      creditLabel: `Ilustración editorial Cholofino · Archivo referencial (${provider})`,
     };
   } catch {
     return { ok: false };
+  }
+}
+
+const ARCHETYPE_AI_PROMPT: Record<
+  IncidentDiagramArchetype,
+  { badge: string; accent: string; promptScene: string }
+> = {
+  moto_robbery: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · ALERTA',
+    accent: '#ef4444',
+    promptScene:
+      'Bright crisp flat vector press infographic illustration of a daytime cobblestone Andean city street intersection with clean teal-slate buildings, glowing amber motion vector arrow showing a dark motorcycle silhouette passing a minimalist silhouetted pedestrian silhouette, clear contrast like Vox explanatory journalism',
+  },
+  homicide_investigation: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · PERITAJE',
+    accent: '#ef4444',
+    promptScene:
+      'Bright crisp flat vector press infographic illustration of a clear blue-slate Andean colonial plaza perimeter marked with bold yellow caution tape, white evidence cones and two high-contrast silhouetted forensic figures inspecting the zone, clear daylight visibility',
+  },
+  traffic_crash: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · TRÁNSITO',
+    accent: '#f59e0b',
+    promptScene:
+      'Bright crisp flat vector press infographic illustration of a multi-lane urban asphalt avenue intersection in clear daylight with two stylized car silhouettes at an accident point highlighted by an amber triangle marker and traffic detour arrows',
+  },
+  police_operation: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · OPERATIVO',
+    accent: '#3b82f6',
+    promptScene:
+      'Bright crisp flat vector press infographic illustration of clean stylized police patrol vehicles with subtle blue-red signal bars along an illuminated teal-slate Andean boulevard, minimalist schematic city map grid background',
+  },
+};
+
+/**
+ * Generates a stylized 1080x1920 non-gore editorial graphic illustration for incident reels
+ * (kept strictly in its own scene separate from the HD sector map and with y > 1050 clean for captions).
+ */
+export async function generateIncidentEditorialIllustration(input: {
+  outPath: string;
+  slug: string;
+  archetype: IncidentDiagramArchetype;
+  title: string;
+  locationLabel?: string;
+  fonts: LoadedFonts;
+}): Promise<boolean> {
+  if (!hasConfiguredAiImageProvider()) return false;
+  const spec = ARCHETYPE_AI_PROMPT[input.archetype];
+  const prompt =
+    `${spec.promptScene}, muted slate navy and warm amber palette, high-contrast simplified shapes, ` +
+    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no numbers, no logos, vertical 3:4 upper framing.`;
+
+  let rawBuf = await tryCloudflareFlux(prompt);
+  if (!rawBuf) rawBuf = await tryHuggingFaceFlux(prompt);
+  if (!rawBuf) return false;
+
+  try {
+    const meta = await sharp(rawBuf).metadata();
+    if (!meta.width || !meta.height || meta.width < 480 || meta.height < 480) return false;
+
+    const sceneJpg = await sharp(rawBuf)
+      .resize(940, 620, { fit: 'cover', position: 'centre' })
+      .jpeg({ quality: 88 })
+      .toBuffer();
+    const sceneUri = `data:image/jpeg;base64,${sceneJpg.toString('base64')}`;
+
+    const sectorLabel = (input.locationLabel || 'Cuenca, Azuay').replace(/\s+/g, ' ').trim().slice(0, 56);
+    const headlineShort = input.title.replace(/\s+/g, ' ').trim().slice(0, 96);
+
+    const frameSvg = await satori(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '1080px',
+            height: '1920px',
+            display: 'flex',
+            flexDirection: 'column',
+            background: 'linear-gradient(180deg, #070b14 0%, #0d1424 52%, #070b14 100%)',
+            color: '#f8fafc',
+            fontFamily: 'Outfit',
+            padding: '278px 70px 80px',
+            boxSizing: 'border-box',
+          },
+          children: [
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '14px',
+                  backgroundColor: 'rgba(15, 23, 42, 0.90)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  borderTop: `6px solid ${spec.accent}`,
+                  borderRadius: '20px',
+                  padding: '24px 30px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              backgroundColor: spec.accent,
+                              color: input.archetype === 'traffic_crash' ? '#090d16' : '#ffffff',
+                              padding: '8px 16px',
+                              borderRadius: '8px',
+                              fontSize: '18px',
+                              fontWeight: 900,
+                              letterSpacing: '0.07em',
+                            },
+                            children: spec.badge,
+                          },
+                        },
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontSize: '18px',
+                              fontWeight: 700,
+                              color: '#cbd5e1',
+                            },
+                            children: sectorLabel,
+                          },
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    type: 'img',
+                    props: {
+                      src: sceneUri,
+                      width: 876,
+                      height: 510,
+                      style: {
+                        width: '876px',
+                        height: '510px',
+                        borderRadius: '14px',
+                        objectFit: 'cover',
+                        border: '1px solid rgba(255, 255, 255, 0.10)',
+                      },
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '23px',
+                        fontWeight: 700,
+                        lineHeight: 1.28,
+                        color: '#e2e8f0',
+                      },
+                      children: headlineShort,
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '15px',
+                        fontWeight: 700,
+                        letterSpacing: '0.08em',
+                        color: '#94a3b8',
+                      },
+                      children: 'ILUSTRACIÓN EDITORIAL REFERENCIAL · CHOLOFINO.COM',
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      {
+        width: 1080,
+        height: 1920,
+        fonts: [
+          { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
+          { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
+          { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },
+        ],
+      }
+    );
+
+    const pngBuf = new Resvg(frameSvg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
+    const dir = dirname(input.outPath);
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+    await sharp(pngBuf).jpeg({ quality: 90 }).toFile(input.outPath);
+    return existsSync(input.outPath);
+  } catch {
+    return false;
   }
 }

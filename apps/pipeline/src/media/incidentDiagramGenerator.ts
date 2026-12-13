@@ -221,7 +221,7 @@ export async function renderIncidentDiagramScene(input: {
           background: 'linear-gradient(180deg, #070b14 0%, #0b1120 55%, #070b14 100%)',
           color: '#f8fafc',
           fontFamily: 'Outfit',
-          padding: '170px 72px 80px',
+          padding: '278px 72px 80px',
           boxSizing: 'border-box',
         },
         children: [

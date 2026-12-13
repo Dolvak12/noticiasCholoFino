@@ -11,7 +11,10 @@ export const HIGH_IMPACT_NATIONAL_REGEX =
   /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|sueldo basico|presupuesto general|reforma tributaria|reforma laboral|ministerio de finanzas|ministerio de trabajo|ministerio de educacion|ministerio de gobierno|aranceles|exportaciones|ano lectivo|becas nacionales|inamhi|alerta meteorologica|decreto ejecutivo|estado de excepcion|toque de queda|emergencia nacional|seguridad nacional|asamblea nacional|presidencia de la republica|daniel noboa|elecciones|consulta popular|seleccion de ecuador|la tri|ligapro|combustibles|gasolina|subsidio|ministerio de salud|alerta sanitaria|corte constitucional|inundacion(?:es)?|desbordamiento|desbordad[oa]s?|aluvion|derrumbe|deslizamiento|el nino|lluvias fuertes|rios? y esteros|cuerpos hidricos|registro civil|narcotrafico|megaoperativo|gancho ciego|tribunal contencioso|tce|corte nacional|fiscalia general|procurador|revolucion ciudadana|carcel(?:es|ario)?|snai|tarifa electrica|pasaje|paro nacional|movilizacion nacional|fut|decimo(?:s| tercero| cuarto)?)\b/i;
 
 export const OTHER_CITY_HYPERLOCAL_REGEX =
-  /\b(en quito|a quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
+  /\b(en quito|a quito|desde quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|amt quito|epmmop|emaseo|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|desde guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|atm guayaquil|segura ep|interagua|suburbio de guayaquil|puerto principal|guayaquilen[oa]s?|quiten[oa]s?|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
+
+const SUBJECT_INITIAL_OTHER_CITY_RE =
+  /^(?:en\s+|a\s+)?(?:guayaquil|quito|manta|portoviejo|ambato|machala|esmeraldas|riobamba|ibarra|latacunga|santo domingo|milagro|duran|samborondon|babahoyo|quevedo|manabi|santa elena|salinas|otavalo)\b/i;
 
 export const HYDROGRAPHIC_BASIN_REGEX =
   /\b(?:la\s+)?cuenca\s+(?:del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula)|hidrografica|alta|media|baja|fluvial)\b/gi;
@@ -49,9 +52,22 @@ export function isPromotionalAdvertorial(title: string, summary = ''): boolean {
   return PROMOTIONAL_ADVERTORIAL_REGEX.test(normalizeForMatch(`${title} ${summary.slice(0, 500)}`));
 }
 
+export function isOtherCityMunicipalStory(title: string, summary = ''): boolean {
+  const normTitle = normalizeForMatch(title).trim();
+  const normFull = stripHydrographicCuenca(normalizeForMatch(`${title} ${summary.slice(0, 600)}`));
+  if ((normFull.match(CUENCA_STRONG_TERMS) || []).length > 0) {
+    return false;
+  }
+  return OTHER_CITY_HYPERLOCAL_REGEX.test(normFull) || SUBJECT_INITIAL_OTHER_CITY_RE.test(normTitle);
+}
+
 export function isHighImpactNational(text: string): boolean {
   const norm = normalizeForMatch(text);
-  return HIGH_IMPACT_NATIONAL_REGEX.test(norm) && !OTHER_CITY_HYPERLOCAL_REGEX.test(norm);
+  return (
+    HIGH_IMPACT_NATIONAL_REGEX.test(norm) &&
+    !OTHER_CITY_HYPERLOCAL_REGEX.test(norm) &&
+    !SUBJECT_INITIAL_OTHER_CITY_RE.test(norm.trim())
+  );
 }
 
 export function scoreCuencaAzuayRelevance(text: string, defaultZone?: string): number {
@@ -91,7 +107,10 @@ export function isCuencaAzuayOrHighImpact(raw: {
   const normForLocal = stripHydrographicCuenca(norm);
   const explicitLocalMatches = normForLocal.match(CUENCA_STRONG_TERMS);
   const explicitLocalHits = explicitLocalMatches ? explicitLocalMatches.length : 0;
-  if (OTHER_CITY_HYPERLOCAL_REGEX.test(norm) && explicitLocalHits === 0) {
+  if (
+    (OTHER_CITY_HYPERLOCAL_REGEX.test(norm) || isOtherCityMunicipalStory(raw.title, raw.rawSummary)) &&
+    explicitLocalHits === 0
+  ) {
     return { accepted: false, localScore: 0, reason: 'Nota hiperlocal de otra ciudad fuera del Azuay' };
   }
 

@@ -223,9 +223,15 @@ const statusBadge = (status: string): string => {
           {snapshot.recentOutbox.map((item) => (
             <tr>
               <td class="py-3 pr-4 max-w-md">
-                <a href={`/noticias/${item.slug}/`} class="font-semibold text-slate-100 hover:text-amber-300 line-clamp-2">
-                  {item.title}
-                </a>
+                {item.articleExists !== false ? (
+                  <a href={`/noticias/${item.slug}/`} class="font-semibold text-slate-100 hover:text-amber-300 line-clamp-2">
+                    {item.title}
+                  </a>
+                ) : (
+                  <span class="font-semibold text-slate-400 line-clamp-2">
+                    {item.title}
+                  </span>
+                )}
               </td>
               <td class="py-3 pr-4 whitespace-nowrap text-slate-300">{modeLabel[item.mode] || item.mode}</td>
               <td class="py-3 pr-4 whitespace-nowrap">
