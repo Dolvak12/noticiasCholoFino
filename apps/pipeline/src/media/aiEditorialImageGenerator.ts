@@ -438,6 +438,91 @@ const ARCHETYPE_AI_PROMPT: Record<
   },
 };
 
+async function buildDynamicIncidentPrompt(input: {
+  archetype: IncidentDiagramArchetype;
+  title: string;
+  locationLabel?: string;
+}): Promise<string> {
+  const spec = ARCHETYPE_AI_PROMPT[input.archetype];
+  const basePrompt =
+    `${spec.promptScene}, muted slate navy and warm amber palette, high-contrast simplified shapes, ` +
+    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no shopfront signs, no building lettering, no misspelled words, no numbers, no logos, vertical 3:4 upper framing.`;
+
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  const userMsg = `Archetype: ${input.archetype}
+Headline: ${input.title}
+Location: ${input.locationLabel || 'Cuenca, Ecuador'}
+
+Adapt this flat vector editorial illustration concept to match the specific sector scenery and real action of the headline (e.g., bus stop, bridge, avenue intersection, market corridor, store perimeter, night patrol), keeping Vox-style clean silhouette press vector art:
+Base: ${spec.promptScene}
+Constraints: zero blood, zero weapons in close-up, zero recognizable faces, strictly zero text, zero store signs, zero painted words on facades, zero numbers/logos.
+Output ONLY a concise 35-50 word English prompt.`;
+
+  if (geminiKey) {
+    try {
+      const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(6500),
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+            generationConfig: { temperature: 0.35, maxOutputTokens: 140 },
+          }),
+        }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\s+/g, ' ').trim();
+        if (text && text.length >= 25) {
+          return `${text.slice(0, 320)}. Strictly no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
+        }
+      }
+    } catch {
+      // Fallback limpio al prompt del arquetipo
+    }
+  }
+
+  if (groqKey) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${groqKey}`,
+        },
+        signal: AbortSignal.timeout(6500),
+        body: JSON.stringify({
+          model: 'llama-3.1-8b-instant',
+          messages: [{ role: 'user', content: userMsg }],
+          temperature: 0.35,
+          max_tokens: 140,
+        }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const text = json.choices?.[0]?.message?.content?.replace(/\s+/g, ' ').trim();
+        if (text && text.length >= 25) {
+          return `${text.slice(0, 320)}. Strictly no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
+        }
+      }
+    } catch {
+      // Fallback limpio al prompt del arquetipo
+    }
+  }
+
+  return basePrompt;
+}
+
 /**
  * Generates a stylized 1080x1920 non-gore editorial graphic illustration for incident reels
  * (kept strictly in its own scene separate from the HD sector map and with y > 1050 clean for captions).
@@ -452,9 +537,11 @@ export async function generateIncidentEditorialIllustration(input: {
 }): Promise<boolean> {
   if (!hasConfiguredAiImageProvider()) return false;
   const spec = ARCHETYPE_AI_PROMPT[input.archetype];
-  const prompt =
-    `${spec.promptScene}, muted slate navy and warm amber palette, high-contrast simplified shapes, ` +
-    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no numbers, no logos, vertical 3:4 upper framing.`;
+  const prompt = await buildDynamicIncidentPrompt({
+    archetype: input.archetype,
+    title: input.title,
+    locationLabel: input.locationLabel,
+  });
 
   let rawBuf = await tryCloudflareFlux(prompt);
   if (!rawBuf) rawBuf = await tryHuggingFaceFlux(prompt);
@@ -598,6 +685,201 @@ export async function generateIncidentEditorialIllustration(input: {
     );
 
     const pngBuf = new Resvg(frameSvg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
+    const dir = dirname(input.outPath);
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+    await sharp(pngBuf).jpeg({ quality: 90 }).toFile(input.outPath);
+    return existsSync(input.outPath);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Renders a 1080x1920 crisp editorial key-points infogram scene occupying only the upper
+ * band (y <= 1020) so subtitles at y >= 1025 remain completely unobstructed.
+ */
+export async function renderEditorialFactsInfogramScene(input: {
+  outPath: string;
+  badge: string;
+  title: string;
+  locationLabel?: string;
+  keyPoints: readonly string[];
+  isUrgent?: boolean;
+  fonts: LoadedFonts;
+}): Promise<boolean> {
+  const cleanPoints = input.keyPoints
+    .map((p) => String(p || '').replace(/\s+/g, ' ').trim().slice(0, 96))
+    .filter((p) => p.length >= 10)
+    .slice(0, 3);
+  if (cleanPoints.length < 2) return false;
+
+  const accent = input.isUrgent ? '#ef4444' : '#f59e0b';
+  const badgeText = input.isUrgent ? 'CLAVES DEL CASO' : 'DATOS CLAVE · REPORTE';
+  const sectorLabel = (input.locationLabel || 'Cuenca, Azuay').replace(/\s+/g, ' ').trim().slice(0, 48);
+  const titleShort = input.title.replace(/\s+/g, ' ').trim().slice(0, 86);
+
+  try {
+    const svg = await satori(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '1080px',
+            height: '1920px',
+            display: 'flex',
+            flexDirection: 'column',
+            background: 'linear-gradient(180deg, #070b14 0%, #0f172a 50%, #070b14 100%)',
+            color: '#f8fafc',
+            fontFamily: 'Outfit',
+            padding: '278px 70px 80px',
+            boxSizing: 'border-box',
+          },
+          children: [
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '18px',
+                  backgroundColor: 'rgba(15, 23, 42, 0.94)',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
+                  borderTop: `6px solid ${accent}`,
+                  borderRadius: '20px',
+                  padding: '26px 32px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              backgroundColor: accent,
+                              color: input.isUrgent ? '#ffffff' : '#090d16',
+                              padding: '8px 16px',
+                              borderRadius: '8px',
+                              fontSize: '18px',
+                              fontWeight: 900,
+                              letterSpacing: '0.07em',
+                            },
+                            children: badgeText,
+                          },
+                        },
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontSize: '18px',
+                              fontWeight: 700,
+                              color: '#cbd5e1',
+                            },
+                            children: sectorLabel,
+                          },
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '26px',
+                        fontWeight: 900,
+                        lineHeight: 1.2,
+                        color: '#ffffff',
+                      },
+                      children: titleShort,
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '12px',
+                      },
+                      children: cleanPoints.map((pt, i) => ({
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: '16px',
+                            backgroundColor: 'rgba(30, 41, 59, 0.85)',
+                            borderRadius: '12px',
+                            padding: '14px 18px',
+                            borderLeft: `4px solid ${accent}`,
+                          },
+                          children: [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontSize: '24px',
+                                  fontWeight: 900,
+                                  color: accent,
+                                  flexShrink: 0,
+                                },
+                                children: `0${i + 1}`,
+                              },
+                            },
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  fontSize: '22px',
+                                  fontWeight: 700,
+                                  lineHeight: 1.24,
+                                  color: '#e2e8f0',
+                                },
+                                children: pt,
+                              },
+                            },
+                          ],
+                        },
+                      })),
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        fontSize: '15px',
+                        fontWeight: 700,
+                        letterSpacing: '0.08em',
+                        color: '#94a3b8',
+                      },
+                      children: 'INFOGRAFÍA EDITORIAL · CHOLOFINO.COM',
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      {
+        width: 1080,
+        height: 1920,
+        fonts: [
+          { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
+          { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
+          { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },
+        ],
+      }
+    );
+
+    const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
     const dir = dirname(input.outPath);
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
     await sharp(pngBuf).jpeg({ quality: 90 }).toFile(input.outPath);

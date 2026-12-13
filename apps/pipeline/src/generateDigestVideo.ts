@@ -269,7 +269,7 @@ async function main() {
     `${pickDigestIntroPhrase(todayStr)} Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
     `Dos: ${top3[1].title}. ${firstSentence(top3[1].summary)}`,
     `Tres: ${top3[2].title}. ${firstSentence(top3[2].summary)}`,
-    'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.',
+    'Para más noticias, visita nuestra página web cholofino.com.',
   ];
 
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';

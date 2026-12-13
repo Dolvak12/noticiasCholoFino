@@ -370,12 +370,137 @@ const WordCaptionsOverlay: React.FC<{
   );
 };
 
+const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number }> = ({ outroStartSec }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  if (typeof outroStartSec !== 'number') return null;
+
+  const startFrame = Math.round(outroStartSec * fps);
+  if (frame < startFrame || startFrame >= durationInFrames - 12) return null;
+
+  const elapsed = frame - startFrame;
+  const totalOutroFrames = Math.max(18, durationInFrames - startFrame);
+  const progress = Math.min(1, elapsed / totalOutroFrames);
+
+  const revealFrames = Math.max(10, Math.round(0.55 * fps));
+  const cardSlide = interpolate(elapsed, [0, revealFrames], [1020, 0], {
+    easing: Easing.out(Easing.cubic),
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const cardDrift = interpolate(progress, [0, 1], [16, -2], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const subRevealStart = Math.round(0.12 * fps);
+  const subSlide = interpolate(
+    elapsed,
+    [subRevealStart, subRevealStart + Math.round(0.58 * fps)],
+    [1080, 0],
+    {
+      easing: Easing.out(Easing.cubic),
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }
+  );
+  const subDrift = interpolate(progress, [0, 1], [36, -6], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 1344,
+        left: 60,
+        width: 860,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 8,
+        fontFamily: FONT_FAMILY,
+      }}
+    >
+      <div
+        style={{
+          height: 106,
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 16,
+          backgroundColor: 'rgba(10, 12, 18, 0.90)',
+          borderLeft: `8px solid ${RED_ACCENT}`,
+          borderRadius: 12,
+          padding: '14px 22px',
+          transform: `translateX(${(cardSlide + cardDrift).toFixed(1)}px)`,
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: RED_ACCENT,
+            color: '#FFFFFF',
+            fontSize: 22,
+            fontWeight: 900,
+            letterSpacing: '0.06em',
+            padding: '10px 16px',
+            borderRadius: 8,
+            flexShrink: 0,
+          }}
+        >
+          CHOLOFINO.COM
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div style={{ fontSize: 25, fontWeight: 900, color: '#FFFFFF', lineHeight: 1.12 }}>
+            Para más noticias, visita nuestra web
+          </div>
+          <div style={{ fontSize: 19, fontWeight: 500, color: '#D1D5DB' }}>
+            Cobertura continua de Cuenca y el Austro
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          height: 44,
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          backgroundColor: 'rgba(220, 38, 38, 0.94)',
+          borderRadius: 8,
+          padding: '0 18px',
+          transform: `translateX(${(subSlide + subDrift).toFixed(1)}px)`,
+        }}
+      >
+        <div style={{ fontSize: 17, fontWeight: 900, letterSpacing: '0.09em', color: '#FFFFFF' }}>
+          VISITA NUESTRA PÁGINA WEB · CHOLOFINO.COM
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <div style={{ fontSize: 17, fontWeight: 900, letterSpacing: '0.06em', color: '#FDE68A' }}>
+            VER NOTAS
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 12h14M13 5l7 7-7 7"
+              stroke="#FDE68A"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const NewsReel: React.FC<NewsReelProps> = ({
   hook,
   scenes,
   captions,
   audioPath,
   sourceLabel,
+  outroStartSec,
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const captionChunks = React.useMemo(() => groupWordCaptions(captions), [captions]);
@@ -448,6 +573,8 @@ export const NewsReel: React.FC<NewsReelProps> = ({
 
       {/* Subtítulos palabra por palabra en zona segura de Facebook (y=1000..1350px) */}
       <WordCaptionsOverlay chunks={captionChunks} />
+
+      <OutroScrollParallaxCta outroStartSec={outroStartSec} />
 
       {audioPath ? <Audio src={audioPath} /> : null}
     </AbsoluteFill>

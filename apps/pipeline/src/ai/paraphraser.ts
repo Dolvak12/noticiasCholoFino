@@ -84,7 +84,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - "hook": frase de apertura directa al ciudadano en los primeros 2.5 segundos respondiendo qué afecta hoy a Cuenca/Ecuador (ejemplo: "Operativo EMOV y robo frustrado en el centro: ¿qué pasó?" o "¿Viajas hoy a la Costa? Cerraron el km 96 en Molleturo"; máximo 95 caracteres, SIN emojis). PROHIBIDO abrir con boletines fríos o muletillas repetitivas como "Atención en Cuenca", "Atención Cuenca", "Última hora en Cuenca", "Hoy en Cuenca", "Atención ciudadanos", "Buenas noticias para Cuenca", "Te contamos", "La Prefectura de...", "El Municipio de..." o "La Alcaldía informó...". Rota el ángulo entre notas: arranca por la cifra/dato concreto, una pregunta corta de impacto, el sector o vía afectado, o la consecuencia inmediata en las primeras 6 palabras.
    - "coverTitle": titular corto de 3 a 5 palabras en mayúsculas/directas para la portada del frame 0 dentro de zona segura (ej. "CIERRE EN MOLLETURO KM 96", máx. 46 caracteres, SIN emojis).
    - "closingQuestion": pregunta concreta y respetuosa para generar debate real en comentarios en Cuenca/Ecuador (cero clickbait ni "dale like", máx. 110 caracteres, SIN emojis).
-   - "narration": guion hablado natural para locutor ecuatoriano (60 a 90 palabras, SIN emojis): NUNCA repitas el titular palabra por palabra al 0:00 ni abras con "Atención en Cuenca" / "Última hora en Cuenca" / "Hoy en Cuenca" / "Te contamos"; abre directo con el ángulo informativo (cifra, sector o pregunta), lanza otro dato verificable hacia el segundo 8, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios, cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web."
+   - "narration": guion hablado natural para locutor ecuatoriano (60 a 90 palabras, SIN emojis): NUNCA repitas el titular palabra por palabra al 0:00 ni abras con "Atención en Cuenca" / "Última hora en Cuenca" / "Hoy en Cuenca" / "Te contamos"; abre directo con el ángulo informativo (cifra, sector o pregunta), lanza otro dato verificable hacia el segundo 8, sin comillas raras, sin URLs largas ni menciones repetidas a nombres de medios, cerrando SIEMPRE con: "Para más noticias, visita nuestra página web cholofino.com."
    - "visualQueries": 3 consultas cortas y variadas en inglés para fotos o B-roll real en movimiento distintos entre sí (ej. ["mountain highway traffic rain", "road construction asphalt crew", "city street morning traffic"]).
 7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
@@ -114,7 +114,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
     "hook": "Frase de gancho ciudadana en 0-3s sin emojis",
     "coverTitle": "3 A 5 PALABRAS PORTADA",
     "closingQuestion": "Pregunta natural de debate ciudadano sin engagement bait ni emojis",
-    "narration": "Locución completa sin emojis terminando con: Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.",
+    "narration": "Locución completa sin emojis terminando con: Para más noticias, visita nuestra página web cholofino.com.",
     "visualQueries": ["query 1", "query 2", "query 3"]
   }
 }`;
@@ -239,7 +239,7 @@ export function clampFacebookCaption(raw: string, maxLen = 600): string {
 }
 
 const REEL_CLOSING_CTA =
-  'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.';
+  'Para más noticias, visita nuestra página web cholofino.com.';
 
 const ROBOTIC_REEL_OPENING_RE =
   /^(?:atenci[oó]n(?:\s+(?:en|a))?\s+(?:cuenca|azuay|ciudadanos?|ecuador)|[uú]ltima\s+hora(?:\s+en\s+(?:cuenca|azuay|ecuador))?|hoy\s+en\s+(?:cuenca|azuay)|buenas\s+noticias(?:\s+para\s+(?:cuenca|azuay|ecuador))?|te\s+contamos(?:\s+que)?)\s*[:.,—-]\s*/i;

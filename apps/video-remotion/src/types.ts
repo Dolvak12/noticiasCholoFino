@@ -7,6 +7,9 @@ export const LowerThirdSchema = z.object({
 
 export const NewsSceneSchema = z.object({
   imagePath: z.string().min(1),
+  videoPath: z.string().min(1).optional(),
+  videoStartSec: z.number().min(0).optional(),
+  videoDurationSec: z.number().positive().optional(),
   durationSec: z.number().positive(),
   lowerThird: LowerThirdSchema.optional(),
   bigNumber: z.string().max(64).optional(),
@@ -25,6 +28,9 @@ export const NewsReelSchema = z.object({
   captions: z.array(WordCaptionSchema),
   audioPath: z.string(),
   sourceLabel: z.string().min(1).max(100),
+  badgeLabel: z.string().max(40).optional(),
+  isUrgent: z.boolean().optional(),
+  outroStartSec: z.number().min(0).optional(),
 });
 
 export type LowerThird = z.infer<typeof LowerThirdSchema>;

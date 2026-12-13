@@ -12,7 +12,22 @@ export interface CuencaBrollEntry {
   neighborhood: string;
   topics: string[];
   creditLabel: string;
+  timeOfDay?: 'day' | 'night';
+  quality?: 'good' | 'reject';
+  hasCloseFaces?: boolean;
+  description?: string;
 }
+
+const BROLL_GENERIC_TOPICS: ReadonlySet<string> = new Set([
+  'calle',
+  'noche',
+  'ciudad',
+  'actualidad',
+  'cuenca',
+  'azuay',
+  'ecuador',
+  'noticias',
+]);
 
 const CUENCA_ZONE_OR_TEXT_RE =
   /\b(cuenca|azuay|etapa|emov|centrosur|tranvia|tomebamba|yanuncay|machangara|parque calderon|catedral|alcaldia de cuenca|concejo cantonal|prefectura del azuay|deportivo cuenca|sayausi|molleturo|sustag|gualaceo|paute|giron|turi|cajas|banos|ricaurte|ordonez lasso|remigio crespo|feria libre|gapal)\b/i;
@@ -68,6 +83,10 @@ export async function selectCuencaLocalBrollClips(input: {
   maxClips?: number;
   articleLat?: number;
   articleLon?: number;
+  strictRelevance?: boolean;
+  minDurationSec?: number;
+  preferDaytime?: boolean;
+  excludeCloseFaces?: boolean;
 }): Promise<SelectedCuencaBrollClip[]> {
   const isCuencaZone = input.zone === 'Cuenca' || input.zone === 'Azuay';
   const haystack = normalizeText(`${input.title} ${input.summary || ''}`);
@@ -84,10 +103,18 @@ export async function selectCuencaLocalBrollClips(input: {
     typeof input.articleLon === 'number' &&
     Number.isFinite(input.articleLon);
   const maxClips = Math.max(1, input.maxClips ?? 2);
+  const minDurationSec = Math.max(0, input.minDurationSec ?? 0);
   const h = stableHash(input.slug || input.title);
 
   const ranked = entries
     .map((entry, idx) => {
+      if (entry.quality === 'reject') return null;
+      if (input.excludeCloseFaces && entry.hasCloseFaces) return null;
+      if ((entry.durationSec || 0) < minDurationSec) return null;
+      if (input.strictRelevance && input.preferDaytime && entry.timeOfDay === 'night') {
+        return null;
+      }
+
       const dedupKey = `cuenca-broll:${entry.id}`;
       if (
         input.excludeKeys?.has(dedupKey) ||
@@ -97,14 +124,18 @@ export async function selectCuencaLocalBrollClips(input: {
         return null;
       }
 
-      let topicHits = 0;
+      let specificTopicHits = 0;
+      let fallbackTopicHits = 0;
       for (const kw of entry.topics || []) {
         const kwNorm = normalizeText(kw);
         if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
-        if (matchesTopicKeyword(haystack, kwNorm)) {
-          topicHits += 1;
+        if (!matchesTopicKeyword(haystack, kwNorm)) continue;
+        fallbackTopicHits += 1;
+        if (!BROLL_GENERIC_TOPICS.has(kwNorm)) {
+          specificTopicHits += 1;
         }
       }
+
       let gpsBonus = 0;
       if (
         hasCoords &&
@@ -117,6 +148,12 @@ export async function selectCuencaLocalBrollClips(input: {
           gpsBonus = 1.5;
         }
       }
+
+      if (input.strictRelevance && specificTopicHits === 0 && gpsBonus === 0) {
+        return null;
+      }
+
+      const topicHits = input.strictRelevance ? specificTopicHits : fallbackTopicHits;
       const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
       return {
         entry,
