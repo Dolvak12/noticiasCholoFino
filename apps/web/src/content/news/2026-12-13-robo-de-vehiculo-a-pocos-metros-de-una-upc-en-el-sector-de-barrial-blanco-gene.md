@@ -34,6 +34,8 @@ mapLat: -2.8834959
 mapLon: -78.9899968
 mapImage: /images/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene-map.webp
 imageCredit: "Mapa sectorial: Barrial Blanco, Ciudadela Artesanal (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Unsión TV Cuenca"
+fbPublished: true
+fbPostId: 1540779625777323_122111960019564475
 audioUrl: /audio/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene.mp3
 tags:
   - cuenca

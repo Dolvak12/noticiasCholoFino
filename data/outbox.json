@@ -1853,11 +1853,13 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene-story.jpg",
     "id": "2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T11:27:51.921Z",
-    "updatedAt": "2026-12-13T11:28:29.366Z",
-    "lastError": "cooldown-local-9.9m"
+    "updatedAt": "2026-12-13T12:27:16.820Z",
+    "postId": "1540779625777323_122111960019564475",
+    "commentId": "122111960019564475_2123268365059396",
+    "storyId": "4201094973524861"
   },
   {
     "slug": "2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti",
