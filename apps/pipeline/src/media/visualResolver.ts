@@ -38,6 +38,8 @@ export interface ResolvedVisuals {
   allowThematicBroll?: boolean;
   imageCredit: string;
   mapImageRelativePath?: string;
+  mapLat?: number;
+  mapLon?: number;
   locationLabel?: string;
   featuredPerson?: string;
 }
@@ -1040,13 +1042,23 @@ export async function resolveVisualsForArticle(input: {
     );
 
   let mapImageRelativePath: string | undefined;
+  let mapLat: number | undefined;
+  let mapLon: number | undefined;
   let locationLabel: string | undefined;
   let generatedMapAbsPath: string | undefined;
   let mapWebAbsPath: string | undefined;
   let mapAttrLabel = 'OpenStreetMap';
 
   const specificFromText = extractSpecificEcuadorLocation(`${input.title} ${input.summary || ''}`);
-  const effectiveLocationQuery =
+  const isGenericCountryQuery = (q?: string) =>
+    /^(?:ecuador|el\s+pais|pais|nacional|todo\s+el\s+pais)$/i.test(
+      String(q || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+    );
+  const effectiveLocationQueryRaw =
     input.locationQuery && isSpecificGeoLocation(input.locationQuery)
       ? input.locationQuery
       : specificFromText ||
@@ -1056,6 +1068,10 @@ export async function resolveVisualsForArticle(input: {
           : !hasRealPrimary || useSatelliteMap
             ? input.zone
             : undefined);
+  const effectiveLocationQuery =
+    effectiveLocationQueryRaw && !isGenericCountryQuery(effectiveLocationQueryRaw)
+      ? effectiveLocationQueryRaw
+      : undefined;
   if (allowMapVisual && effectiveLocationQuery) {
     const mapRes = await generateCuencaOsmMap({
       locationQuery: effectiveLocationQuery,
@@ -1066,6 +1082,8 @@ export async function resolveVisualsForArticle(input: {
     });
     if (mapRes) {
       mapImageRelativePath = mapRes.webMapRelativePath;
+      mapLat = mapRes.lat;
+      mapLon = mapRes.lon;
       locationLabel = mapRes.resolvedLabel;
       generatedMapAbsPath = mapRes.videoMapAbsolutePath;
       mapWebAbsPath = mapRes.webMapAbsolutePath;
@@ -1127,7 +1145,7 @@ export async function resolveVisualsForArticle(input: {
   }
 
   if (!strictMapOnlySafeMode) {
-  // 2.5 Banco fotográfico local verificado de Cuenca/Azuay (lugares reales de la ciudad antes que stock extranjero)
+  // 2.5 Banco fotográfico local inteligente de Cuenca/Azuay (coincidencia real de tema/GPS + dedup dHash/21 días)
   const cuencaBankHits = selectCuencaBankPhotos({
     title: input.title,
     summary: input.summary,
@@ -1135,34 +1153,131 @@ export async function resolveVisualsForArticle(input: {
     zone: input.zone,
     slug: input.slug,
     webPublicDir: input.webPublicDir,
-    count: 3,
+    count: 2,
+    excludeKeys: usedSet,
+    articleLat: mapLat,
+    articleLon: mapLon,
   });
   for (const bankPhoto of cuencaBankHits) {
     if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    const rawBankBuf = readFileSync(bankPhoto.filePath);
+    const bankKey = `cuenca-bank:${bankPhoto.id}`;
     if (!hasRealPrimary) {
-      const buf = await formatEditorialCoverBuffer(readFileSync(bankPhoto.filePath), false);
+      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(buf);
+      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 8)) continue;
       writeFileSync(targetCover, buf);
       primaryPhotoPath = targetCover;
       hasRealPrimary = true;
-      credit = `${bankPhoto.creditLabel} · Fuente informativa: ${input.sourceName}`;
+      credit = `${bankPhoto.creditLabel} · Cholofino Noticias`;
+      usedSet.add(bankKey);
+      existingCoverIndex.dhashes.add(dhash);
+      newlyUsedEntries.push({ key: bankKey, dhash });
       continue;
     }
     if (!hasRealSecondary) {
-      const buf = await formatEditorialCoverBuffer(readFileSync(bankPhoto.filePath), false);
+      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(buf);
+      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 8)) continue;
       writeFileSync(secTempPath, buf);
       secondaryPhotoPath = secTempPath;
       hasRealSecondary = true;
+      usedSet.add(bankKey);
+      existingCoverIndex.dhashes.add(dhash);
+      newlyUsedEntries.push({ key: bankKey, dhash });
       continue;
     }
     if (!hasRealTertiary) {
-      const buf = await formatEditorialCoverBuffer(readFileSync(bankPhoto.filePath), false);
+      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(buf);
+      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 8)) continue;
       writeFileSync(tertTempPath, buf);
       tertiaryPhotoPath = tertTempPath;
       hasRealTertiary = true;
+      usedSet.add(bankKey);
+      existingCoverIndex.dhashes.add(dhash);
+      newlyUsedEntries.push({ key: bankKey, dhash });
     }
   }
 
-  // 3. Pool temático limpio: Wikimedia Cuenca prioritario sobre stock inglés Pixabay/Pexels
+  // 3. Ilustración editorial IA a medida por noticia (prioritaria frente a stock genérico extranjero)
+  if (!safeIncidentMode) {
+  if (!hasRealPrimary) {
+    const aiRes = await generateAiEditorialImage({
+      outPath: targetCover,
+      slug: input.slug,
+      title: input.title,
+      summary: input.summary,
+      category: input.category,
+      zone: input.zone,
+      locationLabel,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'primary',
+    });
+    if (aiRes.ok) {
+      primaryPhotoPath = targetCover;
+      hasRealPrimary = true;
+      credit = aiRes.creditLabel || `Ilustración editorial Cholofino (${input.zone || 'Cuenca'})`;
+      if (aiRes.dhash) existingCoverIndex.dhashes.add(aiRes.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}`,
+        ...(aiRes.dhash ? { dhash: aiRes.dhash } : {}),
+      });
+    }
+  }
+
+  if (!hasRealSecondary) {
+    const aiSec = await generateAiEditorialImage({
+      outPath: secTempPath,
+      slug: input.slug,
+      title: input.title,
+      summary: input.summary,
+      category: input.category,
+      zone: input.zone,
+      locationLabel,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'secondary',
+    });
+    if (aiSec.ok) {
+      secondaryPhotoPath = secTempPath;
+      hasRealSecondary = true;
+      if (aiSec.dhash) existingCoverIndex.dhashes.add(aiSec.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}:sec`,
+        ...(aiSec.dhash ? { dhash: aiSec.dhash } : {}),
+      });
+    }
+  }
+
+  if (!hasRealTertiary) {
+    const aiTert = await generateAiEditorialImage({
+      outPath: tertTempPath,
+      slug: input.slug,
+      title: input.title,
+      summary: input.summary,
+      category: input.category,
+      zone: input.zone,
+      locationLabel,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'tertiary',
+    });
+    if (aiTert.ok) {
+      tertiaryPhotoPath = tertTempPath;
+      hasRealTertiary = true;
+      if (aiTert.dhash) existingCoverIndex.dhashes.add(aiTert.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}:tert`,
+        ...(aiTert.dhash ? { dhash: aiTert.dhash } : {}),
+      });
+    }
+  }
+  }
+
+  // 4. Respaldo temático de stock (solo si aún faltan escenas después de fuente, banco local e IA)
+  if (!hasRealPrimary || !hasRealSecondary || !hasRealTertiary) {
   const { stockQueries, commonsQueries } = buildSmartVisualQueries({
     title: input.title,
     category: input.category,
@@ -1244,15 +1359,14 @@ export async function resolveVisualsForArticle(input: {
   }
 
   const relevanceInput = { title: input.title, category: input.category };
-  const MAX_STOCK_VISION_CANDIDATES = 24;
+  const MAX_STOCK_VISION_CANDIDATES = hasRealPrimary ? 5 : 18;
   let checkedStockCount = 0;
 
   for (const cand of openStockCandidates) {
     if (
       hasRealPrimary &&
       hasRealSecondary &&
-      hasRealTertiary &&
-      extraPhotoPaths.length >= MAX_EXTRA_PHOTOS
+      hasRealTertiary
     ) {
       break;
     }
@@ -1272,7 +1386,7 @@ export async function resolveVisualsForArticle(input: {
       if (res.ok) {
         primaryPhotoPath = targetCover;
         hasRealPrimary = true;
-        credit = `${cand.creditLabel} · Fuente informativa: ${input.sourceName}`;
+        credit = `${cand.creditLabel} · Archivo visual Cholofino`;
         usedSet.add(dedupKey);
         newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
         continue;
@@ -1330,75 +1444,6 @@ export async function resolveVisualsForArticle(input: {
         usedSet.add(dedupKey);
         newlyUsedEntries.push({ key: dedupKey, dhash: res.dhash });
       }
-    }
-  }
-
-  // 4. Ilustración editorial IA al momento (Cloudflare Workers AI + ángulos distintos para escena 2 y 3 — bloqueada en todo incidente/judicial)
-  if (!safeIncidentMode) {
-  if (!hasRealPrimary) {
-    const aiRes = await generateAiEditorialImage({
-      outPath: targetCover,
-      slug: input.slug,
-      title: input.title,
-      category: input.category,
-      zone: input.zone,
-      sourceName: input.sourceName,
-      existingDHashes: existingCoverIndex.dhashes,
-      variantAngle: 'primary',
-    });
-    if (aiRes.ok) {
-      primaryPhotoPath = targetCover;
-      hasRealPrimary = true;
-      credit = aiRes.creditLabel || `Ilustración editorial IA (referencial) · Fuente informativa: ${input.sourceName}`;
-      if (aiRes.dhash) existingCoverIndex.dhashes.add(aiRes.dhash);
-      newlyUsedEntries.push({
-        key: `ai:${input.slug}`,
-        ...(aiRes.dhash ? { dhash: aiRes.dhash } : {}),
-      });
-    }
-  }
-
-  if (!hasRealSecondary) {
-    const aiSec = await generateAiEditorialImage({
-      outPath: secTempPath,
-      slug: input.slug,
-      title: input.title,
-      category: input.category,
-      zone: input.zone,
-      sourceName: input.sourceName,
-      existingDHashes: existingCoverIndex.dhashes,
-      variantAngle: 'secondary',
-    });
-    if (aiSec.ok) {
-      secondaryPhotoPath = secTempPath;
-      hasRealSecondary = true;
-      if (aiSec.dhash) existingCoverIndex.dhashes.add(aiSec.dhash);
-      newlyUsedEntries.push({
-        key: `ai:${input.slug}:sec`,
-        ...(aiSec.dhash ? { dhash: aiSec.dhash } : {}),
-      });
-    }
-  }
-
-  if (!hasRealTertiary) {
-    const aiTert = await generateAiEditorialImage({
-      outPath: tertTempPath,
-      slug: input.slug,
-      title: input.title,
-      category: input.category,
-      zone: input.zone,
-      sourceName: input.sourceName,
-      existingDHashes: existingCoverIndex.dhashes,
-      variantAngle: 'tertiary',
-    });
-    if (aiTert.ok) {
-      tertiaryPhotoPath = tertTempPath;
-      hasRealTertiary = true;
-      if (aiTert.dhash) existingCoverIndex.dhashes.add(aiTert.dhash);
-      newlyUsedEntries.push({
-        key: `ai:${input.slug}:tert`,
-        ...(aiTert.dhash ? { dhash: aiTert.dhash } : {}),
-      });
     }
   }
   }
@@ -1540,6 +1585,7 @@ export async function resolveVisualsForArticle(input: {
     ...(!strictMapOnlySafeMode ? { allowThematicBroll: true } : {}),
     imageCredit: credit,
     mapImageRelativePath,
+    ...(typeof mapLat === 'number' && typeof mapLon === 'number' ? { mapLat, mapLon } : {}),
     locationLabel,
     featuredPerson,
   };

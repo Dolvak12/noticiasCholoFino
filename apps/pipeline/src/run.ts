@@ -41,6 +41,7 @@ import { paraphraseArticle, type RewrittenArticle } from './ai/paraphraser.js';
 import {
   evaluateEditorialGuard,
   isCuencaAzuayOrHighImpact,
+  isOtherCityMunicipalStory,
   sendToQuarantine,
 } from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
@@ -441,8 +442,17 @@ async function main() {
         (stripHydrographicCuenca(normRewritten).match(CUENCA_STRONG_TERMS) || []).length > 0;
       const isOtherProvinceLocal =
         !isCuencaAzuayFinal &&
-        OTHER_CITY_HYPERLOCAL_REGEX.test(normRewritten) &&
-        !hasCuencaInRewritten;
+        ((OTHER_CITY_HYPERLOCAL_REGEX.test(normRewritten) && !hasCuencaInRewritten) ||
+          isOtherCityMunicipalStory(rewritten.title, rewritten.summary));
+      if (isOtherProvinceLocal) {
+        quarantinedCount++;
+        const qPath = sendToQuarantine(REPO_ROOT, `${rewritten.zone}-${slugify(rewritten.title).slice(0, 48)}`, 'Nota local de otra ciudad fuera de Cuenca/Azuay', {
+          raw,
+          rewritten,
+        });
+        console.warn(`[Cuarentena Geo] Omitida nota de ${rewritten.zone}: ${rewritten.title} -> ${qPath}`);
+        continue;
+      }
       const isAustroFinal =
         rewritten.zone === 'Cuenca' ||
         rewritten.zone === 'Azuay' ||
@@ -705,6 +715,9 @@ async function main() {
         factBox: rewritten.factBox,
         citizenImpact: rewritten.citizenImpact,
         locationLabel: visuals.locationLabel,
+        ...(typeof visuals.mapLat === 'number' && typeof visuals.mapLon === 'number'
+          ? { mapLat: visuals.mapLat, mapLon: visuals.mapLon }
+          : {}),
         mapImage: offloadedMedia.mapImage,
         additionalSources: enrichment.additionalSources.length
           ? enrichment.additionalSources

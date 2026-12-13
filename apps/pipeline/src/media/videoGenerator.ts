@@ -25,6 +25,7 @@ import {
   extractSpecificEcuadorLocation,
 } from './visualResolver.js';
 import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
+import { generateIncidentEditorialIllustration } from './aiEditorialImageGenerator.js';
 import {
   buildNewsReelProps,
   mixVoiceAndBedToMp3,
@@ -3009,7 +3010,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           input.slug,
           out.length
         );
-        out.push({ path: localClip.path, startSec });
+        const destBrollPath = resolve(workDir, `cuenca_broll_${out.length + 1}.mp4`);
+        copyFileSync(localClip.path, destBrollPath);
+        out.push({ path: destBrollPath, startSec });
         console.log(
           `[Video B-Roll] Clip propio Cuenca (${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
         );
@@ -3097,15 +3100,25 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     if (diagramArchetype && scenePhotos.length < 6) {
       try {
         const diagramPath = resolve(workDir, 'incident_diagram_scene.jpg');
-        await renderIncidentDiagramScene({
+        const aiIllustrationOk = await generateIncidentEditorialIllustration({
+          outPath: diagramPath,
+          slug: input.slug,
           archetype: diagramArchetype,
           title: input.title,
           locationLabel: input.locationLabel || displayLocation,
-          keyPoints: input.keyPoints,
-          zone: input.zone,
-          outPath: diagramPath,
           fonts,
         });
+        if (!aiIllustrationOk) {
+          await renderIncidentDiagramScene({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            zone: input.zone,
+            outPath: diagramPath,
+            fonts,
+          });
+        }
         scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
       } catch (err) {
         console.warn('[Video Diagrama] Omitida escena esquemática:', (err as Error).message);
@@ -3470,14 +3483,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           const isPan = b.motion === 'pan-left' || b.motion === 'pan-right';
           const w = isPan ? 1240 : 1080;
           const h = 1920;
-          const focusPos =
-            input.featuredPerson && b.sourcePhotoSlot === 1
+          const stripTopMapHeader =
+            Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPhoto);
+          const focusPos = stripTopMapHeader
+            ? 'centre'
+            : input.featuredPerson && b.sourcePhotoSlot === 1
               ? 'centre'
               : b.kind === 'photo-detail'
                 ? 'entropy'
                 : 'attention';
-          const stripTopMapHeader =
-            Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(srcPhoto);
 
           const pipeline = (await cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)).resize(
             w,
@@ -3491,19 +3505,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         }
       }
 
-      const primarySourceShort = cleanSatoriText(input.sourceName.split('/')[0] || input.sourceName);
-      const lowerEntityOrSource =
+      const lowerEntityOrZone =
         b.kind === 'photo-clean' && i <= 2
-          ? entityBadge
-            ? `${entityBadge} · ${primarySourceShort}`
-            : `Fuente: ${primarySourceShort}`
+          ? entityBadge || `Cholofino.com · ${cleanSatoriText(input.zone)}`
           : entityBadge;
 
       await renderPhotoCleanOverlayPng({
         outPath: ovPath,
         logoSmallUri,
         cornerTag: i === 0 ? cornerHookTag : displayLocation,
-        lowerTag: lowerEntityOrSource,
+        lowerTag: lowerEntityOrZone,
         headlineLines: b.kind === 'photo-hook' ? titleLines : undefined,
         centerDataCard,
         tpl,
@@ -3521,7 +3532,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       const stripCovMap =
         Boolean(input.safeIncidentMode) || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(photo1);
       const covBuf = await (await cropTopMapHeaderIfNeeded(photo1, stripCovMap))
-        .resize(1080, 1920, { fit: 'cover', position: input.featuredPerson ? 'centre' : 'attention' })
+        .resize(1080, 1920, { fit: 'cover', position: stripCovMap || input.featuredPerson ? 'centre' : 'attention' })
         .blur(2.0)
         .modulate({ brightness: 0.68, saturation: 1.08 })
         .jpeg({ quality: 78 })
@@ -3688,7 +3699,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               logoSmallUri,
               cornerTag: i === 0 ? `${input.badge} · ${displayLocation}` : displayLocation,
               lowerTag:
-                entityBadge || `Fuente: ${cleanSatoriText(input.sourceName.split('/')[0] || input.sourceName)}`,
+                entityBadge || `Cholofino.com · ${cleanSatoriText(input.zone)}`,
               centerDataCard: repairedCard,
               tpl,
               fonts,

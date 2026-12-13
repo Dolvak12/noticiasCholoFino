@@ -319,6 +319,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
       tags: parsed.tags,
       category: CATEGORY_LABELS[parsed.category],
       zone: parsed.zone,
+      sourceName: target.channelName,
       dryRun: false,
     });
     fbPostId = fbRes.postId;
@@ -367,6 +368,9 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     factBox: parsed.factBox,
     citizenImpact: parsed.citizenImpact,
     locationLabel: visuals.locationLabel,
+    ...(typeof visuals.mapLat === 'number' && typeof visuals.mapLon === 'number'
+      ? { mapLat: visuals.mapLat, mapLon: visuals.mapLon }
+      : {}),
     mapImage: visuals.mapImageRelativePath,
     youtubeVideoId: target.videoId,
     videoChapters: parsed.videoChapters,

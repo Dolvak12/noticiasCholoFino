@@ -13,6 +13,7 @@ export interface SanitizedOutboxEntry {
   createdAt: string;
   updatedAt: string;
   reasonLabel: string;
+  articleExists?: boolean;
 }
 
 export interface DailyThroughputPoint {
@@ -217,15 +218,22 @@ export function buildPipelineStatusSnapshot(
       return tb - ta;
     })
     .slice(0, 15)
-    .map((item) => ({
-      slug: String(item.slug || ''),
-      title: String(item.title || '').slice(0, 140),
-      mode: item.mode === 'video' || item.mode === 'carousel' ? item.mode : 'photo',
-      status: String(item.status || 'pending'),
-      createdAt: String(item.createdAt || ''),
-      updatedAt: String(item.updatedAt || ''),
-      reasonLabel: formatOutboxReasonLabel(String(item.status || 'pending'), item.lastError),
-    }));
+    .map((item) => {
+      const slug = String(item.slug || '');
+      const mdExists = Boolean(
+        slug && existsSync(resolve(repoRoot, 'apps/web/src/content/news', `${slug}.md`))
+      );
+      return {
+        slug,
+        title: String(item.title || '').slice(0, 140),
+        mode: item.mode === 'video' || item.mode === 'carousel' ? item.mode : 'photo',
+        status: String(item.status || 'pending'),
+        createdAt: String(item.createdAt || ''),
+        updatedAt: String(item.updatedAt || ''),
+        reasonLabel: formatOutboxReasonLabel(String(item.status || 'pending'), item.lastError),
+        articleExists: mdExists,
+      };
+    });
 
   return {
     generatedAt: new Date(nowMs).toISOString(),

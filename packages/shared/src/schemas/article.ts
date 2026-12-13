@@ -107,6 +107,8 @@ export const ArticleFrontmatterSchema = z.object({
     .optional(),
   citizenImpact: z.string().min(30).max(420).optional(),
   locationLabel: z.string().min(3).max(120).optional(),
+  mapLat: z.number().min(-6).max(2).optional(),
+  mapLon: z.number().min(-82).max(-74).optional(),
   mapImage: z
     .string()
     .refine(isSafeHttpOrLocalImage, {
