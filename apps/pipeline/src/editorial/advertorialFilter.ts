@@ -1,0 +1,138 @@
+import { resolve } from 'node:path';
+import { createTraceId, logPipelineEvent } from '../utils/structuredLogger.js';
+
+export interface AdvertorialFilterInput {
+  title: string;
+  summary?: string;
+  url?: string;
+  sourceName?: string;
+}
+
+export interface AdvertorialFilterResult {
+  rejected: boolean;
+  score: number;
+  reasons: string[];
+  hardNewsOverride: boolean;
+}
+
+function foldAscii(text: string): string {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const HARD_NEWS_OVERRIDE_RE =
+  /\b(robo|robaron|asalt\w*|estaf\w*|multa\w*|sancion\w*|clausur\w*|retiro\s+de\s+lote|retiran?\s+lote|recall|arcsa|sri\b|superintendencia|fiscalia|juicio|demanda|despido\w*|huelga|protesta\w*|incendio|accidente|siniestro|alerta\s+sanitaria|ciberseguridad|vulnerabilidad|allanamiento\w*|detenid\w*|aprehend\w*|fallecid\w*|asesinat\w*|homicidi\w*|sicariat\w*|secuestr\w*)\b/i;
+
+const EXPLICIT_SPONSOR_URL_RE =
+  /(\/publirreportaj|\/contenido-patrocinado|\/sponsored|\/espacio-(?:contratado|publicitario)|\/guia-(?:definitiva-)?de-regalos|\/publi\/|\/promocion\/)/i;
+
+const EXPLICIT_SPONSOR_TEXT_RE =
+  /\b(publirreportaje|contenido\s+patrocinado|espacio\s+publicitario|insercion\s+pagada)\b|#(?:publicidad|sponsored|promo)\b/i;
+
+const CONSUMER_BRAND_RE =
+  /\b(sony|samsung|apple|xiaomi|huawei|lg|jbl|bose|lenovo|hp|asus|honor|motorola|oppo|vivo|nintendo|playstation|xbox|nike|adidas|puma|shein|temu|kia|chevrolet|chery|byd|toyota|hyundai|jetour|jac|baic|gwm|suzuki|tcl|hisense|mabe|indurama|whirlpool|realme|oneplus)\b/i;
+
+const PRODUCT_LAUNCH_RE =
+  /\b(lanza\w*|presenta\w*|estrena\w*|llega\s+a\s+ecuador|nueva\s+linea|nuevo\s+modelo|guia\s+(?:definitiva\s+)?de\s+regalos|altavoces|parlantes|bocinas|audifonos|auriculares|smartphone|smart\s*tv|televisor|laptop|tablet|smartwatch|suv\b|sedan\b|camioneta|electrodomestico\w*|para\s+fiestas|para\s+esta\s+navidad|potenciar\s+las\s+reuniones)\b/i;
+
+const GIFT_GUIDE_RE =
+  /\b(guia\s+(?:definitiva\s+)?de\s+regalos|regalos\s+ideales\s+para|que\s+regalar\s+esta\s+navidad|mejores\s+(?:celulares|parlantes|audifonos|laptops|televisores)\s+para\s+comprar)\b/i;
+
+const AGGRESSIVE_CTA_RE =
+  /\b(comprar\s+ahora|oferta\s+imperdible|link\s+en\s+bio|codigo\s+promocional|usa\s+el\s+codigo|envio\s+gratis|aprovecha\s+el\s+descuento)\b|\b\d{1,2}%\s*(?:off|de\s+descuento)\b/i;
+
+const TECH_SPECS_PATTERNS: readonly RegExp[] = [
+  /\b\d+\s*(?:w|mah|gb|tb|hz|mp)\b/i,
+  /\b(?:usb-c|bluetooth|xlr|rca|wifi)\b/i,
+  /\b(?:woofers|autonomia\s+de\s+\d+\s+horas|modelos\s+principales|efectos\s+de\s+iluminacion)\b/i,
+];
+
+/**
+ * Evaluates whether an ingested item is disguised commercial advertising / advertorial
+ * (even when published by a trusted outlet RSS feed) while protecting hard news via HARD_NEWS_OVERRIDE_RE.
+ */
+export function evaluateAdvertorialFilter(input: AdvertorialFilterInput): AdvertorialFilterResult {
+  const combinedRaw = `${input.title} ${input.summary || ''}`.trim();
+  const foldedText = foldAscii(combinedRaw);
+  const foldedUrl = foldAscii(input.url || '');
+  const reasons: string[] = [];
+
+  if (HARD_NEWS_OVERRIDE_RE.test(foldedText)) {
+    return {
+      rejected: false,
+      score: 0,
+      reasons: ['hard_news_override'],
+      hardNewsOverride: true,
+    };
+  }
+
+  let score = 0;
+
+  if (EXPLICIT_SPONSOR_URL_RE.test(foldedUrl) || EXPLICIT_SPONSOR_TEXT_RE.test(foldedText)) {
+    score += 0.85;
+    reasons.push('explicit_sponsor_or_gift_guide_marker');
+  }
+
+  if (CONSUMER_BRAND_RE.test(foldedText) && PRODUCT_LAUNCH_RE.test(foldedText)) {
+    score += 0.75;
+    reasons.push('consumer_brand_product_launch');
+  }
+
+  if (GIFT_GUIDE_RE.test(foldedText)) {
+    score += 0.75;
+    reasons.push('commercial_gift_or_buying_guide');
+  }
+
+  if (AGGRESSIVE_CTA_RE.test(foldedText)) {
+    score += 0.35;
+    reasons.push('aggressive_commercial_cta');
+  }
+
+  const specHits = TECH_SPECS_PATTERNS.reduce((acc, re) => acc + (re.test(foldedText) ? 1 : 0), 0);
+  if (specHits >= 2) {
+    score += 0.25;
+    reasons.push(`product_spec_density_${specHits}`);
+  }
+
+  const normalizedScore = Number(Math.min(1, score).toFixed(2));
+  return {
+    rejected: normalizedScore >= 0.7,
+    score: normalizedScore,
+    reasons,
+    hardNewsOverride: false,
+  };
+}
+
+/**
+ * Logs a filtered advertorial item to `apps/pipeline/out/logs/filtered-advertorials.jsonl`.
+ */
+export function logRejectedAdvertorial(
+  repoRoot: string,
+  input: AdvertorialFilterInput,
+  result: AdvertorialFilterResult
+): void {
+  logPipelineEvent(
+    {
+      event_type: 'filter',
+      service: 'pipeline',
+      status_code: 422,
+      duration_ms: 0,
+      error_code: 'ADVERTORIAL_REJECTED',
+      trace_id: createTraceId('flt'),
+      message: `Advertorial rejected (${result.score}): ${input.title}`,
+      details: {
+        title: input.title,
+        sourceName: input.sourceName || '',
+        url: input.url || '',
+        score: result.score,
+        reasons: result.reasons,
+      },
+    },
+    {
+      repoRoot,
+      logFilePath: resolve(repoRoot, 'apps/pipeline/out/logs/filtered-advertorials.jsonl'),
+    }
+  );
+}
