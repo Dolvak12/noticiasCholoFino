@@ -28,6 +28,8 @@ factBox:
     value: Marisol Peñaloza
 citizenImpact: La ciudadanía de Cuenca mantiene una estructura directiva consolidada en el Concejo Cantonal, la cual continuará con la legislación y fiscalización municipal durante el resto del periodo de gestión.
 imageCredit: "Foto: Cristian Zamora · DanielaOrellana97 (CC0 · Wikimedia Commons) · Fuente informativa: Diario El Mercurio (Cuenca)"
+fbPublished: true
+fbPostId: 1540779625777323_122112009441564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej.mp3
 tags:
   - cuenca
