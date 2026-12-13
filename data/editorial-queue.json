@@ -1,23 +1,6 @@
 {
-  "updatedAt": "2026-12-13T14:30:29.686Z",
+  "updatedAt": "2026-12-13T16:42:00.011Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La cuencana Patricia Pulla guarda bitácora de la chicha del Niño Viajero",
-        "link": "https://elmercurio.com.ec/principal/2026/12/13/patricia-pulla-chicha-nino-viajero/",
-        "publishedAt": "2026-12-13T10:00:00.000Z",
-        "rawSummary": "Todo lo tiene apuntado en archivos de Word. Desde las cantidades de ingredientes, los costos y los contactos de proveedores, hasta los acontecimientos más importantes, resaltados en letras rojas. Por ejemplo, cuando se dañó el caldero. Ese es el registro histórico de Patricia Pulla, una verdadera bitácora de la elaboración de la chicha del Niño... La entrada La cuencana Patricia Pulla guarda bitácora de la chicha del Niño Viajero se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/ENTREVISTA-CHICHA.mp3"
-      },
-      "queuedAt": "2026-12-13T14:30:29.007Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -32,7 +15,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1-3A-4coles-xca-682x1024.jpeg"
       },
-      "queuedAt": "2026-12-13T14:30:29.080Z",
+      "queuedAt": "2026-12-13T16:41:59.600Z",
       "localScore": 4
     },
     {
@@ -48,8 +31,76 @@
         "rawSummary": "Los hechos denunciados ocurrieron el 14 de enero del 2024, cinco días después de que el presidente Daniel Noboa declaró el conflicto armado interno y ordenó la militarización de las cárceles, ante los motines; en ese marco, personal militar masculino ingresó al pabellón de mujeres del Centro de Rehabilitación Social de Turi y dos detenidas... La entrada Corte determinó torturas y violencia sexual en la cárcel de Turi se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-13T14:30:29.090Z",
+      "queuedAt": "2026-12-13T16:41:59.673Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Constitucionalista advierte trabas legales para aplicar dictamen de la ONU a favor de Correa",
+        "link": "https://unsion.tv/noticias/constitucionalista-advierte-trabas-legales-para-aplicar-dictamen-de-la-onu-a-favor-de-corr/",
+        "publishedAt": "2026-12-13T06:40:36.000Z",
+        "rawSummary": "La condena por cohecho contra Rafael Correa se mantiene vigente en Ecuador, pese al dictamen del Comité de Derechos Humanos de la ONU. El constitucionalista Rafael Oyarte aclara que el organismo no declaró inocente al expresidente ni anuló la sentencia, aunque sí cuestionó la independencia de los jueces que lo juzgaron. Según su análisis, cumplir lo dispuesto enfrenta varios obstáculos legales, entre ellos la revisión de la condena y la restitución de los derechos políticos. A esto se suma el posible impacto del pronunciamiento en el pedido de extradición de Correa ante Bélgica.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/7w3YWsHY3eo/maxresdefault.jpg"
+      },
+      "queuedAt": "2026-12-13T16:41:59.977Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "JUGARÁN MUCHOS JÓVENES: BSC tendrá varias bajas ante IDV",
+        "link": "https://studiofutbol.com.ec/2026/12/13/jugaran-muchos-jovenes-bsc-tendra-varias-bajas-ante-idv/?utm_source=rss&utm_medium=rss&utm_campaign=jugaran-muchos-jovenes-bsc-tendra-varias-bajas-ante-idv",
+        "publishedAt": "2026-12-13T15:12:47.000Z",
+        "rawSummary": "Barcelona SC enfrentará este domingo 13 de diciembre a Independiente del Valle con una importante lista de ausencias en el Estadio Banco Guayaquil de Sangolquí, por la última fecha del hexagonal final de la LigaPro Serie A 2026 (14:00). El equipo amarillo deberá recurrir a varios jugadores jóvenes para completar su plantel. Según información del […] La entrada JUGARÁN MUCHOS JÓVENES: BSC tendrá varias bajas ante IDV se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f7e1.png"
+      },
+      "queuedAt": "2026-12-13T16:41:59.898Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Propaganda electoral sigue visible en avenidas de Manta pese a solicitudes de retiro",
+        "link": "https://www.eldiario.ec/manta/propaganda-electoral-sigue-visible-en-avenidas-de-manta-pese-a-solicitudes-de-retiro-13122026/",
+        "publishedAt": "2026-12-13T05:30:00.000Z",
+        "rawSummary": "Propaganda electoral de las elecciones del 29 de noviembre aún se observa en postes y avenidas de Manta.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14140F55534944761F17161852424578141E-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-13T16:42:00.001Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "SRI amplía hasta julio de 2027 el plazo de declaración y pago de impuestos a afectados por lluvias",
+        "link": "https://www.eldiario.ec/negocios/sri-amplia-hasta-julio-2027-plazo-impuestos-afectados-lluvias-13122026/",
+        "publishedAt": "2026-12-13T03:57:00.000Z",
+        "rawSummary": "El Ejecutivo presentó una propuesta legal para otorgar un respiro tributario mediante la extensión de fechas de pago y la condonación de recargos ante el SRI.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D15110F55534946781F121618524245721D16-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-13T16:41:59.698Z",
+      "localScore": 0
     }
   ]
 }
