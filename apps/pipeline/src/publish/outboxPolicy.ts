@@ -115,6 +115,7 @@ export function selectOutboxDispatchOrder<
     priorityScore?: number;
     isBreaking?: boolean;
     breakingOverflowEligible?: boolean;
+    videoOnly?: boolean;
   },
 >(items: T[], nowMs = Date.now()): T[] {
   const byNewest = sortOutboxForDispatch(items);
@@ -134,7 +135,9 @@ export function selectOutboxDispatchOrder<
   }
 
   pending.sort((a, b) => {
-    const ovf = (b.breakingOverflowEligible ? 1 : 0) - (a.breakingOverflowEligible ? 1 : 0);
+    const ovf =
+      (b.breakingOverflowEligible || b.videoOnly ? 1 : 0) -
+      (a.breakingOverflowEligible || a.videoOnly ? 1 : 0);
     if (ovf !== 0) return ovf;
     const brk = (b.isBreaking ? 1 : 0) - (a.isBreaking ? 1 : 0);
     if (brk !== 0) return brk;
@@ -163,8 +166,8 @@ export function selectOutboxDispatchOrder<
     dispatchedSorted[0]?.mode !== 'video' &&
     dispatchedSorted[1]?.mode !== 'video';
 
-  const overflowPending = pending.filter((p) => p.breakingOverflowEligible);
-  const regularPending = pending.filter((p) => !p.breakingOverflowEligible);
+  const overflowPending = pending.filter((p) => p.breakingOverflowEligible || p.videoOnly);
+  const regularPending = pending.filter((p) => !p.breakingOverflowEligible && !p.videoOnly);
 
   if (consecutiveNonVideo) {
     const regularVideos = regularPending.filter((p) => p.mode === 'video');
@@ -236,13 +239,19 @@ export function countDispatchedFacebookTodayEc<
  * emergency breaking overflow posts never eat regular daily quota slots.
  */
 export function countRegularDispatchedFacebookTodayEc<
-  T extends { status?: string; updatedAt?: string; createdAt?: string; breakingOverflowEligible?: boolean },
+  T extends {
+    status?: string;
+    updatedAt?: string;
+    createdAt?: string;
+    breakingOverflowEligible?: boolean;
+    videoOnly?: boolean;
+  },
 >(items: T[], nowMs = Date.now()): number {
   const todayEc = getEcuadorDateKey(nowMs);
   let count = 0;
   for (const item of items) {
     if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
-    if (item.breakingOverflowEligible) continue;
+    if (item.breakingOverflowEligible || item.videoOnly) continue;
     const ms = Date.parse(item.updatedAt || item.createdAt || '');
     if (!Number.isFinite(ms)) continue;
     if (getEcuadorDateKey(ms) === todayEc) count++;
@@ -385,6 +394,34 @@ export function shouldPublishFacebookStory(params: {
     return Boolean(isBreaking || breakingOverflowEligible || (priorityScore ?? 0) >= 10);
   }
   return true;
+}
+
+export type OutboxVideoDispatchDecision =
+  | 'publish_local_video'
+  | 'download_and_publish_video'
+  | 'block_photo_fallback'
+  | 'publish_photo';
+
+/**
+ * Prevents silent photo fallback when dispatching strict violent/property-crime items or videoOnly
+ * items whose local MP4 is missing (e.g., cross-runner GitLab->Oracle dispatches).
+ */
+export function resolveOutboxVideoDispatchDecision(params: {
+  mode: string;
+  videoOnly?: boolean;
+  strictViolenceCrime: boolean;
+  localVideoExists: boolean;
+  remoteVideoUrl?: string;
+}): OutboxVideoDispatchDecision {
+  const mustBeVideo = params.videoOnly || params.strictViolenceCrime;
+  if (params.mode === 'video' || mustBeVideo) {
+    if (params.localVideoExists) return 'publish_local_video';
+    if (params.remoteVideoUrl && /^https:\/\//i.test(params.remoteVideoUrl)) {
+      return 'download_and_publish_video';
+    }
+    if (mustBeVideo) return 'block_photo_fallback';
+  }
+  return 'publish_photo';
 }
 
 /**
