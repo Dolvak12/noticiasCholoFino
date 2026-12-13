@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
@@ -25,6 +25,69 @@ function normalizeText(value: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+const EDITORIAL_CATEGORY_ACCENT: Record<string, string> = {
+  Actualidad: '#dc2626',
+  Política: '#1d4ed8',
+  Negocios: '#0f766e',
+  Deportes: '#15803d',
+  Cultura: '#b45309',
+};
+
+function resolveEditorialAccent(badge: string, isUrgent?: boolean): string {
+  if (isUrgent) return '#dc2626';
+  const clean = normalizeText(badge);
+  for (const [k, hex] of Object.entries(EDITORIAL_CATEGORY_ACCENT)) {
+    if (clean.includes(normalizeText(k))) return hex;
+  }
+  if (/transito|vial|movilidad|emov/.test(clean)) return '#d97706';
+  if (/energia|agua|etapa|servicios/.test(clean)) return '#0f766e';
+  return '#b45309';
+}
+
+/**
+ * Truncates editorial text cleanly on whole word boundaries so headlines never cut mid-word.
+ */
+export function truncateAtWordBoundary(value: string, maxChars: number): string {
+  const clean = String(value || '')
+    .replace(/[→➔➜]/g, '>>')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean || clean.length <= maxChars) return clean;
+  const sliced = clean.slice(0, Math.max(1, maxChars - 1)).trimEnd();
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = lastSpace >= Math.floor(maxChars * 0.55) ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.replace(/[,;:\-–—]+$/u, '').trimEnd()}…`;
+}
+
+export async function loadBackdropDataUri(photoPath?: string): Promise<string | null> {
+  if (!photoPath || !existsSync(photoPath)) return null;
+  try {
+    const rawBuf = readFileSync(photoPath);
+    const buf = await sharp(rawBuf)
+      .resize(1080, 1920, { fit: 'cover', position: 'centre' })
+      .jpeg({ quality: 86 })
+      .toBuffer();
+    return `data:image/jpeg;base64,${buf.toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
+async function loadLogoDataUri(logoPath?: string): Promise<string | null> {
+  if (!logoPath || !existsSync(logoPath)) return null;
+  try {
+    const rawBuf = readFileSync(logoPath);
+    const buf = await sharp(rawBuf)
+      .resize(44, 44, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer();
+    return `data:image/png;base64,${buf.toString('base64')}`;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -551,14 +614,22 @@ export async function generateIncidentEditorialIllustration(input: {
     const meta = await sharp(rawBuf).metadata();
     if (!meta.width || !meta.height || meta.width < 480 || meta.height < 480) return false;
 
+    const blurredBackdropBuf = await sharp(rawBuf)
+      .resize(1080, 1920, { fit: 'cover', position: 'centre' })
+      .blur(18)
+      .modulate({ brightness: 0.44 })
+      .jpeg({ quality: 80 })
+      .toBuffer();
+    const backdropUri = `data:image/jpeg;base64,${blurredBackdropBuf.toString('base64')}`;
+
     const sceneJpg = await sharp(rawBuf)
-      .resize(940, 620, { fit: 'cover', position: 'centre' })
+      .resize(900, 440, { fit: 'cover', position: 'centre' })
       .jpeg({ quality: 88 })
       .toBuffer();
     const sceneUri = `data:image/jpeg;base64,${sceneJpg.toString('base64')}`;
 
-    const sectorLabel = (input.locationLabel || 'Cuenca, Azuay').replace(/\s+/g, ' ').trim().slice(0, 56);
-    const headlineShort = input.title.replace(/\s+/g, ' ').trim().slice(0, 96);
+    const sectorLabel = truncateAtWordBoundary(input.locationLabel || 'Cuenca, Azuay', 48);
+    const headlineShort = truncateAtWordBoundary(input.title, 92);
 
     const frameSvg = await satori(
       {
@@ -569,25 +640,72 @@ export async function generateIncidentEditorialIllustration(input: {
             height: '1920px',
             display: 'flex',
             flexDirection: 'column',
-            background: 'linear-gradient(180deg, #070b14 0%, #0d1424 52%, #070b14 100%)',
+            position: 'relative',
+            overflow: 'hidden',
+            backgroundColor: '#0b0f19',
             color: '#f8fafc',
             fontFamily: 'Outfit',
-            padding: '278px 70px 80px',
+            padding: '292px 56px 0',
             boxSizing: 'border-box',
           },
           children: [
             {
+              type: 'img',
+              props: {
+                src: backdropUri,
+                width: 1080,
+                height: 1920,
+                style: {
+                  position: 'absolute',
+                  top: '0',
+                  left: '0',
+                  width: '1080px',
+                  height: '1920px',
+                  objectFit: 'cover',
+                },
+              },
+            },
+            {
               type: 'div',
               props: {
                 style: {
+                  position: 'absolute',
+                  top: '0',
+                  left: '0',
+                  width: '1080px',
+                  height: '320px',
+                  background:
+                    'linear-gradient(180deg, rgba(6, 9, 16, 0.90) 0%, rgba(6, 9, 16, 0.68) 65%, rgba(6, 9, 16, 0) 100%)',
+                },
+              },
+            },
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  bottom: '0',
+                  left: '0',
+                  width: '1080px',
+                  height: '920px',
+                  background:
+                    'linear-gradient(180deg, rgba(6, 9, 16, 0) 0%, rgba(6, 9, 16, 0.56) 28%, rgba(6, 9, 16, 0.86) 65%, rgba(6, 9, 16, 0.96) 100%)',
+                },
+              },
+            },
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'relative',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
-                  backgroundColor: 'rgba(15, 23, 42, 0.90)',
+                  backgroundColor: 'rgba(11, 15, 25, 0.92)',
                   border: '1px solid rgba(255, 255, 255, 0.14)',
                   borderTop: `6px solid ${spec.accent}`,
-                  borderRadius: '20px',
-                  padding: '24px 30px',
+                  borderRadius: '6px',
+                  padding: '24px 32px 26px',
                 },
                 children: [
                   {
@@ -603,68 +721,92 @@ export async function generateIncidentEditorialIllustration(input: {
                           type: 'div',
                           props: {
                             style: {
-                              backgroundColor: spec.accent,
-                              color: input.archetype === 'traffic_crash' ? '#090d16' : '#ffffff',
-                              padding: '8px 16px',
-                              borderRadius: '8px',
-                              fontSize: '18px',
-                              fontWeight: 900,
-                              letterSpacing: '0.07em',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '10px',
                             },
-                            children: spec.badge,
+                            children: [
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    width: '4px',
+                                    height: '20px',
+                                    backgroundColor: spec.accent,
+                                  },
+                                },
+                              },
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontSize: '18px',
+                                    fontWeight: 900,
+                                    letterSpacing: '0.12em',
+                                    color: spec.accent,
+                                    textTransform: 'uppercase',
+                                  },
+                                  children: `${spec.badge} · ${sectorLabel}`,
+                                },
+                              },
+                            ],
                           },
                         },
                         {
                           type: 'div',
                           props: {
                             style: {
-                              fontSize: '18px',
+                              fontFamily: 'Playfair Display',
+                              fontSize: '21px',
                               fontWeight: 700,
-                              color: '#cbd5e1',
+                              letterSpacing: '0.10em',
+                              color: '#f8fafc',
                             },
-                            children: sectorLabel,
+                            children: 'CHOLOFINO',
                           },
                         },
                       ],
                     },
                   },
                   {
-                    type: 'img',
-                    props: {
-                      src: sceneUri,
-                      width: 876,
-                      height: 510,
-                      style: {
-                        width: '876px',
-                        height: '510px',
-                        borderRadius: '14px',
-                        objectFit: 'cover',
-                        border: '1px solid rgba(255, 255, 255, 0.10)',
-                      },
-                    },
-                  },
-                  {
                     type: 'div',
                     props: {
                       style: {
-                        fontSize: '23px',
+                        fontFamily: 'Playfair Display',
+                        fontSize: '30px',
                         fontWeight: 700,
-                        lineHeight: 1.28,
-                        color: '#e2e8f0',
+                        lineHeight: 1.15,
+                        letterSpacing: '-0.01em',
+                        color: '#ffffff',
                       },
                       children: headlineShort,
                     },
                   },
                   {
+                    type: 'img',
+                    props: {
+                      src: sceneUri,
+                      width: 900,
+                      height: 440,
+                      style: {
+                        width: '900px',
+                        height: '440px',
+                        borderRadius: '4px',
+                        objectFit: 'cover',
+                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                      },
+                    },
+                  },
+                  {
                     type: 'div',
                     props: {
                       style: {
-                        fontSize: '15px',
+                        fontSize: '14px',
                         fontWeight: 700,
-                        letterSpacing: '0.08em',
+                        letterSpacing: '0.10em',
                         color: '#94a3b8',
                       },
-                      children: 'ILUSTRACIÓN EDITORIAL REFERENCIAL · CHOLOFINO.COM',
+                      children: 'RECREACIÓN REFERENCIAL · SECTOR',
                     },
                   },
                 ],
@@ -677,6 +819,9 @@ export async function generateIncidentEditorialIllustration(input: {
         width: 1080,
         height: 1920,
         fonts: [
+          ...(input.fonts.serifBold
+            ? [{ name: 'Playfair Display', data: input.fonts.serifBold, weight: 700 as const, style: 'normal' as const }]
+            : []),
           { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
           { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
           { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },
@@ -695,8 +840,10 @@ export async function generateIncidentEditorialIllustration(input: {
 }
 
 /**
- * Renders a 1080x1920 crisp editorial key-points infogram scene occupying only the upper
- * band (y <= 1020) so subtitles at y >= 1025 remain completely unobstructed.
+ * Renders a 1080x1920 editorial key-points plate modeled after Cholofino's static card variants
+ * (`editorial-light` ivory newspaper plate or `impact-bicolor` urgent plate) over full-bleed
+ * Cuenca photography, keeping all structured text strictly above y = 975px so subtitles at
+ * y >= 1025px sit cleanly over the darkened photograph without a dead black void.
  */
 export async function renderEditorialFactsInfogramScene(input: {
   outPath: string;
@@ -705,18 +852,365 @@ export async function renderEditorialFactsInfogramScene(input: {
   locationLabel?: string;
   keyPoints: readonly string[];
   isUrgent?: boolean;
+  backgroundPhotoPath?: string;
+  logoPath?: string;
+  variant?: 'editorial-light' | 'impact-bicolor';
   fonts: LoadedFonts;
 }): Promise<boolean> {
   const cleanPoints = input.keyPoints
-    .map((p) => String(p || '').replace(/\s+/g, ' ').trim().slice(0, 96))
+    .map((p) => truncateAtWordBoundary(p, 88))
     .filter((p) => p.length >= 10)
     .slice(0, 3);
   if (cleanPoints.length < 2) return false;
 
-  const accent = input.isUrgent ? '#ef4444' : '#f59e0b';
-  const badgeText = input.isUrgent ? 'CLAVES DEL CASO' : 'DATOS CLAVE · REPORTE';
-  const sectorLabel = (input.locationLabel || 'Cuenca, Azuay').replace(/\s+/g, ' ').trim().slice(0, 48);
-  const titleShort = input.title.replace(/\s+/g, ' ').trim().slice(0, 86);
+  const variant = input.variant ?? (input.isUrgent ? 'impact-bicolor' : 'editorial-light');
+  const accent = resolveEditorialAccent(input.badge, input.isUrgent);
+  const badgeText = input.isUrgent ? 'CLAVES DEL CASO' : truncateAtWordBoundary(input.badge || 'CUENCA', 24).toUpperCase();
+  const sectorLabel = truncateAtWordBoundary(input.locationLabel || 'Cuenca, Azuay', 42).toUpperCase();
+  const titleClean = truncateAtWordBoundary(input.title, 100);
+
+  const [backdropUri, logoUri] = await Promise.all([
+    loadBackdropDataUri(input.backgroundPhotoPath),
+    loadLogoDataUri(input.logoPath),
+  ]);
+
+  const titleWords = titleClean.split(/\s+/).filter(Boolean);
+  const bicolorSplit = titleWords.length > 3 ? Math.ceil(titleWords.length * 0.55) : titleWords.length;
+  const titleLead = titleWords.slice(0, bicolorSplit).join(' ');
+  const titleAccent = titleWords.slice(bicolorSplit).join(' ');
+  const bicolorHighlight = input.isUrgent ? '#f87171' : '#fbbf24';
+
+  const plateContent =
+    variant === 'editorial-light'
+      ? {
+          type: 'div',
+          props: {
+            style: {
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+              backgroundColor: '#f7f6f2',
+              color: '#0f172a',
+              borderTop: `6px solid ${accent}`,
+              borderRadius: '6px',
+              padding: '26px 36px 28px',
+              boxShadow: '0 24px 56px rgba(0, 0, 0, 0.45)',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '12px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '10px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                width: '4px',
+                                height: '20px',
+                                backgroundColor: accent,
+                              },
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '18px',
+                                fontWeight: 700,
+                                letterSpacing: '0.08em',
+                                color: '#475569',
+                              },
+                              children: sectorLabel,
+                            },
+                          },
+                        ],
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                        },
+                        children: [
+                          ...(logoUri
+                            ? [
+                                {
+                                  type: 'img',
+                                  props: {
+                                    src: logoUri,
+                                    width: 28,
+                                    height: 28,
+                                    style: { width: '28px', height: '28px', borderRadius: '6px' },
+                                  },
+                                },
+                              ]
+                            : []),
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'Playfair Display',
+                                fontSize: '21px',
+                                fontWeight: 700,
+                                letterSpacing: '0.10em',
+                                color: '#0f172a',
+                              },
+                              children: 'CHOLOFINO',
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    fontFamily: 'Playfair Display',
+                    fontSize: titleClean.length > 74 ? '33px' : '37px',
+                    fontWeight: 700,
+                    lineHeight: 1.14,
+                    letterSpacing: '-0.015em',
+                    color: '#0f172a',
+                  },
+                  children: titleClean,
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    width: '100%',
+                    height: '1px',
+                    backgroundColor: 'rgba(15, 23, 42, 0.14)',
+                  },
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  },
+                  children: cleanPoints.map((pt, i) => ({
+                    type: 'div',
+                    props: {
+                      style: {
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        paddingLeft: '16px',
+                        borderLeft: `4px solid ${accent}`,
+                        ...(i > 0
+                          ? { paddingTop: '10px', borderTop: '1px solid rgba(15, 23, 42, 0.08)' }
+                          : {}),
+                      },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontFamily: 'Outfit',
+                              fontSize: cleanPoints.length >= 3 ? '20px' : '22px',
+                              fontWeight: 700,
+                              lineHeight: 1.24,
+                              color: '#1e293b',
+                            },
+                            children: pt,
+                          },
+                        },
+                      ],
+                    },
+                  })),
+                },
+              },
+            ],
+          },
+        }
+      : {
+          type: 'div',
+          props: {
+            style: {
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+              backgroundColor: 'rgba(11, 15, 25, 0.92)',
+              color: '#f8fafc',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderTop: `6px solid ${accent}`,
+              borderRadius: '6px',
+              padding: '26px 36px 28px',
+              boxShadow: '0 24px 56px rgba(0, 0, 0, 0.55)',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '12px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '10px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                width: '4px',
+                                height: '20px',
+                                backgroundColor: accent,
+                              },
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '18px',
+                                fontWeight: 900,
+                                letterSpacing: '0.12em',
+                                color: bicolorHighlight,
+                              },
+                              children: `${badgeText} · ${sectorLabel}`,
+                            },
+                          },
+                        ],
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          fontFamily: 'Playfair Display',
+                          fontSize: '21px',
+                          fontWeight: 700,
+                          letterSpacing: '0.10em',
+                          color: '#f8fafc',
+                        },
+                        children: 'CHOLOFINO',
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'baseline',
+                    columnGap: '10px',
+                    rowGap: '2px',
+                    fontFamily: 'Outfit',
+                    fontSize: titleClean.length > 74 ? '31px' : '35px',
+                    fontWeight: 900,
+                    lineHeight: 1.12,
+                    letterSpacing: '-0.015em',
+                  },
+                  children: [
+                    ...(titleLead
+                      ? titleLead.split(' ').map((w) => ({
+                          type: 'span',
+                          props: { style: { color: '#ffffff' }, children: w },
+                        }))
+                      : []),
+                    ...(titleAccent
+                      ? titleAccent.split(' ').map((w) => ({
+                          type: 'span',
+                          props: { style: { color: bicolorHighlight }, children: w },
+                        }))
+                      : []),
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    width: '100%',
+                    height: '1px',
+                    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+                  },
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  },
+                  children: cleanPoints.map((pt, i) => ({
+                    type: 'div',
+                    props: {
+                      style: {
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        paddingLeft: '16px',
+                        borderLeft: `4px solid ${accent}`,
+                        ...(i > 0
+                          ? { paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.10)' }
+                          : {}),
+                      },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontFamily: 'Outfit',
+                              fontSize: cleanPoints.length >= 3 ? '20px' : '22px',
+                              fontWeight: 700,
+                              lineHeight: 1.24,
+                              color: '#e2e8f0',
+                            },
+                            children: pt,
+                          },
+                        },
+                      ],
+                    },
+                  })),
+                },
+              },
+            ],
+          },
+        };
 
   try {
     const svg = await satori(
@@ -728,150 +1222,76 @@ export async function renderEditorialFactsInfogramScene(input: {
             height: '1920px',
             display: 'flex',
             flexDirection: 'column',
-            background: 'linear-gradient(180deg, #070b14 0%, #0f172a 50%, #070b14 100%)',
+            position: 'relative',
+            overflow: 'hidden',
+            background: 'linear-gradient(180deg, #111827 0%, #1c2434 50%, #090d16 100%)',
             color: '#f8fafc',
             fontFamily: 'Outfit',
-            padding: '278px 70px 80px',
+            padding: '292px 56px 0',
             boxSizing: 'border-box',
           },
           children: [
+            ...(backdropUri
+              ? [
+                  {
+                    type: 'img',
+                    props: {
+                      src: backdropUri,
+                      width: 1080,
+                      height: 1920,
+                      style: {
+                        position: 'absolute',
+                        top: '0',
+                        left: '0',
+                        width: '1080px',
+                        height: '1920px',
+                        objectFit: 'cover',
+                      },
+                    },
+                  },
+                ]
+              : []),
+            // Scrim superior para contraste limpio del cintillo de fuente/categoría (top: 216px)
             {
               type: 'div',
               props: {
                 style: {
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '18px',
-                  backgroundColor: 'rgba(15, 23, 42, 0.94)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  borderTop: `6px solid ${accent}`,
-                  borderRadius: '20px',
-                  padding: '26px 32px',
+                  position: 'absolute',
+                  top: '0',
+                  left: '0',
+                  width: '1080px',
+                  height: '320px',
+                  background:
+                    'linear-gradient(180deg, rgba(6, 9, 16, 0.90) 0%, rgba(6, 9, 16, 0.68) 65%, rgba(6, 9, 16, 0) 100%)',
                 },
-                children: [
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                      },
-                      children: [
-                        {
-                          type: 'div',
-                          props: {
-                            style: {
-                              backgroundColor: accent,
-                              color: input.isUrgent ? '#ffffff' : '#090d16',
-                              padding: '8px 16px',
-                              borderRadius: '8px',
-                              fontSize: '18px',
-                              fontWeight: 900,
-                              letterSpacing: '0.07em',
-                            },
-                            children: badgeText,
-                          },
-                        },
-                        {
-                          type: 'div',
-                          props: {
-                            style: {
-                              fontSize: '18px',
-                              fontWeight: 700,
-                              color: '#cbd5e1',
-                            },
-                            children: sectorLabel,
-                          },
-                        },
-                      ],
-                    },
-                  },
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontSize: '26px',
-                        fontWeight: 900,
-                        lineHeight: 1.2,
-                        color: '#ffffff',
-                      },
-                      children: titleShort,
-                    },
-                  },
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '12px',
-                      },
-                      children: cleanPoints.map((pt, i) => ({
-                        type: 'div',
-                        props: {
-                          style: {
-                            display: 'flex',
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            gap: '16px',
-                            backgroundColor: 'rgba(30, 41, 59, 0.85)',
-                            borderRadius: '12px',
-                            padding: '14px 18px',
-                            borderLeft: `4px solid ${accent}`,
-                          },
-                          children: [
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  fontSize: '24px',
-                                  fontWeight: 900,
-                                  color: accent,
-                                  flexShrink: 0,
-                                },
-                                children: `0${i + 1}`,
-                              },
-                            },
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  fontSize: '22px',
-                                  fontWeight: 700,
-                                  lineHeight: 1.24,
-                                  color: '#e2e8f0',
-                                },
-                                children: pt,
-                              },
-                            },
-                          ],
-                        },
-                      })),
-                    },
-                  },
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontSize: '15px',
-                        fontWeight: 700,
-                        letterSpacing: '0.08em',
-                        color: '#94a3b8',
-                      },
-                      children: 'INFOGRAFÍA EDITORIAL · CHOLOFINO.COM',
-                    },
-                  },
-                ],
               },
             },
+            // Scrim inferior suave para dejar respirar la foto y asegurar legibilidad de subtítulos (>= 1025px)
+            {
+              type: 'div',
+              props: {
+                style: {
+                  position: 'absolute',
+                  bottom: '0',
+                  left: '0',
+                  width: '1080px',
+                  height: '960px',
+                  background:
+                    'linear-gradient(180deg, rgba(6, 9, 16, 0) 0%, rgba(6, 9, 16, 0.56) 24%, rgba(6, 9, 16, 0.85) 60%, rgba(6, 9, 16, 0.95) 100%)',
+                },
+              },
+            },
+            plateContent,
           ],
         },
-      },
+      } as unknown as Parameters<typeof satori>[0],
       {
         width: 1080,
         height: 1920,
         fonts: [
+          ...(input.fonts.serifBold
+            ? [{ name: 'Playfair Display', data: input.fonts.serifBold, weight: 700 as const, style: 'normal' as const }]
+            : []),
           { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
           { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
           { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },

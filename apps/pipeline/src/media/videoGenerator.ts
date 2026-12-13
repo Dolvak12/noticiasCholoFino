@@ -3427,6 +3427,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
     // Escena independiente de reconstrucción esquemática (si aplica robo, homicidio, choque o allanamiento),
     // respetando siempre el mapa HD limpio sin superposiciones encima.
+    const editorialBackdropPhoto = scenePhotos[0] || nonMapSources[0] || chosenSources[0] || photo1;
     const diagramArchetype = classifyIncidentDiagramArchetype(
       input.title,
       `${input.hook} ${input.narration.slice(0, 260)}`
@@ -3449,6 +3450,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
             locationLabel: input.locationLabel || displayLocation,
             keyPoints: input.keyPoints,
             zone: input.zone,
+            backgroundPhotoPath: editorialBackdropPhoto,
             outPath: diagramPath,
             fonts,
           });
@@ -3471,6 +3473,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           locationLabel: input.locationLabel || displayLocation,
           keyPoints: input.keyPoints,
           isUrgent: Boolean(input.safeIncidentMode),
+          backgroundPhotoPath: editorialBackdropPhoto,
+          logoPath: existsSync(logoPath) ? logoPath : undefined,
           fonts,
         });
         if (factsOk) {
