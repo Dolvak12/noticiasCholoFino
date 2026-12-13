@@ -14,6 +14,11 @@ import {
 } from './brollLedger.js';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { fetchPexelsVideoClip, fetchPixabayVideoClip, fetchWikimediaVideoClip } from './pixabayClient.js';
+import { selectCuencaLocalBrollClips } from './cuencaBrollBank.js';
+import {
+  classifyIncidentDiagramArchetype,
+  renderIncidentDiagramScene,
+} from './incidentDiagramGenerator.js';
 import { auditRenderedVideoContactSheet, hasCloudflareVisionConfig } from './visionQa.js';
 import {
   buildSmartVisualQueries,
@@ -2983,6 +2988,36 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const seenBrollKeys = loadUsedBrollKeys(input.repoRoot);
     const recordedClips: Array<{ keys: string[]; slug: string; tags?: string }> = [];
 
+    // 0. Priorizar clips reales propios de Cuenca (alojados en R2) antes que stock extranjero
+    try {
+      const localCuencaClips = await selectCuencaLocalBrollClips({
+        title: input.title,
+        summary: `${input.hook} ${input.narration.slice(0, 240)}`,
+        zone: displayLocation,
+        slug: input.slug,
+        repoRoot: input.repoRoot,
+        excludeKeys: seenBrollKeys,
+        maxClips: Math.min(2, MAX_EDITORIAL_BROLL_CLIPS),
+      });
+      for (const localClip of localCuencaClips) {
+        if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
+        seenBrollKeys.add(localClip.dedupKey);
+        recordedClips.push({ keys: [localClip.dedupKey], slug: input.slug, tags: localClip.tags });
+        const startSec = computeBrollStartOffset(
+          localClip.duration,
+          targetSceneDurSec,
+          input.slug,
+          out.length
+        );
+        out.push({ path: localClip.path, startSec });
+        console.log(
+          `[Video B-Roll] Clip propio Cuenca (${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
+        );
+      }
+    } catch (err) {
+      console.warn('[Video B-Roll] Omitido banco local Cuenca:', (err as Error).message);
+    }
+
     for (const q of queryCandidates.slice(0, 6)) {
       if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
       const slotIndex = out.length;
@@ -3051,6 +3086,30 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         cropTopMapHeader: cropHeader,
       });
       scenePhotos.push(dstPath);
+    }
+
+    // Escena independiente de reconstrucción esquemática (si aplica robo, homicidio, choque o allanamiento),
+    // respetando siempre el mapa HD limpio sin superposiciones encima.
+    const diagramArchetype = classifyIncidentDiagramArchetype(
+      input.title,
+      `${input.hook} ${input.narration.slice(0, 260)}`
+    );
+    if (diagramArchetype && scenePhotos.length < 6) {
+      try {
+        const diagramPath = resolve(workDir, 'incident_diagram_scene.jpg');
+        await renderIncidentDiagramScene({
+          archetype: diagramArchetype,
+          title: input.title,
+          locationLabel: input.locationLabel || displayLocation,
+          keyPoints: input.keyPoints,
+          zone: input.zone,
+          outPath: diagramPath,
+          fonts,
+        });
+        scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
+      } catch (err) {
+        console.warn('[Video Diagrama] Omitida escena esquemática:', (err as Error).message);
+      }
     }
 
     const totalEditorialDuration = Math.max(8, Number((outroStart + outroDuration + 0.5).toFixed(2)));
