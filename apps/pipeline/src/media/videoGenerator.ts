@@ -898,8 +898,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   writeFileSync(outAssPath, header + lines.join('\n') + '\n', 'utf-8');
 }
 
-function toTtsSpokenText(cleanText: string): string {
-  return cleanText.replace(/\bcholofino\.com\b/gi, 'cholo fino punto com');
+export function toTtsSpokenText(cleanText: string): string {
+  return cleanText
+    .replace(/página\s+web\s+(?:cholofino|cholo\s+fino)\.com/gi, 'página web: Cholo Fino, punto com')
+    .replace(/\b(?:cholofino|cholo\s+fino)\.com\b/gi, 'Cholo Fino, punto com')
+    .replace(/\bcholofino\b/gi, 'Cholo Fino');
 }
 
 async function synthesizeWithGeminiTts(
@@ -2742,7 +2745,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   const cachedOutroFile = resolve(
     outroCacheDir,
-    `outro-v4-cta-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
+    `outro-v5-cta-${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
   );
   if (!existsSync(cachedOutroFile)) {
     await synthesizeSpeechClip(
@@ -3001,7 +3004,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         (useContextualSafeQueries
           ? safeContextualQueries
           : (input.visualQueries || []).length > 0
-            ? input.visualQueries || []
+            ? [...(input.visualQueries || []), ...fallbackSmartQueries.slice(0, 3)]
             : fallbackSmartQueries
         ).filter(Boolean)
       )
@@ -3047,7 +3050,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       console.warn('[Video B-Roll] Omitido banco local Cuenca:', (err as Error).message);
     }
 
-    for (const q of queryCandidates.slice(0, 6)) {
+    for (const q of queryCandidates.slice(0, 7)) {
       if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
       const slotIndex = out.length;
       const fileName = `broll_${slotIndex + 1}.mp4`;
@@ -3080,6 +3083,41 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       }
     }
 
+    // Respaldo editorial final: si stock no devolvió clips válidos, usar 1 toma propia limpia de Cuenca sin caras
+    if (out.length === 0) {
+      try {
+        const fallbackLocal = await selectCuencaLocalBrollClips({
+          title: input.title,
+          summary: `${input.hook} ${input.narration.slice(0, 240)}`,
+          zone: displayLocation,
+          slug: input.slug,
+          repoRoot: input.repoRoot,
+          excludeKeys: seenBrollKeys,
+          maxClips: 1,
+          articleLat: input.mapLat,
+          articleLon: input.mapLon,
+          strictRelevance: false,
+          minDurationSec: 4.2,
+          preferDaytime,
+          excludeCloseFaces: true,
+          allowNightFallback: true,
+        });
+        for (const localClip of fallbackLocal) {
+          seenBrollKeys.add(localClip.dedupKey);
+          recordedClips.push({ keys: [localClip.dedupKey], slug: input.slug, tags: localClip.tags });
+          const startSec = computeBrollStartOffset(localClip.duration, targetSceneDurSec, input.slug, 0);
+          const destBrollPath = resolve(workDir, 'cuenca_broll_fallback_1.mp4');
+          copyFileSync(localClip.path, destBrollPath);
+          out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });
+          console.log(
+            `[Video B-Roll] Clip respaldo Cuenca (${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
+          );
+        }
+      } catch (err) {
+        console.warn('[Video B-Roll] Omitido respaldo local Cuenca:', (err as Error).message);
+      }
+    }
+
     if (recordedClips.length > 0) {
       recordUsedBrollClips(input.repoRoot, recordedClips);
     }
@@ -3089,7 +3127,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
   const videoEngine = resolveVideoEngine();
   if (videoEngine === 'remotion' || videoEngine === 'editorial') {
-    const rawRealPhotos = Array.from(
+    const dedupSources = Array.from(
       new Set(
         [
           input.primaryPhotoPath,
@@ -3102,6 +3140,12 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         ].filter((p): p is string => Boolean(p && existsSync(p) && !/clean_slot_|dark_canvas/i.test(p)))
       )
     ).slice(0, 6);
+    const nonMapSources = dedupSources.filter((p) => !/(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
+    const mapSources = dedupSources.filter((p) => /(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
+    // En notas no-suceso con fotos reales, abrir con portada + fotos y dejar el mapa híbrido después para que la escena 2 use B-roll en movimiento como en PR #53.
+    const rawRealPhotos = !input.safeIncidentMode && nonMapSources.length >= 2 && mapSources.length > 0
+      ? [nonMapSources[0]!, ...nonMapSources.slice(1), ...mapSources]
+      : dedupSources;
     const chosenSources = rawRealPhotos.length > 0 ? rawRealPhotos : [photo1];
     const scenePhotos: string[] = [];
     for (let idx = 0; idx < chosenSources.length; idx++) {
@@ -3138,7 +3182,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           outPath: mapSceneDst,
           cropTopMapHeader: true,
         });
-        scenePhotos.splice(Math.min(1, scenePhotos.length), 0, mapSceneDst);
+        scenePhotos.splice(Math.min(2, scenePhotos.length), 0, mapSceneDst);
       } catch (err) {
         console.warn('[Video Mapa] Omitida escena de mapa sectorial:', (err as Error).message);
       }
@@ -3178,8 +3222,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       }
     }
 
-    // Escena infográfica editorial independiente con puntos clave ("DATOS CLAVE" / "CLAVES DEL CASO")
-    if (scenePhotos.length < 6 && input.keyPoints.filter((k) => k.trim().length >= 10).length >= 2) {
+    // Escena infográfica editorial independiente: para sucesos o cuando faltan fotos reales adicionales
+    const needFactsInfogram = Boolean(input.safeIncidentMode) || nonMapSources.length < 2;
+    if (needFactsInfogram && scenePhotos.length < 6 && input.keyPoints.filter((k) => k.trim().length >= 10).length >= 2) {
       try {
         const factsCardPath = resolve(workDir, 'editorial_facts_card.jpg');
         const factsOk = await renderEditorialFactsInfogramScene({
@@ -3230,6 +3275,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       outroDurationSec: outroDuration,
       bodyWordTimings: bodyWordTimings || undefined,
       mixedAudioPath,
+      ...(existsSync(logoPath) ? { logoPath } : {}),
     });
 
     const renderRes =

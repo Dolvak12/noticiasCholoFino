@@ -13,6 +13,7 @@ import {
   CHOLOFINO_OUTRO_TEXT,
   CHOLOFINO_OUTRO_VARIANTS,
   loadFonts,
+  toTtsSpokenText,
 } from '../media/videoGenerator.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -147,6 +148,22 @@ describe('PR #54 · Mapas híbridos con calles, anti-bucle B-roll, infogramas y 
       });
       assert.equal(nightCenter.length, 1);
       assert.equal(nightCenter[0]?.id, 'clip-night-good');
+
+      // 4. Con allowNightFallback=true y excludeCloseFaces=true, permite 1 toma nocturna limpia y jamás elige reject o caras cercanas
+      const fallbackNight = await selectCuencaLocalBrollClips({
+        title: 'Centrosur realiza mantenimiento eléctrico matutino en Av. Ordóñez Lasso',
+        zone: 'Cuenca',
+        slug: 'centrosur-fallback-test',
+        repoRoot: tmpRepo,
+        strictRelevance: false,
+        minDurationSec: 4.2,
+        preferDaytime: true,
+        excludeCloseFaces: true,
+        allowNightFallback: true,
+        maxClips: 1,
+      });
+      assert.equal(fallbackNight.length, 1);
+      assert.equal(fallbackNight[0]?.id, 'clip-night-good');
     } finally {
       rmSync(tmpRepo, { recursive: true, force: true });
     }
@@ -239,29 +256,63 @@ describe('PR #54 · Mapas híbridos con calles, anti-bucle B-roll, infogramas y 
     }
   });
 
-  it('cierra todas las variantes habladas con cholofino.com y anima el CTA horizontal con paralaje sin bucles', () => {
+  it('cierra todas las variantes habladas con cholofino.com, pronuncia sin elisiones y anima logo + redes con paralaje horizontal', () => {
     assert.ok(/cholofino\.com/i.test(CHOLOFINO_OUTRO_TEXT));
     assert.ok(CHOLOFINO_OUTRO_VARIANTS.every((v) => /cholofino\.com/i.test(v)));
+
+    const spoken = toTtsSpokenText('Para más noticias, visita nuestra página web cholofino.com.');
+    assert.equal(spoken, 'Para más noticias, visita nuestra página web: Cholo Fino, punto com.');
+    assert.equal(toTtsSpokenText('Cholofino Noticias'), 'Cholo Fino Noticias');
+
+    const propsWithLogo = buildNewsReelProps({
+      title: 'Nota de prueba con logo',
+      hook: 'Titular breve',
+      sourceName: 'Cholofino',
+      badge: 'Cuenca',
+      zone: 'Cuenca',
+      keyPoints: ['Punto uno de prueba.', 'Punto dos de prueba.'],
+      photoPaths: ['/tmp/a.jpg', '/tmp/b.jpg'],
+      totalDurationSec: 16,
+      bodyNarration: 'Cuerpo breve.',
+      outroNarration: CHOLOFINO_OUTRO_TEXT,
+      bodyDurationSec: 11,
+      outroStartSec: 11.2,
+      outroDurationSec: 4.2,
+      mixedAudioPath: '/tmp/audio.mp3',
+      logoPath: '/tmp/cholofino-logo-512.png',
+    });
+    assert.equal(propsWithLogo.logoPath, '/tmp/cholofino-logo-512.png');
 
     const rendererSrc = readFileSync(
       resolve(REPO_ROOT, 'apps/pipeline/src/media/editorialLiteRenderer.ts'),
       'utf-8'
     );
-    assert.ok(rendererSrc.includes('ed_outro_cta_sub.png'));
+    assert.ok(rendererSrc.includes('ed_outro_veil.png'));
+    assert.ok(rendererSrc.includes('ed_outro_logo.png'));
+    assert.ok(rendererSrc.includes('ed_outro_brand.png'));
+    assert.ok(rendererSrc.includes('ed_outro_socials.png'));
+    assert.ok(rendererSrc.includes('Facebook'));
+    assert.ok(rendererSrc.includes('Messenger'));
+    assert.ok(rendererSrc.includes('Instagram'));
     assert.ok(rendererSrc.includes('fitsWithoutLoop'));
-    assert.ok(rendererSrc.includes('VISITA NUESTRA PÁGINA WEB · CHOLOFINO.COM'));
+    assert.equal(rendererSrc.includes('ed_outro_cta_sub.png'), false);
 
     const remotionSrc = readFileSync(
       resolve(REPO_ROOT, 'apps/video-remotion/src/NewsReel.tsx'),
       'utf-8'
     );
     assert.ok(remotionSrc.includes('OutroScrollParallaxCta'));
+    assert.ok(remotionSrc.includes('Instagram'));
+    assert.ok(remotionSrc.includes('Messenger'));
 
     const slugAstroSrc = readFileSync(
       resolve(REPO_ROOT, 'apps/web/src/pages/noticias/[slug].astro'),
       'utf-8'
     );
     assert.ok(slugAstroSrc.includes('cholofinoHorizontalScrollReveal'));
+    assert.ok(slugAstroSrc.includes('cholofinoHorizontalParallaxFast'));
+    assert.ok(slugAstroSrc.includes('cholofino-logo-512.png'));
+    assert.ok(slugAstroSrc.includes('Instagram'));
     assert.ok(slugAstroSrc.includes('prefers-reduced-motion: reduce'));
     assert.equal(slugAstroSrc.includes('define:vars'), false);
   });

@@ -258,7 +258,7 @@ describe('Zero-Bypass Image Funnel & Video Engine v3 Upgrades', () => {
     assert.equal(/\p{Extended_Pictographic}/u.test(cleanNarrationForTts('🚨⚡ Alerta vial en Molleturo 💧')), false);
 
     const vgSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
-    assert.ok(vgSrc.includes('outro-v4-'));
+    assert.ok(vgSrc.includes('outro-v5-'));
     assert.ok(vgSrc.includes('centerDataCard'));
     assert.equal(vgSrc.includes("resolve(ASSETS_DIR, `outro-cholofino-"), false);
   });

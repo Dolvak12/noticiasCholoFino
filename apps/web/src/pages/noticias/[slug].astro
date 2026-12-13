@@ -768,36 +768,52 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
 
         <CuencaAlertsBar />
 
-        <!-- Comunidad Cholofino: conversión a seguidores de Facebook + Messenger -->
+        <!-- Comunidad Cholofino: cierre de marca con logo + Facebook, Messenger e Instagram en paralaje horizontal -->
         <section
           aria-label="Comunidad Cholofino Cuenca"
-          class="cholofino-scroll-cta mt-6 rounded-xl border border-[#1877F2]/35 bg-gradient-to-br from-[#1877F2]/12 via-[var(--surface)] to-sky-950/15 p-5"
+          class="cholofino-scroll-cta mt-6 overflow-hidden rounded-2xl border border-amber-400/35 bg-[#0B1120] px-6 py-7 text-center text-white shadow-lg"
         >
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p class="text-xs font-extrabold uppercase tracking-wider text-[#1877F2]">
-                Comunidad Cholofino · Cuenca y Azuay
+          <div class="mx-auto flex max-w-xl flex-col items-center">
+            <div class="cholofino-parallax-logo">
+              <img
+                src="/images/cholofino-logo-512.png"
+                alt="Cholofino Noticias Cuenca"
+                width="76"
+                height="76"
+                loading="lazy"
+                class="h-[76px] w-[76px] rounded-2xl border border-amber-400/50 shadow-md"
+              />
+            </div>
+            <div class="cholofino-parallax-domain mt-3 flex flex-col items-center gap-1.5">
+              <p class="text-lg font-black tracking-[0.16em] text-white uppercase">
+                CHOLOFINO
               </p>
-              <h2 class="font-editorial mt-1 text-lg sm:text-xl font-bold text-[var(--ink)]">
-                Sigue las noticias y videos de Cuenca en 60 segundos
-              </h2>
-              <p class="mt-1 text-xs sm:text-sm text-[var(--ink-soft)]">
-                Reportes ciudadanos, alertas viales en vivo, cortes de agua o luz y resumen diario sin rodeos.
+              <a
+                href="/"
+                class="inline-flex items-center rounded-full border border-red-600/80 bg-slate-900/95 px-4 py-1 text-sm font-extrabold tracking-wide text-amber-400 hover:border-amber-400 transition-colors"
+              >
+                cholofino.com
+              </a>
+              <p class="mt-1 text-xs text-slate-300">
+                Para más noticias de Cuenca y el Austro, visita cholofino.com
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="cholofino-parallax-socials mt-5 flex flex-wrap items-center justify-center gap-5">
               <a
                 href={fbPageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-event="fb_follow_click"
                 data-track-label="article_bottom"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1464d2] transition-colors shadow-sm"
+                aria-label="Seguir a Cholofino en Facebook"
+                class="group flex flex-col items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white"
               >
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-                Seguir en Facebook →
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1877F2] border border-white/25 shadow-md transition-transform group-hover:-translate-y-0.5">
+                  <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+                  </svg>
+                </span>
+                <span>Facebook</span>
               </a>
               <a
                 href={fbMessengerUrl}
@@ -805,9 +821,32 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
                 rel="noopener noreferrer"
                 data-track-event="messenger_tip_click"
                 data-track-label="article_bottom"
-                class="inline-flex items-center justify-center rounded-xl border border-[#1877F2]/50 bg-[#1877F2]/15 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition-colors"
+                aria-label="Escribir a Cholofino por Messenger"
+                class="group flex flex-col items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white"
               >
-                Reportar por Messenger
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 shadow-md transition-transform group-hover:-translate-y-0.5" style="background: linear-gradient(135deg, #00B2FF 0%, #006AFF 55%, #A033FF 100%);">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.4-1.868c.906.252 1.868.387 2.887.387 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2Z" fill="#FFFFFF"/>
+                    <path d="M6.9 14.1l3.05-4.82 2.48 2.42 4.67-2.42-3.04 4.82-2.48-2.42-4.68 2.42Z" fill="#006AFF"/>
+                  </svg>
+                </span>
+                <span>Messenger</span>
+              </a>
+              <a
+                href={import.meta.env.PUBLIC_INSTAGRAM_URL || '/contacto/'}
+                target={import.meta.env.PUBLIC_INSTAGRAM_URL ? '_blank' : undefined}
+                rel={import.meta.env.PUBLIC_INSTAGRAM_URL ? 'noopener noreferrer' : undefined}
+                aria-label="Cholofino en Instagram"
+                class="group flex flex-col items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-white"
+              >
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 shadow-md transition-transform group-hover:-translate-y-0.5" style="background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <circle cx="12" cy="12" r="4" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <circle cx="17.5" cy="6.5" r="1.4" fill="#FFFFFF"/>
+                  </svg>
+                </span>
+                <span>Instagram</span>
               </a>
             </div>
           </div>
@@ -952,7 +991,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
             .replace(/\s+/g, ' ')
             .trim();
 
-          var outro = ' Para más noticias, visita nuestra página web Cholo Fino punto com.';
+          var outro = ' Para más noticias, visita nuestra página web: Cholo Fino, punto com.';
           var limit = Math.max(300, maxChars - outro.length);
           if (combined.length + outro.length <= maxChars) {
             return combined.replace(/[.,;:!?]?$/, '.') + outro;
@@ -1288,11 +1327,22 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
     @keyframes cholofinoHorizontalScrollReveal {
       from {
         opacity: 0;
-        transform: translateX(42px);
+        transform: translateX(64px);
       }
       to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateX(-14px);
+      }
+    }
+
+    @keyframes cholofinoHorizontalParallaxFast {
+      from {
+        opacity: 0;
+        transform: translateX(108px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-28px);
       }
     }
 
@@ -1300,12 +1350,33 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
       .cholofino-scroll-cta {
         animation: cholofinoHorizontalScrollReveal linear both;
         animation-timeline: view();
-        animation-range: entry 0% entry 40%;
+        animation-range: entry 0% cover 38%;
+      }
+
+      .cholofino-parallax-logo {
+        animation: cholofinoHorizontalScrollReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 46%;
+      }
+
+      .cholofino-parallax-domain {
+        animation: cholofinoHorizontalScrollReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 6% cover 52%;
+      }
+
+      .cholofino-parallax-socials {
+        animation: cholofinoHorizontalParallaxFast linear both;
+        animation-timeline: view();
+        animation-range: entry 12% cover 58%;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cholofino-scroll-cta {
+      .cholofino-scroll-cta,
+      .cholofino-parallax-logo,
+      .cholofino-parallax-domain,
+      .cholofino-parallax-socials {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
