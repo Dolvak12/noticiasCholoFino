@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a/",
-    "mode": "carousel",
-    "title": "Renuncia de Cristian Zamora a la Alcaldía de Cuenca: qué prevé la ley y quién asumirá el cargo",
-    "caption": "Cristian Zamora anunció su renuncia a la Alcaldía de Cuenca por motivos de salud para este 17 de diciembre.\nEl Concejo Cantonal aplicará el COOTAD para definir la titularidad y la Vicealcaldía bajo criterios de paridad de género.\nLa administración subrogante confirmó que los proyectos y obras municipales continuarán con normalidad.\n¿Cómo califica la gestión municipal y qué espera de las nuevas autoridades en Cuenca?",
-    "tags": [
-      "cuenca",
-      "alcaldia de cuenca",
-      "cristian zamora",
-      "cootad",
-      "azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a-story.jpg",
-    "id": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-08T15:13:03.938Z",
-    "updatedAt": "2026-12-08T16:55:46.734Z",
-    "lastError": "duplicate-manual"
-  },
-  {
     "slug": "2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-via-cuenca-giron-pasaje-tramo-parcialmente-habilitado-por-deslave-en-el-kilome/",
     "mode": "carousel",
@@ -1892,5 +1860,34 @@
     "createdAt": "2026-12-13T03:13:11.081Z",
     "updatedAt": "2026-12-13T03:14:14.483Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci/",
+    "mode": "video",
+    "title": "Vías de Azuay registran cierres parciales y deslizamientos por las precipitaciones",
+    "caption": "🚧 Lluvias intensas complican la circulación vehicular en las vías Cuenca-Molleturo-Naranjal y Cuenca-Girón-Pasaje con deslizamientos y caída de rocas 🌧️. En el sector El Cáñaro, la vía registra cierres constantes por la inestabilidad de los taludes mientras avanzan los trabajos de limpieza 🚜. Las autoridades preparan un contrato por 57 millones de dólares para intervenir 41 puntos críticos en la ruta hacia El Oro a partir de enero 🛣️. ¿Qué medidas de precaución toma al viajar por estas rutas durante la época invernal?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "vias",
+      "clima",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 16,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-story.jpg",
+    "id": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T11:14:17.146Z",
+    "updatedAt": "2026-12-13T11:14:17.146Z"
   }
 ]

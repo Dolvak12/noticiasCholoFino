@@ -1373,5 +1373,23 @@
     "publishedAt": "2026-12-13T00:00:00.000Z",
     "firstPublishedAt": "2026-12-13T03:13:11.852Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "4276fdc086f7bd8c",
+    "sourceUrl": "https://unsion.tv/noticias/lluvias-complican-la-circulacion-en-vias-estatales-del-azuay/",
+    "slug": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
+    "normalizedTitle": "Vías de Azuay registran cierres parciales y deslizamientos por las precipitaciones",
+    "publishedAt": "2026-12-13T06:40:32.000Z",
+    "firstPublishedAt": "2026-12-13T11:14:17.148Z",
+    "summary": "Las fuertes lluvias en Azuay complican el tránsito vehicular en las rutas Cuenca-Molleturo-Naranjal y Cuenca-Girón-Pasaje, donde se ejecutan labores de limpieza y mantenimiento."
+  },
+  {
+    "urlHash": "71276c55aef5e117",
+    "sourceUrl": "https://unsion.tv/noticias/gobierno-y-prefectura-del-azuay-cruzan-versiones-por-la-atencion-a-emergencias-invernales/",
+    "slug": "2026-12-11-azuay-cruce-de-versiones-entre-prefectura-y-gobernacion-por-emergencias-viales",
+    "normalizedTitle": "Gobierno y Prefectura del Azuay cruzan versiones por la atención a emergencias invernales",
+    "publishedAt": "2026-12-13T06:40:28.000Z",
+    "firstPublishedAt": "2026-12-13T11:14:17.800Z",
+    "isUpdate": true
   }
 ]

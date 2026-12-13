@@ -7,6 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-11T22:04:41+00:00
+updatedAt: 2026-12-13T11:14:17.726Z
 author: Redacción Cholofino
 sourceName: Unsión TV Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=947N6noEy-E
@@ -60,3 +61,7 @@ Por su parte, desde la Gobernación se evalúan los mecanismos de intervención 
 La falta de una coordinación fluida entre los niveles de gobierno preocupa a las comunidades rurales, que dependen de vías expeditas para la comercialización agrícola y la atención de emergencias médicas.
 
 Los habitantes de los sectores afectados exigen soluciones prontas y una articulación eficiente que permita superar los escollos administrativos y presupuestarios.
+
+## Actualización · 06:14
+
+La prefecta Alexandra Quintanilla advirtió sobre posibles recortes presupuestarios por la aplicación de la Ley 70/30, mientras que el gobernador Xavier Bermúdez descartó afectaciones económicas y atribuyó las demoras a fallas en los procesos de contratación. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/gobierno-y-prefectura-del-azuay-cruzan-versiones-por-la-atencion-a-emergencias-invernales/))
