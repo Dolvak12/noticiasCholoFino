@@ -1780,8 +1780,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T13:30:17.688Z",
-    "updatedAt": "2026-12-13T18:16:22.991Z",
-    "lastError": "cooldown-local-90.8m"
+    "updatedAt": "2026-12-13T18:31:30.091Z",
+    "lastError": "cooldown-local-105.9m"
   },
   {
     "slug": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
@@ -1837,8 +1837,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T15:28:33.175Z",
-    "updatedAt": "2026-12-13T18:16:22.883Z",
-    "lastError": "cooldown-local-90.8m"
+    "updatedAt": "2026-12-13T18:31:29.978Z",
+    "lastError": "cooldown-local-105.9m"
   },
   {
     "slug": "2026-12-13-la-bitacora-familiar-que-preserva-la-receta-de-la-chicha-del-nino-viajero-en-c",
@@ -1865,7 +1865,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-13T18:16:23.091Z",
-    "lastError": "cooldown-local-90.8m"
+    "updatedAt": "2026-12-13T18:31:30.191Z",
+    "lastError": "cooldown-local-105.9m"
   }
 ]
