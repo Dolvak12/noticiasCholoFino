@@ -95,11 +95,24 @@ export const GET: APIRoute = async ({ site }) => {
     })
     .join('\n');
 
+  const videoWatchXml = sorted
+    .filter((n) => Boolean(n.nativeVideoUrl || n.facebookVideoUrl))
+    .map((n) => {
+      const lastmod = n.updatedAt || n.publishedAt;
+      return `  <url>
+    <loc>${escapeXml(`${baseUrl}/videos/${n.slug}/`)}</loc>
+    <lastmod>${escapeXml(lastmod)}</lastmod>
+    <priority>0.75</priority>
+  </url>`;
+    })
+    .join('\n');
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${staticXml}
 ${tagXml}
+${videoWatchXml}
 ${newsXml}
 </urlset>`;
 
