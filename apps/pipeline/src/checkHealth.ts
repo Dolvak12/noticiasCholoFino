@@ -14,20 +14,25 @@ export interface OutboxHealthSummary {
   status: 'ok' | 'degraded' | 'critical';
   totalItems: number;
   pendingCount: number;
+  deferredCapCount: number;
   failedCount: number;
   doneLast24h: number;
   oldestPendingHours: number;
   stuckItems: Array<{ slug: string; status: string; ageHours: number; lastError?: string }>;
 }
 
+const INTENTIONAL_CAP_HOLD_RE = /^fb-(daily-cap|cooldown)/i;
+
 /**
- * Computes queue health metrics from `data/outbox.json` and detects stuck items (>6h pending).
+ * Computes queue health metrics from `data/outbox.json` and detects stuck items (>6h pending),
+ * excluding intentional daily-cap or anti-spam cooldown deferrals from stuck alerts.
  */
 export function analyzeOutboxHealth(
   items: OutboxReceipt[],
   nowMs = Date.now()
 ): OutboxHealthSummary {
   let pendingCount = 0;
+  let deferredCapCount = 0;
   let failedCount = 0;
   let doneLast24h = 0;
   let oldestPendingHours = 0;
@@ -49,6 +54,11 @@ export function analyzeOutboxHealth(
     }
 
     pendingCount += 1;
+    if (item.lastError && INTENTIONAL_CAP_HOLD_RE.test(item.lastError.trim())) {
+      deferredCapCount += 1;
+      continue;
+    }
+
     const createdMs = Date.parse(item.createdAt || item.updatedAt || '');
     const ageHours = Number.isFinite(createdMs)
       ? Number(((nowMs - createdMs) / 3600_000).toFixed(2))
@@ -77,6 +87,7 @@ export function analyzeOutboxHealth(
     status,
     totalItems: items.length,
     pendingCount,
+    deferredCapCount,
     failedCount,
     doneLast24h,
     oldestPendingHours,
@@ -182,8 +193,13 @@ async function main(): Promise<void> {
       duration_ms: Date.now() - started,
       error_code: fbTokenExpired ? 'FB_TOKEN_EXPIRED' : overallStatus === 'ok' ? null : 'QUEUE_STUCK',
       trace_id: traceId,
-      message: `Healthcheck ${overallStatus}: pending=${queueHealth.pendingCount}, stuck=${queueHealth.stuckItems.length}, done24h=${queueHealth.doneLast24h}`,
-      details: { status: overallStatus, pendingCount: queueHealth.pendingCount, stuckCount: queueHealth.stuckItems.length },
+      message: `Healthcheck ${overallStatus}: pending=${queueHealth.pendingCount}, deferredCap=${queueHealth.deferredCapCount}, stuck=${queueHealth.stuckItems.length}, done24h=${queueHealth.doneLast24h}`,
+      details: {
+        status: overallStatus,
+        pendingCount: queueHealth.pendingCount,
+        deferredCapCount: queueHealth.deferredCapCount,
+        stuckCount: queueHealth.stuckItems.length,
+      },
     },
     { repoRoot: REPO_ROOT }
   );

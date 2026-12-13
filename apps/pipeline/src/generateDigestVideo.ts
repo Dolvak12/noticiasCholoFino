@@ -28,6 +28,7 @@ import {
 } from './media/videoGenerator.js';
 import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
 import { isSafeIncidentMapOnlyStory } from './media/visualResolver.js';
+import { fetchWithRetry } from './utils/retryPolicy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -42,6 +43,24 @@ interface DigestState {
   lastDate?: string;
   videoUrl?: string;
   updatedAt?: string;
+}
+
+const DIGEST_INTRO_PHRASES = [
+  'Cuenca en sesenta segundos, las tres claves del día.',
+  'Resumen nocturno del Austro en sesenta segundos.',
+  'Lo que marcó la jornada hoy en Cuenca y Azuay.',
+  'Tres hechos clave hoy en Cuenca. Arrancamos.',
+] as const;
+
+/**
+ * Selects a varied spoken opening phrase deterministically for the daily digest by date string.
+ */
+export function pickDigestIntroPhrase(dateStr: string): string {
+  let hash = 0;
+  for (let i = 0; i < dateStr.length; i++) {
+    hash = (hash * 31 + dateStr.charCodeAt(i)) >>> 0;
+  }
+  return DIGEST_INTRO_PHRASES[hash % DIGEST_INTRO_PHRASES.length]!;
 }
 
 export function toDigestDateStr(d = new Date()): string {
@@ -87,13 +106,15 @@ async function hasDigestPublishedOnFacebookToday(todayEc: string): Promise<boole
 
   try {
     const [postsRes, reelsRes] = await Promise.all([
-      fetch(
+      fetchWithRetry(
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/published_posts?fields=created_time,message&limit=10&access_token=${encodeURIComponent(pageToken)}`,
-        { signal: AbortSignal.timeout(8000) }
+        { method: 'GET' },
+        { operation: 'digest_check_posts', service: 'facebook', maxAttempts: 3, timeoutMs: 8000 }
       ).catch(() => null),
-      fetch(
+      fetchWithRetry(
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/video_reels?fields=created_time,description&limit=6&access_token=${encodeURIComponent(pageToken)}`,
-        { signal: AbortSignal.timeout(8000) }
+        { method: 'GET' },
+        { operation: 'digest_check_reels', service: 'facebook', maxAttempts: 3, timeoutMs: 8000 }
       ).catch(() => null),
     ]);
 
@@ -245,7 +266,7 @@ async function main() {
   console.log(`Compilando "Cuenca en 60 segundos" Viral v2 con ${top3.length} notas recientes...`);
 
   const texts = [
-    `Cuenca en sesenta segundos. Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
+    `${pickDigestIntroPhrase(todayStr)} Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
     `Dos: ${top3[1].title}. ${firstSentence(top3[1].summary)}`,
     `Tres: ${top3[2].title}. ${firstSentence(top3[2].summary)}`,
     'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.',
@@ -472,7 +493,7 @@ async function main() {
       outPath: resolve(workDir, photoOv),
       logoSmallUri,
       cornerTag: `0${i + 1}/03 · ${art.zone}`,
-      lowerTag: `Fuente: ${art.sourceName}`,
+      lowerTag: `Cholofino.com · ${CATEGORY_LABELS[art.category]}`,
       tpl,
       fonts,
     });
@@ -613,7 +634,7 @@ async function main() {
                 fontSize: '24px',
                 fontWeight: 700,
               },
-              children: 'MÁS NOTICIAS EN NUESTRA PÁGINA WEB',
+              children: 'LEE TODO EN CHOLOFINO.COM',
             },
           },
         ],

@@ -88,11 +88,20 @@ function readPixabayCache(cachePath: string): PixabayCacheStore {
   }
 }
 
-const OFF_TOPIC_STOCK_TAGS_RE =
-  /\b(bird|hummingbird|colibri|parrot|eagle|owl|horse|stallion|pony|cow|cattle|dog|cat|puppy|kitten|animal|wildlife|insect|butterfly|spider|flower|rose|church|altar|crucifix|cemetery|skull|skeleton|antique|candlestick|museum|cartoon|illustration|vector|drawing|cloud|clouds|cumulus|skyscraper|highrise|manhattan|dubai|new york|paris|london|tokyo|europe|empty office|office desk|desk|chair|conference room|roundabout|aerial roundabout|alley|cafe|restaurant|black and white|monochrome|abstract|bokeh|particles|galaxy|space)\b/i;
+const ALWAYS_OFF_TOPIC_STOCK_TAGS_RE =
+  /\b(cartoon|illustration|vector|drawing|cloud|clouds|cumulus|skyscraper|highrise|manhattan|dubai|new york|paris|london|tokyo|europe|empty office|office desk|desk|chair|conference room|roundabout|aerial roundabout|alley|cafe|restaurant|black and white|monochrome|abstract|bokeh|particles|galaxy|space)\b/i;
+
+const FAUNA_OR_RELIGION_STOCK_TAGS_RE =
+  /\b(bird|hummingbird|colibri|parrot|eagle|owl|horse|stallion|pony|cow|cattle|dog|cat|puppy|kitten|animal|wildlife|insect|butterfly|spider|flower|rose|church|altar|crucifix|cemetery|skull|skeleton|antique|candlestick|museum)\b/i;
 
 const ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE =
   /(animal|mascota|perro|gato|caballo|ganado|ave|pajaro|colibri|fauna|biodivers|ecolog|zoo|veterin|iglesia|catedral|misa|cristo|virgen|nino viajero|semana santa|museo|reliquia|reino animal)/i;
+
+const CONSTRUCTION_INDUSTRIAL_STOCK_TAGS_RE =
+  /\b(construction|construction site|construction-site|crane|scaffolding|excavator|bulldozer|cement|concrete mixer|bricklayer|hardhat|hard hat|welding|forklift|warehouse|industrial plant)\b/i;
+
+const ARTICLE_ALLOWS_CONSTRUCTION_RE =
+  /(obra|obras|construccion|infraestructura|asfalto|bacheo|puente|via|vias|vial|carretera|repaviment|paviment|tunel|intercambiador|alcantarill|hidrosanitari|vivienda|inmobiliari|fabrica|parque industrial|etapa|tranvia|aeropuerto|estadio)/i;
 
 const SENSITIVE_NO_FACE_TAGS_RE =
   /\b(child|children|kid|kids|baby|girl|boy|toddler|teen|minor|portrait|face|selfie|smile|smiling|happy|laugh|party|dance|wedding|bikini|beach|romance|couple|kiss|cartoon|animation|blood|gore|weapon|gun|rifle|pistol|knife|bible|scripture|holy-book|christianity)\b/i;
@@ -105,19 +114,31 @@ export function isUnsafeFaceOrGraphicStockCandidate(tags: string): boolean {
 }
 
 /**
- * Rejects irrelevant wildlife, religious interiors, museum antiques, or cartoons
- * unless the article headline explicitly covers those topics.
+ * Rejects irrelevant foreign megacities/abstracts, wildlife/religious interiors, and
+ * off-topic construction/industrial B-roll unless the headline explicitly covers those topics.
  */
 export function isOffTopicStockCandidate(tags: string, articleTitle = ''): boolean {
-  if (!tags || !OFF_TOPIC_STOCK_TAGS_RE.test(tags)) return false;
+  if (!tags) return false;
+  if (ALWAYS_OFF_TOPIC_STOCK_TAGS_RE.test(tags)) return true;
+
   const titleNorm = articleTitle
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
-  if (titleNorm && ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE.test(titleNorm)) {
-    return false;
+
+  if (FAUNA_OR_RELIGION_STOCK_TAGS_RE.test(tags)) {
+    if (!titleNorm || !ARTICLE_ALLOWS_FAUNA_OR_RELIGION_RE.test(titleNorm)) {
+      return true;
+    }
   }
-  return true;
+
+  if (CONSTRUCTION_INDUSTRIAL_STOCK_TAGS_RE.test(tags)) {
+    if (!titleNorm || !ARTICLE_ALLOWS_CONSTRUCTION_RE.test(titleNorm)) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 function writePixabayCache(cachePath: string, store: PixabayCacheStore): void {

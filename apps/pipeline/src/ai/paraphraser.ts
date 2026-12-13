@@ -81,10 +81,10 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o cantón específico de Cuenca o Azuay (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
    - Prioriza siempre nombres exactos de calles, barrios, parroquias urbanas/rurales o cantones que aparezcan en el dossier para ofrecer contexto hiperlocal más útil y directo que el de los diarios tradicionales.
 6. También redacta "videoScript" para un Reel/video corto de 24-38 segundos narrado en voz en off (enfoque retención en 0-3s; SIN emojis en ningún campo de videoScript):
-   - "hook": frase de apertura directa al ciudadano en los primeros 2.5 segundos respondiendo qué afecta hoy a Cuenca/Ecuador (ejemplo: "Operativo EMOV y robo frustrado en el centro: ¿qué pasó?" o "¿Viajas hoy a la Costa? Cerraron el km 96 en Molleturo"; máximo 95 caracteres, SIN emojis). PROHIBIDO abrir con boletines fríos tipo "La Prefectura de...", "El Municipio de...", "La Alcaldía informó..." o "En Cuenca se realizó...": arranca directo con el golpe al bolsillo, vía, operativo, suceso o cifra en las primeras 6 palabras.
+   - "hook": frase de apertura directa al ciudadano en los primeros 2.5 segundos respondiendo qué afecta hoy a Cuenca/Ecuador (ejemplo: "Operativo EMOV y robo frustrado en el centro: ¿qué pasó?" o "¿Viajas hoy a la Costa? Cerraron el km 96 en Molleturo"; máximo 95 caracteres, SIN emojis). PROHIBIDO abrir con boletines fríos o muletillas repetitivas como "Atención en Cuenca", "Atención Cuenca", "Última hora en Cuenca", "Hoy en Cuenca", "Atención ciudadanos", "Buenas noticias para Cuenca", "Te contamos", "La Prefectura de...", "El Municipio de..." o "La Alcaldía informó...". Rota el ángulo entre notas: arranca por la cifra/dato concreto, una pregunta corta de impacto, el sector o vía afectado, o la consecuencia inmediata en las primeras 6 palabras.
    - "coverTitle": titular corto de 3 a 5 palabras en mayúsculas/directas para la portada del frame 0 dentro de zona segura (ej. "CIERRE EN MOLLETURO KM 96", máx. 46 caracteres, SIN emojis).
    - "closingQuestion": pregunta concreta y respetuosa para generar debate real en comentarios en Cuenca/Ecuador (cero clickbait ni "dale like", máx. 110 caracteres, SIN emojis).
-   - "narration": guion hablado natural para locutor ecuatoriano (60 a 90 palabras, SIN emojis): abre directo con el gancho ciudadano, lanza una cifra o lugar concreto hacia el segundo 8, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios, cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web."
+   - "narration": guion hablado natural para locutor ecuatoriano (60 a 90 palabras, SIN emojis): NUNCA repitas el titular palabra por palabra al 0:00 ni abras con "Atención en Cuenca" / "Última hora en Cuenca" / "Hoy en Cuenca" / "Te contamos"; abre directo con el ángulo informativo (cifra, sector o pregunta), lanza otro dato verificable hacia el segundo 8, sin comillas raras, sin URLs ni menciones repetidas a nombres de medios, cerrando SIEMPRE exactamente con: "Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web."
    - "visualQueries": 3 consultas cortas y variadas en inglés para fotos o B-roll real en movimiento distintos entre sí (ej. ["mountain highway traffic rain", "road construction asphalt crew", "city street morning traffic"]).
 7. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
@@ -238,6 +238,58 @@ export function clampFacebookCaption(raw: string, maxLen = 600): string {
   return extractCompleteSentencesWithinLimit(assembled, maxLen) || truncateAtWord(assembled, maxLen);
 }
 
+const REEL_CLOSING_CTA =
+  'Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.';
+
+const ROBOTIC_REEL_OPENING_RE =
+  /^(?:atenci[oó]n(?:\s+(?:en|a))?\s+(?:cuenca|azuay|ciudadanos?|ecuador)|[uú]ltima\s+hora(?:\s+en\s+(?:cuenca|azuay|ecuador))?|hoy\s+en\s+(?:cuenca|azuay)|buenas\s+noticias(?:\s+para\s+(?:cuenca|azuay|ecuador))?|te\s+contamos(?:\s+que)?)\s*[:.,—-]\s*/i;
+
+/**
+ * Strips repetitive canned broadcast openings ("Atención en Cuenca:", "Última hora en Cuenca:", etc.)
+ * from spoken Reel hooks and narrations while preserving short text safely.
+ */
+export function sanitizeReelOpening(text: string, minRemainingChars: number): string {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return clean;
+  const stripped = clean.replace(ROBOTIC_REEL_OPENING_RE, '').trim();
+  if (!stripped || stripped === clean || stripped.length < minRemainingChars) {
+    return clean;
+  }
+  return stripped.charAt(0).toUpperCase() + stripped.slice(1);
+}
+
+/**
+ * Builds an extractive Reel narration without repeating overlapping title/lead prefixes
+ * and without robotic canned openers.
+ */
+export function buildExtractiveReelNarration(
+  cleanTitle: string,
+  lead: string,
+  _zone: Zone
+): string {
+  const norm = (v: string): string =>
+    v
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+
+  const titleClean = sanitizeReelOpening(cleanTitle, 18);
+  const leadClean = sanitizeReelOpening(lead, 25);
+  const titlePrefix = norm(titleClean).slice(0, 28);
+  const leadNorm = norm(leadClean);
+
+  const core =
+    titlePrefix.length >= 20 && leadNorm.startsWith(titlePrefix)
+      ? leadClean
+      : `${titleClean.replace(/[.!?]+$/, '')}. ${leadClean}`;
+
+  const budget = 560 - REEL_CLOSING_CTA.length - 1;
+  const fittedCore = truncateAtWord(core.replace(/\s+/g, ' ').trim(), Math.max(80, budget));
+  return `${fittedCore} ${REEL_CLOSING_CTA}`;
+}
+
 function truncateAtWord(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;
   const sliced = text.slice(0, maxLen - 1);
@@ -279,7 +331,7 @@ export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     `Datos operativos recopilados por la mesa de redacción local.`,
   ];
 
-  const narration = `${cleanTitle}. ${lead} Esto fue Cholofino Noticias. Si quieres ver más detalles de esta y otras noticias, visita nuestra página web.`;
+  const narration = buildExtractiveReelNarration(cleanTitle, lead, raw.defaultZone);
 
   return RewrittenArticleSchema.parse({
     title: cleanTitle,
@@ -302,7 +354,7 @@ export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     tags: Array.from(new Set([zoneTag, catTag, 'ecuador'])),
     fbCaption: `${cleanTitle}\n\n${lead}`,
     videoScript: {
-      hook: truncateAtWord(cleanTitle, 95),
+      hook: sanitizeReelOpening(truncateAtWord(cleanTitle, 95), 18),
       coverTitle: truncateAtWord(cleanTitle, 44).toUpperCase(),
       closingQuestion: `¿Cómo impacta esta situación en tu sector de ${raw.defaultZone}?`,
       narration: truncateAtWord(narration, 560),
@@ -379,19 +431,21 @@ Redacta el JSON siguiendo todas las reglas.`;
   parsed.tags = normalizeTags(parsed.tags, raw.defaultZone, raw.defaultCategory);
   if (Array.isArray(parsed.keyPoints)) parsed.keyPoints = parsed.keyPoints.slice(0, 4);
   if (Array.isArray(parsed.factBox)) parsed.factBox = parsed.factBox.slice(0, 6);
-  if (
-    parsed.videoScript &&
-    typeof parsed.videoScript === 'object' &&
-    Array.isArray((parsed.videoScript as Record<string, unknown>).visualQueries)
-  ) {
-    const cleanedQueries = (
-      (parsed.videoScript as Record<string, unknown>).visualQueries as unknown[]
-    )
-      .slice(0, 3)
-      .map((q) => clampVisualQuery(typeof q === 'string' ? q : String(q ?? ''), 50))
-      .filter((q) => q.length >= 2);
-    (parsed.videoScript as Record<string, unknown>).visualQueries =
-      cleanedQueries.length > 0 ? cleanedQueries : ['cuenca ecuador street'];
+  if (parsed.videoScript && typeof parsed.videoScript === 'object') {
+    const vs = parsed.videoScript as Record<string, unknown>;
+    if (typeof vs.hook === 'string') {
+      vs.hook = sanitizeReelOpening(vs.hook, 18);
+    }
+    if (typeof vs.narration === 'string') {
+      vs.narration = sanitizeReelOpening(vs.narration, 90);
+    }
+    if (Array.isArray(vs.visualQueries)) {
+      const cleanedQueries = (vs.visualQueries as unknown[])
+        .slice(0, 3)
+        .map((q) => clampVisualQuery(typeof q === 'string' ? q : String(q ?? ''), 50))
+        .filter((q) => q.length >= 2);
+      vs.visualQueries = cleanedQueries.length > 0 ? cleanedQueries : ['cuenca ecuador street'];
+    }
   }
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
