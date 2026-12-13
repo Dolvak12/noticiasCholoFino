@@ -1,38 +1,20 @@
 {
-  "updatedAt": "2026-12-13T01:49:56.503Z",
+  "updatedAt": "2026-12-13T03:13:12.306Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Cortes de agua en Quito suman 19 nuevos barrios afectados este sábado",
-        "link": "https://www.elcomercio.com/actualidad/quito/cortes-de-agua-en-quito-suman-19-nuevos-barrios-afectados-este-sabado-2026/",
-        "publishedAt": "2026-12-12T21:07:25.000Z",
-        "rawSummary": "Los cortes de agua en Quito se amplían este sábado 12 de diciembre a 19 barrios más por la reparación de una tubería en el río Machángara.",
-        "publisherLabel": "Diario El Comercio",
-        "imageUrl": "https://media.elcomercio.com/wp-content/uploads/2026/12/cortes-de-agua-sabado-616x1024.jpeg"
+        "defaultZone": "Cuenca",
+        "title": "Constitucionalista advierte trabas legales para aplicar dictamen de la ONU a favor de Correa",
+        "link": "https://www.youtube.com/watch?v=7w3YWsHY3eo",
+        "publishedAt": "2026-12-13T01:03:44+00:00",
+        "rawSummary": "La condena por cohecho contra Rafael Correa se mantiene vigente en Ecuador, pese al dictamen del Comité de Derechos Humanos de la ONU. El constitucionalista Rafael Oyarte aclara que el organismo no declaró inocente al expresidente ni anuló la sentencia, aunque sí cuestionó la independencia de los jueces que lo juzgaron. Según su análisis, cumplir lo dispuesto enfrenta varios obstáculos legales, entre ellos la revisión de la condena y la restitución de los derechos políticos. A esto se suma el po",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-13T01:49:56.416Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Donaciones para familias afectadas por el fenómeno de El Niño en San Vicente se reciben en una universidad de Guayaquil y en otras ciudades del país",
-        "link": "https://eluniverso.com/comunidad/guayaquil/donaciones-para-familias-afectadas-por-el-fenomeno-de-el-nino-en-san-vicente-se-reciben-en-una-universidad-de-guayaquil-y-en-otras-ciudades-del-pais-nota/",
-        "publishedAt": "2026-12-12T19:54:32.000Z",
-        "rawSummary": "El punto de acopio temporal funciona hasta las 16:00 de este sábado. Hay otros centros en Guayaquil, Samborondón, Durán, Manabí y Cuenca.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/jkLsuUoPfOEAgsZUcQ-E6TNiiSk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EMEY6BZWANBAHHAQZO5ZPTT7RA.jpg"
-      },
-      "queuedAt": "2026-12-13T01:49:56.480Z",
+      "queuedAt": "2026-12-13T03:13:11.899Z",
       "localScore": 2
     }
   ]

@@ -1355,5 +1355,23 @@
     "publishedAt": "2026-12-12T23:42:42.000Z",
     "firstPublishedAt": "2026-12-13T01:49:56.061Z",
     "summary": "El conjunto camisas coloradas cerró la fase en la cima con 54 puntos tras empatar con Mushuc Runa, mientras que Delfín y Manta perdieron la categoría."
+  },
+  {
+    "urlHash": "8b2d13b89b8b2825",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/sube-60-victimas-nino-ecuador-cifra-afectados-tambien-aumenta-170665.html",
+    "slug": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
+    "normalizedTitle": "Fenómeno de El Niño en Ecuador: cifra de fallecidos asciende a 60 y hay más de 225 mil afectados",
+    "publishedAt": "2026-12-13T00:05:18.000Z",
+    "firstPublishedAt": "2026-12-13T03:13:11.092Z",
+    "summary": "La Secretaría de Gestión de Riesgos actualizó el balance nacional por el temporal, confirmando más de 225 mil personas impactadas y daños severos en infraestructura vial y vivienda en cinco provincias de la Costa."
+  },
+  {
+    "urlHash": "5c495ce0f8a18952",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/fenomeno-de-el-nino-ecuador-registra-60-fallecidos-y-mas-de-225000-personas-afectadas-y-damnificadas-nota/",
+    "slug": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
+    "normalizedTitle": "Fenómeno de El Niño: Ecuador registra 60 fallecidos y más de 225.000 personas afectadas y damnificadas",
+    "publishedAt": "2026-12-13T00:00:00.000Z",
+    "firstPublishedAt": "2026-12-13T03:13:11.852Z",
+    "isUpdate": true
   }
 ]

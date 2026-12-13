@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce/",
-    "mode": "video",
-    "title": "RC rechaza en Cuenca extensión de 15 meses de suspensión por el TCE",
-    "caption": "Cuenca: La RC protesta en el parque Calderón contra la extensión de su suspensión por 15 meses.\n\nEl asambleísta Roque Ordóñez denuncia que la sanción previa les impidió competir en 103 municipios del país.\n\n¿Crees que esta medida afecta la democracia en Ecuador?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "revolucion-ciudadana",
-      "tce",
-      "elecciones"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce-story.jpg",
-    "id": "2026-12-08-rc-rechaza-en-cuenca-extension-de-15-meses-de-suspension-por-el-tce",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-08T15:08:36.175Z",
-    "updatedAt": "2026-12-08T16:55:46.734Z",
-    "lastError": "duplicate-manual"
-  },
-  {
     "slug": "2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-renuncia-de-cristian-zamora-a-la-alcaldia-de-cuenca-que-preve-la-ley-y-quien-a/",
     "mode": "carousel",
@@ -1896,5 +1864,32 @@
     "createdAt": "2026-12-13T01:49:56.059Z",
     "updatedAt": "2026-12-13T01:50:49.091Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de/",
+    "mode": "photo",
+    "title": "Fenómeno de El Niño en Ecuador: cifra de fallecidos asciende a 60 y hay más de 225 mil afectados",
+    "caption": "🚨 60 fallecidos y más de 225 mil afectados deja el fenómeno de El Niño en Ecuador según el último reporte oficial de Gestión de Riesgos. 🌧️ Las provincias de Guayas, Los Ríos, Esmeraldas, Manabí y El Oro concentran el mayor impacto con daños en viviendas, centros de salud y 87 kilómetros de carreteras. 🚧 ¿Qué medidas preventivas se deben reforzar urgentemente en tu comunidad frente a la crecida de los ríos?",
+    "tags": [
+      "ecuador",
+      "fenomeno del nino",
+      "clima",
+      "gestion de riesgos",
+      "lluvias"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario Extra Ecuador",
+    "priorityScore": 11,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de-story.jpg",
+    "id": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T03:13:11.081Z",
+    "updatedAt": "2026-12-13T03:13:11.081Z"
   }
 ]
