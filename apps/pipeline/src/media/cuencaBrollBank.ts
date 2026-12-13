@@ -87,6 +87,7 @@ export async function selectCuencaLocalBrollClips(input: {
   minDurationSec?: number;
   preferDaytime?: boolean;
   excludeCloseFaces?: boolean;
+  allowNightFallback?: boolean;
 }): Promise<SelectedCuencaBrollClip[]> {
   const isCuencaZone = input.zone === 'Cuenca' || input.zone === 'Azuay';
   const haystack = normalizeText(`${input.title} ${input.summary || ''}`);
@@ -106,63 +107,69 @@ export async function selectCuencaLocalBrollClips(input: {
   const minDurationSec = Math.max(0, input.minDurationSec ?? 0);
   const h = stableHash(input.slug || input.title);
 
-  const ranked = entries
-    .map((entry, idx) => {
-      if (entry.quality === 'reject') return null;
-      if (input.excludeCloseFaces && entry.hasCloseFaces) return null;
-      if ((entry.durationSec || 0) < minDurationSec) return null;
-      if (input.strictRelevance && input.preferDaytime && entry.timeOfDay === 'night') {
-        return null;
-      }
-
-      const dedupKey = `cuenca-broll:${entry.id}`;
-      if (
-        input.excludeKeys?.has(dedupKey) ||
-        input.excludeKeys?.has(entry.r2Url) ||
-        !entry.r2Url
-      ) {
-        return null;
-      }
-
-      let specificTopicHits = 0;
-      let fallbackTopicHits = 0;
-      for (const kw of entry.topics || []) {
-        const kwNorm = normalizeText(kw);
-        if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
-        if (!matchesTopicKeyword(haystack, kwNorm)) continue;
-        fallbackTopicHits += 1;
-        if (!BROLL_GENERIC_TOPICS.has(kwNorm)) {
-          specificTopicHits += 1;
+  const buildRanked = (ignoreNightFilter: boolean) =>
+    entries
+      .map((entry, idx) => {
+        if (entry.quality === 'reject') return null;
+        if (input.excludeCloseFaces && entry.hasCloseFaces) return null;
+        if ((entry.durationSec || 0) < minDurationSec) return null;
+        if (!ignoreNightFilter && input.strictRelevance && input.preferDaytime && entry.timeOfDay === 'night') {
+          return null;
         }
-      }
 
-      let gpsBonus = 0;
-      if (
-        hasCoords &&
-        typeof entry.lat === 'number' &&
-        Number.isFinite(entry.lat) &&
-        typeof entry.lon === 'number' &&
-        Number.isFinite(entry.lon)
-      ) {
-        if (haversineDistanceKm(input.articleLat!, input.articleLon!, entry.lat, entry.lon) <= 1.2) {
-          gpsBonus = 1.5;
+        const dedupKey = `cuenca-broll:${entry.id}`;
+        if (
+          input.excludeKeys?.has(dedupKey) ||
+          input.excludeKeys?.has(entry.r2Url) ||
+          !entry.r2Url
+        ) {
+          return null;
         }
-      }
 
-      if (input.strictRelevance && specificTopicHits === 0 && gpsBonus === 0) {
-        return null;
-      }
+        let specificTopicHits = 0;
+        let fallbackTopicHits = 0;
+        for (const kw of entry.topics || []) {
+          const kwNorm = normalizeText(kw);
+          if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
+          if (!matchesTopicKeyword(haystack, kwNorm)) continue;
+          fallbackTopicHits += 1;
+          if (!BROLL_GENERIC_TOPICS.has(kwNorm)) {
+            specificTopicHits += 1;
+          }
+        }
 
-      const topicHits = input.strictRelevance ? specificTopicHits : fallbackTopicHits;
-      const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
-      return {
-        entry,
-        dedupKey,
-        score: topicHits * 2 + gpsBonus + tieOffset,
-      };
-    })
-    .filter((x): x is NonNullable<typeof x> => Boolean(x))
-    .sort((a, b) => b.score - a.score);
+        let gpsBonus = 0;
+        if (
+          hasCoords &&
+          typeof entry.lat === 'number' &&
+          Number.isFinite(entry.lat) &&
+          typeof entry.lon === 'number' &&
+          Number.isFinite(entry.lon)
+        ) {
+          if (haversineDistanceKm(input.articleLat!, input.articleLon!, entry.lat, entry.lon) <= 1.2) {
+            gpsBonus = 1.5;
+          }
+        }
+
+        if (input.strictRelevance && specificTopicHits === 0 && gpsBonus === 0) {
+          return null;
+        }
+
+        const topicHits = input.strictRelevance ? specificTopicHits : fallbackTopicHits;
+        const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
+        return {
+          entry,
+          dedupKey,
+          score: topicHits * 2 + gpsBonus + tieOffset,
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+      .sort((a, b) => b.score - a.score);
+
+  let ranked = buildRanked(false);
+  if (ranked.length === 0 && input.allowNightFallback) {
+    ranked = buildRanked(true);
+  }
 
   const cacheDir = resolve(input.repoRoot, 'apps/pipeline/out/cache/cuenca-broll');
   if (!existsSync(cacheDir)) mkdirSync(cacheDir, { recursive: true });

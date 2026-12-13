@@ -31,6 +31,7 @@ export const NewsReelSchema = z.object({
   badgeLabel: z.string().max(40).optional(),
   isUrgent: z.boolean().optional(),
   outroStartSec: z.number().min(0).optional(),
+  logoPath: z.string().optional(),
 });
 
 export type LowerThird = z.infer<typeof LowerThirdSchema>;

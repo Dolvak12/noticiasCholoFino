@@ -613,6 +613,45 @@ async function renderOutfitSvgToPng(
   writeFileSync(outPath, pngBuf);
 }
 
+async function resolveOutroLogoDataUri(explicitPath?: string): Promise<string | null> {
+  const candidates = [
+    explicitPath,
+    resolve(process.cwd(), 'apps/web/public/images/cholofino-logo-512.png'),
+    resolve(process.cwd(), '../../apps/web/public/images/cholofino-logo-512.png'),
+  ].filter((p): p is string => Boolean(p && existsSync(p)));
+
+  for (const p of candidates) {
+    try {
+      const buf = await sharp(p).resize(216, 216).png().toBuffer();
+      return `data:image/png;base64,${buf.toString('base64')}`;
+    } catch {
+      // Intentar siguiente candidato o respaldo SVG
+    }
+  }
+  return null;
+}
+
+function buildInlineLogoFallbackSvg() {
+  return {
+    type: 'svg',
+    props: {
+      width: 216,
+      height: 216,
+      viewBox: '0 0 120 120',
+      fill: 'none',
+      children: [
+        { type: 'rect', props: { width: 120, height: 120, rx: 24, fill: '#0B1120' } },
+        { type: 'path', props: { d: 'M40 50C42 35 48 28 60 28C72 28 78 35 80 50H40Z', fill: '#F8F7F4' } },
+        { type: 'rect', props: { x: 39, y: 49, width: 42, height: 8, rx: 2, fill: '#B91C1C' } },
+        { type: 'ellipse', props: { cx: 60, cy: 58, rx: 42, ry: 8, fill: '#F8F7F4' } },
+        { type: 'path', props: { d: 'M32 68L60 95L88 68H32Z', fill: '#B91C1C' } },
+        { type: 'path', props: { d: 'M45 68L60 83L75 68H45Z', fill: '#F8F7F4' } },
+        { type: 'path', props: { d: 'M54 68L60 74L66 68H54Z', fill: '#FBBF24' } },
+      ],
+    },
+  };
+}
+
 export async function renderNewsReelEditorialLite(input: {
   props: RemotionNewsReelProps;
   workDir: string;
@@ -990,103 +1029,105 @@ export async function renderNewsReelEditorialLite(input: {
     lowerThirdInfo = { file: 'ed_lowerthird.png', startSec: ltStart, endSec: ltEnd };
   }
 
-  // 4b. Tarjeta final CTA con revelado horizontal + paralaje en 2 planos hacia cholofino.com
-  let outroCtaInfo: { file: string; subFile: string; startSec: number; endSec: number } | null = null;
+  // 4b. Cierre de marca con revelado horizontal + paralaje en 3 planos (Logo Cholofino + cholofino.com + FB/Messenger/Instagram)
+  let outroBrandInfo: {
+    veilFile: string;
+    logoFile: string;
+    brandFile: string;
+    socialsFile: string;
+    startSec: number;
+    endSec: number;
+  } | null = null;
   if (typeof props.outroStartSec === 'number' && props.outroStartSec < totalDurationSec - 0.8) {
-    const ctaPath = resolve(workDir, 'ed_outro_cta.png');
-    const ctaSubPath = resolve(workDir, 'ed_outro_cta_sub.png');
+    const veilPath = resolve(workDir, 'ed_outro_veil.png');
+    const logoOutPath = resolve(workDir, 'ed_outro_logo.png');
+    const brandOutPath = resolve(workDir, 'ed_outro_brand.png');
+    const socialsOutPath = resolve(workDir, 'ed_outro_socials.png');
+
     await renderOutfitSvgToPng(
       {
         type: 'div',
         props: {
           style: {
-            width: '860px',
-            height: '106px',
+            width: '1080px',
+            height: '1920px',
             display: 'flex',
-            flexDirection: 'row',
+            backgroundImage:
+              'linear-gradient(135deg, rgba(6, 10, 18, 0.86) 0%, rgba(11, 17, 32, 0.76) 52%, rgba(20, 8, 12, 0.88) 100%)',
+          },
+        },
+      },
+      veilPath,
+      fonts,
+      1080,
+      1920
+    );
+
+    const logoDataUri = await resolveOutroLogoDataUri(props.logoPath);
+    await renderOutfitSvgToPng(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '360px',
+            height: '260px',
+            display: 'flex',
             alignItems: 'center',
-            backgroundColor: 'rgba(10, 12, 18, 0.90)',
-            borderLeft: `8px solid ${RED_ACCENT}`,
-            borderRadius: '12px',
-            padding: '14px 22px',
-            gap: '16px',
-            fontFamily: 'Outfit',
+            justifyContent: 'center',
+            backgroundColor: 'transparent',
           },
           children: [
             {
               type: 'div',
               props: {
                 style: {
-                  backgroundColor: RED_ACCENT,
-                  color: '#FFFFFF',
-                  fontSize: '22px',
-                  fontWeight: 900,
-                  letterSpacing: '0.06em',
-                  padding: '10px 16px',
-                  borderRadius: '8px',
-                  flexShrink: 0,
-                },
-                children: 'CHOLOFINO.COM',
-              },
-            },
-            {
-              type: 'div',
-              props: {
-                style: {
+                  width: '240px',
+                  height: '240px',
                   display: 'flex',
-                  flexDirection: 'column',
-                  gap: '2px',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '44px',
+                  backgroundColor: '#0B1120',
+                  border: '3px solid rgba(251, 191, 36, 0.55)',
+                  overflow: 'hidden',
                 },
                 children: [
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontSize: '25px',
-                        fontWeight: 900,
-                        color: '#FFFFFF',
-                        lineHeight: 1.12,
-                      },
-                      children: 'Para más noticias, visita nuestra web',
-                    },
-                  },
-                  {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontSize: '19px',
-                        fontWeight: 400,
-                        color: '#D1D5DB',
-                      },
-                      children: 'Cobertura continua de Cuenca y el Austro',
-                    },
-                  },
+                  logoDataUri
+                    ? {
+                        type: 'img',
+                        props: {
+                          src: logoDataUri,
+                          width: 216,
+                          height: 216,
+                          style: { width: '216px', height: '216px', borderRadius: '34px' },
+                        },
+                      }
+                    : buildInlineLogoFallbackSvg(),
                 ],
               },
             },
           ],
         },
       },
-      ctaPath,
+      logoOutPath,
       fonts,
-      860,
-      106
+      360,
+      260
     );
+
     await renderOutfitSvgToPng(
       {
         type: 'div',
         props: {
           style: {
-            width: '860px',
-            height: '44px',
+            width: '880px',
+            height: '156px',
             display: 'flex',
-            flexDirection: 'row',
+            flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'space-between',
-            backgroundColor: 'rgba(220, 38, 38, 0.94)',
-            borderRadius: '8px',
-            padding: '0 24px',
-            boxSizing: 'border-box',
+            justifyContent: 'center',
+            gap: '12px',
+            backgroundColor: 'transparent',
             fontFamily: 'Outfit',
           },
           children: [
@@ -1094,12 +1135,13 @@ export async function renderNewsReelEditorialLite(input: {
               type: 'div',
               props: {
                 style: {
-                  fontSize: '17px',
+                  fontSize: '50px',
                   fontWeight: 900,
-                  letterSpacing: '0.09em',
+                  letterSpacing: '0.14em',
                   color: '#FFFFFF',
+                  lineHeight: 1,
                 },
-                children: 'VISITA NUESTRA PÁGINA WEB · CHOLOFINO.COM',
+                children: 'CHOLOFINO',
               },
             },
             {
@@ -1107,7 +1149,52 @@ export async function renderNewsReelEditorialLite(input: {
               props: {
                 style: {
                   display: 'flex',
-                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                  border: `2px solid ${RED_ACCENT}`,
+                  borderRadius: '999px',
+                  padding: '8px 30px',
+                  fontSize: '30px',
+                  fontWeight: 900,
+                  letterSpacing: '0.03em',
+                  color: '#FBBF24',
+                },
+                children: 'cholofino.com',
+              },
+            },
+          ],
+        },
+      },
+      brandOutPath,
+      fonts,
+      880,
+      156
+    );
+
+    await renderOutfitSvgToPng(
+      {
+        type: 'div',
+        props: {
+          style: {
+            width: '880px',
+            height: '148px',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '44px',
+            backgroundColor: 'transparent',
+            fontFamily: 'Outfit',
+          },
+          children: [
+            // Facebook
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
                   gap: '8px',
                 },
@@ -1116,33 +1203,185 @@ export async function renderNewsReelEditorialLite(input: {
                     type: 'div',
                     props: {
                       style: {
-                        fontSize: '17px',
-                        fontWeight: 900,
-                        letterSpacing: '0.06em',
-                        color: '#FDE68A',
+                        width: '74px',
+                        height: '74px',
+                        borderRadius: '20px',
+                        backgroundColor: '#1877F2',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '2px solid rgba(255, 255, 255, 0.25)',
                       },
-                      children: 'VER NOTAS',
-                    },
-                  },
-                  {
-                    type: 'svg',
-                    props: {
-                      width: 18,
-                      height: 18,
-                      viewBox: '0 0 24 24',
-                      fill: 'none',
                       children: [
                         {
-                          type: 'path',
+                          type: 'svg',
                           props: {
-                            d: 'M5 12h14M13 5l7 7-7 7',
-                            stroke: '#FDE68A',
-                            strokeWidth: 3,
-                            strokeLinecap: 'round',
-                            strokeLinejoin: 'round',
+                            width: 38,
+                            height: 38,
+                            viewBox: '0 0 24 24',
+                            fill: 'none',
+                            children: [
+                              {
+                                type: 'path',
+                                props: {
+                                  d: 'M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z',
+                                  fill: '#FFFFFF',
+                                },
+                              },
+                            ],
                           },
                         },
                       ],
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: { fontSize: '18px', fontWeight: 700, color: '#E5E7EB' },
+                      children: 'Facebook',
+                    },
+                  },
+                ],
+              },
+            },
+            // Messenger
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '8px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        width: '74px',
+                        height: '74px',
+                        borderRadius: '20px',
+                        backgroundImage: 'linear-gradient(135deg, #00B2FF 0%, #006AFF 55%, #A033FF 100%)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '2px solid rgba(255, 255, 255, 0.25)',
+                      },
+                      children: [
+                        {
+                          type: 'svg',
+                          props: {
+                            width: 38,
+                            height: 38,
+                            viewBox: '0 0 24 24',
+                            fill: 'none',
+                            children: [
+                              {
+                                type: 'path',
+                                props: {
+                                  d: 'M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.4-1.868c.906.252 1.868.387 2.887.387 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2Z',
+                                  fill: '#FFFFFF',
+                                },
+                              },
+                              {
+                                type: 'path',
+                                props: {
+                                  d: 'M6.9 14.1l3.05-4.82 2.48 2.42 4.67-2.42-3.04 4.82-2.48-2.42-4.68 2.42Z',
+                                  fill: '#006AFF',
+                                },
+                              },
+                            ],
+                          },
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: { fontSize: '18px', fontWeight: 700, color: '#E5E7EB' },
+                      children: 'Messenger',
+                    },
+                  },
+                ],
+              },
+            },
+            // Instagram
+            {
+              type: 'div',
+              props: {
+                style: {
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '8px',
+                },
+                children: [
+                  {
+                    type: 'div',
+                    props: {
+                      style: {
+                        width: '74px',
+                        height: '74px',
+                        borderRadius: '20px',
+                        backgroundImage: 'linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '2px solid rgba(255, 255, 255, 0.25)',
+                      },
+                      children: [
+                        {
+                          type: 'svg',
+                          props: {
+                            width: 38,
+                            height: 38,
+                            viewBox: '0 0 24 24',
+                            fill: 'none',
+                            children: [
+                              {
+                                type: 'rect',
+                                props: {
+                                  x: 3,
+                                  y: 3,
+                                  width: 18,
+                                  height: 18,
+                                  rx: 5,
+                                  stroke: '#FFFFFF',
+                                  strokeWidth: 2.3,
+                                },
+                              },
+                              {
+                                type: 'circle',
+                                props: {
+                                  cx: 12,
+                                  cy: 12,
+                                  r: 4,
+                                  stroke: '#FFFFFF',
+                                  strokeWidth: 2.3,
+                                },
+                              },
+                              {
+                                type: 'circle',
+                                props: {
+                                  cx: 17.5,
+                                  cy: 6.5,
+                                  r: 1.4,
+                                  fill: '#FFFFFF',
+                                },
+                              },
+                            ],
+                          },
+                        },
+                      ],
+                    },
+                  },
+                  {
+                    type: 'div',
+                    props: {
+                      style: { fontSize: '18px', fontWeight: 700, color: '#E5E7EB' },
+                      children: 'Instagram',
                     },
                   },
                 ],
@@ -1151,14 +1390,17 @@ export async function renderNewsReelEditorialLite(input: {
           ],
         },
       },
-      ctaSubPath,
+      socialsOutPath,
       fonts,
-      860,
-      44
+      880,
+      148
     );
-    outroCtaInfo = {
-      file: 'ed_outro_cta.png',
-      subFile: 'ed_outro_cta_sub.png',
+
+    outroBrandInfo = {
+      veilFile: 'ed_outro_veil.png',
+      logoFile: 'ed_outro_logo.png',
+      brandFile: 'ed_outro_brand.png',
+      socialsFile: 'ed_outro_socials.png',
       startSec: Number(Math.max(0.5, props.outroStartSec).toFixed(3)),
       endSec: Number(totalDurationSec.toFixed(3)),
     };
@@ -1316,11 +1558,25 @@ export async function renderNewsReelEditorialLite(input: {
 
   let nextInputIdx = scenePlacements.length;
   const totalSecStr = totalDurationSec.toFixed(3);
+  let currentLabel = baseVideoLabel;
+
+  if (outroBrandInfo) {
+    const st = outroBrandInfo.startSec;
+    const end = outroBrandInfo.endSec;
+    const stStr = st.toFixed(3);
+    const endStr = end.toFixed(3);
+    const veilIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.veilFile);
+    filterChains.push(
+      `[${currentLabel}][${veilIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.36)\\,1080*(1-(t-${stStr})/0.36)*(1-(t-${stStr})/0.36)\\,0)':y=0:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_veil]`
+    );
+    currentLabel = 'v_veil';
+  }
 
   const chromeIdx = nextInputIdx++;
   ffmpegInputs.push('-i', chromePath);
-  filterChains.push(`[${baseVideoLabel}][${chromeIdx}:v]overlay=0:0:eof_action=repeat[v_chrome]`);
-  let currentLabel = 'v_chrome';
+  filterChains.push(`[${currentLabel}][${chromeIdx}:v]overlay=0:0:eof_action=repeat[v_chrome]`);
+  currentLabel = 'v_chrome';
 
   const hookIdx = nextInputIdx++;
   ffmpegInputs.push('-i', hookPath);
@@ -1349,6 +1605,44 @@ export async function renderNewsReelEditorialLite(input: {
     currentLabel = 'v_lt';
   }
 
+  if (outroBrandInfo) {
+    const st = outroBrandInfo.startSec;
+    const end = outroBrandInfo.endSec;
+    const stStr = st.toFixed(3);
+    const endStr = end.toFixed(3);
+
+    // Plano 1 (Logo Cholofino): revelado horizontal desde la derecha + deriva paralaje suave
+    const rem1 = Math.max(0.45, end - st - 0.52).toFixed(3);
+    const logoIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.logoFile);
+    filterChains.push(
+      `[${currentLabel}][${logoIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.52)\\,360+780*(1-(t-${stStr})/0.52)*(1-(t-${stStr})/0.52)\\,360+18-36*(t-${stStr}-0.52)/${rem1})':y=375:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_ologo]`
+    );
+    currentLabel = 'v_ologo';
+
+    // Plano 2 (CHOLOFINO + cholofino.com): escalonado +0.10s con paralaje medio
+    const st2 = Math.min(end - 0.35, st + 0.10);
+    const st2Str = st2.toFixed(3);
+    const rem2 = Math.max(0.4, end - st2 - 0.56).toFixed(3);
+    const brandIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.brandFile);
+    filterChains.push(
+      `[${currentLabel}][${brandIdx}:v]overlay=x='if(lt(t-${st2Str}\\,0.56)\\,100+940*(1-(t-${st2Str})/0.56)*(1-(t-${st2Str})/0.56)\\,100+34-68*(t-${st2Str}-0.56)/${rem2})':y=650:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'[v_obrand]`
+    );
+    currentLabel = 'v_obrand';
+
+    // Plano 3 (Iconos Facebook · Messenger · Instagram): escalonado +0.20s con paralaje rápido frontal
+    const st3 = Math.min(end - 0.25, st + 0.20);
+    const st3Str = st3.toFixed(3);
+    const rem3 = Math.max(0.35, end - st3 - 0.60).toFixed(3);
+    const socIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.socialsFile);
+    filterChains.push(
+      `[${currentLabel}][${socIdx}:v]overlay=x='if(lt(t-${st3Str}\\,0.60)\\,100+1040*(1-(t-${st3Str})/0.60)*(1-(t-${st3Str})/0.60)\\,100+56-112*(t-${st3Str}-0.60)/${rem3})':y=824:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_osoc]`
+    );
+    currentLabel = 'v_osoc';
+  }
+
   const capIdx = nextInputIdx++;
   ffmpegInputs.push('-f', 'concat', '-safe', '0', '-i', captionsManifestName);
   filterChains.push(`[${capIdx}:v]fps=${fps},format=rgba,settb=AVTB,setpts=PTS-STARTPTS[capv]`);
@@ -1356,31 +1650,6 @@ export async function renderNewsReelEditorialLite(input: {
     `[${currentLabel}][capv]overlay=56:1025:shortest=0:eof_action=pass[v_cap]`
   );
   currentLabel = 'v_cap';
-
-  if (outroCtaInfo) {
-    const st = outroCtaInfo.startSec;
-    const end = outroCtaInfo.endSec;
-    const rem = Math.max(0.45, end - st - 0.55).toFixed(3);
-    const stStr = st.toFixed(3);
-    const endStr = end.toFixed(3);
-
-    const ctaIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroCtaInfo.file);
-    filterChains.push(
-      `[${currentLabel}][${ctaIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.55)\\,68+1012*(1-(t-${stStr})/0.55)*(1-(t-${stStr})/0.55)\\,68-14*(t-${stStr}-0.55)/${rem})':y=1344:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_cta]`
-    );
-    currentLabel = 'v_cta';
-
-    const st2 = Math.min(end - 0.35, st + 0.12);
-    const st2Str = st2.toFixed(3);
-    const rem2 = Math.max(0.4, end - st2 - 0.58).toFixed(3);
-    const ctaSubIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroCtaInfo.subFile);
-    filterChains.push(
-      `[${currentLabel}][${ctaSubIdx}:v]overlay=x='if(lt(t-${st2Str}\\,0.58)\\,84+1056*(1-(t-${st2Str})/0.58)*(1-(t-${st2Str})/0.58)\\,84-30*(t-${st2Str}-0.58)/${rem2})':y=1456:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'[v_ctasub]`
-    );
-    currentLabel = 'v_ctasub';
-  }
 
   const progIdx = nextInputIdx++;
   ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', 'ed_progress.png');

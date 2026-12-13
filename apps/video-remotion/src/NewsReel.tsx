@@ -370,7 +370,10 @@ const WordCaptionsOverlay: React.FC<{
   );
 };
 
-const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number }> = ({ outroStartSec }) => {
+const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number; logoPath?: string }> = ({
+  outroStartSec,
+  logoPath,
+}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   if (typeof outroStartSec !== 'number') return null;
@@ -382,112 +385,218 @@ const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number }> = ({ outroSta
   const totalOutroFrames = Math.max(18, durationInFrames - startFrame);
   const progress = Math.min(1, elapsed / totalOutroFrames);
 
-  const revealFrames = Math.max(10, Math.round(0.55 * fps));
-  const cardSlide = interpolate(elapsed, [0, revealFrames], [1020, 0], {
+  const veilSlide = interpolate(elapsed, [0, Math.max(8, Math.round(0.36 * fps))], [1080, 0], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const cardDrift = interpolate(progress, [0, 1], [16, -2], {
+
+  const logoRevealFrames = Math.max(10, Math.round(0.52 * fps));
+  const logoSlide = interpolate(elapsed, [0, logoRevealFrames], [780, 0], {
+    easing: Easing.out(Easing.cubic),
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const logoDrift = interpolate(progress, [0, 1], [18, -18], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
-  const subRevealStart = Math.round(0.12 * fps);
-  const subSlide = interpolate(
+  const brandStart = Math.round(0.10 * fps);
+  const brandSlide = interpolate(
     elapsed,
-    [subRevealStart, subRevealStart + Math.round(0.58 * fps)],
-    [1080, 0],
+    [brandStart, brandStart + Math.max(10, Math.round(0.56 * fps))],
+    [940, 0],
     {
       easing: Easing.out(Easing.cubic),
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
     }
   );
-  const subDrift = interpolate(progress, [0, 1], [36, -6], {
+  const brandDrift = interpolate(progress, [0, 1], [34, -34], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const socialStart = Math.round(0.20 * fps);
+  const socialSlide = interpolate(
+    elapsed,
+    [socialStart, socialStart + Math.max(10, Math.round(0.60 * fps))],
+    [1040, 0],
+    {
+      easing: Easing.out(Easing.cubic),
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }
+  );
+  const socialDrift = interpolate(progress, [0, 1], [56, -56], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
 
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 1344,
-        left: 60,
-        width: 860,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 8,
-        fontFamily: FONT_FAMILY,
-      }}
-    >
+    <div style={{ position: 'absolute', inset: 0, fontFamily: FONT_FAMILY, pointerEvents: 'none' }}>
       <div
         style={{
-          height: 106,
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(135deg, rgba(6, 10, 18, 0.86) 0%, rgba(11, 17, 32, 0.76) 52%, rgba(20, 8, 12, 0.88) 100%)',
+          transform: `translateX(${veilSlide.toFixed(1)}px)`,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          top: 385,
+          left: 420,
+          width: 240,
+          height: 240,
+          borderRadius: 44,
+          backgroundColor: '#0B1120',
+          border: '3px solid rgba(251, 191, 36, 0.55)',
           display: 'flex',
-          flexDirection: 'row',
           alignItems: 'center',
-          gap: 16,
-          backgroundColor: 'rgba(10, 12, 18, 0.90)',
-          borderLeft: `8px solid ${RED_ACCENT}`,
-          borderRadius: 12,
-          padding: '14px 22px',
-          transform: `translateX(${(cardSlide + cardDrift).toFixed(1)}px)`,
+          justifyContent: 'center',
+          overflow: 'hidden',
+          transform: `translateX(${(logoSlide + logoDrift).toFixed(1)}px)`,
+        }}
+      >
+        {logoPath ? (
+          <img src={logoPath} style={{ width: 216, height: 216, borderRadius: 34 }} />
+        ) : (
+          <svg width="216" height="216" viewBox="0 0 120 120" fill="none">
+            <rect width="120" height="120" rx="24" fill="#0B1120" />
+            <path d="M40 50C42 35 48 28 60 28C72 28 78 35 80 50H40Z" fill="#F8F7F4" />
+            <rect x="39" y="49" width="42" height="8" rx="2" fill="#B91C1C" />
+            <ellipse cx="60" cy="58" rx="42" ry="8" fill="#F8F7F4" />
+            <path d="M32 68L60 95L88 68H32Z" fill="#B91C1C" />
+            <path d="M45 68L60 83L75 68H45Z" fill="#F8F7F4" />
+            <path d="M54 68L60 74L66 68H54Z" fill="#FBBF24" />
+          </svg>
+        )}
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          top: 650,
+          left: 100,
+          width: 880,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 12,
+          transform: `translateX(${(brandSlide + brandDrift).toFixed(1)}px)`,
         }}
       >
         <div
           style={{
-            backgroundColor: RED_ACCENT,
-            color: '#FFFFFF',
-            fontSize: 22,
+            fontSize: 50,
             fontWeight: 900,
-            letterSpacing: '0.06em',
-            padding: '10px 16px',
-            borderRadius: 8,
-            flexShrink: 0,
+            letterSpacing: '0.14em',
+            color: '#FFFFFF',
+            lineHeight: 1,
           }}
         >
-          CHOLOFINO.COM
+          CHOLOFINO
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <div style={{ fontSize: 25, fontWeight: 900, color: '#FFFFFF', lineHeight: 1.12 }}>
-            Para más noticias, visita nuestra web
-          </div>
-          <div style={{ fontSize: 19, fontWeight: 500, color: '#D1D5DB' }}>
-            Cobertura continua de Cuenca y el Austro
-          </div>
+        <div
+          style={{
+            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+            border: `2px solid ${RED_ACCENT}`,
+            borderRadius: 999,
+            padding: '8px 30px',
+            fontSize: 30,
+            fontWeight: 900,
+            letterSpacing: '0.03em',
+            color: '#FBBF24',
+          }}
+        >
+          cholofino.com
         </div>
       </div>
       <div
         style={{
-          height: 44,
+          position: 'absolute',
+          top: 824,
+          left: 100,
+          width: 880,
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          backgroundColor: 'rgba(220, 38, 38, 0.94)',
-          borderRadius: 8,
-          padding: '0 18px',
-          transform: `translateX(${(subSlide + subDrift).toFixed(1)}px)`,
+          justifyContent: 'center',
+          gap: 44,
+          transform: `translateX(${(socialSlide + socialDrift).toFixed(1)}px)`,
         }}
       >
-        <div style={{ fontSize: 17, fontWeight: 900, letterSpacing: '0.09em', color: '#FFFFFF' }}>
-          VISITA NUESTRA PÁGINA WEB · CHOLOFINO.COM
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <div style={{ fontSize: 17, fontWeight: 900, letterSpacing: '0.06em', color: '#FDE68A' }}>
-            VER NOTAS
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              width: 74,
+              height: 74,
+              borderRadius: 20,
+              backgroundColor: '#1877F2',
+              border: '2px solid rgba(255, 255, 255, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"
+                fill="#FFFFFF"
+              />
+            </svg>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M5 12h14M13 5l7 7-7 7"
-              stroke="#FDE68A"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <div style={{ fontSize: 18, fontWeight: 700, color: '#E5E7EB' }}>Facebook</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              width: 74,
+              height: 74,
+              borderRadius: 20,
+              background: 'linear-gradient(135deg, #00B2FF 0%, #006AFF 55%, #A033FF 100%)',
+              border: '2px solid rgba(255, 255, 255, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.4-1.868c.906.252 1.868.387 2.887.387 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2Z"
+                fill="#FFFFFF"
+              />
+              <path
+                d="M6.9 14.1l3.05-4.82 2.48 2.42 4.67-2.42-3.04 4.82-2.48-2.42-4.68 2.42Z"
+                fill="#006AFF"
+              />
+            </svg>
+          </div>
+          <div style={{ fontSize: 18, fontWeight: 700, color: '#E5E7EB' }}>Messenger</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              width: 74,
+              height: 74,
+              borderRadius: 20,
+              background: 'linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%)',
+              border: '2px solid rgba(255, 255, 255, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="#FFFFFF" strokeWidth="2.3" />
+              <circle cx="12" cy="12" r="4" stroke="#FFFFFF" strokeWidth="2.3" />
+              <circle cx="17.5" cy="6.5" r="1.4" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div style={{ fontSize: 18, fontWeight: 700, color: '#E5E7EB' }}>Instagram</div>
         </div>
       </div>
     </div>
@@ -501,6 +610,7 @@ export const NewsReel: React.FC<NewsReelProps> = ({
   audioPath,
   sourceLabel,
   outroStartSec,
+  logoPath,
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const captionChunks = React.useMemo(() => groupWordCaptions(captions), [captions]);
@@ -574,7 +684,7 @@ export const NewsReel: React.FC<NewsReelProps> = ({
       {/* Subtítulos palabra por palabra en zona segura de Facebook (y=1000..1350px) */}
       <WordCaptionsOverlay chunks={captionChunks} />
 
-      <OutroScrollParallaxCta outroStartSec={outroStartSec} />
+      <OutroScrollParallaxCta outroStartSec={outroStartSec} logoPath={logoPath} />
 
       {audioPath ? <Audio src={audioPath} /> : null}
     </AbsoluteFill>

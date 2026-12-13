@@ -38,6 +38,7 @@ export interface RemotionNewsReelProps {
   badgeLabel?: string;
   isUrgent?: boolean;
   outroStartSec?: number;
+  logoPath?: string;
 }
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {
@@ -149,6 +150,7 @@ export function buildNewsReelProps(input: {
   bodyWordTimings?: ReadonlyArray<{ word: string; start: number; end: number }>;
   mixedAudioPath: string;
   brollClips?: ReadonlyArray<{ path: string; startSec?: number; durationSec?: number }>;
+  logoPath?: string;
 }): RemotionNewsReelProps {
   const uniquePhotos = Array.from(
     new Set(input.photoPaths.filter((p) => Boolean(p)))
@@ -332,6 +334,7 @@ export function buildNewsReelProps(input: {
     ...(cleanBadge ? { badgeLabel: cleanBadge } : {}),
     isUrgent,
     outroStartSec: Number(Math.max(0, input.outroStartSec).toFixed(2)),
+    ...(input.logoPath ? { logoPath: input.logoPath } : {}),
   };
 }
 
