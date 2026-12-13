@@ -147,7 +147,7 @@ const NON_PERSON_STOPWORDS = new Set([
 ]);
 
 const UNWANTED_PORTRAIT_MEDIA_RE =
-  /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem|tomb|grave|tumba|lapida|mausoleo|cripta|crypt|monument|statue|estatua|busto|bust|plaque|placa|cemetery|cementerio|memorial|sepulcr|coffin|ataud|urn|urna|coin|moneda|billete|banknote|stamp|calle|street|building|edificio)/i;
+  /(logo|flag|coat_of_arms|escudo|bandera|map|mapa|icon|signature|firma|sello|chart|diagram|seal|emblem|tomb|grave|tumba|lapida|mausoleo|cripta|crypt|monument|statue|estatua|busto|bust|plaque|placa|cemetery|cementerio|memorial|sepulcr|coffin|ataud|urn|urna|coin|moneda|billete|banknote|stamp|calle|street|building|edificio|mascot|mascota|botarga|disfraz|cuy|costume|festival|desfile|carnaval|comparsa|peluche|puppet|clown|payaso)/i;
 
 const ECUADOR_TOPONYM_PHRASES = new Set([
   'camilo ponce enriquez',
@@ -302,8 +302,32 @@ export function isVerifiedEcuadorianHumanEntity(
   return fileName;
 }
 
+function collectProperNameCandidates(
+  sourceText: string,
+  toponymContext: string,
+  addCandidate: (name: string) => void,
+  hasName: (name: string) => boolean,
+  count: () => number
+): void {
+  const properRe =
+    /\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}){1,2})\b/g;
+  let m: RegExpExecArray | null;
+  while ((m = properRe.exec(sourceText)) !== null) {
+    const cand = m[1].trim();
+    if (
+      !hasName(cand) &&
+      isLikelyPersonCandidate(cand) &&
+      !isUsedAsToponymInText(cand, toponymContext)
+    ) {
+      addCandidate(cand);
+      if (count() >= 3) break;
+    }
+  }
+}
+
 /**
  * Detecta personas protagonistas citadas en titular, etiquetas, resumen o extracción LLM.
+ * Cuando el titular ya nombra a una o más personas, NO cae en secundarios de la bajada/etiquetas.
  * Filtra topónimos ecuatorianos (cantones, hospitales, vías o estadios con nombres propios).
  */
 export function detectFeaturedPeople(
@@ -312,6 +336,39 @@ export function detectFeaturedPeople(
   summary = '',
   extraPeople: string[] = []
 ): string[] {
+  const headlineFound: string[] = [];
+  const headlineSeen = new Set<string>();
+  const addHeadline = (name: string) => {
+    const clean = name.trim();
+    if (clean && !headlineSeen.has(clean)) {
+      headlineSeen.add(clean);
+      headlineFound.push(clean);
+    }
+  };
+
+  const foldedTitle = normalizeFolded(title);
+  const titleAliasMatches: Array<{ canonical: string; index: number }> = [];
+  for (const entry of PERSON_ALIASES) {
+    const m = new RegExp(entry.match.source, 'i').exec(foldedTitle);
+    if (m && !isUsedAsToponymInText(entry.canonical, title)) {
+      titleAliasMatches.push({ canonical: entry.canonical, index: m.index });
+    }
+  }
+  titleAliasMatches.sort((a, b) => a.index - b.index);
+  for (const hit of titleAliasMatches) {
+    addHeadline(hit.canonical);
+  }
+  collectProperNameCandidates(
+    title,
+    title,
+    addHeadline,
+    (n) => headlineSeen.has(n),
+    () => headlineFound.length
+  );
+  if (headlineFound.length > 0) {
+    return headlineFound.slice(0, 3);
+  }
+
   const combined = `${title} ${(tags || []).join(' ')} ${summary} ${(extraPeople || []).join(' ')}`;
   const folded = normalizeFolded(combined);
   const searchSource = `${title}. ${summary}`;
@@ -339,20 +396,13 @@ export function detectFeaturedPeople(
     }
   }
 
-  const properRe =
-    /\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}){1,2})\b/g;
-  let m: RegExpExecArray | null;
-  while ((m = properRe.exec(searchSource)) !== null) {
-    const cand = m[1].trim();
-    if (
-      !seen.has(cand) &&
-      isLikelyPersonCandidate(cand) &&
-      !isUsedAsToponymInText(cand, searchSource)
-    ) {
-      addCandidate(cand);
-      if (found.length >= 3) break;
-    }
-  }
+  collectProperNameCandidates(
+    searchSource,
+    searchSource,
+    addCandidate,
+    (n) => seen.has(n),
+    () => found.length
+  );
 
   return found.slice(0, 3);
 }
@@ -581,6 +631,8 @@ export async function fetchPersonCandidates(
                 extmetadata?: {
                   Artist?: { value?: string };
                   LicenseShortName?: { value?: string };
+                  ImageDescription?: { value?: string };
+                  ObjectName?: { value?: string };
                 };
               }>;
             }
@@ -590,9 +642,11 @@ export async function fetchPersonCandidates(
 
       for (const page of Object.values(data.query?.pages || {})) {
         const pageTitle = page.title || '';
-        if (UNWANTED_PORTRAIT_MEDIA_RE.test(pageTitle)) continue;
         const info = page.imageinfo?.[0];
         if (!info) continue;
+        const imageDesc = info.extmetadata?.ImageDescription?.value || '';
+        const objectName = info.extmetadata?.ObjectName?.value || '';
+        if (UNWANTED_PORTRAIT_MEDIA_RE.test(`${pageTitle} ${imageDesc} ${objectName}`)) continue;
         const mime = (info.mime || '').toLowerCase();
         if (mime !== 'image/jpeg' && mime !== 'image/png') continue;
         if ((info.width ?? 0) < 420 || (info.height ?? 0) < 350) continue;

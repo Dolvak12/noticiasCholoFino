@@ -15,6 +15,7 @@ import { politeFetch } from './fetcher.js';
 import { detectFeaturedPeople } from '../media/entityPortraitResolver.js';
 import { harvestOfficialPortraits } from '../media/peopleBank.js';
 import { cleanSourceAttribution, searchOpenNewsEcuador } from './googleNewsRadar.js';
+import { extractPublishedDateFromHtml } from './freshnessGuard.js';
 import type { RawNewsItem } from './rssIngestor.js';
 import {
   CUENCA_RESEARCH_DOMAINS,
@@ -92,6 +93,7 @@ export interface EnrichedCluster {
   officialImageUrl?: string;
   officialImageUrls?: string[];
   visionNotes?: string;
+  extractedPublishedAt?: string;
   sourceNames: string[];
   additionalSources: AdditionalSourceRef[];
 }
@@ -451,6 +453,7 @@ export function extractArticleTextAndImage(
   text: string;
   imageUrl?: string;
   imageUrls: string[];
+  publishedAt?: string;
 } {
   const ogMatch =
     html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
@@ -508,7 +511,13 @@ export function extractArticleTextAndImage(
   const pFallback = pMatches.slice(0, 14).join('\n\n');
 
   const best = [readabilityText, jsonLdBody, pFallback].sort((a, b) => b.length - a.length)[0] || '';
-  return { text: best.slice(0, 5500), imageUrl, imageUrls: imageUrls.slice(0, 6) };
+  const publishedAt = extractPublishedDateFromHtml(html);
+  return {
+    text: best.slice(0, 5500),
+    imageUrl,
+    imageUrls: imageUrls.slice(0, 6),
+    ...(publishedAt ? { publishedAt } : {}),
+  };
 }
 
 function isOfficialDomain(urlStr: string): boolean {
@@ -587,10 +596,13 @@ export async function enrichCluster(
   };
   pushOfficialImage(primary.imageUrl);
 
+  let extractedPublishedAt: string | undefined;
+
   if (!isExternalVideoOrSocial) {
     try {
       const pageRes = await politeFetch(primary.link, 1);
       const extracted = extractArticleTextAndImage(pageRes.body, primary.link);
+      extractedPublishedAt = extracted.publishedAt;
       harvestPortraitsSafely(pageRes.body, primary.link, primary.title, `${primary.rawSummary} ${extracted.text}`);
       if (extracted.text.length > primary.rawSummary.length + 60) {
         parts[0] = `ARTÍCULO COMPLETO EXTRAÍDO (${primary.sourceName}):\n${extracted.text}`;
@@ -769,6 +781,7 @@ export async function enrichCluster(
     officialImageUrl,
     officialImageUrls,
     visionNotes,
+    ...(extractedPublishedAt ? { extractedPublishedAt } : {}),
     sourceNames: enrichedSources,
     additionalSources: additionalSources.slice(0, 4),
   };
