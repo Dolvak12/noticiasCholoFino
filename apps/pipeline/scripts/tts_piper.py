@@ -6,11 +6,12 @@ import wave
 from pathlib import Path
 
 try:
-    from piper_tts import PiperVoice
+    from piper_tts import PiperVoice, SynthesisConfig
 except ImportError:
-    from piper import PiperVoice  # type: ignore
+    from piper import PiperVoice, SynthesisConfig  # type: ignore
 
 DEFAULT_VOICE_NAME = "es_MX-ald-medium"
+DEFAULT_LENGTH_SCALE = 0.86
 
 
 def ensure_model(model_path: Path, voice_name: str = DEFAULT_VOICE_NAME) -> Path:
@@ -46,6 +47,12 @@ def main() -> None:
         ),
         help="Ruta al archivo .onnx del modelo Piper",
     )
+    parser.add_argument(
+        "--length-scale",
+        type=float,
+        default=DEFAULT_LENGTH_SCALE,
+        help="Factor de velocidad (<1.0 acelera el ritmo; default 0.86)",
+    )
     parser.add_argument("--out-wav", required=True, help="Ruta de salida .wav")
     args = parser.parse_args()
 
@@ -61,14 +68,21 @@ def main() -> None:
     out_wav = Path(args.out_wav)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
 
+    clamped_scale = max(0.70, min(1.15, float(args.length_scale)))
+    syn_cfg = SynthesisConfig(
+        length_scale=clamped_scale,
+        noise_scale=0.667,
+        noise_w_scale=0.80,
+    )
+
     voice = PiperVoice.load(str(model_path))
     with wave.open(str(out_wav), "wb") as wav_file:
-        voice.synthesize_wav(raw_text, wav_file)
+        voice.synthesize_wav(raw_text, wav_file, syn_config=syn_cfg)
 
     if not out_wav.exists() or os.path.getsize(out_wav) < 1000:
         raise RuntimeError("Piper TTS generó un archivo WAV vacío o inválido")
 
-    print(f"OK Piper WAV ({os.path.getsize(out_wav)} bytes): {out_wav}")
+    print(f"OK Piper WAV ({os.path.getsize(out_wav)} bytes, scale={clamped_scale}): {out_wav}")
 
 
 if __name__ == "__main__":

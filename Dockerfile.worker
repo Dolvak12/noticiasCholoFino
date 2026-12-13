@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Instalar Piper TTS (offline) + Edge TTS Ecuador + extractor de subtítulos YouTube
 RUN python3 -m pip install --no-cache-dir --break-system-packages \
     piper-tts \
-    edge-tts \
+    "edge-tts>=7.4.2" \
     youtube-transcript-api \
     yt-dlp
 
