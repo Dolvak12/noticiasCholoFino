@@ -30,6 +30,12 @@ import {
   discoverBreakingAndCompetitorNewsViaTavily,
   discoverCuencaNewsViaTavily,
 } from './ingest/tavilyClient.js';
+import {
+  detectStaleEventDateInArticle,
+  evaluateFreshnessIso,
+  extractDateFromUrl,
+  isArchiveOrPaginationUrl,
+} from './ingest/freshnessGuard.js';
 import { existsSync, readFileSync } from 'node:fs';
 import {
   loadEditorialQueue,
@@ -240,8 +246,25 @@ async function main() {
     for (const member of [raw, ...(cluster.related || [])]) {
       if (youtubePool.some((y) => y.link === member.link)) consumedYoutubeLinks.add(member.link);
     }
-    const ageDays = (Date.now() - new Date(raw.publishedAt).getTime()) / (1000 * 60 * 60 * 24);
-    if (Number.isFinite(ageDays) && ageDays > 7) {
+    if (isArchiveOrPaginationUrl(raw.link)) {
+      console.log(`[Filtro Vigencia URL] Omitida URL de archivo/paginación: ${raw.link}`);
+      continue;
+    }
+    const urlDateIso = extractDateFromUrl(raw.link);
+    if (urlDateIso) {
+      const urlFreshness = evaluateFreshnessIso(urlDateIso);
+      if (!urlFreshness.fresh) {
+        console.log(
+          `[Filtro Vigencia URL] Omitida nota por fecha en enlace (${urlDateIso}, ${urlFreshness.reason}): ${raw.title}`
+        );
+        continue;
+      }
+    }
+    const feedFreshness = evaluateFreshnessIso(raw.publishedAt);
+    if (!feedFreshness.fresh) {
+      console.log(
+        `[Filtro Vigencia] Omitida nota antigua (${raw.publishedAt}, ${feedFreshness.reason}): ${raw.title}`
+      );
       continue;
     }
 
@@ -369,9 +392,38 @@ async function main() {
 
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
       const enrichment = await enrichCluster(cluster, llm, { repoRoot: REPO_ROOT });
+      if (enrichment.extractedPublishedAt) {
+        const htmlFreshness = evaluateFreshnessIso(enrichment.extractedPublishedAt);
+        if (!htmlFreshness.fresh) {
+          console.log(
+            `[Filtro Vigencia HTML] Omitida nota con fecha original antigua (${enrichment.extractedPublishedAt}, ${htmlFreshness.reason}): ${raw.title}`
+          );
+          continue;
+        }
+      }
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
+      const staleCopy = detectStaleEventDateInArticle({
+        title: rewritten.title,
+        summary: rewritten.summary,
+        factBox: rewritten.factBox,
+        keyPoints: rewritten.keyPoints,
+        body: rewritten.bodyParagraphs.slice(0, 3).join('\n\n'),
+      });
+      if (staleCopy.stale) {
+        quarantinedCount++;
+        const qPath = sendToQuarantine(
+          REPO_ROOT,
+          `stale-${slugify(rewritten.title).slice(0, 48)}`,
+          `Nota con fecha histórica (${staleCopy.detectedDate || 'desconocida'}, ${staleCopy.reason || 'stale'})`,
+          { raw, rewritten }
+        );
+        console.warn(
+          `[Cuarentena Vigencia] Omitida nota con fecha histórica (${staleCopy.detectedDate}, ${staleCopy.reason}): ${rewritten.title} -> ${qPath}`
+        );
+        continue;
+      }
       // Revalidar duplicado de hecho usando titular y bajada finales redactados (evita publicar el mismo suceso redactado distinto)
       const postDup = store.isDuplicate(
         raw.link,

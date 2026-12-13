@@ -1320,7 +1320,7 @@ export class EditorialCardGenerator implements MediaProvider {
                   top: '0',
                   left: '0',
                   width: '1080px',
-                  height: '380px',
+                  height: '460px',
                   background:
                     'linear-gradient(180deg, rgba(7, 11, 22, 0.88) 0%, rgba(7, 11, 22, 0.42) 55%, rgba(7, 11, 22, 0) 100%)',
                 },
@@ -1340,7 +1340,7 @@ export class EditorialCardGenerator implements MediaProvider {
                 },
               },
             },
-            // Cabecera Story dentro de zona segura (>110px)
+            // Cabecera Story dentro de zona segura FB/IG Stories (>=248px para no chocar con avatar y nombre de página)
             {
               type: 'div',
               props: {
@@ -1349,7 +1349,7 @@ export class EditorialCardGenerator implements MediaProvider {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  padding: '112px 58px 0',
+                  padding: '248px 58px 0',
                   width: '1080px',
                   boxSizing: 'border-box',
                 },

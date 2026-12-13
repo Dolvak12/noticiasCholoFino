@@ -1,6 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { sanitizeText } from '@cholofino/shared';
+import {
+  evaluateFreshnessIso,
+  extractDateFromUrl,
+  isArchiveOrPaginationUrl,
+} from './freshnessGuard.js';
 import type { RawNewsItem } from './rssIngestor.js';
 
 const TAVILY_API_BASE = 'https://api.tavily.com';
@@ -333,7 +338,7 @@ export async function tavilySearchNews(
         )
         .trim();
       const content = cleanTavilyMarkdown(String(r.content || ''), 1600);
-      if (!url || !title || !content || HUB_OR_LIVE_URL_RE.test(url)) continue;
+      if (!url || !title || !content || HUB_OR_LIVE_URL_RE.test(url) || isArchiveOrPaginationUrl(url)) continue;
       hits.push({
         title,
         url,
@@ -412,6 +417,37 @@ export async function tavilyExtractArticle(
 }
 
 /**
+ * Resolves a verified publication timestamp for a Tavily discovery hit without fabricating `now`.
+ * Rejects archive/pagination URLs, stale URL dates, and undated or expired hits.
+ */
+export function resolveFreshTavilyPublishedAt(
+  url: string,
+  publishedDate: string | undefined,
+  nowMs = Date.now()
+): string | undefined {
+  if (isArchiveOrPaginationUrl(url)) return undefined;
+
+  const urlDateIso = extractDateFromUrl(url);
+  if (urlDateIso && !evaluateFreshnessIso(urlDateIso, { nowMs }).fresh) {
+    return undefined;
+  }
+
+  let candidateIso: string | undefined;
+  if (publishedDate && String(publishedDate).trim()) {
+    const parsedMs = Date.parse(String(publishedDate).trim());
+    if (Number.isFinite(parsedMs)) {
+      candidateIso = new Date(parsedMs).toISOString();
+    }
+  }
+  if (!candidateIso) {
+    candidateIso = urlDateIso;
+  }
+  if (!candidateIso) return undefined;
+
+  return evaluateFreshnessIso(candidateIso, { nowMs }).fresh ? candidateIso : undefined;
+}
+
+/**
  * Radar de descubrimiento prioritario de Cuenca/Azuay vía Tavily (máx. 1 consulta cada 3 horas,
  * caché en volumen persistente `apps/pipeline/out/tavily-discovery-cache.json`).
  */
@@ -434,7 +470,11 @@ export async function discoverCuencaNewsViaTavily(
         now.getTime() - fetchedMs < ttlMs &&
         Array.isArray(cached.items)
       ) {
-        return cached.items;
+        return cached.items.filter(
+          (it) =>
+            !isArchiveOrPaginationUrl(it.link) &&
+            evaluateFreshnessIso(it.publishedAt, { nowMs: now.getTime() }).fresh
+        );
       }
     } catch {
       // Ignorar caché corrupto
@@ -454,8 +494,8 @@ export async function discoverCuencaNewsViaTavily(
     const combined = `${hit.title} ${hit.content.slice(0, 450)}`;
     if (!CUENCA_AUSTRO_SIGNAL_RE.test(combined)) continue;
 
-    const pubMs = hit.publishedDate ? Date.parse(hit.publishedDate) : Number.NaN;
-    const publishedAt = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : now.toISOString();
+    const publishedAt = resolveFreshTavilyPublishedAt(hit.url, hit.publishedDate, now.getTime());
+    if (!publishedAt) continue;
     const isOfficial = isOfficialEcuadorDomain(hit.url);
 
     items.push({
@@ -575,8 +615,8 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
     const combined = `${hit.title} ${hit.content.slice(0, 450)}`;
     if (!CUENCA_AUSTRO_SIGNAL_RE.test(combined)) continue;
 
-    const pubMs = hit.publishedDate ? Date.parse(hit.publishedDate) : Number.NaN;
-    const publishedAt = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : now.toISOString();
+    const publishedAt = resolveFreshTavilyPublishedAt(hit.url, hit.publishedDate, now.getTime());
+    if (!publishedAt) continue;
     const isOfficial = isOfficialEcuadorDomain(hit.url);
 
     pushUnique({
@@ -600,8 +640,8 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
       COMPETITOR_SOCIAL_HANDLES_RE.test(hit.url) || CUENCA_AUSTRO_SIGNAL_RE.test(combined);
     if (!matchesCompetitorOrLocal || !CUENCA_AUSTRO_SIGNAL_RE.test(combined)) continue;
 
-    const pubMs = hit.publishedDate ? Date.parse(hit.publishedDate) : Number.NaN;
-    const publishedAt = Number.isFinite(pubMs) ? new Date(pubMs).toISOString() : now.toISOString();
+    const publishedAt = resolveFreshTavilyPublishedAt(hit.url, hit.publishedDate, now.getTime());
+    if (!publishedAt) continue;
 
     pushUnique({
       sourceId: 'tavily-competitor-social',
