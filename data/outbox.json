@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr/",
-    "mode": "video",
-    "title": "Vía Cuenca-Girón-Pasaje registra paso parcial por deslizamiento en el kilómetro 32",
-    "caption": "¡Atención conductores en Azuay! Paso parcialmente habilitado en la vía Cuenca-Girón-Pasaje por deslizamiento de tierra en el km 32, sector El Cañaro. Maquinaria realiza labores de limpieza en la calzada. Se sugiere la ruta Cuenca-Molleturo para vehículos livianos o Zhud-Cochancay hacia El Oro.\n\n¿Ha transitado por esta vía durante las últimas precipitaciones?",
-    "tags": [
-      "cuenca",
-      "girón",
-      "pasaje",
-      "vialidad",
-      "azuay",
-      "deslave"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr-story.jpg",
-    "id": "2026-12-08-via-cuenca-giron-pasaje-registra-paso-parcial-por-deslizamiento-en-el-kilometr",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-08T16:41:28.279Z",
-    "updatedAt": "2026-12-08T16:55:46.734Z",
-    "lastError": "duplicate-manual"
-  },
-  {
     "slug": "2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026/",
     "mode": "video",
@@ -1891,5 +1858,31 @@
     "createdAt": "2026-12-13T11:27:51.921Z",
     "updatedAt": "2026-12-13T11:28:29.366Z",
     "lastError": "cooldown-local-9.9m"
+  },
+  {
+    "slug": "2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti/",
+    "mode": "photo",
+    "title": "Visor: aplicación gratuita en Ecuador para reportar delitos y emergencias en tiempo real",
+    "caption": "📱 Una nueva aplicación móvil desarrollada por exoficiales de la Policía permite reportar robos y emergencias en tiempo real en todo el país. 🚨 La plataforma cuenta con mapas de calor para identificar zonas de riesgo, botón SOS con ubicación en vivo y filtros de verificación para evitar noticias falsas. 📲 ¿Utilizas este tipo de herramientas digitales para mantener la seguridad en tu barrio?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "seguridad",
+      "tecnologia"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti-story.jpg",
+    "id": "2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T12:23:45.793Z",
+    "updatedAt": "2026-12-13T12:23:45.793Z"
   }
 ]
