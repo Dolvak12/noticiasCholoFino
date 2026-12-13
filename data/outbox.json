@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026/",
-    "mode": "video",
-    "title": "Cuenca: 48 muertes por accidentes de tránsito en lo que va de 2026",
-    "caption": "Cuenca suma 48 muertes por tránsito en 2026. La vía a Molleturo lidera con 23 casos. ¿Qué medidas crees que frenarían esta cifra en la ciudad?",
-    "tags": [
-      "cuenca",
-      "accidentes",
-      "tránsito",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026-story.jpg",
-    "id": "2026-12-08-cuenca-48-muertes-por-accidentes-de-transito-en-lo-que-va-de-2026",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-08T17:38:47.134Z",
-    "updatedAt": "2026-12-08T17:43:35.613Z",
-    "postId": "1140664455424081",
-    "videoUrl": "https://www.facebook.com/reel/1140664455424081/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1894215908590792"
-  },
-  {
     "slug": "2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-prefectura-del-azuay-declara-en-emergencia-a-camilo-ponce-enriquez-y-molleturo/",
     "mode": "carousel",
@@ -1886,5 +1852,33 @@
     "attempts": 0,
     "createdAt": "2026-12-13T12:23:45.793Z",
     "updatedAt": "2026-12-13T12:23:45.793Z"
+  },
+  {
+    "slug": "2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo/",
+    "mode": "video",
+    "title": "Stiven Méndez conquista la medalla de oro en el Sudamericano de Atletismo",
+    "caption": "🥇 El velocista azuayo Stiven Méndez se consagró campeón sudamericano en los 400 metros planos con un tiempo de 46 segundos y 47 centésimas. 🏃‍♂️ El atleta completó una destacada participación superando a representantes de Colombia y Brasil en el podio. 📋 Su actividad continuará en las pruebas de 200 metros y relevos mixtos. ¿Cómo valoras el crecimiento del atletismo formativo en el país?",
+    "tags": [
+      "atletismo",
+      "stiven mendez",
+      "azuay",
+      "ecuador",
+      "sudamericano"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Azuay",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 11,
+    "isBreaking": false,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo-story.jpg",
+    "id": "2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T13:30:17.688Z",
+    "updatedAt": "2026-12-13T13:30:17.688Z"
   }
 ]
