@@ -13,6 +13,18 @@ if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
   export VIDEO_ENGINE="editorial"
 fi
 
+# Migrar en caliente cooldowns heredados de docker-compose previo (120m/45m -> 90m/30m/5m)
+# sin recrear el contenedor en Oracle; respeta overrides explícitos distintos.
+if [ "${FB_MIN_POST_GAP_MINUTES:-}" = "120" ] || [ -z "${FB_MIN_POST_GAP_MINUTES:-}" ]; then
+  export FB_MIN_POST_GAP_MINUTES="90"
+fi
+if [ "${FB_BREAKING_MIN_GAP_MINUTES:-}" = "45" ] || [ -z "${FB_BREAKING_MIN_GAP_MINUTES:-}" ]; then
+  export FB_BREAKING_MIN_GAP_MINUTES="30"
+fi
+if [ -z "${FB_VIOLENCE_MIN_GAP_MINUTES:-}" ]; then
+  export FB_VIOLENCE_MIN_GAP_MINUTES="5"
+fi
+
 # Autocorrección de edge-tts (>=7.4.2) si el contenedor aún corre sobre una imagen previa
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 -c "import sys; from importlib.metadata import version; v = tuple(int(x) for x in version('edge-tts').split('.')[:3]); sys.exit(0 if v >= (7, 4, 2) else 1)" 2>/dev/null; then
@@ -135,7 +147,7 @@ count_published_today_ec() {
 }
 
 should_run_video_cycle() {
-  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));const arr=(Array.isArray(d)?d:[]).filter(x=>x&&x.status!=='failed');const now=Date.now();const pendingVids=arr.filter(x=>x.status==='pending'&&x.mode==='video'&&Number.isFinite(Date.parse(x.createdAt||''))&&(now-Date.parse(x.createdAt))<6*3600000);const disp=arr.filter(x=>['done','posted_needs_comment','posted_needs_story'].includes(x.status)).sort((a,b)=>(Date.parse(b.updatedAt||b.createdAt||'')||0)-(Date.parse(a.updatedAt||a.createdAt||'')||0));const lastWasVid=disp[0]?.mode==='video';if(pendingVids.length>=2||(pendingVids.length===1&&lastWasVid)){console.log(0);process.exit(0)}console.log(!lastWasVid?1:0)}catch{console.log(process.argv[1]==='0'?1:0)}" "${LAST_WAS_VIDEO:-0}" 2>/dev/null || { [ "${LAST_WAS_VIDEO:-0}" -eq 0 ] && echo 1 || echo 0; }
+  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));const arr=(Array.isArray(d)?d:[]).filter(x=>x&&x.status!=='failed');const now=Date.now();const hasPlayableVideo=(x)=>{if(typeof x.nativeVideoUrl==='string'&&x.nativeVideoUrl.trim().toLowerCase().startsWith('https://'))return true;const p=typeof x.videoPath==='string'?x.videoPath.trim():'';if(!p)return false;if(fs.existsSync(p))return true;const norm=p.split(String.fromCharCode(92)).join('/');const idx=norm.indexOf('apps/');return idx>=0&&fs.existsSync(norm.slice(idx));};const pendingVids=arr.filter(x=>x.status==='pending'&&x.mode==='video'&&Number.isFinite(Date.parse(x.createdAt||''))&&(now-Date.parse(x.createdAt))<6*3600000&&hasPlayableVideo(x));const disp=arr.filter(x=>['done','posted_needs_comment','posted_needs_story'].includes(x.status)).sort((a,b)=>(Date.parse(b.updatedAt||b.createdAt||'')||0)-(Date.parse(a.updatedAt||a.createdAt||'')||0));const lastWasVid=disp[0]?.mode==='video';if(pendingVids.length>=2||(pendingVids.length===1&&lastWasVid)){console.log(0);process.exit(0)}console.log(!lastWasVid?1:0)}catch{console.log(process.argv[1]==='0'?1:0)}" "${LAST_WAS_VIDEO:-0}" 2>/dev/null || { [ "${LAST_WAS_VIDEO:-0}" -eq 0 ] && echo 1 || echo 0; }
 }
 
 start_yt_watch

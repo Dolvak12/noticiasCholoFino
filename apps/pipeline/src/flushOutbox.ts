@@ -433,6 +433,10 @@ async function main() {
             item.lastError = 'post-not-published';
             continue;
           }
+          if (item.mode === 'video') {
+            item.mode = 'photo';
+            delete item.videoPath;
+          }
           publishedNewPostThisRun = true;
           item.postId = res.postId;
           item.commentId = res.commentId;
