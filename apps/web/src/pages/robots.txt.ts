@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
+    'Disallow: /estado/',
     '',
     'User-agent: Googlebot',
     'Allow: /',
