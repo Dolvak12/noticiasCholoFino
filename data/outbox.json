@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado/",
-    "mode": "video",
-    "title": "Baños se prepara para la segunda edición del Empanada Fest este sábado",
-    "caption": "La plaza central de la parroquia Baños acoge este sábado la segunda edición del Empanada Fest desde las 09:00.\nEl evento incluye un concurso con seis participantes para elegir la mejor empanada y el mejor relleno, junto a 20 emprendimientos locales.\n¿Cuál es tu hueca favorita para comer empanadas de viento en las parroquias de Cuenca?",
-    "tags": [
-      "cuenca",
-      "baños",
-      "empanada fest",
-      "gastronomia",
-      "turismo"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado-story.jpg",
-    "id": "2026-12-08-banos-se-prepara-para-la-segunda-edicion-del-empanada-fest-este-sabado",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T03:08:01.895Z",
-    "updatedAt": "2026-12-09T03:12:12.999Z",
-    "postId": "1228528653056319",
-    "videoUrl": "https://www.facebook.com/reel/1228528653056319/",
-    "commentId": "link-in-caption-fallback",
-    "storyId": "1719715762847156"
-  },
-  {
     "slug": "2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-copa-ecuador-2026-robert-cabrera-arbitrara-la-final-en-cuenca/",
     "mode": "carousel",
@@ -1861,5 +1826,34 @@
     "updatedAt": "2026-12-13T21:17:46.036Z",
     "postId": "1540779625777323_122112133995564475",
     "commentId": "122112133995564475_1473150111001776"
+  },
+  {
+    "slug": "2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li/",
+    "mode": "video",
+    "title": "Universidad Católica y Liga de Quito se enfrentan por la décima fecha de la Liga Pro",
+    "caption": "⚽ Universidad Católica y Liga de Quito disputan un encuentro clave por la décima fecha del primer hexagonal de la Liga Pro en el Estadio A.S.A. 📻 La cobertura periodística y transmisión en vivo se emite a través de la señal de Radio Visión Cuenca para todo el Austro. ¿Cuál es tu pronóstico para este duelo del campeonato nacional?",
+    "tags": [
+      "deportes",
+      "futbol",
+      "liga pro",
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "Radio Visión Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li-story.jpg",
+    "id": "2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-13T21:41:51.575Z",
+    "updatedAt": "2026-12-13T21:41:51.575Z"
   }
 ]

@@ -1472,5 +1472,23 @@
     "publishedAt": "2026-12-13T09:02:00.000Z",
     "firstPublishedAt": "2026-12-13T21:01:20.479Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "a1877686f4145ef7",
+    "sourceUrl": "https://www.youtube.com/watch?v=mUPXLmmrz3Q",
+    "slug": "2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li",
+    "normalizedTitle": "Universidad Católica y Liga de Quito se enfrentan por la décima fecha de la Liga Pro",
+    "publishedAt": "2026-12-13T21:22:12+00:00",
+    "firstPublishedAt": "2026-12-13T21:41:51.580Z",
+    "summary": "El primer hexagonal del torneo ecuatoriano de fútbol continúa con este compromiso oficial."
+  },
+  {
+    "urlHash": "0abe010b1a19c5f4",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/13/en-vivo-u-catolica-vs-liga-de-quito-ligapro-primer-hexagonal/?utm_source=rss&utm_medium=rss&utm_campaign=en-vivo-u-catolica-vs-liga-de-quito-ligapro-primer-hexagonal",
+    "slug": "2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li",
+    "normalizedTitle": "(EN VIVO) U. Católica vs Liga de Quito | LigaPro | Primer Hexagonal",
+    "publishedAt": "2026-12-13T21:29:26.000Z",
+    "firstPublishedAt": "2026-12-13T21:41:52.280Z",
+    "isUpdate": true
   }
 ]
