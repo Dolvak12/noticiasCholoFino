@@ -44,17 +44,47 @@ alert() {
   fi
 }
 
-# Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake) tras el piso mínimo anti-ráfaga.
+# Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake),
+# despierta de inmediato ante noticias urgentes/violentas (out/wake-urgent), y cada 15 min vacía pendientes del outbox.
 sleep_or_wake() {
   local remaining="$1"
   local min_wake="${2:-0}"
   local elapsed=0
   local wake="/app/apps/pipeline/out/wake"
+  local wake_urgent="/app/apps/pipeline/out/wake-urgent"
   while [ "$remaining" -gt 0 ]; do
+    if [ -f "$wake_urgent" ] && [ "$elapsed" -ge 60 ]; then
+      rm -f "$wake_urgent" "$wake"
+      echo "[$(date -Iseconds)] Despertado INMEDIATO por noticia urgente/violenta de YouTube (tras ${elapsed}s)."
+      return 0
+    fi
     if [ -f "$wake" ] && [ "$elapsed" -ge "$min_wake" ]; then
       rm -f "$wake"
       echo "[$(date -Iseconds)] Despertado por el vigía de YouTube: hay noticias nuevas en el buzón (tras ${elapsed}s)."
       return 0
+    fi
+    if [ "$elapsed" -gt 0 ] && [ $((elapsed % 900)) -eq 0 ]; then
+      local cur_hour=$((10#$(date +%H)))
+      if [ "$cur_hour" -ge "$QUIET_UNTIL" ] && node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));process.exit(Array.isArray(d)&&d.some(x=>x&&(x.status==='pending'||x.status==='posted_needs_comment'||x.status==='posted_needs_story'))?0:1)}catch{process.exit(1)}" 2>/dev/null; then
+        if [ -n "${GITHUB_TOKEN:-}" ]; then
+          local b64_auth ahead
+          b64_auth=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+          git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch origin main 2>/dev/null || true
+          ahead=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
+          if [ "${ahead:-0}" -eq 0 ]; then
+            git merge --ff-only origin/main >/dev/null 2>&1 || true
+          fi
+        fi
+        echo "[$(date -Iseconds)] Revisión intermedia de Outbox (15 min): despachando pendientes/urgentes..."
+        npm run pipeline:flush-outbox || echo "WARN: flush-outbox intermedio devolvio error"
+        for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
+          [ -e "$p" ] && git add -- "$p" || true
+        done
+        if ! git diff --staged --quiet; then
+          git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
+          push_main_safe "outbox-mid" || true
+        fi
+      fi
     fi
     sleep 20
     remaining=$((remaining - 20))
@@ -263,7 +293,7 @@ while true; do
       STEP_BASE=5400
     fi
     JITTER=$((180 + RANDOM % 180))
-    MIN_WAKE=3600
+    MIN_WAKE=900
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Tope diario alcanzado (${PUBLISHED_TODAY}/${MAX_DAILY}): manteniendo outbox y especiales cada ~1h (${TOTAL_SLEEP}s)."
   else
@@ -280,7 +310,7 @@ while true; do
       echo "Recuperacion de constancia activada (${PUBLISHED_TODAY}/${MAX_DAILY} vs meta=${TARGET_BY_HOUR}): intervalo ajustado a ~1h 20m."
     fi
     JITTER=$((300 + RANDOM % 300))
-    MIN_WAKE="${MIN_WAKE_SECONDS:-3600}"
+    MIN_WAKE="${MIN_WAKE_SECONDS:-900}"
     TOTAL_SLEEP=$((STEP_BASE + JITTER))
     echo "Durmiendo ${TOTAL_SLEEP}s (franja=${STEP_BASE}s + jitter=${JITTER}s, min_wake=${MIN_WAKE}s, hoy=${PUBLISHED_TODAY}/${MAX_DAILY}) hasta el proximo ciclo..."
   fi

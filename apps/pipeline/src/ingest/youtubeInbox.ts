@@ -12,9 +12,11 @@ export interface YoutubeInboxItem {
   videoId: string;
   segmentIndex: number;
   createdAt: string;
+  urgent?: boolean;
+  keywords?: string[];
 }
 
-const MAX_AGE_MS = 36 * 60 * 60 * 1000;
+const MAX_AGE_MS = 14 * 60 * 60 * 1000;
 
 export function getYoutubeOutDir(repoRoot: string): string {
   return resolve(repoRoot, 'apps/pipeline/out');
@@ -32,15 +34,21 @@ export function writeYoutubeInboxItems(repoRoot: string, items: YoutubeInboxItem
   const dir = getYoutubeInboxDir(repoRoot);
   mkdirSync(dir, { recursive: true });
   let written = 0;
+  let hasUrgent = false;
   for (const entry of items) {
     const file = resolve(dir, inboxFileName(entry.videoId, entry.segmentIndex));
     if (existsSync(file)) continue;
     writeFileSync(file, JSON.stringify(entry, null, 2), 'utf-8');
     written++;
+    if (entry.urgent) hasUrgent = true;
   }
   if (written > 0) {
+    const nowIso = new Date().toISOString();
     // Despierta al worker principal (worker-loop.sh vigila este archivo durante su descanso).
-    writeFileSync(resolve(getYoutubeOutDir(repoRoot), 'wake'), new Date().toISOString(), 'utf-8');
+    writeFileSync(resolve(getYoutubeOutDir(repoRoot), 'wake'), nowIso, 'utf-8');
+    if (hasUrgent) {
+      writeFileSync(resolve(getYoutubeOutDir(repoRoot), 'wake-urgent'), nowIso, 'utf-8');
+    }
   }
   return written;
 }
@@ -48,7 +56,7 @@ export function writeYoutubeInboxItems(repoRoot: string, items: YoutubeInboxItem
 export function loadYoutubeInbox(repoRoot: string, nowMs = Date.now()): RawNewsItem[] {
   const dir = getYoutubeInboxDir(repoRoot);
   if (!existsSync(dir)) return [];
-  const out: Array<{ item: RawNewsItem; createdMs: number; idx: number }> = [];
+  const out: Array<{ item: RawNewsItem; createdMs: number; idx: number; urgent: boolean }> = [];
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     const file = resolve(dir, f);
     try {
@@ -58,7 +66,7 @@ export function loadYoutubeInbox(repoRoot: string, nowMs = Date.now()): RawNewsI
         unlinkSync(file);
         continue;
       }
-      out.push({ item: entry.item, createdMs, idx: entry.segmentIndex });
+      out.push({ item: entry.item, createdMs, idx: entry.segmentIndex, urgent: Boolean(entry.urgent) });
     } catch {
       try {
         unlinkSync(file);
@@ -67,8 +75,10 @@ export function loadYoutubeInbox(repoRoot: string, nowMs = Date.now()): RawNewsI
       }
     }
   }
-  // Lo más reciente primero y, dentro de un noticiero, en el orden en que se emitió.
-  return out.sort((a, b) => b.createdMs - a.createdMs || a.idx - b.idx).map((x) => x.item);
+  // Emergencias/calientes primero; luego lo más reciente y en orden de emisión.
+  return out
+    .sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.createdMs - a.createdMs || a.idx - b.idx)
+    .map((x) => x.item);
 }
 
 export function consumeYoutubeInbox(repoRoot: string, links: Set<string>): void {

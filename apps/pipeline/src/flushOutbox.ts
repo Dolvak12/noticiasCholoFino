@@ -28,6 +28,7 @@ import {
   evaluateOutboxStaleness,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
+  resolveEffectiveFacebookGapMinutes,
   resolveOutboxVideoDispatchDecision,
   selectOutboxDispatchOrder,
   shouldPublishFacebookStory,
@@ -122,7 +123,7 @@ async function main() {
   const force = process.argv.includes('--force') || process.env.npm_config_force === 'true';
   const minFbGapMinutes = Math.max(
     15,
-    Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '120', 10) || 120
+    Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '90', 10) || 90
   );
   const fbMaxDailyRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
   const fbMaxDaily =
@@ -135,9 +136,11 @@ async function main() {
       ? 0
       : Math.max(0, Number.parseInt(fbOverflowRaw || '4', 10) || 4);
   const breakingMinGapMinutes = Math.max(
-    15,
-    Number.parseInt(process.env.FB_BREAKING_MIN_GAP_MINUTES || '45', 10) || 45
+    10,
+    Number.parseInt(process.env.FB_BREAKING_MIN_GAP_MINUTES || '30', 10) || 30
   );
+  const rawViolenceGap = Number.parseInt(process.env.FB_VIOLENCE_MIN_GAP_MINUTES || '', 10);
+  const violenceMinGapMinutes = Math.max(0, Number.isFinite(rawViolenceGap) ? rawViolenceGap : 5);
   const storiesMaxRaw = process.env.FB_MAX_DAILY_STORIES?.trim();
   const fbMaxDailyStories =
     storiesMaxRaw === '0'
@@ -223,6 +226,8 @@ async function main() {
           }
         }
 
+        const strictViolenceCrime = isStrictVideoOnlyCrimeStory(item.title, item.caption);
+
         if (!force) {
           if (publishedNewPostThisRun) {
             console.log(
@@ -273,9 +278,15 @@ async function main() {
               continue;
             }
           }
-          const effectiveGapMinutes = item.breakingOverflowEligible
-            ? Math.min(minFbGapMinutes, breakingMinGapMinutes)
-            : minFbGapMinutes;
+          const effectiveGapMinutes = resolveEffectiveFacebookGapMinutes({
+            minFbGapMinutes,
+            breakingMinGapMinutes,
+            violenceMinGapMinutes,
+            isBreaking: item.isBreaking,
+            breakingOverflowEligible: item.breakingOverflowEligible,
+            videoOnly: item.videoOnly,
+            strictViolenceCrime,
+          });
           const localGapMins = getMinutesSinceLastDispatchedOutbox(items, Date.now());
           if (localGapMins !== null && localGapMins >= 0 && localGapMins < effectiveGapMinutes) {
             item.lastError = `cooldown-local-${localGapMins}m`;
@@ -300,7 +311,6 @@ async function main() {
         item.updatedAt = new Date().toISOString();
         changed = true;
 
-        const strictViolenceCrime = isStrictVideoOnlyCrimeStory(item.title, item.caption);
         const remoteVideoUrl = resolveRemoteVideoUrlForItem(REPO_ROOT, item);
         const dispatchDecision = resolveOutboxVideoDispatchDecision({
           mode: item.mode,

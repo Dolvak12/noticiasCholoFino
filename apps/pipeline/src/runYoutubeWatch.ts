@@ -5,12 +5,22 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { z } from 'zod';
-import { CategorySchema, sanitizeText } from '@cholofino/shared';
+import { CategorySchema, normalizeForMatch, sanitizeText, stripHydrographicCuenca } from '@cholofino/shared';
 import { createLLMProvider } from './ai/provider.js';
+import { isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { fetchRecentYoutubeVideos, YOUTUBE_CHANNELS, type YoutubeVideoEntry } from './ingest/youtubeRadar.js';
 import type { RawNewsItem } from './ingest/rssIngestor.js';
 import { getYoutubeOutDir, writeYoutubeInboxItems, type YoutubeInboxItem } from './ingest/youtubeInbox.js';
-import { CUENCA_RESEARCH_DOMAINS, isTavilyConfigured, tavilySearchNews } from './ingest/tavilyClient.js';
+import {
+  CRITICAL_SAFETY_BREAKING_RE,
+  isAustroViolenceBreakingStory,
+  isStrictVideoOnlyCrimeStory,
+} from './ingest/enricher.js';
+import {
+  CUENCA_RESEARCH_DOMAINS,
+  isTavilyConfigured,
+  tavilySearchNews,
+} from './ingest/tavilyClient.js';
 import { canonicalizeUrl, StateStore } from './store/stateStore.js';
 
 /**
@@ -32,7 +42,7 @@ const STATE_PATH = resolve(getYoutubeOutDir(REPO_ROOT), 'yt-state.json');
 
 const DEFAULT_WATCH_CHANNELS =
   'unsion-tv,telerama,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
-const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '24', 10);
+const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '14', 10);
 const MAX_VIDEOS_PER_TICK = Number.parseInt(process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '2', 10);
 const MAX_ATTEMPTS = 8;
 const RETRY_AFTER_MS = 10 * 60 * 1000;
@@ -71,6 +81,9 @@ const StorySchema = z.object({
   startSec: z.number().int().min(0),
   endSec: z.number().int().min(0),
   category: z.string().optional(),
+  region: z.enum(['cuenca', 'azuay', 'austro', 'nacional', 'otra_ciudad']).optional(),
+  urgency: z.enum(['alta', 'media', 'baja']).optional(),
+  keywords: z.array(z.string().max(40)).max(6).default([]),
   places: z.array(z.string().max(80)).max(8).default([]),
   people: z
     .array(z.object({ name: z.string().min(3).max(80), role: z.string().max(120).default('') }))
@@ -78,6 +91,62 @@ const StorySchema = z.object({
     .default([]),
 });
 const SegmentationSchema = z.object({ stories: z.array(StorySchema).max(14) });
+
+export interface YoutubeStoryMeta {
+  region?: 'cuenca' | 'azuay' | 'austro' | 'nacional' | 'otra_ciudad';
+  urgency?: 'alta' | 'media' | 'baja';
+  places?: string[];
+  keywords?: string[];
+}
+
+const YT_AUSTRO_EXPLICIT_RE =
+  /\b(cuenca|azuay|austro|canar|azogues|biblian|gualaceo|paute|giron|sigsig|molleturo|sayausi|ricaurte|etapa|emov|centrosur|tranvia|tomebamba|yanuncay|cajas)\b/i;
+
+/**
+ * Filters transcribed YouTube segments by Cuenca/Azuay/Austro relevance + urgency/keywords
+ * and promotes critical violent crimes and breaking emergencies to `urgent: true`.
+ */
+export function filterAndPrioritizeYoutubeStories(
+  items: YoutubeInboxItem[],
+  storyMeta?: Map<number, YoutubeStoryMeta>
+): YoutubeInboxItem[] {
+  const filtered: YoutubeInboxItem[] = [];
+  for (const entry of items) {
+    const meta = storyMeta?.get(entry.segmentIndex);
+    const metaPlaces = (meta?.places || []).join(' ');
+    const metaKeywords = (meta?.keywords || []).filter(Boolean);
+    const rawCombined = `${entry.item.title} ${entry.item.rawSummary} ${metaPlaces} ${metaKeywords.join(' ')}`;
+    const normalizedLocalText = stripHydrographicCuenca(normalizeForMatch(rawCombined));
+    const hasExplicitAustro = YT_AUSTRO_EXPLICIT_RE.test(normalizedLocalText);
+
+    if (meta?.region === 'otra_ciudad' && !hasExplicitAustro) {
+      continue;
+    }
+
+    const geoCheck = isCuencaAzuayOrHighImpact(entry.item);
+    if (!geoCheck.accepted) {
+      continue;
+    }
+
+    const summaryPlusMeta = `${entry.item.rawSummary} ${metaPlaces} ${metaKeywords.join(' ')}`;
+    const folded = normalizeForMatch(`${entry.item.title} ${summaryPlusMeta}`);
+    const isUrgent = Boolean(
+      entry.urgent ||
+        isStrictVideoOnlyCrimeStory(entry.item.title, summaryPlusMeta) ||
+        isAustroViolenceBreakingStory(entry.item.title, summaryPlusMeta, entry.item.defaultZone) ||
+        meta?.urgency === 'alta' ||
+        CRITICAL_SAFETY_BREAKING_RE.test(folded)
+    );
+
+    filtered.push({
+      ...entry,
+      urgent: isUrgent,
+      ...(metaKeywords.length > 0 ? { keywords: metaKeywords.slice(0, 6) } : entry.keywords ? { keywords: entry.keywords } : {}),
+    });
+  }
+
+  return filtered.sort((a, b) => Number(Boolean(b.urgent)) - Number(Boolean(a.urgent)) || a.segmentIndex - b.segmentIndex);
+}
 
 function loadState(): WatchState {
   try {
@@ -143,15 +212,18 @@ async function segmentNewscast(
   transcript: TranscriptResult
 ): Promise<z.infer<typeof StorySchema>[]> {
   const llm = createLLMProvider();
-  const system = `Eres editor de mesa de Cholofino Noticias (Cuenca, Ecuador).
+  const system = `Eres editor de mesa de Cholofino Noticias (Cuenca, Azuay, Austro, Ecuador).
 Recibes la transcripción automática con marcas [MM:SS] de un video de un canal de noticias local.
 Tu tarea: dividirla en NOTICIAS INDEPENDIENTES (un noticiero suele traer 5 a 12).
 Para cada bloque devuelve:
-- isNews: false para saludos, publicidad, programación religiosa, promos, horóscopo, entretenimiento sin hecho noticioso.
+- isNews: false para saludos, publicidad, programación religiosa, promos, horóscopo, entretenimiento sin hecho noticioso, o noticias municipales locales exclusivas de otra ciudad (Guayaquil, Quito, Manta) sin impacto directo en Cuenca/Azuay/Austro ni política nacional.
 - title: titular informativo propio (no copies el del canal).
 - summary: 2 a 5 frases con SOLO lo que se dice en ese bloque (quién, qué, dónde, cuándo, cifras). Sin opinar ni inventar.
 - startSec / endSec: segundos donde empieza y termina el bloque.
 - category: actualidad | politica | negocios | deportes | cultura.
+- region: cuenca | azuay | austro | nacional | otra_ciudad.
+- urgency: alta (robos, asaltos, asesinatos, secuestros, abusos, accidentes graves, cierres viales, cortes de agua/luz, operativos DINASED/EMOV) | media | baja.
+- keywords: hasta 6 palabras clave específicas (ej. "barrial blanco", "robo", "molleturo", "etapa").
 - places: lugares mencionados. people: personas nombradas con su cargo si se dice.
 Corrige errores fonéticos obvios de nombres de Cuenca (barrios, parroquias, instituciones) SOLO si estás seguro.
 Responde SOLO JSON: {"stories":[...]}`;
@@ -269,7 +341,7 @@ async function fallbackBlockedClipViaTavily(
     return 0;
   }
 
-  return writeYoutubeInboxItems(repoRoot, [
+  const filtered = filterAndPrioritizeYoutubeStories([
     {
       item,
       videoId: video.videoId,
@@ -277,6 +349,33 @@ async function fallbackBlockedClipViaTavily(
       createdAt: new Date().toISOString(),
     },
   ]);
+  if (filtered.length === 0) return 0;
+
+  return writeYoutubeInboxItems(repoRoot, filtered);
+}
+
+function buildFilteredYoutubeItems(
+  video: YoutubeVideoEntry,
+  stories: z.infer<typeof StorySchema>[],
+  transcript: TranscriptResult,
+  videoIdOverride?: string
+): YoutubeInboxItem[] {
+  const storyMeta = new Map<number, YoutubeStoryMeta>();
+  const rawItems: YoutubeInboxItem[] = stories.map((story, i) => {
+    storyMeta.set(i, {
+      region: story.region,
+      urgency: story.urgency,
+      places: story.places,
+      keywords: story.keywords,
+    });
+    return {
+      item: toRawItem(video, story, transcript),
+      videoId: videoIdOverride || video.videoId,
+      segmentIndex: i,
+      createdAt: new Date().toISOString(),
+    };
+  });
+  return filterAndPrioritizeYoutubeStories(rawItems, storyMeta);
 }
 
 async function main() {
@@ -315,15 +414,15 @@ async function main() {
     console.log(`[yt-watch manual] transcripción ok=${transcript.ok} motor=${transcript.engine} segmentos=${transcript.count} (${Math.round((Date.now() - t0) / 1000)}s) ${transcript.error || ''}`);
     if (!transcript.ok) return;
     const stories = await segmentNewscast(video, transcript);
-    for (const [i, st] of stories.entries()) {
-      console.log(`  ${i + 1}. [${st.startSec}s-${st.endSec}s] ${st.title}\n     ${st.summary.slice(0, 160)}`);
+    const filtered = buildFilteredYoutubeItems(video, stories, transcript, manualId);
+    for (const [i, entry] of filtered.entries()) {
+      console.log(
+        `  ${i + 1}. [urgente=${Boolean(entry.urgent)}] ${entry.item.title}\n     ${entry.item.rawSummary.slice(0, 160)}`
+      );
     }
     if (!dryRun) {
-      const written = writeYoutubeInboxItems(
-        REPO_ROOT,
-        stories.map((story, i) => ({ item: toRawItem(video, story, transcript), videoId: manualId, segmentIndex: i, createdAt: new Date().toISOString() }))
-      );
-      console.log(`[yt-watch manual] ${written} noticias al buzón.`);
+      const written = writeYoutubeInboxItems(REPO_ROOT, filtered);
+      console.log(`[yt-watch manual] ${filtered.length}/${stories.length} filtradas Cuenca/Azuay/Austro, ${written} nuevas al buzón.`);
     }
     return;
   }
@@ -392,22 +491,18 @@ async function main() {
 
     try {
       const stories = await segmentNewscast(video, transcript);
-      const items: YoutubeInboxItem[] = stories
-        .map((story, i) => ({
-          item: toRawItem(video, story, transcript),
-          videoId: video.videoId,
-          segmentIndex: i,
-          createdAt: new Date().toISOString(),
-        }))
+      const filtered = buildFilteredYoutubeItems(video, stories, transcript);
+      const items = filtered
         .filter((x) => !store.isDuplicate(x.item.link, x.item.title, new Date(), x.item.publishedAt, x.item.rawSummary).duplicate)
         .filter((x, i, arr) => arr.findIndex((y) => canonicalizeUrl(y.item.link) === canonicalizeUrl(x.item.link)) === i);
       const written = writeYoutubeInboxItems(REPO_ROOT, items);
+      const urgentCount = items.filter((x) => x.urgent).length;
       st.status = 'done';
       st.engine = transcript.engine;
       st.segments = written;
       st.detectedToInboxSeconds = Math.round((Date.now() - Date.parse(st.firstSeenAt)) / 1000);
       console.log(
-        `[yt-watch] ${video.videoId}: ${stories.length} noticias detectadas, ${written} nuevas al buzón (${transcript.engine}, ${st.detectedToInboxSeconds}s desde que se vio).`
+        `[yt-watch] ${video.videoId}: ${stories.length} bloques -> ${filtered.length} pasaron filtro Cuenca/Azuay/Austro (${urgentCount} urgentes), ${written} nuevas al buzón (${transcript.engine}, ${st.detectedToInboxSeconds}s).`
       );
     } catch (err) {
       st.lastError = `segmentacion: ${(err as Error).message.slice(0, 200)}`;
