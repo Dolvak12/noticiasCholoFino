@@ -7,6 +7,19 @@ cd /app
 # Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:00-00:00 ECT) y silencio nocturno (00:00-06:00 ECT)
 INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7200}"
 QUIET_UNTIL="${QUIET_UNTIL_HOUR:-6}"
+
+# Bloquear formato de video legado ('legacy'): forzar 'editorial' salvo 'remotion' explícito
+if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
+  export VIDEO_ENGINE="editorial"
+fi
+
+# Autocorrección de edge-tts (>=7.4.2) si el contenedor aún corre sobre una imagen previa
+if command -v python3 >/dev/null 2>&1; then
+  if ! python3 -c "import sys; from importlib.metadata import version; v = tuple(int(x) for x in version('edge-tts').split('.')[:3]); sys.exit(0 if v >= (7, 4, 2) else 1)" 2>/dev/null; then
+    echo "[$(date -Iseconds)] Actualizando edge-tts>=7.4.2 y yt-dlp en caliente..."
+    python3 -m pip install --break-system-packages -q -U "edge-tts>=7.4.2" yt-dlp || true
+  fi
+fi
 LAST_DIGEST_DATE=""
 LAST_PULSE_DATE=""
 LAST_YT_SLOT=""
