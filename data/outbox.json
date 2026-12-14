@@ -1806,8 +1806,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T04:55:00.984Z",
-    "lastError": "fb-daily-cap-8/5"
+    "updatedAt": "2026-12-14T11:27:54.296Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1",
