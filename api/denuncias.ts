@@ -57,6 +57,29 @@ function isPointInsideCuenca(lat: number, lng: number): boolean {
   );
 }
 
+const MOBILE_PHONE_RE = /(?:^|[^\d])(?:\+593[\s-]*|0)9\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)/;
+const LANDLINE_AZUAY_RE = /(?:^|[^\d])07[\s-]?\d{3}[\s-]?\d{4}(?!\d)/;
+const CEDULA_RUC_RE = /(?:^|[^\d])\d{10}(?:001)?(?!\d)/;
+const EMAIL_PII_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+
+function detectSensitivePii(text: string): { hasPii: boolean; reasons: string[] } {
+  const clean = text || '';
+  const reasons: string[] = [];
+  if (MOBILE_PHONE_RE.test(clean) || LANDLINE_AZUAY_RE.test(clean)) {
+    reasons.push('número telefónico');
+  }
+  const strippedPhones = clean
+    .replace(/(?:\+593[\s-]*|0)9\d[\s-]?\d{3}[\s-]?\d{4}/g, ' ')
+    .replace(/\b07[\s-]?\d{3}[\s-]?\d{4}\b/g, ' ');
+  if (CEDULA_RUC_RE.test(strippedPhones)) {
+    reasons.push('cédula o RUC');
+  }
+  if (EMAIL_PII_RE.test(clean)) {
+    reasons.push('correo electrónico');
+  }
+  return { hasPii: reasons.length > 0, reasons };
+}
+
 function getSupabaseEnv() {
   const url = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '').trim().replace(/\/$/, '');
   const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
@@ -217,14 +240,27 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   if (req.method === 'GET') {
     try {
+      const rawLimit = Number(Array.isArray(req.query?.limit) ? req.query?.limit[0] : req.query?.limit);
+      const rawOffset = Number(Array.isArray(req.query?.offset) ? req.query?.offset[0] : req.query?.offset);
+      const rawSort = String(
+        (Array.isArray(req.query?.sort) ? req.query?.sort[0] : req.query?.sort) || 'recent'
+      )
+        .trim()
+        .toLowerCase();
+
+      const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(40, Math.round(rawLimit))) : 20;
+      const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.round(rawOffset)) : 0;
+      const orderClause =
+        rawSort === 'confirmed' ? 'confirmations_count.desc,created_at.desc' : 'created_at.desc';
+
       const since24h = encodeURIComponent(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
       const [approvedRes, myRes, confRes, profRes, recentRes] = await Promise.all([
         fetch(
-          `${env.url}/rest/v1/public_cuenca_reports?select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=created_at.desc&limit=80`,
+          `${env.url}/rest/v1/public_cuenca_reports?select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=${orderClause}&limit=${limit + 1}&offset=${offset}`,
           { headers, signal: AbortSignal.timeout(7000) }
         ),
         fetch(
-          `${env.url}/rest/v1/citizen_reports?author_id=eq.${encodeURIComponent(user.id)}&select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=created_at.desc&limit=20`,
+          `${env.url}/rest/v1/citizen_reports?author_id=eq.${encodeURIComponent(user.id)}&select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=created_at.desc&limit=25`,
           { headers, signal: AbortSignal.timeout(7000) }
         ),
         fetch(
@@ -245,8 +281,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         return res.status(502).json({ ok: false, error: 'Error consultando base ciudadana.' });
       }
 
-      const approvedRaw = (await approvedRes.json()) as CitizenReportRow[];
+      const approvedFetched = (await approvedRes.json()) as CitizenReportRow[];
+      const hasMore = approvedFetched.length > limit;
+      const approvedRaw = approvedFetched.slice(0, limit);
+      const nextOffset = hasMore ? offset + limit : null;
+
       const myRaw = (await myRes.json()) as CitizenReportRow[];
+      const myApprovedCount = myRaw.filter((r) => r.status === 'approved').length;
       const confRaw = confRes.ok ? ((await confRes.json()) as Array<{ report_id: string }>) : [];
       const profRaw = profRes.ok
         ? ((await profRes.json()) as Array<{ daily_limit?: number; is_banned?: boolean }>)
@@ -270,6 +311,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         isBanned,
         usedLast24h,
         remainingToday,
+        myApprovedCount,
+        hasMore,
+        nextOffset,
         approvedReports,
         myReports,
         myConfirmedIds: confRaw.map((c) => c.report_id),
@@ -370,6 +414,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(400).json({
       ok: false,
       error: 'Esta sección es exclusiva para el cantón Cuenca. Ubica el marcador dentro de Cuenca.',
+    });
+  }
+  const piiCheck = detectSensitivePii(`${title} ${description}`);
+  if (piiCheck.hasPii) {
+    return res.status(400).json({
+      ok: false,
+      error: `Por privacidad (LOPDP Ecuador), retira ${piiCheck.reasons.join(' / ')} antes de enviar la denuncia.`,
     });
   }
   if (photoPath && !photoPath.startsWith(`${user.id}/`)) {

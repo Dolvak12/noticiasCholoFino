@@ -494,6 +494,10 @@ const breadcrumbSchema =
       <div id="pwaIosGuide" class="hidden mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-2.5 text-[11px] text-[var(--ink-soft)] leading-snug">
         En iPhone/iPad toca <strong>Compartir (↑)</strong> en Safari y luego <strong>“Agregar a pantalla de inicio”</strong>.
       </div>
+
+      <div id="pwaDesktopGuide" class="hidden mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-2.5 text-[11px] text-[var(--ink-soft)] leading-snug">
+        Usa el ícono de <strong>Instalar</strong> en la barra de direcciones o el menú del navegador → <strong>Instalar Cholofino</strong>.
+      </div>
     </div>
 
     <!-- Botón flotante de Facebook Messenger solo en escritorio >=1024px (en móvil vive en la barra inferior y tarjetas sin tapar texto) -->
@@ -620,6 +624,7 @@ const breadcrumbSchema =
         var installBtn = document.getElementById('pwaInstallBtn');
         var nativeActions = document.getElementById('pwaNativeActions');
         var iosGuide = document.getElementById('pwaIosGuide');
+        var desktopGuide = document.getElementById('pwaDesktopGuide');
         var footerInstallBtn = document.getElementById('pwaFooterInstallBtn');
         var dismissBtn = document.getElementById('pwaDismissBtn');
         var dismissKey = 'cholofino.pwa_dismissed_at';
@@ -652,8 +657,27 @@ const breadcrumbSchema =
           if (footerInstallBtn) footerInstallBtn.classList.add('hidden');
         }
 
+        function syncSheetMode() {
+          if (nativeActions) nativeActions.classList.toggle('hidden', !deferredInstallPrompt);
+          if (iosGuide) iosGuide.classList.toggle('hidden', Boolean(deferredInstallPrompt) || !isIosSafari());
+          if (desktopGuide) desktopGuide.classList.toggle('hidden', Boolean(deferredInstallPrompt) || isIosSafari());
+        }
+
+        function openPwaInstallSheet() {
+          if (isStandaloneApp()) return;
+          if (deferredInstallPrompt) {
+            triggerInstallPrompt();
+            return;
+          }
+          syncSheetMode();
+          if (installBar) installBar.classList.remove('hidden');
+        }
+
         function triggerInstallPrompt() {
-          if (!deferredInstallPrompt) return;
+          if (!deferredInstallPrompt) {
+            openPwaInstallSheet();
+            return;
+          }
           deferredInstallPrompt.prompt();
           deferredInstallPrompt.userChoice
             .then(function (choice) {
@@ -667,13 +691,17 @@ const breadcrumbSchema =
             .catch(function () {});
         }
 
-        if (!isStandaloneApp() && isIosSafari() && !isDismissedRecently()) {
-          if (nativeActions) nativeActions.classList.add('hidden');
-          if (iosGuide) iosGuide.classList.remove('hidden');
-          if (installBar) {
-            setTimeout(function () {
-              installBar.classList.remove('hidden');
-            }, 2200);
+        window.cholofinoOpenPwaSheet = openPwaInstallSheet;
+
+        if (!isStandaloneApp()) {
+          if (footerInstallBtn) footerInstallBtn.classList.remove('hidden');
+          if (isIosSafari() && !isDismissedRecently()) {
+            syncSheetMode();
+            if (installBar) {
+              setTimeout(function () {
+                installBar.classList.remove('hidden');
+              }, 2200);
+            }
           }
         }
 
@@ -681,8 +709,7 @@ const breadcrumbSchema =
           if (isStandaloneApp()) return;
           ev.preventDefault();
           deferredInstallPrompt = ev;
-          if (iosGuide) iosGuide.classList.add('hidden');
-          if (nativeActions) nativeActions.classList.remove('hidden');
+          syncSheetMode();
           if (footerInstallBtn) footerInstallBtn.classList.remove('hidden');
           if (installBar && !isDismissedRecently()) {
             installBar.classList.remove('hidden');
@@ -695,7 +722,10 @@ const breadcrumbSchema =
         });
 
         if (installBtn) installBtn.addEventListener('click', triggerInstallPrompt);
-        if (footerInstallBtn) footerInstallBtn.addEventListener('click', triggerInstallPrompt);
+        if (footerInstallBtn) footerInstallBtn.addEventListener('click', openPwaInstallSheet);
+        document.querySelectorAll('[data-open-pwa]').forEach(function (el) {
+          el.addEventListener('click', openPwaInstallSheet);
+        });
 
         if (dismissBtn) {
           dismissBtn.addEventListener('click', function () {

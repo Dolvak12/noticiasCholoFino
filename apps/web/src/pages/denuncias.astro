@@ -3,9 +3,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   CUENCA_BOUNDS,
   CUENCA_CENTER,
+  CUENCA_SECTOR_COORDS,
   CUENCA_SECTORS,
   REPORT_CATEGORIES,
 } from '../lib/cuencaGeo';
+
+const CATEGORY_ICONS: Record<string, string> = {
+  robo_asalto: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M12 8v4m0 4h.01',
+  seguridad_barrio: 'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0',
+  transito_vias: 'M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2m5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  servicios_basicos: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z',
+  emergencia_clima: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z',
+  otro: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+};
 ---
 
 <BaseLayout
@@ -15,215 +25,335 @@ import {
   activeCategory="denuncias"
   noindex={true}
 >
-  <section class="mx-auto max-w-7xl px-3 sm:px-4 py-6 sm:py-8">
-    <!-- Encabezado editorial -->
-    <div class="mb-6 flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+  <style>
+    @keyframes cuencaPulseRing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .cuenca-radar-ring {
+      animation: cuencaPulseRing 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }
+    .cuenca-pin-halo {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #b91c1c;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .cuenca-pin-halo::after {
+      content: '';
+      position: absolute;
+      inset: -7px;
+      border-radius: 9999px;
+      border: 2px solid rgba(239, 68, 68, 0.8);
+      animation: cuencaPulseRing 2s ease-out infinite;
+    }
+  </style>
+
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 py-5 sm:py-8">
+    <!-- Encabezado con perfil vecinal autenticado -->
+    <div class="mb-5 flex flex-col gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <div class="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
-          <span class="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" aria-hidden="true"></span>
-          <span>Solo Cantón Cuenca · Acceso Verificado</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" aria-hidden="true"></span>
+            Solo Cantón Cuenca · Red Vecinal
+          </span>
+          <button
+            type="button"
+            data-open-pwa
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[11px] font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          >
+            <span>📲 Instalar App</span>
+          </button>
         </div>
         <h1 class="font-editorial mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
-          Denuncias y Alertas Vecinales de Cuenca
+          Denuncias y Alertas de Cuenca
         </h1>
-        <p class="mt-1.5 max-w-2xl text-sm text-[var(--ink-soft)] leading-relaxed">
-          Reportes geolocalizados en tiempo real con evidencia fotográfica sin metadatos EXIF y verificación editorial previa antes de salir al mapa.
+        <p class="mt-1 max-w-2xl text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
+          Mapa ciudadano geolocalizado en Cuenca con fotos sin metadatos EXIF, detector anti-duplicados y verificación previa antes de publicar.
         </p>
       </div>
 
-      <div id="denunciasSessionBar" class="hidden flex-wrap items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm">
-        <div class="text-xs">
-          <p id="userEmailLabel" class="font-bold text-[var(--ink)] truncate max-w-[200px]"></p>
-          <p id="userQuotaLabel" class="text-[11px] text-[var(--muted)]"></p>
+      <!-- Barra de perfil vecinal (solo visible tras login) -->
+      <div id="denunciasSessionBar" class="hidden flex-wrap items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm">
+        <div id="userAvatarBadge" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#b91c1c] text-xs font-extrabold text-white">
+          CF
+        </div>
+        <div class="min-w-0 text-xs">
+          <div class="flex items-center gap-1.5">
+            <p id="userEmailLabel" class="font-bold text-[var(--ink)] truncate max-w-[170px]"></p>
+            <span id="colaboradorBadge" class="hidden rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-600 dark:text-amber-300">
+              Colaborador
+            </span>
+          </div>
+          <div class="mt-1 flex items-center gap-2">
+            <div id="quotaBarsContainer" class="flex items-center gap-1" aria-hidden="true">
+              <span class="h-1.5 w-4 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 w-4 rounded-full bg-emerald-500"></span>
+              <span class="h-1.5 w-4 rounded-full bg-emerald-500"></span>
+            </div>
+            <p id="userQuotaLabel" class="text-[11px] font-semibold text-[var(--muted)]"></p>
+          </div>
         </div>
         <button
           type="button"
           id="logoutBtn"
-          class="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--ink-soft)] hover:border-red-500 hover:text-[var(--accent)] transition-colors cursor-pointer"
+          class="ml-auto rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--ink-soft)] hover:border-red-500 hover:text-[var(--accent)] transition-colors cursor-pointer"
         >
-          Cerrar sesión
+          Salir
         </button>
       </div>
     </div>
 
-    <!-- Estado cargando sesión -->
-    <div id="denunciasLoading" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm">
-      <p class="text-sm font-semibold text-[var(--ink-soft)]">Verificando tu sesión vecinal...</p>
+    <!-- Estado inicial verificando sesión -->
+    <div id="denunciasLoading" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-10 text-center shadow-sm">
+      <div class="mx-auto h-7 w-7 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin"></div>
+      <p class="mt-3 text-sm font-semibold text-[var(--ink-soft)]">Verificando tu sesión vecinal en Cuenca...</p>
     </div>
 
-    <!-- Puerta de acceso obligatoria (el mapa NO carga sin login) -->
-    <div id="denunciasAuthGate" class="hidden grid gap-6 lg:grid-cols-12 items-start">
-      <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[#0b1120] p-6 sm:p-8 text-slate-100 shadow-lg">
-        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-red-400">
-          Protección vecinal · Cero spam
-        </p>
-        <h2 class="font-editorial mt-2 text-2xl sm:text-3xl font-extrabold leading-tight text-white">
-          Inicia sesión para ver el mapa interactivo de Cuenca y enviar reportes con foto
-        </h2>
-        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-          Para proteger la privacidad de los barrios y evitar alertas falsas desde otras ciudades, el mapa geolocalizado de denuncias está reservado exclusivamente para cuentas verificadas en Cuenca.
-        </p>
-
-        <div class="mt-6 grid gap-3 sm:grid-cols-2 text-xs">
-          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
-            <p class="font-bold text-white">1. Geocerca estricta Cuenca</p>
-            <p class="mt-1 text-slate-400">Solo se aceptan coordenadas GPS dentro del cantón Cuenca y sus parroquias.</p>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
-            <p class="font-bold text-white">2. Revisión antes de publicar</p>
-            <p class="mt-1 text-slate-400">Cada denuncia pasa a cola de verificación; no publicamos acusaciones ni datos de menores.</p>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
-            <p class="font-bold text-white">3. Cámara segura sin EXIF</p>
-            <p class="mt-1 text-slate-400">Tu foto se comprime en el teléfono, borra metadatos y bloquea fotos repetidas.</p>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
-            <p class="font-bold text-white">4. Cuota justa (3 al día)</p>
-            <p class="mt-1 text-slate-400">Límite de 3 reportes cada 24 horas por cuenta + confirmación vecinal "+1".</p>
-          </div>
-        </div>
+    <!-- =========================================================
+         PUERTA DE ACCESO OBLIGATORIA (SIN DATOS NI MAPA EXPUESTOS)
+         ========================================================= -->
+    <div id="denunciasAuthGate" class="hidden relative overflow-hidden rounded-3xl border border-slate-800 bg-[#090f1d] shadow-2xl">
+      <!-- Fondo topográfico estilizado de Cuenca difuminado (100% decorativo, cero coordenadas reales) -->
+      <div class="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
+        <svg class="h-full w-full" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="cuencaGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            </pattern>
+            <radialGradient id="glowRed" cx="35%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="rgba(185,28,28,0.28)" />
+              <stop offset="100%" stop-color="rgba(9,15,29,0)" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="700" fill="url(#cuencaGrid)" />
+          <rect width="1200" height="700" fill="url(#glowRed)" />
+          <!-- Ríos estilizados de Cuenca (Tomebamba, Yanuncay, Tarqui, Machángara) -->
+          <path d="M -30 220 Q 260 280, 560 230 T 1240 290" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="4" />
+          <path d="M -20 440 Q 320 390, 650 470 T 1230 390" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="3" />
+          <path d="M 180 -20 Q 250 180, 390 360 T 520 720" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="2.5" />
+          <!-- Pulsos ambientales decorativos -->
+          <circle cx="290" cy="255" r="9" fill="#ef4444" opacity="0.8" />
+          <circle cx="290" cy="255" r="24" fill="none" stroke="#ef4444" stroke-width="2" class="cuenca-radar-ring" />
+          <circle cx="480" cy="430" r="8" fill="#f59e0b" opacity="0.75" />
+          <circle cx="195" cy="410" r="7" fill="#3b82f6" opacity="0.75" />
+        </svg>
+        <div class="absolute inset-0 backdrop-blur-[2px] bg-gradient-to-br from-[#090f1d]/70 via-[#090f1d]/60 to-[#090f1d]/90"></div>
       </div>
 
-      <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 shadow-lg">
-        <div class="flex items-center gap-2 border-b border-[var(--border)] pb-3 mb-4">
-          <button
-            type="button"
-            data-auth-tab="magic"
-            class="flex-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-bold text-white cursor-pointer"
-          >
-            Acceso en 1 clic (Correo)
-          </button>
-          <button
-            type="button"
-            data-auth-tab="password"
-            class="flex-1 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            Con contraseña
-          </button>
+      <div class="relative z-10 grid gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:p-10 items-center">
+        <div class="lg:col-span-7 text-slate-100">
+          <div class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-red-400">
+            <span class="h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
+            Comunidad Verificada · Cuenca
+          </div>
+          <h2 class="font-editorial mt-3 text-3xl sm:text-4xl font-extrabold leading-[1.12] text-white">
+            Reporta lo que pasa en tu barrio y consulta el mapa vecinal de Cuenca
+          </h2>
+          <p class="mt-3 max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+            Para evitar alertas falsas de cuentas anónimas fuera de la ciudad, el mapa en vivo y el envío de evidencia fotográfica se desbloquean al instante con tu correo.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+            <span class="rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-slate-200">📍 Solo cantón Cuenca</span>
+            <span class="rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-slate-200">🛡️ Revisión editorial previa</span>
+            <span class="rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-slate-200">📷 Fotos limpias sin EXIF</span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-2.5 max-w-md text-center">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
+              <p class="text-lg font-extrabold text-white">250m</p>
+              <p class="text-[10px] text-slate-400">Anti-duplicado cercano</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
+              <p class="text-lg font-extrabold text-white">3 / día</p>
+              <p class="text-[10px] text-slate-400">Cuota justa por vecino</p>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
+              <p class="text-lg font-extrabold text-white">100%</p>
+              <p class="text-[10px] text-slate-400">Sin teléfonos ni cédulas</p>
+            </div>
+          </div>
         </div>
 
-        <p id="authConfigNotice" class="hidden mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-700 dark:text-amber-300">
-          Servicio de cuentas en configuración. Intenta nuevamente en unos minutos.
-        </p>
+        <!-- Tarjeta de Login limpia -->
+        <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-2xl">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">Entra en 10 segundos</p>
+          <h3 class="font-editorial mt-0.5 text-xl font-extrabold text-[var(--ink)]">Acceder a Denuncias Cuenca</h3>
 
-        <div id="authFeedback" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
-
-        <!-- Tab 1: Magic Link -->
-        <form id="magicAuthForm" class="space-y-4">
-          <div>
-            <label for="magicEmail" class="block text-xs font-bold text-[var(--ink)]">
-              Tu correo electrónico
-            </label>
-            <input
-              id="magicEmail"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="vecino@cuenca.ec"
-              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-            />
-          </div>
-          <button
-            type="submit"
-            id="magicSubmitBtn"
-            class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white hover:opacity-95 transition-opacity shadow-sm cursor-pointer"
-          >
-            Enviar enlace de acceso instantáneo
-          </button>
-          <p class="text-[11px] text-[var(--muted)] leading-snug">
-            Te enviamos un enlace seguro a tu correo sin tener que recordar contraseñas. Ábrelo y entrarás directo al mapa de Cuenca.
-          </p>
-        </form>
-
-        <!-- Tab 2: Email + Contraseña -->
-        <form id="passwordAuthForm" class="hidden space-y-3.5">
-          <div>
-            <label for="pwdEmail" class="block text-xs font-bold text-[var(--ink)]">Correo</label>
-            <input
-              id="pwdEmail"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="vecino@cuenca.ec"
-              class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-            />
-          </div>
-          <div>
-            <label for="pwdSecret" class="block text-xs font-bold text-[var(--ink)]">Contraseña (mín. 6 caracteres)</label>
-            <input
-              id="pwdSecret"
-              type="password"
-              required
-              minlength="6"
-              autocomplete="current-password"
-              placeholder="••••••••"
-              class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-            />
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
+          <div class="mt-4 flex items-center gap-1.5 rounded-xl bg-[var(--bg)] p-1 border border-[var(--border)]">
             <button
-              type="submit"
-              data-pwd-mode="signin"
-              class="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-extrabold text-white hover:opacity-95 cursor-pointer"
+              type="button"
+              data-auth-tab="magic"
+              class="flex-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-bold text-white shadow-sm cursor-pointer transition-colors"
             >
-              Iniciar sesión
+              Enlace en 1 clic
             </button>
             <button
               type="button"
-              id="pwdSignupBtn"
-              class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
+              data-auth-tab="password"
+              class="flex-1 rounded-lg px-3 py-2 text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer transition-colors"
             >
-              Crear cuenta
+              Con contraseña
             </button>
           </div>
-        </form>
+
+          <p id="authConfigNotice" class="hidden mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-700 dark:text-amber-300">
+            Servicio de cuentas en mantenimiento breve. Intenta nuevamente en unos minutos.
+          </p>
+
+          <div id="authFeedback" class="hidden mt-4 rounded-xl p-3 text-xs font-semibold"></div>
+
+          <form id="magicAuthForm" class="mt-4 space-y-3.5">
+            <div>
+              <label for="magicEmail" class="block text-xs font-bold text-[var(--ink)]">
+                Tu correo electrónico
+              </label>
+              <input
+                id="magicEmail"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="vecino@cuenca.ec"
+                class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              id="magicSubmitBtn"
+              class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white hover:opacity-95 transition-opacity shadow-md cursor-pointer"
+            >
+              Enviar enlace mágico a mi correo →
+            </button>
+            <p class="text-[11px] text-[var(--muted)] leading-snug">
+              Sin contraseñas que recordar. Te llega un botón a tu correo, lo tocas y entras directo al mapa de Cuenca.
+            </p>
+          </form>
+
+          <form id="passwordAuthForm" class="hidden mt-4 space-y-3.5">
+            <div>
+              <label for="pwdEmail" class="block text-xs font-bold text-[var(--ink)]">Correo</label>
+              <input
+                id="pwdEmail"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="vecino@cuenca.ec"
+                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="pwdSecret" class="block text-xs font-bold text-[var(--ink)]">Contraseña (mín. 6 caracteres)</label>
+              <input
+                id="pwdSecret"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="submit"
+                class="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-extrabold text-white hover:opacity-95 cursor-pointer"
+              >
+                Iniciar sesión
+              </button>
+              <button
+                type="button"
+                id="pwdSignupBtn"
+                class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                Crear cuenta
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
 
-    <!-- Aplicación completa (solo visible con sesión autenticada) -->
+    <!-- =========================================================
+         APLICACIÓN COMPLETA (SOLO VISIBLE CON SESIÓN ACTIVA)
+         ========================================================= -->
     <div id="denunciasApp" class="hidden grid gap-6 lg:grid-cols-12 items-start">
-      <!-- Mapa y Feed (7 cols) -->
+      <!-- Columna izquierda: Mapa interactivo Cuenca + Feed (7 cols) -->
       <div class="lg:col-span-7 space-y-5">
         <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-md">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
             <div>
-              <h2 class="text-sm font-extrabold text-[var(--ink)]">Mapa Vecinal — Cantón Cuenca</h2>
-              <p class="text-[11px] text-[var(--muted)]">Toca el mapa o usa tu GPS para fijar el punto exacto del reporte.</p>
+              <h2 class="text-sm font-extrabold text-[var(--ink)]">Mapa en vivo — Cantón Cuenca</h2>
+              <p class="text-[11px] text-[var(--muted)]">Toca el mapa o mueve el pin rojo para fijar el punto exacto.</p>
             </div>
-            <button
-              type="button"
-              id="useGpsBtn"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-[#0b1120] px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors cursor-pointer"
-            >
-              <span>📍 Mi ubicación GPS</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="toggleMapLayerBtn"
+                class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                🛰️ Satélite
+              </button>
+              <button
+                type="button"
+                id="useGpsBtn"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-[#0b1120] px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                📍 Mi GPS
+              </button>
+            </div>
           </div>
 
-          <div id="cuencaLeafletMap" class="h-[340px] sm:h-[420px] w-full bg-slate-900 z-10"></div>
+          <div id="cuencaLeafletMap" class="h-[330px] sm:h-[430px] w-full bg-slate-900 z-10"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs">
             <span id="selectedCoordsLabel" class="font-semibold text-[var(--ink-soft)]">
-              Punto en mapa: Parque Calderón (-2.8974, -79.0045)
+              Punto: Parque Calderón (-2.8974, -79.0045)
             </span>
-            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
               Geocerca Cuenca activa
             </span>
           </div>
         </div>
 
-        <!-- Filtros + Feed verificado -->
+        <!-- Feed verificado con filtros, ordenamiento y paginación real -->
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="font-editorial text-lg font-extrabold text-[var(--ink)]">
-              Alertas verificadas en Cuenca
-            </h2>
-            <button
-              type="button"
-              id="refreshReportsBtn"
-              class="text-xs font-bold text-[var(--accent)] hover:underline cursor-pointer"
-            >
-              Actualizar
-            </button>
+            <div>
+              <h2 class="font-editorial text-lg font-extrabold text-[var(--ink)]">
+                Alertas verificadas en Cuenca
+              </h2>
+              <p id="liveSyncLabel" class="text-[11px] text-[var(--muted)]">Sincronizado con redacción</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-sort-mode="recent"
+                class="rounded-lg bg-[#0b1120] px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+              >
+                Recientes
+              </button>
+              <button
+                type="button"
+                data-sort-mode="confirmed"
+                class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-soft)] cursor-pointer"
+              >
+                Más confirmados
+              </button>
+              <button
+                type="button"
+                data-sort-mode="nearby"
+                class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-soft)] cursor-pointer"
+              >
+                Cerca de mí
+              </button>
+            </div>
           </div>
 
           <div id="categoryFilterRow" class="flex flex-wrap gap-1.5 mb-4">
@@ -247,155 +377,288 @@ import {
 
           <div id="approvedReportsList" class="space-y-3"></div>
 
+          <div id="loadMoreWrapper" class="hidden mt-4 text-center">
+            <button
+              type="button"
+              id="loadMoreReportsBtn"
+              class="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            >
+              Cargar más reportes de Cuenca
+            </button>
+          </div>
+
+          <!-- Mis reportes enviados + línea de estado -->
           <div id="myReportsWrapper" class="mt-6 hidden border-t border-[var(--border)] pt-4">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] mb-2.5">
-              Tus reportes enviados (estado de revisión)
+              Tus reportes enviados (estado en tiempo real)
             </h3>
             <div id="myReportsList" class="space-y-2.5"></div>
           </div>
         </div>
       </div>
 
-      <!-- Formulario de nueva denuncia (5 cols) -->
-      <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-md lg:sticky lg:top-24">
-        <div class="flex items-center justify-between gap-2 mb-4">
+      <!-- Columna derecha: Asistente rápido en 3 pasos (5 cols) -->
+      <div id="wizardContainer" class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-md lg:sticky lg:top-24">
+        <div class="flex items-center justify-between gap-2 mb-3">
           <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
-            Nueva Denuncia Vecinal
+            Reportar en 3 pasos
           </h2>
-          <span class="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent)]">
-            Paso rápido
+          <span id="wizardStepPill" class="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--accent)]">
+            Paso 1 de 3
           </span>
+        </div>
+
+        <!-- Barra de progreso de 3 pasos -->
+        <div class="mb-4 grid grid-cols-3 gap-1.5">
+          <button type="button" data-goto-step="1" class="text-left cursor-pointer">
+            <div id="stepBar1" class="h-1.5 rounded-full bg-[var(--accent)]"></div>
+            <span class="mt-1 block text-[10px] font-bold text-[var(--ink)]">1. Qué pasó</span>
+          </button>
+          <button type="button" data-goto-step="2" class="text-left cursor-pointer">
+            <div id="stepBar2" class="h-1.5 rounded-full bg-[var(--border)]"></div>
+            <span class="mt-1 block text-[10px] font-bold text-[var(--muted)]">2. Lugar y foto</span>
+          </button>
+          <button type="button" data-goto-step="3" class="text-left cursor-pointer">
+            <div id="stepBar3" class="h-1.5 rounded-full bg-[var(--border)]"></div>
+            <span class="mt-1 block text-[10px] font-bold text-[var(--muted)]">3. Enviar</span>
+          </button>
         </div>
 
         <div id="reportSubmitFeedback" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
 
+        <!-- Tarjeta post-envío -->
+        <div id="reportSuccessCard" class="hidden mb-4 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4 text-xs">
+          <p class="font-extrabold text-emerald-700 dark:text-emerald-300 text-sm">¡Reporte recibido!</p>
+          <p class="mt-1 text-[var(--ink-soft)]">Quedó en revisión editorial para confirmar que no contiene datos privados y pertenece a Cuenca.</p>
+          <div class="mt-3 flex items-center justify-between text-[10px] font-extrabold uppercase">
+            <span class="text-emerald-600 dark:text-emerald-400">✓ Recibido</span>
+            <span class="text-amber-600 dark:text-amber-400">● En revisión</span>
+            <span class="text-[var(--muted)]">○ En mapa</span>
+          </div>
+        </div>
+
         <form id="newReportForm" class="space-y-4">
-          <!-- Categoría -->
-          <div>
-            <span class="block text-xs font-bold text-[var(--ink)] mb-1.5">1. ¿Qué está pasando?</span>
-            <div class="grid grid-cols-2 gap-2" id="categoryPickerGrid">
+          <input type="hidden" id="reportCategoryInput" value="robo_asalto" />
+
+          <!-- PASO 1: Categoría táctil -->
+          <div id="wizardStep1" class="space-y-3">
+            <p class="text-xs font-bold text-[var(--ink-soft)]">Toca la situación que estás viendo en Cuenca:</p>
+            <div class="grid grid-cols-2 gap-2.5" id="categoryPickerGrid">
               {REPORT_CATEGORIES.map((cat, idx) => (
                 <button
                   type="button"
                   data-pick-cat={cat.id}
-                  data-cat-color={cat.color}
                   class:list={[
-                    'rounded-xl border px-2.5 py-2 text-left text-xs font-bold transition-all cursor-pointer',
+                    'flex flex-col items-start gap-1.5 rounded-2xl border p-3 text-left transition-all cursor-pointer',
                     idx === 0
                       ? 'border-[var(--accent)] bg-red-500/10 text-[var(--ink)] ring-1 ring-[var(--accent)]'
                       : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-soft)] hover:border-[var(--ink-soft)]',
                   ]}
                 >
-                  <span class="inline-block h-2 w-2 rounded-full mr-1.5" style={`background:${cat.color}`}></span>
-                  {cat.label}
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white" style={`background:${cat.color}`}>
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} />
+                    </svg>
+                  </span>
+                  <span class="text-xs font-extrabold leading-tight">{cat.label}</span>
+                  <span class="text-[10px] text-[var(--muted)] leading-snug line-clamp-2">{cat.description}</span>
                 </button>
               ))}
             </div>
-            <input type="hidden" id="reportCategoryInput" value="robo_asalto" />
-          </div>
-
-          <!-- Sector -->
-          <div>
-            <label for="reportSectorSelect" class="block text-xs font-bold text-[var(--ink)]">
-              2. Sector o parroquia en Cuenca
-            </label>
-            <select
-              id="reportSectorSelect"
-              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            <button
+              type="button"
+              id="wizardNext1Btn"
+              class="w-full rounded-xl bg-[#0b1120] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-slate-800 cursor-pointer"
             >
-              {CUENCA_SECTORS.map((sec) => (
-                <option value={sec}>{sec}</option>
-              ))}
-            </select>
+              Continuar a Ubicación y Foto →
+            </button>
           </div>
 
-          <!-- Titular y descripción -->
-          <div>
-            <label for="reportTitleInput" class="block text-xs font-bold text-[var(--ink)]">
-              3. Titular breve (8–140 caracteres)
-            </label>
-            <input
-              id="reportTitleInput"
-              type="text"
-              required
-              minlength="8"
-              maxlength="140"
-              placeholder="Ej. Poste apagado y asalto en calle Larga"
-              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-            />
-          </div>
+          <!-- PASO 2: Sector + GPS + Cámara + Detector anti-duplicados <250m -->
+          <div id="wizardStep2" class="hidden space-y-4">
+            <div>
+              <label for="reportSectorSelect" class="block text-xs font-bold text-[var(--ink)]">
+                Parroquia o sector de Cuenca (mueve el mapa automáticamente)
+              </label>
+              <select
+                id="reportSectorSelect"
+                class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              >
+                {CUENCA_SECTORS.map((sec) => (
+                  <option value={sec}>{sec}</option>
+                ))}
+              </select>
+            </div>
 
-          <div>
-            <label for="reportDescInput" class="block text-xs font-bold text-[var(--ink)]">
-              Detalle (hora, referencia, qué ocurrió)
-            </label>
-            <textarea
-              id="reportDescInput"
-              rows="3"
-              required
-              minlength="15"
-              maxlength="1200"
-              placeholder="Indica hora aproximada y puntos de referencia sin publicar nombres de menores ni teléfonos personales."
-              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
-            ></textarea>
-          </div>
-
-          <!-- Evidencia fotográfica -->
-          <div>
-            <label for="reportPhotoInput" class="block text-xs font-bold text-[var(--ink)] mb-1.5">
-              4. Foto de evidencia (cámara o galería, opcional)
-            </label>
-            <label
-              for="reportPhotoInput"
-              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <span>📷 Tomar foto o elegir imagen (se limpian metadatos EXIF)</span>
-            </label>
-            <input
-              id="reportPhotoInput"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/*"
-              capture="environment"
-              class="sr-only"
-            />
-            <div id="photoPreviewBox" class="mt-2 hidden relative overflow-hidden rounded-xl border border-[var(--border)]">
-              <img id="photoPreviewImg" alt="Vista previa de evidencia" class="max-h-44 w-full object-cover" />
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0 text-[11px]">
+                <p class="font-bold text-[var(--ink)]">Ubicación fijada en mapa</p>
+                <p id="wizardCoordsReadout" class="text-[var(--muted)] truncate">Centro Histórico (-2.8974, -79.0045)</p>
+              </div>
               <button
                 type="button"
-                id="clearPhotoBtn"
-                class="absolute top-2 right-2 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                id="wizardGpsBtn"
+                class="shrink-0 rounded-lg bg-[#0b1120] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 cursor-pointer"
               >
-                Quitar
+                📍 Usar GPS
+              </button>
+            </div>
+
+            <!-- Detector de posibles duplicados <250m -->
+            <div id="nearbyDuplicateBanner" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
+              <p class="font-extrabold text-amber-700 dark:text-amber-300">⚠️ Ya existe un reporte cercano similar (&lt; 250 m)</p>
+              <p id="nearbyDupTitle" class="mt-1 font-semibold text-[var(--ink)]"></p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  id="confirmNearbyDupBtn"
+                  class="rounded-lg bg-amber-600 px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-amber-700 cursor-pointer"
+                >
+                  Confirmar este (+1) sin duplicar
+                </button>
+                <button
+                  type="button"
+                  id="dismissNearbyDupBtn"
+                  class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--ink-soft)] cursor-pointer"
+                >
+                  Es otro hecho distinto
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="reportPhotoInput" class="block text-xs font-bold text-[var(--ink)] mb-1.5">
+                Foto de evidencia (opcional · se quitan metadatos EXIF)
+              </label>
+              <label
+                for="reportPhotoInput"
+                class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                <span>📷 Tomar foto con cámara o elegir imagen</span>
+              </label>
+              <input
+                id="reportPhotoInput"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/*"
+                capture="environment"
+                class="sr-only"
+              />
+              <div id="photoPreviewBox" class="mt-2 hidden relative overflow-hidden rounded-xl border border-[var(--border)]">
+                <img id="photoPreviewImg" alt="Vista previa de evidencia" class="max-h-40 w-full object-cover" />
+                <button
+                  type="button"
+                  id="clearPhotoBtn"
+                  class="absolute top-2 right-2 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+                >
+                  Quitar
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                data-goto-step="1"
+                class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-bold text-[var(--ink-soft)] cursor-pointer"
+              >
+                ← Atrás
+              </button>
+              <button
+                type="button"
+                id="wizardNext2Btn"
+                class="rounded-xl bg-[#0b1120] px-3 py-2.5 text-xs font-extrabold text-white hover:bg-slate-800 cursor-pointer"
+              >
+                Escribir detalle →
               </button>
             </div>
           </div>
 
-          <button
-            type="submit"
-            id="submitReportBtn"
-            class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer"
-          >
-            Enviar denuncia a verificación
-          </button>
-          <p class="text-[11px] text-[var(--muted)] text-center">
-            Al enviar confirmas que ocurrió dentro del cantón Cuenca y aceptas moderación editorial.
-          </p>
+          <!-- PASO 3: Titular + Detalle + Guardia anti-PII -->
+          <div id="wizardStep3" class="hidden space-y-3.5">
+            <div>
+              <label for="reportTitleInput" class="block text-xs font-bold text-[var(--ink)]">
+                Titular breve (8–140 caracteres)
+              </label>
+              <input
+                id="reportTitleInput"
+                type="text"
+                required
+                minlength="8"
+                maxlength="140"
+                placeholder="Ej. Poste apagado y asalto cerca de parque en Miraflores"
+                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="reportDescInput" class="block text-xs font-bold text-[var(--ink)]">
+                Detalle (hora, referencia exacta, qué sucedió)
+              </label>
+              <textarea
+                id="reportDescInput"
+                rows="3"
+                required
+                minlength="15"
+                maxlength="1200"
+                placeholder="Indica hora aproximada y esquina o referencia sin poner teléfonos, cédulas ni nombres de menores."
+                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div id="livePiiWarning" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs font-semibold text-red-700 dark:text-red-300"></div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button
+                type="button"
+                data-goto-step="2"
+                class="col-span-1 rounded-xl border border-[var(--border)] px-3 py-3 text-xs font-bold text-[var(--ink-soft)] cursor-pointer"
+              >
+                ← Atrás
+              </button>
+              <button
+                type="submit"
+                id="submitReportBtn"
+                class="col-span-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+              >
+                Enviar a verificación
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </div>
+
+    <!-- Botón flotante rápido en móvil (solo visible tras login) -->
+    <button
+      type="button"
+      id="mobileFloatingReportBtn"
+      class="hidden lg:hidden fixed bottom-20 right-4 z-30 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-3 text-xs font-extrabold text-white shadow-xl cursor-pointer"
+    >
+      <span>＋ Reportar en Cuenca</span>
+    </button>
   </section>
 
   <script
     id="cuencaGeoConfig"
     type="application/json"
-    set:html={JSON.stringify({ bounds: CUENCA_BOUNDS, center: CUENCA_CENTER, categories: REPORT_CATEGORIES }).replace(/</g, '\\u003c')}
+    set:html={JSON.stringify({
+      bounds: CUENCA_BOUNDS,
+      center: CUENCA_CENTER,
+      sectors: CUENCA_SECTOR_COORDS,
+      categories: REPORT_CATEGORIES,
+    }).replace(/</g, '\\u003c')}
   />
 
   <script>
     import L from 'leaflet';
     import 'leaflet/dist/leaflet.css';
     import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabaseClient';
-    import { isPointInsideCuenca } from '../lib/cuencaGeo';
+    import {
+      detectSensitivePii,
+      findNearbySimilarReports,
+      haversineMeters,
+      isPointInsideCuenca,
+    } from '../lib/cuencaGeo';
 
     type ReportItem = {
       id: string;
@@ -412,7 +675,9 @@ import {
     };
 
     const configEl = document.getElementById('cuencaGeoConfig');
-    const geoConfig = configEl ? JSON.parse(configEl.textContent || '{}') : { bounds: {}, center: { lat: -2.8974, lng: -79.0045 }, categories: [] };
+    const geoConfig = configEl
+      ? JSON.parse(configEl.textContent || '{}')
+      : { bounds: {}, center: { lat: -2.8974, lng: -79.0045 }, sectors: {}, categories: [] };
     const catMap = new Map<string, { label: string; shortLabel: string; color: string }>(
       (geoConfig.categories || []).map((c: any) => [c.id, c])
     );
@@ -421,8 +686,7 @@ import {
     const authGateEl = document.getElementById('denunciasAuthGate');
     const appEl = document.getElementById('denunciasApp');
     const sessionBarEl = document.getElementById('denunciasSessionBar');
-    const userEmailEl = document.getElementById('userEmailLabel');
-    const userQuotaEl = document.getElementById('userQuotaLabel');
+    const floatingReportBtn = document.getElementById('mobileFloatingReportBtn');
     const authFeedbackEl = document.getElementById('authFeedback');
     const authConfigNoticeEl = document.getElementById('authConfigNotice');
     const reportFeedbackEl = document.getElementById('reportSubmitFeedback');
@@ -430,14 +694,21 @@ import {
     const supabase = getSupabaseClient();
     let currentAccessToken = '';
     let currentUserId = '';
+    let currentStep = 1;
     let selectedLat = geoConfig.center?.lat ?? -2.8974;
     let selectedLng = geoConfig.center?.lng ?? -79.0045;
     let activeCategoryFilter = 'all';
+    let activeSortMode: 'recent' | 'confirmed' | 'nearby' = 'recent';
+    let isSatelliteLayer = false;
     let cachedApprovedReports: ReportItem[] = [];
     let cachedMyReports: ReportItem[] = [];
     let myConfirmedSet = new Set<string>();
+    let nextOffset: number | null = null;
+    let ignoredDupReportId = '';
+    let refreshTimer: number | null = null;
 
     let leafletMap: L.Map | null = null;
+    let activeBaseLayer: L.TileLayer | null = null;
     let selectedPinMarker: L.Marker | null = null;
     let approvedMarkersLayer: L.LayerGroup | null = null;
 
@@ -447,12 +718,20 @@ import {
     function showFeedback(el: HTMLElement | null, msg: string, isError: boolean) {
       if (!el) return;
       el.textContent = msg;
-      el.classList.remove('hidden', 'bg-red-500/10', 'text-red-700', 'dark:text-red-300', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
-      if (isError) {
-        el.classList.add('bg-red-500/10', 'text-red-700', 'dark:text-red-300');
-      } else {
-        el.classList.add('bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
-      }
+      el.classList.remove(
+        'hidden',
+        'bg-red-500/10',
+        'text-red-700',
+        'dark:text-red-300',
+        'bg-emerald-500/10',
+        'text-emerald-700',
+        'dark:text-emerald-300'
+      );
+      el.classList.add(
+        isError ? 'bg-red-500/10' : 'bg-emerald-500/10',
+        isError ? 'text-red-700' : 'text-emerald-700',
+        isError ? 'dark:text-red-300' : 'dark:text-emerald-300'
+      );
     }
 
     function escapeHtml(text: string): string {
@@ -462,6 +741,74 @@ import {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function goToWizardStep(step: 1 | 2 | 3) {
+      currentStep = step;
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`wizardStep${n}`)?.classList.toggle('hidden', n !== step);
+        const bar = document.getElementById(`stepBar${n}`);
+        if (bar) {
+          bar.classList.toggle('bg-[var(--accent)]', n <= step);
+          bar.classList.toggle('bg-[var(--border)]', n > step);
+        }
+      });
+      const pill = document.getElementById('wizardStepPill');
+      if (pill) pill.textContent = `Paso ${step} de 3`;
+      if (step === 2) checkNearbyDuplicates();
+    }
+
+    function syncTileLayer() {
+      if (!leafletMap) return;
+      if (activeBaseLayer) {
+        leafletMap.removeLayer(activeBaseLayer);
+      }
+      if (isSatelliteLayer) {
+        activeBaseLayer = L.tileLayer(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+          { attribution: '&copy; Esri · Cuenca', maxZoom: 18 }
+        ).addTo(leafletMap);
+      } else {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const styleSlug = isDark ? 'dark_all' : 'rastertiles/voyager';
+        activeBaseLayer = L.tileLayer(
+          `https://{s}.basemaps.cartocdn.com/${styleSlug}/{z}/{x}/{y}{r}.png`,
+          { attribution: '&copy; OpenStreetMap &copy; CARTO · Cuenca', maxZoom: 19 }
+        ).addTo(leafletMap);
+      }
+    }
+
+    function updateCoordsReadouts(prefix: string) {
+      const coordsText = `${prefix} (${selectedLat.toFixed(4)}, ${selectedLng.toFixed(4)})`;
+      const el1 = document.getElementById('selectedCoordsLabel');
+      const el2 = document.getElementById('wizardCoordsReadout');
+      if (el1) el1.textContent = coordsText;
+      if (el2) el2.textContent = coordsText;
+    }
+
+    function checkNearbyDuplicates() {
+      const banner = document.getElementById('nearbyDuplicateBanner');
+      const titleEl = document.getElementById('nearbyDupTitle');
+      const confirmBtn = document.getElementById('confirmNearbyDupBtn');
+      if (!banner || !titleEl || !confirmBtn) return;
+
+      const selectedCat = (document.getElementById('reportCategoryInput') as HTMLInputElement | null)?.value || '';
+      const matches = findNearbySimilarReports(cachedApprovedReports, {
+        category: selectedCat,
+        lat: selectedLat,
+        lng: selectedLng,
+      }).filter((m) => m.id !== ignoredDupReportId);
+
+      if (matches.length === 0) {
+        banner.classList.add('hidden');
+        confirmBtn.removeAttribute('data-dup-id');
+        return;
+      }
+
+      const nearest = matches[0]!;
+      titleEl.textContent = `"${nearest.title}" (${nearest.parish_or_sector}, a ${nearest.distanceMeters} m)`;
+      confirmBtn.setAttribute('data-dup-id', nearest.id);
+      banner.classList.remove('hidden');
     }
 
     function initMapIfNeeded() {
@@ -484,18 +831,14 @@ import {
         maxBoundsViscosity: 0.92,
       });
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap Cuenca',
-        maxZoom: 18,
-      }).addTo(leafletMap);
-
+      syncTileLayer();
       approvedMarkersLayer = L.layerGroup().addTo(leafletMap);
 
       const pinIcon = L.divIcon({
-        className: 'cholofino-pin-icon',
-        html: '<div style="width:22px;height:22px;border-radius:9999px;background:#b91c1c;border:3px solid #ffffff;box-shadow:0 3px 10px rgba(0,0,0,0.45);"></div>',
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
+        className: 'cholofino-pin-wrap',
+        html: '<div class="cuenca-pin-halo"></div>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
       });
 
       selectedPinMarker = L.marker([selectedLat, selectedLng], {
@@ -503,35 +846,49 @@ import {
         icon: pinIcon,
       }).addTo(leafletMap);
 
-      const updatePin = (lat: number, lng: number, sourceLabel: string) => {
+      const updatePin = (lat: number, lng: number, label: string) => {
         if (!isPointInsideCuenca(lat, lng)) {
-          showFeedback(reportFeedbackEl, 'Ese punto está fuera del cantón Cuenca. Ubica el marcador dentro de Cuenca.', true);
+          showFeedback(reportFeedbackEl, 'Ese punto está fuera del cantón Cuenca.', true);
           selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
           return;
         }
         selectedLat = Number(lat.toFixed(6));
         selectedLng = Number(lng.toFixed(6));
         selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
-        const coordsLabel = document.getElementById('selectedCoordsLabel');
-        if (coordsLabel) {
-          coordsLabel.textContent = `${sourceLabel} (${selectedLat.toFixed(4)}, ${selectedLng.toFixed(4)})`;
-        }
+        updateCoordsReadouts(label);
+        checkNearbyDuplicates();
+        if (activeSortMode === 'nearby') renderReportsAndPins();
       };
 
       leafletMap.on('click', (ev: L.LeafletMouseEvent) => {
-        updatePin(ev.latlng.lat, ev.latlng.lng, 'Punto seleccionado en Cuenca:');
+        updatePin(ev.latlng.lat, ev.latlng.lng, 'Punto seleccionado');
       });
 
       selectedPinMarker.on('dragend', () => {
         const pos = selectedPinMarker?.getLatLng();
-        if (pos) updatePin(pos.lat, pos.lng, 'Marcador ajustado:');
+        if (pos) updatePin(pos.lat, pos.lng, 'Marcador ajustado');
       });
+
+      const themeObserver = new MutationObserver(() => {
+        if (!isSatelliteLayer) syncTileLayer();
+      });
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
     function renderReportsAndPins() {
-      const filtered = activeCategoryFilter === 'all'
-        ? cachedApprovedReports
+      let filtered = activeCategoryFilter === 'all'
+        ? [...cachedApprovedReports]
         : cachedApprovedReports.filter((r) => r.category === activeCategoryFilter);
+
+      if (activeSortMode === 'confirmed') {
+        filtered.sort((a, b) => b.confirmations_count - a.confirmations_count || Date.parse(b.created_at) - Date.parse(a.created_at));
+      } else if (activeSortMode === 'nearby') {
+        filtered.sort(
+          (a, b) =>
+            haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: a.lat, lng: a.lng }) -
+            haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: b.lat, lng: b.lng })
+        );
+      }
 
       if (approvedMarkersLayer) {
         approvedMarkersLayer.clearLayers();
@@ -540,9 +897,9 @@ import {
           const circle = L.circleMarker([r.lat, r.lng], {
             radius: 9,
             color: '#FFFFFF',
-            weight: 2,
+            weight: 2.5,
             fillColor: cat.color,
-            fillOpacity: 0.92,
+            fillOpacity: 0.94,
           });
           circle.bindPopup(
             `<div style="min-width:190px;font-family:sans-serif;">
@@ -559,12 +916,16 @@ import {
       if (listEl) {
         if (filtered.length === 0) {
           listEl.innerHTML =
-            '<p class="rounded-xl border border-dashed border-[var(--border)] p-4 text-center text-xs text-[var(--muted)]">Aún no hay alertas aprobadas en esta categoría. Si ves algo en Cuenca, envía el primer reporte con el formulario.</p>';
+            '<div class="rounded-2xl border border-dashed border-[var(--border)] p-6 text-center"><p class="text-sm font-bold text-[var(--ink)]">Aún no hay alertas en esta categoría</p><p class="mt-1 text-xs text-[var(--muted)]">Tu reporte en el asistente de la derecha puede ayudar a alertar a todo tu barrio.</p></div>';
         } else {
           listEl.innerHTML = filtered
             .map((r) => {
               const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
               const confirmed = myConfirmedSet.has(r.id);
+              const distM = Math.round(
+                haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: r.lat, lng: r.lng })
+              );
+              const distLabel = distM < 1000 ? `a ${distM} m` : `a ${(distM / 1000).toFixed(1)} km`;
               const dateStr = new Date(r.created_at).toLocaleString('es-EC', {
                 month: 'short',
                 day: 'numeric',
@@ -572,7 +933,7 @@ import {
                 minute: '2-digit',
               });
               return `
-                <article class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 transition-colors">
+                <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 sm:p-4 transition-colors">
                   <div class="flex items-start justify-between gap-2">
                     <div>
                       <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider" style="color:${cat.color}">
@@ -586,23 +947,25 @@ import {
                   <p class="mt-1.5 text-xs text-[var(--ink-soft)] leading-relaxed">${escapeHtml(r.description)}</p>
                   ${
                     r.photo_url
-                      ? `<img src="${escapeHtml(r.photo_url)}" alt="Evidencia reporte Cuenca" loading="lazy" class="mt-2.5 max-h-56 w-full rounded-lg object-cover border border-[var(--border)]" />`
+                      ? `<img src="${escapeHtml(r.photo_url)}" alt="Evidencia reporte Cuenca" loading="lazy" class="mt-2.5 max-h-60 w-full rounded-xl object-cover border border-[var(--border)]" />`
                       : ''
                   }
                   <div class="mt-3 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      data-focus-lat="${r.lat}"
-                      data-focus-lng="${r.lng}"
-                      class="text-[11px] font-bold text-[var(--ink-soft)] hover:text-[var(--accent)] cursor-pointer"
-                    >
-                      Ver en mapa
-                    </button>
+                    <div class="flex items-center gap-3 text-[11px]">
+                      <button
+                        type="button"
+                        data-focus-lat="${r.lat}"
+                        data-focus-lng="${r.lng}"
+                        class="font-bold text-[var(--ink-soft)] hover:text-[var(--accent)] cursor-pointer"
+                      >
+                        📍 Ver pin (${distLabel})
+                      </button>
+                    </div>
                     <button
                       type="button"
                       data-confirm-id="${escapeHtml(r.id)}"
                       ${confirmed ? 'disabled' : ''}
-                      class="rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                      class="rounded-xl border px-3 py-1.5 text-[11px] font-extrabold transition-colors ${
                         confirmed
                           ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                           : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer'
@@ -617,6 +980,9 @@ import {
             .join('');
         }
       }
+
+      const loadMoreWrap = document.getElementById('loadMoreWrapper');
+      loadMoreWrap?.classList.toggle('hidden', nextOffset === null);
 
       const myWrapper = document.getElementById('myReportsWrapper');
       const myList = document.getElementById('myReportsList');
@@ -634,7 +1000,7 @@ import {
                     ? 'bg-red-500/10 text-red-700 dark:text-red-300'
                     : 'bg-amber-500/10 text-amber-700 dark:text-amber-300';
               const statusLabel =
-                r.status === 'approved' ? 'Aprobado' : r.status === 'rejected' ? 'Rechazado' : 'En revisión';
+                r.status === 'approved' ? 'Publicado en mapa' : r.status === 'rejected' ? 'Descartado' : 'En revisión';
               return `
                 <div class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs">
                   <div class="min-w-0">
@@ -652,9 +1018,10 @@ import {
       }
     }
 
-    async function loadDashboardData() {
+    async function loadDashboardData(appendOffset = 0) {
       if (!currentAccessToken) return;
-      const res = await fetch('/api/denuncias/', {
+      const sortParam = activeSortMode === 'confirmed' ? 'confirmed' : 'recent';
+      const res = await fetch(`/api/denuncias/?limit=20&offset=${appendOffset}&sort=${sortParam}`, {
         headers: { Authorization: `Bearer ${currentAccessToken}` },
       });
       if (res.status === 401) {
@@ -666,13 +1033,40 @@ import {
         showFeedback(reportFeedbackEl, data.error || 'No se pudieron cargar las denuncias.', true);
         return;
       }
-      cachedApprovedReports = data.approvedReports || [];
+      const incomingApproved = (data.approvedReports || []) as ReportItem[];
+      cachedApprovedReports =
+        appendOffset > 0 ? [...cachedApprovedReports, ...incomingApproved] : incomingApproved;
       cachedMyReports = data.myReports || [];
       myConfirmedSet = new Set(data.myConfirmedIds || []);
-      if (userQuotaEl) {
-        userQuotaEl.textContent = `Cuota hoy: ${data.remainingToday ?? 3} de ${data.dailyLimit ?? 3} reportes disponibles`;
+      nextOffset = typeof data.nextOffset === 'number' ? data.nextOffset : null;
+
+      const limit = Number(data.dailyLimit ?? 3);
+      const remaining = Number(data.remainingToday ?? 3);
+      const used = Math.max(0, limit - remaining);
+      const quotaLabel = document.getElementById('userQuotaLabel');
+      if (quotaLabel) quotaLabel.textContent = `${remaining}/${limit} disponibles hoy`;
+
+      const barsEl = document.getElementById('quotaBarsContainer');
+      if (barsEl) {
+        barsEl.innerHTML = Array.from({ length: limit })
+          .map((_, idx) => {
+            const avail = idx >= used;
+            return `<span class="h-1.5 w-4 rounded-full ${avail ? 'bg-emerald-500' : 'bg-slate-400/40'}"></span>`;
+          })
+          .join('');
       }
+
+      document
+        .getElementById('colaboradorBadge')
+        ?.classList.toggle('hidden', Number(data.myApprovedCount ?? 0) < 1);
+
+      const syncEl = document.getElementById('liveSyncLabel');
+      if (syncEl) {
+        syncEl.textContent = `Actualizado ${new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}`;
+      }
+
       renderReportsAndPins();
+      if (currentStep === 2) checkNearbyDuplicates();
     }
 
     async function sanitizeAndHashImage(file: File): Promise<{ blob: Blob; sha256: string; previewUrl: string }> {
@@ -703,42 +1097,52 @@ import {
 
     function applySessionUi(session: { access_token: string; user: { id: string; email?: string } } | null) {
       loadingEl?.classList.add('hidden');
+      if (refreshTimer !== null) {
+        window.clearInterval(refreshTimer);
+        refreshTimer = null;
+      }
       if (!session) {
         currentAccessToken = '';
         currentUserId = '';
         authGateEl?.classList.remove('hidden');
         appEl?.classList.add('hidden');
         sessionBarEl?.classList.add('hidden');
+        floatingReportBtn?.classList.add('hidden');
         return;
       }
       currentAccessToken = session.access_token;
       currentUserId = session.user.id;
-      if (userEmailEl) userEmailEl.textContent = session.user.email || 'Vecino verificado';
+      const email = session.user.email || 'Vecino Cuenca';
+      const emailEl = document.getElementById('userEmailLabel');
+      const avatarEl = document.getElementById('userAvatarBadge');
+      if (emailEl) emailEl.textContent = email;
+      if (avatarEl) avatarEl.textContent = email.slice(0, 2).toUpperCase();
+
       authGateEl?.classList.add('hidden');
       appEl?.classList.remove('hidden');
       sessionBarEl?.classList.remove('hidden');
       sessionBarEl?.classList.add('flex');
+      floatingReportBtn?.classList.remove('hidden');
+
       initMapIfNeeded();
-      loadDashboardData();
+      loadDashboardData(0);
+      refreshTimer = window.setInterval(() => {
+        if (document.visibilityState === 'visible') loadDashboardData(0);
+      }, 45_000);
     }
 
-    // Tabs de autenticación
+    // Tabs de acceso
     document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-auth-tab');
         document.querySelectorAll('[data-auth-tab]').forEach((b) => {
-          b.classList.remove('bg-[var(--accent)]', 'text-white');
-          b.classList.add('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+          b.classList.remove('bg-[var(--accent)]', 'text-white', 'shadow-sm');
+          b.classList.add('text-[var(--ink-soft)]');
         });
-        btn.classList.add('bg-[var(--accent)]', 'text-white');
-        btn.classList.remove('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
-        if (mode === 'magic') {
-          document.getElementById('magicAuthForm')?.classList.remove('hidden');
-          document.getElementById('passwordAuthForm')?.classList.add('hidden');
-        } else {
-          document.getElementById('magicAuthForm')?.classList.add('hidden');
-          document.getElementById('passwordAuthForm')?.classList.remove('hidden');
-        }
+        btn.classList.add('bg-[var(--accent)]', 'text-white', 'shadow-sm');
+        btn.classList.remove('text-[var(--ink-soft)]');
+        document.getElementById('magicAuthForm')?.classList.toggle('hidden', mode !== 'magic');
+        document.getElementById('passwordAuthForm')?.classList.toggle('hidden', mode === 'magic');
       });
     });
 
@@ -747,12 +1151,8 @@ import {
       authGateEl?.classList.remove('hidden');
       authConfigNoticeEl?.classList.remove('hidden');
     } else {
-      supabase.auth.getSession().then(({ data }) => {
-        applySessionUi(data.session as any);
-      });
-      supabase.auth.onAuthStateChange((_event, session) => {
-        applySessionUi(session as any);
-      });
+      supabase.auth.getSession().then(({ data }) => applySessionUi(data.session as any));
+      supabase.auth.onAuthStateChange((_ev, session) => applySessionUi(session as any));
     }
 
     document.getElementById('magicAuthForm')?.addEventListener('submit', async (ev) => {
@@ -766,7 +1166,7 @@ import {
       if (error) {
         showFeedback(authFeedbackEl, error.message, true);
       } else {
-        showFeedback(authFeedbackEl, `Enlace mágico enviado a ${email}. Revisa tu bandeja (o spam) y haz clic para entrar al mapa de Cuenca.`, false);
+        showFeedback(authFeedbackEl, `Enlace enviado a ${email}. Ábrelo desde tu bandeja para entrar directo al mapa de Cuenca.`, false);
       }
     });
 
@@ -803,7 +1203,8 @@ import {
       await supabase?.auth.signOut();
     });
 
-    document.getElementById('useGpsBtn')?.addEventListener('click', () => {
+    // GPS handler reutilizable
+    function handleGpsLocate() {
       if (!navigator.geolocation) {
         showFeedback(reportFeedbackEl, 'Tu navegador no soporta geolocalización.', true);
         return;
@@ -813,22 +1214,54 @@ import {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
           if (!isPointInsideCuenca(lat, lng)) {
-            showFeedback(reportFeedbackEl, 'Tu ubicación actual aparece fuera del cantón Cuenca. Marca manualmente un punto dentro de Cuenca en el mapa.', true);
+            showFeedback(reportFeedbackEl, 'Tu ubicación actual aparece fuera del cantón Cuenca. Marca un punto en el mapa de Cuenca.', true);
             return;
           }
           selectedLat = Number(lat.toFixed(6));
           selectedLng = Number(lng.toFixed(6));
           leafletMap?.setView([selectedLat, selectedLng], 16);
           selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
-          const coordsLabel = document.getElementById('selectedCoordsLabel');
-          if (coordsLabel) {
-            coordsLabel.textContent = `GPS verificado en Cuenca (${selectedLat.toFixed(4)}, ${selectedLng.toFixed(4)})`;
-          }
+          updateCoordsReadouts('GPS verificado');
+          checkNearbyDuplicates();
+          if (activeSortMode === 'nearby') renderReportsAndPins();
         },
-        () => showFeedback(reportFeedbackEl, 'No se pudo obtener tu GPS. Puedes tocar directamente un punto en el mapa de Cuenca.', true),
+        () => showFeedback(reportFeedbackEl, 'No se pudo obtener tu GPS. Puedes tocar directamente el mapa de Cuenca.', true),
         { enableHighAccuracy: true, timeout: 8000 }
       );
+    }
+
+    document.getElementById('useGpsBtn')?.addEventListener('click', handleGpsLocate);
+    document.getElementById('wizardGpsBtn')?.addEventListener('click', handleGpsLocate);
+
+    document.getElementById('toggleMapLayerBtn')?.addEventListener('click', (ev) => {
+      isSatelliteLayer = !isSatelliteLayer;
+      (ev.currentTarget as HTMLButtonElement).textContent = isSatelliteLayer ? '🗺️ Mapa' : '🛰️ Satélite';
+      syncTileLayer();
     });
+
+    // Sector select -> centra el mapa en la parroquia elegida
+    document.getElementById('reportSectorSelect')?.addEventListener('change', (ev) => {
+      const sector = (ev.target as HTMLSelectElement).value;
+      const coords = geoConfig.sectors?.[sector];
+      if (coords && isPointInsideCuenca(coords.lat, coords.lng)) {
+        selectedLat = coords.lat;
+        selectedLng = coords.lng;
+        leafletMap?.setView([selectedLat, selectedLng], 14);
+        selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+        updateCoordsReadouts(sector);
+        checkNearbyDuplicates();
+      }
+    });
+
+    // Navegación del asistente en 3 pasos
+    document.querySelectorAll('[data-goto-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = Number(btn.getAttribute('data-goto-step')) as 1 | 2 | 3;
+        if (s === 1 || s === 2 || s === 3) goToWizardStep(s);
+      });
+    });
+    document.getElementById('wizardNext1Btn')?.addEventListener('click', () => goToWizardStep(2));
+    document.getElementById('wizardNext2Btn')?.addEventListener('click', () => goToWizardStep(3));
 
     document.querySelectorAll('[data-pick-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -840,9 +1273,61 @@ import {
         });
         btn.classList.add('border-[var(--accent)]', 'bg-red-500/10', 'text-[var(--ink)]', 'ring-1', 'ring-[var(--accent)]');
         btn.classList.remove('border-[var(--border)]', 'bg-[var(--bg)]', 'text-[var(--ink-soft)]');
+        goToWizardStep(2);
       });
     });
 
+    // Confirmar duplicado cercano <250m o ignorar
+    document.getElementById('confirmNearbyDupBtn')?.addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget as HTMLButtonElement;
+      const reportId = btn.getAttribute('data-dup-id');
+      if (!reportId || !currentAccessToken) return;
+      btn.disabled = true;
+      const res = await fetch('/api/denuncias/?action=confirm', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${currentAccessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ reportId }),
+      });
+      const json = await res.json();
+      btn.disabled = false;
+      if (json.ok) {
+        myConfirmedSet.add(reportId);
+        document.getElementById('nearbyDuplicateBanner')?.classList.add('hidden');
+        showFeedback(reportFeedbackEl, '¡Confirmaste el reporte existente (+1) sin generar duplicado en tu cuota!', false);
+        await loadDashboardData(0);
+      }
+    });
+
+    document.getElementById('dismissNearbyDupBtn')?.addEventListener('click', () => {
+      const dupId = document.getElementById('confirmNearbyDupBtn')?.getAttribute('data-dup-id') || '';
+      if (dupId) ignoredDupReportId = dupId;
+      document.getElementById('nearbyDuplicateBanner')?.classList.add('hidden');
+    });
+
+    // Guardia anti-PII en vivo en paso 3
+    function checkLivePiiWarning() {
+      const title = (document.getElementById('reportTitleInput') as HTMLInputElement | null)?.value || '';
+      const desc = (document.getElementById('reportDescInput') as HTMLTextAreaElement | null)?.value || '';
+      const pii = detectSensitivePii(`${title} ${desc}`);
+      const warnEl = document.getElementById('livePiiWarning');
+      const submitBtn = document.getElementById('submitReportBtn') as HTMLButtonElement | null;
+      if (!warnEl) return;
+      if (pii.hasPii) {
+        warnEl.textContent = `Por protección de datos (LOPDP), retira ${pii.reasons.join(' / ')} antes de enviar.`;
+        warnEl.classList.remove('hidden');
+        if (submitBtn) submitBtn.disabled = true;
+      } else {
+        warnEl.classList.add('hidden');
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+    document.getElementById('reportTitleInput')?.addEventListener('input', checkLivePiiWarning);
+    document.getElementById('reportDescInput')?.addEventListener('input', checkLivePiiWarning);
+
+    // Filtros y ordenamiento
     document.querySelectorAll('[data-filter-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategoryFilter = btn.getAttribute('data-filter-cat') || 'all';
@@ -856,7 +1341,32 @@ import {
       });
     });
 
-    document.getElementById('refreshReportsBtn')?.addEventListener('click', () => loadDashboardData());
+    document.querySelectorAll('[data-sort-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-sort-mode') as 'recent' | 'confirmed' | 'nearby';
+        if (!mode) return;
+        activeSortMode = mode;
+        document.querySelectorAll('[data-sort-mode]').forEach((b) => {
+          b.classList.remove('bg-[#0b1120]', 'text-white');
+          b.classList.add('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        });
+        btn.classList.add('bg-[#0b1120]', 'text-white');
+        btn.classList.remove('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        if (mode === 'nearby') {
+          renderReportsAndPins();
+        } else {
+          loadDashboardData(0);
+        }
+      });
+    });
+
+    document.getElementById('loadMoreReportsBtn')?.addEventListener('click', () => {
+      if (nextOffset !== null) loadDashboardData(nextOffset);
+    });
+
+    floatingReportBtn?.addEventListener('click', () => {
+      document.getElementById('wizardContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     document.getElementById('approvedReportsList')?.addEventListener('click', async (ev) => {
       const target = ev.target as HTMLElement | null;
@@ -930,6 +1440,14 @@ import {
         return;
       }
 
+      const title = (document.getElementById('reportTitleInput') as HTMLInputElement).value.trim();
+      const description = (document.getElementById('reportDescInput') as HTMLTextAreaElement).value.trim();
+      const pii = detectSensitivePii(`${title} ${description}`);
+      if (pii.hasPii) {
+        checkLivePiiWarning();
+        return;
+      }
+
       const submitBtn = document.getElementById('submitReportBtn') as HTMLButtonElement | null;
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -953,8 +1471,8 @@ import {
         const payload = {
           category: (document.getElementById('reportCategoryInput') as HTMLInputElement).value,
           parishOrSector: (document.getElementById('reportSectorSelect') as HTMLSelectElement).value,
-          title: (document.getElementById('reportTitleInput') as HTMLInputElement).value.trim(),
-          description: (document.getElementById('reportDescInput') as HTMLTextAreaElement).value.trim(),
+          title,
+          description,
           lat: selectedLat,
           lng: selectedLng,
           photoPath: uploadedPath,
@@ -975,20 +1493,19 @@ import {
           return;
         }
 
-        showFeedback(
-          reportFeedbackEl,
-          'Denuncia enviada. Quedó en cola de verificación y se notificará apenas sea aprobada.',
-          false
-        );
+        reportFeedbackEl?.classList.add('hidden');
+        document.getElementById('reportSuccessCard')?.classList.remove('hidden');
         (document.getElementById('newReportForm') as HTMLFormElement).reset();
         preparedPhotoBlob = null;
         preparedPhotoSha256 = '';
+        ignoredDupReportId = '';
         photoPreviewBox?.classList.add('hidden');
-        await loadDashboardData();
+        goToWizardStep(1);
+        await loadDashboardData(0);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar denuncia a verificación';
+          submitBtn.textContent = 'Enviar a verificación';
         }
       }
     });
