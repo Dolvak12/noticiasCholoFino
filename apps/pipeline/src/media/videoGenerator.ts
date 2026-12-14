@@ -26,6 +26,7 @@ import {
 } from './visualResolver.js';
 import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
 import { generateIncidentEditorialIllustration, renderEditorialFactsInfogramScene } from './aiEditorialImageGenerator.js';
+import { generateCuencaOsmMap } from './osmMapGenerator.js';
 import {
   buildNewsReelProps,
   mixVoiceAndBedToMp3,
@@ -3382,10 +3383,46 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     ).slice(0, 6);
     const nonMapSources = dedupSources.filter((p) => !/(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
     const mapSources = dedupSources.filter((p) => /(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
-    // En notas no-suceso con fotos reales, abrir con portada + fotos y dejar el mapa híbrido después para que la escena 2 use B-roll en movimiento como en PR #53.
-    const rawRealPhotos = !input.safeIncidentMode && nonMapSources.length >= 2 && mapSources.length > 0
-      ? [nonMapSources[0]!, ...nonMapSources.slice(1), ...mapSources]
+    // Priorizar o generar bajo demanda el mapa vertical 9:16 nativo (1240x2200) para evitar reescalar mapas web 16:9
+    const candidateVideoMap9x16 = resolve(input.repoRoot, 'apps/pipeline/out/tmp-visuals', `${input.slug}-map-9x16.jpg`);
+    const hasMapContext = mapSources.length > 0 || Boolean(input.mapImagePath);
+    const mapLocationQuery = (input.locationLabel || displayLocation || '').trim();
+    const hasFiniteMapCoords =
+      typeof input.mapLat === 'number' &&
+      Number.isFinite(input.mapLat) &&
+      typeof input.mapLon === 'number' &&
+      Number.isFinite(input.mapLon);
+    if (!existsSync(candidateVideoMap9x16) && hasMapContext && (mapLocationQuery.length >= 3 || hasFiniteMapCoords)) {
+      try {
+        await generateCuencaOsmMap({
+          locationQuery: mapLocationQuery || input.zone || 'Cuenca',
+          slug: input.slug,
+          webPublicDir: resolve(input.repoRoot, 'apps/web/public'),
+          repoRoot: input.repoRoot,
+          style: 'satellite',
+          lat: input.mapLat,
+          lon: input.mapLon,
+          labelOverride: input.locationLabel || displayLocation,
+          videoOnly: true,
+        });
+      } catch (err) {
+        console.warn('[Video Mapa] No se pudo generar mapa 9:16 nativo bajo demanda:', (err as Error).message);
+      }
+    }
+
+    const resolvedDedupSources = existsSync(candidateVideoMap9x16)
+      ? Array.from(
+          new Set(
+            dedupSources.map((src) => (/-map\.webp$/i.test(src) ? candidateVideoMap9x16 : src))
+          )
+        )
       : dedupSources;
+    const resolvedNonMapSources = resolvedDedupSources.filter((p) => !/(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
+    const resolvedMapSources = resolvedDedupSources.filter((p) => /(?:-map-9x16\.jpg|-map\.webp)$/i.test(p));
+    // En notas no-suceso con fotos reales, abrir con portada + fotos y dejar el mapa híbrido después para que la escena 2 use B-roll en movimiento como en PR #53.
+    const rawRealPhotos = !input.safeIncidentMode && resolvedNonMapSources.length >= 2 && resolvedMapSources.length > 0
+      ? [resolvedNonMapSources[0]!, ...resolvedNonMapSources.slice(1), ...resolvedMapSources]
+      : resolvedDedupSources;
     const chosenSources = rawRealPhotos.length > 0 ? rawRealPhotos : [photo1];
     const scenePhotos: string[] = [];
     for (let idx = 0; idx < chosenSources.length; idx++) {
@@ -3406,7 +3443,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     }
 
     // Asegurar inclusión del mapa híbrido HD cuando existe y aún no está en las escenas del video
-    const candidateVideoMap9x16 = resolve(input.repoRoot, 'apps/pipeline/out/tmp-visuals', `${input.slug}-map-9x16.jpg`);
     const explicitMapSrc =
       existsSync(candidateVideoMap9x16)
         ? candidateVideoMap9x16

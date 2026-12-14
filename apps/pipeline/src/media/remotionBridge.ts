@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
@@ -343,14 +343,80 @@ export async function prepareSceneImageForRemotion(input: {
   outPath: string;
   cropTopMapHeader: boolean;
 }): Promise<string> {
-  const img = sharp(input.sourcePath);
+  const sourceBuf = readFileSync(input.sourcePath);
+  const img = sharp(sourceBuf);
   const meta = await img.metadata();
   const w = meta.width || 1080;
   const h = meta.height || 1920;
 
-  let pipeline = sharp(input.sourcePath);
+  const isMapAsset =
+    input.cropTopMapHeader || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(input.sourcePath);
+
+  if (isMapAsset && w > h) {
+    let basePipeline = sharp(sourceBuf);
+    if (input.cropTopMapHeader && h > 400) {
+      const topCrop = Math.round(h * 0.22);
+      const bottomCrop = Math.round(h * 0.06);
+      basePipeline = basePipeline.extract({
+        left: 0,
+        top: topCrop,
+        width: w,
+        height: Math.max(200, h - topCrop - bottomCrop),
+      });
+    }
+    const cleanMapBuf = await basePipeline.png().toBuffer();
+
+    const backdropBuf = await sharp(cleanMapBuf)
+      .resize(1080, 1920, { fit: 'cover', position: 'centre', kernel: 'lanczos3' })
+      .blur(26)
+      .modulate({ brightness: 0.3, saturation: 0.85 })
+      .png()
+      .toBuffer();
+
+    const { data: cardRawBuf, info: cardInfo } = await sharp(cleanMapBuf)
+      .resize(1004, 620, { fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' })
+      .ensureAlpha()
+      .png()
+      .toBuffer({ resolveWithObject: true });
+
+    const cardW = cardInfo.width;
+    const cardH = cardInfo.height;
+    const left = Math.round((1080 - cardW) / 2);
+    const top = Math.round(640 - cardH / 2);
+    const maskSvg = Buffer.from(
+      `<svg width="${cardW}" height="${cardH}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${cardW}" height="${cardH}" rx="22" ry="22" fill="#FFFFFF"/></svg>`
+    );
+    const roundedCardBuf = await sharp(cardRawBuf)
+      .composite([{ input: maskSvg, blend: 'dest-in' }])
+      .png()
+      .toBuffer();
+
+    const shadowSvg = Buffer.from(
+      `<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">` +
+        `<rect x="${Math.max(0, left - 4)}" y="${Math.max(0, top + 6)}" width="${cardW + 8}" height="${cardH + 8}" rx="26" ry="26" fill="rgba(0,0,0,0.48)"/>` +
+        `</svg>`
+    );
+    const borderSvg = Buffer.from(
+      `<svg width="${cardW}" height="${cardH}" xmlns="http://www.w3.org/2000/svg">` +
+        `<rect x="1.5" y="1.5" width="${cardW - 3}" height="${cardH - 3}" rx="22" ry="22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>` +
+        `</svg>`
+    );
+
+    await sharp(backdropBuf)
+      .composite([
+        { input: shadowSvg, left: 0, top: 0 },
+        { input: roundedCardBuf, left, top },
+        { input: borderSvg, left, top },
+      ])
+      .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
+      .toFile(input.outPath);
+
+    return input.outPath;
+  }
+
+  let pipeline = sharp(sourceBuf);
   if (input.cropTopMapHeader && h > 400 && w >= h) {
-    const topCrop = Math.round(h * 0.24);
+    const topCrop = Math.round(h * 0.22);
     const bottomCrop = Math.round(h * 0.06);
     pipeline = pipeline.extract({
       left: 0,
@@ -360,8 +426,6 @@ export async function prepareSceneImageForRemotion(input: {
     });
   }
 
-  const isMapAsset =
-    input.cropTopMapHeader || /(?:-map-9x16\.jpg|-map\.webp)$/i.test(input.sourcePath);
   await pipeline
     .resize(1080, 1920, { fit: 'cover', position: isMapAsset ? 'centre' : 'attention', kernel: 'lanczos3' })
     .jpeg({ quality: 92 })

@@ -997,47 +997,73 @@ export async function renderNewsReelEditorialLite(input: {
     bigNumTimeline = { animStartSec: bnStart, frames: bnFrames };
   }
 
-  // 3b. Pulso radar animado sobre el mapa de Cuenca (si hay escena de mapa antes del outro)
+  // 3b. Pulso radar de telemetría satelital en zona segura superior-izquierda (evita doble pin encima del mapa)
   const mapPulseScene = scenePlacements.find(
     (s) => !s.videoPath && MAP_SCENE_FILE_RE.test(s.imagePath) && s.startSec < maxPreOutroSec - 0.8
   );
   let mapPulseInfo: { file: string; startSec: number; endSec: number } | null = null;
   if (mapPulseScene) {
-    const pulseStroke = props.isUrgent ? '#DC2626' : '#F59E0B';
-    const pulseFill = props.isUrgent ? 'rgba(220, 38, 38, 0.24)' : 'rgba(245, 158, 11, 0.24)';
+    const pulseStroke = props.isUrgent ? '#EF4444' : '#F59E0B';
+    const pulseFill = props.isUrgent ? 'rgba(239, 68, 68, 0.24)' : 'rgba(245, 158, 11, 0.24)';
     const pulseFile = 'ed_map_pulse.png';
     await renderOutfitSvgToPng(
       {
         type: 'div',
         props: {
           style: {
-            width: '160px',
-            height: '160px',
+            width: '440px',
+            height: '64px',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
+            justifyContent: 'flex-start',
             backgroundColor: 'transparent',
+            fontFamily: 'Outfit',
           },
           children: [
             {
-              type: 'svg',
+              type: 'div',
               props: {
-                width: 160,
-                height: 160,
-                viewBox: '0 0 160 160',
-                fill: 'none',
+                style: {
+                  display: 'flex',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '10px 18px',
+                  backgroundColor: 'rgba(11, 17, 32, 0.86)',
+                  border: '1.5px solid rgba(255, 255, 255, 0.22)',
+                  borderRadius: '14px',
+                },
                 children: [
                   {
-                    type: 'circle',
-                    props: { cx: 80, cy: 80, r: 68, fill: pulseFill, stroke: pulseStroke, strokeWidth: 3 },
+                    type: 'svg',
+                    props: {
+                      width: 28,
+                      height: 28,
+                      viewBox: '0 0 28 28',
+                      fill: 'none',
+                      children: [
+                        {
+                          type: 'circle',
+                          props: { cx: 14, cy: 14, r: 12, fill: pulseFill, stroke: pulseStroke, strokeWidth: 2 },
+                        },
+                        {
+                          type: 'circle',
+                          props: { cx: 14, cy: 14, r: 5, fill: pulseStroke, stroke: '#FFFFFF', strokeWidth: 2 },
+                        },
+                      ],
+                    },
                   },
                   {
-                    type: 'circle',
-                    props: { cx: 80, cy: 80, r: 44, stroke: '#FFFFFF', strokeOpacity: 0.72, strokeWidth: 2.5 },
-                  },
-                  {
-                    type: 'circle',
-                    props: { cx: 80, cy: 80, r: 16, fill: pulseStroke, stroke: '#FFFFFF', strokeWidth: 4 },
+                    type: 'span',
+                    props: {
+                      style: {
+                        fontSize: '22px',
+                        fontWeight: 800,
+                        letterSpacing: '0.06em',
+                        color: '#F8FAFC',
+                      },
+                      children: 'MAPA SATELITAL · CUENCA',
+                    },
                   },
                 ],
               },
@@ -1047,8 +1073,8 @@ export async function renderNewsReelEditorialLite(input: {
       },
       resolve(workDir, pulseFile),
       fonts,
-      160,
-      160
+      440,
+      64
     );
     const mpStart = Number((mapPulseScene.startSec + 0.08).toFixed(3));
     const mpEnd = Number(
@@ -1658,7 +1684,7 @@ export async function renderNewsReelEditorialLite(input: {
     const zExpr = isGraphicPlate
       ? `min(1.015,1+0.015*on/${denom})`
       : isMapScene
-        ? `min(1.08,1+0.08*on/${denom})`
+        ? `min(1.045,1+0.045*on/${denom})`
         : isLast
           ? `min(1.09,1.045+0.045*on/${denom})`
           : i % 2 === 0
@@ -1751,7 +1777,7 @@ export async function renderNewsReelEditorialLite(input: {
     const mEnd = mapPulseInfo.endSec.toFixed(3);
     ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', mapPulseInfo.file);
     filterChains.push(
-      `[${currentLabel}][${mpIdx}:v]overlay=x=460:y='if(lt(t-${mSt}\\,0.34)\\,660-52*(1-(t-${mSt})/0.34)*(1-(t-${mSt})/0.34)\\,660+6*sin(6*(t-${mSt})))':eof_action=repeat:enable='between(t\\,${mSt}\\,${mEnd})'[v_mappulse]`
+      `[${currentLabel}][${mpIdx}:v]overlay=x='if(lt(t-${mSt}\\,0.30)\\,60-96*(1-(t-${mSt})/0.30)*(1-(t-${mSt})/0.30)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${mSt}\\,${mEnd})'[v_mappulse]`
     );
     currentLabel = 'v_mappulse';
   }
