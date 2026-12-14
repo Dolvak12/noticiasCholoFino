@@ -1771,8 +1771,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T12:28:26.293Z",
-    "lastError": "cooldown-local-75.7m"
+    "updatedAt": "2026-12-14T12:55:58.123Z",
+    "lastError": "cooldown-local-103.2m"
   },
   {
     "slug": "2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1",
@@ -1830,6 +1830,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T12:55:10.963Z",
-    "updatedAt": "2026-12-14T12:55:10.963Z"
+    "updatedAt": "2026-12-14T12:55:57.979Z",
+    "lastError": "cooldown-local-103.2m"
   }
 ]
