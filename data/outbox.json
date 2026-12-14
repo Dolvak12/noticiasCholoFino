@@ -1626,8 +1626,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-14T03:03:22.492Z",
-    "lastError": "cooldown-local-21.9m"
+    "updatedAt": "2026-12-14T03:23:36.445Z",
+    "lastError": "cooldown-local-42.1m"
   },
   {
     "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
@@ -1719,8 +1719,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-14T03:03:22.392Z",
-    "lastError": "cooldown-local-21.9m"
+    "updatedAt": "2026-12-14T03:23:03.893Z",
+    "lastError": "cooldown-local-41.6m"
   },
   {
     "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
@@ -1809,8 +1809,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:02:41.702Z",
-    "updatedAt": "2026-12-14T03:03:22.279Z",
-    "lastError": "cooldown-local-21.9m"
+    "updatedAt": "2026-12-14T03:23:03.785Z",
+    "lastError": "cooldown-local-41.6m"
   },
   {
     "slug": "2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco",
@@ -1837,6 +1837,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T03:22:46.166Z"
+    "updatedAt": "2026-12-14T03:23:36.326Z",
+    "lastError": "cooldown-local-42.1m"
   }
 ]
