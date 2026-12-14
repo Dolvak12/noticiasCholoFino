@@ -561,9 +561,10 @@ function buildFramedBadgeOverlay(
 
 const TILE_PX = 256;
 const HD_GRID_HALF_X = 2; // 5 cols = 1280px
-const HD_GRID_HALF_Y = 4; // 9 rows = 2304px
+const HD_GRID_TOP_TILES = 3; // 3 filas arriba + centro + 5 filas abajo = 9 filas (2304px)
+const HD_GRID_BOTTOM_TILES = 5;
 const HD_GRID_W = (HD_GRID_HALF_X * 2 + 1) * TILE_PX; // 1280
-const HD_GRID_H = (HD_GRID_HALF_Y * 2 + 1) * TILE_PX; // 2304
+const HD_GRID_H = (HD_GRID_TOP_TILES + 1 + HD_GRID_BOTTOM_TILES) * TILE_PX; // 2304
 
 export interface HdMapCropBox {
   left: number;
@@ -608,13 +609,13 @@ export function buildSharpPinSvg(
   scale = 1,
   pinLabel?: string
 ): Buffer {
-  const outerR = Math.round(78 * scale);
-  const midR = Math.round(44 * scale);
-  const dotR = Math.round(16 * scale);
+  const outerR = Math.round(62 * scale);
+  const midR = Math.round(35 * scale);
+  const dotR = Math.round(13 * scale);
   const strokeOuter = Math.max(2, Math.round(3 * scale));
   const strokeDot = Math.max(3, Math.round(4 * scale));
-  const crossInner = Math.round(24 * scale);
-  const crossOuter = Math.round(62 * scale);
+  const crossInner = Math.round(20 * scale);
+  const crossOuter = Math.round(52 * scale);
 
   const cleanLabel = pinLabel ? pinLabel.replace(/\s+/g, ' ').trim().slice(0, 42) : '';
   let labelOverlayXml = '';
@@ -652,16 +653,36 @@ export async function generateCuencaOsmMap(input: {
   webPublicDir: string;
   repoRoot: string;
   style?: 'osm' | 'satellite';
+  lat?: number;
+  lon?: number;
+  labelOverride?: string;
+  videoOnly?: boolean;
 }): Promise<GeneratedOsmMap | null> {
   const cleanQuery = input.locationQuery.trim();
-  if (cleanQuery.length < 3) return null;
+  const hasExplicitCoords =
+    typeof input.lat === 'number' &&
+    Number.isFinite(input.lat) &&
+    typeof input.lon === 'number' &&
+    Number.isFinite(input.lon);
+  if (!hasExplicitCoords && cleanQuery.length < 3) return null;
 
   try {
-    const geo = await geocodeCuencaLocation(cleanQuery);
-    if (!geo) return null;
+    let lat: number;
+    let lon: number;
+    let shortLabel: string;
+    if (hasExplicitCoords) {
+      lat = input.lat!;
+      lon = input.lon!;
+      shortLabel = (input.labelOverride || cleanQuery || 'Cuenca').replace(/\s+/g, ' ').trim().slice(0, 64);
+    } else {
+      const geo = await geocodeCuencaLocation(cleanQuery);
+      if (!geo) return null;
+      lat = geo.lat;
+      lon = geo.lon;
+      shortLabel = (input.labelOverride || geo.shortLabel).replace(/\s+/g, ' ').trim().slice(0, 64);
+    }
 
-    const { lat, lon, shortLabel } = geo;
-    const baseZoom = resolveSmartMapZoom(cleanQuery);
+    const baseZoom = resolveSmartMapZoom(cleanQuery || shortLabel);
     const zoomCandidates = Array.from(new Set([Math.min(16, baseZoom + 1), baseZoom]));
 
     let chosenZoom = baseZoom;
@@ -678,7 +699,7 @@ export async function generateCuencaOsmMap(input: {
       const cx = Math.floor(xf.x);
       const cy = Math.floor(xf.y);
       const coords: Array<{ dx: number; dy: number; x: number; y: number }> = [];
-      for (let dy = -HD_GRID_HALF_Y; dy <= HD_GRID_HALF_Y; dy++) {
+      for (let dy = -HD_GRID_TOP_TILES; dy <= HD_GRID_BOTTOM_TILES; dy++) {
         for (let dx = -HD_GRID_HALF_X; dx <= HD_GRID_HALF_X; dx++) {
           coords.push({ dx, dy, x: cx + dx, y: cy + dy });
         }
@@ -730,7 +751,7 @@ export async function generateCuencaOsmMap(input: {
       const roadAndLabelLayers = await Promise.all(
         tileCoords.map(async (c) => {
           const left = (c.dx + HD_GRID_HALF_X) * TILE_PX;
-          const top = (c.dy + HD_GRID_HALF_Y) * TILE_PX;
+          const top = (c.dy + HD_GRID_TOP_TILES) * TILE_PX;
           const [roads, places] = await Promise.all([
             fetchSatelliteLabelOverlayTile('esri_roads', chosenZoom, c.x, c.y, tileCacheDir),
             fetchSatelliteLabelOverlayTile('esri_places', chosenZoom, c.x, c.y, tileCacheDir),
@@ -752,11 +773,11 @@ export async function generateCuencaOsmMap(input: {
     const composites = tileCoords.map((c, idx) => ({
       input: tileBuffers[idx] as Buffer,
       left: (c.dx + HD_GRID_HALF_X) * TILE_PX,
-      top: (c.dy + HD_GRID_HALF_Y) * TILE_PX,
+      top: (c.dy + HD_GRID_TOP_TILES) * TILE_PX,
     }));
 
     const pinX = Math.round((xFloat - (centerTileX - HD_GRID_HALF_X)) * TILE_PX);
-    const pinY = Math.round((yFloat - (centerTileY - HD_GRID_HALF_Y)) * TILE_PX);
+    const pinY = Math.round((yFloat - (centerTileY - HD_GRID_TOP_TILES)) * TILE_PX);
 
     const baseMosaicBuf = await sharp({
       create: {
@@ -786,21 +807,23 @@ export async function generateCuencaOsmMap(input: {
     const videoMapAbsolutePath = resolve(tempVisualDir, `${input.slug}-map-9x16.jpg`);
 
     // 1. Web horizontal 1200x675 (recorte nativo 1:1 sin reescalado) + pin vectorial en resolución final
-    const webCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1200, 675);
-    const webBase = await sharp(compositedMosaicBuf)
-      .extract({ left: webCrop.left, top: webCrop.top, width: 1200, height: 675 })
-      .sharpen({ sigma: 0.7 })
-      .toBuffer();
-    await sharp(webBase)
-      .composite([
-        { input: buildSharpPinSvg(1200, 675, webCrop.pinInCropX, webCrop.pinInCropY, 1), left: 0, top: 0 },
-        { input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18, mapAttribution, true), left: 0, top: 0 },
-      ])
-      .webp({ quality: 92 })
-      .toFile(webMapAbsolutePath);
+    if (!input.videoOnly) {
+      const webCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1200, 675);
+      const webBase = await sharp(compositedMosaicBuf)
+        .extract({ left: webCrop.left, top: webCrop.top, width: 1200, height: 675 })
+        .sharpen({ sigma: 0.7 })
+        .toBuffer();
+      await sharp(webBase)
+        .composite([
+          { input: buildSharpPinSvg(1200, 675, webCrop.pinInCropX, webCrop.pinInCropY, 1), left: 0, top: 0 },
+          { input: buildFramedBadgeOverlay(1200, 675, shortLabel, 18, mapAttribution, true), left: 0, top: 0 },
+        ])
+        .webp({ quality: 92 })
+        .toFile(webMapAbsolutePath);
+    }
 
-    // 2. Video vertical 1240x2200 (recorte nativo 1:1 sin pixelado) + pin vectorial HD centrado en zona segura superior-media
-    const vidCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1240, 2200, -120);
+    // 2. Video vertical 1240x2200 (recorte nativo 1:1 sin pixelado) + pin vectorial HD encuadrado en zona segura superior-media
+    const vidCrop = computeHdMapCropBox(HD_GRID_W, HD_GRID_H, pinX, pinY, 1240, 2200, -220);
     const vidBase = await sharp(compositedMosaicBuf)
       .extract({ left: vidCrop.left, top: vidCrop.top, width: 1240, height: 2200 })
       .sharpen({ sigma: 0.8 })
