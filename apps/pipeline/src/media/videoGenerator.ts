@@ -3270,12 +3270,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
         seenBrollKeys.add(localClip.dedupKey);
         recordedClips.push({ keys: [localClip.dedupKey], slug: input.slug, tags: localClip.tags });
-        const startSec = computeBrollStartOffset(
-          localClip.duration,
-          targetSceneDurSec,
-          input.slug,
-          out.length
-        );
+        const startSec =
+          typeof localClip.startSec === 'number' && localClip.startSec > 0
+            ? localClip.startSec
+            : computeBrollStartOffset(
+                localClip.duration,
+                targetSceneDurSec,
+                input.slug,
+                out.length
+              );
         const destBrollPath = resolve(workDir, `cuenca_broll_${out.length + 1}.mp4`);
         copyFileSync(localClip.path, destBrollPath);
         out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });

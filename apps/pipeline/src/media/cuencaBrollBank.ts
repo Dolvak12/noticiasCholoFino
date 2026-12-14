@@ -65,8 +65,37 @@ export interface SelectedCuencaBrollClip {
   id: string;
   path: string;
   duration: number;
+  startSec?: number;
   dedupKey: string;
   tags: string;
+}
+
+/**
+ * Picks the next unused time slice for long (>=9s) Cuenca B-roll recordings (up to 4 slices)
+ * while preserving single-key exclusion for shorter clips or globally blocked entries.
+ */
+export function resolveAvailableCuencaBrollSlice(
+  entry: Pick<CuencaBrollEntry, 'id' | 'durationSec' | 'r2Url'>,
+  excludeKeys?: ReadonlySet<string>,
+  sliceDurationSec = 4.0
+): { dedupKey: string; startSec: number; sliceIndex: number; totalSlices: number } | null {
+  const baseKey = `cuenca-broll:${entry.id}`;
+  if (!entry.r2Url || excludeKeys?.has(entry.r2Url) || excludeKeys?.has(baseKey)) {
+    return null;
+  }
+  const dur = Number(entry.durationSec) || 0;
+  if (dur < 9) {
+    return { dedupKey: baseKey, startSec: 0, sliceIndex: 0, totalSlices: 1 };
+  }
+  const totalSlices = Math.min(4, Math.max(1, Math.floor((dur - 0.5) / sliceDurationSec)));
+  for (let sliceIndex = 0; sliceIndex < totalSlices; sliceIndex += 1) {
+    const key = `${baseKey}#s${sliceIndex}`;
+    if (!excludeKeys?.has(key)) {
+      const startSec = Number((0.4 + sliceIndex * sliceDurationSec).toFixed(2));
+      return { dedupKey: key, startSec, sliceIndex, totalSlices };
+    }
+  }
+  return null;
 }
 
 /**
@@ -117,14 +146,11 @@ export async function selectCuencaLocalBrollClips(input: {
           return null;
         }
 
-        const dedupKey = `cuenca-broll:${entry.id}`;
-        if (
-          input.excludeKeys?.has(dedupKey) ||
-          input.excludeKeys?.has(entry.r2Url) ||
-          !entry.r2Url
-        ) {
+        const slice = resolveAvailableCuencaBrollSlice(entry, input.excludeKeys);
+        if (!slice) {
           return null;
         }
+        const dedupKey = slice.dedupKey;
 
         let specificTopicHits = 0;
         let fallbackTopicHits = 0;
@@ -160,6 +186,7 @@ export async function selectCuencaLocalBrollClips(input: {
         return {
           entry,
           dedupKey,
+          startSec: slice.startSec,
           score: topicHits * 2 + gpsBonus + tieOffset,
         };
       })
@@ -194,6 +221,7 @@ export async function selectCuencaLocalBrollClips(input: {
       id: item.entry.id,
       path: localPath,
       duration: Math.max(3, item.entry.durationSec || 6),
+      startSec: item.startSec,
       dedupKey: item.dedupKey,
       tags: `cuenca_propio, ${item.entry.neighborhood}, ${item.entry.topics.slice(0, 3).join(', ')}`,
     });
