@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, it } from 'node:test';
+
+const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
+const src = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/denuncias.astro'), 'utf-8');
+
+describe('Denuncias Cuenca como muro de red vecinal', () => {
+  it('tiene caja para publicar, pestañas de orden y publicaciones con acciones sociales', () => {
+    assert.ok(src.includes('¿Qué está pasando en tu barrio?'));
+    assert.ok(src.includes('data-open-composer'));
+    assert.ok(src.includes('Yo también lo vi'));
+    assert.ok(src.includes('https://wa.me/?text='));
+    assert.ok(src.includes('function timeAgo('));
+    assert.ok(src.includes('Verificado'));
+  });
+
+  it('mantiene los ganchos que usa el script (confirmar, mapa, filtros, asistente)', () => {
+    for (const hook of [
+      'data-confirm-id=',
+      'data-focus-lat=',
+      'data-filter-cat=',
+      'data-sort-mode="recent"',
+      'id="wizardContainer"',
+      'id="cuencaLeafletMap"',
+      'id="approvedReportsList"',
+      'id="mobileFloatingReportBtn"',
+    ]) {
+      assert.ok(src.includes(hook), hook);
+    }
+    assert.equal((src.match(/id="denunciasLoading"/g) || []).length, 1);
+  });
+
+  it('sin fondo azul marino, brillos ni emojis en botones', () => {
+    assert.equal(src.includes('#090f1d'), false);
+    assert.equal(src.includes('#0b1120'), false);
+    assert.equal(/🛰|📍|📷|⚠️|📲/.test(src), false);
+    assert.equal(src.includes('font-extrabold'), false);
+  });
+});
