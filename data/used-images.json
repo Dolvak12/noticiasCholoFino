@@ -883,5 +883,20 @@
     "key": "ai:2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena:sec",
     "usedAt": "2026-12-14T14:26:38.097Z",
     "dhash": "26171f0f4ac80e0f"
+  },
+  {
+    "key": "pixabay:2157211",
+    "usedAt": "2026-12-14T16:26:00.708Z",
+    "dhash": "11139b18594c4a49"
+  },
+  {
+    "key": "pixabay:1839760",
+    "usedAt": "2026-12-14T16:26:00.708Z",
+    "dhash": "0026071f1f16170e"
+  },
+  {
+    "key": "pixabay:6999637",
+    "usedAt": "2026-12-14T16:26:00.708Z",
+    "dhash": "736365ede4656567"
   }
 ]
