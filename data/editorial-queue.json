@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:17:52.099Z",
+  "updatedAt": "2026-12-14T22:47:17.177Z",
   "items": [
     {
       "item": {
@@ -14,24 +14,24 @@
         "rawSummary": "Masacres, agresiones a reclusos, muertes violentas y tortura de mujeres reclusas son hechos que han marcado a la cárcel de Turi, en Cuenca, el centro carcelario más grande del Austro del país. Tres de esos hechos se registraron entre 2021 y 2026, cuando dos masacres sumaron 54 fallecidos; además, dos mujeres han sido víctimas de... La entrada En 11 años, al menos cuatro hechos de violencia marcaron la cárcel de Turi se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-14T22:17:52.079Z",
+      "queuedAt": "2026-12-14T22:47:16.391Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/presos-muertos-carcel-turi-cuenca-policia-101496/",
-        "publishedAt": "2026-12-14T22:14:57.748Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/08/29/68b217ae62f3e.jpeg"
+        "defaultZone": "Azuay",
+        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
+        "publishedAt": "2026-12-14T22:44:41.980Z",
+        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
       },
-      "queuedAt": "2026-12-14T22:17:51.407Z",
+      "queuedAt": "2026-12-14T22:47:16.784Z",
       "localScore": 6
     },
     {
@@ -41,48 +41,31 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Policía despliega operativos en Cuenca tras la fuga de dos reos del Turi",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/policia-operativos-cuenca-fuga-reos-turi-129135/",
-        "publishedAt": "2026-12-14T22:14:57.747Z",
+        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
+        "publishedAt": "2026-12-14T22:44:42.055Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
+      },
+      "queuedAt": "2026-12-14T22:47:16.578Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
+        "publishedAt": "2026-12-14T22:44:42.055Z",
         "rawSummary": "Reportajes de 24 Horas",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/29/6abbad3e959b4.jpeg"
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
       },
-      "queuedAt": "2026-12-14T22:17:51.505Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
-        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-14T22:14:53.062Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
-      },
-      "queuedAt": "2026-12-14T22:17:51.874Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cárcel de Turi: Desmantelan exclusiva mini suite de alias 'Palanqueta', líder de los Lobos",
-        "link": "https://www.teleamazonas.com/celda-palanqueta-carcel-turi-lobos/",
-        "publishedAt": "2026-12-14T22:14:57.748Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287d5cbd08e.webp"
-      },
-      "queuedAt": "2026-12-14T22:17:51.485Z",
+      "queuedAt": "2026-12-14T22:47:16.673Z",
       "localScore": 4
     },
     {
@@ -94,29 +77,12 @@
         "defaultZone": "Cuenca",
         "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
         "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-14T22:14:57.748Z",
+        "publishedAt": "2026-12-14T22:44:42.055Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-14T22:17:52.098Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Snai confirma 12 presos muertos en la Penitenciaría de Litoral, en Turi y en Esmeraldas",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/presos-fallecidos-turi-penitenciaria-litoral-105596/",
-        "publishedAt": "2026-12-14T22:14:57.747Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/01/690695cd70c60.jpeg"
-      },
-      "queuedAt": "2026-12-14T22:17:51.585Z",
+      "queuedAt": "2026-12-14T22:47:16.693Z",
       "localScore": 4
     },
     {
@@ -126,14 +92,31 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Baldor Bermeo y su red de empresas: ¿Quién es el exalcalde de Camilo Ponce Enríquez capturado?",
-        "link": "https://www.extra.ec/noticia/justicia/elias-bermeo-red-empresas-exalcalde-camilo-ponce-enriquez-capturado-159224.html",
-        "publishedAt": "2026-12-14T22:14:57.605Z",
-        "rawSummary": "Baldor Bermeo y su red de empresas: ¿Quién es el exalcalde de Camilo Ponce Enríquez capturado?",
+        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
+        "publishedAt": "2026-12-14T22:44:41.980Z",
+        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/28/6a68e42f15474.webp"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
       },
-      "queuedAt": "2026-12-14T22:17:51.605Z",
+      "queuedAt": "2026-12-14T22:47:16.881Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
+        "publishedAt": "2026-12-14T22:44:41.980Z",
+        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+      },
+      "queuedAt": "2026-12-14T22:47:16.900Z",
       "localScore": 4
     },
     {
@@ -143,31 +126,65 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cuenca, entre el hermetismo y la expectativa por la final de la Copa Ecuador: “Ojalá se llene el estadio”",
-        "link": "https://www.primicias.ec/deportes/futbol/cuenca-hermetismo-expectativa-final-copa-ecuador-139128/",
-        "publishedAt": "2026-12-14T22:14:54.565Z",
-        "rawSummary": "Fútbol",
+        "title": "Dos parroquias de Cuenca tendrán cortes de luz por mantenimientos el 13 de diciembre",
+        "link": "https://www.primicias.ec/economia/parroquias-cuenca-cortes-luz-12diciembre-mantenimientos-electricidad-139309/",
+        "publishedAt": "2026-12-14T22:44:38.957Z",
+        "rawSummary": "Economía",
         "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/files/fp/uploads/2026/12/10/6b1add73afae3.r_d.638-423-4296.jpeg"
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/12/6b1e07759f5e9.jpeg"
       },
-      "queuedAt": "2026-12-14T22:17:51.688Z",
+      "queuedAt": "2026-12-14T22:47:16.987Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Aluvión en Girón mantiene cerrado un tramo de la vía Cuenca-Pasaje y activa rutas alternas",
-        "link": "https://www.extra.ec/noticia/ecuador/aluvion-giron-mantiene-cerrado-tramo-via-cuenca-pasaje-activa-rutas-alternas-170811.html",
-        "publishedAt": "2026-12-14T19:40:51.000Z",
-        "rawSummary": "Se ejecutan obras para desfogar el agua represada tras el aluvión. Las clases en el cantón Girón se modificaron a modalidad virtual",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/14/6b204512d4aef.jpeg"
+        "defaultZone": "Cuenca",
+        "title": "Últimos días para disfrutar de Villa Navidad, el pueblo navideño de Cuenca",
+        "link": "https://www.primicias.ec/branded/villanavidad-cuenca-familia-emprendimientos-obsequios-139118/",
+        "publishedAt": "2026-12-14T22:44:38.957Z",
+        "rawSummary": "Patrocinado",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/11/6b1c89f562581.png"
       },
-      "queuedAt": "2026-12-14T22:17:51.790Z",
+      "queuedAt": "2026-12-14T22:47:17.074Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Distribuidor de tráfico en vía Cuenca-Azogues-Biblián costará USD 32,8 millones y exige 68 expropiaciones",
+        "link": "https://www.primicias.ec/economia/cuenca-millonaria-obra-vial-transito-conductores-ministerio-transporte-contrato-sercop-139136/",
+        "publishedAt": "2026-12-14T22:44:38.957Z",
+        "rawSummary": "Economía",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/10/6b1aea4df32fd.png"
+      },
+      "queuedAt": "2026-12-14T22:47:17.177Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "SNAI traslada a 160 presos, presuntos integrantes de Los Lobos, desde la cárcel de El Inca a Turi",
+        "link": "https://www.primicias.ec/seguridad/snai-traslada-grupo-presos-integrantes-lobos-carcel-inca-mes-138705/",
+        "publishedAt": "2026-12-14T22:44:37.462Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/04/6b13516c25d94.jpeg"
+      },
+      "queuedAt": "2026-12-14T22:47:16.173Z",
       "localScore": 4
     },
     {
@@ -183,25 +200,8 @@
         "rawSummary": "Ante una denuncia ciudadana, agentes de control municipal de la Guardia Ciudadana realizaron un operativo este lunes 14 de diciembre en una vivienda abandonada ubicada en el sector del Parque del Arco, al sur de Cuenca. En el inmueble encontraron a dos personas que presuntamente pernoctaban en el lugar, aprovechando las condiciones de abandono de... La entrada Operativo permitió encontrar objetos presuntamente robados al sur de Cuenca se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-14T22:17:51.988Z",
+      "queuedAt": "2026-12-14T22:47:16.279Z",
       "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El Niño en Ecuador deja 59 muertos y más de 112.000 damnificados",
-        "link": "https://www.primicias.ec/sociedad/lluvias-fenomeno-elnino-ecuador-guayaquil-cuenca-loja-manabi-11diciembre-139194/",
-        "publishedAt": "2026-12-14T22:14:54.564Z",
-        "rawSummary": "Sociedad",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/11/6b1c8430d3760.jpeg"
-      },
-      "queuedAt": "2026-12-14T22:17:51.719Z",
-      "localScore": 2
     }
   ]
 }

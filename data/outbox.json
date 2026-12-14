@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion/",
-    "mode": "carousel",
-    "title": "Alcaldía de Cuenca: Marisol Peñaloza asume administración y alista transición",
-    "caption": "🏛️ Cambios en la administración municipal de Cuenca marcan la recta final del actual periodo de gestión.\n\nMarisol Peñaloza asumirá la Alcaldía de forma definitiva y el Concejo Cantonal elegirá a un nuevo vicealcalde bajo el principio de alternabilidad de género, mientras se planifican sesiones extraordinarias para tratar ordenanzas pendientes.\n\n¿Consideras que el Concejo logrará aprobar todas las ordenanzas…",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "alcaldia de cuenca",
-      "marisol penaloza",
-      "concejo cantonal",
-      "transicion municipal"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "priorityScore": 13,
-    "isBreaking": true,
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion-story.jpg",
-    "id": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-10T13:21:13.494Z",
-    "updatedAt": "2026-12-10T21:25:30.283Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r/",
     "mode": "video",
@@ -1791,5 +1757,32 @@
     "createdAt": "2026-12-14T22:17:51.366Z",
     "updatedAt": "2026-12-14T22:33:56.996Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4/",
+    "mode": "photo",
+    "title": "Vía Cuenca-Girón-Pasaje cerrada hasta las 22:00 por trabajos en el kilómetro 41",
+    "caption": "🚧 Cierre total en el km 41 de la vía Cuenca-Girón-Pasaje hasta las 22:00 de hoy. 🚨 Las autoridades realizan trabajos de recuperación vial en el sector El Pongo tras el aluvión del 2 de diciembre. 🚔 Vehículos livianos deben usar la ruta Lentag-La Asunción-Girón y transporte pesado la vía Cuenca-Molleturo-El Empalme. 🌧️ La provincia se mantiene en emergencia por 60 días ante los daños del fenómeno de El Niño. ¿Qué medidas adicionales considera necesarias para mejorar la seguridad vial en la zona?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "girón",
+      "vialidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Diario Extra Ecuador / Portal Extra",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4-story.jpg",
+    "id": "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T22:47:16.001Z",
+    "updatedAt": "2026-12-14T22:47:16.001Z"
   }
 ]

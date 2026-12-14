@@ -1688,5 +1688,24 @@
     "publishedAt": "2026-12-14T21:59:11+00:00",
     "firstPublishedAt": "2026-12-14T22:17:51.370Z",
     "summary": "La emisión informativa de la fecha abordó los acontecimientos más relevantes para la capital azuaya y el Austro ecuatoriano, centrando su atención en la actualidad local."
+  },
+  {
+    "urlHash": "951e115ce4dc033e",
+    "sourceUrl": "https://www.youtube.com/watch?v=-FffKQwkK28&t=0s",
+    "slug": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
+    "normalizedTitle": "Comerciantes alertan sobre el 'cambiazo' con billetes falsos en Cuenca",
+    "publishedAt": "2026-12-14T22:27:54+00:00",
+    "firstPublishedAt": "2026-12-14T22:45:09.922Z",
+    "summary": "Comerciantes de Cuenca denuncian a un grupo de mujeres que utiliza billetes falsos en establecimientos comerciales y, en algunos casos, sustrae joyas y bisutería. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes ante",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "029b6ae8f2210967",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/aluvion-giron-mantiene-cerrado-tramo-via-cuenca-pasaje-activa-rutas-alternas-170811.html",
+    "slug": "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
+    "normalizedTitle": "Vía Cuenca-Girón-Pasaje cerrada hasta las 22:00 por trabajos en el kilómetro 41",
+    "publishedAt": "2026-12-14T19:40:51.000Z",
+    "firstPublishedAt": "2026-12-14T22:47:16.003Z",
+    "summary": "El Ministerio de Infraestructura mantiene el cierre total en el sector El Pongo para recuperar la mesa vial tras el aluvión del 2 de diciembre."
   }
 ]
