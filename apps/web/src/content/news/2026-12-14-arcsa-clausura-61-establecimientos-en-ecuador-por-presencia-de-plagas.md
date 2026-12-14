@@ -31,6 +31,8 @@ factBox:
 citizenImpact: Los ciudadanos deben ser más rigurosos al elegir locales de comida, observando la limpieza del establecimiento. Ante cualquier sospecha de insalubridad, se recomienda evitar el consumo y reportar el caso a la ARCSA para prevenir riesgos a la salud.
 youtubeVideoId: onMJwBOpLq8
 imageCredit: "Placa editorial Cholofino · Fuente informativa: La Voz del Tomebamba (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122112516873564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-arcsa-clausura-61-establecimientos-en-ecuador-por-presencia-de-plagas.mp3
 tags:
   - cuenca

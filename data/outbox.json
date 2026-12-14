@@ -1806,9 +1806,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-arcsa-clausura-61-establecimientos-en-ecuador-por-presencia-de-plagas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-arcsa-clausura-61-establecimientos-en-ecuador-por-presencia-de-plagas-story.jpg",
     "id": "2026-12-14-arcsa-clausura-61-establecimientos-en-ecuador-por-presencia-de-plagas",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-14T18:40:15.113Z",
-    "updatedAt": "2026-12-14T18:40:15.113Z"
+    "updatedAt": "2026-12-14T18:41:23.523Z",
+    "postId": "1540779625777323_122112516873564475",
+    "commentId": "122112516873564475_29380681311602251"
   }
 ]
