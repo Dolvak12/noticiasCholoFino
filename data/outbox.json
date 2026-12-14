@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen/",
-    "mode": "carousel",
-    "title": "Centrosur invierte más de USD 882 mil para modernizar redes eléctricas en Cuenca y Gualaceo",
-    "caption": "Centrosur ejecuta obras por más de 882 mil dólares para mejorar el servicio eléctrico en Cuenca y Gualaceo. Los trabajos incluyen la instalación de nuevos postes y un alimentador en Chaullayacu que beneficia a parroquias rurales como Cumbe y Tarqui. ¿Ha notado mejoras en la estabilidad del servicio eléctrico en su sector?",
-    "tags": [
-      "centrosur",
-      "cuenca",
-      "gualaceo",
-      "azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Azuay",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen-story.jpg",
-    "id": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T16:51:09.996Z",
-    "updatedAt": "2026-12-09T17:41:01.861Z",
-    "postId": "1540779625777323_122110134747564475",
-    "commentId": "122110134747564475_2041818636774267",
-    "storyId": "1646621510596359"
-  },
-  {
     "slug": "2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-registra-un-cumplimiento-del-12-4-en-planes-ante-el-nino-y-la-asamblea-a/",
     "mode": "video",
@@ -1823,5 +1790,32 @@
     "createdAt": "2026-12-14T14:03:57.891Z",
     "updatedAt": "2026-12-14T14:04:54.543Z",
     "lastError": "cooldown-local-23.6m"
+  },
+  {
+    "slug": "2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena/",
+    "mode": "photo",
+    "title": "Municipio de Cuenca invirtió 177.000 dólares en iluminación navideña",
+    "caption": "💰 El Municipio de Cuenca gastó 177.000 dólares en la iluminación navideña de tres espacios clave. 🎄 Solo el árbol navideño costó cerca de 100.000 dólares, según datos difundidos por Telerama Digital. La Fundación Iluminar aportó 60.000 y auspiciantes privados 40.000. ¿Crees que fue una inversión adecuada para la ciudad?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "iluminación",
+      "municipio",
+      "inversión"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Cuenca",
+    "sourceName": "Telerama Digital (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena-story.jpg",
+    "id": "2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T14:28:47.472Z",
+    "updatedAt": "2026-12-14T14:28:47.472Z"
   }
 ]
