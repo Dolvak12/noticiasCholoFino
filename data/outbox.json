@@ -1640,8 +1640,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T14:47:40.399Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-14T15:02:48.548Z",
+    "lastError": "cooldown-local-30.3m"
   },
   {
     "slug": "2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1",
@@ -1699,8 +1699,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T12:55:10.963Z",
-    "updatedAt": "2026-12-14T14:47:40.095Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-14T15:02:48.458Z",
+    "lastError": "cooldown-local-30.3m"
   },
   {
     "slug": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
@@ -1790,8 +1790,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T14:03:57.891Z",
-    "updatedAt": "2026-12-14T14:47:39.984Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-14T15:02:48.187Z",
+    "lastError": "cooldown-local-30.3m"
   },
   {
     "slug": "2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena",
@@ -1818,7 +1818,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T14:28:47.472Z",
-    "updatedAt": "2026-12-14T14:47:40.311Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-14T15:02:48.487Z",
+    "lastError": "cooldown-local-30.3m"
   }
 ]
