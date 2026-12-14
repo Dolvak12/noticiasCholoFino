@@ -29,7 +29,10 @@ factBox:
 citizenImpact: Los comerciantes y administradores de negocios en Cuenca deben extremar precauciones al recibir billetes de alta denominación y verificar los sistemas de vigilancia interna para prevenir pérdidas económicas.
 youtubeVideoId: v56lFbHR_eo
 imageCredit: "Foto: nosheep (Pixabay) · Archivo visual Cholofino"
+facebookVideoUrl: https://www.facebook.com/reel/1624814996067995/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia.mp4
+videoPublished: true
+fbPostId: "1624814996067995"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia.mp3
 tags:
   - cuenca

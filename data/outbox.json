@@ -1828,9 +1828,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia-story.jpg",
     "id": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-14T13:13:28.677Z",
-    "updatedAt": "2026-12-14T13:13:28.677Z"
+    "updatedAt": "2026-12-14T13:14:16.411Z",
+    "postId": "1624814996067995",
+    "videoUrl": "https://www.facebook.com/reel/1624814996067995/",
+    "commentId": "1624814996067995_2406327613534344"
   }
 ]
