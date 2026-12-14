@@ -31,25 +31,59 @@ const CATEGORY_ICONS: Record<string, string> = {
       70% { transform: scale(1.9); opacity: 0; }
       100% { transform: scale(1.9); opacity: 0; }
     }
+    @keyframes cuencaPinPulse {
+      0% { transform: translateX(-50%) scale(0.7); opacity: 0.9; }
+      75% { transform: translateX(-50%) scale(2.05); opacity: 0; }
+      100% { transform: translateX(-50%) scale(2.05); opacity: 0; }
+    }
+    @keyframes cuencaPinDrop {
+      0% { transform: translateY(-18px) scale(0.85); opacity: 0.25; }
+      65% { transform: translateY(2px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
     .cuenca-radar-ring {
       animation: cuencaPulseRing 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
     }
-    .cuenca-pin-halo {
-      position: relative;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: #b91c1c;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    :global(.cholofino-pin-wrap) {
+      background: transparent !important;
+      border: none !important;
+      overflow: visible !important;
     }
-    .cuenca-pin-halo::after {
-      content: '';
+    :global(.cuenca-pin-root) {
+      position: relative;
+      width: 36px;
+      height: 46px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    :global(.cuenca-pin-pulse) {
       position: absolute;
-      inset: -7px;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
       border-radius: 9999px;
-      border: 2px solid rgba(239, 68, 68, 0.8);
-      animation: cuencaPulseRing 2s ease-out infinite;
+      background: rgba(192, 22, 29, 0.28);
+      border: 2px solid rgba(192, 22, 29, 0.85);
+      pointer-events: none;
+      animation: cuencaPinPulse 1.8s ease-out infinite;
+    }
+    :global(.cuenca-pin-svg) {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 46px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+      transform-origin: 50% 95%;
+    }
+    :global(.cuenca-pin-drop) {
+      animation: cuencaPinDrop 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    #cuencaLeafletMap :global(.leaflet-container),
+    #cuencaLeafletMap.leaflet-container {
+      cursor: crosshair;
     }
     #cuencaLeafletMap.cuenca-map-dark :global(.leaflet-tile-pane) {
       filter: invert(100%) hue-rotate(180deg) brightness(93%) contrast(92%) saturate(85%);
@@ -915,6 +949,14 @@ const CATEGORY_ICONS: Record<string, string> = {
       }
     }
 
+    function triggerPinDropAnimation() {
+      const svg = selectedPinMarker?.getElement()?.querySelector('.cuenca-pin-svg');
+      if (!svg) return;
+      svg.classList.remove('cuenca-pin-drop');
+      void svg.getBoundingClientRect();
+      svg.classList.add('cuenca-pin-drop');
+    }
+
     function updateCoordsReadouts(prefix: string) {
       const coordsText = `${prefix} (${selectedLat.toFixed(4)}, ${selectedLng.toFixed(4)})`;
       const el1 = document.getElementById('selectedCoordsLabel');
@@ -973,15 +1015,19 @@ const CATEGORY_ICONS: Record<string, string> = {
 
       const pinIcon = L.divIcon({
         className: 'cholofino-pin-wrap',
-        html: '<div class="cuenca-pin-halo"></div>',
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
+        html: '<div class="cuenca-pin-root"><span class="cuenca-pin-pulse"></span><svg class="cuenca-pin-svg cuenca-pin-drop" viewBox="0 0 36 46" fill="none" aria-hidden="true"><path d="M18 2C9.716 2 3 8.716 3 17c0 10.5 13.2 24.4 14.2 25.5a1.1 1.1 0 0 0 1.6 0C19.8 41.4 33 27.5 33 17 33 8.716 26.284 2 18 2Z" fill="#c0161d" stroke="#ffffff" stroke-width="2.5"/><circle cx="18" cy="17" r="5.5" fill="#ffffff"/></svg></div>',
+        iconSize: [36, 46],
+        iconAnchor: [18, 44],
       });
 
       selectedPinMarker = L.marker([selectedLat, selectedLng], {
         draggable: true,
         icon: pinIcon,
       }).addTo(leafletMap);
+      selectedPinMarker.bindTooltip('Ubicación marcada · Arrastra para ajustar', {
+        direction: 'top',
+        offset: [0, -40],
+      });
 
       const updatePin = (lat: number, lng: number, label: string) => {
         if (!isPointInsideCuenca(lat, lng)) {
@@ -992,6 +1038,7 @@ const CATEGORY_ICONS: Record<string, string> = {
         selectedLat = Number(lat.toFixed(6));
         selectedLng = Number(lng.toFixed(6));
         selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+        triggerPinDropAnimation();
         updateCoordsReadouts(label);
         checkNearbyDuplicates();
         if (activeSortMode === 'nearby') renderReportsAndPins();
@@ -1490,6 +1537,7 @@ const CATEGORY_ICONS: Record<string, string> = {
           selectedLng = Number(lng.toFixed(6));
           leafletMap?.setView([selectedLat, selectedLng], 16);
           selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+          triggerPinDropAnimation();
           updateCoordsReadouts('GPS verificado');
           checkNearbyDuplicates();
           if (activeSortMode === 'nearby') renderReportsAndPins();
@@ -1517,6 +1565,7 @@ const CATEGORY_ICONS: Record<string, string> = {
         selectedLng = coords.lng;
         leafletMap?.setView([selectedLat, selectedLng], 14);
         selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+        triggerPinDropAnimation();
         updateCoordsReadouts(sector);
         checkNearbyDuplicates();
       }
