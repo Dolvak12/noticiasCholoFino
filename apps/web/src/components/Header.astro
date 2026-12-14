@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { activeCategory = 'portada', tickerItems = [] } = Astro.props;
-const todayLabel = formatHeaderDateEc(new Date());
+const todayRaw = formatHeaderDateEc(new Date());
+const todayLabel = todayRaw ? todayRaw.charAt(0).toUpperCase() + todayRaw.slice(1) : '';
 
 const navLinks = [
   { key: 'portada', label: 'Portada', href: '/' },
@@ -19,7 +20,6 @@ const navLinks = [
   { key: 'deportes', label: 'Deportes', href: '/deportes/' },
   { key: 'cultura', label: 'Cultura', href: '/cultura/' },
   { key: 'resumen', label: 'Resumen', href: '/resumen-diario/' },
-  { key: 'envivo', label: 'En Vivo', href: '/envivo/' },
   { key: 'videos', label: 'Videos FB', href: '/videos/' },
   { key: 'contacto', label: 'Anúnciate', href: '/contacto/' },
 ];
@@ -50,7 +50,7 @@ const navLinks = [
       </a>
 
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-        <span class="hidden lg:inline text-xs text-slate-400 capitalize mr-1">
+        <span class="hidden lg:inline text-xs text-slate-400 mr-1">
           {todayLabel}
         </span>
 
@@ -174,8 +174,8 @@ const navLinks = [
 
   <!-- Nivel 2: Barra Full-Width Rojo Prensa de Secciones -->
   <nav aria-label="Secciones principales" class="relative bg-[#b91c1c] text-white border-b border-red-900/40">
-    <div class="mx-auto max-w-7xl px-3 sm:px-4">
-      <ul class="no-scrollbar flex items-center gap-1 overflow-x-auto py-1.5 pr-6 text-[13px] font-semibold tracking-wide" style="-webkit-overflow-scrolling: touch;">
+    <div class="relative mx-auto max-w-7xl px-3 sm:px-4">
+      <ul class="no-scrollbar flex items-center gap-1 overflow-x-auto py-1.5 pr-8 text-[13px] font-semibold tracking-wide" style="-webkit-overflow-scrolling: touch;">
         {navLinks.map((item) => {
           const isActive = activeCategory === item.key;
           return (
@@ -196,6 +196,7 @@ const navLinks = [
           );
         })}
       </ul>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#b91c1c] to-transparent lg:hidden" aria-hidden="true"></div>
     </div>
   </nav>
 

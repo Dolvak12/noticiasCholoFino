@@ -14,14 +14,14 @@ describe('T9 · 3G Homepage & WebP Compression Performance', () => {
     assert.ok(indexSrc.includes('href="/buscar/"'));
   });
 
-  it('uses lightweight smCover defaults, lazy loading for non-hero cards, and trimmed search metadata', () => {
+  it('uses lightweight smCover defaults, eager hero images, lazy loading for below-the-fold cards, and trimmed search metadata', () => {
     const cardSrc = readFileSync(
       resolve(REPO_ROOT, 'apps/web/src/components/NewsCard.astro'),
       'utf-8'
     );
     assert.equal(cardSrc.includes('article.summary} ${article.sourceName}'), false);
-    assert.equal((cardSrc.match(/loading="eager"/g) || []).length, 1);
-    assert.ok((cardSrc.match(/loading="lazy"/g) || []).length >= 3);
+    assert.equal((cardSrc.match(/loading="eager"/g) || []).length, 2);
+    assert.ok((cardSrc.match(/loading="lazy"/g) || []).length >= 2);
   });
 
   it('compresses generated WebP covers at quality 76 with effort 5 for 3G speed', () => {

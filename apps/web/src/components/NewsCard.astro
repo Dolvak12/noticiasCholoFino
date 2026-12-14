@@ -38,7 +38,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"
+        class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-transparent"
         aria-hidden="true"
       ></div>
     </a>
@@ -74,12 +74,10 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         {article.summary}
       </p>
 
-      <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-300 tabular-nums">
-        <span><strong class="text-white">Cholofino Noticias</strong> · {article.zone}</span>
-        <span aria-hidden="true">·</span>
-        <span>{dateLabel}</span>
-        <span aria-hidden="true">·</span>
-        <span>{article.readingMinutes} min lectura</span>
+      <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-300 tabular-nums">
+        <span class="whitespace-nowrap"><strong class="text-white">Cholofino Noticias</strong> · {article.zone}</span>
+        <span class="whitespace-nowrap">· {dateLabel}</span>
+        <span class="whitespace-nowrap">· {article.readingMinutes} min lectura</span>
       </div>
     </div>
   </article>
@@ -103,7 +101,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         alt={article.title}
         width="640"
         height="360"
-        loading="lazy"
+        loading="eager"
         decoding="async"
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
       />

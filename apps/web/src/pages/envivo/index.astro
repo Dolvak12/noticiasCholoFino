@@ -10,7 +10,9 @@ const articles = allEntries
   .map((e) => e.data)
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-const videoSignals = articles.filter((a) => Boolean(a.facebookVideoUrl));
+const videoSignals = articles
+  .filter((a) => Boolean(a.nativeVideoUrl || a.facebookVideoUrl))
+  .slice(0, 6);
 const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.slug }));
 ---
 
@@ -64,7 +66,8 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
           {videoSignals.map((sig, idx) => (
             <div data-live-panel={idx} class:list={[idx === 0 ? 'block' : 'hidden']}>
               <FacebookVideoEmbed
-                url={sig.facebookVideoUrl!}
+                url={sig.facebookVideoUrl}
+                nativeVideoUrl={sig.nativeVideoUrl}
                 title={sig.title}
                 posterImage={sig.coverImage}
               />
@@ -108,20 +111,28 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
             </div>
           </div>
 
-          <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+          <div class="rounded-xl border border-slate-800 bg-[#111827] p-5 space-y-3">
             <h3 class="font-editorial text-lg font-bold text-white">¿Tienes un reporte en Cuenca?</h3>
-            <p class="mt-1.5 text-sm text-slate-300">
-              Envíanos alertas de tránsito, cortes de agua o denuncias ciudadanas verificables.
+            <p class="text-sm text-slate-300">
+              Sube emergencias viales, cortes de servicios o denuncias ciudadanas con ubicación y foto verificada.
             </p>
+            <a
+              href="/denuncias/"
+              data-track-event="citizen_report_click"
+              data-track-label="envivo_reporte"
+              class="block w-full rounded-lg bg-[#b91c1c] px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white hover:bg-red-600 transition-colors"
+            >
+              Reportar en Denuncias Cuenca →
+            </a>
             <a
               href="https://m.me/1540779625777323"
               target="_blank"
               rel="noopener noreferrer"
               data-track-event="messenger_tip_click"
               data-track-label="envivo_reporte"
-              class="mt-4 block w-full rounded-lg bg-[#1877F2] px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white hover:bg-[#1464d2] transition-colors"
+              class="block text-center text-xs font-semibold text-slate-400 hover:text-sky-400 transition-colors"
             >
-              Enviar reporte por Messenger
+              o escribir por Facebook Messenger
             </a>
           </div>
         </aside>

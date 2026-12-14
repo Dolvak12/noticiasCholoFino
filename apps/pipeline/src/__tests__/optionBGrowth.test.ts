@@ -42,7 +42,7 @@ describe('Growth Kit · Cuenca Alerts, Monetization, Digest Sponsor & Migrants F
     }
   });
 
-  it('ships CuencaAlertsBar, /anunciate alias, /contacto/#reporta, and zero define:vars', () => {
+  it('ships CuencaAlertsBar, /anunciate alias, /denuncias/ citizen funnel, and zero define:vars', () => {
     const alertsBar = readFileSync(resolve(REPO_ROOT, 'apps/web/src/components/CuencaAlertsBar.astro'), 'utf-8');
     const anunciate = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/anunciate/index.astro'), 'utf-8');
     const contacto = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/contacto.astro'), 'utf-8');
@@ -54,12 +54,12 @@ describe('Growth Kit · Cuenca Alerts, Monetization, Digest Sponsor & Migrants F
     }
 
     assert.ok(alertsBar.includes('PUBLIC_WHATSAPP_CHANNEL_URL'));
-    assert.ok(alertsBar.includes('/contacto/#reporta'));
+    assert.ok(alertsBar.includes('/denuncias/'));
     assert.ok(anunciate.includes('url=/contacto/'));
     assert.ok(contacto.includes('id="reporta"'));
     assert.ok(contacto.includes('Impulso Cuenca'));
     assert.ok(articleTpl.includes('<CuencaAlertsBar />'));
-    assert.ok(footer.includes('/contacto/#reporta'));
+    assert.ok(footer.includes('/denuncias/'));
   });
 
   it('replaces the mismatched Gualaceo map on the migrants article with airport visuals', () => {
