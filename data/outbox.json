@@ -1787,11 +1787,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port-story.jpg",
     "id": "2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-14T14:03:57.891Z",
-    "updatedAt": "2026-12-14T15:02:48.187Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-14T15:18:08.606Z",
+    "postId": "1540779625777323_122112420051564475",
+    "commentId": "122112420051564475_1151050601149272"
   },
   {
     "slug": "2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena",

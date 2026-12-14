@@ -34,6 +34,8 @@ mapLat: -3.0597918
 mapLon: -79.0641145
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122112420051564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port.mp3
 tags:
   - cuenca
