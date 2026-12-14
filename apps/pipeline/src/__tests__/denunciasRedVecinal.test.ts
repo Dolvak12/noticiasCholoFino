@@ -38,4 +38,28 @@ describe('Denuncias Cuenca como muro de red vecinal', () => {
     assert.equal(/🛰|📍|📷|⚠️|📲/.test(src), false);
     assert.equal(src.includes('font-extrabold'), false);
   });
+
+  it('la caja "¿Qué está pasando?" abre una ventana para crear el reporte (hoja en móvil, ventana en PC)', () => {
+    assert.ok(src.includes('<dialog id="composerDialog"'));
+    assert.ok(src.includes('function openComposer('));
+    assert.ok(src.includes('composerDialog.showModal()'));
+    // el atajo por categoría salta al paso 2 en lugar de volver al paso 1
+    assert.ok(src.includes('if (pickBtn) pickBtn.click();\n      else goToWizardStep(1);'));
+    // el mapa vuelve a su lugar al cerrar
+    assert.ok(src.includes("mapHomeEl.appendChild(mapCardEl)"));
+  });
+
+  it('muestra una guía en carrusel a los usuarios nuevos, una sola vez, y se puede reabrir', () => {
+    assert.ok(src.includes('<dialog id="onboardingDialog"'));
+    assert.ok(src.includes("const ONBOARDING_KEY = 'cholofino.denuncias.guia.v1';"));
+    assert.ok(src.includes('scroll-snap-type: x mandatory'));
+    assert.ok(src.includes('data-open-onboarding'));
+    assert.equal((src.match(/class="cf-slide"/g) || []).length, 4);
+    assert.ok(src.includes('Ejemplo ilustrativo'));
+  });
+
+  it('el filtro por categoría se ve como historias con contador', () => {
+    assert.ok(src.includes('class="cf-story group"'));
+    assert.ok(src.includes('data-story-count'));
+  });
 });
