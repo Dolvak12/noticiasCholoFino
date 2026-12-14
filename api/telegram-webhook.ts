@@ -179,6 +179,73 @@ ${input.userText.trim() || '(Envió un archivo adjunto sin texto)'}${input.hasAt
   return `Hola, gracias por escribir a Cholofino Noticias. Puedes revisar las notas actualizadas de Cuenca y el Azuay en ${base}/cuenca-hoy/ o contarnos qué reporte ciudadano o consulta de pauta necesitas.`;
 }
 
+async function moderateCitizenReportInSupabase(
+  reportIdOrPrefix: string,
+  decision: 'approved' | 'rejected'
+): Promise<{ ok: boolean; message: string }> {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '')
+    .trim()
+    .replace(/\/$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!supabaseUrl || !serviceKey) {
+    return { ok: false, message: 'Supabase no está configurado en variables de entorno.' };
+  }
+
+  const cleanTarget = reportIdOrPrefix.trim().toLowerCase();
+  if (!/^[a-f0-9-]{6,36}$/.test(cleanTarget)) {
+    return { ok: false, message: 'ID o prefijo de reporte inválido.' };
+  }
+
+  const headers = {
+    apikey: serviceKey,
+    Authorization: `Bearer ${serviceKey}`,
+    'Content-Type': 'application/json',
+  };
+
+  let targetId = cleanTarget;
+  if (cleanTarget.length < 36) {
+    const listRes = await fetch(
+      `${supabaseUrl}/rest/v1/citizen_reports?select=id,title,status&order=created_at.desc&limit=50`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    if (!listRes.ok) {
+      return { ok: false, message: 'Error consultando denuncias pendientes en Supabase.' };
+    }
+    const rows = (await listRes.json()) as Array<{ id: string; title: string; status: string }>;
+    const matched = rows.find((r) => r.id.toLowerCase().startsWith(cleanTarget));
+    if (!matched) {
+      return { ok: false, message: `No se encontró ninguna denuncia con prefijo ${cleanTarget}.` };
+    }
+    targetId = matched.id;
+  }
+
+  const patchRes = await fetch(
+    `${supabaseUrl}/rest/v1/citizen_reports?id=eq.${encodeURIComponent(targetId)}`,
+    {
+      method: 'PATCH',
+      headers: { ...headers, Prefer: 'return=representation' },
+      body: JSON.stringify({
+        status: decision,
+        moderated_at: new Date().toISOString(),
+        moderation_note: `Moderado vía Telegram (${decision})`,
+      }),
+      signal: AbortSignal.timeout(5000),
+    }
+  );
+  if (!patchRes.ok) {
+    return { ok: false, message: 'No se pudo actualizar el estado en Supabase.' };
+  }
+  const updated = (await patchRes.json()) as Array<{ id: string; title: string; status: string }>;
+  if (!updated[0]) {
+    return { ok: false, message: `No existe la denuncia ${targetId}.` };
+  }
+  const verb = decision === 'approved' ? 'APROBADA y visible en /denuncias/' : 'RECHAZADA y oculta';
+  return {
+    ok: true,
+    message: `Denuncia "${updated[0].title}" (${updated[0].id.slice(0, 8)}) marcada como ${verb}.`,
+  };
+}
+
 async function sendTelegramMessage(
   botToken: string,
   chatId: number | string,
@@ -248,14 +315,22 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const senderId = String(cb.from?.id || cb.message?.chat?.id || '');
     const isAdmin = Boolean(adminChatId && senderId === String(adminChatId));
     const data = String(cb.data || '');
+    const reportMatch = data.match(/^(approve_report|reject_report):([a-f0-9-]+)$/i);
     const match = data.match(/^(approve|reject):([a-z0-9-]+)$/i);
-    const ackText = !isAdmin
-      ? 'Solo el administrador autorizado puede revisar notas.'
-      : match?.[1] === 'approve'
-        ? `Nota marcada como APROBADA (${match[2]}). Puedes publicarla revisando apps/pipeline/quarantine/${match[2]}*.json.`
-        : match?.[1] === 'reject'
-          ? `Nota DESCARTADA (${match[2]}). Permanece fuera de publicación.`
-          : 'Acción registrada.';
+    let ackText = 'Acción registrada.';
+    if (!isAdmin) {
+      ackText = 'Solo el administrador autorizado puede revisar notas o denuncias.';
+    } else if (reportMatch) {
+      const modRes = await moderateCitizenReportInSupabase(
+        reportMatch[2],
+        reportMatch[1].toLowerCase() === 'approve_report' ? 'approved' : 'rejected'
+      );
+      ackText = modRes.message;
+    } else if (match?.[1] === 'approve') {
+      ackText = `Nota marcada como APROBADA (${match[2]}). Puedes publicarla revisando apps/pipeline/quarantine/${match[2]}*.json.`;
+    } else if (match?.[1] === 'reject') {
+      ackText = `Nota DESCARTADA (${match[2]}). Permanece fuera de publicación.`;
+    }
 
     await fetch(`https://api.telegram.org/bot${botToken}/answerCallbackQuery`, {
       method: 'POST',
@@ -264,7 +339,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       body: JSON.stringify({ callback_query_id: cb.id, text: ackText.slice(0, 180) }),
     }).catch(() => {});
 
-    if (isAdmin && match) {
+    if (isAdmin && (match || reportMatch)) {
       await sendTelegramMessage(botToken, adminChatId, ackText, true).catch(() => {});
     }
     return res.status(200).json({ ok: true });
@@ -285,7 +360,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   let reply = '';
   const lower = text.toLowerCase();
 
-  if (lower.startsWith('/start')) {
+  const cmdMod = text.match(/^\/(aprobar|rechazar)\s+([a-f0-9-]{6,36})/i);
+  if (cmdMod && adminChatId && String(chatId) === String(adminChatId)) {
+    const decision = cmdMod[1].toLowerCase() === 'aprobar' ? 'approved' : 'rejected';
+    const modRes = await moderateCitizenReportInSupabase(cmdMod[2], decision);
+    reply = modRes.message;
+  } else if (lower.startsWith('/start')) {
     const payload = text.split(/\s+/)[1] || '';
     if (payload.includes('pauta')) {
       reply = `Hola, gracias por comunicarte con Cholofino Noticias sobre pauta comercial en Cuenca y Azuay. Puedes ver los formatos en ${siteUrl}/contacto/ y dejarnos por aquí el nombre de tu negocio, qué deseas difundir y un número o enlace para coordinar.`;

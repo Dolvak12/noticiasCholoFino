@@ -85,20 +85,20 @@ const { activeCategory = 'portada' } = Astro.props;
     </a>
 
     <a
-      href="/contacto/"
+      href="/denuncias/"
       class:list={[
         'relative flex flex-col items-center justify-center gap-1 transition-colors',
-        activeCategory === 'contacto' ? 'text-[var(--accent)]' : 'text-[var(--muted)]',
+        activeCategory === 'denuncias' ? 'text-[var(--accent)]' : 'text-[var(--muted)]',
       ]}
     >
-      {activeCategory === 'contacto' && (
+      {activeCategory === 'denuncias' && (
         <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
       )}
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m3 11 18-5v12L3 14v-3z"/>
-        <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+        <path d="M12 8v4m0 4h.01"/>
       </svg>
-      <span>Pauta</span>
+      <span>Denuncias</span>
     </a>
   </div>
 </nav>

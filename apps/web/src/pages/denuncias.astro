@@ -1,0 +1,996 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CUENCA_BOUNDS,
+  CUENCA_CENTER,
+  CUENCA_SECTORS,
+  REPORT_CATEGORIES,
+} from '../lib/cuencaGeo';
+---
+
+<BaseLayout
+  title="Denuncias Ciudadanas en Cuenca · Mapa Vecinal Verificado | Cholofino"
+  description="Reporta emergencias, robos, vías cerradas o cortes de servicios exclusivamente dentro del cantón Cuenca con foto verificada y ubicación exacta."
+  canonicalPath="/denuncias/"
+  activeCategory="denuncias"
+  noindex={true}
+>
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 py-6 sm:py-8">
+    <!-- Encabezado editorial -->
+    <div class="mb-6 flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
+          <span class="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" aria-hidden="true"></span>
+          <span>Solo Cantón Cuenca · Acceso Verificado</span>
+        </div>
+        <h1 class="font-editorial mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+          Denuncias y Alertas Vecinales de Cuenca
+        </h1>
+        <p class="mt-1.5 max-w-2xl text-sm text-[var(--ink-soft)] leading-relaxed">
+          Reportes geolocalizados en tiempo real con evidencia fotográfica sin metadatos EXIF y verificación editorial previa antes de salir al mapa.
+        </p>
+      </div>
+
+      <div id="denunciasSessionBar" class="hidden flex-wrap items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm">
+        <div class="text-xs">
+          <p id="userEmailLabel" class="font-bold text-[var(--ink)] truncate max-w-[200px]"></p>
+          <p id="userQuotaLabel" class="text-[11px] text-[var(--muted)]"></p>
+        </div>
+        <button
+          type="button"
+          id="logoutBtn"
+          class="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--ink-soft)] hover:border-red-500 hover:text-[var(--accent)] transition-colors cursor-pointer"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+
+    <!-- Estado cargando sesión -->
+    <div id="denunciasLoading" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center shadow-sm">
+      <p class="text-sm font-semibold text-[var(--ink-soft)]">Verificando tu sesión vecinal...</p>
+    </div>
+
+    <!-- Puerta de acceso obligatoria (el mapa NO carga sin login) -->
+    <div id="denunciasAuthGate" class="hidden grid gap-6 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[#0b1120] p-6 sm:p-8 text-slate-100 shadow-lg">
+        <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-red-400">
+          Protección vecinal · Cero spam
+        </p>
+        <h2 class="font-editorial mt-2 text-2xl sm:text-3xl font-extrabold leading-tight text-white">
+          Inicia sesión para ver el mapa interactivo de Cuenca y enviar reportes con foto
+        </h2>
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+          Para proteger la privacidad de los barrios y evitar alertas falsas desde otras ciudades, el mapa geolocalizado de denuncias está reservado exclusivamente para cuentas verificadas en Cuenca.
+        </p>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 text-xs">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
+            <p class="font-bold text-white">1. Geocerca estricta Cuenca</p>
+            <p class="mt-1 text-slate-400">Solo se aceptan coordenadas GPS dentro del cantón Cuenca y sus parroquias.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
+            <p class="font-bold text-white">2. Revisión antes de publicar</p>
+            <p class="mt-1 text-slate-400">Cada denuncia pasa a cola de verificación; no publicamos acusaciones ni datos de menores.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
+            <p class="font-bold text-white">3. Cámara segura sin EXIF</p>
+            <p class="mt-1 text-slate-400">Tu foto se comprime en el teléfono, borra metadatos y bloquea fotos repetidas.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5">
+            <p class="font-bold text-white">4. Cuota justa (3 al día)</p>
+            <p class="mt-1 text-slate-400">Límite de 3 reportes cada 24 horas por cuenta + confirmación vecinal "+1".</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 shadow-lg">
+        <div class="flex items-center gap-2 border-b border-[var(--border)] pb-3 mb-4">
+          <button
+            type="button"
+            data-auth-tab="magic"
+            class="flex-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-bold text-white cursor-pointer"
+          >
+            Acceso en 1 clic (Correo)
+          </button>
+          <button
+            type="button"
+            data-auth-tab="password"
+            class="flex-1 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            Con contraseña
+          </button>
+        </div>
+
+        <p id="authConfigNotice" class="hidden mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-700 dark:text-amber-300">
+          Servicio de cuentas en configuración. Intenta nuevamente en unos minutos.
+        </p>
+
+        <div id="authFeedback" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
+
+        <!-- Tab 1: Magic Link -->
+        <form id="magicAuthForm" class="space-y-4">
+          <div>
+            <label for="magicEmail" class="block text-xs font-bold text-[var(--ink)]">
+              Tu correo electrónico
+            </label>
+            <input
+              id="magicEmail"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="vecino@cuenca.ec"
+              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            id="magicSubmitBtn"
+            class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white hover:opacity-95 transition-opacity shadow-sm cursor-pointer"
+          >
+            Enviar enlace de acceso instantáneo
+          </button>
+          <p class="text-[11px] text-[var(--muted)] leading-snug">
+            Te enviamos un enlace seguro a tu correo sin tener que recordar contraseñas. Ábrelo y entrarás directo al mapa de Cuenca.
+          </p>
+        </form>
+
+        <!-- Tab 2: Email + Contraseña -->
+        <form id="passwordAuthForm" class="hidden space-y-3.5">
+          <div>
+            <label for="pwdEmail" class="block text-xs font-bold text-[var(--ink)]">Correo</label>
+            <input
+              id="pwdEmail"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="vecino@cuenca.ec"
+              class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="pwdSecret" class="block text-xs font-bold text-[var(--ink)]">Contraseña (mín. 6 caracteres)</label>
+            <input
+              id="pwdSecret"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button
+              type="submit"
+              data-pwd-mode="signin"
+              class="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-extrabold text-white hover:opacity-95 cursor-pointer"
+            >
+              Iniciar sesión
+            </button>
+            <button
+              type="button"
+              id="pwdSignupBtn"
+              class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
+            >
+              Crear cuenta
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Aplicación completa (solo visible con sesión autenticada) -->
+    <div id="denunciasApp" class="hidden grid gap-6 lg:grid-cols-12 items-start">
+      <!-- Mapa y Feed (7 cols) -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+            <div>
+              <h2 class="text-sm font-extrabold text-[var(--ink)]">Mapa Vecinal — Cantón Cuenca</h2>
+              <p class="text-[11px] text-[var(--muted)]">Toca el mapa o usa tu GPS para fijar el punto exacto del reporte.</p>
+            </div>
+            <button
+              type="button"
+              id="useGpsBtn"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-[#0b1120] px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              <span>📍 Mi ubicación GPS</span>
+            </button>
+          </div>
+
+          <div id="cuencaLeafletMap" class="h-[340px] sm:h-[420px] w-full bg-slate-900 z-10"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs">
+            <span id="selectedCoordsLabel" class="font-semibold text-[var(--ink-soft)]">
+              Punto en mapa: Parque Calderón (-2.8974, -79.0045)
+            </span>
+            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              Geocerca Cuenca activa
+            </span>
+          </div>
+        </div>
+
+        <!-- Filtros + Feed verificado -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-editorial text-lg font-extrabold text-[var(--ink)]">
+              Alertas verificadas en Cuenca
+            </h2>
+            <button
+              type="button"
+              id="refreshReportsBtn"
+              class="text-xs font-bold text-[var(--accent)] hover:underline cursor-pointer"
+            >
+              Actualizar
+            </button>
+          </div>
+
+          <div id="categoryFilterRow" class="flex flex-wrap gap-1.5 mb-4">
+            <button
+              type="button"
+              data-filter-cat="all"
+              class="rounded-full bg-[var(--accent)] px-3 py-1 text-[11px] font-bold text-white cursor-pointer"
+            >
+              Todas
+            </button>
+            {REPORT_CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                data-filter-cat={cat.id}
+                class="rounded-full border border-[var(--border)] px-3 py-1 text-[11px] font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] cursor-pointer"
+              >
+                {cat.shortLabel}
+              </button>
+            ))}
+          </div>
+
+          <div id="approvedReportsList" class="space-y-3"></div>
+
+          <div id="myReportsWrapper" class="mt-6 hidden border-t border-[var(--border)] pt-4">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] mb-2.5">
+              Tus reportes enviados (estado de revisión)
+            </h3>
+            <div id="myReportsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de nueva denuncia (5 cols) -->
+      <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-md lg:sticky lg:top-24">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+            Nueva Denuncia Vecinal
+          </h2>
+          <span class="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+            Paso rápido
+          </span>
+        </div>
+
+        <div id="reportSubmitFeedback" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
+
+        <form id="newReportForm" class="space-y-4">
+          <!-- Categoría -->
+          <div>
+            <span class="block text-xs font-bold text-[var(--ink)] mb-1.5">1. ¿Qué está pasando?</span>
+            <div class="grid grid-cols-2 gap-2" id="categoryPickerGrid">
+              {REPORT_CATEGORIES.map((cat, idx) => (
+                <button
+                  type="button"
+                  data-pick-cat={cat.id}
+                  data-cat-color={cat.color}
+                  class:list={[
+                    'rounded-xl border px-2.5 py-2 text-left text-xs font-bold transition-all cursor-pointer',
+                    idx === 0
+                      ? 'border-[var(--accent)] bg-red-500/10 text-[var(--ink)] ring-1 ring-[var(--accent)]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-soft)] hover:border-[var(--ink-soft)]',
+                  ]}
+                >
+                  <span class="inline-block h-2 w-2 rounded-full mr-1.5" style={`background:${cat.color}`}></span>
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+            <input type="hidden" id="reportCategoryInput" value="robo_asalto" />
+          </div>
+
+          <!-- Sector -->
+          <div>
+            <label for="reportSectorSelect" class="block text-xs font-bold text-[var(--ink)]">
+              2. Sector o parroquia en Cuenca
+            </label>
+            <select
+              id="reportSectorSelect"
+              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            >
+              {CUENCA_SECTORS.map((sec) => (
+                <option value={sec}>{sec}</option>
+              ))}
+            </select>
+          </div>
+
+          <!-- Titular y descripción -->
+          <div>
+            <label for="reportTitleInput" class="block text-xs font-bold text-[var(--ink)]">
+              3. Titular breve (8–140 caracteres)
+            </label>
+            <input
+              id="reportTitleInput"
+              type="text"
+              required
+              minlength="8"
+              maxlength="140"
+              placeholder="Ej. Poste apagado y asalto en calle Larga"
+              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="reportDescInput" class="block text-xs font-bold text-[var(--ink)]">
+              Detalle (hora, referencia, qué ocurrió)
+            </label>
+            <textarea
+              id="reportDescInput"
+              rows="3"
+              required
+              minlength="15"
+              maxlength="1200"
+              placeholder="Indica hora aproximada y puntos de referencia sin publicar nombres de menores ni teléfonos personales."
+              class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <!-- Evidencia fotográfica -->
+          <div>
+            <label for="reportPhotoInput" class="block text-xs font-bold text-[var(--ink)] mb-1.5">
+              4. Foto de evidencia (cámara o galería, opcional)
+            </label>
+            <label
+              for="reportPhotoInput"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            >
+              <span>📷 Tomar foto o elegir imagen (se limpian metadatos EXIF)</span>
+            </label>
+            <input
+              id="reportPhotoInput"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/*"
+              capture="environment"
+              class="sr-only"
+            />
+            <div id="photoPreviewBox" class="mt-2 hidden relative overflow-hidden rounded-xl border border-[var(--border)]">
+              <img id="photoPreviewImg" alt="Vista previa de evidencia" class="max-h-44 w-full object-cover" />
+              <button
+                type="button"
+                id="clearPhotoBtn"
+                class="absolute top-2 right-2 rounded-lg bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
+              >
+                Quitar
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="submitReportBtn"
+            class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+          >
+            Enviar denuncia a verificación
+          </button>
+          <p class="text-[11px] text-[var(--muted)] text-center">
+            Al enviar confirmas que ocurrió dentro del cantón Cuenca y aceptas moderación editorial.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script
+    id="cuencaGeoConfig"
+    type="application/json"
+    set:html={JSON.stringify({ bounds: CUENCA_BOUNDS, center: CUENCA_CENTER, categories: REPORT_CATEGORIES }).replace(/</g, '\\u003c')}
+  />
+
+  <script>
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+    import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabaseClient';
+    import { isPointInsideCuenca } from '../lib/cuencaGeo';
+
+    type ReportItem = {
+      id: string;
+      category: string;
+      title: string;
+      description: string;
+      parish_or_sector: string;
+      lat: number;
+      lng: number;
+      photo_url?: string | null;
+      status: string;
+      confirmations_count: number;
+      created_at: string;
+    };
+
+    const configEl = document.getElementById('cuencaGeoConfig');
+    const geoConfig = configEl ? JSON.parse(configEl.textContent || '{}') : { bounds: {}, center: { lat: -2.8974, lng: -79.0045 }, categories: [] };
+    const catMap = new Map<string, { label: string; shortLabel: string; color: string }>(
+      (geoConfig.categories || []).map((c: any) => [c.id, c])
+    );
+
+    const loadingEl = document.getElementById('denunciasLoading');
+    const authGateEl = document.getElementById('denunciasAuthGate');
+    const appEl = document.getElementById('denunciasApp');
+    const sessionBarEl = document.getElementById('denunciasSessionBar');
+    const userEmailEl = document.getElementById('userEmailLabel');
+    const userQuotaEl = document.getElementById('userQuotaLabel');
+    const authFeedbackEl = document.getElementById('authFeedback');
+    const authConfigNoticeEl = document.getElementById('authConfigNotice');
+    const reportFeedbackEl = document.getElementById('reportSubmitFeedback');
+
+    const supabase = getSupabaseClient();
+    let currentAccessToken = '';
+    let currentUserId = '';
+    let selectedLat = geoConfig.center?.lat ?? -2.8974;
+    let selectedLng = geoConfig.center?.lng ?? -79.0045;
+    let activeCategoryFilter = 'all';
+    let cachedApprovedReports: ReportItem[] = [];
+    let cachedMyReports: ReportItem[] = [];
+    let myConfirmedSet = new Set<string>();
+
+    let leafletMap: L.Map | null = null;
+    let selectedPinMarker: L.Marker | null = null;
+    let approvedMarkersLayer: L.LayerGroup | null = null;
+
+    let preparedPhotoBlob: Blob | null = null;
+    let preparedPhotoSha256 = '';
+
+    function showFeedback(el: HTMLElement | null, msg: string, isError: boolean) {
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden', 'bg-red-500/10', 'text-red-700', 'dark:text-red-300', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
+      if (isError) {
+        el.classList.add('bg-red-500/10', 'text-red-700', 'dark:text-red-300');
+      } else {
+        el.classList.add('bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
+      }
+    }
+
+    function escapeHtml(text: string): string {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function initMapIfNeeded() {
+      if (leafletMap) {
+        setTimeout(() => leafletMap?.invalidateSize(), 120);
+        return;
+      }
+      const b = geoConfig.bounds;
+      const maxBounds = L.latLngBounds(
+        [b.minLat ?? -3.12, b.minLng ?? -79.42],
+        [b.maxLat ?? -2.68, b.maxLng ?? -78.75]
+      );
+
+      leafletMap = L.map('cuencaLeafletMap', {
+        center: [selectedLat, selectedLng],
+        zoom: 13,
+        minZoom: 11,
+        maxZoom: 18,
+        maxBounds,
+        maxBoundsViscosity: 0.92,
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap Cuenca',
+        maxZoom: 18,
+      }).addTo(leafletMap);
+
+      approvedMarkersLayer = L.layerGroup().addTo(leafletMap);
+
+      const pinIcon = L.divIcon({
+        className: 'cholofino-pin-icon',
+        html: '<div style="width:22px;height:22px;border-radius:9999px;background:#b91c1c;border:3px solid #ffffff;box-shadow:0 3px 10px rgba(0,0,0,0.45);"></div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      });
+
+      selectedPinMarker = L.marker([selectedLat, selectedLng], {
+        draggable: true,
+        icon: pinIcon,
+      }).addTo(leafletMap);
+
+      const updatePin = (lat: number, lng: number, sourceLabel: string) => {
+        if (!isPointInsideCuenca(lat, lng)) {
+          showFeedback(reportFeedbackEl, 'Ese punto está fuera del cantón Cuenca. Ubica el marcador dentro de Cuenca.', true);
+          selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+          return;
+        }
+        selectedLat = Number(lat.toFixed(6));
+        selectedLng = Number(lng.toFixed(6));
+        selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+        const coordsLabel = document.getElementById('selectedCoordsLabel');
+        if (coordsLabel) {
+          coordsLabel.textContent = `${sourceLabel} (${selectedLat.toFixed(4)}, ${selectedLng.toFixed(4)})`;
+        }
+      };
+
+      leafletMap.on('click', (ev: L.LeafletMouseEvent) => {
+        updatePin(ev.latlng.lat, ev.latlng.lng, 'Punto seleccionado en Cuenca:');
+      });
+
+      selectedPinMarker.on('dragend', () => {
+        const pos = selectedPinMarker?.getLatLng();
+        if (pos) updatePin(pos.lat, pos.lng, 'Marcador ajustado:');
+      });
+    }
+
+    function renderReportsAndPins() {
+      const filtered = activeCategoryFilter === 'all'
+        ? cachedApprovedReports
+        : cachedApprovedReports.filter((r) => r.category === activeCategoryFilter);
+
+      if (approvedMarkersLayer) {
+        approvedMarkersLayer.clearLayers();
+        for (const r of filtered) {
+          const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
+          const circle = L.circleMarker([r.lat, r.lng], {
+            radius: 9,
+            color: '#FFFFFF',
+            weight: 2,
+            fillColor: cat.color,
+            fillOpacity: 0.92,
+          });
+          circle.bindPopup(
+            `<div style="min-width:190px;font-family:sans-serif;">
+              <strong style="color:${cat.color};font-size:11px;text-transform:uppercase;">${escapeHtml(cat.label)}</strong>
+              <p style="margin:4px 0 2px;font-weight:700;font-size:13px;">${escapeHtml(r.title)}</p>
+              <p style="margin:0;font-size:11px;color:#475569;">${escapeHtml(r.parish_or_sector)} · 👍 ${r.confirmations_count}</p>
+            </div>`
+          );
+          circle.addTo(approvedMarkersLayer);
+        }
+      }
+
+      const listEl = document.getElementById('approvedReportsList');
+      if (listEl) {
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<p class="rounded-xl border border-dashed border-[var(--border)] p-4 text-center text-xs text-[var(--muted)]">Aún no hay alertas aprobadas en esta categoría. Si ves algo en Cuenca, envía el primer reporte con el formulario.</p>';
+        } else {
+          listEl.innerHTML = filtered
+            .map((r) => {
+              const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
+              const confirmed = myConfirmedSet.has(r.id);
+              const dateStr = new Date(r.created_at).toLocaleString('es-EC', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+              });
+              return `
+                <article class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 transition-colors">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider" style="color:${cat.color}">
+                        <span style="width:7px;height:7px;border-radius:9999px;background:${cat.color};display:inline-block;"></span>
+                        ${escapeHtml(cat.label)} · ${escapeHtml(r.parish_or_sector)}
+                      </span>
+                      <h3 class="mt-1 text-sm font-extrabold text-[var(--ink)]">${escapeHtml(r.title)}</h3>
+                    </div>
+                    <span class="shrink-0 text-[11px] font-medium text-[var(--muted)]">${escapeHtml(dateStr)}</span>
+                  </div>
+                  <p class="mt-1.5 text-xs text-[var(--ink-soft)] leading-relaxed">${escapeHtml(r.description)}</p>
+                  ${
+                    r.photo_url
+                      ? `<img src="${escapeHtml(r.photo_url)}" alt="Evidencia reporte Cuenca" loading="lazy" class="mt-2.5 max-h-56 w-full rounded-lg object-cover border border-[var(--border)]" />`
+                      : ''
+                  }
+                  <div class="mt-3 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      data-focus-lat="${r.lat}"
+                      data-focus-lng="${r.lng}"
+                      class="text-[11px] font-bold text-[var(--ink-soft)] hover:text-[var(--accent)] cursor-pointer"
+                    >
+                      Ver en mapa
+                    </button>
+                    <button
+                      type="button"
+                      data-confirm-id="${escapeHtml(r.id)}"
+                      ${confirmed ? 'disabled' : ''}
+                      class="rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                        confirmed
+                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer'
+                      }"
+                    >
+                      ${confirmed ? '✓ Confirmado' : 'Confirmar (+1)'} · ${r.confirmations_count}
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      const myWrapper = document.getElementById('myReportsWrapper');
+      const myList = document.getElementById('myReportsList');
+      if (myWrapper && myList) {
+        if (cachedMyReports.length === 0) {
+          myWrapper.classList.add('hidden');
+        } else {
+          myWrapper.classList.remove('hidden');
+          myList.innerHTML = cachedMyReports
+            .map((r) => {
+              const badgeClass =
+                r.status === 'approved'
+                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                  : r.status === 'rejected'
+                    ? 'bg-red-500/10 text-red-700 dark:text-red-300'
+                    : 'bg-amber-500/10 text-amber-700 dark:text-amber-300';
+              const statusLabel =
+                r.status === 'approved' ? 'Aprobado' : r.status === 'rejected' ? 'Rechazado' : 'En revisión';
+              return `
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs">
+                  <div class="min-w-0">
+                    <p class="truncate font-bold text-[var(--ink)]">${escapeHtml(r.title)}</p>
+                    <p class="text-[11px] text-[var(--muted)]">${escapeHtml(r.parish_or_sector)}</p>
+                  </div>
+                  <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${badgeClass}">
+                    ${statusLabel}
+                  </span>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+    }
+
+    async function loadDashboardData() {
+      if (!currentAccessToken) return;
+      const res = await fetch('/api/denuncias/', {
+        headers: { Authorization: `Bearer ${currentAccessToken}` },
+      });
+      if (res.status === 401) {
+        await supabase?.auth.signOut();
+        return;
+      }
+      const data = await res.json();
+      if (!data.ok) {
+        showFeedback(reportFeedbackEl, data.error || 'No se pudieron cargar las denuncias.', true);
+        return;
+      }
+      cachedApprovedReports = data.approvedReports || [];
+      cachedMyReports = data.myReports || [];
+      myConfirmedSet = new Set(data.myConfirmedIds || []);
+      if (userQuotaEl) {
+        userQuotaEl.textContent = `Cuota hoy: ${data.remainingToday ?? 3} de ${data.dailyLimit ?? 3} reportes disponibles`;
+      }
+      renderReportsAndPins();
+    }
+
+    async function sanitizeAndHashImage(file: File): Promise<{ blob: Blob; sha256: string; previewUrl: string }> {
+      const bitmap = await createImageBitmap(file);
+      const maxWidth = 1400;
+      const scale = bitmap.width > maxWidth ? maxWidth / bitmap.width : 1;
+      const targetW = Math.max(1, Math.round(bitmap.width * scale));
+      const targetH = Math.max(1, Math.round(bitmap.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas no disponible');
+      ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+      bitmap.close();
+
+      const blob: Blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('No se pudo comprimir la foto'))), 'image/jpeg', 0.84);
+      });
+      const buf = await blob.arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      const sha256 = Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+      const previewUrl = URL.createObjectURL(blob);
+      return { blob, sha256, previewUrl };
+    }
+
+    function applySessionUi(session: { access_token: string; user: { id: string; email?: string } } | null) {
+      loadingEl?.classList.add('hidden');
+      if (!session) {
+        currentAccessToken = '';
+        currentUserId = '';
+        authGateEl?.classList.remove('hidden');
+        appEl?.classList.add('hidden');
+        sessionBarEl?.classList.add('hidden');
+        return;
+      }
+      currentAccessToken = session.access_token;
+      currentUserId = session.user.id;
+      if (userEmailEl) userEmailEl.textContent = session.user.email || 'Vecino verificado';
+      authGateEl?.classList.add('hidden');
+      appEl?.classList.remove('hidden');
+      sessionBarEl?.classList.remove('hidden');
+      sessionBarEl?.classList.add('flex');
+      initMapIfNeeded();
+      loadDashboardData();
+    }
+
+    // Tabs de autenticación
+    document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-auth-tab');
+        document.querySelectorAll('[data-auth-tab]').forEach((b) => {
+          b.classList.remove('bg-[var(--accent)]', 'text-white');
+          b.classList.add('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        });
+        btn.classList.add('bg-[var(--accent)]', 'text-white');
+        btn.classList.remove('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        if (mode === 'magic') {
+          document.getElementById('magicAuthForm')?.classList.remove('hidden');
+          document.getElementById('passwordAuthForm')?.classList.add('hidden');
+        } else {
+          document.getElementById('magicAuthForm')?.classList.add('hidden');
+          document.getElementById('passwordAuthForm')?.classList.remove('hidden');
+        }
+      });
+    });
+
+    if (!supabase || !isSupabaseConfigured) {
+      loadingEl?.classList.add('hidden');
+      authGateEl?.classList.remove('hidden');
+      authConfigNoticeEl?.classList.remove('hidden');
+    } else {
+      supabase.auth.getSession().then(({ data }) => {
+        applySessionUi(data.session as any);
+      });
+      supabase.auth.onAuthStateChange((_event, session) => {
+        applySessionUi(session as any);
+      });
+    }
+
+    document.getElementById('magicAuthForm')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!supabase) return;
+      const email = (document.getElementById('magicEmail') as HTMLInputElement).value.trim();
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/denuncias/` },
+      });
+      if (error) {
+        showFeedback(authFeedbackEl, error.message, true);
+      } else {
+        showFeedback(authFeedbackEl, `Enlace mágico enviado a ${email}. Revisa tu bandeja (o spam) y haz clic para entrar al mapa de Cuenca.`, false);
+      }
+    });
+
+    document.getElementById('passwordAuthForm')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!supabase) return;
+      const email = (document.getElementById('pwdEmail') as HTMLInputElement).value.trim();
+      const password = (document.getElementById('pwdSecret') as HTMLInputElement).value;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) showFeedback(authFeedbackEl, 'Correo o contraseña incorrectos.', true);
+    });
+
+    document.getElementById('pwdSignupBtn')?.addEventListener('click', async () => {
+      if (!supabase) return;
+      const email = (document.getElementById('pwdEmail') as HTMLInputElement).value.trim();
+      const password = (document.getElementById('pwdSecret') as HTMLInputElement).value;
+      if (!email || password.length < 6) {
+        showFeedback(authFeedbackEl, 'Ingresa un correo válido y contraseña de al menos 6 caracteres.', true);
+        return;
+      }
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: `${window.location.origin}/denuncias/` },
+      });
+      if (error) {
+        showFeedback(authFeedbackEl, error.message, true);
+      } else if (!data.session) {
+        showFeedback(authFeedbackEl, 'Cuenta creada. Revisa tu correo para confirmar y entrar al mapa de Cuenca.', false);
+      }
+    });
+
+    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+      await supabase?.auth.signOut();
+    });
+
+    document.getElementById('useGpsBtn')?.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showFeedback(reportFeedbackEl, 'Tu navegador no soporta geolocalización.', true);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (!isPointInsideCuenca(lat, lng)) {
+            showFeedback(reportFeedbackEl, 'Tu ubicación actual aparece fuera del cantón Cuenca. Marca manualmente un punto dentro de Cuenca en el mapa.', true);
+            return;
+          }
+          selectedLat = Number(lat.toFixed(6));
+          selectedLng = Number(lng.toFixed(6));
+          leafletMap?.setView([selectedLat, selectedLng], 16);
+          selectedPinMarker?.setLatLng([selectedLat, selectedLng]);
+          const coordsLabel = document.getElementById('selectedCoordsLabel');
+          if (coordsLabel) {
+            coordsLabel.textContent = `GPS verificado en Cuenca (${selectedLat.toFixed(4)}, ${selectedLng.toFixed(4)})`;
+          }
+        },
+        () => showFeedback(reportFeedbackEl, 'No se pudo obtener tu GPS. Puedes tocar directamente un punto en el mapa de Cuenca.', true),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+    document.querySelectorAll('[data-pick-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const catId = btn.getAttribute('data-pick-cat') || 'otro';
+        (document.getElementById('reportCategoryInput') as HTMLInputElement).value = catId;
+        document.querySelectorAll('[data-pick-cat]').forEach((b) => {
+          b.classList.remove('border-[var(--accent)]', 'bg-red-500/10', 'text-[var(--ink)]', 'ring-1', 'ring-[var(--accent)]');
+          b.classList.add('border-[var(--border)]', 'bg-[var(--bg)]', 'text-[var(--ink-soft)]');
+        });
+        btn.classList.add('border-[var(--accent)]', 'bg-red-500/10', 'text-[var(--ink)]', 'ring-1', 'ring-[var(--accent)]');
+        btn.classList.remove('border-[var(--border)]', 'bg-[var(--bg)]', 'text-[var(--ink-soft)]');
+      });
+    });
+
+    document.querySelectorAll('[data-filter-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategoryFilter = btn.getAttribute('data-filter-cat') || 'all';
+        document.querySelectorAll('[data-filter-cat]').forEach((b) => {
+          b.classList.remove('bg-[var(--accent)]', 'text-white');
+          b.classList.add('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        });
+        btn.classList.add('bg-[var(--accent)]', 'text-white');
+        btn.classList.remove('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        renderReportsAndPins();
+      });
+    });
+
+    document.getElementById('refreshReportsBtn')?.addEventListener('click', () => loadDashboardData());
+
+    document.getElementById('approvedReportsList')?.addEventListener('click', async (ev) => {
+      const target = ev.target as HTMLElement | null;
+      const focusBtn = target?.closest('[data-focus-lat]') as HTMLElement | null;
+      if (focusBtn && leafletMap) {
+        const lat = Number(focusBtn.getAttribute('data-focus-lat'));
+        const lng = Number(focusBtn.getAttribute('data-focus-lng'));
+        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+          leafletMap.setView([lat, lng], 16);
+          document.getElementById('cuencaLeafletMap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+      const confirmBtn = target?.closest('[data-confirm-id]') as HTMLButtonElement | null;
+      if (confirmBtn && currentAccessToken) {
+        const reportId = confirmBtn.getAttribute('data-confirm-id');
+        if (!reportId) return;
+        confirmBtn.disabled = true;
+        const res = await fetch('/api/denuncias/?action=confirm', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${currentAccessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ reportId }),
+        });
+        const json = await res.json();
+        if (json.ok) {
+          myConfirmedSet.add(reportId);
+          cachedApprovedReports = cachedApprovedReports.map((r) =>
+            r.id === reportId ? { ...r, confirmations_count: json.confirmationsCount } : r
+          );
+          renderReportsAndPins();
+        } else {
+          confirmBtn.disabled = false;
+        }
+      }
+    });
+
+    const photoInput = document.getElementById('reportPhotoInput') as HTMLInputElement | null;
+    const photoPreviewBox = document.getElementById('photoPreviewBox');
+    const photoPreviewImg = document.getElementById('photoPreviewImg') as HTMLImageElement | null;
+
+    photoInput?.addEventListener('change', async () => {
+      const file = photoInput.files?.[0];
+      if (!file) return;
+      try {
+        const processed = await sanitizeAndHashImage(file);
+        preparedPhotoBlob = processed.blob;
+        preparedPhotoSha256 = processed.sha256;
+        if (photoPreviewImg) photoPreviewImg.src = processed.previewUrl;
+        photoPreviewBox?.classList.remove('hidden');
+      } catch {
+        showFeedback(reportFeedbackEl, 'No pudimos procesar esa foto. Prueba con otra imagen JPEG/PNG.', true);
+      }
+    });
+
+    document.getElementById('clearPhotoBtn')?.addEventListener('click', () => {
+      preparedPhotoBlob = null;
+      preparedPhotoSha256 = '';
+      if (photoInput) photoInput.value = '';
+      photoPreviewBox?.classList.add('hidden');
+    });
+
+    document.getElementById('newReportForm')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!supabase || !currentAccessToken || !currentUserId) return;
+
+      if (!isPointInsideCuenca(selectedLat, selectedLng)) {
+        showFeedback(reportFeedbackEl, 'El marcador está fuera del cantón Cuenca.', true);
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitReportBtn') as HTMLButtonElement | null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando denuncia...';
+      }
+
+      try {
+        let uploadedPath: string | null = null;
+        if (preparedPhotoBlob && preparedPhotoSha256) {
+          const objectPath = `${currentUserId}/${Date.now()}-${preparedPhotoSha256.slice(0, 12)}.jpg`;
+          const { error: upErr } = await supabase.storage
+            .from('denuncias-evidencia')
+            .upload(objectPath, preparedPhotoBlob, { contentType: 'image/jpeg', upsert: false });
+          if (upErr) {
+            showFeedback(reportFeedbackEl, `No se pudo subir la foto: ${upErr.message}`, true);
+            return;
+          }
+          uploadedPath = objectPath;
+        }
+
+        const payload = {
+          category: (document.getElementById('reportCategoryInput') as HTMLInputElement).value,
+          parishOrSector: (document.getElementById('reportSectorSelect') as HTMLSelectElement).value,
+          title: (document.getElementById('reportTitleInput') as HTMLInputElement).value.trim(),
+          description: (document.getElementById('reportDescInput') as HTMLTextAreaElement).value.trim(),
+          lat: selectedLat,
+          lng: selectedLng,
+          photoPath: uploadedPath,
+          photoSha256: preparedPhotoSha256 || null,
+        };
+
+        const res = await fetch('/api/denuncias/', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${currentAccessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          showFeedback(reportFeedbackEl, json.error || 'Error enviando tu denuncia.', true);
+          return;
+        }
+
+        showFeedback(
+          reportFeedbackEl,
+          'Denuncia enviada. Quedó en cola de verificación y se notificará apenas sea aprobada.',
+          false
+        );
+        (document.getElementById('newReportForm') as HTMLFormElement).reset();
+        preparedPhotoBlob = null;
+        preparedPhotoSha256 = '';
+        photoPreviewBox?.classList.add('hidden');
+        await loadDashboardData();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar denuncia a verificación';
+        }
+      }
+    });
+  </script>
+</BaseLayout>
