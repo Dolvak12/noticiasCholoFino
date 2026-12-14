@@ -1661,8 +1661,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-14T02:26:04.977Z",
-    "lastError": "cooldown-fb-105.9m"
+    "updatedAt": "2026-12-14T03:03:22.492Z",
+    "lastError": "cooldown-local-21.9m"
   },
   {
     "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
@@ -1754,8 +1754,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-14T02:26:05.221Z",
-    "lastError": "cooldown-fb-105.9m"
+    "updatedAt": "2026-12-14T03:03:22.392Z",
+    "lastError": "cooldown-local-21.9m"
   },
   {
     "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
@@ -1844,6 +1844,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:02:41.702Z",
-    "updatedAt": "2026-12-14T03:02:41.702Z"
+    "updatedAt": "2026-12-14T03:03:22.279Z",
+    "lastError": "cooldown-local-21.9m"
   }
 ]
