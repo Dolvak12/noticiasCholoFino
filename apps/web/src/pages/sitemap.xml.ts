@@ -50,9 +50,11 @@ export const GET: APIRoute = async ({ site }) => {
 
   const tagCounts = new Map<string, number>();
   for (const item of sorted) {
+    const seenInItem = new Set<string>();
     for (const tag of item.tags) {
       const s = slugify(tag);
-      if (s) {
+      if (s && !seenInItem.has(s)) {
+        seenInItem.add(s);
         tagCounts.set(s, (tagCounts.get(s) || 0) + 1);
       }
     }
