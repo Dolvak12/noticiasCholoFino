@@ -1517,5 +1517,23 @@
     "publishedAt": "2026-12-13T21:31:10.000Z",
     "firstPublishedAt": "2026-12-13T22:12:00.017Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "93f4dcb51e236a89",
+    "sourceUrl": "https://eluniverso.com/economia/finanzas/aprobacion-informe-primer-debate-ley-organica-de-alivio-financiero-para-las-personas-afectadas-por-el-fenomeno-el-nino-comision-especializada-permanente-de-desarrollo-economico-productivo-y-de-la-microempresa-de-la-asamblea-nacional-ecuador-2026-nota/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Comisión de la Asamblea aprueba informe para primer debate de ley de alivio financiero por El Niño",
+    "publishedAt": "2026-12-13T22:40:29.000Z",
+    "firstPublishedAt": "2026-12-14T00:29:03.978Z",
+    "summary": "El texto económico urgente incluye diferimiento de cuotas de hasta seis meses, suspensión de coactivas y medidas para el IESS y el SRI frente a los daños del fenómeno climático."
+  },
+  {
+    "urlHash": "b570e0887fa82823",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/13/descontaran-el-iess-de-los-decimos-esto-paso-con-la-ley-de-alivio-financiero-en-la-asamblea/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "¿Descontarán el IESS de los décimos? Esto pasó con la Ley de Alivio Financiero en la Asamblea",
+    "publishedAt": "2026-12-13T22:28:53.000Z",
+    "firstPublishedAt": "2026-12-14T00:29:04.199Z",
+    "isUpdate": true
   }
 ]

@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos/",
-    "mode": "video",
-    "title": "Molleturo se declara en emergencia por daños invernales y falta de recursos",
-    "caption": "La parroquia Molleturo se declaró en emergencia este lunes debido a los daños que las lluvias han causado en viviendas, vías y cultivos. Las autoridades locales advierten que no cuentan con los recursos suficientes para atender los destrozos invernales. ¿Qué acciones consideran necesarias para atender las vías rurales en Cuenca?",
-    "tags": [
-      "cuenca",
-      "molleturo",
-      "emergencia",
-      "clima",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos-story.jpg",
-    "id": "2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T09:23:47.201Z",
-    "updatedAt": "2026-12-09T09:28:06.661Z",
-    "postId": "1148537474742893",
-    "videoUrl": "https://www.facebook.com/reel/1148537474742893/",
-    "commentId": "1148537474742893_1182736811000204",
-    "storyId": "1375743497878408"
-  },
-  {
     "slug": "2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas/",
     "mode": "carousel",
@@ -1855,5 +1820,32 @@
     "postId": "2364295791091474",
     "videoUrl": "https://www.facebook.com/reel/2364295791091474/",
     "commentId": "2364295791091474_1487908419348919"
+  },
+  {
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi/",
+    "mode": "photo",
+    "title": "Comisión de la Asamblea aprueba informe para primer debate de ley de alivio financiero por El Niño",
+    "caption": "🚨 La Asamblea Nacional aprobó el informe para el primer debate de la ley de alivio financiero frente al impacto del fenómeno de El Niño 📈 El texto contempla diferir cuotas de créditos hasta por seis meses sin afectar el historial financiero de los deudores 🏦 También se incluyen medidas de alivio en el IESS, prórrogas en el SRI y suspensión de coactivas por 90 días para los sectores productivos afectados 🏛️ ¿Consideras que estas medidas son suficientes para la reactivación de los pequeños negocios y productores?",
+    "tags": [
+      "asamblea nacional",
+      "ley de alivio financiero",
+      "fenomeno de el nino",
+      "economia",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi-story.jpg",
+    "id": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T00:29:03.974Z",
+    "updatedAt": "2026-12-14T00:29:03.974Z"
   }
 ]

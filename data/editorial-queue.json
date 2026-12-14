@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T22:12:00.673Z",
+  "updatedAt": "2026-12-14T00:29:05.579Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "La vía Cuenca–Girón–Pasaje estará cerrada del 14 al 15 de diciembre. Conoce los horarios y las rutas alternas para vehículos livianos y pesados.",
         "publisherLabel": "Metro Ecuador"
       },
-      "queuedAt": "2026-12-13T22:11:59.984Z",
+      "queuedAt": "2026-12-14T00:29:04.586Z",
       "localScore": 6
     },
     {
@@ -31,7 +31,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GipCBXfjL_g/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-13T22:11:59.799Z",
+      "queuedAt": "2026-12-14T00:29:04.388Z",
       "localScore": 4
     },
     {
@@ -48,57 +48,23 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/Hkc1cjrJ7nY/hqdefault.jpg"
       },
-      "queuedAt": "2026-12-13T22:11:59.898Z",
+      "queuedAt": "2026-12-14T00:29:04.483Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
         "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Corte de agua en Quito entra en su recta final con ensamblaje de la tubería",
-        "link": "https://www.elcomercio.com/actualidad/quito/corte-agua-quito-epmaps-ensamblaje-tuberia-machangara/",
-        "publishedAt": "2026-12-13T20:39:34.000Z",
-        "rawSummary": "Los equipos hincan pilotes para fijar la tubería nueva en el lecho del río Machángara. El agua volverá poco a poco y por sectores.",
-        "publisherLabel": "Diario El Comercio",
-        "imageUrl": "https://media.elcomercio.com/wp-content/uploads/2026/12/IMG_1715-573x1024.jpg"
-      },
-      "queuedAt": "2026-12-13T22:11:59.689Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
+        "defaultCategory": "deportes",
         "defaultZone": "Ecuador",
-        "title": "Botellones y bidones de agua se agotan en supermercados tras tres días sin agua en diez parroquias de Quito",
-        "link": "https://eluniverso.com/comunidad/quito/quito-ecuador-botellones-y-bidones-de-agua-en-supermercados-escasez-de-botellones-quito-sin-agua-potable-botellones-escasean-en-quito-nota/",
-        "publishedAt": "2026-12-13T18:00:00.000Z",
-        "rawSummary": "La escasez temporal de estos implementos se generó a raíz del corte del servicio por la rotura de una tubería en el río Machángara.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/KrHXz901nW1shROqdKOR_tDxXxE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/M3RYDJMGDZFMZHE3HTMD4ZXHHE.png"
+        "title": "Deyverson responde a las críticas: “Muchos no han logrado lo que he logrado yo en mi carrera”",
+        "link": "https://studiofutbol.com.ec/2026/12/13/deyverson-responde-a-las-criticas-muchos-no-han-logrado-lo-que-he-logrado-yo-en-mi-carrera/?utm_source=rss&utm_medium=rss&utm_campaign=deyverson-responde-a-las-criticas-muchos-no-han-logrado-lo-que-he-logrado-yo-en-mi-carrera",
+        "publishedAt": "2026-12-13T23:54:07.000Z",
+        "rawSummary": "Tras la victoria de Liga de Quito por 2-1 ante Universidad Católica, en el último partido de la temporada 2026, Deyverson dialogó con las cámaras de Zapping y realizó un balance de su etapa en el conjunto albo, al que llegó a principios de año. “Podemos tener momentos buenos, momentos malos, pero así es el […] La entrada Deyverson responde a las críticas: “Muchos no han logrado lo que he logrado yo en mi carrera” se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-13T22:12:00.500Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Daniel Cadavid, el juvenil de Ecuador que desafió al cronómetro en el Sudamericano de Atletismo",
-        "link": "https://www.elcomercio.com/deportes/atletismo/cadavid-ecuador-sudamericano-vallas-cronometro-cuenca/",
-        "publishedAt": "2026-12-13T17:28:23.000Z",
-        "rawSummary": "Daniel Cadavid, de 17 años, representó a Ecuador en los 400 metros con vallas del Sudamericano de atletismo en Cuenca.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-13T22:12:00.594Z",
+      "queuedAt": "2026-12-14T00:29:04.289Z",
       "localScore": 2
     },
     {
@@ -115,7 +81,41 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/d9tggKytfX2TakByVlodEPVFKRQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/7GSX6HZFYRE37PJTL3CFBNTPHY.jpg"
       },
-      "queuedAt": "2026-12-13T22:12:00.198Z",
+      "queuedAt": "2026-12-14T00:29:04.888Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "(VIDEO) SELLÓ SU BOLETO: Aucas goleó a Macará y jugará la Copa Libertadores 2027",
+        "link": "https://studiofutbol.com.ec/2026/12/13/video-sello-su-boleto-aucas-goleo-a-macara-y-jugara-la-copa-libertadores-2027/?utm_source=rss&utm_medium=rss&utm_campaign=video-sello-su-boleto-aucas-goleo-a-macara-y-jugara-la-copa-libertadores-2027",
+        "publishedAt": "2026-12-13T21:31:10.000Z",
+        "rawSummary": "Aucas selló su clasificación a la Copa Libertadores 2027 tras conseguir una contundente victoria ante Macará en la última jornada del primer hexagonal de la LigaPro. El ‘Ídolo del Pueblo’ alcanzó los 64 puntos y aseguró el tercer lugar de la tabla acumulada. El triunfo del conjunto oriental dejó sin opciones a su inmediato perseguidor, […] La entrada (VIDEO) SELLÓ SU BOLETO: Aucas goleó a Macará y jugará la Copa Libertadores 2027 se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f929.png"
+      },
+      "queuedAt": "2026-12-14T00:29:04.983Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "(VIDEO) GANÓ, PERO NO LE ALCANZÓ: LDU se quedó sin Libertadores y disputará la Sudamericana 2027",
+        "link": "https://studiofutbol.com.ec/2026/12/13/video-gano-pero-no-le-alcanzo-ldu-se-quedo-sin-libertadores-y-disputara-la-sudamericana-2027/?utm_source=rss&utm_medium=rss&utm_campaign=video-gano-pero-no-le-alcanzo-ldu-se-quedo-sin-libertadores-y-disputara-la-sudamericana-2027",
+        "publishedAt": "2026-12-13T21:29:26.000Z",
+        "rawSummary": "Liga de Quito cerró su participación en la LigaPro 2026 con una victoria por 2-1 ante Universidad Católica, en el estadio Olímpico Atahualpa, por la última jornada del primer hexagonal. Sin embargo, el triunfo no fue suficiente para que los albos consiguieran un boleto a la próxima Copa Libertadores. Michael Estrada fue la gran figura […] La entrada (VIDEO) GANÓ, PERO NO LE ALCANZÓ: LDU se quedó sin Libertadores y disputará la Sudamericana 2027 se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f525.png"
+      },
+      "queuedAt": "2026-12-14T00:29:05.192Z",
       "localScore": 0
     },
     {
@@ -132,7 +132,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/RW2FLKKWVBGHDE43AKQ7JU2XLM.jpg?auth=9c0b3b7aee97eb5d11bce51deea1536d295bfa514ebd8d0d54ed6bac7547b3fb&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T22:12:00.295Z",
+      "queuedAt": "2026-12-14T00:29:05.295Z",
       "localScore": 0
     },
     {
@@ -149,7 +149,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/MKBFLEPARBHZXFRGSU3TR66CKU.jpg?auth=aace000a8b04babae38742058710f56501f2e47291d0b56255b169ed3620655f&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T22:12:00.382Z",
+      "queuedAt": "2026-12-14T00:29:05.392Z",
       "localScore": 0
     },
     {
@@ -166,23 +166,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f44a-1f3fb.png"
       },
-      "queuedAt": "2026-12-13T22:12:00.407Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Pronóstico de lluvias en Ecuador, se reportan 13 ríos desbordados este domingo",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/pronostico-de-lluvias-en-ecuador-se-reportan-13-rios-desbordados-este-domingo-2026/",
-        "publishedAt": "2026-12-13T17:45:33.000Z",
-        "rawSummary": "El pronóstico de lluvias en Ecuador marca una jornada con precipitaciones distribuidas en las cuatro regiones naturales durante este domingo 13 de diciembre de 2026. La actividad abarca distintos horarios entre la mañana y el final de la tarde, en un escenario donde el país amanece con cuerpos hídricos desbordados en la Costa y variaciones […]",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-13T22:12:00.084Z",
+      "queuedAt": "2026-12-14T00:29:05.485Z",
       "localScore": 0
     },
     {
@@ -199,7 +183,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/EKIB4C3TOZDGLNL3TGWLKPWQU4.jpg?auth=1f88e969b61ec1b2426ba7927e3919b9a034185e24ae1d731b205f8280f47f4e&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-13T22:12:00.104Z",
+      "queuedAt": "2026-12-14T00:29:05.578Z",
       "localScore": 0
     }
   ]
