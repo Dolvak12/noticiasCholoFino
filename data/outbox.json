@@ -1699,8 +1699,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T12:55:10.963Z",
-    "updatedAt": "2026-12-14T15:33:17.887Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-14T15:48:25.583Z",
+    "lastError": "cooldown-local-30.3m"
   },
   {
     "slug": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
@@ -1819,7 +1819,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T14:28:47.472Z",
-    "updatedAt": "2026-12-14T15:33:18.081Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-14T15:48:25.695Z",
+    "lastError": "cooldown-local-30.3m"
   }
 ]
