@@ -1626,8 +1626,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-14T03:23:36.445Z",
-    "lastError": "cooldown-local-42.1m"
+    "updatedAt": "2026-12-14T03:54:30.497Z",
+    "lastError": "fb-daily-cap-8/5"
   },
   {
     "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
@@ -1719,8 +1719,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-14T03:23:03.893Z",
-    "lastError": "cooldown-local-41.6m"
+    "updatedAt": "2026-12-14T03:54:30.564Z",
+    "lastError": "fb-daily-cap-8/5"
   },
   {
     "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
@@ -1806,11 +1806,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom-story.jpg",
     "id": "2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-14T03:02:41.702Z",
-    "updatedAt": "2026-12-14T03:38:48.478Z",
-    "lastError": "cooldown-local-41.6m",
+    "updatedAt": "2026-12-14T03:54:30.074Z",
     "postId": "1487158753608463",
     "videoUrl": "https://www.facebook.com/reel/1487158753608463/",
     "commentId": "1487158753608463_1780605673003563"
@@ -1840,7 +1839,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T03:23:36.326Z",
-    "lastError": "cooldown-local-42.1m"
+    "updatedAt": "2026-12-14T03:54:30.376Z",
+    "lastError": "fb-daily-cap-8/5"
   }
 ]
