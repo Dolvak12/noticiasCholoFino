@@ -544,7 +544,9 @@ const CATEGORY_ICONS: Record<string, string> = {
             ))}
           </div>
 
-          <div id="approvedReportsList" class="mt-2 divide-y divide-[var(--border)]"></div>
+          <div id="feedStatus" role="status" aria-live="polite" class="hidden mt-3 rounded-lg px-4 py-3 text-[14px]"></div>
+
+          <div id="approvedReportsList" class="mt-2 divide-y divide-[var(--border)] transition-opacity"></div>
 
           <div id="loadMoreWrapper" class="hidden mt-4 text-center">
             <button
@@ -680,6 +682,8 @@ const CATEGORY_ICONS: Record<string, string> = {
         <div id="reportSubmitFeedback" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
 
         <!-- Tarjeta post-envío -->
+ <div id="quotaNotice" role="status" class="hidden mb-4 rounded-lg bg-amber-500/10 p-3 text-[13px] font-semibold text-amber-800 dark:text-amber-300"></div>
+
         <div id="reportSuccessCard" class="hidden mb-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 p-4 text-xs">
           <p class="font-semibold text-emerald-700 dark:text-emerald-300 text-[15px]">¡Reporte recibido!</p>
           <p class="mt-1 text-[var(--ink-soft)]">Quedó en revisión editorial para confirmar que no contiene datos privados y pertenece a Cuenca.</p>
@@ -1114,6 +1118,15 @@ const CATEGORY_ICONS: Record<string, string> = {
     let nextOffset: number | null = null;
     let ignoredDupReportId = '';
     let refreshTimer: number | null = null;
+    // Ubicación real del vecino para "Cerca de mí" (solo en su navegador, nunca se envía al servidor)
+    let viewerLat: number | null = null;
+    let viewerLng: number | null = null;
+    // Cada carga del muro tiene un número: si llega una respuesta vieja (p. ej. tras cambiar de pestaña rápido) se descarta
+    let loadSeq = 0;
+    let remainingTodayCount = 3;
+    let dailyLimitCount = 3;
+    let accountBanned = false;
+    const reportMarkers = new Map<string, L.CircleMarker>();
 
     let leafletMap: L.Map | null = null;
     let activeBaseLayer: L.TileLayer | null = null;
@@ -1142,6 +1155,21 @@ const CATEGORY_ICONS: Record<string, string> = {
         isError ? 'text-red-700' : 'text-emerald-700',
         isError ? 'dark:text-red-300' : 'dark:text-emerald-300'
       );
+    }
+
+    function setFeedStatus(msg: string, tone: 'info' | 'error' | 'ok' = 'info') {
+      const el = document.getElementById('feedStatus');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove('hidden', 'bg-[var(--surface-alt)]', 'text-[var(--ink-soft)]', 'bg-red-500/10', 'text-red-700', 'bg-emerald-500/10', 'text-emerald-700');
+      if (tone === 'error') el.classList.add('bg-red-500/10', 'text-red-700');
+      else if (tone === 'ok') el.classList.add('bg-emerald-500/10', 'text-emerald-700');
+      else el.classList.add('bg-[var(--surface-alt)]', 'text-[var(--ink-soft)]');
     }
 
     function escapeHtml(text: string): string {
@@ -1336,15 +1364,20 @@ const CATEGORY_ICONS: Record<string, string> = {
       if (activeSortMode === 'confirmed') {
         filtered.sort((a, b) => b.confirmations_count - a.confirmations_count || Date.parse(b.created_at) - Date.parse(a.created_at));
       } else if (activeSortMode === 'nearby') {
+        const origin =
+          viewerLat !== null && viewerLng !== null
+            ? { lat: viewerLat, lng: viewerLng }
+            : { lat: selectedLat, lng: selectedLng };
         filtered.sort(
           (a, b) =>
-            haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: a.lat, lng: a.lng }) -
-            haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: b.lat, lng: b.lng })
+            haversineMeters(origin, { lat: a.lat, lng: a.lng }) - haversineMeters(origin, { lat: b.lat, lng: b.lng })
         );
       }
+      const myReportIds = new Set(cachedMyReports.map((m) => m.id));
 
       if (approvedMarkersLayer) {
         approvedMarkersLayer.clearLayers();
+        reportMarkers.clear();
         for (const r of filtered) {
           const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
           const circle = L.circleMarker([r.lat, r.lng], {
@@ -1356,12 +1389,13 @@ const CATEGORY_ICONS: Record<string, string> = {
           });
           circle.bindPopup(
             `<div style="min-width:190px;font-family:sans-serif;">
-              <strong style="color:${cat.color};font-size:11px;text-transform:uppercase;">${escapeHtml(cat.label)}</strong>
+              <strong style="color:${cat.color};font-size:12px;">${escapeHtml(cat.label)}</strong>
               <p style="margin:4px 0 2px;font-weight:700;font-size:13px;">${escapeHtml(r.title)}</p>
-              <p style="margin:0;font-size:11px;color:#475569;">${escapeHtml(r.parish_or_sector)} · 👍 ${r.confirmations_count}</p>
+              <p style="margin:0;font-size:11px;color:#475569;">${escapeHtml(r.parish_or_sector)} · ${r.confirmations_count} ${r.confirmations_count === 1 ? 'vecino lo vio' : 'vecinos lo vieron'}</p>
             </div>`
           );
           circle.addTo(approvedMarkersLayer);
+          reportMarkers.set(r.id, circle);
         }
       }
 
@@ -1378,18 +1412,21 @@ const CATEGORY_ICONS: Record<string, string> = {
       const listEl = document.getElementById('approvedReportsList');
       if (listEl) {
         if (filtered.length === 0) {
-          listEl.innerHTML =
-            '<div class="py-12 text-center"><p class="text-[15px] font-semibold text-[var(--ink)]">Todavía no hay reportes aquí</p><p class="mt-1 text-[14px] text-[var(--muted)]">Sé el primero en contar qué pasa en tu barrio.</p></div>';
+          const emptyTitle =
+            activeCategoryFilter !== 'all' ? 'No hay reportes de esta categoría por ahora' : 'Todavía no hay reportes aquí';
+          listEl.innerHTML = `<div class="py-12 text-center"><p class="text-[15px] font-semibold text-[var(--ink)]">${emptyTitle}</p><p class="mt-1 text-[14px] text-[var(--muted)]">Sé el primero en contar qué pasa en tu barrio.</p></div>`;
         } else {
           const shareBase = `${window.location.origin}/denuncias/`;
           listEl.innerHTML = filtered
             .map((r) => {
               const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
               const confirmed = myConfirmedSet.has(r.id);
-              const distM = Math.round(
-                haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: r.lat, lng: r.lng })
-              );
-              const distLabel = distM < 1000 ? `a ${distM} m` : `a ${(distM / 1000).toFixed(1)} km`;
+              const isMine = myReportIds.has(r.id);
+              let distLabel = '';
+              if (viewerLat !== null && viewerLng !== null) {
+                const distM = Math.round(haversineMeters({ lat: viewerLat, lng: viewerLng }, { lat: r.lat, lng: r.lng }));
+                distLabel = distM < 1000 ? ` · a ${distM} m` : ` · a ${(distM / 1000).toFixed(1)} km`;
+              }
               const exactDate = new Date(r.created_at).toLocaleString('es-EC', {
                 month: 'short',
                 day: 'numeric',
@@ -1420,12 +1457,18 @@ const CATEGORY_ICONS: Record<string, string> = {
                         : ''
                     }
                     <div class="mt-3 -ml-2 flex flex-wrap items-center gap-1 text-[13px] font-semibold text-[var(--muted)]">
-                      <button
+                      ${
+                        isMine
+                          ? `<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[var(--ink-soft)]" title="No puedes confirmar tu propio reporte">
+                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        Tu reporte · ${r.confirmations_count}
+                      </span>`
+                          : `<button
                         type="button"
                         data-confirm-id="${escapeHtml(r.id)}"
                         ${confirmed ? 'disabled' : ''}
                         aria-pressed="${confirmed ? 'true' : 'false'}"
-                        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors ${
+                        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors disabled:cursor-default ${
                           confirmed
                             ? 'text-[var(--accent)]'
                             : 'hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] cursor-pointer'
@@ -1433,15 +1476,17 @@ const CATEGORY_ICONS: Record<string, string> = {
                       >
                         <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="${confirmed ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
                         ${confirmed ? 'Lo confirmaste' : 'Yo también lo vi'} · ${r.confirmations_count}
-                      </button>
+                      </button>`
+                      }
                       <button
                         type="button"
-                        data-focus-lat="${r.lat}"
-                        data-focus-lng="${r.lng}"
+                        data-focus-lat="${Number(r.lat)}"
+                        data-focus-lng="${Number(r.lng)}"
+                        data-focus-id="${escapeHtml(r.id)}"
                         class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] cursor-pointer"
                       >
                         <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Mapa · ${distLabel}
+                        Mapa${distLabel}
                       </button>
                       <a
                         href="https://wa.me/?text=${encodeURIComponent(shareText)}"
@@ -1499,21 +1544,58 @@ const CATEGORY_ICONS: Record<string, string> = {
       }
     }
 
-    async function loadDashboardData(appendOffset = 0) {
+    function updateQuotaGate() {
+      const blocked = accountBanned || remainingTodayCount <= 0;
+      const msg = accountBanned
+        ? 'Tu cuenta está suspendida temporalmente y no puede enviar reportes.'
+        : `Ya usaste tus ${dailyLimitCount} reportes de hoy. Podrás enviar otro cuando pasen 24 horas desde el primero.`;
+      const notice = document.getElementById('quotaNotice');
+      if (notice) {
+        notice.textContent = blocked ? msg : '';
+        notice.classList.toggle('hidden', !blocked);
+      }
+      const submitBtn = document.getElementById('submitReportBtn') as HTMLButtonElement | null;
+      if (submitBtn) submitBtn.disabled = blocked;
+    }
+
+    async function loadDashboardData(appendOffset = 0, opts: { silent?: boolean } = {}) {
       if (!currentAccessToken) return;
+      const seq = ++loadSeq;
       const sortParam = activeSortMode === 'confirmed' ? 'confirmed' : 'recent';
-      const res = await fetch(`/api/denuncias/?limit=20&offset=${appendOffset}&sort=${sortParam}`, {
-        headers: { Authorization: `Bearer ${currentAccessToken}` },
-      });
-      if (res.status === 401) {
-        await supabase?.auth.signOut();
+      // "Cerca de mí" ordena en el navegador: se piden más reportes para que el orden sea útil.
+      // Al refrescar solo, se mantienen los que el vecino ya tenía cargados (hasta 40).
+      const pageSize =
+        appendOffset > 0
+          ? 20
+          : activeSortMode === 'nearby' || opts.silent
+            ? Math.min(40, Math.max(20, activeSortMode === 'nearby' ? 40 : cachedApprovedReports.length))
+            : 20;
+      const listEl = document.getElementById('approvedReportsList');
+      if (!opts.silent) listEl?.classList.add('opacity-50');
+      let data: any;
+      try {
+        const res = await fetch(`/api/denuncias/?limit=${pageSize}&offset=${appendOffset}&sort=${sortParam}`, {
+          headers: { Authorization: `Bearer ${currentAccessToken}` },
+        });
+        if (res.status === 401) {
+          await supabase?.auth.signOut();
+          return;
+        }
+        data = await res.json();
+      } catch {
+        if (seq === loadSeq && !opts.silent) {
+          setFeedStatus('Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.', 'error');
+        }
+        return;
+      } finally {
+        if (seq === loadSeq) listEl?.classList.remove('opacity-50');
+      }
+      if (seq !== loadSeq) return;
+      if (!data?.ok) {
+        setFeedStatus(data?.error || 'No se pudieron cargar las denuncias.', 'error');
         return;
       }
-      const data = await res.json();
-      if (!data.ok) {
-        showFeedback(reportFeedbackEl, data.error || 'No se pudieron cargar las denuncias.', true);
-        return;
-      }
+      if (document.getElementById('feedStatus')?.classList.contains('bg-red-500/10')) setFeedStatus('');
       const incomingApproved = (data.approvedReports || []) as ReportItem[];
       cachedApprovedReports =
         appendOffset > 0 ? [...cachedApprovedReports, ...incomingApproved] : incomingApproved;
@@ -1524,6 +1606,10 @@ const CATEGORY_ICONS: Record<string, string> = {
       const limit = Number(data.dailyLimit ?? 3);
       const remaining = Number(data.remainingToday ?? 3);
       const used = Math.max(0, limit - remaining);
+      dailyLimitCount = limit;
+      remainingTodayCount = remaining;
+      accountBanned = Boolean(data.isBanned);
+      updateQuotaGate();
       const quotaLabel = document.getElementById('userQuotaLabel');
       if (quotaLabel) quotaLabel.textContent = `${remaining}/${limit} disponibles hoy`;
 
@@ -1585,6 +1671,22 @@ const CATEGORY_ICONS: Record<string, string> = {
       if (!session) {
         currentAccessToken = '';
         currentUserId = '';
+        loadSeq++;
+        cachedApprovedReports = [];
+        cachedMyReports = [];
+        myConfirmedSet = new Set();
+        nextOffset = null;
+        viewerLat = null;
+        viewerLng = null;
+        reportMarkers.clear();
+        approvedMarkersLayer?.clearLayers();
+        const feedEl = document.getElementById('approvedReportsList');
+        if (feedEl) feedEl.innerHTML = '';
+        const mineEl = document.getElementById('myReportsList');
+        if (mineEl) mineEl.innerHTML = '';
+        document.getElementById('myReportsWrapper')?.classList.add('hidden');
+        const openComposerDlg = document.getElementById('composerDialog') as HTMLDialogElement | null;
+        if (openComposerDlg?.open) openComposerDlg.close();
         authGateEl?.classList.remove('hidden');
         appEl?.classList.add('hidden');
         sessionBarEl?.classList.add('hidden');
@@ -1634,7 +1736,7 @@ const CATEGORY_ICONS: Record<string, string> = {
       initMapIfNeeded();
       loadDashboardData(0);
       refreshTimer = window.setInterval(() => {
-        if (document.visibilityState === 'visible') loadDashboardData(0);
+        if (document.visibilityState === 'visible') loadDashboardData(0, { silent: true });
       }, 45_000);
     }
 
@@ -1954,12 +2056,49 @@ const CATEGORY_ICONS: Record<string, string> = {
         btn.classList.remove('text-[var(--muted)]', 'hover:text-[var(--ink)]');
         btn.setAttribute('aria-selected', 'true');
         if (mode === 'nearby') {
-          renderReportsAndPins();
+          useViewerLocationForNearby();
         } else {
+          setFeedStatus('');
           loadDashboardData(0);
         }
       });
     });
+
+    function useViewerLocationForNearby() {
+      const fallback = (why: string) => {
+        setFeedStatus(`${why} Ordenamos por cercanía al punto marcado en el mapa; muévelo para cambiar la zona.`, 'info');
+        loadDashboardData(0);
+      };
+      if (viewerLat !== null && viewerLng !== null) {
+        setFeedStatus('Ordenado por cercanía a tu ubicación actual.', 'ok');
+        loadDashboardData(0);
+        return;
+      }
+      if (!navigator.geolocation) {
+        fallback('Tu navegador no permite usar la ubicación.');
+        return;
+      }
+      setFeedStatus('Buscando tu ubicación…', 'info');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (activeSortMode !== 'nearby') return;
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (!isPointInsideCuenca(lat, lng)) {
+            fallback('Tu ubicación está fuera del cantón Cuenca.');
+            return;
+          }
+          viewerLat = lat;
+          viewerLng = lng;
+          setFeedStatus('Ordenado por cercanía a tu ubicación actual.', 'ok');
+          loadDashboardData(0);
+        },
+        () => {
+          if (activeSortMode === 'nearby') fallback('No diste permiso para usar tu ubicación.');
+        },
+        { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 }
+      );
+    }
 
     document.getElementById('loadMoreReportsBtn')?.addEventListener('click', () => {
       if (nextOffset !== null) loadDashboardData(nextOffset);
@@ -2147,6 +2286,8 @@ const CATEGORY_ICONS: Record<string, string> = {
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
           leafletMap.setView([lat, lng], 16);
           document.getElementById('cuencaLeafletMap')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const marker = reportMarkers.get(focusBtn.getAttribute('data-focus-id') || '');
+          setTimeout(() => marker?.openPopup(), 350);
         }
         return;
       }
@@ -2155,23 +2296,29 @@ const CATEGORY_ICONS: Record<string, string> = {
         const reportId = confirmBtn.getAttribute('data-confirm-id');
         if (!reportId) return;
         confirmBtn.disabled = true;
-        const res = await fetch('/api/denuncias/?action=confirm', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${currentAccessToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ reportId }),
-        });
-        const json = await res.json();
-        if (json.ok) {
+        let json: any = null;
+        try {
+          const res = await fetch('/api/denuncias/?action=confirm', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${currentAccessToken}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ reportId }),
+          });
+          json = await res.json();
+        } catch {
+          json = { ok: false, error: 'Sin conexión. Tu confirmación no se guardó; inténtalo de nuevo.' };
+        }
+        if (json?.ok) {
           myConfirmedSet.add(reportId);
           cachedApprovedReports = cachedApprovedReports.map((r) =>
-            r.id === reportId ? { ...r, confirmations_count: json.confirmationsCount } : r
+            r.id === reportId ? { ...r, confirmations_count: Number(json.confirmationsCount) || r.confirmations_count } : r
           );
           renderReportsAndPins();
         } else {
           confirmBtn.disabled = false;
+          setFeedStatus(json?.error || 'No se pudo registrar tu confirmación.', 'error');
         }
       }
     });
@@ -2249,15 +2396,22 @@ const CATEGORY_ICONS: Record<string, string> = {
           photoSha256: preparedPhotoSha256 || null,
         };
 
-        const res = await fetch('/api/denuncias/', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${currentAccessToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        const json = await res.json();
+        let res: Response;
+        let json: any;
+        try {
+          res = await fetch('/api/denuncias/', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${currentAccessToken}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+          json = await res.json();
+        } catch {
+          showFeedback(reportFeedbackEl, 'Sin conexión. Tu reporte no se envió; revisa tu internet e inténtalo de nuevo.', true);
+          return;
+        }
         if (!res.ok || !json.ok) {
           showFeedback(reportFeedbackEl, json.error || 'Error enviando tu denuncia.', true);
           return;
@@ -2270,12 +2424,17 @@ const CATEGORY_ICONS: Record<string, string> = {
         preparedPhotoSha256 = '';
         ignoredDupReportId = '';
         photoPreviewBox?.classList.add('hidden');
+        document.querySelectorAll('[data-pick-cat]').forEach((b) => {
+          b.classList.remove('border-[var(--accent)]', 'bg-red-500/10', 'text-[var(--ink)]', 'ring-1', 'ring-[var(--accent)]');
+          b.classList.add('border-[var(--border)]', 'bg-[var(--bg)]', 'text-[var(--ink-soft)]');
+        });
         goToWizardStep(1);
         await loadDashboardData(0);
       } finally {
         if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar a verificación';
+          submitBtn.textContent = 'Publicar reporte';
+          updateQuotaGate();
+          if (!accountBanned && remainingTodayCount > 0) submitBtn.disabled = false;
         }
       }
     });

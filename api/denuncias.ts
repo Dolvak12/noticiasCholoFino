@@ -119,6 +119,30 @@ async function verifySupabaseUser(
 }
 
 const SAFE_PHOTO_PATH_SEGMENT_RE = /^[0-9]{10,15}-[a-f0-9]{12}\.jpg$/;
+// Sector o parroquia: solo letras, números, espacios y puntuación simple (nada de enlaces ni símbolos raros)
+const SECTOR_RE = /^[\p{L}\p{N} .,'()/\-]{2,100}$/u;
+
+/**
+ * Borra una foto ya subida cuando el reporte no llega a guardarse, para no dejar evidencia
+ * huérfana en el bucket privado ni gastar el cupo de 6 subidas diarias del vecino.
+ */
+async function deleteOrphanPhoto(supabaseUrl: string, serviceKey: string, photoPath: string): Promise<void> {
+  try {
+    await fetch(
+      `${supabaseUrl}/storage/v1/object/denuncias-evidencia/${photoPath
+        .split('/')
+        .map((seg) => encodeURIComponent(seg))
+        .join('/')}`,
+      {
+        method: 'DELETE',
+        headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+  } catch {
+    /* si falla, la limpieza queda para el administrador */
+  }
+}
 
 function isValidUserPhotoPath(userId: string, photoPath: string): boolean {
   if (!photoPath || photoPath.includes('..') || photoPath.includes('\\')) return false;
@@ -375,15 +399,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(403).json({ ok: false, error: 'Tu cuenta está suspendida temporalmente.' });
     }
 
+    // Se lee la tabla base (no la vista pública) para saber quién es el autor sin exponerlo al cliente
     const reportCheckRes = await fetch(
-      `${env.url}/rest/v1/public_cuenca_reports?id=eq.${encodeURIComponent(reportId)}&select=id,confirmations_count`,
+      `${env.url}/rest/v1/citizen_reports?id=eq.${encodeURIComponent(reportId)}&status=eq.approved&select=id,author_id,confirmations_count`,
       { headers, signal: AbortSignal.timeout(5000) }
     );
     const reportRows = reportCheckRes.ok
-      ? ((await reportCheckRes.json()) as Array<{ id: string; confirmations_count: number }>)
+      ? ((await reportCheckRes.json()) as Array<{ id: string; author_id: string; confirmations_count: number }>)
       : [];
     if (reportRows.length === 0) {
       return res.status(404).json({ ok: false, error: 'El reporte no existe o aún está en revisión.' });
+    }
+    if (reportRows[0]!.author_id === user.id) {
+      return res.status(403).json({ ok: false, error: 'No puedes confirmar tu propio reporte.' });
     }
 
     const insRes = await fetch(`${env.url}/rest/v1/citizen_report_confirmations`, {
@@ -427,36 +455,41 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const photoPath = bodyObj.photoPath ? String(bodyObj.photoPath).trim() : null;
   const photoSha256 = bodyObj.photoSha256 ? String(bodyObj.photoSha256).trim().toLowerCase() : null;
 
+  // Si el envío se rechaza, la foto que el navegador ya subió se borra (solo si la ruta es del propio vecino)
+  const rejectWithCleanup = async (status: number, error: string) => {
+    if (photoPath && isValidUserPhotoPath(user.id, photoPath)) {
+      await deleteOrphanPhoto(env.url, env.serviceKey, photoPath);
+    }
+    return res.status(status).json({ ok: false, error });
+  };
+
   if (!VALID_CATEGORIES.has(category)) {
-    return res.status(400).json({ ok: false, error: 'Selecciona una categoría válida.' });
+    return rejectWithCleanup(400, 'Selecciona una categoría válida.');
   }
   if (title.length < 8 || title.length > 140) {
-    return res.status(400).json({ ok: false, error: 'El titular debe tener entre 8 y 140 caracteres.' });
+    return rejectWithCleanup(400, 'El titular debe tener entre 8 y 140 caracteres.');
   }
   if (description.length < 15 || description.length > 1200) {
-    return res.status(400).json({ ok: false, error: 'Describe brevemente lo ocurrido (mínimo 15 caracteres).' });
+    return rejectWithCleanup(400, 'Describe brevemente lo ocurrido (mínimo 15 caracteres).');
   }
-  if (parishOrSector.length < 2 || parishOrSector.length > 100) {
-    return res.status(400).json({ ok: false, error: 'Indica el sector o parroquia de Cuenca.' });
+  if (!SECTOR_RE.test(parishOrSector)) {
+    return rejectWithCleanup(400, 'Indica el sector o parroquia de Cuenca.');
   }
   if (!isPointInsideCuenca(lat, lng)) {
-    return res.status(400).json({
-      ok: false,
-      error: 'Esta sección es exclusiva para el cantón Cuenca. Ubica el marcador dentro de Cuenca.',
-    });
+    return rejectWithCleanup(400, 'Esta sección es exclusiva para el cantón Cuenca. Ubica el marcador dentro de Cuenca.');
   }
-  const piiCheck = detectSensitivePii(`${title} ${description}`);
+  const piiCheck = detectSensitivePii(`${title} ${description} ${parishOrSector}`);
   if (piiCheck.hasPii) {
-    return res.status(400).json({
-      ok: false,
-      error: `Por privacidad (LOPDP Ecuador), retira ${piiCheck.reasons.join(' / ')} antes de enviar la denuncia.`,
-    });
+    return rejectWithCleanup(
+      400,
+      `Por privacidad (LOPDP Ecuador), retira ${piiCheck.reasons.join(' / ')} antes de enviar la denuncia.`
+    );
   }
   if (photoPath && !isValidUserPhotoPath(user.id, photoPath)) {
     return res.status(403).json({ ok: false, error: 'La fotografía no pertenece a tu sesión actual.' });
   }
   if (photoSha256 && !/^[a-f0-9]{64}$/.test(photoSha256)) {
-    return res.status(400).json({ ok: false, error: 'Firma de evidencia inválida.' });
+    return rejectWithCleanup(400, 'Firma de evidencia inválida.');
   }
 
   const insertRes = await fetch(`${env.url}/rest/v1/citizen_reports`, {
@@ -480,18 +513,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (!insertRes.ok) {
     const errText = await insertRes.text();
     if (errText.includes('citizen_reports_photo_sha256_uidx') || insertRes.status === 409) {
-      return res.status(409).json({
-        ok: false,
-        error: 'Esta misma fotografía ya fue utilizada en otro reporte ciudadano.',
-      });
+      return rejectWithCleanup(409, 'Esta misma fotografía ya fue utilizada en otro reporte ciudadano.');
     }
     if (/l[ií]mite diario|suspendida/i.test(errText)) {
-      return res.status(429).json({
-        ok: false,
-        error: 'Alcanzaste tu límite de reportes diarios o tu cuenta está restringida.',
-      });
+      return rejectWithCleanup(429, 'Alcanzaste tu límite de reportes diarios o tu cuenta está restringida.');
     }
-    return res.status(400).json({ ok: false, error: 'No se pudo registrar la denuncia. Verifica los datos.' });
+    return rejectWithCleanup(400, 'No se pudo registrar la denuncia. Verifica los datos.');
   }
 
   const inserted = (await insertRes.json()) as CitizenReportRow[];

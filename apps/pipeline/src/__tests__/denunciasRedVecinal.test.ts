@@ -62,4 +62,21 @@ describe('Denuncias Cuenca como muro de red vecinal', () => {
     assert.ok(src.includes('class="cf-story group"'));
     assert.ok(src.includes('data-story-count'));
   });
+
+  it('los botones del muro funcionan con datos reales: cerca de mí, confirmar, mapa y cupo', () => {
+    // "Cerca de mí" usa la ubicación real del vecino y no el centro de la ciudad
+    assert.ok(src.includes('function useViewerLocationForNearby()'));
+    assert.ok(src.includes('let viewerLat: number | null = null;'));
+    // Las respuestas viejas se descartan al cambiar de pestaña rápido
+    assert.ok(src.includes('if (seq !== loadSeq) return;'));
+    // Errores visibles en el muro (no dentro del formulario oculto)
+    assert.ok(src.includes('id="feedStatus"'));
+    // El propio reporte no se puede confirmar y "Mapa" abre la ficha
+    assert.ok(src.includes('Tu reporte · '));
+    assert.ok(src.includes('marker?.openPopup()'));
+    // Sin cupo: aviso antes de llenar el formulario
+    assert.ok(src.includes('function updateQuotaGate()'));
+    // Al salir se borran los datos del vecino anterior
+    assert.ok(src.includes('cachedApprovedReports = [];'));
+  });
 });
