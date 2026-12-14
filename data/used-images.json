@@ -793,5 +793,20 @@
     "key": "cuenca-bank:puente-roto-barranco",
     "usedAt": "2026-12-13T22:07:08.772Z",
     "dhash": "07e3733373838707"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193439",
+    "usedAt": "2026-12-14T03:22:12.872Z",
+    "dhash": "51188c0e878f3377"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193915",
+    "usedAt": "2026-12-14T03:22:12.872Z",
+    "dhash": "4c484c0c2c244da5"
+  },
+  {
+    "key": "ai:2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco:tert",
+    "usedAt": "2026-12-14T03:22:12.872Z",
+    "dhash": "7f272fac494dcccc"
   }
 ]

@@ -1,21 +1,55 @@
 {
-  "updatedAt": "2026-12-14T03:02:42.777Z",
+  "updatedAt": "2026-12-14T03:22:47.190Z",
   "items": [
     {
       "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
+        "publishedAt": "2026-12-14T03:21:44.040Z",
+        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:22:46.592Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Niño Viajero lucirá un traje con detalles de oro en el Pase del 24 de diciembre",
-        "link": "https://unsion.tv/noticias/nino-viajero-lucira-un-traje-con-detalles-de-oro-en-el-pase-del-24-de-diciembre/",
-        "publishedAt": "2026-12-13T21:22:33.000Z",
-        "rawSummary": "Dos meses tomó la confección artesanal del atuendo que vestirá el Niño Viajero durante el tradicional Pase de este 24 de diciembre en Cuenca. El traje destaca por sus bordes con galón de oro traído desde Italia, 21 azucenas bordadas a mano y diminutas zapatillas elaboradas con oro real, detalles que resaltan el trabajo y la dedicación de sus artesanos.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/GipCBXfjL_g/maxresdefault.jpg"
+        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
+        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
+        "publishedAt": "2026-12-14T03:21:39.561Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
       },
-      "queuedAt": "2026-12-14T03:02:42.775Z",
+      "queuedAt": "2026-12-14T03:22:46.191Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
+        "publishedAt": "2026-12-14T03:21:44.224Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:22:46.284Z",
       "localScore": 4
     },
     {
@@ -25,15 +59,32 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-14T02:53:53.276Z",
+        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
+        "publishedAt": "2026-12-14T03:21:44.224Z",
+        "rawSummary": "Reportajes de 24 Horas",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:22:46.376Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
+        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
+        "publishedAt": "2026-12-14T03:21:44.224Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-14T03:02:41.878Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:46.474Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -42,15 +93,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-14T02:53:53.098Z",
-        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
+        "publishedAt": "2026-12-14T03:21:44.040Z",
+        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
       },
-      "queuedAt": "2026-12-14T03:02:41.900Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:46.690Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -59,15 +110,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-14T02:53:53.098Z",
-        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
+        "publishedAt": "2026-12-14T03:21:44.040Z",
+        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
       },
-      "queuedAt": "2026-12-14T03:02:41.990Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:46.783Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -76,32 +127,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-14T02:53:51.609Z",
-        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "title": "Navidad en Cuenca: luces, gastronomía y más de 40 actividades para este diciembre",
+        "link": "https://www.extra.ec/noticia/ecuador/navidad-en-cuenca-luces-gastronomia-y-mas-de-40-actividades-para-este-diciembre-170342.html",
+        "publishedAt": "2026-12-14T03:21:42.614Z",
+        "rawSummary": "Navidad en Cuenca: luces, gastronomía y más de 40 actividades para este diciembre",
         "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/09/6b19d26a3d4d5.jpeg"
       },
-      "queuedAt": "2026-12-14T03:02:42.089Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
-        "publishedAt": "2026-12-14T02:53:51.609Z",
-        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
-      },
-      "queuedAt": "2026-12-14T03:02:42.190Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:46.876Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -110,15 +144,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
-        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
-        "publishedAt": "2026-12-14T02:53:50.078Z",
-        "rawSummary": "Cultura",
+        "title": "Dos parroquias de Cuenca tendrán cortes de luz por mantenimientos el 13 de diciembre",
+        "link": "https://www.primicias.ec/economia/parroquias-cuenca-cortes-luz-12diciembre-mantenimientos-electricidad-139309/",
+        "publishedAt": "2026-12-14T03:21:41.015Z",
+        "rawSummary": "Economía",
         "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/12/6b1e07759f5e9.jpeg"
       },
-      "queuedAt": "2026-12-14T03:02:42.295Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:46.892Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -127,65 +161,48 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Junior Sornoza: “Cerrar el año ganando la Copa Ecuador sería histórico”",
-        "link": "https://www.primicias.ec/deportes/ligapro/independiente-del-valle/junior-sornoza-copa-ecuador-final-cuenca-139089/",
-        "publishedAt": "2026-12-14T02:53:50.078Z",
-        "rawSummary": "Independiente del Valle",
+        "title": "Últimos días para disfrutar de Villa Navidad, el pueblo navideño de Cuenca",
+        "link": "https://www.primicias.ec/branded/villanavidad-cuenca-familia-emprendimientos-obsequios-139118/",
+        "publishedAt": "2026-12-14T03:21:41.015Z",
+        "rawSummary": "Patrocinado",
         "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb6b35d0ae0.jpeg"
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/11/6b1c89f562581.png"
       },
-      "queuedAt": "2026-12-14T03:02:42.390Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:47.075Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
-        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-14T02:53:48.624Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
+        "title": "Distribuidor de tráfico en vía Cuenca-Azogues-Biblián costará USD 32,8 millones y exige 68 expropiaciones",
+        "link": "https://www.primicias.ec/economia/cuenca-millonaria-obra-vial-transito-conductores-ministerio-transporte-contrato-sercop-139136/",
+        "publishedAt": "2026-12-14T03:21:41.015Z",
+        "rawSummary": "Economía",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/10/6b1aea4df32fd.png"
       },
-      "queuedAt": "2026-12-14T03:02:42.480Z",
-      "localScore": 2
+      "queuedAt": "2026-12-14T03:22:47.190Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "Deyverson responde a las críticas: “Muchos no han logrado lo que he logrado yo en mi carrera”",
-        "link": "https://studiofutbol.com.ec/2026/12/13/deyverson-responde-a-las-criticas-muchos-no-han-logrado-lo-que-he-logrado-yo-en-mi-carrera/?utm_source=rss&utm_medium=rss&utm_campaign=deyverson-responde-a-las-criticas-muchos-no-han-logrado-lo-que-he-logrado-yo-en-mi-carrera",
-        "publishedAt": "2026-12-13T23:54:07.000Z",
-        "rawSummary": "Tras la victoria de Liga de Quito por 2-1 ante Universidad Católica, en el último partido de la temporada 2026, Deyverson dialogó con las cámaras de Zapping y realizó un balance de su etapa en el conjunto albo, al que llegó a principios de año. “Podemos tener momentos buenos, momentos malos, pero así es el […] La entrada Deyverson responde a las críticas: “Muchos no han logrado lo que he logrado yo en mi carrera” se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador"
-      },
-      "queuedAt": "2026-12-14T03:02:42.704Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Bomberos de Guayaquil viajan a San Vicente para reforzar la búsqueda de un desaparecido tras el desbordamiento de quebradas",
-        "link": "https://eluniverso.com/comunidad/ecuador/bomberos-de-guayaquil-viajan-a-san-vicente-para-reforzar-la-busqueda-de-un-desaparecido-tras-el-desbordamiento-de-quebradas-nota/",
-        "publishedAt": "2026-12-14T01:00:00.000Z",
-        "rawSummary": "Seis personas fallecieron durante la emergencia que se registró el pasado 5 de diciembre.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/es6PCr2tSHmtuA5hobuhklZA9Os=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/OFJS2L22RBCDLBRYCEOSHXU4OE.jpg"
+        "defaultZone": "Quito",
+        "title": "Municipio de Quito prevé iniciar la restitución del servicio de agua desde la medianoche",
+        "link": "https://www.elcomercio.com/actualidad/quito/quito-retorno-agua-potable-tuberia-machangara-diciembre-2026/",
+        "publishedAt": "2026-12-14T01:10:25.000Z",
+        "rawSummary": "Quito prevé iniciar el llenado de la tubería del Machángara a la medianoche. El servicio de agua potable se restablecerá de forma progresiva.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-14T03:02:41.788Z",
-      "localScore": 0
+      "queuedAt": "2026-12-14T03:22:46.210Z",
+      "localScore": 2
     }
   ]
 }

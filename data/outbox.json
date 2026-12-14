@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote/",
-    "mode": "video",
-    "title": "Campaña \"Diciembre Cero Riesgo\" en Cuenca alerta sobre los peligros de la pirotecnia",
-    "caption": "El Consejo de Seguridad Ciudadana reforzó las alertas sobre el peligro de la pirotecnia en Cuenca con foros educativos dirigidos a jóvenes.\nEn los últimos 20 años se han decomisado 26 toneladas de pólvora en el cantón, siendo los productos artesanales y de contrabando los más peligrosos.\n¿Considera que las familias cuencanas tienen suficiente conciencia sobre el peligro de usar pólvora en casa?",
-    "tags": [
-      "cuenca",
-      "seguridad",
-      "pirotecnia",
-      "azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote-story.jpg",
-    "id": "2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T12:45:30.388Z",
-    "updatedAt": "2026-12-09T12:49:54.052Z",
-    "postId": "1152570184169315",
-    "videoUrl": "https://www.facebook.com/reel/1152570184169315/",
-    "commentId": "1152570184169315_1164677305951966",
-    "storyId": "1503480411116626"
-  },
-  {
     "slug": "2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-cuenca-choque-y-vuelco-en-la-avenida-ordonez-lasso-deja-dos-personas-heridas-e/",
     "mode": "carousel",
@@ -1846,5 +1811,32 @@
     "createdAt": "2026-12-14T03:02:41.702Z",
     "updatedAt": "2026-12-14T03:03:22.279Z",
     "lastError": "cooldown-local-21.9m"
+  },
+  {
+    "slug": "2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco/",
+    "mode": "photo",
+    "title": "Cuenca encendió árbol navideño de 35,5 metros en la Plaza de San Francisco",
+    "caption": "🎄 Un árbol de 35,5 metros iluminó la Plaza de San Francisco y marcó el inicio oficial de la ruta navideña en Cuenca.\n\n✨ Según reportes locales, el circuito lumínico integra más de 170.000 puntos LED en la avenida Solano y el Centro Histórico, con una inversión total de USD 177.000.\n\n💡 Las instalaciones permanecerán abiertas al público todas las noches de 18:45 a 00:45 hasta el 6 de enero de 2027.\n\n¿Ya visitaste las nuevas decoraciones navideñas en el centro de la ciudad?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "navidad",
+      "turismo",
+      "centro historico"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco-story.jpg",
+    "id": "2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T03:22:46.166Z",
+    "updatedAt": "2026-12-14T03:22:46.166Z"
   }
 ]
