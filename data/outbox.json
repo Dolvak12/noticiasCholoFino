@@ -1673,8 +1673,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T13:41:16.350Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T14:04:54.645Z",
+    "lastError": "cooldown-local-23.6m"
   },
   {
     "slug": "2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1",
@@ -1732,8 +1732,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T12:55:10.963Z",
-    "updatedAt": "2026-12-14T13:41:16.439Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T14:04:54.744Z",
+    "lastError": "cooldown-local-23.6m"
   },
   {
     "slug": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
@@ -1793,8 +1793,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T13:37:53.039Z",
-    "updatedAt": "2026-12-14T13:41:16.254Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T14:04:13.882Z",
+    "lastError": "cooldown-local-23m"
   },
   {
     "slug": "2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port",
@@ -1821,6 +1821,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T14:03:57.891Z",
-    "updatedAt": "2026-12-14T14:03:57.891Z"
+    "updatedAt": "2026-12-14T14:04:54.543Z",
+    "lastError": "cooldown-local-23.6m"
   }
 ]
