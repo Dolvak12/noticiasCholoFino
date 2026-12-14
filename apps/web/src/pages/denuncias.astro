@@ -56,153 +56,125 @@ const CATEGORY_ICONS: Record<string, string> = {
     }
   </style>
 
-  <section class="mx-auto max-w-7xl px-3 sm:px-4 py-5 sm:py-8">
-    <!-- Encabezado con perfil vecinal autenticado -->
-    <div class="mb-5 flex flex-col gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+  <section class="mx-auto max-w-6xl px-3 sm:px-4 py-5 sm:py-8">
+    <!-- Encabezado de la red vecinal + perfil -->
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">
-            <span class="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" aria-hidden="true"></span>
-            Solo Cantón Cuenca · Red Vecinal
-          </span>
-          <button
-            type="button"
-            data-open-pwa
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[11px] font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-          >
-            <span>📲 Instalar App</span>
-          </button>
-        </div>
-        <h1 class="font-editorial mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]">
-          Denuncias y Alertas de Cuenca
+        <p class="kicker">Red vecinal · Solo cantón Cuenca</p>
+        <h1 class="font-editorial mt-1 text-[32px] sm:text-[44px] font-semibold leading-[1.05] text-[var(--ink)]">
+          Denuncias Cuenca
         </h1>
-        <p class="mt-1 max-w-2xl text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
-          Mapa ciudadano geolocalizado en Cuenca con fotos sin metadatos EXIF, detector anti-duplicados y verificación previa antes de publicar.
+        <p class="mt-2 max-w-xl text-[15px] text-[var(--ink-soft)] leading-relaxed">
+          Cuenta lo que pasa en tu barrio y entérate de lo que reportan tus vecinos. Cada reporte lo revisa la redacción antes de publicarse.
         </p>
+        <button
+          type="button"
+          data-open-pwa
+          class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          Instala la app para recibir alertas
+        </button>
       </div>
 
-      <!-- Barra de perfil vecinal (solo visible tras login) -->
-      <div id="denunciasSessionBar" class="hidden flex-wrap items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm">
-        <div id="userAvatarBadge" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#b91c1c] text-xs font-extrabold text-white">
+      <!-- Perfil del vecino (solo visible tras login) -->
+      <div id="denunciasSessionBar" class="hidden items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] py-1.5 pl-1.5 pr-2">
+        <div id="userAvatarBadge" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] text-xs font-bold text-white">
           CF
         </div>
         <div class="min-w-0 text-xs">
           <div class="flex items-center gap-1.5">
-            <p id="userEmailLabel" class="font-bold text-[var(--ink)] truncate max-w-[170px]"></p>
-            <span id="colaboradorBadge" class="hidden rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-extrabold text-amber-600 dark:text-amber-300">
+            <p id="userEmailLabel" class="font-semibold text-[14px] text-[var(--ink)] truncate max-w-[170px]"></p>
+            <span id="colaboradorBadge" class="hidden rounded-full bg-[var(--amber-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--amber)]">
               Colaborador
             </span>
           </div>
-          <div class="mt-1 flex items-center gap-2">
+          <div class="mt-0.5 flex items-center gap-2">
             <div id="quotaBarsContainer" class="flex items-center gap-1" aria-hidden="true">
               <span class="h-1.5 w-4 rounded-full bg-emerald-500"></span>
               <span class="h-1.5 w-4 rounded-full bg-emerald-500"></span>
               <span class="h-1.5 w-4 rounded-full bg-emerald-500"></span>
             </div>
-            <p id="userQuotaLabel" class="text-[11px] font-semibold text-[var(--muted)]"></p>
+            <p id="userQuotaLabel" class="text-[12px] text-[var(--muted)]"></p>
           </div>
         </div>
         <button
           type="button"
           id="logoutBtn"
-          class="ml-auto rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--ink-soft)] hover:border-red-500 hover:text-[var(--accent)] transition-colors cursor-pointer"
+          class="ml-auto rounded-full px-3 py-1.5 text-[13px] font-semibold text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
         >
           Salir
         </button>
       </div>
     </div>
 
+
     <!-- Estado inicial verificando sesión -->
-    <div id="denunciasLoading" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-10 text-center shadow-sm">
+    <div id="denunciasLoading" class="rounded-lg border border-[var(--border)] p-10 text-center">
       <div class="mx-auto h-7 w-7 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin"></div>
-      <p class="mt-3 text-sm font-semibold text-[var(--ink-soft)]">Verificando tu sesión vecinal en Cuenca...</p>
+      <p class="mt-3 text-[14px] text-[var(--ink-soft)]">Revisando tu sesión…</p>
     </div>
 
     <!-- =========================================================
          PUERTA DE ACCESO OBLIGATORIA (SIN DATOS NI MAPA EXPUESTOS)
          ========================================================= -->
-    <div id="denunciasAuthGate" class="hidden relative overflow-hidden rounded-3xl border border-slate-800 bg-[#090f1d] shadow-2xl">
-      <!-- Fondo topográfico estilizado de Cuenca difuminado (100% decorativo, cero coordenadas reales) -->
-      <div class="pointer-events-none absolute inset-0 opacity-60" aria-hidden="true">
-        <svg class="h-full w-full" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <pattern id="cuencaGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
-            </pattern>
-            <radialGradient id="glowRed" cx="30%" cy="42%" r="55%">
-              <stop offset="0%" stop-color="rgba(185,28,28,0.34)" />
-              <stop offset="100%" stop-color="rgba(9,15,29,0)" />
-            </radialGradient>
-            <radialGradient id="glowRiver" cx="76%" cy="22%" r="48%">
-              <stop offset="0%" stop-color="rgba(14,165,233,0.22)" />
-              <stop offset="100%" stop-color="rgba(9,15,29,0)" />
-            </radialGradient>
-            <radialGradient id="glowAmber" cx="82%" cy="84%" r="45%">
-              <stop offset="0%" stop-color="rgba(245,158,11,0.16)" />
-              <stop offset="100%" stop-color="rgba(9,15,29,0)" />
-            </radialGradient>
-          </defs>
-          <rect width="1200" height="700" fill="url(#cuencaGrid)" />
-          <rect width="1200" height="700" fill="url(#glowRed)" />
-          <rect width="1200" height="700" fill="url(#glowRiver)" />
-          <rect width="1200" height="700" fill="url(#glowAmber)" />
-          <!-- Ríos estilizados de Cuenca (Tomebamba, Yanuncay, Tarqui, Machángara) -->
-          <path d="M -30 220 Q 260 280, 560 230 T 1240 290" fill="none" stroke="rgba(56,189,248,0.24)" stroke-width="4" />
-          <path d="M -20 440 Q 320 390, 650 470 T 1230 390" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="3" />
-          <path d="M 180 -20 Q 250 180, 390 360 T 520 720" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="2.5" />
-          <!-- Pulsos ambientales decorativos -->
-          <circle cx="290" cy="255" r="9" fill="#ef4444" opacity="0.8" />
-          <circle cx="290" cy="255" r="24" fill="none" stroke="#ef4444" stroke-width="2" class="cuenca-radar-ring" />
-          <circle cx="480" cy="430" r="8" fill="#f59e0b" opacity="0.75" />
-          <circle cx="195" cy="410" r="7" fill="#3b82f6" opacity="0.75" />
-        </svg>
-        <div class="absolute inset-0 backdrop-blur-[2px] bg-gradient-to-br from-[#090f1d]/68 via-[#090f1d]/55 to-[#090f1d]/90"></div>
-      </div>
-
-      <div class="relative z-10 grid gap-6 p-4 sm:p-8 lg:grid-cols-12 lg:p-10 items-center">
-        <div class="order-2 lg:order-1 lg:col-span-7 text-slate-100">
-          <div class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-red-400">
-            <span class="h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
-            Comunidad Verificada · Cuenca
-          </div>
-          <h2 class="font-editorial mt-3 text-2xl sm:text-4xl font-extrabold leading-[1.12] text-white">
-            Reporta lo que pasa en tu barrio y consulta el mapa vecinal de Cuenca
+    <div id="denunciasAuthGate" class="hidden">
+      <div class="grid gap-8 lg:grid-cols-12 items-start">
+        <div class="order-2 lg:order-1 lg:col-span-7">
+          <h2 class="font-editorial text-[26px] sm:text-[32px] font-semibold leading-tight text-[var(--ink)]">
+            Así funciona la red vecinal
           </h2>
-          <p class="mt-3 max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Para evitar alertas falsas de cuentas anónimas fuera de la ciudad, el mapa en vivo y el envío de evidencia fotográfica se desbloquean en 1 toque con Google o tu correo.
+          <p class="mt-2 max-w-xl text-[15px] text-[var(--ink-soft)] leading-relaxed">
+            Para evitar alertas falsas, el muro y el mapa se abren con tu cuenta de Google o tu correo. No pedimos teléfono ni cédula.
           </p>
 
-          <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
-            <span class="rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-slate-200">📍 Solo cantón Cuenca</span>
-            <span class="rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-slate-200">🛡️ Revisión editorial previa</span>
-            <span class="rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-slate-200">📷 Fotos limpias sin EXIF</span>
-          </div>
+          <ol class="mt-6 grid gap-5 sm:grid-cols-3">
+            <li>
+              <span class="font-editorial text-[28px] font-medium leading-none text-[var(--muted)]">1</span>
+              <p class="mt-2 text-[15px] font-semibold text-[var(--ink)]">Cuenta qué pasó</p>
+              <p class="mt-1 text-[13px] text-[var(--ink-soft)] leading-snug">Elige el tipo de problema, marca el punto en el mapa y, si quieres, sube una foto.</p>
+            </li>
+            <li>
+              <span class="font-editorial text-[28px] font-medium leading-none text-[var(--muted)]">2</span>
+              <p class="mt-2 text-[15px] font-semibold text-[var(--ink)]">La redacción lo revisa</p>
+              <p class="mt-1 text-[13px] text-[var(--ink-soft)] leading-snug">Confirmamos que sea en Cuenca y quitamos datos privados y la ubicación oculta de las fotos.</p>
+            </li>
+            <li>
+              <span class="font-editorial text-[28px] font-medium leading-none text-[var(--muted)]">3</span>
+              <p class="mt-2 text-[15px] font-semibold text-[var(--ink)]">Tus vecinos lo confirman</p>
+              <p class="mt-1 text-[13px] text-[var(--ink-soft)] leading-snug">Quien también lo vio suma su confirmación y el reporte sube en el muro.</p>
+            </li>
+          </ol>
 
-          <div class="mt-6 grid grid-cols-3 gap-2.5 max-w-md text-center">
-            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
-              <p class="text-lg font-extrabold text-white">250m</p>
-              <p class="text-[10px] text-slate-400">Anti-duplicado cercano</p>
+          <!-- Ejemplo ilustrativo de cómo se ve una publicación (no es un reporte real) -->
+          <figure class="mt-8 max-w-xl">
+            <figcaption class="mb-2 text-[12px] text-[var(--muted)]">Ejemplo de cómo se ve una publicación</figcaption>
+            <div aria-hidden="true" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 select-none">
+              <div class="flex items-start gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style="background:#2563EB">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={CATEGORY_ICONS.servicios_basicos} /></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[14px]"><span class="font-semibold text-[var(--ink)]">Vecino de tu barrio</span> <span class="text-[var(--muted)]">· hace 20 min</span></p>
+                  <p class="text-[12px] font-semibold" style="color:#2563EB">Servicios básicos</p>
+                  <p class="mt-1.5 text-[15px] font-semibold text-[var(--ink)]">Fuga de agua en la esquina desde la mañana</p>
+                  <p class="mt-0.5 text-[14px] text-[var(--ink-soft)]">El agua corre por la vereda y ya hay un bache. Avisamos a ETAPA.</p>
+                  <div class="mt-3 flex gap-5 text-[13px] font-semibold text-[var(--muted)]">
+                    <span>Yo también lo vi · 12</span><span>Ver en el mapa</span><span>Compartir</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
-              <p class="text-lg font-extrabold text-white">3 / día</p>
-              <p class="text-[10px] text-slate-400">Cuota justa por vecino</p>
-            </div>
-            <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
-              <p class="text-lg font-extrabold text-white">100%</p>
-              <p class="text-[10px] text-slate-400">Sin teléfonos ni cédulas</p>
-            </div>
-          </div>
+          </figure>
         </div>
 
         <!-- Tarjeta de Login limpia (primero en móvil para 0 fricción) -->
-        <div class="order-1 lg:order-2 lg:col-span-5 rounded-2xl border border-white/20 bg-[var(--surface)]/95 backdrop-blur-xl p-5 sm:p-6 shadow-2xl">
+        <div class="order-1 lg:order-2 lg:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-28">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">Entra en 1 toque</p>
-            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-              🔒 Gratis · Sin spam
-            </span>
+            <p class="kicker">Entra en un toque</p>
+            <span class="text-[12px] text-[var(--muted)]">Gratis · Sin spam</span>
           </div>
-          <h3 class="font-editorial mt-0.5 text-xl sm:text-2xl font-extrabold text-[var(--ink)]">Acceder a Denuncias Cuenca</h3>
+          <h3 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">Únete a la red vecinal</h3>
 
           <!-- Banner escape WebView Facebook/Instagram (solo se muestra dentro de apps) -->
           <div id="inAppAuthBanner" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 space-y-2">
@@ -213,7 +185,7 @@ const CATEGORY_ICONS: Record<string, string> = {
               <a
                 id="inAppOpenChromeLink"
                 href="#"
-                class="hidden rounded-lg bg-[#0b1120] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-slate-800"
+                class="hidden rounded-full bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-[var(--surface)]"
               >
                 Abrir en Chrome para entrar con Google →
               </a>
@@ -241,7 +213,7 @@ const CATEGORY_ICONS: Record<string, string> = {
             <button
               type="button"
               id="googleSignInBtn"
-              class="w-full flex items-center justify-center gap-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3.5 text-sm font-extrabold text-slate-800 dark:text-white shadow-sm hover:shadow-md hover:border-slate-400 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
+              class="w-full flex items-center justify-center gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 text-[15px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
             >
               <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -255,22 +227,22 @@ const CATEGORY_ICONS: Record<string, string> = {
 
           <div class="my-4 flex items-center gap-3">
             <span class="h-px flex-1 bg-[var(--border)]"></span>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">o continúa con correo</span>
+            <span class="text-[12px] text-[var(--muted)]">o con tu correo</span>
             <span class="h-px flex-1 bg-[var(--border)]"></span>
           </div>
 
-          <div class="flex items-center gap-1.5 rounded-xl bg-[var(--bg)] p-1 border border-[var(--border)]">
+          <div class="flex items-center gap-1 rounded-full bg-[var(--surface-alt)] p-1">
             <button
               type="button"
               data-auth-tab="magic"
-              class="flex-1 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-bold text-white shadow-sm cursor-pointer transition-colors"
+              class="flex-1 rounded-full bg-[var(--accent)] px-3 py-2 text-[13px] font-semibold text-white shadow-sm cursor-pointer transition-colors"
             >
-              Enlace en 1 clic
+              Enlace al correo
             </button>
             <button
               type="button"
               data-auth-tab="password"
-              class="flex-1 rounded-lg px-3 py-2 text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+              class="flex-1 rounded-full px-3 py-2 text-[13px] font-semibold text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer transition-colors"
             >
               Con contraseña
             </button>
@@ -278,7 +250,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
           <form id="magicAuthForm" class="mt-3.5 space-y-3">
             <div>
-              <label for="magicEmail" class="block text-xs font-bold text-[var(--ink)]">
+              <label for="magicEmail" class="block text-[13px] font-semibold text-[var(--ink)]">
                 Tu correo electrónico
               </label>
               <input
@@ -287,15 +259,15 @@ const CATEGORY_ICONS: Record<string, string> = {
                 required
                 autocomplete="email"
                 placeholder="vecino@cuenca.ec"
-                class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               />
             </div>
             <button
               type="submit"
               id="magicSubmitBtn"
-              class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white hover:opacity-95 active:scale-[0.98] transition-all shadow-md cursor-pointer"
+              class="w-full rounded-full bg-[var(--accent)] px-4 py-3 text-[15px] font-semibold text-white hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-all cursor-pointer"
             >
-              Enviar enlace mágico a mi correo →
+              Enviarme el enlace
             </button>
             <p class="text-[11px] text-[var(--muted)] leading-snug">
               Sin contraseñas que recordar. Te llega un botón a tu correo, lo tocas y entras directo al mapa de Cuenca.
@@ -310,7 +282,7 @@ const CATEGORY_ICONS: Record<string, string> = {
               </svg>
             </div>
             <div>
-              <h4 class="text-sm font-extrabold text-[var(--ink)]">Revisa tu bandeja de entrada</h4>
+              <h4 class="text-sm font-semibold text-[var(--ink)]">Revisa tu bandeja de entrada</h4>
               <p class="mt-1 text-xs text-[var(--ink-soft)] leading-snug">
                 Enviamos un enlace directo a <strong id="magicSentEmail" class="text-[var(--ink)]"></strong>.
               </p>
@@ -320,7 +292,7 @@ const CATEGORY_ICONS: Record<string, string> = {
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="hidden w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-extrabold text-[var(--ink)] shadow-sm hover:border-[var(--accent)] transition-colors"
+              class="hidden w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] shadow-sm hover:border-[var(--accent)] transition-colors"
             >
               <span id="openMailProviderLabel">Abrir Gmail</span> ↗
             </a>
@@ -338,18 +310,18 @@ const CATEGORY_ICONS: Record<string, string> = {
 
           <form id="passwordAuthForm" class="hidden mt-3.5 space-y-3">
             <div>
-              <label for="pwdEmail" class="block text-xs font-bold text-[var(--ink)]">Correo</label>
+              <label for="pwdEmail" class="block text-[13px] font-semibold text-[var(--ink)]">Correo</label>
               <input
                 id="pwdEmail"
                 type="email"
                 required
                 autocomplete="email"
                 placeholder="vecino@cuenca.ec"
-                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               />
             </div>
             <div>
-              <label for="pwdSecret" class="block text-xs font-bold text-[var(--ink)]">Contraseña (mín. 6 caracteres)</label>
+              <label for="pwdSecret" class="block text-[13px] font-semibold text-[var(--ink)]">Contraseña (mín. 6 caracteres)</label>
               <input
                 id="pwdSecret"
                 type="password"
@@ -357,20 +329,20 @@ const CATEGORY_ICONS: Record<string, string> = {
                 minlength="6"
                 autocomplete="current-password"
                 placeholder="••••••••"
-                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               />
             </div>
             <div class="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="submit"
-                class="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-extrabold text-white hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer"
+                class="rounded-full bg-[var(--accent)] px-3 py-2.5 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 Iniciar sesión
               </button>
               <button
                 type="button"
                 id="pwdSignupBtn"
-                class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] active:scale-[0.98] transition-all cursor-pointer"
+                class="rounded-full border border-[var(--border-strong)] px-3 py-2.5 text-[14px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 Crear cuenta
               </button>
@@ -382,129 +354,105 @@ const CATEGORY_ICONS: Record<string, string> = {
 
     <!-- =========================================================
          APLICACIÓN COMPLETA (SOLO VISIBLE CON SESIÓN ACTIVA)
+         Muro tipo red social a la izquierda; nuevo reporte y mapa a la derecha
          ========================================================= -->
-    <div id="denunciasApp" class="hidden grid gap-6 lg:grid-cols-12 items-start">
-      <!-- Columna izquierda: Mapa interactivo Cuenca + Feed (7 cols) -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-md">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
-            <div>
-              <h2 class="text-sm font-extrabold text-[var(--ink)]">Mapa en vivo — Cantón Cuenca</h2>
-              <p class="text-[11px] text-[var(--muted)]">Toca el mapa o mueve el pin rojo para fijar el punto exacto.</p>
-            </div>
-            <div class="flex items-center gap-2">
+    <div id="denunciasApp" class="hidden grid gap-6 lg:gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 min-w-0 space-y-5">
+        <!-- Caja para publicar, estilo red social -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+          <button
+            type="button"
+            data-open-composer
+            class="flex w-full items-center gap-3 text-left cursor-pointer"
+          >
+            <span id="composerAvatar" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-alt)] text-[var(--muted)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            <span class="flex-1 rounded-full bg-[var(--surface-alt)] px-4 py-2.5 text-[15px] text-[var(--muted)] hover:bg-[var(--border)] transition-colors">
+              ¿Qué está pasando en tu barrio?
+            </span>
+          </button>
+          <div class="no-scrollbar mt-3 flex gap-1 overflow-x-auto border-t border-[var(--border)] pt-2.5 text-[13px] font-semibold text-[var(--ink-soft)]">
+            {REPORT_CATEGORIES.slice(0, 4).map((cat) => (
               <button
                 type="button"
-                id="toggleMapLayerBtn"
-                class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] cursor-pointer"
+                data-open-composer={cat.id}
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 hover:bg-[var(--surface-alt)] cursor-pointer"
               >
-                🛰️ Satélite
+                <svg class="h-4 w-4" style={`color:${cat.color}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} />
+                </svg>
+                {cat.shortLabel}
               </button>
-              <button
-                type="button"
-                id="useGpsBtn"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-[#0b1120] px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors cursor-pointer"
-              >
-                📍 Mi GPS
-              </button>
-            </div>
-          </div>
-
-          <div id="cuencaLeafletMap" class="h-[330px] sm:h-[430px] w-full bg-slate-900 z-10"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs">
-            <span id="selectedCoordsLabel" class="font-semibold text-[var(--ink-soft)]">
-              Punto: Parque Calderón (-2.8974, -79.0045)
-            </span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-              Geocerca Cuenca activa
-            </span>
+            ))}
           </div>
         </div>
-
-        <!-- Feed verificado con filtros, ordenamiento y paginación real -->
-        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 class="font-editorial text-lg font-extrabold text-[var(--ink)]">
-                Alertas verificadas en Cuenca
-              </h2>
-              <p id="liveSyncLabel" class="text-[11px] text-[var(--muted)]">Sincronizado con redacción</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button
-                type="button"
-                data-sort-mode="recent"
-                class="rounded-lg bg-[#0b1120] px-2.5 py-1 text-[11px] font-bold text-white cursor-pointer"
-              >
+        <!-- Muro de reportes verificados -->
+        <div>
+          <div class="flex items-end justify-between gap-2 border-b border-[var(--border)]">
+            <div class="flex items-center text-[14px] font-semibold" role="tablist" aria-label="Ordenar reportes">
+              <button type="button" data-sort-mode="recent" aria-selected="true" class="relative px-3 py-2.5 text-[var(--ink)] cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t after:bg-[var(--accent)]">
                 Recientes
               </button>
-              <button
-                type="button"
-                data-sort-mode="confirmed"
-                class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-soft)] cursor-pointer"
-              >
+              <button type="button" data-sort-mode="confirmed" aria-selected="false" class="relative px-3 py-2.5 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">
                 Más confirmados
               </button>
-              <button
-                type="button"
-                data-sort-mode="nearby"
-                class="rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-soft)] cursor-pointer"
-              >
+              <button type="button" data-sort-mode="nearby" aria-selected="false" class="relative px-3 py-2.5 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">
                 Cerca de mí
               </button>
             </div>
+            <p id="liveSyncLabel" class="hidden sm:block pb-2.5 text-[12px] text-[var(--muted)]">Sincronizado con redacción</p>
           </div>
 
-          <div id="categoryFilterRow" class="flex flex-wrap gap-1.5 mb-4">
+          <div id="categoryFilterRow" class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
             <button
               type="button"
               data-filter-cat="all"
-              class="rounded-full bg-[var(--accent)] px-3 py-1 text-[11px] font-bold text-white cursor-pointer"
+              class="shrink-0 rounded-full bg-[var(--ink)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--surface)] cursor-pointer"
             >
-              Todas
+              Todo
             </button>
             {REPORT_CATEGORIES.map((cat) => (
               <button
                 type="button"
                 data-filter-cat={cat.id}
-                class="rounded-full border border-[var(--border)] px-3 py-1 text-[11px] font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] cursor-pointer"
+                class="shrink-0 rounded-full bg-[var(--surface-alt)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ink-soft)] hover:bg-[var(--border)] cursor-pointer"
               >
                 {cat.shortLabel}
               </button>
             ))}
           </div>
 
-          <div id="approvedReportsList" class="space-y-3"></div>
+          <div id="approvedReportsList" class="mt-2 divide-y divide-[var(--border)]"></div>
 
           <div id="loadMoreWrapper" class="hidden mt-4 text-center">
             <button
               type="button"
               id="loadMoreReportsBtn"
-              class="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+              class="rounded-full border border-[var(--border-strong)] px-5 py-2 text-[14px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] transition-colors cursor-pointer"
             >
-              Cargar más reportes de Cuenca
+              Ver más reportes
             </button>
           </div>
 
           <!-- Mis reportes enviados + línea de estado -->
-          <div id="myReportsWrapper" class="mt-6 hidden border-t border-[var(--border)] pt-4">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted)] mb-2.5">
-              Tus reportes enviados (estado en tiempo real)
+          <div id="myReportsWrapper" class="mt-8 hidden">
+            <h3 class="font-editorial text-[19px] font-semibold text-[var(--ink)] mb-2">
+              Tus reportes
             </h3>
-            <div id="myReportsList" class="space-y-2.5"></div>
+            <div id="myReportsList" class="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]"></div>
           </div>
         </div>
       </div>
 
+      <div class="lg:col-span-5 min-w-0 space-y-5">
       <!-- Columna derecha: Asistente rápido en 3 pasos (5 cols) -->
-      <div id="wizardContainer" class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-md lg:sticky lg:top-24">
+      <div id="wizardContainer" class="scroll-mt-32 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <h2 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
-            Reportar en 3 pasos
+          <h2 class="font-editorial text-[22px] font-semibold text-[var(--ink)]">
+            Nuevo reporte
           </h2>
-          <span id="wizardStepPill" class="rounded-full bg-red-500/10 px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--accent)]">
+          <span id="wizardStepPill" class="text-[12px] font-semibold text-[var(--muted)]">
             Paso 1 de 3
           </span>
         </div>
@@ -513,25 +461,25 @@ const CATEGORY_ICONS: Record<string, string> = {
         <div class="mb-4 grid grid-cols-3 gap-1.5">
           <button type="button" data-goto-step="1" class="text-left cursor-pointer">
             <div id="stepBar1" class="h-1.5 rounded-full bg-[var(--accent)]"></div>
-            <span class="mt-1 block text-[10px] font-bold text-[var(--ink)]">1. Qué pasó</span>
+            <span class="mt-1 block text-[11px] font-semibold text-[var(--ink)]">1. Qué pasó</span>
           </button>
           <button type="button" data-goto-step="2" class="text-left cursor-pointer">
             <div id="stepBar2" class="h-1.5 rounded-full bg-[var(--border)]"></div>
-            <span class="mt-1 block text-[10px] font-bold text-[var(--muted)]">2. Lugar y foto</span>
+            <span class="mt-1 block text-[11px] font-semibold text-[var(--muted)]">2. Lugar y foto</span>
           </button>
           <button type="button" data-goto-step="3" class="text-left cursor-pointer">
             <div id="stepBar3" class="h-1.5 rounded-full bg-[var(--border)]"></div>
-            <span class="mt-1 block text-[10px] font-bold text-[var(--muted)]">3. Enviar</span>
+            <span class="mt-1 block text-[11px] font-semibold text-[var(--muted)]">3. Enviar</span>
           </button>
         </div>
 
         <div id="reportSubmitFeedback" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
 
         <!-- Tarjeta post-envío -->
-        <div id="reportSuccessCard" class="hidden mb-4 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4 text-xs">
-          <p class="font-extrabold text-emerald-700 dark:text-emerald-300 text-sm">¡Reporte recibido!</p>
+        <div id="reportSuccessCard" class="hidden mb-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 p-4 text-xs">
+          <p class="font-semibold text-emerald-700 dark:text-emerald-300 text-[15px]">¡Reporte recibido!</p>
           <p class="mt-1 text-[var(--ink-soft)]">Quedó en revisión editorial para confirmar que no contiene datos privados y pertenece a Cuenca.</p>
-          <div class="mt-3 flex items-center justify-between text-[10px] font-extrabold uppercase">
+          <div class="mt-3 flex items-center justify-between text-[12px] font-semibold">
             <span class="text-emerald-600 dark:text-emerald-400">✓ Recibido</span>
             <span class="text-amber-600 dark:text-amber-400">● En revisión</span>
             <span class="text-[var(--muted)]">○ En mapa</span>
@@ -543,47 +491,47 @@ const CATEGORY_ICONS: Record<string, string> = {
 
           <!-- PASO 1: Categoría táctil -->
           <div id="wizardStep1" class="space-y-3">
-            <p class="text-xs font-bold text-[var(--ink-soft)]">Toca la situación que estás viendo en Cuenca:</p>
+            <p class="text-[14px] text-[var(--ink-soft)]">¿Qué estás viendo?</p>
             <div class="grid grid-cols-2 gap-2.5" id="categoryPickerGrid">
               {REPORT_CATEGORIES.map((cat, idx) => (
                 <button
                   type="button"
                   data-pick-cat={cat.id}
                   class:list={[
-                    'flex flex-col items-start gap-1.5 rounded-2xl border p-3 text-left transition-all cursor-pointer',
+                    'flex flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition-all cursor-pointer',
                     idx === 0
                       ? 'border-[var(--accent)] bg-red-500/10 text-[var(--ink)] ring-1 ring-[var(--accent)]'
                       : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink-soft)] hover:border-[var(--ink-soft)]',
                   ]}
                 >
-                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-white" style={`background:${cat.color}`}>
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full text-white" style={`background:${cat.color}`}>
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} />
                     </svg>
                   </span>
-                  <span class="text-xs font-extrabold leading-tight">{cat.label}</span>
-                  <span class="text-[10px] text-[var(--muted)] leading-snug line-clamp-2">{cat.description}</span>
+                  <span class="text-[13px] font-semibold leading-tight">{cat.label}</span>
+                  <span class="text-[11px] text-[var(--muted)] leading-snug line-clamp-2">{cat.description}</span>
                 </button>
               ))}
             </div>
             <button
               type="button"
               id="wizardNext1Btn"
-              class="w-full rounded-xl bg-[#0b1120] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-slate-800 cursor-pointer"
+              class="w-full rounded-full bg-[var(--ink)] px-4 py-2.5 text-[14px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] cursor-pointer"
             >
-              Continuar a Ubicación y Foto →
+              Siguiente: lugar y foto
             </button>
           </div>
 
           <!-- PASO 2: Sector + GPS + Cámara + Detector anti-duplicados <250m -->
           <div id="wizardStep2" class="hidden space-y-4">
             <div>
-              <label for="reportSectorSelect" class="block text-xs font-bold text-[var(--ink)]">
+              <label for="reportSectorSelect" class="block text-[13px] font-semibold text-[var(--ink)]">
                 Parroquia o sector de Cuenca (mueve el mapa automáticamente)
               </label>
               <select
                 id="reportSectorSelect"
-                class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2.5 text-[15px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               >
                 {CUENCA_SECTORS.map((sec) => (
                   <option value={sec}>{sec}</option>
@@ -599,21 +547,21 @@ const CATEGORY_ICONS: Record<string, string> = {
               <button
                 type="button"
                 id="wizardGpsBtn"
-                class="shrink-0 rounded-lg bg-[#0b1120] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 cursor-pointer"
+                class="shrink-0 rounded-full bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] cursor-pointer"
               >
-                📍 Usar GPS
+                Usar mi ubicación
               </button>
             </div>
 
             <!-- Detector de posibles duplicados <250m -->
             <div id="nearbyDuplicateBanner" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
-              <p class="font-extrabold text-amber-700 dark:text-amber-300">⚠️ Ya existe un reporte cercano similar (&lt; 250 m)</p>
+              <p class="font-semibold text-amber-700 dark:text-amber-300">Ya hay un reporte parecido a menos de 250 m</p>
               <p id="nearbyDupTitle" class="mt-1 font-semibold text-[var(--ink)]"></p>
               <div class="mt-2.5 flex flex-wrap gap-2">
                 <button
                   type="button"
                   id="confirmNearbyDupBtn"
-                  class="rounded-lg bg-amber-600 px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-amber-700 cursor-pointer"
+                  class="rounded-lg bg-amber-600 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-amber-700 cursor-pointer"
                 >
                   Confirmar este (+1) sin duplicar
                 </button>
@@ -628,14 +576,14 @@ const CATEGORY_ICONS: Record<string, string> = {
             </div>
 
             <div>
-              <label for="reportPhotoInput" class="block text-xs font-bold text-[var(--ink)] mb-1.5">
-                Foto de evidencia (opcional · se quitan metadatos EXIF)
+              <label for="reportPhotoInput" class="block text-[13px] font-semibold text-[var(--ink)] mb-1.5">
+                Foto (opcional · le quitamos la ubicación oculta)
               </label>
               <label
                 for="reportPhotoInput"
                 class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs font-bold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
               >
-                <span>📷 Tomar foto con cámara o elegir imagen</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Tomar foto o elegir imagen</span>
               </label>
               <input
                 id="reportPhotoInput"
@@ -660,16 +608,16 @@ const CATEGORY_ICONS: Record<string, string> = {
               <button
                 type="button"
                 data-goto-step="1"
-                class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-bold text-[var(--ink-soft)] cursor-pointer"
+                class="rounded-full border border-[var(--border-strong)] px-3 py-2.5 text-[14px] font-semibold text-[var(--ink-soft)] cursor-pointer"
               >
                 ← Atrás
               </button>
               <button
                 type="button"
                 id="wizardNext2Btn"
-                class="rounded-xl bg-[#0b1120] px-3 py-2.5 text-xs font-extrabold text-white hover:bg-slate-800 cursor-pointer"
+                class="rounded-full bg-[var(--ink)] px-3 py-2.5 text-[14px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] cursor-pointer"
               >
-                Escribir detalle →
+                Siguiente: detalle
               </button>
             </div>
           </div>
@@ -677,8 +625,8 @@ const CATEGORY_ICONS: Record<string, string> = {
           <!-- PASO 3: Titular + Detalle + Guardia anti-PII -->
           <div id="wizardStep3" class="hidden space-y-3.5">
             <div>
-              <label for="reportTitleInput" class="block text-xs font-bold text-[var(--ink)]">
-                Titular breve (8–140 caracteres)
+              <label for="reportTitleInput" class="block text-[13px] font-semibold text-[var(--ink)]">
+                Título corto
               </label>
               <input
                 id="reportTitleInput"
@@ -687,13 +635,13 @@ const CATEGORY_ICONS: Record<string, string> = {
                 minlength="8"
                 maxlength="140"
                 placeholder="Ej. Poste apagado y asalto cerca de parque en Miraflores"
-                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               />
             </div>
 
             <div>
-              <label for="reportDescInput" class="block text-xs font-bold text-[var(--ink)]">
-                Detalle (hora, referencia exacta, qué sucedió)
+              <label for="reportDescInput" class="block text-[13px] font-semibold text-[var(--ink)]">
+                Qué pasó (hora, referencia, detalle)
               </label>
               <textarea
                 id="reportDescInput"
@@ -702,7 +650,7 @@ const CATEGORY_ICONS: Record<string, string> = {
                 minlength="15"
                 maxlength="1200"
                 placeholder="Indica hora aproximada y esquina o referencia sin poner teléfonos, cédulas ni nombres de menores."
-                class="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[15px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               ></textarea>
             </div>
 
@@ -712,30 +660,70 @@ const CATEGORY_ICONS: Record<string, string> = {
               <button
                 type="button"
                 data-goto-step="2"
-                class="col-span-1 rounded-xl border border-[var(--border)] px-3 py-3 text-xs font-bold text-[var(--ink-soft)] cursor-pointer"
+                class="col-span-1 rounded-full border border-[var(--border-strong)] px-3 py-3 text-[14px] font-semibold text-[var(--ink-soft)] cursor-pointer"
               >
                 ← Atrás
               </button>
               <button
                 type="submit"
                 id="submitReportBtn"
-                class="col-span-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+                class="col-span-2 rounded-full bg-[var(--accent)] px-4 py-3 text-[15px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
-                Enviar a verificación
+                Publicar reporte
               </button>
             </div>
           </div>
         </form>
       </div>
+
+        <div id="mapCard" class="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+            <div>
+              <h2 class="text-[15px] font-semibold text-[var(--ink)]">Mapa de reportes</h2>
+              <p class="text-[12px] text-[var(--muted)]">Toca el mapa o mueve el pin rojo para marcar el punto.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="toggleMapLayerBtn"
+                class="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] cursor-pointer"
+              >
+                Satélite
+              </button>
+              <button
+                type="button"
+                id="useGpsBtn"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] transition-colors cursor-pointer"
+              >
+                Mi ubicación
+              </button>
+            </div>
+          </div>
+
+          <div id="cuencaLeafletMap" class="h-[300px] sm:h-[360px] w-full bg-[var(--surface-alt)] z-10"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-alt)] px-4 py-2.5 text-xs">
+            <span id="selectedCoordsLabel" class="font-semibold text-[var(--ink-soft)]">
+              Punto: Parque Calderón (-2.8974, -79.0045)
+            </span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Solo cantón Cuenca
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Botón flotante rápido en móvil (solo visible tras login) -->
+    <!-- Botón flotante para publicar en móvil (solo visible tras login) -->
     <button
       type="button"
       id="mobileFloatingReportBtn"
-      class="hidden lg:hidden fixed bottom-20 right-4 z-30 items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-3 text-xs font-extrabold text-white shadow-xl cursor-pointer"
+      aria-label="Nuevo reporte"
+      class="hidden lg:hidden fixed bottom-20 right-4 z-30 items-center gap-1.5 rounded-full bg-[var(--accent)] px-5 py-3 text-[15px] font-semibold text-white shadow-lg cursor-pointer"
     >
-      <span>＋ Reportar en Cuenca</span>
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Reportar</span>
     </button>
   </section>
 
@@ -747,6 +735,7 @@ const CATEGORY_ICONS: Record<string, string> = {
       center: CUENCA_CENTER,
       sectors: CUENCA_SECTOR_COORDS,
       categories: REPORT_CATEGORIES,
+      icons: CATEGORY_ICONS,
     }).replace(/</g, '\\u003c')}
   />
 
@@ -783,6 +772,23 @@ const CATEGORY_ICONS: Record<string, string> = {
     const catMap = new Map<string, { label: string; shortLabel: string; color: string }>(
       (geoConfig.categories || []).map((c: any) => [c.id, c])
     );
+    const catIcons: Record<string, string> = geoConfig.icons || {};
+
+    function timeAgo(iso: string): string {
+      const diffMin = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+      if (diffMin < 1) return 'ahora';
+      if (diffMin < 60) return `hace ${diffMin} min`;
+      const h = Math.round(diffMin / 60);
+      if (h < 24) return `hace ${h} h`;
+      const d = Math.round(h / 24);
+      if (d < 7) return d === 1 ? 'ayer' : `hace ${d} días`;
+      return new Date(iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'short' });
+    }
+
+    function catIconSvg(catId: string, cls: string): string {
+      const d = catIcons[catId] || catIcons.otro || '';
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${escapeHtml(d)}" /></svg>`;
+    }
 
     const loadingEl = document.getElementById('denunciasLoading');
     const authGateEl = document.getElementById('denunciasAuthGate');
@@ -1047,8 +1053,9 @@ const CATEGORY_ICONS: Record<string, string> = {
       if (listEl) {
         if (filtered.length === 0) {
           listEl.innerHTML =
-            '<div class="rounded-2xl border border-dashed border-[var(--border)] p-6 text-center"><p class="text-sm font-bold text-[var(--ink)]">Aún no hay alertas en esta categoría</p><p class="mt-1 text-xs text-[var(--muted)]">Tu reporte en el asistente de la derecha puede ayudar a alertar a todo tu barrio.</p></div>';
+            '<div class="py-12 text-center"><p class="text-[15px] font-semibold text-[var(--ink)]">Todavía no hay reportes aquí</p><p class="mt-1 text-[14px] text-[var(--muted)]">Sé el primero en contar qué pasa en tu barrio.</p></div>';
         } else {
+          const shareBase = `${window.location.origin}/denuncias/`;
           listEl.innerHTML = filtered
             .map((r) => {
               const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
@@ -1057,53 +1064,70 @@ const CATEGORY_ICONS: Record<string, string> = {
                 haversineMeters({ lat: selectedLat, lng: selectedLng }, { lat: r.lat, lng: r.lng })
               );
               const distLabel = distM < 1000 ? `a ${distM} m` : `a ${(distM / 1000).toFixed(1)} km`;
-              const dateStr = new Date(r.created_at).toLocaleString('es-EC', {
+              const exactDate = new Date(r.created_at).toLocaleString('es-EC', {
                 month: 'short',
                 day: 'numeric',
                 hour: '2-digit',
                 minute: '2-digit',
               });
+              const shareText = `${r.title} — ${r.parish_or_sector}, Cuenca. Reportado por vecinos en Cholofino: ${shareBase}`;
               return `
-                <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 sm:p-4 transition-colors">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider" style="color:${cat.color}">
-                        <span style="width:7px;height:7px;border-radius:9999px;background:${cat.color};display:inline-block;"></span>
-                        ${escapeHtml(cat.label)} · ${escapeHtml(r.parish_or_sector)}
+                <article class="flex gap-3 py-5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style="background:${cat.color}">
+                    ${catIconSvg(r.category, 'h-5 w-5')}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-x-1.5 text-[14px] leading-tight">
+                      <span class="font-semibold text-[var(--ink)]">Vecino de ${escapeHtml(r.parish_or_sector)}</span>
+                      <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-700 dark:text-emerald-400" title="Revisado por la redacción de Cholofino">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.4 4.1l3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Verificado
                       </span>
-                      <h3 class="mt-1 text-sm font-extrabold text-[var(--ink)]">${escapeHtml(r.title)}</h3>
+                      <time class="text-[13px] text-[var(--muted)]" datetime="${escapeHtml(r.created_at)}" title="${escapeHtml(exactDate)}">· ${escapeHtml(timeAgo(r.created_at))}</time>
                     </div>
-                    <span class="shrink-0 text-[11px] font-medium text-[var(--muted)]">${escapeHtml(dateStr)}</span>
-                  </div>
-                  <p class="mt-1.5 text-xs text-[var(--ink-soft)] leading-relaxed">${escapeHtml(r.description)}</p>
-                  ${
-                    r.photo_url
-                      ? `<img src="${escapeHtml(r.photo_url)}" alt="Evidencia reporte Cuenca" loading="lazy" class="mt-2.5 max-h-60 w-full rounded-xl object-cover border border-[var(--border)]" />`
-                      : ''
-                  }
-                  <div class="mt-3 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3 text-[11px]">
+                    <p class="mt-0.5 text-[12px] font-semibold" style="color:${cat.color}">${escapeHtml(cat.label)}</p>
+                    <h3 class="mt-2 text-[16px] font-semibold leading-snug text-[var(--ink)]">${escapeHtml(r.title)}</h3>
+                    <p class="mt-1 text-[15px] text-[var(--ink-soft)] leading-relaxed whitespace-pre-line">${escapeHtml(r.description)}</p>
+                    ${
+                      r.photo_url
+                        ? `<img src="${escapeHtml(r.photo_url)}" alt="Foto del reporte: ${escapeHtml(r.title)}" loading="lazy" class="mt-3 max-h-[420px] w-full rounded-lg object-cover border border-[var(--border)]" />`
+                        : ''
+                    }
+                    <div class="mt-3 -ml-2 flex flex-wrap items-center gap-1 text-[13px] font-semibold text-[var(--muted)]">
+                      <button
+                        type="button"
+                        data-confirm-id="${escapeHtml(r.id)}"
+                        ${confirmed ? 'disabled' : ''}
+                        aria-pressed="${confirmed ? 'true' : 'false'}"
+                        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors ${
+                          confirmed
+                            ? 'text-[var(--accent)]'
+                            : 'hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] cursor-pointer'
+                        }"
+                      >
+                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="${confirmed ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+                        ${confirmed ? 'Lo confirmaste' : 'Yo también lo vi'} · ${r.confirmations_count}
+                      </button>
                       <button
                         type="button"
                         data-focus-lat="${r.lat}"
                         data-focus-lng="${r.lng}"
-                        class="font-bold text-[var(--ink-soft)] hover:text-[var(--accent)] cursor-pointer"
+                        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] cursor-pointer"
                       >
-                        📍 Ver pin (${distLabel})
+                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Mapa · ${distLabel}
                       </button>
+                      <a
+                        href="https://wa.me/?text=${encodeURIComponent(shareText)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-event="denuncia_share"
+                        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 hover:bg-[var(--surface-alt)] hover:text-[var(--ink)]"
+                      >
+                        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+                        Compartir
+                      </a>
                     </div>
-                    <button
-                      type="button"
-                      data-confirm-id="${escapeHtml(r.id)}"
-                      ${confirmed ? 'disabled' : ''}
-                      class="rounded-xl border px-3 py-1.5 text-[11px] font-extrabold transition-colors ${
-                        confirmed
-                          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer'
-                      }"
-                    >
-                      ${confirmed ? '✓ Confirmado' : 'Confirmar (+1)'} · ${r.confirmations_count}
-                    </button>
                   </div>
                 </article>
               `;
@@ -1131,14 +1155,14 @@ const CATEGORY_ICONS: Record<string, string> = {
                     ? 'bg-red-500/10 text-red-700 dark:text-red-300'
                     : 'bg-amber-500/10 text-amber-700 dark:text-amber-300';
               const statusLabel =
-                r.status === 'approved' ? 'Publicado en mapa' : r.status === 'rejected' ? 'Descartado' : 'En revisión';
+                r.status === 'approved' ? 'Publicado' : r.status === 'rejected' ? 'No publicado' : 'En revisión';
               return `
-                <div class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs">
+                <div class="flex items-center justify-between gap-3 px-3.5 py-3">
                   <div class="min-w-0">
-                    <p class="truncate font-bold text-[var(--ink)]">${escapeHtml(r.title)}</p>
-                    <p class="text-[11px] text-[var(--muted)]">${escapeHtml(r.parish_or_sector)}</p>
+                    <p class="truncate text-[14px] font-semibold text-[var(--ink)]">${escapeHtml(r.title)}</p>
+                    <p class="text-[12px] text-[var(--muted)]">${escapeHtml(r.parish_or_sector)} · ${escapeHtml(timeAgo(r.created_at))}</p>
                   </div>
-                  <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${badgeClass}">
+                  <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${badgeClass}">
                     ${statusLabel}
                   </span>
                 </div>
@@ -1260,10 +1284,14 @@ const CATEGORY_ICONS: Record<string, string> = {
       if (emailEl) emailEl.textContent = displayName;
       if (avatarEl) {
         if (avatarUrl) {
-          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" referrerpolicy="no-referrer" class="h-9 w-9 rounded-full object-cover" />`;
+          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" referrerpolicy="no-referrer" class="h-10 w-10 rounded-full object-cover" />`;
         } else {
           avatarEl.textContent = displayName.slice(0, 2).toUpperCase();
         }
+      }
+      const composerAvatarEl = document.getElementById('composerAvatar');
+      if (composerAvatarEl && avatarUrl) {
+        composerAvatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" referrerpolicy="no-referrer" class="h-10 w-10 rounded-full object-cover" />`;
       }
 
       authGateEl?.classList.add('hidden');
@@ -1476,7 +1504,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
     document.getElementById('toggleMapLayerBtn')?.addEventListener('click', (ev) => {
       isSatelliteLayer = !isSatelliteLayer;
-      (ev.currentTarget as HTMLButtonElement).textContent = isSatelliteLayer ? '🗺️ Mapa' : '🛰️ Satélite';
+      (ev.currentTarget as HTMLButtonElement).textContent = isSatelliteLayer ? 'Mapa' : 'Satélite';
       syncTileLayer();
     });
 
@@ -1573,11 +1601,11 @@ const CATEGORY_ICONS: Record<string, string> = {
       btn.addEventListener('click', () => {
         activeCategoryFilter = btn.getAttribute('data-filter-cat') || 'all';
         document.querySelectorAll('[data-filter-cat]').forEach((b) => {
-          b.classList.remove('bg-[var(--accent)]', 'text-white');
-          b.classList.add('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+          b.classList.remove('bg-[var(--ink)]', 'text-[var(--surface)]');
+          b.classList.add('bg-[var(--surface-alt)]', 'text-[var(--ink-soft)]', 'hover:bg-[var(--border)]');
         });
-        btn.classList.add('bg-[var(--accent)]', 'text-white');
-        btn.classList.remove('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        btn.classList.add('bg-[var(--ink)]', 'text-[var(--surface)]');
+        btn.classList.remove('bg-[var(--surface-alt)]', 'text-[var(--ink-soft)]', 'hover:bg-[var(--border)]');
         renderReportsAndPins();
       });
     });
@@ -1587,12 +1615,15 @@ const CATEGORY_ICONS: Record<string, string> = {
         const mode = btn.getAttribute('data-sort-mode') as 'recent' | 'confirmed' | 'nearby';
         if (!mode) return;
         activeSortMode = mode;
+        const activeTab = ['text-[var(--ink)]', 'after:absolute', 'after:inset-x-3', 'after:bottom-0', 'after:h-[3px]', 'after:rounded-t', 'after:bg-[var(--accent)]'];
         document.querySelectorAll('[data-sort-mode]').forEach((b) => {
-          b.classList.remove('bg-[#0b1120]', 'text-white');
-          b.classList.add('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+          b.classList.remove(...activeTab);
+          b.classList.add('text-[var(--muted)]', 'hover:text-[var(--ink)]');
+          b.setAttribute('aria-selected', 'false');
         });
-        btn.classList.add('bg-[#0b1120]', 'text-white');
-        btn.classList.remove('border', 'border-[var(--border)]', 'text-[var(--ink-soft)]');
+        btn.classList.add(...activeTab);
+        btn.classList.remove('text-[var(--muted)]', 'hover:text-[var(--ink)]');
+        btn.setAttribute('aria-selected', 'true');
         if (mode === 'nearby') {
           renderReportsAndPins();
         } else {
@@ -1607,6 +1638,18 @@ const CATEGORY_ICONS: Record<string, string> = {
 
     floatingReportBtn?.addEventListener('click', () => {
       document.getElementById('wizardContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Caja "¿Qué está pasando en tu barrio?": abre el formulario, con la categoría elegida si tocaron una
+    document.querySelectorAll('[data-open-composer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const catId = btn.getAttribute('data-open-composer');
+        if (catId) {
+          (document.querySelector(`[data-pick-cat="${catId}"]`) as HTMLButtonElement | null)?.click();
+        }
+        goToWizardStep(1);
+        document.getElementById('wizardContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
 
     document.getElementById('approvedReportsList')?.addEventListener('click', async (ev) => {
