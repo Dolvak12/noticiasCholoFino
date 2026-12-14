@@ -163,7 +163,7 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
   it('includes the 6 verified new feeds plus Cuenca Sucesos Bing feed and sets unlimited 24/7 web cadence in worker-loop', () => {
     const byId = new Map(OFFICIAL_SOURCES.map((s) => [s.id, s]));
 
-    assert.equal(byId.get('lavoz-tomebamba')?.active, false);
+    assert.equal(byId.get('lavoz-tomebamba')?.active, true);
     assert.ok(byId.get('el-mercurio-cuenca')?.url.includes('per_page=15'));
 
     for (const id of [

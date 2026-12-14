@@ -5,7 +5,7 @@ export const NewsSourceSchema = z.object({
   id: z.string().min(2),
   name: z.string().min(2),
   url: z.string().url(),
-  type: z.enum(['rss', 'atom', 'wp-json']),
+  type: z.enum(['rss', 'atom', 'wp-json', 'html-list']),
   sourceType: SourceTypeSchema,
   defaultCategory: CategorySchema,
   defaultZone: ZoneSchema,
