@@ -5,7 +5,30 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
 import type { RemotionCaptionWord, RemotionNewsReelProps } from './remotionBridge.js';
+import { buildEditorialSoundDesignSfxArgs } from './videoDirector.js';
 import type { LoadedFonts } from './videoGenerator.js';
+
+const MAP_SCENE_FILE_RE = /(?:^|[/\\_-])map(?:[/\\._-]|$)|mapa/i;
+
+/**
+ * Selects a varied CPU-friendly FFmpeg `xfade` transition suited to the incoming scene type.
+ */
+export function selectEditorialSceneTransition(input: {
+  index: number;
+  nextImagePath: string;
+  nextHasVideo?: boolean;
+  isUrgent?: boolean;
+  isLastCut?: boolean;
+}): string {
+  if (input.isLastCut) return 'smoothleft';
+  if (MAP_SCENE_FILE_RE.test(input.nextImagePath)) return 'wipeleft';
+  if (/editorial_facts_card|incident_diagram_scene/i.test(input.nextImagePath)) return 'slideleft';
+  if (input.nextHasVideo) return 'smoothright';
+  const pool = input.isUrgent
+    ? ['slideleft', 'smoothleft', 'wipeleft', 'smoothright']
+    : ['smoothleft', 'fade', 'smoothright', 'slideleft'];
+  return pool[Math.abs(input.index) % pool.length] || 'smoothleft';
+}
 
 const RED_ACCENT = '#DC2626';
 const RED_WORD = '#EF4444';
@@ -576,6 +599,80 @@ export function buildCaptionTimeline(
   return out;
 }
 
+async function renderBigNumberCardPng(
+  displayValue: string,
+  label: string | undefined,
+  outPath: string,
+  fonts: LoadedFonts
+): Promise<void> {
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '870px',
+          height: '420px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          backgroundColor: 'transparent',
+          fontFamily: 'Outfit',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                fontSize: '132px',
+                fontWeight: 900,
+                lineHeight: 0.94,
+                color: '#FFFFFF',
+                letterSpacing: '-0.03em',
+                textShadow: '0 6px 22px rgba(0, 0, 0, 0.78)',
+              },
+              children: displayValue,
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                width: '92px',
+                height: '6px',
+                backgroundColor: RED_ACCENT,
+                marginTop: '14px',
+                marginBottom: '14px',
+              },
+            },
+          },
+          ...(label
+            ? [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontSize: '38px',
+                      fontWeight: 700,
+                      lineHeight: 1.18,
+                      color: '#F3F4F6',
+                      textShadow: '0 4px 16px rgba(0, 0, 0, 0.85)',
+                      maxWidth: '820px',
+                    },
+                    children: label,
+                  },
+                },
+              ]
+            : []),
+        ],
+      },
+    },
+    outPath,
+    fonts,
+    870,
+    420
+  );
+}
+
 export function formatConcatManifest(
   entries: ReadonlyArray<{ file: string; durationSec: number }>
 ): string {
@@ -845,90 +942,119 @@ export async function renderNewsReelEditorialLite(input: {
     ? Math.max(1.2, props.outroStartSec! - 0.14)
     : totalDurationSec - 0.2;
 
-  // 3. Una sola cifra grande (si aplica, siempre cerrando antes del CTA final)
+  // 3. Una sola cifra grande con conteo progresivo en 3 pasos (si aplica, siempre cerrando antes del CTA final)
   const bigNumScene = scenePlacements.find((s) => Boolean(s.bigNumber));
   const parsedBig = bigNumScene?.bigNumber
     ? parseEditorialBigNumber(bigNumScene.bigNumber, bigNumScene.bigNumberLabel)
     : null;
-  let bigNumInfo: { file: string; startSec: number; endSec: number } | null = null;
+  const formatBigNumDisplay = (val: number, decimals: number, prefix: string) => {
+    const formatted = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('es-EC');
+    return `${prefix ? `${prefix} ` : ''}${formatted}`;
+  };
+  let bigNumTimeline: {
+    animStartSec: number;
+    frames: Array<{ file: string; startSec: number; endSec: number }>;
+  } | null = null;
   if (bigNumScene && parsedBig && bigNumScene.startSec < maxPreOutroSec - 0.8) {
-    const bigNumPath = resolve(workDir, 'ed_bignum.png');
-    const formattedNum =
-      parsedBig.decimals > 0
-        ? parsedBig.target.toFixed(parsedBig.decimals)
-        : Math.round(parsedBig.target).toLocaleString('es-EC');
-    const displayValue = `${parsedBig.prefix ? `${parsedBig.prefix} ` : ''}${formattedNum}`;
+    const bnStart = Number((bigNumScene.startSec + 0.08).toFixed(3));
+    const bnEnd = Number(
+      Math.max(bnStart + 0.9, Math.min(bigNumScene.endSec - 0.15, maxPreOutroSec)).toFixed(3)
+    );
+    const finalFile = 'ed_bignum.png';
+    await renderBigNumberCardPng(
+      formatBigNumDisplay(parsedBig.target, parsedBig.decimals, parsedBig.prefix),
+      parsedBig.label,
+      resolve(workDir, finalFile),
+      fonts
+    );
+
+    const bnFrames: Array<{ file: string; startSec: number; endSec: number }> = [];
+    if (parsedBig.target >= 10 && bnEnd - bnStart >= 1.1) {
+      const s1End = Number((bnStart + 0.15).toFixed(3));
+      const s2Start = Number((bnStart + 0.151).toFixed(3));
+      const s2End = Number((bnStart + 0.30).toFixed(3));
+      const s3Start = Number((bnStart + 0.301).toFixed(3));
+      await renderBigNumberCardPng(
+        formatBigNumDisplay(parsedBig.target * 0.35, parsedBig.decimals, parsedBig.prefix),
+        parsedBig.label,
+        resolve(workDir, 'ed_bignum_s1.png'),
+        fonts
+      );
+      await renderBigNumberCardPng(
+        formatBigNumDisplay(parsedBig.target * 0.72, parsedBig.decimals, parsedBig.prefix),
+        parsedBig.label,
+        resolve(workDir, 'ed_bignum_s2.png'),
+        fonts
+      );
+      bnFrames.push(
+        { file: 'ed_bignum_s1.png', startSec: bnStart, endSec: s1End },
+        { file: 'ed_bignum_s2.png', startSec: s2Start, endSec: s2End },
+        { file: finalFile, startSec: s3Start, endSec: bnEnd }
+      );
+    } else {
+      bnFrames.push({ file: finalFile, startSec: bnStart, endSec: bnEnd });
+    }
+    bigNumTimeline = { animStartSec: bnStart, frames: bnFrames };
+  }
+
+  // 3b. Pulso radar animado sobre el mapa de Cuenca (si hay escena de mapa antes del outro)
+  const mapPulseScene = scenePlacements.find(
+    (s) => !s.videoPath && MAP_SCENE_FILE_RE.test(s.imagePath) && s.startSec < maxPreOutroSec - 0.8
+  );
+  let mapPulseInfo: { file: string; startSec: number; endSec: number } | null = null;
+  if (mapPulseScene) {
+    const pulseStroke = props.isUrgent ? '#DC2626' : '#F59E0B';
+    const pulseFill = props.isUrgent ? 'rgba(220, 38, 38, 0.24)' : 'rgba(245, 158, 11, 0.24)';
+    const pulseFile = 'ed_map_pulse.png';
     await renderOutfitSvgToPng(
       {
         type: 'div',
         props: {
           style: {
-            width: '870px',
-            height: '420px',
+            width: '160px',
+            height: '160px',
             display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start',
+            alignItems: 'center',
+            justifyContent: 'center',
             backgroundColor: 'transparent',
-            fontFamily: 'Outfit',
           },
           children: [
             {
-              type: 'div',
+              type: 'svg',
               props: {
-                style: {
-                  fontSize: '132px',
-                  fontWeight: 900,
-                  lineHeight: 0.94,
-                  color: '#FFFFFF',
-                  letterSpacing: '-0.03em',
-                  textShadow: '0 6px 22px rgba(0, 0, 0, 0.78)',
-                },
-                children: displayValue,
-              },
-            },
-            {
-              type: 'div',
-              props: {
-                style: {
-                  width: '92px',
-                  height: '6px',
-                  backgroundColor: RED_ACCENT,
-                  marginTop: '14px',
-                  marginBottom: '14px',
-                },
-              },
-            },
-            ...(parsedBig.label
-              ? [
+                width: 160,
+                height: 160,
+                viewBox: '0 0 160 160',
+                fill: 'none',
+                children: [
                   {
-                    type: 'div',
-                    props: {
-                      style: {
-                        fontSize: '38px',
-                        fontWeight: 700,
-                        lineHeight: 1.18,
-                        color: '#F3F4F6',
-                        textShadow: '0 4px 16px rgba(0, 0, 0, 0.85)',
-                        maxWidth: '820px',
-                      },
-                      children: parsedBig.label,
-                    },
+                    type: 'circle',
+                    props: { cx: 80, cy: 80, r: 68, fill: pulseFill, stroke: pulseStroke, strokeWidth: 3 },
                   },
-                ]
-              : []),
+                  {
+                    type: 'circle',
+                    props: { cx: 80, cy: 80, r: 44, stroke: '#FFFFFF', strokeOpacity: 0.72, strokeWidth: 2.5 },
+                  },
+                  {
+                    type: 'circle',
+                    props: { cx: 80, cy: 80, r: 16, fill: pulseStroke, stroke: '#FFFFFF', strokeWidth: 4 },
+                  },
+                ],
+              },
+            },
           ],
         },
       },
-      bigNumPath,
+      resolve(workDir, pulseFile),
       fonts,
-      870,
-      420
+      160,
+      160
     );
-    const bnStart = Number((bigNumScene.startSec + 0.08).toFixed(3));
-    const bnEnd = Number(
-      Math.max(bnStart + 0.9, Math.min(bigNumScene.endSec - 0.15, maxPreOutroSec)).toFixed(3)
+    const mpStart = Number((mapPulseScene.startSec + 0.08).toFixed(3));
+    const mpEnd = Number(
+      Math.max(mpStart + 0.8, Math.min(mapPulseScene.endSec - 0.12, maxPreOutroSec)).toFixed(3)
     );
-    bigNumInfo = { file: 'ed_bignum.png', startSec: bnStart, endSec: bnEnd };
+    mapPulseInfo = { file: pulseFile, startSec: mpStart, endSec: mpEnd };
   }
 
   // 4. Rótulo inferior limpio con barra roja (si aplica, nunca chocando con el CTA de cierre)
@@ -1528,13 +1654,16 @@ export async function renderNewsReelEditorialLite(input: {
     const frames = Math.max(12, Math.round(renderDur * fps));
     const denom = Math.max(1, frames - 1);
     const isGraphicPlate = /editorial_facts_card|incident_diagram_scene/i.test(s.imagePath);
+    const isMapScene = !isGraphicPlate && MAP_SCENE_FILE_RE.test(s.imagePath);
     const zExpr = isGraphicPlate
       ? `min(1.015,1+0.015*on/${denom})`
-      : isLast
-        ? `min(1.09,1.045+0.045*on/${denom})`
-        : i % 2 === 0
-          ? `min(1.065,1+0.065*on/${denom})`
-          : `max(1.0,1.065-0.065*on/${denom})`;
+      : isMapScene
+        ? `min(1.08,1+0.08*on/${denom})`
+        : isLast
+          ? `min(1.09,1.045+0.045*on/${denom})`
+          : i % 2 === 0
+            ? `min(1.065,1+0.065*on/${denom})`
+            : `max(1.0,1.065-0.065*on/${denom})`;
     const xExpr =
       isLast && !isGraphicPlate
         ? `(iw-iw/zoom)/2-((iw-iw/zoom)/2)*0.7*(on/${denom}*2-1)`
@@ -1547,13 +1676,23 @@ export async function renderNewsReelEditorialLite(input: {
   }
 
   let baseVideoLabel = 's0';
+  const transitionTimesSec: number[] = [];
   if (scenePlacements.length > 1) {
     let prevLabel = 's0';
     for (let i = 0; i < scenePlacements.length - 1; i++) {
       const outLabel = i === scenePlacements.length - 2 ? 'basev' : `xf${i + 1}`;
       const offsetSec = scenePlacements[i]!.endSec;
+      const nextScene = scenePlacements[i + 1]!;
+      const transitionName = selectEditorialSceneTransition({
+        index: i,
+        nextImagePath: nextScene.imagePath,
+        nextHasVideo: Boolean(nextScene.videoPath),
+        isUrgent: props.isUrgent,
+        isLastCut: i === scenePlacements.length - 2,
+      });
+      transitionTimesSec.push(offsetSec);
       filterChains.push(
-        `[${prevLabel}][s${i + 1}]xfade=transition=fade:duration=${xf.toFixed(3)}:offset=${offsetSec.toFixed(3)}[${outLabel}]`
+        `[${prevLabel}][s${i + 1}]xfade=transition=${transitionName}:duration=${xf.toFixed(3)}:offset=${offsetSec.toFixed(3)}[${outLabel}]`
       );
       prevLabel = outLabel;
     }
@@ -1583,19 +1722,38 @@ export async function renderNewsReelEditorialLite(input: {
   currentLabel = 'v_chrome';
 
   const hookIdx = nextInputIdx++;
-  ffmpegInputs.push('-i', hookPath);
+  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookPath);
   filterChains.push(
-    `[${currentLabel}][${hookIdx}:v]overlay=60:288:eof_action=repeat:enable='between(t,0,${hookEndSec.toFixed(3)})'[v_hook]`
+    `[${currentLabel}][${hookIdx}:v]overlay=x=60:y='if(lt(t\\,0.34)\\,288+72*(1-t/0.34)*(1-t/0.34)\\,288)':eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'[v_hook]`
   );
   currentLabel = 'v_hook';
 
-  if (bigNumInfo) {
-    const bnIdx = nextInputIdx++;
-    ffmpegInputs.push('-i', bigNumInfo.file);
+  const accentTimesSec: number[] = [];
+  if (bigNumTimeline) {
+    accentTimesSec.push(bigNumTimeline.animStartSec);
+    const bnSt = bigNumTimeline.animStartSec.toFixed(3);
+    for (let bIdx = 0; bIdx < bigNumTimeline.frames.length; bIdx++) {
+      const bf = bigNumTimeline.frames[bIdx]!;
+      const bnInputIdx = nextInputIdx++;
+      const outLbl = `v_bn_${bIdx}`;
+      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', bf.file);
+      filterChains.push(
+        `[${currentLabel}][${bnInputIdx}:v]overlay=x='if(lt(t-${bnSt}\\,0.32)\\,60-140*(1-(t-${bnSt})/0.32)*(1-(t-${bnSt})/0.32)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${bf.startSec.toFixed(3)}\\,${bf.endSec.toFixed(3)})'[${outLbl}]`
+      );
+      currentLabel = outLbl;
+    }
+  }
+
+  if (mapPulseInfo) {
+    accentTimesSec.push(mapPulseInfo.startSec);
+    const mpIdx = nextInputIdx++;
+    const mSt = mapPulseInfo.startSec.toFixed(3);
+    const mEnd = mapPulseInfo.endSec.toFixed(3);
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', mapPulseInfo.file);
     filterChains.push(
-      `[${currentLabel}][${bnIdx}:v]overlay=60:292:eof_action=repeat:enable='between(t,${bigNumInfo.startSec.toFixed(3)},${bigNumInfo.endSec.toFixed(3)})'[v_bn]`
+      `[${currentLabel}][${mpIdx}:v]overlay=x=460:y='if(lt(t-${mSt}\\,0.34)\\,660-52*(1-(t-${mSt})/0.34)*(1-(t-${mSt})/0.34)\\,660+6*sin(6*(t-${mSt})))':eof_action=repeat:enable='between(t\\,${mSt}\\,${mEnd})'[v_mappulse]`
     );
-    currentLabel = 'v_bn';
+    currentLabel = 'v_mappulse';
   }
 
   if (lowerThirdInfo) {
@@ -1664,6 +1822,26 @@ export async function renderNewsReelEditorialLite(input: {
   const audioIdx = nextInputIdx++;
   ffmpegInputs.push('-i', props.audioPath);
 
+  const enableSfx = process.env.DISABLE_EDITORIAL_SFX !== 'true';
+  let audioMapTarget = `${audioIdx}:a`;
+  if (enableSfx) {
+    const sfxIdx = nextInputIdx++;
+    ffmpegInputs.push(
+      ...buildEditorialSoundDesignSfxArgs({
+        totalSecStr,
+        transitionTimesSec,
+        accentTimesSec,
+        isUrgent: props.isUrgent,
+      })
+    );
+    filterChains.push(
+      `[${audioIdx}:a]aresample=44100,aformat=channel_layouts=stereo[main_a]`,
+      `[${sfxIdx}:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=180,lowpass=f=3200[sfx_a]`,
+      `[main_a][sfx_a]amix=inputs=2:duration=first:dropout_transition=1:normalize=0,alimiter=limit=0.92:attack=5:release=50[aout]`
+    );
+    audioMapTarget = '[aout]';
+  }
+
   execFileSync(
     'ffmpeg',
     [
@@ -1673,7 +1851,7 @@ export async function renderNewsReelEditorialLite(input: {
       '-map',
       '[vout]',
       '-map',
-      `${audioIdx}:a`,
+      audioMapTarget,
       '-c:v',
       'libx264',
       '-preset',

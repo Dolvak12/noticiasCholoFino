@@ -378,6 +378,52 @@ export function buildTransitionSfxInputArgs(input: {
   ];
 }
 
+/**
+ * Synthesizes an editorial sound-design SFX track (initial hook drop, scene-cut whooshes,
+ * and subtle graphic reveal pings) for the single-pass editorial-lite FFmpeg renderer.
+ */
+export function buildEditorialSoundDesignSfxArgs(input: {
+  totalSecStr: string;
+  transitionTimesSec: number[];
+  accentTimesSec?: number[];
+  isUrgent?: boolean;
+  sfxVolume?: number;
+}): string[] {
+  const rawVol = input.sfxVolume ?? (input.isUrgent ? 0.09 : 0.07);
+  const amp = Math.min(0.14, Math.max(0.04, rawVol));
+  const terms: string[] = [
+    // Gancho inicial sutil en t=0.08s para fijar atención antes del segundo 1
+    `between(t,0.08,0.20)*${(amp * 0.85).toFixed(3)}*sin(2*PI*(440+220*max(0,t-0.08)/0.12)*t)*exp(-22*max(0,t-0.08))`,
+  ];
+
+  for (const rawCut of input.transitionTimesSec.slice(0, 6)) {
+    const t0Num = Math.max(0.25, Number(rawCut) || 0);
+    const t0 = t0Num.toFixed(2);
+    const t1 = (t0Num + 0.16).toFixed(2);
+    terms.push(
+      `between(t,${t0},${t1})*${amp.toFixed(3)}*sin(2*PI*(260+320*max(0,t-${t0})/0.16)*t)*exp(-18*max(0,t-${t0}))`
+    );
+  }
+
+  for (const rawAcc of (input.accentTimesSec || []).slice(0, 2)) {
+    const t0Num = Math.max(0.25, Number(rawAcc) || 0);
+    const t0 = t0Num.toFixed(2);
+    const t1 = (t0Num + 0.11).toFixed(2);
+    terms.push(
+      `between(t,${t0},${t1})*${(amp * 0.8).toFixed(3)}*sin(2*PI*(520+260*max(0,t-${t0})/0.11)*t)*exp(-24*max(0,t-${t0}))`
+    );
+  }
+
+  return [
+    '-f',
+    'lavfi',
+    '-t',
+    input.totalSecStr,
+    '-i',
+    `aevalsrc='${terms.join('+')}':s=24000:c=mono`,
+  ];
+}
+
 export function buildAudioMixFilterGraph(input: {
   fps: number;
   totalSecStr: string;
