@@ -30,7 +30,10 @@ factBox:
     value: Despachos normalizados este lunes
 citizenImpact: Los conductores en Cuenca ya pueden acudir con normalidad a las estaciones de servicio para abastecerse de gasolina Ecopaís, tras la regularización de los despachos en las terminales locales.
 imageCredit: "Foto: andreas160578 (Pixabay) · Archivo visual Cholofino"
+facebookVideoUrl: https://www.facebook.com/reel/2266235034240153/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro.mp4
+videoPublished: true
+fbPostId: "2266235034240153"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro.mp3
 tags:
   - cuenca

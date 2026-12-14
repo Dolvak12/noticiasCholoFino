@@ -1810,9 +1810,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro-story.jpg",
     "id": "2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-14T16:33:30.873Z",
-    "updatedAt": "2026-12-14T16:33:30.873Z"
+    "updatedAt": "2026-12-14T16:34:26.672Z",
+    "postId": "2266235034240153",
+    "videoUrl": "https://www.facebook.com/reel/2266235034240153/",
+    "commentId": "2266235034240153_2104752383571414"
   }
 ]
