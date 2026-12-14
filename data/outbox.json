@@ -1637,11 +1637,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco-story.jpg",
     "id": "2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T15:02:48.548Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-14T15:33:18.082Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1",
@@ -1699,8 +1699,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T12:55:10.963Z",
-    "updatedAt": "2026-12-14T15:02:48.458Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-14T15:33:17.887Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
@@ -1819,7 +1819,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T14:28:47.472Z",
-    "updatedAt": "2026-12-14T15:02:48.487Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-14T15:33:18.081Z",
+    "lastError": "cooldown-local-15.2m"
   }
 ]
