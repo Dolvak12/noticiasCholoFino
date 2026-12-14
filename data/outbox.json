@@ -1,41 +1,5 @@
 [
   {
-    "slug": "2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan/",
-    "mode": "video",
-    "title": "Intercambiador de Gapal en la autopista Cuenca-Azogues: fecha de inicio y plan de movilidad",
-    "caption": "🚧 Arrancan los trabajos del nuevo intercambiador de Gapal en la autopista Cuenca-Azogues con un presupuesto de 21 millones de dólares.\n\n🚗 Las obras iniciarán tentativamente el 21 de diciembre e incluirán un paso elevado de tres carriles y un paso deprimido para mejorar la movilidad.\n\n⏱️ El proyecto tomará 18 meses y contará con desvíos vehiculares específicos para transporte pesado y liviano.\n\n¿Qué rutas…",
-    "tags": [
-      "cuenca",
-      "autopista cuenca azogues",
-      "gapal",
-      "obras viales",
-      "tránsito"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan.mp4",
-    "carouselPaths": [
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-fb.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-slide-2.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-slide-3.jpg",
-      "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/tmp-carousel/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-slide-4.jpg"
-    ],
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan-story.jpg",
-    "id": "2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-10T11:27:12.541Z",
-    "updatedAt": "2026-12-10T13:24:46.756Z",
-    "postId": "1540779625777323_122110645557564475",
-    "commentId": "122110645557564475_1180018994490548",
-    "storyId": "1852397809220692"
-  },
-  {
     "slug": "2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-alcaldia-de-cuenca-marisol-penaloza-asume-administracion-y-alista-transicion/",
     "mode": "carousel",
@@ -1801,5 +1765,30 @@
     "createdAt": "2026-12-14T21:36:13.346Z",
     "updatedAt": "2026-12-14T21:57:59.385Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026/",
+    "mode": "photo",
+    "title": "Cuenca: Resumen de la jornada informativa del 14 de diciembre de 2026",
+    "caption": "🚨 Resumen de la jornada informativa de este 14 de diciembre en Cuenca y el Austro. 📺 Según el reporte de Unsión TV, se abordaron los temas más relevantes que marcaron la agenda local durante el día. 🚧 Mantenerse al tanto de la información es clave para la ciudadanía. ¿Qué temas de la ciudad le gustaría que tengan mayor seguimiento en los próximos días?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-story.jpg",
+    "id": "2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T22:17:51.366Z",
+    "updatedAt": "2026-12-14T22:17:51.366Z"
   }
 ]
