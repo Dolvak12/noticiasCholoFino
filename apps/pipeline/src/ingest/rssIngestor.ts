@@ -90,10 +90,101 @@ function unwrapRedirectLink(rawLink: string): string {
 
 function extractImageFromHtml(htmlRaw: unknown): string | undefined {
   if (typeof htmlRaw !== 'string') return undefined;
-  const m = htmlRaw.match(/<img[^>]+src=["'](https:\/\/[^"']+)["']/i);
+  const m = htmlRaw.match(/<img[^>]+(?:data-src|data-lazy-src|src)=["'](https:\/\/[^"']+)["']/i);
   if (!m?.[1]) return undefined;
   if (/\.(svg|gif)(\?|$)/i.test(m[1])) return undefined;
   return m[1];
+}
+
+const NON_ARTICLE_PATH_RE = /\/(?:tag|etiqueta|temas?|autor|author|category|categoria|page|archivo|search|perfil)\b/i;
+
+function extractArticleDateFromHtml(blockHtml: string, articleUrl: string): string {
+  const timeMatch = blockHtml.match(/<time[^>]+datetime=["']([^"']+)["']/i);
+  if (timeMatch?.[1]) {
+    return normalizeIso(timeMatch[1]);
+  }
+  const urlDateMatch = articleUrl.match(/\/(20\d{2})\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//);
+  if (urlDateMatch) {
+    return normalizeIso(`${urlDateMatch[1]}-${urlDateMatch[2]}-${urlDateMatch[3]}T12:00:00Z`);
+  }
+  return new Date().toISOString();
+}
+
+/**
+ * Extrae titulares y enlaces de portales de noticias desde listados HTML (etiquetas/secciones)
+ * respetando allowedHosts, deduplicación por URL y filtros regionales de la fuente.
+ */
+export function parseHtmlArticleListing(
+  html: string,
+  baseUrl: string,
+  source: NewsSource
+): RawNewsItem[] {
+  const allowedHosts = new Set(source.allowedHosts.map((h) => h.toLowerCase()));
+  const items: RawNewsItem[] = [];
+  const seenUrls = new Set<string>();
+
+  const articleBlocks = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/gi) || [];
+  const candidates: Array<{ rawHref: string; rawTitle: string; blockHtml: string }> = [];
+
+  if (articleBlocks.length > 0) {
+    for (const block of articleBlocks) {
+      const headingLink =
+        block.match(/<h[1-4][^>]*>\s*<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i) ||
+        block.match(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
+      if (headingLink?.[1] && headingLink[2]) {
+        candidates.push({ rawHref: headingLink[1], rawTitle: headingLink[2], blockHtml: block });
+      }
+    }
+  } else {
+    const headingRegex = /<h[23][^>]*>\s*<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>\s*<\/h[23]>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = headingRegex.exec(html)) !== null) {
+      if (m[1] && m[2]) {
+        candidates.push({ rawHref: m[1], rawTitle: m[2], blockHtml: m[0] });
+      }
+    }
+  }
+
+  for (const cand of candidates) {
+    let parsed: URL;
+    try {
+      parsed = new URL(cand.rawHref.trim(), baseUrl);
+    } catch {
+      continue;
+    }
+    if (parsed.protocol !== 'https:') continue;
+    if (!allowedHosts.has(parsed.hostname.toLowerCase())) continue;
+    if (parsed.pathname === '/' || NON_ARTICLE_PATH_RE.test(parsed.pathname)) continue;
+
+    const canonicalUrl = `${parsed.origin}${parsed.pathname.replace(/\/+$/, '')}${parsed.pathname.endsWith('/') ? '/' : ''}`;
+    if (seenUrls.has(canonicalUrl)) continue;
+
+    const title = sanitizeText(cand.rawTitle.replace(/<[^>]+>/g, ' '));
+    if (title.length < 18) continue;
+
+    seenUrls.add(canonicalUrl);
+    const pMatch = cand.blockHtml.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+    const summaryText = pMatch?.[1] ? sanitizeText(pMatch[1].replace(/<[^>]+>/g, ' ')) : '';
+    const imageUrl = extractImageFromHtml(cand.blockHtml);
+
+    items.push({
+      sourceId: source.id,
+      sourceName: source.name,
+      sourceType: source.sourceType,
+      defaultCategory: source.defaultCategory,
+      defaultZone: source.defaultZone,
+      title,
+      link: parsed.href,
+      publishedAt: extractArticleDateFromHtml(cand.blockHtml, parsed.href),
+      rawSummary: summaryText || title,
+      publisherLabel: source.name,
+      ...(imageUrl ? { imageUrl } : {}),
+    });
+
+    if (items.length >= source.maxItemsPerFetch) break;
+  }
+
+  return applySourceFilter(source, items);
 }
 
 /**
@@ -137,6 +228,10 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
       });
     }
     return items;
+  }
+
+  if (source.type === 'html-list') {
+    return parseHtmlArticleListing(res.body, source.url, source);
   }
 
   const doc = xmlParser.parse(res.body) as Record<string, any>;
