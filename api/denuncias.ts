@@ -6,6 +6,7 @@ interface ApiRequest {
 }
 
 interface ApiResponse {
+  setHeader?: (name: string, value: string) => void;
   status: (code: number) => ApiResponse;
   json: (body: unknown) => void;
 }
@@ -117,6 +118,15 @@ async function verifySupabaseUser(
   }
 }
 
+const SAFE_PHOTO_PATH_SEGMENT_RE = /^[0-9]{10,15}-[a-f0-9]{12}\.jpg$/;
+
+function isValidUserPhotoPath(userId: string, photoPath: string): boolean {
+  if (!photoPath || photoPath.includes('..') || photoPath.includes('\\')) return false;
+  const parts = photoPath.split('/');
+  if (parts.length !== 2) return false;
+  return parts[0] === userId && SAFE_PHOTO_PATH_SEGMENT_RE.test(parts[1] || '');
+}
+
 async function signStoragePath(
   supabaseUrl: string,
   serviceKey: string,
@@ -157,13 +167,14 @@ async function attachSignedUrls(
   supabaseUrl: string,
   serviceKey: string,
   rows: CitizenReportRow[]
-): Promise<Array<CitizenReportRow & { photo_url: string | null }>> {
+): Promise<Array<Omit<CitizenReportRow, 'photo_path'> & { photo_url: string | null }>> {
   return Promise.all(
     rows.map(async (row) => {
       const photoUrl = row.photo_path
         ? await signStoragePath(supabaseUrl, serviceKey, row.photo_path)
         : null;
-      return { ...row, photo_url: photoUrl };
+      const { photo_path: _omit, ...publicRow } = row;
+      return { ...publicRow, photo_url: photoUrl };
     })
   );
 }
@@ -215,6 +226,9 @@ async function notifyTelegramNewReport(input: {
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
+  res.setHeader?.('Cache-Control', 'private, no-store, max-age=0');
+  res.setHeader?.('X-Content-Type-Options', 'nosniff');
+
   const env = getSupabaseEnv();
   if (!env.configured) {
     return res.status(503).json({
@@ -278,7 +292,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ]);
 
       if (!approvedRes.ok || !myRes.ok) {
-        return res.status(502).json({ ok: false, error: 'Error consultando base ciudadana.' });
+        console.error('[api/denuncias] read failed', {
+          approvedStatus: approvedRes.status,
+          myStatus: myRes.status,
+        });
+        return res.status(502).json({ ok: false, code: 'DB_READ_ERROR', error: 'Error consultando base ciudadana.' });
       }
 
       const approvedFetched = (await approvedRes.json()) as CitizenReportRow[];
@@ -344,6 +362,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const reportId = String(bodyObj.reportId || '').trim();
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportId)) {
       return res.status(400).json({ ok: false, error: 'Identificador de reporte inválido.' });
+    }
+
+    const banCheckRes = await fetch(
+      `${env.url}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(user.id)}&select=is_banned`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    const banRows = banCheckRes.ok
+      ? ((await banCheckRes.json()) as Array<{ is_banned?: boolean }>)
+      : [];
+    if (banRows[0]?.is_banned === true) {
+      return res.status(403).json({ ok: false, error: 'Tu cuenta está suspendida temporalmente.' });
     }
 
     const reportCheckRes = await fetch(
@@ -423,7 +452,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       error: `Por privacidad (LOPDP Ecuador), retira ${piiCheck.reasons.join(' / ')} antes de enviar la denuncia.`,
     });
   }
-  if (photoPath && !photoPath.startsWith(`${user.id}/`)) {
+  if (photoPath && !isValidUserPhotoPath(user.id, photoPath)) {
     return res.status(403).json({ ok: false, error: 'La fotografía no pertenece a tu sesión actual.' });
   }
   if (photoSha256 && !/^[a-f0-9]{64}$/.test(photoSha256)) {
@@ -471,9 +500,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     await notifyTelegramNewReport({ report: created, userEmail: user.email });
   }
 
+  const safeCreated = created
+    ? (({ photo_path: _omit, ...rest }) => rest)(created)
+    : undefined;
+
   return res.status(201).json({
     ok: true,
-    report: created,
+    report: safeCreated,
     message: 'Denuncia enviada a verificación editorial antes de mostrarse en el mapa de Cuenca.',
   });
 }
