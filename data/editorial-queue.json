@@ -1,22 +1,6 @@
 {
-  "updatedAt": "2026-12-14T00:29:05.579Z",
+  "updatedAt": "2026-12-14T03:02:42.777Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Vía Cuenca–Girón–Pasaje: desde cuándo y hasta qué hora estará cerrada",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/13/via-cuencagironpasaje-desde-cuando-y-hasta-que-hora-estara-cerrada/",
-        "publishedAt": "2026-12-13T11:51:00.000Z",
-        "rawSummary": "La vía Cuenca–Girón–Pasaje estará cerrada del 14 al 15 de diciembre. Conoce los horarios y las rutas alternas para vehículos livianos y pesados.",
-        "publisherLabel": "Metro Ecuador"
-      },
-      "queuedAt": "2026-12-14T00:29:04.586Z",
-      "localScore": 6
-    },
     {
       "item": {
         "sourceId": "unsion-tv",
@@ -31,25 +15,144 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/GipCBXfjL_g/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-14T00:29:04.388Z",
+      "queuedAt": "2026-12-14T03:02:42.775Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cuenca se ilumina con la magia de la Navidad. Así luce su Centro Histórico",
-        "link": "https://unsion.tv/noticias/cuenca-se-ilumina-con-la-magia-de-la-navidad-asi-luce-su-centro-historico/",
-        "publishedAt": "2026-12-13T21:22:30.000Z",
-        "rawSummary": "¡La Navidad llegó al Centro Histórico de Cuenca! Las luces y la decoración navideña llenan de color y espíritu festivo las calles de la ciudad.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/Hkc1cjrJ7nY/hqdefault.jpg"
+        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
+        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
+        "publishedAt": "2026-12-14T02:53:53.276Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
       },
-      "queuedAt": "2026-12-14T00:29:04.483Z",
-      "localScore": 4
+      "queuedAt": "2026-12-14T03:02:41.878Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
+        "publishedAt": "2026-12-14T02:53:53.098Z",
+        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:41.900Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
+        "publishedAt": "2026-12-14T02:53:53.098Z",
+        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:41.990Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
+        "publishedAt": "2026-12-14T02:53:51.609Z",
+        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:42.089Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
+        "publishedAt": "2026-12-14T02:53:51.609Z",
+        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:42.190Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
+        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
+        "publishedAt": "2026-12-14T02:53:50.078Z",
+        "rawSummary": "Cultura",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:42.295Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Junior Sornoza: “Cerrar el año ganando la Copa Ecuador sería histórico”",
+        "link": "https://www.primicias.ec/deportes/ligapro/independiente-del-valle/junior-sornoza-copa-ecuador-final-cuenca-139089/",
+        "publishedAt": "2026-12-14T02:53:50.078Z",
+        "rawSummary": "Independiente del Valle",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb6b35d0ae0.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:42.390Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
+        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
+        "publishedAt": "2026-12-14T02:53:48.624Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
+      },
+      "queuedAt": "2026-12-14T03:02:42.480Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -64,7 +167,7 @@
         "rawSummary": "Tras la victoria de Liga de Quito por 2-1 ante Universidad Católica, en el último partido de la temporada 2026, Deyverson dialogó con las cámaras de Zapping y realizó un balance de su etapa en el conjunto albo, al que llegó a principios de año. “Podemos tener momentos buenos, momentos malos, pero así es el […] La entrada Deyverson responde a las críticas: “Muchos no han logrado lo que he logrado yo en mi carrera” se publicó primero en Studiofutbol .",
         "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-14T00:29:04.289Z",
+      "queuedAt": "2026-12-14T03:02:42.704Z",
       "localScore": 2
     },
     {
@@ -74,116 +177,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Más de 4.000 estudiantes de Quito se unen para ayudar a comunidades afectadas por El Niño",
-        "link": "https://eluniverso.com/comunidad/quito/quito-estudiantes-se-unen-para-ayudar-a-familias-damnificadas-por-el-fenomeno-de-el-nino-nota/",
-        "publishedAt": "2026-12-13T22:00:00.000Z",
-        "rawSummary": "La solidaridad también se hizo presente en el Festival de Bandas de Paz y Batucadas de Quito.",
+        "title": "Bomberos de Guayaquil viajan a San Vicente para reforzar la búsqueda de un desaparecido tras el desbordamiento de quebradas",
+        "link": "https://eluniverso.com/comunidad/ecuador/bomberos-de-guayaquil-viajan-a-san-vicente-para-reforzar-la-busqueda-de-un-desaparecido-tras-el-desbordamiento-de-quebradas-nota/",
+        "publishedAt": "2026-12-14T01:00:00.000Z",
+        "rawSummary": "Seis personas fallecieron durante la emergencia que se registró el pasado 5 de diciembre.",
         "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/d9tggKytfX2TakByVlodEPVFKRQ=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/7GSX6HZFYRE37PJTL3CFBNTPHY.jpg"
+        "imageUrl": "https://eluniverso.com/resizer/es6PCr2tSHmtuA5hobuhklZA9Os=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/OFJS2L22RBCDLBRYCEOSHXU4OE.jpg"
       },
-      "queuedAt": "2026-12-14T00:29:04.888Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "(VIDEO) SELLÓ SU BOLETO: Aucas goleó a Macará y jugará la Copa Libertadores 2027",
-        "link": "https://studiofutbol.com.ec/2026/12/13/video-sello-su-boleto-aucas-goleo-a-macara-y-jugara-la-copa-libertadores-2027/?utm_source=rss&utm_medium=rss&utm_campaign=video-sello-su-boleto-aucas-goleo-a-macara-y-jugara-la-copa-libertadores-2027",
-        "publishedAt": "2026-12-13T21:31:10.000Z",
-        "rawSummary": "Aucas selló su clasificación a la Copa Libertadores 2027 tras conseguir una contundente victoria ante Macará en la última jornada del primer hexagonal de la LigaPro. El ‘Ídolo del Pueblo’ alcanzó los 64 puntos y aseguró el tercer lugar de la tabla acumulada. El triunfo del conjunto oriental dejó sin opciones a su inmediato perseguidor, […] La entrada (VIDEO) SELLÓ SU BOLETO: Aucas goleó a Macará y jugará la Copa Libertadores 2027 se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador",
-        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f929.png"
-      },
-      "queuedAt": "2026-12-14T00:29:04.983Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "(VIDEO) GANÓ, PERO NO LE ALCANZÓ: LDU se quedó sin Libertadores y disputará la Sudamericana 2027",
-        "link": "https://studiofutbol.com.ec/2026/12/13/video-gano-pero-no-le-alcanzo-ldu-se-quedo-sin-libertadores-y-disputara-la-sudamericana-2027/?utm_source=rss&utm_medium=rss&utm_campaign=video-gano-pero-no-le-alcanzo-ldu-se-quedo-sin-libertadores-y-disputara-la-sudamericana-2027",
-        "publishedAt": "2026-12-13T21:29:26.000Z",
-        "rawSummary": "Liga de Quito cerró su participación en la LigaPro 2026 con una victoria por 2-1 ante Universidad Católica, en el estadio Olímpico Atahualpa, por la última jornada del primer hexagonal. Sin embargo, el triunfo no fue suficiente para que los albos consiguieran un boleto a la próxima Copa Libertadores. Michael Estrada fue la gran figura […] La entrada (VIDEO) GANÓ, PERO NO LE ALCANZÓ: LDU se quedó sin Libertadores y disputará la Sudamericana 2027 se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador",
-        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f525.png"
-      },
-      "queuedAt": "2026-12-14T00:29:05.192Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Independiente del Valle y Barcelona SC empataron 1-1 en el cierre de la LigaPro 2026",
-        "link": "https://www.metroecuador.com.ec/deportes/2026/12/13/independiente-del-valle-y-barcelona-sc-empataron-1-1-en-el-cierre-de-la-ligapro-2026/",
-        "publishedAt": "2026-12-13T21:01:37.000Z",
-        "rawSummary": "Independiente del Valle y Barcelona SC empataron 1-1 en el cierre de la LigaPro 2026. Conoce los goles y el balance de ambos equipos.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/RW2FLKKWVBGHDE43AKQ7JU2XLM.jpg?auth=9c0b3b7aee97eb5d11bce51deea1536d295bfa514ebd8d0d54ed6bac7547b3fb&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-14T00:29:05.295Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Ecuador registra 62 víctimas mortales por las lluvias: estas son las provincias más afectadas",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/13/ecuador-registra-62-victimas-mortales-por-las-lluvias-estas-son-las-provincias-mas-afectadas/",
-        "publishedAt": "2026-12-13T20:58:43.000Z",
-        "rawSummary": "Ecuador registra 62 víctimas mortales por las lluvias de El Niño. Conoce las provincias más afectadas y las previsiones meteorológicas de esta semana.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/MKBFLEPARBHZXFRGSU3TR66CKU.jpg?auth=aace000a8b04babae38742058710f56501f2e47291d0b56255b169ed3620655f&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-14T00:29:05.392Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "(VIDEO) PARIDAD EN CHILLO JIJÓN: IDV y BSC se despidieron de la temporada 2026 con un empate",
-        "link": "https://studiofutbol.com.ec/2026/12/13/video-paridad-en-chillo-jijon-idv-y-bsc-se-despidieron-de-la-temporada-2026-con-un-empate/?utm_source=rss&utm_medium=rss&utm_campaign=video-paridad-en-chillo-jijon-idv-y-bsc-se-despidieron-de-la-temporada-2026-con-un-empate",
-        "publishedAt": "2026-12-13T20:56:43.000Z",
-        "rawSummary": "Independiente del Valle y Barcelona Sporting Club se despidieron de la temporada 2026 con un empate 1-1 en el estadio Banco Guayaquil de Chillo Jijón, en el compromiso correspondiente a la última jornada del primer hexagonal de la LigaPro. Las emociones llegaron en la segunda mitad, cuando Vernaza adelantó al conjunto amarillo a los 51 […] La entrada (VIDEO) PARIDAD EN CHILLO JIJÓN: IDV y BSC se despidieron de la temporada 2026 con un empate se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador",
-        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f44a-1f3fb.png"
-      },
-      "queuedAt": "2026-12-14T00:29:05.485Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Inundaciones en Caluma: 16 familias permanecen en alojamiento temporal",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/13/inundaciones-en-caluma-16-familias-permanecen-en-alojamiento-temporal/",
-        "publishedAt": "2026-12-13T17:04:38.000Z",
-        "rawSummary": "Carolina Lozano visitó un alojamiento temporal en Caluma, Bolívar, para verificar las condiciones de atención a 16 familias afectadas por las inundaciones.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/EKIB4C3TOZDGLNL3TGWLKPWQU4.jpg?auth=1f88e969b61ec1b2426ba7927e3919b9a034185e24ae1d731b205f8280f47f4e&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-14T00:29:05.578Z",
+      "queuedAt": "2026-12-14T03:02:41.788Z",
       "localScore": 0
     }
   ]

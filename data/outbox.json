@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas/",
-    "mode": "carousel",
-    "title": "Azuay: Variabilidad climática pone en alerta a agricultores por plagas",
-    "caption": "Los cambios climáticos generan preocupación en el sector agrícola de San Joaquín y Molleturo ante posibles daños en los cultivos.\nEl Ministerio de Desarrollo Económico y Productivo registra 4.868 agricultores capacitados y gestiones en el seguro Agroprotege.\n¿Qué medidas preventivas aplica en su terreno o comunidad frente al invierno?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "agricultura",
-      "clima",
-      "molleturo"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas-story.jpg",
-    "id": "2026-12-09-azuay-variabilidad-climatica-pone-en-alerta-a-agricultores-por-plagas",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T10:54:11.442Z",
-    "updatedAt": "2026-12-09T10:58:15.316Z",
-    "postId": "1540779625777323_122109882297564475",
-    "commentId": "122109882297564475_1208568631594198",
-    "storyId": "1651800675819751"
-  },
-  {
     "slug": "2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-campana-diciembre-cero-riesgo-en-cuenca-alerta-sobre-los-peligros-de-la-pirote/",
     "mode": "video",
@@ -1849,5 +1816,34 @@
     "createdAt": "2026-12-14T00:29:03.974Z",
     "updatedAt": "2026-12-14T00:55:18.757Z",
     "lastError": "duplicate-already-on-fb-event-1540779625777323_122112169275564475"
+  },
+  {
+    "slug": "2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom/",
+    "mode": "video",
+    "title": "Ecuador declara emergencia nacional por 980 millones ante el impacto del fenómeno de El Niño",
+    "caption": "🌧️ El COE Nacional declaró el estado de emergencia en el país por un periodo de 90 días debido a la intensidad del fenómeno de El Niño. 💰 El Gobierno gestiona 980 millones de dólares en créditos multilaterales para financiar obras prioritarias y atender a las familias damnificadas. 🚧 Las autoridades mantienen inspecciones viales en zonas afectadas mientras se evalúa el cierre anticipado del ciclo escolar en la Costa. ¿Qué medidas preventivas se deben aplicar en tu comunidad ante la temporada de lluvias?",
+    "tags": [
+      "ecuador",
+      "fenomeno del nino",
+      "coe nacional",
+      "emergencia nacional",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario Extra Ecuador / Ecuavisa / Primicias",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom-story.jpg",
+    "id": "2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T03:02:41.702Z",
+    "updatedAt": "2026-12-14T03:02:41.702Z"
   }
 ]

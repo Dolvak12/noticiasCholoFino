@@ -1535,5 +1535,32 @@
     "publishedAt": "2026-12-13T22:28:53.000Z",
     "firstPublishedAt": "2026-12-14T00:29:04.199Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "25902ef887510ec4",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/ecuador-entra-emergencia-nacional-fenomeno-nino-resoluciones-coe-170734.html",
+    "slug": "2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom",
+    "normalizedTitle": "Ecuador declara emergencia nacional por 980 millones ante el impacto del fenómeno de El Niño",
+    "publishedAt": "2026-12-14T02:41:28.000Z",
+    "firstPublishedAt": "2026-12-14T03:02:41.705Z",
+    "summary": "El COE Nacional resolvió la declaratoria de emergencia por 90 días en el país debido a la intensidad del fenómeno de El Niño, que deja decenas de víctimas y vías afectadas, además de solicitar el cierre anticipado de clases en Costa y Galápagos."
+  },
+  {
+    "urlHash": "e502d49b427e5d65",
+    "sourceUrl": "https://www.primicias.ec/deportes/futbol/joaquin-papa-dt-independiente-valle-campeon-copa-ecuador-139184/",
+    "slug": "2026-12-13-joaquin-papa-cierra-su-ciclo-en-independiente-del-valle-tras-historico-triplet",
+    "normalizedTitle": "Joaquín Papa, el entrenador que se acopló a Independiente del Valle y logró el triplete",
+    "publishedAt": "2026-12-14T02:53:50.078Z",
+    "firstPublishedAt": "2026-12-14T03:02:42.275Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e1b9e8b8a1ba5cec",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ley-alivio-financiero-el-nino-asamblea-primer-debate-decimos-iess/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "La ley de alivio financiero para afectados por El Niño va al pleno de la Asamblea Nacional",
+    "publishedAt": "2026-12-13T23:16:03.000Z",
+    "firstPublishedAt": "2026-12-14T03:02:42.605Z",
+    "isUpdate": true
   }
 ]
