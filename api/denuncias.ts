@@ -1,0 +1,428 @@
+interface ApiRequest {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+  query?: Record<string, string | string[] | undefined>;
+  body?: unknown;
+}
+
+interface ApiResponse {
+  status: (code: number) => ApiResponse;
+  json: (body: unknown) => void;
+}
+
+interface SupabaseUser {
+  id: string;
+  email?: string;
+}
+
+interface CitizenReportRow {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  parish_or_sector: string;
+  lat: number;
+  lng: number;
+  photo_path?: string | null;
+  status: string;
+  confirmations_count: number;
+  created_at: string;
+  moderated_at?: string | null;
+}
+
+const CUENCA_BOUNDS = {
+  minLat: -3.12,
+  maxLat: -2.68,
+  minLng: -79.42,
+  maxLng: -78.75,
+};
+
+const VALID_CATEGORIES = new Set([
+  'robo_asalto',
+  'seguridad_barrio',
+  'transito_vias',
+  'servicios_basicos',
+  'emergencia_clima',
+  'otro',
+]);
+
+function isPointInsideCuenca(lat: number, lng: number): boolean {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= CUENCA_BOUNDS.minLat &&
+    lat <= CUENCA_BOUNDS.maxLat &&
+    lng >= CUENCA_BOUNDS.minLng &&
+    lng <= CUENCA_BOUNDS.maxLng
+  );
+}
+
+function getSupabaseEnv() {
+  const url = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '').trim().replace(/\/$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  return { url, serviceKey, configured: Boolean(url && serviceKey) };
+}
+
+function extractBearerToken(req: ApiRequest): string {
+  const raw = req.headers.authorization;
+  const header = Array.isArray(raw) ? raw[0] : raw;
+  const trimmed = String(header || '').trim();
+  const match = trimmed.match(/^Bearer\s+(.+)$/i);
+  return match?.[1]?.trim() || '';
+}
+
+async function verifySupabaseUser(
+  supabaseUrl: string,
+  serviceKey: string,
+  accessToken: string
+): Promise<SupabaseUser | null> {
+  if (!accessToken) return null;
+  try {
+    const res = await fetch(`${supabaseUrl}/auth/v1/user`, {
+      method: 'GET',
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${accessToken}`,
+      },
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { id?: string; email?: string };
+    return data?.id ? { id: data.id, email: data.email } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function signStoragePath(
+  supabaseUrl: string,
+  serviceKey: string,
+  photoPath: string
+): Promise<string | null> {
+  const cleanPath = photoPath.replace(/^\/+/, '');
+  if (!cleanPath) return null;
+  try {
+    const res = await fetch(
+      `${supabaseUrl}/storage/v1/object/sign/denuncias-evidencia/${cleanPath
+        .split('/')
+        .map((seg) => encodeURIComponent(seg))
+        .join('/')}`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: serviceKey,
+          Authorization: `Bearer ${serviceKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ expiresIn: 900 }),
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!res.ok) return null;
+    const json = (await res.json()) as { signedURL?: string; signedUrl?: string };
+    const signed = json.signedURL || json.signedUrl || '';
+    if (!signed) return null;
+    if (signed.startsWith('http')) return signed;
+    const prefix = signed.startsWith('/storage/v1') ? '' : '/storage/v1';
+    return `${supabaseUrl}${prefix}${signed.startsWith('/') ? '' : '/'}${signed}`;
+  } catch {
+    return null;
+  }
+}
+
+async function attachSignedUrls(
+  supabaseUrl: string,
+  serviceKey: string,
+  rows: CitizenReportRow[]
+): Promise<Array<CitizenReportRow & { photo_url: string | null }>> {
+  return Promise.all(
+    rows.map(async (row) => {
+      const photoUrl = row.photo_path
+        ? await signStoragePath(supabaseUrl, serviceKey, row.photo_path)
+        : null;
+      return { ...row, photo_url: photoUrl };
+    })
+  );
+}
+
+async function notifyTelegramNewReport(input: {
+  report: CitizenReportRow;
+  userEmail?: string;
+}): Promise<void> {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim() || '';
+  const chatId =
+    process.env.TELEGRAM_ADMIN_CHAT_ID?.trim() || process.env.TELEGRAM_CHAT_ID?.trim() || '';
+  if (!botToken || !chatId) return;
+
+  const r = input.report;
+  const shortId = r.id.slice(0, 8);
+  const mapsUrl = `https://www.openstreetmap.org/?mlat=${r.lat.toFixed(5)}&mlon=${r.lng.toFixed(5)}#map=16/${r.lat.toFixed(5)}/${r.lng.toFixed(5)}`;
+  const msg = [
+    `🚨 Nueva denuncia ciudadana (Cuenca) — PENDIENTE`,
+    `ID: ${r.id}`,
+    `Categoría: ${r.category}`,
+    `Sector: ${r.parish_or_sector}`,
+    `Título: ${r.title}`,
+    `Detalle: ${r.description.slice(0, 260)}`,
+    `Mapa: ${mapsUrl}`,
+    `Foto: ${r.photo_path ? 'Adjunta en bucket privado' : 'Sin foto'}`,
+    `Autor: ${input.userEmail || 'Vecino verificado'}`,
+    ``,
+    `Comandos rápidos: /aprobar ${shortId}  |  /rechazar ${shortId}`,
+  ].join('\n');
+
+  await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(6000),
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: msg,
+      disable_web_page_preview: true,
+      reply_markup: {
+        inline_keyboard: [
+          [
+            { text: '✅ Aprobar en mapa Cuenca', callback_data: `approve_report:${r.id}` },
+            { text: '❌ Rechazar', callback_data: `reject_report:${r.id}` },
+          ],
+        ],
+      },
+    }),
+  }).catch(() => {});
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  const env = getSupabaseEnv();
+  if (!env.configured) {
+    return res.status(503).json({
+      ok: false,
+      error: 'El sistema ciudadano de Supabase aún no está configurado en el servidor.',
+    });
+  }
+
+  const token = extractBearerToken(req);
+  const user = await verifySupabaseUser(env.url, env.serviceKey, token);
+  if (!user) {
+    return res.status(401).json({
+      ok: false,
+      error: 'Debes iniciar sesión para ver o enviar denuncias geolocalizadas de Cuenca.',
+    });
+  }
+
+  const headers = {
+    apikey: env.serviceKey,
+    Authorization: `Bearer ${env.serviceKey}`,
+    'Content-Type': 'application/json',
+  };
+
+  if (req.method === 'GET') {
+    try {
+      const since24h = encodeURIComponent(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+      const [approvedRes, myRes, confRes, profRes, recentRes] = await Promise.all([
+        fetch(
+          `${env.url}/rest/v1/public_cuenca_reports?select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=created_at.desc&limit=80`,
+          { headers, signal: AbortSignal.timeout(7000) }
+        ),
+        fetch(
+          `${env.url}/rest/v1/citizen_reports?author_id=eq.${encodeURIComponent(user.id)}&select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=created_at.desc&limit=20`,
+          { headers, signal: AbortSignal.timeout(7000) }
+        ),
+        fetch(
+          `${env.url}/rest/v1/citizen_report_confirmations?user_id=eq.${encodeURIComponent(user.id)}&select=report_id`,
+          { headers, signal: AbortSignal.timeout(7000) }
+        ),
+        fetch(
+          `${env.url}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(user.id)}&select=daily_limit,is_banned`,
+          { headers, signal: AbortSignal.timeout(7000) }
+        ),
+        fetch(
+          `${env.url}/rest/v1/citizen_reports?author_id=eq.${encodeURIComponent(user.id)}&created_at=gte.${since24h}&select=id`,
+          { headers, signal: AbortSignal.timeout(7000) }
+        ),
+      ]);
+
+      if (!approvedRes.ok || !myRes.ok) {
+        return res.status(502).json({ ok: false, error: 'Error consultando base ciudadana.' });
+      }
+
+      const approvedRaw = (await approvedRes.json()) as CitizenReportRow[];
+      const myRaw = (await myRes.json()) as CitizenReportRow[];
+      const confRaw = confRes.ok ? ((await confRes.json()) as Array<{ report_id: string }>) : [];
+      const profRaw = profRes.ok
+        ? ((await profRes.json()) as Array<{ daily_limit?: number; is_banned?: boolean }>)
+        : [];
+      const recentRaw = recentRes.ok ? ((await recentRes.json()) as Array<{ id: string }>) : [];
+
+      const dailyLimit = profRaw[0]?.daily_limit ?? 3;
+      const isBanned = Boolean(profRaw[0]?.is_banned);
+      const usedLast24h = recentRaw.length;
+      const remainingToday = isBanned ? 0 : Math.max(0, dailyLimit - usedLast24h);
+
+      const [approvedReports, myReports] = await Promise.all([
+        attachSignedUrls(env.url, env.serviceKey, approvedRaw),
+        attachSignedUrls(env.url, env.serviceKey, myRaw),
+      ]);
+
+      return res.status(200).json({
+        ok: true,
+        user: { id: user.id, email: user.email || '' },
+        dailyLimit,
+        isBanned,
+        usedLast24h,
+        remainingToday,
+        approvedReports,
+        myReports,
+        myConfirmedIds: confRaw.map((c) => c.report_id),
+      });
+    } catch {
+      return res.status(500).json({ ok: false, error: 'No se pudo cargar el mapa vecinal de Cuenca.' });
+    }
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+  }
+
+  let bodyObj: Record<string, unknown> = {};
+  try {
+    bodyObj =
+      typeof req.body === 'string'
+        ? (JSON.parse(req.body) as Record<string, unknown>)
+        : ((req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>);
+  } catch {
+    return res.status(400).json({ ok: false, error: 'JSON inválido en la solicitud.' });
+  }
+
+  const queryAction = Array.isArray(req.query?.action) ? req.query?.action[0] : req.query?.action;
+  const action = String(queryAction || bodyObj.action || '').trim().toLowerCase();
+
+  if (action === 'confirm') {
+    const reportId = String(bodyObj.reportId || '').trim();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportId)) {
+      return res.status(400).json({ ok: false, error: 'Identificador de reporte inválido.' });
+    }
+
+    const reportCheckRes = await fetch(
+      `${env.url}/rest/v1/public_cuenca_reports?id=eq.${encodeURIComponent(reportId)}&select=id,confirmations_count`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    const reportRows = reportCheckRes.ok
+      ? ((await reportCheckRes.json()) as Array<{ id: string; confirmations_count: number }>)
+      : [];
+    if (reportRows.length === 0) {
+      return res.status(404).json({ ok: false, error: 'El reporte no existe o aún está en revisión.' });
+    }
+
+    const insRes = await fetch(`${env.url}/rest/v1/citizen_report_confirmations`, {
+      method: 'POST',
+      headers: { ...headers, Prefer: 'return=minimal' },
+      body: JSON.stringify({ report_id: reportId, user_id: user.id }),
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (insRes.status === 409) {
+      return res.status(200).json({
+        ok: true,
+        alreadyConfirmed: true,
+        confirmationsCount: reportRows[0]!.confirmations_count,
+      });
+    }
+    if (!insRes.ok) {
+      return res.status(400).json({ ok: false, error: 'No se pudo registrar tu confirmación.' });
+    }
+
+    const updatedRes = await fetch(
+      `${env.url}/rest/v1/public_cuenca_reports?id=eq.${encodeURIComponent(reportId)}&select=confirmations_count`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    const updatedRows = updatedRes.ok
+      ? ((await updatedRes.json()) as Array<{ confirmations_count: number }>)
+      : [];
+    return res.status(200).json({
+      ok: true,
+      alreadyConfirmed: false,
+      confirmationsCount: updatedRows[0]?.confirmations_count ?? reportRows[0]!.confirmations_count + 1,
+    });
+  }
+
+  const category = String(bodyObj.category || '').trim();
+  const title = String(bodyObj.title || '').replace(/\s+/g, ' ').trim();
+  const description = String(bodyObj.description || '').replace(/\s+/g, ' ').trim();
+  const parishOrSector = String(bodyObj.parishOrSector || '').replace(/\s+/g, ' ').trim();
+  const lat = Number(bodyObj.lat);
+  const lng = Number(bodyObj.lng);
+  const photoPath = bodyObj.photoPath ? String(bodyObj.photoPath).trim() : null;
+  const photoSha256 = bodyObj.photoSha256 ? String(bodyObj.photoSha256).trim().toLowerCase() : null;
+
+  if (!VALID_CATEGORIES.has(category)) {
+    return res.status(400).json({ ok: false, error: 'Selecciona una categoría válida.' });
+  }
+  if (title.length < 8 || title.length > 140) {
+    return res.status(400).json({ ok: false, error: 'El titular debe tener entre 8 y 140 caracteres.' });
+  }
+  if (description.length < 15 || description.length > 1200) {
+    return res.status(400).json({ ok: false, error: 'Describe brevemente lo ocurrido (mínimo 15 caracteres).' });
+  }
+  if (parishOrSector.length < 2 || parishOrSector.length > 100) {
+    return res.status(400).json({ ok: false, error: 'Indica el sector o parroquia de Cuenca.' });
+  }
+  if (!isPointInsideCuenca(lat, lng)) {
+    return res.status(400).json({
+      ok: false,
+      error: 'Esta sección es exclusiva para el cantón Cuenca. Ubica el marcador dentro de Cuenca.',
+    });
+  }
+  if (photoPath && !photoPath.startsWith(`${user.id}/`)) {
+    return res.status(403).json({ ok: false, error: 'La fotografía no pertenece a tu sesión actual.' });
+  }
+  if (photoSha256 && !/^[a-f0-9]{64}$/.test(photoSha256)) {
+    return res.status(400).json({ ok: false, error: 'Firma de evidencia inválida.' });
+  }
+
+  const insertRes = await fetch(`${env.url}/rest/v1/citizen_reports`, {
+    method: 'POST',
+    headers: { ...headers, Prefer: 'return=representation' },
+    body: JSON.stringify({
+      author_id: user.id,
+      category,
+      title,
+      description,
+      parish_or_sector: parishOrSector,
+      lat,
+      lng,
+      photo_path: photoPath,
+      photo_sha256: photoSha256,
+      status: 'pending',
+    }),
+    signal: AbortSignal.timeout(7000),
+  });
+
+  if (!insertRes.ok) {
+    const errText = await insertRes.text();
+    if (errText.includes('citizen_reports_photo_sha256_uidx') || insertRes.status === 409) {
+      return res.status(409).json({
+        ok: false,
+        error: 'Esta misma fotografía ya fue utilizada en otro reporte ciudadano.',
+      });
+    }
+    if (/l[ií]mite diario|suspendida/i.test(errText)) {
+      return res.status(429).json({
+        ok: false,
+        error: 'Alcanzaste tu límite de reportes diarios o tu cuenta está restringida.',
+      });
+    }
+    return res.status(400).json({ ok: false, error: 'No se pudo registrar la denuncia. Verifica los datos.' });
+  }
+
+  const inserted = (await insertRes.json()) as CitizenReportRow[];
+  const created = inserted[0];
+  if (created) {
+    await notifyTelegramNewReport({ report: created, userEmail: user.email });
+  }
+
+  return res.status(201).json({
+    ok: true,
+    report: created,
+    message: 'Denuncia enviada a verificación editorial antes de mostrarse en el mapa de Cuenca.',
+  });
+}

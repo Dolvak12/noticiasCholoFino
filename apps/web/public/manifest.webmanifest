@@ -28,10 +28,10 @@
     }
   ],
   "shortcuts": [
+    { "name": "Denuncias Cuenca", "url": "/denuncias/" },
     { "name": "Cuenca Hoy", "url": "/cuenca-hoy/" },
     { "name": "Resumen en Audio", "url": "/resumen-diario/" },
     { "name": "Videos", "url": "/videos/" },
-    { "name": "Actualidad", "url": "/actualidad/" },
-    { "name": "Política", "url": "/politica/" }
+    { "name": "Actualidad", "url": "/actualidad/" }
   ]
 }
