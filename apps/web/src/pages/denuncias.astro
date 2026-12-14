@@ -25,6 +25,78 @@ const CATEGORY_ICONS: Record<string, string> = {
   activeCategory="denuncias"
   noindex={true}
 >
+  <style is:global>
+    /* Ventanas emergentes de Denuncias: hoja inferior en celular, ventana centrada en PC */
+    .cf-dialog { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: transparent; color: var(--ink); overflow: hidden; }
+    .cf-dialog[open] { display: flex; align-items: flex-end; justify-content: center; }
+    .cf-dialog::backdrop { background: rgba(12, 12, 12, 0.55); backdrop-filter: blur(3px); }
+    .cf-sheet { position: relative; width: 100%; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.18); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .cf-sheet-grip { width: 44px; height: 5px; border-radius: 999px; background: var(--border-strong); margin: 8px auto 0; }
+    @media (min-width: 768px) {
+      .cf-dialog[open] { align-items: center; }
+      .cf-sheet { width: min(940px, calc(100% - 48px)); max-height: 88dvh; border-radius: 18px; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+      .cf-sheet--guide { width: min(560px, calc(100% - 48px)); }
+      .cf-sheet-grip { display: none; }
+    }
+    .cf-sheet--guide { overflow: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      .cf-dialog[open] .cf-sheet { animation: cfSheetUp .32s cubic-bezier(.2,.8,.2,1); }
+      @media (min-width: 768px) { .cf-dialog[open] .cf-sheet { animation: cfPopIn .24s cubic-bezier(.2,.8,.2,1); } }
+      .cf-slide.is-active [style*="--d"] { animation: cfRise .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d); }
+    }
+    @keyframes cfSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes cfPopIn { from { transform: translateY(12px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes cfRise { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* En celular el mapa solo aparece en el paso 2 (lugar) */
+    @media (max-width: 767px) {
+      #composerDialog:not([data-step="2"]) .cf-composer-map { display: none; }
+    }
+    .cf-composer-map #cuencaLeafletMap { height: 260px; }
+    @media (min-width: 768px) { .cf-composer-map #cuencaLeafletMap { height: 380px; } }
+
+    /* Carrusel de la guía */
+    .cf-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; outline: none; }
+    .cf-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 16px 20px 0; }
+    .cf-art { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 230px; padding: 22px; border-radius: 16px; background: var(--tint); overflow: hidden; }
+    :root[data-theme="dark"] .cf-art { background: color-mix(in srgb, var(--tint) 14%, #1c1c1b); }
+    .cf-art-note { position: absolute; right: 12px; bottom: 8px; font-size: 11px; color: #6e6d68; }
+    .cf-mini-post { display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .cf-mini-post:nth-child(2) { margin-left: 26px; }
+    .cf-mini-av { display: inline-flex; flex: none; width: 34px; height: 34px; border-radius: 999px; align-items: center; justify-content: center; }
+    .cf-mini-av svg, .cf-dot-ic svg { width: 18px; height: 18px; }
+    .cf-steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; align-items: stretch; }
+    .cf-step-card { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border-radius: 12px; padding: 12px 8px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .cf-step-label { font-size: 12px; font-weight: 700; color: #141414; text-align: center; }
+    .cf-dot-ic { display: inline-flex; width: 26px; height: 26px; border-radius: 999px; align-items: center; justify-content: center; }
+    .cf-dot-ic svg { width: 14px; height: 14px; }
+    .cf-mini-map { width: 100%; max-width: 110px; height: auto; }
+    .cf-cam { display: inline-flex; width: 58px; height: 58px; border-radius: 999px; align-items: center; justify-content: center; background: #141414; color: #fff; }
+    .cf-cam svg { width: 28px; height: 28px; }
+    .cf-shield { width: 92px; height: 92px; margin: 0 auto; }
+    .cf-shield svg { width: 100%; height: 100%; }
+    .cf-checks { display: grid; gap: 6px; margin: 4px auto 0; }
+    .cf-checks li { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: #141414; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+    .cf-checks li::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: #0f7a47; flex: none; }
+    .cf-reactions { display: grid; gap: 10px; justify-items: start; }
+    .cf-react { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 600; color: #3d3d3a; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .cf-react svg { width: 18px; height: 18px; }
+    .cf-react--on { color: #c0161d; }
+    .cf-react:nth-child(2) { margin-left: 28px; }
+    .cf-react:nth-child(3) { margin-left: 56px; }
+    .cf-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--border-strong); transition: width .25s, background-color .25s; }
+    .cf-dot[aria-selected="true"] { width: 24px; background: var(--accent); }
+
+    /* Historias por categoría (filtro del muro) */
+    .cf-story { display: inline-flex; flex: none; flex-direction: column; align-items: center; gap: 6px; width: 66px; cursor: pointer; }
+    .cf-story-ring { position: relative; display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--border); transition: box-shadow .2s; }
+    .cf-story:hover .cf-story-ring, .cf-story[aria-pressed="true"] .cf-story-ring { box-shadow: inset 0 0 0 2.5px var(--ring); }
+    .cf-story-face { display: inline-flex; width: 52px; height: 52px; border-radius: 999px; align-items: center; justify-content: center; }
+    .cf-story-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+    .cf-story[aria-pressed="true"] .cf-story-label { color: var(--ink); font-weight: 700; }
+    .cf-story-badge { position: absolute; top: -2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; border: 2px solid var(--surface); }
+  </style>
+
   <style>
     @keyframes cuencaPulseRing {
       0% { transform: scale(0.85); opacity: 0.75; }
@@ -108,6 +180,14 @@ const CATEGORY_ICONS: Record<string, string> = {
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
           Instala la app para recibir alertas
+        </button>
+        <button
+          type="button"
+          data-open-onboarding
+          class="mt-3 ml-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.3 2.2-2.3 3.5M12 17h.01"/></svg>
+          ¿Cómo funciona?
         </button>
       </div>
 
@@ -438,21 +518,28 @@ const CATEGORY_ICONS: Record<string, string> = {
             <p id="liveSyncLabel" class="hidden sm:block pb-2.5 text-[12px] text-[var(--muted)]">Sincronizado con redacción</p>
           </div>
 
-          <div id="categoryFilterRow" class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
-            <button
-              type="button"
-              data-filter-cat="all"
-              class="shrink-0 rounded-full bg-[var(--ink)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--surface)] cursor-pointer"
-            >
-              Todo
+          <!-- Historias por categoría: toca una para filtrar el muro -->
+          <div id="categoryFilterRow" class="no-scrollbar mt-4 flex gap-3 sm:gap-4 overflow-x-auto pb-2" role="group" aria-label="Filtrar por categoría">
+            <button type="button" data-filter-cat="all" aria-pressed="true" class="cf-story group">
+              <span class="cf-story-ring" style="--ring:var(--ink)">
+                <span class="cf-story-face bg-[var(--ink)] text-[var(--surface)]">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                </span>
+                <span data-story-count="all" class="cf-story-badge hidden"></span>
+              </span>
+              <span class="cf-story-label">Todo</span>
             </button>
             {REPORT_CATEGORIES.map((cat) => (
-              <button
-                type="button"
-                data-filter-cat={cat.id}
-                class="shrink-0 rounded-full bg-[var(--surface-alt)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ink-soft)] hover:bg-[var(--border)] cursor-pointer"
-              >
-                {cat.shortLabel}
+              <button type="button" data-filter-cat={cat.id} aria-pressed="false" class="cf-story group">
+                <span class="cf-story-ring" style={`--ring:${cat.color}`}>
+                  <span class="cf-story-face text-white" style={`background:${cat.color}`}>
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} />
+                    </svg>
+                  </span>
+                  <span data-story-count={cat.id} class="cf-story-badge hidden"></span>
+                </span>
+                <span class="cf-story-label">{cat.shortLabel}</span>
               </button>
             ))}
           </div>
@@ -481,9 +568,92 @@ const CATEGORY_ICONS: Record<string, string> = {
 
       <div class="lg:col-span-5 min-w-0 space-y-5">
       <!-- Columna derecha: Asistente rápido en 3 pasos (5 cols) -->
-      <div id="wizardContainer" class="scroll-mt-32 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+        <!-- Normas de la red vecinal -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] p-5">
+          <p class="text-[15px] font-semibold text-[var(--ink)]">Normas de la red vecinal</p>
+          <ul class="mt-2 space-y-1.5 text-[14px] text-[var(--ink-soft)]">
+            <li class="flex gap-2"><span class="text-[var(--accent)]" aria-hidden="true">—</span>Solo hechos dentro del cantón Cuenca.</li>
+            <li class="flex gap-2"><span class="text-[var(--accent)]" aria-hidden="true">—</span>Sin nombres, placas ni teléfonos de otras personas.</li>
+            <li class="flex gap-2"><span class="text-[var(--accent)]" aria-hidden="true">—</span>La redacción revisa cada reporte antes de publicarlo.</li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" data-open-composer class="rounded-full bg-[var(--accent)] px-4 py-2 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] cursor-pointer">
+              Crear reporte
+            </button>
+            <button type="button" data-open-onboarding class="rounded-full border border-[var(--border-strong)] px-4 py-2 text-[14px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer">
+              Ver la guía
+            </button>
+          </div>
+        </div>
+
+        <div id="mapHome">
+
+        <div id="mapCard" class="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+            <div>
+              <h2 class="text-[15px] font-semibold text-[var(--ink)]">Mapa de reportes</h2>
+              <p class="text-[12px] text-[var(--muted)]">Toca el mapa o mueve el pin rojo para marcar el punto.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="toggleMapLayerBtn"
+                class="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] cursor-pointer"
+              >
+                Satélite
+              </button>
+              <button
+                type="button"
+                id="useGpsBtn"
+                class="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] transition-colors cursor-pointer"
+              >
+                Mi ubicación
+              </button>
+            </div>
+          </div>
+
+          <div id="cuencaLeafletMap" class="h-[300px] sm:h-[360px] w-full bg-[var(--surface-alt)] z-10"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-alt)] px-4 py-2.5 text-xs">
+            <span id="selectedCoordsLabel" class="font-semibold text-[var(--ink-soft)]">
+              Punto: Parque Calderón (-2.8974, -79.0045)
+            </span>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Solo cantón Cuenca
+            </span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- =========================================================
+         VENTANA "CREAR REPORTE" (hoja inferior en móvil, ventana centrada en PC)
+         El mapa se mueve aquí mientras se crea el reporte y vuelve al cerrar.
+         ========================================================= -->
+    <dialog id="composerDialog" class="cf-dialog" aria-labelledby="composerDialogTitle" data-step="1">
+      <div class="cf-sheet">
+        <div class="cf-sheet-grip" aria-hidden="true"></div>
+        <div class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-5 py-3.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="composerDialogAvatar" class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--surface-alt)] text-[var(--muted)]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            <div class="min-w-0">
+              <h2 id="composerDialogTitle" class="font-editorial text-[21px] font-semibold leading-tight text-[var(--ink)]">Crear reporte</h2>
+              <p class="text-[12px] text-[var(--muted)]">Lo revisa la redacción antes de publicarse</p>
+            </div>
+          </div>
+          <button type="button" data-close-composer aria-label="Cerrar" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] cursor-pointer">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="grid gap-5 p-5 md:grid-cols-2 md:gap-6">
+      <div id="wizardContainer" class="min-w-0">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <h2 class="font-editorial text-[22px] font-semibold text-[var(--ink)]">
+          <h2 class="sr-only">
             Nuevo reporte
           </h2>
           <span id="wizardStepPill" class="text-[12px] font-semibold text-[var(--muted)]">
@@ -709,45 +879,141 @@ const CATEGORY_ICONS: Record<string, string> = {
           </div>
         </form>
       </div>
+          <div id="composerMapSlot" class="cf-composer-map min-w-0"></div>
+        </div>
+      </div>
+    </dialog>
 
-        <div id="mapCard" class="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
-            <div>
-              <h2 class="text-[15px] font-semibold text-[var(--ink)]">Mapa de reportes</h2>
-              <p class="text-[12px] text-[var(--muted)]">Toca el mapa o mueve el pin rojo para marcar el punto.</p>
+    <!-- =========================================================
+         GUÍA PARA USUARIOS NUEVOS (carrusel en ventana emergente)
+         Se muestra una vez por navegador; se puede volver a abrir con "¿Cómo funciona?".
+         ========================================================= -->
+    <dialog id="onboardingDialog" class="cf-dialog" aria-labelledby="onboardingTitle">
+      <div class="cf-sheet cf-sheet--guide">
+        <div class="cf-sheet-grip" aria-hidden="true"></div>
+        <div class="flex items-center justify-between px-5 pt-4">
+          <p id="onboardingTitle" class="kicker">Bienvenido a Denuncias Cuenca</p>
+          <button type="button" data-onboarding-skip class="rounded-full px-3 py-1.5 text-[13px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">
+            Saltar
+          </button>
+        </div>
+
+        <div id="onboardingTrack" class="cf-track no-scrollbar" tabindex="0" aria-roledescription="carrusel">
+          <!-- 1 -->
+          <section class="cf-slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+            <div class="cf-art" style="--tint:#fde8e8">
+              <div class="cf-mini-post" style="--d:0ms">
+                <span class="cf-mini-av" style="background:#E0711D"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={CATEGORY_ICONS.transito_vias} /></svg></span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[12px] font-semibold text-[#141414]">Vecino de Yanuncay <span class="text-emerald-700">· Verificado</span></p>
+                  <p class="mt-0.5 text-[13px] font-semibold text-[#141414]">Semáforo dañado en la Av. de las Américas</p>
+                  <p class="mt-1 text-[11px] font-semibold text-[#6e6d68]">Yo también lo vi · 14</p>
+                </div>
+              </div>
+              <div class="cf-mini-post" style="--d:120ms">
+                <span class="cf-mini-av" style="background:#2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={CATEGORY_ICONS.servicios_basicos} /></svg></span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[12px] font-semibold text-[#141414]">Vecino de Totoracocha <span class="text-emerald-700">· Verificado</span></p>
+                  <p class="mt-0.5 text-[13px] font-semibold text-[#141414]">Sin agua desde anoche en el sector</p>
+                  <p class="mt-1 text-[11px] font-semibold text-[#6e6d68]">Yo también lo vi · 31</p>
+                </div>
+              </div>
+              <span class="cf-art-note">Ejemplo ilustrativo</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                id="toggleMapLayerBtn"
-                class="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-soft)] hover:border-[var(--ink)] cursor-pointer"
-              >
-                Satélite
-              </button>
-              <button
-                type="button"
-                id="useGpsBtn"
-                class="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] transition-colors cursor-pointer"
-              >
-                Mi ubicación
-              </button>
+            <h3 class="font-editorial mt-5 text-[26px] sm:text-[30px] font-semibold leading-tight text-[var(--ink)]">Lo que pasa en tu barrio, contado por tus vecinos</h3>
+            <p class="mt-2 text-[15px] text-[var(--ink-soft)] leading-relaxed">Un muro como el de una red social, pero solo con reportes reales del cantón Cuenca.</p>
+          </section>
+
+          <!-- 2 -->
+          <section class="cf-slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+            <div class="cf-art" style="--tint:#e8f0fd">
+              <div class="cf-steps">
+                <div class="cf-step-card" style="--d:0ms">
+                  <div class="grid grid-cols-3 gap-1.5">
+                    {REPORT_CATEGORIES.map((cat) => (
+                      <span class="cf-dot-ic" style={`background:${cat.color}`}><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} /></svg></span>
+                    ))}
+                  </div>
+                  <p class="cf-step-label">1. Qué pasó</p>
+                </div>
+                <div class="cf-step-card" style="--d:120ms">
+                  <svg class="cf-mini-map" viewBox="0 0 120 80" aria-hidden="true">
+                    <rect width="120" height="80" rx="8" fill="#eef0ea"/>
+                    <path d="M0 52 C30 44 50 60 120 40" stroke="#9cc4e4" stroke-width="7" fill="none"/>
+                    <path d="M18 0 L34 80 M70 0 L62 80 M0 24 L120 18" stroke="#fff" stroke-width="5"/>
+                    <circle cx="66" cy="30" r="11" fill="#c0161d" opacity=".18"/>
+                    <path d="M66 14a9 9 0 0 1 9 9c0 7-9 15-9 15s-9-8-9-15a9 9 0 0 1 9-9Z" fill="#c0161d"/>
+                    <circle cx="66" cy="23" r="3.2" fill="#fff"/>
+                  </svg>
+                  <p class="cf-step-label">2. Dónde</p>
+                </div>
+                <div class="cf-step-card" style="--d:240ms">
+                  <span class="cf-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+                  <p class="cf-step-label">3. Foto y envío</p>
+                </div>
+              </div>
             </div>
+            <h3 class="font-editorial mt-5 text-[26px] sm:text-[30px] font-semibold leading-tight text-[var(--ink)]">Reporta en 3 toques</h3>
+            <p class="mt-2 text-[15px] text-[var(--ink-soft)] leading-relaxed">Toca qué pasó, marca el punto en el mapa o usa tu ubicación, y si quieres agrega una foto.</p>
+          </section>
+
+          <!-- 3 -->
+          <section class="cf-slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+            <div class="cf-art" style="--tint:#e6f4ec">
+              <div class="cf-shield" style="--d:0ms">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="#0f7a47"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <ul class="cf-checks">
+                <li style="--d:120ms">Quitamos la ubicación oculta de tus fotos</li>
+                <li style="--d:200ms">Sin teléfono ni cédula</li>
+                <li style="--d:280ms">Solo hechos del cantón Cuenca</li>
+              </ul>
+            </div>
+            <h3 class="font-editorial mt-5 text-[26px] sm:text-[30px] font-semibold leading-tight text-[var(--ink)]">Cada reporte se revisa antes de salir</h3>
+            <p class="mt-2 text-[15px] text-[var(--ink-soft)] leading-relaxed">La redacción de Cholofino verifica que sea real y que no exponga a nadie. Por eso ves el sello de verificado.</p>
+          </section>
+
+          <!-- 4 -->
+          <section class="cf-slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+            <div class="cf-art" style="--tint:#fdf1e2">
+              <div class="cf-reactions">
+                <span class="cf-react cf-react--on" style="--d:0ms">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Zm2 0 3.6-7.2A3 3 0 0 1 15 5.9L14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H9V10Z"/></svg>
+                  Yo también lo vi · 15
+                </span>
+                <span class="cf-react" style="--d:140ms">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Ver en el mapa
+                </span>
+                <span class="cf-react" style="--d:280ms">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+                  Compartir por WhatsApp
+                </span>
+              </div>
+            </div>
+            <h3 class="font-editorial mt-5 text-[26px] sm:text-[30px] font-semibold leading-tight text-[var(--ink)]">Confirma lo que ves y avisa a tu barrio</h3>
+            <p class="mt-2 text-[15px] text-[var(--ink-soft)] leading-relaxed">Si tú también lo viste, súmate. Los reportes con más vecinos suben en el muro y se ven primero.</p>
+          </section>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 px-5 pb-5 pt-4">
+          <div class="flex items-center gap-1.5" role="tablist" aria-label="Elegir diapositiva">
+            {[0, 1, 2, 3].map((i) => (
+              <button type="button" role="tab" data-onboarding-dot={i} aria-label={`Ir a la diapositiva ${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} class="cf-dot cursor-pointer"></button>
+            ))}
           </div>
-
-          <div id="cuencaLeafletMap" class="h-[300px] sm:h-[360px] w-full bg-[var(--surface-alt)] z-10"></div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-alt)] px-4 py-2.5 text-xs">
-            <span id="selectedCoordsLabel" class="font-semibold text-[var(--ink-soft)]">
-              Punto: Parque Calderón (-2.8974, -79.0045)
-            </span>
-            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-              Solo cantón Cuenca
-            </span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-onboarding-prev aria-label="Anterior" class="invisible inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" data-onboarding-next class="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 text-[14px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] cursor-pointer">
+              <span data-onboarding-next-label>Siguiente</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <!-- Botón flotante para publicar en móvil (solo visible tras login) -->
     <button
@@ -899,6 +1165,9 @@ const CATEGORY_ICONS: Record<string, string> = {
       });
       const pill = document.getElementById('wizardStepPill');
       if (pill) pill.textContent = `Paso ${step} de 3`;
+      const composerDlg = document.getElementById('composerDialog');
+      if (composerDlg) composerDlg.dataset.step = String(step);
+      if (step === 2) setTimeout(() => leafletMap?.invalidateSize(), 60);
       if (step === 2) checkNearbyDuplicates();
     }
 
@@ -1095,6 +1364,16 @@ const CATEGORY_ICONS: Record<string, string> = {
           circle.addTo(approvedMarkersLayer);
         }
       }
+
+      // Contador de reportes por categoría en las historias
+      const storyCounts = new Map<string, number>();
+      cachedApprovedReports.forEach((r) => storyCounts.set(r.category, (storyCounts.get(r.category) || 0) + 1));
+      document.querySelectorAll<HTMLElement>('[data-story-count]').forEach((badge) => {
+        const key = badge.getAttribute('data-story-count') || '';
+        const n = key === 'all' ? cachedApprovedReports.length : storyCounts.get(key) || 0;
+        badge.textContent = n > 99 ? '99+' : String(n);
+        badge.classList.toggle('hidden', n < 1);
+      });
 
       const listEl = document.getElementById('approvedReportsList');
       if (listEl) {
@@ -1339,6 +1618,10 @@ const CATEGORY_ICONS: Record<string, string> = {
       const composerAvatarEl = document.getElementById('composerAvatar');
       if (composerAvatarEl && avatarUrl) {
         composerAvatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" referrerpolicy="no-referrer" class="h-10 w-10 rounded-full object-cover" />`;
+      }
+      const dialogAvatarEl = document.getElementById('composerDialogAvatar');
+      if (dialogAvatarEl && avatarUrl) {
+        dialogAvatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" referrerpolicy="no-referrer" class="h-9 w-9 rounded-full object-cover" />`;
       }
 
       authGateEl?.classList.add('hidden');
@@ -1650,11 +1933,8 @@ const CATEGORY_ICONS: Record<string, string> = {
       btn.addEventListener('click', () => {
         activeCategoryFilter = btn.getAttribute('data-filter-cat') || 'all';
         document.querySelectorAll('[data-filter-cat]').forEach((b) => {
-          b.classList.remove('bg-[var(--ink)]', 'text-[var(--surface)]');
-          b.classList.add('bg-[var(--surface-alt)]', 'text-[var(--ink-soft)]', 'hover:bg-[var(--border)]');
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
-        btn.classList.add('bg-[var(--ink)]', 'text-[var(--surface)]');
-        btn.classList.remove('bg-[var(--surface-alt)]', 'text-[var(--ink-soft)]', 'hover:bg-[var(--border)]');
         renderReportsAndPins();
       });
     });
@@ -1685,21 +1965,178 @@ const CATEGORY_ICONS: Record<string, string> = {
       if (nextOffset !== null) loadDashboardData(nextOffset);
     });
 
-    floatingReportBtn?.addEventListener('click', () => {
-      document.getElementById('wizardContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // ---------- Ventana "Crear reporte" ----------
+    // El mapa vive en la columna derecha; mientras se crea un reporte se muestra dentro de la ventana
+    // para marcar el punto, y vuelve a su lugar al cerrar.
+    const composerDialog = document.getElementById('composerDialog') as HTMLDialogElement | null;
+    const mapCardEl = document.getElementById('mapCard');
+    const mapHomeEl = document.getElementById('mapHome');
+    const composerMapSlot = document.getElementById('composerMapSlot');
+
+    function focusLogin() {
+      const g = document.getElementById('googleSignInBtn') as HTMLButtonElement | null;
+      (g || document.getElementById('denunciasAuthGate'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => g?.focus(), 350);
+    }
+
+    function openComposer(catId?: string | null) {
+      if (!currentAccessToken || !composerDialog) {
+        focusLogin();
+        return;
+      }
+      if (mapCardEl && composerMapSlot && mapCardEl.parentElement !== composerMapSlot) {
+        composerMapSlot.appendChild(mapCardEl);
+      }
+      const pickBtn = catId
+        ? (document.querySelector(`[data-pick-cat="${catId}"]`) as HTMLButtonElement | null)
+        : null;
+      // Con categoría elegida se salta directo al paso 2 (lugar); sin ella, empieza en el paso 1
+      if (pickBtn) pickBtn.click();
+      else goToWizardStep(1);
+      if (!composerDialog.open) composerDialog.showModal();
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => leafletMap?.invalidateSize(), 180);
+    }
+
+    function closeComposer() {
+      if (composerDialog?.open) composerDialog.close();
+    }
+
+    composerDialog?.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      if (mapCardEl && mapHomeEl && mapCardEl.parentElement !== mapHomeEl) {
+        mapHomeEl.appendChild(mapCardEl);
+        setTimeout(() => leafletMap?.invalidateSize(), 120);
+      }
+    });
+    // Tocar fuera de la ventana la cierra
+    composerDialog?.addEventListener('click', (ev) => {
+      if (ev.target === composerDialog) closeComposer();
+    });
+    document.querySelectorAll('[data-close-composer]').forEach((btn) => btn.addEventListener('click', closeComposer));
+
+    floatingReportBtn?.addEventListener('click', () => openComposer());
+
+    // Caja "¿Qué está pasando en tu barrio?" y accesos por categoría
+    document.querySelectorAll('[data-open-composer]').forEach((btn) => {
+      btn.addEventListener('click', () => openComposer(btn.getAttribute('data-open-composer')));
     });
 
-    // Caja "¿Qué está pasando en tu barrio?": abre el formulario, con la categoría elegida si tocaron una
-    document.querySelectorAll('[data-open-composer]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const catId = btn.getAttribute('data-open-composer');
-        if (catId) {
-          (document.querySelector(`[data-pick-cat="${catId}"]`) as HTMLButtonElement | null)?.click();
-        }
-        goToWizardStep(1);
-        document.getElementById('wizardContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+    // ---------- Guía para usuarios nuevos (carrusel) ----------
+    const ONBOARDING_KEY = 'cholofino.denuncias.guia.v1';
+    const onboardingDialog = document.getElementById('onboardingDialog') as HTMLDialogElement | null;
+    const onboardingTrack = document.getElementById('onboardingTrack');
+    const onboardingSlides = Array.from(onboardingTrack?.querySelectorAll<HTMLElement>('.cf-slide') || []);
+    const onboardingDots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-onboarding-dot]'));
+    const onboardingPrev = document.querySelector<HTMLButtonElement>('[data-onboarding-prev]');
+    const onboardingNextLabel = document.querySelector<HTMLElement>('[data-onboarding-next-label]');
+    let onboardingIndex = 0;
+
+    function markOnboardingSeen() {
+      try {
+        localStorage.setItem(ONBOARDING_KEY, '1');
+      } catch {
+        /* navegador sin almacenamiento: se volverá a mostrar */
+      }
+    }
+
+    function paintOnboarding(i: number) {
+      onboardingIndex = Math.max(0, Math.min(onboardingSlides.length - 1, i));
+      onboardingSlides.forEach((sl, n) => sl.classList.toggle('is-active', n === onboardingIndex));
+      onboardingDots.forEach((d, n) => d.setAttribute('aria-selected', n === onboardingIndex ? 'true' : 'false'));
+      onboardingPrev?.classList.toggle('invisible', onboardingIndex === 0);
+      if (onboardingNextLabel) {
+        onboardingNextLabel.textContent =
+          onboardingIndex === onboardingSlides.length - 1 ? (currentAccessToken ? 'Crear mi primer reporte' : 'Empezar') : 'Siguiente';
+      }
+    }
+
+    function goToOnboarding(i: number) {
+      const target = onboardingSlides[Math.max(0, Math.min(onboardingSlides.length - 1, i))];
+      if (target && onboardingTrack) onboardingTrack.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+      paintOnboarding(i);
+    }
+
+    function openOnboarding() {
+      if (!onboardingDialog) return;
+      if (!onboardingDialog.open) onboardingDialog.showModal();
+      document.body.style.overflow = 'hidden';
+      onboardingTrack?.scrollTo({ left: 0 });
+      paintOnboarding(0);
+      onboardingTrack?.focus({ preventScroll: true });
+    }
+
+    function finishOnboarding(thenStart: boolean) {
+      markOnboardingSeen();
+      onboardingDialog?.close();
+      if (!thenStart) return;
+      if (currentAccessToken) openComposer();
+      else focusLogin();
+    }
+
+    onboardingDialog?.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      markOnboardingSeen();
     });
+    onboardingDialog?.addEventListener('click', (ev) => {
+      if (ev.target === onboardingDialog) onboardingDialog.close();
+    });
+    onboardingTrack?.addEventListener(
+      'scroll',
+      () => {
+        const w = onboardingTrack.clientWidth || 1;
+        const i = Math.round(onboardingTrack.scrollLeft / w);
+        if (i !== onboardingIndex) paintOnboarding(i);
+      },
+      { passive: true }
+    );
+    onboardingTrack?.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        goToOnboarding(onboardingIndex + 1);
+      } else if (ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        goToOnboarding(onboardingIndex - 1);
+      }
+    });
+    onboardingDots.forEach((d) =>
+      d.addEventListener('click', () => goToOnboarding(Number(d.getAttribute('data-onboarding-dot')) || 0))
+    );
+    onboardingPrev?.addEventListener('click', () => goToOnboarding(onboardingIndex - 1));
+    document.querySelector('[data-onboarding-next]')?.addEventListener('click', () => {
+      if (onboardingIndex >= onboardingSlides.length - 1) finishOnboarding(true);
+      else goToOnboarding(onboardingIndex + 1);
+    });
+    document.querySelector('[data-onboarding-skip]')?.addEventListener('click', () => finishOnboarding(false));
+    document.querySelectorAll('[data-open-onboarding]').forEach((btn) => btn.addEventListener('click', openOnboarding));
+
+    // Primera visita: mostrar la guía cuando termine de revisar la sesión
+    function maybeShowOnboarding() {
+      let seen = false;
+      try {
+        seen = localStorage.getItem(ONBOARDING_KEY) === '1';
+      } catch {
+        seen = false;
+      }
+      if (!seen) setTimeout(openOnboarding, 500);
+    }
+    let onboardingChecked = false;
+    const loadingWatch = document.getElementById('denunciasLoading');
+    if (loadingWatch) {
+      const obs = new MutationObserver(() => {
+        if (!onboardingChecked && loadingWatch.classList.contains('hidden')) {
+          onboardingChecked = true;
+          obs.disconnect();
+          maybeShowOnboarding();
+        }
+      });
+      obs.observe(loadingWatch, { attributes: true, attributeFilter: ['class'] });
+      if (loadingWatch.classList.contains('hidden')) {
+        onboardingChecked = true;
+        obs.disconnect();
+        maybeShowOnboarding();
+      }
+    }
 
     document.getElementById('approvedReportsList')?.addEventListener('click', async (ev) => {
       const target = ev.target as HTMLElement | null;
