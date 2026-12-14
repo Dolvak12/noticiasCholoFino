@@ -1626,7 +1626,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-14T04:09:38.886Z",
+    "updatedAt": "2026-12-14T04:24:46.693Z",
     "lastError": "fb-daily-cap-8/5"
   },
   {
@@ -1719,7 +1719,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-14T04:09:38.996Z",
+    "updatedAt": "2026-12-14T04:24:46.792Z",
     "lastError": "fb-daily-cap-8/5"
   },
   {
@@ -1839,7 +1839,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T03:22:46.166Z",
-    "updatedAt": "2026-12-14T04:09:38.688Z",
+    "updatedAt": "2026-12-14T04:24:46.584Z",
     "lastError": "fb-daily-cap-8/5"
   }
 ]
