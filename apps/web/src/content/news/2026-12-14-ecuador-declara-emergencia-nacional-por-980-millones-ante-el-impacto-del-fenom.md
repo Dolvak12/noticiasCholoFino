@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Emergencia
 publishedAt: 2026-12-14T02:41:28.000Z
+updatedAt: 2026-12-14T21:36:30.328Z
 author: Redacción Cholofino
 sourceName: Diario Extra Ecuador / Ecuavisa / Primicias
 sourceUrl: https://www.extra.ec/noticia/ecuador/ecuador-entra-emergencia-nacional-fenomeno-nino-resoluciones-coe-170734.html
@@ -71,3 +72,7 @@ Los reportes oficiales acumulados reflejan impactos considerables en infraestruc
 ## Qué implica para la ciudadanía
 
 La ciudadanía debe mantenerse informada a través de los canales oficiales sobre las alertas meteorológicas y las disposiciones de movilidad en las carreteras del litoral. Se recomienda acatar las medidas de prevención ante posibles inundaciones, crecidas de canales y deslizamientos en las zonas de riesgo.
+
+## Actualización · 16:36
+
+El presidente Daniel Noboa proyectó que los impactos más severos del fenómeno ocurrirán entre enero y febrero, confirmando que se dispone de 650 millones de dólares para la emergencia. Asimismo, el mandatario descartó la posibilidad de cortes de energía eléctrica en los hogares. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/gobierno-se-prepara-para-los-meses-mas-criticos-de-el-nino/))

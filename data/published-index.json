@@ -1652,5 +1652,32 @@
     "publishedAt": "2026-12-14T18:25:57+00:00",
     "firstPublishedAt": "2026-12-14T19:49:08.994Z",
     "summary": "La iniciativa busca frenar la extracción ilegal de musgos y especies vegetales durante la temporada alta, promoviendo la conservación de los ecosistemas locales."
+  },
+  {
+    "urlHash": "e3929fecb6e0c762",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/14/donaciones-cuenca-fenomeno-elnino/",
+    "slug": "2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e",
+    "normalizedTitle": "Acción Social Municipal recepta donaciones para damnificados por el Fenómeno El Niño",
+    "publishedAt": "2026-12-14T21:04:55.000Z",
+    "firstPublishedAt": "2026-12-14T21:36:13.350Z",
+    "summary": "La entidad municipal habilitó puntos de acopio en el Parque La Libertad para recibir ropa, calzado y artículos de primera necesidad destinados a los afectados por el invierno."
+  },
+  {
+    "urlHash": "9612c317b5af50cc",
+    "sourceUrl": "https://unsion.tv/noticias/gasolineras-de-cuenca-registran-desabastecimiento-temporal-de-gasolina-eco/",
+    "slug": "2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro",
+    "normalizedTitle": "Gasolineras de Cuenca registran desabastecimiento temporal de gasolina Eco",
+    "publishedAt": "2026-12-14T20:30:01.000Z",
+    "firstPublishedAt": "2026-12-14T21:36:13.407Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8820aab8c8c62fa8",
+    "sourceUrl": "https://unsion.tv/noticias/gobierno-se-prepara-para-los-meses-mas-criticos-de-el-nino/",
+    "slug": "2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom",
+    "normalizedTitle": "Gobierno se prepara para los meses más críticos de El Niño",
+    "publishedAt": "2026-12-14T20:30:00.000Z",
+    "firstPublishedAt": "2026-12-14T21:36:30.366Z",
+    "isUpdate": true
   }
 ]

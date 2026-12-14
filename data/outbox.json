@@ -1,42 +1,5 @@
 [
   {
-    "slug": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio/",
-    "mode": "video",
-    "title": "Tragedia en Santa Elena: cuatro personas mueren tras ser arrastradas por un río",
-    "caption": "🚨 Cuatro personas fallecieron tras ser arrastradas por la crecida de un río en la parroquia Simón Bolívar, en la provincia de Santa Elena.\n\n🚗 El vehículo en el que se movilizaban intentó cruzar un tramo vial cubierto por el agua, siendo superado por la fuerza de la corriente.\n\n🏥 Entre las víctimas figuran tres profesionales de la salud que regresaban a sus hogares tras cumplir su jornada laboral.\n\n¿Qué medidas…",
-    "tags": [
-      "santa elena",
-      "ecuador",
-      "actualidad",
-      "sucesos"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "priorityScore": 18,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio-story.jpg",
-    "id": "2026-12-10-tragedia-en-santa-elena-cuatro-personas-mueren-tras-ser-arrastradas-por-un-rio",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-10T11:13:11.777Z",
-    "updatedAt": "2026-12-10T11:17:26.877Z",
-    "postId": "2158948938324558",
-    "videoUrl": "https://www.facebook.com/reel/2158948938324558/",
-    "commentId": "2158948938324558_2340421303415285",
-    "storyId": "906870412479879"
-  },
-  {
     "slug": "2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-10-intercambiador-de-gapal-en-la-autopista-cuenca-azogues-fecha-de-inicio-y-plan/",
     "mode": "video",
@@ -1809,5 +1772,33 @@
     "createdAt": "2026-12-14T19:49:08.990Z",
     "updatedAt": "2026-12-14T21:05:43.283Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e/",
+    "mode": "video",
+    "title": "Acción Social Municipal recepta donaciones para damnificados por el Fenómeno El Niño",
+    "caption": "🚨 Acción Social Municipal recepta donaciones para los damnificados por el invierno en Azuay. 🧥 Se solicita ropa, calzado, cobijas y artículos de protección en buen estado. 📍 Entregas en el Parque La Libertad, de lunes a viernes, de 08:00 a 16:00. 🌧️ Las zonas más afectadas incluyen Molleturo y Ponce Enríquez. ¿Qué otras formas de ayuda considera que son necesarias para las familias que perdieron sus pertenencias en esta emergencia?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "donaciones",
+      "invierno"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e-story.jpg",
+    "id": "2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T21:36:13.346Z",
+    "updatedAt": "2026-12-14T21:36:13.346Z"
   }
 ]
