@@ -18,7 +18,8 @@ describe('PR #76 · Modernización visual del portal, Hero eager, Header limpio 
     assert.ok(src.includes('todayRaw.charAt(0).toUpperCase() + todayRaw.slice(1)'));
     assert.equal(src.includes('class="hidden lg:inline text-xs text-slate-400 capitalize'), false);
     assert.equal(src.includes("{ key: 'envivo', label: 'En Vivo'"), false);
-    assert.ok(src.includes('bg-gradient-to-l from-[#b91c1c] to-transparent lg:hidden'));
+    // El menú de secciones pasó a fondo claro: el desvanecido móvil ahora toma el color de superficie.
+    assert.ok(src.includes('bg-gradient-to-l from-[var(--surface)] to-transparent lg:hidden'));
   });
 
   it('index.astro elimina franja redundante Emisión digital y enlaza /denuncias/ en el Pulso de Cuenca', () => {

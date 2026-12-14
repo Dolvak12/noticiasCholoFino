@@ -6,9 +6,13 @@
       "name": "Tecñaño Solutions",
       "tier": "house",
       "active": true,
-      "slots": ["top", "sidebar", "article"],
-      "headline": "Convierte tu WhatsApp en un vendedor IA 24/7",
-      "description": "Diseñamos agentes de IA, asistentes de voz inteligentes y sistemas a medida que responden, agendan y venden por ti las 24 horas.",
+      "slots": [
+        "top",
+        "sidebar",
+        "article"
+      ],
+      "headline": "Tu WhatsApp responde y agenda citas, incluso de noche",
+      "description": "Automatizamos la atención de tu negocio en Cuenca: respuestas al instante, citas en tu agenda y recordatorios para tus clientes.",
       "image": "/images/sponsors/tecnano-card-v2.webp",
       "logo": "/images/sponsors/tecnano-real-logo.png",
       "ctaText": "Visitar web de Tecñaño",
@@ -19,7 +23,10 @@
       "name": "Pauta Local Cholofino",
       "tier": "local",
       "active": true,
-      "slots": ["sidebar", "article"],
+      "slots": [
+        "sidebar",
+        "article"
+      ],
       "headline": "Pon tu marca frente a lectores de Cuenca y el Azuay",
       "description": "Presencia editorial en portada, notas locales y página oficial de Facebook con enlace directo a tu sitio web o Messenger.",
       "image": "/images/sponsors/cholofino-popup.webp",

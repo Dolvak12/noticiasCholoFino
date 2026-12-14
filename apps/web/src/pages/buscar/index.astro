@@ -28,8 +28,8 @@ const topTags = Array.from(
 >
   <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-8">
     <div class="border-b-2 border-[var(--ink)] pb-5">
-      <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Archivo Editorial</p>
-      <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+      <p class="kicker">Archivo</p>
+      <h1 class="font-editorial mt-1 text-[34px] sm:text-[44px] font-semibold leading-[1.05] text-[var(--ink)]">
         Buscar noticias en Cholofino
       </h1>
       <p class="mt-2 text-sm text-[var(--ink-soft)]">
@@ -74,7 +74,7 @@ const topTags = Array.from(
 
       {topTags.length > 0 && (
         <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-bold text-[var(--muted)] uppercase tracking-wider">Temas rápidos:</span>
+          <span class="font-bold text-[var(--muted)]">Temas rápidos:</span>
           {topTags.map((tag) => (
             <a
               href={`/tema/${slugify(tag)}/`}
