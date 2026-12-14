@@ -149,7 +149,7 @@ const faqSchema = {
       name: '¿Cómo enviar un reporte vial, foto o denuncia ciudadana a Cholofino Noticias?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Puedes escribir directo por Messenger de Facebook (Cholofino Noticias: m.me/1540779625777323) indicando el sector exacto, la hora y si deseas reserva de tu nombre.',
+        text: 'Puedes subir tu denuncia geolocalizada con foto en cholofino.com/denuncias/ entrando con tu cuenta de Google o correo, o escribir como respaldo a Facebook Messenger (m.me/1540779625777323) indicando el sector exacto.',
       },
     },
   ],
@@ -187,6 +187,14 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
 
         <div class="flex flex-wrap gap-2.5 shrink-0">
           <a
+            href="/denuncias/"
+            data-track-event="citizen_report_click"
+            data-track-label="cuenca_hoy_hero"
+            class="inline-flex items-center justify-center rounded-xl bg-[#b91c1c] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-red-700 transition-colors"
+          >
+            Denuncias Cuenca →
+          </a>
+          <a
             href={fbPageUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -195,16 +203,6 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
             class="inline-flex items-center justify-center rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1464d2] transition-colors"
           >
             Seguir en Facebook →
-          </a>
-          <a
-            href={fbMessengerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-event="messenger_tip_click"
-            data-track-label="cuenca_hoy_hero"
-            class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:border-white transition-colors"
-          >
-            Reportar por Messenger
           </a>
           <a
             href="/guias/"

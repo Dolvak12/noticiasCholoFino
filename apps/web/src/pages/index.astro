@@ -119,35 +119,14 @@ const homeCollectionSchema = {
     </section>
   )}
 
-  <!-- 2. Franja Roja Broadcast (inspirada en Unsión TV) -->
-  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-5 sm:pt-6" aria-label="Señal digital en vivo">
-    <div class="flex flex-col gap-3 rounded-xl bg-gradient-to-r from-[#991b1b] via-[#b91c1c] to-[#7f1d1d] px-4 sm:px-5 py-3.5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <span class="inline-flex shrink-0 items-center gap-1.5 rounded bg-black/25 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
-          <span class="h-2 w-2 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
-          Emisión digital
-        </span>
-        <p class="text-xs sm:text-[15px] leading-snug font-semibold sm:truncate">
-          Señal Cholofino · Videos en Facebook y cobertura minuto a minuto de Cuenca y el Austro
-        </p>
-      </div>
-      <a
-        href="/envivo/"
-        class="shrink-0 inline-flex items-center justify-center rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-[#991b1b] hover:bg-red-50 transition-colors"
-      >
-        Ver en vivo →
-      </a>
-    </div>
-  </section>
-
-  <!-- 2.5. Monitor Ciudadano Vivo + Barra Utilitaria -->
-  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-3 space-y-2.5" aria-label="Monitor Ciudadano y Pulso de Cuenca Hoy">
+  <!-- 2. Pulso de Cuenca Hoy + Barra Utilitaria compacta -->
+  <section class="mx-auto max-w-7xl px-3 sm:px-4 pt-4 sm:pt-5 space-y-2.5" aria-label="Pulso de Cuenca Hoy y accesos rápidos">
     {(latestRoadAlert || latestServiceAlert || latestReelStory) && (
       <div class="grid gap-2.5 sm:grid-cols-3">
         {latestRoadAlert && (
           <a
             href={`/noticias/${latestRoadAlert.slug}/`}
-            class="group flex flex-col justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 transition-colors hover:border-[var(--accent)]"
+            class="group flex flex-col justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md"
           >
             <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
               <span class={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 ${isRoadUrgent ? 'bg-red-600/15 text-red-600 dark:text-red-400' : 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-400'}`}>
@@ -164,7 +143,7 @@ const homeCollectionSchema = {
         {latestServiceAlert && (
           <a
             href={`/noticias/${latestServiceAlert.slug}/`}
-            class="group flex flex-col justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 transition-colors hover:border-[var(--accent)]"
+            class="group flex flex-col justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md"
           >
             <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
               <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-600/15 px-2 py-0.5 text-sky-700 dark:text-sky-400">
@@ -180,7 +159,7 @@ const homeCollectionSchema = {
         {latestReelStory && (
           <a
             href={`/noticias/${latestReelStory.slug}/`}
-            class="group flex flex-col justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 transition-colors hover:border-[var(--accent)]"
+            class="group flex flex-col justify-between gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md"
           >
             <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
               <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-400">
@@ -195,78 +174,53 @@ const homeCollectionSchema = {
         )}
       </div>
     )}
-    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs">
-      <div class="flex flex-wrap items-center gap-2">
+    <div class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs">
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto whitespace-nowrap pr-2" style="-webkit-overflow-scrolling: touch;">
         <a
           href="/cuenca-hoy/"
-          class="font-extrabold uppercase tracking-wider text-[var(--accent)] hover:underline"
+          class="shrink-0 font-extrabold uppercase tracking-wider text-[var(--accent)] hover:underline"
         >
-          Vías y Servicios Hoy →
+          Pulso de Cuenca →
+        </a>
+        <a
+          href="/denuncias/"
+          class="shrink-0 inline-flex items-center gap-1 rounded-full bg-[var(--accent)]/12 border border-[var(--accent)]/35 px-2.5 py-1 font-bold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors"
+        >
+          Denuncias Cuenca
         </a>
         <a
           href="/tema/etapa/"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          class="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
         >
           Agua ETAPA
         </a>
         <a
           href="/tema/paute/"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          class="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
         >
           Energía Paute
         </a>
         <a
           href="/tema/vialidad/"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          class="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
         >
           Vías Azuay
         </a>
         <a
-          href="/tema/sri/"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          href="/resumen-diario/"
+          class="shrink-0 rounded-full bg-[var(--ink)] px-3 py-1 font-bold text-[var(--surface)] hover:bg-[var(--accent)] transition-colors"
         >
-          Plazos SRI
+          El Austro en 2 min →
         </a>
-        <a
-          href="/deportes/"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-        >
-          Deporte Morlaco
-        </a>
-        <a
-          href="/politica/"
-          class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-1 font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-        >
-          Municipio & Política
-        </a>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
         <a
           href="https://www.facebook.com/profile.php?id=61596934272297"
           target="_blank"
           rel="noopener noreferrer"
           data-track-event="fb_follow_click"
           data-track-label="home_utility_bar"
-          class="inline-flex items-center gap-1.5 rounded-full bg-[#1877F2] px-3 py-1 font-bold text-white hover:bg-[#1464d2] transition-colors"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#1877F2] px-3 py-1 font-bold text-white hover:bg-[#1464d2] transition-colors"
         >
-          Seguir en Facebook
-        </a>
-        <a
-          href="/resumen-diario/"
-          class="inline-flex items-center gap-1 rounded-full bg-[var(--ink)] px-3 py-1 font-bold text-[var(--surface)] hover:bg-[var(--accent)] transition-colors"
-        >
-          El Austro en 2 min →
-        </a>
-        <a
-          href="https://m.me/1540779625777323"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-event="messenger_tip_click"
-          data-track-label="home_utility_bar"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#1877F2]/40 bg-[#1877F2]/10 px-3 py-1 font-bold text-[#1877F2] hover:bg-[#1877F2] hover:text-white transition-colors"
-        >
-          Reportar por Messenger
+          Facebook
         </a>
       </div>
     </div>
