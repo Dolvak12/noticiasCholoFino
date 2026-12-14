@@ -31,6 +31,8 @@ factBox:
 citizenImpact: Se recomienda a los conductores de Cuenca verificar la disponibilidad de diésel Eco en las estaciones de servicio antes de desplazarse. Ante la falta de información oficial, es prudente mantener la calma y evitar la compra de pánico, mientras se espera la normalización del suministro.
 youtubeVideoId: i6_tLJsPG_Y
 imageCredit: "Placa editorial Cholofino · Fuente informativa: La Voz del Tomebamba (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122112402363564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras.mp3
 tags:
   - cuenca
