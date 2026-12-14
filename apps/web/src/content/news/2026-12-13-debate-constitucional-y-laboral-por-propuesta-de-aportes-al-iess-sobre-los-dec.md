@@ -30,6 +30,8 @@ factBox:
     value: Sentencia 23-18-IN/19 de la Corte Constitucional
 citizenImpact: Los trabajadores y empleadores en Ecuador deben mantenerse atentos a las discusiones legislativas y normativas sobre posibles cambios en las tablas de aportación al seguro social y el cálculo de sus ingresos anuales.
 imageCredit: "Placa editorial Cholofino · Fuente informativa: Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122112196131564475
 audioUrl: /audio/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec.mp3
 tags:
   - iess

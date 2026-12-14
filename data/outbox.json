@@ -1662,11 +1662,12 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
     "storyImageUrl": "https://cholofino.com/images/news/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec-story.jpg",
     "id": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T15:28:33.175Z",
-    "updatedAt": "2026-12-14T02:26:04.647Z",
-    "lastError": "cooldown-fb-105.9m"
+    "updatedAt": "2026-12-14T02:41:28.735Z",
+    "postId": "1540779625777323_122112196131564475",
+    "commentId": "122112196131564475_1833153057951449"
   },
   {
     "slug": "2026-12-13-la-bitacora-familiar-que-preserva-la-receta-de-la-chicha-del-nino-viajero-en-c",
