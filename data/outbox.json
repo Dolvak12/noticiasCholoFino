@@ -1609,8 +1609,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T13:30:17.688Z",
-    "updatedAt": "2026-12-14T00:14:30.694Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T00:29:55.248Z",
+    "lastError": "cooldown-local-15.4m"
   },
   {
     "slug": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
@@ -1665,8 +1665,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T15:28:33.175Z",
-    "updatedAt": "2026-12-14T00:14:30.593Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T00:29:55.194Z",
+    "lastError": "cooldown-local-15.4m"
   },
   {
     "slug": "2026-12-13-la-bitacora-familiar-que-preserva-la-receta-de-la-chicha-del-nino-viajero-en-c",
@@ -1693,8 +1693,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-14T00:14:30.497Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T00:29:55.068Z",
+    "lastError": "cooldown-local-15.4m"
   },
   {
     "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
@@ -1786,8 +1786,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-14T00:14:30.789Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-14T00:29:55.302Z",
+    "lastError": "cooldown-local-15.4m"
   },
   {
     "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
@@ -1844,8 +1844,9 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi-story.jpg",
     "id": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-14T00:29:03.974Z",
-    "updatedAt": "2026-12-14T00:29:03.974Z"
+    "updatedAt": "2026-12-14T00:29:54.936Z",
+    "lastError": "video-missing-strict-no-photo-fallback"
   }
 ]
