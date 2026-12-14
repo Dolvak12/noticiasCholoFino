@@ -1,40 +1,46 @@
 @import "tailwindcss";
 
+/*
+  Identidad editorial (dic 2026): papel blanco, tinta casi negra y un solo rojo de marca.
+  Titulares en Newsreader (serif diseñada para noticias) y textos de interfaz en Figtree.
+  Se evitan degradados, brillos y fondos azul marino para que el diario se lea como un medio,
+  no como una plantilla.
+*/
 :root {
-  --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
-  --bg: #f8f7f4;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #f1efe9;
-  --ink: #0f172a;
-  --ink-soft: #334155;
-  --muted: #64748b;
-  --border: #e2dfd7;
-  --border-strong: #cbd5e1;
+  --surface-alt: #f4f3ef;
+  --ink: #141414;
+  --ink-soft: #3d3d3a;
+  --muted: #6e6d68;
+  --border: #e5e3dd;
+  --border-strong: #c9c6bd;
 
-  --accent: #b91c1c;
-  --accent-hover: #991b1b;
-  --amber: #d97706;
-  --amber-soft: #fef3c7;
+  --accent: #c0161d;
+  --accent-hover: #9c1016;
+  --amber: #b45309;
+  --amber-soft: #fdf3e3;
 
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-alt: #182235;
-  --ink: #f1f5f9;
-  --ink-soft: #cbd5e1;
-  --muted: #94a3b8;
-  --border: #1e293b;
-  --border-strong: #334155;
+  --bg: #121212;
+  --surface: #121212;
+  --surface-alt: #1c1c1b;
+  --ink: #f2f1ee;
+  --ink-soft: #cfcdc7;
+  --muted: #9a988f;
+  --border: #2a2a28;
+  --border-strong: #3d3d3a;
 
-  --accent: #ef4444;
-  --accent-hover: #dc2626;
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
+  --accent: #f0484e;
+  --accent-hover: #ff6a6f;
+  --amber: #f5b14c;
+  --amber-soft: rgba(245, 177, 76, 0.14);
 
   color-scheme: dark;
 }
@@ -60,7 +66,8 @@
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
-    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
   }
 
   a:focus-visible,
@@ -93,6 +100,16 @@
   animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* Punto de "en vivo": toma el color del texto que lo rodea */
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
 @keyframes pulseDot {
   0%, 100% {
     opacity: 1;
@@ -118,14 +135,12 @@
 
 .editorial-prose h2 {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.24;
+  font-size: 1.55rem;
+  font-weight: 650;
+  line-height: 1.22;
   color: var(--ink);
   margin-top: 2.1rem;
   margin-bottom: 0.85rem;
-  padding-left: 0.75rem;
-  border-left: 4px solid var(--accent);
   scroll-margin-top: 6rem;
 }
 
@@ -160,11 +175,11 @@
 
 .editorial-prose blockquote {
   margin: 1.5rem 0;
-  border-left: 4px solid var(--amber);
-  background-color: var(--surface-alt);
-  padding: 0.9rem 1.15rem;
-  border-radius: 0 0.75rem 0.75rem 0;
-  font-style: italic;
+  border-left: 3px solid var(--ink);
+  padding: 0.2rem 0 0.2rem 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
   color: var(--ink);
 }
 
@@ -235,13 +250,13 @@
 
 .editorial-prose p:first-of-type::first-letter {
   font-family: var(--font-serif);
-  font-size: 2.85rem;
-  font-weight: 700;
+  font-size: 3.1rem;
+  font-weight: 600;
   float: left;
-  line-height: 0.92;
-  padding-right: 0.5rem;
-  padding-top: 0.15rem;
-  color: var(--accent);
+  line-height: 0.86;
+  padding-right: 0.45rem;
+  padding-top: 0.2rem;
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,6 +264,7 @@
     scroll-behavior: auto;
   }
   .breaking-dot,
+  .live-dot,
   #readingProgress {
     animation: none;
     transition: none;
@@ -306,18 +322,13 @@
   display: none;
 }
 
-/* Pautas Tecñaño Solutions: barra luminosa animada y grilla sutil */
+/* Pautas Tecñaño Solutions: franja de color fija y sin grilla decorativa */
 .sponsor-glow-bar {
-  background: linear-gradient(90deg, #f97316, #facc15, #fb923c, #f97316);
-  background-size: 200% 100%;
-  animation: sponsorGlowFlow 4s linear infinite;
+  background: #f59e0b;
 }
 
 .sponsor-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: none;
 }
 
 @keyframes sponsorGlowFlow {
@@ -352,4 +363,19 @@
 :root[data-lite="true"] .sponsor-glow-bar,
 :root[data-lite="true"] .animate-pulse {
   animation: none !important;
+}
+
+/* Etiqueta de sección: texto pequeño, sin cápsula */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+/* Encabezado de bloque de portada: regla superior negra, título en serif */
+.section-rule {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.6rem;
 }

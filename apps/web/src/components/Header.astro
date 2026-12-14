@@ -20,77 +20,68 @@ const navLinks = [
   { key: 'deportes', label: 'Deportes', href: '/deportes/' },
   { key: 'cultura', label: 'Cultura', href: '/cultura/' },
   { key: 'resumen', label: 'Resumen', href: '/resumen-diario/' },
-  { key: 'videos', label: 'Videos FB', href: '/videos/' },
+  { key: 'videos', label: 'Videos', href: '/videos/' },
   { key: 'contacto', label: 'Anúnciate', href: '/contacto/' },
 ];
 ---
 
-<header class="site-header sticky top-0 z-40 shadow-sm">
-  <!-- Nivel 1: Masthead Broadcast Oscuro -->
-  <div class="bg-[#0b1120] text-slate-100 border-b border-slate-800/90">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5">
-      <a href="/" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+<header class="site-header sticky top-0 z-40 bg-[var(--surface)]">
+  <!-- Nivel 1: cabecera blanca con logo, fecha y accesos -->
+  <div class="border-b border-[var(--border)]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-3">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group min-w-0" aria-label="Cholofino, ir a la portada">
         <img
           src="/images/cholofino-logo.svg"
           alt="Logo Cholofino Noticias"
           width="42"
           height="42"
-          class="h-8 w-8 sm:h-11 sm:w-11 shrink-0 rounded-lg border border-slate-700 object-cover bg-[#0B1120]"
+          class="h-9 w-9 sm:h-11 sm:w-11 shrink-0 rounded-lg object-cover"
           loading="eager"
           decoding="async"
         />
         <div class="min-w-0">
-          <span class="font-editorial block text-[19px] sm:text-[26px] font-extrabold leading-none tracking-tight text-white group-hover:text-red-400 transition-colors whitespace-nowrap">
+          <span class="font-editorial block text-[24px] sm:text-[32px] font-semibold leading-none tracking-[-0.025em] text-[var(--ink)] whitespace-nowrap">
             Cholofino
           </span>
-          <span class="mt-0.5 block text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-slate-400 whitespace-nowrap">
-            Cuenca · Azuay · Ecuador
+          <span class="mt-1 hidden sm:block text-[12px] font-medium text-[var(--muted)] whitespace-nowrap">
+            Noticias de Cuenca, Azuay y Ecuador
           </span>
         </div>
       </a>
 
-      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-        <span class="hidden lg:inline text-xs text-slate-400 mr-1">
-          {todayLabel}
-        </span>
-
-        <span
-          id="cuencaWeatherPill"
-          class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-slate-200"
-          title="Temperatura actual en Cuenca, Ecuador"
-        >
-          <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-            <circle cx="12" cy="12" r="4"/>
-          </svg>
-          <span id="cuencaWeatherText">Cuenca · Azuay</span>
-        </span>
+      <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <div class="hidden lg:flex flex-col items-end mr-3 text-[12px] leading-tight text-[var(--muted)]">
+          <span>{todayLabel}</span>
+          <span id="cuencaWeatherPill" title="Temperatura actual en Cuenca, Ecuador">
+            <span id="cuencaWeatherText">Cuenca · Azuay</span>
+          </span>
+        </div>
 
         <button
           type="button"
           data-open-pwa
           data-pwa-header-btn
-          class="hidden inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 p-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-slate-200 hover:border-red-400 hover:text-white active:scale-95 transition-all cursor-pointer"
+          class="hidden relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
           aria-label="Instalar aplicación Cholofino"
-          title="Instalar App Cholofino en tu pantalla"
+          title="Instalar la app de Cholofino"
         >
-          <span data-pwa-ready-dot class="hidden h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
-          <svg class="h-3.5 w-3.5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span data-pwa-ready-dot class="hidden absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>
-          <span class="hidden sm:inline">App</span>
+          <span class="sr-only">App</span>
         </button>
 
         <button
           type="button"
           id="globalSearchToggle"
-          class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 p-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors cursor-pointer"
+          class="inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2 sm:px-3 text-[14px] font-medium text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="globalSearchDrawer"
           aria-label="Buscar noticias"
           title="Buscar noticias"
         >
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
@@ -100,70 +91,71 @@ const navLinks = [
         <button
           type="button"
           data-lite-toggle
-          class="hidden min-[420px]:inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 p-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors cursor-pointer"
+          class="hidden min-[420px]:inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
           aria-label="Activar modo ahorro de datos 3G/4G"
-          title="Modo Ahorro de Datos (oculta miniaturas secundarias en 3G/4G)"
+          title="Modo ahorro de datos (oculta fotos secundarias en 3G/4G)"
         >
-          <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
           </svg>
-          <span data-lite-text class="hidden md:inline">Ahorro</span>
+          <span data-lite-text class="sr-only">Ahorro</span>
         </button>
 
         <button
           type="button"
           data-theme-toggle
-          class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 p-1.5 sm:px-2.5 sm:py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors cursor-pointer"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
           aria-label="Cambiar entre modo claro y oscuro"
+          title="Modo claro u oscuro"
         >
-          <svg data-icon-moon class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg data-icon-moon class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
-          <svg data-icon-sun class="hidden h-3.5 w-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg data-icon-sun class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <span data-theme-text class="hidden sm:inline">Oscuro</span>
+          <span data-theme-text class="sr-only">Oscuro</span>
         </button>
 
         <a
           href="/envivo/"
-          class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-full bg-[#b91c1c] px-2 sm:px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-600 transition-colors shadow-sm"
+          class="ml-1 shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-[13px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
         >
-          <span class="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
-          <span>En Vivo</span>
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>En vivo</span>
         </a>
       </div>
     </div>
 
     <!-- Buscador desplegable -->
-    <div id="globalSearchDrawer" class="hidden border-t border-slate-800 bg-[#0f172a]">
-      <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5">
+    <div id="globalSearchDrawer" class="hidden border-t border-[var(--border)] bg-[var(--surface-alt)]">
+      <div class="mx-auto flex max-w-7xl items-center gap-2 px-3 sm:px-4 py-3">
         <label for="headerSearchInput" class="sr-only">Buscar noticias en Cholofino</label>
         <input
           id="headerSearchInput"
           type="search"
-          placeholder="Buscar por tema, barrio, institución o fuente (ej. Tranvía, ETAPA, Azuay)..."
-          class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-sm text-white placeholder:text-slate-400 focus:border-red-500 focus:outline-none"
+          placeholder="Busca un tema, barrio o institución: Tranvía, ETAPA, Turi…"
+          class="w-full rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-[15px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--ink)] focus:outline-none"
         />
         <button
           type="button"
           id="headerSearchGo"
-          class="shrink-0 rounded-lg bg-[#b91c1c] px-3 py-1.5 text-xs font-bold text-white hover:bg-red-600 cursor-pointer"
+          class="shrink-0 rounded-full bg-[var(--ink)] px-4 py-2 text-[14px] font-semibold text-[var(--surface)] hover:bg-[var(--accent)] cursor-pointer"
         >
           Buscar
         </button>
         <button
           type="button"
           id="headerSearchClear"
-          class="shrink-0 rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+          class="hidden sm:inline-flex shrink-0 rounded-full px-3 py-2 text-[14px] font-medium text-[var(--ink-soft)] hover:text-[var(--ink)] cursor-pointer"
         >
           Limpiar
         </button>
         <button
           type="button"
           data-lite-toggle
-          class="min-[420px]:hidden shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 cursor-pointer"
+          class="min-[420px]:hidden shrink-0 inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] px-3 py-2 text-[13px] font-medium text-[var(--ink-soft)] cursor-pointer"
           aria-label="Activar modo ahorro de datos 3G/4G"
         >
           <span data-lite-text>Ahorro</span>
@@ -172,10 +164,10 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Nivel 2: Barra Full-Width Rojo Prensa de Secciones -->
-  <nav aria-label="Secciones principales" class="relative bg-[#b91c1c] text-white border-b border-red-900/40">
-    <div class="relative mx-auto max-w-7xl px-3 sm:px-4">
-      <ul class="no-scrollbar flex items-center gap-1 overflow-x-auto py-1.5 pr-8 text-[13px] font-semibold tracking-wide" style="-webkit-overflow-scrolling: touch;">
+  <!-- Nivel 2: secciones en texto, con subrayado rojo en la activa -->
+  <nav aria-label="Secciones principales" class="relative border-b border-[var(--border)] bg-[var(--surface)]">
+    <div class="relative mx-auto max-w-7xl px-1 sm:px-2">
+      <ul class="no-scrollbar flex items-center overflow-x-auto pr-10 text-[14px] sm:text-[15px] font-semibold" style="-webkit-overflow-scrolling: touch;">
         {navLinks.map((item) => {
           const isActive = activeCategory === item.key;
           return (
@@ -184,10 +176,10 @@ const navLinks = [
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 class:list={[
-                  'inline-block rounded-md px-3 py-1 transition-colors whitespace-nowrap',
+                  'relative inline-block px-2.5 sm:px-3 py-2.5 transition-colors whitespace-nowrap',
                   isActive
-                    ? 'bg-black/30 text-white'
-                    : 'text-red-50 hover:bg-black/15 hover:text-white',
+                    ? 'text-[var(--ink)] after:absolute after:inset-x-2.5 sm:after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t after:bg-[var(--accent)]'
+                    : 'text-[var(--ink-soft)] hover:text-[var(--accent)]',
                 ]}
               >
                 {item.label}
@@ -196,23 +188,23 @@ const navLinks = [
           );
         })}
       </ul>
-      <div class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#b91c1c] to-transparent lg:hidden" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[var(--surface)] to-transparent lg:hidden" aria-hidden="true"></div>
     </div>
   </nav>
 
   <!-- Cinta compacta de Última Hora -->
   {tickerItems.length > 0 && (
-    <div data-header-ticker class="border-b border-[var(--border)] bg-[var(--surface)] text-xs">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 sm:px-4 py-1.5">
+    <div data-header-ticker class="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[13px]">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 sm:px-4 py-2">
         <div class="flex min-w-0 items-center gap-2.5">
-          <span class="inline-flex shrink-0 items-center gap-1.5 rounded bg-[var(--accent)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-            <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+          <span class="inline-flex shrink-0 items-center gap-1.5 font-bold text-[var(--accent)]">
+            <span class="live-dot" aria-hidden="true"></span>
             Última hora
           </span>
           <a
             id="tickerHeadlineLink"
             href={`/noticias/${tickerItems[0].slug}/`}
-            class="truncate font-medium text-[var(--ink-soft)] hover:text-[var(--accent)] transition-colors"
+            class="truncate font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
             data-ticker={JSON.stringify(tickerItems)}
           >
             {tickerItems[0].title}
@@ -220,12 +212,12 @@ const navLinks = [
         </div>
 
         {tickerItems.length > 1 && (
-          <div class="hidden sm:flex shrink-0 items-center gap-1">
+          <div class="hidden sm:flex shrink-0 items-center gap-0.5">
             <button
               type="button"
               id="tickerPrevBtn"
               aria-label="Titular anterior"
-              class="inline-flex h-6 w-6 items-center justify-center rounded border border-[var(--border)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+              class="inline-flex h-7 w-7 items-center justify-center rounded-full text-[16px] text-[var(--ink-soft)] hover:bg-[var(--border)] hover:text-[var(--ink)] cursor-pointer"
             >
               ‹
             </button>
@@ -233,7 +225,7 @@ const navLinks = [
               type="button"
               id="tickerNextBtn"
               aria-label="Siguiente titular"
-              class="inline-flex h-6 w-6 items-center justify-center rounded border border-[var(--border)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+              class="inline-flex h-7 w-7 items-center justify-center rounded-full text-[16px] text-[var(--ink-soft)] hover:bg-[var(--border)] hover:text-[var(--ink)] cursor-pointer"
             >
               ›
             </button>

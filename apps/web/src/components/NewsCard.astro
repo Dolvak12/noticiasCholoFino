@@ -17,15 +17,18 @@ const smCover =
     ? article.coverImage.replace('-cover.webp', '-cover-sm.webp')
     : article.coverImage);
 const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${article.coverImage} 1200w` : undefined;
+const hasVideo = Boolean(article.nativeVideoUrl || article.facebookVideoUrl);
+const videoLabel = article.nativeVideoUrl ? 'Reel' : 'Video';
+const kicker = article.badge && article.badge.toLowerCase() !== String(categoryLabel).toLowerCase() ? article.badge : categoryLabel;
 ---
 
 {variant === 'hero-overlay' && (
   <article
-    class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 h-[340px] sm:h-[460px] lg:h-[500px]"
+    class="group"
     data-zone={article.zone}
     data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
-    <a href={href} class="block h-full w-full">
+    <a href={href} class="relative block overflow-hidden rounded-md bg-[var(--surface-alt)] aspect-[16/9] lg:aspect-[2/1]">
       <img
         src={article.coverImage}
         srcset={responsiveSrcset}
@@ -35,49 +38,40 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         height="675"
         loading="eager"
         fetchpriority="high"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        class="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-95"
       />
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-transparent"
-        aria-hidden="true"
-      ></div>
+      {hasVideo && (
+        <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[13px] font-semibold text-white">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          {videoLabel}
+        </span>
+      )}
     </a>
 
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-7 text-white">
-      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
-        <span class="inline-flex items-center gap-1.5 rounded bg-[#b91c1c] px-2.5 py-0.5 font-bold uppercase tracking-wider text-white">
-          <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
-          {article.badge}
-        </span>
-        <span class="font-semibold uppercase tracking-wider text-red-300">{categoryLabel}</span>
-        <span class="text-slate-400">·</span>
-        <span class="text-slate-200">{article.zone}</span>
-        {(article.nativeVideoUrl || article.facebookVideoUrl) && (
-          <span class="inline-flex items-center gap-1 rounded bg-white/15 backdrop-blur-sm px-2 py-0.5 font-semibold text-white">
-            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            {article.nativeVideoUrl ? 'Reel' : 'Video FB'}
-          </span>
-        )}
-        {article.audioUrl && (
-          <span class="inline-flex items-center gap-1 rounded bg-amber-400/20 backdrop-blur-sm px-2 py-0.5 font-semibold text-amber-200">
-            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-            Audio
-          </span>
-        )}
-      </div>
+    <div class="pt-4 sm:pt-5">
+      <p class="kicker">
+        {kicker}<span class="font-medium text-[var(--muted)]"> · {article.zone}</span>
+      </p>
 
-      <h1 class="font-editorial text-2xl sm:text-[34px] lg:text-[38px] font-extrabold leading-[1.12] text-white text-balance group-hover:text-red-300 transition-colors">
-        <a href={href} class="pointer-events-auto">{article.title}</a>
+      <h1 class="font-editorial mt-1.5 text-[28px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.08] text-[var(--ink)] text-balance">
+        <a href={href} class="hover:text-[var(--accent)] transition-colors">{article.title}</a>
       </h1>
 
-      <p class="mt-2.5 line-clamp-2 max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed">
+      <p class="mt-3 line-clamp-3 max-w-3xl text-[16px] sm:text-[18px] text-[var(--ink-soft)] leading-relaxed">
         {article.summary}
       </p>
 
-      <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-300 tabular-nums">
-        <span class="whitespace-nowrap"><strong class="text-white">Cholofino Noticias</strong> · {article.zone}</span>
+      <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[var(--muted)] tabular-nums">
+        <span class="whitespace-nowrap">Cholofino Noticias</span>
         <span class="whitespace-nowrap">· {dateLabel}</span>
         <span class="whitespace-nowrap">· {article.readingMinutes} min lectura</span>
+        {article.audioUrl && (
+          <span class="inline-flex items-center gap-1 whitespace-nowrap">
+            ·
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Escuchar
+          </span>
+        )}
       </div>
     </div>
   </article>
@@ -85,14 +79,14 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
 
 {variant === 'hero-side' && (
   <article
-    class="group flex flex-row sm:flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
+    class="group flex flex-row-reverse sm:flex-col gap-3 sm:gap-0 border-b border-[var(--border)] pb-4 sm:border-0 sm:pb-0"
     data-zone={article.zone}
     data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
     <a
       href={href}
       data-lite-media
-      class="relative block w-28 sm:w-full shrink-0 aspect-square sm:aspect-[16/9] sm:max-h-[152px] overflow-hidden bg-[var(--surface-alt)]"
+      class="relative block w-[112px] sm:w-full shrink-0 aspect-[4/3] sm:aspect-[16/9] overflow-hidden rounded-md bg-[var(--surface-alt)]"
     >
       <img
         src={smCover}
@@ -103,86 +97,75 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         height="360"
         loading="eager"
         decoding="async"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        class="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
       />
-      <span class="hidden sm:inline-block absolute top-2 left-2 rounded bg-[#b91c1c] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-        {article.zone}
-      </span>
+      {hasVideo && (
+        <span class="absolute bottom-1.5 left-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/75 text-white" aria-label={videoLabel}>
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      )}
     </a>
-    <div class="flex flex-1 flex-col justify-center sm:justify-between p-3 sm:p-3.5 min-w-0">
-      <div>
-        <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
-          {categoryLabel} · {article.zone}
-        </p>
-        <h2 class="font-editorial mt-1 line-clamp-2 text-[15px] sm:text-[17px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-          <a href={href}>{article.title}</a>
-        </h2>
-      </div>
-      <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[var(--muted)] tabular-nums">
-        <span class="truncate">Cholofino Noticias · {dateLabel}</span>
-        {article.audioUrl && (
-          <span class="shrink-0 inline-flex items-center gap-1 rounded bg-[var(--accent)]/10 px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent)]">
-            Audio
-          </span>
-        )}
-      </div>
+    <div class="flex flex-1 flex-col min-w-0 sm:pt-3">
+      <p class="kicker">{kicker}</p>
+      <h2 class="font-editorial mt-1 line-clamp-3 text-[18px] sm:text-[21px] font-semibold leading-[1.18] text-[var(--ink)]">
+        <a href={href} class="hover:text-[var(--accent)] transition-colors">{article.title}</a>
+      </h2>
+      <p class="mt-1.5 text-[12px] text-[var(--muted)] tabular-nums">
+        {dateLabel}{article.audioUrl && ' · Con audio'}
+      </p>
     </div>
   </article>
 )}
 
 {variant === 'editorial-feature' && (
   <article
-    class="group sm:col-span-2 grid sm:grid-cols-12 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
+    class="group sm:col-span-2 grid gap-4 sm:gap-6 sm:grid-cols-12 border-b border-[var(--border)] pb-6"
     data-zone={article.zone}
     data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
-    <a href={href} data-lite-media class="relative block sm:col-span-5 overflow-hidden bg-[var(--surface-alt)] aspect-[16/9] sm:aspect-auto sm:h-full">
+    <a href={href} data-lite-media class="relative block sm:col-span-7 overflow-hidden rounded-md bg-[var(--surface-alt)] aspect-[16/9]">
       <img
         src={smCover}
         srcset={responsiveSrcset}
-        sizes="(max-width: 640px) 100vw, 480px"
+        sizes="(max-width: 640px) 100vw, 560px"
         alt={article.title}
         width="800"
         height="450"
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        class="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
       />
+      {hasVideo && (
+        <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-0.5 text-[12px] font-semibold text-white">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          {videoLabel}
+        </span>
+      )}
     </a>
-    <div class="sm:col-span-7 flex flex-col justify-between p-4 sm:p-6">
-      <div>
-        <div class="mb-2 flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-          <span class="rounded bg-[var(--accent)]/10 px-2 py-0.5 text-[var(--accent)]">{categoryLabel}</span>
-          <span>·</span>
-          <span>{article.zone}</span>
-          {article.audioUrl && (
-            <span class="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">
-              Audio
-            </span>
-          )}
-        </div>
-        <h3 class="font-editorial text-xl sm:text-2xl font-extrabold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-          <a href={href}>{article.title}</a>
-        </h3>
-        <p class="mt-2.5 line-clamp-3 text-sm sm:text-[15px] text-[var(--ink-soft)] leading-relaxed">
-          {article.summary}
-        </p>
-      </div>
-      <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)] tabular-nums">
-        <span class="truncate max-w-[68%]">Cholofino Noticias · {article.zone}</span>
-        <span>{dateLabel}</span>
-      </div>
+    <div class="sm:col-span-5 flex flex-col justify-center min-w-0">
+      <p class="kicker">
+        {kicker}<span class="font-medium text-[var(--muted)]"> · {article.zone}</span>
+      </p>
+      <h3 class="font-editorial mt-1.5 text-[24px] sm:text-[28px] font-semibold leading-[1.12] text-[var(--ink)]">
+        <a href={href} class="hover:text-[var(--accent)] transition-colors">{article.title}</a>
+      </h3>
+      <p class="mt-2.5 line-clamp-3 text-[15px] sm:text-[16px] text-[var(--ink-soft)] leading-relaxed">
+        {article.summary}
+      </p>
+      <p class="mt-3 text-[12px] text-[var(--muted)] tabular-nums">
+        {dateLabel}{article.audioUrl && ' · Con audio'}
+      </p>
     </div>
   </article>
 )}
 
 {variant === 'standard' && (
   <article
-    class="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]"
+    class="group flex flex-col"
     data-zone={article.zone}
     data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
-    <a href={href} data-lite-media class="relative block overflow-hidden bg-[var(--surface-alt)] aspect-[16/9]">
+    <a href={href} data-lite-media class="relative block overflow-hidden rounded-md bg-[var(--surface-alt)] aspect-[16/9]">
       <img
         src={smCover}
         srcset={responsiveSrcset}
@@ -192,71 +175,55 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         height="360"
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+        class="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-90"
       />
-      {(article.nativeVideoUrl || article.facebookVideoUrl) && (
-        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-white">
+      {hasVideo && (
+        <span class="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-0.5 text-[12px] font-semibold text-white">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          {article.nativeVideoUrl ? 'Reel' : 'Video FB'}
-        </span>
-      )}
-      {article.audioUrl && (
-        <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
-          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-          Audio
+          {videoLabel}
         </span>
       )}
     </a>
-    <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
-      <div>
-        <div class="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-          <span class="text-[var(--accent)]">{categoryLabel}</span>
-          <span>·</span>
-          <span>{article.zone}</span>
-        </div>
-        <h3 class="font-editorial text-[18px] sm:text-[19px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-          <a href={href}>{article.title}</a>
-        </h3>
-        <p class="mt-2 line-clamp-2 text-sm text-[var(--ink-soft)] leading-relaxed">
-          {article.summary}
-        </p>
-      </div>
-      <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs text-[var(--muted)] tabular-nums">
-        <span class="truncate max-w-[65%]">Cholofino Noticias</span>
-        <span>{dateLabel}</span>
-      </div>
+    <div class="flex flex-1 flex-col pt-3">
+      <p class="kicker">
+        {kicker}<span class="font-medium text-[var(--muted)]"> · {article.zone}</span>
+      </p>
+      <h3 class="font-editorial mt-1 text-[19px] sm:text-[20px] font-semibold leading-[1.2] text-[var(--ink)]">
+        <a href={href} class="hover:text-[var(--accent)] transition-colors">{article.title}</a>
+      </h3>
+      <p class="mt-1.5 line-clamp-2 text-[14px] text-[var(--ink-soft)] leading-relaxed">
+        {article.summary}
+      </p>
+      <p class="mt-2 text-[12px] text-[var(--muted)] tabular-nums">
+        {dateLabel}{article.audioUrl && ' · Con audio'}
+      </p>
     </div>
   </article>
 )}
 
 {variant === 'ranked' && (
-  <article class="group flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-    <span class="font-editorial shrink-0 text-2xl font-extrabold leading-none text-[var(--accent)]/85 w-8 tabular-nums">
-      {String(rankNumber ?? 1).padStart(2, '0')}
+  <article class="group flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+    <span class="font-editorial shrink-0 w-7 text-[30px] font-medium leading-[0.9] text-[var(--muted)] tabular-nums">
+      {rankNumber ?? 1}
     </span>
     <div class="min-w-0">
-      <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+      <h3 class="font-editorial text-[17px] font-semibold leading-[1.22] text-[var(--ink)]">
+        <a href={href} class="hover:text-[var(--accent)] transition-colors">{article.title}</a>
+      </h3>
+      <p class="mt-1 text-[12px] text-[var(--muted)]">
         {categoryLabel} · {article.zone}
       </p>
-      <h3 class="font-editorial mt-0.5 text-[15px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-        <a href={href}>{article.title}</a>
-      </h3>
     </div>
   </article>
 )}
 
 {variant === 'wire' && (
   <article class="group py-3 first:pt-0 last:pb-0">
-    <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] tabular-nums">
-      <span class="text-[var(--accent)]">{article.zone}</span>
-      <span>·</span>
-      <span>{dateLabel}</span>
-    </div>
-    <h3 class="font-editorial mt-1 text-base font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-      <a href={href}>{article.title}</a>
-    </h3>
-    <p class="mt-1 text-xs text-[var(--muted)] truncate">
-      Cholofino Noticias · {article.zone}
+    <p class="text-[12px] text-[var(--muted)] tabular-nums">
+      <span class="font-bold text-[var(--accent)]">{article.zone}</span> · {dateLabel}
     </p>
+    <h3 class="font-editorial mt-1 text-[17px] font-semibold leading-snug text-[var(--ink)]">
+      <a href={href} class="hover:text-[var(--accent)] transition-colors">{article.title}</a>
+    </h3>
   </article>
 )}

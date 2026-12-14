@@ -1,11 +1,6 @@
 ---
-import '@fontsource/outfit/400.css';
-import '@fontsource/outfit/500.css';
-import '@fontsource/outfit/600.css';
-import '@fontsource/outfit/700.css';
-import '@fontsource/playfair-display/600.css';
-import '@fontsource/playfair-display/700.css';
-import '@fontsource/playfair-display/800.css';
+import '@fontsource-variable/figtree/index.css';
+import '@fontsource-variable/newsreader/opsz.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -267,8 +262,8 @@ const breadcrumbSchema =
       />
     )}
 
-    <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:site_name" content="Cholofino Noticias" />
     <meta property="og:locale" content="es_EC" />
@@ -602,9 +597,9 @@ const breadcrumbSchema =
             if (span) span.textContent = isLite ? 'Ahorro ON' : 'Ahorro';
             btn.setAttribute('aria-pressed', isLite ? 'true' : 'false');
             if (isLite) {
-              btn.classList.add('border-emerald-500', 'text-emerald-300');
+              btn.classList.add('border-emerald-500', 'text-emerald-600');
             } else {
-              btn.classList.remove('border-emerald-500', 'text-emerald-300');
+              btn.classList.remove('border-emerald-500', 'text-emerald-600');
             }
           });
         }

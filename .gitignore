@@ -15,3 +15,7 @@ Thumbs.db
 *.log
 
 .vercel
+
+# Caché de Python generada al correr los tests
+__pycache__/
+*.pyc
