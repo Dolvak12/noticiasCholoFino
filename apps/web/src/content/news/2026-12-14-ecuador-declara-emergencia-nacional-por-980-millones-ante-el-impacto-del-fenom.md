@@ -39,7 +39,10 @@ additionalSources:
   - name: Primicias
     url: https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcXVRb0p1TVdGYzBDRk1JNG1FLUZzRDd2VkxncUItTVR6cFdQZEx2TFZ4c2pzM1B2Y3NTcjJmWlZndFQzc2JvUW1ET1BoNl9yem16V2RoWmRDbzhTZ3Y2WjZpRkVfZUtxSEg2SFA1czM0Z3JRUGVDZUxMbm1Bcm92NE1LSGJsWVNkOFZUY1IydG1ud1ZUS0t4RFlRQ1VRZFcxN2szZVlXNEdSZw?oc=5
 imageCredit: "Mapa sectorial: Ecuador (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario Extra Ecuador / Ecuavisa / Primicias"
+facebookVideoUrl: https://www.facebook.com/reel/1487158753608463/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom.mp4
+videoPublished: true
+fbPostId: "1487158753608463"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-ecuador-declara-emergencia-nacional-por-980-millones-ante-el-impacto-del-fenom.mp3
 tags:
   - ecuador
