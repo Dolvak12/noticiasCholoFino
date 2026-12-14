@@ -1645,7 +1645,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T14:28:47.472Z",
-    "updatedAt": "2026-12-14T21:57:59.677Z",
+    "updatedAt": "2026-12-14T22:18:46.497Z",
     "lastError": "fb-daily-cap-6/5"
   },
   {
@@ -1734,7 +1734,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T19:49:08.990Z",
-    "updatedAt": "2026-12-14T21:57:59.593Z",
+    "updatedAt": "2026-12-14T22:18:46.439Z",
     "lastError": "fb-daily-cap-6/5"
   },
   {
@@ -1763,7 +1763,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T21:36:13.346Z",
-    "updatedAt": "2026-12-14T21:57:59.385Z",
+    "updatedAt": "2026-12-14T22:18:46.320Z",
     "lastError": "fb-daily-cap-6/5"
   },
   {
@@ -1789,6 +1789,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-14T22:17:51.366Z",
-    "updatedAt": "2026-12-14T22:17:51.366Z"
+    "updatedAt": "2026-12-14T22:18:46.192Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
