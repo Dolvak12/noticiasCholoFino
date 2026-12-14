@@ -1644,8 +1644,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T13:30:17.688Z",
-    "updatedAt": "2026-12-13T23:43:43.732Z",
-    "lastError": "cooldown-fb-115.7m"
+    "updatedAt": "2026-12-14T00:14:30.694Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
@@ -1700,8 +1700,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T15:28:33.175Z",
-    "updatedAt": "2026-12-13T23:43:43.506Z",
-    "lastError": "cooldown-fb-115.7m"
+    "updatedAt": "2026-12-14T00:14:30.593Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-la-bitacora-familiar-que-preserva-la-receta-de-la-chicha-del-nino-viajero-en-c",
@@ -1728,8 +1728,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T16:41:59.494Z",
-    "updatedAt": "2026-12-13T23:43:43.006Z",
-    "lastError": "cooldown-fb-115.7m"
+    "updatedAt": "2026-12-14T00:14:30.497Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-prision-preventiva-para-presunto-implicado-en-homicidio-tras-rina-en-cuenca",
@@ -1821,8 +1821,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-13T23:43:42.771Z",
-    "lastError": "cooldown-fb-115.7m"
+    "updatedAt": "2026-12-14T00:14:30.789Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
@@ -1848,11 +1848,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales-story.jpg",
     "id": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-13T22:11:59.505Z",
-    "updatedAt": "2026-12-13T23:58:51.236Z",
-    "lastError": "cooldown-fb-115.7m",
+    "updatedAt": "2026-12-14T00:14:30.274Z",
     "postId": "2364295791091474",
     "videoUrl": "https://www.facebook.com/reel/2364295791091474/",
     "commentId": "2364295791091474_1487908419348919"
