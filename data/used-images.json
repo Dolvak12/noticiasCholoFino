@@ -808,5 +808,20 @@
     "key": "ai:2026-12-14-cuenca-encendio-arbol-navideno-de-35-5-metros-en-la-plaza-de-san-francisco:tert",
     "usedAt": "2026-12-14T03:22:12.872Z",
     "dhash": "7f272fac494dcccc"
+  },
+  {
+    "key": "cuenca-bank:centro-historico",
+    "usedAt": "2026-12-14T11:05:39.302Z",
+    "dhash": "433d1f0b135b4949"
+  },
+  {
+    "key": "ai:2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1:tert",
+    "usedAt": "2026-12-14T11:05:39.302Z",
+    "dhash": "99ef3f072f131b5b"
+  },
+  {
+    "key": "pixabay:6351539",
+    "usedAt": "2026-12-14T11:05:39.302Z",
+    "dhash": "781c6ce2b2b27273"
   }
 ]
