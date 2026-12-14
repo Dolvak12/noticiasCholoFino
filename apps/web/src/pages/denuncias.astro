@@ -51,6 +51,9 @@ const CATEGORY_ICONS: Record<string, string> = {
       border: 2px solid rgba(239, 68, 68, 0.8);
       animation: cuencaPulseRing 2s ease-out infinite;
     }
+    #cuencaLeafletMap.cuenca-map-dark :global(.leaflet-tile-pane) {
+      filter: invert(100%) hue-rotate(180deg) brightness(93%) contrast(92%) saturate(85%);
+    }
   </style>
 
   <section class="mx-auto max-w-7xl px-3 sm:px-4 py-5 sm:py-8">
@@ -808,6 +811,8 @@ const CATEGORY_ICONS: Record<string, string> = {
 
     let leafletMap: L.Map | null = null;
     let activeBaseLayer: L.TileLayer | null = null;
+    let activeOverlayLayer: L.TileLayer | null = null;
+    let streetFallbackActive = false;
     let selectedPinMarker: L.Marker | null = null;
     let approvedMarkersLayer: L.LayerGroup | null = null;
 
@@ -861,19 +866,46 @@ const CATEGORY_ICONS: Record<string, string> = {
       if (!leafletMap) return;
       if (activeBaseLayer) {
         leafletMap.removeLayer(activeBaseLayer);
+        activeBaseLayer = null;
       }
+      if (activeOverlayLayer) {
+        leafletMap.removeLayer(activeOverlayLayer);
+        activeOverlayLayer = null;
+      }
+      const mapEl = document.getElementById('cuencaLeafletMap');
       if (isSatelliteLayer) {
+        mapEl?.classList.remove('cuenca-map-dark');
         activeBaseLayer = L.tileLayer(
           'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-          { attribution: '&copy; Esri · Cuenca', maxZoom: 18 }
+          { attribution: '&copy; Esri · Satélite Cuenca', maxZoom: 18 }
+        ).addTo(leafletMap);
+        activeOverlayLayer = L.tileLayer(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+          { maxZoom: 18, opacity: 0.92, pane: 'overlayPane' }
         ).addTo(leafletMap);
       } else {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const styleSlug = isDark ? 'dark_all' : 'rastertiles/voyager';
-        activeBaseLayer = L.tileLayer(
-          `https://{s}.basemaps.cartocdn.com/${styleSlug}/{z}/{x}/{y}{r}.png`,
-          { attribution: '&copy; OpenStreetMap &copy; CARTO · Cuenca', maxZoom: 19 }
-        ).addTo(leafletMap);
+        mapEl?.classList.toggle('cuenca-map-dark', isDark);
+        if (streetFallbackActive) {
+          activeBaseLayer = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+            { attribution: '&copy; Esri · Calles de Cuenca', maxZoom: 18 }
+          ).addTo(leafletMap);
+        } else {
+          let osmErrorCount = 0;
+          const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap · Cuenca',
+            maxZoom: 19,
+          });
+          osmLayer.on('tileerror', () => {
+            osmErrorCount += 1;
+            if (osmErrorCount >= 3 && !streetFallbackActive) {
+              streetFallbackActive = true;
+              syncTileLayer();
+            }
+          });
+          activeBaseLayer = osmLayer.addTo(leafletMap);
+        }
       }
     }
 
