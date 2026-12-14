@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de/",
-    "mode": "video",
-    "title": "Azuay: Conozca qué dependencias atenderán durante el receso judicial de fin de año",
-    "caption": "Azuay entra en receso judicial del 23 de diciembre al 6 de enero. Se suspenden trámites en las áreas Civil, Laboral y Contencioso.\n\nSin embargo, las materias Penal, Tránsito, Familia, Flagrancias y Mediación mantendrán atención habitual en la provincia.\n\n¿Tenías planificado realizar algún trámite judicial en estas semanas?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "judicatura",
-      "receso judicial",
-      "leyes"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de-story.jpg",
-    "id": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T15:49:15.142Z",
-    "updatedAt": "2026-12-09T16:54:54.119Z",
-    "postId": "1209455648078195",
-    "videoUrl": "https://www.facebook.com/reel/1209455648078195/",
-    "commentId": "1209455648078195_4087576698048928",
-    "storyId": "1106708932427422"
-  },
-  {
     "slug": "2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-centrosur-invierte-mas-de-usd-882-mil-para-modernizar-redes-electricas-en-cuen/",
     "mode": "carousel",
@@ -1830,5 +1795,32 @@
     "createdAt": "2026-12-14T13:37:53.039Z",
     "updatedAt": "2026-12-14T13:41:16.254Z",
     "lastError": "cooldown-local-0m"
+  },
+  {
+    "slug": "2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port/",
+    "mode": "photo",
+    "title": "Inicia el asfaltado de la antigua vía Cuenca – Girón – Pasaje en Victoria del Portete",
+    "caption": "🚧 Arranca el asfaltado en la antigua vía Cuenca – Girón – Pasaje, en el tramo comprendido entre Irquis Ceraturo e Irquis Chico, en la parroquia Victoria del Portete.\n\nLa intervención conjunta entre el Municipio y la Prefectura abarca siete kilómetros de vía, registra un avance del 45 % y beneficia a más de 6.600 usuarios con una inversión cercana a los dos millones de dólares.\n\n¿Qué tanto mejorará la conectividad comercial de esta parroquia rural una vez concluida la obra?",
+    "tags": [
+      "cuenca",
+      "prefectura del azuay",
+      "municipio de cuenca",
+      "victoria del portete",
+      "vialidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port-story.jpg",
+    "id": "2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T14:03:57.891Z",
+    "updatedAt": "2026-12-14T14:03:57.891Z"
   }
 ]
