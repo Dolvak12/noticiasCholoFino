@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez/",
-    "mode": "carousel",
-    "title": "Cuenca: Inicia Sudamericano de Atletismo Sub 18 en pista Jefferson Pérez",
-    "caption": "Cuenca vibra con el Sudamericano de Atletismo Sub 18. Del 11 al 13 de diciembre, la pista Jefferson Pérez en Miraflores acoge a 300 atletas de 10 países. El ingreso es gratuito y verás a figuras olímpicas juveniles en acción. ¿Te animas a apoyar a la selección ecuatoriana en vivo?",
-    "tags": [
-      "cuenca",
-      "atletismo",
-      "sudamericano",
-      "deportes"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez-story.jpg",
-    "id": "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-09T14:27:24.229Z",
-    "updatedAt": "2026-12-10T21:25:30.473Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en/",
     "mode": "carousel",
@@ -1832,5 +1802,35 @@
     "createdAt": "2026-12-14T12:55:10.963Z",
     "updatedAt": "2026-12-14T12:55:57.979Z",
     "lastError": "cooldown-local-103.2m"
+  },
+  {
+    "slug": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia/",
+    "mode": "video",
+    "title": "Mujeres operan con billetes falsos y modalidad de descuido en locales comerciales de Cuenca",
+    "caption": "🚨 Comerciantes de Cuenca reportan robos en locales bajo la modalidad de billetes falsos y descuido por parte de mujeres operando en banda. 🚔 Adicionalmente, se alertó sobre el ingreso irregular de personas ajenas a una escuela de la localidad para cometer actos ilícitos. 💼 Los propietarios exigen mayores controles preventivos en zonas comerciales. ¿Qué medidas de seguridad aplica en su negocio para evitar esta modalidad?",
+    "tags": [
+      "cuenca",
+      "inseguridad",
+      "comercio",
+      "azuay",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia-story.jpg",
+    "id": "2026-12-14-mujeres-operan-con-billetes-falsos-y-modalidad-de-descuido-en-locales-comercia",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T13:13:28.677Z",
+    "updatedAt": "2026-12-14T13:13:28.677Z"
   }
 ]
