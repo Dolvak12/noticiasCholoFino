@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en/",
-    "mode": "carousel",
-    "title": "Prefectura del Azuay activa la campaña 'Azuay Solidario' y declara emergencia en Molleturo y Ponce Enríquez",
-    "caption": "La Prefectura del Azuay habilitó la Casa de la Provincia en Cuenca como punto de acopio de la campaña 'Azuay Solidario' para recolectar alimentos no perecibles y kits de aseo para damnificados.\n\nAdemás, el COE Provincial declaró en emergencia a Molleturo y Camilo Ponce Enríquez debido a 95 puntos viales afectaciones por el invierno.\n\n¿Tienes previsto acudir a entregar donaciones en la Casa de la Provincia?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "molleturo",
-      "emergencia",
-      "donaciones"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en-story.jpg",
-    "id": "2026-12-09-prefectura-del-azuay-activa-la-campana-azuay-solidario-y-declara-emergencia-en",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-09T14:45:58.726Z",
-    "updatedAt": "2026-12-09T15:52:48.941Z",
-    "postId": "1540779625777323_122110089081564475",
-    "commentId": "122110089081564475_3030410680654168",
-    "storyId": "1097714209951333"
-  },
-  {
     "slug": "2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-09-azuay-conozca-que-dependencias-atenderan-durante-el-receso-judicial-de-fin-de/",
     "mode": "video",
@@ -1835,5 +1802,31 @@
     "postId": "1624814996067995",
     "videoUrl": "https://www.facebook.com/reel/1624814996067995/",
     "commentId": "1624814996067995_2406327613534344"
+  },
+  {
+    "slug": "2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras/",
+    "mode": "photo",
+    "title": "Cuenca: Reportan escasez de combustible Eco en gasolineras",
+    "caption": "🚨 Alerta en Cuenca: reportan falta de diésel Eco en la mayoría de gasolineras. 📉 Conductores señalan tanques vacíos en varios sectores de la capital azuaya. 🚗 Sin comunicado oficial aún, se recomienda verificar disponibilidad antes de salir. ¿Te has encontrado con esta situación en tu barrio?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "combustible",
+      "gasolineras"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-story.jpg",
+    "id": "2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-14T13:37:53.039Z",
+    "updatedAt": "2026-12-14T13:37:53.039Z"
   }
 ]
