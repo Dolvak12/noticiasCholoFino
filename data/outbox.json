@@ -1683,11 +1683,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li-story.jpg",
     "id": "2026-12-13-universidad-catolica-y-liga-de-quito-se-enfrentan-por-la-decima-fecha-de-la-li",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-13T21:41:51.575Z",
-    "updatedAt": "2026-12-14T04:55:01.096Z",
-    "lastError": "fb-daily-cap-8/5"
+    "updatedAt": "2026-12-14T11:12:43.857Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-13-historia-y-memoria-del-puente-republicano-en-cuenca-segun-relatos-radiales",
@@ -1831,9 +1831,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1-story.jpg",
     "id": "2026-12-14-el-centro-historico-de-cuenca-pierde-mas-de-la-mitad-de-sus-habitantes-desde-1",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-14T11:08:20.556Z",
-    "updatedAt": "2026-12-14T11:08:20.556Z"
+    "updatedAt": "2026-12-14T11:12:43.563Z",
+    "postId": "1540779625777323_122112330375564475",
+    "commentId": "122112330375564475_1150823584506906",
+    "storyId": "1138826195439463"
   }
 ]
