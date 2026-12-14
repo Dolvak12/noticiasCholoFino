@@ -35,6 +35,8 @@ additionalSources:
   - name: Portal Extra
     url: https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTThnVFhoSkVkd05Tb0RVRGdjNlFjcG5OcGZnX01zWU1XbzROd0x4RGQxZl9DM0xHNmQyRFFMdFNLZkRoNlBNY0JVYzNkUjBYdjU4dFpGdjFxRGJWWGd1Q1FjU1dWZTNwcnk3RzctVV9xNVdKWHppc2FtTDRQdHFoaktWMC1nSEtDQVVUZ2NZcUR2cmx6dDNBZko0ajdUXzNYSS1CbFFjd1RsbFlqb1huVno4OTZMdnNMUndOM2QxUm5kUzQ?oc=5
 imageCredit: "Mapa sectorial: Cantón Girón, El Batán (Esri · World Imagery · Hybrid) · Fuente: Diario Extra Ecuador / Portal Extra"
+fbPublished: true
+fbPostId: 1540779625777323_122112583935564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4.mp3
 tags:
   - cuenca
