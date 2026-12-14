@@ -297,6 +297,10 @@ export function splitBicolorHeadline(title: string): BicolorHeadlineToken[] {
  * - Tarjeta Facebook (1080x1350 JPEG): 3 estilos editoriales propios full-bleed / marfil sin mencionar fuentes externas.
  * - Historia vertical (1080x1920 JPEG): full-bleed limpio hacia cholofino.com.
  */
+export function isSyntheticDarkBackdropPath(filePath?: string): boolean {
+  return Boolean(filePath && /-vid-primary\.(?:jpe?g|png|webp)$/i.test(filePath));
+}
+
 export class EditorialCardGenerator implements MediaProvider {
   readonly name = 'satori-editorial-photo';
 
@@ -366,10 +370,17 @@ export class EditorialCardGenerator implements MediaProvider {
         .toFile(webCoverSmAbsolutePath);
     }
 
+    const usableBackdropOverride =
+      input.cardBackdropOverride &&
+      existsSync(input.cardBackdropOverride) &&
+      !isSyntheticDarkBackdropPath(input.cardBackdropOverride)
+        ? input.cardBackdropOverride
+        : null;
+
     // Usamos preferiblemente la foto original antes de recortarla a 16:9 cuando exista para conservar aire vertical 4:5 / 9:16
     const rawPhotoPreferred =
-      input.cardBackdropOverride && existsSync(input.cardBackdropOverride)
-        ? input.cardBackdropOverride
+      usableBackdropOverride
+        ? usableBackdropOverride
         : input.sourcePhotoOverride && existsSync(input.sourcePhotoOverride)
           ? input.sourcePhotoOverride
           : sourcePhotoPath;
@@ -384,9 +395,8 @@ export class EditorialCardGenerator implements MediaProvider {
       });
 
     const realPlateFallback = input.isTextPlateCover
-      ? (input.cardBackdropOverride && existsSync(input.cardBackdropOverride)
-          ? input.cardBackdropOverride
-          : resolveRealFallbackBackdropPhoto(this.webPublicDir, input.slug, input.category))
+      ? (usableBackdropOverride ??
+          resolveRealFallbackBackdropPhoto(this.webPublicDir, input.slug, input.category))
       : null;
 
     const fbPhotoSource: string | Buffer | null = input.isTextPlateCover

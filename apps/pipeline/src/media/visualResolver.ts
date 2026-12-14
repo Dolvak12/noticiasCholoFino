@@ -11,7 +11,11 @@ import {
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
-import { generateAiEditorialImage, isHardNewsSensitiveForAi } from './aiEditorialImageGenerator.js';
+import {
+  generateAiEditorialImage,
+  hasConfiguredAiImageProvider,
+  isHardNewsSensitiveForAi,
+} from './aiEditorialImageGenerator.js';
 import {
   generateCleanEditorialBackdrop,
   generateUniqueEditorialCover,
@@ -148,6 +152,11 @@ export function buildSmartVisualQueries(input: {
     .replace(/[\u0300-\u036f]/g, '');
 
   const topicMap: Array<[RegExp, string, string]> = [
+    [
+      /combustible|gasolin|diesel|gasolinera|estacion de servicio|petroleo|desabastecimiento|ecopais/,
+      'gas station fuel pump cars waiting',
+      'fuel dispenser petrol station urban',
+    ],
     [
       /aplicacion|app\b|tecnolog|software|digital|smartphone|celular|plataforma/,
       'smartphone mobile app city street',
@@ -490,7 +499,7 @@ async function downloadAndValidatePhoto(
     }
 
     const dhash = await computeImageDHash(outBuf);
-    if (existingIndex && isVisuallyDuplicate(dhash, existingIndex.dhashes, 8)) {
+    if (existingIndex && isVisuallyDuplicate(dhash, existingIndex.dhashes, 10)) {
       console.log(`[VisualResolver] Imagen descartada por similitud perceptual (dHash ${dhash}): ${url}`);
       return { ok: false };
     }
@@ -1167,64 +1176,8 @@ export async function resolveVisualsForArticle(input: {
   }
 
   if (!strictMapOnlySafeMode) {
-  // 2.5 Banco fotográfico local inteligente de Cuenca/Azuay (coincidencia real de tema/GPS + dedup dHash/21 días)
-  const cuencaBankHits = selectCuencaBankPhotos({
-    title: input.title,
-    summary: input.summary,
-    category: input.category,
-    zone: input.zone,
-    slug: input.slug,
-    webPublicDir: input.webPublicDir,
-    count: 2,
-    excludeKeys: usedSet,
-    articleLat: mapLat,
-    articleLon: mapLon,
-  });
-  for (const bankPhoto of cuencaBankHits) {
-    if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
-    const rawBankBuf = readFileSync(bankPhoto.filePath);
-    const bankKey = `cuenca-bank:${bankPhoto.id}`;
-    if (!hasRealPrimary) {
-      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
-      const dhash = await computeImageDHash(buf);
-      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 8)) continue;
-      writeFileSync(targetCover, buf);
-      primaryPhotoPath = targetCover;
-      hasRealPrimary = true;
-      credit = `${bankPhoto.creditLabel} · Cholofino Noticias`;
-      usedSet.add(bankKey);
-      existingCoverIndex.dhashes.add(dhash);
-      newlyUsedEntries.push({ key: bankKey, dhash });
-      continue;
-    }
-    if (!hasRealSecondary) {
-      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
-      const dhash = await computeImageDHash(buf);
-      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 8)) continue;
-      writeFileSync(secTempPath, buf);
-      secondaryPhotoPath = secTempPath;
-      hasRealSecondary = true;
-      usedSet.add(bankKey);
-      existingCoverIndex.dhashes.add(dhash);
-      newlyUsedEntries.push({ key: bankKey, dhash });
-      continue;
-    }
-    if (!hasRealTertiary) {
-      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
-      const dhash = await computeImageDHash(buf);
-      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 8)) continue;
-      writeFileSync(tertTempPath, buf);
-      tertiaryPhotoPath = tertTempPath;
-      hasRealTertiary = true;
-      usedSet.add(bankKey);
-      existingCoverIndex.dhashes.add(dhash);
-      newlyUsedEntries.push({ key: bankKey, dhash });
-    }
-  }
-
-  // 3. Ilustración editorial IA a medida por noticia (prioritaria frente a stock genérico extranjero)
-  if (!safeIncidentMode) {
-  if (!hasRealPrimary) {
+  // 2.5 Ilustración editorial IA a medida para portada principal (prioritaria antes que fotos estáticas de relleno en banco local)
+  if (!safeIncidentMode && !hasRealPrimary) {
     const aiRes = await generateAiEditorialImage({
       outPath: targetCover,
       slug: input.slug,
@@ -1249,6 +1202,63 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
+  // 2.6 Banco fotográfico local inteligente de Cuenca/Azuay para completar escenas restantes (coincidencia real de tema/GPS + dedup dHash/21 días)
+  const cuencaBankHits = selectCuencaBankPhotos({
+    title: input.title,
+    summary: input.summary,
+    category: input.category,
+    zone: input.zone,
+    slug: input.slug,
+    webPublicDir: input.webPublicDir,
+    count: 2,
+    excludeKeys: usedSet,
+    articleLat: mapLat,
+    articleLon: mapLon,
+  });
+  for (const bankPhoto of cuencaBankHits) {
+    if (hasRealPrimary && hasRealSecondary && hasRealTertiary) break;
+    const rawBankBuf = readFileSync(bankPhoto.filePath);
+    const bankKey = `cuenca-bank:${bankPhoto.id}`;
+    if (!hasRealPrimary) {
+      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(buf);
+      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 10)) continue;
+      writeFileSync(targetCover, buf);
+      primaryPhotoPath = targetCover;
+      hasRealPrimary = true;
+      credit = `${bankPhoto.creditLabel} · Cholofino Noticias`;
+      usedSet.add(bankKey);
+      existingCoverIndex.dhashes.add(dhash);
+      newlyUsedEntries.push({ key: bankKey, dhash });
+      continue;
+    }
+    if (!hasRealSecondary) {
+      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(buf);
+      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 10)) continue;
+      writeFileSync(secTempPath, buf);
+      secondaryPhotoPath = secTempPath;
+      hasRealSecondary = true;
+      usedSet.add(bankKey);
+      existingCoverIndex.dhashes.add(dhash);
+      newlyUsedEntries.push({ key: bankKey, dhash });
+      continue;
+    }
+    if (!hasRealTertiary) {
+      const buf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(buf);
+      if (isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 10)) continue;
+      writeFileSync(tertTempPath, buf);
+      tertiaryPhotoPath = tertTempPath;
+      hasRealTertiary = true;
+      usedSet.add(bankKey);
+      existingCoverIndex.dhashes.add(dhash);
+      newlyUsedEntries.push({ key: bankKey, dhash });
+    }
+  }
+
+  // 3. Ilustración editorial IA a medida para tomas secundarias/terciarias
+  if (!safeIncidentMode) {
   if (!hasRealSecondary) {
     const aiSec = await generateAiEditorialImage({
       outPath: secTempPath,
@@ -1471,7 +1481,60 @@ export async function resolveVisualsForArticle(input: {
   }
   }
 
-  // 5. Respaldo final: mapa solo si tiene utilidad espacial, o placa editorial web + fondos limpios sin texto para video/tarjetas
+  // 5a. Promover escena secundaria o terciaria real/IA válida antes de caer a placa sin imagen
+  if (!hasRealPrimary && !strictMapOnlySafeMode) {
+    const promotableCandidates = [
+      hasRealSecondary ? secondaryPhotoPath : '',
+      hasRealTertiary ? tertiaryPhotoPath : '',
+    ].filter(
+      (cand) =>
+        Boolean(cand) &&
+        existsSync(cand) &&
+        !/-vid-primary\.|clean-backdrop/i.test(cand) &&
+        cand !== generatedMapAbsPath
+    );
+    for (const cand of promotableCandidates) {
+      try {
+        const promotedBuf = await formatEditorialCoverBuffer(readFileSync(cand), false);
+        writeFileSync(targetCover, promotedBuf);
+        primaryPhotoPath = targetCover;
+        hasRealPrimary = true;
+        credit = credit || `Ilustración editorial Cholofino · Archivo referencial`;
+        break;
+      } catch {
+        // continuar con siguiente candidato
+      }
+    }
+  }
+
+  // 5b. Rescate final con IA (QA relajado con dedup dHash estricto) para evitar tarjetas sin contexto
+  if (!hasRealPrimary && !safeIncidentMode && hasConfiguredAiImageProvider()) {
+    const aiRescue = await generateAiEditorialImage({
+      outPath: targetCover,
+      slug: input.slug,
+      title: input.title,
+      summary: input.summary,
+      category: input.category,
+      zone: input.zone,
+      locationLabel,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'secondary',
+      relaxedQa: true,
+    });
+    if (aiRescue.ok) {
+      primaryPhotoPath = targetCover;
+      hasRealPrimary = true;
+      credit = aiRescue.creditLabel || `Ilustración editorial Cholofino (${input.zone || 'Cuenca'})`;
+      if (aiRescue.dhash) existingCoverIndex.dhashes.add(aiRescue.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}:rescue`,
+        ...(aiRescue.dhash ? { dhash: aiRescue.dhash } : {}),
+      });
+    }
+  }
+
+  // 5c. Respaldo final: mapa solo si tiene utilidad espacial, o placa editorial web + fondos limpios sin texto para video/tarjetas
   if (!hasRealPrimary && allowMapVisual && mapWebAbsPath && existsSync(mapWebAbsPath)) {
     copyFileSync(mapWebAbsPath, targetCover);
     primaryPhotoPath = targetCover;

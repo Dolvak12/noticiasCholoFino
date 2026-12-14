@@ -124,7 +124,15 @@ function buildEditorialPrompt(input: {
   const zoneClean = normalizeText(input.zone || 'cuenca');
 
   let scene = 'Andean colonial plazas, tiled roofs, and Tomebamba riverbanks in Cuenca Ecuador';
-  if (/(agua|etapa|alcantarillado|tuberia|reservorio|planta|caudal)/.test(norm)) {
+  if (/(combustible|gasolin|diesel|gasolinera|estacion de servicio|desabastecimiento|petroleo|glp|tanque|ecopais|extra|super)/.test(norm)) {
+    scene = 'Service gas station fuel dispensers and waiting vehicles along an Andean city avenue in Cuenca Ecuador under overcast daylight, clean editorial documentary illustration';
+  } else if (/(aplicacion|app\b|smartphone|celular|plataforma digital|software|visor)/.test(norm)) {
+    scene = 'Close-up editorial illustration of a hand holding a modern smartphone glowing softly over an evening Andean city silhouette in Cuenca Ecuador, clean modern journalism visual metaphor';
+  } else if (/(navidad|naviden|arbol de navidad|iluminacion|luces|pesebre|pase del nino)/.test(norm)) {
+    scene = 'Warm festive Andean colonial plaza at dusk with illuminated tree lights and terracotta rooftops in Cuenca Ecuador';
+  } else if (/(centro historico|casco colonial|habitantes|vivienda|urbanismo|despoblamiento)/.test(norm)) {
+    scene = 'Quiet cobblestone colonial street with historic balconies and warm evening lamps in Cuenca Ecuador, architectural editorial illustration';
+  } else if (/(agua|etapa|alcantarillado|tuberia|reservorio|planta|caudal)/.test(norm)) {
     scene = 'Clean municipal water treatment reservoir and clear mountain river in the Ecuadorian Andes';
   } else if (/(reposteria|matcha|champagne|gastronomia|receta|pastel|comida|restaurante|panaderia|mercado gastron)/.test(norm)) {
     scene = 'Artisanal Ecuadorian pastry dessert table and warm bakery cafe counter without text or logos';
@@ -165,33 +173,44 @@ async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
   const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
   if (!accountId || !apiToken) return null;
 
-  try {
-    const res = await fetch(
-      `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
-        accountId
-      )}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiToken}`,
-          'Content-Type': 'application/json',
-        },
-        signal: AbortSignal.timeout(24000),
-        body: JSON.stringify({ prompt }),
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const res = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
+          accountId
+        )}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiToken}`,
+            'Content-Type': 'application/json',
+          },
+          signal: AbortSignal.timeout(24000),
+          body: JSON.stringify({ prompt }),
+        }
+      );
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        console.warn(`[AiImage] Cloudflare error ${res.status} (intento ${attempt}): ${errBody.slice(0, 180)}`);
+        if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+          await new Promise((r) => setTimeout(r, 1500));
+          continue;
+        }
+        return null;
       }
-    );
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => '');
-      console.warn(`[AiImage] Cloudflare error ${res.status}: ${errBody.slice(0, 180)}`);
+      const json = (await res.json()) as { success?: boolean; result?: { image?: string } };
+      const b64 = json.result?.image;
+      if (b64) return Buffer.from(b64, 'base64');
+      return null;
+    } catch {
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
       return null;
     }
-    const json = (await res.json()) as { success?: boolean; result?: { image?: string } };
-    const b64 = json.result?.image;
-    if (!b64) return null;
-    return Buffer.from(b64, 'base64');
-  } catch {
-    return null;
   }
+  return null;
 }
 
 async function tryHuggingFaceFlux(prompt: string): Promise<Buffer | null> {
@@ -391,6 +410,7 @@ export async function generateAiEditorialImage(input: {
   sourceName: string;
   existingDHashes?: Iterable<string>;
   variantAngle?: AiVariantAngle;
+  relaxedQa?: boolean;
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
     console.log('[AiImage] Omitiendo generación IA por política editorial (noticia sensible)');
@@ -401,7 +421,7 @@ export async function generateAiEditorialImage(input: {
     return { ok: false };
   }
 
-  const prompt = await buildDynamicEditorialPrompt({
+  const baseDynamicPrompt = await buildDynamicEditorialPrompt({
     title: input.title,
     summary: input.summary,
     category: input.category,
@@ -410,65 +430,89 @@ export async function generateAiEditorialImage(input: {
     variantAngle: input.variantAngle,
   });
 
-  const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
-    { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt) },
-    { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt) },
-    {
-      name: 'pollinations-auth',
-      run: () => tryPollinationsAuthenticated(prompt, input.slug, input.variantAngle),
-    },
-    { name: 'gemini-image', run: () => tryGeminiImageGeneration(prompt) },
-  ];
+  const retryPrompt = `${buildEditorialPrompt({
+    title: input.title,
+    category: input.category,
+    zone: input.zone,
+    variantAngle: input.variantAngle === 'primary' ? 'secondary' : 'tertiary',
+  })} Strictly zero text, zero signs, zero price boards, zero numbers, zero letters.`;
 
-  let provider = '';
-  let rawBuf: Buffer | null = null;
-  for (const attempt of attempts) {
-    rawBuf = await attempt.run();
-    if (rawBuf && rawBuf.byteLength >= 12000 && rawBuf.byteLength <= 8 * 1024 * 1024) {
-      provider = attempt.name;
-      break;
+  const promptPasses = input.relaxedQa ? [baseDynamicPrompt] : [baseDynamicPrompt, retryPrompt];
+
+  for (let passIdx = 0; passIdx < promptPasses.length; passIdx += 1) {
+    const prompt = promptPasses[passIdx]!;
+    const angleSeed =
+      passIdx === 0
+        ? input.variantAngle
+        : ((input.variantAngle === 'primary' ? 'secondary' : 'tertiary') as AiVariantAngle);
+
+    const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
+      { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt) },
+      { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt) },
+      {
+        name: 'pollinations-auth',
+        run: () => tryPollinationsAuthenticated(prompt, input.slug, angleSeed),
+      },
+      { name: 'gemini-image', run: () => tryGeminiImageGeneration(prompt) },
+    ];
+
+    let provider = '';
+    let rawBuf: Buffer | null = null;
+    for (const attempt of attempts) {
+      rawBuf = await attempt.run();
+      if (rawBuf && rawBuf.byteLength >= 12000 && rawBuf.byteLength <= 8 * 1024 * 1024) {
+        provider = attempt.name;
+        break;
+      }
+      rawBuf = null;
     }
-    rawBuf = null;
+    if (!rawBuf) continue;
+
+    try {
+      const meta = await sharp(rawBuf).metadata();
+      if (!meta.width || !meta.height || meta.width < 512 || meta.height < 512) {
+        continue;
+      }
+
+      const outBuf = await sharp(rawBuf)
+        .resize(1200, 675, { fit: 'cover', position: 'centre' })
+        .webp({ quality: 76, effort: 5 })
+        .toBuffer();
+
+      const dhash = await computeImageDHash(outBuf);
+      if (input.existingDHashes && isVisuallyDuplicate(dhash, input.existingDHashes, 10)) {
+        console.log(`[AiImage] Ilustración descartada por similitud dHash (${dhash})`);
+        continue;
+      }
+
+      if (!input.relaxedQa) {
+        const qa = await verifyImageRelevanceWithVision(outBuf, {
+          title: input.title,
+          category: input.category,
+          mode: 'ai',
+        });
+        if (!qa.ok) {
+          console.warn(`[AiImage] Vision QA rechazó intento ${passIdx + 1}: ${qa.reason || 'sin detalle'}`);
+          continue;
+        }
+      }
+
+      const dir = dirname(input.outPath);
+      if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+      writeFileSync(input.outPath, outBuf);
+
+      return {
+        ok: true,
+        dhash,
+        provider,
+        creditLabel: `Ilustración editorial Cholofino · Archivo referencial (${provider})`,
+      };
+    } catch {
+      continue;
+    }
   }
-  if (!rawBuf) return { ok: false };
 
-  try {
-    const meta = await sharp(rawBuf).metadata();
-    if (!meta.width || !meta.height || meta.width < 512 || meta.height < 512) {
-      return { ok: false };
-    }
-
-    const outBuf = await sharp(rawBuf)
-      .resize(1200, 675, { fit: 'cover', position: 'centre' })
-      .webp({ quality: 76, effort: 5 })
-      .toBuffer();
-
-    const dhash = await computeImageDHash(outBuf);
-    if (input.existingDHashes && isVisuallyDuplicate(dhash, input.existingDHashes, 8)) {
-      console.log(`[AiImage] Ilustración descartada por similitud dHash (${dhash})`);
-      return { ok: false };
-    }
-
-    const qa = await verifyImageRelevanceWithVision(outBuf, {
-      title: input.title,
-      category: input.category,
-      mode: 'ai',
-    });
-    if (!qa.ok) return { ok: false };
-
-    const dir = dirname(input.outPath);
-    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-    writeFileSync(input.outPath, outBuf);
-
-    return {
-      ok: true,
-      dhash,
-      provider,
-      creditLabel: `Ilustración editorial Cholofino · Archivo referencial (${provider})`,
-    };
-  } catch {
-    return { ok: false };
-  }
+  return { ok: false };
 }
 
 const ARCHETYPE_AI_PROMPT: Record<
