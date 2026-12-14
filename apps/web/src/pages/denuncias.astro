@@ -632,7 +632,7 @@ const CATEGORY_ICONS: Record<string, string> = {
     <button
       type="button"
       id="mobileFloatingReportBtn"
-      class="hidden lg:hidden fixed bottom-20 right-4 z-30 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-3 text-xs font-extrabold text-white shadow-xl cursor-pointer"
+      class="hidden lg:hidden fixed bottom-20 right-4 z-30 items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-3 text-xs font-extrabold text-white shadow-xl cursor-pointer"
     >
       <span>＋ Reportar en Cuenca</span>
     </button>
@@ -1107,7 +1107,9 @@ const CATEGORY_ICONS: Record<string, string> = {
         authGateEl?.classList.remove('hidden');
         appEl?.classList.add('hidden');
         sessionBarEl?.classList.add('hidden');
+        sessionBarEl?.classList.remove('flex');
         floatingReportBtn?.classList.add('hidden');
+        floatingReportBtn?.classList.remove('inline-flex');
         return;
       }
       currentAccessToken = session.access_token;
@@ -1123,6 +1125,7 @@ const CATEGORY_ICONS: Record<string, string> = {
       sessionBarEl?.classList.remove('hidden');
       sessionBarEl?.classList.add('flex');
       floatingReportBtn?.classList.remove('hidden');
+      floatingReportBtn?.classList.add('inline-flex');
 
       initMapIfNeeded();
       loadDashboardData(0);
