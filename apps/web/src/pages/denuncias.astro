@@ -120,22 +120,32 @@ const CATEGORY_ICONS: Record<string, string> = {
          ========================================================= -->
     <div id="denunciasAuthGate" class="hidden relative overflow-hidden rounded-3xl border border-slate-800 bg-[#090f1d] shadow-2xl">
       <!-- Fondo topográfico estilizado de Cuenca difuminado (100% decorativo, cero coordenadas reales) -->
-      <div class="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
+      <div class="pointer-events-none absolute inset-0 opacity-60" aria-hidden="true">
         <svg class="h-full w-full" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
           <defs>
             <pattern id="cuencaGrid" width="48" height="48" patternUnits="userSpaceOnUse">
               <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
             </pattern>
-            <radialGradient id="glowRed" cx="35%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="rgba(185,28,28,0.28)" />
+            <radialGradient id="glowRed" cx="30%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="rgba(185,28,28,0.34)" />
+              <stop offset="100%" stop-color="rgba(9,15,29,0)" />
+            </radialGradient>
+            <radialGradient id="glowRiver" cx="76%" cy="22%" r="48%">
+              <stop offset="0%" stop-color="rgba(14,165,233,0.22)" />
+              <stop offset="100%" stop-color="rgba(9,15,29,0)" />
+            </radialGradient>
+            <radialGradient id="glowAmber" cx="82%" cy="84%" r="45%">
+              <stop offset="0%" stop-color="rgba(245,158,11,0.16)" />
               <stop offset="100%" stop-color="rgba(9,15,29,0)" />
             </radialGradient>
           </defs>
           <rect width="1200" height="700" fill="url(#cuencaGrid)" />
           <rect width="1200" height="700" fill="url(#glowRed)" />
+          <rect width="1200" height="700" fill="url(#glowRiver)" />
+          <rect width="1200" height="700" fill="url(#glowAmber)" />
           <!-- Ríos estilizados de Cuenca (Tomebamba, Yanuncay, Tarqui, Machángara) -->
-          <path d="M -30 220 Q 260 280, 560 230 T 1240 290" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="4" />
-          <path d="M -20 440 Q 320 390, 650 470 T 1230 390" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="3" />
+          <path d="M -30 220 Q 260 280, 560 230 T 1240 290" fill="none" stroke="rgba(56,189,248,0.24)" stroke-width="4" />
+          <path d="M -20 440 Q 320 390, 650 470 T 1230 390" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="3" />
           <path d="M 180 -20 Q 250 180, 390 360 T 520 720" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="2.5" />
           <!-- Pulsos ambientales decorativos -->
           <circle cx="290" cy="255" r="9" fill="#ef4444" opacity="0.8" />
@@ -143,20 +153,20 @@ const CATEGORY_ICONS: Record<string, string> = {
           <circle cx="480" cy="430" r="8" fill="#f59e0b" opacity="0.75" />
           <circle cx="195" cy="410" r="7" fill="#3b82f6" opacity="0.75" />
         </svg>
-        <div class="absolute inset-0 backdrop-blur-[2px] bg-gradient-to-br from-[#090f1d]/70 via-[#090f1d]/60 to-[#090f1d]/90"></div>
+        <div class="absolute inset-0 backdrop-blur-[2px] bg-gradient-to-br from-[#090f1d]/68 via-[#090f1d]/55 to-[#090f1d]/90"></div>
       </div>
 
-      <div class="relative z-10 grid gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:p-10 items-center">
-        <div class="lg:col-span-7 text-slate-100">
+      <div class="relative z-10 grid gap-6 p-4 sm:p-8 lg:grid-cols-12 lg:p-10 items-center">
+        <div class="order-2 lg:order-1 lg:col-span-7 text-slate-100">
           <div class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-red-400">
             <span class="h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
             Comunidad Verificada · Cuenca
           </div>
-          <h2 class="font-editorial mt-3 text-3xl sm:text-4xl font-extrabold leading-[1.12] text-white">
+          <h2 class="font-editorial mt-3 text-2xl sm:text-4xl font-extrabold leading-[1.12] text-white">
             Reporta lo que pasa en tu barrio y consulta el mapa vecinal de Cuenca
           </h2>
           <p class="mt-3 max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Para evitar alertas falsas de cuentas anónimas fuera de la ciudad, el mapa en vivo y el envío de evidencia fotográfica se desbloquean al instante con tu correo.
+            Para evitar alertas falsas de cuentas anónimas fuera de la ciudad, el mapa en vivo y el envío de evidencia fotográfica se desbloquean en 1 toque con Google o tu correo.
           </p>
 
           <div class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
@@ -181,12 +191,72 @@ const CATEGORY_ICONS: Record<string, string> = {
           </div>
         </div>
 
-        <!-- Tarjeta de Login limpia -->
-        <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-2xl">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">Entra en 10 segundos</p>
-          <h3 class="font-editorial mt-0.5 text-xl font-extrabold text-[var(--ink)]">Acceder a Denuncias Cuenca</h3>
+        <!-- Tarjeta de Login limpia (primero en móvil para 0 fricción) -->
+        <div class="order-1 lg:order-2 lg:col-span-5 rounded-2xl border border-white/20 bg-[var(--surface)]/95 backdrop-blur-xl p-5 sm:p-6 shadow-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">Entra en 1 toque</p>
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+              🔒 Gratis · Sin spam
+            </span>
+          </div>
+          <h3 class="font-editorial mt-0.5 text-xl sm:text-2xl font-extrabold text-[var(--ink)]">Acceder a Denuncias Cuenca</h3>
 
-          <div class="mt-4 flex items-center gap-1.5 rounded-xl bg-[var(--bg)] p-1 border border-[var(--border)]">
+          <!-- Banner escape WebView Facebook/Instagram (solo se muestra dentro de apps) -->
+          <div id="inAppAuthBanner" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 space-y-2">
+            <p class="font-bold leading-snug">
+              Abriste desde Facebook o Instagram. Para entrar con Google o instalar la app sin bloqueos, ábrelo en tu navegador:
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <a
+                id="inAppOpenChromeLink"
+                href="#"
+                class="hidden rounded-lg bg-[#0b1120] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-slate-800"
+              >
+                Abrir en Chrome para entrar con Google →
+              </a>
+              <span id="inAppIosHint" class="hidden font-semibold text-[11px]">
+                Toca <strong>···</strong> o <strong>Compartir</strong> y elige <strong>“Abrir en Safari”</strong>.
+              </span>
+              <button
+                type="button"
+                id="inAppCopyLinkBtn"
+                class="rounded-lg border border-amber-500/40 bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--ink)] cursor-pointer"
+              >
+                Copiar enlace
+              </button>
+            </div>
+          </div>
+
+          <p id="authConfigNotice" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-700 dark:text-amber-300">
+            Servicio de cuentas en mantenimiento breve. Intenta nuevamente en unos minutos.
+          </p>
+
+          <div id="authFeedback" class="hidden mt-3.5 rounded-xl p-3 text-xs font-semibold"></div>
+
+          <!-- Botón #1 Principal: Google 1-Tap OAuth -->
+          <div class="mt-4">
+            <button
+              type="button"
+              id="googleSignInBtn"
+              class="w-full flex items-center justify-center gap-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 py-3.5 text-sm font-extrabold text-slate-800 dark:text-white shadow-sm hover:shadow-md hover:border-slate-400 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
+            >
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+              </svg>
+              <span id="googleSignInLabel">Continuar con Google</span>
+            </button>
+          </div>
+
+          <div class="my-4 flex items-center gap-3">
+            <span class="h-px flex-1 bg-[var(--border)]"></span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">o continúa con correo</span>
+            <span class="h-px flex-1 bg-[var(--border)]"></span>
+          </div>
+
+          <div class="flex items-center gap-1.5 rounded-xl bg-[var(--bg)] p-1 border border-[var(--border)]">
             <button
               type="button"
               data-auth-tab="magic"
@@ -203,13 +273,7 @@ const CATEGORY_ICONS: Record<string, string> = {
             </button>
           </div>
 
-          <p id="authConfigNotice" class="hidden mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-medium text-amber-700 dark:text-amber-300">
-            Servicio de cuentas en mantenimiento breve. Intenta nuevamente en unos minutos.
-          </p>
-
-          <div id="authFeedback" class="hidden mt-4 rounded-xl p-3 text-xs font-semibold"></div>
-
-          <form id="magicAuthForm" class="mt-4 space-y-3.5">
+          <form id="magicAuthForm" class="mt-3.5 space-y-3">
             <div>
               <label for="magicEmail" class="block text-xs font-bold text-[var(--ink)]">
                 Tu correo electrónico
@@ -226,7 +290,7 @@ const CATEGORY_ICONS: Record<string, string> = {
             <button
               type="submit"
               id="magicSubmitBtn"
-              class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white hover:opacity-95 transition-opacity shadow-md cursor-pointer"
+              class="w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-extrabold text-white hover:opacity-95 active:scale-[0.98] transition-all shadow-md cursor-pointer"
             >
               Enviar enlace mágico a mi correo →
             </button>
@@ -235,7 +299,41 @@ const CATEGORY_ICONS: Record<string, string> = {
             </p>
           </form>
 
-          <form id="passwordAuthForm" class="hidden mt-4 space-y-3.5">
+          <!-- Panel inteligente post-envío (inspirado en Verifactura EC) -->
+          <div id="magicSentPanel" class="hidden mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-center space-y-3">
+            <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-[var(--ink)]">Revisa tu bandeja de entrada</h4>
+              <p class="mt-1 text-xs text-[var(--ink-soft)] leading-snug">
+                Enviamos un enlace directo a <strong id="magicSentEmail" class="text-[var(--ink)]"></strong>.
+              </p>
+            </div>
+            <a
+              id="openMailProviderBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-extrabold text-[var(--ink)] shadow-sm hover:border-[var(--accent)] transition-colors"
+            >
+              <span id="openMailProviderLabel">Abrir Gmail</span> ↗
+            </a>
+            <p class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-[11px] text-[var(--muted)]">
+              Si no aparece en segundos, revisa <strong>Spam</strong> o <strong>Promociones</strong>.
+            </p>
+            <button
+              type="button"
+              id="resetMagicFormBtn"
+              class="text-xs font-bold text-[var(--accent)] hover:underline cursor-pointer"
+            >
+              Intentar con otro correo
+            </button>
+          </div>
+
+          <form id="passwordAuthForm" class="hidden mt-3.5 space-y-3">
             <div>
               <label for="pwdEmail" class="block text-xs font-bold text-[var(--ink)]">Correo</label>
               <input
@@ -262,14 +360,14 @@ const CATEGORY_ICONS: Record<string, string> = {
             <div class="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="submit"
-                class="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-extrabold text-white hover:opacity-95 cursor-pointer"
+                class="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-extrabold text-white hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer"
               >
                 Iniciar sesión
               </button>
               <button
                 type="button"
                 id="pwdSignupBtn"
-                class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
+                class="rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-extrabold text-[var(--ink)] hover:border-[var(--accent)] active:scale-[0.98] transition-all cursor-pointer"
               >
                 Crear cuenta
               </button>
@@ -653,6 +751,7 @@ const CATEGORY_ICONS: Record<string, string> = {
     import L from 'leaflet';
     import 'leaflet/dist/leaflet.css';
     import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabaseClient';
+    import { detectInAppBrowser, detectMailProvider } from '../lib/authHelpers';
     import {
       detectSensitivePii,
       findNearbySimilarReports,
@@ -1115,10 +1214,25 @@ const CATEGORY_ICONS: Record<string, string> = {
       currentAccessToken = session.access_token;
       currentUserId = session.user.id;
       const email = session.user.email || 'Vecino Cuenca';
+      const meta = (session.user.user_metadata || {}) as Record<string, any>;
+      const displayName =
+        (typeof meta.full_name === 'string' && meta.full_name.trim()) ||
+        (typeof meta.name === 'string' && meta.name.trim()) ||
+        email;
+      const avatarUrl =
+        typeof meta.avatar_url === 'string' && /^https:\/\//i.test(meta.avatar_url)
+          ? meta.avatar_url
+          : '';
       const emailEl = document.getElementById('userEmailLabel');
       const avatarEl = document.getElementById('userAvatarBadge');
-      if (emailEl) emailEl.textContent = email;
-      if (avatarEl) avatarEl.textContent = email.slice(0, 2).toUpperCase();
+      if (emailEl) emailEl.textContent = displayName;
+      if (avatarEl) {
+        if (avatarUrl) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" referrerpolicy="no-referrer" class="h-9 w-9 rounded-full object-cover" />`;
+        } else {
+          avatarEl.textContent = displayName.slice(0, 2).toUpperCase();
+        }
+      }
 
       authGateEl?.classList.add('hidden');
       appEl?.classList.remove('hidden');
@@ -1134,6 +1248,65 @@ const CATEGORY_ICONS: Record<string, string> = {
       }, 45_000);
     }
 
+    // Escape WebView de Facebook / Instagram y detección de errores OAuth en URL
+    const inAppInfo = detectInAppBrowser(navigator.userAgent, window.location.href);
+    if (inAppInfo.isInApp) {
+      document.getElementById('inAppAuthBanner')?.classList.remove('hidden');
+      const chromeLink = document.getElementById('inAppOpenChromeLink') as HTMLAnchorElement | null;
+      const iosHint = document.getElementById('inAppIosHint');
+      if (inAppInfo.platform === 'android' && inAppInfo.chromeIntentUrl && chromeLink) {
+        chromeLink.href = inAppInfo.chromeIntentUrl;
+        chromeLink.classList.remove('hidden');
+      } else if (iosHint) {
+        iosHint.classList.remove('hidden');
+      }
+      document.getElementById('inAppCopyLinkBtn')?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showFeedback(authFeedbackEl, 'Enlace copiado. Pégalo en Chrome o Safari para entrar en 1 clic.', false);
+        } catch {
+          showFeedback(authFeedbackEl, 'Copia la dirección de arriba y ábrela en Chrome o Safari.', false);
+        }
+      });
+    }
+
+    try {
+      const searchParams = new URLSearchParams(window.location.search || '');
+      const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      const oauthErrDesc = searchParams.get('error_description') || hashParams.get('error_description');
+      const oauthErrCode = searchParams.get('error') || hashParams.get('error');
+      if (oauthErrDesc || oauthErrCode) {
+        const readable = oauthErrCode === 'access_denied'
+          ? 'Cancelaste el acceso con Google. Puedes intentarlo nuevamente o usar tu correo.'
+          : 'No se pudo completar el acceso con Google. Intenta de nuevo o usa enlace mágico por correo.';
+        showFeedback(authFeedbackEl, readable, true);
+        if (searchParams.has('error') || searchParams.has('error_description')) {
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      }
+    } catch {}
+
+    // Botón principal: Continuar con Google (Supabase OAuth)
+    const googleBtn = document.getElementById('googleSignInBtn') as HTMLButtonElement | null;
+    const googleLabel = document.getElementById('googleSignInLabel');
+    googleBtn?.addEventListener('click', async () => {
+      if (!supabase) return;
+      googleBtn.disabled = true;
+      if (googleLabel) googleLabel.textContent = 'Conectando con Google...';
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/denuncias/`,
+          queryParams: { prompt: 'select_account' },
+        },
+      });
+      if (error) {
+        googleBtn.disabled = false;
+        if (googleLabel) googleLabel.textContent = 'Continuar con Google';
+        showFeedback(authFeedbackEl, 'No se pudo iniciar con Google en este momento. Usa tu correo abajo.', true);
+      }
+    });
+
     // Tabs de acceso
     document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1144,6 +1317,7 @@ const CATEGORY_ICONS: Record<string, string> = {
         });
         btn.classList.add('bg-[var(--accent)]', 'text-white', 'shadow-sm');
         btn.classList.remove('text-[var(--ink-soft)]');
+        document.getElementById('magicSentPanel')?.classList.add('hidden');
         document.getElementById('magicAuthForm')?.classList.toggle('hidden', mode !== 'magic');
         document.getElementById('passwordAuthForm')?.classList.toggle('hidden', mode === 'magic');
       });
@@ -1162,15 +1336,47 @@ const CATEGORY_ICONS: Record<string, string> = {
       ev.preventDefault();
       if (!supabase) return;
       const email = (document.getElementById('magicEmail') as HTMLInputElement).value.trim();
+      const submitBtn = document.getElementById('magicSubmitBtn') as HTMLButtonElement | null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando enlace...';
+      }
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: { emailRedirectTo: `${window.location.origin}/denuncias/` },
       });
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar enlace mágico a mi correo →';
+      }
       if (error) {
         showFeedback(authFeedbackEl, error.message, true);
       } else {
-        showFeedback(authFeedbackEl, `Enlace enviado a ${email}. Ábrelo desde tu bandeja para entrar directo al mapa de Cuenca.`, false);
+        authFeedbackEl?.classList.add('hidden');
+        document.getElementById('magicAuthForm')?.classList.add('hidden');
+        const sentPanel = document.getElementById('magicSentPanel');
+        const sentEmailEl = document.getElementById('magicSentEmail');
+        const providerBtn = document.getElementById('openMailProviderBtn') as HTMLAnchorElement | null;
+        const providerLabel = document.getElementById('openMailProviderLabel');
+        if (sentEmailEl) sentEmailEl.textContent = email;
+        const provider = detectMailProvider(email);
+        if (provider && providerBtn && providerLabel) {
+          providerBtn.href = provider.url;
+          providerLabel.textContent = provider.name;
+          providerBtn.classList.remove('hidden');
+          providerBtn.classList.add('inline-flex');
+        } else if (providerBtn) {
+          providerBtn.classList.add('hidden');
+          providerBtn.classList.remove('inline-flex');
+        }
+        sentPanel?.classList.remove('hidden');
       }
+    });
+
+    document.getElementById('resetMagicFormBtn')?.addEventListener('click', () => {
+      document.getElementById('magicSentPanel')?.classList.add('hidden');
+      document.getElementById('magicAuthForm')?.classList.remove('hidden');
+      (document.getElementById('magicEmail') as HTMLInputElement | null)?.focus();
     });
 
     document.getElementById('passwordAuthForm')?.addEventListener('submit', async (ev) => {

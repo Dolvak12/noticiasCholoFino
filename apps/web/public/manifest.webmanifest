@@ -1,10 +1,13 @@
 {
+  "id": "/",
   "name": "Cholofino Noticias",
   "short_name": "Cholofino",
   "description": "Diario digital hiperlocal de Cuenca, Azuay y Ecuador.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["news", "local"],
   "background_color": "#f8f7f4",
   "theme_color": "#b91c1c",
   "icons": [
@@ -25,6 +28,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/pwa/screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Portada móvil de Cholofino Noticias en Cuenca"
+    },
+    {
+      "src": "/images/pwa/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Portada de escritorio de Cholofino Noticias"
     }
   ],
   "shortcuts": [
