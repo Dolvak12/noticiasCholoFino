@@ -114,7 +114,7 @@ export function hasConfiguredAiImageProvider(): boolean {
 
 export type AiVariantAngle = 'primary' | 'secondary' | 'tertiary';
 
-function buildEditorialPrompt(input: {
+export function buildEditorialPrompt(input: {
   title: string;
   category: string;
   zone?: string;
@@ -124,7 +124,11 @@ function buildEditorialPrompt(input: {
   const zoneClean = normalizeText(input.zone || 'cuenca');
 
   let scene = 'Andean colonial plazas, tiled roofs, and Tomebamba riverbanks in Cuenca Ecuador';
-  if (/(combustible|gasolin|diesel|gasolinera|estacion de servicio|desabastecimiento|petroleo|glp|tanque|ecopais|extra|super)/.test(norm)) {
+  if (/(donacion|solidaridad|accion social|ayuda humanitaria|viveres|albergue|damnificad|defensa civil)/.test(norm)) {
+    scene = 'Community volunteers organizing boxed humanitarian relief supplies, food parcels, and warm blankets inside a civic solidarity collection center in an Andean city, warm documentary editorial photography style';
+  } else if (/(resumen|jornada informativa|noticiero|emision informativa|boletin)/.test(norm)) {
+    scene = 'Editorial journalism newsroom desk overlooking a misty Andean morning skyline in Cuenca Ecuador, broadcast microphone and warm daylight';
+  } else if (/(combustible|gasolin|diesel|gasolinera|estacion de servicio|desabastecimiento|petroleo|glp|tanque|ecopais|extra|super)/.test(norm)) {
     scene = 'Service gas station fuel dispensers and waiting vehicles along an Andean city avenue in Cuenca Ecuador under overcast daylight, clean editorial documentary illustration';
   } else if (/(aplicacion|app\b|smartphone|celular|plataforma digital|software|visor)/.test(norm)) {
     scene = 'Close-up editorial illustration of a hand holding a modern smartphone glowing softly over an evening Andean city silhouette in Cuenca Ecuador, clean modern journalism visual metaphor';

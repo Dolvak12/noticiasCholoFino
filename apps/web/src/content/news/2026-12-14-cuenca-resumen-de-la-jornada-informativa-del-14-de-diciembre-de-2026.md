@@ -11,8 +11,8 @@ author: Redacción Cholofino
 sourceName: Unsión TV Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=RGlCJSUM44E&t=0s
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-cover-sm.webp
+coverImage: /images/cuenca-bank/catedral-nueva-cuenca.jpg
+coverImageSm: /images/cuenca-bank/catedral-nueva-cuenca.jpg
 fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-fb.jpg
 storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-story.jpg
 keyPoints:
@@ -28,7 +28,7 @@ factBox:
     value: 14 de diciembre de 2026
 citizenImpact: Se recomienda a los ciudadanos estar atentos a las actualizaciones de los medios locales y canales oficiales para conocer cualquier novedad que pueda afectar la movilidad o los servicios públicos en el cantón.
 youtubeVideoId: RGlCJSUM44E
-imageCredit: "Placa editorial Cholofino · Fuente informativa: Unsión TV Cuenca (YouTube)"
+imageCredit: "Catedral de la Inmaculada Concepción, Centro Histórico de Cuenca · Archivo Cholofino Noticias"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026.mp3
 tags:
   - cuenca

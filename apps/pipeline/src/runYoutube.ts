@@ -1,6 +1,26 @@
 import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+export function isGenericYoutubeLivestreamWrapper(title: string, summary = ''): boolean {
+  const norm = `${title} ${summary}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (/^cuenca:\s*resumen\s+de\s+la\s+jornada\s+informativa/.test(norm)) {
+    return true;
+  }
+  return (
+    /(resumen\s+de\s+la\s+jornada\s+informativa|emision\s+informativa\s+de\s+la\s+fecha)/.test(
+      norm
+    ) &&
+    /(acontecimientos\s+mas\s+relevantes|resumen\s+de\s+noticias\s+locales|actualidad\s+del\s+austro)/.test(
+      norm
+    )
+  );
+}
 import { z } from 'zod';
 import {
   CATEGORY_LABELS,
@@ -187,6 +207,11 @@ Redacta el JSON completo incluyendo "videoChapters".`;
   ]);
 
   const parsed = YoutubeArticleSchema.parse(JSON.parse(rawJson));
+  if (isGenericYoutubeLivestreamWrapper(parsed.title, parsed.summary)) {
+    throw new Error(
+      `Nota de YouTube rechazada por título o resumen genérico de transmisión: ${parsed.title}`
+    );
+  }
   const rawCompat = {
     sourceId: target.channelId,
     sourceName: target.channelName,
@@ -425,7 +450,13 @@ Redacta el JSON completo incluyendo "videoChapters".`;
   console.log(`✅ Nota audiovisual YouTube publicada: ${mdPath}`);
 }
 
-main().catch((err) => {
-  console.error('Error en radar YouTube:', err);
-  process.exit(1);
-});
+const isMainEntry =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (isMainEntry) {
+  main().catch((err) => {
+    console.error('Error en radar YouTube:', err);
+    process.exit(1);
+  });
+}

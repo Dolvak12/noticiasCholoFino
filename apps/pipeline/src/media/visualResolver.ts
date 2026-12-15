@@ -1551,6 +1551,60 @@ export async function resolveVisualsForArticle(input: {
       : `Mapa sectorial: ${locationLabel || input.zone || 'Cuenca'} (${mapAttrLabel}) · Fuente: ${input.sourceName}`;
   }
 
+  // 5c-pre. Antes de generar placa azul marina sin fotografía, reutilizar banco fotográfico local verificado de Cuenca si existe en disco
+  if (!hasRealPrimary && !safeIncidentMode) {
+    const bankDir = resolve(input.webPublicDir, 'images/cuenca-bank');
+    if (existsSync(bankDir)) {
+      const bankFiles = readdirSync(bankDir)
+        .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+        .sort();
+      if (bankFiles.length > 0) {
+        const startIdx =
+          createHash('sha1').update(input.slug || input.title).digest().readUInt32BE(0) %
+          bankFiles.length;
+        let chosenPath: string | null = null;
+        let chosenFile: string | null = null;
+        let chosenHash: string | undefined;
+
+        for (let offset = 0; offset < bankFiles.length; offset++) {
+          const fname = bankFiles[(startIdx + offset) % bankFiles.length];
+          const bankKey = `cuenca-bank:${fname.replace(/\.[^.]+$/, '')}`;
+          if (usedSet.has(fname) || usedSet.has(bankKey)) continue;
+          const full = resolve(bankDir, fname);
+          const formatted = await formatEditorialCoverBuffer(readFileSync(full), false);
+          const dhash = await computeImageDHash(formatted);
+          if (!isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 10)) {
+            writeFileSync(targetCover, formatted);
+            chosenPath = full;
+            chosenFile = fname;
+            chosenHash = dhash;
+            break;
+          }
+        }
+
+        if (!chosenPath) {
+          const fname = bankFiles[startIdx];
+          const full = resolve(bankDir, fname);
+          const formatted = await formatEditorialCoverBuffer(readFileSync(full), false);
+          writeFileSync(targetCover, formatted);
+          chosenPath = full;
+          chosenFile = fname;
+        }
+
+        primaryPhotoPath = targetCover;
+        hasRealPrimary = true;
+        primaryIsTextPlate = false;
+        credit = `Cuenca y Azuay · Archivo fotográfico Cholofino · Fuente: ${input.sourceName}`;
+        if (chosenFile) {
+          const key = `cuenca-bank:${chosenFile.replace(/\.[^.]+$/, '')}`;
+          usedSet.add(key);
+          if (chosenHash) existingCoverIndex.dhashes.add(chosenHash);
+          newlyUsedEntries.push({ key, ...(chosenHash ? { dhash: chosenHash } : {}) });
+        }
+      }
+    }
+  }
+
   if (!hasRealPrimary) {
     await generateUniqueEditorialCover({
       outPath: targetCover,
