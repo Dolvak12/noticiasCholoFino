@@ -3,28 +3,31 @@
   "name": "Cholofino Noticias",
   "short_name": "Cholofino",
   "description": "Diario digital hiperlocal de Cuenca, Azuay y Ecuador.",
-  "start_url": "/",
+  "lang": "es-EC",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "categories": ["news", "local"],
-  "background_color": "#f8f7f4",
-  "theme_color": "#b91c1c",
+  "background_color": "#040C1B",
+  "theme_color": "#040C1B",
   "icons": [
     {
-      "src": "/images/cholofino-logo-192.png?v=2",
+      "src": "/images/cholofino-logo-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/cholofino-logo-512.png?v=2",
+      "src": "/images/cholofino-logo-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/cholofino-logo-512.png?v=2",
+      "src": "/images/pwa/cholofino-logo-maskable-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -32,14 +35,14 @@
   ],
   "screenshots": [
     {
-      "src": "/images/pwa/screenshot-mobile.png?v=2",
+      "src": "/images/pwa/screenshot-mobile.png?v=3",
       "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Portada móvil de Cholofino Noticias en Cuenca"
     },
     {
-      "src": "/images/pwa/screenshot-desktop.png?v=2",
+      "src": "/images/pwa/screenshot-desktop.png?v=3",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
@@ -47,10 +50,62 @@
     }
   ],
   "shortcuts": [
-    { "name": "Denuncias Cuenca", "url": "/denuncias/" },
-    { "name": "Cuenca Hoy", "url": "/cuenca-hoy/" },
-    { "name": "Resumen en Audio", "url": "/resumen-diario/" },
-    { "name": "Videos", "url": "/videos/" },
-    { "name": "Actualidad", "url": "/actualidad/" }
+    {
+      "name": "Denuncias Cuenca",
+      "short_name": "Denuncias",
+      "description": "Reporta y mira alertas ciudadanas en Cuenca",
+      "url": "/denuncias/",
+      "icons": [
+        { "src": "/images/pwa/shortcut-denuncias-96.png?v=3", "sizes": "96x96", "type": "image/png" },
+        { "src": "/images/pwa/shortcut-denuncias-192.png?v=3", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "Cuenca Hoy",
+      "short_name": "Cuenca Hoy",
+      "description": "Cobertura en vivo de Cuenca y Azuay",
+      "url": "/cuenca-hoy/",
+      "icons": [
+        { "src": "/images/pwa/shortcut-cuenca-96.png?v=3", "sizes": "96x96", "type": "image/png" },
+        { "src": "/images/pwa/shortcut-cuenca-192.png?v=3", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "Resumen en Audio",
+      "short_name": "Audio",
+      "description": "Escucha el resumen informativo del día",
+      "url": "/resumen-diario/",
+      "icons": [
+        { "src": "/images/pwa/shortcut-audio-96.png?v=3", "sizes": "96x96", "type": "image/png" },
+        { "src": "/images/pwa/shortcut-audio-192.png?v=3", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "Videos",
+      "short_name": "Videos",
+      "description": "Reels y coberturas en video del Austro",
+      "url": "/videos/",
+      "icons": [
+        { "src": "/images/pwa/shortcut-videos-96.png?v=3", "sizes": "96x96", "type": "image/png" },
+        { "src": "/images/pwa/shortcut-videos-192.png?v=3", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "Actualidad",
+      "short_name": "Actualidad",
+      "description": "Últimas noticias de Cuenca y Ecuador",
+      "url": "/actualidad/",
+      "icons": [
+        { "src": "/images/pwa/shortcut-actualidad-96.png?v=3", "sizes": "96x96", "type": "image/png" },
+        { "src": "/images/pwa/shortcut-actualidad-192.png?v=3", "sizes": "192x192", "type": "image/png" }
+      ]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://cholofino.com/manifest.webmanifest"
+    }
   ]
 }

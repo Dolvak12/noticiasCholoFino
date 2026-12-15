@@ -1,5 +1,11 @@
-const CACHE_NAME = 'cholofino-v5';
-const OFFLINE_FALLBACKS = ['/', '/denuncias/', '/cuenca-hoy/', '/guias/'];
+const CACHE_NAME = 'cholofino-v6';
+const OFFLINE_FALLBACKS = ['/', '/denuncias/', '/cuenca-hoy/', '/resumen-diario/', '/videos/', '/guias/'];
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -27,7 +33,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname === '/manifest.webmanifest') return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
