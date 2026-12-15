@@ -20,6 +20,7 @@ export interface OpenAICompatibleOptions {
 export const DEFAULT_LLM_FALLBACK_ORDER = [
   'gemini',
   'groq',
+  'nvidia',
   'cerebras',
   'mistral',
   'openrouter',
@@ -31,6 +32,45 @@ export const DEFAULT_LLM_FALLBACK_ORDER = [
 ] as const;
 
 export type LLMProviderSlotId = (typeof DEFAULT_LLM_FALLBACK_ORDER)[number];
+
+/**
+ * Classifies an LLM API error message to determine whether a provider/model should enter
+ * immediate cooldown (fatal auth/billing, hard daily quota, missing model) or wait for
+ * consecutive transient failures (temporary 429 rate limits, 5xx/timeouts).
+ */
+export function classifyProviderErrorCooldownMs(errorMessage: string): {
+  cooldownMs: number;
+  immediate: boolean;
+} {
+  const msg = String(errorMessage || '');
+  if (
+    /\b(?:HTTP\s*)?(?:401|402)\b/i.test(msg) ||
+    /billing_no_api_budget|insufficient_balance|invalid_api_key|unauthorized|no\s+api\s+budget/i.test(
+      msg
+    ) ||
+    (/\b(?:HTTP\s*)?403\b/i.test(msg) && !/rate|limit|temporar|timeout|1010|cloudflare/i.test(msg))
+  ) {
+    return { cooldownMs: 60 * 60 * 1000, immediate: true };
+  }
+  if (
+    /exceeded your current quota|daily free allocation|quota_exceeded|free allocation of 10,?000 neurons/i.test(
+      msg
+    ) ||
+    (/\b(?:HTTP\s*)?429\b/i.test(msg) && /billing details/i.test(msg))
+  ) {
+    return { cooldownMs: 15 * 60 * 1000, immediate: true };
+  }
+  if (
+    /\b(?:HTTP\s*)?404\b/i.test(msg) ||
+    /model_not_found|no longer available|does not exist/i.test(msg)
+  ) {
+    return { cooldownMs: 60 * 60 * 1000, immediate: true };
+  }
+  if (/\b(?:HTTP\s*)?429\b|rate[\s_-]*limit|too many requests/i.test(msg)) {
+    return { cooldownMs: 3 * 60 * 1000, immediate: false };
+  }
+  return { cooldownMs: 90 * 1000, immediate: false };
+}
 
 /**
  * Ensures the literal word "json" exists in the chat payload so strict APIs
@@ -93,6 +133,8 @@ export class OllamaProvider implements LLMProvider {
 
 export class GeminiProvider implements LLMProvider {
   readonly name = 'gemini';
+  private readonly modelCooldownUntil = new Map<string, number>();
+
   constructor(
     private readonly apiKey = process.env.GEMINI_API_KEY || '',
     private readonly model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
@@ -106,10 +148,20 @@ export class GeminiProvider implements LLMProvider {
     const candidateModels = Array.from(
       new Set([this.model, 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest'])
     );
+    const now = Date.now();
+    const activeModels = candidateModels.filter(
+      (m) => (this.modelCooldownUntil.get(m) ?? 0) <= now
+    );
+    const orderedModels =
+      activeModels.length > 0
+        ? activeModels
+        : [...candidateModels].sort(
+            (a, b) => (this.modelCooldownUntil.get(a) ?? 0) - (this.modelCooldownUntil.get(b) ?? 0)
+          );
     const retryStatuses = new Set([429, 500, 502, 503, 504]);
     let lastError = 'Sin respuesta de Gemini';
 
-    for (const modelName of candidateModels) {
+    for (const modelName of orderedModels) {
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
         modelName
       )}:generateContent?key=${encodeURIComponent(this.apiKey)}`;
@@ -123,9 +175,17 @@ export class GeminiProvider implements LLMProvider {
           body: JSON.stringify(buildPayload()),
         });
 
-        if (res.ok) return res;
+        if (res.ok) {
+          this.modelCooldownUntil.delete(modelName);
+          return res;
+        }
         lastError = `Gemini (${modelName}) error HTTP ${res.status}: ${await res.text()}`;
 
+        const { cooldownMs, immediate } = classifyProviderErrorCooldownMs(lastError);
+        if (immediate) {
+          this.modelCooldownUntil.set(modelName, Date.now() + cooldownMs);
+          break;
+        }
         if (res.status === 404 || res.status === 400) break;
         if (!retryStatuses.has(res.status) || attempt === waits.length) break;
         await new Promise((r) => setTimeout(r, waits[attempt]));
@@ -461,7 +521,7 @@ function parseFallbackOrder(): LLMProviderSlotId[] {
 
 /**
  * Router multi-IA con respaldo automático en cadena (por defecto gratis primero):
- * Gemini -> Groq -> Cerebras -> Mistral -> OpenRouter -> DeepSeek V4.1 (deepseek-flash)
+ * Gemini -> Groq -> NVIDIA NIM -> Cerebras -> Mistral -> OpenRouter -> DeepSeek V4.1 (deepseek-flash)
  * -> Cloudflare Workers AI -> Hugging Face Router -> OpenAI-compatible -> Ollama local.
  */
 export class FallbackLLMProvider implements LLMProvider {
@@ -470,11 +530,14 @@ export class FallbackLLMProvider implements LLMProvider {
   private readonly routedProviders: RoutedProviderEntry[] = [];
   private readonly visionFallbacks: Array<{ label: string; provider: LLMProvider }> = [];
   private readonly localOllama: OllamaProvider;
+  private readonly providerCooldownUntil = new Map<string, number>();
+  private readonly consecutiveFailures = new Map<string, number>();
 
   constructor() {
     this.primaryGemini = process.env.GEMINI_API_KEY?.trim() ? new GeminiProvider() : null;
 
     const groqKey = process.env.GROQ_API_KEY?.trim();
+    const nvidiaKey = process.env.NVIDIA_API_KEY?.trim();
     const cerebrasKey = process.env.CEREBRAS_API_KEY?.trim();
     const mistralKey = process.env.MISTRAL_API_KEY?.trim();
     const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
@@ -499,7 +562,7 @@ export class FallbackLLMProvider implements LLMProvider {
     if (groqKey) {
       const groqPrimary = process.env.GROQ_MODEL?.trim() || 'qwen/qwen3.8-27b';
       const groqModels = Array.from(
-        new Set([groqPrimary, 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile'])
+        new Set([groqPrimary, 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'])
       );
       bySlot.set(
         'groq',
@@ -513,6 +576,39 @@ export class FallbackLLMProvider implements LLMProvider {
             { label: `Groq (${model})`, timeoutMs: 24000 }
           ),
         }))
+      );
+    }
+
+    let nvidiaVisionProvider: OpenAICompatibleProvider | null = null;
+    if (nvidiaKey) {
+      const nvidiaPrimary = process.env.NVIDIA_MODEL?.trim() || 'qwen/qwen4-35b-a3b';
+      const nvidiaModels = Array.from(
+        new Set([nvidiaPrimary, 'nvidia/nemotron-3.5-lightning-30b-a3b'])
+      );
+      bySlot.set(
+        'nvidia',
+        nvidiaModels.map((model) => ({
+          slot: 'nvidia',
+          label: `NVIDIA NIM (${model})`,
+          provider: new OpenAICompatibleProvider(
+            'https://integrate.api.nvidia.com/v1',
+            nvidiaKey,
+            model,
+            { label: `NVIDIA NIM (${model})`, timeoutMs: 26000 }
+          ),
+        }))
+      );
+      const nvidiaVisionModel =
+        process.env.NVIDIA_VISION_MODEL?.trim() || 'nvidia/nemotron-3.5-super-vl-120b-a12b';
+      nvidiaVisionProvider = new OpenAICompatibleProvider(
+        'https://integrate.api.nvidia.com/v1',
+        nvidiaKey,
+        nvidiaVisionModel,
+        {
+          label: `NVIDIA NIM Vision (${nvidiaVisionModel})`,
+          supportsVision: true,
+          timeoutMs: 24000,
+        }
       );
     }
 
@@ -554,8 +650,8 @@ export class FallbackLLMProvider implements LLMProvider {
     }
 
     if (openRouterKey) {
-      const orPrimary = process.env.OPENROUTER_MODEL?.trim() || 'qwen/qwen3.5-27b';
-      const orFreeFallback = 'meta-llama/llama-3.3-70b-instruct:free';
+      const orPrimary = process.env.OPENROUTER_MODEL?.trim() || 'openrouter/free';
+      const orFreeFallback = 'openrouter/free';
       const orModels = Array.from(new Set([orPrimary, orFreeFallback]));
       const orHeaders = {
         'HTTP-Referer': process.env.SITE_URL || 'https://cholofino.com',
@@ -633,6 +729,12 @@ export class FallbackLLMProvider implements LLMProvider {
     if (cfProvider) {
       this.visionFallbacks.push({ label: 'Cloudflare Vision', provider: cfProvider });
     }
+    if (nvidiaVisionProvider) {
+      this.visionFallbacks.push({
+        label: nvidiaVisionProvider.name,
+        provider: nvidiaVisionProvider,
+      });
+    }
     if (mistralVisionProvider) {
       this.visionFallbacks.push({ label: mistralVisionProvider.name, provider: mistralVisionProvider });
     }
@@ -654,6 +756,15 @@ export class FallbackLLMProvider implements LLMProvider {
     return this.routedProviders.map((entry) => entry.label);
   }
 
+  getCooldownState(): Record<string, number> {
+    const now = Date.now();
+    const out: Record<string, number> = {};
+    for (const [label, until] of this.providerCooldownUntil.entries()) {
+      if (until > now) out[label] = until;
+    }
+    return out;
+  }
+
   private async isOllamaReachable(): Promise<boolean> {
     try {
       const base = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace(/\/$/, '');
@@ -666,16 +777,49 @@ export class FallbackLLMProvider implements LLMProvider {
 
   async generateJson(messages: ChatMessage[]): Promise<string> {
     const errors: string[] = [];
+    const now = Date.now();
+    const active: RoutedProviderEntry[] = [];
+    const cooled: RoutedProviderEntry[] = [];
 
-    for (let idx = 0; idx < this.routedProviders.length; idx += 1) {
-      const entry = this.routedProviders[idx]!;
+    for (const entry of this.routedProviders) {
+      if ((this.providerCooldownUntil.get(entry.label) ?? 0) > now) {
+        cooled.push(entry);
+      } else {
+        active.push(entry);
+      }
+    }
+
+    const orderedCandidates =
+      active.length > 0
+        ? active
+        : [...cooled].sort(
+            (a, b) =>
+              (this.providerCooldownUntil.get(a.label) ?? 0) -
+              (this.providerCooldownUntil.get(b.label) ?? 0)
+          );
+
+    for (let idx = 0; idx < orderedCandidates.length; idx += 1) {
+      const entry = orderedCandidates[idx]!;
       try {
-        if (idx > 0) {
+        if (idx > 0 || active.length === 0) {
           console.warn(`[LLM Router] Activando respaldo ${entry.label}...`);
         }
-        return await entry.provider.generateJson(messages);
+        const result = await entry.provider.generateJson(messages);
+        this.consecutiveFailures.delete(entry.label);
+        this.providerCooldownUntil.delete(entry.label);
+        return result;
       } catch (err) {
-        errors.push(`${entry.label}: ${(err as Error).message}`);
+        const msg = (err as Error).message || String(err);
+        errors.push(`${entry.label}: ${msg}`);
+        const { cooldownMs, immediate } = classifyProviderErrorCooldownMs(msg);
+        const streak = (this.consecutiveFailures.get(entry.label) ?? 0) + 1;
+        this.consecutiveFailures.set(entry.label, streak);
+        if (immediate || streak >= 2) {
+          this.providerCooldownUntil.set(entry.label, Date.now() + cooldownMs);
+          console.warn(
+            `[LLM Router] Cooldown ${Math.round(cooldownMs / 1000)}s para ${entry.label}`
+          );
+        }
       }
     }
 
@@ -731,6 +875,15 @@ export function createLLMProvider(override?: string): LLMProvider {
       process.env.MISTRAL_API_KEY?.trim() || '',
       mModel,
       { label: `Mistral (${mModel})`, supportsVision: true }
+    );
+  }
+  if (mode === 'nvidia') {
+    const nvModel = process.env.NVIDIA_MODEL?.trim() || 'qwen/qwen4-35b-a3b';
+    return new OpenAICompatibleProvider(
+      'https://integrate.api.nvidia.com/v1',
+      process.env.NVIDIA_API_KEY?.trim() || '',
+      nvModel,
+      { label: `NVIDIA NIM (${nvModel})` }
     );
   }
   if (mode === 'cerebras') {
