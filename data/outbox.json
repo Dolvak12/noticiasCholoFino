@@ -1710,14 +1710,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his-story.jpg",
     "id": "2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-15T13:28:10.665Z",
-    "updatedAt": "2026-12-15T13:51:08.967Z",
-    "lastError": "cooldown-local-0m",
+    "updatedAt": "2026-12-15T14:16:48.853Z",
     "postId": "2271067257178327",
     "videoUrl": "https://www.facebook.com/reel/2271067257178327/",
-    "commentId": "2271067257178327_1040933952387933"
+    "commentId": "2271067257178327_1040933952387933",
+    "storyId": "1717020293121040"
   },
   {
     "slug": "2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue",
@@ -1744,7 +1744,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T13:50:55.547Z",
-    "updatedAt": "2026-12-15T13:50:55.547Z"
+    "updatedAt": "2026-12-15T14:16:49.128Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo",
@@ -1770,6 +1771,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T14:13:27.599Z"
+    "updatedAt": "2026-12-15T14:16:49.245Z",
+    "lastError": "cooldown-local-0m"
   }
 ]
