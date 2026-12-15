@@ -53,6 +53,104 @@ export function hasCloudflareVisionConfig(): boolean {
 }
 
 /**
+ * Returns true when Mistral or DeepSeek V4.1 (`deepseek-flash`) vision fallback is configured.
+ */
+export function hasSecondaryOpenAiVisionConfig(): boolean {
+  const hasMistral = Boolean(process.env.MISTRAL_API_KEY?.trim());
+  const dsKey = process.env.DEEPSEEK_API_KEY?.trim();
+  const dsModel = process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash';
+  const hasDeepSeekVision = Boolean(dsKey && !/v4-pro/i.test(dsModel));
+  return hasMistral || hasDeepSeekVision;
+}
+
+/**
+ * Queries OpenAI-compatible multimodal fallbacks (Mistral free tier -> DeepSeek V4.1 Flash)
+ * when both Gemini Vision and Cloudflare Vision are unavailable.
+ */
+export async function callSecondaryVisionQa(
+  imgBuf: Buffer,
+  prompt: string,
+  maxTokens = 48
+): Promise<{ text: string; model: string } | null> {
+  const dataUri = `data:image/jpeg;base64,${imgBuf.toString('base64')}`;
+  const candidates: Array<{ name: string; url: string; key: string; model: string }> = [];
+
+  const mistralKey = process.env.MISTRAL_API_KEY?.trim();
+  if (mistralKey) {
+    const model = process.env.MISTRAL_MODEL?.trim() || 'mistral-small-latest';
+    candidates.push({
+      name: `mistral:${model}`,
+      url: 'https://api.mistral.ai/v1/chat/completions',
+      key: mistralKey,
+      model,
+    });
+  }
+
+  const dsKey = process.env.DEEPSEEK_API_KEY?.trim();
+  const dsModel = process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash';
+  if (dsKey && !/v4-pro/i.test(dsModel)) {
+    const base = (process.env.DEEPSEEK_BASE_URL?.trim() || 'https://api.deepseek.com/v1').replace(
+      /\/$/,
+      ''
+    );
+    candidates.push({
+      name: `deepseek:${dsModel}`,
+      url: `${base}/chat/completions`,
+      key: dsKey,
+      model: dsModel,
+    });
+  }
+
+  for (const cand of candidates) {
+    try {
+      const res = await fetch(cand.url, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cand.key}`,
+          'Content-Type': 'application/json',
+        },
+        signal: AbortSignal.timeout(10000),
+        body: JSON.stringify({
+          model: cand.model,
+          messages: [
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: prompt },
+                { type: 'image_url', image_url: { url: dataUri } },
+              ],
+            },
+          ],
+          max_tokens: maxTokens,
+          temperature: 0,
+        }),
+      });
+      if (!res.ok) {
+        console.warn(`[VisionQA] ${cand.name} HTTP ${res.status}`);
+        continue;
+      }
+      const json = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string | Array<{ type?: string; text?: string }> } }>;
+      };
+      const raw = json.choices?.[0]?.message?.content;
+      const text = (
+        typeof raw === 'string'
+          ? raw
+          : Array.isArray(raw)
+            ? raw.map((p) => p?.text || '').join(' ')
+            : ''
+      )
+        .replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, '')
+        .trim();
+      if (text) return { text, model: cand.name };
+    } catch (err) {
+      console.warn(`[VisionQA] Error en ${cand.name}: ${(err as Error).message || String(err)}`);
+    }
+  }
+  return null;
+}
+
+/**
  * Queries Cloudflare Workers AI vision models as automatic fallback when Gemini Vision hits quota or outage.
  */
 export async function callCloudflareVisionQa(
@@ -176,7 +274,8 @@ export async function verifyImageRelevanceWithVision(
 ): Promise<VisionQaResult> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const hasCf = hasCloudflareVisionConfig();
-  if (!apiKey && !hasCf) {
+  const hasSecondaryVision = hasSecondaryOpenAiVisionConfig();
+  if (!apiKey && !hasCf && !hasSecondaryVision) {
     return { ok: true, reason: 'no_api_key_offline' };
   }
 
@@ -267,6 +366,20 @@ export async function verifyImageRelevanceWithVision(
     }
   }
 
+  if (hasSecondaryVision) {
+    console.warn(`[VisionQA] Activando respaldo Mistral/DeepSeek Vision para "${input.title.slice(0, 60)}"`);
+    const sec = await callSecondaryVisionQa(thumb, prompt, 32);
+    if (sec) {
+      if (/^NO\b/i.test(sec.text)) {
+        console.log(`[VisionQA] Rechazada (${sec.model}) para "${input.title}": ${sec.text}`);
+        return { ok: false, reason: sec.text, model: sec.model };
+      }
+      if (/^S[IÍ]\b/i.test(sec.text)) {
+        return { ok: true, model: sec.model };
+      }
+    }
+  }
+
   if (input.mode === 'stock' || input.mode === 'portrait') {
     console.warn(`[VisionQA] Modelos no disponibles para auditar ${input.mode}; rechazando (fail-closed) para "${input.title}"`);
     return { ok: false, reason: 'vision_unavailable' };
@@ -338,7 +451,8 @@ export async function auditRenderedVideoContactSheet(input: {
 }): Promise<RenderedVideoQaResult> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   const hasCf = hasCloudflareVisionConfig();
-  if (!apiKey && !hasCf) {
+  const hasSecondaryVision = hasSecondaryOpenAiVisionConfig();
+  if (!apiKey && !hasCf && !hasSecondaryVision) {
     return { ok: true, skipped: true, reason: 'no_api_key_offline' };
   }
   if (!existsSync(input.mp4Path)) {
@@ -481,6 +595,15 @@ export async function auditRenderedVideoContactSheet(input: {
     const cf = await callCloudflareVisionQa(contactSheetBuf, prompt, 48);
     if (cf) {
       const parsed = parseVideoQaVerdict(cf.text, `cloudflare:${cf.model}`);
+      if (parsed) return parsed;
+    }
+  }
+
+  if (hasSecondaryVision) {
+    console.warn(`[VideoQA] Activando respaldo Mistral/DeepSeek Vision para "${input.title.slice(0, 60)}"`);
+    const sec = await callSecondaryVisionQa(contactSheetBuf, prompt, 48);
+    if (sec) {
+      const parsed = parseVideoQaVerdict(sec.text, sec.model);
       if (parsed) return parsed;
     }
   }

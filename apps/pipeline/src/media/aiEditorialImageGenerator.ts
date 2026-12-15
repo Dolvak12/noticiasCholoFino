@@ -309,6 +309,111 @@ async function tryGeminiImageGeneration(prompt: string): Promise<Buffer | null> 
   }
 }
 
+async function generateShortEditorialPromptText(
+  userMsg: string,
+  temperature: number
+): Promise<string | null> {
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (geminiKey) {
+    try {
+      const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(6500),
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+            generationConfig: { temperature, maxOutputTokens: 140 },
+          }),
+        }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const text = json.candidates?.[0]?.content?.parts?.[0]?.text
+          ?.replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (text && text.length >= 25) return text;
+      }
+    } catch {
+      // Continuar a respaldos OpenAI-compatible
+    }
+  }
+
+  const openAiFallbacks: Array<{ url: string; key: string; model: string }> = [];
+  if (process.env.GROQ_API_KEY?.trim()) {
+    openAiFallbacks.push({
+      url: 'https://api.groq.com/openai/v1/chat/completions',
+      key: process.env.GROQ_API_KEY.trim(),
+      model: 'llama-3.1-8b-instant',
+    });
+  }
+  if (process.env.CEREBRAS_API_KEY?.trim()) {
+    openAiFallbacks.push({
+      url: 'https://api.cerebras.ai/v1/chat/completions',
+      key: process.env.CEREBRAS_API_KEY.trim(),
+      model: process.env.CEREBRAS_MODEL?.trim() || 'qwen-3.8-27b',
+    });
+  }
+  if (process.env.MISTRAL_API_KEY?.trim()) {
+    openAiFallbacks.push({
+      url: 'https://api.mistral.ai/v1/chat/completions',
+      key: process.env.MISTRAL_API_KEY.trim(),
+      model: process.env.MISTRAL_MODEL?.trim() || 'mistral-small-latest',
+    });
+  }
+  if (process.env.DEEPSEEK_API_KEY?.trim()) {
+    const base = (process.env.DEEPSEEK_BASE_URL?.trim() || 'https://api.deepseek.com/v1').replace(
+      /\/$/,
+      ''
+    );
+    openAiFallbacks.push({
+      url: `${base}/chat/completions`,
+      key: process.env.DEEPSEEK_API_KEY.trim(),
+      model: process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash',
+    });
+  }
+
+  for (const fb of openAiFallbacks) {
+    try {
+      const res = await fetch(fb.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${fb.key}`,
+        },
+        signal: AbortSignal.timeout(6500),
+        body: JSON.stringify({
+          model: fb.model,
+          messages: [{ role: 'user', content: userMsg }],
+          temperature,
+          max_tokens: 140,
+        }),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          choices?: Array<{ message?: { content?: string } }>;
+        };
+        const text = json.choices?.[0]?.message?.content
+          ?.replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (text && text.length >= 25) return text;
+      }
+    } catch {
+      // Continuar al siguiente respaldo
+    }
+  }
+
+  return null;
+}
+
 async function buildDynamicEditorialPrompt(input: {
   title: string;
   summary?: string;
@@ -332,68 +437,9 @@ Camera framing: ${angleCue}
 
 Write a 35-50 word English image generation prompt describing a realistic/illustrative Andean Ecuador editorial visual metaphor with warm natural lighting (no dark blue or teal-petrol color cast) that specifically represents this news topic (avoiding generic unrelated streets). Output ONLY the prompt text.`;
 
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const groqKey = process.env.GROQ_API_KEY?.trim();
-
-  if (geminiKey) {
-    try {
-      const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-          model
-        )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(7000),
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-            generationConfig: { temperature: 0.45, maxOutputTokens: 140 },
-          }),
-        }
-      );
-      if (res.ok) {
-        const json = (await res.json()) as {
-          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-        };
-        const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\s+/g, ' ').trim();
-        if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Natural warm lighting, no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
-        }
-      }
-    } catch {
-      // Fallback limpio abajo
-    }
-  }
-
-  if (groqKey) {
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${groqKey}`,
-        },
-        signal: AbortSignal.timeout(7000),
-        body: JSON.stringify({
-          model: 'llama-3.1-8b-instant',
-          messages: [{ role: 'user', content: userMsg }],
-          temperature: 0.45,
-          max_tokens: 140,
-        }),
-      });
-      if (res.ok) {
-        const json = (await res.json()) as {
-          choices?: Array<{ message?: { content?: string } }>;
-        };
-        const text = json.choices?.[0]?.message?.content?.replace(/\s+/g, ' ').trim();
-        if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Natural warm lighting, no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
-        }
-      }
-    } catch {
-      // Fallback limpio abajo
-    }
+  const dynamicText = await generateShortEditorialPromptText(userMsg, 0.45);
+  if (dynamicText) {
+    return `${dynamicText.slice(0, 320)}. Natural warm lighting, no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
   }
 
   return buildEditorialPrompt(input);
@@ -565,8 +611,6 @@ async function buildDynamicIncidentPrompt(input: {
     `${spec.promptScene}, warm charcoal obsidian, terracotta, stone ivory, and crimson-amber editorial press palette, high-contrast simplified shapes, strictly no dark blue, no navy, no teal-petrol tint, ` +
     `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no shopfront signs, no building lettering, no misspelled words, no numbers, no logos, clean horizontal 16:9 diorama.`;
 
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const groqKey = process.env.GROQ_API_KEY?.trim();
   const userMsg = `Archetype: ${input.archetype}
 Headline: ${input.title}
 Location: ${input.locationLabel || 'Cuenca, Ecuador'}
@@ -576,65 +620,9 @@ Base: ${spec.promptScene}
 Constraints: strictly no dark blue, no navy, no teal-petrol tint, zero blood, zero weapons in close-up, zero fire flames in close-up, zero recognizable faces, strictly zero text, zero store signs, zero painted words on facades, zero numbers/logos.
 Output ONLY a concise 35-50 word English prompt.`;
 
-  if (geminiKey) {
-    try {
-      const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-          model
-        )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(6500),
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-            generationConfig: { temperature: 0.35, maxOutputTokens: 140 },
-          }),
-        }
-      );
-      if (res.ok) {
-        const json = (await res.json()) as {
-          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-        };
-        const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\s+/g, ' ').trim();
-        if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
-        }
-      }
-    } catch {
-      // Fallback limpio al prompt del arquetipo
-    }
-  }
-
-  if (groqKey) {
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${groqKey}`,
-        },
-        signal: AbortSignal.timeout(6500),
-        body: JSON.stringify({
-          model: 'llama-3.1-8b-instant',
-          messages: [{ role: 'user', content: userMsg }],
-          temperature: 0.35,
-          max_tokens: 140,
-        }),
-      });
-      if (res.ok) {
-        const json = (await res.json()) as {
-          choices?: Array<{ message?: { content?: string } }>;
-        };
-        const text = json.choices?.[0]?.message?.content?.replace(/\s+/g, ' ').trim();
-        if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
-        }
-      }
-    } catch {
-      // Fallback limpio al prompt del arquetipo
-    }
+  const dynamicText = await generateShortEditorialPromptText(userMsg, 0.35);
+  if (dynamicText) {
+    return `${dynamicText.slice(0, 320)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
   }
 
   return basePrompt;
