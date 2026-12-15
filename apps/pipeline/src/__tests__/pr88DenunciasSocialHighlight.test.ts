@@ -45,6 +45,8 @@ describe('PR #88 · Denuncias destaca estilo red social silenciosa en web y móv
     assert.ok(src.includes('data-focus-login'));
     assert.ok(src.includes('/images/cuenca-bank/parque-calderon-cuenca.jpg'));
     assert.ok(src.includes('Entra y mira lo que pasa en tu barrio'));
+    assert.ok(src.includes('order-2 lg:order-1 lg:col-span-7 min-w-0'));
+    assert.ok(src.includes('order-1 lg:order-2 lg:col-span-5 min-w-0'));
     assert.ok(src.includes('Evita incluir números de teléfono o cédulas'));
   });
 });
