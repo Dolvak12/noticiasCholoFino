@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad/",
-    "mode": "video",
-    "title": "UTPL destaca con Safety Ads: la iniciativa publicitaria que financia seguridad en playas del país",
-    "caption": "🏆 La Universidad Técnica Particular de Loja se convirtió en la primera marca en apostar por Safety Ads, una iniciativa que transforma la publicidad exterior en infraestructura de prevención para las playas del país. 🌊 Durante las jornadas del feriado de Carnaval en Manta, este modelo permitió financiar servicios directos de salvamento. 🎖️ La propuesta obtuvo un Grand Prix, dos oros y cuatro platas en el festival El Cóndor de Ecuador. ¿Cree que más empresas deberían enfocar su presupuesto publicitario en proyectos de impacto social?",
-    "tags": [
-      "ecuador",
-      "utpl",
-      "publicidad",
-      "seguridad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad-story.jpg",
-    "id": "2026-12-10-utpl-destaca-con-safety-ads-la-iniciativa-publicitaria-que-financia-seguridad",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-10T22:56:13.492Z",
-    "updatedAt": "2026-12-11T11:16:37.334Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-colectivos-marchan-en-el-centro-contra-propuesta-de-aportes-al-iess/",
     "mode": "video",
@@ -1771,5 +1743,31 @@
     "createdAt": "2026-12-15T14:36:24.509Z",
     "updatedAt": "2026-12-15T14:37:27.274Z",
     "lastError": "cooldown-local-20.6m"
+  },
+  {
+    "slug": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia/",
+    "mode": "photo",
+    "title": "Inundaciones y daños estructurales deja el desbordamiento de ríos en Echeandía",
+    "caption": "🌧️ El desbordamiento de varios ríos en el cantón Echeandía provocó inundaciones, daños en viviendas y problemas en la red vial de la provincia de Bolívar. 🚨 Las corrientes de agua afectaron con fuerza al sector San José de Camarones, según registros difundidos en plataformas digitales. ⚠️ Las familias locales solicitan atención urgente mientras se evalúan las pérdidas materiales. ¿Cómo responde tu comunidad ante la temporada de lluvias?",
+    "tags": [
+      "echeandia",
+      "bolivar",
+      "inundaciones",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 20,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia-story.jpg",
+    "id": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T14:52:51.894Z",
+    "updatedAt": "2026-12-15T14:52:51.894Z"
   }
 ]
