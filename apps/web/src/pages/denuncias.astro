@@ -163,15 +163,15 @@ const CATEGORY_ICONS: Record<string, string> = {
   </style>
 
   <section class="mx-auto max-w-6xl px-3 sm:px-4 py-5 sm:py-8">
-    <!-- Encabezado de la red vecinal + perfil -->
+    <!-- Encabezado directo del muro + perfil -->
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="kicker">Red vecinal · Solo cantón Cuenca</p>
+        <p class="kicker">Cuenca en tiempo real · Reportes con foto y mapa</p>
         <h1 class="font-editorial mt-1 text-[32px] sm:text-[44px] font-semibold leading-[1.05] text-[var(--ink)]">
           Denuncias Cuenca
         </h1>
         <p class="mt-2 max-w-xl text-[15px] text-[var(--ink-soft)] leading-relaxed">
-          Cuenta lo que pasa en tu barrio y entérate de lo que reportan tus vecinos. Cada reporte lo revisa la redacción antes de publicarse.
+          Mira lo que está pasando ahora en tu sector, confirma reportes y comparte alertas con foto y ubicación.
         </p>
         <button
           type="button"
@@ -234,52 +234,119 @@ const CATEGORY_ICONS: Record<string, string> = {
          ========================================================= -->
     <div id="denunciasAuthGate" class="hidden">
       <div class="grid gap-8 lg:grid-cols-12 items-start">
-        <div class="order-2 lg:order-1 lg:col-span-7">
-          <h2 class="font-editorial text-[26px] sm:text-[32px] font-semibold leading-tight text-[var(--ink)]">
-            Así funciona la red vecinal
-          </h2>
-          <p class="mt-2 max-w-xl text-[15px] text-[var(--ink-soft)] leading-relaxed">
-            Para evitar alertas falsas, el muro y el mapa se abren con tu cuenta de Google o tu correo. No pedimos teléfono ni cédula.
-          </p>
+        <div class="order-2 lg:order-1 lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent)]">
+              <span class="live-dot" aria-hidden="true"></span>
+              Muro de reportes · Cuenca
+            </span>
+            <span class="text-[12px] text-[var(--muted)]">Ejemplo ilustrativo</span>
+          </div>
 
-          <ol class="mt-6 grid gap-5 sm:grid-cols-3">
-            <li>
-              <span class="font-editorial text-[28px] font-medium leading-none text-[var(--muted)]">1</span>
-              <p class="mt-2 text-[15px] font-semibold text-[var(--ink)]">Cuenta qué pasó</p>
-              <p class="mt-1 text-[13px] text-[var(--ink-soft)] leading-snug">Elige el tipo de problema, marca el punto en el mapa y, si quieres, sube una foto.</p>
-            </li>
-            <li>
-              <span class="font-editorial text-[28px] font-medium leading-none text-[var(--muted)]">2</span>
-              <p class="mt-2 text-[15px] font-semibold text-[var(--ink)]">La redacción lo revisa</p>
-              <p class="mt-1 text-[13px] text-[var(--ink-soft)] leading-snug">Confirmamos que sea en Cuenca y quitamos datos privados y la ubicación oculta de las fotos.</p>
-            </li>
-            <li>
-              <span class="font-editorial text-[28px] font-medium leading-none text-[var(--muted)]">3</span>
-              <p class="mt-2 text-[15px] font-semibold text-[var(--ink)]">Tus vecinos lo confirman</p>
-              <p class="mt-1 text-[13px] text-[var(--ink-soft)] leading-snug">Quien también lo vio suma su confirmación y el reporte sube en el muro.</p>
-            </li>
-          </ol>
+          <!-- Caja tipo compositor previa al acceso -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
+            <button
+              type="button"
+              data-focus-login
+              class="flex w-full items-center gap-3 text-left cursor-pointer"
+            >
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              </span>
+              <span class="flex-1 rounded-full bg-[var(--surface-alt)] px-4 py-2.5 text-[14px] text-[var(--muted)] hover:bg-[var(--border)] transition-colors">
+                ¿Viste algo hoy en Cuenca? Cuenta qué pasó, sube foto y marca el punto…
+              </span>
+            </button>
+            <div class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto border-t border-[var(--border)] pt-2.5 text-[12px] font-semibold text-[var(--ink-soft)]">
+              {REPORT_CATEGORIES.slice(0, 4).map((cat) => (
+                <button
+                  type="button"
+                  data-focus-login
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--surface-alt)] px-3 py-1.5 hover:bg-[var(--border)] cursor-pointer"
+                >
+                  <svg class="h-3.5 w-3.5" style={`color:${cat.color}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} />
+                  </svg>
+                  {cat.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
 
-          <!-- Ejemplo ilustrativo de cómo se ve una publicación (no es un reporte real) -->
-          <figure class="mt-8 max-w-xl">
-            <figcaption class="mb-2 text-[12px] text-[var(--muted)]">Ejemplo de cómo se ve una publicación</figcaption>
-            <div aria-hidden="true" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 select-none">
+          <!-- Tira visual de categorías -->
+          <div class="no-scrollbar flex gap-3 overflow-x-auto pb-1" aria-hidden="true">
+            {REPORT_CATEGORIES.slice(0, 5).map((cat) => (
+              <button type="button" data-focus-login class="cf-story">
+                <span class="cf-story-ring" style={`--ring:${cat.color}`}>
+                  <span class="cf-story-face text-white" style={`background:${cat.color}`}>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d={CATEGORY_ICONS[cat.id] || CATEGORY_ICONS.otro} />
+                    </svg>
+                  </span>
+                </span>
+                <span class="cf-story-label">{cat.shortLabel}</span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Publicaciones ilustrativas con foto real de Cuenca para despertar interés antes de entrar -->
+          <div class="space-y-3" aria-label="Vista previa del muro">
+            <article class="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+              <div class="p-4">
+                <div class="flex items-start gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style="background:#D97706">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={CATEGORY_ICONS.transito_vias} /></svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <p class="text-[14px]"><span class="font-semibold text-[var(--ink)]">Centro Histórico</span> <span class="text-[var(--muted)]">· hace 14 min</span></p>
+                      <span class="rounded-full bg-amber-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Tránsito y vías</span>
+                    </div>
+                    <p class="mt-1.5 text-[15px] font-semibold text-[var(--ink)] leading-snug">Congestión fuerte y desvío en la calle Bolívar por cierre temporal</p>
+                    <p class="mt-1 text-[13px] text-[var(--ink-soft)]">Si vas hacia el Parque Calderón toma rutas alternas por la Gran Colombia.</p>
+                  </div>
+                </div>
+                <div class="mt-3 overflow-hidden rounded-lg border border-[var(--border)]">
+                  <img
+                    src="/images/cuenca-bank/parque-calderon-cuenca.jpg"
+                    alt="Centro Histórico de Cuenca"
+                    loading="lazy"
+                    class="h-44 sm:h-52 w-full object-cover"
+                  />
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-2.5 text-[13px] font-semibold text-[var(--muted)]">
+                  <button type="button" data-focus-login class="hover:text-[var(--accent)] cursor-pointer">Yo también lo vi · 18</button>
+                  <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Ver en el mapa</button>
+                  <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Compartir</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
               <div class="flex items-start gap-3">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style="background:#2563EB">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={CATEGORY_ICONS.servicios_basicos} /></svg>
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={CATEGORY_ICONS.servicios_basicos} /></svg>
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="text-[14px]"><span class="font-semibold text-[var(--ink)]">Vecino de tu barrio</span> <span class="text-[var(--muted)]">· hace 20 min</span></p>
-                  <p class="text-[12px] font-semibold" style="color:#2563EB">Servicios básicos</p>
-                  <p class="mt-1.5 text-[15px] font-semibold text-[var(--ink)]">Fuga de agua en la esquina desde la mañana</p>
-                  <p class="mt-0.5 text-[14px] text-[var(--ink-soft)]">El agua corre por la vereda y ya hay un bache. Avisamos a ETAPA.</p>
-                  <div class="mt-3 flex gap-5 text-[13px] font-semibold text-[var(--muted)]">
-                    <span>Yo también lo vi · 12</span><span>Ver en el mapa</span><span>Compartir</span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-[14px]"><span class="font-semibold text-[var(--ink)]">El Vergel</span> <span class="text-[var(--muted)]">· hace 28 min</span></p>
+                    <span class="rounded-full bg-blue-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300">Servicios básicos</span>
+                  </div>
+                  <p class="mt-1.5 text-[15px] font-semibold text-[var(--ink)] leading-snug">Fuga de agua en la esquina desde la mañana</p>
+                  <p class="mt-1 text-[13px] text-[var(--ink-soft)]">El agua corre por la vereda y ya hay un bache. Avisamos a ETAPA.</p>
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-2.5 text-[13px] font-semibold text-[var(--muted)]">
+                    <button type="button" data-focus-login class="hover:text-[var(--accent)] cursor-pointer">Yo también lo vi · 12</button>
+                    <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Ver en el mapa</button>
+                    <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Compartir</button>
                   </div>
                 </div>
               </div>
-            </div>
-          </figure>
+            </article>
+          </div>
+
+          <p class="text-[12px] text-[var(--muted)]">
+            Solo cantón Cuenca · Acceso rápido con Google o correo (sin pedir teléfono ni cédula) · Revisión previa antes de publicar.
+          </p>
         </div>
 
         <!-- Tarjeta de Login limpia (primero en móvil para 0 fricción) -->
@@ -288,7 +355,7 @@ const CATEGORY_ICONS: Record<string, string> = {
             <p class="kicker">Entra en un toque</p>
             <span class="text-[12px] text-[var(--muted)]">Gratis · Sin spam</span>
           </div>
-          <h3 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">Únete a la red vecinal</h3>
+          <h3 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">Entra y mira lo que pasa en tu barrio</h3>
 
           <!-- Banner escape WebView (Facebook, Instagram, TikTok, WhatsApp, etc.) -->
           <div id="inAppAuthBanner" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 space-y-2">
@@ -482,11 +549,11 @@ const CATEGORY_ICONS: Record<string, string> = {
 
     <!-- =========================================================
          APLICACIÓN COMPLETA (SOLO VISIBLE CON SESIÓN ACTIVA)
-         Muro tipo red social a la izquierda; nuevo reporte y mapa a la derecha
+         Muro de reportes a la izquierda; nuevo reporte y mapa a la derecha
          ========================================================= -->
     <div id="denunciasApp" class="hidden grid gap-6 lg:gap-8 lg:grid-cols-12 items-start">
       <div class="lg:col-span-7 min-w-0 space-y-5">
-        <!-- Caja para publicar, estilo red social -->
+        <!-- Caja directa para publicar -->
         <div class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4">
           <button
             type="button"
@@ -584,9 +651,9 @@ const CATEGORY_ICONS: Record<string, string> = {
 
       <div class="lg:col-span-5 min-w-0 space-y-5">
       <!-- Columna derecha: Asistente rápido en 3 pasos (5 cols) -->
-        <!-- Normas de la red vecinal -->
+        <!-- Reglas rápidas antes de publicar -->
         <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] p-5">
-          <p class="text-[15px] font-semibold text-[var(--ink)]">Normas de la red vecinal</p>
+          <p class="text-[15px] font-semibold text-[var(--ink)]">Antes de publicar</p>
           <ul class="mt-2 space-y-1.5 text-[14px] text-[var(--ink-soft)]">
             <li class="flex gap-2"><span class="text-[var(--accent)]" aria-hidden="true">—</span>Solo hechos dentro del cantón Cuenca.</li>
             <li class="flex gap-2"><span class="text-[var(--accent)]" aria-hidden="true">—</span>Evita incluir números de teléfono o cédulas; si mencionas nombres o placas, nuestra redacción los protege antes de publicar.</li>
@@ -939,7 +1006,7 @@ const CATEGORY_ICONS: Record<string, string> = {
               <span class="cf-art-note">Ejemplo ilustrativo</span>
             </div>
             <h3 class="font-editorial mt-5 text-[26px] sm:text-[30px] font-semibold leading-tight text-[var(--ink)]">Lo que pasa en tu barrio, contado por tus vecinos</h3>
-            <p class="mt-2 text-[15px] text-[var(--ink-soft)] leading-relaxed">Un muro como el de una red social, pero solo con reportes reales del cantón Cuenca.</p>
+            <p class="mt-2 text-[15px] text-[var(--ink-soft)] leading-relaxed">Reportes reales con foto y ubicación exacta dentro del cantón Cuenca.</p>
           </section>
 
           <!-- 2 -->
@@ -1749,6 +1816,13 @@ const CATEGORY_ICONS: Record<string, string> = {
 
       initMapIfNeeded();
       loadDashboardData(0);
+      try {
+        const catParam = new URLSearchParams(window.location.search || '').get('cat');
+        if (catParam && REPORT_CATEGORIES.some((c) => c.id === catParam)) {
+          const filterBtn = document.querySelector(`[data-filter-cat="${catParam}"]`) as HTMLButtonElement | null;
+          filterBtn?.click();
+        }
+      } catch {}
       refreshTimer = window.setInterval(() => {
         if (document.visibilityState === 'visible') loadDashboardData(0, { silent: true });
       }, 45_000);
@@ -2145,8 +2219,16 @@ const CATEGORY_ICONS: Record<string, string> = {
     function focusLogin() {
       const g = document.getElementById('googleSignInBtn') as HTMLButtonElement | null;
       (g || document.getElementById('denunciasAuthGate'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (g) {
+        g.classList.add('ring-2', 'ring-[var(--accent)]');
+        setTimeout(() => g.classList.remove('ring-2', 'ring-[var(--accent)]'), 1600);
+      }
       setTimeout(() => g?.focus(), 350);
     }
+
+    document.querySelectorAll('[data-focus-login]').forEach((el) => {
+      el.addEventListener('click', focusLogin);
+    });
 
     function openComposer(catId?: string | null) {
       if (!currentAccessToken || !composerDialog) {
