@@ -39,6 +39,8 @@ additionalSources:
   - name: www.eldiario.ec
     url: https://news.google.com/rss/articles/CBMi0gFBVV95cUxQS0U3dThHdUpxMUJWZDMwLUlrb2h0UHZvQnpVUnFRdEJ4Q3Z2bDd5VWNra3NIY1ZVQ08zd3Y0NXBCc3lPWXcxTktqSjZfb0N0SV9wQ0hnTnhyRFIyQXhQdjE1S3Z2QVpFWHo0aUMwbXdaWUo3Z1U5dk5OYXd1RWlvMjZVUGVKSVpKRjJNWVRmMGwtUGxZYjE1REotMTNzbkItTEwwUldKMGRGTUJyMGE0cTNxS1hlYU1HTG9sSXZubUZnUWw4SmU2TEJPRkpYLTZJbEE?oc=5
 imageCredit: "Mapa sectorial: Santo Domingo de los Tsáchilas, Ecuador (Esri · World Imagery · Hybrid) · Fuente: Diario El Comercio / Infobae / www.eldiario.ec"
+fbPublished: true
+fbPostId: 1540779625777323_122112969189564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558.mp3
 tags:
   - ecuador

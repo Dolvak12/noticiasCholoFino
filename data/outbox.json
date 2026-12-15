@@ -1765,10 +1765,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558-story.jpg",
     "id": "2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-15T18:42:37.981Z",
-    "updatedAt": "2026-12-15T18:43:40.127Z",
-    "lastError": "cooldown-local-24m"
+    "updatedAt": "2026-12-15T18:59:07.027Z",
+    "postId": "1540779625777323_122112969189564475",
+    "commentId": "122112969189564475_3394387864083358"
   }
 ]
