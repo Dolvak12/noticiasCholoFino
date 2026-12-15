@@ -1,6 +1,55 @@
 {
-  "updatedAt": "2026-12-15T17:47:18.486Z",
+  "updatedAt": "2026-12-15T18:42:46.279Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "telerama-noticias-general",
+        "sourceName": "Telerama Noticias (Cuenca y Azuay)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Grupo Consenso proyecta fortalecer el liderazgo de más de 350 colaboradores hasta 2027 con una inversión superior a USD 200.000",
+        "link": "https://noticias.telerama.ec/2026/12/15/grupo-consenso-proyecta-fortalecer-el-liderazgo-de-mas-de-350-colaboradores-hasta-2027-con-una-inversion-superior-a-usd-200-000/",
+        "publishedAt": "2026-12-15T17:02:34.000Z",
+        "rawSummary": "El holding empresarial Grupo Consenso, con sede en Cuenca y operaciones en Ecuador, Perú y más de 15 países de Centroamérica y el Caribe, ejecutará una estrategia integral de formación para potenciar las capacidades de liderazgo de más de 350 colaboradores hasta 2027. El plan contempla una inversión total superior a USD 200.000 y se […]",
+        "publisherLabel": "Telerama Noticias (Cuenca y Azuay)"
+      },
+      "queuedAt": "2026-12-15T18:42:44.986Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "NAVIEDEC ofrecerá feria navideña en Cuenca del 18 al 24 de diciembre",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/15/edec-feria-navidena-cuenca/",
+        "publishedAt": "2026-12-15T17:00:04.000Z",
+        "rawSummary": "Cuenca vivirá la Navidad con la feria NAVIEDEC, que se cumplirá del 18 al 24 de diciembre en la plaza del Portal Regional de Artesanías (PRAC), ubicada en la zona de San Blas. La Empresa de Desarrollo Económico (EDEC EP), del Municipio de Cuenca, organiza la feria con el lema “¡Belén tuvo su portal, Cuenca... La entrada NAVIEDEC ofrecerá feria navideña en Cuenca del 18 al 24 de diciembre se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-15T18:42:45.093Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
+        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
+        "publishedAt": "2026-12-15T18:34:49.453Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+      },
+      "queuedAt": "2026-12-15T18:42:45.285Z",
+      "localScore": 2
+    },
     {
       "item": {
         "sourceId": "extra-ponce-enriquez",
@@ -8,15 +57,83 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-15T17:37:22.041Z",
-        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
+        "publishedAt": "2026-12-15T18:34:49.233Z",
+        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
       },
-      "queuedAt": "2026-12-15T17:47:18.187Z",
-      "localScore": 6
+      "queuedAt": "2026-12-15T18:42:45.378Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
+        "publishedAt": "2026-12-15T18:34:49.233Z",
+        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
+      },
+      "queuedAt": "2026-12-15T18:42:45.481Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
+        "publishedAt": "2026-12-15T18:34:47.854Z",
+        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
+      },
+      "queuedAt": "2026-12-15T18:42:45.588Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
+        "publishedAt": "2026-12-15T18:34:47.853Z",
+        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+      },
+      "queuedAt": "2026-12-15T18:42:45.685Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
+        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
+        "publishedAt": "2026-12-15T18:34:46.228Z",
+        "rawSummary": "Cultura",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
+      },
+      "queuedAt": "2026-12-15T18:42:45.783Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -25,182 +142,64 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
-        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-15T17:37:17.527Z",
+        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
+        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
+        "publishedAt": "2026-12-15T18:34:44.751Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
       },
-      "queuedAt": "2026-12-15T17:47:17.877Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-15T17:37:22.210Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
-      },
-      "queuedAt": "2026-12-15T17:47:18.072Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-15T17:37:22.210Z",
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
-      },
-      "queuedAt": "2026-12-15T17:47:18.094Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
-        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-15T17:37:22.210Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
-      },
-      "queuedAt": "2026-12-15T17:47:18.116Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-15T17:37:22.041Z",
-        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
-      },
-      "queuedAt": "2026-12-15T17:47:18.209Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-15T17:37:22.041Z",
-        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
-      },
-      "queuedAt": "2026-12-15T17:47:18.293Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Carrera de 'viudas' en Quito, Guayaquil y Cuenca, el 31 de diciembre, con premios de hasta USD 500",
-        "link": "https://www.primicias.ec/entretenimiento/cultura/carrera-viudas-quito-guayaquil-cuenca-diciembre2026-premios-deuna-139431/",
-        "publishedAt": "2026-12-15T17:37:18.998Z",
-        "rawSummary": "Cultura",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/14/6b2070dd16605.png"
-      },
-      "queuedAt": "2026-12-15T17:47:18.402Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos parroquias de Cuenca tendrán cortes de luz por mantenimientos el 13 de diciembre",
-        "link": "https://www.primicias.ec/economia/parroquias-cuenca-cortes-luz-12diciembre-mantenimientos-electricidad-139309/",
-        "publishedAt": "2026-12-15T17:37:18.998Z",
-        "rawSummary": "Economía",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/12/6b1e07759f5e9.jpeg"
-      },
-      "queuedAt": "2026-12-15T17:47:18.485Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El Niño en Ecuador deja 59 muertos y más de 112.000 damnificados",
-        "link": "https://www.primicias.ec/sociedad/lluvias-fenomeno-elnino-ecuador-guayaquil-cuenca-loja-manabi-11diciembre-139194/",
-        "publishedAt": "2026-12-15T17:37:18.998Z",
-        "rawSummary": "Sociedad",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/11/6b1c8430d3760.jpeg"
-      },
-      "queuedAt": "2026-12-15T17:47:17.489Z",
+      "queuedAt": "2026-12-15T18:42:45.882Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "La razón por la que el agua tarda en regresar a todos los barrios de Quito este 15 de diciembre",
-        "link": "https://www.elcomercio.com/actualidad/quito/razon-agua-tarda-regresar-todos-barrios-quito/",
-        "publishedAt": "2026-12-15T17:13:06.000Z",
-        "rawSummary": "La emergencia en el Machángara puso a prueba una infraestructura clave para el abastecimiento de Quito.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Ecuador",
+        "title": "Parroquias de Guayaquil inician la novena de Navidad entre obras de teatro y cambios por las lluvias desde este martes, 15 de diciembre",
+        "link": "https://eluniverso.com/comunidad/guayaquil/parroquias-de-guayaquil-inician-la-novena-de-navidad-entre-obras-de-teatro-y-cambios-por-las-lluvias-desde-este-martes-15-de-diciembre-nota/",
+        "publishedAt": "2026-12-15T18:19:34.000Z",
+        "rawSummary": "En los cerros Santa Ana y del Carmen, en el Guasmo Sur y en otros sectores, la novena se reza en las casas.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/Wyv5tZLkVvm7Z-S8v1C438OUQEU=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/Y6KKWJ3HMRHRFCIL3M3H5J45JY.jpeg"
       },
-      "queuedAt": "2026-12-15T17:47:17.683Z",
+      "queuedAt": "2026-12-15T18:42:45.981Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "telerama-yt",
-        "sourceName": "Telerama Digital (YouTube)",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Central hidroeléctrica Pucará cumple 49 años de operación en Tungurahua",
+        "link": "https://eluniverso.com/economia/industrias/central-hidroelectrica-pucara-49-anos-funcionamiento-celec-ecuador-2026-nota/",
+        "publishedAt": "2026-12-15T17:40:00.000Z",
+        "rawSummary": "Opera con dos unidades Pelton alimentadas por la laguna de Pisayambo y registra 219.570 megavatios hora en lo que va de 2026.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/lJ2t8koCFd2d43dC0Z5NXUeuQPU=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/NEBW3L3PSVAGNDQJ7XQN4QC6WM.jpeg"
+      },
+      "queuedAt": "2026-12-15T18:42:46.078Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Hoy preparamos brownie navideño",
-        "link": "https://www.youtube.com/watch?v=MfXSCBaf1Ns",
-        "publishedAt": "2026-12-15T16:58:32+00:00",
-        "rawSummary": "Para el brownie - 3 huevos - 150 gramos de mantequilla sin sal - 150 gramos de harina todo uso - 240 gramos de azúcar morena - 150 gramos de chocolate semiamargo - 100 gramos de Nutella - 2 gramos de sal - 100 gramos de nueces picadas - 50 gramos de arándanos deshidratados - 50 gramos de pasas picadas - 2 cdtas de café instantáneo - 1 cdta de canela en polvo - 1 cdta de jengibre en polvo - 1 cdta de esencia de vainilla Para la cubierta - 1 shot de ron - Azúcar pulverizada cantidad necesaria - 1",
-        "publisherLabel": "Telerama Digital (YouTube)"
+        "title": "El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/cisne-peregrinacion-recibir-churonita/",
+        "publishedAt": "2026-12-15T17:01:14.000Z",
+        "rawSummary": "La Diócesis de Loja anunció que para el inicio de 2027 prepara una jornada de peregrinación en el Santuario de El Cisne, con el propósito de que los devotos reciban la bendición de la imagen de la Virgen de El Cisne, conocida cariñosamente como ‘La Churonita’. La actividad se desarrollará el viernes 1 de enero... La entrada El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’ se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-15T17:47:17.976Z",
+      "queuedAt": "2026-12-15T18:42:46.277Z",
       "localScore": 2
     }
   ]
