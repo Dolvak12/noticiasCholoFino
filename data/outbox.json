@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual/",
-    "mode": "video",
-    "title": "Cuenca: Sentencian a 13 años de prisión a adulto mayor por abuso sexual",
-    "caption": "⚖️ Sentencian a 13 años de prisión a un ciudadano por delito de abuso sexual cometido contra una niña en Cuenca. 🏛️ La Fiscalía de Azuay presentó pruebas periciales y testimonios que confirmaron la agresión sistemática en el domicilio del procesado. ¿Cómo fortalecer la red de protección y confianza para prevenir casos de violencia infantil en los barrios?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "fiscalia",
-      "seguridad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca / El Diario Ecuador",
-    "priorityScore": 16,
-    "isBreaking": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual-story.jpg",
-    "id": "2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-10T19:54:20.515Z",
-    "updatedAt": "2026-12-10T20:30:51.543Z",
-    "breakingOverflowEligible": true,
-    "postId": "1156332473930935",
-    "videoUrl": "https://www.facebook.com/reel/1156332473930935/",
-    "commentId": "1156332473930935_1603717048184353"
-  },
-  {
     "slug": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena/",
     "mode": "photo",
@@ -1775,5 +1744,32 @@
     "createdAt": "2026-12-15T13:28:10.665Z",
     "updatedAt": "2026-12-15T13:31:32.306Z",
     "lastError": "cooldown-local-0m"
+  },
+  {
+    "slug": "2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue/",
+    "mode": "photo",
+    "title": "Gestión de ETAPA ante efectos de El Niño y cobros de mejoras sanitarias en Cuenca",
+    "caption": "🌧️ ETAPA EP evalúa el impacto de la temporada invernal en el suministro de agua y los procesos de cobro por mejoras sanitarias en Cuenca. 🚰 Las autoridades detallaron el monitoreo de caudales ante la presencia de altos niveles de turbiedad en las plantas de tratamiento. 🏗️ ¿Cómo evalúa el servicio de agua potable en su sector durante las últimas semanas?",
+    "tags": [
+      "etapa",
+      "cuenca",
+      "agua",
+      "clima",
+      "obras"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue-story.jpg",
+    "id": "2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T13:50:55.547Z",
+    "updatedAt": "2026-12-15T13:50:55.547Z"
   }
 ]
