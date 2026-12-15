@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion/",
-    "mode": "photo",
-    "title": "Cuenca: Estudiantes universitarios se suman a protestas frente a la Gobernación del Azuay",
-    "caption": "🏛️ Estudiantes universitarios se sumaron a una jornada de protesta en Cuenca este día, instalando una concentración en los exteriores de la Gobernación del Azuay. 🚨 La movilización responde al rechazo ciudadano ante la propuesta del Gobierno Nacional de descontar aportes al IESS de los décimos sueldos. 🚧 Se recomienda tomar precauciones viales si transita por el centro de la ciudad. ¿Consideras que estas medidas afectan de forma directa los ingresos de los ciudadanos?",
-    "tags": [
-      "cuenca",
-      "universitarios",
-      "iess",
-      "protesta",
-      "azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion-story.jpg",
-    "id": "2026-12-11-cuenca-estudiantes-universitarios-se-suman-a-protestas-frente-a-la-gobernacion",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-11T01:27:26.859Z",
-    "updatedAt": "2026-12-11T11:16:37.334Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de",
     "articleUrl": "https://cholofino.com/noticias/2026-12-11-iess-exigen-estudios-actuariales-publicos-y-mas-tiempo-para-debatir-reforma-de/",
     "mode": "photo",
@@ -1774,5 +1745,35 @@
     "postId": "1389921523106719",
     "videoUrl": "https://www.facebook.com/reel/1389921523106719/",
     "commentId": "1389921523106719_1887032275834135"
+  },
+  {
+    "slug": "2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re/",
+    "mode": "video",
+    "title": "Recicladores de Cuenca exigen celeridad en la aprobación de la Ordenanza de Reciclaje Inclusivo",
+    "caption": "🚧 Recicladores de Cuenca exigen la aprobación de la Ordenanza de Reciclaje Inclusivo tras meses de espera. 🏛️ El gremio realizó un plantón frente al Municipio para solicitar que el proyecto sea debatido en el Concejo Cantonal. ♻️ La alcaldesa subrogante, Marisol Peñaloza, se comprometió a convocar una sesión extraordinaria para analizar el informe técnico y jurídico. ¿Considera usted que la clasificación de basura en casa es suficiente para apoyar esta labor?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "reciclaje",
+      "municipio"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re-story.jpg",
+    "id": "2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T17:47:17.371Z",
+    "updatedAt": "2026-12-15T17:47:17.371Z"
   }
 ]
