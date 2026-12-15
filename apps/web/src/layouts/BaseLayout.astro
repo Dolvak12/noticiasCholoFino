@@ -251,7 +251,7 @@ const breadcrumbSchema =
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Cholofino" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="alternate" type="application/rss+xml" title="Cholofino Noticias RSS" href={`${siteBase}/rss.xml`} />
     <link rel="alternate" type="text/plain" title="Cholofino LLMs Index" href={`${siteBase}/llms.txt`} />
     <link rel="alternate" type="text/plain" title="Cholofino LLMs Full" href={`${siteBase}/llms-full.txt`} />
@@ -374,6 +374,13 @@ const breadcrumbSchema =
           var theme = saved || (prefersDark ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.style.colorScheme = theme;
+          window.__cfSyncThemeColor = function (activeTheme) {
+            var themeColor = activeTheme === 'dark' ? '#121212' : '#ffffff';
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+              m.setAttribute('content', themeColor);
+            });
+          };
+          window.__cfSyncThemeColor(theme);
 
           var savedLite = localStorage.getItem('cholofino.lite');
           var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -698,6 +705,9 @@ const breadcrumbSchema =
         function syncThemeLabel() {
           var current = document.documentElement.getAttribute('data-theme') || 'light';
           var isDark = current === 'dark';
+          if (window.__cfSyncThemeColor) {
+            window.__cfSyncThemeColor(current);
+          }
           var label = isDark ? 'Claro' : 'Oscuro';
           document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
             var span = btn.querySelector('[data-theme-text]');
