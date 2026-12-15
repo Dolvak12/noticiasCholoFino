@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre/",
-    "mode": "carousel",
-    "title": "Teatro Sucre de Cuenca acogerá la obra Caso Buñuelo este 11 de diciembre",
-    "caption": "🎭 Teatro Sucre de Cuenca presenta la obra Caso Buñuelo este 11 de diciembre a las 20:00 con una propuesta que mezcla humor, misterio y tradiciones navideñas.\n\n🎟️ El valor de las entradas es de 10 dólares para el público general y 7 dólares para estudiantes, adultos mayores y personas con discapacidad.\n\n📞 Puedes realizar tus reservas al número 0999003134 o comprar los boletos directamente en el ingreso al…",
-    "tags": [
-      "cuenca",
-      "teatro",
-      "cultura",
-      "teatro sucre",
-      "ecuador"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "priorityScore": 12,
-    "isBreaking": false,
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre-story.jpg",
-    "id": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-10T15:56:21.376Z",
-    "updatedAt": "2026-12-11T04:59:04.981Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen/",
     "mode": "carousel",
@@ -1779,5 +1746,35 @@
     "createdAt": "2026-12-15T01:03:44.057Z",
     "updatedAt": "2026-12-15T04:58:57.744Z",
     "lastError": "fb-daily-cap-7/5"
+  },
+  {
+    "slug": "2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog/",
+    "mode": "video",
+    "title": "Juan Cristóbal Lloret asumirá la Alcaldía de Cuenca con un presupuesto prorrogado de 263 millones",
+    "caption": "🏛️ El alcalde electo de Cuenca asumirá su mandato con un presupuesto prorrogado de 263 millones de dólares debido al año electoral. 🚧 La normativa vigente le otorga un plazo de 90 días para presentar su proforma y ajustar las partidas de inversión en obra pública y servicios. ¿Qué obras prioritarias debería ejecutar la nueva administración municipal en los barrios de la ciudad?",
+    "tags": [
+      "cuenca",
+      "municipio de cuenca",
+      "juan cristobal lloret",
+      "presupuesto",
+      "ecuador"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-story.jpg",
+    "id": "2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T11:19:25.837Z",
+    "updatedAt": "2026-12-15T11:19:25.837Z"
   }
 ]
