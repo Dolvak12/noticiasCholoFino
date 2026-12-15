@@ -95,17 +95,41 @@ export function evaluateOutboxStaleness(
 }
 
 /**
- * Computes effective outbox dispatch priority combining editorial score and recency bonus (<2h: +4, <4h: +2, >=8h: -4).
+ * Computes effective outbox dispatch priority combining editorial score, recency bonus (<2h: +4, <4h: +2, >=8h: -4),
+ * and local hard-news vs. soft-culture editorial weight when `categoryLabel` is supplied.
  */
 export function computeEffectiveOutboxPriority(
-  item: { createdAt: string; priorityScore?: number },
+  item: {
+    createdAt: string;
+    priorityScore?: number;
+    categoryLabel?: string;
+    zone?: string;
+    isBreaking?: boolean;
+    breakingOverflowEligible?: boolean;
+  },
   nowMs = Date.now()
 ): number {
   const base = item.priorityScore ?? 0;
   const createdMs = Date.parse(item.createdAt || '');
   const ageHours = Number.isFinite(createdMs) ? Math.max(0, (nowMs - createdMs) / 3600_000) : 999;
   const freshnessBonus = ageHours < 2 ? 4 : ageHours < 4 ? 2 : ageHours < 8 ? 0 : -4;
-  return base + freshnessBonus;
+  const catNorm = normalizeText(item.categoryLabel || '');
+  const zoneNorm = normalizeText(item.zone || '');
+  const isLocalAzuay = zoneNorm === 'cuenca' || zoneNorm === 'azuay';
+  const isHardCategory =
+    catNorm === 'sucesos' ||
+    catNorm === 'actualidad' ||
+    catNorm === 'politica' ||
+    catNorm === 'economia' ||
+    catNorm === 'servicios';
+  const isSoftCategory = catNorm === 'cultura' || catNorm === 'deportes';
+  const editorialBoost =
+    catNorm === 'sucesos' || (isHardCategory && isLocalAzuay)
+      ? 2
+      : isSoftCategory && !item.isBreaking && !item.breakingOverflowEligible
+        ? -3
+        : 0;
+  return base + freshnessBonus + editorialBoost;
 }
 
 export function selectOutboxDispatchOrder<
@@ -115,6 +139,8 @@ export function selectOutboxDispatchOrder<
     status?: string;
     mode?: string;
     priorityScore?: number;
+    categoryLabel?: string;
+    zone?: string;
     isBreaking?: boolean;
     breakingOverflowEligible?: boolean;
     videoOnly?: boolean;
