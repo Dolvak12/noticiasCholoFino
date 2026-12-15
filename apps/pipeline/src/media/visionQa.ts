@@ -35,6 +35,7 @@ export interface RenderedVideoQaResult {
 const BASE_VISION_MODELS = [
   'gemini-flash-lite-latest',
   'gemini-flash-latest',
+  'gemini-3.1-flash-lite',
   'gemini-2.5-flash',
 ] as const;
 
@@ -53,18 +54,19 @@ export function hasCloudflareVisionConfig(): boolean {
 }
 
 /**
- * Returns true when Mistral or DeepSeek V4.1 (`deepseek-flash`) vision fallback is configured.
+ * Returns true when NVIDIA NIM, Mistral, or DeepSeek V4.1 (`deepseek-flash`) vision fallback is configured.
  */
 export function hasSecondaryOpenAiVisionConfig(): boolean {
+  const hasNvidia = Boolean(process.env.NVIDIA_API_KEY?.trim());
   const hasMistral = Boolean(process.env.MISTRAL_API_KEY?.trim());
   const dsKey = process.env.DEEPSEEK_API_KEY?.trim();
   const dsModel = process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash';
   const hasDeepSeekVision = Boolean(dsKey && !/v4-pro/i.test(dsModel));
-  return hasMistral || hasDeepSeekVision;
+  return hasNvidia || hasMistral || hasDeepSeekVision;
 }
 
 /**
- * Queries OpenAI-compatible multimodal fallbacks (Mistral free tier -> DeepSeek V4.1 Flash)
+ * Queries OpenAI-compatible multimodal fallbacks (NVIDIA NIM Vision -> Mistral -> DeepSeek V4.1 Flash)
  * when both Gemini Vision and Cloudflare Vision are unavailable.
  */
 export async function callSecondaryVisionQa(
@@ -74,6 +76,18 @@ export async function callSecondaryVisionQa(
 ): Promise<{ text: string; model: string } | null> {
   const dataUri = `data:image/jpeg;base64,${imgBuf.toString('base64')}`;
   const candidates: Array<{ name: string; url: string; key: string; model: string }> = [];
+
+  const nvidiaKey = process.env.NVIDIA_API_KEY?.trim();
+  if (nvidiaKey) {
+    const model =
+      process.env.NVIDIA_VISION_MODEL?.trim() || 'nvidia/nemotron-3.5-super-vl-120b-a12b';
+    candidates.push({
+      name: `nvidia:${model}`,
+      url: 'https://integrate.api.nvidia.com/v1/chat/completions',
+      key: nvidiaKey,
+      model,
+    });
+  }
 
   const mistralKey = process.env.MISTRAL_API_KEY?.trim();
   if (mistralKey) {
