@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cholofino-v4';
+const CACHE_NAME = 'cholofino-v5';
 const OFFLINE_FALLBACKS = ['/', '/denuncias/', '/cuenca-hoy/', '/guias/'];
 
 self.addEventListener('install', (event) => {
