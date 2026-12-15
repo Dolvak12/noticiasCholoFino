@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
+import { evaluateAdvertorialFilter } from './editorial/advertorialFilter.js';
 import { isStrictVideoOnlyCrimeStory } from './ingest/enricher.js';
 import {
   buildFirstCommentText,
@@ -189,8 +190,25 @@ async function main() {
     }
 
     try {
-      // Fase 1: Si está pendiente de publicación inicial, verificar HTTP 200 real en Vercel antes de tocar Facebook
+      // Fase 1: Si está pendiente de publicación inicial, verificar filtro editorial y HTTP 200 real en Vercel antes de tocar Facebook
       if (item.status === 'pending') {
+        const editorialCheck = evaluateAdvertorialFilter({
+          title: item.title,
+          summary: item.caption,
+          url: item.articleUrl,
+          sourceName: item.sourceName,
+        });
+        if (editorialCheck.rejected) {
+          item.status = 'failed';
+          item.lastError = 'editorial-fluff-filtered';
+          item.updatedAt = new Date().toISOString();
+          changed = true;
+          console.warn(
+            `[Outbox Editorial Guard] Descartando ${item.slug} de FB (${editorialCheck.reasons.join(', ')}).`
+          );
+          continue;
+        }
+
         const liveOk = await waitForLiveUrl200(item.articleUrl, 150);
         if (!liveOk) {
           item.lastError = 'waiting-vercel-200';

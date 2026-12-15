@@ -46,6 +46,12 @@ const AGGRESSIVE_CTA_RE =
 const CLICKBAIT_HOROSCOPE_SPAM_RE =
   /\b(horoscopo\s+de\s+hoy|numeros\s+de\s+la\s+suerte|signos\s+del\s+zodiaco|no\s+podras\s+creer|lo\s+que\s+paso\s+despues\s+te\s+sorprendera|haz\s+clic\s+aqui\s+para\s+ver)\b/i;
 
+const NON_NEWS_LIFESTYLE_RECIPE_RE =
+  /(?:^\s*receta(?:s)?\s+(?:de|para)\b|\b(?:receta(?:s)?\s+(?:facil(?:es)?|rapida(?:s)?|naviden\w*|caser\w*|saludable\w*)(?:\s+(?:de|para))?|como\s+(?:hacer|preparar)\s+(?:un|una|el|la|tu|tus)?\s*(?:brownie|pastel|torta|galletas|postre|cena\s+navidena|pavo|ponche|arroz|sopa|batido|jugo|mascarilla)|ingredientes\s+y\s+preparacion|paso\s+a\s+paso\s+para\s+preparar|trucos?\s+caseros?\s+para|consejos?\s+de\s+(?:belleza|maquillaje|moda|decoracion)|rutina\s+de\s+(?:skincare|maquillaje|ejercicios)|tarot\s+de\s+hoy|carta\s+astral|compatibilidad\s+de\s+signos|test\s+de\s+personalidad|acertijo\s+visual|reto\s+viral\s+de\s+la\s+imagen)\b)/i;
+
+const LOCAL_CULTURAL_EVENT_RE =
+  /\b(festival\s+gastronomico|feria\s+gastronomica|concurso\s+de\s+(?:fanesca|colada|pan|gastronomia)|pase\s+del\s+nino(?:\s+viajero)?|patrimonio\s+cultural|alcaldia\s+de\s+cuenca|municipio\s+de\s+cuenca|prefectura\s+del\s+azuay|teatro\s+pumapungo|orquesta\s+sinfonica|declaratoria)\b/i;
+
 const BETTING_GAMBLING_SPAM_RE =
   /\b(bet365|1xbet|betcris|ecuabet|betano|coolbet|latribet|casa\s+de\s+apuestas|bono\s+de\s+bienvenida|pronostico\s+y\s+cuotas|cuotas\s+de\s+apuesta|casino\s+online|tragamonedas)\b/i;
 
@@ -112,6 +118,14 @@ export function evaluateAdvertorialFilter(input: AdvertorialFilterInput): Advert
   if (CLICKBAIT_HOROSCOPE_SPAM_RE.test(foldedText)) {
     score += 0.80;
     reasons.push('clickbait_or_horoscope_spam');
+  }
+
+  if (
+    NON_NEWS_LIFESTYLE_RECIPE_RE.test(foldedText) &&
+    !LOCAL_CULTURAL_EVENT_RE.test(foldedText)
+  ) {
+    score += 0.8;
+    reasons.push('non_news_lifestyle_or_recipe_filler');
   }
 
   const specHits = TECH_SPECS_PATTERNS.reduce((acc, re) => acc + (re.test(foldedText) ? 1 : 0), 0);
