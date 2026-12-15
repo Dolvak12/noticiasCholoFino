@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { CategorySchema, slugify } from '@cholofino/shared';
+import { CategorySchema, getTagCounts, MIN_TAG_ARTICLES } from '@cholofino/shared';
 
 function escapeXml(str: string): string {
   return str
@@ -39,6 +39,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/guias/telefonos-emergencia-cuenca/',
     '/guias/tramites-municipio-cuenca-azuay/',
     '/resumen-diario/',
+    '/denuncias/',
     '/marca/',
     '/envivo/',
     '/videos/',
@@ -48,19 +49,9 @@ export const GET: APIRoute = async ({ site }) => {
     '/terminos/',
   ].concat(CategorySchema.options.map((c) => `/${c}/`));
 
-  const tagCounts = new Map<string, number>();
-  for (const item of sorted) {
-    const seenInItem = new Set<string>();
-    for (const tag of item.tags) {
-      const s = slugify(tag);
-      if (s && !seenInItem.has(s)) {
-        seenInItem.add(s);
-        tagCounts.set(s, (tagCounts.get(s) || 0) + 1);
-      }
-    }
-  }
+  const tagCounts = getTagCounts(sorted);
   const qualifiedTagSlugs = Array.from(tagCounts.entries())
-    .filter(([, count]) => count >= 2)
+    .filter(([, count]) => count >= MIN_TAG_ARTICLES)
     .map(([slug]) => slug);
 
   const staticXml = staticPaths

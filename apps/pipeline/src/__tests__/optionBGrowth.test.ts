@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,20 +42,26 @@ describe('Growth Kit · Cuenca Alerts, Monetization, Digest Sponsor & Migrants F
     }
   });
 
-  it('ships CuencaAlertsBar, /anunciate alias, /denuncias/ citizen funnel, and zero define:vars', () => {
+  it('ships CuencaAlertsBar, /anunciate permanent redirect, /denuncias/ citizen funnel, and zero define:vars', () => {
     const alertsBar = readFileSync(resolve(REPO_ROOT, 'apps/web/src/components/CuencaAlertsBar.astro'), 'utf-8');
-    const anunciate = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/anunciate/index.astro'), 'utf-8');
+    const vercelConfig = JSON.parse(readFileSync(resolve(REPO_ROOT, 'vercel.json'), 'utf-8')) as {
+      redirects?: Array<{ source: string; destination: string; permanent?: boolean }>;
+    };
     const contacto = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/contacto.astro'), 'utf-8');
     const articleTpl = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/noticias/[slug].astro'), 'utf-8');
     const footer = readFileSync(resolve(REPO_ROOT, 'apps/web/src/components/Footer.astro'), 'utf-8');
 
-    for (const src of [alertsBar, anunciate, contacto, articleTpl, footer]) {
+    for (const src of [alertsBar, contacto, articleTpl, footer]) {
       assert.equal(src.includes('define:vars'), false);
     }
 
+    assert.equal(existsSync(resolve(REPO_ROOT, 'apps/web/src/pages/anunciate/index.astro')), false);
+    const redirect = vercelConfig.redirects?.find((r) => r.source === '/anunciate/');
+    assert.ok(redirect);
+    assert.equal(redirect.destination, '/contacto/');
+    assert.equal(redirect.permanent, true);
     assert.ok(alertsBar.includes('PUBLIC_WHATSAPP_CHANNEL_URL'));
     assert.ok(alertsBar.includes('/denuncias/'));
-    assert.ok(anunciate.includes('url=/contacto/'));
     assert.ok(contacto.includes('id="reporta"'));
     assert.ok(contacto.includes('Impulso Cuenca'));
     assert.ok(articleTpl.includes('<CuencaAlertsBar />'));

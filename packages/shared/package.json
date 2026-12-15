@@ -12,7 +12,8 @@
     "./utils/date": "./src/utils/date.ts",
     "./editorial/policy": "./src/editorial/policy.ts",
     "./editorialPolicy": "./src/editorialPolicy.ts",
-    "./fallbackPolicy": "./src/fallbackPolicy.ts"
+    "./fallbackPolicy": "./src/fallbackPolicy.ts",
+    "./tags": "./src/tags.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -6,6 +6,7 @@ import {
   estimateReadingMinutes,
   type ArticleFrontmatter,
 } from '@cholofino/shared';
+import { normalizeArticleTags } from '../editorial/tagNormalizer.js';
 
 export interface ArticleSectionInput {
   heading: string;
@@ -53,12 +54,16 @@ function buildMarkdownBody(paragraphs: string[], sections?: ArticleSectionInput[
 
 export function writeArticleMarkdown(input: PublishWebInput): string {
   const body = buildMarkdownBody(input.paragraphs, input.sections);
+  const newsDir = resolve(input.repoRoot, 'apps/web/src/content/news');
   const validated = ArticleFrontmatterSchema.parse({
     ...input.frontmatter,
+    tags: normalizeArticleTags(input.frontmatter.tags, {
+      fallbackZone: input.frontmatter.zone,
+      fallbackCategory: input.frontmatter.category,
+      newsDir,
+    }),
     readingMinutes: estimateReadingMinutes(body),
   });
-
-  const newsDir = resolve(input.repoRoot, 'apps/web/src/content/news');
   if (!existsSync(newsDir)) mkdirSync(newsDir, { recursive: true });
 
   const yamlText = YAML.stringify(validated, { lineWidth: 0 }).trim();

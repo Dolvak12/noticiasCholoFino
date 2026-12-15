@@ -1,6 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { slugify, type ArticleFrontmatter } from '@cholofino/shared';
+import {
+  getTagCounts,
+  MIN_TAG_ARTICLES,
+  slugify,
+  type ArticleFrontmatter,
+} from '@cholofino/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
@@ -11,6 +16,7 @@ export async function getStaticPaths() {
     .map((e) => e.data)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
+  const tagCounts = getTagCounts(sorted);
   const tagMap = new Map<string, { label: string; items: ArticleFrontmatter[] }>();
 
   for (const article of sorted) {
@@ -32,7 +38,7 @@ export async function getStaticPaths() {
     .map(([slug, data]) => ({
       slug,
       label: data.label,
-      count: data.items.length,
+      count: tagCounts.get(slug) ?? data.items.length,
     }))
     .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'es'));
 
@@ -41,6 +47,7 @@ export async function getStaticPaths() {
     props: {
       tagSlug,
       tagLabel: group.label,
+      tagCount: tagCounts.get(tagSlug) ?? group.items.length,
       items: group.items,
       allTags,
       tickerItems: sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug })),
@@ -51,15 +58,18 @@ export async function getStaticPaths() {
 interface Props {
   tagSlug: string;
   tagLabel: string;
+  tagCount: number;
   items: ArticleFrontmatter[];
   allTags: Array<{ slug: string; label: string; count: number }>;
   tickerItems: Array<{ title: string; slug: string }>;
 }
 
-const { tagSlug, tagLabel, items, allTags, tickerItems } = Astro.props;
+const { tagSlug, tagLabel, tagCount, items, allTags, tickerItems } = Astro.props;
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-const isThinTag = items.length < 2;
-const visibleTags = allTags.filter((t, idx) => idx < 24 || t.slug === tagSlug).slice(0, 25);
+const isThinTag = tagCount < MIN_TAG_ARTICLES;
+const visibleTags = allTags
+  .filter((t, idx) => (t.count >= MIN_TAG_ARTICLES && idx < 24) || t.slug === tagSlug)
+  .slice(0, 25);
 
 const TOPIC_INTROS: Record<string, string> = {
   cuenca:
