@@ -33,6 +33,8 @@ mapLon: -78.765342
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia-map.webp
 youtubeVideoId: I1UvPFVuZRY
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122112883341564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia.mp3
 tags:
   - echeandia
