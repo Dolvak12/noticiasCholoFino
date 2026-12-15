@@ -1714,8 +1714,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T14:53:57.481Z",
-    "lastError": "cooldown-local-37.1m"
+    "updatedAt": "2026-12-15T15:24:28.592Z",
+    "lastError": "cooldown-local-15.1m"
   },
   {
     "slug": "2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz",
@@ -1742,8 +1742,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T14:53:57.285Z",
-    "lastError": "cooldown-local-37.1m"
+    "updatedAt": "2026-12-15T15:24:28.492Z",
+    "lastError": "cooldown-local-15.1m"
   },
   {
     "slug": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
@@ -1769,7 +1769,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:52:51.894Z",
-    "updatedAt": "2026-12-15T14:53:56.881Z",
-    "lastError": "cooldown-local-37.1m"
+    "updatedAt": "2026-12-15T15:24:28.377Z",
+    "lastError": "cooldown-local-15.1m"
   }
 ]
