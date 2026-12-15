@@ -876,7 +876,7 @@ export async function resolveVisualsForArticle(input: {
                 u &&
                   isOfficialUrl(u) &&
                   !usedSet.has(u) &&
-                  (!safeIncidentMode || !/policia\.gob\.ec/i.test(u))
+                  (!safeIncidentMode || !/(?:policia|guardiaciudadanacuenca)\.gob\.ec/i.test(u))
               )
           )
         )

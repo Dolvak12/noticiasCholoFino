@@ -30,6 +30,7 @@ export const CUENCA_RESEARCH_DOMAINS = [
   'azuay.gob.ec',
   'etapa.net.ec',
   'emov.gob.ec',
+  'guardiaciudadanacuenca.gob.ec',
   'centrosur.gob.ec',
   'emac.gob.ec',
   'gualaceo.gob.ec',
@@ -65,6 +66,7 @@ export const CUENCA_BREAKING_DOMAINS = [
   'fiscalia.gob.ec',
   'ecu911.gob.ec',
   'policia.gob.ec',
+  'guardiaciudadanacuenca.gob.ec',
 ] as const;
 
 export const COMPETITOR_SOCIAL_HANDLES_RE =
@@ -82,6 +84,7 @@ export const CUENCA_DISCOVERY_DOMAINS = [
   'codigocuenca.com',
   'cuenca.gob.ec',
   'etapa.net.ec',
+  'guardiaciudadanacuenca.gob.ec',
   'emac.gob.ec',
   'gualaceo.gob.ec',
   'paute.gob.ec',
@@ -226,6 +229,7 @@ export function inferSourceNameFromUrl(urlStr: string): string {
       'azuay.gob.ec': 'Prefectura del Azuay',
       'etapa.net.ec': 'ETAPA EP Cuenca',
       'emov.gob.ec': 'EMOV EP Cuenca',
+      'guardiaciudadanacuenca.gob.ec': 'Guardia Ciudadana de Cuenca (CACM-C)',
       'centrosur.gob.ec': 'Empresa Eléctrica Centrosur',
       'primicias.ec': 'Primicias Ecuador',
       'eluniverso.com': 'Diario El Universo',
@@ -585,7 +589,7 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
 
   const breakingHits = await tavilySearchNews(repoRoot, {
     query:
-      'Cuenca Azuay última hora DINASED robo asalto fallecimiento muerte violenta asesinato operativo policía EMOV accidente',
+      'Cuenca Azuay última hora DINASED robo asalto fallecimiento muerte violenta asesinato operativo policía Guardia Ciudadana CACM-C EMOV accidente',
     includeDomains: CUENCA_BREAKING_DOMAINS,
     maxResults: 8,
     timeRange: 'day',
