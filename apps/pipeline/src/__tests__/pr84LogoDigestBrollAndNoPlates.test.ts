@@ -148,5 +148,22 @@ describe('PR #84: Nuevo logo, Cuenca en 60s con B-roll y bloqueo de placas azule
     );
     assert.ok(heroRaw.includes('/images/cuenca-bank/catedral-nueva-cuenca.jpg'));
     assert.equal(heroRaw.includes('Placa editorial Cholofino'), false);
+
+    const villancicosRaw = readFileSync(
+      resolve(
+        REPO_ROOT,
+        'apps/web/src/content/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas.md'
+      ),
+      'utf-8'
+    );
+    assert.ok(villancicosRaw.includes('/images/cuenca-bank/parque-calderon-cuenca.jpg'));
+    assert.equal(villancicosRaw.includes('Placa editorial Cholofino'), false);
+
+    const digestSrc = readFileSync(
+      resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'),
+      'utf-8'
+    );
+    assert.ok(digestSrc.includes('`cuenca-broll:${hit.id}`'));
+    assert.ok(digestSrc.includes('hit.dedupKey'));
   });
 });
