@@ -1,21 +1,173 @@
 {
-  "updatedAt": "2026-12-15T20:14:55.175Z",
+  "updatedAt": "2026-12-15T21:23:00.793Z",
   "items": [
     {
       "item": {
-        "sourceId": "centrosur-cuenca",
-        "sourceName": "Empresa Eléctrica Centrosur",
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
         "sourceType": "official",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Gobierno Nacional a través de Centrosur impulsa obras en Morona Santiago y Azuay. Inversión superior a USD 525 mil",
-        "link": "https://www.centrosur.gob.ec/gobierno-nacional-a-traves-de-centrosur-impulsa-obras-en-morona-santiago-y-azuay-inversion-superior-a-usd-525-mil/",
-        "publishedAt": "2026-12-15T13:57:54.000Z",
-        "rawSummary": "Cuenca, Ecuador. –El Gobierno Nacional a través de Centrosur continúa fortaleciendo la infraestructura eléctrica mediante proyectos de electrificación y alumbrado público que contribuyen al desarrollo y bienestar de las comunidades, con una inversión superior a los USD 525 mil que beneficiarán a cerca de 23.400 habitantes. MORONA SANTIAGO En esta provincia, la inversión reportada alcanza... La entrada Gobierno Nacional a través de Centrosur impulsa obras en Morona Santiago y Azuay. Inversión superior a USD 525 mil se publicó primero en Centrosur .",
-        "publisherLabel": "Empresa Eléctrica Centrosur"
+        "title": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\".",
+        "link": "https://www.cuenca.gob.ec/content/punto-4-conocimiento-y-resolucion-en-segundo-debate-del-proyecto-de-ordenanza-que",
+        "publishedAt": "2026-12-15T16:08:56.000Z",
+        "rawSummary": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 4 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:08",
+        "publisherLabel": "Alcaldía de Cuenca"
       },
-      "queuedAt": "2026-12-15T20:14:55.088Z",
-      "localScore": 8
+      "queuedAt": "2026-12-15T21:23:00.716Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\".",
+        "link": "https://www.cuenca.gob.ec/content/punto-3-conocimiento-y-resolucion-en-primer-debate-del-proyecto-de-ordenanza-que-regula-el",
+        "publishedAt": "2026-12-15T16:07:56.000Z",
+        "rawSummary": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 3 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:07",
+        "publisherLabel": "Alcaldía de Cuenca"
+      },
+      "queuedAt": "2026-12-15T21:23:00.792Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
+        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
+        "publishedAt": "2026-12-15T21:09:52.280Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+      },
+      "queuedAt": "2026-12-15T21:22:49.079Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
+        "publishedAt": "2026-12-15T21:09:52.051Z",
+        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
+      },
+      "queuedAt": "2026-12-15T21:22:49.173Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
+        "publishedAt": "2026-12-15T21:09:52.051Z",
+        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
+      },
+      "queuedAt": "2026-12-15T21:22:49.193Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
+        "publishedAt": "2026-12-15T21:09:50.537Z",
+        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+      },
+      "queuedAt": "2026-12-15T21:22:49.292Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
+        "publishedAt": "2026-12-15T21:09:50.537Z",
+        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
+      },
+      "queuedAt": "2026-12-15T21:22:49.393Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
+        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
+        "publishedAt": "2026-12-15T21:09:49.001Z",
+        "rawSummary": "Cultura",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
+      },
+      "queuedAt": "2026-12-15T21:22:49.494Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
+        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
+        "publishedAt": "2026-12-15T21:09:47.497Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
+      },
+      "queuedAt": "2026-12-15T21:22:49.590Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Cuenca: estos son los trámites que debe realizar en el Registro de la Propiedad antes de Navidad",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/15/cuenca-estos-son-los-tramites-que-debe-realizar-en-el-registro-de-la-propiedad-antes-de-navidad/",
+        "publishedAt": "2026-12-15T20:40:31.000Z",
+        "rawSummary": "El Registro de la Propiedad de Cuenca recibirá nuevos trámites hasta el 23 de diciembre. Conozca qué servicios continuarán y qué pasará con los pagos.",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/COC6DU5TSBATFGRD36WZYDFIKE.jpg?auth=43faa4dd2e310619ea3408de15a2c3d2381d9e6ec4dfa3f010070c95f496c2f6&smart=true&width=1200&height=675"
+      },
+      "queuedAt": "2026-12-15T21:22:49.690Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -31,106 +183,8 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/11/12/6af5d4501b9a8.png"
       },
-      "queuedAt": "2026-12-15T20:14:53.883Z",
+      "queuedAt": "2026-12-15T21:23:00.682Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/cisne-peregrinacion-recibir-churonita/",
-        "publishedAt": "2026-12-15T17:01:14.000Z",
-        "rawSummary": "La Diócesis de Loja anunció que para el inicio de 2027 prepara una jornada de peregrinación en el Santuario de El Cisne, con el propósito de que los devotos reciban la bendición de la imagen de la Virgen de El Cisne, conocida cariñosamente como ‘La Churonita’. La actividad se desarrollará el viernes 1 de enero... La entrada El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’ se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-15T20:14:53.989Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Vecinos de Barrial Blanco y sectores aledaños exigen acciones contra la delincuencia",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/15/vecinos-barrial-blanco-sectores-acciones-delincuencia/",
-        "publishedAt": "2026-12-15T16:53:59.000Z",
-        "rawSummary": "Ante los problemas de inseguridad, moradores de los sectores comprendidos entre El Barrial Blanco, La Colina, Tú Eres Pedro y la avenida Turuhuayco protagonizaron la noche del lunes 14 de diciembre una marcha para exigir acciones a las autoridades y advertir a quienes intenten cometer actos delictivos. La movilización contó con una importante participación ciudadana.... La entrada Vecinos de Barrial Blanco y sectores aledaños exigen acciones contra la delincuencia se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-15T20:14:54.089Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "latido-morlaco",
-        "sourceName": "Latido Morlaco (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Cuenca",
-        "title": "Atletismo",
-        "link": "https://latidomorlaco.com/2026/12/15/atletismo-13/",
-        "publishedAt": "2026-12-15T15:55:41.000Z",
-        "rawSummary": "Ecuador consolidó a nuevas figuras en el Sudamericano de Atletismo U18 Con 64 seleccionados acumuló 9 medallas de oro, 2 de plata y 10 de bronce. En 2018, también como anfitrión, sumó 10 preseas de oro, 6 de plata y 9 de bronce. Por Manuel Quizhpe Lupercio La delegación ecuatoriana se quedó con 21 medallas Sigue leyendo \"Atletismo\"",
-        "publisherLabel": "Latido Morlaco (Cuenca)",
-        "imageUrl": "https://latidomorlaco.com/wp-content/uploads/2026/12/img_8686-e1797346476273.jpg"
-      },
-      "queuedAt": "2026-12-15T20:14:54.794Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Radiación UV extremadamente alta y lluvias de menor intensidad se prevén en Ecuador este 15 de diciembre",
-        "link": "https://wradio.com.ec/2026/12/15/radiacion-uv-extremadamente-alta-y-lluvias-de-menor-intensidad-se-preven-en-ecuador-este-15-de-diciembre/",
-        "publishedAt": "2026-12-15T14:38:48.000Z",
-        "rawSummary": "El Instituto Nacional de Meteorología e Hidrología (Inamhi) pronostica lluvias leves y moderadas en las cuatro regiones del Ecuador para este martes 15 de diciembre de 2026. Sin embargo, advierte sobre niveles de radiación ultravioleta extremadamente altos en varias provincias, donde el índice alcanzará los 11 puntos. Las autoridades recomiendan evitar la exposición prolongada al […]",
-        "publisherLabel": "W Radio Cuenca"
-      },
-      "queuedAt": "2026-12-15T20:14:54.186Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "cronica-loja",
-        "sourceName": "Diario Crónica (Región Sur)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "‘Miradas del Cooperativismo’ reúne el talento de artistas locales",
-        "link": "https://cronica.com.ec/2026/12/15/miradas-del-cooperativismo-reune-el-talento-de-artistas-locales/",
-        "publishedAt": "2026-12-15T08:00:00.000Z",
-        "rawSummary": "Diez artistas participan en la exposición ‘Miradas del Cooperativismo’, impulsada por la Cooperativa de Ahorro y Crédito Jardín Azuayo junto a Brote Sur. La muestra reúne obras que representan valores como la solidaridad, el trabajo conjunto y la ayuda mutua. La galería permanecerá abierta al público en Loja hasta el 5 de enero de 2027. Exposición Las obras comenzaron a desarrollarse en junio de 2026, …",
-        "publisherLabel": "Diario Crónica (Región Sur)"
-      },
-      "queuedAt": "2026-12-15T20:14:54.695Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "salud-ecuador",
-        "sourceName": "Ministerio de Salud Pública",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Plan Estratégico Institucional 2025 – 2029",
-        "link": "https://www.salud.gob.ec/plan-estrategico-institucional-2025-2029/",
-        "publishedAt": "2026-12-15T19:05:08.000Z",
-        "rawSummary": "Plan Estratégico Institucional 2025 – 2029. Ministerio de Salud Pública. Read more →",
-        "publisherLabel": "Ministerio de Salud Pública",
-        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/PEI-2025_2029.jpeg"
-      },
-      "queuedAt": "2026-12-15T20:14:54.387Z",
-      "localScore": 0
     },
     {
       "item": {
@@ -139,64 +193,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Miguel Montalvo y Rafael Verduga arrancan proceso de transición en Barcelona SC: “Vamos a solucionar los problemas urgentes”",
-        "link": "https://eluniverso.com/deportes/campeonato-ecuatoriano/miguel-montalvo-y-rafael-verduga-arrancan-proceso-de-transicion-en-barcelona-sc-nota/",
-        "publishedAt": "2026-12-15T18:14:15.000Z",
-        "rawSummary": "La candidatura del empresario ecuatoriano es la única registrada para las elecciones, el próximo 26 de diciembre.",
+        "title": "Demanda de patria potestad revela que Junior Roldán, de Los Choneros, figura como “no fallecido” y ministro Reimberg promete ubicarlo en caso de que esté vivo",
+        "link": "https://eluniverso.com/politica/seguridad/demanda-de-patria-potestad-revela-que-junior-roldan-de-los-choneros-figura-como-no-fallecido-y-ministro-reimberg-promete-ubicarlo-en-caso-de-que-este-vivo-nota/",
+        "publishedAt": "2026-12-15T19:30:00.000Z",
+        "rawSummary": "Por patria potestad figura un oficio del Registro Civil en el que Júnior Roldán está como \"no fallecido\". Ministro ofrece ubicarlo en caso de que esté vivo.",
         "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/eXwpWMBE1VwMoXG8Yvc-bJ2F3I8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HLEI357WS5DEZCBRYN3DNAEWPE.jpg"
+        "imageUrl": "https://eluniverso.com/resizer/tBWdz1mDG1FsMVLd0KjlQghqyw8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JGVEJUGVOJEMTPQU2BXWSUIWWA.jpg"
       },
-      "queuedAt": "2026-12-15T20:14:54.574Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "salud-ecuador",
-        "sourceName": "Ministerio de Salud Pública",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Gobierno Nacional fortalece la respuesta integral frente al VIH y las coinfecciones a través del II Congreso Nacional",
-        "link": "https://www.salud.gob.ec/gobierno-nacional-fortalece-la-respuesta-integral-frente-al-vih-y-las-coinfecciones-a-traves-del-ii-congreso-nacional/",
-        "publishedAt": "2026-12-15T17:14:43.000Z",
-        "rawSummary": "El Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), fortalece las acciones de prevención, vigilancia epidemiológica, diagnóstico oportuno y atención integral de las personas que viven con VIH. En este marco, se desarrolla el Segundo Congreso Nacional de VIH: “La coinfección, una nueva mirada al VIH”, un espacio científico y de articulación interinstitucional que promoverá el intercambio de… Read more →",
-        "publisherLabel": "Ministerio de Salud Pública",
-        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-09.48.34-1024x771.jpeg"
-      },
-      "queuedAt": "2026-12-15T20:14:54.899Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Incendios forestales en Ecuador: Asamblea debatirá penas de hasta 10 años de cárcel",
-        "link": "https://www.extra.ec/noticia/politica/incendios-forestales-ecuador-asamblea-penas-10-anos-carcel-170900.html",
-        "publishedAt": "2026-12-15T17:01:03.000Z",
-        "rawSummary": "La Asamblea debatirá reformas al COIP que plantean elevar las penas por incendios forestales hasta diez años y endurecer sanciones por delitos ambientales",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/15/6b216fa94e336.jpeg"
-      },
-      "queuedAt": "2026-12-15T20:14:54.992Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "salud-ecuador",
-        "sourceName": "Ministerio de Salud Pública",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Ecuador se suma a iniciativa de la OMS y define plan 2027 para enfrentar las desigualdades en salud",
-        "link": "https://www.salud.gob.ec/ecuador-se-suma-a-iniciativa-de-la-oms-y-define-plan-2027-para-enfrentar-las-desigualdades-en-salud/",
-        "publishedAt": "2026-12-15T13:05:31.000Z",
-        "rawSummary": "Quito, 15 de diciembre de 2026 Con el objetivo de acercar servicios acordes a las necesidades de las comunidades rurales más alejadas y a los sectores históricamente más vulnerables del país, el Ministerio de Salud Pública (MSP) aprobó el Plan de Trabajo 2027 de la Comisión Nacional de Equidad en Salud y oficializó la adhesión de Ecuador a la Iniciativa… Read more →",
-        "publisherLabel": "Ministerio de Salud Pública"
-      },
-      "queuedAt": "2026-12-15T20:14:55.174Z",
+      "queuedAt": "2026-12-15T21:22:48.883Z",
       "localScore": 0
     }
   ]

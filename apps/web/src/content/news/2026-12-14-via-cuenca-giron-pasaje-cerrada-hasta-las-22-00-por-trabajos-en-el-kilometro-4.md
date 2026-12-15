@@ -7,6 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-14T19:40:51.000Z
+updatedAt: 2026-12-15T21:23:00.609Z
 author: Redacción Cholofino
 sourceName: Diario Extra Ecuador / Portal Extra
 sourceUrl: https://www.extra.ec/noticia/ecuador/aluvion-giron-mantiene-cerrado-tramo-via-cuenca-pasaje-activa-rutas-alternas-170811.html
@@ -62,3 +63,7 @@ La provincia del Azuay registra un balance crítico con cuatro personas fallecid
 ## Búsqueda de desaparecidos
 
 Las labores de rescate se han extendido hacia sectores alejados, incluyendo la represa de la central hidroeléctrica Minas San Francisco. Las autoridades presumen que la corriente pudo arrastrar a las personas fuera del cantón Girón, complicando las tareas de localización debido a la topografía del terreno.
+
+## Actualización · 16:23
+
+La restricción total al tránsito se aplica específicamente en la arteria estatal E59 y se ha extendido hasta las 22:00 del miércoles 16 de diciembre. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/ecuador/cierre-cuenca-giron-pasaje-rutas-alternas-135988/))

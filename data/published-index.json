@@ -1941,5 +1941,41 @@
     "publishedAt": "2026-12-15T06:44:12.000Z",
     "firstPublishedAt": "2026-12-15T20:14:53.791Z",
     "summary": "El tribunal provincial resolvió la absolución de un ciudadano al no encontrar pruebas suficientes que acrediten la autoría ni el dolo en el caso analizado."
+  },
+  {
+    "urlHash": "1ebcffe55da64cad",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/prolonga-cierre-cuenca-giron-pasaje/",
+    "slug": "2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de",
+    "normalizedTitle": "Vía Cuenca – Girón – Pasaje: Cierre vehicular se extiende hasta el miércoles 16 de diciembre",
+    "publishedAt": "2026-12-15T20:28:41.000Z",
+    "firstPublishedAt": "2026-12-15T21:12:30.881Z",
+    "summary": "El Ministerio de Infraestructura y Tecnología confirmó que los trabajos en el kilómetro 41 obligan a prolongar la restricción de circulación un día adicional."
+  },
+  {
+    "urlHash": "b0db0af48afe466c",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/asalto-menor-huizhil-cuenca/",
+    "slug": "2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh",
+    "normalizedTitle": "Cuenca: Menor de edad fue víctima de asalto por sujetos en motocicleta en Huizhil",
+    "publishedAt": "2026-12-15T20:15:29.000Z",
+    "firstPublishedAt": "2026-12-15T21:21:22.017Z",
+    "summary": "Un nuevo hecho delictivo fue registrado en el sector de Huizhil, donde dos personas a bordo de una motocicleta interceptaron y despojaron de sus pertenencias a una estudiante."
+  },
+  {
+    "urlHash": "8641e187e8306aa5",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/ecuador-se-suma-a-iniciativa-de-la-oms-y-el-msp-aprueba-plan-para-enfrentar-las-desigualdades-en-la-salud-nota/",
+    "slug": "2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public",
+    "normalizedTitle": "Ecuador se adhiere a iniciativa de la OMS para reducir brechas en salud pública",
+    "publishedAt": "2026-12-15T21:00:00.000Z",
+    "firstPublishedAt": "2026-12-15T21:22:48.775Z",
+    "summary": "El Ministerio de Salud Pública oficializó su unión a un programa global para mejorar la atención en zonas rurales y sectores vulnerables del país."
+  },
+  {
+    "urlHash": "b38bdc1ad39440b5",
+    "sourceUrl": "https://www.teleamazonas.com/actualidad/noticias/ecuador/cierre-cuenca-giron-pasaje-rutas-alternas-135988/",
+    "slug": "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
+    "normalizedTitle": "Vía Cuenca-Girón-Pasaje permanecerá cerrada hasta las 22:00 del miércoles 16 de diciembre",
+    "publishedAt": "2026-12-15T07:59:00.000Z",
+    "firstPublishedAt": "2026-12-15T21:23:00.632Z",
+    "isUpdate": true
   }
 ]
