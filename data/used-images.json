@@ -1033,5 +1033,35 @@
     "key": "cuenca-bank:cuenca-20261211_185442",
     "usedAt": "2026-12-15T21:22:19.876Z",
     "dhash": "d0244d8416367686"
+  },
+  {
+    "key": "ai:2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino",
+    "usedAt": "2026-12-15T22:20:12.280Z",
+    "dhash": "66e92125e6aec38e"
+  },
+  {
+    "key": "ai:2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino:sec",
+    "usedAt": "2026-12-15T22:20:12.280Z",
+    "dhash": "57a91c30484c2c2e"
+  },
+  {
+    "key": "ai:2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n:sec",
+    "usedAt": "2026-12-15T22:22:37.029Z",
+    "dhash": "810101521f041143"
+  },
+  {
+    "key": "ai:2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n:tert",
+    "usedAt": "2026-12-15T22:22:37.029Z",
+    "dhash": "89031d13d4937667"
+  },
+  {
+    "key": "ai:2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
+    "usedAt": "2026-12-15T22:24:24.465Z",
+    "dhash": "2c9d3a0797d51d65"
+  },
+  {
+    "key": "commons:File:Cuenca Ecuador199.JPG",
+    "usedAt": "2026-12-15T22:24:24.465Z",
+    "dhash": "7e6d9e0ef84b49cc"
   }
 ]

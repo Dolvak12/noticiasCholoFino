@@ -7,6 +7,7 @@ category: politica
 zone: Cuenca
 badge: Cuenca
 publishedAt: 2026-12-15T16:21:53.000Z
+updatedAt: 2026-12-15T22:21:52.985Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/15/recicladores-planton-ordenanza-reciclaje-cuenca/
@@ -61,3 +62,7 @@ El objetivo planteado por la administración es consolidar un modelo de reciclaj
 La implementación de esta ordenanza es clave para la vida útil del relleno sanitario de Cuenca. Al fomentar la clasificación en la fuente, se reduce el volumen de basura que llega a las celdas de disposición final, prolongando la operatividad de la infraestructura municipal.
 
 Además, la normativa busca proteger la salud de los recicladores mediante protocolos de seguridad y mejores herramientas, mitigando los peligros que conlleva la manipulación de materiales sin una separación técnica previa.
+
+## Actualización · 17:21
+
+La propuesta busca beneficiar a más de 230 recicladores carnetizados y contempla la creación de un fondo de apoyo gestionado por la EMAC EP. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/recicladores-exigen-tratamiento-de-ordenanza-de-reciclaje-inclusivo-en-cuenca/))

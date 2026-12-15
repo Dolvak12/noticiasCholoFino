@@ -1,38 +1,6 @@
 {
-  "updatedAt": "2026-12-15T21:23:00.793Z",
+  "updatedAt": "2026-12-15T22:24:50.421Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\".",
-        "link": "https://www.cuenca.gob.ec/content/punto-4-conocimiento-y-resolucion-en-segundo-debate-del-proyecto-de-ordenanza-que",
-        "publishedAt": "2026-12-15T16:08:56.000Z",
-        "rawSummary": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 4 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:08",
-        "publisherLabel": "Alcaldía de Cuenca"
-      },
-      "queuedAt": "2026-12-15T21:23:00.716Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\".",
-        "link": "https://www.cuenca.gob.ec/content/punto-3-conocimiento-y-resolucion-en-primer-debate-del-proyecto-de-ordenanza-que-regula-el",
-        "publishedAt": "2026-12-15T16:07:56.000Z",
-        "rawSummary": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 3 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:07",
-        "publisherLabel": "Alcaldía de Cuenca"
-      },
-      "queuedAt": "2026-12-15T21:23:00.792Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "teleamazonas-carcel-turi",
@@ -42,12 +10,12 @@
         "defaultZone": "Cuenca",
         "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
         "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-15T21:09:52.280Z",
+        "publishedAt": "2026-12-15T22:18:03.101Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
       },
-      "queuedAt": "2026-12-15T21:22:49.079Z",
+      "queuedAt": "2026-12-15T22:24:49.594Z",
       "localScore": 2
     },
     {
@@ -59,12 +27,12 @@
         "defaultZone": "Azuay",
         "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
         "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-15T21:09:52.051Z",
+        "publishedAt": "2026-12-15T22:18:02.962Z",
         "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
       },
-      "queuedAt": "2026-12-15T21:22:49.173Z",
+      "queuedAt": "2026-12-15T22:24:49.695Z",
       "localScore": 2
     },
     {
@@ -76,12 +44,12 @@
         "defaultZone": "Azuay",
         "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
         "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-15T21:09:52.051Z",
+        "publishedAt": "2026-12-15T22:18:02.962Z",
         "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
       },
-      "queuedAt": "2026-12-15T21:22:49.193Z",
+      "queuedAt": "2026-12-15T22:24:49.792Z",
       "localScore": 2
     },
     {
@@ -93,12 +61,12 @@
         "defaultZone": "Cuenca",
         "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
         "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-15T21:09:50.537Z",
+        "publishedAt": "2026-12-15T22:18:01.481Z",
         "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
         "publisherLabel": "Diario Extra · Cuenca",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
       },
-      "queuedAt": "2026-12-15T21:22:49.292Z",
+      "queuedAt": "2026-12-15T22:24:49.884Z",
       "localScore": 2
     },
     {
@@ -110,12 +78,12 @@
         "defaultZone": "Cuenca",
         "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
         "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
-        "publishedAt": "2026-12-15T21:09:50.537Z",
+        "publishedAt": "2026-12-15T22:18:01.481Z",
         "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
         "publisherLabel": "Diario Extra · Cuenca",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
       },
-      "queuedAt": "2026-12-15T21:22:49.393Z",
+      "queuedAt": "2026-12-15T22:24:49.905Z",
       "localScore": 2
     },
     {
@@ -127,12 +95,12 @@
         "defaultZone": "Cuenca",
         "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
         "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
-        "publishedAt": "2026-12-15T21:09:49.001Z",
+        "publishedAt": "2026-12-15T22:17:59.954Z",
         "rawSummary": "Cultura",
         "publisherLabel": "Primicias · Cuenca",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
       },
-      "queuedAt": "2026-12-15T21:22:49.494Z",
+      "queuedAt": "2026-12-15T22:24:49.982Z",
       "localScore": 2
     },
     {
@@ -144,12 +112,12 @@
         "defaultZone": "Cuenca",
         "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
         "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-15T21:09:47.497Z",
+        "publishedAt": "2026-12-15T22:17:58.469Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
       },
-      "queuedAt": "2026-12-15T21:22:49.590Z",
+      "queuedAt": "2026-12-15T22:24:50.004Z",
       "localScore": 2
     },
     {
@@ -166,25 +134,58 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/COC6DU5TSBATFGRD36WZYDFIKE.jpg?auth=43faa4dd2e310619ea3408de15a2c3d2381d9e6ec4dfa3f010070c95f496c2f6&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-15T21:22:49.690Z",
+      "queuedAt": "2026-12-15T22:24:50.077Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Mara Topic se lanza a la música tras el Miss Grand All Stars",
-        "link": "https://www.extra.ec/noticia/farandula/mara-topic-lanza-musica-miss-grand-all-stars-170910.html",
-        "publishedAt": "2026-12-15T17:46:24.000Z",
-        "rawSummary": "La primera finalista del Miss Grand All Stars anunció que inicia una nueva etapa profesional. Incluso ya había mostrado pistas desde un estudio de grabación.",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/11/12/6af5d4501b9a8.png"
+        "title": "realme 17 Ultra revela su diseño en metal y cristal para videojuegos",
+        "link": "https://www.eldiario.ec/vida/realme-17-ultra-diseno-metal-cristal-gaming-15122026/",
+        "publishedAt": "2026-12-15T11:59:42.000Z",
+        "rawSummary": "El fabricante chino realme inicia una etapa corporativa tras renovar su identidad e introduce el realme 17 Ultra, un teléfono de gama alta con iluminación interestelar en colores Ultra Red y Ultra Silver bajo el lema Own Your Game.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14130F55574941751F121C1852424670131E-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-15T21:23:00.682Z",
+      "queuedAt": "2026-12-15T22:24:50.286Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "gestion-riesgos",
+        "sourceName": "Secretaría Nacional de Gestión de Riesgos",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "SITREP: Eventos por Lluvias con incidencia del Evento El Niño desde el 29 de Agosto Hasta la Fecha",
+        "link": "https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/",
+        "publishedAt": "2026-12-15T22:10:25.000Z",
+        "rawSummary": "SITREP E INFOGRAFÍAS NACIONALES – Eventos por Lluvias con incidencia del Evento El Niño: desde el 29 de Agosto HASTA LA FECHA: Mediante Informe Técnico Ejecutivo ERFEN Nro. 007-2026, del 28 de agosto 2026, el Comité Nacional ERFEN (CN-ERFEN) declaró oficialmente el evento El Niño en el país, la SNGR emitió, el 29 de agosto de 2026, la declaratoria por… Read more →",
+        "publisherLabel": "Secretaría Nacional de Gestión de Riesgos"
+      },
+      "queuedAt": "2026-12-15T22:24:50.311Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "ministerio-produccion",
+        "sourceName": "Ministerio de Producción y Comercio Exterior",
+        "sourceType": "official",
+        "defaultCategory": "negocios",
+        "defaultZone": "Ecuador",
+        "title": "Con el Gobierno del presidente Daniel Noboa las exportaciones ecuatorianas crecieron 11,5% entre enero y octubre de 2026",
+        "link": "https://www.produccion.gob.ec/con-el-gobierno-del-presidente-daniel-noboa-las-exportaciones-ecuatorianas-crecieron-115-entre-enero-y-octubre-de-2026/",
+        "publishedAt": "2026-12-15T20:22:47.000Z",
+        "rawSummary": "En el marco de la gestión del Gobierno Nacional para fortalecer la competitividad y ampliar la presencia del Ecuador en los mercados internacionales, las exportaciones totales alcanzaron USD 34.024,4 millones entre enero y octubre de 2026, lo que representa un crecimiento del 11,5% frente al mismo período de 2025. Por su parte, las exportaciones no petroleras sumaron USD 25.602,9 millones,… Read more →",
+        "publisherLabel": "Ministerio de Producción y Comercio Exterior",
+        "imageUrl": "https://www.produccion.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-4.05.34-PM-1-1.jpeg"
+      },
+      "queuedAt": "2026-12-15T22:24:50.421Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -200,7 +201,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/tBWdz1mDG1FsMVLd0KjlQghqyw8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JGVEJUGVOJEMTPQU2BXWSUIWWA.jpg"
       },
-      "queuedAt": "2026-12-15T21:22:48.883Z",
+      "queuedAt": "2026-12-15T22:24:50.102Z",
       "localScore": 0
     }
   ]

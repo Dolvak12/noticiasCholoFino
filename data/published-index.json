@@ -1977,5 +1977,50 @@
     "publishedAt": "2026-12-15T07:59:00.000Z",
     "firstPublishedAt": "2026-12-15T21:23:00.632Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "cf10aca1703cd0f5",
+    "sourceUrl": "https://unsion.tv/noticias/piden-ejecutar-planes-de-contingencia-ante-emergencia-nacional-por-el-nino/",
+    "slug": "2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino",
+    "normalizedTitle": "Zona 6: Gestión de Riesgos exige acciones concretas ante emergencia por El Niño",
+    "publishedAt": "2026-12-15T21:34:33.000Z",
+    "firstPublishedAt": "2026-12-15T22:21:18.473Z",
+    "summary": "Ante la emergencia nacional por el fenómeno de El Niño, autoridades zonales instan al Municipio de Cuenca a agilizar la ejecución de planes preventivos y alojamientos temporales."
+  },
+  {
+    "urlHash": "fa82112b9d598c9c",
+    "sourceUrl": "https://unsion.tv/noticias/recicladores-exigen-tratamiento-de-ordenanza-de-reciclaje-inclusivo-en-cuenca/",
+    "slug": "2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re",
+    "normalizedTitle": "Recicladores exigen tratamiento de ordenanza de reciclaje inclusivo en Cuenca",
+    "publishedAt": "2026-12-15T21:34:34.000Z",
+    "firstPublishedAt": "2026-12-15T22:21:52.993Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5cff674c92ea839f",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/mesa-seguridad-alimentaria-activa-ecuador-fenomeno-de-el-nino-2026/",
+    "slug": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
+    "normalizedTitle": "Ecuador activa mesa de seguridad alimentaria y adelanta fin de clases por El Niño",
+    "publishedAt": "2026-12-15T21:19:20.000Z",
+    "firstPublishedAt": "2026-12-15T22:23:03.478Z",
+    "summary": "El COE Nacional oficializó la creación de una instancia técnica para garantizar la alimentación ante la emergencia climática y dispuso el cierre anticipado del año lectivo en Costa y Galápagos."
+  },
+  {
+    "urlHash": "79bf36f5f4669934",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/kapak-raymi-infantil-pumapungo-cuenca/",
+    "slug": "2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
+    "normalizedTitle": "Cuenca: Parque Arqueológico Pumapungo celebrará el Kapak Raymi infantil y ceremonia abierta",
+    "publishedAt": "2026-12-15T21:19:19.000Z",
+    "firstPublishedAt": "2026-12-15T22:24:49.493Z",
+    "summary": "El espacio cultural cuencano organiza dos eventos para conmemorar el solsticio de diciembre, enfocados en la transmisión de saberes ancestrales a las nuevas generaciones."
+  },
+  {
+    "urlHash": "ebf2c8d402a6dbab",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/cierre-via-cuenca-giron-pasaje-dura-rutas-alternas-170938.html",
+    "slug": "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
+    "normalizedTitle": "Cierre de la vía Cuenca-Girón-Pasaje: ¿hasta cuándo dura y rutas alternas?",
+    "publishedAt": "2026-12-15T07:53:00.000Z",
+    "firstPublishedAt": "2026-12-15T22:24:50.196Z",
+    "isUpdate": true
   }
 ]
