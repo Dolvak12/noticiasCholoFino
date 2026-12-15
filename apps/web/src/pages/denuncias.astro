@@ -23,7 +23,7 @@ const CATEGORY_ICONS: Record<string, string> = {
   description="Reporta emergencias, robos, vías cerradas o cortes de servicios exclusivamente dentro del cantón Cuenca con foto verificada y ubicación exacta."
   canonicalPath="/denuncias/"
   activeCategory="denuncias"
-  noindex={true}
+  noindex={false}
 >
   <style is:global>
     /* Ventanas emergentes de Denuncias: hoja inferior en celular, ventana centrada en PC */
@@ -222,6 +222,27 @@ const CATEGORY_ICONS: Record<string, string> = {
       </div>
     </div>
 
+    <section
+      aria-labelledby="denuncias-guia-heading"
+      class="mb-6 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-5 text-sm leading-relaxed text-[var(--ink)]"
+    >
+      <h2 id="denuncias-guia-heading" class="text-base font-bold text-[var(--ink)]">
+        Cómo funciona el mapa vecinal de alertas en Cuenca
+      </h2>
+      <p class="mt-2 text-[var(--muted)]">
+        Este espacio ciudadano reúne reportes comunitarios geolocalizados exclusivamente dentro del cantón Cuenca y sus
+        parroquias urbanas y rurales, desde el Centro Histórico, Totoracocha y Yanuncay hasta Ricaurte, Baños, Sayausí,
+        Sinincay y Valle. Los vecinos pueden alertar sobre robos en vía pública, siniestros de tránsito, cierres viales,
+        luminarias dañadas, fugas de agua, acumulación de basura o situaciones de riesgo que afecten a un barrio.
+      </p>
+      <p class="mt-2 text-[var(--muted)]">
+        Cada aviso exige ubicarse dentro del perímetro cantonal de Cuenca, adjuntar evidencia fotográfica real y pasar
+        validación comunitaria y moderación editorial antes de difundirse en nuestras plataformas. Por seguridad y privacidad,
+        las identidades quedan protegidas bajo verificación de cuenta, por lo que no se publican números telefónicos, placas
+        ni acusaciones sin respaldo. Inicia sesión para ver el muro activo, confirmar reportes de tu sector o enviar una nueva
+        alerta ciudadana.
+      </p>
+    </section>
 
     <!-- Estado inicial verificando sesión -->
     <div id="denunciasLoading" class="rounded-lg border border-[var(--border)] p-10 text-center">

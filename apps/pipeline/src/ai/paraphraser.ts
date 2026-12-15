@@ -3,10 +3,10 @@ import {
   CategorySchema,
   ZoneSchema,
   sanitizeText,
-  slugify,
   type Category,
   type Zone,
 } from '@cholofino/shared';
+import { MAX_ARTICLE_TAGS, normalizeArticleTags } from '../editorial/tagNormalizer.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { EnrichedCluster } from '../ingest/enricher.js';
 import type { LLMProvider } from './provider.js';
@@ -53,7 +53,7 @@ export const RewrittenArticleSchema = z.object({
   category: CategorySchema,
   zone: ZoneSchema,
   badge: z.string().min(2).max(26),
-  tags: z.array(z.string().min(2).max(32)).min(2).max(6),
+  tags: z.array(z.string().min(2).max(32)).min(2).max(MAX_ARTICLE_TAGS),
   featuredPeople: z.array(z.string().min(4).max(60)).max(3).optional(),
   fbCaption: z.string().min(40).max(620),
   videoScript: VideoScriptSchema.optional(),
@@ -119,51 +119,15 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   }
 }`;
 
-const TAG_TYPO_MAP: Record<string, string> = {
-  azsuy: 'azuay',
-  ceunca: 'cuenca',
-  ecaudor: 'ecuador',
-  giron: 'girón',
-  canar: 'cañar',
-};
-
 function normalizeTags(
   rawTags: unknown,
   fallbackZone: string,
   fallbackCategory: string
 ): string[] {
-  const bySlug = new Map<string, string>();
-  const list = Array.isArray(rawTags) ? rawTags : [];
-
-  for (const item of list) {
-    if (typeof item !== 'string') continue;
-    const trimmed = sanitizeText(item).replace(/^#+/, '').trim();
-    if (trimmed.length < 2 || trimmed.length > 32) continue;
-
-    const bareKey = trimmed
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-    const corrected = TAG_TYPO_MAP[bareKey] || trimmed;
-    const key = slugify(corrected);
-    if (!key) continue;
-
-    const prev = bySlug.get(key);
-    if (!prev || (!/[\u00C0-\u017F]/.test(prev) && /[\u00C0-\u017F]/.test(corrected))) {
-      bySlug.set(key, corrected);
-    }
-    if (bySlug.size >= 6) break;
-  }
-
-  if (bySlug.size < 2) {
-    for (const fb of [fallbackZone.toLowerCase(), fallbackCategory.toLowerCase(), 'ecuador']) {
-      const k = slugify(fb);
-      if (k && !bySlug.has(k)) bySlug.set(k, fb);
-      if (bySlug.size >= 2) break;
-    }
-  }
-
-  return Array.from(bySlug.values()).slice(0, 6);
+  return normalizeArticleTags(rawTags, {
+    fallbackZone,
+    fallbackCategory,
+  });
 }
 
 function extractCompleteSentencesWithinLimit(text: string, maxLen: number): string {
@@ -351,7 +315,7 @@ export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     category: raw.defaultCategory,
     zone: raw.defaultZone,
     badge: raw.defaultZone === 'Cuenca' ? 'Cuenca' : 'Oficial',
-    tags: Array.from(new Set([zoneTag, catTag, 'ecuador'])),
+    tags: normalizeTags([zoneTag, catTag, 'ecuador'], raw.defaultZone, raw.defaultCategory),
     fbCaption: `${cleanTitle}\n\n${lead}`,
     videoScript: {
       hook: sanitizeReelOpening(truncateAtWord(cleanTitle, 95), 18),

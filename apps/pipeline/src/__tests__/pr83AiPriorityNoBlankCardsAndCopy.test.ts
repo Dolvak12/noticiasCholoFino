@@ -92,6 +92,8 @@ describe('PR #83 — Denuncias copy suave, cero tarjetas oscuras vacías, priori
 
   it('sitemap.xml.ts deduplica etiquetas slugificadas por artículo', () => {
     const sm = read('apps/web/src/pages/sitemap.xml.ts');
-    assert.ok(sm.includes('const seenInItem = new Set<string>();'));
+    const tagsShared = read('packages/shared/src/tags.ts');
+    assert.ok(sm.includes('getTagCounts('));
+    assert.ok(tagsShared.includes('const seenInItem = new Set<string>();'));
   });
 });
