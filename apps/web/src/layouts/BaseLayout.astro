@@ -378,7 +378,7 @@ const breadcrumbSchema =
           document.documentElement.setAttribute('data-lite', isLite ? 'true' : 'false');
 
           var ua = navigator.userAgent || '';
-          var isInApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger/i.test(ua);
+          var isInApp = /(FBAN|FBAV|FB_IAB|FBIOS|Instagram|TikTok|BytedanceWebview|musical_ly|WhatsApp|Snapchat|Twitter|Telegram|Threads|Line\/|MicroMessenger|LinkedInApp|\bwv\b)/i.test(ua);
           try {
             if (new URLSearchParams(window.location.search || '').get('fb_preview') === '1') {
               isInApp = true;
@@ -426,6 +426,35 @@ const breadcrumbSchema =
 
     <Header activeCategory={activeCategory} tickerItems={tickerItems} />
 
+    <!-- Franja sutil solo dentro de WebViews (Facebook, Instagram, TikTok, WhatsApp, etc.) -->
+    <div
+      id="inAppTopStrip"
+      class="items-center justify-between gap-2 bg-amber-500/15 border-b border-amber-500/35 px-3 py-2 text-[11px] text-[var(--ink)]"
+      role="region"
+      aria-label="Abrir en tu navegador principal"
+    >
+      <span id="inAppStripLabel" class="truncate font-semibold">
+        Abriste desde una app · Ábrelo afuera para instalar o entrar con Google
+      </span>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <a
+          id="inAppStripOpenBtn"
+          href="#"
+          class="rounded-full bg-[#040C1B] px-2.5 py-1 text-[11px] font-bold text-white whitespace-nowrap"
+        >
+          Abrir afuera ↗
+        </a>
+        <button
+          type="button"
+          id="inAppStripCloseBtn"
+          aria-label="Ocultar aviso de navegador integrado"
+          class="rounded-md px-1.5 py-0.5 text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
     <main id="main-content" class="flex-1">
       <slot />
     </main>
@@ -434,10 +463,10 @@ const breadcrumbSchema =
     <MobileBottomNav activeCategory={activeCategory} />
 
     <!-- Instalador PWA táctil (BottomSheet móvil + tarjeta escritorio, sin alert) -->
-    <div id="pwaBackdrop" class="hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[2px] transition-opacity" aria-hidden="true"></div>
+    <div id="pwaBackdrop" class="hidden fixed inset-0 z-[55] bg-slate-950/55 backdrop-blur-[2px] transition-opacity" aria-hidden="true"></div>
     <div
       id="pwaInstallBar"
-      class="hidden fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-sm z-50 rounded-t-3xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-xl px-5 pt-2.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-4 shadow-2xl transition-transform duration-200"
+      class="hidden fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-sm z-[60] max-h-[85dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-xl px-5 pt-2.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-4 shadow-2xl transition-transform duration-200 touch-manipulation"
       role="dialog"
       aria-label="Instalar aplicación Cholofino"
     >
@@ -489,20 +518,70 @@ const breadcrumbSchema =
       </div>
 
       <div id="pwaInAppGuide" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[11px] text-[var(--ink-soft)] space-y-2 leading-snug">
-        <p class="font-bold text-[var(--ink)]">Estás dentro de Facebook o Instagram</p>
-        <p>El navegador interno de la app bloquea instalar aplicaciones. Ábrelo en tu navegador principal para instalar en 1 toque:</p>
-        <div class="flex flex-wrap gap-2">
+        <p id="pwaInAppTitle" class="font-bold text-[var(--ink)]">Estás dentro del navegador de una app</p>
+        <p>El navegador interno bloquea instalar la app o iniciar sesión con Google. Ábrelo en tu navegador principal:</p>
+        <div class="flex flex-wrap gap-1.5">
+          <a
+            id="pwaOpenExternalLink"
+            href="#"
+            class="hidden rounded-lg bg-[#040C1B] px-3 py-1.5 text-[11px] font-extrabold text-white"
+          >
+            Abrir en tu navegador →
+          </a>
+          <a
+            id="pwaOpenBraveLink"
+            href="#"
+            class="hidden rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--ink)]"
+          >
+            Brave
+          </a>
           <a
             id="pwaOpenChromeLink"
             href="#"
-            class="hidden rounded-lg bg-[#0b1120] px-3 py-1.5 text-[11px] font-extrabold text-white"
+            class="hidden rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--ink)]"
           >
-            Abrir en Chrome →
+            Chrome
           </a>
-          <span id="pwaInAppIosHint" class="hidden font-semibold">
-            Toca <strong>···</strong> o <strong>Compartir</strong> y elige <strong>“Abrir en Safari”</strong>.
-          </span>
+          <button
+            type="button"
+            id="pwaInAppCopyBtn"
+            class="rounded-lg border border-amber-500/45 bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--ink)] cursor-pointer"
+          >
+            Copiar enlace
+          </button>
         </div>
+        <span id="pwaInAppIosHint" class="hidden block font-semibold">
+          Toca <strong>···</strong> o <strong>Compartir</strong> y elige <strong>“Abrir en Safari”</strong> o en tu navegador.
+        </span>
+        <p class="text-[10px] text-[var(--muted)]">
+          Si el botón no abre directo: menú <strong>⋮ / ··· → “Abrir en el navegador”</strong>.
+        </p>
+      </div>
+
+      <div id="pwaBraveAndroidGuide" class="hidden mt-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--ink-soft)] space-y-1.5 leading-snug">
+        <p class="font-bold text-[var(--ink)]">Instalar desde Brave en Android</p>
+        <p>1. Toca el menú <strong>⋯</strong> abajo a la derecha (o <strong>⋮</strong> arriba).</p>
+        <p>2. Elige <strong>“Agregar a pantalla principal”</strong> o <strong>“Instalar aplicación”</strong>.</p>
+        <p class="text-[11px] text-[var(--muted)]">Tip: si Brave bloqueó el aviso automático por los Escudos, igual se instala desde ese menú en 1 toque.</p>
+      </div>
+
+      <div id="pwaAndroidGuide" class="hidden mt-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--ink-soft)] space-y-1.5 leading-snug">
+        <p class="font-bold text-[var(--ink)]">Instalar app en Android</p>
+        <div id="pwaAndroidSteps" class="space-y-1">
+          <p>1. Toca el menú <strong>⋮</strong> arriba a la derecha.</p>
+          <p>2. Toca <strong>“Agregar a la pantalla principal”</strong> → <strong>“Instalar”</strong>.</p>
+        </div>
+      </div>
+
+      <div id="pwaIosOtherGuide" class="hidden mt-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--ink-soft)] space-y-1.5 leading-snug">
+        <p class="font-bold text-[var(--ink)]">Instalar en iPhone / iPad</p>
+        <p>1. Toca el botón <strong>Compartir</strong> en la barra del navegador (o abre esta página en <strong>Safari</strong>).</p>
+        <p>2. Elige <strong>“Agregar a pantalla de inicio”</strong>.</p>
+      </div>
+
+      <div id="pwaBraveDesktopGuide" class="hidden mt-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-[11px] text-[var(--ink-soft)] space-y-1 leading-snug">
+        <p class="font-bold text-[var(--ink)]">Instalar desde Brave en computadora</p>
+        <p>Usa el ícono de <strong>Instalar Cholofino</strong> en el borde derecho de la barra de direcciones o en <strong>☰ → Guardar y compartir → Instalar página como app</strong>.</p>
       </div>
 
       <div id="pwaIosGuide" class="hidden mt-3.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--ink-soft)] space-y-2 leading-snug">
@@ -650,6 +729,10 @@ const breadcrumbSchema =
         var installBtn = document.getElementById('pwaInstallBtn');
         var nativeActions = document.getElementById('pwaNativeActions');
         var inAppGuide = document.getElementById('pwaInAppGuide');
+        var braveAndroidGuide = document.getElementById('pwaBraveAndroidGuide');
+        var androidGuide = document.getElementById('pwaAndroidGuide');
+        var iosOtherGuide = document.getElementById('pwaIosOtherGuide');
+        var braveDesktopGuide = document.getElementById('pwaBraveDesktopGuide');
         var iosGuide = document.getElementById('pwaIosGuide');
         var desktopGuide = document.getElementById('pwaDesktopGuide');
         var footerInstallBtn = document.getElementById('pwaFooterInstallBtn');
@@ -657,6 +740,7 @@ const breadcrumbSchema =
         var readyDots = document.querySelectorAll('[data-pwa-ready-dot]');
         var dismissBtn = document.getElementById('pwaDismissBtn');
         var dismissKey = 'cholofino.pwa_dismissed_at';
+        var isBraveDetected = /\bBrave\b/i.test(window.navigator.userAgent || '');
 
         function isStandaloneApp() {
           return (
@@ -665,9 +749,43 @@ const breadcrumbSchema =
           );
         }
 
+        function hasFbPreviewParam() {
+          try {
+            return new URLSearchParams(window.location.search || '').get('fb_preview') === '1';
+          } catch (e) {
+            return false;
+          }
+        }
+
         function isInAppWebView() {
           var ua = window.navigator.userAgent || '';
-          return /(FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|LinkedInApp|\bwv\b)/i.test(ua);
+          return (
+            /(FBAN|FBAV|FB_IAB|FBIOS|Instagram|TikTok|BytedanceWebview|musical_ly|WhatsApp|Snapchat|Twitter|Telegram|Threads|Line\/|MicroMessenger|LinkedInApp|\bwv\b)/i.test(ua) ||
+            hasFbPreviewParam()
+          );
+        }
+
+        function detectAppLabel() {
+          var ua = window.navigator.userAgent || '';
+          if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return 'Facebook';
+          if (/Instagram/i.test(ua)) return 'Instagram';
+          if (/TikTok|BytedanceWebview|musical_ly/i.test(ua)) return 'TikTok';
+          if (/WhatsApp/i.test(ua)) return 'WhatsApp';
+          if (/Telegram/i.test(ua)) return 'Telegram';
+          if (/Twitter/i.test(ua)) return 'X';
+          if (/LinkedInApp/i.test(ua)) return 'LinkedIn';
+          return 'una app';
+        }
+
+        function buildExternalBrowserIntent(rawUrl) {
+          var withoutProto = String(rawUrl || '').replace(/^https?:\/\//i, '');
+          return (
+            'intent://' +
+            withoutProto +
+            '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' +
+            encodeURIComponent(rawUrl) +
+            ';end'
+          );
         }
 
         function isIosDevice() {
@@ -677,8 +795,21 @@ const breadcrumbSchema =
         function isIosSafari() {
           var ua = window.navigator.userAgent || '';
           var isIos = /iPhone|iPad|iPod/i.test(ua);
-          var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+          var isSafari = /Safari/i.test(ua) && !isBraveDetected && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
           return isIos && isSafari && !isInAppWebView();
+        }
+
+        function getPwaInstallMode() {
+          if (deferredInstallPrompt) return 'native';
+          if (isInAppWebView()) return 'inapp';
+          var ua = window.navigator.userAgent || '';
+          if (/Android/i.test(ua)) {
+            return isBraveDetected ? 'brave_android' : 'android_browser';
+          }
+          if (isIosDevice()) {
+            return isIosSafari() ? 'ios_safari' : 'ios_other';
+          }
+          return isBraveDetected ? 'brave_desktop' : 'desktop';
         }
 
         function isDismissedRecently() {
@@ -696,6 +827,7 @@ const breadcrumbSchema =
             installBar.classList.add('hidden');
           }
           if (installBackdrop) installBackdrop.classList.add('hidden');
+          document.body.style.overflow = '';
         }
 
         function hideInstallUi() {
@@ -704,26 +836,113 @@ const breadcrumbSchema =
           headerInstallBtns.forEach(function (el) { el.classList.add('hidden'); });
         }
 
-        function syncSheetMode() {
-          var inApp = !deferredInstallPrompt && isInAppWebView();
-          var ios = !deferredInstallPrompt && !inApp && isIosSafari();
-          var desktop = !deferredInstallPrompt && !inApp && !ios;
-          if (nativeActions) nativeActions.classList.toggle('hidden', !deferredInstallPrompt);
-          if (inAppGuide) inAppGuide.classList.toggle('hidden', !inApp);
-          if (iosGuide) iosGuide.classList.toggle('hidden', !ios);
-          if (desktopGuide) desktopGuide.classList.toggle('hidden', !desktop);
+        function setupInAppStrip() {
+          var strip = document.getElementById('inAppTopStrip');
+          if (!strip) return;
+          var dismissedStrip = false;
+          try {
+            dismissedStrip = sessionStorage.getItem('cholofino.inapp_strip_closed') === '1';
+          } catch (e) {}
+          if (!isInAppWebView() || dismissedStrip) {
+            strip.classList.add('hidden');
+            return;
+          }
+          var stripLabel = document.getElementById('inAppStripLabel');
+          var appLabel = detectAppLabel();
+          if (stripLabel && appLabel !== 'una app') {
+            stripLabel.textContent = 'Abriste desde ' + appLabel + ' · Ábrelo afuera para instalar o entrar con Google';
+          }
+          var openBtn = document.getElementById('inAppStripOpenBtn');
+          var isAndroid = /Android/i.test(window.navigator.userAgent || '');
+          if (openBtn) {
+            if (isAndroid) {
+              openBtn.href = buildExternalBrowserIntent(window.location.href);
+            } else {
+              openBtn.href = '#';
+              openBtn.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                openPwaInstallSheet();
+              });
+            }
+          }
+          var closeBtn = document.getElementById('inAppStripCloseBtn');
+          if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+              strip.classList.add('hidden');
+              try {
+                sessionStorage.setItem('cholofino.inapp_strip_closed', '1');
+              } catch (e) {}
+            });
+          }
+        }
 
-          if (inApp) {
+        function syncSheetMode() {
+          var mode = getPwaInstallMode();
+          if (nativeActions) nativeActions.classList.toggle('hidden', mode !== 'native');
+          if (inAppGuide) inAppGuide.classList.toggle('hidden', mode !== 'inapp');
+          if (braveAndroidGuide) braveAndroidGuide.classList.toggle('hidden', mode !== 'brave_android');
+          if (androidGuide) androidGuide.classList.toggle('hidden', mode !== 'android_browser');
+          if (iosOtherGuide) iosOtherGuide.classList.toggle('hidden', mode !== 'ios_other');
+          if (braveDesktopGuide) braveDesktopGuide.classList.toggle('hidden', mode !== 'brave_desktop');
+          if (iosGuide) iosGuide.classList.toggle('hidden', mode !== 'ios_safari');
+          if (desktopGuide) desktopGuide.classList.toggle('hidden', mode !== 'desktop');
+
+          if (mode === 'android_browser') {
+            var stepsEl = document.getElementById('pwaAndroidSteps');
+            if (stepsEl) {
+              var ua = window.navigator.userAgent || '';
+              if (/SamsungBrowser/i.test(ua)) {
+                stepsEl.innerHTML =
+                  '<p>1. Toca el menú <strong>☰</strong> abajo a la derecha en Samsung Internet.</p>' +
+                  '<p>2. Elige <strong>“Añadir página a” → “Pantalla de inicio”</strong>.</p>';
+              } else if (/Firefox/i.test(ua)) {
+                stepsEl.innerHTML =
+                  '<p>1. Toca el menú <strong>⋮</strong> de Firefox.</p>' +
+                  '<p>2. Toca <strong>“Instalar”</strong> (o <strong>“Agregar a la pantalla de inicio”</strong>).</p>';
+              }
+            }
+          }
+
+          if (mode === 'inapp') {
+            var titleEl = document.getElementById('pwaInAppTitle');
+            var appLabel = detectAppLabel();
+            if (titleEl) {
+              titleEl.textContent =
+                appLabel === 'una app'
+                  ? 'Estás dentro del navegador de una app'
+                  : 'Estás dentro de ' + appLabel;
+            }
+            var extBtn = document.getElementById('pwaOpenExternalLink');
+            var braveBtn = document.getElementById('pwaOpenBraveLink');
             var chromeBtn = document.getElementById('pwaOpenChromeLink');
             var inAppIos = document.getElementById('pwaInAppIosHint');
             var isAndroid = /Android/i.test(window.navigator.userAgent || '');
-            if (isAndroid && chromeBtn) {
-              var noProto = window.location.href.replace(/^https?:\/\//i, '');
-              chromeBtn.href = 'intent://' + noProto + '#Intent;scheme=https;package=com.android.chrome;end';
-              chromeBtn.classList.remove('hidden');
+            if (isAndroid) {
+              var rawUrl = window.location.href;
+              var noProto = rawUrl.replace(/^https?:\/\//i, '');
+              if (extBtn) {
+                extBtn.href = buildExternalBrowserIntent(rawUrl);
+                extBtn.classList.remove('hidden');
+              }
+              if (braveBtn) {
+                braveBtn.href =
+                  'intent://' +
+                  noProto +
+                  '#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=' +
+                  encodeURIComponent(rawUrl) +
+                  ';end';
+                braveBtn.classList.remove('hidden');
+              }
+              if (chromeBtn) {
+                chromeBtn.href =
+                  'intent://' + noProto + '#Intent;scheme=https;package=com.android.chrome;end';
+                chromeBtn.classList.remove('hidden');
+              }
               if (inAppIos) inAppIos.classList.add('hidden');
-            } else if (inAppIos) {
-              inAppIos.classList.remove('hidden');
+            } else {
+              if (inAppIos) inAppIos.classList.remove('hidden');
+              if (extBtn) extBtn.classList.add('hidden');
+              if (braveBtn) braveBtn.classList.add('hidden');
               if (chromeBtn) chromeBtn.classList.add('hidden');
             }
           }
@@ -736,8 +955,9 @@ const breadcrumbSchema =
             return;
           }
           syncSheetMode();
-          if (installBackdrop && window.innerWidth < 640) {
-            installBackdrop.classList.remove('hidden');
+          if (window.innerWidth < 640) {
+            if (installBackdrop) installBackdrop.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
           }
           if (installBar) installBar.classList.remove('hidden');
         }
@@ -763,6 +983,34 @@ const breadcrumbSchema =
 
         window.cholofinoOpenPwaSheet = openPwaInstallSheet;
 
+        var inAppCopyBtn = document.getElementById('pwaInAppCopyBtn');
+        if (inAppCopyBtn) {
+          inAppCopyBtn.addEventListener('click', function () {
+            var finishCopy = function () {
+              inAppCopyBtn.textContent = '✓ Copiado';
+              setTimeout(function () {
+                inAppCopyBtn.textContent = 'Copiar enlace';
+              }, 2200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(finishCopy).catch(function () {});
+            }
+          });
+        }
+
+        setupInAppStrip();
+        if (navigator.brave && typeof navigator.brave.isBrave === 'function') {
+          navigator.brave
+            .isBrave()
+            .then(function (flag) {
+              if (flag) {
+                isBraveDetected = true;
+                syncSheetMode();
+              }
+            })
+            .catch(function () {});
+        }
+
         if (!isStandaloneApp()) {
           if (footerInstallBtn) footerInstallBtn.classList.remove('hidden');
           headerInstallBtns.forEach(function (el) { el.classList.remove('hidden'); });
@@ -770,7 +1018,10 @@ const breadcrumbSchema =
             syncSheetMode();
             setTimeout(function () {
               if (!isStandaloneApp() && !isDismissedRecently()) {
-                if (installBackdrop && window.innerWidth < 640) installBackdrop.classList.remove('hidden');
+                if (window.innerWidth < 640) {
+                  if (installBackdrop) installBackdrop.classList.remove('hidden');
+                  document.body.style.overflow = 'hidden';
+                }
                 if (installBar) installBar.classList.remove('hidden');
               }
             }, 2200);
@@ -788,7 +1039,10 @@ const breadcrumbSchema =
           if (footerInstallBtn) footerInstallBtn.classList.remove('hidden');
           headerInstallBtns.forEach(function (el) { el.classList.remove('hidden'); });
           if (installBar && !isDismissedRecently()) {
-            if (installBackdrop && window.innerWidth < 640) installBackdrop.classList.remove('hidden');
+            if (window.innerWidth < 640) {
+              if (installBackdrop) installBackdrop.classList.remove('hidden');
+              document.body.style.overflow = 'hidden';
+            }
             installBar.classList.remove('hidden');
           }
         });

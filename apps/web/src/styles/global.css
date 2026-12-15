@@ -293,7 +293,29 @@
   }
 }
 
-/* Optimización para el navegador embebido de Facebook / Instagram en teléfonos */
+/* Optimización para navegadores embebidos (Facebook, Instagram, TikTok, etc.) y PWA móvil */
+:root:not([data-inapp="true"]) #inAppTopStrip {
+  display: none !important;
+}
+
+:root[data-inapp="true"] #inAppTopStrip:not(.hidden) {
+  display: flex;
+}
+
+nav[data-mobile-bottom-nav] a,
+#pwaInstallBar a,
+#pwaInstallBar button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
 :root[data-inapp="true"] header.site-header {
   position: static !important;
 }

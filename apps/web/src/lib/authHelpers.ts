@@ -3,10 +3,55 @@ export interface MailProviderLink {
   url: string;
 }
 
+export type InAppAppName =
+  | 'Facebook'
+  | 'Instagram'
+  | 'TikTok'
+  | 'WhatsApp'
+  | 'Telegram'
+  | 'X'
+  | 'LinkedIn'
+  | 'app';
+
 export interface InAppBrowserInfo {
   isInApp: boolean;
   platform: 'android' | 'ios' | 'other';
+  appName?: InAppAppName;
   chromeIntentUrl?: string;
+  externalIntentUrl?: string;
+  braveIntentUrl?: string;
+}
+
+export type PwaInstallMode =
+  | 'native'
+  | 'inapp'
+  | 'brave_android'
+  | 'android_browser'
+  | 'ios_safari'
+  | 'ios_other'
+  | 'brave_desktop'
+  | 'desktop';
+
+export interface PwaBrowserContext {
+  mode: PwaInstallMode;
+  isInApp: boolean;
+  appName: InAppAppName;
+  platform: 'android' | 'ios' | 'other';
+  browserFamily: 'brave' | 'samsung' | 'firefox' | 'chrome' | 'safari' | 'other';
+}
+
+const IN_APP_WEBVIEW_RE =
+  /(FBAN|FBAV|FB_IAB|FBIOS|Instagram|TikTok|BytedanceWebview|musical_ly|WhatsApp|Snapchat|Twitter|Telegram|Threads|Line\/|MicroMessenger|LinkedInApp|\bwv\b)/i;
+
+function detectInAppAppName(ua: string): InAppAppName {
+  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return 'Facebook';
+  if (/Instagram/i.test(ua)) return 'Instagram';
+  if (/TikTok|BytedanceWebview|musical_ly/i.test(ua)) return 'TikTok';
+  if (/WhatsApp/i.test(ua)) return 'WhatsApp';
+  if (/Telegram/i.test(ua)) return 'Telegram';
+  if (/Twitter/i.test(ua)) return 'X';
+  if (/LinkedInApp/i.test(ua)) return 'LinkedIn';
+  return 'app';
 }
 
 /**
@@ -52,7 +97,28 @@ export function buildChromeIntentUrl(rawUrl: string): string {
 }
 
 /**
- * Identifica si la página corre dentro de un navegador embebido (Facebook/Instagram/etc.)
+ * Construye una URL intent:// genérica que abre el enlace en el navegador externo
+ * predeterminado de Android (Brave, Chrome, Samsung Internet, Firefox) con fallback seguro.
+ */
+export function buildAndroidBrowserIntentUrl(rawUrl: string): string {
+  const clean = String(rawUrl || '').trim();
+  const withoutProto = clean.replace(/^https?:\/\//i, '');
+  if (!withoutProto) return '';
+  return `intent://${withoutProto}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(clean)};end`;
+}
+
+/**
+ * Construye una URL intent:// específica para abrir el enlace actual en Brave para Android.
+ */
+export function buildBraveIntentUrl(rawUrl: string): string {
+  const clean = String(rawUrl || '').trim();
+  const withoutProto = clean.replace(/^https?:\/\//i, '');
+  if (!withoutProto) return '';
+  return `intent://${withoutProto}#Intent;scheme=https;package=com.brave.browser;S.browser_fallback_url=${encodeURIComponent(clean)};end`;
+}
+
+/**
+ * Identifica si la página corre dentro de un navegador embebido (Facebook/Instagram/TikTok/etc.)
  * donde Google OAuth está restringido y no aparece el diálogo nativo de PWA.
  */
 export function detectInAppBrowser(
@@ -60,8 +126,7 @@ export function detectInAppBrowser(
   currentUrl?: string
 ): InAppBrowserInfo {
   const ua = String(userAgent || '');
-  const isInApp =
-    /(FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|MicroMessenger|LinkedInApp|\bwv\b)/i.test(ua);
+  const isInApp = IN_APP_WEBVIEW_RE.test(ua);
 
   let platform: 'android' | 'ios' | 'other' = 'other';
   if (/Android/i.test(ua)) {
@@ -71,9 +136,80 @@ export function detectInAppBrowser(
   }
 
   const info: InAppBrowserInfo = { isInApp, platform };
+  if (isInApp) {
+    info.appName = detectInAppAppName(ua);
+  }
   if (isInApp && platform === 'android' && currentUrl) {
     const intentUrl = buildChromeIntentUrl(currentUrl);
     if (intentUrl) info.chromeIntentUrl = intentUrl;
+    const extIntent = buildAndroidBrowserIntentUrl(currentUrl);
+    if (extIntent) info.externalIntentUrl = extIntent;
+    const braveIntent = buildBraveIntentUrl(currentUrl);
+    if (braveIntent) info.braveIntentUrl = braveIntent;
   }
   return info;
+}
+
+/**
+ * Clasifica el entorno real del teléfono o navegador (WebView embebido, Brave Android/Desktop/iOS,
+ * Samsung Internet, Firefox, Safari o Chromium nativo) para mostrar la guía de instalación exacta.
+ */
+export function detectPwaBrowserContext(input: {
+  userAgent: string;
+  isBrave?: boolean;
+  isStandalone?: boolean;
+  hasDeferredPrompt?: boolean;
+}): PwaBrowserContext {
+  const ua = String(input.userAgent || '');
+  const isBrave = Boolean(input.isBrave || /\bBrave\b/i.test(ua));
+  const inAppInfo = detectInAppBrowser(ua);
+  const appName = inAppInfo.appName || 'app';
+  const platform = inAppInfo.platform;
+
+  let browserFamily: PwaBrowserContext['browserFamily'] = 'other';
+  if (isBrave) {
+    browserFamily = 'brave';
+  } else if (/SamsungBrowser/i.test(ua)) {
+    browserFamily = 'samsung';
+  } else if (/Firefox|FxiOS/i.test(ua)) {
+    browserFamily = 'firefox';
+  } else if (/CriOS|Chrome|Chromium|Edg/i.test(ua)) {
+    browserFamily = 'chrome';
+  } else if (/Safari/i.test(ua)) {
+    browserFamily = 'safari';
+  }
+
+  if (input.hasDeferredPrompt) {
+    return { mode: 'native', isInApp: inAppInfo.isInApp, appName, platform, browserFamily };
+  }
+  if (inAppInfo.isInApp) {
+    return { mode: 'inapp', isInApp: true, appName, platform, browserFamily };
+  }
+  if (platform === 'android') {
+    return {
+      mode: isBrave ? 'brave_android' : 'android_browser',
+      isInApp: false,
+      appName,
+      platform,
+      browserFamily,
+    };
+  }
+  if (platform === 'ios') {
+    const isRealSafari =
+      /Safari/i.test(ua) && !isBrave && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+    return {
+      mode: isRealSafari ? 'ios_safari' : 'ios_other',
+      isInApp: false,
+      appName,
+      platform,
+      browserFamily,
+    };
+  }
+  return {
+    mode: isBrave ? 'brave_desktop' : 'desktop',
+    isInApp: false,
+    appName,
+    platform,
+    browserFamily,
+  };
 }
