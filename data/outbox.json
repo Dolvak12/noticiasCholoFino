@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r/",
-    "mode": "video",
-    "title": "Pesebre patrimonial en la Catedral Antigua de Cuenca mezcla tradición y arte religioso",
-    "caption": "🏛️ El pesebre de la Catedral Antigua abre sus puertas con figuras patrimoniales de los siglos XVIII y XX vestidas con trajes tradicionales de chola y cholo cuencano 🎄\n\nLa exposición incluye escenas de la vida local, maquetas históricas de 1904 y una muestra fotográfica del Pase del Niño Viajero.\n\nEl ingreso a la muestra navideña es completamente gratuito y estará disponible hasta el 10 de enero en horarios de…",
-    "tags": [
-      "cuenca",
-      "navidad",
-      "cultura",
-      "catedral antigua",
-      "azuay"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "priorityScore": 11,
-    "isBreaking": false,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r.mp4",
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r-story.jpg",
-    "id": "2026-12-10-pesebre-patrimonial-en-la-catedral-antigua-de-cuenca-mezcla-tradicion-y-arte-r",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-10T14:45:37.468Z",
-    "updatedAt": "2026-12-11T04:59:04.981Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-teatro-sucre-de-cuenca-acogera-la-obra-caso-bunuelo-este-11-de-diciembre/",
     "mode": "carousel",
@@ -1786,5 +1752,31 @@
     "updatedAt": "2026-12-14T22:48:20.199Z",
     "postId": "1540779625777323_122112583935564475",
     "commentId": "122112583935564475_1372349954930881"
+  },
+  {
+    "slug": "2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas/",
+    "mode": "photo",
+    "title": "Cuenca: VIII Festival de Villancicos convoca a 19 instituciones educativas",
+    "caption": "🎭 19 instituciones educativas de Azuay se reúnen en la octava edición del Festival de Villancicos. Cerca de 700 estudiantes interpretan piezas tradicionales, destacando el Villancico Morlaco como requisito principal. 🎶 Los premios alcanzan los 2.700 dólares y el público puede votar por su coro favorito en redes sociales. 🏆 ¿Qué villancico tradicional cuencano es el que más disfrutas escuchar en esta época navideña?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "villancicos",
+      "navidad"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-story.jpg",
+    "id": "2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T01:03:44.057Z",
+    "updatedAt": "2026-12-15T01:03:44.057Z"
   }
 ]
