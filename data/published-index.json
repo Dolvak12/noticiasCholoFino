@@ -2094,5 +2094,41 @@
     "publishedAt": "2026-12-15T11:47:10.000Z",
     "firstPublishedAt": "2026-12-15T23:21:39.082Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "58ba2b85c798fbf1",
+    "sourceUrl": "https://www.youtube.com/watch?v=1tDami0ZSRc",
+    "slug": "2026-12-15-marcha-nocturna-en-el-norte-de-cuenca-exige-acciones-contra-la-inseguridad",
+    "normalizedTitle": "Marcha nocturna en el norte de Cuenca exige acciones contra la inseguridad",
+    "publishedAt": "2026-12-15T23:16:17+00:00",
+    "firstPublishedAt": "2026-12-15T23:49:09.677Z",
+    "summary": "Habitantes del norte de Cuenca realizaron una marcha nocturna para exigir seguridad. La Policía cuestionó el arriendo de viviendas a personas con antecedentes."
+  },
+  {
+    "urlHash": "3410600ce6a73b6c",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/15/consejo-cantonal-de-salud-de-cuenca-advierte-sobre-la-influenza-y-recomienda-prevencion-en-diciembre/",
+    "slug": "2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb",
+    "normalizedTitle": "Consejo de Salud de Cuenca alerta por influenza A y baja vacunación en diciembre",
+    "publishedAt": "2026-12-15T23:17:36.000Z",
+    "firstPublishedAt": "2026-12-15T23:50:48.500Z",
+    "summary": "Autoridades sanitarias reportan 38 casos graves de influenza y 17 fallecimientos por infecciones respiratorias en Azuay, advirtiendo sobre la baja cobertura vacunal en grupos de riesgo."
+  },
+  {
+    "urlHash": "75b9f756b1eedf34",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/rios-amplia-90-dias-emergencia-nino-hay-sectores-incomunicados-170944.html",
+    "slug": "2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co",
+    "normalizedTitle": "Los Ríos extiende emergencia por El Niño 90 días: 56.000 afectados y puentes colapsados",
+    "publishedAt": "2026-12-15T22:05:46.000Z",
+    "firstPublishedAt": "2026-12-15T23:53:02.477Z",
+    "summary": "El COE provincial amplió la declaratoria por 90 días debido a ríos desbordados y comunidades incomunicadas en cantones como Urdaneta."
+  },
+  {
+    "urlHash": "09eb9cf487d093c9",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/inamhi-advierte-lluvias-fuertes-tormentas-ecuador-hasta-19-diciembre/",
+    "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
+    "normalizedTitle": "Inamhi advierte sobre lluvias fuertes y tormentas en Ecuador hasta el 19 de diciembre",
+    "publishedAt": "2026-12-15T23:42:23.000Z",
+    "firstPublishedAt": "2026-12-15T23:53:03.191Z",
+    "isUpdate": true
   }
 ]
