@@ -1151,7 +1151,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T23:11:37.628Z",
+    "updatedAt": "2026-12-15T23:22:36.057Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1179,7 +1179,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T23:11:37.783Z",
+    "updatedAt": "2026-12-15T23:22:36.277Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1326,7 +1326,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-15T23:11:37.574Z",
+    "updatedAt": "2026-12-15T23:22:36.006Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1411,7 +1411,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-15T23:11:37.449Z",
+    "updatedAt": "2026-12-15T23:22:35.756Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1438,7 +1438,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-15T23:11:37.734Z",
+    "updatedAt": "2026-12-15T23:22:36.194Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1465,7 +1465,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-15T23:11:37.686Z",
+    "updatedAt": "2026-12-15T23:22:36.142Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1492,7 +1492,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-15T23:11:37.520Z",
+    "updatedAt": "2026-12-15T23:22:35.947Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1520,7 +1520,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:12:30.789Z",
-    "updatedAt": "2026-12-15T23:11:37.191Z",
+    "updatedAt": "2026-12-15T23:22:02.595Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1551,7 +1551,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:21:21.999Z",
-    "updatedAt": "2026-12-15T23:11:36.984Z",
+    "updatedAt": "2026-12-15T23:22:01.693Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1577,7 +1577,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-15T23:11:37.338Z",
+    "updatedAt": "2026-12-15T23:22:35.561Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1604,7 +1604,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-15T23:11:37.094Z",
+    "updatedAt": "2026-12-15T23:22:02.394Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1631,7 +1631,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-15T23:11:37.289Z",
+    "updatedAt": "2026-12-15T23:22:35.472Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1658,7 +1658,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-15T23:11:37.395Z",
+    "updatedAt": "2026-12-15T23:22:35.651Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1683,10 +1683,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos-story.jpg",
     "id": "2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T23:17:50.676Z",
-    "updatedAt": "2026-12-15T23:17:50.676Z"
+    "updatedAt": "2026-12-15T23:22:00.983Z",
+    "lastError": "editorial-fluff-filtered"
   },
   {
     "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
@@ -1710,7 +1711,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:20:09.988Z",
-    "updatedAt": "2026-12-15T23:20:09.988Z"
+    "updatedAt": "2026-12-15T23:22:35.341Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-xavier-jordan-pierde-opcion-de-cooperacion-eficaz-en-sus-tres-juicios-activos",
@@ -1737,6 +1739,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:21:36.691Z",
-    "updatedAt": "2026-12-15T23:21:36.691Z"
+    "updatedAt": "2026-12-15T23:22:35.838Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
