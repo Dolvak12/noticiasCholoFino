@@ -58,9 +58,14 @@ describe('PR #84: Nuevo logo, Cuenca en 60s con B-roll y bloqueo de placas azule
     assert.equal(header.toLowerCase().includes('#0b1120'), false);
     assert.ok(header.includes('text-[20px] min-[390px]:text-[23px]'));
     assert.ok(header.includes('h-8 w-8 sm:h-11 sm:w-11'));
+    assert.ok(header.includes('/images/cholofino-logo.svg?v=2'));
+
+    const manifestRaw = readFileSync(resolve(REPO_ROOT, 'apps/web/public/manifest.webmanifest'), 'utf-8');
+    assert.ok(manifestRaw.includes('/images/cholofino-logo-512.png?v=2'));
+    assert.ok(manifestRaw.includes('/images/pwa/screenshot-mobile.png?v=2'));
 
     const sw = readFileSync(resolve(REPO_ROOT, 'apps/web/public/sw.js'), 'utf-8');
-    assert.ok(sw.includes("const CACHE_NAME = 'cholofino-v4'"));
+    assert.ok(sw.includes("const CACHE_NAME = 'cholofino-v5'"));
   });
 
   it('filtra transmisiones genéricas y prioriza notas sin placa azul en Cuenca en 60s', () => {
