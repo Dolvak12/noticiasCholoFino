@@ -357,6 +357,12 @@ const CATEGORY_ICONS: Record<string, string> = {
           </div>
           <h3 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">Entra y mira lo que pasa en tu barrio</h3>
 
+          <!-- Aviso contextual cuando llegan desde un enlace compartido o invitación -->
+          <div id="sharedEntryBanner" class="hidden mt-3.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/8 p-3 text-[13px] leading-snug text-[var(--ink)]">
+            <p id="sharedEntryTitle" class="font-semibold text-[var(--ink)]"></p>
+            <p id="sharedEntryDesc" class="mt-0.5 text-[12px] text-[var(--ink-soft)]"></p>
+          </div>
+
           <!-- Banner escape WebView (Facebook, Instagram, TikTok, WhatsApp, etc.) -->
           <div id="inAppAuthBanner" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 space-y-2">
             <p id="inAppAuthHeading" class="font-bold leading-snug">
@@ -625,6 +631,30 @@ const CATEGORY_ICONS: Record<string, string> = {
             ))}
           </div>
 
+          <!-- Selector Mi barrio + filtro rápido -->
+          <div id="myNeighborhoodBar" class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2 text-[13px]">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <label for="myNeighborhoodSelect" class="shrink-0 font-semibold text-[var(--ink-soft)]">Mi barrio:</label>
+              <select
+                id="myNeighborhoodSelect"
+                class="min-w-0 flex-1 max-w-[230px] rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[13px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+              >
+                <option value="">Todo Cuenca</option>
+                {CUENCA_SECTORS.map((sec) => (
+                  <option value={sec}>{sec}</option>
+                ))}
+              </select>
+            </div>
+            <button
+              type="button"
+              id="filterMyNeighborhoodBtn"
+              aria-pressed="false"
+              class="hidden shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-[12px] font-semibold text-[var(--ink)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            >
+              Solo mi barrio
+            </button>
+          </div>
+
           <div id="feedStatus" role="status" aria-live="polite" class="hidden mt-3 rounded-lg px-4 py-3 text-[14px]"></div>
 
           <div id="approvedReportsList" class="mt-2 divide-y divide-[var(--border)] transition-opacity"></div>
@@ -665,6 +695,67 @@ const CATEGORY_ICONS: Record<string, string> = {
             </button>
             <button type="button" data-open-onboarding class="rounded-full border border-[var(--border-strong)] px-4 py-2 text-[14px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer">
               Ver la guía
+            </button>
+          </div>
+        </div>
+
+        <!-- Impacto ciudadano, rango y enlace de invitación boca a boca -->
+        <div id="neighborImpactCard" class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Tu aporte en Cuenca</p>
+              <div class="mt-0.5 flex items-center gap-2">
+                <span id="neighborRankName" class="font-editorial text-[20px] font-semibold text-[var(--ink)]">Vecino</span>
+                <span id="neighborPointsPill" class="rounded-full bg-[var(--surface-alt)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-soft)]">0 pts</span>
+              </div>
+            </div>
+            <span id="neighborHelpedPill" class="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+              0 vecinos ayudados
+            </span>
+          </div>
+
+          <div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-alt)]">
+              <div id="neighborRankProgress" class="h-full rounded-full bg-[var(--accent)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="neighborRankHint" class="mt-1.5 text-[12px] text-[var(--muted)]">
+              Suma puntos confirmando alertas o invitando a tu grupo del barrio.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 rounded-lg bg-[var(--surface-alt)] p-2.5 text-center text-[12px]">
+            <div>
+              <p id="statMyReports" class="font-semibold text-[15px] text-[var(--ink)]">0</p>
+              <p class="text-[11px] text-[var(--muted)]">Publicados</p>
+            </div>
+            <div>
+              <p id="statMyConfirmations" class="font-semibold text-[15px] text-[var(--ink)]">0</p>
+              <p class="text-[11px] text-[var(--muted)]">Confirmados</p>
+            </div>
+            <div>
+              <p id="statMyReferrals" class="font-semibold text-[15px] text-[var(--ink)]">0</p>
+              <p class="text-[11px] text-[var(--muted)]">Invitados</p>
+            </div>
+          </div>
+
+          <div class="pt-1 space-y-2">
+            <a
+              id="inviteWhatsappBtn"
+              href="https://wa.me/?text="
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-event="denuncia_invite_wa"
+              class="flex w-full items-center justify-center gap-2 rounded-full bg-[#15803d] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#166534] transition-colors"
+            >
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Invitar a mi grupo de WhatsApp
+            </a>
+            <button
+              type="button"
+              id="copyInviteLinkBtn"
+              class="w-full rounded-full border border-[var(--border-strong)] px-4 py-2 text-[12px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] transition-colors cursor-pointer"
+            >
+              Copiar mi enlace del barrio
             </button>
           </div>
         </div>
@@ -1100,6 +1191,54 @@ const CATEGORY_ICONS: Record<string, string> = {
       </div>
     </dialog>
 
+    <!-- Tarjeta visual compartible para WhatsApp y Estados -->
+    <dialog id="shareCardDialog" class="cf-dialog" aria-labelledby="shareCardDialogTitle">
+      <div class="cf-sheet cf-sheet--guide">
+        <div class="cf-sheet-grip" aria-hidden="true"></div>
+        <div class="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <div>
+            <p class="kicker">Boca a boca · WhatsApp</p>
+            <h2 id="shareCardDialogTitle" class="font-editorial text-[20px] font-semibold text-[var(--ink)]">Tarjeta lista para compartir</h2>
+          </div>
+          <button type="button" id="closeShareCardBtn" aria-label="Cerrar tarjeta" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] cursor-pointer">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="p-5 space-y-4">
+          <div id="shareCardPreviewBox" class="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] aspect-[4/5] max-h-[380px] mx-auto flex items-center justify-center">
+            <p id="shareCardLoadingLabel" class="text-[13px] font-semibold text-[var(--muted)]">Preparando imagen…</p>
+            <img id="shareCardPreviewImg" alt="Tarjeta compartible de alerta en Cuenca" class="hidden h-full w-full object-contain" />
+          </div>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              id="shareCardNativeBtn"
+              class="rounded-full bg-[var(--accent)] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+            >
+              Compartir imagen
+            </button>
+            <button
+              type="button"
+              id="downloadShareCardBtn"
+              class="rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-[13px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] transition-colors cursor-pointer"
+            >
+              Descargar PNG
+            </button>
+          </div>
+          <a
+            id="shareCardWhatsappLink"
+            href="https://wa.me/?text="
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="denuncia_share_card_wa"
+            class="flex w-full items-center justify-center gap-2 rounded-full bg-[#15803d] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#166534] transition-colors"
+          >
+            Enviar enlace por WhatsApp
+          </a>
+        </div>
+      </div>
+    </dialog>
+
     <!-- Botón flotante para publicar en móvil (solo visible tras login) -->
     <button
       type="button"
@@ -1135,6 +1274,16 @@ const CATEGORY_ICONS: Record<string, string> = {
       haversineMeters,
       isPointInsideCuenca,
     } from '../lib/cuencaGeo';
+    import {
+      buildAlertShareLink,
+      buildAlertWhatsAppText,
+      buildInviteLink,
+      buildInviteWhatsAppText,
+      computeNeighborRank,
+      parseDenunciasEntryContext,
+      renderAlertShareCardBlob,
+      type DenunciasEntryContext,
+    } from '../lib/denunciasViral';
 
     type ReportItem = {
       id: string;
@@ -1147,6 +1296,9 @@ const CATEGORY_ICONS: Record<string, string> = {
       photo_url?: string | null;
       status: string;
       confirmations_count: number;
+      still_active_count?: number;
+      resolved_votes_count?: number;
+      my_pulse?: 'still_active' | 'resolved' | null;
       created_at: string;
     };
 
@@ -1207,7 +1359,73 @@ const CATEGORY_ICONS: Record<string, string> = {
     let remainingTodayCount = 3;
     let dailyLimitCount = 3;
     let accountBanned = false;
+    let myReferralCode = '';
+    let myNeighborhood = '';
+    let filterOnlyMyNeighborhood = false;
+    let activeShareCardBlob: Blob | null = null;
+    let activeShareCardUrl = '';
+    let activeShareCardFilename = 'cholofino-alerta-cuenca.png';
+    let highlightedAlertId = '';
+    const PENDING_ENTRY_KEY = 'cholofino.denuncias.pending_entry';
     const reportMarkers = new Map<string, L.CircleMarker>();
+
+    function readPendingEntry(): DenunciasEntryContext {
+      const fromUrl = parseDenunciasEntryContext(window.location.search || '');
+      let stored: Partial<DenunciasEntryContext> = {};
+      try {
+        stored = JSON.parse(localStorage.getItem(PENDING_ENTRY_KEY) || '{}') || {};
+      } catch {
+        stored = {};
+      }
+      const merged: DenunciasEntryContext = {
+        reportId: fromUrl.reportId || String(stored.reportId || ''),
+        sector: fromUrl.sector || String(stored.sector || ''),
+        referralCode: fromUrl.referralCode || String(stored.referralCode || ''),
+        category: fromUrl.category || String(stored.category || ''),
+      };
+      if (fromUrl.reportId || fromUrl.sector || fromUrl.referralCode) {
+        try {
+          localStorage.setItem(PENDING_ENTRY_KEY, JSON.stringify(merged));
+        } catch {}
+      }
+      return merged;
+    }
+
+    function writePendingEntry(next: DenunciasEntryContext) {
+      try {
+        if (!next.reportId && !next.sector && !next.referralCode && !next.category) {
+          localStorage.removeItem(PENDING_ENTRY_KEY);
+        } else {
+          localStorage.setItem(PENDING_ENTRY_KEY, JSON.stringify(next));
+        }
+      } catch {}
+    }
+
+    let pendingEntry = readPendingEntry();
+    const sharedBannerEl = document.getElementById('sharedEntryBanner');
+    const sharedTitleEl = document.getElementById('sharedEntryTitle');
+    const sharedDescEl = document.getElementById('sharedEntryDesc');
+    if (sharedBannerEl && sharedTitleEl && sharedDescEl) {
+      if (pendingEntry.reportId || pendingEntry.sector || pendingEntry.referralCode) {
+        sharedBannerEl.classList.remove('hidden');
+        if (pendingEntry.reportId) {
+          sharedTitleEl.textContent = pendingEntry.sector
+            ? `Un vecino te compartió una alerta en ${pendingEntry.sector}`
+            : 'Un vecino te compartió una alerta de Cuenca';
+          sharedDescEl.textContent =
+            'Entra con Google en un toque para ver la foto, si sigue activo ahora y el punto exacto en el mapa.';
+        } else if (pendingEntry.referralCode) {
+          sharedTitleEl.textContent = pendingEntry.sector
+            ? `Te invitaron al mapa de ${pendingEntry.sector}, Cuenca`
+            : 'Te invitaron al mapa de alertas de Cuenca';
+          sharedDescEl.textContent =
+            'Ingresa gratis en segundos para mirar los reportes de tu barrio y avisar a tus vecinos.';
+        } else {
+          sharedTitleEl.textContent = `Reportes activos en ${pendingEntry.sector}`;
+          sharedDescEl.textContent = 'Inicia sesión para ver las alertas y el mapa en vivo.';
+        }
+      }
+    }
 
     let leafletMap: L.Map | null = null;
     let activeBaseLayer: L.TileLayer | null = null;
@@ -1442,6 +1660,10 @@ const CATEGORY_ICONS: Record<string, string> = {
         ? [...cachedApprovedReports]
         : cachedApprovedReports.filter((r) => r.category === activeCategoryFilter);
 
+      if (filterOnlyMyNeighborhood && myNeighborhood && !pendingEntry.reportId) {
+        filtered = filtered.filter((r) => r.parish_or_sector === myNeighborhood);
+      }
+
       if (activeSortMode === 'confirmed') {
         filtered.sort((a, b) => b.confirmations_count - a.confirmations_count || Date.parse(b.created_at) - Date.parse(a.created_at));
       } else if (activeSortMode === 'nearby') {
@@ -1497,12 +1719,16 @@ const CATEGORY_ICONS: Record<string, string> = {
             activeCategoryFilter !== 'all' ? 'No hay reportes de esta categoría por ahora' : 'Todavía no hay reportes aquí';
           listEl.innerHTML = `<div class="py-12 text-center"><p class="text-[15px] font-semibold text-[var(--ink)]">${emptyTitle}</p><p class="mt-1 text-[14px] text-[var(--muted)]">Sé el primero en contar qué pasa en tu barrio.</p></div>`;
         } else {
-          const shareBase = `${window.location.origin}/denuncias/`;
+          const shareBase = window.location.origin;
           listEl.innerHTML = filtered
             .map((r) => {
               const cat = catMap.get(r.category) || { label: r.category, color: '#DC2626' };
               const confirmed = myConfirmedSet.has(r.id);
               const isMine = myReportIds.has(r.id);
+              const stillActiveCount = Math.max(0, Number(r.still_active_count || 0));
+              const resolvedVotesCount = Math.max(0, Number(r.resolved_votes_count || 0));
+              const myPulse = r.my_pulse || null;
+              const isHighlighted = highlightedAlertId === r.id;
               let distLabel = '';
               if (viewerLat !== null && viewerLng !== null) {
                 const distM = Math.round(haversineMeters({ lat: viewerLat, lng: viewerLng }, { lat: r.lat, lng: r.lng }));
@@ -1514,14 +1740,33 @@ const CATEGORY_ICONS: Record<string, string> = {
                 hour: '2-digit',
                 minute: '2-digit',
               });
-              const shareText = `${r.title} — ${r.parish_or_sector}, Cuenca. Reportado por vecinos en Cholofino: ${shareBase}`;
+              const shareUrl = buildAlertShareLink(shareBase, {
+                reportId: r.id,
+                sector: r.parish_or_sector,
+                referralCode: myReferralCode,
+              });
+              const shareText = buildAlertWhatsAppText({
+                title: r.title,
+                sector: r.parish_or_sector,
+                categoryLabel: cat.label,
+                confirmationsCount: r.confirmations_count,
+                stillActiveCount,
+                resolvedVotesCount,
+                url: shareUrl,
+              });
+              const liveStatusBadge =
+                resolvedVotesCount >= 2 && resolvedVotesCount > stillActiveCount
+                  ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Vecinos indican que ya despejó (${resolvedVotesCount})</span>`
+                  : stillActiveCount >= 1
+                    ? `<span class="inline-flex items-center gap-1 rounded-full bg-red-500/12 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:text-red-300">Confirmado activo ahora (${stillActiveCount})</span>`
+                    : '';
               return `
-                <article class="flex gap-3 py-5">
+                <article data-report-id="${escapeHtml(r.id)}" class="flex gap-3 py-5 transition-colors ${isHighlighted ? 'rounded-xl bg-[var(--accent)]/6 px-3 ring-2 ring-[var(--accent)]' : ''}">
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white" style="background:${cat.color}">
                     ${catIconSvg(r.category, 'h-5 w-5')}
                   </span>
                   <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-x-1.5 text-[14px] leading-tight">
+                    <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[14px] leading-tight">
                       <span class="font-semibold text-[var(--ink)]">Vecino de ${escapeHtml(r.parish_or_sector)}</span>
                       <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-700 dark:text-emerald-400" title="Revisado por la redacción de Cholofino">
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 14.4 4.1l3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1529,7 +1774,10 @@ const CATEGORY_ICONS: Record<string, string> = {
                       </span>
                       <time class="text-[13px] text-[var(--muted)]" datetime="${escapeHtml(r.created_at)}" title="${escapeHtml(exactDate)}">· ${escapeHtml(timeAgo(r.created_at))}</time>
                     </div>
-                    <p class="mt-0.5 text-[12px] font-semibold" style="color:${cat.color}">${escapeHtml(cat.label)}</p>
+                    <div class="mt-1 flex flex-wrap items-center gap-2">
+                      <p class="text-[12px] font-semibold" style="color:${cat.color}">${escapeHtml(cat.label)}</p>
+                      ${liveStatusBadge}
+                    </div>
                     <h3 class="mt-2 text-[16px] font-semibold leading-snug text-[var(--ink)]">${escapeHtml(r.title)}</h3>
                     <p class="mt-1 text-[15px] text-[var(--ink-soft)] leading-relaxed whitespace-pre-line">${escapeHtml(r.description)}</p>
                     ${
@@ -1561,6 +1809,32 @@ const CATEGORY_ICONS: Record<string, string> = {
                       }
                       <button
                         type="button"
+                        data-pulse-id="${escapeHtml(r.id)}"
+                        data-pulse-value="still_active"
+                        aria-pressed="${myPulse === 'still_active' ? 'true' : 'false'}"
+                        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-colors cursor-pointer ${
+                          myPulse === 'still_active'
+                            ? 'bg-red-500/12 text-red-700 dark:text-red-300'
+                            : 'hover:bg-[var(--surface-alt)] hover:text-[var(--ink)]'
+                        }"
+                      >
+                        Sigue${stillActiveCount > 0 ? ` · ${stillActiveCount}` : ''}
+                      </button>
+                      <button
+                        type="button"
+                        data-pulse-id="${escapeHtml(r.id)}"
+                        data-pulse-value="resolved"
+                        aria-pressed="${myPulse === 'resolved' ? 'true' : 'false'}"
+                        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-colors cursor-pointer ${
+                          myPulse === 'resolved'
+                            ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                            : 'hover:bg-[var(--surface-alt)] hover:text-[var(--ink)]'
+                        }"
+                      >
+                        Ya despejó${resolvedVotesCount > 0 ? ` · ${resolvedVotesCount}` : ''}
+                      </button>
+                      <button
+                        type="button"
                         data-focus-lat="${Number(r.lat)}"
                         data-focus-lng="${Number(r.lng)}"
                         data-focus-id="${escapeHtml(r.id)}"
@@ -1579,6 +1853,13 @@ const CATEGORY_ICONS: Record<string, string> = {
                         <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
                         Compartir
                       </a>
+                      <button
+                        type="button"
+                        data-share-card-id="${escapeHtml(r.id)}"
+                        class="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] cursor-pointer"
+                      >
+                        Tarjeta
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -1637,6 +1918,36 @@ const CATEGORY_ICONS: Record<string, string> = {
       }
       const submitBtn = document.getElementById('submitReportBtn') as HTMLButtonElement | null;
       if (submitBtn) submitBtn.disabled = blocked;
+    }
+
+    function syncNeighborhoodAndInviteUi() {
+      const neighborhoodSel = document.getElementById('myNeighborhoodSelect') as HTMLSelectElement | null;
+      if (neighborhoodSel) neighborhoodSel.value = myNeighborhood;
+      const filterNbBtn = document.getElementById('filterMyNeighborhoodBtn');
+      if (filterNbBtn) {
+        if (myNeighborhood) {
+          const nbCount = cachedApprovedReports.filter((r) => r.parish_or_sector === myNeighborhood).length;
+          filterNbBtn.classList.remove('hidden');
+          filterNbBtn.textContent = `Solo mi barrio (${nbCount})`;
+          filterNbBtn.setAttribute('aria-pressed', filterOnlyMyNeighborhood ? 'true' : 'false');
+          filterNbBtn.classList.toggle('bg-[var(--accent)]', filterOnlyMyNeighborhood);
+          filterNbBtn.classList.toggle('text-white', filterOnlyMyNeighborhood);
+          filterNbBtn.classList.toggle('border-[var(--accent)]', filterOnlyMyNeighborhood);
+        } else {
+          filterNbBtn.classList.add('hidden');
+          filterOnlyMyNeighborhood = false;
+        }
+      }
+      const inviteWaBtn = document.getElementById('inviteWhatsappBtn') as HTMLAnchorElement | null;
+      if (inviteWaBtn) {
+        const inviteUrl = buildInviteLink(window.location.origin, {
+          referralCode: myReferralCode,
+          neighborhood: myNeighborhood,
+        });
+        inviteWaBtn.href = `https://wa.me/?text=${encodeURIComponent(
+          buildInviteWhatsAppText({ neighborhood: myNeighborhood, url: inviteUrl })
+        )}`;
+      }
     }
 
     async function loadDashboardData(appendOffset = 0, opts: { silent?: boolean } = {}) {
@@ -1708,13 +2019,109 @@ const CATEGORY_ICONS: Record<string, string> = {
         .getElementById('colaboradorBadge')
         ?.classList.toggle('hidden', Number(data.myApprovedCount ?? 0) < 1);
 
+      myReferralCode = String(data.profile?.referralCode || '');
+      myNeighborhood = String(data.profile?.neighborhood || '');
+      syncNeighborhoodAndInviteUi();
+
+      const rankInfo = computeNeighborRank({
+        approvedCount: Number(data.stats?.myApprovedCount ?? data.myApprovedCount ?? 0),
+        confirmationsCount: Number(data.stats?.myConfirmationsCount ?? myConfirmedSet.size),
+        referralsCount: Number(data.stats?.referralsCount ?? data.profile?.referralsCount ?? 0),
+        helpedNeighborsCount: Number(data.stats?.helpedNeighborsCount ?? 0),
+      });
+
+      const badgeEl = document.getElementById('colaboradorBadge');
+      if (badgeEl) {
+        if (rankInfo.rank !== 'Vecino') {
+          badgeEl.textContent = rankInfo.rank;
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.textContent = 'Colaborador';
+        }
+      }
+
+      const rankNameEl = document.getElementById('neighborRankName');
+      const pointsPillEl = document.getElementById('neighborPointsPill');
+      const helpedPillEl = document.getElementById('neighborHelpedPill');
+      const progressEl = document.getElementById('neighborRankProgress') as HTMLElement | null;
+      const rankHintEl = document.getElementById('neighborRankHint');
+      const statReportsEl = document.getElementById('statMyReports');
+      const statConfEl = document.getElementById('statMyConfirmations');
+      const statRefEl = document.getElementById('statMyReferrals');
+      const inviteWaBtn = document.getElementById('inviteWhatsappBtn') as HTMLAnchorElement | null;
+
+      if (rankNameEl) rankNameEl.textContent = rankInfo.rank;
+      if (pointsPillEl) pointsPillEl.textContent = `${rankInfo.points} pts`;
+      if (helpedPillEl) {
+        helpedPillEl.textContent = `${rankInfo.helpedNeighbors} ${rankInfo.helpedNeighbors === 1 ? 'vecino ayudado' : 'vecinos ayudados'}`;
+      }
+      if (progressEl) progressEl.style.width = `${rankInfo.progressPct}%`;
+      if (rankHintEl) {
+        rankHintEl.textContent = rankInfo.nextRank
+          ? `Te faltan ${rankInfo.pointsToNext} pts para llegar a ${rankInfo.nextRank}.`
+          : 'Nivel máximo alcanzado en tu comunidad de Cuenca.';
+      }
+      if (statReportsEl) statReportsEl.textContent = String(data.stats?.myApprovedCount ?? data.myApprovedCount ?? 0);
+      if (statConfEl) statConfEl.textContent = String(data.stats?.myConfirmationsCount ?? myConfirmedSet.size);
+      if (statRefEl) statRefEl.textContent = String(data.stats?.referralsCount ?? data.profile?.referralsCount ?? 0);
+
       const syncEl = document.getElementById('liveSyncLabel');
       if (syncEl) {
         syncEl.textContent = `Actualizado ${new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}`;
       }
 
+      const targetAlertId = pendingEntry.reportId;
+      if (targetAlertId && cachedApprovedReports.some((r) => r.id === targetAlertId)) {
+        highlightedAlertId = targetAlertId;
+        activeCategoryFilter = 'all';
+        filterOnlyMyNeighborhood = false;
+      }
+
       renderReportsAndPins();
       if (currentStep === 2) checkNearbyDuplicates();
+
+      if (targetAlertId) {
+        const matched = cachedApprovedReports.find((r) => r.id === targetAlertId);
+        if (matched) {
+          pendingEntry = { ...pendingEntry, reportId: '' };
+          writePendingEntry(pendingEntry);
+          const cardEl = document.querySelector(`[data-report-id="${matched.id}"]`);
+          cardEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (leafletMap) {
+            leafletMap.setView([matched.lat, matched.lng], 16);
+            setTimeout(() => reportMarkers.get(matched.id)?.openPopup(), 380);
+          }
+        }
+      }
+    }
+
+    async function postDenunciaAction(action: string, payload: Record<string, unknown>) {
+      if (!currentAccessToken) return { ok: false, error: 'Inicia sesión primero.' };
+      try {
+        const res = await fetch(`/api/denuncias/?action=${encodeURIComponent(action)}`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${currentAccessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        return await res.json();
+      } catch {
+        return { ok: false, error: 'Sin conexión con el servidor. Inténtalo nuevamente.' };
+      }
+    }
+
+    async function claimPendingReferralIfNeeded() {
+      if (!currentAccessToken || !pendingEntry.referralCode) return;
+      const code = pendingEntry.referralCode;
+      pendingEntry = { ...pendingEntry, referralCode: '' };
+      writePendingEntry(pendingEntry);
+      const json = await postDenunciaAction('claim_referral', { referralCode: code });
+      if (json?.ok && json.claimed) {
+        setFeedStatus('¡Invitación aplicada! Ya formas parte de los vecinos activos de Cuenca.', 'ok');
+        loadDashboardData(0, { silent: true });
+      }
     }
 
     async function sanitizeAndHashImage(file: File): Promise<{ blob: Blob; sha256: string; previewUrl: string }> {
@@ -1759,6 +2166,10 @@ const CATEGORY_ICONS: Record<string, string> = {
         nextOffset = null;
         viewerLat = null;
         viewerLng = null;
+        myReferralCode = '';
+        myNeighborhood = '';
+        filterOnlyMyNeighborhood = false;
+        highlightedAlertId = '';
         reportMarkers.clear();
         approvedMarkersLayer?.clearLayers();
         const feedEl = document.getElementById('approvedReportsList');
@@ -1816,6 +2227,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
       initMapIfNeeded();
       loadDashboardData(0);
+      claimPendingReferralIfNeeded();
       try {
         const catParam = new URLSearchParams(window.location.search || '').get('cat');
         if (catParam && REPORT_CATEGORIES.some((c) => c.id === catParam)) {
@@ -2389,6 +2801,152 @@ const CATEGORY_ICONS: Record<string, string> = {
       }
     }
 
+    const shareCardDialog = document.getElementById('shareCardDialog') as HTMLDialogElement | null;
+    const shareCardPreviewImg = document.getElementById('shareCardPreviewImg') as HTMLImageElement | null;
+    const shareCardLoadingLabel = document.getElementById('shareCardLoadingLabel');
+    const shareCardWaLink = document.getElementById('shareCardWhatsappLink') as HTMLAnchorElement | null;
+
+    function closeShareCardDialog() {
+      if (shareCardDialog?.open) shareCardDialog.close();
+      if (activeShareCardUrl) {
+        URL.revokeObjectURL(activeShareCardUrl);
+        activeShareCardUrl = '';
+      }
+      activeShareCardBlob = null;
+    }
+
+    document.getElementById('closeShareCardBtn')?.addEventListener('click', closeShareCardDialog);
+    shareCardDialog?.addEventListener('click', (ev) => {
+      if (ev.target === shareCardDialog) closeShareCardDialog();
+    });
+
+    function triggerCardDownload() {
+      if (!activeShareCardUrl) return;
+      const a = document.createElement('a');
+      a.href = activeShareCardUrl;
+      a.download = activeShareCardFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    document.getElementById('downloadShareCardBtn')?.addEventListener('click', triggerCardDownload);
+
+    document.getElementById('shareCardNativeBtn')?.addEventListener('click', async () => {
+      if (!activeShareCardBlob) return;
+      try {
+        const file = new File([activeShareCardBlob], activeShareCardFilename, { type: 'image/png' });
+        const navAny = navigator as Navigator & {
+          canShare?: (data?: ShareData) => boolean;
+          share?: (data?: ShareData) => Promise<void>;
+        };
+        if (navAny.canShare && navAny.share && navAny.canShare({ files: [file] })) {
+          await navAny.share({
+            files: [file],
+            title: 'Alerta en Cuenca · Cholofino',
+            text: shareCardWaLink?.href ? decodeURIComponent(shareCardWaLink.href.split('text=')[1] || '') : '',
+          });
+          return;
+        }
+      } catch {}
+      triggerCardDownload();
+    });
+
+    async function openShareCardForReport(report: ReportItem) {
+      if (!shareCardDialog) return;
+      if (activeShareCardUrl) URL.revokeObjectURL(activeShareCardUrl);
+      activeShareCardUrl = '';
+      activeShareCardBlob = null;
+      activeShareCardFilename = `cholofino-${report.id.slice(0, 8)}.png`;
+
+      const cat = catMap.get(report.category) || { label: report.category, color: '#DC2626' };
+      const alertUrl = buildAlertShareLink(window.location.origin, {
+        reportId: report.id,
+        sector: report.parish_or_sector,
+        referralCode: myReferralCode,
+      });
+      const waText = buildAlertWhatsAppText({
+        title: report.title,
+        sector: report.parish_or_sector,
+        categoryLabel: cat.label,
+        confirmationsCount: report.confirmations_count,
+        stillActiveCount: report.still_active_count,
+        resolvedVotesCount: report.resolved_votes_count,
+        url: alertUrl,
+      });
+      if (shareCardWaLink) {
+        shareCardWaLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      }
+      if (shareCardPreviewImg) shareCardPreviewImg.classList.add('hidden');
+      if (shareCardLoadingLabel) {
+        shareCardLoadingLabel.textContent = 'Preparando imagen…';
+        shareCardLoadingLabel.classList.remove('hidden');
+      }
+      if (!shareCardDialog.open) shareCardDialog.showModal();
+
+      try {
+        const blob = await renderAlertShareCardBlob({
+          title: report.title,
+          description: report.description,
+          sector: report.parish_or_sector,
+          categoryLabel: cat.label,
+          categoryColor: cat.color,
+          confirmationsCount: report.confirmations_count,
+          stillActiveCount: Math.max(0, Number(report.still_active_count || 0)),
+          resolvedVotesCount: Math.max(0, Number(report.resolved_votes_count || 0)),
+          createdLabel: timeAgo(report.created_at),
+          photoUrl: report.photo_url || null,
+        });
+        activeShareCardBlob = blob;
+        activeShareCardUrl = URL.createObjectURL(blob);
+        if (shareCardPreviewImg) {
+          shareCardPreviewImg.src = activeShareCardUrl;
+          shareCardPreviewImg.classList.remove('hidden');
+        }
+        shareCardLoadingLabel?.classList.add('hidden');
+      } catch {
+        if (shareCardLoadingLabel) {
+          shareCardLoadingLabel.textContent = 'No se pudo dibujar la tarjeta. Usa el botón de WhatsApp.';
+        }
+      }
+    }
+
+    document.getElementById('myNeighborhoodSelect')?.addEventListener('change', async (ev) => {
+      const select = ev.currentTarget as HTMLSelectElement;
+      const nextSector = select.value;
+      const json = await postDenunciaAction('set_neighborhood', { neighborhood: nextSector });
+      if (json?.ok) {
+        myNeighborhood = json.neighborhood || '';
+        syncNeighborhoodAndInviteUi();
+        renderReportsAndPins();
+      } else {
+        setFeedStatus(json?.error || 'No se pudo guardar tu barrio.', 'error');
+      }
+    });
+
+    document.getElementById('filterMyNeighborhoodBtn')?.addEventListener('click', () => {
+      filterOnlyMyNeighborhood = !filterOnlyMyNeighborhood;
+      syncNeighborhoodAndInviteUi();
+      renderReportsAndPins();
+    });
+
+    document.getElementById('copyInviteLinkBtn')?.addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget as HTMLButtonElement;
+      const inviteUrl = buildInviteLink(window.location.origin, {
+        referralCode: myReferralCode,
+        neighborhood: myNeighborhood,
+      });
+      try {
+        await navigator.clipboard.writeText(inviteUrl);
+        btn.textContent = 'Enlace del barrio copiado';
+        setTimeout(() => {
+          btn.textContent = 'Copiar mi enlace del barrio';
+        }, 2200);
+      } catch {
+        setFeedStatus(`Comparte este enlace en tu grupo: ${inviteUrl}`, 'info');
+      }
+    });
+
     document.getElementById('approvedReportsList')?.addEventListener('click', async (ev) => {
       const target = ev.target as HTMLElement | null;
       const focusBtn = target?.closest('[data-focus-lat]') as HTMLElement | null;
@@ -2403,25 +2961,47 @@ const CATEGORY_ICONS: Record<string, string> = {
         }
         return;
       }
+
+      const cardBtn = target?.closest('[data-share-card-id]') as HTMLButtonElement | null;
+      if (cardBtn) {
+        const reportId = cardBtn.getAttribute('data-share-card-id');
+        const rep = cachedApprovedReports.find((r) => r.id === reportId);
+        if (rep) openShareCardForReport(rep);
+        return;
+      }
+
+      const pulseBtn = target?.closest('[data-pulse-id]') as HTMLButtonElement | null;
+      if (pulseBtn && currentAccessToken) {
+        const reportId = pulseBtn.getAttribute('data-pulse-id');
+        const pulse = pulseBtn.getAttribute('data-pulse-value');
+        if (!reportId || (pulse !== 'still_active' && pulse !== 'resolved')) return;
+        pulseBtn.disabled = true;
+        const json = await postDenunciaAction('pulse', { reportId, pulse });
+        if (json?.ok) {
+          cachedApprovedReports = cachedApprovedReports.map((r) =>
+            r.id === reportId
+              ? {
+                  ...r,
+                  still_active_count: Number(json.stillActiveCount ?? r.still_active_count ?? 0),
+                  resolved_votes_count: Number(json.resolvedVotesCount ?? r.resolved_votes_count ?? 0),
+                  my_pulse: pulse,
+                }
+              : r
+          );
+          renderReportsAndPins();
+        } else {
+          pulseBtn.disabled = false;
+          setFeedStatus(json?.error || 'No se pudo actualizar el estado en vivo.', 'error');
+        }
+        return;
+      }
+
       const confirmBtn = target?.closest('[data-confirm-id]') as HTMLButtonElement | null;
       if (confirmBtn && currentAccessToken) {
         const reportId = confirmBtn.getAttribute('data-confirm-id');
         if (!reportId) return;
         confirmBtn.disabled = true;
-        let json: any = null;
-        try {
-          const res = await fetch('/api/denuncias/?action=confirm', {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${currentAccessToken}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ reportId }),
-          });
-          json = await res.json();
-        } catch {
-          json = { ok: false, error: 'Sin conexión. Tu confirmación no se guardó; inténtalo de nuevo.' };
-        }
+        const json = await postDenunciaAction('confirm', { reportId });
         if (json?.ok) {
           myConfirmedSet.add(reportId);
           cachedApprovedReports = cachedApprovedReports.map((r) =>
