@@ -978,5 +978,20 @@
     "key": "cuenca-bank:cuenca-20261211_193506",
     "usedAt": "2026-12-15T18:39:05.476Z",
     "dhash": "39393b2737f7c39b"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_185426",
+    "usedAt": "2026-12-15T19:43:17.186Z",
+    "dhash": "bcf7fcbf9cde3d3f"
+  },
+  {
+    "key": "commons:File:Mötesklubba.jpg",
+    "usedAt": "2026-12-15T19:50:55.898Z",
+    "dhash": "1e0f0d39c9993d3d"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193808",
+    "usedAt": "2026-12-15T19:52:30.575Z",
+    "dhash": "430b03031303010d"
   }
 ]

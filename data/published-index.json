@@ -1869,5 +1869,41 @@
     "publishedAt": "2026-12-15T17:06:25.000Z",
     "firstPublishedAt": "2026-12-15T18:42:38.077Z",
     "summary": "El Gobierno Nacional oficializó un estado de excepción por 60 días en siete provincias para combatir la inseguridad. La medida suspende dos derechos constitucionales, pero no contempla toques de queda."
+  },
+  {
+    "urlHash": "3653abf0179355c5",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/15/que-no-le-sorprendan-las-multas-estos-son-los-tramites-pendientes-antes-de-cerrar-2026/",
+    "slug": "2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202",
+    "normalizedTitle": "Ecuador: Trámites y obligaciones tributarias pendientes antes del cierre de 2026",
+    "publishedAt": "2026-12-15T19:18:47.000Z",
+    "firstPublishedAt": "2026-12-15T19:50:13.514Z",
+    "summary": "El fin de año marca el límite para cumplir con obligaciones ante el SRI, IESS, municipios y entidades de tránsito para evitar multas y recargos en 2027."
+  },
+  {
+    "urlHash": "f5b2c830819da6c5",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/15/convocan-audiencia-formulacion-cargos-cristian-zamora/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora: Nueva fecha para audiencia de formulación de cargos por enriquecimiento ilícito",
+    "publishedAt": "2026-12-15T19:17:46.000Z",
+    "firstPublishedAt": "2026-12-15T19:51:36.104Z",
+    "summary": "La justicia ecuatoriana fijó para el 17 de diciembre la diligencia contra el alcalde suspendido de Cuenca, quien actualmente se encuentra en México."
+  },
+  {
+    "urlHash": "b0da2905a2a5fdc1",
+    "sourceUrl": "https://eluniverso.com/economia/industrias/central-hidroelectrica-pucara-49-anos-funcionamiento-celec-ecuador-2026-nota/",
+    "slug": "2026-12-15-central-hidroelectrica-pucara-alcanza-49-anos-de-servicio-en-tungurahua",
+    "normalizedTitle": "Central hidroeléctrica Pucará alcanza 49 años de servicio en Tungurahua",
+    "publishedAt": "2026-12-15T17:40:00.000Z",
+    "firstPublishedAt": "2026-12-15T19:52:57.481Z",
+    "summary": "La planta ubicada en Píllaro celebra casi cinco décadas de operación, consolidándose como un pilar en la generación eléctrica y el riego agrícola del país."
+  },
+  {
+    "urlHash": "be6b2a05c023fffb",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/excepcion-ecuador-comienza-15-diciembre-medidas-vigentes-170884.html",
+    "slug": "2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558",
+    "normalizedTitle": "Estado de excepción en Ecuador comienza este 15 de diciembre: medidas vigentes",
+    "publishedAt": "2026-12-15T15:28:02.000Z",
+    "firstPublishedAt": "2026-12-15T19:52:58.005Z",
+    "isUpdate": true
   }
 ]
