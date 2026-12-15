@@ -36,7 +36,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/2271067257178327/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his.mp4
+videoPublished: true
+fbPostId: "2271067257178327"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his.mp3
 tags:
   - cuenca
