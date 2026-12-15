@@ -36,7 +36,10 @@ mapLon: -78.9322648
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-map.webp
 youtubeVideoId: 1fS18TLxpn8
 imageCredit: "Mapa sectorial: Quingeo, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Unsión TV Cuenca (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/1193036226569320/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad.mp4
+videoPublished: true
+fbPostId: "1193036226569320"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad.mp3
 tags:
   - quingeo
