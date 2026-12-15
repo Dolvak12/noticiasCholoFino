@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+
 interface ApiRequest {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
@@ -121,6 +123,123 @@ async function verifySupabaseUser(
 const SAFE_PHOTO_PATH_SEGMENT_RE = /^[0-9]{10,15}-[a-f0-9]{12}\.jpg$/;
 // Sector o parroquia: solo letras, números, espacios y puntuación simple (nada de enlaces ni símbolos raros)
 const SECTOR_RE = /^[\p{L}\p{N} .,'()/\-]{2,100}$/u;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const REFERRAL_CODE_RE = /^[A-Z0-9]{6,12}$/;
+
+type PulseChoice = 'still_active' | 'resolved';
+
+interface PulseSummary {
+  stillActiveCount: number;
+  resolvedVotesCount: number;
+  myPulse: PulseChoice | null;
+}
+
+async function isUserBanned(
+  supabaseUrl: string,
+  headers: Record<string, string>,
+  userId: string
+): Promise<boolean> {
+  const res = await fetch(
+    `${supabaseUrl}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(userId)}&select=is_banned`,
+    { headers, signal: AbortSignal.timeout(5000) }
+  );
+  if (!res.ok) return false;
+  const banRows = (await res.json()) as Array<{ is_banned?: boolean }>;
+  return banRows[0]?.is_banned === true;
+}
+
+async function fetchApprovedReportById(
+  supabaseUrl: string,
+  headers: Record<string, string>,
+  reportId: string
+): Promise<{ id: string; author_id: string; confirmations_count: number } | null> {
+  const res = await fetch(
+    `${supabaseUrl}/rest/v1/citizen_reports?id=eq.${encodeURIComponent(reportId)}&status=eq.approved&select=id,author_id,confirmations_count`,
+    { headers, signal: AbortSignal.timeout(5000) }
+  );
+  if (!res.ok) return null;
+  const rows = (await res.json()) as Array<{
+    id: string;
+    author_id: string;
+    confirmations_count: number;
+  }>;
+  return rows[0] || null;
+}
+
+async function fetchPulseMap(
+  supabaseUrl: string,
+  headers: Record<string, string>,
+  reportIds: string[],
+  viewerId: string
+): Promise<Map<string, PulseSummary>> {
+  const map = new Map<string, PulseSummary>();
+  const validIds = reportIds.filter((id) => UUID_RE.test(id));
+  if (validIds.length === 0) return map;
+
+  try {
+    const res = await fetch(
+      `${supabaseUrl}/rest/v1/citizen_report_pulses?report_id=in.(${validIds.map(encodeURIComponent).join(',')})&select=report_id,user_id,pulse`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    if (!res.ok) return map;
+    const rows = (await res.json()) as Array<{
+      report_id: string;
+      user_id?: string;
+      pulse: string;
+    }>;
+    for (const row of rows) {
+      if (!row?.report_id) continue;
+      const entry = map.get(row.report_id) || {
+        stillActiveCount: 0,
+        resolvedVotesCount: 0,
+        myPulse: null,
+      };
+      if (row.pulse === 'still_active') entry.stillActiveCount += 1;
+      else if (row.pulse === 'resolved') entry.resolvedVotesCount += 1;
+      if (row.user_id && row.user_id === viewerId) {
+        if (row.pulse === 'still_active' || row.pulse === 'resolved') {
+          entry.myPulse = row.pulse;
+        }
+      }
+      map.set(row.report_id, entry);
+    }
+  } catch {
+    /* degradación silenciosa si la migración 004 aún no corre */
+  }
+  return map;
+}
+
+async function ensureUserReferralCode(
+  supabaseUrl: string,
+  headers: Record<string, string>,
+  userId: string,
+  hasProfileRow: boolean
+): Promise<string> {
+  const newCode = randomBytes(4).toString('hex').toUpperCase();
+  try {
+    if (!hasProfileRow) {
+      await fetch(`${supabaseUrl}/rest/v1/citizen_profiles?on_conflict=id`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=ignore-duplicates,return=minimal' },
+        body: JSON.stringify({ id: userId, referral_code: newCode }),
+        signal: AbortSignal.timeout(4000),
+      });
+    } else {
+      await fetch(
+        `${supabaseUrl}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(userId)}&referral_code=is.null`,
+        {
+          method: 'PATCH',
+          headers: { ...headers, Prefer: 'return=minimal' },
+          body: JSON.stringify({ referral_code: newCode }),
+          signal: AbortSignal.timeout(4000),
+        }
+      );
+    }
+    return newCode;
+  } catch {
+    return '';
+  }
+}
 
 /**
  * Borra una foto ya subida cuando el reporte no llega a guardarse, para no dejar evidencia
@@ -292,7 +411,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         rawSort === 'confirmed' ? 'confirmations_count.desc,created_at.desc' : 'created_at.desc';
 
       const since24h = encodeURIComponent(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
-      const [approvedRes, myRes, confRes, profRes, recentRes] = await Promise.all([
+      const [approvedRes, myRes, confRes, profRes, recentRes, extProfRes] = await Promise.all([
         fetch(
           `${env.url}/rest/v1/public_cuenca_reports?select=id,category,title,description,parish_or_sector,lat,lng,photo_path,status,confirmations_count,created_at,moderated_at&order=${orderClause}&limit=${limit + 1}&offset=${offset}`,
           { headers, signal: AbortSignal.timeout(7000) }
@@ -313,6 +432,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           `${env.url}/rest/v1/citizen_reports?author_id=eq.${encodeURIComponent(user.id)}&created_at=gte.${since24h}&select=id`,
           { headers, signal: AbortSignal.timeout(7000) }
         ),
+        fetch(
+          `${env.url}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(user.id)}&select=neighborhood,referral_code,referred_by,referrals_count`,
+          { headers, signal: AbortSignal.timeout(7000) }
+        ).catch(() => null),
       ]);
 
       if (!approvedRes.ok || !myRes.ok) {
@@ -330,6 +453,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
       const myRaw = (await myRes.json()) as CitizenReportRow[];
       const myApprovedCount = myRaw.filter((r) => r.status === 'approved').length;
+      const helpedNeighborsCount = myRaw
+        .filter((r) => r.status === 'approved')
+        .reduce((acc, r) => acc + Math.max(0, Number(r.confirmations_count || 1) - 1), 0);
       const confRaw = confRes.ok ? ((await confRes.json()) as Array<{ report_id: string }>) : [];
       const profRaw = profRes.ok
         ? ((await profRes.json()) as Array<{ daily_limit?: number; is_banned?: boolean }>)
@@ -341,10 +467,47 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       const usedLast24h = recentRaw.length;
       const remainingToday = isBanned ? 0 : Math.max(0, dailyLimit - usedLast24h);
 
-      const [approvedReports, myReports] = await Promise.all([
+      let neighborhood: string | null = null;
+      let referralCode = '';
+      let referredBy: string | null = null;
+      let referralsCount = 0;
+      if (extProfRes && extProfRes.ok) {
+        const extRows = (await extProfRes.json()) as Array<{
+          neighborhood?: string | null;
+          referral_code?: string | null;
+          referred_by?: string | null;
+          referrals_count?: number;
+        }>;
+        const ext = extRows[0];
+        neighborhood = ext?.neighborhood || null;
+        referredBy = ext?.referred_by || null;
+        referralsCount = Math.max(0, Number(ext?.referrals_count || 0));
+        referralCode = String(ext?.referral_code || '').trim().toUpperCase();
+        if (!referralCode) {
+          referralCode = await ensureUserReferralCode(env.url, headers, user.id, extRows.length > 0);
+        }
+      }
+
+      const [approvedReportsBase, myReports, pulseMap] = await Promise.all([
         attachSignedUrls(env.url, env.serviceKey, approvedRaw),
         attachSignedUrls(env.url, env.serviceKey, myRaw),
+        fetchPulseMap(
+          env.url,
+          headers,
+          approvedRaw.map((r) => r.id),
+          user.id
+        ),
       ]);
+
+      const approvedReports = approvedReportsBase.map((r) => {
+        const pulse = pulseMap.get(r.id);
+        return {
+          ...r,
+          still_active_count: pulse?.stillActiveCount ?? 0,
+          resolved_votes_count: pulse?.resolvedVotesCount ?? 0,
+          my_pulse: pulse?.myPulse ?? null,
+        };
+      });
 
       return res.status(200).json({
         ok: true,
@@ -354,6 +517,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         usedLast24h,
         remainingToday,
         myApprovedCount,
+        profile: {
+          neighborhood,
+          referralCode,
+          referredBy,
+          referralsCount,
+        },
+        stats: {
+          myApprovedCount,
+          myConfirmationsCount: confRaw.length,
+          helpedNeighborsCount,
+          referralsCount,
+        },
         hasMore,
         nextOffset,
         approvedReports,
@@ -384,33 +559,20 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   if (action === 'confirm') {
     const reportId = String(bodyObj.reportId || '').trim();
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(reportId)) {
+    if (!UUID_RE.test(reportId)) {
       return res.status(400).json({ ok: false, error: 'Identificador de reporte inválido.' });
     }
 
-    const banCheckRes = await fetch(
-      `${env.url}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(user.id)}&select=is_banned`,
-      { headers, signal: AbortSignal.timeout(5000) }
-    );
-    const banRows = banCheckRes.ok
-      ? ((await banCheckRes.json()) as Array<{ is_banned?: boolean }>)
-      : [];
-    if (banRows[0]?.is_banned === true) {
+    if (await isUserBanned(env.url, headers, user.id)) {
       return res.status(403).json({ ok: false, error: 'Tu cuenta está suspendida temporalmente.' });
     }
 
     // Se lee la tabla base (no la vista pública) para saber quién es el autor sin exponerlo al cliente
-    const reportCheckRes = await fetch(
-      `${env.url}/rest/v1/citizen_reports?id=eq.${encodeURIComponent(reportId)}&status=eq.approved&select=id,author_id,confirmations_count`,
-      { headers, signal: AbortSignal.timeout(5000) }
-    );
-    const reportRows = reportCheckRes.ok
-      ? ((await reportCheckRes.json()) as Array<{ id: string; author_id: string; confirmations_count: number }>)
-      : [];
-    if (reportRows.length === 0) {
+    const targetReport = await fetchApprovedReportById(env.url, headers, reportId);
+    if (!targetReport) {
       return res.status(404).json({ ok: false, error: 'El reporte no existe o aún está en revisión.' });
     }
-    if (reportRows[0]!.author_id === user.id) {
+    if (targetReport.author_id === user.id) {
       return res.status(403).json({ ok: false, error: 'No puedes confirmar tu propio reporte.' });
     }
 
@@ -425,7 +587,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(200).json({
         ok: true,
         alreadyConfirmed: true,
-        confirmationsCount: reportRows[0]!.confirmations_count,
+        confirmationsCount: targetReport.confirmations_count,
       });
     }
     if (!insRes.ok) {
@@ -442,7 +604,153 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(200).json({
       ok: true,
       alreadyConfirmed: false,
-      confirmationsCount: updatedRows[0]?.confirmations_count ?? reportRows[0]!.confirmations_count + 1,
+      confirmationsCount: updatedRows[0]?.confirmations_count ?? targetReport.confirmations_count + 1,
+    });
+  }
+
+  if (action === 'pulse') {
+    const reportId = String(bodyObj.reportId || '').trim();
+    const pulse = String(bodyObj.pulse || '').trim();
+    if (!UUID_RE.test(reportId)) {
+      return res.status(400).json({ ok: false, error: 'Identificador de reporte inválido.' });
+    }
+    if (pulse !== 'still_active' && pulse !== 'resolved') {
+      return res.status(400).json({ ok: false, error: 'Estado en vivo inválido.' });
+    }
+    if (await isUserBanned(env.url, headers, user.id)) {
+      return res.status(403).json({ ok: false, error: 'Tu cuenta está suspendida temporalmente.' });
+    }
+
+    const targetReport = await fetchApprovedReportById(env.url, headers, reportId);
+    if (!targetReport) {
+      return res.status(404).json({ ok: false, error: 'El reporte no existe o aún está en revisión.' });
+    }
+
+    const upRes = await fetch(`${env.url}/rest/v1/citizen_report_pulses?on_conflict=report_id,user_id`, {
+      method: 'POST',
+      headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({
+        report_id: reportId,
+        user_id: user.id,
+        pulse,
+        updated_at: new Date().toISOString(),
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!upRes.ok) {
+      const errBody = await upRes.text().catch(() => '');
+      if (upRes.status === 404 || /PGRST205|citizen_report_pulses/i.test(errBody)) {
+        return res.status(503).json({
+          ok: false,
+          error: 'La función de estado en vivo se está activando; intenta en unos minutos.',
+        });
+      }
+      return res.status(400).json({ ok: false, error: 'No se pudo actualizar el estado del reporte.' });
+    }
+
+    const pulseMap = await fetchPulseMap(env.url, headers, [reportId], user.id);
+    const summary = pulseMap.get(reportId);
+    return res.status(200).json({
+      ok: true,
+      reportId,
+      pulse,
+      stillActiveCount: summary?.stillActiveCount ?? (pulse === 'still_active' ? 1 : 0),
+      resolvedVotesCount: summary?.resolvedVotesCount ?? (pulse === 'resolved' ? 1 : 0),
+    });
+  }
+
+  if (action === 'set_neighborhood') {
+    if (await isUserBanned(env.url, headers, user.id)) {
+      return res.status(403).json({ ok: false, error: 'Tu cuenta está suspendida temporalmente.' });
+    }
+    const rawSector = String(bodyObj.neighborhood ?? '').replace(/\s+/g, ' ').trim();
+    const cleanSector = rawSector ? rawSector : null;
+    if (cleanSector) {
+      if (!SECTOR_RE.test(cleanSector) || detectSensitivePii(cleanSector).hasPii) {
+        return res.status(400).json({ ok: false, error: 'Elige un sector o parroquia válida de Cuenca.' });
+      }
+    }
+
+    const upRes = await fetch(`${env.url}/rest/v1/citizen_profiles?on_conflict=id`, {
+      method: 'POST',
+      headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ id: user.id, neighborhood: cleanSector }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!upRes.ok) {
+      return res.status(400).json({ ok: false, error: 'No se pudo guardar tu barrio.' });
+    }
+    return res.status(200).json({ ok: true, neighborhood: cleanSector });
+  }
+
+  if (action === 'claim_referral') {
+    const referralCode = String(bodyObj.referralCode || '').trim().toUpperCase();
+    if (!REFERRAL_CODE_RE.test(referralCode)) {
+      return res.status(400).json({ ok: false, error: 'Código de invitación inválido.' });
+    }
+
+    const meRes = await fetch(
+      `${env.url}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(user.id)}&select=id,is_banned,referred_by`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    if (!meRes.ok) {
+      return res.status(503).json({ ok: false, error: 'El sistema de invitaciones se está activando.' });
+    }
+    const meRows = (await meRes.json()) as Array<{
+      id?: string;
+      is_banned?: boolean;
+      referred_by?: string | null;
+    }>;
+    if (meRows[0]?.is_banned === true) {
+      return res.status(403).json({ ok: false, error: 'Tu cuenta está suspendida temporalmente.' });
+    }
+    if (meRows[0]?.referred_by) {
+      return res.status(200).json({ ok: true, claimed: false, reason: 'already_referred' });
+    }
+
+    const refRes = await fetch(
+      `${env.url}/rest/v1/citizen_profiles?referral_code=eq.${encodeURIComponent(referralCode)}&select=id,neighborhood`,
+      { headers, signal: AbortSignal.timeout(5000) }
+    );
+    if (!refRes.ok) {
+      return res.status(503).json({ ok: false, error: 'El sistema de invitaciones se está activando.' });
+    }
+    const refRows = (await refRes.json()) as Array<{ id: string; neighborhood?: string | null }>;
+    if (refRows.length === 0) {
+      return res.status(404).json({ ok: false, error: 'Código de invitación no encontrado.' });
+    }
+    const referrer = refRows[0]!;
+    if (referrer.id === user.id) {
+      return res.status(400).json({ ok: false, error: 'No puedes usar tu propio enlace de invitación.' });
+    }
+
+    if (meRows.length === 0) {
+      await fetch(`${env.url}/rest/v1/citizen_profiles?on_conflict=id`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=ignore-duplicates,return=minimal' },
+        body: JSON.stringify({ id: user.id }),
+        signal: AbortSignal.timeout(5000),
+      });
+    }
+
+    const patchRes = await fetch(
+      `${env.url}/rest/v1/citizen_profiles?id=eq.${encodeURIComponent(user.id)}&referred_by=is.null`,
+      {
+        method: 'PATCH',
+        headers: { ...headers, Prefer: 'return=minimal' },
+        body: JSON.stringify({ referred_by: referrer.id }),
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+    if (!patchRes.ok) {
+      return res.status(400).json({ ok: false, error: 'No se pudo registrar la invitación.' });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      claimed: true,
+      referrerNeighborhood: referrer.neighborhood || null,
     });
   }
 
