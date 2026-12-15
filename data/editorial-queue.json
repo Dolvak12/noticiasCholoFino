@@ -1,124 +1,87 @@
 {
-  "updatedAt": "2026-12-15T22:24:50.421Z",
+  "updatedAt": "2026-12-15T23:21:39.580Z",
   "items": [
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "centrosur-cuenca",
+        "sourceName": "Empresa Eléctrica Centrosur",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Gobierno Nacional a través de Centrosur impulsa obras en Morona Santiago y Azuay. Inversión superior a USD 525 mil",
+        "link": "https://www.centrosur.gob.ec/gobierno-nacional-a-traves-de-centrosur-impulsa-obras-en-morona-santiago-y-azuay-inversion-superior-a-usd-525-mil/",
+        "publishedAt": "2026-12-15T13:57:54.000Z",
+        "rawSummary": "Cuenca, Ecuador. –El Gobierno Nacional a través de Centrosur continúa fortaleciendo la infraestructura eléctrica mediante proyectos de electrificación y alumbrado público que contribuyen al desarrollo y bienestar de las comunidades, con una inversión superior a los USD 525 mil que beneficiarán a cerca de 23.400 habitantes. MORONA SANTIAGO En esta provincia, la inversión reportada alcanza... La entrada Gobierno Nacional a través de Centrosur impulsa obras en Morona Santiago y Azuay. Inversión superior a USD 525 mil se publicó primero en Centrosur .",
+        "publisherLabel": "Empresa Eléctrica Centrosur"
+      },
+      "queuedAt": "2026-12-15T23:21:38.687Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cultura",
+        "sourceName": "Diario El Mercurio · Cultura",
+        "sourceType": "verified-media",
+        "defaultCategory": "cultura",
+        "defaultZone": "Cuenca",
+        "title": "Hermanos Jimbo tallan y restauran imágenes religiosas para la Navidad en Cuenca",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/15/hermanos-jimbo-restauracion-imagenes-religiosas-cuenca/",
+        "publishedAt": "2026-12-15T11:00:00.000Z",
+        "rawSummary": "“Hay personas que prefieren pagar una restauración que cuesta más que comprar una imagen nueva, porque esa figura perteneció a sus padres o a sus abuelos. Los recuerdos que guarda hacen que quieran conservar la misma pieza”, explica Jaime Jimbo. El escultor cuencano lleva alrededor de 52 años dedicado a la escultura y restauración de... La entrada Hermanos Jimbo tallan y restauran imágenes religiosas para la Navidad en Cuenca se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cultura",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Leonardo-Jimbo-talla-imagenes-religiosas-de-madera-y-restaura-figuras-en-Cuenca-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-15T23:21:39.195Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\".",
+        "link": "https://www.cuenca.gob.ec/content/punto-4-conocimiento-y-resolucion-en-segundo-debate-del-proyecto-de-ordenanza-que",
+        "publishedAt": "2026-12-15T16:08:56.000Z",
+        "rawSummary": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 4 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:08",
+        "publisherLabel": "Alcaldía de Cuenca"
+      },
+      "queuedAt": "2026-12-15T23:21:38.294Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\".",
+        "link": "https://www.cuenca.gob.ec/content/punto-3-conocimiento-y-resolucion-en-primer-debate-del-proyecto-de-ordenanza-que-regula-el",
+        "publishedAt": "2026-12-15T16:07:56.000Z",
+        "rawSummary": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 3 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:07",
+        "publisherLabel": "Alcaldía de Cuenca"
+      },
+      "queuedAt": "2026-12-15T23:21:38.490Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-15T22:18:03.101Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+        "title": "Alertan sobre tapas de alcantarillas dañadas en el centro de Cuenca",
+        "link": "https://unsion.tv/noticias/alertan-sobre-tapas-de-alcantarillas-danadas-en-el-centro-de-cuenca/",
+        "publishedAt": "2026-12-15T10:55:52.000Z",
+        "rawSummary": "Una denuncia ciudadana advierte sobre el mal estado de varias tapas de desagües en las calles Luis Cordero y Lamar, donde los daños y huecos representan un riesgo para peatones, especialmente niños y adultos mayores. Los moradores solicitan a las autoridades competentes realizar una inspección y ejecutar las reparaciones necesarias para prevenir accidentes. Informa: Michelle Ávila.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/fJ5FqGFmugk/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-15T22:24:49.594Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-15T22:18:02.962Z",
-        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
-      },
-      "queuedAt": "2026-12-15T22:24:49.695Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-15T22:18:02.962Z",
-        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
-      },
-      "queuedAt": "2026-12-15T22:24:49.792Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-15T22:18:01.481Z",
-        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
-      },
-      "queuedAt": "2026-12-15T22:24:49.884Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
-        "publishedAt": "2026-12-15T22:18:01.481Z",
-        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
-      },
-      "queuedAt": "2026-12-15T22:24:49.905Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
-        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
-        "publishedAt": "2026-12-15T22:17:59.954Z",
-        "rawSummary": "Cultura",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
-      },
-      "queuedAt": "2026-12-15T22:24:49.982Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
-        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-15T22:17:58.469Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
-      },
-      "queuedAt": "2026-12-15T22:24:50.004Z",
-      "localScore": 2
+      "queuedAt": "2026-12-15T23:21:39.291Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -134,7 +97,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/COC6DU5TSBATFGRD36WZYDFIKE.jpg?auth=43faa4dd2e310619ea3408de15a2c3d2381d9e6ec4dfa3f010070c95f496c2f6&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-15T22:24:50.077Z",
+      "queuedAt": "2026-12-15T23:21:37.384Z",
       "localScore": 2
     },
     {
@@ -151,7 +114,7 @@
         "publisherLabel": "El Diario Ecuador",
         "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14130F55574941751F121C1852424670131E-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-15T22:24:50.286Z",
+      "queuedAt": "2026-12-15T23:21:37.589Z",
       "localScore": 2
     },
     {
@@ -167,7 +130,7 @@
         "rawSummary": "SITREP E INFOGRAFÍAS NACIONALES – Eventos por Lluvias con incidencia del Evento El Niño: desde el 29 de Agosto HASTA LA FECHA: Mediante Informe Técnico Ejecutivo ERFEN Nro. 007-2026, del 28 de agosto 2026, el Comité Nacional ERFEN (CN-ERFEN) declaró oficialmente el evento El Niño en el país, la SNGR emitió, el 29 de agosto de 2026, la declaratoria por… Read more →",
         "publisherLabel": "Secretaría Nacional de Gestión de Riesgos"
       },
-      "queuedAt": "2026-12-15T22:24:50.311Z",
+      "queuedAt": "2026-12-15T23:21:37.886Z",
       "localScore": 0
     },
     {
@@ -184,7 +147,7 @@
         "publisherLabel": "Ministerio de Producción y Comercio Exterior",
         "imageUrl": "https://www.produccion.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-4.05.34-PM-1-1.jpeg"
       },
-      "queuedAt": "2026-12-15T22:24:50.421Z",
+      "queuedAt": "2026-12-15T23:21:38.172Z",
       "localScore": 0
     },
     {
@@ -201,7 +164,24 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/tBWdz1mDG1FsMVLd0KjlQghqyw8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JGVEJUGVOJEMTPQU2BXWSUIWWA.jpg"
       },
-      "queuedAt": "2026-12-15T22:24:50.102Z",
+      "queuedAt": "2026-12-15T23:21:36.877Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Plan Estratégico Institucional 2025 – 2029",
+        "link": "https://www.salud.gob.ec/plan-estrategico-institucional-2025-2029/",
+        "publishedAt": "2026-12-15T19:05:08.000Z",
+        "rawSummary": "Plan Estratégico Institucional 2025 – 2029. Ministerio de Salud Pública. Read more →",
+        "publisherLabel": "Ministerio de Salud Pública",
+        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/PEI-2025_2029.jpeg"
+      },
+      "queuedAt": "2026-12-15T23:21:39.496Z",
       "localScore": 0
     }
   ]

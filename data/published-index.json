@@ -2022,5 +2022,77 @@
     "publishedAt": "2026-12-15T07:53:00.000Z",
     "firstPublishedAt": "2026-12-15T22:24:50.196Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "380d19084d707702",
+    "sourceUrl": "https://www.youtube.com/watch?v=M3Rfft4bHx4",
+    "slug": "2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos",
+    "normalizedTitle": "Choque contra poste en autopista Cuenca-Azogues deja dos heridos",
+    "publishedAt": "2026-12-15T19:24:31+00:00",
+    "firstPublishedAt": "2026-12-15T23:17:50.779Z",
+    "summary": "Un Chevrolet Trooper volcó tras impactar un poste en la urbanización Los Ingenieros; dos personas resultaron lesionadas."
+  },
+  {
+    "urlHash": "a26769c5698c8c8a",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/15/nueva-alerta-por-lluvias-y-tormentas-en-ecuador-estas-son-las-provincias-en-riesgo-de-inundaciones/",
+    "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
+    "normalizedTitle": "INAMHI emite alerta de lluvias intensas y riesgo de inundaciones en 11 provincias",
+    "publishedAt": "2026-12-15T22:41:02.000Z",
+    "firstPublishedAt": "2026-12-15T23:20:09.996Z",
+    "summary": "El Instituto Nacional de Meteorología e Hidrología advierte fuertes precipitaciones y tormentas hasta el 19 de diciembre, con riesgo de crecidas en 11 provincias del país."
+  },
+  {
+    "urlHash": "1987582d8d6295a7",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/xavier-jordan-reducir-penas-colabora-justicia-ecuador-170931.html",
+    "slug": "2026-12-15-xavier-jordan-pierde-opcion-de-cooperacion-eficaz-en-sus-tres-juicios-activos",
+    "normalizedTitle": "Xavier Jordán pierde opción de cooperación eficaz en sus tres juicios activos",
+    "publishedAt": "2026-12-15T22:33:27.000Z",
+    "firstPublishedAt": "2026-12-15T23:21:36.693Z",
+    "summary": "Especialistas en derecho penal confirman que el empresario ya superó la fase procesal para negociar penas en las causas por magnicidio, corrupción y narcotráfico."
+  },
+  {
+    "urlHash": "905f5b5323ae4396",
+    "sourceUrl": "https://www.primicias.ec/politica/cristian-zamora-cuenca-audiencia-formulacion-cargos-enriquecimiento-ilicito-fecha-139534/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Audiencia de formulación de cargos contra Cristian Zamora ya tiene fecha",
+    "publishedAt": "2026-12-15T14:54:00.000Z",
+    "firstPublishedAt": "2026-12-15T23:21:37.074Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6f449f0c9c246771",
+    "sourceUrl": "https://www.eltelegrafo.com.ec/noticias/nacionales/210/via-cuenca-giron-pasaje-seguira-cerrada-hasta-el-16-de-diciembre-estas-son-las-rutas-alternas",
+    "slug": "2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de",
+    "normalizedTitle": "Vía Cuenca-Girón-Pasaje seguirá cerrada hasta el 16 de diciembre: estas son las rutas alternas",
+    "publishedAt": "2026-12-15T14:15:00.000Z",
+    "firstPublishedAt": "2026-12-15T23:21:37.172Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "01baf153dab635f5",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/alerta-meteorologica-inamhi-advierte-sobre-lluvias-fuertes-y-tormentas-desde-la-noche-de-este-martes-hasta-el-sabado-19-de-diciembre-nota/",
+    "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
+    "normalizedTitle": "Alerta meteorológica: Inamhi advierte sobre lluvias fuertes y tormentas desde la noche de este martes hasta el sábado, 19 de diciembre",
+    "publishedAt": "2026-12-15T22:49:23.000Z",
+    "firstPublishedAt": "2026-12-15T23:21:37.782Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "b8cb21d6d99f2445",
+    "sourceUrl": "https://www.salud.gob.ec/ecuador-se-suma-a-iniciativa-de-la-oms-y-define-plan-2027-para-enfrentar-las-desigualdades-en-salud/",
+    "slug": "2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public",
+    "normalizedTitle": "Ecuador se suma a iniciativa de la OMS y define plan 2027 para enfrentar las desigualdades en salud",
+    "publishedAt": "2026-12-15T13:05:31.000Z",
+    "firstPublishedAt": "2026-12-15T23:21:38.787Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "c7e35654822a3b8c",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/el-nino-en-ecuador-como-funcionara-la-nueva-mesa-de-seguridad-alimentaria-15122026/",
+    "slug": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
+    "normalizedTitle": "El Niño en Ecuador: ¿cómo funcionará la nueva mesa de seguridad alimentaria?",
+    "publishedAt": "2026-12-15T11:47:10.000Z",
+    "firstPublishedAt": "2026-12-15T23:21:39.082Z",
+    "isUpdate": true
   }
 ]

@@ -1063,5 +1063,20 @@
     "key": "commons:File:Cuenca Ecuador199.JPG",
     "usedAt": "2026-12-15T22:24:24.465Z",
     "dhash": "7e6d9e0ef84b49cc"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193436",
+    "usedAt": "2026-12-15T23:17:02.205Z",
+    "dhash": "171f0737564d0141"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_192512",
+    "usedAt": "2026-12-15T23:17:02.205Z",
+    "dhash": "1f1f1e19379f1b0b"
+  },
+  {
+    "key": "ai:2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc:sec",
+    "usedAt": "2026-12-15T23:19:32.088Z",
+    "dhash": "0c0c0c0c0c1e0e1b"
   }
 ]
