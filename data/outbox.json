@@ -1245,7 +1245,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T22:09:54.946Z",
+    "updatedAt": "2026-12-15T22:26:06.129Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1273,7 +1273,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T22:09:55.232Z",
+    "updatedAt": "2026-12-15T22:26:06.274Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1420,7 +1420,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-15T22:09:55.124Z",
+    "updatedAt": "2026-12-15T22:26:05.917Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1505,7 +1505,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-15T22:09:55.056Z",
+    "updatedAt": "2026-12-15T22:26:05.859Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1532,7 +1532,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-15T22:09:55.288Z",
+    "updatedAt": "2026-12-15T22:26:06.334Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1559,7 +1559,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-15T22:09:55.171Z",
+    "updatedAt": "2026-12-15T22:26:06.218Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1586,7 +1586,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-15T22:09:54.981Z",
+    "updatedAt": "2026-12-15T22:26:05.949Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1614,7 +1614,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:12:30.789Z",
-    "updatedAt": "2026-12-15T22:09:54.793Z",
+    "updatedAt": "2026-12-15T22:26:05.425Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1645,7 +1645,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:21:21.999Z",
-    "updatedAt": "2026-12-15T22:09:54.593Z",
+    "updatedAt": "2026-12-15T22:25:15.986Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1671,7 +1671,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-15T22:09:54.875Z",
+    "updatedAt": "2026-12-15T22:26:05.745Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1698,7 +1698,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-15T22:21:18.379Z"
+    "updatedAt": "2026-12-15T22:26:05.061Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
@@ -1724,7 +1725,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-15T22:23:03.476Z"
+    "updatedAt": "2026-12-15T22:26:05.686Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
@@ -1750,6 +1752,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-15T22:24:49.491Z"
+    "updatedAt": "2026-12-15T22:26:05.805Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
