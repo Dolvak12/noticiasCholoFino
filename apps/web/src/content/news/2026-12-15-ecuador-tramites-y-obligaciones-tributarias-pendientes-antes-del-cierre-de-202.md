@@ -30,7 +30,10 @@ factBox:
     value: 15 de diciembre
 citizenImpact: Revise sus obligaciones en los portales web de su municipio y del SRI antes del 20 de diciembre para evitar congestión en los sistemas. Asegúrese de contar con los fondos necesarios para el pago de impuestos y beneficios laborales, evitando así intereses por mora que se aplicarán desde el 1 de enero de 2027.
 imageCredit: "Cuenca y Azuay · Archivo fotográfico Cholofino · Fuente: Metro Ecuador"
+facebookVideoUrl: https://www.facebook.com/reel/1453431346865174/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202.mp4
+videoPublished: true
+fbPostId: "1453431346865174"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202.mp3
 tags:
   - cuenca

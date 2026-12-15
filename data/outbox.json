@@ -1625,11 +1625,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades-story.jpg",
     "id": "2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T18:36:57.753Z",
-    "updatedAt": "2026-12-15T19:14:15.086Z",
-    "lastError": "cooldown-local-15.1m"
+    "updatedAt": "2026-12-15T19:54:33.481Z",
+    "lastError": "editorial-fluff-filtered"
   },
   {
     "slug": "2026-12-15-tranvia-de-cuenca-proyecta-reducir-su-deficit-operativo-para-el-cierre-de-2026",
@@ -1708,10 +1708,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202-story.jpg",
     "id": "2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-15T19:50:13.483Z",
-    "updatedAt": "2026-12-15T19:50:13.483Z"
+    "updatedAt": "2026-12-15T19:54:06.092Z",
+    "postId": "1453431346865174",
+    "videoUrl": "https://www.facebook.com/reel/1453431346865174/",
+    "commentId": "1453431346865174_2382939842471084"
   },
   {
     "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
