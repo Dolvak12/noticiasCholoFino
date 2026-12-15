@@ -34,7 +34,10 @@ mapLat: -0.0584893
 mapLon: -78.3284371
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi-map.webp
 imageCredit: "Mapa sectorial: Pichincha, Ecuador (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Sucesos"
+facebookVideoUrl: https://www.facebook.com/reel/1389921523106719/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi.mp4
+videoPublished: true
+fbPostId: "1389921523106719"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi.mp3
 tags:
   - pichincha
