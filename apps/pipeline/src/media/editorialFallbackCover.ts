@@ -37,32 +37,32 @@ function loadEditorialFonts(): LoadedFonts {
 
 const CATEGORY_PALETTE: Record<string, { bgTop: string; bgBottom: string; accent: string; label: string }> = {
   actualidad: {
-    bgTop: '#161b26',
-    bgBottom: '#0c1018',
+    bgTop: '#1c1917',
+    bgBottom: '#0c0a09',
     accent: '#dc2626',
     label: 'ACTUALIDAD',
   },
   politica: {
-    bgTop: '#132038',
-    bgBottom: '#0a1222',
-    accent: '#2563eb',
+    bgTop: '#1f1c19',
+    bgBottom: '#0e0c0b',
+    accent: '#b91c1c',
     label: 'POLÍTICA',
   },
   negocios: {
-    bgTop: '#0f2626',
-    bgBottom: '#071617',
-    accent: '#0d9488',
+    bgTop: '#1c1a17',
+    bgBottom: '#0d0c0a',
+    accent: '#d97706',
     label: 'NEGOCIOS',
   },
   deportes: {
-    bgTop: '#11291b',
-    bgBottom: '#08170f',
-    accent: '#16a34a',
+    bgTop: '#1a1c19',
+    bgBottom: '#0b0c0b',
+    accent: '#15803d',
     label: 'DEPORTES',
   },
   cultura: {
-    bgTop: '#2c1e12',
-    bgBottom: '#180f08',
+    bgTop: '#241c14',
+    bgBottom: '#120e0a',
     accent: '#d97706',
     label: 'CULTURA',
   },
@@ -115,31 +115,31 @@ export async function renderCleanEditorialBackdropBuffer(input: {
     const r4 = Math.round(minDim * 0.66);
     patternSvg = `
       <circle cx="${cx}" cy="${cy}" r="${r1}" fill="none" stroke="${palette.accent}" stroke-opacity="0.24" stroke-width="2"/>
-      <circle cx="${cx}" cy="${cy}" r="${r2}" fill="none" stroke="#94a3b8" stroke-opacity="0.13" stroke-width="1.5" stroke-dasharray="10 10"/>
-      <circle cx="${cx}" cy="${cy}" r="${r3}" fill="none" stroke="#94a3b8" stroke-opacity="0.10" stroke-width="1.5"/>
+      <circle cx="${cx}" cy="${cy}" r="${r2}" fill="none" stroke="#a8a29e" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="10 10"/>
+      <circle cx="${cx}" cy="${cy}" r="${r3}" fill="none" stroke="#a8a29e" stroke-opacity="0.10" stroke-width="1.5"/>
       <circle cx="${cx}" cy="${cy}" r="${r4}" fill="none" stroke="${palette.accent}" stroke-opacity="0.12" stroke-width="1"/>
-      <line x1="${cx}" y1="0" x2="${cx}" y2="${height}" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1.5"/>
-      <line x1="0" y1="${cy}" x2="${width}" y2="${cy}" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1.5"/>
+      <line x1="${cx}" y1="0" x2="${cx}" y2="${height}" stroke="#a8a29e" stroke-opacity="0.08" stroke-width="1.5"/>
+      <line x1="0" y1="${cy}" x2="${width}" y2="${cy}" stroke="#a8a29e" stroke-opacity="0.08" stroke-width="1.5"/>
       <line x1="${Math.round(cx - r3)}" y1="${Math.round(cy - r3 * 0.6)}" x2="${Math.round(cx + r3)}" y2="${Math.round(cy + r3 * 0.6)}" stroke="${palette.accent}" stroke-opacity="0.16" stroke-width="2"/>
     `;
   } else if (variant === 'studio') {
     patternSvg = `
-      <polygon points="${Math.round(width * 0.15)},0 ${Math.round(width * 0.45)},0 ${Math.round(width * 0.85)},${height} ${Math.round(width * 0.42)},${height}" fill="${palette.accent}" fill-opacity="0.07"/>
-      <polygon points="${Math.round(width * 0.58)},0 ${Math.round(width * 0.88)},0 ${Math.round(width * 0.48)},${height} ${Math.round(width * 0.12)},${height}" fill="#38bdf8" fill-opacity="0.04"/>
+      <polygon points="${Math.round(width * 0.15)},0 ${Math.round(width * 0.45)},0 ${Math.round(width * 0.85)},${height} ${Math.round(width * 0.42)},${height}" fill="${palette.accent}" fill-opacity="0.08"/>
+      <polygon points="${Math.round(width * 0.58)},0 ${Math.round(width * 0.88)},0 ${Math.round(width * 0.48)},${height} ${Math.round(width * 0.12)},${height}" fill="#f59e0b" fill-opacity="0.05"/>
       <rect x="${Math.round(width * 0.08)}" y="${Math.round(height * 0.18)}" width="${Math.round(width * 0.84)}" height="3" rx="1.5" fill="${palette.accent}" fill-opacity="0.28"/>
-      <rect x="${Math.round(width * 0.08)}" y="${Math.round(height * 0.82)}" width="${Math.round(width * 0.84)}" height="2" rx="1" fill="#e2e8f0" fill-opacity="0.10"/>
+      <rect x="${Math.round(width * 0.08)}" y="${Math.round(height * 0.82)}" width="${Math.round(width * 0.84)}" height="2" rx="1" fill="#f5f5f4" fill-opacity="0.10"/>
     `;
   } else {
     const lines: string[] = [];
     const step = Math.max(64, Math.round(minDim / 10));
     for (let x = step; x < width; x += step) {
       lines.push(
-        `<line x1="${x}" y1="0" x2="${x}" y2="${height}" stroke="#cbd5e1" stroke-opacity="0.06" stroke-width="1"/>`
+        `<line x1="${x}" y1="0" x2="${x}" y2="${height}" stroke="#d6d3d1" stroke-opacity="0.06" stroke-width="1"/>`
       );
     }
     for (let y = step; y < height; y += step) {
       lines.push(
-        `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#cbd5e1" stroke-opacity="0.06" stroke-width="1"/>`
+        `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#d6d3d1" stroke-opacity="0.06" stroke-width="1"/>`
       );
     }
     lines.push(
@@ -157,8 +157,8 @@ export async function renderCleanEditorialBackdropBuffer(input: {
         </linearGradient>
         <radialGradient id="glow" cx="${Math.round((cx / width) * 100)}%" cy="${Math.round((cy / height) * 100)}%" r="65%">
           <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.26"/>
-          <stop offset="55%" stop-color="#0f172a" stop-opacity="0.06"/>
-          <stop offset="100%" stop-color="#04060a" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#1c1917" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#09090b" stop-opacity="0.76"/>
         </radialGradient>
       </defs>
       <rect width="${width}" height="${height}" fill="url(#bgGrad)"/>
@@ -314,7 +314,7 @@ export async function generateUniqueEditorialCover(input: {
                       type: 'div',
                       props: {
                         style: {
-                          color: '#cbd5e1',
+                          color: '#d6d3d1',
                           fontSize: '18px',
                           fontWeight: 700,
                           letterSpacing: '0.08em',
@@ -329,7 +329,7 @@ export async function generateUniqueEditorialCover(input: {
                 type: 'div',
                 props: {
                   style: {
-                    color: '#e2e8f0',
+                    color: '#e7e5e4',
                     fontSize: '17px',
                     fontWeight: 700,
                     letterSpacing: '0.12em',

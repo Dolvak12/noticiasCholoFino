@@ -186,7 +186,7 @@ const VIDEO_TEMPLATES: Record<VideoTemplateId, VideoTemplateSpec> = {
     accent: '#FBBF24',
     badgeBg: '#DC2626',
     badgeText: '#FFFFFF',
-    cardBg: 'rgba(11, 17, 32, 0.78)',
+    cardBg: 'rgba(18, 16, 15, 0.84)',
     borderAccent: '#DC2626',
     topTag: 'ATENCION',
     scene2Title: 'Lo que debes saber hoy',
@@ -196,17 +196,17 @@ const VIDEO_TEMPLATES: Record<VideoTemplateId, VideoTemplateSpec> = {
   },
   'civic-data': {
     id: 'civic-data',
-    primary: '#0EA5E9',
-    accent: '#34D399',
-    badgeBg: '#0369A1',
+    primary: '#D97706',
+    accent: '#FDE68A',
+    badgeBg: '#B45309',
     badgeText: '#FFFFFF',
-    cardBg: 'rgba(8, 22, 38, 0.80)',
-    borderAccent: '#0EA5E9',
+    cardBg: 'rgba(20, 18, 15, 0.84)',
+    borderAccent: '#D97706',
     topTag: 'SERVICIO CIUDADANO',
     scene2Title: 'Datos clave para planificar',
     scene3Label: 'IMPACTO EN TU SECTOR',
     transitions: ['smoothleft', 'fade', 'wiperight'],
-    rgb: { r: 14, g: 165, b: 233 },
+    rgb: { r: 217, g: 119, b: 6 },
   },
   'editorial-gold': {
     id: 'editorial-gold',
@@ -214,7 +214,7 @@ const VIDEO_TEMPLATES: Record<VideoTemplateId, VideoTemplateSpec> = {
     accent: '#FDE68A',
     badgeBg: '#B45309',
     badgeText: '#FFFFFF',
-    cardBg: 'rgba(18, 15, 28, 0.80)',
+    cardBg: 'rgba(20, 17, 14, 0.84)',
     borderAccent: '#F59E0B',
     topTag: 'CRONICA Y CIUDAD',
     scene2Title: 'Claves de la jornada',
@@ -224,17 +224,17 @@ const VIDEO_TEMPLATES: Record<VideoTemplateId, VideoTemplateSpec> = {
   },
   'national-desk': {
     id: 'national-desk',
-    primary: '#2563EB',
+    primary: '#B91C1C',
     accent: '#FBBF24',
-    badgeBg: '#1D4ED8',
+    badgeBg: '#991B1B',
     badgeText: '#FFFFFF',
-    cardBg: 'rgba(9, 17, 36, 0.82)',
-    borderAccent: '#3B82F6',
+    cardBg: 'rgba(18, 16, 15, 0.84)',
+    borderAccent: '#DC2626',
     topTag: 'REPORTE OFICIAL',
     scene2Title: 'Puntos confirmados',
     scene3Label: 'LO QUE CAMBIA HOY',
     transitions: ['wipeup', 'smoothright', 'fade'],
-    rgb: { r: 37, g: 99, b: 235 },
+    rgb: { r: 185, g: 28, b: 28 },
   },
 };
 
@@ -1545,7 +1545,7 @@ export function composeBroadcastMp4(p: ComposeBroadcastVideoParams): void {
     `[bg4][7:v]overlay=0:0,fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v4]`,
     `[v1][v2]xfade=transition=${tr1}:duration=${p.xf.toFixed(2)}:offset=${p.o1.toFixed(2)}[x12]`,
     `[x12][v3]xfade=transition=${tr2}:duration=${p.xf.toFixed(2)}:offset=${p.o2.toFixed(2)}[x123]`,
-    `[x123][v4]xfade=transition=${tr3}:duration=${p.xf.toFixed(2)}:offset=${p.o3.toFixed(2)},drawbox=x=40:y=1788:w=256:h=56:color=0x080D1A@0.72:t=fill,drawbox=x=0:y=1862:w=1080:h=58:color=0x080D1A@0.92:t=fill[basev]`,
+    `[x123][v4]xfade=transition=${tr3}:duration=${p.xf.toFixed(2)}:offset=${p.o3.toFixed(2)},drawbox=x=40:y=1788:w=256:h=56:color=0x11100F@0.72:t=fill,drawbox=x=0:y=1862:w=1080:h=58:color=0x11100F@0.92:t=fill[basev]`,
     ...audioAndOverlayTail,
   ].join(';');
 
@@ -2030,8 +2030,8 @@ export async function renderKineticTitleCardPng(input: {
           flexDirection: 'column',
           fontFamily: 'Outfit',
           background: input.translucentBackdrop
-            ? 'linear-gradient(180deg, rgba(4,6,10,0.88) 0%, rgba(4,6,10,0.68) 48%, rgba(4,6,10,0.88) 100%)'
-            : '#04060A',
+            ? 'linear-gradient(180deg, rgba(12,10,9,0.88) 0%, rgba(12,10,9,0.68) 48%, rgba(12,10,9,0.88) 100%)'
+            : '#0C0A09',
         },
         children: [
           {
@@ -2077,7 +2077,7 @@ export async function renderKineticTitleCardPng(input: {
                               borderRadius: angled && isAccent ? '12px' : '0px',
                               textAlign: angled ? 'center' : 'left',
                               textShadow: angled
-                                ? '0 6px 0 rgba(15, 23, 42, 0.9)'
+                                ? '0 6px 0 rgba(18, 16, 15, 0.9)'
                                 : '0 6px 24px rgba(0, 0, 0, 0.85)',
                             },
                             children: line,
@@ -2091,7 +2091,7 @@ export async function renderKineticTitleCardPng(input: {
                               props: {
                                 style: {
                                   display: 'flex',
-                                  backgroundColor: 'rgba(6, 10, 20, 0.86)',
+                                  backgroundColor: 'rgba(18, 16, 15, 0.88)',
                                   border: `2px solid ${input.tpl.accent}`,
                                   color: input.tpl.accent,
                                   padding: '8px 18px',
@@ -2157,8 +2157,8 @@ export async function renderKineticStatCardPng(input: {
           flexDirection: 'column',
           fontFamily: 'Outfit',
           background: input.translucentBackdrop
-            ? 'linear-gradient(180deg, rgba(4,6,10,0.88) 0%, rgba(4,6,10,0.68) 48%, rgba(4,6,10,0.88) 100%)'
-            : '#04060A',
+            ? 'linear-gradient(180deg, rgba(12,10,9,0.88) 0%, rgba(12,10,9,0.68) 48%, rgba(12,10,9,0.88) 100%)'
+            : '#0C0A09',
         },
         children: [
           {
@@ -3164,7 +3164,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       width: 1080,
       height: 1920,
       channels: 3,
-      background: { r: 4, g: 6, b: 10 },
+      background: { r: 12, g: 10, b: 9 },
     },
   })
     .jpeg({ quality: 88 })

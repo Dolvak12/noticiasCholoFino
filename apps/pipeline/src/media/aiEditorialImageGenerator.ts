@@ -169,7 +169,7 @@ export function buildEditorialPrompt(input: {
         ? ' Different third camera angle: wide panoramic architectural or landscape perspective showing broader context of the city and region, distinct composition.'
         : '';
 
-  return `${scene}.${angleCue} Contemporary editorial press illustration, clean documentary visual metaphor, Andean Ecuadorian architecture and atmosphere, natural lighting, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  return `${scene}.${angleCue} Contemporary editorial press illustration, clean documentary visual metaphor, Andean Ecuadorian architecture and atmosphere, natural lighting, no dark blue or teal-petrol color cast, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
 async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
@@ -330,7 +330,7 @@ Sector/Zone: ${input.locationLabel || input.zone || 'Cuenca, Azuay, Ecuador'}
 Category: ${input.category}
 Camera framing: ${angleCue}
 
-Write a 35-50 word English image generation prompt describing a realistic/illustrative Andean Ecuador editorial visual metaphor that specifically represents this news topic (avoiding generic unrelated streets). Output ONLY the prompt text.`;
+Write a 35-50 word English image generation prompt describing a realistic/illustrative Andean Ecuador editorial visual metaphor with warm natural lighting (no dark blue or teal-petrol color cast) that specifically represents this news topic (avoiding generic unrelated streets). Output ONLY the prompt text.`;
 
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
@@ -358,7 +358,7 @@ Write a 35-50 word English image generation prompt describing a realistic/illust
         };
         const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\s+/g, ' ').trim();
         if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+          return `${text.slice(0, 320)}. Natural warm lighting, no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
         }
       }
     } catch {
@@ -388,7 +388,7 @@ Write a 35-50 word English image generation prompt describing a realistic/illust
         };
         const text = json.choices?.[0]?.message?.content?.replace(/\s+/g, ' ').trim();
         if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+          return `${text.slice(0, 320)}. Natural warm lighting, no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
         }
       }
     } catch {
@@ -523,29 +523,35 @@ const ARCHETYPE_AI_PROMPT: Record<
   IncidentDiagramArchetype,
   { badge: string; accent: string; promptScene: string }
 > = {
+  community_lynching: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · ALERTA RURAL',
+    accent: '#dc2626',
+    promptScene:
+      'Crisp flat vector press infographic diorama of an Andean rural parish square and winding mountain road surrounded by green terraced hills of Azuay at golden dusk, warm terracotta rooftops, cautionary perimeter cones and emergency patrol beacon silhouette arriving along the road',
+  },
   moto_robbery: {
     badge: 'RECONSTRUCCIÓN EDITORIAL · ALERTA',
     accent: '#ef4444',
     promptScene:
-      'Bright crisp flat vector press infographic illustration of a daytime cobblestone Andean city street intersection with clean teal-slate buildings, glowing amber motion vector arrow showing a dark motorcycle silhouette passing a minimalist silhouetted pedestrian silhouette, clear contrast like Vox explanatory journalism',
+      'Bright crisp flat vector press infographic diorama of a daytime cobblestone Andean city street intersection in Cuenca with warm terracotta rooftops and stone facades, glowing amber motion vector arrow showing a dark motorcycle silhouette passing a minimalist pedestrian silhouette, clear contrast like Vox explanatory journalism',
   },
   homicide_investigation: {
     badge: 'RECONSTRUCCIÓN EDITORIAL · PERITAJE',
     accent: '#ef4444',
     promptScene:
-      'Bright crisp flat vector press infographic illustration of a clear blue-slate Andean colonial plaza perimeter marked with bold yellow caution tape, white evidence cones and two high-contrast silhouetted forensic figures inspecting the zone, clear daylight visibility',
+      'Bright crisp flat vector press infographic diorama of an illuminated Andean colonial stone plaza perimeter at dusk with warm limestone facades, bold yellow caution tape, white evidence cones and two high-contrast silhouetted forensic figures inspecting the zone',
   },
   traffic_crash: {
     badge: 'RECONSTRUCCIÓN EDITORIAL · TRÁNSITO',
     accent: '#f59e0b',
     promptScene:
-      'Bright crisp flat vector press infographic illustration of a multi-lane urban asphalt avenue intersection in clear daylight with two stylized car silhouettes at an accident point highlighted by an amber triangle marker and traffic detour arrows',
+      'Bright crisp flat vector press infographic diorama of a multi-lane urban asphalt avenue intersection with warm concrete curbs in clear daylight, two stylized car silhouettes at an accident point highlighted by an amber triangle marker and traffic detour arrows',
   },
   police_operation: {
     badge: 'RECONSTRUCCIÓN EDITORIAL · OPERATIVO',
-    accent: '#3b82f6',
+    accent: '#dc2626',
     promptScene:
-      'Bright crisp flat vector press infographic illustration of clean stylized police patrol vehicles with subtle blue-red signal bars along an illuminated teal-slate Andean boulevard, minimalist schematic city map grid background',
+      'Bright crisp flat vector press infographic diorama of stylized patrol vehicles with red-amber signal accents along an illuminated cobblestone Andean boulevard with terracotta colonial roofs, minimalist neutral charcoal schematic street grid background',
   },
 };
 
@@ -556,8 +562,8 @@ async function buildDynamicIncidentPrompt(input: {
 }): Promise<string> {
   const spec = ARCHETYPE_AI_PROMPT[input.archetype];
   const basePrompt =
-    `${spec.promptScene}, muted slate navy and warm amber palette, high-contrast simplified shapes, ` +
-    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no shopfront signs, no building lettering, no misspelled words, no numbers, no logos, vertical 3:4 upper framing.`;
+    `${spec.promptScene}, warm charcoal obsidian, terracotta, stone ivory, and crimson-amber editorial press palette, high-contrast simplified shapes, strictly no dark blue, no navy, no teal-petrol tint, ` +
+    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no shopfront signs, no building lettering, no misspelled words, no numbers, no logos, clean horizontal 16:9 diorama.`;
 
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   const groqKey = process.env.GROQ_API_KEY?.trim();
@@ -565,9 +571,9 @@ async function buildDynamicIncidentPrompt(input: {
 Headline: ${input.title}
 Location: ${input.locationLabel || 'Cuenca, Ecuador'}
 
-Adapt this flat vector editorial illustration concept to match the specific sector scenery and real action of the headline (e.g., bus stop, bridge, avenue intersection, market corridor, store perimeter, night patrol), keeping Vox-style clean silhouette press vector art:
+Adapt this flat vector editorial architectural diorama concept to match the specific sector scenery and real action of the headline (bus stop, bridge, avenue intersection, market corridor, or Andean rural parish square/mountain roadway when a rural parish like Quingeo/Santa Ana/Tarqui is specified), keeping Vox/NYT clean silhouette press vector art in warm terracotta, charcoal, amber, and crimson tones:
 Base: ${spec.promptScene}
-Constraints: zero blood, zero weapons in close-up, zero recognizable faces, strictly zero text, zero store signs, zero painted words on facades, zero numbers/logos.
+Constraints: strictly no dark blue, no navy, no teal-petrol tint, zero blood, zero weapons in close-up, zero fire flames in close-up, zero recognizable faces, strictly zero text, zero store signs, zero painted words on facades, zero numbers/logos.
 Output ONLY a concise 35-50 word English prompt.`;
 
   if (geminiKey) {
@@ -593,7 +599,7 @@ Output ONLY a concise 35-50 word English prompt.`;
         };
         const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\s+/g, ' ').trim();
         if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Strictly no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
+          return `${text.slice(0, 320)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
         }
       }
     } catch {
@@ -623,7 +629,7 @@ Output ONLY a concise 35-50 word English prompt.`;
         };
         const text = json.choices?.[0]?.message?.content?.replace(/\s+/g, ' ').trim();
         if (text && text.length >= 25) {
-          return `${text.slice(0, 320)}. Strictly no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
+          return `${text.slice(0, 320)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
         }
       }
     } catch {
@@ -636,7 +642,7 @@ Output ONLY a concise 35-50 word English prompt.`;
 
 /**
  * Generates a stylized 1080x1920 non-gore editorial graphic illustration for incident reels
- * (kept strictly in its own scene separate from the HD sector map and with y > 1050 clean for captions).
+ * (kept strictly in its own scene separate from the HD sector map and with y > 1025 clean for captions).
  */
 export async function generateIncidentEditorialIllustration(input: {
   outPath: string;
@@ -656,6 +662,8 @@ export async function generateIncidentEditorialIllustration(input: {
 
   let rawBuf = await tryCloudflareFlux(prompt);
   if (!rawBuf) rawBuf = await tryHuggingFaceFlux(prompt);
+  if (!rawBuf) rawBuf = await tryPollinationsAuthenticated(prompt, input.slug, 'primary');
+  if (!rawBuf) rawBuf = await tryGeminiImageGeneration(prompt);
   if (!rawBuf) return false;
 
   try {
@@ -665,13 +673,13 @@ export async function generateIncidentEditorialIllustration(input: {
     const blurredBackdropBuf = await sharp(rawBuf)
       .resize(1080, 1920, { fit: 'cover', position: 'centre' })
       .blur(18)
-      .modulate({ brightness: 0.44 })
+      .modulate({ brightness: 0.46 })
       .jpeg({ quality: 80 })
       .toBuffer();
     const backdropUri = `data:image/jpeg;base64,${blurredBackdropBuf.toString('base64')}`;
 
     const sceneJpg = await sharp(rawBuf)
-      .resize(900, 440, { fit: 'cover', position: 'centre' })
+      .resize(912, 512, { fit: 'cover', position: 'centre' })
       .jpeg({ quality: 88 })
       .toBuffer();
     const sceneUri = `data:image/jpeg;base64,${sceneJpg.toString('base64')}`;
@@ -690,10 +698,10 @@ export async function generateIncidentEditorialIllustration(input: {
             flexDirection: 'column',
             position: 'relative',
             overflow: 'hidden',
-            backgroundColor: '#0b0f19',
-            color: '#f8fafc',
+            backgroundColor: '#141210',
+            color: '#f5f5f4',
             fontFamily: 'Outfit',
-            padding: '292px 56px 0',
+            padding: '256px 56px 0',
             boxSizing: 'border-box',
           },
           children: [
@@ -723,7 +731,7 @@ export async function generateIncidentEditorialIllustration(input: {
                   width: '1080px',
                   height: '320px',
                   background:
-                    'linear-gradient(180deg, rgba(6, 9, 16, 0.90) 0%, rgba(6, 9, 16, 0.68) 65%, rgba(6, 9, 16, 0) 100%)',
+                    'linear-gradient(180deg, rgba(12, 10, 9, 0.90) 0%, rgba(12, 10, 9, 0.68) 65%, rgba(12, 10, 9, 0) 100%)',
                 },
               },
             },
@@ -737,7 +745,7 @@ export async function generateIncidentEditorialIllustration(input: {
                   width: '1080px',
                   height: '920px',
                   background:
-                    'linear-gradient(180deg, rgba(6, 9, 16, 0) 0%, rgba(6, 9, 16, 0.56) 28%, rgba(6, 9, 16, 0.86) 65%, rgba(6, 9, 16, 0.96) 100%)',
+                    'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.56) 28%, rgba(12, 10, 9, 0.86) 65%, rgba(12, 10, 9, 0.96) 100%)',
                 },
               },
             },
@@ -749,11 +757,11 @@ export async function generateIncidentEditorialIllustration(input: {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
-                  backgroundColor: 'rgba(11, 15, 25, 0.92)',
+                  backgroundColor: 'rgba(20, 18, 16, 0.94)',
                   border: '1px solid rgba(255, 255, 255, 0.14)',
                   borderTop: `6px solid ${spec.accent}`,
                   borderRadius: '6px',
-                  padding: '24px 32px 26px',
+                  padding: '22px 28px 24px',
                 },
                 children: [
                   {
@@ -808,7 +816,7 @@ export async function generateIncidentEditorialIllustration(input: {
                               fontSize: '21px',
                               fontWeight: 700,
                               letterSpacing: '0.10em',
-                              color: '#f8fafc',
+                              color: '#f5f5f4',
                             },
                             children: 'CHOLOFINO',
                           },
@@ -834,11 +842,11 @@ export async function generateIncidentEditorialIllustration(input: {
                     type: 'img',
                     props: {
                       src: sceneUri,
-                      width: 900,
-                      height: 440,
+                      width: 912,
+                      height: 512,
                       style: {
-                        width: '900px',
-                        height: '440px',
+                        width: '912px',
+                        height: '512px',
                         borderRadius: '4px',
                         objectFit: 'cover',
                         border: '1px solid rgba(255, 255, 255, 0.12)',
@@ -852,7 +860,7 @@ export async function generateIncidentEditorialIllustration(input: {
                         fontSize: '14px',
                         fontWeight: 700,
                         letterSpacing: '0.10em',
-                        color: '#94a3b8',
+                        color: '#a8a29e',
                       },
                       children: 'RECREACIÓN REFERENCIAL · SECTOR',
                     },
@@ -939,7 +947,7 @@ export async function renderEditorialFactsInfogramScene(input: {
               flexDirection: 'column',
               gap: '14px',
               backgroundColor: '#f7f6f2',
-              color: '#0f172a',
+              color: '#141210',
               borderTop: `6px solid ${accent}`,
               borderRadius: '6px',
               padding: '26px 36px 28px',
@@ -982,7 +990,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                                 fontSize: '18px',
                                 fontWeight: 700,
                                 letterSpacing: '0.08em',
-                                color: '#475569',
+                                color: '#57534e',
                               },
                               children: sectorLabel,
                             },
@@ -1020,7 +1028,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                                 fontSize: '21px',
                                 fontWeight: 700,
                                 letterSpacing: '0.10em',
-                                color: '#0f172a',
+                                color: '#141210',
                               },
                               children: 'CHOLOFINO',
                             },
@@ -1040,7 +1048,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                     fontWeight: 700,
                     lineHeight: 1.14,
                     letterSpacing: '-0.015em',
-                    color: '#0f172a',
+                    color: '#141210',
                   },
                   children: titleClean,
                 },
@@ -1051,7 +1059,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                   style: {
                     width: '100%',
                     height: '1px',
-                    backgroundColor: 'rgba(15, 23, 42, 0.14)',
+                    backgroundColor: 'rgba(28, 25, 23, 0.14)',
                   },
                 },
               },
@@ -1073,7 +1081,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                         paddingLeft: '16px',
                         borderLeft: `4px solid ${accent}`,
                         ...(i > 0
-                          ? { paddingTop: '10px', borderTop: '1px solid rgba(15, 23, 42, 0.08)' }
+                          ? { paddingTop: '10px', borderTop: '1px solid rgba(28, 25, 23, 0.08)' }
                           : {}),
                       },
                       children: [
@@ -1085,7 +1093,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                               fontSize: cleanPoints.length >= 3 ? '20px' : '22px',
                               fontWeight: 700,
                               lineHeight: 1.24,
-                              color: '#1e293b',
+                              color: '#292524',
                             },
                             children: pt,
                           },
@@ -1106,8 +1114,8 @@ export async function renderEditorialFactsInfogramScene(input: {
               display: 'flex',
               flexDirection: 'column',
               gap: '14px',
-              backgroundColor: 'rgba(11, 15, 25, 0.92)',
-              color: '#f8fafc',
+              backgroundColor: 'rgba(20, 18, 16, 0.94)',
+              color: '#f5f5f4',
               border: '1px solid rgba(255, 255, 255, 0.12)',
               borderTop: `6px solid ${accent}`,
               borderRadius: '6px',
@@ -1272,8 +1280,8 @@ export async function renderEditorialFactsInfogramScene(input: {
             flexDirection: 'column',
             position: 'relative',
             overflow: 'hidden',
-            background: 'linear-gradient(180deg, #111827 0%, #1c2434 50%, #090d16 100%)',
-            color: '#f8fafc',
+            background: 'linear-gradient(180deg, #1c1917 0%, #141210 50%, #0c0a09 100%)',
+            color: '#f5f5f4',
             fontFamily: 'Outfit',
             padding: '292px 56px 0',
             boxSizing: 'border-box',
@@ -1310,7 +1318,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                   width: '1080px',
                   height: '320px',
                   background:
-                    'linear-gradient(180deg, rgba(6, 9, 16, 0.90) 0%, rgba(6, 9, 16, 0.68) 65%, rgba(6, 9, 16, 0) 100%)',
+                    'linear-gradient(180deg, rgba(12, 10, 9, 0.90) 0%, rgba(12, 10, 9, 0.68) 65%, rgba(12, 10, 9, 0) 100%)',
                 },
               },
             },
@@ -1325,7 +1333,7 @@ export async function renderEditorialFactsInfogramScene(input: {
                   width: '1080px',
                   height: '960px',
                   background:
-                    'linear-gradient(180deg, rgba(6, 9, 16, 0) 0%, rgba(6, 9, 16, 0.56) 24%, rgba(6, 9, 16, 0.85) 60%, rgba(6, 9, 16, 0.95) 100%)',
+                    'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.56) 24%, rgba(12, 10, 9, 0.85) 60%, rgba(12, 10, 9, 0.95) 100%)',
                 },
               },
             },
