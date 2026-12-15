@@ -441,7 +441,7 @@ const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number; logoPath?: stri
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(135deg, rgba(6, 10, 18, 0.86) 0%, rgba(11, 17, 32, 0.76) 52%, rgba(20, 8, 12, 0.88) 100%)',
+            'linear-gradient(135deg, rgba(12, 10, 9, 0.88) 0%, rgba(20, 17, 15, 0.78) 52%, rgba(28, 12, 12, 0.88) 100%)',
           transform: `translateX(${veilSlide.toFixed(1)}px)`,
         }}
       />
@@ -453,7 +453,7 @@ const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number; logoPath?: stri
           width: 240,
           height: 240,
           borderRadius: 44,
-          backgroundColor: '#0B1120',
+          backgroundColor: '#141210',
           border: '3px solid rgba(251, 191, 36, 0.55)',
           display: 'flex',
           alignItems: 'center',
@@ -466,7 +466,7 @@ const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number; logoPath?: stri
           <img src={logoPath} style={{ width: 216, height: 216, borderRadius: 34 }} />
         ) : (
           <svg width="216" height="216" viewBox="0 0 120 120" fill="none">
-            <rect width="120" height="120" rx="24" fill="#0B1120" />
+            <rect width="120" height="120" rx="24" fill="#141210" />
             <path d="M40 50C42 35 48 28 60 28C72 28 78 35 80 50H40Z" fill="#F8F7F4" />
             <rect x="39" y="49" width="42" height="8" rx="2" fill="#B91C1C" />
             <ellipse cx="60" cy="58" rx="42" ry="8" fill="#F8F7F4" />
@@ -502,7 +502,7 @@ const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number; logoPath?: stri
         </div>
         <div
           style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+            backgroundColor: 'rgba(24, 21, 19, 0.92)',
             border: `2px solid ${RED_ACCENT}`,
             borderRadius: 999,
             padding: '8px 30px',

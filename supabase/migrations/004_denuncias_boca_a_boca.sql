@@ -26,7 +26,7 @@ EXCEPTION
 END $$;
 
 UPDATE public.citizen_profiles
-   SET referral_code = upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 8))
+   SET referral_code = upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))
  WHERE referral_code IS NULL;
 
 CREATE UNIQUE INDEX IF NOT EXISTS citizen_profiles_referral_code_uidx
@@ -41,7 +41,7 @@ SET search_path = public
 AS $$
 BEGIN
   IF NEW.referral_code IS NULL OR btrim(NEW.referral_code) = '' THEN
-    NEW.referral_code := upper(substr(encode(gen_random_bytes(5), 'hex'), 1, 8));
+    NEW.referral_code := upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8));
   ELSE
     NEW.referral_code := upper(btrim(NEW.referral_code));
   END IF;

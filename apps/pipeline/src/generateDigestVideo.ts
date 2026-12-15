@@ -537,7 +537,7 @@ async function main() {
 
   const darkCanvasPath = resolve(workDir, 'dark_canvas.jpg');
   await sharp({
-    create: { width: 1080, height: 1920, channels: 3, background: { r: 4, g: 6, b: 10 } },
+    create: { width: 1080, height: 1920, channels: 3, background: { r: 12, g: 10, b: 9 } },
   })
     .jpeg({ quality: 88 })
     .toFile(darkCanvasPath);
@@ -660,7 +660,7 @@ async function main() {
           padding: '150px 56px 370px',
           fontFamily: 'Outfit',
           background:
-            'linear-gradient(180deg, rgba(4,6,10,0.70) 0%, rgba(4,6,10,0.52) 50%, rgba(4,6,10,0.92) 100%)',
+            'linear-gradient(180deg, rgba(12,10,9,0.72) 0%, rgba(12,10,9,0.54) 50%, rgba(12,10,9,0.92) 100%)',
         },
         children: [
           {
@@ -739,7 +739,7 @@ async function main() {
                         props: {
                           style: {
                             marginTop: '6px',
-                            backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                            backgroundColor: 'rgba(24, 21, 19, 0.88)',
                             border: '2px solid rgba(251, 191, 36, 0.4)',
                             color: '#E2E8F0',
                             padding: '10px 22px',
