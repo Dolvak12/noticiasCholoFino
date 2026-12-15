@@ -1,41 +1,5 @@
 [
   {
-    "slug": "2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun/",
-    "mode": "carousel",
-    "title": "Gobernador del Azuay señala que sanción contra el alcalde Cristian Zamora aún no está cumplida",
-    "caption": "🏛️ Sanción al alcalde de Cuenca: Gobernador aclara que proceso sigue en trámite\n\n📌 Xavier Bermúdez indicó que el plazo de suspensión concluye a mediados de diciembre y el CNE debe certificar el cumplimiento antes de que el Ministerio de Trabajo defina el estado del caso.\n\n📌 El gobernador también se refirió a la situación de salud del burgomaestre y al contexto de la sentencia por violencia política de…",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "cristian zamora",
-      "diana gonzalez",
-      "gobernacion del azuay",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun-story.jpg",
-    "id": "2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-10T19:07:24.811Z",
-    "updatedAt": "2026-12-10T19:08:14.895Z",
-    "postId": "1540779625777323_122110856787564475",
-    "commentId": "122110856787564475_1175620771881105"
-  },
-  {
     "slug": "2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-sentencian-a-13-anos-de-prision-a-adulto-mayor-por-abuso-sexual/",
     "mode": "video",
@@ -1779,5 +1743,35 @@
     "postId": "1193036226569320",
     "videoUrl": "https://www.facebook.com/reel/1193036226569320/",
     "commentId": "1193036226569320_1744537500443432"
+  },
+  {
+    "slug": "2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his/",
+    "mode": "video",
+    "title": "Cuenca: Tres aprehendidos tras presunto asalto con arma blanca en el Centro Histórico",
+    "caption": "🚨 Operativo nocturno en el Centro Histórico de Cuenca deja tres personas aprehendidas tras un presunto asalto registrado en Simón Bolívar y Hermano Miguel.\n\n🚔 Agentes del Distrito Cuenca Norte interceptaron a los sospechosos en las calles García Moreno y Flores, recuperando los celulares sustraídos a las víctimas. Los aprehendidos quedaron a órdenes de las autoridades judiciales.\n\n¿Consideras necesario reforzar los patrullajes policiales durante la madrugada en el casco central?",
+    "tags": [
+      "cuenca",
+      "seguridad",
+      "policia nacional",
+      "centro historico"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his-story.jpg",
+    "id": "2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T13:28:10.665Z",
+    "updatedAt": "2026-12-15T13:28:10.665Z"
   }
 ]
