@@ -234,7 +234,7 @@ const CATEGORY_ICONS: Record<string, string> = {
          ========================================================= -->
     <div id="denunciasAuthGate" class="hidden">
       <div class="grid gap-8 lg:grid-cols-12 items-start">
-        <div class="order-2 lg:order-1 lg:col-span-7 space-y-4">
+        <div class="order-2 lg:order-1 lg:col-span-7 min-w-0 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent)]">
               <span class="live-dot" aria-hidden="true"></span>
@@ -253,7 +253,7 @@ const CATEGORY_ICONS: Record<string, string> = {
               <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
               </span>
-              <span class="flex-1 rounded-full bg-[var(--surface-alt)] px-4 py-2.5 text-[14px] text-[var(--muted)] hover:bg-[var(--border)] transition-colors">
+              <span class="min-w-0 flex-1 truncate rounded-full bg-[var(--surface-alt)] px-4 py-2.5 text-[14px] text-[var(--muted)] hover:bg-[var(--border)] transition-colors">
                 ¿Viste algo hoy en Cuenca? Cuenta qué pasó, sube foto y marca el punto…
               </span>
             </button>
@@ -350,7 +350,7 @@ const CATEGORY_ICONS: Record<string, string> = {
         </div>
 
         <!-- Tarjeta de Login limpia (primero en móvil para 0 fricción) -->
-        <div class="order-1 lg:order-2 lg:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-28">
+        <div class="order-1 lg:order-2 lg:col-span-5 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-28">
           <div class="flex items-center justify-between gap-2">
             <p class="kicker">Entra en un toque</p>
             <span class="text-[12px] text-[var(--muted)]">Gratis · Sin spam</span>
