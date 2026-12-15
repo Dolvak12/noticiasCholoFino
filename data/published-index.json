@@ -1716,5 +1716,23 @@
     "publishedAt": "2026-12-15T00:51:31.000Z",
     "firstPublishedAt": "2026-12-15T01:03:44.059Z",
     "summary": "Cerca de 700 estudiantes de Azuay participan en el certamen musical que busca rescatar las tradiciones navideñas y el Villancico Morlaco."
+  },
+  {
+    "urlHash": "9a5fdeadeb74b4d6",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/gasolineras-cuenca-registraron-desabastecimiento-combustible-170796.html",
+    "slug": "2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro",
+    "normalizedTitle": "Gasolineras de Cuenca registraron desabastecimiento de combustible",
+    "publishedAt": "2026-12-15T03:24:49.000Z",
+    "firstPublishedAt": "2026-12-15T03:24:58.858Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "adeb85ed9ff06c4e",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/cuenca-enciende-navidad-miles-luces-espacios-publicos-170758.html",
+    "slug": "2026-12-15-cuenca-inicia-la-temporada-navidena-con-encendido-de-luces-en-el-centro-histor",
+    "normalizedTitle": "Cuenca inicia la temporada navideña con encendido de luces en el Centro Histórico",
+    "publishedAt": "2026-12-15T03:24:49.000Z",
+    "firstPublishedAt": "2026-12-15T03:27:50.628Z",
+    "summary": "La capital azuaya dio inicio a las festividades de diciembre con la iluminación de plazas, parques y avenidas principales, además de una agenda de 40 eventos culturales."
   }
 ]

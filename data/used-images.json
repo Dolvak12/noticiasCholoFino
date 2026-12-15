@@ -903,5 +903,10 @@
     "key": "ai:2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e:rescue",
     "usedAt": "2026-12-14T21:26:26.811Z",
     "dhash": "0f0d4d75765e1f1e"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_195637",
+    "usedAt": "2026-12-15T03:27:22.180Z",
+    "dhash": "aaae2e2c5a7a7f0f"
   }
 ]
