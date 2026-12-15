@@ -97,6 +97,28 @@ export function buildChromeIntentUrl(rawUrl: string): string {
 }
 
 /**
+ * Construye una URL intent:// para saltar de Brave Android hacia Chrome añadiendo ?install_pwa=1
+ * y conservar fallback seguro si Chrome no está instalado.
+ */
+export function buildChromeInstallIntentUrl(rawUrl: string): string {
+  const clean = String(rawUrl || '').trim();
+  if (!clean) return '';
+  let withParam = clean;
+  try {
+    const parsed = new URL(clean);
+    parsed.searchParams.set('install_pwa', '1');
+    withParam = parsed.toString();
+  } catch {
+    withParam = clean.includes('install_pwa=')
+      ? clean
+      : `${clean}${clean.includes('?') ? '&' : '?'}install_pwa=1`;
+  }
+  const withoutProto = withParam.replace(/^https?:\/\//i, '');
+  if (!withoutProto) return '';
+  return `intent://${withoutProto}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(withParam)};end`;
+}
+
+/**
  * Construye una URL intent:// genérica que abre el enlace en el navegador externo
  * predeterminado de Android (Brave, Chrome, Samsung Internet, Firefox) con fallback seguro.
  */
