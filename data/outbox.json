@@ -1066,7 +1066,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T23:37:50.279Z",
+    "updatedAt": "2026-12-15T23:54:00.870Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1094,7 +1094,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T23:37:50.406Z",
+    "updatedAt": "2026-12-15T23:54:01.016Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1241,7 +1241,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-15T23:37:50.209Z",
+    "updatedAt": "2026-12-15T23:54:00.822Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1326,7 +1326,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-15T23:37:50.079Z",
+    "updatedAt": "2026-12-15T23:54:00.747Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1353,7 +1353,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-15T23:37:50.378Z",
+    "updatedAt": "2026-12-15T23:54:00.967Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1380,7 +1380,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-15T23:37:50.308Z",
+    "updatedAt": "2026-12-15T23:54:00.919Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1407,7 +1407,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-15T23:37:50.179Z",
+    "updatedAt": "2026-12-15T23:54:00.691Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1435,7 +1435,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:12:30.789Z",
-    "updatedAt": "2026-12-15T23:37:49.789Z",
+    "updatedAt": "2026-12-15T23:54:00.153Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1466,7 +1466,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:21:21.999Z",
-    "updatedAt": "2026-12-15T23:37:49.584Z",
+    "updatedAt": "2026-12-15T23:53:19.482Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1492,7 +1492,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-15T23:37:49.984Z",
+    "updatedAt": "2026-12-15T23:54:00.467Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1519,7 +1519,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-15T23:37:49.691Z",
+    "updatedAt": "2026-12-15T23:54:00.096Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1546,7 +1546,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-15T23:37:49.911Z",
+    "updatedAt": "2026-12-15T23:54:00.413Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1573,7 +1573,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-15T23:37:50.021Z",
+    "updatedAt": "2026-12-15T23:54:00.576Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1626,7 +1626,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:20:09.988Z",
-    "updatedAt": "2026-12-15T23:37:49.884Z",
+    "updatedAt": "2026-12-15T23:54:00.335Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1654,7 +1654,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:21:36.691Z",
-    "updatedAt": "2026-12-15T23:37:50.109Z",
+    "updatedAt": "2026-12-15T23:54:00.626Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1681,7 +1681,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:49:09.675Z",
-    "updatedAt": "2026-12-15T23:49:09.675Z"
+    "updatedAt": "2026-12-15T23:53:59.977Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb",
@@ -1708,7 +1709,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:50:48.498Z",
-    "updatedAt": "2026-12-15T23:50:48.498Z"
+    "updatedAt": "2026-12-15T23:54:00.522Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co",
@@ -1735,6 +1737,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:53:02.422Z",
-    "updatedAt": "2026-12-15T23:53:02.422Z"
+    "updatedAt": "2026-12-15T23:54:00.248Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
