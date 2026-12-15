@@ -923,5 +923,20 @@
     "key": "ai:2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue:tert",
     "usedAt": "2026-12-15T13:50:02.250Z",
     "dhash": "c1e1370f4e0f2345"
+  },
+  {
+    "key": "ai:2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo",
+    "usedAt": "2026-12-15T14:12:17.610Z",
+    "dhash": "69f807f01d8e0fcc"
+  },
+  {
+    "key": "ai:2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo:sec",
+    "usedAt": "2026-12-15T14:12:17.610Z",
+    "dhash": "3f3e9c393111948e"
+  },
+  {
+    "key": "ai:2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo:tert",
+    "usedAt": "2026-12-15T14:12:17.610Z",
+    "dhash": "473d1f193c67c838"
   }
 ]

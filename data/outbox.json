@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena/",
-    "mode": "photo",
-    "title": "Cuenca: Estudiantes de la Unidad Educativa Manuel J. Calle sufren robo en plena clase",
-    "caption": "🚨 Robo en aulas de la Unidad Educativa Manuel J. Calle en Cuenca alarma a padres de familia. 🎒 Delincuentes se llevaron celulares, dinero y ropa de los estudiantes mientras cumplían clases de Educación Física. 🚔 La Coordinación Zonal 6 informó que el caso está en indagación. ¿Consideras que los colegios locales cuentan con la seguridad necesaria para proteger a los alumnos?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "seguridad",
-      "educacion"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena-story.jpg",
-    "id": "2026-12-10-cuenca-estudiantes-de-la-unidad-educativa-manuel-j-calle-sufren-robo-en-plena",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-10T20:34:56.437Z",
-    "updatedAt": "2026-12-10T21:25:30.074Z",
-    "postId": "1540779625777323_122110891695564475",
-    "commentId": "122110891695564475_1168196642840490"
-  },
-  {
     "slug": "2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-cuenca-autoridades-tras-la-pista-de-sujetos-en-moto-vinculados-a-asaltos-en-va/",
     "mode": "photo",
@@ -1774,5 +1745,31 @@
     "attempts": 0,
     "createdAt": "2026-12-15T13:50:55.547Z",
     "updatedAt": "2026-12-15T13:50:55.547Z"
+  },
+  {
+    "slug": "2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo/",
+    "mode": "photo",
+    "title": "Concejo de Cuenca rechaza reforma de ordenanza por límites de ruido, según reporte local",
+    "caption": "🔊 El Observatorio rechazó la reforma de la ordenanza de ruido en Cuenca. Según el reporte local, la propuesta excede los límites técnicos permitidos. 📉 Esto podría afectar el descanso en zonas residenciales. ¿Crees que se deben ajustar los niveles de ruido en la ciudad?",
+    "tags": [
+      "cuenca",
+      "ruido",
+      "concejo",
+      "ordenanza"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo-story.jpg",
+    "id": "2026-12-15-concejo-de-cuenca-rechaza-reforma-de-ordenanza-por-limites-de-ruido-segun-repo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T14:13:27.599Z",
+    "updatedAt": "2026-12-15T14:13:27.599Z"
   }
 ]
