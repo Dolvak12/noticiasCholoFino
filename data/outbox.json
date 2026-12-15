@@ -1771,10 +1771,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re-story.jpg",
     "id": "2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-15T17:47:17.371Z",
-    "updatedAt": "2026-12-15T17:48:09.536Z",
-    "lastError": "cooldown-local-0.5m"
+    "updatedAt": "2026-12-15T18:03:21.191Z",
+    "lastError": "cooldown-local-0.5m",
+    "postId": "2256526648593410",
+    "videoUrl": "https://www.facebook.com/reel/2256526648593410/",
+    "commentId": "2256526648593410_1003305052463834"
   }
 ]

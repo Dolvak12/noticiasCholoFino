@@ -28,7 +28,10 @@ factBox:
     value: Sesión extraordinaria del Concejo
 citizenImpact: La ciudadanía debe estar atenta a las futuras campañas de clasificación de residuos que se derivarían de esta ordenanza, las cuales facilitarán la labor de los recicladores y mejorarán la gestión ambiental en los hogares cuencanos.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/2256526648593410/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re.mp4
+videoPublished: true
+fbPostId: "2256526648593410"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-recicladores-de-cuenca-exigen-celeridad-en-la-aprobacion-de-la-ordenanza-de-re.mp3
 tags:
   - cuenca
