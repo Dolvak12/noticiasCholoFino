@@ -70,7 +70,7 @@ export const CUENCA_BREAKING_DOMAINS = [
 ] as const;
 
 export const COMPETITOR_SOCIAL_HANDLES_RE =
-  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca)\//i;
+  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca)\/|facebook\.com\/(?:toquillaradio|GuardiaCiudadanaCuenca|Azuay24|cronicacuenca|UnsionTV|rtomebamba|wradioec|lamegasepega)\//i;
 
 export const CUENCA_DISCOVERY_DOMAINS = [
   'unsion.tv',
@@ -95,7 +95,7 @@ const AGGREGATOR_HOSTS_RE = /(?:^|\.)(?:bing\.com|news\.google\.com|google\.com|
 const HUB_OR_LIVE_URL_RE =
   /\/(?:envivo|en-vivo|vivo|live|categoria|category|tag|etiqueta|autor|author|seccion|noticias)\/?$/i;
 const CUENCA_AUSTRO_SIGNAL_RE =
-  /\b(cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|austro|etapa\s*ep|emov|centrosur|tranv[ií]a|tomebamba|yanuncay|s[uú]stag|molleturo|cajas|gualaceo|paute|gir[oó]n|s[ií]gsig|santa\s+isabel|nab[oó]n|chordeleg|ponce\s+enr[ií]quez|ricaurte|sayaus[ií]|ba[nñ]os\s+de\s+cuenca|turi|tarqui|cumbe|parque\s+calder[oó]n|concejo\s+cantonal|alcald[ií]a\s+de\s+cuenca|cristian\s+zamora|marisol\s+pe[nñ]aloza|juan\s+crist[oó]bal\s+lloret|deportivo\s+cuenca)\b/i;
+  /\b(cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|austro|etapa\s*ep|emov|guardia\s+ciudadana|cacm-?c|centrosur|tranv[ií]a|tomebamba|yanuncay|s[uú]stag|molleturo|cajas|gualaceo|paute|gir[oó]n|s[ií]gsig|santa\s+isabel|nab[oó]n|chordeleg|ponce\s+enr[ií]quez|ricaurte|sayaus[ií]|ba[nñ]os\s+de\s+cuenca|turi|tarqui|cumbe|quingeo|santa\s+ana|checa|chiquintad|octavio\s+cordero|chaucha|nulti|paccha|llacao|sinincay|sidcay|victoria\s+del\s+portete|el\s+valle|san\s+joaqu[ií]n|parque\s+calder[oó]n|concejo\s+cantonal|alcald[ií]a\s+de\s+cuenca|cristian\s+zamora|marisol\s+pe[nñ]aloza|juan\s+crist[oó]bal\s+lloret|deportivo\s+cuenca)\b/i;
 
 export interface TavilyBudgetState {
   dateEc: string;
@@ -211,6 +211,22 @@ export function inferSourceNameFromUrl(urlStr: string): string {
       if (handle === 'cuenca360ec') return 'Cuenca 360 (Radar Social)';
       if (handle) return `@${handleMatch![1]} (Radar Social)`;
       return 'TikTok (Radar Social)';
+    }
+    if (host === 'facebook.com' || host === 'm.facebook.com') {
+      const fbSeg = parsed.pathname.split('/').filter(Boolean)[0] || '';
+      const fbKey = fbSeg.toLowerCase();
+      const fbKnown: Record<string, string> = {
+        toquillaradio: 'Toquilla Digital (Radar Social)',
+        guardiaciudadanacuenca: 'Guardia Ciudadana Cuenca (Radar Social)',
+        azuay24: 'Azuay 24/7 (Radar Social)',
+        cronicacuenca: 'CrónicaCuenca (Radar Social)',
+        unsiontv: 'Unsión TV (Radar Social)',
+        rtomebamba: 'La Voz del Tomebamba (Radar Social)',
+        wradioec: 'W Radio Cuenca (Radar Social)',
+        lamegasepega: 'Radio Mega 103.3 (Radar Social)',
+      };
+      if (fbKnown[fbKey]) return fbKnown[fbKey];
+      return fbSeg ? `${fbSeg} (Radar Social)` : 'Facebook (Radar Social)';
     }
     const known: Record<string, string> = {
       'unsion.tv': 'Unsión TV Cuenca',
@@ -427,7 +443,8 @@ export async function tavilyExtractArticle(
 export function resolveFreshTavilyPublishedAt(
   url: string,
   publishedDate: string | undefined,
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  content?: string
 ): string | undefined {
   if (isArchiveOrPaginationUrl(url)) return undefined;
 
@@ -441,6 +458,17 @@ export function resolveFreshTavilyPublishedAt(
     const parsedMs = Date.parse(String(publishedDate).trim());
     if (Number.isFinite(parsedMs)) {
       candidateIso = new Date(parsedMs).toISOString();
+    }
+  }
+  if (!candidateIso && content) {
+    const postedMatch = String(content).match(
+      /(?:^|\s)-\s*Posted:\s*(\d{4}-\d{2}-\d{2}T[0-9:.+-]+Z?)/i
+    );
+    if (postedMatch?.[1]) {
+      const parsedMs = Date.parse(postedMatch[1].trim());
+      if (Number.isFinite(parsedMs)) {
+        candidateIso = new Date(parsedMs).toISOString();
+      }
     }
   }
   if (!candidateIso) {
@@ -531,18 +559,37 @@ export async function discoverCuencaNewsViaTavily(
   return items;
 }
 
-function extractCleanSocialTitle(rawTitle: string, content: string): string {
-  const genericSocialTitleRe = /^(?:.+\s+on\s+tiktok|tiktok(?:\s*-\s*make your day)?|cuenca\s*360)$/i;
-  const trimmedTitle = sanitizeText(rawTitle).trim();
-  if (trimmedTitle.length >= 24 && !genericSocialTitleRe.test(trimmedTitle)) {
-    return trimmedTitle.slice(0, 125);
-  }
-  const cleaned = sanitizeText(content)
-    .replace(/^.{1,45}\bon\s+tiktok\b[:\s-]*/i, '')
+export function cleanSocialPostSummary(content: string): string {
+  const withoutCommentsAndMeta = String(content || '')
+    .split(
+      /(?:^|\s)(?:#\s*Comments\b|-\s*(?:Author|Posted|Shared link|Links|Reactions|Comment count|Shares|Privacy|Type|Hashtags|Likes|Comments):)/i
+    )[0] || '';
+  return sanitizeText(withoutCommentsAndMeta)
+    .replace(/\[Image:[^\]]*\]/gi, ' ')
+    .replace(/^#{1,6}\s*.+?\s+on\s+(?:Facebook|TikTok):\s*/i, '')
     .replace(/\b(?:tiktok\s+log\s+in|log\s+in|search|for\s+you|explore|following|upload|profile|see\s+translation)\b/gi, ' ')
     .replace(/\b(?:image|audio)\s+\d+:?\s*/gi, ' ')
     .replace(/\[\.\.\.\]/g, ' ')
     .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractCleanSocialTitle(rawTitle: string, content: string): string {
+  const genericSocialTitleRe = /^(?:.+\s+on\s+(?:tiktok|facebook)|tiktok(?:\s*-\s*make your day)?|cuenca\s*360|toquilla\s+digital)$/i;
+  let trimmedTitle = sanitizeText(rawTitle).trim();
+  const fbTitleMatch = trimmedTitle.match(/^.+?\s+on\s+Facebook:\s*["“]?([\s\S]+?)["”]?\s*$/i);
+  if (fbTitleMatch?.[1]) {
+    trimmedTitle = fbTitleMatch[1]
+      .replace(/^(?:[^\p{L}\p{N}]+|#[A-Za-zÀ-ÿ0-9_]+\s*\|\|?\s*)+/gu, '')
+      .replace(/…+$/, '')
+      .trim();
+  }
+  if (trimmedTitle.length >= 24 && !genericSocialTitleRe.test(trimmedTitle)) {
+    return trimmedTitle.slice(0, 125);
+  }
+  const cleaned = cleanSocialPostSummary(content)
+    .replace(/^.{1,45}\bon\s+(?:tiktok|facebook)\b[:\s-]*/i, '')
+    .replace(/^(?:[^\p{L}\p{N}]+|#[A-Za-zÀ-ÿ0-9_]+\s*\|\|?\s*)+/gu, '')
     .trim();
   if (cleaned.length >= 24) {
     const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || cleaned;
@@ -589,7 +636,7 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
 
   const breakingHits = await tavilySearchNews(repoRoot, {
     query:
-      'Cuenca Azuay última hora DINASED robo asalto fallecimiento muerte violenta asesinato operativo policía Guardia Ciudadana CACM-C EMOV accidente',
+      'Cuenca Azuay última hora DINASED robo asalto fallecimiento muerte violenta asesinato linchamiento "justicia por mano propia" Quingeo operativo policía Guardia Ciudadana CACM-C EMOV accidente',
     includeDomains: CUENCA_BREAKING_DOMAINS,
     maxResults: 8,
     timeRange: 'day',
@@ -598,9 +645,10 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
 
   const socialHits = canSpendTavilyCredits(repoRoot, 1, now)
     ? await tavilySearchNews(repoRoot, {
-        query: 'Cuenca Azuay "Cuenca 360" OR cuenca360ec EMOV robo operativo accidente',
-        includeDomains: ['tiktok.com'],
-        maxResults: 6,
+        query:
+          'Cuenca Azuay Quingeo ("Toquilla Digital" OR toquillaradio OR GuardiaCiudadanaCuenca OR "Cuenca 360" OR cuenca360ec OR Azuay24 OR cronicacuenca) linchamiento OR "justicia por mano propia" OR robo OR asalto OR EMOV OR operativo OR accidente',
+        includeDomains: ['tiktok.com', 'facebook.com'],
+        maxResults: 8,
         timeRange: 'day',
         topic: 'general',
       })
@@ -639,12 +687,20 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
 
   for (const hit of socialHits) {
     if (/tiktok\.com\/(?:tag|discover|music|explore)\b/i.test(hit.url)) continue;
-    const combined = `${hit.title} ${hit.content.slice(0, 500)}`;
+    if (
+      /facebook\.com/i.test(hit.url) &&
+      (/facebook\.com\/(?:groups|events|marketplace|people|login|watch|share)\b/i.test(hit.url) ||
+        !/\/(?:posts|videos|permalink|reel)\b|[?&]story_fbid=/i.test(hit.url))
+    ) {
+      continue;
+    }
+    const cleanSocialSummary = cleanSocialPostSummary(hit.content);
+    const combined = `${hit.title} ${cleanSocialSummary.slice(0, 500)}`;
     const matchesCompetitorOrLocal =
       COMPETITOR_SOCIAL_HANDLES_RE.test(hit.url) || CUENCA_AUSTRO_SIGNAL_RE.test(combined);
     if (!matchesCompetitorOrLocal || !CUENCA_AUSTRO_SIGNAL_RE.test(combined)) continue;
 
-    const publishedAt = resolveFreshTavilyPublishedAt(hit.url, hit.publishedDate, now.getTime());
+    const publishedAt = resolveFreshTavilyPublishedAt(hit.url, hit.publishedDate, now.getTime(), hit.content);
     if (!publishedAt) continue;
 
     pushUnique({
@@ -656,8 +712,10 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
       title: extractCleanSocialTitle(hit.title, hit.content),
       link: hit.url,
       publishedAt,
-      rawSummary: hit.content.slice(0, 1400),
-      publisherLabel: `${hit.sourceName} (Radar Social)`,
+      rawSummary: (cleanSocialSummary || hit.content).slice(0, 1400),
+      publisherLabel: hit.sourceName.includes('(Radar Social)')
+        ? hit.sourceName
+        : `${hit.sourceName} (Radar Social)`,
       imageUrl: undefined,
     });
   }
