@@ -34,6 +34,9 @@
     "test": "npm --workspace @cholofino/pipeline run test",
     "typecheck": "npm --workspace @cholofino/shared run typecheck && npm --workspace @cholofino/pipeline run typecheck"
   },
+  "overrides": {
+    "sharp": "^0.35.6"
+  },
   "engines": {
     "node": ">=22.0.0"
   }
