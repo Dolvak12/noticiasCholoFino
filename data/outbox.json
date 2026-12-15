@@ -1736,13 +1736,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-story.jpg",
     "id": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-15T13:10:28.163Z",
-    "updatedAt": "2026-12-15T13:11:16.621Z",
+    "updatedAt": "2026-12-15T13:31:32.034Z",
     "postId": "1193036226569320",
     "videoUrl": "https://www.facebook.com/reel/1193036226569320/",
-    "commentId": "1193036226569320_1744537500443432"
+    "commentId": "1193036226569320_1744537500443432",
+    "storyId": "1836795580942144"
   },
   {
     "slug": "2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his",
@@ -1772,6 +1773,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T13:28:10.665Z",
-    "updatedAt": "2026-12-15T13:28:10.665Z"
+    "updatedAt": "2026-12-15T13:31:32.306Z",
+    "lastError": "cooldown-local-0m"
   }
 ]
