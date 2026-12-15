@@ -1743,5 +1743,23 @@
     "publishedAt": "2026-12-15T10:30:00.000Z",
     "firstPublishedAt": "2026-12-15T11:19:25.848Z",
     "summary": "El alcalde electo iniciará su gestión con el presupuesto codificado del ejercicio anterior debido al año electoral, aunque la normativa vigente le otorga un plazo de 90 días para presentar su propia proforma."
+  },
+  {
+    "urlHash": "297911b3f6bd1953",
+    "sourceUrl": "https://www.youtube.com/watch?v=1fS18TLxpn8",
+    "slug": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
+    "normalizedTitle": "Quingeo: moradores retienen a dos personas señaladas por presunto robo de ganado",
+    "publishedAt": "2026-12-15T12:37:12+00:00",
+    "firstPublishedAt": "2026-12-15T13:10:28.176Z",
+    "summary": "Habitantes de la parroquia rural Quingeo retuvieron a dos ciudadanos durante la noche tras ser señalados por abigeato, según un reporte preliminar."
+  },
+  {
+    "urlHash": "c880bfc918099a15",
+    "sourceUrl": "https://elmercurio.com.ec/sucesos/2026/12/15/quingeo-robo-ganado-vehiculo-quemado/",
+    "slug": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
+    "normalizedTitle": "Dos detenidos por presunto robo de ganado en Quingeo",
+    "publishedAt": "2026-12-15T12:34:29.000Z",
+    "firstPublishedAt": "2026-12-15T13:10:29.272Z",
+    "isUpdate": true
   }
 ]

@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen/",
-    "mode": "carousel",
-    "title": "Gobernación del Azuay afirma que sanción del TCE a Cristian Zamora sigue vigente",
-    "caption": "🏛️ Sanción del TCE contra el alcalde Cristian Zamora sigue vigente y concluye a mediados de diciembre, afirmó el gobernador del Azuay, Xavier Bermúdez, según reportó Unsión TV.\n📌 La autoridad provincial recordó que la suspensión impuesta finaliza entre el 16 y 17 de diciembre y que únicamente el Tribunal Contencioso Electoral puede certificar su cumplimiento formal por el caso de violencia política de…",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "cristian zamora",
-      "xavier bermudez",
-      "tce"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "carouselPaths": [
-      "/app/apps/web/public/images/news/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-fb.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-slide-2.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-slide-3.jpg",
-      "/app/apps/pipeline/out/tmp-carousel/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-slide-4.jpg"
-    ],
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen-story.jpg",
-    "id": "2026-12-10-gobernacion-del-azuay-afirma-que-sancion-del-tce-a-cristian-zamora-sigue-vigen",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-10T17:03:35.353Z",
-    "updatedAt": "2026-12-10T17:07:37.917Z",
-    "postId": "1540779625777323_122110759227564475",
-    "commentId": "122110759227564475_2377473196441818",
-    "storyId": "1716075293220264"
-  },
-  {
     "slug": "2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun",
     "articleUrl": "https://cholofino.com/noticias/2026-12-10-gobernador-del-azuay-senala-que-sancion-contra-el-alcalde-cristian-zamora-aun/",
     "mode": "carousel",
@@ -1780,5 +1745,36 @@
     "videoUrl": "https://www.facebook.com/reel/2382927469148243/",
     "commentId": "2382927469148243_1179380918381855",
     "storyId": "1832950794631703"
+  },
+  {
+    "slug": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad/",
+    "mode": "video",
+    "title": "Quingeo: moradores retienen a dos personas señaladas por presunto robo de ganado",
+    "caption": "🚨 Dos personas fueron retenidas por habitantes en la parroquia rural Quingeo bajo la acusación de presunto robo de ganado 🐄.\n\n🚔 Según el reporte preliminar, la comunidad intentó aplicar medidas de fuerza antes de entregar a los ciudadanos a la Policía Nacional 👮‍♂️.\n\n¿Qué medidas consideran efectivas para frenar el robo de ganado en las zonas rurales del Azuay?",
+    "tags": [
+      "quingeo",
+      "cuenca",
+      "azuay",
+      "policia nacional",
+      "inseguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-story.jpg",
+    "id": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-15T13:10:28.163Z",
+    "updatedAt": "2026-12-15T13:10:28.163Z"
   }
 ]
