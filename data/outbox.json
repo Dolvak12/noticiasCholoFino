@@ -1714,8 +1714,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T16:25:12.503Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-15T16:40:20.890Z",
+    "lastError": "cooldown-local-45.4m"
   },
   {
     "slug": "2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz",
@@ -1742,8 +1742,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T16:25:12.275Z",
-    "lastError": "cooldown-local-30.3m"
+    "updatedAt": "2026-12-15T16:40:20.689Z",
+    "lastError": "cooldown-local-45.4m"
   },
   {
     "slug": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
