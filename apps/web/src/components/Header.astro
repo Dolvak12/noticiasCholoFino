@@ -170,6 +170,28 @@ const navLinks = [
       <ul class="no-scrollbar flex items-center overflow-x-auto pr-10 text-[14px] sm:text-[15px] font-semibold" style="-webkit-overflow-scrolling: touch;">
         {navLinks.map((item) => {
           const isActive = activeCategory === item.key;
+          if (item.key === 'denuncias') {
+            return (
+              <li class="shrink-0 px-1">
+                <a
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  class:list={[
+                    'my-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] sm:text-[14px] font-semibold whitespace-nowrap transition-colors',
+                    isActive
+                      ? 'bg-[var(--ink)] text-[var(--surface)] shadow-sm'
+                      : 'border border-[var(--accent)]/35 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white',
+                  ]}
+                >
+                  <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                    <span class="absolute inline-flex h-full w-full rounded-full bg-[#f0484e] opacity-75 animate-ping"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            );
+          }
           return (
             <li class="shrink-0">
               <a

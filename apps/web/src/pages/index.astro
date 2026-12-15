@@ -172,14 +172,54 @@ const homeCollectionSchema = {
       </div>
     )}
 
-    <div class="no-scrollbar mt-4 flex items-center gap-2 overflow-x-auto whitespace-nowrap border-t border-[var(--border)] pt-4 text-[13px]" style="-webkit-overflow-scrolling: touch;">
+    <!-- Bloque tipo compositor para Denuncias Cuenca (directo al muro y mapa sin nombrarlo) -->
+    <div id="homeDenunciasComposer" class="mt-5 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/65 p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+          <span class="live-dot" aria-hidden="true"></span>
+          Denuncias Cuenca · En vivo
+        </span>
+        <a href="/denuncias/" class="text-[12px] font-semibold text-[var(--ink-soft)] hover:text-[var(--accent)] transition-colors">
+          Ver muro y mapa →
+        </a>
+      </div>
       <a
         href="/denuncias/"
-        class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
+        class="flex items-center gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 hover:border-[var(--accent)] transition-colors"
       >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        Haz una denuncia
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span class="flex-1 truncate text-[14px] text-[var(--muted)]">
+          ¿Qué está pasando ahora en tu sector de Cuenca?
+        </span>
+        <span class="hidden sm:inline-flex shrink-0 rounded-full bg-[var(--accent)] px-3 py-1 text-[12px] font-semibold text-white">
+          Publicar
+        </span>
       </a>
+      <div class="no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[12px] font-semibold" style="-webkit-overflow-scrolling: touch;">
+        <a href="/denuncias/?cat=robo_asalto" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+          <svg class="h-3.5 w-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M12 8v4m0 4h.01"/></svg>
+          Robo o alerta
+        </a>
+        <a href="/denuncias/?cat=transito_vias" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[var(--ink-soft)] hover:border-[var(--ink)] transition-colors">
+          <svg class="h-3.5 w-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2m5 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>
+          Tránsito y vías
+        </a>
+        <a href="/denuncias/?cat=servicios_basicos" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[var(--ink-soft)] hover:border-[var(--ink)] transition-colors">
+          <svg class="h-3.5 w-3.5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          Agua y luz
+        </a>
+        <a href="/denuncias/" class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--accent)]/10 px-3 py-1 text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Subir foto y mapa
+        </a>
+      </div>
+    </div>
+
+    <div class="no-scrollbar mt-4 flex items-center gap-2 overflow-x-auto whitespace-nowrap border-t border-[var(--border)] pt-4 text-[13px]" style="-webkit-overflow-scrolling: touch;">
       <a href="/tema/etapa/" class="shrink-0 rounded-full border border-[var(--border-strong)] px-3.5 py-1.5 font-medium text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition-colors">Agua ETAPA</a>
       <a href="/tema/paute/" class="shrink-0 rounded-full border border-[var(--border-strong)] px-3.5 py-1.5 font-medium text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition-colors">Luz y Paute</a>
       <a href="/tema/vialidad/" class="shrink-0 rounded-full border border-[var(--border-strong)] px-3.5 py-1.5 font-medium text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition-colors">Vías del Azuay</a>

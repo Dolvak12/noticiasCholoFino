@@ -48,6 +48,29 @@ const { activeCategory = 'portada' } = Astro.props;
     </a>
 
     <a
+      href="/denuncias/"
+      aria-label="Denuncias Cuenca"
+      class:list={[
+        'relative flex flex-col items-center justify-end pb-2 gap-0.5 transition-colors',
+        activeCategory === 'denuncias' ? 'text-[var(--accent)] font-bold' : 'text-[var(--ink)] font-semibold',
+      ]}
+    >
+      <span
+        class:list={[
+          '-mt-4 flex h-11 w-11 items-center justify-center rounded-full shadow-md ring-4 ring-[var(--surface)] transition-transform active:scale-95',
+          activeCategory === 'denuncias'
+            ? 'bg-[var(--ink)] text-[var(--surface)]'
+            : 'bg-[var(--accent)] text-white',
+        ]}
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </span>
+      <span class="text-[10px] sm:text-[11px] leading-none">Denuncias</span>
+    </a>
+
+    <a
       href="/envivo/"
       class:list={[
         'relative flex flex-col items-center justify-center gap-1 transition-colors',
@@ -82,23 +105,6 @@ const { activeCategory = 'portada' } = Astro.props;
         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
       </svg>
       <span>Facebook</span>
-    </a>
-
-    <a
-      href="/denuncias/"
-      class:list={[
-        'relative flex flex-col items-center justify-center gap-1 transition-colors',
-        activeCategory === 'denuncias' ? 'text-[var(--accent)]' : 'text-[var(--muted)]',
-      ]}
-    >
-      {activeCategory === 'denuncias' && (
-        <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
-      )}
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
-        <path d="M12 8v4m0 4h.01"/>
-      </svg>
-      <span>Denuncias</span>
     </a>
   </div>
 </nav>
