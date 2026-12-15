@@ -290,18 +290,32 @@ const CATEGORY_ICONS: Record<string, string> = {
           </div>
           <h3 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">Únete a la red vecinal</h3>
 
-          <!-- Banner escape WebView Facebook/Instagram (solo se muestra dentro de apps) -->
+          <!-- Banner escape WebView (Facebook, Instagram, TikTok, WhatsApp, etc.) -->
           <div id="inAppAuthBanner" class="hidden mt-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200 space-y-2">
-            <p class="font-bold leading-snug">
-              Abriste desde Facebook o Instagram. Para entrar con Google o instalar la app sin bloqueos, ábrelo en tu navegador:
+            <p id="inAppAuthHeading" class="font-bold leading-snug">
+              Abriste desde una app integrada. Para entrar con Google o instalar la app sin bloqueos, ábrelo en tu navegador:
             </p>
             <div class="flex flex-wrap gap-2">
               <a
+                id="inAppOpenExternalLink"
+                href="#"
+                class="hidden rounded-full bg-[#040C1B] px-3 py-1.5 text-[12px] font-semibold text-white"
+              >
+                Abrir en tu navegador →
+              </a>
+              <a
+                id="inAppOpenBraveLink"
+                href="#"
+                class="hidden rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)]"
+              >
+                Brave
+              </a>
+              <a
                 id="inAppOpenChromeLink"
                 href="#"
-                class="hidden rounded-full bg-[var(--ink)] px-3 py-1.5 text-[12px] font-semibold text-[var(--surface)]"
+                class="hidden rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)]"
               >
-                Abrir en Chrome para entrar con Google →
+                Chrome
               </a>
               <span id="inAppIosHint" class="hidden font-semibold text-[11px]">
                 Toca <strong>···</strong> o <strong>Compartir</strong> y elige <strong>“Abrir en Safari”</strong>.
@@ -1740,15 +1754,31 @@ const CATEGORY_ICONS: Record<string, string> = {
       }, 45_000);
     }
 
-    // Escape WebView de Facebook / Instagram y detección de errores OAuth en URL
+    // Escape WebView (Facebook, Instagram, TikTok, WhatsApp, etc.) y detección de errores OAuth en URL
     const inAppInfo = detectInAppBrowser(navigator.userAgent, window.location.href);
     if (inAppInfo.isInApp) {
       document.getElementById('inAppAuthBanner')?.classList.remove('hidden');
+      const headingEl = document.getElementById('inAppAuthHeading');
+      if (headingEl && inAppInfo.appName && inAppInfo.appName !== 'app') {
+        headingEl.textContent = `Abriste desde ${inAppInfo.appName}. Para entrar con Google o instalar la app sin bloqueos, ábrelo en tu navegador:`;
+      }
+      const extLink = document.getElementById('inAppOpenExternalLink') as HTMLAnchorElement | null;
+      const braveLink = document.getElementById('inAppOpenBraveLink') as HTMLAnchorElement | null;
       const chromeLink = document.getElementById('inAppOpenChromeLink') as HTMLAnchorElement | null;
       const iosHint = document.getElementById('inAppIosHint');
-      if (inAppInfo.platform === 'android' && inAppInfo.chromeIntentUrl && chromeLink) {
-        chromeLink.href = inAppInfo.chromeIntentUrl;
-        chromeLink.classList.remove('hidden');
+      if (inAppInfo.platform === 'android') {
+        if (inAppInfo.externalIntentUrl && extLink) {
+          extLink.href = inAppInfo.externalIntentUrl;
+          extLink.classList.remove('hidden');
+        }
+        if (inAppInfo.braveIntentUrl && braveLink) {
+          braveLink.href = inAppInfo.braveIntentUrl;
+          braveLink.classList.remove('hidden');
+        }
+        if (inAppInfo.chromeIntentUrl && chromeLink) {
+          chromeLink.href = inAppInfo.chromeIntentUrl;
+          chromeLink.classList.remove('hidden');
+        }
       } else if (iosHint) {
         iosHint.classList.remove('hidden');
       }
