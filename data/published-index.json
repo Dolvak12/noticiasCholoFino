@@ -1806,5 +1806,32 @@
     "publishedAt": "2026-12-15T14:16:30+00:00",
     "firstPublishedAt": "2026-12-15T14:52:51.896Z",
     "summary": "El incremento de caudal en varios afluentes del cantón Echeandía provocó anegamientos en zonas pobladas y daños en la red vial, según registros difundidos."
+  },
+  {
+    "urlHash": "36ea61428aed9ca1",
+    "sourceUrl": "https://unsion.tv/noticias/moradores-de-quingeo-retuvieron-a-dos-personas-por-presunto-robo-de-ganado/",
+    "slug": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
+    "normalizedTitle": "Moradores de Quingeo retuvieron a dos personas por presunto robo de ganado",
+    "publishedAt": "2026-12-15T16:17:28.000Z",
+    "firstPublishedAt": "2026-12-15T17:05:45.385Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "455173ca76acfc56",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/militares-craneos-osamentas-armas-droga-alias-bruja/",
+    "slug": "2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi",
+    "normalizedTitle": "Pichincha: Hallan armas, droga y osamentas humanas en vivienda de Machachi",
+    "publishedAt": "2026-12-15T16:42:06.000Z",
+    "firstPublishedAt": "2026-12-15T17:17:22.641Z",
+    "summary": "Intervención de Inteligencia Militar en el cantón Mejía dejó dos personas aprehendidas y el decomiso de evidencias vinculadas con presuntas economías ilegales."
+  },
+  {
+    "urlHash": "40b9e11b6ca69f6f",
+    "sourceUrl": "https://unsion.tv/noticias/proyecto-de-ley-de-alivio-financiero-genera-debate-y-movilizaciones-en-el-pais/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Proyecto de Ley de Alivio Financiero genera debate y movilizaciones en el país",
+    "publishedAt": "2026-12-15T16:17:29.000Z",
+    "firstPublishedAt": "2026-12-15T17:17:56.938Z",
+    "isUpdate": true
   }
 ]

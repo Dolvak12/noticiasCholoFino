@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Legislación
 publishedAt: 2026-12-13T22:40:29.000Z
+updatedAt: 2026-12-15T17:17:56.888Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/economia/finanzas/aprobacion-informe-primer-debate-ley-organica-de-alivio-financiero-para-las-personas-afectadas-por-el-fenomeno-el-nino-comision-especializada-permanente-de-desarrollo-economico-productivo-y-de-la-microempresa-de-la-asamblea-nacional-ecuador-2026-nota/
@@ -60,3 +61,7 @@ La presidencia de la comisión legislativa indicó que el debate en el Pleno de 
 El proyecto también impacta al Biess con diferimientos de hasta seis meses para préstamos vigentes. En el ámbito fiscal, se establecen plazos especiales para el pago del impuesto a la renta de 2026 y facilidades tributarias para quienes registren pérdidas.
 
 Las aseguradoras deberán cumplir con inspecciones en un plazo máximo de diez días y emitir respuestas en veinte días, evitando la negativa de reclamos por falta de documentación derivada de las emergencias climáticas.
+
+## Actualización · 12:17
+
+El proyecto provocó reacciones y movilizaciones en al menos 20 ciudades del país antes de su tratamiento en el Pleno de la Asamblea. Mientras el presidente Daniel Noboa defiende la iniciativa, el asambleísta Roque Ordóñez cuestionó la falta de socialización y advirtió sobre posibles afectaciones a la economía de los trabajadores. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/proyecto-de-ley-de-alivio-financiero-genera-debate-y-movilizaciones-en-el-pais/))
