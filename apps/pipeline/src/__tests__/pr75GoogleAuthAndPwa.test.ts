@@ -103,7 +103,7 @@ describe('PR #75 · Login Google 1-Tap, Escape WebView y PWA sin fricción', () 
     }
 
     const swSrc = readFileSync(resolve(REPO_ROOT, 'apps/web/public/sw.js'), 'utf-8');
-    assert.ok(swSrc.includes("const CACHE_NAME = 'cholofino-v3'"));
+    assert.ok(swSrc.includes("const CACHE_NAME = 'cholofino-v4'"));
     assert.ok(swSrc.includes("'/denuncias/'"));
     assert.ok(swSrc.includes("url.pathname.startsWith('/api/')"));
   });

@@ -27,8 +27,76 @@ import {
   type CaptionSegment,
 } from './media/videoGenerator.js';
 import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
+import { selectCuencaLocalBrollClips } from './media/cuencaBrollBank.js';
 import { isSafeIncidentMapOnlyStory } from './media/visualResolver.js';
 import { fetchWithRetry } from './utils/retryPolicy.js';
+
+export function isTextPlateArticle(art: Pick<ArticleFrontmatter, 'imageCredit'>): boolean {
+  return /placa editorial|placa de alerta/i.test(art.imageCredit || '');
+}
+
+export function isGenericDigestFillerTitle(
+  art: Pick<ArticleFrontmatter, 'title' | 'summary'>
+): boolean {
+  const norm = `${art.title || ''} ${art.summary || ''}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (/^cuenca:\s*resumen\s+de\s+la\s+jornada\s+informativa/.test(norm)) {
+    return true;
+  }
+  return (
+    /(resumen\s+de\s+la\s+jornada\s+informativa|emision\s+informativa\s+de\s+la\s+fecha)/.test(
+      norm
+    ) &&
+    /(acontecimientos\s+mas\s+relevantes|resumen\s+de\s+noticias\s+locales|actualidad\s+del\s+austro)/.test(
+      norm
+    )
+  );
+}
+
+export function selectTopDigestArticles(articles: ArticleFrontmatter[]): ArticleFrontmatter[] {
+  const sorted = [...articles].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+  const nonFiller = sorted.filter((a) => !isGenericDigestFillerTitle(a));
+  const pool = nonFiller.length >= 3 ? nonFiller : sorted;
+  const withoutPlates = pool.filter((a) => !isTextPlateArticle(a));
+  if (withoutPlates.length >= 3) {
+    return withoutPlates.slice(0, 3);
+  }
+  const picked = [...withoutPlates];
+  for (const candidate of pool) {
+    if (picked.length >= 3) break;
+    if (!picked.includes(candidate)) picked.push(candidate);
+  }
+  return picked.slice(0, 3);
+}
+
+export function pickDistinctCuencaBankPhoto(
+  webPublicDir: string,
+  seed: string,
+  usedPaths: ReadonlySet<string>
+): string | null {
+  const bankDir = resolve(webPublicDir, 'images/cuenca-bank');
+  if (!existsSync(bankDir)) return null;
+  const files = readdirSync(bankDir)
+    .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+    .sort();
+  if (files.length === 0) return null;
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  const start = hash % files.length;
+  for (let offset = 0; offset < files.length; offset++) {
+    const candidate = resolve(bankDir, files[(start + offset) % files.length]!);
+    if (!usedPaths.has(candidate)) return candidate;
+  }
+  return resolve(bankDir, files[start]!);
+}
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -250,8 +318,7 @@ async function main() {
     articles.push(ArticleFrontmatterSchema.parse(YAML.parse(match[1])));
   }
 
-  articles.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
-  const top3 = articles.slice(0, 3);
+  const top3 = selectTopDigestArticles(articles);
   if (top3.length < 3) {
     throw new Error('Se requieren al menos 3 notas publicadas para compilar Cuenca en 60 segundos.');
   }
@@ -444,12 +511,28 @@ async function main() {
   }
 
   const fallbackPhoto = resolve(WEB_PUBLIC_DIR, 'images/fallbacks/actualidad.webp');
+  const usedBankPaths = new Set<string>();
   const resolvedPhotos: string[] = [];
   for (let i = 0; i < 3; i++) {
     const art = top3[i];
-    resolvedPhotos.push(
-      await resolveDigestPhotoPath(art.coverImage || art.mapImage || '', workDir, i, fallbackPhoto)
+    if (isTextPlateArticle(art)) {
+      const bankPick = pickDistinctCuencaBankPhoto(WEB_PUBLIC_DIR, art.slug, usedBankPaths);
+      if (bankPick) {
+        usedBankPaths.add(bankPick);
+        resolvedPhotos.push(bankPick);
+        continue;
+      }
+      resolvedPhotos.push(fallbackPhoto);
+      continue;
+    }
+    const resolved = await resolveDigestPhotoPath(
+      art.coverImage || art.mapImage || '',
+      workDir,
+      i,
+      pickDistinctCuencaBankPhoto(WEB_PUBLIC_DIR, art.slug, usedBankPaths) || fallbackPhoto
     );
+    usedBankPaths.add(resolved);
+    resolvedPhotos.push(resolved);
   }
 
   const darkCanvasPath = resolve(workDir, 'dark_canvas.jpg');
@@ -461,6 +544,7 @@ async function main() {
 
   const beatBgFiles: string[] = [];
   const beatOverlayFiles: string[] = [];
+  const usedBrollIds = new Set<string>();
 
   for (let i = 0; i < 3; i++) {
     const art = top3[i];
@@ -479,16 +563,61 @@ async function main() {
     beatBgFiles.push(cardBg);
     beatOverlayFiles.push(cardOv);
 
-    const photoBg = `digest_photo_bg_${i}.jpg`;
     const photoOv = `digest_photo_ov_${i}.png`;
-    const isPan = beats[i * 2 + 1].motion === 'pan-left';
-    const stripTopMapHeader =
-      isSafeIncidentMapOnlyStory(art.title, art.category, art.summary) ||
-      /-map\.webp$/i.test(art.coverImage || art.mapImage || '');
-    await (await cropTopMapHeaderIfNeeded(resolvedPhotos[i], stripTopMapHeader))
-      .resize(isPan ? 1240 : 1080, 1920, { fit: 'cover', position: 'centre' })
-      .jpeg({ quality: 88 })
-      .toFile(resolve(workDir, photoBg));
+    let beatMediaFile = '';
+
+    try {
+      const brollHits = await selectCuencaLocalBrollClips({
+        title: art.title,
+        summary: art.summary,
+        zone: art.zone,
+        slug: art.slug,
+        repoRoot: REPO_ROOT,
+        excludeKeys: usedBrollIds,
+        maxClips: 1,
+        minDurationSec: 3,
+        preferDaytime: true,
+      });
+      const hit = brollHits[0];
+      if (hit?.path) {
+        usedBrollIds.add(hit.id);
+        const brollLocal = `digest_broll_${i}.mp4`;
+        const brollAbs = resolve(workDir, brollLocal);
+        if (/^https?:\/\//i.test(hit.path)) {
+          const res = await fetchWithRetry(
+            hit.path,
+            { method: 'GET' },
+            { operation: 'digest_broll_download', service: 'pipeline', maxAttempts: 2, timeoutMs: 15000 }
+          ).catch(() => null);
+          if (res?.ok) {
+            const buf = Buffer.from(await res.arrayBuffer());
+            if (buf.length > 20 * 1024) {
+              writeFileSync(brollAbs, buf);
+              beatMediaFile = brollLocal;
+            }
+          }
+        } else if (existsSync(hit.path)) {
+          copyFileSync(hit.path, brollAbs);
+          beatMediaFile = brollLocal;
+        }
+      }
+    } catch {
+      // Fallback limpio a foto local sin placas azules
+    }
+
+    if (!beatMediaFile) {
+      const photoBg = `digest_photo_bg_${i}.jpg`;
+      const isPan = beats[i * 2 + 1].motion === 'pan-left';
+      const stripTopMapHeader =
+        isSafeIncidentMapOnlyStory(art.title, art.category, art.summary) ||
+        /-map\.webp$/i.test(art.coverImage || art.mapImage || '');
+      await (await cropTopMapHeaderIfNeeded(resolvedPhotos[i], stripTopMapHeader))
+        .resize(isPan ? 1240 : 1080, 1920, { fit: 'cover', position: 'centre' })
+        .jpeg({ quality: 88 })
+        .toFile(resolve(workDir, photoBg));
+      beatMediaFile = photoBg;
+    }
+
     await renderPhotoCleanOverlayPng({
       outPath: resolve(workDir, photoOv),
       logoSmallUri,
@@ -497,14 +626,17 @@ async function main() {
       tpl,
       fonts,
     });
-    beatBgFiles.push(photoBg);
+    beatBgFiles.push(beatMediaFile);
     beatOverlayFiles.push(photoOv);
   }
 
   // Outro
   const outroBg = 'digest_outro_bg.jpg';
   const outroOv = 'digest_outro_ov.png';
-  await sharp(resolvedPhotos[0])
+  const outroSourcePhoto =
+    pickDistinctCuencaBankPhoto(WEB_PUBLIC_DIR, `${slug}-outro`, usedBankPaths) ||
+    resolvedPhotos[0];
+  await sharp(outroSourcePhoto)
     .resize(1080, 1920, { fit: 'cover', position: 'attention' })
     .blur(16)
     .modulate({ brightness: 0.26, saturation: 0.85 })
