@@ -1630,11 +1630,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos-story.jpg",
     "id": "2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-14T19:49:08.990Z",
-    "updatedAt": "2026-12-15T04:58:57.585Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-15T11:20:41.193Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e",
@@ -1659,11 +1659,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e-story.jpg",
     "id": "2026-12-14-accion-social-municipal-recepta-donaciones-para-damnificados-por-el-fenomeno-e",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-14T21:36:13.346Z",
-    "updatedAt": "2026-12-15T04:58:57.386Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-15T11:20:41.193Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026",
@@ -1685,11 +1685,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026-story.jpg",
     "id": "2026-12-14-cuenca-resumen-de-la-jornada-informativa-del-14-de-diciembre-de-2026",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-14T22:17:51.366Z",
-    "updatedAt": "2026-12-15T04:58:57.688Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-15T11:20:41.194Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
@@ -1741,11 +1741,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-story.jpg",
     "id": "2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T01:03:44.057Z",
-    "updatedAt": "2026-12-15T04:58:57.744Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-15T11:20:41.194Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog",
@@ -1772,9 +1772,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-story.jpg",
     "id": "2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-15T11:19:25.837Z",
-    "updatedAt": "2026-12-15T11:19:25.837Z"
+    "updatedAt": "2026-12-15T11:20:14.704Z",
+    "postId": "2382927469148243",
+    "videoUrl": "https://www.facebook.com/reel/2382927469148243/",
+    "commentId": "2382927469148243_1179380918381855"
   }
 ]

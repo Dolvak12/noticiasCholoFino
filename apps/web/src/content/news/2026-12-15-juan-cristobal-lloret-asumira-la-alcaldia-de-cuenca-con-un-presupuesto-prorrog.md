@@ -30,7 +30,10 @@ factBox:
     value: 90 días para proponer nueva proforma
 citizenImpact: La ciudadanía de Cuenca mantiene la continuidad en la prestación de servicios públicos y obras en marcha mientras la nueva administración ajusta las partidas y define sus prioridades de inversión en los primeros meses de gestión.
 imageCredit: "Foto: Juan Cristóbal Lloret (Wikidata / Wikimedia Commons) · Fuente informativa: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/2382927469148243/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog.mp4
+videoPublished: true
+fbPostId: "2382927469148243"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog.mp3
 tags:
   - cuenca
