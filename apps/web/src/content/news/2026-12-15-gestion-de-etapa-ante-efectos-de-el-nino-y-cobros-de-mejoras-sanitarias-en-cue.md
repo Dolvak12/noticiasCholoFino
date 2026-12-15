@@ -31,6 +31,8 @@ factBox:
 citizenImpact: La ciudadanía debe mantenerse atenta a los comunicados oficiales sobre posibles suspensiones temporales del servicio debido a la alta turbiedad y revisar los detalles de los rubros por mejoras en sus planillas.
 youtubeVideoId: B6lo0Lkg1CE
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122112869031564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-gestion-de-etapa-ante-efectos-de-el-nino-y-cobros-de-mejoras-sanitarias-en-cue.mp3
 tags:
   - etapa
