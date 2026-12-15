@@ -994,6 +994,21 @@ export const OFFICIAL_SOURCES: NewsSource[] = [
     requiredRegex:
       '\\b(cuenca|azuay|turi|ponce enriquez|molleturo|gualaceo|paute|canar|azogues|zona 6)\\b',
   },
+  {
+    id: 'bing-news-cuenca-parroquias-sucesos',
+    name: 'Radar Parroquias Rurales y Sucesos Cuenca/Azuay',
+    url: 'https://www.bing.com/news/search?q=Cuenca+Azuay+(linchamiento+OR+Quingeo+OR+Banos+OR+Molleturo+OR+justicia+por+mano+propia)&format=rss&mkt=es-XL',
+    type: 'rss',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+    allowedHosts: ['www.bing.com', 'bing.com'],
+    active: true,
+    trustLevel: 4,
+    maxItemsPerFetch: 8,
+    requiredRegex:
+      '\\b(cuenca|azuay|quingeo|banos|molleturo|gualaceo|chordeleg|sigsig|turi|tarqui|cumbe|ricaurte|sayausi|sinincay|llacao|nulti|paccha|sidcay|san joaquin|el valle|victoria del portete|santa ana|checa|chiquintad|octavio cordero|chaucha)\\b',
+  },
 ];
 
 export const BOT_USER_AGENT =

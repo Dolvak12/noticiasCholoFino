@@ -131,45 +131,75 @@ function jaccard(a: Set<string>, b: Set<string>): number {
  * Agrupa ítems de distintas fuentes que cubren un mismo hecho dentro de 24 horas
  * para redactar una síntesis multi-fuente más rica sin copiar a un solo medio.
  */
-const BREAKING_URGENCY_RE =
-  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|ecu\s*911|corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|robo[s]?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|abuso sexual|violacion|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|desaparecid[oa]|incendio\s+(?:estructural|forestal|en)|emov|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion)/i;
+const RURAL_CUENCA_AND_SAFETY_RE_PART =
+  'linchamiento|linchad[oa]s?|linchar|justicia por mano propia|justicia indigena|quema de vehiculo|incendi(?:an|aron) (?:un |el |dos )?(?:vehiculo|camion|moto|auto)|retenid[oa]s? por (?:moradores|comuneros)|abigeato|cuatrer[oa]s?';
 
-export const CRITICAL_SAFETY_BREAKING_RE =
-  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|atentado|violencia armada|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|desaparecid[oa]|incendio\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon)/i;
+/**
+ * Normaliza NFD/minúsculas y decodifica censura leetspeak común de Facebook/TikTok
+ * (ej. rob4do, del!ncuentes, 4rmados, apreh£ndido) sin alterar números de placas ni horas.
+ */
+export function deobfuscateSocialCrimeText(text: string): string {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\brob4([a-z]+)/g, 'roba$1')
+    .replace(/\bas4lt([a-z]*)/g, 'asalt$1')
+    .replace(/\b4rm(a|as|ad[oa]s?|amento)\b/g, 'arm$1')
+    .replace(/\bdel[!1]nc([a-z]*)/g, 'delinc$1')
+    .replace(/\bapreh[£3]nd([a-z]*)/g, 'aprehend$1')
+    .replace(/\bm4t(a|ar|aron|an|o)\b/g, 'mat$1')
+    .replace(/\bl[!1]nch([a-z]*)/g, 'linch$1')
+    .replace(/\bmu3rt([a-z]*)/g, 'muert$1')
+    .replace(/\bh0micid([a-z]*)/g, 'homicid$1')
+    .replace(/\bs[!1]cariat([a-z]*)/g, 'sicariat$1')
+    .replace(/\bcoc4in([a-z]*)/g, 'cocain$1')
+    .replace(/\bm£nor([a-z]*)/g, 'menor$1')
+    .replace(/\bsecu3str([a-z]*)/g, 'secuestr$1')
+    .replace(/\bviol4c([a-z]*)/g, 'violac$1');
+}
 
-export const CRITICAL_VIOLENCE_CRIME_RE =
-  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roban|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\w*|sicariat\w*|femicid\w*|balacer\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|violencia|atentado|cadaver|sentencian?\s+a\s+\d+|condenad[oa]s?\s+a\s+\d+|prision\s+preventiva|allanamiento|aprehend|detenid)/i;
+const BREAKING_URGENCY_RE = new RegExp(
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|ecu\\s*911|corte de agua|turbiedad|sustag|corte de luz|apagon|cierre vial|derrumbe|deslizamiento|inundacion|desbordad|aluvion|emergencia|siniestro|choque|vuelco|atropell|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto|asalt|hurto|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|detenid|aprehend|captur|allanamiento|operativo|narcotrafico|abuso sexual|violacion|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|desaparecid[oa]|incendio\\s+(?:estructural|forestal|en)|emov|guardia ciudadana|cacm-c|estado etilico|alcohol|clausur|decreto|estado de excepcion|toque de queda|impuesto|iva\\b|decimo|iess|gasolina|combustible|pasaje|tarifa|protesta|paro|huelga|fallec|muert|cadaver|tce|renunci|destituc|fiscalia|peculado|corrupcion|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  'i'
+);
 
-const STRICT_VIDEO_ONLY_CRIME_RE =
-  /(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roban|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\w*|sicariat\w*|femicid\w*|balacer\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado)/i;
+export const CRITICAL_SAFETY_BREAKING_RE = new RegExp(
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto|asalt|asesinat|homicid|sicariat|femicid|balacer|tiroteo|secuestr|extorsion|atentado|violencia armada|fallec|muert|cadaver|atropell|choque fatal|siniestro|ecu\\s*911|allanamiento|aprehend|detenid|abuso sexual|violacion|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|desaparecid[oa]|incendio\\s+(?:estructural|forestal|en)|deslizamiento|derrumbe|inundacion|aluvion|cierre vial|corte de agua|corte de luz|apagon|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  'i'
+);
+
+export const CRITICAL_VIOLENCE_CRIME_RE = new RegExp(
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|violencia|atentado|cadaver|sentencian?\\s+a\\s+\\d+|condenad[oa]s?\\s+a\\s+\\d+|prision\\s+preventiva|allanamiento|aprehend|detenid|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  'i'
+);
+
+const STRICT_VIDEO_ONLY_CRIME_RE = new RegExp(
+  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  'i'
+);
 
 const NON_INCIDENT_CRIME_TOOL_RE =
   /\b(aplicacion\s+(?:movil|gratuita)|app\s+para\s+reportar|campana\s+de\s+prevencion|taller\s+de\s+seguridad)\b/i;
 
 /**
  * Returns true when a story reports a violent/property crime incident (robbery, assault, murder,
- * attempted murder, kidnapping, sexual/child abuse) that MUST strictly publish as Video/Reel only.
+ * attempted murder, kidnapping, sexual/child abuse, or lynching) that MUST strictly publish as Video/Reel only.
  */
 export function isStrictVideoOnlyCrimeStory(title: string, summary = ''): boolean {
-  const normTitle = String(title || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+  const normTitle = deobfuscateSocialCrimeText(title);
   if (NON_INCIDENT_CRIME_TOOL_RE.test(normTitle) && !STRICT_VIDEO_ONLY_CRIME_RE.test(normTitle)) {
     return false;
   }
-  const norm = `${title} ${summary.slice(0, 260)}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  if (NON_INCIDENT_CRIME_TOOL_RE.test(normTitle) && !/\brobaron|asalt|asesin|homicid|secuestr|abuso\b/.test(normTitle)) {
+  const norm = deobfuscateSocialCrimeText(`${title} ${summary.slice(0, 260)}`);
+  if (NON_INCIDENT_CRIME_TOOL_RE.test(normTitle) && !/\brobaron|asalt|asesin|homicid|secuestr|abuso|linch\b/.test(normTitle)) {
     return false;
   }
   return STRICT_VIDEO_ONLY_CRIME_RE.test(norm);
 }
 
 const AUSTRO_REGION_RE =
-  /\b(cuenca|azuay|canar|azogues|biblian|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|camilo ponce|chordeleg|nabon|sayausi|ricaurte|austro)\b/i;
+  /\b(cuenca|azuay|canar|azogues|biblian|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|camilo ponce|chordeleg|nabon|sayausi|ricaurte|quingeo|banos|turi|tarqui|cumbe|el valle|san joaquin|nulti|paccha|llacao|sinincay|sidcay|victoria del portete|santa ana|checa|chiquintad|octavio cordero|chaucha|austro)\b/i;
 
 /**
  * Returns true for violent crime, robbery, murder, kidnapping, abuse, or DINASED alerts
@@ -180,10 +210,7 @@ export function isAustroViolenceBreakingStory(
   summary: string,
   zone: string
 ): boolean {
-  const norm = `${title} ${summary.slice(0, 320)}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+  const norm = deobfuscateSocialCrimeText(`${title} ${summary.slice(0, 320)}`);
   if (!CRITICAL_VIOLENCE_CRIME_RE.test(norm)) return false;
 
   const hasNonAustroCity = OTHER_CITY_HYPERLOCAL_REGEX.test(norm);
@@ -203,10 +230,7 @@ const INSTITUTIONAL_FLUFF_RE =
   /\b(taller(?:es)?|capacitacion(?:es)?|feria artesanal|fomentar el turismo|receso judicial|receso administrativo|firma de convenio|suscribe convenio|mesa tecnica|jornada de socializacion|sesion solemne|rinde homenaje|entrega de certificados|reconocimiento institucional|campana (?:de sensibilizacion|navidena|solidari[oa]|regalazuay)|fortalece lazos)\b/i;
 
 function foldPriorityText(cluster: NewsCluster): string {
-  return `${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 320)}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+  return deobfuscateSocialCrimeText(`${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 320)}`);
 }
 
 /**
