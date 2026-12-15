@@ -1423,8 +1423,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T19:14:15.443Z",
-    "lastError": "cooldown-local-15.1m"
+    "updatedAt": "2026-12-15T20:15:23.103Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz",
@@ -1451,8 +1451,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T19:14:15.319Z",
-    "lastError": "cooldown-local-15.1m"
+    "updatedAt": "2026-12-15T20:15:55.918Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
@@ -1598,8 +1598,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-15T19:14:15.281Z",
-    "lastError": "cooldown-local-15.1m"
+    "updatedAt": "2026-12-15T20:15:22.898Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558",
@@ -1651,10 +1651,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202-story.jpg",
     "id": "2026-12-15-ecuador-tramites-y-obligaciones-tributarias-pendientes-antes-del-cierre-de-202",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-15T19:50:13.483Z",
-    "updatedAt": "2026-12-15T19:54:06.092Z",
+    "updatedAt": "2026-12-15T20:15:22.376Z",
     "postId": "1453431346865174",
     "videoUrl": "https://www.facebook.com/reel/1453431346865174/",
     "commentId": "1453431346865174_2382939842471084"
@@ -1683,7 +1683,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-15T19:51:36.102Z"
+    "updatedAt": "2026-12-15T20:15:22.680Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-central-hidroelectrica-pucara-alcanza-49-anos-de-servicio-en-tungurahua",
@@ -1709,7 +1710,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-15T19:52:57.478Z"
+    "updatedAt": "2026-12-15T20:15:55.739Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc",
@@ -1735,7 +1737,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-15T20:11:51.103Z"
+    "updatedAt": "2026-12-15T20:15:55.655Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa",
@@ -1761,6 +1764,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-15T20:13:46.004Z"
+    "updatedAt": "2026-12-15T20:15:55.530Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
