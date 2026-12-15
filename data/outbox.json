@@ -1655,8 +1655,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T16:40:20.890Z",
-    "lastError": "cooldown-local-45.4m"
+    "updatedAt": "2026-12-15T17:48:09.883Z",
+    "lastError": "cooldown-local-0.5m"
   },
   {
     "slug": "2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz",
@@ -1683,8 +1683,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T16:40:20.689Z",
-    "lastError": "cooldown-local-45.4m"
+    "updatedAt": "2026-12-15T17:48:09.719Z",
+    "lastError": "cooldown-local-0.5m"
   },
   {
     "slug": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
@@ -1738,10 +1738,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi-story.jpg",
     "id": "2026-12-15-pichincha-hallan-armas-droga-y-osamentas-humanas-en-vivienda-de-machachi",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-15T17:17:22.629Z",
-    "updatedAt": "2026-12-15T17:18:45.973Z",
+    "updatedAt": "2026-12-15T17:47:37.024Z",
     "postId": "1389921523106719",
     "videoUrl": "https://www.facebook.com/reel/1389921523106719/",
     "commentId": "1389921523106719_1887032275834135"
@@ -1774,6 +1774,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T17:47:17.371Z",
-    "updatedAt": "2026-12-15T17:47:17.371Z"
+    "updatedAt": "2026-12-15T17:48:09.536Z",
+    "lastError": "cooldown-local-0.5m"
   }
 ]
