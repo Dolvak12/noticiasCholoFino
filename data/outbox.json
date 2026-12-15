@@ -1772,12 +1772,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog-story.jpg",
     "id": "2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-15T11:19:25.837Z",
-    "updatedAt": "2026-12-15T11:20:14.704Z",
+    "updatedAt": "2026-12-15T11:38:56.474Z",
     "postId": "2382927469148243",
     "videoUrl": "https://www.facebook.com/reel/2382927469148243/",
-    "commentId": "2382927469148243_1179380918381855"
+    "commentId": "2382927469148243_1179380918381855",
+    "storyId": "1832950794631703"
   }
 ]
