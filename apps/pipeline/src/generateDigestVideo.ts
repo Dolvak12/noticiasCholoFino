@@ -580,7 +580,8 @@ async function main() {
       });
       const hit = brollHits[0];
       if (hit?.path) {
-        usedBrollIds.add(hit.id);
+        usedBrollIds.add(`cuenca-broll:${hit.id}`);
+        if (hit.dedupKey) usedBrollIds.add(hit.dedupKey);
         const brollLocal = `digest_broll_${i}.mp4`;
         const brollAbs = resolve(workDir, brollLocal);
         if (/^https?:\/\//i.test(hit.path)) {

@@ -11,8 +11,8 @@ author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/14/festival-villancicos-cuenca-2026-colegios-musica/
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-cover-sm.webp
+coverImage: /images/cuenca-bank/parque-calderon-cuenca.jpg
+coverImageSm: /images/cuenca-bank/parque-calderon-cuenca.jpg
 fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-fb.jpg
 storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas-story.jpg
 keyPoints:
@@ -29,7 +29,7 @@ factBox:
   - label: Fecha de final
     value: 21 de diciembre de 2026
 citizenImpact: La ciudadanía puede asistir a las presentaciones programadas en diversos puntos de Cuenca hasta el 21 de diciembre. Además, los usuarios pueden participar en la elección del premio por votación popular a través de las cuentas oficiales de Instagram y Facebook de Almacenes Juan Eljuri.
-imageCredit: "Placa editorial Cholofino · Fuente informativa: Diario El Mercurio · Cuenca"
+imageCredit: "Parque Calderón y Centro Histórico de Cuenca · Archivo Cholofino Noticias"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-15-cuenca-viii-festival-de-villancicos-convoca-a-19-instituciones-educativas.mp3
 tags:
   - cuenca

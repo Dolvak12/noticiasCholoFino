@@ -11,8 +11,8 @@ author: Redacción Cholofino
 sourceName: W Radio Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=C9k0jQ7kVmM&t=0s
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos-cover-sm.webp
+coverImage: /images/cuenca-bank/cajas-agua-azuay.jpg
+coverImageSm: /images/cuenca-bank/cajas-agua-azuay.jpg
 fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos-fb.jpg
 storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos-story.jpg
 keyPoints:
@@ -28,7 +28,7 @@ factBox:
     value: Ing. Silvio Cabrera
 citizenImpact: Los ciudadanos deben evitar la compra y recolección de musgos o vegetación nativa en los bosques. Optar por alternativas decorativas sostenibles es fundamental para proteger los ecosistemas y evitar posibles sanciones ambientales.
 youtubeVideoId: C9k0jQ7kVmM
-imageCredit: "Placa editorial Cholofino · Fuente informativa: W Radio Cuenca (YouTube)"
+imageCredit: "Ecosistema andino de Azuay · Archivo Cholofino Noticias"
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos.mp4
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-azuay-ministerio-del-ambiente-lanza-campana-para-proteger-los-bosques-nativos.mp3
 tags:

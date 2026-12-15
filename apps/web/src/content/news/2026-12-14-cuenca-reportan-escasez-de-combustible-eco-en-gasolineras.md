@@ -11,8 +11,8 @@ author: Redacción Cholofino
 sourceName: La Voz del Tomebamba (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=i6_tLJsPG_Y&t=0s
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-cover-sm.webp
+coverImage: /images/cuenca-bank/panoramica-cuenca-turi.jpg
+coverImageSm: /images/cuenca-bank/panoramica-cuenca-turi.jpg
 fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-fb.jpg
 storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras-story.jpg
 keyPoints:
@@ -30,7 +30,7 @@ factBox:
     value: Desabastecimiento en la mayoría de estaciones
 citizenImpact: Se recomienda a los conductores de Cuenca verificar la disponibilidad de diésel Eco en las estaciones de servicio antes de desplazarse. Ante la falta de información oficial, es prudente mantener la calma y evitar la compra de pánico, mientras se espera la normalización del suministro.
 youtubeVideoId: i6_tLJsPG_Y
-imageCredit: "Placa editorial Cholofino · Fuente informativa: La Voz del Tomebamba (YouTube)"
+imageCredit: "Vista panorámica de Cuenca · Archivo Cholofino Noticias"
 fbPublished: true
 fbPostId: 1540779625777323_122112402363564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-14-cuenca-reportan-escasez-de-combustible-eco-en-gasolineras.mp3
