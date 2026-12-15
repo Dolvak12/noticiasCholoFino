@@ -993,5 +993,30 @@
     "key": "cuenca-bank:cuenca-20261211_193808",
     "usedAt": "2026-12-15T19:52:30.575Z",
     "dhash": "430b03031303010d"
+  },
+  {
+    "key": "ai:2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc",
+    "usedAt": "2026-12-15T20:11:10.572Z",
+    "dhash": "0e20101ae4d0d024"
+  },
+  {
+    "key": "ai:2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc:sec",
+    "usedAt": "2026-12-15T20:11:10.572Z",
+    "dhash": "0c07570f44616307"
+  },
+  {
+    "key": "ai:2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc:tert",
+    "usedAt": "2026-12-15T20:11:10.572Z",
+    "dhash": "8b7b71b2989c9e1f"
+  },
+  {
+    "key": "ai:2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa",
+    "usedAt": "2026-12-15T20:13:10.051Z",
+    "dhash": "830513551b139f8b"
+  },
+  {
+    "key": "ai:2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa:sec",
+    "usedAt": "2026-12-15T20:13:10.051Z",
+    "dhash": "c6accd8d9e9f95bf"
   }
 ]

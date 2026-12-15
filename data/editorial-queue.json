@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T19:52:58.280Z",
+  "updatedAt": "2026-12-15T20:14:55.175Z",
   "items": [
     {
       "item": {
@@ -14,88 +14,25 @@
         "rawSummary": "Cuenca, Ecuador. –El Gobierno Nacional a través de Centrosur continúa fortaleciendo la infraestructura eléctrica mediante proyectos de electrificación y alumbrado público que contribuyen al desarrollo y bienestar de las comunidades, con una inversión superior a los USD 525 mil que beneficiarán a cerca de 23.400 habitantes. MORONA SANTIAGO En esta provincia, la inversión reportada alcanza... La entrada Gobierno Nacional a través de Centrosur impulsa obras en Morona Santiago y Azuay. Inversión superior a USD 525 mil se publicó primero en Centrosur .",
         "publisherLabel": "Empresa Eléctrica Centrosur"
       },
-      "queuedAt": "2026-12-15T19:52:58.085Z",
+      "queuedAt": "2026-12-15T20:14:55.088Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "telerama-noticias-general",
-        "sourceName": "Telerama Noticias (Cuenca y Azuay)",
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Grupo Consenso proyecta fortalecer el liderazgo de más de 350 colaboradores hasta 2027 con una inversión superior a USD 200.000",
-        "link": "https://noticias.telerama.ec/2026/12/15/grupo-consenso-proyecta-fortalecer-el-liderazgo-de-mas-de-350-colaboradores-hasta-2027-con-una-inversion-superior-a-usd-200-000/",
-        "publishedAt": "2026-12-15T17:02:34.000Z",
-        "rawSummary": "El holding empresarial Grupo Consenso, con sede en Cuenca y operaciones en Ecuador, Perú y más de 15 países de Centroamérica y el Caribe, ejecutará una estrategia integral de formación para potenciar las capacidades de liderazgo de más de 350 colaboradores hasta 2027. El plan contempla una inversión total superior a USD 200.000 y se […]",
-        "publisherLabel": "Telerama Noticias (Cuenca y Azuay)"
+        "defaultZone": "Ecuador",
+        "title": "Mara Topic se lanza a la música tras el Miss Grand All Stars",
+        "link": "https://www.extra.ec/noticia/farandula/mara-topic-lanza-musica-miss-grand-all-stars-170910.html",
+        "publishedAt": "2026-12-15T17:46:24.000Z",
+        "rawSummary": "La primera finalista del Miss Grand All Stars anunció que inicia una nueva etapa profesional. Incluso ya había mostrado pistas desde un estudio de grabación.",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/11/12/6af5d4501b9a8.png"
       },
-      "queuedAt": "2026-12-15T19:52:57.518Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "NAVIEDEC ofrecerá feria navideña en Cuenca del 18 al 24 de diciembre",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/15/edec-feria-navidena-cuenca/",
-        "publishedAt": "2026-12-15T17:00:04.000Z",
-        "rawSummary": "Cuenca vivirá la Navidad con la feria NAVIEDEC, que se cumplirá del 18 al 24 de diciembre en la plaza del Portal Regional de Artesanías (PRAC), ubicada en la zona de San Blas. La Empresa de Desarrollo Económico (EDEC EP), del Municipio de Cuenca, organiza la feria con el lema “¡Belén tuvo su portal, Cuenca... La entrada NAVIEDEC ofrecerá feria navideña en Cuenca del 18 al 24 de diciembre se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-15T19:52:57.598Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\".",
-        "link": "https://www.cuenca.gob.ec/content/punto-4-conocimiento-y-resolucion-en-segundo-debate-del-proyecto-de-ordenanza-que",
-        "publishedAt": "2026-12-15T16:08:56.000Z",
-        "rawSummary": "Punto 4. Conocimiento y resolución en segundo debate del proyecto de \"Ordenanza que Complementa la Regulación de Circulación de Personas en Motocicletas dentro del Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 4 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:08",
-        "publisherLabel": "Alcaldía de Cuenca"
-      },
-      "queuedAt": "2026-12-15T19:52:57.694Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\".",
-        "link": "https://www.cuenca.gob.ec/content/punto-3-conocimiento-y-resolucion-en-primer-debate-del-proyecto-de-ordenanza-que-regula-el",
-        "publishedAt": "2026-12-15T16:07:56.000Z",
-        "rawSummary": "Punto 3. Conocimiento y resolución en primer debate del proyecto de \"Ordenanza que Regula el Registro Administrativo de Arrendamientos de Vivienda en el Cantón Cuenca\". Fecha de sesión Jueves, Noviembre 26, 2026 - 12:00 Orden 3 Dirigido a PARA ACTAS prosecretaria Mar, 15/12/2026 - 11:07",
-        "publisherLabel": "Alcaldía de Cuenca"
-      },
-      "queuedAt": "2026-12-15T19:52:57.780Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "Moncloa on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La Audiencia Provincial de Cuenca declara la absolución por falsificación documental al no probarse la autoría",
-        "link": "https://www.msn.com/es-es/noticias/otras/la-audiencia-provincial-de-cuenca-declara-la-absoluci%C3%B3n-por-falsificaci%C3%B3n-documental-al-no-probarse-la-autor%C3%ADa/ar-AA2jBe4B",
-        "publishedAt": "2026-12-15T06:44:12.000Z",
-        "rawSummary": "La Audiencia Provincial de Cuenca absuelve por falsificación documental al no acreditarse autoría ni dolo en la presentación del documento. La entrada La Audiencia Provincial de Cuenca declara la abso ...",
-        "publisherLabel": "Moncloa on MSN"
-      },
-      "queuedAt": "2026-12-15T19:52:57.817Z",
-      "localScore": 4
+      "queuedAt": "2026-12-15T20:14:53.883Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -110,7 +47,7 @@
         "rawSummary": "La Diócesis de Loja anunció que para el inicio de 2027 prepara una jornada de peregrinación en el Santuario de El Cisne, con el propósito de que los devotos reciban la bendición de la imagen de la Virgen de El Cisne, conocida cariñosamente como ‘La Churonita’. La actividad se desarrollará el viernes 1 de enero... La entrada El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’ se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-15T19:52:57.890Z",
+      "queuedAt": "2026-12-15T20:14:53.989Z",
       "localScore": 2
     },
     {
@@ -126,7 +63,7 @@
         "rawSummary": "Ante los problemas de inseguridad, moradores de los sectores comprendidos entre El Barrial Blanco, La Colina, Tú Eres Pedro y la avenida Turuhuayco protagonizaron la noche del lunes 14 de diciembre una marcha para exigir acciones a las autoridades y advertir a quienes intenten cometer actos delictivos. La movilización contó con una importante participación ciudadana.... La entrada Vecinos de Barrial Blanco y sectores aledaños exigen acciones contra la delincuencia se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-15T19:52:57.910Z",
+      "queuedAt": "2026-12-15T20:14:54.089Z",
       "localScore": 2
     },
     {
@@ -143,7 +80,23 @@
         "publisherLabel": "Latido Morlaco (Cuenca)",
         "imageUrl": "https://latidomorlaco.com/wp-content/uploads/2026/12/img_8686-e1797346476273.jpg"
       },
-      "queuedAt": "2026-12-15T19:52:57.981Z",
+      "queuedAt": "2026-12-15T20:14:54.794Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Radiación UV extremadamente alta y lluvias de menor intensidad se prevén en Ecuador este 15 de diciembre",
+        "link": "https://wradio.com.ec/2026/12/15/radiacion-uv-extremadamente-alta-y-lluvias-de-menor-intensidad-se-preven-en-ecuador-este-15-de-diciembre/",
+        "publishedAt": "2026-12-15T14:38:48.000Z",
+        "rawSummary": "El Instituto Nacional de Meteorología e Hidrología (Inamhi) pronostica lluvias leves y moderadas en las cuatro regiones del Ecuador para este martes 15 de diciembre de 2026. Sin embargo, advierte sobre niveles de radiación ultravioleta extremadamente altos en varias provincias, donde el índice alcanzará los 11 puntos. Las autoridades recomiendan evitar la exposición prolongada al […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-15T20:14:54.186Z",
       "localScore": 2
     },
     {
@@ -159,7 +112,7 @@
         "rawSummary": "Diez artistas participan en la exposición ‘Miradas del Cooperativismo’, impulsada por la Cooperativa de Ahorro y Crédito Jardín Azuayo junto a Brote Sur. La muestra reúne obras que representan valores como la solidaridad, el trabajo conjunto y la ayuda mutua. La galería permanecerá abierta al público en Loja hasta el 5 de enero de 2027. Exposición Las obras comenzaron a desarrollarse en junio de 2026, …",
         "publisherLabel": "Diario Crónica (Región Sur)"
       },
-      "queuedAt": "2026-12-15T19:52:58.107Z",
+      "queuedAt": "2026-12-15T20:14:54.695Z",
       "localScore": 2
     },
     {
@@ -176,7 +129,7 @@
         "publisherLabel": "Ministerio de Salud Pública",
         "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/PEI-2025_2029.jpeg"
       },
-      "queuedAt": "2026-12-15T19:52:58.194Z",
+      "queuedAt": "2026-12-15T20:14:54.387Z",
       "localScore": 0
     },
     {
@@ -193,7 +146,57 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/eXwpWMBE1VwMoXG8Yvc-bJ2F3I8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HLEI357WS5DEZCBRYN3DNAEWPE.jpg"
       },
-      "queuedAt": "2026-12-15T19:52:58.278Z",
+      "queuedAt": "2026-12-15T20:14:54.574Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Gobierno Nacional fortalece la respuesta integral frente al VIH y las coinfecciones a través del II Congreso Nacional",
+        "link": "https://www.salud.gob.ec/gobierno-nacional-fortalece-la-respuesta-integral-frente-al-vih-y-las-coinfecciones-a-traves-del-ii-congreso-nacional/",
+        "publishedAt": "2026-12-15T17:14:43.000Z",
+        "rawSummary": "El Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), fortalece las acciones de prevención, vigilancia epidemiológica, diagnóstico oportuno y atención integral de las personas que viven con VIH. En este marco, se desarrolla el Segundo Congreso Nacional de VIH: “La coinfección, una nueva mirada al VIH”, un espacio científico y de articulación interinstitucional que promoverá el intercambio de… Read more →",
+        "publisherLabel": "Ministerio de Salud Pública",
+        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-09.48.34-1024x771.jpeg"
+      },
+      "queuedAt": "2026-12-15T20:14:54.899Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Incendios forestales en Ecuador: Asamblea debatirá penas de hasta 10 años de cárcel",
+        "link": "https://www.extra.ec/noticia/politica/incendios-forestales-ecuador-asamblea-penas-10-anos-carcel-170900.html",
+        "publishedAt": "2026-12-15T17:01:03.000Z",
+        "rawSummary": "La Asamblea debatirá reformas al COIP que plantean elevar las penas por incendios forestales hasta diez años y endurecer sanciones por delitos ambientales",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/15/6b216fa94e336.jpeg"
+      },
+      "queuedAt": "2026-12-15T20:14:54.992Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Ecuador se suma a iniciativa de la OMS y define plan 2027 para enfrentar las desigualdades en salud",
+        "link": "https://www.salud.gob.ec/ecuador-se-suma-a-iniciativa-de-la-oms-y-define-plan-2027-para-enfrentar-las-desigualdades-en-salud/",
+        "publishedAt": "2026-12-15T13:05:31.000Z",
+        "rawSummary": "Quito, 15 de diciembre de 2026 Con el objetivo de acercar servicios acordes a las necesidades de las comunidades rurales más alejadas y a los sectores históricamente más vulnerables del país, el Ministerio de Salud Pública (MSP) aprobó el Plan de Trabajo 2027 de la Comisión Nacional de Equidad en Salud y oficializó la adhesión de Ecuador a la Iniciativa… Read more →",
+        "publisherLabel": "Ministerio de Salud Pública"
+      },
+      "queuedAt": "2026-12-15T20:14:55.174Z",
       "localScore": 0
     }
   ]
