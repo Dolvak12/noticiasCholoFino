@@ -35,6 +35,8 @@ mapLon: -78.9991942
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones-map.webp
 youtubeVideoId: wXmNSfAy8Is
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+fbPublished: true
+fbPostId: 1540779625777323_122113414167564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones.mp3
 tags:
   - azua

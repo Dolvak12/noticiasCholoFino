@@ -1629,10 +1629,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones-story.jpg",
     "id": "2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-16T18:46:07.693Z",
-    "updatedAt": "2026-12-16T18:46:07.693Z"
+    "updatedAt": "2026-12-16T18:52:08.680Z",
+    "postId": "1540779625777323_122113414167564475",
+    "commentId": "122113414167564475_1936112040708243"
   },
   {
     "slug": "2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai",
