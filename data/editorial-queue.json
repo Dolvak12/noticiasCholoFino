@@ -1,207 +1,119 @@
 {
-  "updatedAt": "2026-12-15T23:53:03.374Z",
+  "updatedAt": "2026-12-16T00:18:52.578Z",
   "items": [
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-15T23:47:26.781Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+        "title": "El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/cisne-peregrinacion-recibir-churonita/",
+        "publishedAt": "2026-12-15T17:01:14.000Z",
+        "rawSummary": "La Diócesis de Loja anunció que para el inicio de 2027 prepara una jornada de peregrinación en el Santuario de El Cisne, con el propósito de que los devotos reciban la bendición de la imagen de la Virgen de El Cisne, conocida cariñosamente como ‘La Churonita’. La actividad se desarrollará el viernes 1 de enero... La entrada El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’ se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-15T23:53:02.573Z",
+      "queuedAt": "2026-12-16T00:18:51.808Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-15T23:47:26.676Z",
-        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
-      },
-      "queuedAt": "2026-12-15T23:53:02.599Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-15T23:47:26.676Z",
-        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
-      },
-      "queuedAt": "2026-12-15T23:53:02.678Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-15T23:47:25.204Z",
-        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+        "title": "Vecinos de Barrial Blanco y sectores aledaños exigen acciones contra la delincuencia",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/15/vecinos-barrial-blanco-sectores-acciones-delincuencia/",
+        "publishedAt": "2026-12-15T16:53:59.000Z",
+        "rawSummary": "Ante los problemas de inseguridad, moradores de los sectores comprendidos entre El Barrial Blanco, La Colina, Tú Eres Pedro y la avenida Turuhuayco protagonizaron la noche del lunes 14 de diciembre una marcha para exigir acciones a las autoridades y advertir a quienes intenten cometer actos delictivos. La movilización contó con una importante participación ciudadana.... La entrada Vecinos de Barrial Blanco y sectores aledaños exigen acciones contra la delincuencia se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-15T23:53:02.701Z",
+      "queuedAt": "2026-12-16T00:18:51.892Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
+        "sourceId": "latido-morlaco",
+        "sourceName": "Latido Morlaco (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Cuenca",
+        "title": "Atletismo",
+        "link": "https://latidomorlaco.com/2026/12/15/atletismo-13/",
+        "publishedAt": "2026-12-15T15:55:41.000Z",
+        "rawSummary": "Ecuador consolidó a nuevas figuras en el Sudamericano de Atletismo U18 Con 64 seleccionados acumuló 9 medallas de oro, 2 de plata y 10 de bronce. En 2018, también como anfitrión, sumó 10 preseas de oro, 6 de plata y 9 de bronce. Por Manuel Quizhpe Lupercio La delegación ecuatoriana se quedó con 21 medallas Sigue leyendo \"Atletismo\"",
+        "publisherLabel": "Latido Morlaco (Cuenca)",
+        "imageUrl": "https://latidomorlaco.com/wp-content/uploads/2026/12/img_8686-e1797346476273.jpg"
+      },
+      "queuedAt": "2026-12-16T00:18:51.927Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
-        "publishedAt": "2026-12-15T23:47:25.204Z",
-        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
+        "title": "La miopía, la sordera y la pobreza intelectual",
+        "link": "https://wradio.com.ec/2026/12/15/la-miopia-la-sordera-y-la-pobreza-intelectual/",
+        "publishedAt": "2026-12-15T12:00:48.000Z",
+        "rawSummary": "Hay quienes celebran como un avance que una ordenanza permita el uso de pirotecnia solamente hasta las diez de la noche. Y no puede evitarse la pregunta: ¿en serio eso es lo mejor que pudieron imaginar quienes tienen la responsabilidad de legislar y gobernar? ¿Acaso los enfermos sufren únicamente después de las diez de la […]",
+        "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-15T23:53:02.775Z",
+      "queuedAt": "2026-12-16T00:18:52.004Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
-        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
-        "publishedAt": "2026-12-15T23:47:23.681Z",
-        "rawSummary": "Cultura",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
-      },
-      "queuedAt": "2026-12-15T23:53:02.803Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
-        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-15T23:47:22.166Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
-      },
-      "queuedAt": "2026-12-15T23:53:02.878Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Cuenca: estos son los trámites que debe realizar en el Registro de la Propiedad antes de Navidad",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/15/cuenca-estos-son-los-tramites-que-debe-realizar-en-el-registro-de-la-propiedad-antes-de-navidad/",
-        "publishedAt": "2026-12-15T20:40:31.000Z",
-        "rawSummary": "El Registro de la Propiedad de Cuenca recibirá nuevos trámites hasta el 23 de diciembre. Conozca qué servicios continuarán y qué pasará con los pagos.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/COC6DU5TSBATFGRD36WZYDFIKE.jpg?auth=43faa4dd2e310619ea3408de15a2c3d2381d9e6ec4dfa3f010070c95f496c2f6&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-15T23:53:02.996Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "realme 17 Ultra revela su diseño en metal y cristal para videojuegos",
-        "link": "https://www.eldiario.ec/vida/realme-17-ultra-diseno-metal-cristal-gaming-15122026/",
-        "publishedAt": "2026-12-15T11:59:42.000Z",
-        "rawSummary": "El fabricante chino realme inicia una etapa corporativa tras renovar su identidad e introduce el realme 17 Ultra, un teléfono de gama alta con iluminación interestelar en colores Ultra Red y Ultra Silver bajo el lema Own Your Game.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14130F55574941751F121C1852424670131E-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-15T23:53:03.119Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "gestion-riesgos",
-        "sourceName": "Secretaría Nacional de Gestión de Riesgos",
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
         "sourceType": "official",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "SITREP: Eventos por Lluvias con incidencia del Evento El Niño desde el 29 de Agosto Hasta la Fecha",
-        "link": "https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/",
-        "publishedAt": "2026-12-15T22:10:25.000Z",
-        "rawSummary": "SITREP E INFOGRAFÍAS NACIONALES – Eventos por Lluvias con incidencia del Evento El Niño: desde el 29 de Agosto HASTA LA FECHA: Mediante Informe Técnico Ejecutivo ERFEN Nro. 007-2026, del 28 de agosto 2026, el Comité Nacional ERFEN (CN-ERFEN) declaró oficialmente el evento El Niño en el país, la SNGR emitió, el 29 de agosto de 2026, la declaratoria por… Read more →",
-        "publisherLabel": "Secretaría Nacional de Gestión de Riesgos"
+        "title": "Plan Estratégico Institucional 2025 – 2029",
+        "link": "https://www.salud.gob.ec/plan-estrategico-institucional-2025-2029/",
+        "publishedAt": "2026-12-15T19:05:08.000Z",
+        "rawSummary": "Plan Estratégico Institucional 2025 – 2029. Ministerio de Salud Pública. Read more →",
+        "publisherLabel": "Ministerio de Salud Pública",
+        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/PEI-2025_2029.jpeg"
       },
-      "queuedAt": "2026-12-15T23:53:03.284Z",
+      "queuedAt": "2026-12-16T00:18:51.778Z",
       "localScore": 0
     },
     {
       "item": {
-        "sourceId": "ministerio-produccion",
-        "sourceName": "Ministerio de Producción y Comercio Exterior",
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
         "sourceType": "official",
-        "defaultCategory": "negocios",
+        "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Con el Gobierno del presidente Daniel Noboa las exportaciones ecuatorianas crecieron 11,5% entre enero y octubre de 2026",
-        "link": "https://www.produccion.gob.ec/con-el-gobierno-del-presidente-daniel-noboa-las-exportaciones-ecuatorianas-crecieron-115-entre-enero-y-octubre-de-2026/",
-        "publishedAt": "2026-12-15T20:22:47.000Z",
-        "rawSummary": "En el marco de la gestión del Gobierno Nacional para fortalecer la competitividad y ampliar la presencia del Ecuador en los mercados internacionales, las exportaciones totales alcanzaron USD 34.024,4 millones entre enero y octubre de 2026, lo que representa un crecimiento del 11,5% frente al mismo período de 2025. Por su parte, las exportaciones no petroleras sumaron USD 25.602,9 millones,… Read more →",
-        "publisherLabel": "Ministerio de Producción y Comercio Exterior",
-        "imageUrl": "https://www.produccion.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-4.05.34-PM-1-1.jpeg"
+        "title": "Gobierno Nacional fortalece la respuesta integral frente al VIH y las coinfecciones a través del II Congreso Nacional",
+        "link": "https://www.salud.gob.ec/gobierno-nacional-fortalece-la-respuesta-integral-frente-al-vih-y-las-coinfecciones-a-traves-del-ii-congreso-nacional/",
+        "publishedAt": "2026-12-15T17:14:43.000Z",
+        "rawSummary": "El Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), fortalece las acciones de prevención, vigilancia epidemiológica, diagnóstico oportuno y atención integral de las personas que viven con VIH. En este marco, se desarrolla el Segundo Congreso Nacional de VIH: “La coinfección, una nueva mirada al VIH”, un espacio científico y de articulación interinstitucional que promoverá el intercambio de… Read more →",
+        "publisherLabel": "Ministerio de Salud Pública",
+        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-09.48.34-1024x771.jpeg"
       },
-      "queuedAt": "2026-12-15T23:53:03.374Z",
+      "queuedAt": "2026-12-16T00:18:52.280Z",
       "localScore": 0
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "radar-asamblea-ecuador",
+        "sourceName": "Prensa Latina",
         "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
+        "defaultCategory": "politica",
         "defaultZone": "Ecuador",
-        "title": "Demanda de patria potestad revela que Junior Roldán, de Los Choneros, figura como “no fallecido” y ministro Reimberg promete ubicarlo en caso de que esté vivo",
-        "link": "https://eluniverso.com/politica/seguridad/demanda-de-patria-potestad-revela-que-junior-roldan-de-los-choneros-figura-como-no-fallecido-y-ministro-reimberg-promete-ubicarlo-en-caso-de-que-este-vivo-nota/",
-        "publishedAt": "2026-12-15T19:30:00.000Z",
-        "rawSummary": "Por patria potestad figura un oficio del Registro Civil en el que Júnior Roldán está como \"no fallecido\". Ministro ofrece ubicarlo en caso de que esté vivo.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/tBWdz1mDG1FsMVLd0KjlQghqyw8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JGVEJUGVOJEMTPQU2BXWSUIWWA.jpg"
+        "title": "Reforma penal en Ecuador genera críticas por riesgos a derechos",
+        "link": "https://www.prensa-latina.cu/2026/12/15/reforma-penal-en-ecuador-genera-criticas-por-riesgos-a-derechos/",
+        "publishedAt": "2026-12-15T10:43:00.000Z",
+        "rawSummary": "Quito, 15 dic (Prensa Latina) El debate de una reforma al código penal de Ecuador quedó suspendido hoy en la Asamblea Nacional, mientras organizaciones de derechos humanos y legisladores de oposición ...",
+        "publisherLabel": "Prensa Latina"
       },
-      "queuedAt": "2026-12-15T23:53:03.083Z",
+      "queuedAt": "2026-12-16T00:18:52.310Z",
       "localScore": 0
     }
   ]

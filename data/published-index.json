@@ -2130,5 +2130,32 @@
     "publishedAt": "2026-12-15T23:42:23.000Z",
     "firstPublishedAt": "2026-12-15T23:53:03.191Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "f01e71d3205d1cfa",
+    "sourceUrl": "https://www.youtube.com/watch?v=2Fkhurvywac",
+    "slug": "2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d",
+    "normalizedTitle": "Cuenca: Fiscalía instruye 90 días por presunto enriquecimiento de exdirigente del IESS",
+    "publishedAt": "2026-12-16T00:04:39+00:00",
+    "firstPublishedAt": "2026-12-16T00:13:08.313Z",
+    "summary": "La investigación fiscal analiza más de 954 mil dólares no justificados por Rosa Argudo y siete allegados, mientras la defensa alega origen lícito de los fondos."
+  },
+  {
+    "urlHash": "29bc7fb4046cf92d",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/15/cuenca-estos-son-los-tramites-que-debe-realizar-en-el-registro-de-la-propiedad-antes-de-navidad/",
+    "slug": "2026-12-15-registro-de-la-propiedad-cuenca-cierra-recepcion-de-tramites-el-23-de-diciembr",
+    "normalizedTitle": "Registro de la Propiedad Cuenca cierra recepción de trámites el 23 de diciembre",
+    "publishedAt": "2026-12-15T20:40:31.000Z",
+    "firstPublishedAt": "2026-12-16T00:15:04.928Z",
+    "summary": "El último día para ingresar nuevas solicitudes de inscripción y certificación es el 23 de diciembre. Los pagos de impuestos realizados en 2026 mantienen su validez para 2027."
+  },
+  {
+    "urlHash": "d81830abb9f39298",
+    "sourceUrl": "https://cronica.com.ec/2026/12/15/notificacion-general-a-los-sujetos-pasivos-del-impuesto-de-patente-municipal/",
+    "slug": "2026-12-15-loja-notifica-a-contribuyentes-incumplidos-de-patente-municipal-2026",
+    "normalizedTitle": "Loja notifica a contribuyentes incumplidos de patente municipal 2026",
+    "publishedAt": "2026-12-15T08:01:00.000Z",
+    "firstPublishedAt": "2026-12-16T00:18:51.701Z",
+    "summary": "La Dirección Financiera del Municipio de Loja advierte a los sujetos pasivos que no presentaron la declaración de patente municipal antes del 31 de mayo, con multa de hasta 15 % del SBU."
   }
 ]
