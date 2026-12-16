@@ -1533,5 +1533,20 @@
     "key": "ai:2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre:primary-retry",
     "usedAt": "2026-12-16T21:30:43.483Z",
     "dhash": "19191b1b1a9b1b1b"
+  },
+  {
+    "key": "ai:2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez:primary-retry",
+    "usedAt": "2026-12-16T22:28:17.230Z",
+    "dhash": "69bc58585b1939bc"
+  },
+  {
+    "key": "pixabay:3665164",
+    "usedAt": "2026-12-16T22:28:17.230Z",
+    "dhash": "0f37373335f3f0c0"
+  },
+  {
+    "key": "ai:2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje:primary-retry",
+    "usedAt": "2026-12-16T22:29:59.370Z",
+    "dhash": "6d2e3db50c39397b"
   }
 ]
