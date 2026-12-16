@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena/",
-    "mode": "photo",
-    "title": "Municipio de Cuenca invirtió 177.000 dólares en iluminación navideña",
-    "caption": "💰 El Municipio de Cuenca gastó 177.000 dólares en la iluminación navideña de tres espacios clave. 🎄 Solo el árbol navideño costó cerca de 100.000 dólares, según datos difundidos por Telerama Digital. La Fundación Iluminar aportó 60.000 y auspiciantes privados 40.000. ¿Crees que fue una inversión adecuada para la ciudad?",
-    "tags": [
-      "cuenca",
-      "navidad",
-      "iluminación",
-      "municipio",
-      "inversión"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Cuenca",
-    "sourceName": "Telerama Digital (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena-story.jpg",
-    "id": "2026-12-14-municipio-de-cuenca-invirtio-177-000-dolares-en-iluminacion-navidena",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-14T14:28:47.472Z",
-    "updatedAt": "2026-12-15T02:30:14.096Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro",
     "articleUrl": "https://cholofino.com/noticias/2026-12-14-gasolineras-de-cuenca-registraron-desabastecimiento-puntual-de-ecopais-por-pro/",
     "mode": "video",
@@ -1706,5 +1678,31 @@
     "attempts": 0,
     "createdAt": "2026-12-16T14:02:33.095Z",
     "updatedAt": "2026-12-16T14:02:33.095Z"
+  },
+  {
+    "slug": "2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno/",
+    "mode": "photo",
+    "title": "Coro de la Unidad Educativa Las Cumbres comparte repertorio navideño",
+    "caption": "🎵 El coro de la Unidad Educativa Las Cumbres presentó un repertorio especial con villancicos y mensajes alusivos a las fiestas navideñas en Cuenca. 🎄 Las autoridades del plantel destacaron el talento y la dedicación de los estudiantes en estas actividades artísticas de temporada. 🎤 ¿Qué presentaciones culturales escolares acostumbras visitar en familia durante diciembre?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "coro",
+      "educacion"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 20,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno-story.jpg",
+    "id": "2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T14:25:23.109Z",
+    "updatedAt": "2026-12-16T14:25:23.109Z"
   }
 ]

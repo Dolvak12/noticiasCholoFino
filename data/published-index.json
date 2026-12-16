@@ -2537,5 +2537,42 @@
     "publishedAt": "2026-12-16T13:23:05.000Z",
     "firstPublishedAt": "2026-12-16T14:02:33.174Z",
     "summary": "El Municipio de Cuenca y la Universidad de Cuenca presentaron una herramienta tecnológica diseñada para evaluar escenarios de movilidad antes de realizar intervenciones viales."
+  },
+  {
+    "urlHash": "e0a0c816a270048e",
+    "sourceUrl": "https://www.youtube.com/watch?v=F6Tu6wQSKAI",
+    "slug": "2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno",
+    "normalizedTitle": "Coro de la Unidad Educativa Las Cumbres comparte repertorio navideño",
+    "publishedAt": "2026-12-16T13:55:58+00:00",
+    "firstPublishedAt": "2026-12-16T14:25:23.111Z",
+    "summary": "Estudiantes y docentes de la institución educativa en Cuenca presentan un programa especial con música y villancicos."
+  },
+  {
+    "urlHash": "5170746ba4fb024a",
+    "sourceUrl": "https://elnuevotiempo.com/la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-magia-de-la-navidad/",
+    "slug": "2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag",
+    "normalizedTitle": "La estación del tranvía y la plazoleta de Santo Domingo se iluminan con la magia de la Navidad",
+    "publishedAt": "2026-12-16T13:53:31.000Z",
+    "firstPublishedAt": "2026-12-16T14:26:33.305Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f3ba4ab9d6a8917f",
+    "sourceUrl": "https://eluniverso.com/economia/finanzas/diferimiento-crediticio-de-hasta-seis-meses-sobresale-entre-los-alivios-por-el-nino-nota/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Diferimiento crediticio de hasta seis meses sobresale entre los alivios por El Niño",
+    "publishedAt": "2026-12-16T12:00:00.000Z",
+    "firstPublishedAt": "2026-12-16T14:28:24.421Z",
+    "summary": "El informe para el primer debate del proyecto será analizado este miércoles por el Pleno de la Asamblea Nacional.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0d362d4dcff24337",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/16/portada-de-16-de-diciembre-2026/",
+    "slug": "2026-12-16-datos-de-contacto-y-ubicacion-de-las-agencias-de-atencion-en-cuenca",
+    "normalizedTitle": "Datos de contacto y ubicación de las agencias de atención en Cuenca",
+    "publishedAt": "2026-12-16T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-16T14:29:59.925Z",
+    "summary": "Conozca las direcciones, teléfonos y ubicaciones de las oficinas de atención en la matriz El Arenal, agencia El Vergel y agencia Centro."
   }
 ]
