@@ -30,6 +30,8 @@ factBox:
     value: Reforma Ordenanza CEM (RO 8 feb 2024)
 citizenImpact: Al momento de pagar el impuesto predial en 2027, verifique que el descuento se aplique únicamente al valor del predial. Las Obras de Beneficio General y la Contribución Especial de Mejoras deben cancelarse por su valor total, sin rebajas, aunque pueda optar por diferir el pago de las OBG en cuotas semestrales.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122113228389564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-cuenca-descuentos-por-pronto-pago-del-predial-2027-llegan-al-10-en-enero.mp3
 tags:
   - cuenca

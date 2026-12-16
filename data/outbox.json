@@ -885,11 +885,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-tranvia-de-cuenca-proyecta-reducir-su-deficit-operativo-para-el-cierre-de-2026-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-tranvia-de-cuenca-proyecta-reducir-su-deficit-operativo-para-el-cierre-de-2026-story.jpg",
     "id": "2026-12-15-tranvia-de-cuenca-proyecta-reducir-su-deficit-operativo-para-el-cierre-de-2026",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-16T03:16:44.428Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.882Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-estado-de-excepcion-en-siete-provincias-de-ecuador-que-implica-el-decreto-558",
@@ -970,11 +970,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu-story.jpg",
     "id": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-16T03:16:44.092Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.881Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-central-hidroelectrica-pucara-alcanza-49-anos-de-servicio-en-tungurahua",
@@ -997,11 +997,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-central-hidroelectrica-pucara-alcanza-49-anos-de-servicio-en-tungurahua-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-central-hidroelectrica-pucara-alcanza-49-anos-de-servicio-en-tungurahua-story.jpg",
     "id": "2026-12-15-central-hidroelectrica-pucara-alcanza-49-anos-de-servicio-en-tungurahua",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-16T03:19:09.484Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:10.012Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc",
@@ -1024,11 +1024,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc-story.jpg",
     "id": "2026-12-15-grupo-consenso-invertira-mas-de-usd-200-000-en-formacion-de-liderazgo-en-cuenc",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-16T03:16:44.347Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.970Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa",
@@ -1051,11 +1051,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa-story.jpg",
     "id": "2026-12-15-cuenca-feria-navidena-naviedec-se-desarrollara-en-el-portal-regional-de-artesa",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-16T03:16:44.296Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.882Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de",
@@ -1079,11 +1079,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de-story.jpg",
     "id": "2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T21:12:30.789Z",
-    "updatedAt": "2026-12-16T03:16:43.516Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.369Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh",
@@ -1110,11 +1110,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh-story.jpg",
     "id": "2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T21:21:21.999Z",
-    "updatedAt": "2026-12-16T03:16:43.099Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:14:04.489Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public",
@@ -1136,11 +1136,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public-story.jpg",
     "id": "2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-16T03:16:43.761Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.550Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino",
@@ -1163,11 +1163,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino-story.jpg",
     "id": "2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-16T03:16:43.458Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.369Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
@@ -1190,11 +1190,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n-story.jpg",
     "id": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-16T03:16:43.706Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.549Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
@@ -1217,11 +1217,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem-story.jpg",
     "id": "2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-16T03:16:44.048Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.881Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos",
@@ -1270,11 +1270,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc-story.jpg",
     "id": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T23:20:09.988Z",
-    "updatedAt": "2026-12-16T03:16:43.659Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.549Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-xavier-jordan-pierde-opcion-de-cooperacion-eficaz-en-sus-tres-juicios-activos",
@@ -1298,11 +1298,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-xavier-jordan-pierde-opcion-de-cooperacion-eficaz-en-sus-tres-juicios-activos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-xavier-jordan-pierde-opcion-de-cooperacion-eficaz-en-sus-tres-juicios-activos-story.jpg",
     "id": "2026-12-15-xavier-jordan-pierde-opcion-de-cooperacion-eficaz-en-sus-tres-juicios-activos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T23:21:36.691Z",
-    "updatedAt": "2026-12-16T03:16:44.273Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.970Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-marcha-nocturna-en-el-norte-de-cuenca-exige-acciones-contra-la-inseguridad",
@@ -1325,11 +1325,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-marcha-nocturna-en-el-norte-de-cuenca-exige-acciones-contra-la-inseguridad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-marcha-nocturna-en-el-norte-de-cuenca-exige-acciones-contra-la-inseguridad-story.jpg",
     "id": "2026-12-15-marcha-nocturna-en-el-norte-de-cuenca-exige-acciones-contra-la-inseguridad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T23:49:09.675Z",
-    "updatedAt": "2026-12-16T03:16:43.295Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.367Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb",
@@ -1353,11 +1353,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb-story.jpg",
     "id": "2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T23:50:48.498Z",
-    "updatedAt": "2026-12-16T03:16:43.981Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.880Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co",
@@ -1381,11 +1381,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co-story.jpg",
     "id": "2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T23:53:02.422Z",
-    "updatedAt": "2026-12-16T03:16:43.611Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.548Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d",
@@ -1408,11 +1408,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d-story.jpg",
     "id": "2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T00:13:08.310Z",
-    "updatedAt": "2026-12-16T03:16:43.385Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:18:09.368Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-15-registro-de-la-propiedad-cuenca-cierra-recepcion-de-tramites-el-23-de-diciembr",
@@ -1654,10 +1654,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-descuentos-por-pronto-pago-del-predial-2027-llegan-al-10-en-enero-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-descuentos-por-pronto-pago-del-predial-2027-llegan-al-10-en-enero-story.jpg",
     "id": "2026-12-16-cuenca-descuentos-por-pronto-pago-del-predial-2027-llegan-al-10-en-enero",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-16T11:08:29.422Z",
-    "updatedAt": "2026-12-16T11:08:29.422Z"
+    "updatedAt": "2026-12-16T11:18:09.366Z",
+    "postId": "1540779625777323_122113228389564475",
+    "commentId": "122113228389564475_1570677228450614",
+    "storyId": "41103808145900075"
   },
   {
     "slug": "2026-12-16-cuenca-canasta-basica-llega-a-899-09-y-se-mantiene-como-la-mas-cara-del-pais",
