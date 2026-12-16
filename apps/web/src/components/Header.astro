@@ -61,15 +61,15 @@ const navLinks = [
           type="button"
           data-open-pwa
           data-pwa-header-btn
-          class="hidden relative inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+          class="hidden relative inline-flex h-8 sm:h-9 items-center justify-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-alt)] px-2 sm:px-2.5 text-[12px] font-bold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           aria-label="Instalar aplicación Cholofino"
           title="Instalar la app de Cholofino"
         >
-          <span data-pwa-ready-dot class="hidden absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span data-pwa-ready-dot class="hidden h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+          <svg class="h-[15px] w-[15px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>
-          <span class="sr-only">App</span>
+          <span class="leading-none">App</span>
         </button>
 
         <button
