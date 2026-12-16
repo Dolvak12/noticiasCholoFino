@@ -36,9 +36,16 @@ export interface KineticOpeningHook {
   hasNumericPunch: boolean;
 }
 
+export interface MidReelBeatCallout {
+  kicker: string;
+  headline: string;
+}
+
 export interface RemotionNewsReelProps {
   hook: string;
   kineticHook?: KineticOpeningHook;
+  midBeatCallout?: MidReelBeatCallout;
+  closingQuestion?: string;
   scenes: RemotionSceneInput[];
   captions: RemotionCaptionWord[];
   audioPath: string;
@@ -287,6 +294,56 @@ export function buildKineticOpeningHook(input: {
   };
 }
 
+/**
+ * Extracts a punchy mid-reel callout (around 3s-8s) with a concrete secondary fact or citizen impact
+ * distinct from the opening title/hook, to curb early drop-off between 3s and 10s.
+ */
+export function buildMidReelRetentionBeat(input: {
+  title: string;
+  hook?: string;
+  keyPoints: readonly string[];
+  factBox?: ReadonlyArray<{ label: string; value: string }>;
+  zone?: string;
+  badge?: string;
+}): MidReelBeatCallout | undefined {
+  const titleNorm = (input.title || '').toLowerCase().trim();
+  const hookNorm = (input.hook || '').toLowerCase().trim();
+  const cleanKeyPoints = (input.keyPoints || [])
+    .map((k) => k.replace(/\s+/g, ' ').trim())
+    .filter((k) => k.length >= 14);
+
+  let chosenHeadline = '';
+  for (const candidate of [cleanKeyPoints[1], cleanKeyPoints[0], ...cleanKeyPoints.slice(2)]) {
+    if (!candidate) continue;
+    const candLow = candidate.toLowerCase();
+    if (candLow === titleNorm || candLow === hookNorm) continue;
+    chosenHeadline = candidate;
+    break;
+  }
+
+  if (!chosenHeadline && input.factBox && input.factBox.length > 0) {
+    for (const fact of input.factBox) {
+      const val = `${fact.label}: ${fact.value}`.replace(/\s+/g, ' ').trim();
+      if (val.length >= 14 && val.toLowerCase() !== titleNorm) {
+        chosenHeadline = val;
+        break;
+      }
+    }
+  }
+
+  if (!chosenHeadline) return undefined;
+  const zoneClean = (input.zone || '').replace(/\s+/g, ' ').trim();
+  const badgeClean = (input.badge || '').replace(/\s+/g, ' ').trim();
+  const kickerRaw = zoneClean
+    ? `DATO CLAVE · ${zoneClean.toUpperCase()}`
+    : `${(badgeClean || 'CHOLOFINO').toUpperCase()} · EN DETALLE`;
+
+  return {
+    kicker: clipAtWordBoundary(kickerRaw, 28).replace(/…$/, ''),
+    headline: clipAtWordBoundary(chosenHeadline, 76),
+  };
+}
+
 export function buildNewsReelProps(input: {
   title: string;
   hook: string;
@@ -308,6 +365,7 @@ export function buildNewsReelProps(input: {
   mixedAudioPath: string;
   brollClips?: ReadonlyArray<{ path: string; startSec?: number; durationSec?: number }>;
   logoPath?: string;
+  closingQuestion?: string;
 }): RemotionNewsReelProps {
   const uniquePhotos = Array.from(
     new Set(input.photoPaths.filter((p) => Boolean(p)))
@@ -318,28 +376,40 @@ export function buildNewsReelProps(input: {
 
   const validBroll = (input.brollClips || []).filter((c) => Boolean(c?.path));
   const totalDur = Math.max(4, Number(input.totalDurationSec.toFixed(2)));
-  const baseSceneCount = totalDur >= 20 ? 5 : totalDur >= 14 ? 4 : totalDur >= 9 ? 3 : 2;
-  const targetByDur = totalDur >= 26 ? 6 : totalDur >= 15 ? 5 : baseSceneCount;
+  // Front-loaded retention pacing: more cuts inside the first 10s without repeating photos back-to-back
+  const targetByDur = totalDur >= 18 ? 6 : totalDur >= 13 ? 5 : totalDur >= 9 ? 4 : 3;
   let sceneCount =
-    uniquePhotos.length >= 4
-      ? Math.min(6, Math.max(baseSceneCount, Math.min(targetByDur, uniquePhotos.length)))
-      : baseSceneCount;
-  if (validBroll.length > 0 && totalDur >= 14) {
-    sceneCount = Math.max(sceneCount, Math.min(5, Math.max(baseSceneCount, 2 + validBroll.length)));
+    uniquePhotos.length >= 6
+      ? Math.min(6, Math.max(targetByDur, Math.min(6, uniquePhotos.length)))
+      : uniquePhotos.length >= 2
+        ? Math.min(6, targetByDur)
+        : Math.min(3, targetByDur);
+  if (validBroll.length > 0 && totalDur >= 13) {
+    sceneCount = Math.max(sceneCount, Math.min(6, Math.max(targetByDur, 2 + validBroll.length)));
   }
-  const hookDur = Number(Math.min(2.8, Math.max(2.0, totalDur * 0.11)).toFixed(2));
+  const hookDur = Number(Math.min(2.4, Math.max(2.0, totalDur * 0.1)).toFixed(2));
   const remaining = Math.max(1.4, totalDur - hookDur);
-  const perBodyScene = Number((remaining / (sceneCount - 1)).toFixed(2));
+  const bodyCount = Math.max(1, sceneCount - 1);
+  const weightsByBodyCount: Record<number, readonly number[]> = {
+    1: [1.0],
+    2: [0.42, 0.58],
+    3: [0.24, 0.34, 0.42],
+    4: [0.18, 0.22, 0.28, 0.32],
+    5: [0.14, 0.16, 0.21, 0.23, 0.26],
+  };
+  const bodyWeights =
+    weightsByBodyCount[bodyCount] ||
+    Array.from({ length: bodyCount }, () => Number((1 / bodyCount).toFixed(4)));
 
   const durations: number[] = [hookDur];
   let allocated = hookDur;
-  for (let i = 1; i < sceneCount; i++) {
-    const isLast = i === sceneCount - 1;
-    const d = isLast
+  for (let i = 0; i < bodyCount; i++) {
+    const isLast = i === bodyCount - 1;
+    const rawDur = isLast
       ? Number(Math.max(1.2, totalDur - allocated).toFixed(2))
-      : perBodyScene;
-    durations.push(d);
-    allocated += d;
+      : Number(Math.max(1.4, remaining * (bodyWeights[i] ?? 1 / bodyCount)).toFixed(2));
+    durations.push(rawDur);
+    allocated += rawDur;
   }
 
   const stat = extractNumericStatForReel({
@@ -364,13 +434,32 @@ export function buildNewsReelProps(input: {
         }
       : undefined;
 
-  const protectedGraphicRe = /incident_diagram_scene|editorial_facts_card|remotion_scene_map/i;
+  const scenePhotoIndices: number[] = [];
+  let prevPhotoIdx = -1;
+  for (let idx = 0; idx < durations.length; idx++) {
+    let photoIdx =
+      idx < uniquePhotos.length
+        ? idx
+        : uniquePhotos.length > 2
+          ? ((idx - 1) % (uniquePhotos.length - 1)) + 1
+          : idx % uniquePhotos.length;
+    if (uniquePhotos.length > 1 && photoIdx === prevPhotoIdx) {
+      photoIdx =
+        uniquePhotos.length > 2
+          ? (photoIdx % (uniquePhotos.length - 1)) + 1
+          : (photoIdx + 1) % uniquePhotos.length;
+    }
+    scenePhotoIndices.push(photoIdx);
+    prevPhotoIdx = photoIdx;
+  }
+
+  const protectedGraphicRe = /incident_diagram_|editorial_facts_card|remotion_scene_map/i;
   const lowerThirdIdx = lowerThird && durations.length >= 4 ? Math.min(2, durations.length - 2) : -1;
   const candidateBrollIndices: number[] = [];
   for (const idx of [1, 2, 3, 4]) {
     if (idx >= 1 && idx < durations.length - 1) {
       if (input.featuredPerson && idx === lowerThirdIdx) continue;
-      if (protectedGraphicRe.test(uniquePhotos[idx % uniquePhotos.length] || '')) continue;
+      if (protectedGraphicRe.test(uniquePhotos[scenePhotoIndices[idx]!] || '')) continue;
       candidateBrollIndices.push(idx);
     }
   }
@@ -416,19 +505,13 @@ export function buildNewsReelProps(input: {
     }
   }
 
-  const statSceneIdx = uniquePhotos.findIndex(
-    (p, idx) =>
-      idx >= 1 &&
-      idx < durations.length - 1 &&
-      !/incident_diagram_scene|editorial_facts_card/i.test(p)
-  );
+  const statSceneIdx = durations.findIndex((_, idx) => {
+    const photo = uniquePhotos[scenePhotoIndices[idx]!] || '';
+    return idx >= 1 && idx < durations.length - 1 && !/incident_diagram_|editorial_facts_card/i.test(photo);
+  });
   const scenes: RemotionSceneInput[] = durations.map((dur, idx) => {
     const assignedBroll = assignedBrollByScene.get(idx);
-    let photoIdx = idx % uniquePhotos.length;
-    if (idx > 0 && photoIdx === 0 && uniquePhotos.length > 1) {
-      photoIdx = ((idx - 1) % (uniquePhotos.length - 1)) + 1;
-    }
-    const imgPath = uniquePhotos[photoIdx]!;
+    const imgPath = uniquePhotos[scenePhotoIndices[idx]!]!;
     return {
       imagePath: imgPath,
       ...(assignedBroll
@@ -443,7 +526,7 @@ export function buildNewsReelProps(input: {
           }
         : {}),
       durationSec: dur,
-      ...(idx === statSceneIdx && stat && !/incident_diagram_scene|editorial_facts_card/i.test(imgPath)
+      ...(idx === statSceneIdx && stat && !/incident_diagram_|editorial_facts_card/i.test(imgPath)
         ? {
             bigNumber: stat.bigNumber,
             ...(stat.bigNumberLabel ? { bigNumberLabel: stat.bigNumberLabel } : {}),
@@ -493,9 +576,21 @@ export function buildNewsReelProps(input: {
     isUrgent,
   });
 
+  const midBeatCallout = buildMidReelRetentionBeat({
+    title: input.title,
+    hook: input.hook,
+    keyPoints: input.keyPoints,
+    factBox: input.factBox,
+    zone: input.zone,
+    badge: input.badge,
+  });
+  const cleanClosingQuestion = (input.closingQuestion || '').replace(/\s+/g, ' ').trim();
+
   return {
     hook: buildCompactHook(input.hook, input.title),
     kineticHook,
+    ...(midBeatCallout ? { midBeatCallout } : {}),
+    ...(cleanClosingQuestion ? { closingQuestion: clipAtWordBoundary(cleanClosingQuestion, 110) } : {}),
     scenes,
     captions: [...bodyWords, ...outroWords],
     audioPath: input.mixedAudioPath,

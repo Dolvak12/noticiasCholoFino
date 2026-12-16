@@ -27,7 +27,7 @@ export function selectEditorialSceneTransition(input: {
 }): string {
   if (input.isLastCut) return 'smoothleft';
   if (MAP_SCENE_FILE_RE.test(input.nextImagePath)) return 'wipeleft';
-  if (/editorial_facts_card|incident_diagram_scene/i.test(input.nextImagePath)) return 'slideleft';
+  if (/editorial_facts_card|incident_diagram_/i.test(input.nextImagePath)) return 'slideleft';
   if (input.nextHasVideo) return 'smoothright';
   const pool = input.isUrgent
     ? ['slideleft', 'smoothleft', 'wipeleft', 'smoothright']
@@ -721,6 +721,104 @@ function buildInlineLogoFallbackSvg() {
   };
 }
 
+async function renderRetentionCalloutCardPng(input: {
+  kicker: string;
+  headline: string;
+  accentColor: string;
+  outPath: string;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const cleanKicker = cleanEditorialText(input.kicker).toUpperCase().slice(0, 34);
+  const cleanHeadline = cleanEditorialText(input.headline).slice(0, 108);
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '940px',
+          height: '176px',
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'flex-start',
+          backgroundColor: 'transparent',
+          fontFamily: 'Outfit',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'stretch',
+                maxWidth: '940px',
+                backgroundColor: 'rgba(20, 18, 16, 0.92)',
+                border: '1.5px solid rgba(255, 255, 255, 0.16)',
+                borderRadius: '14px',
+                overflow: 'hidden',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '8px',
+                      backgroundColor: input.accentColor,
+                      flexShrink: 0,
+                    },
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      padding: '14px 22px 16px 18px',
+                      gap: '6px',
+                    },
+                    children: [
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '19px',
+                            fontWeight: 900,
+                            letterSpacing: '0.09em',
+                            color: '#FBBF24',
+                          },
+                          children: cleanKicker,
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            fontSize: '31px',
+                            fontWeight: 800,
+                            lineHeight: 1.18,
+                            color: '#FFFFFF',
+                            textShadow: '0 2px 10px rgba(0, 0, 0, 0.85)',
+                          },
+                          children: cleanHeadline,
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    940,
+    176
+  );
+}
+
 export async function renderNewsReelEditorialLite(input: {
   props: RemotionNewsReelProps;
   workDir: string;
@@ -734,7 +832,7 @@ export async function renderNewsReelEditorialLite(input: {
   captionFrames: number;
 }> {
   const t0 = Date.now();
-  const fps = input.fps ?? 20;
+  const fps = input.fps ?? 24;
   const { props, workDir, outMp4Path, fonts } = input;
 
   mkdirSync(workDir, { recursive: true });
@@ -1019,7 +1117,7 @@ export async function renderNewsReelEditorialLite(input: {
                   alignItems: 'center',
                   gap: '12px',
                   padding: '10px 18px',
-                  backgroundColor: 'rgba(11, 17, 32, 0.86)',
+                  backgroundColor: 'rgba(20, 18, 16, 0.90)',
                   border: '1.5px solid rgba(255, 255, 255, 0.22)',
                   borderRadius: '14px',
                 },
@@ -1071,6 +1169,75 @@ export async function renderNewsReelEditorialLite(input: {
       Math.max(mpStart + 0.8, Math.min(mapPulseScene.endSec - 0.12, maxPreOutroSec)).toFixed(3)
     );
     mapPulseInfo = { file: pulseFile, startSec: mpStart, endSec: mpEnd };
+  }
+
+  // 3c. Segundo impacto de retención en ventana crítica 3s-9s (ed_mid_beat.png) + pregunta de debate pre-cierre (ed_debate_prompt.png)
+  const rangesOverlap = (aStart: number, aEnd: number, bStart: number, bEnd: number) =>
+    Math.max(aStart, bStart) < Math.min(aEnd, bEnd) + 0.12;
+  const blockedTopRanges: Array<{ startSec: number; endSec: number }> = [];
+  if (bigNumTimeline && bigNumTimeline.frames.length > 0) {
+    blockedTopRanges.push({
+      startSec: bigNumTimeline.frames[0]!.startSec,
+      endSec: bigNumTimeline.frames[bigNumTimeline.frames.length - 1]!.endSec,
+    });
+  }
+  if (mapPulseInfo) {
+    blockedTopRanges.push({ startSec: mapPulseInfo.startSec, endSec: mapPulseInfo.endSec });
+  }
+
+  const reserveForDebateSec =
+    Boolean(props.closingQuestion?.trim()) && maxPreOutroSec >= 6.8 ? 2.1 : 0.18;
+  let midBeatInfo: { file: string; startSec: number; endSec: number } | null = null;
+  if (props.midBeatCallout && maxPreOutroSec > 3.6) {
+    const candidateIdx = [2, 1, 3].find((idx) => {
+      const s = scenePlacements[idx];
+      if (!s) return false;
+      if (s.bigNumber || MAP_SCENE_FILE_RE.test(s.imagePath)) return false;
+      if (/editorial_facts_card|incident_diagram_/i.test(s.imagePath)) return false;
+      return s.startSec >= 1.9 && s.startSec < maxPreOutroSec - 1.2;
+    });
+    if (candidateIdx !== undefined) {
+      const targetScene = scenePlacements[candidateIdx]!;
+      const mbStart = Number(Math.max(hookEndSec + 0.25, targetScene.startSec + 0.12).toFixed(3));
+      const mbEnd = Number(
+        Math.min(targetScene.startSec + 3.1, maxPreOutroSec - reserveForDebateSec).toFixed(3)
+      );
+      if (
+        mbEnd - mbStart >= 1.0 &&
+        !blockedTopRanges.some((r) => rangesOverlap(mbStart, mbEnd, r.startSec, r.endSec))
+      ) {
+        const mbFile = 'ed_mid_beat.png';
+        await renderRetentionCalloutCardPng({
+          kicker: props.midBeatCallout.kicker,
+          headline: props.midBeatCallout.headline,
+          accentColor,
+          outPath: resolve(workDir, mbFile),
+          fonts,
+        });
+        midBeatInfo = { file: mbFile, startSec: mbStart, endSec: mbEnd };
+        blockedTopRanges.push({ startSec: mbStart, endSec: mbEnd });
+      }
+    }
+  }
+
+  let debatePromptInfo: { file: string; startSec: number; endSec: number } | null = null;
+  if (props.closingQuestion?.trim() && maxPreOutroSec >= 6.8) {
+    const latestBlockedEnd = blockedTopRanges.reduce((m, r) => Math.max(m, r.endSec), hookEndSec);
+    const dpStart = Number(
+      Math.max(hookEndSec + 0.5, latestBlockedEnd + 0.18, maxPreOutroSec - 3.3).toFixed(3)
+    );
+    const dpEnd = Number(maxPreOutroSec.toFixed(3));
+    if (dpEnd - dpStart >= 1.4) {
+      const dpFile = 'ed_debate_prompt.png';
+      await renderRetentionCalloutCardPng({
+        kicker: 'OPINA EN COMENTARIOS · CUENCA',
+        headline: props.closingQuestion,
+        accentColor: '#F59E0B',
+        outPath: resolve(workDir, dpFile),
+        fonts,
+      });
+      debatePromptInfo = { file: dpFile, startSec: dpStart, endSec: dpEnd };
+    }
   }
 
   // 4. Rótulo inferior limpio con barra roja (si aplica, nunca chocando con el CTA de cierre)
@@ -1669,8 +1836,9 @@ export async function renderNewsReelEditorialLite(input: {
 
     const frames = Math.max(12, Math.round(renderDur * fps));
     const denom = Math.max(1, frames - 1);
-    const isGraphicPlate = /editorial_facts_card|incident_diagram_scene/i.test(s.imagePath);
+    const isGraphicPlate = /editorial_facts_card|incident_diagram_/i.test(s.imagePath);
     const isMapScene = !isGraphicPlate && MAP_SCENE_FILE_RE.test(s.imagePath);
+    const motionMode = i % 4;
     const zExpr = isGraphicPlate
       ? `min(1.015,1+0.015*on/${denom})`
       : isMapScene
@@ -1679,13 +1847,18 @@ export async function renderNewsReelEditorialLite(input: {
           ? `min(1.095,1+0.095*on/${denom})`
           : isLast
             ? `min(1.09,1.045+0.045*on/${denom})`
-            : i % 2 === 0
-              ? `min(1.065,1+0.065*on/${denom})`
-              : `max(1.0,1.065-0.065*on/${denom})`;
-    const xExpr =
-      isLast && !isGraphicPlate
+            : motionMode === 2
+              ? `max(1.0,1.075-0.075*on/${denom})`
+              : `min(1.085,1+0.085*on/${denom})`;
+    const xExpr = isGraphicPlate
+      ? 'iw/2-(iw/zoom/2)'
+      : isLast
         ? `(iw-iw/zoom)/2-((iw-iw/zoom)/2)*0.7*(on/${denom}*2-1)`
-        : 'iw/2-(iw/zoom/2)';
+        : !isMapScene && motionMode === 1
+          ? `min(iw-iw/zoom,(iw-iw/zoom)*on/${denom})`
+          : !isMapScene && motionMode === 3
+            ? `max(0,(iw-iw/zoom)*(1-on/${denom}))`
+            : 'iw/2-(iw/zoom/2)';
 
     ffmpegInputs.push('-i', s.imagePath);
     filterChains.push(
@@ -1781,6 +1954,30 @@ export async function renderNewsReelEditorialLite(input: {
       `[${currentLabel}][${mpIdx}:v]overlay=x='if(lt(t-${mSt}\\,0.30)\\,60-96*(1-(t-${mSt})/0.30)*(1-(t-${mSt})/0.30)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${mSt}\\,${mEnd})'[v_mappulse]`
     );
     currentLabel = 'v_mappulse';
+  }
+
+  if (midBeatInfo) {
+    accentTimesSec.push(midBeatInfo.startSec);
+    const mbIdx = nextInputIdx++;
+    const mbSt = midBeatInfo.startSec.toFixed(3);
+    const mbEnd = midBeatInfo.endSec.toFixed(3);
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', midBeatInfo.file);
+    filterChains.push(
+      `[${currentLabel}][${mbIdx}:v]overlay=x='if(lt(t-${mbSt}\\,0.28)\\,58-120*(1-(t-${mbSt})/0.28)*(1-(t-${mbSt})/0.28)\\,58)':y=292:eof_action=repeat:enable='between(t\\,${mbSt}\\,${mbEnd})'[v_midbeat]`
+    );
+    currentLabel = 'v_midbeat';
+  }
+
+  if (debatePromptInfo) {
+    accentTimesSec.push(debatePromptInfo.startSec);
+    const dpIdx = nextInputIdx++;
+    const dpSt = debatePromptInfo.startSec.toFixed(3);
+    const dpEnd = debatePromptInfo.endSec.toFixed(3);
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', debatePromptInfo.file);
+    filterChains.push(
+      `[${currentLabel}][${dpIdx}:v]overlay=x='if(lt(t-${dpSt}\\,0.28)\\,58-110*(1-(t-${dpSt})/0.28)*(1-(t-${dpSt})/0.28)\\,58)':y=292:eof_action=repeat:enable='between(t\\,${dpSt}\\,${dpEnd})'[v_debate]`
+    );
+    currentLabel = 'v_debate';
   }
 
   if (lowerThirdInfo) {

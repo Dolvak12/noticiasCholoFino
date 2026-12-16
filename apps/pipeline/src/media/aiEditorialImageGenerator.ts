@@ -328,7 +328,8 @@ async function extractCloudflareImageBuffer(res: Response): Promise<Buffer | nul
 async function tryCloudflareFlux2Reference(
   prompt: string,
   referenceImagePath: string,
-  aspectRatio: AiAspectRatio = '16:9'
+  aspectRatio: AiAspectRatio = '16:9',
+  relightToDaytime = false
 ): Promise<Buffer | null> {
   if (isImageProviderCooled('cloudflare-flux-2')) return null;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
@@ -351,10 +352,15 @@ async function tryCloudflareFlux2Reference(
 
   const outWidth = aspectRatio === '9:16' ? 576 : 1024;
   const outHeight = aspectRatio === '9:16' ? 1024 : 576;
-  const refPrompt = `Using the Cuenca Andean architectural setting, stone facades, and natural lighting of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
-    0,
-    700
-  );
+  const refPrompt = relightToDaytime
+    ? `Transform the Cuenca Ecuador street layout, vehicles, and Andean architecture from the reference photo into bright natural daytime midday sunlight under a clear Andean sky — completely remove night darkness, black sky, and glowing streetlights while keeping authentic Cuenca details and creating a fresh journalistic scene: ${prompt}`.slice(
+        0,
+        740
+      )
+    : `Using the Cuenca Andean architectural setting, stone facades, and natural lighting of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
+        0,
+        700
+      );
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
@@ -829,6 +835,7 @@ export async function generateAiEditorialImage(input: {
   relaxedQa?: boolean;
   referenceImagePath?: string;
   referenceVisualCue?: string;
+  relightToDaytime?: boolean;
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
     console.log('[AiImage] Omitiendo generación IA por política editorial (noticia sensible)');
@@ -885,7 +892,13 @@ export async function generateAiEditorialImage(input: {
         ? [
             {
               name: 'cloudflare-flux-2-ref',
-              run: () => tryCloudflareFlux2Reference(prompt, input.referenceImagePath!, aspectRatio),
+              run: () =>
+                tryCloudflareFlux2Reference(
+                  prompt,
+                  input.referenceImagePath!,
+                  aspectRatio,
+                  Boolean(input.relightToDaytime)
+                ),
             },
           ]
         : []),
