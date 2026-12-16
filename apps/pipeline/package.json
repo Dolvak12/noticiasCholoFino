@@ -18,6 +18,7 @@
     "dedup-covers": "tsx src/dedupCovers.ts",
     "community-pulse": "tsx src/publishCommunityPulse.ts",
     "flush-outbox": "tsx src/flushOutbox.ts",
+    "video-insights": "tsx src/fetchVideoInsights.ts",
     "healthcheck": "tsx src/checkHealth.ts",
     "ingest-cuenca": "tsx src/ingestCuencaMedia.ts",
     "reel": "tsx src/runReelUrl.ts",

@@ -86,6 +86,7 @@ import {
   countOverflowDispatchedFacebookTodayEc,
   countRegularDispatchedFacebookTodayEc,
   evaluateFacebookDailyCap,
+  evaluateVideoRenderFeasibility,
 } from './publish/outboxPolicy.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 
@@ -621,12 +622,68 @@ async function main() {
         continue;
       }
 
-      // 5. Ojos visuales libres de copyright + mapa OSM si aplica + tarjetas Web/Móvil/FB
-      const willNeedMultiScene =
-        process.env.FB_ENABLE_CAROUSEL === 'true' ||
-        (((args.withVideo && publishedCount === 0) ||
+      // 5. Gate previo de viabilidad de despacho video + Ojos visuales + tarjetas Web/Móvil/FB
+      const fbMaxRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
+      const fbMaxDaily =
+        fbMaxRaw === '0' ? 0 : Math.max(1, Number.parseInt(fbMaxRaw || '5', 10) || 5);
+      const fbOvfRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
+      const fbBreakingOverflowMax =
+        fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '4', 10) || 4);
+      const minFbGapMinutes = Math.max(
+        15,
+        Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '90', 10) || 90
+      );
+      const breakingMinGapMinutes = Math.max(
+        10,
+        Number.parseInt(process.env.FB_BREAKING_MIN_GAP_MINUTES || '30', 10) || 30
+      );
+      const rawViolenceGap = Number.parseInt(process.env.FB_VIOLENCE_MIN_GAP_MINUTES || '', 10);
+      const violenceMinGapMinutes = Math.max(0, Number.isFinite(rawViolenceGap) ? rawViolenceGap : 5);
+      const quietUntilHour = Math.max(
+        0,
+        Math.min(12, Number.parseInt(process.env.QUIET_UNTIL_HOUR || '6', 10) || 6)
+      );
+      const outboxSnapshot = loadOutbox(REPO_ROOT);
+      const fbCapAllowsVideo =
+        fbMaxDaily === 0 ||
+        evaluateFacebookDailyCap({
+          dispatchedToday: countRegularDispatchedFacebookTodayEc(outboxSnapshot),
+          fbMaxDaily,
+          breakingOverflowMax: fbBreakingOverflowMax,
+          breakingOverflowEligible: effectiveBreakingOverflow,
+          overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
+        }).allowed;
+      const videoCandidateRequested =
+        ((args.withVideo && publishedCount === 0) ||
           (forceViolenceVideo && videosGeneratedThisRun < 5)) &&
-          effectivePromoteToSocial);
+        effectivePromoteToSocial;
+      const videoFeasibility = evaluateVideoRenderFeasibility({
+        title: rewritten.title,
+        items: outboxSnapshot,
+        fbMaxDaily,
+        fbBreakingOverflowMax,
+        minFbGapMinutes,
+        breakingMinGapMinutes,
+        violenceMinGapMinutes,
+        quietUntilHour,
+        isBreaking: clusterIsBreaking,
+        breakingOverflowEligible: effectiveBreakingOverflow,
+        videoOnly: forceViolenceVideo,
+        strictViolenceCrime: forceViolenceVideo,
+        priorityScore: clusterPriorityScore,
+      });
+      const shouldRenderVideo =
+        videoCandidateRequested &&
+        (args.forceFb || args.deferSocial || fbCapAllowsVideo) &&
+        (args.forceFb || videoFeasibility.feasible);
+      if (videoCandidateRequested && (args.forceFb || args.deferSocial || fbCapAllowsVideo) && !shouldRenderVideo) {
+        console.log(
+          `[Video Pre-Gate] Omitiendo render MP4 de ${slug} (${videoFeasibility.reason}, espera~${videoFeasibility.estimatedWaitMinutes}m): se publicará como foto/carrusel para no desperdiciar render.`
+        );
+      }
+
+      const willNeedMultiScene =
+        process.env.FB_ENABLE_CAROUSEL === 'true' || shouldRenderVideo;
       const visuals = await resolveVisualsForArticle({
         slug,
         category: rewritten.category,
@@ -680,28 +737,8 @@ async function main() {
         }
       }
 
-      const fbMaxRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
-      const fbMaxDaily =
-        fbMaxRaw === '0' ? 0 : Math.max(1, Number.parseInt(fbMaxRaw || '5', 10) || 5);
-      const fbOvfRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
-      const fbBreakingOverflowMax =
-        fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '4', 10) || 4);
-      const outboxSnapshot = loadOutbox(REPO_ROOT);
-      const fbCapAllowsVideo =
-        fbMaxDaily === 0 ||
-        evaluateFacebookDailyCap({
-          dispatchedToday: countRegularDispatchedFacebookTodayEc(outboxSnapshot),
-          fbMaxDaily,
-          breakingOverflowMax: fbBreakingOverflowMax,
-          breakingOverflowEligible: effectiveBreakingOverflow,
-          overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
-        }).allowed;
       // 6. Video broadcast 9:16 para la nota principal de la corrida o alertas críticas de violencia en el Austro (siempre Video/Reel)
-      if (
-        ((args.withVideo && publishedCount === 0) || (forceViolenceVideo && videosGeneratedThisRun < 5)) &&
-        effectivePromoteToSocial &&
-        (args.forceFb || args.deferSocial || fbCapAllowsVideo)
-      ) {
+      if (shouldRenderVideo) {
         const activeVideoScript = resolveVideoScriptForRun(rewritten);
         try {
           const videoRes = await generateNewsVideo({
