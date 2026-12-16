@@ -28,6 +28,8 @@ export interface CuencaReferencePhoto {
   creditLabel: string;
   visualCue: string;
   isNightShot: boolean;
+  relightToDaytime: boolean;
+  isUserOwnPhoto: boolean;
   lat?: number;
   lon?: number;
 }
@@ -123,6 +125,54 @@ export const WILDCARD_BANK_TOPICS = new Set([
   'noticias',
 ]);
 
+const UMBRELLA_BANK_TOPICS: ReadonlySet<string> = new Set([
+  'movilidad',
+  'transporte',
+  'cultura',
+  'turismo',
+  'comercio',
+  'economia',
+  'politica',
+  'alcaldia',
+  'municipio',
+  'concejo',
+  'energia',
+  'emergencia',
+  'lluvia',
+  'centro',
+  'via',
+  'avenida',
+]);
+
+// Interior glass/windshield shots produce window-reflection artifacts in FLUX.2 spatial conditioning
+const NOISY_INTERIOR_REF_TOPICS: ReadonlySet<string> = new Set([
+  'ventana',
+  'ventanas',
+  'interior',
+  'pasamanos',
+  'asientos',
+  'cabina de conduccion',
+  'panel de control',
+  'cartel',
+  'publicidad',
+  'farmacia',
+]);
+
+function matchesTopicFlexible(haystack: string, keywordNorm: string): boolean {
+  if (!haystack || !keywordNorm) return false;
+  if (matchesTopicKeyword(haystack, keywordNorm)) return true;
+  const parts = keywordNorm.split(' ').filter(Boolean);
+  if (parts.length === 0 || parts.some((p) => p.length < 3)) return false;
+  const flexPattern = parts
+    .map((p) => {
+      const stem = p.length >= 5 ? p.replace(/(?:es|s)$/, '') : p;
+      const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return `${escaped}(?:es|s)?`;
+    })
+    .join('\\s+');
+  return new RegExp(`(?:^|[^a-z0-9])${flexPattern}(?:$|[^a-z0-9])`).test(haystack);
+}
+
 export function haversineDistanceKm(
   lat1: number,
   lon1: number,
@@ -207,9 +257,18 @@ function isNightBankEntry(entry: CuencaBankPhotoEntry): boolean {
   return false;
 }
 
-function buildVisualCueForEntry(entry: CuencaBankPhotoEntry): string {
+function isUserOwnBankEntry(entry: CuencaBankPhotoEntry): boolean {
+  return normalizeText(entry.creditLabel).includes('archivo propio');
+}
+
+function buildVisualCueForEntry(entry: CuencaBankPhotoEntry, relightToDaytime = false): string {
   const preset = LANDMARK_VISUAL_CUES[entry.id];
-  if (preset) return preset;
+  if (preset) {
+    if (relightToDaytime && entry.id === 'centro-historico') {
+      return 'Calle Larga colonial street corridor in Cuenca Centro Historico in bright natural Andean midday sunlight under clear daytime sky with warm heritage balconies';
+    }
+    return preset;
+  }
 
   const isNight = isNightBankEntry(entry);
   const topicsNorm = (entry.topics || []).map((t) => normalizeText(t));
@@ -230,9 +289,11 @@ function buildVisualCueForEntry(entry: CuencaBankPhotoEntry): string {
   }
 
   detailParts.push(
-    isNight
-      ? 'evening warm amber streetlamps on damp pavement in Cuenca'
-      : 'crisp natural Andean daylight and terracotta architecture'
+    relightToDaytime
+      ? 'bright natural Andean midday sunlight, clear daytime sky, crisp architectural shadows, warm Cuenca terracotta and colonial facades (transformed from nighttime reference into full daylight)'
+      : isNight
+        ? 'evening warm amber streetlamps on damp pavement in Cuenca'
+        : 'crisp natural Andean daylight and terracotta architecture'
   );
   return detailParts.join(', ');
 }
@@ -460,12 +521,18 @@ export function pickCuencaBankReferencePhoto(input: {
       const filePath = resolve(bankDir, entry.file);
       if (!existsSync(filePath)) return null;
 
+      let topicWeightSum = 0;
       let specificTopicHits = 0;
       for (const kw of entry.topics || []) {
         const kwNorm = normalizeText(kw);
         if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
-        if (matchesTopicKeyword(haystack, kwNorm)) {
+        if (matchesTopicFlexible(haystack, kwNorm)) {
           specificTopicHits += 1;
+          topicWeightSum += UMBRELLA_BANK_TOPICS.has(kwNorm)
+            ? 1.5
+            : kwNorm.includes(' ')
+              ? 5.0
+              : 3.5;
         }
       }
 
@@ -484,7 +551,21 @@ export function pickCuencaBankReferencePhoto(input: {
       if (specificTopicHits === 0 && gpsBonus === 0) return null;
 
       const isNightShot = isNightBankEntry(entry);
-      const lightingAdjustment = isNightStory ? (isNightShot ? 2 : -1.5) : isNightShot ? -4 : 2;
+      const isUserOwnPhoto = isUserOwnBankEntry(entry);
+      const hasNoisyInterior = (entry.topics || []).some((kw) =>
+        NOISY_INTERIOR_REF_TOPICS.has(normalizeText(kw))
+      );
+      const lightingAdjustment = isNightStory
+        ? isNightShot
+          ? 2
+          : -1.5
+        : !isNightShot
+          ? 2
+          : isUserOwnPhoto
+            ? hasNoisyInterior
+              ? -5
+              : -0.8
+            : -4;
       const recentlyUsedPenalty =
         input.excludeKeys?.has(`cuenca-bank:${entry.id}`) || input.excludeKeys?.has(entry.file)
           ? -0.25
@@ -495,20 +576,27 @@ export function pickCuencaBankReferencePhoto(input: {
         entry,
         filePath,
         isNightShot,
-        score: specificTopicHits * 2 + gpsBonus + lightingAdjustment + recentlyUsedPenalty + tieOffset,
+        isUserOwnPhoto,
+        score: topicWeightSum + gpsBonus + lightingAdjustment + recentlyUsedPenalty + tieOffset,
       };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x))
     .sort((a, b) => b.score - a.score);
 
-  if (scoredMatches.length > 0 && (isNightStory || !scoredMatches[0]!.isNightShot)) {
+  if (
+    scoredMatches.length > 0 &&
+    (isNightStory || !scoredMatches[0]!.isNightShot || scoredMatches[0]!.isUserOwnPhoto)
+  ) {
     const pick = scoredMatches[0]!;
+    const relightToDaytime = !isNightStory && pick.isNightShot;
     return {
       id: pick.entry.id,
       filePath: pick.filePath,
       creditLabel: pick.entry.creditLabel,
-      visualCue: buildVisualCueForEntry(pick.entry),
+      visualCue: buildVisualCueForEntry(pick.entry, relightToDaytime),
       isNightShot: pick.isNightShot,
+      relightToDaytime,
+      isUserOwnPhoto: pick.isUserOwnPhoto,
       ...(typeof pick.entry.lat === 'number' && typeof pick.entry.lon === 'number'
         ? { lat: pick.entry.lat, lon: pick.entry.lon }
         : {}),
@@ -542,8 +630,10 @@ export function pickCuencaBankReferencePhoto(input: {
     id: chosen.id,
     filePath: resolve(bankDir, chosen.file),
     creditLabel: chosen.creditLabel,
-    visualCue: buildVisualCueForEntry(chosen),
+    visualCue: buildVisualCueForEntry(chosen, false),
     isNightShot: isNightBankEntry(chosen),
+    relightToDaytime: false,
+    isUserOwnPhoto: isUserOwnBankEntry(chosen),
     ...(typeof chosen.lat === 'number' && typeof chosen.lon === 'number'
       ? { lat: chosen.lat, lon: chosen.lon }
       : {}),

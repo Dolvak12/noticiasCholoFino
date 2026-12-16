@@ -1265,6 +1265,7 @@ export async function resolveVisualsForArticle(input: {
       variantAngle: 'primary',
       referenceImagePath: cuencaRef?.filePath,
       referenceVisualCue: cuencaRef?.visualCue,
+      relightToDaytime: cuencaRef?.relightToDaytime,
     });
     if (aiRes.ok) {
       primaryPhotoPath = targetCover;
@@ -1294,6 +1295,7 @@ export async function resolveVisualsForArticle(input: {
       relaxedQa: true,
       referenceImagePath: cuencaRef?.filePath,
       referenceVisualCue: cuencaRef?.visualCue,
+      relightToDaytime: cuencaRef?.relightToDaytime,
     });
     if (aiPrimaryRetry.ok) {
       primaryPhotoPath = targetCover;
@@ -1379,6 +1381,7 @@ export async function resolveVisualsForArticle(input: {
       aspectRatio: '9:16',
       referenceImagePath: cuencaRef?.filePath,
       referenceVisualCue: cuencaRef?.visualCue,
+      relightToDaytime: cuencaRef?.relightToDaytime,
     });
     if (aiSec.ok) {
       secondaryPhotoPath = secTempPath;
@@ -1406,6 +1409,7 @@ export async function resolveVisualsForArticle(input: {
       aspectRatio: '9:16',
       referenceImagePath: cuencaRef?.filePath,
       referenceVisualCue: cuencaRef?.visualCue,
+      relightToDaytime: cuencaRef?.relightToDaytime,
     });
     if (aiTert.ok) {
       tertiaryPhotoPath = tertTempPath;
@@ -1634,6 +1638,7 @@ export async function resolveVisualsForArticle(input: {
       relaxedQa: true,
       referenceImagePath: cuencaRef?.filePath,
       referenceVisualCue: cuencaRef?.visualCue,
+      relightToDaytime: cuencaRef?.relightToDaytime,
     });
     if (aiRescue.ok) {
       primaryPhotoPath = targetCover;

@@ -3509,7 +3509,48 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           locationLabel: input.locationLabel || displayLocation,
           keyPoints: input.keyPoints,
         });
-        if (scenePhotos.length < 5) {
+        if (scenePhotos.length < 4) {
+          const step1Path = resolve(workDir, 'incident_diagram_step1.jpg');
+          const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
+          const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
+          await renderIncidentDiagramScene({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            zone: input.zone,
+            backgroundPhotoPath: editorialBackdropPhoto,
+            steps: storyboardSteps,
+            activeStep: 1,
+            outPath: step1Path,
+            fonts,
+          });
+          await renderIncidentDiagramScene({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            zone: input.zone,
+            backgroundPhotoPath: editorialBackdropPhoto,
+            steps: storyboardSteps,
+            activeStep: 2,
+            outPath: step2Path,
+            fonts,
+          });
+          await renderIncidentDiagramScene({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            zone: input.zone,
+            backgroundPhotoPath: editorialBackdropPhoto,
+            steps: storyboardSteps,
+            activeStep: 3,
+            outPath: step3Path,
+            fonts,
+          });
+          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, step1Path, step2Path, step3Path);
+        } else if (scenePhotos.length === 4) {
           const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
           const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
           await renderIncidentDiagramScene({
@@ -3631,6 +3672,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       outroDurationSec: outroDuration,
       bodyWordTimings: bodyWordTimings || undefined,
       mixedAudioPath,
+      closingQuestion: closingQuestionText,
       ...(existsSync(logoPath) ? { logoPath } : {}),
     });
 
