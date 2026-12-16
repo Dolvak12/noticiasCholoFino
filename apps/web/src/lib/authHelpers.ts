@@ -235,3 +235,22 @@ export function detectPwaBrowserContext(input: {
     browserFamily,
   };
 }
+
+export type PwaSheetTriggerAction = 'none' | 'prompt_native' | 'open_sheet';
+
+/**
+ * Evita NotAllowedError en Chrome: deferredInstallPrompt.prompt() solo se invoca tras gesto directo
+ * del usuario; si se abre automáticamente (ej. llegada con ?install_pwa=1), muestra el BottomSheet.
+ */
+export function resolvePwaSheetTriggerAction(input: {
+  fromUserGesture: boolean;
+  hasDeferredPrompt: boolean;
+  isBraveAndroid: boolean;
+  isStandalone: boolean;
+}): PwaSheetTriggerAction {
+  if (input.isStandalone) return 'none';
+  if (input.fromUserGesture && input.hasDeferredPrompt && !input.isBraveAndroid) {
+    return 'prompt_native';
+  }
+  return 'open_sheet';
+}
