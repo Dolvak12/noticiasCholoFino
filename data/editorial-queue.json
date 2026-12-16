@@ -1,6 +1,72 @@
 {
-  "updatedAt": "2026-12-16T18:37:44.196Z",
+  "updatedAt": "2026-12-16T18:50:28.692Z",
   "items": [
+    {
+      "item": {
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Niños y jóvenes de Paccha y Zhidmad brillaron en el Concierto Partituras Populares por la Navidad",
+        "link": "https://www.azuay.gob.ec/ninos-y-jovenes-de-paccha-y-zhidmad-brillaron-en-el-concierto-partituras-populares-por-la-navidad/",
+        "publishedAt": "2026-12-16T15:17:32.000Z",
+        "rawSummary": "Con talento, entusiasmo y orgullo por sus raíces, niñas, niños, adolescentes y jóvenes de las escuelas de bandas de pueblo […] La entrada Niños y jóvenes de Paccha y Zhidmad brillaron en el Concierto Partituras Populares por la Navidad se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261212-WA0656.jpg-1024x683.jpeg"
+      },
+      "queuedAt": "2026-12-16T18:50:27.302Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Monedas falsas de 1 dólar en Guayaquil, Quito y Cuenca: el sonido y las fallas que las delatan",
+        "link": "https://www.extra.ec/noticia/guayaquil/monedas-falsas-dolar-sonido-fallas-delatan-170946.html",
+        "publishedAt": "2026-12-16T11:00:00.000Z",
+        "rawSummary": "Seis de cada diez monedas falsas detectadas por el Banco Central son de un dólar. Una fuente asegura que venden más de cien falsas por 20 dólares",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/16/6b2249545752d.webp"
+      },
+      "queuedAt": "2026-12-16T18:50:28.218Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "ministerio-gobierno",
+        "sourceName": "Ministerio de Gobierno",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Ecuador",
+        "title": "Gobierno Nacional intensifica controles de precios en mercados para prevenir la especulación ante el Fenómeno de El Niño",
+        "link": "https://www.ministeriodegobierno.gob.ec/gobierno-nacional-intensifica-controles-de-precios-en-mercados-para-prevenir-la-especulacion-ante-el-fenomeno-de-el-nino/",
+        "publishedAt": "2026-12-16T18:01:13.000Z",
+        "rawSummary": "El Gobierno del presidente Daniel Noboa protege la economía de los ecuatorianos a través de controles de precios en mercados a escala nacional, con el objetivo de prevenir la especulación ante los efectos ocasionados por el Fenómeno de El Niño. El Ministerio de Gobierno, junto con las Intendencias de Policía, ha ejecutado más de 6.200 operativos de control de precios… Read more →",
+        "publisherLabel": "Ministerio de Gobierno"
+      },
+      "queuedAt": "2026-12-16T18:50:27.777Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "La Selección de Ecuador favorecida con el nuevo formato al Mundial 2030",
+        "link": "https://www.elcomercio.com/deportes/futbol/seleccion-ecuador-favorecida-formato-mundial2030/",
+        "publishedAt": "2026-12-16T17:00:06.000Z",
+        "rawSummary": "La Selección de Ecuador clasificó a cinco de los últimos ocho mundiales desde 1998.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-16T18:50:27.890Z",
+      "localScore": 0
+    },
     {
       "item": {
         "sourceId": "radar-asamblea-ecuador",
@@ -14,7 +80,7 @@
         "rawSummary": "Ecuador debate una reforma al COIP que propone hasta cinco años de prisión para quienes realicen actos de exhibicionismo sexual sin consentimiento.",
         "publisherLabel": "Nueva Mujer"
       },
-      "queuedAt": "2026-12-16T18:37:44.008Z",
+      "queuedAt": "2026-12-16T18:50:28.475Z",
       "localScore": 0
     },
     {
@@ -31,7 +97,23 @@
         "publisherLabel": "El Diario Ecuador",
         "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55514940781F151E18524246711410-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-16T18:37:44.192Z",
+      "queuedAt": "2026-12-16T18:50:28.680Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "radar-asamblea-ecuador",
+        "sourceName": "Prensa Latina",
+        "sourceType": "verified-media",
+        "defaultCategory": "politica",
+        "defaultZone": "Ecuador",
+        "title": "Legislativo de Ecuador blindado ante protesta de trabajadores",
+        "link": "https://www.prensa-latina.cu/2026/12/16/legislativo-de-ecuador-blindado-ante-protesta-de-trabajadores/",
+        "publishedAt": "2026-12-16T05:02:00.000Z",
+        "rawSummary": "Quito, 16 dic (Prensa Latina) La Asamblea Nacional de Ecuador permanece hoy blindada con un fuerte despliegue policial y militar, mientras trabajadores y dirigentes sindicales protestan contra un proy ...",
+        "publisherLabel": "Prensa Latina"
+      },
+      "queuedAt": "2026-12-16T18:50:28.174Z",
       "localScore": 0
     }
   ]

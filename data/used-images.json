@@ -1458,5 +1458,30 @@
     "key": "cuenca-bank:cuenca-20261211_193720",
     "usedAt": "2026-12-16T18:35:17.794Z",
     "dhash": "f331532121494919"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193718",
+    "usedAt": "2026-12-16T18:45:33.308Z",
+    "dhash": "90b0d072385a6a62"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193617",
+    "usedAt": "2026-12-16T18:45:33.308Z",
+    "dhash": "6303010183838383"
+  },
+  {
+    "key": "ai:2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai:primary-retry",
+    "usedAt": "2026-12-16T18:47:44.038Z",
+    "dhash": "6971706022212121"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261214-WA0288.jpg-768x432.jpeg",
+    "usedAt": "2026-12-16T18:49:40.923Z",
+    "dhash": "68606068a0099063"
+  },
+  {
+    "key": "pixabay:5736096",
+    "usedAt": "2026-12-16T18:49:40.923Z",
+    "dhash": "162d53d37f3b7317"
   }
 ]

@@ -2737,5 +2737,41 @@
     "publishedAt": "2026-12-16T10:01:00.000Z",
     "firstPublishedAt": "2026-12-16T18:37:43.913Z",
     "summary": "El Legislativo ecuatoriano y la Embajada de la Naturaleza suscribieron un acuerdo para llevar la agenda ambiental a foros internacionales."
+  },
+  {
+    "urlHash": "4ced58ee98d46c82",
+    "sourceUrl": "https://www.youtube.com/watch?v=k_3aoP7K1E8",
+    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "normalizedTitle": "Concejales mantienen cautela sobre el futuro de la Alcaldía tras anuncio de renuncia de Cristian",
+    "publishedAt": "2026-12-16T18:00:58+00:00",
+    "firstPublishedAt": "2026-12-16T18:44:55.509Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "7b1bba18e0db441b",
+    "sourceUrl": "https://www.youtube.com/watch?v=wXmNSfAy8Is",
+    "slug": "2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones",
+    "normalizedTitle": "SNGR denuncia falta de articulación con municipios azuayos ante inundaciones",
+    "publishedAt": "2026-12-16T17:42:21+00:00",
+    "firstPublishedAt": "2026-12-16T18:46:07.695Z",
+    "summary": "El coordinador zonal de Gestión de Riesgos advirtió sobre la falta de predisposición de mandos medios locales para atender las emergencias por lluvias en la provincia."
+  },
+  {
+    "urlHash": "d14e74ea519d6c92",
+    "sourceUrl": "https://www.salud.gob.ec/canal-unico-de-alertas-de-corrupcion/",
+    "slug": "2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai",
+    "normalizedTitle": "Ministerio de Salud activa Canal Único de Alertas de Corrupción en todo el país",
+    "publishedAt": "2026-12-16T16:23:42.000Z",
+    "firstPublishedAt": "2026-12-16T18:48:17.804Z",
+    "summary": "La MSP habilita una plataforma digital 24/7 para reportar presuntas irregularidades en el sistema de salud con total confidencialidad."
+  },
+  {
+    "urlHash": "ddc44cc343b50a79",
+    "sourceUrl": "https://www.azuay.gob.ec/prefectura-del-azuay-traslada-primera-estructura-metalica-para-habilitar-paso-peatonal-en-san-vicente/",
+    "slug": "2026-12-16-azuay-prefectura-instala-pasarela-metalica-provisional-en-san-vicente",
+    "normalizedTitle": "Azuay: Prefectura instala pasarela metálica provisional en San Vicente",
+    "publishedAt": "2026-12-16T15:37:47.000Z",
+    "firstPublishedAt": "2026-12-16T18:50:27.242Z",
+    "summary": "La prefecta Alexandra Quintanilla entregó el primer tramo de una pasarela de 36 m para restablecer la conectividad peatonal en San Vicente, con apertura prevista para el 30 de diciembre."
   }
 ]
