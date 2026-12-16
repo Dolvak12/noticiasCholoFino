@@ -1503,5 +1503,20 @@
     "key": "ai:2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino:primary-retry",
     "usedAt": "2026-12-16T19:20:50.441Z",
     "dhash": "5c3c7c7e56c7ef67"
+  },
+  {
+    "key": "ai:2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia:primary-retry",
+    "usedAt": "2026-12-16T20:16:27.093Z",
+    "dhash": "ccc4e2b339876672"
+  },
+  {
+    "key": "ai:2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027:primary-retry",
+    "usedAt": "2026-12-16T20:18:36.413Z",
+    "dhash": "e76f2923cead9d9e"
+  },
+  {
+    "key": "ai:2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s:primary-retry",
+    "usedAt": "2026-12-16T20:19:52.432Z",
+    "dhash": "1f370e7321131b0f"
   }
 ]

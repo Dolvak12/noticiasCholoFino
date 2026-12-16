@@ -2800,5 +2800,59 @@
     "publishedAt": "2026-12-16T18:01:13.000Z",
     "firstPublishedAt": "2026-12-16T19:21:20.705Z",
     "summary": "Operativos en 10 provincias buscan frenar la especulación en mercados y proteger el bolsillo de las familias ecuatorianas."
+  },
+  {
+    "urlHash": "aecd77c9b8d8f672",
+    "sourceUrl": "https://www.farmasol.gob.ec/2026/12/16/farmasol-requiere-arrendar-un-bien-inmueble-para-farmacia-ubicado-en-la-av-don-bosco-y-juan-de-sama-en-la-parroquia-yanuncay-del-canton-cuenca-provincia-del-azuay-duplicate-1/",
+    "slug": "2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia",
+    "normalizedTitle": "Azogues: Farmasol busca local de 72 m² para nueva farmacia",
+    "publishedAt": "2026-12-16T20:02:11.000Z",
+    "firstPublishedAt": "2026-12-16T20:17:27.597Z",
+    "summary": "Farmasol EP Cuenca ha publicado una convocatoria para arrendar un inmueble de al menos 72 m² en la intersección de Azuay y Benigno Malo, Azogues, con requisitos de buen estado, servicios básicos y seguridad."
+  },
+  {
+    "urlHash": "3e39ca1d37c87e0a",
+    "sourceUrl": "https://eluniverso.com/economia/finanzas-personales/debate-asamblea-proyecto-ley-alivio-financiero-iess-decimos-ecuador-nota/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Asambleístas coinciden en medidas de alivio financiero por El Niño, y discrepan por aportes al IESS sobre los décimos",
+    "publishedAt": "2026-12-16T19:43:56.000Z",
+    "firstPublishedAt": "2026-12-16T20:17:27.709Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2c8b5ee96d35af44",
+    "sourceUrl": "https://www.vistazo.com/deportes/2026-12-16-juan-carlos-pechon-leon-nuevo-entrenador-cuenca-juniors-HE11371547",
+    "slug": "2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027",
+    "normalizedTitle": "Cuenca Juniors nombra a Juan Carlos “Pechón” León como técnico 2027",
+    "publishedAt": "2026-12-16T06:17:00.000Z",
+    "firstPublishedAt": "2026-12-16T20:19:02.012Z",
+    "summary": "El club azuayo confirmó que Juan Carlos León dirigirá al equipo en la Serie B a partir de la segunda semana de enero, bajo un contrato de dos temporadas."
+  },
+  {
+    "urlHash": "84b7e3f53356789d",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/lluvias-fuertes-llegaran-varias-provincias-ecuador-durantel-16-17-diciembre/",
+    "slug": "2026-12-15-inamhi-pronostica-lluvias-leves-en-ecuador-y-cielo-despejado-en-cuenca-para-ho",
+    "normalizedTitle": "Lluvias fuertes llegarán a varias provincias de Ecuador durante la noche del 16 y la madrugada del 17 de diciembre",
+    "publishedAt": "2026-12-16T19:54:13.000Z",
+    "firstPublishedAt": "2026-12-16T20:19:02.640Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "837ad3e4b8fda1e8",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/evoluciona-embalse-mazar-este-diciembre-ecuador/",
+    "slug": "2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s",
+    "normalizedTitle": "Embalse Mazar a 2 127,91 msnm: descenso de 1,18 m y caudal al 64 m³/s",
+    "publishedAt": "2026-12-16T19:52:38.000Z",
+    "firstPublishedAt": "2026-12-16T20:20:26.377Z",
+    "summary": "El 16 de diciembre el nivel del embalse de Mazar bajó 1,18 m respecto al día anterior, mientras el caudal de ingreso aumentó 11 % en tres horas."
+  },
+  {
+    "urlHash": "f4e2eac350febd46",
+    "sourceUrl": "https://www.asambleanacional.gob.ec/es/noticia/121150-asamblea-culmina-el-primer-debate-de-proyecto-de-alivio",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Asamblea culmina el primer debate de proyecto de alivio financiero por El Niño",
+    "publishedAt": "2026-12-16T18:28:44.000Z",
+    "firstPublishedAt": "2026-12-16T20:20:26.581Z",
+    "isUpdate": true
   }
 ]

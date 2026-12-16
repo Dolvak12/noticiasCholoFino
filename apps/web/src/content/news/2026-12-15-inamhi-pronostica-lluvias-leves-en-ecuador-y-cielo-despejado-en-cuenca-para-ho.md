@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Clima
 publishedAt: 2026-12-15T08:12:00.000Z
+updatedAt: 2026-12-16T20:19:02.633Z
 author: Redacción Cholofino
 sourceName: elproductor.com / El Confidencial
 sourceUrl: https://www.elproductor.com/articulo/pronostico-del-tiempo-en-ecuador-para-hoy-martes-15-de-diciembre-de-2026
@@ -61,3 +62,7 @@ El pronóstico se basa en modelos satelitales y datos de estaciones locales. AEM
 ## Qué implica para la ciudadanía
 
 Los residentes de la costa y la Amazonía deben proteger cultivos y evitar desplazamientos en zonas propensas a inundaciones. En Cuenca, la claridad permite programar actividades al aire libre y facilita la circulación, aunque se sugiere revisar el clima en la tarde por posibles nubes.
+
+## Actualización · 15:19
+
+El INAMHI pronostica lluvias fuertes, moderadas y leves en varias provincias de Ecuador durante la noche del 16 y la madrugada del 17 de diciembre. (Fuente: [Diario El Comercio](https://www.elcomercio.com/actualidad/ecuador/lluvias-fuertes-llegaran-varias-provincias-ecuador-durantel-16-17-diciembre/))

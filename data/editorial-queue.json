@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T19:21:21.312Z",
+  "updatedAt": "2026-12-16T20:20:27.212Z",
   "items": [
     {
       "item": {
@@ -15,8 +15,41 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/16/6b2249545752d.webp"
       },
-      "queuedAt": "2026-12-16T19:21:21.080Z",
+      "queuedAt": "2026-12-16T20:20:26.897Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "El presidente Daniel Noboa recibió las cartas credenciales de tres nuevos embajadores en Ecuador",
+        "link": "https://eluniverso.com/politica/ejecutivo/el-presidente-daniel-noboa-recibio-las-cartas-credenciales-de-tres-nuevos-embajadores-en-ecuador-nota/",
+        "publishedAt": "2026-12-16T19:28:13.000Z",
+        "rawSummary": "El embajador Juan Vélez Uribe destacó el buen momento diplomático que atraviesan Ecuador y Colombia.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/55JVNy8JYKYLXlVZ1eRqq-8Nwq8=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JZXGGHFLRBG45NI6BSKLAOMJDI.jpg"
+      },
+      "queuedAt": "2026-12-16T20:20:26.472Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Corte Constitucional declara parcialmente inconstitucional acuerdo comercial entre Ecuador y Estados Unidos",
+        "link": "https://www.elcomercio.com/actualidad/politica/corte-constitucional-declara-parcialmente-inconstitucional-acuerdo-comercial-entre-ecuador-estados-unidos/",
+        "publishedAt": "2026-12-16T19:21:35.000Z",
+        "rawSummary": "La Corte Constitucional declaró incompatibles con la Constitución diez disposiciones del acuerdo comercial entre Ecuador y Estados Unidos y ordenó renegociarlas",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-16T20:20:26.505Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -31,7 +64,41 @@
         "rawSummary": "La Selección de Ecuador clasificó a cinco de los últimos ocho mundiales desde 1998.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-16T19:21:20.804Z",
+      "queuedAt": "2026-12-16T20:20:26.681Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Aucas oficializa la renovación de Norberto Araujo para la temporada 2027",
+        "link": "https://www.eldiario.ec/deportes/aucas-oficializa-la-renovacion-de-norberto-araujo-para-la-temporada-2027-16122026/",
+        "publishedAt": "2026-12-16T09:53:44.000Z",
+        "rawSummary": "Aucas oficializó la continuidad de Norberto Araujo para 2027, respaldo deportivo tras asegurar el tercer puesto de la LigaPro y el pase a Copa Libertadores.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55554940731F131918524246711017-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-16T20:20:27.080Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Iván Saquicela cuestiona el dictamen de la ONU y plantea cambios en la estructura judicial",
+        "link": "https://www.eldiario.ec/ecuador/ivan-saquicela-cuestiona-el-dictamen-de-la-onu-y-plantea-cambios-en-la-estructura-judicial-16122026/",
+        "publishedAt": "2026-12-16T09:35:00.000Z",
+        "rawSummary": "El ex presidente de la Corte Nacional de Justicia analizó el dictamen del Comité de Derechos Humanos de la ONU y los problemas de independencia judicial.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55554947741F171A18524246711016-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-16T20:20:27.116Z",
       "localScore": 0
     },
     {
@@ -47,24 +114,7 @@
         "rawSummary": "Ecuador debate una reforma al COIP que propone hasta cinco años de prisión para quienes realicen actos de exhibicionismo sexual sin consentimiento.",
         "publisherLabel": "Nueva Mujer"
       },
-      "queuedAt": "2026-12-16T19:21:21.209Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Clases en Ecuador: este es el plazo para que colegios particulares confirmen si terminan el año lectivo el 8 de enero de 2027",
-        "link": "https://www.eldiario.ec/ecuador/clases-en-ecuador-colegios-particulares-fin-ano-lectivo-16122026/",
-        "publishedAt": "2026-12-16T05:54:45.000Z",
-        "rawSummary": "El Ministerio de Educación dio plazo hasta el 21 de diciembre de 2026 para que escuelas y colegios particulares de Costa y Galápagos confirmen si terminan el año lectivo el 8 de enero de 2027, tras los ajustes aplicados a las clases en Ecuador por el fenómeno de El Niño.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55514940781F151E18524246711410-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-16T19:21:21.309Z",
+      "queuedAt": "2026-12-16T20:20:27.205Z",
       "localScore": 0
     }
   ]
