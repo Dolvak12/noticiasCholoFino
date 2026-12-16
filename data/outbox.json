@@ -1645,10 +1645,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute-story.jpg",
     "id": "2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-16T15:37:41.581Z",
-    "updatedAt": "2026-12-16T15:37:41.581Z"
+    "updatedAt": "2026-12-16T15:42:50.326Z",
+    "postId": "1182343521419929",
+    "videoUrl": "https://www.facebook.com/reel/1182343521419929/",
+    "commentId": "1182343521419929_2783991582017937"
   },
   {
     "slug": "2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos",

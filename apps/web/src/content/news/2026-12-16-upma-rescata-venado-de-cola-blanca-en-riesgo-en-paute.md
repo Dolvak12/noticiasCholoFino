@@ -30,7 +30,10 @@ factBox:
     value: Centro especializado de vida silvestre
 citizenImpact: Si avistan fauna silvestre en riesgo o en zonas urbanas, deben llamar al 911 para activar el protocolo de rescate. No intenten capturar al animal por cuenta propia, ya que pueden poner en riesgo su integridad y la de la especie.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1182343521419929/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute.mp4
+videoPublished: true
+fbPostId: "1182343521419929"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute.mp3
 tags:
   - cuenca
