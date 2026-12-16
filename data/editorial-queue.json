@@ -1,22 +1,6 @@
 {
-  "updatedAt": "2026-12-16T12:26:23.505Z",
+  "updatedAt": "2026-12-16T12:53:14.798Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "elEconomista.es on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La Guardia Civil investiga a dos ganaderos por la muerte de 253 ovejas tras hallar restos en avanzado estado de descomposición en Cuenca",
-        "link": "https://www.msn.com/es-es/noticias/otras/la-guardia-civil-investiga-a-dos-ganaderos-por-la-muerte-de-253-ovejas-tras-hallar-restos-en-avanzado-estado-de-descomposici%C3%B3n-en-cuenca/ar-AA2jFBsr",
-        "publishedAt": "2026-12-16T00:48:45.000Z",
-        "rawSummary": "La Guardia Civil de Cuenca, a través de la patrulla del Servicio de Protección de la Naturaleza de Cardenete, ha investigado a dos ganaderos responsables de una instalación como presuntos autores de u ...",
-        "publisherLabel": "elEconomista.es on MSN"
-      },
-      "queuedAt": "2026-12-16T12:26:20.881Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -31,7 +15,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-okei-DIC-16-512x1024.jpg"
       },
-      "queuedAt": "2026-12-16T12:26:21.674Z",
+      "queuedAt": "2026-12-16T12:53:13.790Z",
       "localScore": 2
     },
     {
@@ -48,7 +32,7 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/15/6b21fc61bf337.jpeg"
       },
-      "queuedAt": "2026-12-16T12:26:22.074Z",
+      "queuedAt": "2026-12-16T12:53:14.087Z",
       "localScore": 2
     },
     {
@@ -65,7 +49,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/ag4iIhUePEoPF6TfY0LcQ-ogq4E=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIDWB3AWUBBN7JQDYFLCQA2ZLY.jpg"
       },
-      "queuedAt": "2026-12-16T12:26:22.294Z",
+      "queuedAt": "2026-12-16T12:53:14.272Z",
       "localScore": 0
     },
     {
@@ -82,7 +66,7 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/04/15/69df84b0cc414.jpeg"
       },
-      "queuedAt": "2026-12-16T12:26:23.189Z",
+      "queuedAt": "2026-12-16T12:53:14.575Z",
       "localScore": 0
     },
     {
@@ -98,7 +82,7 @@
         "rawSummary": "El SNAI confirmó que Jorge Glas tiene tuberculosis y detalló que recibió 351 atenciones médicas entre noviembre de 2025 y diciembre de 2026",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-16T12:26:23.299Z",
+      "queuedAt": "2026-12-16T12:53:14.675Z",
       "localScore": 0
     },
     {
@@ -115,7 +99,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/5V5W7TLIRZFBTNLPCHRTYXRZPQ.png?auth=143a47ae1105665f29230e387280745f62c1114281f0420ba311fd6add4a2d45&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-16T12:26:23.481Z",
+      "queuedAt": "2026-12-16T12:53:14.775Z",
       "localScore": 0
     }
   ]
