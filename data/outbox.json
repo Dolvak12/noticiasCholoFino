@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de/",
-    "mode": "photo",
-    "title": "Fenómeno de El Niño en Ecuador: cifra de fallecidos asciende a 60 y hay más de 225 mil afectados",
-    "caption": "🚨 60 fallecidos y más de 225 mil afectados deja el fenómeno de El Niño en Ecuador según el último reporte oficial de Gestión de Riesgos. 🌧️ Las provincias de Guayas, Los Ríos, Esmeraldas, Manabí y El Oro concentran el mayor impacto con daños en viviendas, centros de salud y 87 kilómetros de carreteras. 🚧 ¿Qué medidas preventivas se deben reforzar urgentemente en tu comunidad frente a la crecida de los ríos?",
-    "tags": [
-      "ecuador",
-      "fenomeno del nino",
-      "clima",
-      "gestion de riesgos",
-      "lluvias"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario Extra Ecuador",
-    "priorityScore": 11,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de-story.jpg",
-    "id": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-13T03:13:11.081Z",
-    "updatedAt": "2026-12-13T15:29:19.313Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
     "articleUrl": "https://cholofino.com/noticias/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci/",
     "mode": "video",
@@ -1736,5 +1708,32 @@
     "createdAt": "2026-12-16T00:53:26.495Z",
     "updatedAt": "2026-12-16T01:56:14.505Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v/",
+    "mode": "photo",
+    "title": "Documentos revelan fallas en equipos del Hospital José Carrasco Arteaga tras visita de Morillo",
+    "caption": "🏥 Problemas pendientes en el Hospital José Carrasco Arteaga. Según Unsión TV, documentos internos revelan fallas en equipos de anestesia que obligaron a suspender una cirugía. 📄 Además, hay cuestionamientos técnicos sobre un listado de repuestos médicos. La presidenta del IESS, Nataly Morillo, visitó la institución y fijó plazos de mejora hasta 2027, pero los problemas operativos siguen activos. ¿Crees que se están cumpliendo los compromisos de mejora en la salud pública de Cuenca?",
+    "tags": [
+      "cuenca",
+      "iees",
+      "salud",
+      "hjca",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v-story.jpg",
+    "id": "2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T02:16:55.995Z",
+    "updatedAt": "2026-12-16T02:16:55.995Z"
   }
 ]

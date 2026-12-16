@@ -1,38 +1,4 @@
 {
-  "updatedAt": "2026-12-16T01:55:56.302Z",
-  "items": [
-    {
-      "item": {
-        "sourceId": "radar-asamblea-ecuador",
-        "sourceName": "ABC Color",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Ecuador",
-        "title": "Ecuador debate penas más duras para el crimen organizado y más leves para militares",
-        "link": "https://www.abc.com.py/internacionales/2026/12/15/ecuador-debate-penas-mas-duras-para-el-crimen-organizado-y-mas-leves-para-militares/",
-        "publishedAt": "2026-12-15T17:45:00.000Z",
-        "rawSummary": "Guayaquil (Ecuador), 15 dic (EFE).- La Asamblea Nacional (Parlamento) de Ecuador retomó este martes el debate de una polémica reforma al código penal que plantea aumentar las penas para ciertos delito ...",
-        "publisherLabel": "ABC Color"
-      },
-      "queuedAt": "2026-12-16T01:55:55.930Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "salud-ecuador",
-        "sourceName": "Ministerio de Salud Pública",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Gobierno Nacional fortalece la respuesta integral frente al VIH y las coinfecciones a través del II Congreso Nacional",
-        "link": "https://www.salud.gob.ec/gobierno-nacional-fortalece-la-respuesta-integral-frente-al-vih-y-las-coinfecciones-a-traves-del-ii-congreso-nacional/",
-        "publishedAt": "2026-12-15T17:14:43.000Z",
-        "rawSummary": "El Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), fortalece las acciones de prevención, vigilancia epidemiológica, diagnóstico oportuno y atención integral de las personas que viven con VIH. En este marco, se desarrolla el Segundo Congreso Nacional de VIH: “La coinfección, una nueva mirada al VIH”, un espacio científico y de articulación interinstitucional que promoverá el intercambio de… Read more →",
-        "publisherLabel": "Ministerio de Salud Pública",
-        "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-09.48.34-1024x771.jpeg"
-      },
-      "queuedAt": "2026-12-16T01:55:56.001Z",
-      "localScore": 0
-    }
-  ]
+  "updatedAt": "2026-12-16T02:22:27.010Z",
+  "items": []
 }

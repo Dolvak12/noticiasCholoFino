@@ -2211,5 +2211,32 @@
     "publishedAt": "2026-12-15T19:05:08.000Z",
     "firstPublishedAt": "2026-12-16T01:55:55.895Z",
     "summary": "El Ministerio de Salud Pública ha publicado su Plan Estratégico Institucional 2025-2029, estableciendo metas y prioridades para la salud en Ecuador."
+  },
+  {
+    "urlHash": "d7508429584c25f8",
+    "sourceUrl": "https://www.youtube.com/watch?v=rgzUm9yxCZk",
+    "slug": "2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v",
+    "normalizedTitle": "Documentos revelan fallas en equipos del Hospital José Carrasco Arteaga tras visita de Morillo",
+    "publishedAt": "2026-12-16T01:46:18+00:00",
+    "firstPublishedAt": "2026-12-16T02:16:55.997Z",
+    "summary": "Según Unsión TV, informes internos del HJCA muestran problemas técnicos pendientes en anestesia y repuestos, pese a los compromisos asumidos hasta 2027."
+  },
+  {
+    "urlHash": "026059ed32851ca4",
+    "sourceUrl": "https://unsion.tv/noticias/alertan-sobre-tapas-de-alcantarillas-danadas-en-el-centro-de-cuenca/",
+    "slug": "2026-12-15-tapas-de-alcantarilla-danadas-en-luis-cordero-y-lamar-cuenca",
+    "normalizedTitle": "Tapas de alcantarilla dañadas en Luis Cordero y Lamar, Cuenca",
+    "publishedAt": "2026-12-15T10:55:52.000Z",
+    "firstPublishedAt": "2026-12-16T02:19:02.294Z",
+    "summary": "Denuncia ciudadana alerta sobre daños en tapas de desagües que ponen en riesgo a peatones en el centro de Cuenca."
+  },
+  {
+    "urlHash": "d1360690c6fab7fe",
+    "sourceUrl": "https://www.elproductor.com/articulo/pronostico-del-tiempo-en-ecuador-para-hoy-martes-15-de-diciembre-de-2026",
+    "slug": "2026-12-15-inamhi-pronostica-lluvias-leves-en-ecuador-y-cielo-despejado-en-cuenca-para-ho",
+    "normalizedTitle": "INAMHI pronostica lluvias leves en Ecuador y cielo despejado en Cuenca para hoy",
+    "publishedAt": "2026-12-15T08:12:00.000Z",
+    "firstPublishedAt": "2026-12-16T02:22:26.891Z",
+    "summary": "El Instituto Nacional de Meteorología e Hidrología indica precipitaciones leves a moderadas en varias regiones, mientras que Cuenca disfrutará de cielos claros durante la mayor parte del día."
   }
 ]

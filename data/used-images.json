@@ -1128,5 +1128,25 @@
     "key": "https://www.salud.gob.ec/wp-content/uploads/2026/12/PEI-2025_2029.jpeg",
     "usedAt": "2026-12-16T01:55:30.027Z",
     "dhash": "1c7c5c5173753161"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_192230",
+    "usedAt": "2026-12-16T02:15:59.478Z",
+    "dhash": "2beb6989053243c3"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_201923",
+    "usedAt": "2026-12-16T02:18:35.737Z",
+    "dhash": "0e8f85840913138f"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_194817",
+    "usedAt": "2026-12-16T02:21:59.484Z",
+    "dhash": "b47c8c2c2e7a4ece"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_194437",
+    "usedAt": "2026-12-16T02:21:59.484Z",
+    "dhash": "5e5a7a684b031839"
   }
 ]
