@@ -1697,8 +1697,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T03:15:17.625Z",
-    "updatedAt": "2026-12-16T03:19:09.325Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-16T04:24:10.081Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
@@ -1725,6 +1725,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T04:23:04.702Z",
-    "updatedAt": "2026-12-16T04:23:04.702Z"
+    "updatedAt": "2026-12-16T04:24:10.311Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
