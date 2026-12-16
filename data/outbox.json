@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej/",
-    "mode": "photo",
-    "title": "Marisol Peñaloza es reelecta como vicealcaldesa de Cuenca en sesión del Concejo Cantonal",
-    "caption": "🏛️ Marisol Peñaloza fue reelecta como vicealcaldesa de Cuenca con 13 votos a favor en el Concejo Cantonal. La decisión se tomó durante una sesión extraordinaria realizada este 14 de mayo de 2025. 📊 Con esta designación, las autoridades locales completan la mitad del periodo administrativo actual enfocado en el desarrollo cantonal. ¿Cómo evalúa la gestión del Concejo Cantonal en estos dos años?",
-    "tags": [
-      "cuenca",
-      "concejo cantonal",
-      "marisol peñaloza",
-      "cristian zamora",
-      "ecuador"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio (Cuenca)",
-    "priorityScore": 13,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej-story.jpg",
-    "id": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
-    "status": "failed",
-    "attempts": 2,
-    "createdAt": "2026-12-13T14:30:28.977Z",
-    "updatedAt": "2026-12-13T14:34:36.831Z",
-    "lastError": "retracted-stale-2025-story"
-  },
-  {
     "slug": "2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec",
     "articleUrl": "https://cholofino.com/noticias/2026-12-13-debate-constitucional-y-laboral-por-propuesta-de-aportes-al-iess-sobre-los-dec/",
     "mode": "photo",
@@ -1724,5 +1696,31 @@
     "attempts": 0,
     "createdAt": "2026-12-16T07:42:30.773Z",
     "updatedAt": "2026-12-16T07:42:30.773Z"
+  },
+  {
+    "slug": "2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej/",
+    "mode": "photo",
+    "title": "En Loja: Aumento de pasaje urbano enfrenta cuestionamientos y exigencias de mejoras",
+    "caption": "🚌 Debate en Loja: Analizan subir el pasaje urbano de 30 a 36 centavos en medio de pedidos ciudadanos de mejoras en el servicio.\n\n📋 Transportistas defienden el incremento por el alza en los costos de operación y combustible, mientras dirigentes barriales reclaman mayor socialización.\n\n⏱️ La Comisión de Tránsito tiene un plazo de ocho días para emitir el texto final que irá a votación definitiva en el Cabildo.\n\n¿Consideras que el ajuste tarifario debe aplicarse únicamente si se renuevan todas las unidades?",
+    "tags": [
+      "loja",
+      "transporte",
+      "ecuador",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario Crónica (Región Sur) / Noticias de Loja – Ecuador",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej-story.jpg",
+    "id": "2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T08:48:28.201Z",
+    "updatedAt": "2026-12-16T08:48:28.201Z"
   }
 ]
