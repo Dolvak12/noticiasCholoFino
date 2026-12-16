@@ -1654,7 +1654,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T13:25:01.716Z",
-    "updatedAt": "2026-12-16T13:25:01.716Z"
+    "updatedAt": "2026-12-16T13:30:55.618Z",
+    "lastError": "cooldown-local-34.2m"
   },
   {
     "slug": "2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev",
@@ -1681,7 +1682,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T13:28:08.692Z",
-    "updatedAt": "2026-12-16T13:28:08.692Z"
+    "updatedAt": "2026-12-16T13:30:55.832Z",
+    "lastError": "cooldown-local-34.2m"
   },
   {
     "slug": "2026-12-16-equipo-tecnico-queda-atrapado-en-el-sector-tres-marias-de-la-parroquia-molletu",
@@ -1708,6 +1710,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T13:29:48.588Z",
-    "updatedAt": "2026-12-16T13:29:48.588Z"
+    "updatedAt": "2026-12-16T13:30:55.783Z",
+    "lastError": "cooldown-local-34.2m"
   }
 ]
