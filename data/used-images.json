@@ -1098,5 +1098,20 @@
     "key": "cuenca-bank:cuenca-20261211_190612",
     "usedAt": "2026-12-16T00:18:24.704Z",
     "dhash": "674f0fd59d4f2f5e"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_191330",
+    "usedAt": "2026-12-16T00:52:57.972Z",
+    "dhash": "de9e0e6c1d1c1c1c"
+  },
+  {
+    "key": "https://www.centrosur.gob.ec/wp-content/uploads/2026/12/Captura-de-pantalla-2026-12-15-085423.png",
+    "usedAt": "2026-12-16T00:55:00.590Z",
+    "dhash": "0021529293a3b2a6"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_192117",
+    "usedAt": "2026-12-16T00:56:25.498Z",
+    "dhash": "c7c6070616440e07"
   }
 ]

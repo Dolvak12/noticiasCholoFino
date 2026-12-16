@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T00:18:52.578Z",
+  "updatedAt": "2026-12-16T00:56:51.500Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "La Diócesis de Loja anunció que para el inicio de 2027 prepara una jornada de peregrinación en el Santuario de El Cisne, con el propósito de que los devotos reciban la bendición de la imagen de la Virgen de El Cisne, conocida cariñosamente como ‘La Churonita’. La actividad se desarrollará el viernes 1 de enero... La entrada El Cisne prepara una peregrinación para recibir el 2027 junto a ‘La Churonita’ se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-16T00:18:51.808Z",
+      "queuedAt": "2026-12-16T00:56:50.975Z",
       "localScore": 2
     },
     {
@@ -30,7 +30,7 @@
         "rawSummary": "Ante los problemas de inseguridad, moradores de los sectores comprendidos entre El Barrial Blanco, La Colina, Tú Eres Pedro y la avenida Turuhuayco protagonizaron la noche del lunes 14 de diciembre una marcha para exigir acciones a las autoridades y advertir a quienes intenten cometer actos delictivos. La movilización contó con una importante participación ciudadana.... La entrada Vecinos de Barrial Blanco y sectores aledaños exigen acciones contra la delincuencia se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-16T00:18:51.892Z",
+      "queuedAt": "2026-12-16T00:56:51.001Z",
       "localScore": 2
     },
     {
@@ -47,7 +47,7 @@
         "publisherLabel": "Latido Morlaco (Cuenca)",
         "imageUrl": "https://latidomorlaco.com/wp-content/uploads/2026/12/img_8686-e1797346476273.jpg"
       },
-      "queuedAt": "2026-12-16T00:18:51.927Z",
+      "queuedAt": "2026-12-16T00:56:51.074Z",
       "localScore": 2
     },
     {
@@ -63,8 +63,25 @@
         "rawSummary": "Hay quienes celebran como un avance que una ordenanza permita el uso de pirotecnia solamente hasta las diez de la noche. Y no puede evitarse la pregunta: ¿en serio eso es lo mejor que pudieron imaginar quienes tienen la responsabilidad de legislar y gobernar? ¿Acaso los enfermos sufren únicamente después de las diez de la […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-16T00:18:52.004Z",
+      "queuedAt": "2026-12-16T00:56:51.109Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "ministerio-produccion",
+        "sourceName": "Ministerio de Producción y Comercio Exterior",
+        "sourceType": "official",
+        "defaultCategory": "negocios",
+        "defaultZone": "Ecuador",
+        "title": "Con el Gobierno del presidente Daniel Noboa las exportaciones ecuatorianas crecieron 11,5% entre enero y octubre de 2026",
+        "link": "https://www.produccion.gob.ec/con-el-gobierno-del-presidente-daniel-noboa-las-exportaciones-ecuatorianas-crecieron-115-entre-enero-y-octubre-de-2026/",
+        "publishedAt": "2026-12-15T20:22:47.000Z",
+        "rawSummary": "En el marco de la gestión del Gobierno Nacional para fortalecer la competitividad y ampliar la presencia del Ecuador en los mercados internacionales, las exportaciones totales alcanzaron USD 34.024,4 millones entre enero y octubre de 2026, lo que representa un crecimiento del 11,5% frente al mismo período de 2025. Por su parte, las exportaciones no petroleras sumaron USD 25.602,9 millones,… Read more →",
+        "publisherLabel": "Ministerio de Producción y Comercio Exterior",
+        "imageUrl": "https://www.produccion.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-4.05.34-PM-1-1.jpeg"
+      },
+      "queuedAt": "2026-12-16T00:56:50.874Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -80,7 +97,7 @@
         "publisherLabel": "Ministerio de Salud Pública",
         "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/PEI-2025_2029.jpeg"
       },
-      "queuedAt": "2026-12-16T00:18:51.778Z",
+      "queuedAt": "2026-12-16T00:56:50.898Z",
       "localScore": 0
     },
     {
@@ -97,23 +114,7 @@
         "publisherLabel": "Ministerio de Salud Pública",
         "imageUrl": "https://www.salud.gob.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-09.48.34-1024x771.jpeg"
       },
-      "queuedAt": "2026-12-16T00:18:52.280Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "radar-asamblea-ecuador",
-        "sourceName": "Prensa Latina",
-        "sourceType": "verified-media",
-        "defaultCategory": "politica",
-        "defaultZone": "Ecuador",
-        "title": "Reforma penal en Ecuador genera críticas por riesgos a derechos",
-        "link": "https://www.prensa-latina.cu/2026/12/15/reforma-penal-en-ecuador-genera-criticas-por-riesgos-a-derechos/",
-        "publishedAt": "2026-12-15T10:43:00.000Z",
-        "rawSummary": "Quito, 15 dic (Prensa Latina) El debate de una reforma al código penal de Ecuador quedó suspendido hoy en la Asamblea Nacional, mientras organizaciones de derechos humanos y legisladores de oposición ...",
-        "publisherLabel": "Prensa Latina"
-      },
-      "queuedAt": "2026-12-16T00:18:52.310Z",
+      "queuedAt": "2026-12-16T00:56:51.299Z",
       "localScore": 0
     }
   ]

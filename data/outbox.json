@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en/",
-    "mode": "photo",
-    "title": "Deportivo Cuenca lidera el hexagonal del descenso y asegura su permanencia en la LigaPro 2026",
-    "caption": "⚽ Deportivo Cuenca cerró como líder del hexagonal del descenso de la LigaPro 2026 con 54 puntos tras igualar ante Mushuc Runa. 📉 En la parte baja de la tabla, Delfín y Manta perdieron la categoría y jugarán en la Serie B en 2027, mientras que Orense aseguró la permanencia. ¿Cómo califica el rendimiento del equipo morlaco durante esta temporada?",
-    "tags": [
-      "deportivo cuenca",
-      "ligapro 2026",
-      "futbol ecuatoriano",
-      "cuenca",
-      "azuay"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Cuenca",
-    "sourceName": "Diario Extra Ecuador",
-    "priorityScore": 10,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en-story.jpg",
-    "id": "2026-12-12-deportivo-cuenca-lidera-el-hexagonal-del-descenso-y-asegura-su-permanencia-en",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-13T01:49:56.059Z",
-    "updatedAt": "2026-12-13T14:34:37.132Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de",
     "articleUrl": "https://cholofino.com/noticias/2026-12-13-fenomeno-de-el-nino-en-ecuador-cifra-de-fallecidos-asciende-a-60-y-hay-mas-de/",
     "mode": "photo",
@@ -1737,5 +1709,31 @@
     "createdAt": "2026-12-16T00:15:04.926Z",
     "updatedAt": "2026-12-16T00:19:43.180Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra/",
+    "mode": "photo",
+    "title": "Benalcázar interesa a varios clubes, confirma presidente del Deportivo Ibarra",
+    "caption": "⚽ Movimientos en el fútbol ecuatoriano: el presidente del Deportivo Ibarra confirmó que Cristian Benalcázar interesa a varios clubes. 📢 Además, Edison Preciado asume la dirección técnica de la sub-13 de D. Cuenca. 🏆 Estas decisiones buscan fortalecer las plantillas y la cantera. ¿Qué opinas de estos cambios en el balompie nacional?",
+    "tags": [
+      "cuenca",
+      "deportes",
+      "futbol",
+      "deportivo ibarra"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 15,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra-story.jpg",
+    "id": "2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T00:53:26.495Z",
+    "updatedAt": "2026-12-16T00:53:26.495Z"
   }
 ]
