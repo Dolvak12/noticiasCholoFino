@@ -2854,5 +2854,69 @@
     "publishedAt": "2026-12-16T18:28:44.000Z",
     "firstPublishedAt": "2026-12-16T20:20:26.581Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "c95aa0aee605c3bd",
+    "sourceUrl": "https://unsion.tv/noticias/juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-presupuesto-prorrogado/",
+    "slug": "2026-12-15-juan-cristobal-lloret-asumira-la-alcaldia-de-cuenca-con-un-presupuesto-prorrog",
+    "normalizedTitle": "Juan Cristóbal Lloret asumirá la Alcaldía de Cuenca con presupuesto prorrogado",
+    "publishedAt": "2026-12-16T20:31:06.000Z",
+    "firstPublishedAt": "2026-12-16T21:13:50.478Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f1639edd0140fe97",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/que-falta-asamblea-para-decidir-decimos-aportaran-iess/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "¿Qué falta en la Asamblea para decidir si los décimos aportarán al IESS?",
+    "publishedAt": "2026-12-16T20:09:14.000Z",
+    "firstPublishedAt": "2026-12-16T21:13:56.981Z",
+    "summary": "La propuesta de aportes al IESS sobre los décimos volverá a la Comisión de Desarrollo Económico tras el primer debate.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6fd2c1a8fa106947",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/lluvias-fuertes-se-mantendran-en-localidades-de-14-provincias-entre-la-noche-de-este-miercoles-y-la-madrugada-del-jueves-17-de-diciembre-nota/",
+    "slug": "2026-12-15-inamhi-pronostica-lluvias-leves-en-ecuador-y-cielo-despejado-en-cuenca-para-ho",
+    "normalizedTitle": "Lluvias fuertes se mantendrán en localidades de 14 provincias entre la noche de este miércoles y la madrugada del jueves, 17 de diciembre",
+    "publishedAt": "2026-12-16T20:27:51.000Z",
+    "firstPublishedAt": "2026-12-16T21:15:49.704Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "df74e684d3e4658c",
+    "sourceUrl": "https://www.larazon.es/actualidad/asamblea-nacional-teon-firman-acuerdo-bilateral-impulsar-derechos-naturaleza-foros-parlamentarios-internacionales_202612166b22ee86182d56027db2ff36.html",
+    "slug": "2026-12-16-asamblea-nacional-firma-alianza-con-teon-para-promover-derechos-de-la-naturale",
+    "normalizedTitle": "La Asamblea Nacional de Ecuador y TEON firman acuerdo bilateral para impulsar los derechos de la naturaleza en foros parlamentarios internacionales",
+    "publishedAt": "2026-12-16T13:03:00.000Z",
+    "firstPublishedAt": "2026-12-16T21:17:25.399Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bd752dc51ec7ff49",
+    "sourceUrl": "https://www.msn.com/es-es/dinero/general/ecuador-busca-llevar-los-derechos-de-la-naturaleza-a-los-parlamentos-de-todo-el-mundo/ar-AA2jIaVK",
+    "slug": "2026-12-16-asamblea-nacional-firma-alianza-con-teon-para-promover-derechos-de-la-naturale",
+    "normalizedTitle": "Ecuador busca llevar los derechos de la naturaleza a los parlamentos de todo el mundo",
+    "publishedAt": "2026-12-16T11:17:12.000Z",
+    "firstPublishedAt": "2026-12-16T21:17:25.484Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0a05e57f881d4f7b",
+    "sourceUrl": "https://www.eldiario.ec/deportes/aucas-oficializa-la-renovacion-de-norberto-araujo-para-la-temporada-2027-16122026/",
+    "slug": "2026-12-16-aucas-oficializa-la-renovacion-de-norberto-araujo-para-2027",
+    "normalizedTitle": "Aucas oficializa la renovación de Norberto Araujo para 2027",
+    "publishedAt": "2026-12-16T09:53:44.000Z",
+    "firstPublishedAt": "2026-12-16T21:18:51.892Z",
+    "summary": "El club de la LigaPro confirmó que el técnico Norberto Araujo seguirá al mando en 2027, tras lograr el tercer puesto y la clasificación a la Copa Libertadores."
+  },
+  {
+    "urlHash": "56aca561a27843c5",
+    "sourceUrl": "https://www.laestrella.com.pa/vida-y-cultura/planeta/asamblea-nacional-de-ecuador-y-teon-se-alian-para-promover-los-derechos-de-la-naturaleza-PO28043815",
+    "slug": "2026-12-16-asamblea-nacional-firma-alianza-con-teon-para-promover-derechos-de-la-naturale",
+    "normalizedTitle": "Asamblea Nacional de Ecuador y TEON se alían para promover los derechos de la naturaleza",
+    "publishedAt": "2026-12-16T07:33:00.000Z",
+    "firstPublishedAt": "2026-12-16T21:18:52.800Z",
+    "isUpdate": true
   }
 ]

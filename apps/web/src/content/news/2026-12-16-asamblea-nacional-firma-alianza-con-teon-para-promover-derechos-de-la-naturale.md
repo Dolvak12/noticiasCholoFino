@@ -7,6 +7,7 @@ category: politica
 zone: Ecuador
 badge: Ambiental
 publishedAt: 2026-12-16T10:01:00.000Z
+updatedAt: 2026-12-16T21:18:52.792Z
 author: Redacción Cholofino
 sourceName: Notimérica / Yahoo Noticias en Español
 sourceUrl: https://www.notimerica.com/economia/noticia-asamblea-nacional-teon-impulsan-derechos-naturaleza-internacionalmente-20261216180125.html
@@ -61,3 +62,7 @@ La alianza pone el foco en la bioeconomía y la inversión sostenible, buscando 
 ## Qué implica para la ciudadanía
 
 Para la ciudadanía, este acuerdo abre la puerta a que el patrimonio natural y cultural ecuatoriano sea una fuente de oportunidades económicas. La iniciativa 'Casa Ecuador' busca que las comunidades que protegen ecosistemas participen del valor que estos generan, fomentando un modelo de desarrollo que no dependa exclusivamente de la extracción.
+
+## Actualización · 16:18
+
+TEON es una institución internacional fundada en 2023 que busca representar a la naturaleza de manera descentralizada y promover su reconocimiento como sujeto de derecho internacional. (Fuente: [La Estrella de Panamá](https://www.laestrella.com.pa/vida-y-cultura/planeta/asamblea-nacional-de-ecuador-y-teon-se-alian-para-promover-los-derechos-de-la-naturaleza-PO28043815))
