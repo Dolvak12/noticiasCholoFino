@@ -1,141 +1,6 @@
 {
-  "updatedAt": "2026-12-16T13:30:01.973Z",
+  "updatedAt": "2026-12-16T14:02:35.373Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Avianca duplicará sus frecuencias entre Quito y Cuenca desde enero",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/16/avianca-quito-cuenca-frecuencias-aumentan/",
-        "publishedAt": "2026-12-16T12:49:08.000Z",
-        "rawSummary": "Avianca duplicará su operación entre Quito y Cuenca a partir del 1 de enero de 2027. La aerolínea pasará de 14 a 28 frecuencias semanales, es decir, de un promedio de dos a cuatro diarias, informó el Ministerio de Infraestructura y Tecnología (MIT) en un comunicado difundido el 15 de diciembre de 2026. A este... La entrada Avianca duplicará sus frecuencias entre Quito y Cuenca desde enero se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-16T13:29:48.703Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-16T13:23:15.917Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
-      },
-      "queuedAt": "2026-12-16T13:29:48.802Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-16T13:23:15.761Z",
-        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
-      },
-      "queuedAt": "2026-12-16T13:29:48.897Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-16T13:23:15.761Z",
-        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
-      },
-      "queuedAt": "2026-12-16T13:29:48.980Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-16T13:23:14.273Z",
-        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
-      },
-      "queuedAt": "2026-12-16T13:29:49.011Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
-        "publishedAt": "2026-12-16T13:23:14.273Z",
-        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
-      },
-      "queuedAt": "2026-12-16T13:29:49.096Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
-        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
-        "publishedAt": "2026-12-16T13:23:12.732Z",
-        "rawSummary": "Cultura",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
-      },
-      "queuedAt": "2026-12-16T13:29:49.184Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
-        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-16T13:23:11.234Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
-      },
-      "queuedAt": "2026-12-16T13:29:49.273Z",
-      "localScore": 2
-    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -150,7 +15,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-okei-DIC-16-512x1024.jpg"
       },
-      "queuedAt": "2026-12-16T13:30:00.892Z",
+      "queuedAt": "2026-12-16T14:02:33.794Z",
       "localScore": 2
     },
     {
@@ -167,8 +32,25 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/15/6b21fc61bf337.jpeg"
       },
-      "queuedAt": "2026-12-16T13:30:01.278Z",
+      "queuedAt": "2026-12-16T14:02:34.184Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "¿Ocho selecciones de Conmebol en el Mundial 2030? Esto se anunció",
+        "link": "https://www.extra.ec/noticia/deportes/mundial-2030-necesita-ecuador-aprovechar-ocho-cupos-sudamerica-170978.html",
+        "publishedAt": "2026-12-16T12:59:11.000Z",
+        "rawSummary": "La Conmebol tendrá seis boletos directos y dos opciones de repesca para el Mundial 2030 que se disputará en seis países. ¿Le conviene a la Selección de Ecuador?",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/files/fp/uploads/2026/12/16/6b228a8205ee6.r_d.1208-744-0.jpeg"
+      },
+      "queuedAt": "2026-12-16T14:02:34.481Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -184,7 +66,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/ag4iIhUePEoPF6TfY0LcQ-ogq4E=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIDWB3AWUBBN7JQDYFLCQA2ZLY.jpg"
       },
-      "queuedAt": "2026-12-16T13:30:01.483Z",
+      "queuedAt": "2026-12-16T14:02:34.691Z",
       "localScore": 0
     },
     {
@@ -201,7 +83,7 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/04/15/69df84b0cc414.jpeg"
       },
-      "queuedAt": "2026-12-16T13:30:01.973Z",
+      "queuedAt": "2026-12-16T14:02:35.279Z",
       "localScore": 0
     }
   ]

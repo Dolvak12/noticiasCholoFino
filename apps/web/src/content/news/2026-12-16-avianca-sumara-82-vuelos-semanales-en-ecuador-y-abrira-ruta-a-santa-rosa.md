@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Transporte
 publishedAt: 2026-12-16T04:19:58.000Z
+updatedAt: 2026-12-16T13:59:08.681Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/comunidad/ecuador/avianca-incorporara-82-vuelos-semanales-en-ecuador-y-abrira-una-ruta-hacia-santa-rosa-nota/
@@ -60,3 +61,7 @@ Los permisos para operar la nueva ruta a Santa Rosa y la ampliación de Cuenca-G
 Para los viajeros en Cuenca, la duplicación de vuelos hacia Quito significa mayor flexibilidad en horarios y posiblemente una mayor competencia que podría influir en los precios de los pasajes.
 
 La nueva ruta a Santa Rosa beneficiará a los residentes de El Oro y a los turistas que buscan destinos alternativos, reduciendo tiempos de viaje terrestre y ofreciendo una opción aérea directa desde la capital.
+
+## Actualización · 08:59
+
+La aerolínea pasará de 14 a 28 frecuencias semanales, lo que representa un promedio de dos a cuatro vuelos diarios desde el 1 de enero de 2027, según el comunicado difundido por el MIT el 15 de diciembre de 2026. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/16/avianca-quito-cuenca-frecuencias-aumentan/))

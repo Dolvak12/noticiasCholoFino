@@ -1303,5 +1303,45 @@
     "key": "commons:File:El Cajas visto desde el restaurante \"Mestizo\".jpg",
     "usedAt": "2026-12-16T13:29:20.818Z",
     "dhash": "f1f047570f0e4e8e"
+  },
+  {
+    "key": "ai:2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac",
+    "usedAt": "2026-12-16T13:50:44.573Z",
+    "dhash": "f9f367e7e7c7d757"
+  },
+  {
+    "key": "ai:2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac:tert",
+    "usedAt": "2026-12-16T13:50:44.573Z",
+    "dhash": "07172b8363abcc44"
+  },
+  {
+    "key": "commons:File:Central Street (105313443).jpeg",
+    "usedAt": "2026-12-16T13:50:44.573Z",
+    "dhash": "8c8e424616070717"
+  },
+  {
+    "key": "https://www.cuenca.gob.ec/sites/default/files/noticias/LtAEX-i4.jpg",
+    "usedAt": "2026-12-16T13:57:27.590Z",
+    "dhash": "0c46e4dbf337332d"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_192236",
+    "usedAt": "2026-12-16T13:57:27.590Z",
+    "dhash": "2e363670f9f5eeee"
+  },
+  {
+    "key": "https://www.cuenca.gob.ec/sites/default/files/noticias/PrGmMTKO.jpg",
+    "usedAt": "2026-12-16T14:01:59.822Z",
+    "dhash": "0f0f07cfa7270e0f"
+  },
+  {
+    "key": "pixabay:2558717",
+    "usedAt": "2026-12-16T14:01:59.822Z",
+    "dhash": "6decd7f17132344c"
+  },
+  {
+    "key": "pixabay:2020638",
+    "usedAt": "2026-12-16T14:01:59.822Z",
+    "dhash": "0b17330b0b6b0913"
   }
 ]
