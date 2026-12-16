@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci/",
-    "mode": "video",
-    "title": "Vías de Azuay registran cierres parciales y deslizamientos por las precipitaciones",
-    "caption": "🚧 Lluvias intensas complican la circulación vehicular en las vías Cuenca-Molleturo-Naranjal y Cuenca-Girón-Pasaje con deslizamientos y caída de rocas 🌧️. En el sector El Cáñaro, la vía registra cierres constantes por la inestabilidad de los taludes mientras avanzan los trabajos de limpieza 🚜. Las autoridades preparan un contrato por 57 millones de dólares para intervenir 41 puntos críticos en la ruta hacia El Oro a partir de enero 🛣️. ¿Qué medidas de precaución toma al viajar por estas rutas durante la época invernal?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "vias",
-      "clima",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 16,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci-story.jpg",
-    "id": "2026-12-13-vias-de-azuay-registran-cierres-parciales-y-deslizamientos-por-las-precipitaci",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-13T11:14:17.146Z",
-    "updatedAt": "2026-12-13T11:18:35.953Z",
-    "postId": "2145248826355570",
-    "videoUrl": "https://www.facebook.com/reel/2145248826355570/",
-    "commentId": "2145248826355570_1166367796150307",
-    "storyId": "1183543597974803"
-  },
-  {
     "slug": "2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene",
     "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene/",
     "mode": "video",
@@ -1736,5 +1703,32 @@
     "createdAt": "2026-12-16T02:16:55.995Z",
     "updatedAt": "2026-12-16T03:08:46.784Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027/",
+    "mode": "photo",
+    "title": "UEFA cierra puerta a amistosos de Ecuador con rivales europeos en marzo 2027",
+    "caption": "🚫 La UEFA cerró la puerta a los amistosos en marzo de 2027. 🇪🇨 Ecuador no podrá enfrentar a selecciones europeas como Italia en esa fecha FIFA. 📅 El calendario europeo está lleno con la Liga de Naciones y las Eliminatorias a la Eurocopa. ¿Qué rival debería buscar la FEF para mantener el nivel de la Tri?",
+    "tags": [
+      "ecuador",
+      "uefa",
+      "futbol",
+      "eliminatorias",
+      "italia"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Ecuador",
+    "sourceName": "StudioFútbol Ecuador",
+    "priorityScore": 9,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027-story.jpg",
+    "id": "2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T03:15:17.625Z",
+    "updatedAt": "2026-12-16T03:15:17.625Z"
   }
 ]

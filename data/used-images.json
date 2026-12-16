@@ -1148,5 +1148,10 @@
     "key": "cuenca-bank:cuenca-20261211_194437",
     "usedAt": "2026-12-16T02:21:59.484Z",
     "dhash": "5e5a7a684b031839"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_200214",
+    "usedAt": "2026-12-16T03:14:39.213Z",
+    "dhash": "83c7070ca79f1f3f"
   }
 ]
