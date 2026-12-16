@@ -1676,10 +1676,10 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-implementa-nana-digital-para-simular-cambios-en-el-transito-y-transport-story.jpg",
     "id": "2026-12-16-cuenca-implementa-nana-digital-para-simular-cambios-en-el-transito-y-transport",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-16T14:02:33.095Z",
-    "updatedAt": "2026-12-16T14:32:51.601Z",
-    "lastError": "cooldown-local-1.2m"
+    "updatedAt": "2026-12-16T14:48:06.787Z",
+    "lastError": "video-missing-strict-no-photo-fallback"
   },
   {
     "slug": "2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno",
