@@ -32,7 +32,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri-map.webp
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+facebookVideoUrl: https://www.facebook.com/reel/1654222302563735/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri.mp4
+videoPublished: true
+fbPostId: "1654222302563735"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri.mp3
 tags:
   - cuenca

@@ -1642,10 +1642,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri-story.jpg",
     "id": "2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-16T17:50:07.586Z",
-    "updatedAt": "2026-12-16T17:50:07.586Z"
+    "updatedAt": "2026-12-16T17:56:38.030Z",
+    "postId": "1654222302563735",
+    "videoUrl": "https://www.facebook.com/reel/1654222302563735/",
+    "commentId": "1654222302563735_3897103760456965"
   },
   {
     "slug": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
