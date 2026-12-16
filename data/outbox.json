@@ -1010,7 +1010,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:13:27.599Z",
-    "updatedAt": "2026-12-15T23:54:00.870Z",
+    "updatedAt": "2026-12-16T00:19:43.893Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1038,7 +1038,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-15T23:54:01.016Z",
+    "updatedAt": "2026-12-16T00:19:44.675Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1185,7 +1185,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-15T23:54:00.822Z",
+    "updatedAt": "2026-12-16T00:19:43.692Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1270,7 +1270,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-15T23:54:00.747Z",
+    "updatedAt": "2026-12-16T00:19:43.588Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1297,7 +1297,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-15T23:54:00.967Z",
+    "updatedAt": "2026-12-16T00:19:44.487Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1324,7 +1324,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-15T23:54:00.919Z",
+    "updatedAt": "2026-12-16T00:19:44.289Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1351,7 +1351,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-15T23:54:00.691Z",
+    "updatedAt": "2026-12-16T00:19:44.173Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1379,7 +1379,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:12:30.789Z",
-    "updatedAt": "2026-12-15T23:54:00.153Z",
+    "updatedAt": "2026-12-16T00:19:40.994Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1410,7 +1410,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:21:21.999Z",
-    "updatedAt": "2026-12-15T23:53:19.482Z",
+    "updatedAt": "2026-12-16T00:19:07.498Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1436,7 +1436,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-15T23:54:00.467Z",
+    "updatedAt": "2026-12-16T00:19:42.475Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1463,7 +1463,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-15T23:54:00.096Z",
+    "updatedAt": "2026-12-16T00:19:40.786Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1490,7 +1490,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-15T23:54:00.413Z",
+    "updatedAt": "2026-12-16T00:19:42.272Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1517,7 +1517,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-15T23:54:00.576Z",
+    "updatedAt": "2026-12-16T00:19:42.975Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1570,7 +1570,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:20:09.988Z",
-    "updatedAt": "2026-12-15T23:54:00.335Z",
+    "updatedAt": "2026-12-16T00:19:42.072Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1598,7 +1598,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:21:36.691Z",
-    "updatedAt": "2026-12-15T23:54:00.626Z",
+    "updatedAt": "2026-12-16T00:19:43.376Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1625,7 +1625,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:49:09.675Z",
-    "updatedAt": "2026-12-15T23:53:59.977Z",
+    "updatedAt": "2026-12-16T00:19:07.693Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1653,7 +1653,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:50:48.498Z",
-    "updatedAt": "2026-12-15T23:54:00.522Z",
+    "updatedAt": "2026-12-16T00:19:42.681Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1681,7 +1681,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:53:02.422Z",
-    "updatedAt": "2026-12-15T23:54:00.248Z",
+    "updatedAt": "2026-12-16T00:19:41.473Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1708,7 +1708,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:13:08.310Z",
-    "updatedAt": "2026-12-16T00:13:08.310Z"
+    "updatedAt": "2026-12-16T00:19:40.480Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-15-registro-de-la-propiedad-cuenca-cierra-recepcion-de-tramites-el-23-de-diciembr",
@@ -1734,6 +1735,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:15:04.926Z",
-    "updatedAt": "2026-12-16T00:15:04.926Z"
+    "updatedAt": "2026-12-16T00:19:43.180Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
