@@ -2610,5 +2610,41 @@
     "publishedAt": "2026-12-16T15:00:34.000Z",
     "firstPublishedAt": "2026-12-16T15:42:00.885Z",
     "summary": "El Servicio de Rentas Internas detendrá la recaudación y trámites vehiculares del 1 al 7 de enero de 2027 por procesos de actualización anual del sistema."
+  },
+  {
+    "urlHash": "5d5ab96fd1a34dba",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/16/nueva-jornada-adopcion-mascotas-parque-paraiso/",
+    "slug": "2026-12-16-cuenca-parque-el-paraiso-sera-sede-de-una-nueva-jornada-de-adopcion-de-mascota",
+    "normalizedTitle": "Cuenca: Parque El Paraíso será sede de una nueva jornada de adopción de mascotas este domingo",
+    "publishedAt": "2026-12-16T14:56:51.000Z",
+    "firstPublishedAt": "2026-12-16T16:48:20.031Z",
+    "summary": "La Fundación Rescate Animal Cuenca y la Comisión de Gestión Ambiental organizan una jornada de adopción para buscar hogares responsables para perros rescatados."
+  },
+  {
+    "urlHash": "5dabd594b629788d",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/sri-anuncia-suspension-temporal-pagos-y-tramites-vehiculares-ecuador/",
+    "slug": "2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera",
+    "normalizedTitle": "SRI anuncia suspensión temporal de pagos y trámites vehiculares en Ecuador",
+    "publishedAt": "2026-12-16T15:54:12.000Z",
+    "firstPublishedAt": "2026-12-16T16:48:26.709Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8116257533c831e0",
+    "sourceUrl": "https://www.extra.ec/noticia/deportes/mundial-2030-necesita-ecuador-aprovechar-ocho-cupos-sudamerica-170978.html",
+    "slug": "2026-12-16-mundial-2030-asi-se-repartiran-los-cupos-para-las-selecciones-de-la-conmebol",
+    "normalizedTitle": "Mundial 2030: Así se repartirán los cupos para las selecciones de la Conmebol",
+    "publishedAt": "2026-12-16T12:59:11.000Z",
+    "firstPublishedAt": "2026-12-16T16:50:43.272Z",
+    "summary": "La FIFA definió el formato de clasificación para la Copa del Mundo 2030, otorgando seis plazas directas y dos de repesca para Sudamérica, con tres países ya clasificados."
+  },
+  {
+    "urlHash": "b8ed76213bc6edd2",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/lluvias-en-ecuador-hoy-16-diciembre-tormentas-cuatro-provincias-hora-16122026/",
+    "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
+    "normalizedTitle": "Lluvias en Ecuador hoy, 16 de diciembre: tormentas intensas golpearán a cuatro provincias; a qué hora inician",
+    "publishedAt": "2026-12-16T04:47:09.000Z",
+    "firstPublishedAt": "2026-12-16T16:50:44.586Z",
+    "isUpdate": true
   }
 ]

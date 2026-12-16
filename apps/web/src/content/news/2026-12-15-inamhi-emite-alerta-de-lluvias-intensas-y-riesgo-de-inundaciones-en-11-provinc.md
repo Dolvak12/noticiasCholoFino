@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Clima
 publishedAt: 2026-12-15T22:41:02.000Z
+updatedAt: 2026-12-16T16:50:44.576Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador / Vistazo
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/15/nueva-alerta-por-lluvias-y-tormentas-en-ecuador-estas-son-las-provincias-en-riesgo-de-inundaciones/
@@ -60,3 +61,7 @@ Las provincias en riesgo son Esmeraldas, Santo Domingo de los Tsáchilas, Manab�
 ## Qué implica para la ciudadanía
 
 Los residentes deben revisar el estado de sus techos y sistemas de drenaje, evitar transitar por vías inundadas y seguir las indicaciones de los gobiernos locales. En caso de emergencias, se recomienda contactar a los servicios de protección civil y mantenerse alerta a los boletines oficiales.
+
+## Actualización · 11:50
+
+El INAMHI emitió una alerta de corto plazo específica para este miércoles 16 de diciembre, la cual detalla el horario exacto de las precipitaciones y los cantones que se encuentran en riesgo. (Fuente: [El Diario Ecuador](https://www.eldiario.ec/ecuador/lluvias-en-ecuador-hoy-16-diciembre-tormentas-cuatro-provincias-hora-16122026/))
