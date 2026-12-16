@@ -29,7 +29,10 @@ factBox:
 citizenImpact: Los ciudadanos deben revisar detalladamente sus planillas físicas y digitales, conservar los comprobantes de pagos anteriores para realizar comparaciones y mantenerse atentos a los canales oficiales del Municipio de Cuenca.
 youtubeVideoId: LIS1XOOA7UY
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1711128850387163/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac.mp4
+videoPublished: true
+fbPostId: "1711128850387163"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac.mp3
 tags:
   - cuenca

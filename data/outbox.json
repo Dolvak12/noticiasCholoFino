@@ -1647,10 +1647,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac-story.jpg",
     "id": "2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-16T13:56:30.913Z",
-    "updatedAt": "2026-12-16T13:56:30.913Z"
+    "updatedAt": "2026-12-16T14:04:03.380Z",
+    "postId": "1711128850387163",
+    "videoUrl": "https://www.facebook.com/reel/1711128850387163/",
+    "commentId": "1711128850387163_1876223636907249"
   },
   {
     "slug": "2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag",
