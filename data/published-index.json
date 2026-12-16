@@ -2275,5 +2275,41 @@
     "publishedAt": "2026-12-16T00:51:13.000Z",
     "firstPublishedAt": "2026-12-16T04:23:04.704Z",
     "summary": "El mediocampista ecuatoriano, mundialista con la Tri, se une al club crema para disputar la Liga 1 y la Copa Libertadores de la próxima temporada."
+  },
+  {
+    "urlHash": "6df3b0cd4cca18c0",
+    "sourceUrl": "https://unsion.tv/noticias/moradores-del-norte-de-cuenca-marchan-contra-la-inseguridad/",
+    "slug": "2026-12-15-marcha-nocturna-en-el-norte-de-cuenca-exige-acciones-contra-la-inseguridad",
+    "normalizedTitle": "Moradores del norte de Cuenca marchan contra la inseguridad",
+    "publishedAt": "2026-12-16T04:49:07.000Z",
+    "firstPublishedAt": "2026-12-16T05:16:04.479Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "39a85c383d6eafe1",
+    "sourceUrl": "https://unsion.tv/noticias/caso-rosa-argudo-investigan-el-origen-de-sus-recursos-y-la-defensa-responde/",
+    "slug": "2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d",
+    "normalizedTitle": "Caso Rosa Argudo: investigan el origen de sus recursos y la defensa responde",
+    "publishedAt": "2026-12-16T04:49:08.000Z",
+    "firstPublishedAt": "2026-12-16T05:16:05.152Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6aaec7cc0a58ea73",
+    "sourceUrl": "https://unsion.tv/noticias/tras-visita-de-morillo-documentos-revelan-problemas-pendientes-en-el-hjca/",
+    "slug": "2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v",
+    "normalizedTitle": "Tras visita de Morillo, documentos revelan problemas pendientes en el HJCA",
+    "publishedAt": "2026-12-16T04:49:10.000Z",
+    "firstPublishedAt": "2026-12-16T05:16:32.731Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "36ea4c80a2d0064a",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/avianca-incorporara-82-vuelos-semanales-en-ecuador-y-abrira-una-ruta-hacia-santa-rosa-nota/",
+    "slug": "2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa",
+    "normalizedTitle": "Avianca sumará 82 vuelos semanales en Ecuador y abrirá ruta a Santa Rosa",
+    "publishedAt": "2026-12-16T04:19:58.000Z",
+    "firstPublishedAt": "2026-12-16T05:17:46.709Z",
+    "summary": "El MIT confirmó la ampliación de frecuencias en rutas nacionales, con un aumento significativo en Quito-Cuenca y la inauguración de un nuevo destino en El Oro."
   }
 ]
