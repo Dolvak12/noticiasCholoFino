@@ -1072,11 +1072,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa-story.jpg",
     "id": "2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T05:17:46.707Z",
-    "updatedAt": "2026-12-16T16:51:46.676Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-16T17:22:10.377Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion",
