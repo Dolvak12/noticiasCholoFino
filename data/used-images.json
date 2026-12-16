@@ -1358,5 +1358,45 @@
     "key": "commons:File:Plaza de San Sebastián, Cuenca Ecuador 01.JPG",
     "usedAt": "2026-12-16T14:29:27.580Z",
     "dhash": "921b703114103131"
+  },
+  {
+    "key": "ai:2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute:primary-retry",
+    "usedAt": "2026-12-16T15:27:41.375Z",
+    "dhash": "363b73970d1c3a18"
+  },
+  {
+    "key": "ai:2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute:sec",
+    "usedAt": "2026-12-16T15:27:41.375Z",
+    "dhash": "0069312a1a7a7104"
+  },
+  {
+    "key": "commons:File:Rio Santa Barbara, Gualaceo.jpg",
+    "usedAt": "2026-12-16T15:27:41.375Z",
+    "dhash": "2a928e6c0c4e8686"
+  },
+  {
+    "key": "ai:2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos:primary-retry",
+    "usedAt": "2026-12-16T15:39:46.932Z",
+    "dhash": "4143c144c94d4d73"
+  },
+  {
+    "key": "ai:2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera:primary-retry",
+    "usedAt": "2026-12-16T15:41:26.859Z",
+    "dhash": "6be3c3b3fbf3b3b3"
+  },
+  {
+    "key": "pixabay:2703051",
+    "usedAt": "2026-12-16T15:41:26.859Z",
+    "dhash": "6e1e30b874ecc4d0"
+  },
+  {
+    "key": "pixabay:849821",
+    "usedAt": "2026-12-16T15:41:26.859Z",
+    "dhash": "1f0f858d8c848337"
+  },
+  {
+    "key": "pixabay:1730939",
+    "usedAt": "2026-12-16T15:41:26.859Z",
+    "dhash": "0f1f1f332a0f1e1c"
   }
 ]

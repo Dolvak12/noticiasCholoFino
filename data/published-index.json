@@ -2574,5 +2574,41 @@
     "publishedAt": "2026-12-16T10:00:00.000Z",
     "firstPublishedAt": "2026-12-16T14:29:59.925Z",
     "summary": "Conozca las direcciones, teléfonos y ubicaciones de las oficinas de atención en la matriz El Arenal, agencia El Vergel y agencia Centro."
+  },
+  {
+    "urlHash": "ebf565df9b363f7a",
+    "sourceUrl": "https://www.azuay.gob.ec/tras-los-trabajos-de-la-prefectura-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-portete/",
+    "slug": "2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port",
+    "normalizedTitle": "Tras los trabajos de la Prefectura, inicia el asfaltado de la antigua vía Cuenca – Girón – Pasaje en Victoria del Portete",
+    "publishedAt": "2026-12-16T15:06:21.000Z",
+    "firstPublishedAt": "2026-12-16T15:25:13.271Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "14c7b14872a96919",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/16/rescatan-venado-cola-blanca-cabo-paute/",
+    "slug": "2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute",
+    "normalizedTitle": "UPMA rescata venado de cola blanca en riesgo en Paute",
+    "publishedAt": "2026-12-16T14:33:47.000Z",
+    "firstPublishedAt": "2026-12-16T15:37:41.591Z",
+    "summary": "Policía de Protección del Ambiente salvó a un ejemplar de Odocoileus virginianus en la parroquia El Cabo tras alerta ciudadana."
+  },
+  {
+    "urlHash": "61a0962e17ed5af5",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/16/motos-autos-retenidos-operativo-machangara-cuenca/",
+    "slug": "2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos",
+    "normalizedTitle": "Cuenca: Operativo de seguridad en Machángara deja 14 vehículos retenidos",
+    "publishedAt": "2026-12-16T14:01:07.000Z",
+    "firstPublishedAt": "2026-12-16T15:40:19.677Z",
+    "summary": "Un control interinstitucional en el kilómetro 12.5 de la Panamericana Norte resultó en la revisión de un centenar de automotores y la retención de 14 vehículos por diversas irregularidades."
+  },
+  {
+    "urlHash": "05e55fd7278f286d",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/16/duspenden-servicios-impuesto-vehiculares-sri-cuenca/",
+    "slug": "2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera",
+    "normalizedTitle": "SRI suspende servicios de impuestos vehiculares en Ecuador durante la primera semana de enero",
+    "publishedAt": "2026-12-16T15:00:34.000Z",
+    "firstPublishedAt": "2026-12-16T15:42:00.885Z",
+    "summary": "El Servicio de Rentas Internas detendrá la recaudación y trámites vehiculares del 1 al 7 de enero de 2027 por procesos de actualización anual del sistema."
   }
 ]
