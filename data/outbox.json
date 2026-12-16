@@ -1648,7 +1648,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T21:27:35.793Z",
-    "updatedAt": "2026-12-16T21:27:35.793Z"
+    "updatedAt": "2026-12-16T21:33:26.290Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre",
@@ -1673,6 +1674,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T21:31:34.801Z",
-    "updatedAt": "2026-12-16T21:31:34.801Z"
+    "updatedAt": "2026-12-16T21:33:27.884Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
