@@ -1621,7 +1621,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T22:27:28.485Z",
-    "updatedAt": "2026-12-16T22:27:28.485Z"
+    "updatedAt": "2026-12-16T22:31:42.226Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez",
@@ -1647,7 +1648,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T22:28:47.477Z",
-    "updatedAt": "2026-12-16T22:28:47.477Z"
+    "updatedAt": "2026-12-16T22:31:42.130Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje",
@@ -1671,6 +1673,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T22:30:36.598Z",
-    "updatedAt": "2026-12-16T22:30:36.598Z"
+    "updatedAt": "2026-12-16T22:31:42.580Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
