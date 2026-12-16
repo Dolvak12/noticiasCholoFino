@@ -979,11 +979,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz-story.jpg",
     "id": "2026-12-15-el-mesias-de-handel-llega-a-cuenca-en-una-reinterpretacion-sinfonica-y-de-danz",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-15T14:36:24.509Z",
-    "updatedAt": "2026-12-16T02:23:15.949Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T02:38:28.788Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-15-inundaciones-y-danos-estructurales-deja-el-desbordamiento-de-rios-en-echeandia",
@@ -1129,7 +1129,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T18:39:45.968Z",
-    "updatedAt": "2026-12-16T02:23:15.512Z",
+    "updatedAt": "2026-12-16T02:38:28.496Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1214,7 +1214,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:51:36.102Z",
-    "updatedAt": "2026-12-16T02:23:15.484Z",
+    "updatedAt": "2026-12-16T02:38:28.415Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1241,7 +1241,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T19:52:57.478Z",
-    "updatedAt": "2026-12-16T02:23:15.901Z",
+    "updatedAt": "2026-12-16T02:38:28.787Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1268,7 +1268,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:11:51.103Z",
-    "updatedAt": "2026-12-16T02:23:15.839Z",
+    "updatedAt": "2026-12-16T02:38:28.738Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1295,7 +1295,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T20:13:46.004Z",
-    "updatedAt": "2026-12-16T02:23:15.750Z",
+    "updatedAt": "2026-12-16T02:38:28.685Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1323,7 +1323,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:12:30.789Z",
-    "updatedAt": "2026-12-16T02:22:42.674Z",
+    "updatedAt": "2026-12-16T02:38:27.904Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1354,7 +1354,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:21:21.999Z",
-    "updatedAt": "2026-12-16T02:22:42.289Z",
+    "updatedAt": "2026-12-16T02:38:27.481Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1380,7 +1380,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-16T02:22:42.834Z",
+    "updatedAt": "2026-12-16T02:38:28.165Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1407,7 +1407,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-16T02:22:42.611Z",
+    "updatedAt": "2026-12-16T02:38:27.808Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1434,7 +1434,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-16T02:22:42.788Z",
+    "updatedAt": "2026-12-16T02:38:28.106Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1461,7 +1461,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-16T02:23:15.404Z",
+    "updatedAt": "2026-12-16T02:38:28.363Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1514,7 +1514,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:20:09.988Z",
-    "updatedAt": "2026-12-16T02:22:42.738Z",
+    "updatedAt": "2026-12-16T02:38:28.055Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1542,7 +1542,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:21:36.691Z",
-    "updatedAt": "2026-12-16T02:23:15.704Z",
+    "updatedAt": "2026-12-16T02:38:28.627Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1569,7 +1569,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:49:09.675Z",
-    "updatedAt": "2026-12-16T02:22:42.483Z",
+    "updatedAt": "2026-12-16T02:38:27.592Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1597,7 +1597,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:50:48.498Z",
-    "updatedAt": "2026-12-16T02:23:15.349Z",
+    "updatedAt": "2026-12-16T02:38:28.270Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1625,7 +1625,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-15T23:53:02.422Z",
-    "updatedAt": "2026-12-16T02:22:42.701Z",
+    "updatedAt": "2026-12-16T02:38:27.982Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1652,7 +1652,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:13:08.310Z",
-    "updatedAt": "2026-12-16T02:22:42.580Z",
+    "updatedAt": "2026-12-16T02:38:27.688Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1679,7 +1679,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:15:04.926Z",
-    "updatedAt": "2026-12-16T02:23:15.585Z",
+    "updatedAt": "2026-12-16T02:38:28.569Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1706,7 +1706,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:53:26.495Z",
-    "updatedAt": "2026-12-16T02:23:15.453Z",
+    "updatedAt": "2026-12-16T02:38:28.317Z",
     "lastError": "fb-daily-cap-9/5"
   },
   {
@@ -1734,7 +1734,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T02:16:55.995Z",
-    "updatedAt": "2026-12-16T02:23:15.300Z",
+    "updatedAt": "2026-12-16T02:38:28.224Z",
     "lastError": "fb-daily-cap-9/5"
   }
 ]
