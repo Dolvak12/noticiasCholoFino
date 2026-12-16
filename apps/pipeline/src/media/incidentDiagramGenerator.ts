@@ -3,7 +3,11 @@ import { dirname } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
-import { loadBackdropDataUri, truncateAtWordBoundary } from './aiEditorialImageGenerator.js';
+import {
+  generateShortEditorialPromptText,
+  loadBackdropDataUri,
+  truncateAtWordBoundary,
+} from './aiEditorialImageGenerator.js';
 import type { LoadedFonts } from './videoGenerator.js';
 
 export type IncidentDiagramArchetype =
@@ -11,7 +15,54 @@ export type IncidentDiagramArchetype =
   | 'moto_robbery'
   | 'homicide_investigation'
   | 'traffic_crash'
-  | 'police_operation';
+  | 'police_operation'
+  | 'fire_rescue'
+  | 'road_blockade_landslide'
+  | 'jail_riot_turi'
+  | 'fraud_scam_commerce'
+  | 'citizen_denuncia';
+
+export type StickmanPose =
+  | 'alert_crowd'
+  | 'vehicle_fire'
+  | 'moto_chase'
+  | 'pedestrian_alert'
+  | 'crime_tape'
+  | 'police_patrol'
+  | 'ecu911_call'
+  | 'car_collision'
+  | 'ambulance_aid'
+  | 'handcuff_arrest'
+  | 'fire_truck'
+  | 'landslide_road'
+  | 'prison_perimeter'
+  | 'shop_scam'
+  | 'neighborhood_report';
+
+export interface StickmanStoryboardStep {
+  step: 1 | 2 | 3;
+  label: string;
+  caption: string;
+  pose: StickmanPose;
+}
+
+const VALID_STICKMAN_POSES = new Set<StickmanPose>([
+  'alert_crowd',
+  'vehicle_fire',
+  'moto_chase',
+  'pedestrian_alert',
+  'crime_tape',
+  'police_patrol',
+  'ecu911_call',
+  'car_collision',
+  'ambulance_aid',
+  'handcuff_arrest',
+  'fire_truck',
+  'landslide_road',
+  'prison_perimeter',
+  'shop_scam',
+  'neighborhood_report',
+]);
 
 function foldAscii(text: string): string {
   return String(text || '')
@@ -28,14 +79,21 @@ function normalizeIncidentForClassification(text: string): string {
 }
 
 /**
- * Classifies high-impact crime/traffic/police stories for a standalone schematic diagram scene
- * (rendered separately from the HD map so maps remain unobstructed).
+ * Classifies high-impact crime, emergency, infrastructure, or citizen-report stories
+ * into one of 10 local Cuenca/Azuay schematic storyboard archetypes.
  */
 export function classifyIncidentDiagramArchetype(
   title: string,
   summary = ''
 ): IncidentDiagramArchetype | null {
   const folded = normalizeIncidentForClassification(`${title} ${summary}`);
+  if (
+    /\b(carcel\s+de\s+turi|crs\s+turi|amotinamient\w*|fuga\s+de\s+reos|privad[oa]s?\s+de\s+libertad|\bppl\b|preso\s+hallado)\b/i.test(
+      folded
+    )
+  ) {
+    return 'jail_riot_turi';
+  }
   if (
     /\b(linchamiento\w*|linchad[oa]s?|linchar|justicia\s+por\s+mano\s+propia|justicia\s+indigena|quema\s+de\s+vehiculo|incendi(?:an|aron)\s+(?:un\s+|el\s+|dos\s+)?(?:vehiculo|camion|moto|auto)|retenid[oa]s?\s+por\s+(?:moradores|comuneros)|abigeato|cuatrer\w*)\b/i.test(
       folded
@@ -50,6 +108,16 @@ export function classifyIncidentDiagramArchetype(
   ) {
     return 'homicide_investigation';
   }
+  if (/\b(incendio\w*|bomberos|fuego\s+estructural|fuga\s+de\s+gas|explosi[oó]n\w*|en\s+llamas)\b/i.test(folded)) {
+    return 'fire_rescue';
+  }
+  if (
+    /\b(deslizamient\w*|derrumbe\w*|socav[oó]n\w*|cierre\s+vial|via\s+cerrada|aluvion\w*|desbordamient\w*|inundacion\s+vial)\b/i.test(
+      folded
+    )
+  ) {
+    return 'road_blockade_landslide';
+  }
   if (/\b(robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalt\w*|arranch\w*|hurto|motochorr\w*)\b/i.test(folded)) {
     return 'moto_robbery';
   }
@@ -59,6 +127,16 @@ export function classifyIncidentDiagramArchetype(
     )
   ) {
     return 'traffic_crash';
+  }
+  if (/\b(estafa\w*|billetes\s+falsos|modalidad\s+de\s+descuido|clonaci[oó]n|fraude\s+comercial)\b/i.test(folded)) {
+    return 'fraud_scam_commerce';
+  }
+  if (
+    /\b(denuncia\s+ciudadana|denuncia\s+vecinal|alerta\s+vecinal|bache\s+peligroso|luminaria\s+danada|fuga\s+de\s+agua\s+potable)\b/i.test(
+      folded
+    )
+  ) {
+    return 'citizen_denuncia';
   }
   if (
     /\b(allanamiento\w*|operativo\w*|captur\w*|detenid\w*|aprehend\w*|decomis\w*|secuestr\w*|extorsion\w*)\b/i.test(
@@ -79,123 +157,375 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function buildSchematicIllustrationSvg(archetype: IncidentDiagramArchetype): string {
-  const gridLines: string[] = [];
-  for (let x = 60; x < 760; x += 60) {
-    gridLines.push(`<line x1="${x}" y1="0" x2="${x}" y2="430" stroke="#292524" stroke-width="1"/>`);
+function stickFigure(
+  cx: number,
+  topY: number,
+  options?: {
+    ink?: string;
+    armLeft?: [number, number];
+    armRight?: [number, number];
+    legLeft?: [number, number];
+    legRight?: [number, number];
+    tiltX?: number;
   }
-  for (let y = 60; y < 430; y += 60) {
-    gridLines.push(`<line x1="0" y1="${y}" x2="760" y2="${y}" stroke="#292524" stroke-width="1"/>`);
+): string {
+  const ink = options?.ink || '#18181b';
+  const tilt = options?.tiltX ?? 0;
+  const shoulderY = topY + 24;
+  const hipY = topY + 58;
+  const hipX = cx + tilt;
+  const lArm = options?.armLeft || [cx - 18, shoulderY + 18];
+  const rArm = options?.armRight || [cx + 18, shoulderY + 18];
+  const lLeg = options?.legLeft || [hipX - 15, hipY + 30];
+  const rLeg = options?.legRight || [hipX + 15, hipY + 30];
+
+  return `
+    <circle cx="${cx}" cy="${topY + 10}" r="11" fill="#faf7f2" stroke="${ink}" stroke-width="5"/>
+    <line x1="${cx}" y1="${topY + 21}" x2="${hipX}" y2="${hipY}" stroke="${ink}" stroke-width="5.5" stroke-linecap="round"/>
+    <polyline points="${lArm[0]},${lArm[1]} ${cx},${shoulderY + 2} ${rArm[0]},${rArm[1]}" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="${lLeg[0]},${lLeg[1]} ${hipX},${hipY} ${rLeg[0]},${rLeg[1]}" fill="none" stroke="${ink}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  `;
+}
+
+/**
+ * Renders a standalone 224x176 crisp stickman scene vector SVG (zero embedded text,
+ * font-independent across Linux/Windows).
+ */
+export function renderStickmanPoseSvg(pose: StickmanPose, accent = '#dc2626'): string {
+  const stageBg = `
+    <rect width="224" height="176" rx="12" fill="#f5efe6"/>
+    <line x1="16" y1="154" x2="208" y2="154" stroke="#a8a29e" stroke-width="3" stroke-linecap="round"/>
+  `;
+
+  let art = '';
+  switch (pose) {
+    case 'alert_crowd':
+      art = `
+        <circle cx="112" cy="40" r="24" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <polygon points="112,24 123,46 101,46" fill="${accent}"/>
+        ${stickFigure(64, 64, { armLeft: [46, 72], armRight: [84, 70] })}
+        ${stickFigure(160, 64, { armLeft: [140, 70], armRight: [178, 72] })}
+        <path d="M88 118 L136 118" stroke="${accent}" stroke-width="3.5" stroke-dasharray="6 4"/>
+      `;
+      break;
+    case 'vehicle_fire':
+      art = `
+        <rect x="64" y="106" width="96" height="36" rx="8" fill="#292524"/>
+        <rect x="82" y="84" width="56" height="24" rx="6" fill="#44403c"/>
+        <circle cx="88" cy="144" r="11" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+        <circle cx="136" cy="144" r="11" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+        <path d="M98 82 C92 58, 114 48, 110 28 C126 42, 136 62, 126 82 Z" fill="${accent}"/>
+        <path d="M107 82 C104 68, 116 62, 115 48 C122 58, 126 70, 119 82 Z" fill="#fbbf24"/>
+        ${stickFigure(34, 66, { armRight: [54, 72] })}
+      `;
+      break;
+    case 'moto_chase':
+      art = `
+        <path d="M36 44 C82 22, 134 24, 178 46" fill="none" stroke="${accent}" stroke-width="3.5" stroke-dasharray="7 5"/>
+        <polygon points="184,49 169,48 176,37" fill="${accent}"/>
+        <circle cx="54" cy="138" r="16" fill="none" stroke="#18181b" stroke-width="5"/>
+        <circle cx="110" cy="138" r="16" fill="none" stroke="#18181b" stroke-width="5"/>
+        <path d="M54 138 L76 110 L102 110 L110 138 M80 110 L92 94 L108 96" fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+        ${stickFigure(78, 56, { tiltX: 8, armRight: [104, 88], legLeft: [66, 126], legRight: [88, 126] })}
+        ${stickFigure(176, 62, { tiltX: 10, armLeft: [158, 72], armRight: [194, 70], legLeft: [164, 152], legRight: [194, 148] })}
+      `;
+      break;
+    case 'pedestrian_alert':
+      art = `
+        <circle cx="112" cy="84" r="46" fill="${accent}" fill-opacity="0.10" stroke="${accent}" stroke-width="2.5" stroke-dasharray="6 5"/>
+        ${stickFigure(92, 62, { armLeft: [70, 62], armRight: [114, 64] })}
+        <rect x="132" y="88" width="22" height="36" rx="4" fill="#18181b"/>
+        <rect x="136" y="94" width="14" height="22" rx="2" fill="#fbbf24"/>
+        <path d="M162 96 Q176 106 162 116" fill="none" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M170 88 Q190 106 170 124" fill="none" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
+      `;
+      break;
+    case 'crime_tape':
+      art = `
+        <rect x="22" y="100" width="180" height="20" rx="4" fill="#fbbf24" stroke="#18181b" stroke-width="2"/>
+        <path d="M36 100 L48 120 M68 100 L80 120 M100 100 L112 120 M132 100 L144 120 M164 100 L176 120" stroke="#18181b" stroke-width="3.5"/>
+        ${stickFigure(66, 50, { armRight: [88, 86] })}
+        ${stickFigure(158, 50, { armLeft: [136, 86] })}
+        <polygon points="112,132 122,152 102,152" fill="${accent}"/>
+      `;
+      break;
+    case 'police_patrol':
+      art = `
+        <rect x="44" y="102" width="136" height="38" rx="9" fill="#18181b"/>
+        <rect x="68" y="76" width="84" height="28" rx="7" fill="#44403c"/>
+        <rect x="92" y="64" width="18" height="10" rx="3" fill="${accent}"/>
+        <rect x="112" y="64" width="18" height="10" rx="3" fill="#fbbf24"/>
+        <circle cx="74" cy="142" r="13" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+        <circle cx="150" cy="142" r="13" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+        <path d="M98 48 Q112 34 126 48" fill="none" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
+      `;
+      break;
+    case 'ecu911_call':
+      art = `
+        ${stickFigure(68, 60, { armRight: [94, 72] })}
+        <rect x="92" y="66" width="14" height="22" rx="3" fill="#18181b"/>
+        <path d="M116 66 C138 50, 152 50, 174 66" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="178,69 164,68 171,57" fill="${accent}"/>
+        <circle cx="164" cy="108" r="28" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-width="3"/>
+        <rect x="150" y="96" width="28" height="22" rx="5" fill="#18181b"/>
+        <rect x="158" y="88" width="12" height="7" rx="2" fill="${accent}"/>
+      `;
+      break;
+    case 'car_collision':
+      art = `
+        <rect x="20" y="108" width="76" height="32" rx="8" fill="#292524" transform="rotate(-6 58 124)"/>
+        <rect x="128" y="108" width="76" height="32" rx="8" fill="#44403c" transform="rotate(6 166 124)"/>
+        <circle cx="40" cy="142" r="10" fill="#faf7f2" stroke="#18181b" stroke-width="4"/>
+        <circle cx="78" cy="142" r="10" fill="#faf7f2" stroke="#18181b" stroke-width="4"/>
+        <circle cx="146" cy="142" r="10" fill="#faf7f2" stroke="#18181b" stroke-width="4"/>
+        <circle cx="184" cy="142" r="10" fill="#faf7f2" stroke="#18181b" stroke-width="4"/>
+        <polygon points="112,50 132,88 92,88" fill="#fbbf24" stroke="#18181b" stroke-width="2.5"/>
+        <line x1="112" y1="62" x2="112" y2="75" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="112" cy="82" r="2.5" fill="#18181b"/>
+      `;
+      break;
+    case 'ambulance_aid':
+      art = `
+        <rect x="50" y="84" width="124" height="56" rx="10" fill="#ffffff" stroke="#18181b" stroke-width="4"/>
+        <rect x="132" y="94" width="32" height="22" rx="4" fill="#e7e5e4"/>
+        <rect x="86" y="98" width="8" height="24" fill="${accent}"/>
+        <rect x="78" y="106" width="24" height="8" fill="${accent}"/>
+        <rect x="96" y="72" width="18" height="10" rx="3" fill="${accent}"/>
+        <circle cx="78" cy="142" r="12" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+        <circle cx="146" cy="142" r="12" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+      `;
+      break;
+    case 'handcuff_arrest':
+      art = `
+        ${stickFigure(76, 60, { armRight: [106, 94] })}
+        ${stickFigure(148, 62, { armLeft: [118, 96], armRight: [134, 102] })}
+        <circle cx="112" cy="96" r="7" fill="none" stroke="${accent}" stroke-width="3.5"/>
+        <circle cx="124" cy="98" r="7" fill="none" stroke="${accent}" stroke-width="3.5"/>
+      `;
+      break;
+    case 'fire_truck':
+      art = `
+        <rect x="42" y="92" width="140" height="48" rx="9" fill="${accent}"/>
+        <rect x="136" y="100" width="34" height="20" rx="4" fill="#faf7f2"/>
+        <line x1="56" y1="84" x2="146" y2="54" stroke="#18181b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M150 54 Q176 42 192 66" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="5 4"/>
+        <circle cx="74" cy="142" r="12" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+        <circle cx="150" cy="142" r="12" fill="#faf7f2" stroke="#18181b" stroke-width="4.5"/>
+      `;
+      break;
+    case 'landslide_road':
+      art = `
+        <path d="M18 46 L94 148 L18 148 Z" fill="#57534e"/>
+        <circle cx="96" cy="134" r="14" fill="#44403c"/>
+        <circle cx="120" cy="140" r="11" fill="#78716c"/>
+        <polygon points="154,68 182,114 126,114" fill="#fbbf24" stroke="#18181b" stroke-width="3"/>
+        <line x1="154" y1="82" x2="154" y2="98" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="154" cy="105" r="2.5" fill="#18181b"/>
+        <path d="M138 134 H192" stroke="${accent}" stroke-width="4" stroke-dasharray="8 5"/>
+      `;
+      break;
+    case 'prison_perimeter':
+      art = `
+        <rect x="52" y="64" width="120" height="86" rx="6" fill="none" stroke="#18181b" stroke-width="4.5"/>
+        <line x1="76" y1="64" x2="76" y2="150" stroke="#44403c" stroke-width="4"/>
+        <line x1="100" y1="64" x2="100" y2="150" stroke="#44403c" stroke-width="4"/>
+        <line x1="124" y1="64" x2="124" y2="150" stroke="#44403c" stroke-width="4"/>
+        <line x1="148" y1="64" x2="148" y2="150" stroke="#44403c" stroke-width="4"/>
+        <circle cx="112" cy="40" r="12" fill="${accent}"/>
+        <path d="M84 40 Q112 18 140 40" fill="none" stroke="${accent}" stroke-width="3.5" stroke-dasharray="6 4"/>
+      `;
+      break;
+    case 'shop_scam':
+      art = `
+        <rect x="44" y="96" width="136" height="10" rx="3" fill="#44403c"/>
+        ${stickFigure(76, 56, { armRight: [104, 86] })}
+        ${stickFigure(148, 56, { armLeft: [120, 86] })}
+        <rect x="100" y="76" width="24" height="14" rx="2" fill="#fbbf24" stroke="#18181b" stroke-width="2"/>
+        <circle cx="112" cy="83" r="3" fill="${accent}"/>
+      `;
+      break;
+    case 'neighborhood_report':
+    default:
+      art = `
+        ${stickFigure(74, 62, { armRight: [104, 72] })}
+        <rect x="96" y="68" width="18" height="28" rx="4" fill="#18181b"/>
+        <path d="M156 54 C140 54, 128 66, 128 82 C128 102, 156 128, 156 128 C156 128, 184 102, 184 82 C184 66, 172 54, 156 54 Z" fill="${accent}"/>
+        <circle cx="156" cy="82" r="9" fill="#faf7f2"/>
+        <path d="M118 82 H126" stroke="${accent}" stroke-width="3.5" stroke-dasharray="4 3"/>
+      `;
+      break;
   }
 
-  let graphic = '';
-  if (archetype === 'community_lynching') {
-    graphic = `
-      <!-- Perímetro comunitario en sector rural / barrio -->
-      <circle cx="380" cy="215" r="144" fill="#dc2626" fill-opacity="0.11" stroke="#ef4444" stroke-width="2.8" stroke-dasharray="12 8"/>
-      <circle cx="380" cy="215" r="88" fill="#f59e0b" fill-opacity="0.10" stroke="#fbbf24" stroke-width="2"/>
-      <!-- Horizonte vial andino -->
-      <line x1="64" y1="304" x2="696" y2="304" stroke="#57534e" stroke-width="3"/>
-      <!-- Siluetas esquemáticas de alerta comunitaria -->
-      <circle cx="255" cy="186" r="14" fill="#e7e5e4"/>
-      <path d="M232 246 C232 214, 278 214, 278 246 L272 280 L238 280 Z" fill="#d6d3d1"/>
-      <circle cx="505" cy="186" r="14" fill="#e7e5e4"/>
-      <path d="M482 246 C482 214, 528 214, 528 246 L522 280 L488 280 Z" fill="#d6d3d1"/>
-      <!-- Marcador central de incidente comunitario -->
-      <circle cx="380" cy="215" r="24" fill="#dc2626" stroke="#f5f5f4" stroke-width="4"/>
-      <text x="380" y="224" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">!</text>
-      <!-- Pasos de respuesta -->
-      <rect x="70" y="346" width="192" height="44" rx="8" fill="#1c1917" stroke="#57534e"/>
-      <text x="166" y="373" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f5f5f4" text-anchor="middle">1. ALERTA VECINAL</text>
-      <rect x="284" y="346" width="192" height="44" rx="8" fill="#1c1917" stroke="#57534e"/>
-      <text x="380" y="373" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#fbbf24" text-anchor="middle">2. CONTENCIÓN</text>
-      <rect x="498" y="346" width="192" height="44" rx="8" fill="#1c1917" stroke="#57534e"/>
-      <text x="594" y="373" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f87171" text-anchor="middle">3. OPERATIVO ECU 911</text>
-    `;
-  } else if (archetype === 'moto_robbery') {
-    graphic = `
-      <!-- Trajectory road & path -->
-      <line x1="70" y1="330" x2="690" y2="330" stroke="#57534e" stroke-width="3"/>
-      <path d="M 180 230 C 310 140, 440 140, 560 220" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 8"/>
-      <polygon points="566,225 546,224 557,207" fill="#ef4444"/>
-      <!-- Minimalist motorcycle + rider silhouette -->
-      <circle cx="170" cy="295" r="28" fill="none" stroke="#e7e5e4" stroke-width="6"/>
-      <circle cx="270" cy="295" r="28" fill="none" stroke="#e7e5e4" stroke-width="6"/>
-      <path d="M170 295 L205 245 L252 245 L270 295 M210 245 L230 220 L262 222" fill="none" stroke="#f5f5f4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="215" cy="186" r="14" fill="#ef4444"/>
-      <path d="M196 226 C198 206, 232 206, 234 228 L228 248 L202 248 Z" fill="#f5f5f4"/>
-      <!-- Alert radar ring around pedestrian silhouette -->
-      <circle cx="575" cy="245" r="64" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="2.5"/>
-      <circle cx="575" cy="196" r="16" fill="#f5f5f4"/>
-      <path d="M547 265 C547 230, 603 230, 603 265 L595 315 L555 315 Z" fill="#e7e5e4"/>
-      <rect x="470" y="96" width="210" height="36" rx="8" fill="#dc2626"/>
-      <text x="575" y="120" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">ALERTA EN CALLE</text>
-    `;
-  } else if (archetype === 'homicide_investigation') {
-    graphic = `
-      <!-- Acordonamiento y peritaje DINASED -->
-      <circle cx="380" cy="220" r="136" fill="#dc2626" fill-opacity="0.10" stroke="#ef4444" stroke-width="3" stroke-dasharray="12 8"/>
-      <circle cx="380" cy="220" r="82" fill="#f59e0b" fill-opacity="0.10" stroke="#fbbf24" stroke-width="2"/>
-      <!-- Cinta de peritaje -->
-      <rect x="90" y="294" width="580" height="34" rx="6" fill="#f59e0b"/>
-      <text x="380" y="317" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#0c0a09" text-anchor="middle">PERÍMETRO ACORDONADO · PERITAJE POLICIAL</text>
-      <!-- Siluetas esquemáticas de peritos -->
-      <circle cx="245" cy="182" r="15" fill="#fbbf24"/>
-      <path d="M220 245 C220 212, 270 212, 270 245 L264 275 L226 275 Z" fill="#e7e5e4"/>
-      <circle cx="515" cy="182" r="15" fill="#fbbf24"/>
-      <path d="M490 245 C490 212, 540 212, 540 245 L534 275 L496 275 Z" fill="#e7e5e4"/>
-      <!-- Pin central -->
-      <circle cx="380" cy="212" r="18" fill="#dc2626" stroke="#ffffff" stroke-width="4"/>
-      <!-- 3 pasos inferiores -->
-      <rect x="70" y="352" width="192" height="44" rx="8" fill="#1c1917" stroke="#57534e"/>
-      <text x="166" y="379" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#f5f5f4" text-anchor="middle">1. ALERTA ECU 911</text>
-      <rect x="284" y="352" width="192" height="44" rx="8" fill="#1c1917" stroke="#57534e"/>
-      <text x="380" y="379" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#f5f5f4" text-anchor="middle">2. PERÍMETRO</text>
-      <rect x="498" y="352" width="192" height="44" rx="8" fill="#1c1917" stroke="#57534e"/>
-      <text x="594" y="379" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#fbbf24" text-anchor="middle">3. INVESTIGACIÓN</text>
-    `;
-  } else if (archetype === 'traffic_crash') {
-    graphic = `
-      <!-- Calzada -->
-      <rect x="50" y="255" width="660" height="84" rx="10" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
-      <line x1="70" y1="297" x2="690" y2="297" stroke="#fbbf24" stroke-width="3" stroke-dasharray="18 14"/>
-      <!-- Vehículo 1 -->
-      <rect x="135" y="210" width="160" height="58" rx="12" fill="#e7e5e4"/>
-      <rect x="162" y="182" width="96" height="32" rx="8" fill="#a8a29e"/>
-      <circle cx="172" cy="272" r="18" fill="#141210" stroke="#f5f5f4" stroke-width="4"/>
-      <circle cx="258" cy="272" r="18" fill="#141210" stroke="#f5f5f4" stroke-width="4"/>
-      <!-- Vehículo 2 -->
-      <rect x="445" y="210" width="160" height="58" rx="12" fill="#d6d3d1"/>
-      <rect x="476" y="182" width="96" height="32" rx="8" fill="#78716c"/>
-      <circle cx="484" cy="272" r="18" fill="#141210" stroke="#f5f5f4" stroke-width="4"/>
-      <circle cx="568" cy="272" r="18" fill="#141210" stroke="#f5f5f4" stroke-width="4"/>
-      <!-- Punto de impacto y alerta -->
-      <circle cx="370" cy="232" r="46" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="3"/>
-      <polygon points="370,196 402,250 338,250" fill="#f59e0b"/>
-      <text x="370" y="242" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0c0a09" text-anchor="middle">!</text>
-      <text x="380" y="128" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#fbbf24" text-anchor="middle">ATENCIÓN VIAL Y DESVÍOS EN EL SECTOR</text>
-    `;
-  } else {
-    graphic = `
-      <!-- Anillos de radar operativo -->
-      <circle cx="380" cy="220" r="142" fill="#dc2626" fill-opacity="0.11" stroke="#f59e0b" stroke-width="2.5"/>
-      <circle cx="380" cy="220" r="90" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="2"/>
-      <!-- Patrullero esquemático -->
-      <rect x="260" y="215" width="240" height="66" rx="14" fill="#e7e5e4"/>
-      <rect x="305" y="178" width="144" height="40" rx="10" fill="#991b1b"/>
-      <rect x="348" y="162" width="28" height="14" rx="4" fill="#ef4444"/>
-      <rect x="378" y="162" width="28" height="14" rx="4" fill="#fbbf24"/>
-      <circle cx="310" cy="285" r="22" fill="#141210" stroke="#f5f5f4" stroke-width="5"/>
-      <circle cx="450" cy="285" r="22" fill="#141210" stroke="#f5f5f4" stroke-width="5"/>
-      <text x="380" y="120" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#fbbf24" text-anchor="middle">OPERATIVO Y CONTROL POLICIAL</text>
-    `;
-  }
+  return `<svg width="224" height="176" viewBox="0 0 224 176" xmlns="http://www.w3.org/2000/svg">${stageBg}${art}</svg>`;
+}
 
-  return `<svg width="760" height="430" xmlns="http://www.w3.org/2000/svg">
-    <rect width="760" height="430" rx="18" fill="#141210" stroke="#292524" stroke-width="2"/>
-    ${gridLines.join('')}
-    ${graphic}
+/**
+ * Builds a complete 896x452 SVG storyboard diagram (used as clean vector fallback/export)
+ * containing 3 chronological stickman steps.
+ */
+export function buildStickmanStoryboardSvg(
+  steps: readonly StickmanStoryboardStep[],
+  accent = '#dc2626',
+  activeStep: 1 | 2 | 3 = 3
+): string {
+  const safeSteps = steps.slice(0, 3);
+  const panels = safeSteps
+    .map((item, idx) => {
+      const x = 22 + idx * 296;
+      const isActive = item.step === activeStep;
+      const opacity = item.step > activeStep ? '0.35' : '1';
+      const borderColor = isActive ? accent : '#d6d3d1';
+      const innerPose = renderStickmanPoseSvg(item.pose, accent)
+        .replace(/^<svg[^>]*>/, '')
+        .replace(/<\/svg>$/, '');
+      const arrow =
+        idx < 2
+          ? `<path d="M${x + 266} 226 H${x + 286}" stroke="${accent}" stroke-width="4" stroke-linecap="round"/><polygon points="${x + 291},226 ${x + 280},219 ${x + 280},233" fill="${accent}"/>`
+          : '';
+      return `
+        <g opacity="${opacity}">
+          <rect x="${x}" y="20" width="260" height="412" rx="16" fill="#faf7f2" stroke="${borderColor}" stroke-width="${isActive ? 4 : 2}"/>
+          <circle cx="${x + 28}" cy="46" r="14" fill="${accent}"/>
+          <text x="${x + 28}" y="51" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">${item.step}</text>
+          <text x="${x + 50}" y="51" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1c1917">${escapeXml(truncateAtWordBoundary(item.label, 20).toUpperCase())}</text>
+          <g transform="translate(${x + 18}, 74)">${innerPose}</g>
+          <text x="${x + 130}" y="314" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#292524" text-anchor="middle">${escapeXml(truncateAtWordBoundary(item.caption, 42))}</text>
+        </g>
+        ${arrow}
+      `;
+    })
+    .join('');
+
+  return `<svg width="896" height="452" viewBox="0 0 896 452" xmlns="http://www.w3.org/2000/svg">
+    <rect width="896" height="452" rx="18" fill="#141210" stroke="#292524" stroke-width="2"/>
+    ${panels}
   </svg>`;
+}
+
+export function getDefaultStickmanSteps(
+  archetype: IncidentDiagramArchetype,
+  locationLabel?: string
+): StickmanStoryboardStep[] {
+  const sector = truncateAtWordBoundary(locationLabel || 'Cuenca', 22);
+  switch (archetype) {
+    case 'community_lynching':
+      return [
+        { step: 1, label: 'Alerta vecinal', caption: `Moradores interceptan presunto delito en ${sector}`, pose: 'alert_crowd' },
+        { step: 2, label: 'Tensión en vía', caption: 'Comunidad retiene vehículo y activa alarma', pose: 'vehicle_fire' },
+        { step: 3, label: 'Llegada ECU 911', caption: 'Policía retoma control e inicia diligencias', pose: 'police_patrol' },
+      ];
+    case 'moto_robbery':
+      return [
+        { step: 1, label: 'Acecho en moto', caption: `Sospechosos circulan por calle de ${sector}`, pose: 'moto_chase' },
+        { step: 2, label: 'Asalto reportado', caption: 'Víctima alerta a vecinos y cámaras del sector', pose: 'pedestrian_alert' },
+        { step: 3, label: 'Operativo zonal', caption: 'Patrulleros rastrean ruta de escape', pose: 'police_patrol' },
+      ];
+    case 'homicide_investigation':
+      return [
+        { step: 1, label: 'Aviso al 911', caption: `Ciudadanos reportan emergencia en ${sector}`, pose: 'ecu911_call' },
+        { step: 2, label: 'Perímetro', caption: 'Policía acordona escena sin paso vehicular', pose: 'crime_tape' },
+        { step: 3, label: 'Peritaje DINASED', caption: 'Unidades recogen indicios y testimonios', pose: 'police_patrol' },
+      ];
+    case 'traffic_crash':
+      return [
+        { step: 1, label: 'Impacto vial', caption: `Siniestro entre vehículos en ${sector}`, pose: 'car_collision' },
+        { step: 2, label: 'Auxilio médico', caption: 'Paramédicos atienden heridos en la calzada', pose: 'ambulance_aid' },
+        { step: 3, label: 'Desvío EMOV', caption: 'Agentes habilitan ruta alterna en la zona', pose: 'crime_tape' },
+      ];
+    case 'fire_rescue':
+      return [
+        { step: 1, label: 'Foco de humo', caption: `Vecinos alertan llamas o fuga en ${sector}`, pose: 'ecu911_call' },
+        { step: 2, label: 'Control bomberos', caption: 'Cuerpo de Bomberos contiene la emergencia', pose: 'fire_truck' },
+        { step: 3, label: 'Zona asegurada', caption: 'Equipos verifican estructura sin riesgos', pose: 'ambulance_aid' },
+      ];
+    case 'road_blockade_landslide':
+      return [
+        { step: 1, label: 'Afectación vial', caption: `Lluvias o derrumbe cubren vía en ${sector}`, pose: 'landslide_road' },
+        { step: 2, label: 'Paso restringido', caption: 'Autoridades colocan señalización preventiva', pose: 'crime_tape' },
+        { step: 3, label: 'Maquinaria vial', caption: 'Equipos trabajan para despejar carriles', pose: 'neighborhood_report' },
+      ];
+    case 'jail_riot_turi':
+      return [
+        { step: 1, label: 'Alerta interna', caption: 'Reportan incidente dentro del centro Turi', pose: 'prison_perimeter' },
+        { step: 2, label: 'Cerco externo', caption: 'Policía y FF.AA. refuerzan anillo de control', pose: 'police_patrol' },
+        { step: 3, label: 'Verificación', caption: 'Autoridades mantienen vigilancia en el sector', pose: 'crime_tape' },
+      ];
+    case 'fraud_scam_commerce':
+      return [
+        { step: 1, label: 'Abordaje local', caption: `Sujetos engañan en comercio de ${sector}`, pose: 'shop_scam' },
+        { step: 2, label: 'Alerta ciudadana', caption: 'Comerciantes revisan cámaras y billetes', pose: 'pedestrian_alert' },
+        { step: 3, label: 'Denuncia formal', caption: 'Policía recopila pistas para identificarlos', pose: 'ecu911_call' },
+      ];
+    case 'citizen_denuncia':
+      return [
+        { step: 1, label: 'Reporte vecino', caption: `Morador registra falla o riesgo en ${sector}`, pose: 'neighborhood_report' },
+        { step: 2, label: 'Validación mapa', caption: 'Otros vecinos confirman afectación real', pose: 'alert_crowd' },
+        { step: 3, label: 'Gestión pública', caption: 'Aviso exige respuesta municipal oportuna', pose: 'ecu911_call' },
+      ];
+    case 'police_operation':
+    default:
+      return [
+        { step: 1, label: 'Seguimiento', caption: `Investigación previa en sector ${sector}`, pose: 'ecu911_call' },
+        { step: 2, label: 'Intervención', caption: 'Patrulleros y agentes ejecutan operativo', pose: 'police_patrol' },
+        { step: 3, label: 'Aprehensión', caption: 'Sospechosos e indicios quedan bajo orden judicial', pose: 'handcuff_arrest' },
+      ];
+  }
+}
+
+/**
+ * Asks the active free LLM chain for a 3-step chronological stickman storyboard
+ * grounded in the specific headline and location, falling back cleanly offline.
+ */
+export async function planStickmanStoryboardSteps(input: {
+  archetype: IncidentDiagramArchetype;
+  title: string;
+  summary?: string;
+  locationLabel?: string;
+  keyPoints?: readonly string[];
+}): Promise<StickmanStoryboardStep[]> {
+  const fallback = getDefaultStickmanSteps(input.archetype, input.locationLabel);
+  const validPoses = Array.from(VALID_STICKMAN_POSES).join(', ');
+  const prompt = `Headline: ${input.title}
+Summary: ${(input.summary || '').slice(0, 260)}
+Location: ${input.locationLabel || 'Cuenca, Ecuador'}
+Key facts: ${(input.keyPoints || []).slice(0, 2).join(' | ')}
+
+Create a neutral 3-step chronological visual storyboard in Spanish for a stickman explanatory card ("Reconstrucción ilustrativa").
+Rules:
+- Zero personal names, zero plates, zero gore/graphic violence.
+- Output strictly a JSON array of 3 objects: [{"label":"2-3 words max 20 chars","caption":"max 48 chars in Spanish","pose":"ONE_VALID_POSE"}]
+- Valid poses: ${validPoses}
+Output ONLY raw JSON.`;
+
+  const raw = await generateShortEditorialPromptText(prompt, 0.25, 280);
+  if (!raw) return fallback;
+
+  try {
+    const cleaned = raw.replace(/^```json\s*|^```\s*|```\s*$/gi, '').trim();
+    const match = cleaned.match(/\[[\s\S]*\]/);
+    if (!match) return fallback;
+    const parsed = JSON.parse(match[0]) as Array<{ label?: string; caption?: string; pose?: string }>;
+    if (!Array.isArray(parsed) || parsed.length < 3) return fallback;
+
+    const steps: StickmanStoryboardStep[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const row = parsed[i];
+      const def = fallback[i]!;
+      const poseRaw = String(row?.pose || '').trim() as StickmanPose;
+      const pose = VALID_STICKMAN_POSES.has(poseRaw) ? poseRaw : def.pose;
+      const label = truncateAtWordBoundary(String(row?.label || '').trim(), 20) || def.label;
+      const caption = truncateAtWordBoundary(String(row?.caption || '').trim(), 48) || def.caption;
+      steps.push({
+        step: (i + 1) as 1 | 2 | 3,
+        label,
+        caption,
+        pose,
+      });
+    }
+    return steps;
+  } catch {
+    return fallback;
+  }
 }
 
 const ARCHETYPE_METADATA: Record<
@@ -203,35 +533,60 @@ const ARCHETYPE_METADATA: Record<
   { badge: string; heading: string; accent: string }
 > = {
   community_lynching: {
-    badge: 'RECONSTRUCCIÓN ESQUEMÁTICA · ALERTA COMUNITARIA',
-    heading: 'Incidente comunitario y despliegue policial',
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · ALERTA COMUNITARIA',
+    heading: 'Secuencia comunitaria y despliegue ECU 911',
     accent: '#dc2626',
   },
   moto_robbery: {
-    badge: 'RECONSTRUCCIÓN ESQUEMÁTICA · ROBO / ASALTO',
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · ROBO / ASALTO',
     heading: 'Dinámica reportada del asalto',
     accent: '#ef4444',
   },
   homicide_investigation: {
-    badge: 'RECONSTRUCCIÓN ESQUEMÁTICA · PERITAJE',
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · PERITAJE',
     heading: 'Escena bajo peritaje e investigación',
     accent: '#ef4444',
   },
   traffic_crash: {
-    badge: 'RECONSTRUCCIÓN ESQUEMÁTICA · TRÁNSITO',
-    heading: 'Punto del siniestro vial',
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · TRÁNSITO',
+    heading: 'Atención vial y desvíos en el sector',
     accent: '#f59e0b',
   },
   police_operation: {
-    badge: 'RECONSTRUCCIÓN ESQUEMÁTICA · OPERATIVO',
-    heading: 'Despliegue policial en curso',
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · OPERATIVO',
+    heading: 'Secuencia del operativo policial',
+    accent: '#dc2626',
+  },
+  fire_rescue: {
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · BOMBEROS',
+    heading: 'Respuesta ante emergencia e incendio',
+    accent: '#d97706',
+  },
+  road_blockade_landslide: {
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · CIERRE VIAL',
+    heading: 'Estado vial y desvíos preventivos',
+    accent: '#f59e0b',
+  },
+  jail_riot_turi: {
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · SEGURIDAD TURI',
+    heading: 'Control perimetral en el centro Turi',
+    accent: '#dc2626',
+  },
+  fraud_scam_commerce: {
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · PREVENCIÓN',
+    heading: 'Alerta preventiva ante modalidad de engaño',
+    accent: '#d97706',
+  },
+  citizen_denuncia: {
+    badge: 'RECONSTRUCCIÓN ILUSTRATIVA · DENUNCIA VECINAL',
+    heading: 'Reporte comunitario geolocalizado',
     accent: '#dc2626',
   },
 };
 
 /**
- * Renders an independent 1080x1920 schematic visual scene for crime/traffic/police reels,
- * leaving y > 1000 dark and clean for dynamic subtitles and avoiding overlap with HD maps.
+ * Renders an independent 1080x1920 stickman storyboard visual scene for Reels,
+ * keeping y > 960 dark and clean for subtitles and avoiding overlap with HD maps.
  */
 export async function renderIncidentDiagramScene(input: {
   archetype: IncidentDiagramArchetype;
@@ -240,6 +595,8 @@ export async function renderIncidentDiagramScene(input: {
   keyPoints?: readonly string[];
   zone: string;
   backgroundPhotoPath?: string;
+  steps?: readonly StickmanStoryboardStep[];
+  activeStep?: 1 | 2 | 3;
   outPath: string;
   fonts: LoadedFonts;
 }): Promise<string> {
@@ -247,13 +604,134 @@ export async function renderIncidentDiagramScene(input: {
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
   const meta = ARCHETYPE_METADATA[input.archetype];
-  const rawSvg = buildSchematicIllustrationSvg(input.archetype);
-  const diagramPng = await sharp(Buffer.from(rawSvg)).png().toBuffer();
-  const diagramUri = `data:image/png;base64,${diagramPng.toString('base64')}`;
-  const backdropUri = await loadBackdropDataUri(input.backgroundPhotoPath);
+  const steps =
+    input.steps && input.steps.length === 3
+      ? input.steps
+      : getDefaultStickmanSteps(input.archetype, input.locationLabel || input.zone);
+  const activeStep: 1 | 2 | 3 = input.activeStep || 3;
 
+  const poseDataUris = await Promise.all(
+    steps.map(async (step) => {
+      const poseSvg = renderStickmanPoseSvg(step.pose, meta.accent);
+      const png = await sharp(Buffer.from(poseSvg)).png().toBuffer();
+      return `data:image/png;base64,${png.toString('base64')}`;
+    })
+  );
+
+  const backdropUri = await loadBackdropDataUri(input.backgroundPhotoPath);
   const sectorText = truncateAtWordBoundary(input.locationLabel || input.zone || 'Cuenca', 48);
   const summaryLine = truncateAtWordBoundary(input.keyPoints?.[0] || input.title || '', 104);
+
+  const storyboardNodes: Array<Record<string, unknown>> = [];
+  steps.forEach((step, idx) => {
+    const isCurrent = step.step === activeStep;
+    const isFuture = step.step > activeStep;
+    storyboardNodes.push({
+      type: 'div',
+      props: {
+        style: {
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          backgroundColor: '#faf7f2',
+          borderRadius: '14px',
+          padding: '14px',
+          border: isCurrent ? `4px solid ${meta.accent}` : '2px solid #d6d3d1',
+          opacity: isFuture ? 0.34 : 1,
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '28px',
+                      height: '28px',
+                      borderRadius: '999px',
+                      backgroundColor: isFuture ? '#78716c' : meta.accent,
+                      color: '#ffffff',
+                      fontSize: '15px',
+                      fontWeight: 900,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    },
+                    children: String(step.step),
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontSize: '15px',
+                      fontWeight: 900,
+                      letterSpacing: '0.04em',
+                      color: '#1c1917',
+                      textTransform: 'uppercase',
+                    },
+                    children: truncateAtWordBoundary(step.label, 20),
+                  },
+                },
+              ],
+            },
+          },
+          {
+            type: 'img',
+            props: {
+              src: poseDataUris[idx],
+              width: 242,
+              height: 190,
+              style: {
+                width: '242px',
+                height: '190px',
+                borderRadius: '10px',
+                objectFit: 'contain',
+              },
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: {
+                fontSize: '17px',
+                fontWeight: 700,
+                lineHeight: 1.24,
+                color: '#292524',
+                minHeight: '46px',
+              },
+              children: truncateAtWordBoundary(step.caption, 48),
+            },
+          },
+        ],
+      },
+    });
+    if (idx < 2) {
+      storyboardNodes.push({
+        type: 'div',
+        props: {
+          style: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '24px',
+            fontSize: '26px',
+            fontWeight: 900,
+            color: meta.accent,
+          },
+          children: '→',
+        },
+      });
+    }
+  });
 
   const svg = await satori(
     {
@@ -269,7 +747,7 @@ export async function renderIncidentDiagramScene(input: {
           background: 'linear-gradient(180deg, #1c1917 0%, #141210 50%, #0c0a09 100%)',
           color: '#f5f5f4',
           fontFamily: 'Outfit',
-          padding: '292px 56px 0',
+          padding: '248px 48px 0',
           boxSizing: 'border-box',
         },
         children: [
@@ -315,9 +793,9 @@ export async function renderIncidentDiagramScene(input: {
                 bottom: '0',
                 left: '0',
                 width: '1080px',
-                height: '920px',
+                height: '960px',
                 background:
-                  'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.56) 24%, rgba(12, 10, 9, 0.86) 60%, rgba(12, 10, 9, 0.96) 100%)',
+                  'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.62) 22%, rgba(12, 10, 9, 0.90) 58%, rgba(12, 10, 9, 0.98) 100%)',
               },
             },
           },
@@ -329,11 +807,11 @@ export async function renderIncidentDiagramScene(input: {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '14px',
-                backgroundColor: 'rgba(20, 18, 16, 0.94)',
-                border: '1px solid rgba(255, 255, 255, 0.14)',
+                backgroundColor: 'rgba(20, 18, 16, 0.95)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
                 borderTop: `6px solid ${meta.accent}`,
-                borderRadius: '6px',
-                padding: '24px 32px 26px',
+                borderRadius: '10px',
+                padding: '22px 24px 24px',
               },
               children: [
                 {
@@ -368,10 +846,10 @@ export async function renderIncidentDiagramScene(input: {
                               type: 'div',
                               props: {
                                 style: {
-                                  fontSize: '18px',
+                                  fontSize: '17px',
                                   fontWeight: 900,
-                                  letterSpacing: '0.12em',
-                                  color: input.archetype === 'traffic_crash' ? '#fbbf24' : '#f87171',
+                                  letterSpacing: '0.10em',
+                                  color: input.archetype === 'traffic_crash' || input.archetype === 'road_blockade_landslide' ? '#fbbf24' : '#f87171',
                                 },
                                 children: `${meta.badge} · ${sectorText.toUpperCase()}`,
                               },
@@ -400,7 +878,7 @@ export async function renderIncidentDiagramScene(input: {
                   props: {
                     style: {
                       fontFamily: 'Playfair Display',
-                      fontSize: '33px',
+                      fontSize: '31px',
                       fontWeight: 700,
                       lineHeight: 1.14,
                       color: '#ffffff',
@@ -414,9 +892,9 @@ export async function renderIncidentDiagramScene(input: {
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: '22px',
+                            fontSize: '20px',
                             fontWeight: 400,
-                            lineHeight: 1.28,
+                            lineHeight: 1.26,
                             color: '#d6d3d1',
                           },
                           children: summaryLine,
@@ -425,17 +903,16 @@ export async function renderIncidentDiagramScene(input: {
                     ]
                   : []),
                 {
-                  type: 'img',
+                  type: 'div',
                   props: {
-                    src: diagramUri,
-                    width: 896,
-                    height: 430,
                     style: {
-                      width: '896px',
-                      height: '430px',
-                      marginTop: '4px',
-                      borderRadius: '4px',
+                      display: 'flex',
+                      flexDirection: 'row',
+                      alignItems: 'stretch',
+                      marginTop: '6px',
+                      width: '100%',
                     },
+                    children: storyboardNodes,
                   },
                 },
               ],

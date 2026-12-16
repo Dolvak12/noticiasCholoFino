@@ -17,6 +17,7 @@ import { fetchPexelsVideoClip, fetchPixabayVideoClip, fetchWikimediaVideoClip } 
 import { selectCuencaLocalBrollClips } from './cuencaBrollBank.js';
 import {
   classifyIncidentDiagramArchetype,
+  planStickmanStoryboardSteps,
   renderIncidentDiagramScene,
 } from './incidentDiagramGenerator.js';
 import { auditRenderedVideoContactSheet, hasCloudflareVisionConfig } from './visionQa.js';
@@ -25,7 +26,10 @@ import {
   extractSpecificEcuadorLocation,
 } from './visualResolver.js';
 import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
-import { generateIncidentEditorialIllustration, renderEditorialFactsInfogramScene } from './aiEditorialImageGenerator.js';
+import {
+  generateIncidentEditorialIllustration,
+  renderEditorialFactsInfogramScene,
+} from './aiEditorialImageGenerator.js';
 import { generateCuencaOsmMap } from './osmMapGenerator.js';
 import {
   buildNewsReelProps,
@@ -58,6 +62,31 @@ export const NEWS_BED_PATH = resolve(ASSETS_DIR, 'news-bed.mp3');
 export const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 
 export type MusicTone = 'city' | 'breaking' | 'sports' | 'culture';
+
+/**
+ * Returns true when a Reel should include an independent data-facts card
+ * (safe-incident reports, sparse visual stories, explicit factBox, or concrete civic/economic numbers).
+ */
+export function shouldRenderDataFactsScene(input: {
+  safeIncidentMode?: boolean;
+  nonMapSourceCount: number;
+  title: string;
+  keyPoints: readonly string[];
+  factBox?: string | ReadonlyArray<{ label: string; value: string }>;
+}): boolean {
+  const validKeyPoints = input.keyPoints.filter((k) => k.trim().length >= 10);
+  if (validKeyPoints.length < 2) return false;
+  if (input.safeIncidentMode || input.nonMapSourceCount < 2) return true;
+  if (Array.isArray(input.factBox)) {
+    if (input.factBox.some((item) => Boolean(item?.label?.trim() || item?.value?.trim()))) return true;
+  } else if (typeof input.factBox === 'string' && input.factBox.trim().length >= 12) {
+    return true;
+  }
+  const combined = `${input.title} ${validKeyPoints.join(' ')}`;
+  return /\b(?:usd|\$|millones?|mil\b|\d+\s*(?:%|por ciento|muertes?|detenid[oa]s?|aprehendid[oa]s?|herid[oa]s?|horas?|d[ií]as?|parroquias?|v[ií]as?|kil[oó]metros?|km\b|hect[aá]reas?|familias?|barrios?))/i.test(
+    combined
+  );
+}
 
 export function pickMusicTone(
   categoryLabel: string,
@@ -3464,7 +3493,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       }
     }
 
-    // Escena independiente de reconstrucción esquemática (si aplica robo, homicidio, choque o allanamiento),
+    // Escena independiente de escenografía stickman en 3 pasos guiada por LLM (0 bloqueos NSFW, español nítido),
     // respetando siempre el mapa HD limpio sin superposiciones encima.
     const editorialBackdropPhoto = scenePhotos[0] || nonMapSources[0] || chosenSources[0] || photo1;
     const diagramArchetype = classifyIncidentDiagramArchetype(
@@ -3473,16 +3502,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     );
     if (diagramArchetype && scenePhotos.length < 6) {
       try {
-        const diagramPath = resolve(workDir, 'incident_diagram_scene.jpg');
-        const aiIllustrationOk = await generateIncidentEditorialIllustration({
-          outPath: diagramPath,
-          slug: input.slug,
+        const storyboardSteps = await planStickmanStoryboardSteps({
           archetype: diagramArchetype,
           title: input.title,
+          summary: `${input.hook} ${input.narration.slice(0, 260)}`,
           locationLabel: input.locationLabel || displayLocation,
-          fonts,
+          keyPoints: input.keyPoints,
         });
-        if (!aiIllustrationOk) {
+        if (scenePhotos.length < 5) {
+          const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
+          const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
           await renderIncidentDiagramScene({
             archetype: diagramArchetype,
             title: input.title,
@@ -3490,18 +3519,65 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
             keyPoints: input.keyPoints,
             zone: input.zone,
             backgroundPhotoPath: editorialBackdropPhoto,
+            steps: storyboardSteps,
+            activeStep: 2,
+            outPath: step2Path,
+            fonts,
+          });
+          await renderIncidentDiagramScene({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            zone: input.zone,
+            backgroundPhotoPath: editorialBackdropPhoto,
+            steps: storyboardSteps,
+            activeStep: 3,
+            outPath: step3Path,
+            fonts,
+          });
+          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, step2Path, step3Path);
+        } else {
+          const diagramPath = resolve(workDir, 'incident_diagram_scene.jpg');
+          await renderIncidentDiagramScene({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            zone: input.zone,
+            backgroundPhotoPath: editorialBackdropPhoto,
+            steps: storyboardSteps,
+            activeStep: 3,
             outPath: diagramPath,
             fonts,
           });
+          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
         }
-        scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
       } catch (err) {
-        console.warn('[Video Diagrama] Omitida escena esquemática:', (err as Error).message);
+        console.warn('[Video Diagrama] Error en storyboard stickman; intentando respaldo IA:', (err as Error).message);
+        const fallbackPath = resolve(workDir, 'incident_diagram_scene.jpg');
+        const aiFallbackOk = await generateIncidentEditorialIllustration({
+          outPath: fallbackPath,
+          slug: input.slug,
+          archetype: diagramArchetype,
+          title: input.title,
+          locationLabel: input.locationLabel || displayLocation,
+          fonts,
+        }).catch(() => false);
+        if (aiFallbackOk) {
+          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, fallbackPath);
+        }
       }
     }
 
-    // Escena infográfica editorial independiente: para sucesos o cuando faltan fotos reales adicionales
-    const needFactsInfogram = Boolean(input.safeIncidentMode) || nonMapSources.length < 2;
+    // Escena infográfica editorial independiente: sucesos, pocas fotos reales o notas con cifras concretas
+    const needFactsInfogram = shouldRenderDataFactsScene({
+      safeIncidentMode: input.safeIncidentMode,
+      nonMapSourceCount: nonMapSources.length,
+      title: input.title,
+      keyPoints: input.keyPoints,
+      factBox: input.factBox,
+    });
     if (needFactsInfogram && scenePhotos.length < 6 && input.keyPoints.filter((k) => k.trim().length >= 10).length >= 2) {
       try {
         const factsCardPath = resolve(workDir, 'editorial_facts_card.jpg');
