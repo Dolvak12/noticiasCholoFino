@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene/",
-    "mode": "video",
-    "title": "Robo de vehículo a pocos metros de una UPC en el sector de Barrial Blanco genera malestar ciudadano",
-    "caption": "🚨 Robo de un vehículo a solo cinco metros de una UPC en el sector de Barrial Blanco genera indignación y reclamos ciudadanos en Cuenca. 🚔 El hecho se registró a plena luz del día, pese a la cercanía de cámaras de videovigilancia y puestos de control. 📌 Moradores denuncian presuntas anomalías en el uso de las instalaciones policiales y exigen respuestas concretas a las autoridades. ¿Cree que la presencia de unidades policiales en los barrios está cumpliendo con su propósito de proteger a la ciudadanía?",
-    "tags": [
-      "cuenca",
-      "barrial blanco",
-      "inseguridad",
-      "policia nacional",
-      "actualidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene.mp4",
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene-story.jpg",
-    "id": "2026-12-13-robo-de-vehiculo-a-pocos-metros-de-una-upc-en-el-sector-de-barrial-blanco-gene",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-13T11:27:51.921Z",
-    "updatedAt": "2026-12-13T12:27:16.820Z",
-    "postId": "1540779625777323_122111960019564475",
-    "commentId": "122111960019564475_2123268365059396",
-    "storyId": "4201094973524861"
-  },
-  {
     "slug": "2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti",
     "articleUrl": "https://cholofino.com/noticias/2026-12-13-visor-aplicacion-gratuita-en-ecuador-para-reportar-delitos-y-emergencias-en-ti/",
     "mode": "photo",
@@ -1731,5 +1699,32 @@
     "createdAt": "2026-12-16T03:15:17.625Z",
     "updatedAt": "2026-12-16T03:19:09.325Z",
     "lastError": "waiting-vercel-200"
+  },
+  {
+    "slug": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027/",
+    "mode": "photo",
+    "title": "Universitario de Perú oficializa la llegada de Carlos Gruezo para 2027",
+    "caption": "⚽ ¡Oficial! Carlos Gruezo vuela a Perú para reforzar a Universitario de Deportes. 🇵🇪 El mediocampista ecuatoriano firmó por las temporadas 2027 y 2028, buscando consolidarse en la Liga 1 y la Copa Libertadores. 🏆 Su experiencia mundialista será clave para el mediocampo crema. ¿Crees que Gruezo tendrá éxito en el fútbol peruano?",
+    "tags": [
+      "Carlos Gruezo",
+      "deportes",
+      "futbol",
+      "ecuador",
+      "Copa Libertadores"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Ecuador",
+    "sourceName": "StudioFútbol Ecuador / Diario Expreso / Diario Líbero / Diario OJO",
+    "priorityScore": 7,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027-story.jpg",
+    "id": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T04:23:04.702Z",
+    "updatedAt": "2026-12-16T04:23:04.702Z"
   }
 ]

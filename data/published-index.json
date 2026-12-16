@@ -2256,5 +2256,24 @@
     "publishedAt": "2026-12-15T16:37:17.000Z",
     "firstPublishedAt": "2026-12-16T03:15:31.915Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "173f3199b0e51777",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/clima-en-ecuador-lluvias-fuertes-por-la-tarde-y-precipitaciones-leves-en-la-amazonia-nota/",
+    "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
+    "normalizedTitle": "Clima en Ecuador: lluvias fuertes por la tarde y precipitaciones leves en la Amazonía",
+    "publishedAt": "2026-12-16T03:34:35.000Z",
+    "firstPublishedAt": "2026-12-16T04:20:47.862Z",
+    "summary": "Las precipitaciones de mayor intensidad se esperan en sectores de la Costa, la Sierra y la región Insular.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "fca28c2757bc051a",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/15/oficial-carlos-gruezo-es-nuevo-refuerzo-de-universitario-de-peru/?utm_source=rss&utm_medium=rss&utm_campaign=oficial-carlos-gruezo-es-nuevo-refuerzo-de-universitario-de-peru",
+    "slug": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
+    "normalizedTitle": "Universitario de Perú oficializa la llegada de Carlos Gruezo para 2027",
+    "publishedAt": "2026-12-16T00:51:13.000Z",
+    "firstPublishedAt": "2026-12-16T04:23:04.704Z",
+    "summary": "El mediocampista ecuatoriano, mundialista con la Tri, se une al club crema para disputar la Liga 1 y la Copa Libertadores de la próxima temporada."
   }
 ]
