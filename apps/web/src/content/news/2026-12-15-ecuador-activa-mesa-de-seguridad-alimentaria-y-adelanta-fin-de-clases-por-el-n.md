@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Emergencia
 publishedAt: 2026-12-15T21:19:20.000Z
+updatedAt: 2026-12-16T12:21:21.300Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio / El Diario Ecuador
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/mesa-seguridad-alimentaria-activa-ecuador-fenomeno-de-el-nino-2026/
@@ -56,3 +57,7 @@ El Ministerio de Educación, Deporte y Cultura recibió la disposición de final
 ## Qué implica para la ciudadanía
 
 Las familias con estudiantes en la región Costa y Galápagos deberán estar atentas a los cronogramas específicos que emitirá el Ministerio de Educación para el cierre del periodo académico. Asimismo, se recomienda a la población mantenerse informada a través de los canales oficiales sobre la distribución de ayuda alimentaria y las restricciones de movilidad en zonas de alto riesgo.
+
+## Actualización · 07:21
+
+Los planteles particulares de Guayaquil podrán acogerse voluntariamente a la medida o mantener su calendario hasta febrero mediante modalidad híbrida, según la Federación de Planteles Particulares Educativos Laicos del Guayas (Fedepal), que agrupa a 36 instituciones y 30.000 estudiantes. Además, la ministra Gilda Alcívar fijó el cierre anticipado para centros fiscales, fiscomisionales y municipales para el viernes 8 de enero de 2027. (Fuente: [Radio La Voz del Tomebamba](https://www.lavozdeltomebamba.com/2026/12/16/colegios-particulares-de-guayaquil-plantean-continuar-clases-hasta-febrero-bajo-diferentes-modalidades/))

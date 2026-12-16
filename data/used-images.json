@@ -1213,5 +1213,40 @@
     "key": "pixabay:5400780",
     "usedAt": "2026-12-16T11:12:42.686Z",
     "dhash": "1f3f6f6767676133"
+  },
+  {
+    "key": "ai:2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais",
+    "usedAt": "2026-12-16T12:14:12.063Z",
+    "dhash": "0f0f8d454d0f1f1f"
+  },
+  {
+    "key": "ai:2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais:sec",
+    "usedAt": "2026-12-16T12:14:12.063Z",
+    "dhash": "0307061b57639130"
+  },
+  {
+    "key": "ai:2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais:tert",
+    "usedAt": "2026-12-16T12:14:12.063Z",
+    "dhash": "010303036751250a"
+  },
+  {
+    "key": "ai:2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c:primary-retry",
+    "usedAt": "2026-12-16T12:23:09.031Z",
+    "dhash": "3169585315646c79"
+  },
+  {
+    "key": "pixabay:9220290",
+    "usedAt": "2026-12-16T12:23:09.031Z",
+    "dhash": "37363c168e9e9697"
+  },
+  {
+    "key": "pixabay:574739",
+    "usedAt": "2026-12-16T12:23:09.031Z",
+    "dhash": "352d0d0d29294363"
+  },
+  {
+    "key": "ai:2026-12-16-el-pase-del-nino-rey-recorrera-el-centro-historico-de-cuenca-el-5-de-enero-de",
+    "usedAt": "2026-12-16T12:25:25.939Z",
+    "dhash": "0d4f4e0603095203"
   }
 ]
