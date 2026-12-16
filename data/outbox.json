@@ -1614,7 +1614,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T22:52:55.792Z",
-    "updatedAt": "2026-12-16T22:52:55.792Z"
+    "updatedAt": "2026-12-16T23:02:50.973Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana",
@@ -1640,7 +1641,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T22:54:12.920Z",
-    "updatedAt": "2026-12-16T22:54:12.920Z"
+    "updatedAt": "2026-12-16T23:02:51.421Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio",
@@ -1667,6 +1669,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T23:01:49.192Z",
-    "updatedAt": "2026-12-16T23:01:49.192Z"
+    "updatedAt": "2026-12-16T23:02:52.348Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
