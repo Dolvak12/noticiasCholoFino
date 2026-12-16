@@ -1645,10 +1645,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute-story.jpg",
     "id": "2026-12-16-upma-rescata-venado-de-cola-blanca-en-riesgo-en-paute",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-16T15:37:41.581Z",
-    "updatedAt": "2026-12-16T15:42:50.326Z",
+    "updatedAt": "2026-12-16T15:58:30.804Z",
     "postId": "1182343521419929",
     "videoUrl": "https://www.facebook.com/reel/1182343521419929/",
     "commentId": "1182343521419929_2783991582017937"
@@ -1677,7 +1677,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T15:40:19.675Z",
-    "updatedAt": "2026-12-16T15:40:19.675Z"
+    "updatedAt": "2026-12-16T15:58:31.079Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera",
@@ -1703,6 +1704,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T15:42:00.883Z",
-    "updatedAt": "2026-12-16T15:42:00.883Z"
+    "updatedAt": "2026-12-16T15:58:31.222Z",
+    "lastError": "cooldown-local-0m"
   }
 ]
