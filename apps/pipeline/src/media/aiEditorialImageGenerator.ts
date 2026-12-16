@@ -209,6 +209,7 @@ export function buildEditorialPrompt(input: {
   zone?: string;
   variantAngle?: AiVariantAngle;
   aspectRatio?: AiAspectRatio;
+  referenceVisualCue?: string;
 }): string {
   const norm = normalizeText(input.title);
   const zoneClean = normalizeText(input.zone || 'cuenca');
@@ -276,7 +277,134 @@ export function buildEditorialPrompt(input: {
       ? 'vertical 9:16 editorial composition with main subject centered in the upper-middle safe zone and uncluttered top/bottom margins'
       : 'wide 16:9 composition';
 
-  return `${scene}.${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  const refCue =
+    input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
+      ? ` Grounded in Cuenca local architectural context (${input.referenceVisualCue.trim()}).`
+      : '';
+
+  return `${scene}.${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+}
+
+async function handleCloudflareImageError(
+  cooldownKeys: string[],
+  status: number,
+  errBody: string,
+  attempt: number
+): Promise<'retry' | 'abort'> {
+  if (status === 401 || status === 402 || status === 403) {
+    for (const key of cooldownKeys) {
+      markImageProviderCooldown(key, 60 * 60 * 1000, `http-${status}`);
+    }
+    return 'abort';
+  }
+  if (status === 429 && /10,?000 neurons|daily free allocation|quota/i.test(errBody)) {
+    for (const key of cooldownKeys) {
+      markImageProviderCooldown(key, 30 * 60 * 1000, 'daily-neurons-429');
+    }
+    return 'abort';
+  }
+  if (status === 400 || status === 404 || status === 422) {
+    markImageProviderCooldown(cooldownKeys[0]!, 60 * 60 * 1000, `http-${status}`);
+    return 'abort';
+  }
+  if ((status === 429 || status >= 500) && attempt < 2) {
+    await new Promise((r) => setTimeout(r, 1500));
+    return 'retry';
+  }
+  return 'abort';
+}
+
+async function extractCloudflareImageBuffer(res: Response): Promise<Buffer | null> {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (contentType.startsWith('image/')) {
+    const buf = Buffer.from(await res.arrayBuffer());
+    return buf.byteLength > 0 ? buf : null;
+  }
+  const json = (await res.json()) as { success?: boolean; result?: { image?: string } };
+  const b64 = json.result?.image;
+  return b64 ? Buffer.from(b64, 'base64') : null;
+}
+
+async function tryCloudflareFlux2Reference(
+  prompt: string,
+  referenceImagePath: string,
+  aspectRatio: AiAspectRatio = '16:9'
+): Promise<Buffer | null> {
+  if (isImageProviderCooled('cloudflare-flux-2')) return null;
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!accountId || !apiToken || !existsSync(referenceImagePath)) return null;
+
+  let refJpeg: Buffer;
+  try {
+    const rawRef = readFileSync(referenceImagePath);
+    const refWidth = aspectRatio === '9:16' ? 288 : 512;
+    const refHeight = aspectRatio === '9:16' ? 512 : 288;
+    // Keep input_image_0 within a single 512px tile (~5.37 neurons) while preserving aspect framing
+    refJpeg = await sharp(rawRef)
+      .resize(refWidth, refHeight, { fit: 'cover', position: 'centre' })
+      .jpeg({ quality: 84 })
+      .toBuffer();
+  } catch {
+    return null;
+  }
+
+  const outWidth = aspectRatio === '9:16' ? 576 : 1024;
+  const outHeight = aspectRatio === '9:16' ? 1024 : 576;
+  const refPrompt = `Using the Cuenca Andean architectural setting, stone facades, and natural lighting of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
+    0,
+    700
+  );
+
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const form = new FormData();
+      form.append('prompt', refPrompt);
+      form.append('width', String(outWidth));
+      form.append('height', String(outHeight));
+      form.append('input_image_0', new Blob([new Uint8Array(refJpeg)], { type: 'image/jpeg' }), 'cuenca-ref.jpg');
+
+      const res = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
+          accountId
+        )}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiToken}`,
+          },
+          signal: AbortSignal.timeout(30000),
+          body: form,
+        }
+      );
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        console.warn(
+          `[AiImage] Cloudflare FLUX.2 ref error ${res.status} (intento ${attempt}): ${errBody.slice(0, 180)}`
+        );
+        const decision = await handleCloudflareImageError(
+          ['cloudflare-flux-2', 'cloudflare-flux'],
+          res.status,
+          errBody,
+          attempt
+        );
+        if (decision === 'retry') continue;
+        return null;
+      }
+
+      const buf = await extractCloudflareImageBuffer(res);
+      if (buf) return buf;
+      return null;
+    } catch {
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+      return null;
+    }
+  }
+  return null;
 }
 
 async function tryCloudflareFlux(
@@ -311,26 +439,17 @@ async function tryCloudflareFlux(
       if (!res.ok) {
         const errBody = await res.text().catch(() => '');
         console.warn(`[AiImage] Cloudflare error ${res.status} (intento ${attempt}): ${errBody.slice(0, 180)}`);
-        if (res.status === 401 || res.status === 402 || res.status === 403) {
-          markImageProviderCooldown('cloudflare-flux', 60 * 60 * 1000, `http-${res.status}`);
-          return null;
-        }
-        if (
-          res.status === 429 &&
-          /10,?000 neurons|daily free allocation|quota/i.test(errBody)
-        ) {
-          markImageProviderCooldown('cloudflare-flux', 30 * 60 * 1000, 'daily-neurons-429');
-          return null;
-        }
-        if ((res.status === 429 || res.status >= 500) && attempt < 2) {
-          await new Promise((r) => setTimeout(r, 1500));
-          continue;
-        }
+        const decision = await handleCloudflareImageError(
+          ['cloudflare-flux'],
+          res.status,
+          errBody,
+          attempt
+        );
+        if (decision === 'retry') continue;
         return null;
       }
-      const json = (await res.json()) as { success?: boolean; result?: { image?: string } };
-      const b64 = json.result?.image;
-      if (b64) return Buffer.from(b64, 'base64');
+      const buf = await extractCloudflareImageBuffer(res);
+      if (buf) return buf;
       return null;
     } catch {
       if (attempt < 2) {
@@ -646,6 +765,7 @@ async function buildDynamicEditorialPrompt(input: {
   locationLabel?: string;
   variantAngle?: AiVariantAngle;
   aspectRatio?: AiAspectRatio;
+  referenceVisualCue?: string;
 }): Promise<string> {
   const genre = resolveEditorialVisualGenre({
     title: input.title,
@@ -663,19 +783,28 @@ async function buildDynamicEditorialPrompt(input: {
         ? `Wide atmospheric landscape architectural perspective showing surrounding Cuenca/Andean hills. ${framingNote}`
         : framingNote;
 
+  const refCueLine =
+    input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
+      ? `\nLocal Cuenca visual reference: ${input.referenceVisualCue.trim()}`
+      : '';
+
   const userMsg = `Headline: ${input.title}
 Summary: ${(input.summary || '').slice(0, 260)}
 Sector/Zone: ${input.locationLabel || input.zone || 'Cuenca, Azuay, Ecuador'}
 Category: ${input.category}
 Visual genre: ${genre}
 Art direction: ${GENRE_STYLE_DIRECTIVE[genre]}
-Camera framing: ${angleCue}
+Camera framing: ${angleCue}${refCueLine}
 
 Write a 35-50 word English image generation prompt matching that art direction (no dark blue or teal-petrol color cast) that specifically represents this news topic without generic unrelated streets. Output ONLY the prompt text.`;
 
   const dynamicText = await generateShortEditorialPromptText(userMsg, 0.45);
   if (dynamicText) {
-    return `${dynamicText.slice(0, 320)}. ${GENRE_STYLE_DIRECTIVE[genre]}, strictly no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+    const inlineCue =
+      input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
+        ? ` Architectural setting note: ${input.referenceVisualCue.trim()}.`
+        : '';
+    return `${dynamicText.slice(0, 320)}.${inlineCue} ${GENRE_STYLE_DIRECTIVE[genre]}, strictly no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
   }
 
   return buildEditorialPrompt(input);
@@ -698,6 +827,8 @@ export async function generateAiEditorialImage(input: {
   variantAngle?: AiVariantAngle;
   aspectRatio?: AiAspectRatio;
   relaxedQa?: boolean;
+  referenceImagePath?: string;
+  referenceVisualCue?: string;
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
     console.log('[AiImage] Omitiendo generación IA por política editorial (noticia sensible)');
@@ -708,6 +839,16 @@ export async function generateAiEditorialImage(input: {
     return { ok: false };
   }
 
+  const genre = resolveEditorialVisualGenre({
+    title: input.title,
+    summary: input.summary,
+    category: input.category,
+  });
+  const canUseFlux2Ref =
+    Boolean(input.referenceImagePath) &&
+    genre !== 'conceptual_press' &&
+    existsSync(input.referenceImagePath!);
+
   const aspectRatio: AiAspectRatio = input.aspectRatio || '16:9';
   const baseDynamicPrompt = await buildDynamicEditorialPrompt({
     title: input.title,
@@ -717,6 +858,7 @@ export async function generateAiEditorialImage(input: {
     locationLabel: input.locationLabel,
     variantAngle: input.variantAngle,
     aspectRatio,
+    referenceVisualCue: input.referenceVisualCue,
   });
 
   const retryPrompt = `${buildEditorialPrompt({
@@ -725,9 +867,11 @@ export async function generateAiEditorialImage(input: {
     zone: input.zone,
     variantAngle: input.variantAngle === 'primary' ? 'secondary' : 'tertiary',
     aspectRatio,
+    referenceVisualCue: input.referenceVisualCue,
   })} Strictly zero text, zero signs, zero price boards, zero numbers, zero letters.`;
 
   const promptPasses = input.relaxedQa ? [baseDynamicPrompt] : [baseDynamicPrompt, retryPrompt];
+  let skipFlux2OnRetry = false;
 
   for (let passIdx = 0; passIdx < promptPasses.length; passIdx += 1) {
     const prompt = promptPasses[passIdx]!;
@@ -737,6 +881,14 @@ export async function generateAiEditorialImage(input: {
         : ((input.variantAngle === 'primary' ? 'secondary' : 'tertiary') as AiVariantAngle);
 
     const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
+      ...(canUseFlux2Ref && !skipFlux2OnRetry
+        ? [
+            {
+              name: 'cloudflare-flux-2-ref',
+              run: () => tryCloudflareFlux2Reference(prompt, input.referenceImagePath!, aspectRatio),
+            },
+          ]
+        : []),
       { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt, aspectRatio) },
       { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt, aspectRatio) },
       {
@@ -761,6 +913,7 @@ export async function generateAiEditorialImage(input: {
     try {
       const meta = await sharp(rawBuf).metadata();
       if (!meta.width || !meta.height || meta.width < 512 || meta.height < 512) {
+        if (provider === 'cloudflare-flux-2-ref') skipFlux2OnRetry = true;
         continue;
       }
 
@@ -774,6 +927,7 @@ export async function generateAiEditorialImage(input: {
       const dhash = await computeImageDHash(outBuf);
       if (input.existingDHashes && isVisuallyDuplicate(dhash, input.existingDHashes, 10)) {
         console.log(`[AiImage] Ilustración descartada por similitud dHash (${dhash})`);
+        if (provider === 'cloudflare-flux-2-ref') skipFlux2OnRetry = true;
         continue;
       }
 
@@ -785,6 +939,7 @@ export async function generateAiEditorialImage(input: {
         });
         if (!qa.ok) {
           console.warn(`[AiImage] Vision QA rechazó intento ${passIdx + 1}: ${qa.reason || 'sin detalle'}`);
+          if (provider === 'cloudflare-flux-2-ref') skipFlux2OnRetry = true;
           continue;
         }
       }
