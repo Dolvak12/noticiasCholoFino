@@ -1483,5 +1483,25 @@
     "key": "pixabay:5736096",
     "usedAt": "2026-12-16T18:49:40.923Z",
     "dhash": "162d53d37f3b7317"
+  },
+  {
+    "key": "ai:2026-12-16-sercop-senala-falencias-de-contratantes-por-suspension-de-compras-en-prefectur:primary-retry",
+    "usedAt": "2026-12-16T19:11:46.083Z",
+    "dhash": "c4e44878d8ccb86c"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261212-WA0656.jpg-1024x683.jpeg",
+    "usedAt": "2026-12-16T19:19:04.673Z",
+    "dhash": "072617384616970d"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261211_193455",
+    "usedAt": "2026-12-16T19:19:04.673Z",
+    "dhash": "787c6cec6c6c646c"
+  },
+  {
+    "key": "ai:2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino:primary-retry",
+    "usedAt": "2026-12-16T19:20:50.441Z",
+    "dhash": "5c3c7c7e56c7ef67"
   }
 ]
