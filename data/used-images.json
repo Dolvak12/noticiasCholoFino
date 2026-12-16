@@ -1548,5 +1548,20 @@
     "key": "ai:2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje:primary-retry",
     "usedAt": "2026-12-16T22:29:59.370Z",
     "dhash": "6d2e3db50c39397b"
+  },
+  {
+    "key": "ai:2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00:primary-retry",
+    "usedAt": "2026-12-16T22:52:27.360Z",
+    "dhash": "2123238d2d1ef48d"
+  },
+  {
+    "key": "ai:2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana:primary-retry",
+    "usedAt": "2026-12-16T22:53:48.147Z",
+    "dhash": "1f2b2b6b6b696b1b"
+  },
+  {
+    "key": "ai:2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio:primary-retry",
+    "usedAt": "2026-12-16T23:01:14.985Z",
+    "dhash": "911b121386cced46"
   }
 ]

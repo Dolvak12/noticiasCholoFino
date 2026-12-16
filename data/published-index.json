@@ -2963,5 +2963,51 @@
     "publishedAt": "2026-12-16T22:23:06.000Z",
     "firstPublishedAt": "2026-12-16T22:30:36.600Z",
     "summary": "El Cuerpo de Bomberos de Cuenca liberó a una perrita y su cachorro que estaban atrapados en un tubo de drenaje del sector Mayancela, tras recibir una denuncia de vecinos."
+  },
+  {
+    "urlHash": "7c8856e1eaea87f4",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/16/via-cuencagironpasaje-habilitaran-paso-controlado-en-el-km-41-desde-las-1900/",
+    "slug": "2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00",
+    "normalizedTitle": "Vía Cuenca-Girón: paso controlado en km 41 desde las 19:00",
+    "publishedAt": "2026-12-16T22:34:58.000Z",
+    "firstPublishedAt": "2026-12-16T22:52:55.796Z",
+    "summary": "El MIT habilitará el tránsito regulado en el tramo Girón-Lentag tras labores de recuperación de la mesa vial."
+  },
+  {
+    "urlHash": "8afd91947f976b4c",
+    "sourceUrl": "https://www.youtube.com/watch?v=Znq6yG71aLo&t=0s",
+    "slug": "2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana",
+    "normalizedTitle": "Cuenca: Se suspenden clases en Ponce Enríquez para mañana",
+    "publishedAt": "2026-12-16T21:50:17+00:00",
+    "firstPublishedAt": "2026-12-16T22:54:12.922Z",
+    "summary": "Autoridades locales confirmaron la suspensión de actividades académicas en la provincia de Ponce Enríquez para el próximo día, según reporte preliminar."
+  },
+  {
+    "urlHash": "b7bad806cc9f1955",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/16/sri-suspendera-servicios-de-impuestos-vehiculares-en-enero-de-2027/",
+    "slug": "2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera",
+    "normalizedTitle": "SRI suspenderá servicios de impuestos vehiculares en enero de 2027",
+    "publishedAt": "2026-12-16T22:44:10.000Z",
+    "firstPublishedAt": "2026-12-16T22:54:34.640Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "72f19dfd765b8265",
+    "sourceUrl": "https://www.asambleanacional.gob.ec/es/noticia/121153-proyecto-de-ley-para-fortalecer-la-proteccion-de-las",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Proyecto de ley para fortalecer la protección de las personas adultas mayores pasa el primer debate",
+    "publishedAt": "2026-12-16T19:21:42.000Z",
+    "firstPublishedAt": "2026-12-16T22:58:58.497Z",
+    "summary": "Idioma Español El Pleno de la Asamblea Nacional conoció, como segundo punto del orden del día, el informe para primer debate del Proyecto de Ley Orgánica Reformatoria de Varios Cuerpos Legales para la Protección de las Personas Adultas Mayores, elaborado por l",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "113ab8b04aaff0d0",
+    "sourceUrl": "https://www.prensa-latina.cu/2026/12/16/legislativo-de-ecuador-blindado-ante-protesta-de-trabajadores/",
+    "slug": "2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio",
+    "normalizedTitle": "Asamblea Nacional de Ecuador blindada ante protesta del FUT por Ley de Alivio Financiero",
+    "publishedAt": "2026-12-16T05:02:00.000Z",
+    "firstPublishedAt": "2026-12-16T23:01:49.194Z",
+    "summary": "Antimotines custodian el Legislativo mientras sindicatos rechazan la reforma que busca gravar el 13 y 14 salario para el IESS."
   }
 ]

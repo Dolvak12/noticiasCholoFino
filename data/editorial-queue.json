@@ -1,206 +1,38 @@
 {
-  "updatedAt": "2026-12-16T22:30:39.089Z",
+  "updatedAt": "2026-12-16T23:01:50.091Z",
   "items": [
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-16T22:26:00.648Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
-      },
-      "queuedAt": "2026-12-16T22:30:36.881Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-16T22:26:00.405Z",
-        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
-      },
-      "queuedAt": "2026-12-16T22:30:37.075Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-16T22:26:00.403Z",
-        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
-      },
-      "queuedAt": "2026-12-16T22:30:37.108Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-16T22:25:58.979Z",
-        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
-      },
-      "queuedAt": "2026-12-16T22:30:37.194Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Conciertos de Karol G, La Oreja de Van Gogh, Luis Miguel, Don Omar y más shows anunciados para el 2027 en Ecuador",
-        "link": "https://www.primicias.ec/entretenimiento/musica/conciertos-ecuador2027-karolg-oreja-gogh-camilo-quito-guayaquil-cuenca-134528/",
-        "publishedAt": "2026-12-16T22:25:57.382Z",
-        "rawSummary": "Música",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/08/6ac7facb19ab5.jpeg"
-      },
-      "queuedAt": "2026-12-16T22:30:37.297Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
-        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-16T22:25:55.830Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
-      },
-      "queuedAt": "2026-12-16T22:30:37.572Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Jefe de seguridad de Fernando Villavicencio reportó cerca de 100 amenazas contra el candidato",
-        "link": "https://wradio.com.ec/2026/12/16/jefe-de-seguridad-de-fernando-villavicencio-reporto-cerca-de-100-amenazas-contra-el-candidato/",
-        "publishedAt": "2026-12-16T14:54:18.000Z",
-        "rawSummary": "Durante la primera jornada del juicio por el caso Magnicidio FV, el exjefe de seguridad del excandidato presidencial aseguró que alertó sobre el nivel de riesgo y solicitó refuerzos que, según su testimonio, no llegaron oportunamente. La Fiscalía presentó además un audio de una entrevista realizada por el FBI a uno de los ejecutores materiales […]",
-        "publisherLabel": "W Radio Cuenca"
-      },
-      "queuedAt": "2026-12-16T22:30:38.282Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "comunicacion-ecuador",
-        "sourceName": "Secretaría General de Comunicación",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "EL PRESIDENTE DANIEL NOBOA RECIBIÓ LAS CARTAS CREDENCIALES DE LOS NUEVOS EMBAJADORES DE COLOMBIA, COSTA RICA Y HONDURAS",
-        "link": "https://www.comunicacion.gob.ec/el-presidente-daniel-noboa-recibio-las-cartas-credenciales-de-los-nuevos-embajadores-de-colombia-costa-rica-y-honduras/",
-        "publishedAt": "2026-12-16T21:00:44.000Z",
-        "rawSummary": "16 de diciembre de 2026 BOLETÍN 487 Quito, Ecuador. – El presidente Daniel Noboa recibió en el Palacio de Gobierno a los embajadores de Colombia, Costa Rica y Honduras, quienes presentaron las cartas credenciales que los acreditan como representantes diplomáticos de sus respectivos países en Ecuador. Las nuevas autoridades son Juan Vélez Uribe, embajador de la República de Colombia; Lilia… Read more → La entrada EL PRESIDENTE DANIEL NOBOA RECIBIÓ LAS CARTAS CREDENCIALES DE LOS NUEVOS EMBAJADORES DE COLOMBIA, COSTA RICA Y HONDURAS se publicó primero en Secretaría General de Comunicación de la Presidencia .",
-        "publisherLabel": "Secretaría General de Comunicación"
-      },
-      "queuedAt": "2026-12-16T22:30:38.590Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "Jacobo Bucaram Pulley acepta ser extraditado a los Estados Unidos",
-        "link": "https://studiofutbol.com.ec/2026/12/16/jacobo-bucaram-pulley-acepta-ser-extraditado-a-los-estados-unidos/?utm_source=rss&utm_medium=rss&utm_campaign=jacobo-bucaram-pulley-acepta-ser-extraditado-a-los-estados-unidos",
-        "publishedAt": "2026-12-16T20:50:20.000Z",
-        "rawSummary": "La tarde de este miércoles 16 de diciembre de 2026, en la Corte Nacional de Justicia (CNJ), Jacobo Bucaram Pulley, hijo del expresidente Abdalá Bucaram Ortiz, aceptó el proceso de extradición pasiva hacia Estados Unidos. La audiencia se instaló a las 14:30 bajo la presidencia del juez encargado Marco Rodríguez Ruiz. Bucaram se conectó virtualmente […] La entrada Jacobo Bucaram Pulley acepta ser extraditado a los Estados Unidos se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador",
-        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/27a1.png"
-      },
-      "queuedAt": "2026-12-16T22:30:36.706Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Jacobo Bucaram aceptó su extradición a Estados Unidos",
-        "link": "https://www.elcomercio.com/actualidad/seguridad/jacobo-bucaram-acepto-su-extradicion-a-estados-unidos/",
-        "publishedAt": "2026-12-16T20:33:30.000Z",
-        "rawSummary": "Jacobo Bucarám aceptó su extradición a Estados Unidos en una audiencia en la Corte Nacional de Justicia.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-16T22:30:38.788Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "asamblea-nacional",
-        "sourceName": "Asamblea Nacional del Ecuador",
-        "sourceType": "official",
-        "defaultCategory": "politica",
-        "defaultZone": "Ecuador",
-        "title": "Proyecto de ley para fortalecer la protección de las personas adultas mayores pasa el primer debate",
-        "link": "https://www.asambleanacional.gob.ec/es/noticia/121153-proyecto-de-ley-para-fortalecer-la-proteccion-de-las",
-        "publishedAt": "2026-12-16T19:21:42.000Z",
-        "rawSummary": "Idioma Español El Pleno de la Asamblea Nacional conoció, como segundo punto del orden del día, el informe para primer debate del Proyecto de Ley Orgánica Reformatoria de Varios Cuerpos Legales para la Protección de las Personas Adultas Mayores, elaborado por la Comisión Especializada Permanente de Transparencia, Participación Ciudadana y Control Social. Sección: Boletines de Prensa",
-        "publisherLabel": "Asamblea Nacional del Ecuador",
-        "imageUrl": "https://www.asambleanacional.gob.ec/sites/default/files/styles/noticias/public/field/imagen/whatsapp_image_2026-12-16_at_2.15.47_pm.jpeg?itok=j_tR9SB6"
-      },
-      "queuedAt": "2026-12-16T22:30:39.088Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Ministra de Gobierno, Cynthia Gellibert, señala que la reforma al fondo de pensiones del IESS es necesaria",
-        "link": "https://eluniverso.com/politica/ejecutivo/fenomeno-de-el-nino-ministerio-de-gobierno-leyes-presidencia-de-la-republica-nota/",
-        "publishedAt": "2026-12-16T16:37:38.000Z",
-        "rawSummary": "En una declaración difundida por el Ministerio de Gobierno, Gellibert dijo a los alcaldes y prefectos que la “puerta está abierta al diálogo”.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/CvaF78HOzLQhA6lBtMhS3F7KxxA=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EH26RTHAC5B3JG4AU35USIYQMY.JPG"
+        "title": "Monedas falsas de 1 dólar en Guayaquil, Quito y Cuenca: el sonido y las fallas que las delatan",
+        "link": "https://www.extra.ec/noticia/guayaquil/monedas-falsas-dolar-sonido-fallas-delatan-170946.html",
+        "publishedAt": "2026-12-16T11:00:00.000Z",
+        "rawSummary": "Seis de cada diez monedas falsas detectadas por el Banco Central son de un dólar. Una fuente asegura que venden más de cien falsas por 20 dólares",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/16/6b2249545752d.webp"
       },
-      "queuedAt": "2026-12-16T22:30:38.103Z",
-      "localScore": 0
+      "queuedAt": "2026-12-16T23:01:49.593Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "Vistazo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Clases no presenciales en Ecuador este jueves 17 de diciembre: estas son las provincias y cantones incluidos",
+        "link": "https://www.vistazo.com/actualidad/2026-12-16-clases-no-presenciales-ecuador-jueves-17-de-diciembre-provincias-cantones-KE11371964",
+        "publishedAt": "2026-12-16T09:20:00.000Z",
+        "rawSummary": "El Ministerio de Educación, Deporte y Cultura dispuso la modalidad no presencial para este jueves 17 de diciembre en instituciones educativas públicas de varias localidades de 15 provincias de Ecuador ...",
+        "publisherLabel": "Vistazo"
+      },
+      "queuedAt": "2026-12-16T23:01:49.880Z",
+      "localScore": 2
     }
   ]
 }
