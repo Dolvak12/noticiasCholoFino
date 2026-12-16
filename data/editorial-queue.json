@@ -1,23 +1,6 @@
 {
-  "updatedAt": "2026-12-16T17:55:38.410Z",
+  "updatedAt": "2026-12-16T18:37:44.196Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Monedas falsas de 1 dólar en Guayaquil, Quito y Cuenca: el sonido y las fallas que las delatan",
-        "link": "https://www.extra.ec/noticia/guayaquil/monedas-falsas-dolar-sonido-fallas-delatan-170946.html",
-        "publishedAt": "2026-12-16T11:00:00.000Z",
-        "rawSummary": "Seis de cada diez monedas falsas detectadas por el Banco Central son de un dólar. Una fuente asegura que venden más de cien falsas por 20 dólares",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/16/6b2249545752d.webp"
-      },
-      "queuedAt": "2026-12-16T17:55:38.073Z",
-      "localScore": 2
-    },
     {
       "item": {
         "sourceId": "radar-asamblea-ecuador",
@@ -31,7 +14,7 @@
         "rawSummary": "Ecuador debate una reforma al COIP que propone hasta cinco años de prisión para quienes realicen actos de exhibicionismo sexual sin consentimiento.",
         "publisherLabel": "Nueva Mujer"
       },
-      "queuedAt": "2026-12-16T17:55:38.299Z",
+      "queuedAt": "2026-12-16T18:37:44.008Z",
       "localScore": 0
     },
     {
@@ -48,7 +31,7 @@
         "publisherLabel": "El Diario Ecuador",
         "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55514940781F151E18524246711410-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-16T17:55:38.402Z",
+      "queuedAt": "2026-12-16T18:37:44.192Z",
       "localScore": 0
     }
   ]

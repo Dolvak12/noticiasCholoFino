@@ -1,40 +1,5 @@
 [
   {
-    "slug": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad/",
-    "mode": "video",
-    "title": "Quingeo: moradores retienen a dos personas señaladas por presunto robo de ganado",
-    "caption": "🚨 Dos personas fueron retenidas por habitantes en la parroquia rural Quingeo bajo la acusación de presunto robo de ganado 🐄.\n\n🚔 Según el reporte preliminar, la comunidad intentó aplicar medidas de fuerza antes de entregar a los ciudadanos a la Policía Nacional 👮‍♂️.\n\n¿Qué medidas consideran efectivas para frenar el robo de ganado en las zonas rurales del Azuay?",
-    "tags": [
-      "quingeo",
-      "cuenca",
-      "azuay",
-      "policia nacional",
-      "inseguridad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad-story.jpg",
-    "id": "2026-12-15-quingeo-moradores-retienen-a-dos-personas-senaladas-por-presunto-robo-de-ganad",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-15T13:10:28.163Z",
-    "updatedAt": "2026-12-15T13:31:32.034Z",
-    "postId": "1193036226569320",
-    "videoUrl": "https://www.facebook.com/reel/1193036226569320/",
-    "commentId": "1193036226569320_1744537500443432",
-    "storyId": "1836795580942144"
-  },
-  {
     "slug": "2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his",
     "articleUrl": "https://cholofino.com/noticias/2026-12-15-cuenca-tres-aprehendidos-tras-presunto-asalto-con-arma-blanca-en-el-centro-his/",
     "mode": "video",
@@ -1703,5 +1668,31 @@
     "createdAt": "2026-12-16T17:55:37.977Z",
     "updatedAt": "2026-12-16T18:12:20.590Z",
     "lastError": "fb-daily-cap-8/5"
+  },
+  {
+    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris/",
+    "mode": "photo",
+    "title": "Concejo Cantonal de Cuenca mantiene cautela ante la inminente renuncia de Cristian Zamora",
+    "caption": "🏛️ Incertidumbre en el Municipio de Cuenca tras el anuncio de renuncia del alcalde Cristian Zamora. Los concejales mantienen una postura de cautela y aguardan la formalización del documento para definir los pasos a seguir en la administración municipal. 🚔 La prioridad del cuerpo edilicio es garantizar la estabilidad y continuidad de los servicios para todos los ciudadanos. ¿Qué expectativas tiene sobre la gestión municipal en este periodo de transición? Para más noticias, visita nuestra página web cholofino.com.",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "municipio-de-cuenca",
+      "cristian zamora"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-story.jpg",
+    "id": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T18:29:37.004Z",
+    "updatedAt": "2026-12-16T18:29:37.004Z"
   }
 ]

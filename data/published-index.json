@@ -2692,5 +2692,50 @@
     "publishedAt": "2026-12-16T04:04:00.000Z",
     "firstPublishedAt": "2026-12-16T17:55:37.979Z",
     "summary": "La pista atlética Jefferson Pérez en Miraflores fue el escenario de las competencias de atletismo, reuniendo a delegaciones de 17 provincias del país."
+  },
+  {
+    "urlHash": "ed6f6ed27c236a61",
+    "sourceUrl": "https://www.youtube.com/watch?v=bcoQ1J1FYd8",
+    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "normalizedTitle": "Concejo Cantonal de Cuenca mantiene cautela ante la inminente renuncia de Cristian Zamora",
+    "publishedAt": "2026-12-16T17:58:46+00:00",
+    "firstPublishedAt": "2026-12-16T18:29:37.006Z",
+    "summary": "Los ediles cuencanos aguardan la formalización de la dimisión del alcalde y el fin de su suspensión para definir la hoja de ruta administrativa del cabildo."
+  },
+  {
+    "urlHash": "34dabacbb6f2763d",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/cierre-via-cuenca-giron-pasaje-prolonga-170999.html",
+    "slug": "2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de",
+    "normalizedTitle": "Vía Cuenca-Girón-Pasaje seguirá cerrada este 16 de diciembre: rutas alternas",
+    "publishedAt": "2026-12-16T01:06:00.000Z",
+    "firstPublishedAt": "2026-12-16T18:31:46.806Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "60ec6662ee3737df",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/16/el-nino-en-ecuador-mas-de-10000-atenciones-medicas-en-zonas-afectadas/",
+    "slug": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
+    "normalizedTitle": "El Niño en Ecuador: más de 10.000 atenciones médicas en zonas afectadas",
+    "publishedAt": "2026-12-16T17:50:58.000Z",
+    "firstPublishedAt": "2026-12-16T18:31:59.660Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4d1709ef51a58664",
+    "sourceUrl": "https://weather.com/es-MX/ec/azuay/city/cuenca-canton/monthly",
+    "slug": "2026-12-16-pronostico-mensual-del-tiempo-para-cuenca-temperaturas-y-lluvias-previstas",
+    "normalizedTitle": "Pronóstico mensual del tiempo para Cuenca: temperaturas y lluvias previstas",
+    "publishedAt": "2026-12-16T07:51:00.000Z",
+    "firstPublishedAt": "2026-12-16T18:36:01.579Z",
+    "summary": "El servicio meteorológico detalla las proyecciones de temperatura y precipitación para el mes en la capital azuaya."
+  },
+  {
+    "urlHash": "9cff7422dcf10ed9",
+    "sourceUrl": "https://www.notimerica.com/economia/noticia-asamblea-nacional-teon-impulsan-derechos-naturaleza-internacionalmente-20261216180125.html",
+    "slug": "2026-12-16-asamblea-nacional-firma-alianza-con-teon-para-promover-derechos-de-la-naturale",
+    "normalizedTitle": "Asamblea Nacional firma alianza con TEON para promover derechos de la naturaleza",
+    "publishedAt": "2026-12-16T10:01:00.000Z",
+    "firstPublishedAt": "2026-12-16T18:37:43.913Z",
+    "summary": "El Legislativo ecuatoriano y la Embajada de la Naturaleza suscribieron un acuerdo para llevar la agenda ambiental a foros internacionales."
   }
 ]
