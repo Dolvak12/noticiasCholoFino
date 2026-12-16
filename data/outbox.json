@@ -519,11 +519,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-canasta-basica-llega-a-899-09-y-se-mantiene-como-la-mas-cara-del-pais-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-canasta-basica-llega-a-899-09-y-se-mantiene-como-la-mas-cara-del-pais-story.jpg",
     "id": "2026-12-16-cuenca-canasta-basica-llega-a-899-09-y-se-mantiene-como-la-mas-cara-del-pais",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T11:11:19.796Z",
-    "updatedAt": "2026-12-16T19:22:26.187Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T23:27:47.153Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-cuenca-amplia-la-fase-sur-de-pichacay-para-garantizar-el-manejo-de-basura-hast",
@@ -547,11 +547,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-amplia-la-fase-sur-de-pichacay-para-garantizar-el-manejo-de-basura-hast-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-amplia-la-fase-sur-de-pichacay-para-garantizar-el-manejo-de-basura-hast-story.jpg",
     "id": "2026-12-16-cuenca-amplia-la-fase-sur-de-pichacay-para-garantizar-el-manejo-de-basura-hast",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T11:13:41.975Z",
-    "updatedAt": "2026-12-16T19:22:26.088Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T23:27:47.153Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais",
@@ -1642,7 +1642,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T23:22:44.913Z",
-    "updatedAt": "2026-12-16T23:22:44.913Z"
+    "updatedAt": "2026-12-16T23:27:46.148Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar",
@@ -1668,6 +1669,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T23:25:07.509Z",
-    "updatedAt": "2026-12-16T23:25:07.509Z"
+    "updatedAt": "2026-12-16T23:27:46.404Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
