@@ -35,6 +35,8 @@ additionalSources:
   - name: Noticias de Loja – Ecuador
     url: https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcFlfaWtoaExiZTVmMGw0SVJRQVJZb1JicEV2UktvN3RoYzJWdTE5bHdDODJRSW1qeHJyWENkWWtSRnZybzl2OVczVTllZVZnbHppc1dMa0FsRDFQLWR6NjFiMkJTN2xKM0ZLV0NGZkVNTFkzNGVqY0QweGo3ak1pM2JsNk5SaWlVbF9oNGlSd1hTQTd0S2ZaSnRicEYzTjdwMUF1SVpheVRSclpVY2dTaTBjQXVlRmtXSGMzWEdJUzJ4UGNPMTR3ZA?oc=5
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122113241007564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej.mp3
 tags:
   - loja
