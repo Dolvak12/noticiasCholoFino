@@ -4,7 +4,12 @@ import { execFileSync } from 'node:child_process';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
-import type { RemotionCaptionWord, RemotionNewsReelProps } from './remotionBridge.js';
+import {
+  buildKineticOpeningHook,
+  type KineticOpeningHook,
+  type RemotionCaptionWord,
+  type RemotionNewsReelProps,
+} from './remotionBridge.js';
 import { buildEditorialSoundDesignSfxArgs } from './videoDirector.js';
 import type { LoadedFonts } from './videoGenerator.js';
 
@@ -65,238 +70,68 @@ export function selectReelOpeningStyle(input: {
   return styles[seed % styles.length]!;
 }
 
-async function renderReelOpeningGraphic(input: {
+async function renderKineticHookHeroPng(input: {
   style: ReelOpeningStyle;
-  hook: string;
-  badgeLabel?: string;
+  kinetic: KineticOpeningHook;
   isUrgent?: boolean;
   outPath: string;
   fonts: LoadedFonts;
 }): Promise<void> {
   const accentColor = input.isUrgent ? RED_ACCENT : '#D97706';
   const hookAccentColor = input.isUrgent ? '#F87171' : '#FBBF24';
-  const hookText = cleanEditorialText(input.hook).slice(0, 125);
-  const hookWords = hookText.split(' ').filter(Boolean);
-  const splitIdx =
-    hookWords.length >= 5
-      ? hookWords.length - Math.min(3, Math.ceil(hookWords.length * 0.28))
-      : hookWords.length;
-  const hookLead = hookWords.slice(0, splitIdx).join(' ');
-  const hookTail = hookWords.slice(splitIdx).join(' ');
-  const wordSize = hookText.length > 90 ? 38 : hookText.length > 62 ? 42 : 44;
-  const sectionLabel =
-    cleanEditorialText(input.badgeLabel || (input.isUrgent ? 'ÚLTIMA HORA' : 'CUENCA HOY'))
-      .toUpperCase()
-      .slice(0, 26) || 'CUENCA HOY';
+  const eyebrow = cleanEditorialText(input.kinetic.eyebrow).toUpperCase().slice(0, 34) || 'CUENCA HOY';
+  const heroLine = cleanEditorialText(input.kinetic.heroLine).toUpperCase().slice(0, 36);
+  const heroWords = heroLine.split(' ').filter(Boolean);
+  const heroSize = input.kinetic.hasNumericPunch
+    ? heroLine.length > 22
+      ? 58
+      : heroLine.length > 14
+        ? 68
+        : 78
+    : heroLine.length > 26
+      ? 48
+      : 56;
 
-  let tree: Parameters<typeof satori>[0];
+  const isBanner = input.style === 'breaking-banner';
+  const isEditorial = input.style === 'editorial-headline';
 
-  if (input.style === 'breaking-banner') {
-    tree = {
+  const cardBackground = isEditorial
+    ? 'linear-gradient(135deg, rgba(12, 10, 10, 0.84) 0%, rgba(22, 16, 14, 0.72) 100%)'
+    : 'rgba(10, 10, 12, 0.80)';
+
+  const renderHeroWord = (word: string) => {
+    const isNumericToken = /\d|%|\$|USD/i.test(word);
+    const color =
+      input.kinetic.hasNumericPunch && isNumericToken
+        ? hookAccentColor
+        : !input.kinetic.hasNumericPunch && heroWords.length >= 3 && word === heroWords[heroWords.length - 1]
+          ? hookAccentColor
+          : '#FFFFFF';
+    return {
+      type: 'span',
+      props: {
+        style: {
+          color,
+          textShadow: '0 4px 20px rgba(0, 0, 0, 0.92)',
+        },
+        children: word,
+      },
+    };
+  };
+
+  await renderOutfitSvgToPng(
+    {
       type: 'div',
       props: {
         style: {
           width: '890px',
-          height: '380px',
+          height: '260px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
-          gap: '14px',
+          justifyContent: 'flex-start',
           backgroundColor: 'transparent',
           fontFamily: 'Outfit',
-        },
-        children: [
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: '12px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      backgroundColor: accentColor,
-                      color: input.isUrgent ? '#FFFFFF' : '#090D16',
-                      fontSize: '20px',
-                      fontWeight: 900,
-                      letterSpacing: '0.10em',
-                      padding: '8px 18px',
-                      borderRadius: '6px',
-                    },
-                    children: input.isUrgent ? `ÚLTIMA HORA · ${sectionLabel}` : sectionLabel,
-                  },
-                },
-              ],
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexWrap: 'wrap',
-                flexDirection: 'row',
-                columnGap: '12px',
-                rowGap: '4px',
-                fontFamily: 'Outfit',
-                fontSize: `${wordSize}px`,
-                fontWeight: 900,
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-                background:
-                  'linear-gradient(180deg, rgba(8,11,18,0.68) 0%, rgba(8,11,18,0.34) 100%)',
-                borderRadius: '10px',
-                padding: '16px 22px',
-              },
-              children: [
-                ...(hookLead
-                  ? hookLead.split(' ').map((w) => ({
-                      type: 'span',
-                      props: {
-                        style: {
-                          color: '#FFFFFF',
-                          textShadow: '0 4px 18px rgba(0, 0, 0, 0.92)',
-                        },
-                        children: w,
-                      },
-                    }))
-                  : []),
-                ...(hookTail
-                  ? hookTail.split(' ').map((w) => ({
-                      type: 'span',
-                      props: {
-                        style: {
-                          color: hookAccentColor,
-                          textShadow: '0 4px 18px rgba(0, 0, 0, 0.92)',
-                        },
-                        children: w,
-                      },
-                    }))
-                  : []),
-              ],
-            },
-          },
-        ],
-      },
-    };
-  } else if (input.style === 'editorial-headline') {
-    tree = {
-      type: 'div',
-      props: {
-        style: {
-          width: '890px',
-          height: '380px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          backgroundColor: 'transparent',
-          fontFamily: 'Outfit',
-        },
-        children: [
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                width: '890px',
-                gap: '12px',
-                background:
-                  'linear-gradient(180deg, rgba(8, 11, 18, 0.76) 0%, rgba(8, 11, 18, 0.44) 100%)',
-                borderRadius: '12px',
-                padding: '20px 30px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      gap: '14px',
-                    },
-                    children: [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            width: '72px',
-                            height: '5px',
-                            backgroundColor: hookAccentColor,
-                            borderRadius: '3px',
-                          },
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontSize: '19px',
-                            fontWeight: 700,
-                            letterSpacing: '0.14em',
-                            color: hookAccentColor,
-                          },
-                          children: sectionLabel,
-                        },
-                      },
-                    ],
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      flexDirection: 'row',
-                      columnGap: '12px',
-                      rowGap: '4px',
-                      fontFamily: 'Outfit',
-                      fontSize: `${wordSize}px`,
-                      fontWeight: 900,
-                      lineHeight: 1.14,
-                      letterSpacing: '-0.02em',
-                    },
-                    children: [
-                      ...(hookLead
-                        ? hookLead.split(' ').map((w) => ({
-                            type: 'span',
-                            props: { style: { color: '#F8FAFC' }, children: w },
-                          }))
-                        : []),
-                      ...(hookTail
-                        ? hookTail.split(' ').map((w) => ({
-                            type: 'span',
-                            props: { style: { color: hookAccentColor }, children: w },
-                          }))
-                        : []),
-                    ],
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    };
-  } else {
-    // 'bicolor-card'
-    tree = {
-      type: 'div',
-      props: {
-        style: {
-          width: '890px',
-          height: '380px',
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'flex-start',
-          backgroundColor: 'transparent',
         },
         children: [
           {
@@ -307,16 +142,17 @@ async function renderReelOpeningGraphic(input: {
                 flexDirection: 'row',
                 alignItems: 'stretch',
                 width: '890px',
-                backgroundColor: 'rgba(8, 11, 18, 0.72)',
-                borderRadius: '10px',
+                background: cardBackground,
+                borderRadius: '12px',
                 overflow: 'hidden',
+                border: isBanner ? `2px solid ${accentColor}` : '1px solid rgba(255, 255, 255, 0.14)',
               },
               children: [
                 {
                   type: 'div',
                   props: {
                     style: {
-                      width: '10px',
+                      width: isEditorial ? '6px' : '11px',
                       backgroundColor: accentColor,
                       flexShrink: 0,
                     },
@@ -327,31 +163,69 @@ async function renderReelOpeningGraphic(input: {
                   props: {
                     style: {
                       display: 'flex',
-                      flexWrap: 'wrap',
-                      flexDirection: 'row',
-                      columnGap: '12px',
-                      rowGap: '4px',
-                      fontFamily: 'Outfit',
-                      fontSize: `${wordSize}px`,
-                      fontWeight: 900,
-                      lineHeight: 1.14,
-                      letterSpacing: '-0.02em',
-                      padding: '20px 24px',
+                      flexDirection: 'column',
+                      gap: '10px',
+                      padding: '18px 24px 20px 22px',
                       flex: 1,
                     },
                     children: [
-                      ...(hookLead
-                        ? hookLead.split(' ').map((w) => ({
-                            type: 'span',
-                            props: { style: { color: '#FFFFFF' }, children: w },
-                          }))
-                        : []),
-                      ...(hookTail
-                        ? hookTail.split(' ').map((w) => ({
-                            type: 'span',
-                            props: { style: { color: hookAccentColor }, children: w },
-                          }))
-                        : []),
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: '12px',
+                          },
+                          children: [
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  backgroundColor: accentColor,
+                                  color: input.isUrgent ? '#FFFFFF' : '#141210',
+                                  fontSize: '19px',
+                                  fontWeight: 900,
+                                  letterSpacing: '0.11em',
+                                  padding: '5px 14px',
+                                  borderRadius: '6px',
+                                },
+                                children: eyebrow,
+                              },
+                            },
+                            {
+                              type: 'div',
+                              props: {
+                                style: {
+                                  width: '96px',
+                                  height: '4px',
+                                  backgroundColor: hookAccentColor,
+                                  borderRadius: '2px',
+                                },
+                              },
+                            },
+                          ],
+                        },
+                      },
+                      {
+                        type: 'div',
+                        props: {
+                          style: {
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            flexDirection: 'row',
+                            columnGap: '14px',
+                            rowGap: '4px',
+                            fontFamily: 'Outfit',
+                            fontSize: `${heroSize}px`,
+                            fontWeight: 900,
+                            lineHeight: 0.98,
+                            letterSpacing: '-0.03em',
+                          },
+                          children: heroWords.map(renderHeroWord),
+                        },
+                      },
                     ],
                   },
                 },
@@ -360,10 +234,108 @@ async function renderReelOpeningGraphic(input: {
           },
         ],
       },
-    };
-  }
+    },
+    input.outPath,
+    input.fonts,
+    890,
+    260
+  );
+}
 
-  await renderOutfitSvgToPng(tree, input.outPath, input.fonts, 890, 380);
+async function renderKineticHookSubPng(input: {
+  subLine: string;
+  isUrgent?: boolean;
+  outPath: string;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const highlightColor = input.isUrgent ? '#F87171' : '#FBBF24';
+  const cleanSub = cleanEditorialText(input.subLine).slice(0, 60);
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '890px',
+          height: '124px',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'flex-start',
+          backgroundColor: 'transparent',
+          fontFamily: 'Outfit',
+        },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: {
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'stretch',
+                maxWidth: '890px',
+                backgroundColor: 'rgba(14, 12, 11, 0.86)',
+                borderRadius: '10px',
+                overflow: 'hidden',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+              },
+              children: [
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      width: '7px',
+                      backgroundColor: highlightColor,
+                      flexShrink: 0,
+                    },
+                  },
+                },
+                {
+                  type: 'div',
+                  props: {
+                    style: {
+                      fontSize: '33px',
+                      fontWeight: 700,
+                      lineHeight: 1.18,
+                      color: '#F3F4F6',
+                      padding: '12px 20px',
+                      textShadow: '0 2px 12px rgba(0, 0, 0, 0.85)',
+                    },
+                    children: cleanSub,
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    input.outPath,
+    input.fonts,
+    890,
+    124
+  );
+}
+
+async function renderReelOpeningGraphic(input: {
+  style: ReelOpeningStyle;
+  hook: string;
+  badgeLabel?: string;
+  isUrgent?: boolean;
+  outPath: string;
+  fonts: LoadedFonts;
+}): Promise<void> {
+  const kinetic = buildKineticOpeningHook({
+    title: input.hook,
+    hook: input.hook,
+    badge: input.badgeLabel,
+    isUrgent: input.isUrgent,
+  });
+  await renderKineticHookHeroPng({
+    style: input.style,
+    kinetic,
+    isUrgent: input.isUrgent,
+    outPath: input.outPath,
+    fonts: input.fonts,
+  });
 }
 
 /**
@@ -918,23 +890,41 @@ export async function renderNewsReelEditorialLite(input: {
     .png()
     .toFile(progressBarPath);
 
-  // 2. Hook de apertura variado (rotación entre 3 estilos editoriales para no repetir el arranque visual)
-  const hookPath = resolve(workDir, 'ed_hook.png');
+  // 2. Hook cinético de alto impacto en los primeros 1,5s (dato primero + bajada escalonada)
+  const hookHeroFile = 'ed_hook_hero.png';
+  const hookHeroPath = resolve(workDir, hookHeroFile);
   const openingStyle = selectReelOpeningStyle({
     hook: props.hook,
     badgeLabel: props.badgeLabel,
     isUrgent: props.isUrgent,
   });
-  const firstSceneDur = scenePlacements[0]?.durationSec ?? 3.0;
-  const hookEndSec = Number(Math.max(1.5, Math.min(3.5, firstSceneDur - 0.1)).toFixed(3));
-  await renderReelOpeningGraphic({
+  const kineticHook =
+    props.kineticHook ||
+    buildKineticOpeningHook({
+      title: props.hook,
+      hook: props.hook,
+      badge: props.badgeLabel,
+      isUrgent: props.isUrgent,
+    });
+  const firstSceneDur = scenePlacements[0]?.durationSec ?? 2.4;
+  const hookEndSec = Number(Math.max(1.5, Math.min(2.4, firstSceneDur - 0.08)).toFixed(3));
+  await renderKineticHookHeroPng({
     style: openingStyle,
-    hook: props.hook,
-    badgeLabel: props.badgeLabel,
+    kinetic: kineticHook,
     isUrgent: props.isUrgent,
-    outPath: hookPath,
+    outPath: hookHeroPath,
     fonts,
   });
+  let hookSubFile: string | null = null;
+  if (kineticHook.subLine) {
+    hookSubFile = 'ed_hook_sub.png';
+    await renderKineticHookSubPng({
+      subLine: kineticHook.subLine,
+      isUrgent: props.isUrgent,
+      outPath: resolve(workDir, hookSubFile),
+      fonts,
+    });
+  }
 
   const hasOutroCtaWindow =
     typeof props.outroStartSec === 'number' && props.outroStartSec < totalDurationSec - 0.8;
@@ -1685,11 +1675,13 @@ export async function renderNewsReelEditorialLite(input: {
       ? `min(1.015,1+0.015*on/${denom})`
       : isMapScene
         ? `min(1.045,1+0.045*on/${denom})`
-        : isLast
-          ? `min(1.09,1.045+0.045*on/${denom})`
-          : i % 2 === 0
-            ? `min(1.065,1+0.065*on/${denom})`
-            : `max(1.0,1.065-0.065*on/${denom})`;
+        : i === 0
+          ? `min(1.095,1+0.095*on/${denom})`
+          : isLast
+            ? `min(1.09,1.045+0.045*on/${denom})`
+            : i % 2 === 0
+              ? `min(1.065,1+0.065*on/${denom})`
+              : `max(1.0,1.065-0.065*on/${denom})`;
     const xExpr =
       isLast && !isGraphicPlate
         ? `(iw-iw/zoom)/2-((iw-iw/zoom)/2)*0.7*(on/${denom}*2-1)`
@@ -1748,11 +1740,20 @@ export async function renderNewsReelEditorialLite(input: {
   currentLabel = 'v_chrome';
 
   const hookIdx = nextInputIdx++;
-  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookPath);
+  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookHeroFile);
   filterChains.push(
-    `[${currentLabel}][${hookIdx}:v]overlay=x=60:y='if(lt(t\\,0.34)\\,288+72*(1-t/0.34)*(1-t/0.34)\\,288)':eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'[v_hook]`
+    `[${currentLabel}][${hookIdx}:v]overlay=x=58:y='if(lt(t\\,0.22)\\,282+48*(1-t/0.22)*(1-t/0.22)\\,282)':eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'[v_hook]`
   );
   currentLabel = 'v_hook';
+
+  if (hookSubFile) {
+    const hookSubIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookSubFile);
+    filterChains.push(
+      `[${currentLabel}][${hookSubIdx}:v]overlay=x='if(lt(t-0.18\\,0.24)\\,58-110*(1-(t-0.18)/0.24)*(1-(t-0.18)/0.24)\\,58)':y=552:eof_action=repeat:enable='between(t\\,0.18\\,${hookEndSec.toFixed(3)})'[v_hook_sub]`
+    );
+    currentLabel = 'v_hook_sub';
+  }
 
   const accentTimesSec: number[] = [];
   if (bigNumTimeline) {

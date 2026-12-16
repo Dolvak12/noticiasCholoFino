@@ -559,3 +559,199 @@ export function markOutboxDeferredReason(
   item.updatedAt = options?.nowIso ?? new Date().toISOString();
   return true;
 }
+
+/**
+ * Returns the UTC timestamp (ms) for `targetHourEc:00` in America/Guayaquil (UTC-5).
+ * When `forceTomorrow` is false and the current Ecuador hour is already >= `targetHourEc`,
+ * advances to tomorrow; when `forceTomorrow` is true, always returns tomorrow.
+ */
+export function getNextEcuadorHourTimestampMs(
+  nowMs: number,
+  targetHourEc: number,
+  forceTomorrow = false
+): number {
+  const dateKey = getEcuadorDateKey(nowMs);
+  const [y, m, d] = dateKey.split('-').map((n) => Number.parseInt(n, 10));
+  const curHour = getEcuadorHour(nowMs);
+  const dayOffset = forceTomorrow || curHour >= targetHourEc ? 1 : 0;
+  // America/Guayaquil is permanently UTC-5 (no DST)
+  return Date.UTC(y, m - 1, d + dayOffset, targetHourEc + 5, 0, 0, 0);
+}
+
+export interface VideoRenderFeasibilityInput {
+  title: string;
+  items: Array<{
+    status?: string;
+    mode?: string;
+    createdAt?: string;
+    updatedAt?: string;
+    priorityScore?: number;
+    isBreaking?: boolean;
+    breakingOverflowEligible?: boolean;
+    videoOnly?: boolean;
+    title?: string;
+  }>;
+  nowMs?: number;
+  fbMaxDaily: number;
+  fbBreakingOverflowMax: number;
+  minFbGapMinutes: number;
+  breakingMinGapMinutes: number;
+  violenceMinGapMinutes?: number;
+  quietUntilHour?: number;
+  renderOverheadMinutes?: number;
+  isBreaking?: boolean;
+  breakingOverflowEligible?: boolean;
+  videoOnly?: boolean;
+  strictViolenceCrime?: boolean;
+  priorityScore?: number;
+}
+
+export interface VideoRenderFeasibilityResult {
+  feasible: boolean;
+  reason: string;
+  projectedDispatchIso: string;
+  estimatedWaitMinutes: number;
+  stalenessMarginMinutes: number;
+}
+
+/**
+ * Pre-render staleness/dispatch gate (#2): estimates when a candidate video could realistically
+ * dispatch to Facebook considering daily cap, breaking-slot reservation before 18h ECT,
+ * active cooldown, queued items ahead, and overnight quiet hours. Prevents spending AI/CPU
+ * quota on MP4s that will expire before `flushOutbox` can publish them.
+ */
+export function evaluateVideoRenderFeasibility(
+  params: VideoRenderFeasibilityInput
+): VideoRenderFeasibilityResult {
+  const nowMs = params.nowMs ?? Date.now();
+  const quietUntilHour = Math.max(0, Math.min(12, params.quietUntilHour ?? 6));
+  const renderOverheadMin = Math.max(1, params.renderOverheadMinutes ?? 8);
+  const regularToday = countRegularDispatchedFacebookTodayEc(params.items, nowMs);
+  const overflowToday = countOverflowDispatchedFacebookTodayEc(params.items, nowMs);
+  const hourEc = getEcuadorHour(nowMs);
+
+  const capEval = evaluateFacebookDailyCap({
+    dispatchedToday: regularToday,
+    fbMaxDaily: params.fbMaxDaily,
+    breakingOverflowMax: params.fbBreakingOverflowMax,
+    breakingOverflowEligible: params.breakingOverflowEligible,
+    overflowDispatchedToday: overflowToday,
+  });
+
+  let projectedMs = nowMs;
+  if (!capEval.allowed) {
+    projectedMs = getNextEcuadorHourTimestampMs(nowMs, quietUntilHour, true);
+  } else if (
+    !capEval.isOverflow &&
+    shouldReserveLastFacebookSlot({
+      dispatchedToday: regularToday,
+      fbMaxDaily: params.fbMaxDaily,
+      hourEc,
+      isBreaking: params.isBreaking,
+      priorityScore: params.priorityScore,
+    })
+  ) {
+    projectedMs = Math.max(projectedMs, getNextEcuadorHourTimestampMs(nowMs, 18, false));
+  }
+
+  const gapMin = resolveEffectiveFacebookGapMinutes({
+    minFbGapMinutes: params.minFbGapMinutes,
+    breakingMinGapMinutes: params.breakingMinGapMinutes,
+    violenceMinGapMinutes: params.violenceMinGapMinutes,
+    isBreaking: params.isBreaking,
+    breakingOverflowEligible: params.breakingOverflowEligible,
+    videoOnly: params.videoOnly,
+    strictViolenceCrime: params.strictViolenceCrime,
+  });
+
+  const localGapMins = getMinutesSinceLastDispatchedOutbox(params.items, nowMs);
+  const remainingCooldownMin =
+    localGapMins !== null && localGapMins >= 0 && localGapMins < gapMin
+      ? gapMin - localGapMins
+      : 0;
+  projectedMs = Math.max(
+    projectedMs,
+    nowMs + Math.max(renderOverheadMin, remainingCooldownMin) * 60_000
+  );
+
+  const isUrgentTier = Boolean(
+    params.breakingOverflowEligible || params.videoOnly || params.strictViolenceCrime
+  );
+  const candPriority = params.priorityScore ?? 0;
+  let pendingAhead = 0;
+  for (const existing of params.items) {
+    if (!existing || existing.status !== 'pending') continue;
+    if (
+      existing.createdAt &&
+      evaluateOutboxStaleness(
+        {
+          title: existing.title || '',
+          createdAt: existing.createdAt,
+          isBreaking: existing.isBreaking,
+          breakingOverflowEligible: existing.breakingOverflowEligible,
+        },
+        nowMs
+      ).stale
+    ) {
+      continue;
+    }
+    if (isUrgentTier) {
+      if (existing.breakingOverflowEligible || existing.videoOnly) pendingAhead++;
+    } else if (
+      existing.mode === 'video' ||
+      existing.breakingOverflowEligible ||
+      existing.isBreaking ||
+      (existing.priorityScore ?? 0) >= candPriority
+    ) {
+      pendingAhead++;
+    }
+  }
+
+  for (let slot = 0; slot <= pendingAhead; slot++) {
+    if (getEcuadorHour(projectedMs) < quietUntilHour) {
+      projectedMs = getNextEcuadorHourTimestampMs(projectedMs, quietUntilHour, false);
+    }
+    if (slot < pendingAhead) {
+      projectedMs += gapMin * 60_000;
+    }
+  }
+
+  const createdIso = new Date(nowMs).toISOString();
+  const staleness = evaluateOutboxStaleness(
+    {
+      title: params.title,
+      createdAt: createdIso,
+      isBreaking: params.isBreaking,
+      breakingOverflowEligible: params.breakingOverflowEligible,
+    },
+    projectedMs
+  );
+
+  const isAlert =
+    isTimeSensitiveAlertTitle(params.title) ||
+    Boolean(params.isBreaking) ||
+    Boolean(params.breakingOverflowEligible);
+  const maxAgeMs = isAlert ? OUTBOX_ALERT_MAX_AGE_MS : OUTBOX_GENERAL_MAX_AGE_MS;
+  const estimatedWaitMinutes = Math.max(0, Math.round((projectedMs - nowMs) / 60_000));
+  const stalenessMarginMinutes = Math.round((maxAgeMs - (projectedMs - nowMs)) / 60_000);
+
+  if (staleness.stale || stalenessMarginMinutes < 30) {
+    return {
+      feasible: false,
+      reason: !capEval.allowed
+        ? 'daily-cap-exhausted-would-expire'
+        : staleness.reason || 'projected-dispatch-exceeds-freshness',
+      projectedDispatchIso: new Date(projectedMs).toISOString(),
+      estimatedWaitMinutes,
+      stalenessMarginMinutes,
+    };
+  }
+
+  return {
+    feasible: true,
+    reason: 'ok',
+    projectedDispatchIso: new Date(projectedMs).toISOString(),
+    estimatedWaitMinutes,
+    stalenessMarginMinutes,
+  };
+}

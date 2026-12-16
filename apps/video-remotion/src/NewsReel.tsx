@@ -17,6 +17,7 @@ import {
 import {
   groupWordCaptions,
   parseBigNumberDisplay,
+  type KineticOpeningHook,
   type LowerThird,
   type NewsReelProps,
   type NewsScene,
@@ -239,60 +240,183 @@ const LowerThirdBanner: React.FC<{
   );
 };
 
-const HookHeadline: React.FC<{ hook: string; durationFrames: number }> = ({
-  hook,
-  durationFrames,
-}) => {
+const AMBER_ACCENT = '#F59E0B';
+const GOLD_WORD = '#FBBF24';
+
+function buildFallbackKineticHook(
+  hook: string,
+  badgeLabel?: string,
+  isUrgent?: boolean
+): KineticOpeningHook {
+  const clean = hook.replace(/\s+/g, ' ').trim();
+  const numMatch = clean.match(
+    /(?:[−\-+]\s*)?\d+(?:[.,]\d+)?\s*%|\b\d{1,5}(?:[.,]\d+)?\s+(?:muertes|fallecidos|casos|días|dias|siniestros|detenidos|millones|personas)\b/i
+  );
+  const words = clean.split(' ').filter(Boolean);
+  const heroLine = (numMatch?.[0] || words.slice(0, 4).join(' ') || clean)
+    .slice(0, 34)
+    .toUpperCase();
+  const rest = words.slice(4).join(' ').trim();
+  const eyebrow = (badgeLabel || (isUrgent ? 'URGENTE' : 'CUENCA HOY')).toUpperCase().slice(0, 32);
+  return {
+    eyebrow,
+    heroLine,
+    ...(numMatch?.[0] ? { subLine: clean.slice(0, 56) } : rest ? { subLine: rest.slice(0, 56) } : {}),
+    hasNumericPunch: Boolean(numMatch?.[0]),
+  };
+}
+
+const HookHeadline: React.FC<{
+  hook: string;
+  kineticHook?: KineticOpeningHook;
+  badgeLabel?: string;
+  isUrgent?: boolean;
+  durationFrames: number;
+}> = ({ hook, kineticHook, badgeLabel, isUrgent, durationFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const enter = spring({
+  const resolved = kineticHook || buildFallbackKineticHook(hook, badgeLabel, isUrgent);
+  const heroSpring = spring({
     frame,
     fps,
-    config: { damping: 200 },
+    config: { mass: 0.7, damping: 16, stiffness: 220 },
+  });
+  const subSpring = spring({
+    frame: Math.max(0, frame - 5),
+    fps,
+    config: { mass: 0.7, damping: 18, stiffness: 200 },
   });
   const exit = interpolate(
     frame,
-    [Math.max(10, durationFrames - 10), Math.max(11, durationFrames)],
+    [Math.max(12, durationFrames - 8), Math.max(13, durationFrames)],
     [1, 0],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
   );
+
+  const heroFontSize = resolved.hasNumericPunch
+    ? resolved.heroLine.length > 20
+      ? 64
+      : 78
+    : resolved.heroLine.length > 24
+      ? 52
+      : 60;
+  const barColor = isUrgent ? RED_ACCENT : AMBER_ACCENT;
+  const highlightColor = isUrgent ? '#F87171' : GOLD_WORD;
+  const ruleWidth = Math.round(118 * heroSpring);
 
   return (
     <div
       style={{
         position: 'absolute',
-        top: 290,
-        left: 60,
-        right: 150,
+        top: 282,
+        left: 58,
+        right: 132,
         display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'stretch',
-        opacity: enter * exit,
-        transform: `translateY(${((1 - enter) * 20).toFixed(1)}px)`,
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: 14,
+        opacity: exit,
         fontFamily: FONT_FAMILY,
       }}
     >
       <div
         style={{
-          width: 8,
-          backgroundColor: RED_ACCENT,
-          marginRight: 20,
-          flexShrink: 0,
-        }}
-      />
-      <div
-        style={{
-          fontSize: 50,
-          fontWeight: 800,
-          lineHeight: 1.12,
-          color: '#FFFFFF',
-          letterSpacing: '-0.02em',
-          textShadow: '0 4px 20px rgba(0,0,0,0.85)',
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'stretch',
+          width: '100%',
+          backgroundColor: 'rgba(10, 10, 12, 0.80)',
+          borderRadius: 12,
+          overflow: 'hidden',
+          opacity: (0.42 + 0.58 * heroSpring) * exit,
+          transform: `translateY(${((1 - heroSpring) * 26).toFixed(1)}px) scale(${(0.93 + 0.07 * heroSpring).toFixed(3)})`,
+          transformOrigin: 'left center',
         }}
       >
-        {hook}
+        <div style={{ width: 10, backgroundColor: barColor, flexShrink: 0 }} />
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+            padding: '18px 24px 20px 22px',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <div
+              style={{
+                backgroundColor: barColor,
+                color: isUrgent ? '#FFFFFF' : '#141210',
+                fontSize: 19,
+                fontWeight: 900,
+                letterSpacing: '0.11em',
+                padding: '5px 14px',
+                borderRadius: 6,
+              }}
+            >
+              {resolved.eyebrow}
+            </div>
+            <div
+              style={{
+                width: ruleWidth,
+                height: 4,
+                backgroundColor: highlightColor,
+                borderRadius: 2,
+              }}
+            />
+          </div>
+          <div
+            style={{
+              fontSize: heroFontSize,
+              fontWeight: 900,
+              lineHeight: 0.98,
+              color: resolved.hasNumericPunch ? highlightColor : '#FFFFFF',
+              letterSpacing: '-0.03em',
+              textShadow: '0 4px 22px rgba(0,0,0,0.88)',
+            }}
+          >
+            {resolved.heroLine}
+          </div>
+        </div>
       </div>
+
+      {resolved.subLine ? (
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'stretch',
+            maxWidth: '100%',
+            backgroundColor: 'rgba(14, 12, 11, 0.86)',
+            borderRadius: 10,
+            overflow: 'hidden',
+            opacity: subSpring * exit,
+            transform: `translateX(${((1 - subSpring) * -44).toFixed(1)}px)`,
+          }}
+        >
+          <div style={{ width: 6, backgroundColor: highlightColor, flexShrink: 0 }} />
+          <div
+            style={{
+              fontSize: 33,
+              fontWeight: 700,
+              lineHeight: 1.18,
+              color: '#F3F4F6',
+              padding: '12px 20px',
+              textShadow: '0 2px 12px rgba(0,0,0,0.85)',
+            }}
+          >
+            {resolved.subLine}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -605,10 +729,13 @@ const OutroScrollParallaxCta: React.FC<{ outroStartSec?: number; logoPath?: stri
 
 export const NewsReel: React.FC<NewsReelProps> = ({
   hook,
+  kineticHook,
   scenes,
   captions,
   audioPath,
   sourceLabel,
+  badgeLabel,
+  isUrgent,
   outroStartSec,
   logoPath,
 }) => {
@@ -627,8 +754,8 @@ export const NewsReel: React.FC<NewsReelProps> = ({
     return { scene, index, from, durationFrames };
   });
 
-  const firstSceneFrames = scenePlacements[0]?.durationFrames ?? 96;
-  const hookDurationFrames = Math.max(45, Math.min(96, firstSceneFrames - 6));
+  const firstSceneFrames = scenePlacements[0]?.durationFrames ?? 72;
+  const hookDurationFrames = Math.max(45, Math.min(72, firstSceneFrames - 4));
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#0A0C10', fontFamily: FONT_FAMILY }}>
@@ -676,9 +803,15 @@ export const NewsReel: React.FC<NewsReelProps> = ({
         </div>
       </div>
 
-      {/* Hook de apertura limpio */}
+      {/* Hook cinético de alto impacto en los primeros 1,5s */}
       <Sequence from={0} durationInFrames={hookDurationFrames} layout="none">
-        <HookHeadline hook={hook} durationFrames={hookDurationFrames} />
+        <HookHeadline
+          hook={hook}
+          kineticHook={kineticHook}
+          badgeLabel={badgeLabel}
+          isUrgent={isUrgent}
+          durationFrames={hookDurationFrames}
+        />
       </Sequence>
 
       {/* Subtítulos palabra por palabra en zona segura de Facebook (y=1000..1350px) */}

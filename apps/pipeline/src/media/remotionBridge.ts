@@ -29,8 +29,16 @@ export interface RemotionCaptionWord {
   end: number;
 }
 
+export interface KineticOpeningHook {
+  eyebrow: string;
+  heroLine: string;
+  subLine?: string;
+  hasNumericPunch: boolean;
+}
+
 export interface RemotionNewsReelProps {
   hook: string;
+  kineticHook?: KineticOpeningHook;
   scenes: RemotionSceneInput[];
   captions: RemotionCaptionWord[];
   audioPath: string;
@@ -124,10 +132,159 @@ export function buildProportionalWordTimings(
 
 export function buildCompactHook(hook: string, title: string): string {
   const candidate = (title || hook || '').replace(/\s+/g, ' ').trim();
-  if (candidate.length <= 104) return candidate;
-  const sliced = candidate.slice(0, 102);
+  if (candidate.length <= 92) return candidate;
+  const sliced = candidate.slice(0, 90);
   const lastSpace = sliced.lastIndexOf(' ');
-  return `${(lastSpace > 50 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+  return `${(lastSpace > 45 ? sliced.slice(0, lastSpace) : sliced).trim()}…`;
+}
+
+function clipAtWordBoundary(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, Math.max(8, maxLen - 1));
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = (lastSpace > Math.floor(maxLen * 0.45) ? sliced.slice(0, lastSpace) : sliced).trim();
+  return `${base.replace(/[,:;.\-]+$/, '')}…`;
+}
+
+function stripOpeningFillers(text: string): string {
+  return text
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(
+      /^(?:urgente|ultima hora|última hora|atención|atencion|en vivo)\s*[:\-–—]?\s*/i,
+      ''
+    )
+    .replace(
+      /^(?:en\s+)?(?:cuenca|azuay|quito|guayaquil|ecuador)\s*[:,\-–—]\s*/i,
+      ''
+    )
+    .replace(
+      /^(?:autoridades\s+(?:informan|confirman|reportan)\s+que|se\s+registra(?:n)?|reportan|confirman)\s+/i,
+      ''
+    )
+    .trim();
+}
+
+/**
+ * Extracts a punchy 0–1.5s data-first kinetic opening hook (`eyebrow` + giant `heroLine` + compact `subLine`)
+ * prioritizing hard numbers, percentages, or currency figures before falling back to high-tension verbs.
+ */
+export function buildKineticOpeningHook(input: {
+  title: string;
+  hook?: string;
+  badge?: string;
+  zone?: string;
+  locationLabel?: string;
+  keyPoints?: readonly string[];
+  factBox?: ReadonlyArray<{ label: string; value: string }>;
+  isUrgent?: boolean;
+}): KineticOpeningHook {
+  const cleanTitle = (input.title || '').replace(/\s+/g, ' ').trim();
+  const cleanHook = (input.hook || '').replace(/\s+/g, ' ').trim();
+  const cleanBadge = (input.badge || '').replace(/\s+/g, ' ').trim();
+  const cleanLoc = (input.locationLabel || input.zone || '').replace(/\s+/g, ' ').trim();
+
+  const eyebrowParts: string[] = [];
+  if (input.isUrgent && !/urgente|ultima hora|última hora|alerta|sucesos/i.test(cleanBadge)) {
+    eyebrowParts.push('URGENTE');
+  }
+  if (cleanBadge) {
+    eyebrowParts.push(cleanBadge.toUpperCase());
+  }
+  if (
+    cleanLoc &&
+    !eyebrowParts.some((p) => p.toLowerCase() === cleanLoc.toLowerCase()) &&
+    eyebrowParts.join(' · ').length + cleanLoc.length + 3 <= 32
+  ) {
+    eyebrowParts.push(cleanLoc.toUpperCase());
+  }
+  const eyebrow = clipAtWordBoundary(eyebrowParts.join(' · ') || 'CUENCA HOY', 32).replace(/…$/, '');
+
+  const statSources = [
+    cleanTitle,
+    ...(input.factBox || []).map((f) => `${f.value} ${f.label}`),
+    cleanHook,
+    ...(input.keyPoints || []),
+  ].filter(Boolean);
+
+  const statPatterns: RegExp[] = [
+    /(?:[−\-+]\s*)?\d+(?:[.,]\d+)?\s*%(?:\s+(?:de|en|menos|m[aá]s)\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,16})?/i,
+    /(?:USD\s*\$?\s*|\$\s*)\d+(?:[.,]\d+)?(?:\s*(?:millones|mil))?(?:\s+(?:de|en|para)\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,14})?/i,
+    /\b\d{1,5}(?:[.,]\d+)?\s+(?:muertes|fallecidos|v[ií]ctimas|heridos|detenidos|aprehendidos|sospechosos|siniestros|accidentes|casos|d[ií]as|horas|v[ií]as|cantones|familias|millones|parroquias|veh[ií]culos|retenidos|controles|obras|ovejas|personas|meses)\b/i,
+  ];
+
+  let matchedStat = '';
+  for (const src of statSources) {
+    for (const re of statPatterns) {
+      const m = src.match(re);
+      if (m?.[0]) {
+        const candidate = m[0].replace(/\s+/g, ' ').replace(/\s+%/g, '%').trim();
+        if (candidate.length >= 3 && candidate.length <= 32) {
+          matchedStat = candidate;
+          break;
+        }
+      }
+    }
+    if (matchedStat) break;
+  }
+
+  const strippedTitle = stripOpeningFillers(cleanTitle) || cleanTitle;
+  const strippedHook = stripOpeningFillers(cleanHook) || cleanHook;
+
+  if (matchedStat) {
+    const heroLine = matchedStat.toUpperCase();
+    let subCandidate = strippedTitle;
+    if (subCandidate.toLowerCase().includes(matchedStat.toLowerCase()) && strippedHook) {
+      subCandidate = strippedHook;
+    }
+    if (subCandidate.toLowerCase() === matchedStat.toLowerCase()) {
+      subCandidate = cleanTitle;
+    }
+    const subLine = subCandidate
+      ? clipAtWordBoundary(subCandidate, 54)
+      : undefined;
+    return {
+      eyebrow,
+      heroLine,
+      ...(subLine && subLine.toLowerCase() !== heroLine.toLowerCase() ? { subLine } : {}),
+      hasNumericPunch: true,
+    };
+  }
+
+  // Fallback verbal de alto impacto: parte el titular en golpe inicial (3-5 palabras) + bajada inmediata
+  const colonIdx = strippedTitle.indexOf(':');
+  let heroRaw = '';
+  let subRaw = '';
+  if (colonIdx >= 6 && colonIdx <= 30) {
+    heroRaw = strippedTitle.slice(0, colonIdx).trim();
+    subRaw = strippedTitle.slice(colonIdx + 1).trim();
+  } else {
+    const words = strippedTitle.split(' ').filter(Boolean);
+    const heroWords: string[] = [];
+    for (const w of words) {
+      const next = [...heroWords, w].join(' ');
+      if (heroWords.length >= 3 && (heroWords.length >= 5 || next.length > 30)) {
+        break;
+      }
+      heroWords.push(w);
+    }
+    heroRaw = heroWords.join(' ');
+    const rest = words.slice(heroWords.length).join(' ').trim();
+    subRaw = rest.length >= 10 ? rest : strippedHook !== strippedTitle ? strippedHook : '';
+  }
+
+  const heroLine = clipAtWordBoundary(heroRaw || strippedTitle, 32)
+    .replace(/…$/, '')
+    .toUpperCase();
+  const subLine = subRaw ? clipAtWordBoundary(subRaw, 54) : undefined;
+
+  return {
+    eyebrow,
+    heroLine,
+    ...(subLine && subLine.toLowerCase() !== heroLine.toLowerCase() ? { subLine } : {}),
+    hasNumericPunch: false,
+  };
 }
 
 export function buildNewsReelProps(input: {
@@ -170,7 +327,7 @@ export function buildNewsReelProps(input: {
   if (validBroll.length > 0 && totalDur >= 14) {
     sceneCount = Math.max(sceneCount, Math.min(5, Math.max(baseSceneCount, 2 + validBroll.length)));
   }
-  const hookDur = Number(Math.min(3.5, Math.max(2.6, totalDur * 0.14)).toFixed(2));
+  const hookDur = Number(Math.min(2.8, Math.max(2.0, totalDur * 0.11)).toFixed(2));
   const remaining = Math.max(1.4, totalDur - hookDur);
   const perBodyScene = Number((remaining / (sceneCount - 1)).toFixed(2));
 
@@ -319,14 +476,26 @@ export function buildNewsReelProps(input: {
 
   const cleanBadge = (input.badge || '').replace(/\s+/g, ' ').trim().slice(0, 26);
   const isUrgent =
-    /(urgente|ultima hora|alerta|justicia|seguridad|sucesos|emergencia|abuso|violacion|homicid|asesinat|robo|asalto|sentenc)/i.test(
+    /(urgente|ultima hora|alerta|justicia|seguridad|sucesos|emergencia|abuso|violacion|homicid|asesinat|robo|asalto|sentenc|lincham|sicariat)/i.test(
       `${input.badge} ${input.title}`
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
     );
 
+  const kineticHook = buildKineticOpeningHook({
+    title: input.title,
+    hook: input.hook,
+    badge: input.badge,
+    zone: input.zone,
+    locationLabel: input.locationLabel,
+    keyPoints: input.keyPoints,
+    factBox: input.factBox,
+    isUrgent,
+  });
+
   return {
     hook: buildCompactHook(input.hook, input.title),
+    kineticHook,
     scenes,
     captions: [...bodyWords, ...outroWords],
     audioPath: input.mixedAudioPath,

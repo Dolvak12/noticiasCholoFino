@@ -22,8 +22,16 @@ export const WordCaptionSchema = z.object({
   end: z.number().min(0),
 });
 
+export const KineticOpeningHookSchema = z.object({
+  eyebrow: z.string().min(1).max(60),
+  heroLine: z.string().min(1).max(80),
+  subLine: z.string().max(110).optional(),
+  hasNumericPunch: z.boolean(),
+});
+
 export const NewsReelSchema = z.object({
   hook: z.string().min(1).max(180),
+  kineticHook: KineticOpeningHookSchema.optional(),
   scenes: z.array(NewsSceneSchema).min(1),
   captions: z.array(WordCaptionSchema),
   audioPath: z.string(),
@@ -37,6 +45,7 @@ export const NewsReelSchema = z.object({
 export type LowerThird = z.infer<typeof LowerThirdSchema>;
 export type NewsScene = z.infer<typeof NewsSceneSchema>;
 export type WordCaption = z.infer<typeof WordCaptionSchema>;
+export type KineticOpeningHook = z.infer<typeof KineticOpeningHookSchema>;
 export type NewsReelProps = z.infer<typeof NewsReelSchema>;
 
 export interface ParsedBigNumber {
