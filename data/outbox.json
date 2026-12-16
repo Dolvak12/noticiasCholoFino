@@ -1160,11 +1160,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027-story.jpg",
     "id": "2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T03:15:17.625Z",
-    "updatedAt": "2026-12-16T11:33:21.683Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-16T15:18:35.376Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
@@ -1191,8 +1191,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T04:23:04.702Z",
-    "updatedAt": "2026-12-16T11:33:21.655Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-16T15:18:35.426Z",
+    "lastError": "fb-reserved-breaking-slot-4/5"
   },
   {
     "slug": "2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa",
@@ -1219,8 +1219,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T05:17:46.707Z",
-    "updatedAt": "2026-12-16T11:33:21.446Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-16T15:18:35.375Z",
+    "lastError": "fb-reserved-breaking-slot-4/5"
   },
   {
     "slug": "2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion",
@@ -1451,8 +1451,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T12:26:20.187Z",
-    "updatedAt": "2026-12-16T12:56:45.073Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-16T15:18:35.219Z",
+    "lastError": "fb-reserved-breaking-slot-4/5"
   },
   {
     "slug": "2026-12-16-analisis-juridico-consecuencias-del-informe-de-la-onu-sobre-el-caso-sobornos",
@@ -1678,8 +1678,8 @@
     "status": "pending",
     "attempts": 1,
     "createdAt": "2026-12-16T14:02:33.095Z",
-    "updatedAt": "2026-12-16T14:48:06.787Z",
-    "lastError": "video-missing-strict-no-photo-fallback"
+    "updatedAt": "2026-12-16T15:18:35.104Z",
+    "lastError": "fb-reserved-breaking-slot-4/5"
   },
   {
     "slug": "2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno",
