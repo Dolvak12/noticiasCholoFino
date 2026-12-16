@@ -810,6 +810,7 @@ export async function resolveVisualsForArticle(input: {
   webPublicDir: string;
   repoRoot: string;
   dryRun?: boolean;
+  needMultiSceneImages?: boolean;
 }): Promise<ResolvedVisuals> {
   const outNewsDir = resolve(input.webPublicDir, 'images/news');
   const tempVisualDir = resolve(input.repoRoot, 'apps/pipeline/out/tmp-visuals');
@@ -1257,8 +1258,8 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  // 3. Ilustración editorial IA a medida para tomas secundarias/terciarias
-  if (!safeIncidentMode) {
+  // 3. Ilustración editorial IA a medida para tomas secundarias/terciarias (solo cuando se genera video o carrusel)
+  if (!safeIncidentMode && input.needMultiSceneImages !== false) {
   if (!hasRealSecondary) {
     const aiSec = await generateAiEditorialImage({
       outPath: secTempPath,

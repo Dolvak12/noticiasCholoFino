@@ -622,6 +622,11 @@ async function main() {
       }
 
       // 5. Ojos visuales libres de copyright + mapa OSM si aplica + tarjetas Web/Móvil/FB
+      const willNeedMultiScene =
+        process.env.FB_ENABLE_CAROUSEL === 'true' ||
+        (((args.withVideo && publishedCount === 0) ||
+          (forceViolenceVideo && videosGeneratedThisRun < 5)) &&
+          effectivePromoteToSocial);
       const visuals = await resolveVisualsForArticle({
         slug,
         category: rewritten.category,
@@ -638,6 +643,7 @@ async function main() {
         webPublicDir: WEB_PUBLIC_DIR,
         repoRoot: REPO_ROOT,
         dryRun: args.dryRun,
+        needMultiSceneImages: willNeedMultiScene,
       });
 
       const media = await mediaGen.generateArticleMedia({

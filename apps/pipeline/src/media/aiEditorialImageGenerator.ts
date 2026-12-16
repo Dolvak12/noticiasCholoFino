@@ -18,6 +18,35 @@ export interface AiEditorialImageResult {
   creditLabel?: string;
 }
 
+const imageProviderCooldownUntil = new Map<string, number>();
+
+export function getImageProviderCooldownState(): Record<string, number> {
+  const now = Date.now();
+  const active: Record<string, number> = {};
+  for (const [provider, until] of imageProviderCooldownUntil.entries()) {
+    if (until > now) active[provider] = until;
+  }
+  return active;
+}
+
+export function resetImageProviderCooldownsForTest(): void {
+  imageProviderCooldownUntil.clear();
+}
+
+function isImageProviderCooled(name: string): boolean {
+  const until = imageProviderCooldownUntil.get(name) ?? 0;
+  if (until <= Date.now()) {
+    if (until > 0) imageProviderCooldownUntil.delete(name);
+    return false;
+  }
+  return true;
+}
+
+function markImageProviderCooldown(name: string, ms: number, reason: string): void {
+  imageProviderCooldownUntil.set(name, Date.now() + ms);
+  console.warn(`[AiImage] Cooldown ${Math.round(ms / 1000)}s para ${name}: ${reason}`);
+}
+
 function normalizeText(value: string): string {
   return String(value || '')
     .toLowerCase()
@@ -114,6 +143,65 @@ export function hasConfiguredAiImageProvider(): boolean {
 
 export type AiVariantAngle = 'primary' | 'secondary' | 'tertiary';
 
+export type EditorialVisualGenre =
+  | 'conceptual_press'
+  | 'andean_documentary'
+  | 'cultural_heritage'
+  | 'civic_data_focus';
+
+const GENRE_STYLE_DIRECTIVE: Record<EditorialVisualGenre, string> = {
+  conceptual_press:
+    'Editorial press conceptual illustration in the style of The Economist and El Pais, warm cream paper and terracotta palette with charcoal ink and muted crimson accent, clean minimalist visual metaphor, zero faces or awkward hands',
+  andean_documentary:
+    'Warm sunlit editorial documentary photography aesthetic in the Ecuadorian Andes, terracotta rooftops and Andean mountain daylight, realistic depth of field, authentic Cuenca and Azuay atmosphere',
+  cultural_heritage:
+    'Rich warm magazine editorial photography of Ecuadorian Andean heritage and community craftsmanship, golden-hour terracotta stone and colonial textures, authentic documentary framing',
+  civic_data_focus:
+    'Clean architectural editorial press composition with balanced negative space and warm neutral daylight, refined modern newspaper magazine aesthetic highlighting civic infrastructure and economic scale',
+};
+
+/**
+ * Classifies an editorial story into one of 4 distinct visual art directions
+ * so Cholofino covers avoid uniform generic AI styling across categories.
+ */
+export function resolveEditorialVisualGenre(input: {
+  title: string;
+  summary?: string;
+  category: string;
+}): EditorialVisualGenre {
+  const norm = normalizeText(`${input.title} ${input.summary || ''}`);
+  const cat = normalizeText(input.category);
+
+  const isCultural =
+    cat === 'cultura' ||
+    cat === 'deportes' ||
+    /\b(cultura|musica|sinfonica|teatro|pumapungo|museo|feria|festival|patrimonio|navidad|naviden\w*|villancico\w*|pase\s+del\s+nino|pesebre|gastronomia|reposteria|educacion|universidad|escuela|colegio|futbol|deporte\w*|estadio|medalla\w*)\b/.test(
+      norm
+    );
+
+  const hasQuantitativeCivicFocus =
+    /(?:\b(?:usd|\$)\s*\d|\b\d+(?:[.,]\d+)?\s*(?:%|millones|mil\s+dolares|anos\s+de\s+servicio)\b|\b(?:deficit|presupuesto|tarifa|cifras|estadisticas|recaudacion)\b)/.test(
+      norm
+    );
+
+  if (hasQuantitativeCivicFocus && !isCultural) {
+    return 'civic_data_focus';
+  }
+  if (
+    cat === 'politica' ||
+    cat === 'negocios' ||
+    /\b(impuesto\w*|tributari\w*|sri|ordenanza|concejo|asamblea|ley|decreto|eleccion\w*|cne|banco|comercio|empleo|tramite\w*|aplicacion|app|software|tecnologia|plataforma\s+digital|politica|alcaldia|prefectura|juicio\w*|audiencia\w*)\b/.test(
+      norm
+    )
+  ) {
+    return 'conceptual_press';
+  }
+  if (isCultural) {
+    return 'cultural_heritage';
+  }
+  return 'andean_documentary';
+}
+
 export function buildEditorialPrompt(input: {
   title: string;
   category: string;
@@ -122,10 +210,22 @@ export function buildEditorialPrompt(input: {
 }): string {
   const norm = normalizeText(input.title);
   const zoneClean = normalizeText(input.zone || 'cuenca');
+  const genre = resolveEditorialVisualGenre({
+    title: input.title,
+    category: input.category,
+  });
 
   let scene = 'Andean colonial plazas, tiled roofs, and Tomebamba riverbanks in Cuenca Ecuador';
   if (/(donacion|solidaridad|accion social|ayuda humanitaria|viveres|albergue|damnificad|defensa civil)/.test(norm)) {
     scene = 'Community volunteers organizing boxed humanitarian relief supplies, food parcels, and warm blankets inside a civic solidarity collection center in an Andean city, warm documentary editorial photography style';
+  } else if (/(reciclador|reciclaje|desechos|basura|\bemac\b)/.test(norm)) {
+    scene = 'Organized municipal recycling sorting center with bundled cardboard and clean reusable materials in a sunlit Andean city facility';
+  } else if (/(inundacion|desbordamiento|crecida|\brio\b|lluvias\s+fuertes|aluvion)/.test(norm)) {
+    scene = 'Swollen misty Andean river beside stone embankments and rain-soaked mountain slopes under dramatic natural overcast daylight in Ecuador';
+  } else if (/(tributari|declaracion|impuesto|\bsri\b|obligaciones\s+fiscales)/.test(norm)) {
+    scene = 'Symbolic editorial press illustration of balanced ledger papers, clean geometric calendar blocks, and terracotta architectural arches on a warm cream desk representing fiscal compliance';
+  } else if (/(ruido|ordenanza|concejo|reforma|sesion\s+cantonal)/.test(norm)) {
+    scene = 'Symbolic neoclassical municipal council chamber facade with acoustic wave architectural motif and warm limestone balconies in Cuenca Ecuador';
   } else if (/(resumen|jornada informativa|noticiero|emision informativa|boletin)/.test(norm)) {
     scene = 'Editorial journalism newsroom desk overlooking a misty Andean morning skyline in Cuenca Ecuador, broadcast microphone and warm daylight';
   } else if (/(combustible|gasolin|diesel|gasolinera|estacion de servicio|desabastecimiento|petroleo|glp|tanque|ecopais|extra|super)/.test(norm)) {
@@ -169,10 +269,11 @@ export function buildEditorialPrompt(input: {
         ? ' Different third camera angle: wide panoramic architectural or landscape perspective showing broader context of the city and region, distinct composition.'
         : '';
 
-  return `${scene}.${angleCue} Contemporary editorial press illustration, clean documentary visual metaphor, Andean Ecuadorian architecture and atmosphere, natural lighting, no dark blue or teal-petrol color cast, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  return `${scene}.${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
 async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
+  if (isImageProviderCooled('cloudflare-flux')) return null;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
   if (!accountId || !apiToken) return null;
@@ -196,6 +297,17 @@ async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
       if (!res.ok) {
         const errBody = await res.text().catch(() => '');
         console.warn(`[AiImage] Cloudflare error ${res.status} (intento ${attempt}): ${errBody.slice(0, 180)}`);
+        if (res.status === 401 || res.status === 402 || res.status === 403) {
+          markImageProviderCooldown('cloudflare-flux', 60 * 60 * 1000, `http-${res.status}`);
+          return null;
+        }
+        if (
+          res.status === 429 &&
+          /10,?000 neurons|daily free allocation|quota/i.test(errBody)
+        ) {
+          markImageProviderCooldown('cloudflare-flux', 30 * 60 * 1000, 'daily-neurons-429');
+          return null;
+        }
         if ((res.status === 429 || res.status >= 500) && attempt < 2) {
           await new Promise((r) => setTimeout(r, 1500));
           continue;
@@ -218,30 +330,78 @@ async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
 }
 
 async function tryHuggingFaceFlux(prompt: string): Promise<Buffer | null> {
+  if (isImageProviderCooled('huggingface-flux')) return null;
   const token = process.env.HF_TOKEN?.trim();
   if (!token) return null;
 
-  try {
-    const res = await fetch(
-      'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell',
-      {
+  const endpoints = [
+    {
+      name: 'fal-ai/flux/schnell',
+      url: 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell',
+      body: { prompt, image_size: 'landscape_16_9', num_inference_steps: 4 },
+    },
+    {
+      name: 'fal-ai/z-image/turbo',
+      url: 'https://router.huggingface.co/fal-ai/fal-ai/z-image/turbo',
+      body: { prompt, image_size: 'landscape_16_9' },
+    },
+  ] as const;
+
+  for (const endpoint of endpoints) {
+    try {
+      const res = await fetch(endpoint.url, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
-          Accept: 'image/png',
+          Accept: 'application/json, image/png, image/jpeg',
         },
-        signal: AbortSignal.timeout(24000),
-        body: JSON.stringify({ inputs: prompt }),
+        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify(endpoint.body),
+      });
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        console.warn(
+          `[AiImage] HF Router (${endpoint.name}) error ${res.status}: ${errBody.slice(0, 160)}`
+        );
+        if (res.status === 401 || res.status === 402) {
+          markImageProviderCooldown('huggingface-flux', 60 * 60 * 1000, `http-${res.status}`);
+          return null;
+        }
+        if (res.status === 429) {
+          markImageProviderCooldown('huggingface-flux', 10 * 60 * 1000, 'rate-limit-429');
+          return null;
+        }
+        continue;
       }
-    );
-    if (!res.ok) return null;
-    const mime = res.headers.get('content-type')?.toLowerCase() || '';
-    if (!mime.startsWith('image/') || mime.includes('svg')) return null;
-    return Buffer.from(await res.arrayBuffer());
-  } catch {
-    return null;
+
+      const mime = res.headers.get('content-type')?.toLowerCase() || '';
+      if (mime.startsWith('image/') && !mime.includes('svg')) {
+        return Buffer.from(await res.arrayBuffer());
+      }
+      const data = (await res.json()) as { images?: Array<{ url?: string }> };
+      const imageUrl = data.images?.[0]?.url;
+      if (typeof imageUrl === 'string' && imageUrl.startsWith('http')) {
+        const imgRes = await fetch(imageUrl, { signal: AbortSignal.timeout(20000) });
+        if (!imgRes.ok) {
+          console.warn(
+            `[AiImage] HF Router (${endpoint.name}) descarga imagen error ${imgRes.status}`
+          );
+          continue;
+        }
+        const imgMime = imgRes.headers.get('content-type')?.toLowerCase() || '';
+        if (imgMime.startsWith('image/') && !imgMime.includes('svg')) {
+          return Buffer.from(await imgRes.arrayBuffer());
+        }
+      }
+    } catch (err) {
+      console.warn(
+        `[AiImage] HF Router (${endpoint.name}) fallo: ${(err as Error).message || String(err)}`
+      );
+    }
   }
+
+  return null;
 }
 
 async function tryPollinationsAuthenticated(
@@ -315,43 +475,78 @@ async function generateShortEditorialPromptText(
 ): Promise<string | null> {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
-    try {
-      const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-          model
-        )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: AbortSignal.timeout(6500),
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-            generationConfig: { temperature, maxOutputTokens: 140 },
-          }),
+    const geminiModels = Array.from(
+      new Set([(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim(), 'gemini-3.1-flash-lite'])
+    );
+    for (const model of geminiModels) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+            model
+          )}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(6500),
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: userMsg }] }],
+              generationConfig: { temperature, maxOutputTokens: 140 },
+            }),
+          }
+        );
+        if (res.ok) {
+          const json = (await res.json()) as {
+            candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+          };
+          const text = json.candidates?.[0]?.content?.parts?.[0]?.text
+            ?.replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (text && text.length >= 25) return text;
+        } else if (res.status === 404) {
+          continue;
         }
-      );
-      if (res.ok) {
-        const json = (await res.json()) as {
-          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-        };
-        const text = json.candidates?.[0]?.content?.parts?.[0]?.text
-          ?.replace(/^\s*<think>[\s\S]*?<\/think>\s*/i, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        if (text && text.length >= 25) return text;
+      } catch {
+        // Continuar al siguiente modelo o respaldo
       }
-    } catch {
-      // Continuar a respaldos OpenAI-compatible
     }
   }
 
-  const openAiFallbacks: Array<{ url: string; key: string; model: string }> = [];
+  const openAiFallbacks: Array<{
+    url: string;
+    key: string;
+    model: string;
+    extraHeaders?: Record<string, string>;
+  }> = [];
   if (process.env.GROQ_API_KEY?.trim()) {
+    const groqKey = process.env.GROQ_API_KEY.trim();
+    const groqModels = Array.from(
+      new Set([process.env.GROQ_MODEL?.trim() || 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'])
+    );
+    for (const model of groqModels) {
+      openAiFallbacks.push({
+        url: 'https://api.groq.com/openai/v1/chat/completions',
+        key: groqKey,
+        model,
+      });
+    }
+  }
+  if (process.env.NVIDIA_API_KEY?.trim()) {
     openAiFallbacks.push({
-      url: 'https://api.groq.com/openai/v1/chat/completions',
-      key: process.env.GROQ_API_KEY.trim(),
-      model: 'llama-3.1-8b-instant',
+      url: 'https://integrate.api.nvidia.com/v1/chat/completions',
+      key: process.env.NVIDIA_API_KEY.trim(),
+      model: process.env.NVIDIA_MODEL?.trim() || 'qwen/qwen4-35b-a3b',
+    });
+  }
+  if (process.env.OPENROUTER_API_KEY?.trim()) {
+    openAiFallbacks.push({
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      key: process.env.OPENROUTER_API_KEY.trim(),
+      model: process.env.OPENROUTER_MODEL?.trim() || 'openrouter/free',
+      extraHeaders: {
+        'HTTP-Referer': process.env.SITE_URL || 'https://cholofino.com',
+        'X-Title': 'Cholofino Noticias',
+      },
     });
   }
   if (process.env.CEREBRAS_API_KEY?.trim()) {
@@ -379,6 +574,13 @@ async function generateShortEditorialPromptText(
       model: process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash',
     });
   }
+  if (process.env.HF_TOKEN?.trim()) {
+    openAiFallbacks.push({
+      url: 'https://router.huggingface.co/v1/chat/completions',
+      key: process.env.HF_TOKEN.trim(),
+      model: process.env.HF_LLM_MODEL?.trim() || 'Qwen/Qwen2.5-72B-Instruct',
+    });
+  }
 
   for (const fb of openAiFallbacks) {
     try {
@@ -387,6 +589,7 @@ async function generateShortEditorialPromptText(
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${fb.key}`,
+          ...fb.extraHeaders,
         },
         signal: AbortSignal.timeout(6500),
         body: JSON.stringify({
@@ -422,6 +625,11 @@ async function buildDynamicEditorialPrompt(input: {
   locationLabel?: string;
   variantAngle?: AiVariantAngle;
 }): Promise<string> {
+  const genre = resolveEditorialVisualGenre({
+    title: input.title,
+    summary: input.summary,
+    category: input.category,
+  });
   const angleCue =
     input.variantAngle === 'secondary'
       ? 'Close-up documentary detail composition from street level, distinct from wide shot.'
@@ -433,13 +641,15 @@ async function buildDynamicEditorialPrompt(input: {
 Summary: ${(input.summary || '').slice(0, 260)}
 Sector/Zone: ${input.locationLabel || input.zone || 'Cuenca, Azuay, Ecuador'}
 Category: ${input.category}
+Visual genre: ${genre}
+Art direction: ${GENRE_STYLE_DIRECTIVE[genre]}
 Camera framing: ${angleCue}
 
-Write a 35-50 word English image generation prompt describing a realistic/illustrative Andean Ecuador editorial visual metaphor with warm natural lighting (no dark blue or teal-petrol color cast) that specifically represents this news topic (avoiding generic unrelated streets). Output ONLY the prompt text.`;
+Write a 35-50 word English image generation prompt matching that art direction (no dark blue or teal-petrol color cast) that specifically represents this news topic without generic unrelated streets. Output ONLY the prompt text.`;
 
   const dynamicText = await generateShortEditorialPromptText(userMsg, 0.45);
   if (dynamicText) {
-    return `${dynamicText.slice(0, 320)}. Natural warm lighting, no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+    return `${dynamicText.slice(0, 320)}. ${GENRE_STYLE_DIRECTIVE[genre]}, strictly no dark blue or teal-petrol tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
   }
 
   return buildEditorialPrompt(input);
