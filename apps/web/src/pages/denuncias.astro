@@ -222,27 +222,45 @@ const CATEGORY_ICONS: Record<string, string> = {
       </div>
     </div>
 
-    <section
-      aria-labelledby="denuncias-guia-heading"
-      class="mb-6 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-5 text-sm leading-relaxed text-[var(--ink)]"
-    >
-      <h2 id="denuncias-guia-heading" class="text-base font-bold text-[var(--ink)]">
-        Cómo funciona el mapa vecinal de alertas en Cuenca
-      </h2>
-      <p class="mt-2 text-[var(--muted)]">
-        Este espacio ciudadano reúne reportes comunitarios geolocalizados exclusivamente dentro del cantón Cuenca y sus
-        parroquias urbanas y rurales, desde el Centro Histórico, Totoracocha y Yanuncay hasta Ricaurte, Baños, Sayausí,
-        Sinincay y Valle. Los vecinos pueden alertar sobre robos en vía pública, siniestros de tránsito, cierres viales,
-        luminarias dañadas, fugas de agua, acumulación de basura o situaciones de riesgo que afecten a un barrio.
-      </p>
-      <p class="mt-2 text-[var(--muted)]">
-        Cada aviso exige ubicarse dentro del perímetro cantonal de Cuenca, adjuntar evidencia fotográfica real y pasar
-        validación comunitaria y moderación editorial antes de difundirse en nuestras plataformas. Por seguridad y privacidad,
-        las identidades quedan protegidas bajo verificación de cuenta, por lo que no se publican números telefónicos, placas
-        ni acusaciones sin respaldo. Inicia sesión para ver el muro activo, confirmar reportes de tu sector o enviar una nueva
-        alerta ciudadana.
-      </p>
-    </section>
+    <details id="denunciasGuiaGlobe" class="group relative mb-5">
+      <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--ink)] transition-colors [&::-webkit-details-marker]:hidden">
+        <svg class="h-4 w-4 shrink-0 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <span>Cobertura y reglas en Cuenca</span>
+        <svg class="h-3.5 w-3.5 shrink-0 text-[var(--muted)] transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </summary>
+      <div
+        role="region"
+        aria-labelledby="denuncias-guia-heading"
+        class="relative mt-3 max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 text-[13px] leading-relaxed text-[var(--ink)] shadow-md"
+      >
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-2 left-6 h-3.5 w-3.5 rotate-45 border-l border-t border-[var(--border)] bg-[var(--surface)]"
+        ></span>
+        <h2 id="denuncias-guia-heading" class="text-sm font-bold text-[var(--ink)]">
+          Cómo funciona el mapa vecinal de alertas en Cuenca
+        </h2>
+        <p class="mt-2 text-[var(--muted)]">
+          Este espacio ciudadano reúne reportes comunitarios geolocalizados exclusivamente dentro del cantón Cuenca y sus
+          parroquias urbanas y rurales, desde el Centro Histórico, Totoracocha y Yanuncay hasta Ricaurte, Baños, Sayausí,
+          Sinincay y Valle. Los vecinos pueden alertar sobre robos en vía pública, siniestros de tránsito, cierres viales,
+          luminarias dañadas, fugas de agua, acumulación de basura o situaciones de riesgo que afecten a un barrio.
+        </p>
+        <p class="mt-2 text-[var(--muted)]">
+          Cada aviso exige ubicarse dentro del perímetro cantonal de Cuenca, adjuntar evidencia fotográfica real y pasar
+          validación comunitaria y moderación editorial antes de difundirse en nuestras plataformas. Por seguridad y privacidad,
+          las identidades quedan protegidas bajo verificación de cuenta, por lo que no se publican números telefónicos, placas
+          ni acusaciones sin respaldo. Inicia sesión para ver el muro activo, confirmar reportes de tu sector o enviar una nueva
+          alerta ciudadana.
+        </p>
+      </div>
+    </details>
 
     <!-- Estado inicial verificando sesión -->
     <div id="denunciasLoading" class="rounded-lg border border-[var(--border)] p-10 text-center">
