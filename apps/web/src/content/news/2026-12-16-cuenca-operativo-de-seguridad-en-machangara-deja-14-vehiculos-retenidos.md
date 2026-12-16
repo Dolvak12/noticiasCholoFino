@@ -30,6 +30,8 @@ factBox:
     value: "300"
 citizenImpact: Los conductores que transitan por la Panamericana Norte deben circular con su documentación en regla y los implementos de seguridad obligatorios, ya que los controles interinstitucionales se mantienen de forma aleatoria en los accesos a Cuenca.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122113373385564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos.mp3
 tags:
   - cuenca
