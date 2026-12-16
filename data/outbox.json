@@ -1344,11 +1344,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-registro-de-la-propiedad-cuenca-cierra-recepcion-de-tramites-el-23-de-diciembr-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-registro-de-la-propiedad-cuenca-cierra-recepcion-de-tramites-el-23-de-diciembr-story.jpg",
     "id": "2026-12-15-registro-de-la-propiedad-cuenca-cierra-recepcion-de-tramites-el-23-de-diciembr",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T00:15:04.926Z",
-    "updatedAt": "2026-12-16T11:33:21.623Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-16T12:27:51.433Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra",
@@ -1656,10 +1656,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-story.jpg",
     "id": "2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-16T12:20:58.032Z",
-    "updatedAt": "2026-12-16T12:20:58.032Z"
+    "updatedAt": "2026-12-16T12:27:25.845Z",
+    "postId": "1192704866633810",
+    "videoUrl": "https://www.facebook.com/reel/1192704866633810/",
+    "commentId": "1192704866633810_1478188400561689"
   },
   {
     "slug": "2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c",

@@ -28,7 +28,10 @@ factBox:
     value: Legitimidad social y estadística
 citizenImpact: La ciudadanía debe evaluar la calidad de la gestión pública más allá de los porcentajes de solución general, exigiendo atención integral para todos los sectores afectados sin distinción numérica.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1192704866633810/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais.mp4
+videoPublished: true
+fbPostId: "1192704866633810"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais.mp3
 tags:
   - cuenca
