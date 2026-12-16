@@ -123,6 +123,11 @@ test('web build sitemap excludes every noindex page, opens /denuncias/, and skip
   const exampleIdx = denunciasHtml.indexOf('Ejemplo ilustrativo');
   assert.ok(guideIdx !== -1, 'Expected static intro heading in built /denuncias/index.html');
   assert.ok(exampleIdx !== -1 && guideIdx < exampleIdx, 'Intro must appear before Ejemplo ilustrativo');
+  assert.ok(
+    /<details\b[^>]*id="denunciasGuiaGlobe"[^>]*>/i.test(denunciasHtml) &&
+      !/<details\b[^>]*id="denunciasGuiaGlobe"[^>]*\bopen\b/i.test(denunciasHtml),
+    'Expected /denuncias/ SEO guide to be wrapped in collapsed-by-default #denunciasGuiaGlobe <details>'
+  );
 
   // Verify thin tag pages (< MIN_TAG_ARTICLES) still retain noindex and are omitted from sitemap
   const temaDir = resolve(WEB_DIST_DIR, 'tema');
