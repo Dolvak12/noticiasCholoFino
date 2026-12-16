@@ -1438,8 +1438,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:15:04.926Z",
-    "updatedAt": "2026-12-16T03:16:44.200Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:33:21.623Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra",
@@ -1465,8 +1465,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T00:53:26.495Z",
-    "updatedAt": "2026-12-16T03:16:44.147Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:33:21.493Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v",
@@ -1493,8 +1493,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T02:16:55.995Z",
-    "updatedAt": "2026-12-16T03:16:43.844Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:33:21.414Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-uefa-cierra-puerta-a-amistosos-de-ecuador-con-rivales-europeos-en-marzo-2027",
@@ -1521,8 +1521,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T03:15:17.625Z",
-    "updatedAt": "2026-12-16T04:24:10.081Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:33:21.683Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
@@ -1549,8 +1549,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T04:23:04.702Z",
-    "updatedAt": "2026-12-16T04:24:10.311Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T11:33:21.655Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa",
@@ -1577,7 +1577,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T05:17:46.707Z",
-    "updatedAt": "2026-12-16T05:17:46.707Z"
+    "updatedAt": "2026-12-16T11:33:21.446Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion",
@@ -1604,7 +1605,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T07:42:30.773Z",
-    "updatedAt": "2026-12-16T07:42:30.773Z"
+    "updatedAt": "2026-12-16T11:33:21.190Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej",
@@ -1630,7 +1632,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T08:48:28.201Z",
-    "updatedAt": "2026-12-16T08:48:28.201Z"
+    "updatedAt": "2026-12-16T11:33:21.083Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-cuenca-descuentos-por-pronto-pago-del-predial-2027-llegan-al-10-en-enero",
@@ -1687,7 +1690,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T11:11:19.796Z",
-    "updatedAt": "2026-12-16T11:11:19.796Z"
+    "updatedAt": "2026-12-16T11:33:21.376Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-16-cuenca-amplia-la-fase-sur-de-pichacay-para-garantizar-el-manejo-de-basura-hast",
@@ -1714,6 +1718,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T11:13:41.975Z",
-    "updatedAt": "2026-12-16T11:13:41.975Z"
+    "updatedAt": "2026-12-16T11:33:21.287Z",
+    "lastError": "cooldown-local-15.2m"
   }
 ]
