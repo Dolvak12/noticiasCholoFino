@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo/",
-    "mode": "photo",
-    "title": "Stiven Méndez conquista la medalla de oro en el Sudamericano de Atletismo",
-    "caption": "🥇 El velocista azuayo Stiven Méndez se consagró campeón sudamericano en los 400 metros planos con un tiempo de 46 segundos y 47 centésimas. 🏃‍♂️ El atleta completó una destacada participación superando a representantes de Colombia y Brasil en el podio. 📋 Su actividad continuará en las pruebas de 200 metros y relevos mixtos. ¿Cómo valoras el crecimiento del atletismo formativo en el país?",
-    "tags": [
-      "atletismo",
-      "stiven mendez",
-      "azuay",
-      "ecuador",
-      "sudamericano"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Azuay",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 11,
-    "isBreaking": false,
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo-story.jpg",
-    "storyImageUrl": "https://cholofino.com/images/news/2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo-story.jpg",
-    "id": "2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-13T13:30:17.688Z",
-    "updatedAt": "2026-12-14T01:40:41.787Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej",
     "articleUrl": "https://cholofino.com/noticias/2026-12-13-marisol-penaloza-es-reelecta-como-vicealcaldesa-de-cuenca-en-sesion-del-concej/",
     "mode": "photo",
@@ -1725,5 +1697,32 @@
     "attempts": 0,
     "createdAt": "2026-12-16T05:17:46.707Z",
     "updatedAt": "2026-12-16T05:17:46.707Z"
+  },
+  {
+    "slug": "2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion/",
+    "mode": "photo",
+    "title": "La encrucijada hídrica de Cuenca al 2030: ríos a mitad de caudal, multas al PUGS y la carrera contra el déficit",
+    "caption": "EXCLUSIVO CUENCA · La encrucijada hídrica de Cuenca al 2030: ríos a mitad de caudal, multas al PUGS y la carrera contra el déficit\n\nInvestigación de Cholofino Noticias: el Tomebamba cayó de 7 a 3,8 m³/s, Cuenca duplica el consumo OMS (200 L/día) y pierde USD 29,1M/año en catastro mientras ETAPA ejecuta USD 161M en obras.\n\nLee el análisis completo y los 3 gráficos interactivos aquí: https://cholofino.com/noticias/2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion/",
+    "tags": [
+      "cuenca",
+      "etapa",
+      "agua-potable",
+      "municipio-de-cuenca",
+      "investigacion"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Investigación Propia · Cholofino Noticias",
+    "fbCardPath": "apps/web/public/images/news/2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion-fb.jpg",
+    "storyCardPath": "apps/web/public/images/news/2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion-story.jpg",
+    "priorityScore": 95,
+    "isBreaking": false,
+    "id": "2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T07:42:30.773Z",
+    "updatedAt": "2026-12-16T07:42:30.773Z"
   }
 ]
