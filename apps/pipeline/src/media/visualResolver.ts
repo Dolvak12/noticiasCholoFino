@@ -28,7 +28,11 @@ import {
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { analyzeImagePixelsLocally } from './imageQuality.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
-import { selectCuencaBankPhotos } from './cuencaPhotoBank.js';
+import {
+  pickCuencaBankReferencePhoto,
+  selectCuencaBankPhotos,
+  selectHighConfidenceRealCuencaCover,
+} from './cuencaPhotoBank.js';
 import { fetchPixabayPhotos } from './pixabayClient.js';
 import { verifyImageRelevanceWithVision } from './visionQa.js';
 
@@ -355,6 +359,29 @@ function saveUsedImages(
   const dir = resolve(repoRoot, 'data');
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
   writeFileSync(path, JSON.stringify(merged, null, 2) + '\n', 'utf-8');
+}
+
+/**
+ * Determines whether the resolver should rotate toward a verified real Cuenca archive cover
+ * before generating another AI illustration, preventing back-to-back AI streaks while never
+ * placing two cuenca-bank primary covers consecutively.
+ */
+export function shouldRotateRealCuencaCover(
+  usedEntries: ReadonlyArray<{ key: string; usedAt?: string }>
+): boolean {
+  const primaryStream = usedEntries.filter(
+    (entry) => !entry.key.endsWith(':sec') && !entry.key.endsWith(':tert')
+  );
+  if (primaryStream.length < 2) return false;
+
+  const recent = primaryStream.slice(-4);
+  const lastKey = recent[recent.length - 1]?.key || '';
+  if (lastKey.startsWith('cuenca-bank:')) {
+    return false;
+  }
+
+  const aiRecentCount = recent.slice(-3).filter((entry) => entry.key.startsWith('ai:')).length;
+  return aiRecentCount >= 2;
 }
 
 function isOfficialUrl(urlStr?: string): boolean {
@@ -1176,7 +1203,53 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
+  let cuencaRef: ReturnType<typeof pickCuencaBankReferencePhoto> = null;
+
   if (!strictMapOnlySafeMode) {
+  // 2.4 Rotación editorial hacia foto real verificada de cuenca-bank tras portadas IA consecutivas
+  if (!safeIncidentMode && !hasRealPrimary && shouldRotateRealCuencaCover(usedEntries)) {
+    const rotatedBankCover = selectHighConfidenceRealCuencaCover({
+      title: input.title,
+      summary: input.summary,
+      category: input.category,
+      zone: input.zone,
+      slug: input.slug,
+      webPublicDir: input.webPublicDir,
+      excludeKeys: usedSet,
+      articleLat: mapLat,
+      articleLon: mapLon,
+    });
+    if (rotatedBankCover) {
+      const rawBankBuf = readFileSync(rotatedBankCover.filePath);
+      const bankBuf = await formatEditorialCoverBuffer(rawBankBuf, false);
+      const dhash = await computeImageDHash(bankBuf);
+      if (!isVisuallyDuplicate(dhash, existingCoverIndex.dhashes, 10)) {
+        writeFileSync(targetCover, bankBuf);
+        primaryPhotoPath = targetCover;
+        hasRealPrimary = true;
+        credit = `${rotatedBankCover.creditLabel} · Cholofino Noticias`;
+        const bankKey = `cuenca-bank:${rotatedBankCover.id}`;
+        usedSet.add(bankKey);
+        existingCoverIndex.dhashes.add(dhash);
+        newlyUsedEntries.push({ key: bankKey, dhash });
+      }
+    }
+  }
+
+  cuencaRef = !safeIncidentMode
+    ? pickCuencaBankReferencePhoto({
+        title: input.title,
+        summary: input.summary,
+        category: input.category,
+        zone: input.zone,
+        slug: input.slug,
+        webPublicDir: input.webPublicDir,
+        excludeKeys: usedSet,
+        articleLat: mapLat,
+        articleLon: mapLon,
+      })
+    : null;
+
   // 2.5 Ilustración editorial IA a medida para portada principal (prioritaria antes que fotos estáticas de relleno en banco local)
   if (!safeIncidentMode && !hasRealPrimary) {
     const aiRes = await generateAiEditorialImage({
@@ -1190,6 +1263,8 @@ export async function resolveVisualsForArticle(input: {
       sourceName: input.sourceName,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'primary',
+      referenceImagePath: cuencaRef?.filePath,
+      referenceVisualCue: cuencaRef?.visualCue,
     });
     if (aiRes.ok) {
       primaryPhotoPath = targetCover;
@@ -1217,6 +1292,8 @@ export async function resolveVisualsForArticle(input: {
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
       relaxedQa: true,
+      referenceImagePath: cuencaRef?.filePath,
+      referenceVisualCue: cuencaRef?.visualCue,
     });
     if (aiPrimaryRetry.ok) {
       primaryPhotoPath = targetCover;
@@ -1300,6 +1377,8 @@ export async function resolveVisualsForArticle(input: {
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
       aspectRatio: '9:16',
+      referenceImagePath: cuencaRef?.filePath,
+      referenceVisualCue: cuencaRef?.visualCue,
     });
     if (aiSec.ok) {
       secondaryPhotoPath = secTempPath;
@@ -1325,6 +1404,8 @@ export async function resolveVisualsForArticle(input: {
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'tertiary',
       aspectRatio: '9:16',
+      referenceImagePath: cuencaRef?.filePath,
+      referenceVisualCue: cuencaRef?.visualCue,
     });
     if (aiTert.ok) {
       tertiaryPhotoPath = tertTempPath;
@@ -1551,6 +1632,8 @@ export async function resolveVisualsForArticle(input: {
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
       relaxedQa: true,
+      referenceImagePath: cuencaRef?.filePath,
+      referenceVisualCue: cuencaRef?.visualCue,
     });
     if (aiRescue.ok) {
       primaryPhotoPath = targetCover;

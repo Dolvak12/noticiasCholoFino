@@ -6,6 +6,9 @@ export interface CuencaBankPhotoEntry {
   file: string;
   topics: string[];
   creditLabel: string;
+  sourceTitle?: string;
+  width?: number;
+  height?: number;
   lat?: number;
   lon?: number;
   capturedAt?: string;
@@ -19,8 +22,95 @@ export interface SelectedCuencaBankPhoto {
   lon?: number;
 }
 
+export interface CuencaReferencePhoto {
+  id: string;
+  filePath: string;
+  creditLabel: string;
+  visualCue: string;
+  isNightShot: boolean;
+  lat?: number;
+  lon?: number;
+}
+
 const CUENCA_STORY_RE =
   /\b(cuenca|azuay|etapa|emov|centrosur|tranvia|tomebamba|yanuncay|machangara|parque calderon|catedral|alcaldia de cuenca|concejo cantonal|prefectura del azuay|deportivo cuenca|sayausi|molleturo|sustag|gualaceo|paute|giron|turi|cajas|ba[ñn]os|ricaurte)\b/i;
+
+const NIGHT_STORY_RE =
+  /\b(noche|nocturn[oa]s?|madrugada|anoche|oscuro|oscuridad|velada|alumbrado|apagon\w*\s+nocturn)\b/i;
+
+export const HIGH_CONFIDENCE_LANDMARK_TOPICS: ReadonlySet<string> = new Set([
+  'catedral',
+  'parque calderon',
+  'centro historico',
+  'tomebamba',
+  'rio',
+  'barranco',
+  'puente',
+  'tranvia',
+  'emov',
+  'movilidad',
+  'transporte',
+  'bus urbano',
+  'bus',
+  'etapa',
+  'agua',
+  'potable',
+  'desbordamiento',
+  'lluvia',
+  'sustag',
+  'cajas',
+  'mazar',
+  'energia',
+  'estadio',
+  'deportivo cuenca',
+  'futbol',
+  'torneo',
+  'turi',
+  'panoramica',
+  'alcaldia',
+  'municipio',
+  'concejo',
+  'navidad',
+  'nino viajero',
+  'faroles',
+  'cultura',
+  'turismo',
+  'ambulancia',
+  'cuerpo de bomberos',
+  'vehiculo de emergencia',
+  'bicicleta publica',
+  'aeropuerto',
+]);
+
+const DAYTIME_CUENCA_LANDMARK_IDS = [
+  'panoramica-turi',
+  'puente-roto-barranco',
+  'rio-tomebamba',
+  'catedral-nueva',
+  'tranvia-cuenca',
+  'cajas-agua',
+] as const;
+
+const LANDMARK_VISUAL_CUES: Record<string, string> = {
+  'catedral-nueva':
+    'New Cathedral of Cuenca Ecuador with iconic blue-glazed domes, red brick facade, and Andean colonial historic center square',
+  'parque-calderon':
+    'Parque Calderon plaza in Cuenca Ecuador with the blue Cathedral domes, palm trees, and red terracotta colonial rooftops under soft Andean clouds',
+  'rio-tomebamba':
+    'Tomebamba River corridor in Cuenca Ecuador with overhanging historic El Barranco houses, stone embankments, leafy trees, and red clay roof tiles',
+  'puente-roto-barranco':
+    'El Barranco and Puente Roto historic brick stone bridge along the Tomebamba River in Cuenca Ecuador with terraced Andean houses',
+  'tranvia-cuenca':
+    'Cuenca Ecuador red-and-silver Tranvia light rail tram gliding cleanly down a heritage Andean avenue paved in stone and asphalt',
+  'panoramica-turi':
+    'Wide Andean valley panorama of Cuenca Ecuador from Turi showing terracotta clay tile rooftops, church domes, whitewashed facades, and green foothills',
+  'cajas-agua':
+    'High-altitude Andean paramo lagoon and misty glacial mountain watershed in El Cajas National Park near Cuenca Azuay',
+  'estadio-cuenca':
+    'Alejandro Serrano Aguilar stadium in Cuenca Ecuador with green football pitch, covered stands, and Andean mountains on the horizon',
+  'centro-historico':
+    'Calle Larga cobblestone colonial street in Cuenca Centro Historico at evening illuminated by warm heritage streetlamps and wooden balconies',
+};
 
 export const WILDCARD_BANK_TOPICS = new Set([
   'cuenca',
@@ -72,6 +162,81 @@ function stableHash(str: string): number {
   return h;
 }
 
+function loadCuencaBankManifest(webPublicDir: string): {
+  bankDir: string;
+  entries: CuencaBankPhotoEntry[];
+} | null {
+  const bankDir = resolve(webPublicDir, 'images/cuenca-bank');
+  const manifestPath = resolve(bankDir, 'manifest.json');
+  if (!existsSync(manifestPath)) return null;
+
+  try {
+    const parsed = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+    if (!Array.isArray(parsed)) return null;
+    return { bankDir, entries: parsed as CuencaBankPhotoEntry[] };
+  } catch {
+    return null;
+  }
+}
+
+function isCuencaContextStory(title: string, summary: string | undefined, category: string, zone?: string): boolean {
+  const isCuencaZone = zone === 'Cuenca' || zone === 'Azuay';
+  const haystack = normalizeText(`${title} ${summary || ''} ${category}`);
+  return isCuencaZone || CUENCA_STORY_RE.test(haystack);
+}
+
+function isNightBankEntry(entry: CuencaBankPhotoEntry): boolean {
+  const topicsNorm = (entry.topics || []).map((t) => normalizeText(t));
+  if (
+    topicsNorm.some(
+      (t) => t === 'noche' || t === 'iluminacion nocturna' || t === 'alumbrado publico'
+    )
+  ) {
+    return true;
+  }
+  if (entry.sourceTitle && /\bat night\b/i.test(entry.sourceTitle)) {
+    return true;
+  }
+  if (entry.capturedAt) {
+    const hourMatch = /T(\d{2}):/.exec(entry.capturedAt);
+    if (hourMatch) {
+      const hour = Number(hourMatch[1]);
+      if (Number.isFinite(hour) && (hour >= 18 || hour < 6)) return true;
+    }
+  }
+  return false;
+}
+
+function buildVisualCueForEntry(entry: CuencaBankPhotoEntry): string {
+  const preset = LANDMARK_VISUAL_CUES[entry.id];
+  if (preset) return preset;
+
+  const isNight = isNightBankEntry(entry);
+  const topicsNorm = (entry.topics || []).map((t) => normalizeText(t));
+  const detailParts: string[] = [];
+
+  if (topicsNorm.some((t) => /bus urbano|transporte|pasajeros/.test(t))) {
+    detailParts.push('Cuenca public transit urban bus corridor');
+  } else if (topicsNorm.some((t) => /ambulancia|bomberos|vehiculo de emergencia/.test(t))) {
+    detailParts.push('Cuenca municipal emergency unit response street');
+  } else if (topicsNorm.some((t) => /catedral|parque calderon|arquitectura colonial/.test(t))) {
+    detailParts.push('Cuenca historic center colonial facades and Parque Calderon stone plaza');
+  } else if (topicsNorm.some((t) => /aeropuerto/.test(t))) {
+    detailParts.push('Cuenca urban terminal avenue and Andean foothills skyline');
+  } else if (topicsNorm.some((t) => /bicicleta/.test(t))) {
+    detailParts.push('Cuenca civic bike lane and pedestrian sidewalk corridor');
+  } else {
+    detailParts.push('authentic Cuenca Ecuador urban streetscape with local architecture and sidewalks');
+  }
+
+  detailParts.push(
+    isNight
+      ? 'evening warm amber streetlamps on damp pavement in Cuenca'
+      : 'crisp natural Andean daylight and terracotta architecture'
+  );
+  return detailParts.join(', ');
+}
+
 /**
  * Selects real, visually verified Cuenca landmark photographs matching specific domain topics
  * or article GPS coordinates, strictly skipping generic wildcard filler and recently used photos.
@@ -88,23 +253,13 @@ export function selectCuencaBankPhotos(input: {
   articleLat?: number;
   articleLon?: number;
 }): SelectedCuencaBankPhoto[] {
-  const bankDir = resolve(input.webPublicDir, 'images/cuenca-bank');
-  const manifestPath = resolve(bankDir, 'manifest.json');
-  if (!existsSync(manifestPath)) return [];
-
-  const isCuencaZone = input.zone === 'Cuenca' || input.zone === 'Azuay';
+  if (!isCuencaContextStory(input.title, input.summary, input.category, input.zone)) {
+    return [];
+  }
+  const loaded = loadCuencaBankManifest(input.webPublicDir);
+  if (!loaded) return [];
+  const { bankDir, entries } = loaded;
   const haystack = normalizeText(`${input.title} ${input.summary || ''} ${input.category}`);
-  if (!isCuencaZone && !CUENCA_STORY_RE.test(haystack)) {
-    return [];
-  }
-
-  let entries: CuencaBankPhotoEntry[] = [];
-  try {
-    const parsed = JSON.parse(readFileSync(manifestPath, 'utf-8'));
-    if (Array.isArray(parsed)) entries = parsed as CuencaBankPhotoEntry[];
-  } catch {
-    return [];
-  }
 
   const hasArticleCoords =
     typeof input.articleLat === 'number' &&
@@ -169,4 +324,228 @@ export function selectCuencaBankPhotos(input: {
     creditLabel,
     ...(typeof lat === 'number' && typeof lon === 'number' ? { lat, lon } : {}),
   }));
+}
+
+/**
+ * Selects a single high-confidence real photograph from the local Cuenca archive suitable as a
+ * primary 16:9 article cover. Returns null outside Cuenca/Azuay, when no specific landmark/GPS
+ * match exists, or if all matching landscape photos are already in excludeKeys.
+ */
+export function selectHighConfidenceRealCuencaCover(input: {
+  title: string;
+  summary?: string;
+  category: string;
+  zone?: string;
+  slug: string;
+  webPublicDir: string;
+  excludeKeys?: ReadonlySet<string>;
+  articleLat?: number;
+  articleLon?: number;
+}): SelectedCuencaBankPhoto | null {
+  if (!isCuencaContextStory(input.title, input.summary, input.category, input.zone)) {
+    return null;
+  }
+  const loaded = loadCuencaBankManifest(input.webPublicDir);
+  if (!loaded) return null;
+
+  const { bankDir, entries } = loaded;
+  const haystack = normalizeText(`${input.title} ${input.summary || ''} ${input.category}`);
+  const isNightStory = NIGHT_STORY_RE.test(haystack);
+  const hasArticleCoords =
+    typeof input.articleLat === 'number' &&
+    Number.isFinite(input.articleLat) &&
+    typeof input.articleLon === 'number' &&
+    Number.isFinite(input.articleLon);
+
+  const h = stableHash(input.slug || input.title);
+  const candidates = entries
+    .map((entry, idx) => {
+      const dedupKey = `cuenca-bank:${entry.id}`;
+      if (input.excludeKeys?.has(dedupKey) || input.excludeKeys?.has(entry.file)) {
+        return null;
+      }
+      // Keep 16:9 web covers framed around landscape/square photos to avoid heavy vertical cropping
+      if (entry.width && entry.height && entry.height > entry.width) {
+        return null;
+      }
+
+      const filePath = resolve(bankDir, entry.file);
+      if (!existsSync(filePath)) return null;
+
+      let topicHits = 0;
+      for (const kw of entry.topics || []) {
+        const kwNorm = normalizeText(kw);
+        if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
+        if (!HIGH_CONFIDENCE_LANDMARK_TOPICS.has(kwNorm)) continue;
+        if (matchesTopicKeyword(haystack, kwNorm)) {
+          topicHits += 1;
+        }
+      }
+
+      let gpsBonus = 0;
+      if (
+        hasArticleCoords &&
+        typeof entry.lat === 'number' &&
+        Number.isFinite(entry.lat) &&
+        typeof entry.lon === 'number' &&
+        Number.isFinite(entry.lon)
+      ) {
+        const distKm = haversineDistanceKm(input.articleLat!, input.articleLon!, entry.lat, entry.lon);
+        if (distKm <= 1.2) gpsBonus = 3;
+      }
+
+      if (topicHits === 0 && gpsBonus === 0) return null;
+
+      const nightEntry = isNightBankEntry(entry);
+      const lightingBonus = isNightStory ? (nightEntry ? 2 : -0.5) : nightEntry ? -2.5 : 2;
+      const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
+
+      return {
+        id: entry.id,
+        filePath,
+        creditLabel: entry.creditLabel,
+        lat: entry.lat,
+        lon: entry.lon,
+        score: topicHits * 2.5 + gpsBonus + lightingBonus + tieOffset,
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+    .sort((a, b) => b.score - a.score);
+
+  if (candidates.length === 0) return null;
+  const best = candidates[0]!;
+  return {
+    id: best.id,
+    filePath: best.filePath,
+    creditLabel: best.creditLabel,
+    ...(typeof best.lat === 'number' && typeof best.lon === 'number'
+      ? { lat: best.lat, lon: best.lon }
+      : {}),
+  };
+}
+
+/**
+ * Picks a real Cuenca/Azuay photo from cuenca-bank to condition FLUX.2 image generation and inject
+ * verified local architectural cues. Returns null for stories outside Cuenca/Azuay.
+ */
+export function pickCuencaBankReferencePhoto(input: {
+  title: string;
+  summary?: string;
+  category: string;
+  zone?: string;
+  slug: string;
+  webPublicDir: string;
+  excludeKeys?: ReadonlySet<string>;
+  articleLat?: number;
+  articleLon?: number;
+}): CuencaReferencePhoto | null {
+  if (!isCuencaContextStory(input.title, input.summary, input.category, input.zone)) {
+    return null;
+  }
+  const loaded = loadCuencaBankManifest(input.webPublicDir);
+  if (!loaded) return null;
+
+  const { bankDir, entries } = loaded;
+  const haystack = normalizeText(`${input.title} ${input.summary || ''} ${input.category}`);
+  const isNightStory = NIGHT_STORY_RE.test(haystack);
+  const hasArticleCoords =
+    typeof input.articleLat === 'number' &&
+    Number.isFinite(input.articleLat) &&
+    typeof input.articleLon === 'number' &&
+    Number.isFinite(input.articleLon);
+
+  const h = stableHash(input.slug || input.title);
+  const scoredMatches = entries
+    .map((entry, idx) => {
+      const filePath = resolve(bankDir, entry.file);
+      if (!existsSync(filePath)) return null;
+
+      let specificTopicHits = 0;
+      for (const kw of entry.topics || []) {
+        const kwNorm = normalizeText(kw);
+        if (!kwNorm || WILDCARD_BANK_TOPICS.has(kwNorm)) continue;
+        if (matchesTopicKeyword(haystack, kwNorm)) {
+          specificTopicHits += 1;
+        }
+      }
+
+      let gpsBonus = 0;
+      if (
+        hasArticleCoords &&
+        typeof entry.lat === 'number' &&
+        Number.isFinite(entry.lat) &&
+        typeof entry.lon === 'number' &&
+        Number.isFinite(entry.lon)
+      ) {
+        const distKm = haversineDistanceKm(input.articleLat!, input.articleLon!, entry.lat, entry.lon);
+        if (distKm <= 1.5) gpsBonus = 3;
+      }
+
+      if (specificTopicHits === 0 && gpsBonus === 0) return null;
+
+      const isNightShot = isNightBankEntry(entry);
+      const lightingAdjustment = isNightStory ? (isNightShot ? 2 : -1.5) : isNightShot ? -4 : 2;
+      const recentlyUsedPenalty =
+        input.excludeKeys?.has(`cuenca-bank:${entry.id}`) || input.excludeKeys?.has(entry.file)
+          ? -0.25
+          : 0;
+      const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
+
+      return {
+        entry,
+        filePath,
+        isNightShot,
+        score: specificTopicHits * 2 + gpsBonus + lightingAdjustment + recentlyUsedPenalty + tieOffset,
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x))
+    .sort((a, b) => b.score - a.score);
+
+  if (scoredMatches.length > 0 && (isNightStory || !scoredMatches[0]!.isNightShot)) {
+    const pick = scoredMatches[0]!;
+    return {
+      id: pick.entry.id,
+      filePath: pick.filePath,
+      creditLabel: pick.entry.creditLabel,
+      visualCue: buildVisualCueForEntry(pick.entry),
+      isNightShot: pick.isNightShot,
+      ...(typeof pick.entry.lat === 'number' && typeof pick.entry.lon === 'number'
+        ? { lat: pick.entry.lat, lon: pick.entry.lon }
+        : {}),
+    };
+  }
+
+  // Fallback determinístico entre hitos diurnos de Cuenca para anclar escenas documentales/patrimonio
+  const daytimeLandmarks = DAYTIME_CUENCA_LANDMARK_IDS.map((landmarkId) =>
+    entries.find((e) => e.id === landmarkId)
+  )
+    .filter((entry): entry is CuencaBankPhotoEntry => {
+      if (!entry) return false;
+      const fp = resolve(bankDir, entry.file);
+      return existsSync(fp);
+    });
+
+  const pool =
+    daytimeLandmarks.length > 0
+      ? daytimeLandmarks
+      : entries.filter((e) => !isNightBankEntry(e) && existsSync(resolve(bankDir, e.file)));
+
+  const fallbackList = pool.length > 0 ? pool : scoredMatches.map((m) => m.entry);
+  if (fallbackList.length === 0) return null;
+
+  const unusedFirst = fallbackList.filter(
+    (e) => !input.excludeKeys?.has(`cuenca-bank:${e.id}`) && !input.excludeKeys?.has(e.file)
+  );
+  const candidatePool = unusedFirst.length > 0 ? unusedFirst : fallbackList;
+  const chosen = candidatePool[h % candidatePool.length]!;
+  return {
+    id: chosen.id,
+    filePath: resolve(bankDir, chosen.file),
+    creditLabel: chosen.creditLabel,
+    visualCue: buildVisualCueForEntry(chosen),
+    isNightShot: isNightBankEntry(chosen),
+    ...(typeof chosen.lat === 'number' && typeof chosen.lon === 'number'
+      ? { lat: chosen.lat, lon: chosen.lon }
+      : {}),
+  };
 }
