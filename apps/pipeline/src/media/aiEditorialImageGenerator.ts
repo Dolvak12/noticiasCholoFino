@@ -142,6 +142,7 @@ export function hasConfiguredAiImageProvider(): boolean {
 }
 
 export type AiVariantAngle = 'primary' | 'secondary' | 'tertiary';
+export type AiAspectRatio = '16:9' | '9:16';
 
 export type EditorialVisualGenre =
   | 'conceptual_press'
@@ -207,6 +208,7 @@ export function buildEditorialPrompt(input: {
   category: string;
   zone?: string;
   variantAngle?: AiVariantAngle;
+  aspectRatio?: AiAspectRatio;
 }): string {
   const norm = normalizeText(input.title);
   const zoneClean = normalizeText(input.zone || 'cuenca');
@@ -269,10 +271,18 @@ export function buildEditorialPrompt(input: {
         ? ' Different third camera angle: wide panoramic architectural or landscape perspective showing broader context of the city and region, distinct composition.'
         : '';
 
-  return `${scene}.${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, wide 16:9 composition, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  const framingCue =
+    input.aspectRatio === '9:16'
+      ? 'vertical 9:16 editorial composition with main subject centered in the upper-middle safe zone and uncluttered top/bottom margins'
+      : 'wide 16:9 composition';
+
+  return `${scene}.${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
-async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
+async function tryCloudflareFlux(
+  prompt: string,
+  aspectRatio: AiAspectRatio = '16:9'
+): Promise<Buffer | null> {
   if (isImageProviderCooled('cloudflare-flux')) return null;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
@@ -291,7 +301,11 @@ async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
             'Content-Type': 'application/json',
           },
           signal: AbortSignal.timeout(24000),
-          body: JSON.stringify({ prompt }),
+          body: JSON.stringify({
+            prompt,
+            width: aspectRatio === '9:16' ? 576 : 1024,
+            height: aspectRatio === '9:16' ? 1024 : 576,
+          }),
         }
       );
       if (!res.ok) {
@@ -329,21 +343,25 @@ async function tryCloudflareFlux(prompt: string): Promise<Buffer | null> {
   return null;
 }
 
-async function tryHuggingFaceFlux(prompt: string): Promise<Buffer | null> {
+async function tryHuggingFaceFlux(
+  prompt: string,
+  aspectRatio: AiAspectRatio = '16:9'
+): Promise<Buffer | null> {
   if (isImageProviderCooled('huggingface-flux')) return null;
   const token = process.env.HF_TOKEN?.trim();
   if (!token) return null;
 
+  const hfImageSize = aspectRatio === '9:16' ? 'portrait_16_9' : 'landscape_16_9';
   const endpoints = [
     {
       name: 'fal-ai/flux/schnell',
       url: 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell',
-      body: { prompt, image_size: 'landscape_16_9', num_inference_steps: 4 },
+      body: { prompt, image_size: hfImageSize, num_inference_steps: 4 },
     },
     {
       name: 'fal-ai/z-image/turbo',
       url: 'https://router.huggingface.co/fal-ai/fal-ai/z-image/turbo',
-      body: { prompt, image_size: 'landscape_16_9' },
+      body: { prompt, image_size: hfImageSize },
     },
   ] as const;
 
@@ -407,15 +425,17 @@ async function tryHuggingFaceFlux(prompt: string): Promise<Buffer | null> {
 async function tryPollinationsAuthenticated(
   prompt: string,
   slug: string,
-  variantAngle: AiVariantAngle = 'primary'
+  variantAngle: AiVariantAngle = 'primary',
+  aspectRatio: AiAspectRatio = '16:9'
 ): Promise<Buffer | null> {
   const key = process.env.POLLINATIONS_API_KEY?.trim();
   if (!key) return null;
 
   const seed = createHash('md5').update(`${slug}:${variantAngle}`).digest().readUInt32BE(0) % 1000000;
+  const dims = aspectRatio === '9:16' ? 'width=768&height=1344' : 'width=1200&height=675';
   const url =
     `https://gen.pollinations.ai/image/${encodeURIComponent(prompt)}` +
-    `?width=1200&height=675&model=flux&nologo=true&seed=${seed}`;
+    `?${dims}&model=flux&nologo=true&seed=${seed}`;
 
   try {
     const res = await fetch(url, {
@@ -469,9 +489,10 @@ async function tryGeminiImageGeneration(prompt: string): Promise<Buffer | null> 
   }
 }
 
-async function generateShortEditorialPromptText(
+export async function generateShortEditorialPromptText(
   userMsg: string,
-  temperature: number
+  temperature: number,
+  maxTokens = 160
 ): Promise<string | null> {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
@@ -490,7 +511,7 @@ async function generateShortEditorialPromptText(
             signal: AbortSignal.timeout(6500),
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: userMsg }] }],
-              generationConfig: { temperature, maxOutputTokens: 140 },
+              generationConfig: { temperature, maxOutputTokens: maxTokens },
             }),
           }
         );
@@ -596,7 +617,7 @@ async function generateShortEditorialPromptText(
           model: fb.model,
           messages: [{ role: 'user', content: userMsg }],
           temperature,
-          max_tokens: 140,
+          max_tokens: maxTokens,
         }),
       });
       if (res.ok) {
@@ -624,18 +645,23 @@ async function buildDynamicEditorialPrompt(input: {
   zone?: string;
   locationLabel?: string;
   variantAngle?: AiVariantAngle;
+  aspectRatio?: AiAspectRatio;
 }): Promise<string> {
   const genre = resolveEditorialVisualGenre({
     title: input.title,
     summary: input.summary,
     category: input.category,
   });
+  const framingNote =
+    input.aspectRatio === '9:16'
+      ? 'Vertical 9:16 mobile editorial framing, subject centered in the upper-middle band, keeping top 15% and bottom 38% calm and uncluttered for headlines and captions.'
+      : 'Strong balanced editorial 16:9 establishing composition.';
   const angleCue =
     input.variantAngle === 'secondary'
-      ? 'Close-up documentary detail composition from street level, distinct from wide shot.'
+      ? `Close-up documentary detail composition from street level, distinct from wide shot. ${framingNote}`
       : input.variantAngle === 'tertiary'
-        ? 'Wide atmospheric landscape architectural perspective showing surrounding Cuenca/Andean hills.'
-        : 'Strong balanced editorial 16:9 establishing composition.';
+        ? `Wide atmospheric landscape architectural perspective showing surrounding Cuenca/Andean hills. ${framingNote}`
+        : framingNote;
 
   const userMsg = `Headline: ${input.title}
 Summary: ${(input.summary || '').slice(0, 260)}
@@ -670,6 +696,7 @@ export async function generateAiEditorialImage(input: {
   sourceName: string;
   existingDHashes?: Iterable<string>;
   variantAngle?: AiVariantAngle;
+  aspectRatio?: AiAspectRatio;
   relaxedQa?: boolean;
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
@@ -681,6 +708,7 @@ export async function generateAiEditorialImage(input: {
     return { ok: false };
   }
 
+  const aspectRatio: AiAspectRatio = input.aspectRatio || '16:9';
   const baseDynamicPrompt = await buildDynamicEditorialPrompt({
     title: input.title,
     summary: input.summary,
@@ -688,6 +716,7 @@ export async function generateAiEditorialImage(input: {
     zone: input.zone,
     locationLabel: input.locationLabel,
     variantAngle: input.variantAngle,
+    aspectRatio,
   });
 
   const retryPrompt = `${buildEditorialPrompt({
@@ -695,6 +724,7 @@ export async function generateAiEditorialImage(input: {
     category: input.category,
     zone: input.zone,
     variantAngle: input.variantAngle === 'primary' ? 'secondary' : 'tertiary',
+    aspectRatio,
   })} Strictly zero text, zero signs, zero price boards, zero numbers, zero letters.`;
 
   const promptPasses = input.relaxedQa ? [baseDynamicPrompt] : [baseDynamicPrompt, retryPrompt];
@@ -707,11 +737,11 @@ export async function generateAiEditorialImage(input: {
         : ((input.variantAngle === 'primary' ? 'secondary' : 'tertiary') as AiVariantAngle);
 
     const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
-      { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt) },
-      { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt) },
+      { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt, aspectRatio) },
+      { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt, aspectRatio) },
       {
         name: 'pollinations-auth',
-        run: () => tryPollinationsAuthenticated(prompt, input.slug, angleSeed),
+        run: () => tryPollinationsAuthenticated(prompt, input.slug, angleSeed, aspectRatio),
       },
       { name: 'gemini-image', run: () => tryGeminiImageGeneration(prompt) },
     ];
@@ -734,8 +764,10 @@ export async function generateAiEditorialImage(input: {
         continue;
       }
 
+      const targetWidth = aspectRatio === '9:16' ? 1080 : 1200;
+      const targetHeight = aspectRatio === '9:16' ? 1920 : 675;
       const outBuf = await sharp(rawBuf)
-        .resize(1200, 675, { fit: 'cover', position: 'centre' })
+        .resize(targetWidth, targetHeight, { fit: 'cover', position: 'centre' })
         .webp({ quality: 76, effort: 5 })
         .toBuffer();
 
@@ -808,6 +840,36 @@ const ARCHETYPE_AI_PROMPT: Record<
     accent: '#dc2626',
     promptScene:
       'Bright crisp flat vector press infographic diorama of stylized patrol vehicles with red-amber signal accents along an illuminated cobblestone Andean boulevard with terracotta colonial roofs, minimalist neutral charcoal schematic street grid background',
+  },
+  fire_rescue: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · BOMBEROS',
+    accent: '#d97706',
+    promptScene:
+      'Crisp flat vector press infographic diorama of a stylized red rescue fire truck beside an Andean tiled-roof building perimeter with safety cones and warm amber beacon glow, clean charcoal and terracotta palette',
+  },
+  road_blockade_landslide: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · CIERRE VIAL',
+    accent: '#f59e0b',
+    promptScene:
+      'Crisp flat vector press infographic diorama of a winding Andean mountain highway blocked by rocky hillside debris with warm amber warning barricades and detour arrows in Azuay Ecuador',
+  },
+  jail_riot_turi: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · SEGURIDAD',
+    accent: '#dc2626',
+    promptScene:
+      'Crisp flat vector press infographic diorama of an Andean hillside perimeter complex surrounded by illuminated red-amber response beacons and outer security ring along mountain ridges, clean charcoal editorial style',
+  },
+  fraud_scam_commerce: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · PREVENCIÓN',
+    accent: '#d97706',
+    promptScene:
+      'Crisp flat vector press infographic diorama of a traditional Andean commercial shopfront corridor in Cuenca with warm terracotta facades and geometric warning alert symbol highlighting consumer caution',
+  },
+  citizen_denuncia: {
+    badge: 'RECONSTRUCCIÓN EDITORIAL · REPORTE VECINAL',
+    accent: '#dc2626',
+    promptScene:
+      'Crisp flat vector press infographic diorama of an Andean neighborhood street corner in Cuenca with warm terracotta houses, caution barrier cone, and civic alert pin marker in warm morning light',
   },
 };
 

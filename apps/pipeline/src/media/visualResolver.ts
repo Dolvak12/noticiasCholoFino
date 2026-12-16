@@ -1203,6 +1203,33 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
+  // 2.5b Reintento obligatorio de portada IA (QA relajado con dedup dHash estricto) antes de caer al banco local reciclado
+  if (!safeIncidentMode && !hasRealPrimary && hasConfiguredAiImageProvider()) {
+    const aiPrimaryRetry = await generateAiEditorialImage({
+      outPath: targetCover,
+      slug: input.slug,
+      title: input.title,
+      summary: input.summary,
+      category: input.category,
+      zone: input.zone,
+      locationLabel,
+      sourceName: input.sourceName,
+      existingDHashes: existingCoverIndex.dhashes,
+      variantAngle: 'secondary',
+      relaxedQa: true,
+    });
+    if (aiPrimaryRetry.ok) {
+      primaryPhotoPath = targetCover;
+      hasRealPrimary = true;
+      credit = aiPrimaryRetry.creditLabel || `Ilustración editorial Cholofino (${input.zone || 'Cuenca'})`;
+      if (aiPrimaryRetry.dhash) existingCoverIndex.dhashes.add(aiPrimaryRetry.dhash);
+      newlyUsedEntries.push({
+        key: `ai:${input.slug}:primary-retry`,
+        ...(aiPrimaryRetry.dhash ? { dhash: aiPrimaryRetry.dhash } : {}),
+      });
+    }
+  }
+
   // 2.6 Banco fotográfico local inteligente de Cuenca/Azuay para completar escenas restantes (coincidencia real de tema/GPS + dedup dHash/21 días)
   const cuencaBankHits = selectCuencaBankPhotos({
     title: input.title,
@@ -1272,6 +1299,7 @@ export async function resolveVisualsForArticle(input: {
       sourceName: input.sourceName,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
+      aspectRatio: '9:16',
     });
     if (aiSec.ok) {
       secondaryPhotoPath = secTempPath;
@@ -1296,6 +1324,7 @@ export async function resolveVisualsForArticle(input: {
       sourceName: input.sourceName,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'tertiary',
+      aspectRatio: '9:16',
     });
     if (aiTert.ok) {
       tertiaryPhotoPath = tertTempPath;
