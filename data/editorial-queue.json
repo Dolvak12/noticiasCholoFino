@@ -1,4 +1,55 @@
 {
-  "updatedAt": "2026-12-16T16:50:45.679Z",
-  "items": []
+  "updatedAt": "2026-12-16T17:55:38.410Z",
+  "items": [
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Monedas falsas de 1 dólar en Guayaquil, Quito y Cuenca: el sonido y las fallas que las delatan",
+        "link": "https://www.extra.ec/noticia/guayaquil/monedas-falsas-dolar-sonido-fallas-delatan-170946.html",
+        "publishedAt": "2026-12-16T11:00:00.000Z",
+        "rawSummary": "Seis de cada diez monedas falsas detectadas por el Banco Central son de un dólar. Una fuente asegura que venden más de cien falsas por 20 dólares",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/16/6b2249545752d.webp"
+      },
+      "queuedAt": "2026-12-16T17:55:38.073Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "radar-asamblea-ecuador",
+        "sourceName": "Nueva Mujer",
+        "sourceType": "verified-media",
+        "defaultCategory": "politica",
+        "defaultZone": "Ecuador",
+        "title": "Ecuador plantea hasta cinco años de cárcel por exhibicionismo sexual en espacios públicos",
+        "link": "https://www.nuevamujer.com/actualidad/2026/12/16/ecuador-plantea-hasta-cinco-anos-de-carcel-por-exhibicionismo-sexual-en-espacios-publicos/",
+        "publishedAt": "2026-12-16T08:29:00.000Z",
+        "rawSummary": "Ecuador debate una reforma al COIP que propone hasta cinco años de prisión para quienes realicen actos de exhibicionismo sexual sin consentimiento.",
+        "publisherLabel": "Nueva Mujer"
+      },
+      "queuedAt": "2026-12-16T17:55:38.299Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Clases en Ecuador: este es el plazo para que colegios particulares confirmen si terminan el año lectivo el 8 de enero de 2027",
+        "link": "https://www.eldiario.ec/ecuador/clases-en-ecuador-colegios-particulares-fin-ano-lectivo-16122026/",
+        "publishedAt": "2026-12-16T05:54:45.000Z",
+        "rawSummary": "El Ministerio de Educación dio plazo hasta el 21 de diciembre de 2026 para que escuelas y colegios particulares de Costa y Galápagos confirmen si terminan el año lectivo el 8 de enero de 2027, tras los ajustes aplicados a las clases en Ecuador por el fenómeno de El Niño.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55514940781F151E18524246711410-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-16T17:55:38.402Z",
+      "localScore": 0
+    }
+  ]
 }

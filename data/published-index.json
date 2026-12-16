@@ -2646,5 +2646,51 @@
     "publishedAt": "2026-12-16T04:47:09.000Z",
     "firstPublishedAt": "2026-12-16T16:50:44.586Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "43b074fcc4c5b7e8",
+    "sourceUrl": "https://elmercurio.com.ec/sucesos/2026/12/16/cuenca-asaltos-dos-moto/",
+    "slug": "2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh",
+    "normalizedTitle": "Cuenca: cámaras captan una ola de asaltos cometidos por dos sujetos en moto",
+    "publishedAt": "2026-12-16T17:16:10.000Z",
+    "firstPublishedAt": "2026-12-16T17:42:09.314Z",
+    "summary": "Al menos 10 asaltos cometidos por dos sujetos que se movilizan en motocicleta han sido registrados por cámaras de seguridad durante los últimos tres días en diferentes zonas de Cuenca. El pasado lunes, en horas de la noche, dos hombres en moto asaltaron a una ",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "3b5f8a7b6cd8f32f",
+    "sourceUrl": "https://unsion.tv/noticias/emov-refuerza-controles-de-transito-por-navidad-en-cuenca/",
+    "slug": "2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri",
+    "normalizedTitle": "Cuenca: EMOV intensifica controles de tránsito ante aumento de conductores ebrios",
+    "publishedAt": "2026-12-16T16:39:40.000Z",
+    "firstPublishedAt": "2026-12-16T17:50:07.597Z",
+    "summary": "La EMOV EP refuerza operativos en diciembre tras registrarse 778 siniestros viales hasta noviembre y un incremento en agresiones contra agentes civiles."
+  },
+  {
+    "urlHash": "e65a8272425bd0a0",
+    "sourceUrl": "https://unsion.tv/noticias/asaltan-a-estudiante-en-banos-huizhil-delincuentes-se-movilizaban-en-moto-sin-placa/",
+    "slug": "2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh",
+    "normalizedTitle": "Asaltan a estudiante en Baños Huizhil: delincuentes se movilizaban en moto sin placa",
+    "publishedAt": "2026-12-16T16:39:39.000Z",
+    "firstPublishedAt": "2026-12-16T17:50:07.683Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "67809d443b3ea8e3",
+    "sourceUrl": "https://www.salud.gob.ec/el-gobierno-nacional-lleva-atencion-medica-a-las-zonas-afectadas-por-el-nino-mas-de-10-200-atenciones-en-nueve-provincias/",
+    "slug": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
+    "normalizedTitle": "Ministerio de Salud despliega atención médica en nueve provincias por efectos de El Niño",
+    "publishedAt": "2026-12-16T16:54:11.000Z",
+    "firstPublishedAt": "2026-12-16T17:53:35.179Z",
+    "summary": "Más de 10.200 atenciones médicas y la entrega de insumos se ejecutan en las zonas afectadas por las lluvias, con especial énfasis en la prevención de enfermedades vectoriales."
+  },
+  {
+    "urlHash": "7df77cd0be003a54",
+    "sourceUrl": "https://elmercurio.com.ec/deportes/2026/12/16/olimpiadas-arbitros-atletismo-cuenca-2026/",
+    "slug": "2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026",
+    "normalizedTitle": "Cuenca acoge las Olimpiadas de los Árbitros Profesionales de Fútbol 2026",
+    "publishedAt": "2026-12-16T04:04:00.000Z",
+    "firstPublishedAt": "2026-12-16T17:55:37.979Z",
+    "summary": "La pista atlética Jefferson Pérez en Miraflores fue el escenario de las competencias de atletismo, reuniendo a delegaciones de 17 provincias del país."
   }
 ]

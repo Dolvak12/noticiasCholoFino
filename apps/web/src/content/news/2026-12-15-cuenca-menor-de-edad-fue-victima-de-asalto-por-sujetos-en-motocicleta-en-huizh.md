@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Seguridad
 publishedAt: 2026-12-15T20:15:29.000Z
+updatedAt: 2026-12-16T17:42:09.288Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/15/asalto-menor-huizhil-cuenca/
@@ -58,3 +59,7 @@ El sector de Huizhil ha sido escenario de crecientes preocupaciones por parte de
 ## Qué implica para la ciudadanía
 
 Este incidente refuerza la necesidad de mantener medidas de precaución al transitar por zonas con menor afluencia vehicular o peatonal. Se recomienda a los padres de familia y estudiantes estar atentos al entorno y reportar cualquier presencia sospechosa a través de los canales oficiales de emergencia.
+
+## Actualización · 12:42
+
+Las autoridades han registrado al menos 10 asaltos cometidos por los mismos sujetos en motocicleta durante los últimos tres días en diversos sectores de la ciudad. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/sucesos/2026/12/16/cuenca-asaltos-dos-moto/))
