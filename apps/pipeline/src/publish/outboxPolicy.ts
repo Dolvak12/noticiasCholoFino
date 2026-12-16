@@ -535,3 +535,27 @@ export function findOutboxDuplicateEvent<
   }
   return { duplicate: false };
 }
+
+/**
+ * Updates `lastError` and `updatedAt` only when the deferred reason actually changed
+ * (or differs outside an optional `stablePrefix` such as `cooldown-`), avoiding
+ * 15-minute `data/outbox.json` timestamp churn commits when nothing materially changed.
+ */
+export function markOutboxDeferredReason(
+  item: { lastError?: string; updatedAt?: string },
+  reason: string,
+  options?: { stablePrefix?: string; nowIso?: string }
+): boolean {
+  const current = typeof item.lastError === 'string' ? item.lastError.trim() : '';
+  const next = reason.trim();
+  const prefix = options?.stablePrefix?.trim();
+  if (prefix && current.startsWith(prefix)) {
+    return false;
+  }
+  if (current === next) {
+    return false;
+  }
+  item.lastError = next;
+  item.updatedAt = options?.nowIso ?? new Date().toISOString();
+  return true;
+}

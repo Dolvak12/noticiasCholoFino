@@ -31,6 +31,7 @@ import {
   findOutboxDuplicateEvent,
   getEcuadorHour,
   getMinutesSinceLastDispatchedOutbox,
+  markOutboxDeferredReason,
   resolveEffectiveFacebookGapMinutes,
   resolveOutboxVideoDispatchDecision,
   selectOutboxDispatchOrder,
@@ -211,9 +212,9 @@ async function main() {
 
         const liveOk = await waitForLiveUrl200(item.articleUrl, 150);
         if (!liveOk) {
-          item.lastError = 'waiting-vercel-200';
-          item.updatedAt = new Date().toISOString();
-          changed = true;
+          if (markOutboxDeferredReason(item, 'waiting-vercel-200')) {
+            changed = true;
+          }
           console.warn(`[Outbox] ${item.slug} aún no responde HTTP 200 en producción; se reintentará luego.`);
           continue;
         }
@@ -278,9 +279,9 @@ async function main() {
               overflowDispatchedToday,
             });
             if (!capEval.allowed) {
-              item.lastError = `fb-daily-cap-${totalDispatchedToday}/${capEval.effectiveMax}`;
-              item.updatedAt = new Date().toISOString();
-              changed = true;
+              if (markOutboxDeferredReason(item, `fb-daily-cap-${totalDispatchedToday}/${capEval.effectiveMax}`)) {
+                changed = true;
+              }
               console.log(
                 `[Outbox] Tope diario FB alcanzado (regulares=${regularDispatchedToday}/${fbMaxDaily}, emergencia=${overflowDispatchedToday}/${fbBreakingOverflowMax}); diferiendo ${item.slug}.`
               );
@@ -299,9 +300,9 @@ async function main() {
                 priorityScore: item.priorityScore,
               })
             ) {
-              item.lastError = `fb-reserved-breaking-slot-${regularDispatchedToday}/${fbMaxDaily}`;
-              item.updatedAt = new Date().toISOString();
-              changed = true;
+              if (markOutboxDeferredReason(item, `fb-reserved-breaking-slot-${regularDispatchedToday}/${fbMaxDaily}`)) {
+                changed = true;
+              }
               console.log(
                 `[Outbox] Reservando último cupo FB (${regularDispatchedToday}/${fbMaxDaily}) antes de 18h ECT para alertas/virales; diferiendo ${item.slug}.`
               );
@@ -319,9 +320,9 @@ async function main() {
           });
           const localGapMins = getMinutesSinceLastDispatchedOutbox(items, Date.now());
           if (localGapMins !== null && localGapMins >= 0 && localGapMins < effectiveGapMinutes) {
-            item.lastError = `cooldown-local-${localGapMins}m`;
-            item.updatedAt = new Date().toISOString();
-            changed = true;
+            if (markOutboxDeferredReason(item, `cooldown-local-${localGapMins}m`, { stablePrefix: 'cooldown-' })) {
+              changed = true;
+            }
             console.log(
               `[Outbox] Cooldown local FB activo (${localGapMins}m < ${effectiveGapMinutes}m); esperando próximo ciclo para ${item.slug}.`
             );
@@ -329,9 +330,9 @@ async function main() {
           }
           const recentFb = await hasRecentFacebookPost(effectiveGapMinutes);
           if (recentFb.recent) {
-            item.lastError = `cooldown-fb-${recentFb.minutesAgo}m`;
-            item.updatedAt = new Date().toISOString();
-            changed = true;
+            if (markOutboxDeferredReason(item, `cooldown-fb-${recentFb.minutesAgo}m`, { stablePrefix: 'cooldown-' })) {
+              changed = true;
+            }
             console.log(`[Outbox] Cooldown FB activo (${recentFb.minutesAgo}m); esperando próximo ciclo para ${item.slug}.`);
             continue;
           }

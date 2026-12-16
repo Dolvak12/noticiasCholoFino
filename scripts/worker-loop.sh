@@ -93,7 +93,11 @@ sleep_or_wake() {
           [ -e "$p" ] && git add -- "$p" || true
         done
         if ! git diff --staged --quiet; then
-          git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
+          if git diff --staged --name-only | grep -q '^apps/web/'; then
+            git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
+          else
+            git commit -m "chore(worker-l1): actualizar outbox y estado FB [skip ci]" || true
+          fi
           push_main_safe "outbox-mid" || true
         fi
       fi
@@ -264,7 +268,11 @@ while true; do
     [ -e "$p" ] && git add -- "$p" || true
   done
   if ! git diff --staged --quiet; then
-    git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
+    if git diff --staged --name-only | grep -q '^apps/web/'; then
+      git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
+    else
+      git commit -m "chore(worker-l1): actualizar outbox y estado FB [skip ci]" || true
+    fi
     push_main_safe "outbox" || true
   fi
 
@@ -279,7 +287,7 @@ while true; do
     npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
     [ -e data/pulse-state.json ] && git add data/pulse-state.json || true
     if ! git diff --staged --quiet; then
-      git commit -m "chore(worker-l1): registrar pulso ciudadano" || true
+      git commit -m "chore(worker-l1): registrar pulso ciudadano [skip ci]" || true
       push_main_safe "pulso" || true
     fi
   fi
@@ -293,7 +301,7 @@ while true; do
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
     [ -e data/digest-state.json ] && git add data/digest-state.json || true
     if ! git diff --staged --quiet; then
-      git commit -m "chore(worker-l1): registrar resumen diario" || true
+      git commit -m "chore(worker-l1): registrar resumen diario [skip ci]" || true
       push_main_safe "digest" || true
     fi
   fi
