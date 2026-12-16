@@ -1573,5 +1573,15 @@
     "key": "ai:2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar:primary-retry",
     "usedAt": "2026-12-16T23:24:31.473Z",
     "dhash": "0317012826821313"
+  },
+  {
+    "key": "ai:2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho:primary-retry",
+    "usedAt": "2026-12-16T23:47:20.310Z",
+    "dhash": "4fb19313387703a4"
+  },
+  {
+    "key": "ai:2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028:primary-retry",
+    "usedAt": "2026-12-16T23:49:24.449Z",
+    "dhash": "81d36f5d9d3f3d7f"
   }
 ]

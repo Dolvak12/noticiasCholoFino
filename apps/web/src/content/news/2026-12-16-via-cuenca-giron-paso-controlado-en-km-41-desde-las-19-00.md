@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Vialidad
 publishedAt: 2026-12-16T22:34:58.000Z
+updatedAt: 2026-12-16T23:46:11.420Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/16/via-cuencagironpasaje-habilitaran-paso-controlado-en-el-km-41-desde-las-1900/
@@ -63,3 +64,7 @@ Al momento de la publicación de esta nota, la autoridad no ha confirmado si el 
 Los conductores que utilicen la vía Cuenca-Girón-Pasaje deben prepararse para demoras puntuales debido al control de acceso. Es fundamental mantener la distancia de seguridad y no intentar rebasar al personal de tránsito.
 
 Se recomienda evitar el uso de dispositivos móviles mientras se conduce en el sector y mantenerse atento a las señales temporales instaladas por el equipo de obra.
+
+## Actualización · 18:46
+
+Usuarios informaron que el paso parcial estaba disponible alrededor de las 17:00 del miércoles 16 de diciembre de 2026. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/ultimas-noticias/2026/12/16/habilitan-paso-via-cuenca-giron-pasaje/))

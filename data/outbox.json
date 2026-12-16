@@ -1,59 +1,5 @@
 [
   {
-    "slug": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n/",
-    "mode": "photo",
-    "title": "Ecuador activa mesa de seguridad alimentaria y adelanta fin de clases por El Niño",
-    "caption": "🚨 El COE Nacional activó la mesa de seguridad alimentaria y decretó emergencia nacional por 90 días ante el Fenómeno de El Niño. 🚔 Además, se dispuso el cierre anticipado del año escolar 2026-2027 en la región Costa y Galápagos para proteger a los estudiantes. 🚧 Las autoridades coordinan la respuesta estatal para mitigar los daños en infraestructura y garantizar el sustento de las familias afectadas. ¿Cómo se está preparando su sector ante la llegada de las lluvias intensas?",
-    "tags": [
-      "ecuador",
-      "nino-viajero",
-      "educacion",
-      "emergencia"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Comercio / El Diario Ecuador",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n-story.jpg",
-    "id": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T22:23:03.476Z",
-    "updatedAt": "2026-12-16T11:18:09.549Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
-    "slug": "2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem/",
-    "mode": "photo",
-    "title": "Cuenca: Parque Arqueológico Pumapungo celebrará el Kapak Raymi infantil y ceremonia abierta",
-    "caption": "🏛️ El Parque Arqueológico Pumapungo se prepara para vivir el Kapak Raymi este 17 de diciembre. La jornada incluye actividades pedagógicas para niños desde las 09:30 y una ceremonia abierta para toda la ciudadanía a las 11:30. 🎭 Es una oportunidad para compartir en familia y conocer más sobre los saberes ancestrales andinos. ¿Qué tradiciones andinas considera usted que son más importantes de preservar en nuestra ciudad?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "pumapungo",
-      "kapak raymi"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem-story.jpg",
-    "id": "2026-12-15-cuenca-parque-arqueologico-pumapungo-celebrara-el-kapak-raymi-infantil-y-cerem",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T22:24:49.491Z",
-    "updatedAt": "2026-12-16T11:18:09.881Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos",
     "articleUrl": "https://cholofino.com/noticias/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos/",
     "mode": "photo",
@@ -1671,5 +1617,53 @@
     "createdAt": "2026-12-16T23:25:07.509Z",
     "updatedAt": "2026-12-16T23:27:46.404Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho/",
+    "mode": "photo",
+    "title": "Avenida del Migrante y Los Capulíes en peor estado tras cierre del puente Ochoa León",
+    "caption": "🚧 La avenida del Migrante y Los Capulíes se encuentran en pésimo estado, con baches que dificultan la circulación. El cierre del puente Ochoa León ha incrementado el tráfico y empeorado la situación, según la denuncia ciudadana. Los vecinos piden una reparación urgente para garantizar la seguridad. ¿Qué medidas debería tomar la municipalidad para mejorar la vía?",
+    "tags": [
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho-story.jpg",
+    "id": "2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T23:47:54.108Z",
+    "updatedAt": "2026-12-16T23:47:54.108Z"
+  },
+  {
+    "slug": "2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028/",
+    "mode": "photo",
+    "title": "EMUVI avanza 25% en Río Amarillo: 92 casas en Sayausí listas para 2028",
+    "caption": "🏗️ El proyecto habitacional Río Amarillo avanza al 25 % con 92 viviendas unifamiliares en la parroquia Sayausí, Cuenca. 💰 La inversión total asciende a US$6,5 millones, y ya se han entregado cerca de US$2 millones al contratista. 📅 La EMUVI, a través de su gerente Joaquín Peña, prevé concluir la obra en septiembre 2027 y comenzar la venta de las casas en 2028, con una casa modelo disponible para los interesados. Además, la entidad anuncia otro proyecto de cuatro edificios con 28 departamentos que iniciará en enero 2027.",
+    "tags": [
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 14,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028-story.jpg",
+    "id": "2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T23:50:05.694Z",
+    "updatedAt": "2026-12-16T23:50:05.694Z"
   }
 ]

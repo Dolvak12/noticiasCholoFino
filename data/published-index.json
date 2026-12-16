@@ -3046,5 +3046,41 @@
     "firstPublishedAt": "2026-12-16T23:26:53.991Z",
     "summary": "El Ministerio de Educación, Deporte y Cultura dispuso la modalidad no presencial para este jueves 17 de diciembre en instituciones educativas públicas de varias localidades de 15 provincias de Ecuador ...",
     "isUpdate": true
+  },
+  {
+    "urlHash": "9f5fbe1d2f7518f6",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/16/habilitan-paso-via-cuenca-giron-pasaje/",
+    "slug": "2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00",
+    "normalizedTitle": "Habilitan de manera parcial el paso por la vía Cuenca – Girón – Pasaje",
+    "publishedAt": "2026-12-16T22:27:18.000Z",
+    "firstPublishedAt": "2026-12-16T23:46:11.490Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8b066a3729c636bc",
+    "sourceUrl": "https://www.youtube.com/watch?v=DU17OR7DKGc",
+    "slug": "2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho",
+    "normalizedTitle": "Avenida del Migrante y Los Capulíes en peor estado tras cierre del puente Ochoa León",
+    "publishedAt": "2026-12-16T23:21:05+00:00",
+    "firstPublishedAt": "2026-12-16T23:47:54.112Z",
+    "summary": "Ciudadanos de Cuenca denuncian el deterioro de la avenida del Migrante y de Los Capulíes, agravado por el aumento del tráfico luego del cierre del puente Ochoa León."
+  },
+  {
+    "urlHash": "56a02db5ace73e70",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/16/viviendas-rio-amarillo-cuenca-emuvi/",
+    "slug": "2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028",
+    "normalizedTitle": "EMUVI avanza 25% en Río Amarillo: 92 casas en Sayausí listas para 2028",
+    "publishedAt": "2026-12-16T23:36:58.000Z",
+    "firstPublishedAt": "2026-12-16T23:50:05.696Z",
+    "summary": "El proyecto habitacional Río Amarillo, en la parroquia Sayausí, avanza al 25 % con 92 viviendas; la EMUVI prevé terminar en septiembre 2027 y abrir la venta en 2028."
+  },
+  {
+    "urlHash": "bbd5c167cf6f2ca7",
+    "sourceUrl": "https://elmercurio.com.ec/nacional/2026/12/16/clases-presenciales-azuay-suspension-ecuador/",
+    "slug": "2026-12-15-inamhi-pronostica-lluvias-leves-en-ecuador-y-cielo-despejado-en-cuenca-para-ho",
+    "normalizedTitle": "Dos cantones de Azuay y Cañar no tendrán clases presenciales este 17 de diciembre",
+    "publishedAt": "2026-12-16T09:51:00.000Z",
+    "firstPublishedAt": "2026-12-16T23:53:37.695Z",
+    "isUpdate": true
   }
 ]
