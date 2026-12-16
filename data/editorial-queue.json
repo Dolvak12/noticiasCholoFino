@@ -1,4 +1,207 @@
 {
-  "updatedAt": "2026-12-16T09:59:14.895Z",
-  "items": []
+  "updatedAt": "2026-12-16T11:13:42.872Z",
+  "items": [
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El Pase del Niño Rey recorrerá Cuenca el 5 de enero de 2027: así será la procesión",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/16/pase-del-nino-rey-cuenca-5-enero-2027/",
+        "publishedAt": "2026-12-16T10:00:00.000Z",
+        "rawSummary": "El Pase del Niño Rey del Azuay recorrerá el Centro Histórico de Cuenca el martes 5 de enero de 2027, desde las 14:00. La procesión partirá del parque de San Blas y avanzará por la calle Bolívar hasta el parque Calderón, donde se escenificará el encuentro de los Reyes Magos con el rey Herodes. El... La entrada El Pase del Niño Rey recorrerá Cuenca el 5 de enero de 2027: así será la procesión se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-16T11:13:42.011Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "elEconomista.es on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La Guardia Civil investiga a dos ganaderos por la muerte de 253 ovejas tras hallar restos en avanzado estado de descomposición en Cuenca",
+        "link": "https://www.msn.com/es-es/noticias/otras/la-guardia-civil-investiga-a-dos-ganaderos-por-la-muerte-de-253-ovejas-tras-hallar-restos-en-avanzado-estado-de-descomposici%C3%B3n-en-cuenca/ar-AA2jFBsr",
+        "publishedAt": "2026-12-16T00:48:45.000Z",
+        "rawSummary": "La Guardia Civil de Cuenca, a través de la patrulla del Servicio de Protección de la Naturaleza de Cardenete, ha investigado a dos ganaderos responsables de una instalación como presuntos autores de u ...",
+        "publisherLabel": "elEconomista.es on MSN"
+      },
+      "queuedAt": "2026-12-16T11:13:42.584Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
+        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
+        "publishedAt": "2026-12-16T11:06:01.709Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+      },
+      "queuedAt": "2026-12-16T11:13:42.088Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
+        "publishedAt": "2026-12-16T11:06:01.624Z",
+        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.113Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
+        "publishedAt": "2026-12-16T11:06:01.624Z",
+        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.193Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
+        "publishedAt": "2026-12-16T11:06:00.177Z",
+        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.219Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "link": "https://www.extra.ec/noticia/ecuador/nino-viajero-lucira-habito-bordado-21-azucenas-navidad-170447.html",
+        "publishedAt": "2026-12-16T11:06:00.177Z",
+        "rawSummary": "El Niño Viajero lucirá un hábito bordado con 21 azucenas para la Navidad",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/10/6b1b075c05363.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.296Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ferias de Navidad, conciertos, danza, fiestas y más en la agenda de eventos de diciembre de 2026, en Ecuador",
+        "link": "https://www.primicias.ec/entretenimiento/cultura/conciertos-ferias-fiestas-diciembre2026-agenda-quito-ecuador-guayaquil-cuenca-138397/",
+        "publishedAt": "2026-12-16T11:05:58.545Z",
+        "rawSummary": "Cultura",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b181a9ae9136.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.376Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
+        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
+        "publishedAt": "2026-12-16T11:05:57.057Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.405Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Portada de 16 de diciembre 2026",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/16/portada-de-16-de-diciembre-2026/",
+        "publishedAt": "2026-12-16T10:00:00.000Z",
+        "rawSummary": "La entrada Portada de 16 de diciembre 2026 se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-okei-DIC-16-512x1024.jpg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.480Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Guayaquil bajo tensión por alerta de bomba en el Consulado estadounidense",
+        "link": "https://www.extra.ec/noticia/guayaquil/guayaquil-tension-alerta-bomba-consulado-estadounidense-170967.html",
+        "publishedAt": "2026-12-16T02:53:12.000Z",
+        "rawSummary": "Un operativo antiexplosivos mantiene cerrada la calle Santa Ana, mientras la avenida Rodríguez Bonín registra circulación normal",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/15/6b21fc61bf337.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.613Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Jorge Glas tiene tuberculosis y fue trasladado a hospital de Guayaquil: ¿qué se sabe?",
+        "link": "https://www.extra.ec/noticia/politica/jorge-glas-tuberculosis-trasladado-hospital-guayaquil-170958.html",
+        "publishedAt": "2026-12-16T00:59:33.000Z",
+        "rawSummary": "El SNAI confirmó que Jorge Glas tiene tuberculosis y fue trasladado al Hospital Naval de Guayaquil. Esto explicó sobre su estado de salud",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/04/15/69df84b0cc414.jpeg"
+      },
+      "queuedAt": "2026-12-16T11:13:42.813Z",
+      "localScore": 0
+    }
+  ]
 }
