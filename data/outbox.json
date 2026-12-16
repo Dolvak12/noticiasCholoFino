@@ -797,11 +797,11 @@
     "priorityScore": 95,
     "isBreaking": false,
     "id": "2026-12-16-encrucijada-hidrica-cuenca-2030-2050-etapa-rios-investigacion",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T07:42:30.773Z",
-    "updatedAt": "2026-12-16T19:22:24.636Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-16T19:52:54.116Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-en-loja-aumento-de-pasaje-urbano-enfrenta-cuestionamientos-y-exigencias-de-mej",
