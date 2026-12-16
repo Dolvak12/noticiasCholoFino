@@ -1563,5 +1563,15 @@
     "key": "ai:2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio:primary-retry",
     "usedAt": "2026-12-16T23:01:14.985Z",
     "dhash": "911b121386cced46"
+  },
+  {
+    "key": "ai:2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad:primary-retry",
+    "usedAt": "2026-12-16T23:22:14.733Z",
+    "dhash": "d4c8d0d4d0d4dcdc"
+  },
+  {
+    "key": "ai:2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar:primary-retry",
+    "usedAt": "2026-12-16T23:24:31.473Z",
+    "dhash": "0317012826821313"
   }
 ]

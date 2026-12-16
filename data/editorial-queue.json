@@ -1,38 +1,4 @@
 {
-  "updatedAt": "2026-12-16T23:01:50.091Z",
-  "items": [
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Monedas falsas de 1 dólar en Guayaquil, Quito y Cuenca: el sonido y las fallas que las delatan",
-        "link": "https://www.extra.ec/noticia/guayaquil/monedas-falsas-dolar-sonido-fallas-delatan-170946.html",
-        "publishedAt": "2026-12-16T11:00:00.000Z",
-        "rawSummary": "Seis de cada diez monedas falsas detectadas por el Banco Central son de un dólar. Una fuente asegura que venden más de cien falsas por 20 dólares",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/16/6b2249545752d.webp"
-      },
-      "queuedAt": "2026-12-16T23:01:49.593Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Vistazo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Clases no presenciales en Ecuador este jueves 17 de diciembre: estas son las provincias y cantones incluidos",
-        "link": "https://www.vistazo.com/actualidad/2026-12-16-clases-no-presenciales-ecuador-jueves-17-de-diciembre-provincias-cantones-KE11371964",
-        "publishedAt": "2026-12-16T09:20:00.000Z",
-        "rawSummary": "El Ministerio de Educación, Deporte y Cultura dispuso la modalidad no presencial para este jueves 17 de diciembre en instituciones educativas públicas de varias localidades de 15 provincias de Ecuador ...",
-        "publisherLabel": "Vistazo"
-      },
-      "queuedAt": "2026-12-16T23:01:49.880Z",
-      "localScore": 2
-    }
-  ]
+  "updatedAt": "2026-12-16T23:26:54.001Z",
+  "items": []
 }

@@ -1,58 +1,5 @@
 [
   {
-    "slug": "2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public/",
-    "mode": "photo",
-    "title": "Ecuador se adhiere a iniciativa de la OMS para reducir brechas en salud pública",
-    "caption": "🏥 Ecuador se une a la iniciativa de la OMS para reducir las brechas de atención médica en el país. El Ministerio de Salud Pública aprobó el plan de trabajo 2027 enfocado en comunidades rurales y sectores vulnerables. 🩺 La OPS/OMS inició una misión técnica de tres días para fortalecer la capacidad del sistema nacional. ¿Considera que este plan logrará mejorar la atención en los centros de salud más alejados de su comunidad?",
-    "tags": [
-      "ecuador",
-      "salud",
-      "oms"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Universo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public-story.jpg",
-    "id": "2026-12-15-ecuador-se-adhiere-a-iniciativa-de-la-oms-para-reducir-brechas-en-salud-public",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T21:22:48.773Z",
-    "updatedAt": "2026-12-16T11:18:09.550Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
-    "slug": "2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino/",
-    "mode": "photo",
-    "title": "Zona 6: Gestión de Riesgos exige acciones concretas ante emergencia por El Niño",
-    "caption": "🚨 Emergencia por El Niño: Gestión de Riesgos exige acciones concretas en la Zona 6. Pese a la entrega de planes, la falta de coordinación logística con el GAD de Cuenca dificulta la atención en sectores críticos como Molleturo y Ponce Enríquez. 🚧 980 millones de dólares están disponibles para maquinaria y obras preventivas. 🏫 El año lectivo en zonas bajas terminará el 8 de enero. ¿Considera que los municipios están preparados para enfrentar las lluvias de los próximos meses?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "nino-viajero",
-      "gestion de riesgos"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino-story.jpg",
-    "id": "2026-12-15-zona-6-gestion-de-riesgos-exige-acciones-concretas-ante-emergencia-por-el-nino",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T22:21:18.379Z",
-    "updatedAt": "2026-12-16T11:18:09.369Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n",
     "articleUrl": "https://cholofino.com/noticias/2026-12-15-ecuador-activa-mesa-de-seguridad-alimentaria-y-adelanta-fin-de-clases-por-el-n/",
     "mode": "photo",
@@ -1671,5 +1618,56 @@
     "createdAt": "2026-12-16T23:01:49.192Z",
     "updatedAt": "2026-12-16T23:02:52.348Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad/",
+    "mode": "photo",
+    "title": "Cuenca: Alcaldesa subrogante espera notificación de continuidad",
+    "caption": "🚨 La alcaldesa subrogante de Cuenca, Marisol Peñaloza, anunció que su encargo termina el 16 de diciembre y que espera la notificación oficial para saber si continuará al mando. ⏳ La decisión está supeditada al proceso legal del alcalde titular, Cristian Zamora, cuyo caso sigue sin resolverse. ¿Crees que la incertidumbre afecta la gestión municipal? Fuente: Unsión TV",
+    "tags": [
+      "cuenca",
+      "politica",
+      "ecuador"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad-story.jpg",
+    "id": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T23:22:44.913Z",
+    "updatedAt": "2026-12-16T23:22:44.913Z"
+  },
+  {
+    "slug": "2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar/",
+    "mode": "photo",
+    "title": "Cuenca, Quito y Guayaquil detectan 16,562 monedas falsas de 1 dólar",
+    "caption": "🚨 Monedas falsas de un dólar siguen circulando en Cuenca y otras ciudades. El BCE detectó 10,364 piezas, equivalentes al 62.58% del total de falsificaciones. Comerciantes advierten que el peso ligero y el grabado tenue son señales de alerta. ¿Has encontrado alguna moneda sospechosa? Cuéntanos tu experiencia.",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "monedas",
+      "economía"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario Extra Ecuador / Panorama Ecuador",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar-story.jpg",
+    "id": "2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-16T23:25:07.509Z",
+    "updatedAt": "2026-12-16T23:25:07.509Z"
   }
 ]

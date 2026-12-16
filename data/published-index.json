@@ -3009,5 +3009,42 @@
     "publishedAt": "2026-12-16T05:02:00.000Z",
     "firstPublishedAt": "2026-12-16T23:01:49.194Z",
     "summary": "Antimotines custodian el Legislativo mientras sindicatos rechazan la reforma que busca gravar el 13 y 14 salario para el IESS."
+  },
+  {
+    "urlHash": "7acd1d8005e92c15",
+    "sourceUrl": "https://www.youtube.com/watch?v=U-kK2bnV9fQ",
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "normalizedTitle": "Cuenca: Alcaldesa subrogante espera notificación de continuidad",
+    "publishedAt": "2026-12-16T23:03:23+00:00",
+    "firstPublishedAt": "2026-12-16T23:22:44.914Z",
+    "summary": "Marisol Peñaloza, alcaldesa subrogante, informó que su encargo finaliza el 16 de diciembre y aguarda la resolución oficial sobre su continuidad, mientras se decide el futuro del alcalde Cristian Zamora."
+  },
+  {
+    "urlHash": "8edb1c99ce562bc2",
+    "sourceUrl": "https://www.extra.ec/noticia/guayaquil/monedas-falsas-dolar-sonido-fallas-delatan-170946.html",
+    "slug": "2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar",
+    "normalizedTitle": "Cuenca, Quito y Guayaquil detectan 16,562 monedas falsas de 1 dólar",
+    "publishedAt": "2026-12-16T22:08:26.000Z",
+    "firstPublishedAt": "2026-12-16T23:25:07.511Z",
+    "summary": "El Banco Central del Ecuador reportó que entre enero 2024 y octubre 2026 se identificaron 16,562 monedas falsificadas, predominando la de un dólar en la capital y otras ciudades."
+  },
+  {
+    "urlHash": "04dc9419f569c538",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/v%C3%ADa-cuenca-gir%C3%B3n-pasaje-habilitar%C3%A1n-paso-controlado-en-el-km-41-desde-las-1900/ar-AA2jIKPy",
+    "slug": "2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00",
+    "normalizedTitle": "Vía Cuenca–Girón–Pasaje: habilitarán paso controlado en el km 41 desde las 19:00",
+    "publishedAt": "2026-12-16T14:34:58.000Z",
+    "firstPublishedAt": "2026-12-16T23:25:17.982Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8ee025d62c5a0e59",
+    "sourceUrl": "https://www.vistazo.com/actualidad/2026-12-16-clases-no-presenciales-ecuador-jueves-17-de-diciembre-provincias-cantones-KE11371964",
+    "slug": "2026-12-15-inamhi-pronostica-lluvias-leves-en-ecuador-y-cielo-despejado-en-cuenca-para-ho",
+    "normalizedTitle": "Clases no presenciales en Ecuador este jueves 17 de diciembre: estas son las provincias y cantones incluidos",
+    "publishedAt": "2026-12-16T09:20:00.000Z",
+    "firstPublishedAt": "2026-12-16T23:26:53.991Z",
+    "summary": "El Ministerio de Educación, Deporte y Cultura dispuso la modalidad no presencial para este jueves 17 de diciembre en instituciones educativas públicas de varias localidades de 15 provincias de Ecuador ...",
+    "isUpdate": true
   }
 ]
