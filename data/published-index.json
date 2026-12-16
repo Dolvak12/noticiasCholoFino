@@ -2918,5 +2918,23 @@
     "publishedAt": "2026-12-16T07:33:00.000Z",
     "firstPublishedAt": "2026-12-16T21:18:52.800Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "164e49c0d46dfc5f",
+    "sourceUrl": "https://unsion.tv/noticias/bomberos-de-cuenca-mantienen-equipos-de-rescate-activos-por-emergencia-invernal/",
+    "slug": "2026-12-16-bomberos-de-cuenca-activan-rescate-en-molleturo-y-giron-por-lluvias",
+    "normalizedTitle": "Bomberos de Cuenca activan rescate en Molleturo y Girón por lluvias",
+    "publishedAt": "2026-12-16T21:12:46.000Z",
+    "firstPublishedAt": "2026-12-16T21:27:35.794Z",
+    "summary": "El Cuerpo de Bomberos despliega equipos de aguas rápidas en Azuay ante 100 eventos adversos y 579 afectados por la emergencia invernal."
+  },
+  {
+    "urlHash": "7d06021ca7241393",
+    "sourceUrl": "https://www.salud.gob.ec/convocatoria-de-seleccion-de-plaza-para-profesionales-de-la-salud-en-la-especialidad-de-medicina-familiar-y-comunitaria/",
+    "slug": "2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre",
+    "normalizedTitle": "Ministerio de Salud convoca a médicos familiares para plaza el 29 de diciembre",
+    "publishedAt": "2026-12-16T20:27:54.000Z",
+    "firstPublishedAt": "2026-12-16T21:31:34.803Z",
+    "summary": "El MSP abrirá una convocatoria el 29 de diciembre en Quitumbe para asignar plazas a especialistas en Medicina Familiar y Comunitaria que cumplan con los requisitos establecidos."
   }
 ]

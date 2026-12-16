@@ -1523,5 +1523,15 @@
     "key": "ai:2026-12-16-aucas-oficializa-la-renovacion-de-norberto-araujo-para-2027:primary-retry",
     "usedAt": "2026-12-16T21:18:26.345Z",
     "dhash": "6440406044c5e501"
+  },
+  {
+    "key": "ai:2026-12-16-bomberos-de-cuenca-activan-rescate-en-molleturo-y-giron-por-lluvias:primary-retry",
+    "usedAt": "2026-12-16T21:26:59.376Z",
+    "dhash": "e053178fce0e4b67"
+  },
+  {
+    "key": "ai:2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre:primary-retry",
+    "usedAt": "2026-12-16T21:30:43.483Z",
+    "dhash": "19191b1b1a9b1b1b"
   }
 ]
