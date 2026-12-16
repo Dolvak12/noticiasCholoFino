@@ -1311,11 +1311,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra-story.jpg",
     "id": "2026-12-15-benalcazar-interesa-a-varios-clubes-confirma-presidente-del-deportivo-ibarra",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T00:53:26.495Z",
-    "updatedAt": "2026-12-16T11:33:21.493Z",
-    "lastError": "cooldown-local-15.2m"
+    "updatedAt": "2026-12-16T12:56:45.392Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-documentos-revelan-fallas-en-equipos-del-hospital-jose-carrasco-arteaga-tras-v",
@@ -1596,13 +1596,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-story.jpg",
     "id": "2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-16T12:20:58.032Z",
-    "updatedAt": "2026-12-16T12:27:25.845Z",
+    "updatedAt": "2026-12-16T12:56:43.591Z",
     "postId": "1192704866633810",
     "videoUrl": "https://www.facebook.com/reel/1192704866633810/",
-    "commentId": "1192704866633810_1478188400561689"
+    "commentId": "1192704866633810_1478188400561689",
+    "storyId": "2939996943043546"
   },
   {
     "slug": "2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c",
@@ -1629,7 +1630,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T12:23:47.316Z",
-    "updatedAt": "2026-12-16T12:23:47.316Z"
+    "updatedAt": "2026-12-16T12:56:44.692Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-16-el-pase-del-nino-rey-recorrera-el-centro-historico-de-cuenca-el-5-de-enero-de",
@@ -1656,7 +1658,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T12:26:20.187Z",
-    "updatedAt": "2026-12-16T12:26:20.187Z"
+    "updatedAt": "2026-12-16T12:56:45.073Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-16-analisis-juridico-consecuencias-del-informe-de-la-onu-sobre-el-caso-sobornos",
@@ -1683,7 +1686,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T12:47:33.573Z",
-    "updatedAt": "2026-12-16T12:47:33.573Z"
+    "updatedAt": "2026-12-16T12:56:44.488Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne",
@@ -1709,6 +1713,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-16T12:50:07.373Z",
-    "updatedAt": "2026-12-16T12:50:07.373Z"
+    "updatedAt": "2026-12-16T12:56:44.591Z",
+    "lastError": "cooldown-local-0m"
   }
 ]
