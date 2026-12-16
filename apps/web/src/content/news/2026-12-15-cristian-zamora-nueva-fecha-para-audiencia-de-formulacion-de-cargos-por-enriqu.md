@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Judicial
 publishedAt: 2026-12-15T19:17:46.000Z
+updatedAt: 2026-12-16T13:30:00.578Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/15/convocan-audiencia-formulacion-cargos-cristian-zamora/
@@ -55,3 +56,7 @@ La postergación de la audiencia de noviembre se debió a la transición en la r
 ## Implicaciones del proceso
 
 La ciudadanía cuencana permanece a la expectativa del desarrollo de esta diligencia, dado que el proceso judicial afecta directamente la administración municipal. La resolución de esta audiencia definirá si el caso avanza a una etapa de instrucción fiscal formal.
+
+## Actualización · 08:30
+
+La Fiscalía Provincial del Azuay ha convocado esta audiencia en cuatro ocasiones, siendo la última el pasado 27 de noviembre de 2026. (Fuente: [extra](https://www.extra.ec/noticia/justicia/fiscalia-fija-nueva-fecha-audiencia-cristian-zamora-170980.html))

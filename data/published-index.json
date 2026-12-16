@@ -2455,5 +2455,50 @@
     "publishedAt": "2026-12-16T00:48:45.000Z",
     "firstPublishedAt": "2026-12-16T12:53:13.587Z",
     "summary": "El Servicio de Protección de la Naturaleza halló los restos de los animales en avanzado estado de descomposición, presuntamente debido a condiciones de abandono."
+  },
+  {
+    "urlHash": "d64421070938aac1",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-inicia-colocacion-de-carpeta-asfaltica-en-la-antigua-cuenca-giron-pasaje",
+    "slug": "2026-12-14-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-port",
+    "normalizedTitle": "Alcaldía de Cuenca inicia colocación de carpeta asfáltica en la vía antigua Cuenca - Girón",
+    "publishedAt": "2026-12-16T13:18:37.000Z",
+    "firstPublishedAt": "2026-12-16T13:23:30.322Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e2c5806e4c6bb72b",
+    "sourceUrl": "https://www.youtube.com/watch?v=8Z2-ag1l_Wk",
+    "slug": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
+    "normalizedTitle": "Emisión de Una Visión Al Deporte desde Azuay y Cañar por Radio Visión Cuenca",
+    "publishedAt": "2026-12-16T13:05:58+00:00",
+    "firstPublishedAt": "2026-12-16T13:25:01.718Z",
+    "summary": "El espacio deportivo se transmite a través del dial 106.1 FM y plataformas digitales para las provincias de Azuay y Cañar, según Radio Visión Cuenca."
+  },
+  {
+    "urlHash": "0cacbc3d62666038",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/accion-social-municipal-desplegara-brigadas-medicas-en-comunidades-afectadas-de-molleturo",
+    "slug": "2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev",
+    "normalizedTitle": "Cuenca envía brigadas médicas a Estero de Piedras, Luz de América y Pueblo Nuevo en Molleturo",
+    "publishedAt": "2026-12-16T13:16:12.000Z",
+    "firstPublishedAt": "2026-12-16T13:28:08.695Z",
+    "summary": "Acción Social Municipal despliega atención médica, apoyo psicológico y asistencia humanitaria en tres comunidades rurales afectadas por el fenómeno de El Niño."
+  },
+  {
+    "urlHash": "693c2675e880de2d",
+    "sourceUrl": "https://www.codigocuenca.com/2026/12/16/el-compromiso-de-nuestro-equipo-de-gestion-de-riesgos-no-se-detiene/",
+    "slug": "2026-12-16-equipo-tecnico-queda-atrapado-en-el-sector-tres-marias-de-la-parroquia-molletu",
+    "normalizedTitle": "Equipo técnico queda atrapado en el sector Tres Marías de la parroquia Molleturo",
+    "publishedAt": "2026-12-16T13:11:13.000Z",
+    "firstPublishedAt": "2026-12-16T13:29:48.589Z",
+    "summary": "Condiciones climáticas adversas y el estado vial impidieron el retorno de un vehículo institucional en la vía hacia la Costa, obligando al personal a pernoctar en la zona."
+  },
+  {
+    "urlHash": "3636c88baf20b4ca",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/fiscalia-fija-nueva-fecha-audiencia-cristian-zamora-170980.html",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía fija nueva fecha para audiencia de Cristian Zamora",
+    "publishedAt": "2026-12-16T00:05:00.000Z",
+    "firstPublishedAt": "2026-12-16T13:30:00.583Z",
+    "isUpdate": true
   }
 ]

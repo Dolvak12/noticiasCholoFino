@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Vialidad
 publishedAt: 2026-12-14T13:25:58.000Z
+updatedAt: 2026-12-16T13:23:30.278Z
 author: Redacción Cholofino
 sourceName: Diario El Nuevo Tiempo (Cuenca)
 sourceUrl: https://elnuevotiempo.com/tras-los-trabajos-de-la-prefectura-inicia-el-asfaltado-de-la-antigua-via-cuenca-giron-pasaje-en-victoria-del-portete/
@@ -66,3 +67,7 @@ Esta articulación entre niveles de gobierno busca optimizar los recursos públi
 La mejora en esta ruta alterna y complementaria al eje vial principal desahoga el tráfico y facilita la movilidad de los comuneros que transitan diariamente entre los sectores de Irquis Ceraturo e Irquis Chico. Las autoridades locales mantienen los frentes de trabajo abiertos en los tramos restantes del proyecto.
 
 Se recomienda a los conductores circular con precaución por el sector de Victoria del Portete debido a la presencia de maquinaria pesada, personal operativo y cierres parciales de un solo carril mientras continúan las labores de pavimentación.
+
+## Actualización · 08:23
+
+El despacho nuevo detalla que la Alcaldía de Cuenca inició la colocación de la carpeta asfáltica el miércoles 16 de diciembre de 2026 a las 08:18. (Fuente: [Pasaje](https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-inicia-colocacion-de-carpeta-asfaltica-en-la-antigua-cuenca-giron-pasaje))
