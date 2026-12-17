@@ -28,6 +28,8 @@ factBox:
     value: Planificación urbana e inmobiliaria
 citizenImpact: Los ciudadanos deben mantenerse informados sobre los proyectos de construcción en sus barrios y exigir participación activa en las decisiones de ordenamiento territorial que afecten su entorno.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122113758465564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl.mp3
 tags:
   - cuenca
