@@ -1335,8 +1335,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T00:50:42.378Z",
-    "updatedAt": "2026-12-17T00:51:40.379Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:38:35.005Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma",
@@ -1391,8 +1391,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T02:10:48.921Z",
-    "updatedAt": "2026-12-17T02:14:42.890Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:38:34.758Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano",
@@ -1418,8 +1418,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T02:13:36.775Z",
-    "updatedAt": "2026-12-17T02:14:42.936Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:38:34.803Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue",
@@ -1446,8 +1446,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T03:08:23.697Z",
-    "updatedAt": "2026-12-17T03:16:29.292Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:38:34.859Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
@@ -1471,8 +1471,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T03:09:44.973Z",
-    "updatedAt": "2026-12-17T03:16:27.884Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:38:34.699Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad",
@@ -1526,8 +1526,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T04:11:05.708Z",
-    "updatedAt": "2026-12-17T04:19:19.699Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:38:34.494Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c",
@@ -1554,14 +1554,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c-story.jpg",
     "id": "2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-17T04:18:13.620Z",
-    "updatedAt": "2026-12-17T11:19:47.066Z",
-    "lastError": "fb-daily-cap-9/5",
+    "updatedAt": "2026-12-17T11:38:34.141Z",
     "postId": "2090428748122940",
     "videoUrl": "https://www.facebook.com/reel/2090428748122940/",
-    "commentId": "2090428748122940_1007529318671309"
+    "commentId": "2090428748122940_1007529318671309",
+    "storyId": "2010316853669906"
   },
   {
     "slug": "2026-12-17-compras-navidenas-en-linea-ia-eleva-el-riesgo-de-estafas-en-ecuador",
@@ -1587,7 +1587,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T05:12:53.599Z",
-    "updatedAt": "2026-12-17T05:12:53.599Z"
+    "updatedAt": "2026-12-17T11:38:34.645Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino",
@@ -1615,7 +1616,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T05:21:21.694Z",
-    "updatedAt": "2026-12-17T05:21:21.694Z"
+    "updatedAt": "2026-12-17T11:38:34.373Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
@@ -1640,7 +1642,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T07:37:14.719Z",
-    "updatedAt": "2026-12-17T07:37:14.719Z"
+    "updatedAt": "2026-12-17T11:38:34.560Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-empresarios-ucranianos-instalan-planta-de-alimentos-de-alta-tecnologia-en-cuen",
@@ -1667,6 +1670,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T11:04:27.720Z",
-    "updatedAt": "2026-12-17T11:04:27.720Z"
+    "updatedAt": "2026-12-17T11:38:34.439Z",
+    "lastError": "cooldown-local-0m"
   }
 ]
