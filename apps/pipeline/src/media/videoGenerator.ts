@@ -402,6 +402,8 @@ export function loadWordTimingsJson(timingsPath?: string): WordTiming[] | undefi
   }
 }
 
+let groqWhisperAuthInvalid = false;
+
 /**
  * Extracts exact word-level caption timestamps from an existing synthesized MP3
  * using Groq Whisper (`whisper-large-v3-turbo`) when the active TTS engine did not emit timings.
@@ -411,6 +413,7 @@ export async function alignAudioWithGroqWhisper(
   expectedText: string,
   options?: { apiKey?: string; model?: string }
 ): Promise<WordTiming[] | undefined> {
+  if (groqWhisperAuthInvalid && !options?.apiKey) return undefined;
   const apiKey = (options?.apiKey || process.env.GROQ_API_KEY || '').trim();
   if (!apiKey || !audioMp3Path || !existsSync(audioMp3Path)) return undefined;
 
@@ -444,6 +447,9 @@ export async function alignAudioWithGroqWhisper(
       body: form,
     });
     if (!res.ok) {
+      if ((res.status === 401 || res.status === 403) && !options?.apiKey) {
+        groqWhisperAuthInvalid = true;
+      }
       console.warn(`[Video Captions] Groq Whisper HTTP ${res.status}; usando segmentación por pausas.`);
       return undefined;
     }
@@ -1118,7 +1124,7 @@ export function enhanceBroadcastVoiceMp3(
 ): void {
   const baseFilters: string[] = [];
   if (opts?.trimSilences) {
-    baseFilters.push('silenceremove=stop_periods=-1:stop_duration=0.38:stop_threshold=-42dB');
+    baseFilters.push('silenceremove=stop_periods=-1:stop_duration=0.30:stop_threshold=-42dB');
   }
   if (typeof opts?.tempo === 'number' && Number.isFinite(opts.tempo) && Math.abs(opts.tempo - 1) > 0.01) {
     const safeTempo = Math.min(1.2, Math.max(0.9, opts.tempo));
@@ -1126,11 +1132,12 @@ export function enhanceBroadcastVoiceMp3(
   }
   if (preset === 'reze') {
     baseFilters.push(
+      'afftdn=nr=7:nf=-30:tn=1',
       'highpass=f=85',
-      'equalizer=f=220:t=q:w=1.1:g=1.4',
-      'equalizer=f=3600:t=q:w=1.4:g=-2.2',
-      'equalizer=f=6400:t=q:w=2.0:g=-3.5',
-      'lowpass=f=10500',
+      'equalizer=f=240:t=q:w=1.1:g=1.6',
+      'equalizer=f=3800:t=q:w=1.4:g=-2.5',
+      'equalizer=f=6400:t=q:w=2.0:g=-3.8',
+      'lowpass=f=10000',
       'acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=1.8',
       'loudnorm=I=-16:TP=-1.5:LRA=9',
       'alimiter=limit=0.95'
@@ -1426,27 +1433,13 @@ export async function synthesizeSpeechClip(
     return label;
   };
 
-  // 1. Gemini TTS (omitido si el cuerpo ya usó otro motor offline para no cambiar de locutor)
-  if (!opts?.preferredEngine || opts.preferredEngine === 'gemini') {
-    const okGemini = await synthesizeWithGeminiTts(
-      spokenText,
-      voice,
-      workDir,
-      tag,
-      synthTarget,
-      opts?.geminiVoice
-    );
-    if (okGemini && existsSync(synthTarget)) {
-      return finalizeClip(`gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`, {
-        trimSilences: opts?.trimSilences ?? true,
-        tempo: opts?.tempo ?? 1.06,
-      });
-    }
-  }
+  const preferEdgeFirst =
+    !opts?.preferredEngine &&
+    process.env.VIDEO_PREFER_EDGE_TIMINGS?.trim().toLowerCase() === 'true' &&
+    existsSync(EDGE_TTS_SCRIPT_PATH);
 
-  // 2. Edge TTS con voz ECUATORIANA es-EC (Luis/Andrea) antes que Piper es_MX: un noticiero de Cuenca no debe sonar mexicano.
-  //    Se omite solo si el cuerpo ya usó Piper (preferredEngine='piper') para no cambiar de locutor.
-  if (opts?.preferredEngine !== 'piper' && existsSync(EDGE_TTS_SCRIPT_PATH)) {
+  const tryEdgeSynthesis = (): string | null => {
+    if (!existsSync(EDGE_TTS_SCRIPT_PATH)) return null;
     try {
       const edgeRaw = resolve(workDir, `edge-${tag}.mp3`);
       const edgeArgs = [
@@ -1479,8 +1472,39 @@ export async function synthesizeSpeechClip(
         }
       }
     } catch {
-      // Continuar a Piper offline
+      // Continuar al siguiente motor TTS
     }
+    return null;
+  };
+
+  if (preferEdgeFirst) {
+    const edgeLabel = tryEdgeSynthesis();
+    if (edgeLabel) return edgeLabel;
+  }
+
+  // 1. Gemini TTS (omitido si el cuerpo ya usó otro motor offline para no cambiar de locutor)
+  if (!opts?.preferredEngine || opts.preferredEngine === 'gemini') {
+    const okGemini = await synthesizeWithGeminiTts(
+      spokenText,
+      voice,
+      workDir,
+      tag,
+      synthTarget,
+      opts?.geminiVoice
+    );
+    if (okGemini && existsSync(synthTarget)) {
+      return finalizeClip(`gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`, {
+        trimSilences: opts?.trimSilences ?? true,
+        tempo: opts?.tempo ?? 1.09,
+      });
+    }
+  }
+
+  // 2. Edge TTS con voz ECUATORIANA es-EC (Luis/Andrea) antes que Piper es_MX: un noticiero de Cuenca no debe sonar mexicano.
+  //    Se omite solo si el cuerpo ya usó Piper (preferredEngine='piper') o si ya falló arriba en preferEdgeFirst.
+  if (!preferEdgeFirst && opts?.preferredEngine !== 'piper') {
+    const edgeLabel = tryEdgeSynthesis();
+    if (edgeLabel) return edgeLabel;
   }
 
   // 3. Piper TTS offline (respaldo final sin red; acelerado a 0.86 + EQ para mantener vitalidad)

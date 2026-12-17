@@ -16,9 +16,9 @@ test('PR #115 · Reze RVC incluye rms_mix_rate, medfilt F0, EQ cálido anti-rasp
   assert.ok(rezePy.includes('default=2.0'));
 
   const vgSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/videoGenerator.ts'), 'utf-8');
-  assert.ok(vgSrc.includes('equalizer=f=3600:t=q:w=1.4:g=-2.2'));
-  assert.ok(vgSrc.includes('lowpass=f=10500'));
-  assert.ok(vgSrc.includes('equalizer=f=220:t=q:w=1.1:g=1.4'));
+  assert.ok(vgSrc.includes('equalizer=f=3800:t=q:w=1.4:g=-2.5'));
+  assert.ok(vgSrc.includes('lowpass=f=10000'));
+  assert.ok(vgSrc.includes('equalizer=f=240:t=q:w=1.1:g=1.6'));
   assert.equal(vgSrc.includes('equalizer=f=3400:t=q:w=1.3:g=2.8'), false);
   assert.ok(vgSrc.includes('--rms-mix-rate'));
 

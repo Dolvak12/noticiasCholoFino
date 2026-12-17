@@ -298,7 +298,12 @@ export function buildEditorialPrompt(input: {
       ? ` Grounded in Cuenca local architectural context (${input.referenceVisualCue.trim()}).`
       : '';
 
-  return `${scene}.${cuencaDnaCue}${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  const finishCue =
+    genre !== 'conceptual_press'
+      ? ', natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering'
+      : '';
+
+  return `${scene}.${cuencaDnaCue}${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}${finishCue}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
 async function handleCloudflareImageError(
@@ -1134,10 +1139,31 @@ export async function generateIncidentEditorialIllustration(input: {
     locationLabel: input.locationLabel,
   });
 
-  let rawBuf = await tryCloudflareFlux(prompt);
-  if (!rawBuf) rawBuf = await tryHuggingFaceFlux(prompt);
-  if (!rawBuf) rawBuf = await tryPollinationsAuthenticated(prompt, input.slug, 'primary');
-  if (!rawBuf) rawBuf = await tryGeminiImageGeneration(prompt);
+  const aiAttempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
+    { name: 'cloudflare-flux', run: () => tryCloudflareFlux(prompt) },
+    { name: 'huggingface-flux', run: () => tryHuggingFaceFlux(prompt) },
+    { name: 'pollinations-auth', run: () => tryPollinationsAuthenticated(prompt, input.slug, 'primary') },
+    { name: 'gemini-image', run: () => tryGeminiImageGeneration(prompt) },
+  ];
+
+  let rawBuf: Buffer | null = null;
+  let qaRejections = 0;
+  for (const attempt of aiAttempts) {
+    const candidate = await attempt.run();
+    if (!candidate || candidate.byteLength < 1000 || candidate.byteLength > 8 * 1024 * 1024) continue;
+    const qa = await verifyImageRelevanceWithVision(candidate, {
+      title: input.title,
+      category: 'Actualidad',
+      mode: 'ai',
+    });
+    if (!qa.ok) {
+      qaRejections += 1;
+      console.warn(`[AiImage Diorama] VisionQA rechazó ${attempt.name}: ${qa.reason || 'sin detalle'}`);
+      if (qaRejections <= 1) continue;
+    }
+    rawBuf = candidate;
+    break;
+  }
   if (!rawBuf) return false;
 
   try {
