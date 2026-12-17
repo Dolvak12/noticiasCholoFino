@@ -18,7 +18,12 @@ import { selectCuencaLocalBrollClips } from './cuencaBrollBank.js';
 import {
   classifyIncidentDiagramArchetype,
   planStickmanStoryboardSteps,
+  readRecentScenographyStyles,
+  recordScenographyStyle,
   renderIncidentDiagramScene,
+  selectIncidentDioramaArtStyle,
+  selectIncidentScenographyStyle,
+  type IncidentScenographyStyle,
 } from './incidentDiagramGenerator.js';
 import { auditRenderedVideoContactSheet, hasCloudflareVisionConfig } from './visionQa.js';
 import {
@@ -28,7 +33,9 @@ import {
 import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
 import {
   generateIncidentEditorialIllustration,
+  hasConfiguredAiImageProvider,
   renderEditorialFactsInfogramScene,
+  selectEditorialFactsVariant,
 } from './aiEditorialImageGenerator.js';
 import { generateCuencaOsmMap } from './osmMapGenerator.js';
 import {
@@ -3493,121 +3500,230 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       }
     }
 
-    // Escena independiente de escenografía stickman en 3 pasos guiada por LLM (0 bloqueos NSFW, español nítido),
-    // respetando siempre el mapa HD limpio sin superposiciones encima.
+    // Escena independiente de escenografía rotativa entre stickman-v3 (3 pasos), ai-diorama y tactical-dossier
+    // para evitar monotonía visual, respetando siempre el mapa HD limpio sin superposiciones encima.
     const editorialBackdropPhoto = scenePhotos[0] || nonMapSources[0] || chosenSources[0] || photo1;
     const diagramArchetype = classifyIncidentDiagramArchetype(
       input.title,
       `${input.hook} ${input.narration.slice(0, 260)}`
     );
+    const cleanKeyPointCount = input.keyPoints.filter((k) => k.trim().length >= 10).length;
+    let factsCardAlreadyAdded = false;
+
     if (diagramArchetype && scenePhotos.length < 6) {
-      try {
-        const storyboardSteps = await planStickmanStoryboardSteps({
-          archetype: diagramArchetype,
-          title: input.title,
-          summary: `${input.hook} ${input.narration.slice(0, 260)}`,
-          locationLabel: input.locationLabel || displayLocation,
-          keyPoints: input.keyPoints,
-        });
-        if (scenePhotos.length < 4) {
-          const step1Path = resolve(workDir, 'incident_diagram_step1.jpg');
-          const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
-          const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
-          await renderIncidentDiagramScene({
-            archetype: diagramArchetype,
-            title: input.title,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-            zone: input.zone,
-            backgroundPhotoPath: editorialBackdropPhoto,
-            steps: storyboardSteps,
-            activeStep: 1,
-            outPath: step1Path,
-            fonts,
-          });
-          await renderIncidentDiagramScene({
-            archetype: diagramArchetype,
-            title: input.title,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-            zone: input.zone,
-            backgroundPhotoPath: editorialBackdropPhoto,
-            steps: storyboardSteps,
-            activeStep: 2,
-            outPath: step2Path,
-            fonts,
-          });
-          await renderIncidentDiagramScene({
-            archetype: diagramArchetype,
-            title: input.title,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-            zone: input.zone,
-            backgroundPhotoPath: editorialBackdropPhoto,
-            steps: storyboardSteps,
-            activeStep: 3,
-            outPath: step3Path,
-            fonts,
-          });
-          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, step1Path, step2Path, step3Path);
-        } else if (scenePhotos.length === 4) {
-          const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
-          const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
-          await renderIncidentDiagramScene({
-            archetype: diagramArchetype,
-            title: input.title,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-            zone: input.zone,
-            backgroundPhotoPath: editorialBackdropPhoto,
-            steps: storyboardSteps,
-            activeStep: 2,
-            outPath: step2Path,
-            fonts,
-          });
-          await renderIncidentDiagramScene({
-            archetype: diagramArchetype,
-            title: input.title,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-            zone: input.zone,
-            backgroundPhotoPath: editorialBackdropPhoto,
-            steps: storyboardSteps,
-            activeStep: 3,
-            outPath: step3Path,
-            fonts,
-          });
-          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, step2Path, step3Path);
-        } else {
-          const diagramPath = resolve(workDir, 'incident_diagram_scene.jpg');
-          await renderIncidentDiagramScene({
-            archetype: diagramArchetype,
-            title: input.title,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-            zone: input.zone,
-            backgroundPhotoPath: editorialBackdropPhoto,
-            steps: storyboardSteps,
-            activeStep: 3,
-            outPath: diagramPath,
-            fonts,
-          });
-          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
-        }
-      } catch (err) {
-        console.warn('[Video Diagrama] Error en storyboard stickman; intentando respaldo IA:', (err as Error).message);
-        const fallbackPath = resolve(workDir, 'incident_diagram_scene.jpg');
-        const aiFallbackOk = await generateIncidentEditorialIllustration({
-          outPath: fallbackPath,
+      const recentStyles = readRecentScenographyStyles();
+      const chosenStyle = selectIncidentScenographyStyle({
+        slug: input.slug,
+        archetype: diagramArchetype,
+        hasAiImageProvider: hasConfiguredAiImageProvider(),
+        keyPointCount: cleanKeyPointCount,
+        recentStyles,
+      });
+      console.log(
+        `[Video Escenografía] Estilo seleccionado: ${chosenStyle} (archetype=${diagramArchetype}, slug=${input.slug})`
+      );
+      let scenographyApplied: IncidentScenographyStyle | null = null;
+
+      if (chosenStyle === 'ai-diorama') {
+        const dioramaPath = resolve(workDir, 'incident_diagram_diorama.jpg');
+        const dioramaOk = await generateIncidentEditorialIllustration({
+          outPath: dioramaPath,
           slug: input.slug,
           archetype: diagramArchetype,
           title: input.title,
           locationLabel: input.locationLabel || displayLocation,
+          dioramaStyle: selectIncidentDioramaArtStyle(input.slug, diagramArchetype),
+          summaryLine: input.keyPoints[0],
+          logoPath: existsSync(logoPath) ? logoPath : undefined,
           fonts,
         }).catch(() => false);
-        if (aiFallbackOk) {
-          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, fallbackPath);
+        if (dioramaOk) {
+          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, dioramaPath);
+          scenographyApplied = 'ai-diorama';
         }
+      } else if (chosenStyle === 'tactical-dossier' && cleanKeyPointCount >= 2) {
+        const dossierPath = resolve(workDir, 'editorial_facts_card.jpg');
+        const dossierOk = await renderEditorialFactsInfogramScene({
+          outPath: dossierPath,
+          badge: input.badge,
+          title: input.title,
+          locationLabel: input.locationLabel || displayLocation,
+          keyPoints: input.keyPoints,
+          isUrgent: Boolean(input.safeIncidentMode),
+          variant: 'tactical-dossier',
+          backgroundPhotoPath: editorialBackdropPhoto,
+          logoPath: existsSync(logoPath) ? logoPath : undefined,
+          fonts,
+        }).catch(() => false);
+        if (dossierOk) {
+          scenePhotos.splice(Math.min(1, scenePhotos.length), 0, dossierPath);
+          factsCardAlreadyAdded = true;
+          scenographyApplied = 'tactical-dossier';
+
+          if (scenePhotos.length < 4) {
+            const companionDiorama = resolve(workDir, 'incident_diagram_diorama.jpg');
+            const companionOk = await generateIncidentEditorialIllustration({
+              outPath: companionDiorama,
+              slug: input.slug,
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              dioramaStyle: selectIncidentDioramaArtStyle(input.slug, diagramArchetype),
+              summaryLine: input.keyPoints[0],
+              logoPath: existsSync(logoPath) ? logoPath : undefined,
+              fonts,
+            }).catch(() => false);
+            if (companionOk) {
+              scenePhotos.splice(Math.min(2, scenePhotos.length), 0, companionDiorama);
+            } else {
+              try {
+                const summarySteps = await planStickmanStoryboardSteps({
+                  archetype: diagramArchetype,
+                  title: input.title,
+                  summary: `${input.hook} ${input.narration.slice(0, 260)}`,
+                  locationLabel: input.locationLabel || displayLocation,
+                  keyPoints: input.keyPoints,
+                });
+                const summaryPath = resolve(workDir, 'incident_diagram_scene.jpg');
+                await renderIncidentDiagramScene({
+                  archetype: diagramArchetype,
+                  title: input.title,
+                  locationLabel: input.locationLabel || displayLocation,
+                  keyPoints: input.keyPoints,
+                  zone: input.zone,
+                  backgroundPhotoPath: editorialBackdropPhoto,
+                  steps: summarySteps,
+                  activeStep: 3,
+                  outPath: summaryPath,
+                  fonts,
+                });
+                scenePhotos.splice(Math.min(2, scenePhotos.length), 0, summaryPath);
+              } catch {
+                // Dossier principal ya añadido; no bloquear si el refuerzo secundario falla
+              }
+            }
+          }
+        }
+      }
+
+      if (!scenographyApplied) {
+        try {
+          const storyboardSteps = await planStickmanStoryboardSteps({
+            archetype: diagramArchetype,
+            title: input.title,
+            summary: `${input.hook} ${input.narration.slice(0, 260)}`,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+          });
+          if (scenePhotos.length < 4) {
+            const step1Path = resolve(workDir, 'incident_diagram_step1.jpg');
+            const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
+            const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
+            await renderIncidentDiagramScene({
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              keyPoints: input.keyPoints,
+              zone: input.zone,
+              backgroundPhotoPath: editorialBackdropPhoto,
+              steps: storyboardSteps,
+              activeStep: 1,
+              outPath: step1Path,
+              fonts,
+            });
+            await renderIncidentDiagramScene({
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              keyPoints: input.keyPoints,
+              zone: input.zone,
+              backgroundPhotoPath: editorialBackdropPhoto,
+              steps: storyboardSteps,
+              activeStep: 2,
+              outPath: step2Path,
+              fonts,
+            });
+            await renderIncidentDiagramScene({
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              keyPoints: input.keyPoints,
+              zone: input.zone,
+              backgroundPhotoPath: editorialBackdropPhoto,
+              steps: storyboardSteps,
+              activeStep: 3,
+              outPath: step3Path,
+              fonts,
+            });
+            scenePhotos.splice(Math.min(1, scenePhotos.length), 0, step1Path, step2Path, step3Path);
+          } else if (scenePhotos.length === 4) {
+            const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
+            const step3Path = resolve(workDir, 'incident_diagram_step3.jpg');
+            await renderIncidentDiagramScene({
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              keyPoints: input.keyPoints,
+              zone: input.zone,
+              backgroundPhotoPath: editorialBackdropPhoto,
+              steps: storyboardSteps,
+              activeStep: 2,
+              outPath: step2Path,
+              fonts,
+            });
+            await renderIncidentDiagramScene({
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              keyPoints: input.keyPoints,
+              zone: input.zone,
+              backgroundPhotoPath: editorialBackdropPhoto,
+              steps: storyboardSteps,
+              activeStep: 3,
+              outPath: step3Path,
+              fonts,
+            });
+            scenePhotos.splice(Math.min(1, scenePhotos.length), 0, step2Path, step3Path);
+          } else {
+            const diagramPath = resolve(workDir, 'incident_diagram_scene.jpg');
+            await renderIncidentDiagramScene({
+              archetype: diagramArchetype,
+              title: input.title,
+              locationLabel: input.locationLabel || displayLocation,
+              keyPoints: input.keyPoints,
+              zone: input.zone,
+              backgroundPhotoPath: editorialBackdropPhoto,
+              steps: storyboardSteps,
+              activeStep: 3,
+              outPath: diagramPath,
+              fonts,
+            });
+            scenePhotos.splice(Math.min(1, scenePhotos.length), 0, diagramPath);
+          }
+          scenographyApplied = 'stickman-v3';
+        } catch (err) {
+          console.warn('[Video Diagrama] Error en storyboard stickman; intentando respaldo IA:', (err as Error).message);
+          const fallbackPath = resolve(workDir, 'incident_diagram_scene.jpg');
+          const aiFallbackOk = await generateIncidentEditorialIllustration({
+            outPath: fallbackPath,
+            slug: input.slug,
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            dioramaStyle: selectIncidentDioramaArtStyle(input.slug, diagramArchetype),
+            summaryLine: input.keyPoints[0],
+            logoPath: existsSync(logoPath) ? logoPath : undefined,
+            fonts,
+          }).catch(() => false);
+          if (aiFallbackOk) {
+            scenePhotos.splice(Math.min(1, scenePhotos.length), 0, fallbackPath);
+            scenographyApplied = 'ai-diorama';
+          }
+        }
+      }
+
+      if (scenographyApplied) {
+        recordScenographyStyle(scenographyApplied);
       }
     }
 
@@ -3619,7 +3735,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       keyPoints: input.keyPoints,
       factBox: input.factBox,
     });
-    if (needFactsInfogram && scenePhotos.length < 6 && input.keyPoints.filter((k) => k.trim().length >= 10).length >= 2) {
+    if (!factsCardAlreadyAdded && needFactsInfogram && scenePhotos.length < 6 && cleanKeyPointCount >= 2) {
       try {
         const factsCardPath = resolve(workDir, 'editorial_facts_card.jpg');
         const factsOk = await renderEditorialFactsInfogramScene({
@@ -3629,6 +3745,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           locationLabel: input.locationLabel || displayLocation,
           keyPoints: input.keyPoints,
           isUrgent: Boolean(input.safeIncidentMode),
+          variant: selectEditorialFactsVariant({
+            slug: input.slug,
+            isUrgent: Boolean(input.safeIncidentMode),
+          }),
           backgroundPhotoPath: editorialBackdropPhoto,
           logoPath: existsSync(logoPath) ? logoPath : undefined,
           fonts,

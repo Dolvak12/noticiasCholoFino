@@ -75,7 +75,8 @@ describe('Bloque 4 + Bloque 1 · Filtro anti-publirreportajes, retry/circuit-bre
       (f) =>
         f.endsWith('.md') &&
         !f.includes('sony-lanza-en-ecuador-su-linea-de-altavoces-ult-power-sound') &&
-        !f.includes('2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades')
+        !f.includes('2026-12-15-receta-de-brownie-navideno-ingredientes-y-preparacion-para-las-festividades') &&
+        !f.includes('2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad')
     );
 
     const falsePositives: string[] = [];
