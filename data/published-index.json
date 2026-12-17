@@ -3136,5 +3136,50 @@
     "publishedAt": "2026-12-17T00:58:31.000Z",
     "firstPublishedAt": "2026-12-17T02:13:39.189Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "f6c7be073207b5aa",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/16/el-arenal-orquideas-retiro-operativo-cuenca/",
+    "slug": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
+    "normalizedTitle": "CGA decomisa orquídeas en El Arenal tras operativo",
+    "publishedAt": "2026-12-16T23:53:32.000Z",
+    "firstPublishedAt": "2026-12-17T03:06:47.490Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6f0a6d4a3a565cbf",
+    "sourceUrl": "https://elnuevotiempo.com/casitas-de-ceramica-y-un-tren-dulcero-dan-vida-a-una-villa-navidena-hecha-a-mano-en-cuenca/",
+    "slug": "2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue",
+    "normalizedTitle": "Artesa lanza Ginger Village: colección navideña de cerámica hecha a mano en Cuenca",
+    "publishedAt": "2026-12-17T02:10:33.000Z",
+    "firstPublishedAt": "2026-12-17T03:08:23.699Z",
+    "summary": "La marca presenta casitas, candelabros y un tren dulcero artesanal para decorar hogares en la temporada festiva, disponible en tiendas de Cuenca y Guayaquil."
+  },
+  {
+    "urlHash": "c4f9c979a97e0817",
+    "sourceUrl": "https://elnuevotiempo.com/el-banco-central-del-ecuador-llega-a-mas-de-6-000-personas-con-actividades-educativas-y-culturales-en-cinco-provincias-del-sur-del-pais/",
+    "slug": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
+    "normalizedTitle": "Banco Central lleva educación financiera a más de 6.000 personas en el sur del país",
+    "publishedAt": "2026-12-17T02:06:55.000Z",
+    "firstPublishedAt": "2026-12-17T03:09:44.980Z",
+    "summary": "Desde octubre de 2026, el programa “100 años, 100 ciudades” del BCE ha capacitado a más de 6.000 ciudadanos en Azuay, Loja, Zamora Chinchipe, El Oro y Morona Santiago."
+  },
+  {
+    "urlHash": "a808595bd35a3902",
+    "sourceUrl": "https://www.primicias.ec/politica/municipio-cuenca-renuncia-cristian-zamora-audiencia-enriquecimiento-ilicito-139653/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cuenca aún espera la renuncia de Cristian Zamora, quien enfrenta audiencia judicial este jueves",
+    "publishedAt": "2026-12-16T18:51:00.000Z",
+    "firstPublishedAt": "2026-12-17T03:12:07.020Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "95cf708c27280ac4",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/ecuador-sumara-82-vuelos-semanales-y-mas-de-55000-asientos-en-rutas-nacionales-16122026/",
+    "slug": "2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa",
+    "normalizedTitle": "Ecuador sumará 82 vuelos semanales y más de 55.000 asientos en rutas nacionales",
+    "publishedAt": "2026-12-16T16:12:08.000Z",
+    "firstPublishedAt": "2026-12-17T03:13:16.829Z",
+    "isUpdate": true
   }
 ]

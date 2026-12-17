@@ -1,61 +1,5 @@
 [
   {
-    "slug": "2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb/",
-    "mode": "photo",
-    "title": "Consejo de Salud de Cuenca alerta por influenza A y baja vacunación en diciembre",
-    "caption": "🚨 Alerta sanitaria en Cuenca: la influenza A (H3N2) está en aumento y la vacunación es baja. 📉 Datos críticos: solo 3 de 75 adultos mayores hospitalizados por infecciones respiratorias graves estaban vacunados. 🏥 Se registran 38 casos graves de influenza en Azuay este año. ¿Ya te aplicaste la vacuna gratuita en tu centro de salud más cercano?",
-    "tags": [
-      "cuenca",
-      "influenza",
-      "salud",
-      "vacunación",
-      "azuay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb-story.jpg",
-    "id": "2026-12-15-consejo-de-salud-de-cuenca-alerta-por-influenza-a-y-baja-vacunacion-en-diciemb",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T23:50:48.498Z",
-    "updatedAt": "2026-12-16T11:18:09.880Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
-    "slug": "2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co/",
-    "mode": "photo",
-    "title": "Los Ríos extiende emergencia por El Niño 90 días: 56.000 afectados y puentes colapsados",
-    "caption": "🚨 La emergencia por El Niño en Los Ríos se extiende 90 días más. 🌧️ 56.422 personas están afectadas y el puente de Salampe en Urdaneta colapsó, dejando a familias incomunicadas. 🚧 La Prefectura trabaja en muros de contención y encauzamiento de ríos como el San Pablo y Chilintomo. ¿Cómo está la situación en tu cantón?",
-    "tags": [
-      "Los Ríos",
-      "nino-viajero",
-      "emergencia",
-      "clima",
-      "prefectura del azuay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Diario Extra Ecuador",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co-story.jpg",
-    "id": "2026-12-15-los-rios-extiende-emergencia-por-el-nino-90-dias-56-000-afectados-y-puentes-co",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T23:53:02.422Z",
-    "updatedAt": "2026-12-16T11:18:09.548Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-fiscalia-instruye-90-dias-por-presunto-enriquecimiento-de-exdirigente-d/",
     "mode": "photo",
@@ -1669,5 +1613,56 @@
     "createdAt": "2026-12-17T02:13:36.775Z",
     "updatedAt": "2026-12-17T02:14:42.936Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue/",
+    "mode": "photo",
+    "title": "Artesa lanza Ginger Village: colección navideña de cerámica hecha a mano en Cuenca",
+    "caption": "🎄 La Navidad llega a Cuenca con un toque artesanal. Artesa lanza Ginger Village, una colección de cerámica hecha a mano que combina decoración y vajilla. 🏺 Incluye casitas, candelabros y un tren dulcero que sirve para compartir dulces. 🛍️ Disponible en tiendas de Cuenca y Guayaquil, se puede comprar por piezas para armar tu villa según tu espacio. ¿Qué pieza te gustaría tener en tu aparador este diciembre?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "artesania",
+      "decoracion",
+      "ecuador"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 14,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue-story.jpg",
+    "id": "2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-17T03:08:23.697Z",
+    "updatedAt": "2026-12-17T03:08:23.697Z"
+  },
+  {
+    "slug": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del/",
+    "mode": "photo",
+    "title": "Banco Central lleva educación financiera a más de 6.000 personas en el sur del país",
+    "caption": "🚧 Más de 6.000 ecuatorianos recibieron educación financiera del Banco Central en el sur del país. 📚 El programa “100 años, 100 ciudades” llevó capacitaciones a Azuay, Loja, Zamora Chinchipe, El Oro y Morona Santiago, incluyendo una muestra itinerante en el Museo de la Moneda de Cuenca. ¿Qué tema financiero te gustaría que abordaran en próximas actividades?",
+    "tags": [
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca) / Banco Central del Ecuador",
+    "priorityScore": 14,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del-story.jpg",
+    "id": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-17T03:09:44.973Z",
+    "updatedAt": "2026-12-17T03:09:44.973Z"
   }
 ]
