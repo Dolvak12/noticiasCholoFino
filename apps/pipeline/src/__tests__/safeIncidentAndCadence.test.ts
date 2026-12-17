@@ -116,7 +116,7 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
     }
   });
 
-  it('allows unlimited 24/7 web publishing by default, enforces explicit MAX_DAILY_ARTICLES=8 when set, and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
+  it('applies curated default MAX_DAILY_ARTICLES=14, allows MAX_DAILY_ARTICLES=0 override, enforces MAX_DAILY_ARTICLES=8, and respects ALLOW_AUTO_CRIME_PUBLISH=false', async () => {
     const tmpRoot = join(tmpdir(), `cholofino-gate-8-${Date.now()}`);
     mkdirSync(resolve(tmpRoot, 'data'), { recursive: true });
     const prevAllow = process.env.ALLOW_AUTO_CRIME_PUBLISH;
@@ -138,11 +138,23 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
       ];
       writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(eightToday), 'utf-8');
 
+      const defaultFifteenth = await enforcePipelinePublicationPolicy({
+        repoRoot: tmpRoot,
+        slug: `${todayEc}-nota-default-curated`,
+        title: 'ETAPA habilita nuevo reservorio en sector sur de Cuenca',
+        summary: 'Obra hidrosanitaria entra en operación dentro del tope curado de 14 notas.',
+        sourceName: 'ETAPA EP',
+        dryRun: false,
+      });
+      assert.equal(defaultFifteenth.allowed, true);
+      assert.equal(defaultFifteenth.maxDaily, 14);
+
+      process.env.MAX_DAILY_ARTICLES = '0';
       const unlimitedNinth = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
         slug: `${todayEc}-nota-9-unlimited`,
         title: 'ETAPA habilita nuevo reservorio en sector sur de Cuenca',
-        summary: 'Obra hidrosanitaria entra en operación sin tope diario en la web.',
+        summary: 'Obra hidrosanitaria con tope explícito 0 ilimitado.',
         sourceName: 'ETAPA EP',
         dryRun: false,
       });

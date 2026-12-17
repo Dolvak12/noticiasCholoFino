@@ -23,7 +23,7 @@ function foldAscii(text: string): string {
 }
 
 const HARD_NEWS_OVERRIDE_RE =
-  /\b(robo|robaron|asalt\w*|estaf\w*|multa\w*|sancion\w*|clausur\w*|retiro\s+de\s+lote|retiran?\s+lote|recall|arcsa|sri\b|superintendencia|fiscalia|juicio|demanda|despido\w*|huelga|protesta\w*|incendio|accidente|siniestro|alerta\s+sanitaria|ciberseguridad|vulnerabilidad|allanamiento\w*|detenid\w*|aprehend\w*|fallecid\w*|asesinat\w*|homicidi\w*|sicariat\w*|secuestr\w*)\b/i;
+  /\b(robo|robaron|asalt\w*|estaf\w*|multa\w*|sancion\w*|clausur\w*|retiro\s+de\s+lote|retiran?\s+lote|recall|arcsa|sri\b|superintendencia|fiscalia|juicio|demanda\s+(?:civil|penal|laboral|judicial|constitucional|municipal|administrativa|colectiva|contra|por)|presenta\w*\s+demanda|interpon\w*\s+demanda|demandad[oa]s?|despido\w*|huelga|protesta\w*|incendio|accidente|siniestro|alerta\s+sanitaria|ciberseguridad|vulnerabilidad|allanamiento\w*|detenid\w*|aprehend\w*|fallecid\w*|asesinat\w*|homicidi\w*|sicariat\w*|secuestr\w*)\b/i;
 
 const EXPLICIT_SPONSOR_URL_RE =
   /(\/publirreportaj|\/contenido-patrocinado|\/sponsored|\/espacio-(?:contratado|publicitario)|\/guia-(?:definitiva-)?de-regalos|\/publi\/|\/promocion\/)/i;
@@ -32,13 +32,13 @@ const EXPLICIT_SPONSOR_TEXT_RE =
   /\b(publirreportaje|contenido\s+patrocinado|espacio\s+publicitario|insercion\s+pagada)\b|#(?:publicidad|sponsored|promo)\b/i;
 
 const CONSUMER_BRAND_RE =
-  /\b(sony|samsung|apple|xiaomi|huawei|lg|jbl|bose|lenovo|hp|asus|honor|motorola|oppo|vivo|nintendo|playstation|xbox|nike|adidas|puma|shein|temu|kia|chevrolet|chery|byd|toyota|hyundai|jetour|jac|baic|gwm|suzuki|tcl|hisense|mabe|indurama|whirlpool|realme|oneplus)\b/i;
+  /\b(sony|samsung|apple|xiaomi|huawei|lg|jbl|bose|lenovo|hp|asus|honor|motorola|oppo|vivo|nintendo|playstation|xbox|nike|adidas|puma|shein|temu|kia|chevrolet|chery|byd|toyota|hyundai|jetour|jac|baic|gwm|suzuki|tcl|hisense|mabe|indurama|whirlpool|realme|oneplus|avon|yanbal|esika|natura|l'?bel|cyzone|mary\s+kay|artesa|pycca|sukasa|tupperware|claro|movistar|tuenti|megamaxi|supermaxi|fybeca|pharmacys)\b/i;
 
 const PRODUCT_LAUNCH_RE =
-  /\b(lanza\w*|presenta\w*|estrena\w*|llega\s+a\s+ecuador|nueva\s+linea|nuevo\s+modelo|guia\s+(?:definitiva\s+)?de\s+regalos|altavoces|parlantes|bocinas|audifonos|auriculares|smartphone|smart\s*tv|televisor|laptop|tablet|smartwatch|suv\b|sedan\b|camioneta|electrodomestico\w*|para\s+fiestas|para\s+esta\s+navidad|potenciar\s+las\s+reuniones)\b/i;
+  /\b(lanza\w*|presenta\w*|estrena\w*|llega\s+a\s+ecuador|nueva\s+linea|nuevo\s+modelo|guia\s+(?:definitiva\s+)?de\s+regalos|altavoces|parlantes|bocinas|audifonos|auriculares|smartphone|smart\s*tv|televisor|laptop|tablet|smartwatch|suv\b|sedan\b|camioneta|electrodomestico\w*|para\s+fiestas|para\s+esta\s+navidad|potenciar\s+las\s+reuniones|coleccion\s+naviden\w*|ceramica\s+hecha\s+a\s+mano)\b/i;
 
 const GIFT_GUIDE_RE =
-  /\b(guia\s+(?:definitiva\s+)?de\s+regalos|regalos\s+ideales\s+para|que\s+regalar\s+esta\s+navidad|mejores\s+(?:celulares|parlantes|audifonos|laptops|televisores)\s+para\s+comprar)\b/i;
+  /\b(guia\s+(?:definitiva\s+)?de\s+regalos|regalos\s+ideales\s+para|que\s+regalar\s+esta\s+navidad|sin\s+ideas\s+para\s+navidad|regalos?\s+de\s+belleza|opciones\s+de\s+[a-z0-9\s]{2,24}\s+para\s+navidad|ideas\s+de\s+regalo|coleccion\s+navidena\s+de|productos\s+personalizados\s+para\s+fin\s+de\s+ano|sorprender\s+segun\s+cada\s+personalidad|mejores\s+(?:celulares|parlantes|audifonos|laptops|televisores)\s+para\s+comprar)\b/i;
 
 const AGGRESSIVE_CTA_RE =
   /\b(comprar\s+ahora|oferta\s+imperdible|link\s+en\s+bio|codigo\s+promocional|usa\s+el\s+codigo|envio\s+gratis|aprovecha\s+el\s+descuento)\b|\b\d{1,2}%\s*(?:off|de\s+descuento)\b/i;

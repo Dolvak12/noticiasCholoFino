@@ -11,7 +11,16 @@ export const HIGH_IMPACT_NATIONAL_REGEX =
   /\b(corte[s]? de luz|apagon|cenace|mazar|paute|sri|iva\b|impuesto|iess|salario basico|sueldo basico|presupuesto general|reforma tributaria|reforma laboral|ministerio de finanzas|ministerio de trabajo|ministerio de educacion|ministerio de gobierno|aranceles|exportaciones|ano lectivo|becas nacionales|inamhi|alerta meteorologica|decreto ejecutivo|estado de excepcion|toque de queda|emergencia nacional|seguridad nacional|asamblea nacional|presidencia de la republica|daniel noboa|elecciones|consulta popular|seleccion de ecuador|la tri|ligapro|combustibles|gasolina|subsidio|ministerio de salud|alerta sanitaria|corte constitucional|inundacion(?:es)?|desbordamiento|desbordad[oa]s?|aluvion|derrumbe|deslizamiento|el nino|lluvias fuertes|rios? y esteros|cuerpos hidricos|registro civil|narcotrafico|megaoperativo|gancho ciego|tribunal contencioso|tce|corte nacional|fiscalia general|procurador|revolucion ciudadana|carcel(?:es|ario)?|snai|tarifa electrica|pasaje|paro nacional|movilizacion nacional|fut|decimo(?:s| tercero| cuarto)?)\b/i;
 
 export const OTHER_CITY_HYPERLOCAL_REGEX =
-  /\b(en quito|a quito|desde quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|amt quito|epmmop|emaseo|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|desde guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|atm guayaquil|segura ep|interagua|suburbio de guayaquil|puerto principal|guayaquilen[oa]s?|quiten[oa]s?|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
+  /\b(en quito|a quito|desde quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|amt quito|epmmop|emaseo|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|desde guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|atm guayaquil|segura ep|interagua|suburbio de guayaquil|puerto principal|guayaquilen[oa]s?|quiten[oa]s?|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas|prefectura de pichincha|municipio de pichincha|hospitales de pichincha|en loja|municipio de loja|prefectura de loja|pasaje urbano en loja|universitario de peru|aucas oficializa)\b/i;
+
+export const FOREIGN_CUENCA_SPAIN_REGEX =
+  /\b(guardia civil|castilla[- ]la mancha|junta de comunidades|ayuntamiento de cuenca|diputacion de cuenca|serrania de cuenca|comunidad autonoma|gobierno de espana|audiencia provincial|policia nacional de espana|renfe|ave madrid)\b/i;
+
+const ECUADOR_STRONG_ANCHOR_REGEX =
+  /\b(ecuador|azuay|austro|tomebamba|yanuncay|etapa\s+ep|emov|guardia ciudadana|centrosur|ecu\s*911|policia nacional del ecuador)\b/i;
+
+export const NON_NEWS_UTILITY_PAGE_REGEX =
+  /\b(datos de contacto y ubicacion|ubicacion de las agencias de atencion|pronostico mensual del tiempo|temperaturas y lluvias previstas|emision de .{3,45} por radio|horarios de atencion de agencias|directorio telefonico|consulta tu planilla aqui)\b/i;
 
 const SUBJECT_INITIAL_OTHER_CITY_RE =
   /^(?:en\s+|a\s+)?(?:guayaquil|quito|manta|portoviejo|ambato|machala|esmeraldas|riobamba|ibarra|latacunga|santo domingo|milagro|duran|samborondon|babahoyo|quevedo|manabi|santa elena|salinas|otavalo)\b/i;
@@ -23,7 +32,7 @@ export const BUREAUCRATIC_BOILERPLATE_REGEX =
   /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa|resoluciones de delegacion|delegacion administrativa|procesos? de contratacion|actas de sesion ordinaria|convocatoria a concurso de meritos|infima cuantia|comision multisectorial para revisar tdr|\btdr\b|presentacion de cotizaciones|proformas para adquisicion|reforma estatutaria)\b/i;
 
 export const PROMOTIONAL_ADVERTORIAL_REGEX =
-  /\b(campana navidena|black friday|cyber monday|sorteo promocional|dinamica promocional|promocion imperdible|descuentos? de hasta|lanza su nueva coleccion|presenta su nueva linea|publinota|contenido patrocinado|etafashion|de prati|el minuto dorado|gana premios comprando|cupones de descuento|vertiv|centros? de datos|huella de calidad|reposteria|recetas? de fin de ano|presenta tecnologia|premio empresarial|publirreportaje|gastronomia de fin de ano)\b/i;
+  /\b(campana navidena|black friday|cyber monday|sorteo promocional|dinamica promocional|promocion imperdible|descuentos? de hasta|lanza su nueva coleccion|presenta su nueva linea|publinota|contenido patrocinado|etafashion|de prati|el minuto dorado|gana premios comprando|cupones de descuento|vertiv|centros? de datos|huella de calidad|reposteria|recetas? de fin de ano|presenta tecnologia|premio empresarial|publirreportaje|gastronomia de fin de ano|sin ideas para navidad|regalos de belleza|guia de regalos|opciones de .{2,28} para navidad|coleccion navidena|ceramica hecha a mano|productos personalizados para fin de ano|condecoracion al merito .{2,32} a (?:la empresa|mmhealth)|avon|yanbal|esika|natura cosmeticos|artesa lanza|ginger village)\b/i;
 
 export function normalizeForMatch(text: string): string {
   return String(text || '')
@@ -50,6 +59,16 @@ export function isBureaucraticBoilerplate(title: string, summary = ''): boolean 
 
 export function isPromotionalAdvertorial(title: string, summary = ''): boolean {
   return PROMOTIONAL_ADVERTORIAL_REGEX.test(normalizeForMatch(`${title} ${summary.slice(0, 500)}`));
+}
+
+export function isForeignCuencaSpainStory(title: string, summary = ''): boolean {
+  const norm = normalizeForMatch(`${title} ${summary.slice(0, 900)}`);
+  return FOREIGN_CUENCA_SPAIN_REGEX.test(norm) && !ECUADOR_STRONG_ANCHOR_REGEX.test(norm);
+}
+
+export function isNonNewsUtilityPage(title: string, summary = ''): boolean {
+  const norm = normalizeForMatch(`${title} ${summary.slice(0, 600)}`);
+  return NON_NEWS_UTILITY_PAGE_REGEX.test(norm);
 }
 
 export function isOtherCityMunicipalStory(title: string, summary = ''): boolean {
@@ -100,6 +119,22 @@ export function isCuencaAzuayOrHighImpact(raw: {
       accepted: false,
       localScore: 0,
       reason: 'Publinota o campaña comercial sin valor informativo ciudadano',
+    };
+  }
+
+  if (isForeignCuencaSpainStory(raw.title, raw.rawSummary)) {
+    return {
+      accepted: false,
+      localScore: 0,
+      reason: 'Falso positivo geográfico de Cuenca (España) u otra jurisdicción extranjera',
+    };
+  }
+
+  if (isNonNewsUtilityPage(raw.title, raw.rawSummary)) {
+    return {
+      accepted: false,
+      localScore: 0,
+      reason: 'Página de directorio, pronóstico estático o anuncio radial sin valor noticioso',
     };
   }
 

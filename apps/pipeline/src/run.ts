@@ -2,9 +2,12 @@ import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  BREAKING_DAILY_OVERFLOW_MAX,
   CATEGORY_LABELS,
   CUENCA_STRONG_TERMS,
+  DEFAULT_CURATED_DAILY_ARTICLES,
   OTHER_CITY_HYPERLOCAL_REGEX,
+  computeHourlyPacedDailyCap,
   countPublishedTodayInIndex,
   formatDateEc,
   normalizeForMatch,
@@ -153,20 +156,49 @@ async function main() {
   console.log('=== Cholofino Pipeline v6.0 ===');
   console.log(`Modo: ${args.dryRun ? 'DRY-RUN (sin escribir ni publicar)' : 'PRODUCCIÓN'}`);
 
-  const rawMaxDaily = (process.env.MAX_DAILY_ARTICLES ?? '0').trim();
+  const rawMaxDaily = (
+    process.env.MAX_DAILY_ARTICLES ?? String(DEFAULT_CURATED_DAILY_ARTICLES)
+  ).trim();
   const maxDailyArticles =
-    !rawMaxDaily || rawMaxDaily === '0'
+    rawMaxDaily === '0'
       ? 0
-      : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 0);
+      : Math.max(
+          1,
+          Number.parseInt(rawMaxDaily || String(DEFAULT_CURATED_DAILY_ARTICLES), 10) ||
+            DEFAULT_CURATED_DAILY_ARTICLES
+        );
+  const hourlyPacingEnabled =
+    maxDailyArticles > 0 &&
+    !args.dryRun &&
+    process.env.FORCE_DAILY_LIMIT !== 'true' &&
+    process.env.DISABLE_HOURLY_PACING !== 'true' &&
+    process.env.ENABLE_HOURLY_PACING === 'true';
+  const effectiveRoutineMax = hourlyPacingEnabled
+    ? computeHourlyPacedDailyCap({
+        baseDailyMax: maxDailyArticles,
+        isBreakingOrCritical: false,
+        allowNightRoutine: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
+      })
+    : maxDailyArticles;
+  const effectiveBreakingMax = hourlyPacingEnabled
+    ? computeHourlyPacedDailyCap({
+        baseDailyMax: maxDailyArticles,
+        isBreakingOrCritical: true,
+        allowNightRoutine: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
+      })
+    : maxDailyArticles > 0
+      ? maxDailyArticles + BREAKING_DAILY_OVERFLOW_MAX
+      : 0;
   const publishedTodayEc = countPublishedTodayInIndex(loadPublishedIndexEntries(REPO_ROOT));
   if (
     !args.dryRun &&
     process.env.FORCE_DAILY_LIMIT !== 'true' &&
     maxDailyArticles > 0 &&
-    publishedTodayEc >= maxDailyArticles
+    effectiveBreakingMax >= 0 &&
+    publishedTodayEc >= effectiveBreakingMax
   ) {
     console.log(
-      `[Ritmo diario] Tope alcanzado hoy (${publishedTodayEc}/${maxDailyArticles} notas). Omitiendo publicación automática para evitar saturación.`
+      `[Ritmo diario] Tope máximo diario (${publishedTodayEc}/${effectiveBreakingMax} notas) alcanzado hoy. Omitiendo publicación automática para cuidar la calidad editorial.`
     );
     return;
   }
@@ -240,11 +272,16 @@ async function main() {
 
   for (const cluster of clusters) {
     const limitReachedForRun = publishedCount >= args.limit;
+    const clusterBreakingPreCheck =
+      isCuencaAzuayCriticalBreakingCluster(cluster) || isBreakingHighImpactCluster(cluster);
+    const effectiveCapForCluster = clusterBreakingPreCheck
+      ? effectiveBreakingMax
+      : effectiveRoutineMax;
     const dailyCapReachedForRun =
       !args.dryRun &&
       process.env.FORCE_DAILY_LIMIT !== 'true' &&
       maxDailyArticles > 0 &&
-      publishedTodayEc + publishedCount >= maxDailyArticles;
+      (effectiveCapForCluster < 0 || publishedTodayEc + publishedCount >= effectiveCapForCluster);
 
     const raw = cluster.primary;
     const markYoutubeConsumed = () => {
@@ -560,6 +597,38 @@ async function main() {
       const datePrefix = raw.publishedAt.slice(0, 10);
       const slug = `${datePrefix}-${baseSlug}`.slice(0, 95);
 
+      const postAdvertorialCheck = evaluateAdvertorialFilter({
+        title: rewritten.title,
+        summary: rewritten.summary,
+        url: raw.link,
+        sourceName: enrichment.sourceNames.join(' / '),
+      });
+      if (postAdvertorialCheck.rejected) {
+        markYoutubeConsumed();
+        if (!args.dryRun) {
+          logRejectedAdvertorial(
+            REPO_ROOT,
+            {
+              title: rewritten.title,
+              summary: rewritten.summary,
+              url: raw.link,
+              sourceName: enrichment.sourceNames.join(' / '),
+            },
+            postAdvertorialCheck
+          );
+          sendToQuarantine(
+            REPO_ROOT,
+            slug,
+            `Publinota detectada post-parafraseo (${postAdvertorialCheck.reasons.join(', ')})`,
+            { raw, rewritten }
+          );
+        }
+        console.log(
+          `[Filtro Anti-Publicidad Post] Omitida (score=${postAdvertorialCheck.score}): ${rewritten.title}`
+        );
+        continue;
+      }
+
       // 4. Compuerta de seguridad editorial (anti-slop, anti-thin, riesgo legal)
       const guard = evaluateEditorialGuard(raw, rewritten);
       if (!guard.approved) {
@@ -587,6 +656,8 @@ async function main() {
         rewrittenPayload: rewritten,
         dryRun: args.dryRun,
         publishedThisRun: publishedCount,
+        isBreakingOrCritical: Boolean(effectiveBreakingOverflow || clusterIsBreaking || forceViolenceVideo),
+        useHourlyPacing: hourlyPacingEnabled,
       });
       if (!policy.allowed) {
         if (policy.reason === 'daily_limit_reached') {

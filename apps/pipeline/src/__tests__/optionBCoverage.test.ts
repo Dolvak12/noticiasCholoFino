@@ -183,9 +183,10 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
     }
 
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-0'));
+    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-14'));
+    assert.ok(loopSrc.includes('ENABLE_HOURLY_PACING'));
     assert.ok(loopSrc.includes('LAST_YT_SLOT'));
-    assert.ok(loopSrc.includes('WEB_MAX_ARTICLES_PER_CYCLE:-3'));
+    assert.ok(loopSrc.includes('WEB_MAX_ARTICLES_PER_CYCLE:-2'));
     assert.ok(loopSrc.includes('--limit="$RUN_LIMIT"'));
   });
 });

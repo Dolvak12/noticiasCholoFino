@@ -207,6 +207,9 @@ export function resolveEditorialVisualGenre(input: {
   return 'andean_documentary';
 }
 
+export const CUENCA_VISUAL_DNA =
+  'authentic Cuenca Ecuador Andean cityscape with lush riverside trees and leafy parks along the Tomebamba and Yanuncay rivers, red terracotta colonial roofs, cobblestone streets, red urban city buses (buses urbanos rojos de Cuenca), zero skyscrapers, zero coastal palm trees';
+
 export function buildEditorialPrompt(input: {
   title: string;
   category: string;
@@ -281,12 +284,19 @@ export function buildEditorialPrompt(input: {
       ? 'vertical 9:16 editorial composition with main subject centered in the upper-middle safe zone and uncluttered top/bottom margins'
       : 'wide 16:9 composition';
 
+  const isCuencaContext =
+    /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/i.test(
+      `${norm} ${zoneClean}`
+    );
+  const cuencaDnaCue =
+    isCuencaContext && genre !== 'conceptual_press' ? ` Local setting: ${CUENCA_VISUAL_DNA}.` : '';
+
   const refCue =
     input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
       ? ` Grounded in Cuenca local architectural context (${input.referenceVisualCue.trim()}).`
       : '';
 
-  return `${scene}.${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  return `${scene}.${cuencaDnaCue}${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
 async function handleCloudflareImageError(
@@ -357,11 +367,11 @@ async function tryCloudflareFlux2Reference(
   const outWidth = aspectRatio === '9:16' ? 576 : 1024;
   const outHeight = aspectRatio === '9:16' ? 1024 : 576;
   const refPrompt = relightToDaytime
-    ? `Transform the Cuenca Ecuador street layout, vehicles, and Andean architecture from the reference photo into bright natural daytime midday sunlight under a clear Andean sky — completely remove night darkness, black sky, and glowing streetlights while keeping authentic Cuenca details and creating a fresh journalistic scene: ${prompt}`.slice(
+    ? `Transform the Cuenca Ecuador street layout, leafy riverside trees, red urban buses, and Andean architecture from the reference photo into bright natural daytime midday sunlight under a clear Andean sky — completely remove night darkness, black sky, and glowing streetlights while keeping authentic Cuenca details (${CUENCA_VISUAL_DNA}) and creating a fresh journalistic scene: ${prompt}`.slice(
         0,
         740
       )
-    : `Using the Cuenca Andean architectural setting, stone facades, and natural lighting of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
+    : `Using the Cuenca Andean architectural setting, lush trees, red city buses when transit appears, and stone facades of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
         0,
         700
       );
@@ -1074,22 +1084,23 @@ async function buildDynamicIncidentPrompt(input: {
   const spec = ARCHETYPE_AI_PROMPT[input.archetype];
   const art = DIORAMA_ART_DIRECTIVES[input.dioramaStyle];
   const basePrompt =
-    `${art.stylePrompt}. ${spec.promptScene}, warm charcoal obsidian, terracotta, stone ivory, and crimson-amber editorial press palette, high-contrast simplified shapes, strictly no dark blue, no navy, no teal-petrol tint, ` +
-    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no shopfront signs, no building lettering, no misspelled words, no numbers, no logos, clean horizontal 16:9 diorama.`;
+    `${art.stylePrompt}. ${spec.promptScene}, ${CUENCA_VISUAL_DNA}, warm charcoal obsidian, terracotta, stone ivory, and crimson-amber editorial press palette, high-contrast simplified shapes, strictly no dark blue, no navy, no teal-petrol tint, ` +
+    `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no words on vehicle doors or shopfronts, no numbers, no logos, clean horizontal 16:9 diorama.`;
 
   const userMsg = `Archetype: ${input.archetype}
 Art Direction: ${art.stylePrompt}
 Headline: ${input.title}
 Location: ${input.locationLabel || 'Cuenca, Ecuador'}
+Local Visual DNA: ${CUENCA_VISUAL_DNA}
 
-Adapt this editorial diorama concept to match the specific sector scenery and real action of the headline (bus stop, bridge, avenue intersection, market corridor, or Andean rural parish square/mountain roadway when a rural parish like Quingeo/Santa Ana/Tarqui is specified), keeping crisp press illustration in warm terracotta, charcoal, amber, ivory, and crimson tones:
+Adapt this editorial diorama concept to match the specific sector scenery and real action of the headline (bus stop with red Cuenca bus, leafy riverbank bridge, avenue intersection, market corridor, or Andean rural parish square/mountain roadway when a rural parish like Quingeo/Santa Ana/Tarqui is specified), keeping crisp press illustration in warm terracotta, foliage green, charcoal, amber, ivory, and crimson tones:
 Base: ${spec.promptScene}
-Constraints: strictly no dark blue, no navy, no teal-petrol tint, zero blood, zero weapons in close-up, zero fire flames in close-up, zero recognizable faces, strictly zero text, zero store signs, zero painted words on facades, zero numbers/logos.
+Constraints: strictly no dark blue, no navy, no teal-petrol tint, zero blood, zero weapons in close-up, zero fire flames in close-up, zero recognizable faces, strictly zero text, zero "POLICE" or painted lettering on vehicles or doors, zero store signs, zero painted words on facades, zero numbers/logos.
 Output ONLY a concise 35-50 word English prompt.`;
 
   const dynamicText = await generateShortEditorialPromptText(userMsg, 0.35);
   if (dynamicText) {
-    return `${art.stylePrompt}. ${dynamicText.slice(0, 290)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
+    return `${art.stylePrompt}. ${dynamicText.slice(0, 260)}. ${CUENCA_VISUAL_DNA}, warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero vehicle lettering, zero shopfront lettering, no numbers, no logos.`;
   }
 
   return basePrompt;
