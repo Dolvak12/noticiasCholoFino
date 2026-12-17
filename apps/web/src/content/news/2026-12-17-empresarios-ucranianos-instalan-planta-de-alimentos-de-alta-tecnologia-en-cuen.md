@@ -32,6 +32,8 @@ factBox:
     value: Primer trimestre de 2027
 citizenImpact: La apertura de esta planta industrial en Victoria del Portete dinamiza el sector rural de Cuenca mediante la generación de empleo técnico y la compra directa de materias primas a productores nacionales de cacao y banano.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122113799283564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-empresarios-ucranianos-instalan-planta-de-alimentos-de-alta-tecnologia-en-cuen.mp3
 tags:
   - cuenca
