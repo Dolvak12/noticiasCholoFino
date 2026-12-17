@@ -1325,11 +1325,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del-story.jpg",
     "id": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T03:09:44.973Z",
-    "updatedAt": "2026-12-17T11:38:34.699Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T15:24:31.882Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad",
