@@ -154,6 +154,22 @@ function clipAtWordBoundary(text: string, maxLen: number): string {
   return `${base.replace(/[,:;.\-]+$/, '')}…`;
 }
 
+function clipCleanOpeningSubline(text: string, maxLen = 54): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  if (clean.length <= maxLen) return clean.replace(/…+|\.\.\.$/g, '').trim();
+
+  const firstSentenceEnd = clean.search(/[.!?](?:\s|$)/);
+  if (firstSentenceEnd >= 12 && firstSentenceEnd < maxLen) {
+    return clean.slice(0, firstSentenceEnd + 1).trim();
+  }
+
+  const sliced = clean.slice(0, maxLen).trim();
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = (lastSpace > Math.floor(maxLen * 0.45) ? sliced.slice(0, lastSpace) : sliced).trim();
+  return base.replace(/[,:;.\-–—]+$/g, '').trim();
+}
+
 function stripOpeningFillers(text: string): string {
   return text
     .replace(/\s+/g, ' ')
@@ -249,7 +265,7 @@ export function buildKineticOpeningHook(input: {
       subCandidate = cleanTitle;
     }
     const subLine = subCandidate
-      ? clipAtWordBoundary(subCandidate, 54)
+      ? clipCleanOpeningSubline(subCandidate, 54)
       : undefined;
     return {
       eyebrow,
@@ -284,7 +300,7 @@ export function buildKineticOpeningHook(input: {
   const heroLine = clipAtWordBoundary(heroRaw || strippedTitle, 32)
     .replace(/…$/, '')
     .toUpperCase();
-  const subLine = subRaw ? clipAtWordBoundary(subRaw, 54) : undefined;
+  const subLine = subRaw ? clipCleanOpeningSubline(subRaw, 54) : undefined;
 
   return {
     eyebrow,

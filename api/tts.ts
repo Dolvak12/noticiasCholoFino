@@ -31,7 +31,7 @@ function wrapPcm16MonoAsWav(pcm: Buffer, sampleRate = 24000): Buffer {
   return Buffer.concat([header, pcm]);
 }
 
-export function cleanTtsInput(raw: string, maxChars = 1300): string {
+export function cleanTtsInput(raw: string, maxChars = 2400): string {
   const cleaned = String(raw || '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/https?:\/\/\S+/gi, '')

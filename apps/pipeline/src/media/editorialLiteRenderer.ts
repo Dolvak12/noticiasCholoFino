@@ -886,7 +886,10 @@ export async function renderNewsReelEditorialLite(input: {
   }
   const totalDurationSec = Math.max(4, cursorSec);
   const minSceneDur = Math.min(...scenePlacements.map((s) => s.durationSec));
-  const xf = Math.min(0.28, Number((minSceneDur * 0.35).toFixed(3)));
+  const xf = Math.min(
+    props.isUrgent ? 0.18 : 0.24,
+    Number((minSceneDur * 0.3).toFixed(3))
+  );
 
   // 1. Chrome permanente: gradiente cinematográfico, badge de categoría + crédito arriba (>210px) y riel de barra inferior
   const chromePath = resolve(workDir, 'ed_chrome.png');
@@ -1793,28 +1796,38 @@ export async function renderNewsReelEditorialLite(input: {
                       display: 'flex',
                       flexWrap: 'wrap',
                       flexDirection: 'row',
-                      columnGap: '15px',
+                      columnGap: '12px',
                       rowGap: '10px',
-                      alignItems: 'baseline',
+                      alignItems: 'center',
                       maxWidth: '862px',
-                      backgroundColor: 'rgba(6, 9, 15, 0.52)',
-                      padding: '10px 18px',
-                      borderRadius: '12px',
+                      backgroundColor: 'transparent',
+                      padding: '8px 6px',
                     },
-                    children: chunk.words.map((w, idx) => ({
-                      type: 'span',
-                      props: {
-                        style: {
-                          fontSize: '50px',
-                          fontWeight: 900,
-                          lineHeight: 1.16,
-                          letterSpacing: '-0.015em',
-                          color: idx === seg.activeWordIndex ? RED_WORD : '#FFFFFF',
-                          textShadow: '0 4px 16px rgba(0, 0, 0, 0.92)',
+                    children: chunk.words.map((w, idx) => {
+                      const isActive = idx === seg.activeWordIndex;
+                      return {
+                        type: 'span',
+                        props: {
+                          style: {
+                            fontSize: isActive ? '52px' : '49px',
+                            fontWeight: 900,
+                            lineHeight: 1.14,
+                            letterSpacing: '-0.015em',
+                            color: '#FFFFFF',
+                            backgroundColor: isActive
+                              ? props.isUrgent
+                                ? RED_ACCENT
+                                : '#D97706'
+                              : 'rgba(18, 16, 14, 0.42)',
+                            padding: isActive ? '4px 14px' : '3px 8px',
+                            borderRadius: '10px',
+                            textShadow:
+                              '0 4px 16px rgba(0, 0, 0, 0.96), 0 2px 5px rgba(0, 0, 0, 0.98)',
+                          },
+                          children: w.word,
                         },
-                        children: w.word,
-                      },
-                    })),
+                      };
+                    }),
                   },
                 },
               ],
@@ -1873,12 +1886,12 @@ export async function renderNewsReelEditorialLite(input: {
       : isMapScene
         ? `min(1.045,1+0.045*on/${denom})`
         : i === 0
-          ? `min(1.095,1+0.095*on/${denom})`
+          ? `min(1.095,1+0.045*min(1,on/8)+0.05*on/${denom})`
           : isLast
             ? `min(1.09,1.045+0.045*on/${denom})`
             : motionMode === 2
               ? `max(1.0,1.075-0.075*on/${denom})`
-              : `min(1.085,1+0.085*on/${denom})`;
+              : `min(1.088,1+0.032*min(1,on/8)+0.056*on/${denom})`;
     const xExpr = isGraphicPlate
       ? 'iw/2-(iw/zoom/2)'
       : isLast
