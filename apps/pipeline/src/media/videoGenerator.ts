@@ -940,46 +940,123 @@ export function toTtsSpokenText(cleanText: string): string {
   return cleanText
     .replace(/página\s+web\s+(?:cholofino|cholo\s+fino)\.com/gi, 'página web: Cholo Fino, punto com')
     .replace(/\b(?:cholofino|cholo\s+fino)\.com\b/gi, 'Cholo Fino, punto com')
-    .replace(/\bcholofino\b/gi, 'Cholo Fino');
+    .replace(/\bcholofino\b/gi, 'Cholo Fino')
+    .replace(/\bECU[-\s]?911\b/gi, 'ECU nueve once')
+    .replace(/\bEMOV\b/g, 'Emov')
+    .replace(/\bETAPA\b/g, 'Etapa')
+    .replace(/\bEMAC\b/g, 'Emac')
+    .replace(/\bIESS\b/g, 'Ies')
+    .replace(/\bkm\s*\/\s*h\b/gi, 'kilómetros por hora')
+    .replace(/\bm(?:³|3)(?![A-Za-z0-9_])/gi, 'metros cúbicos')
+    .replace(/\bUSD\s*\$?\s*(\d[\d.,]*)/gi, '$1 dólares')
+    .replace(/USD\s*\$?\s*/gi, 'dólares ')
+    .replace(/\bAv\.\s*/g, 'Avenida ')
+    .replace(/\bNro\.\s*/gi, 'número ');
 }
 
 export interface RezeRvcConfig {
   pythonBin: string;
   modelPath: string;
   indexPath?: string;
-  rvcDir: string;
+  rvcDir?: string;
   jarvisDir: string;
+  remoteEndpoint?: string;
+  remoteApiKey?: string;
+  f0Method?: 'auto' | 'dio' | 'harvest' | 'rmvpe';
   semitones: number;
   indexRate: number;
   protect: number;
 }
 
 export function resolveRezeRvcConfig(): RezeRvcConfig | null {
-  if (!existsSync(REZE_RVC_SCRIPT_PATH)) return null;
-  const pythonBin =
-    process.env.REZE_RVC_PYTHON?.trim() || 'C:\\Users\\USER\\jarvis-ia\\.venv\\Scripts\\python.exe';
-  const modelPath =
-    process.env.REZE_RVC_MODEL?.trim() ||
-    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\afinado\\reze_afinado_700.pth';
-  const indexPath =
-    process.env.REZE_RVC_INDEX?.trim() || 'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeCSM40k.index';
-  const rvcDir = process.env.REZE_RVC_CORE_DIR?.trim() || 'C:\\Users\\USER\\rvc-core';
-  const jarvisDir = process.env.REZE_RVC_JARVIS_DIR?.trim() || 'C:\\Users\\USER\\jarvis-ia';
-  const rmvpePt = resolve(rvcDir, 'assets/rmvpe/rmvpe.pt');
+  const semitonesNum = Number.parseFloat(process.env.REZE_RVC_SEMITONES || '5.0');
+  const indexRateNum = Number.parseFloat(process.env.REZE_RVC_INDEX_RATE || '0.35');
+  const protectNum = Number.parseFloat(process.env.REZE_RVC_PROTECT || '0.35');
+  const rawF0 = (process.env.REZE_RVC_F0_METHOD || '').trim().toLowerCase();
 
-  if (!existsSync(pythonBin) || !existsSync(modelPath) || !existsSync(rmvpePt) || !existsSync(jarvisDir)) {
+  const remoteEndpoint = process.env.REZE_RVC_ENDPOINT?.trim() || '';
+  if (/^https?:\/\//i.test(remoteEndpoint)) {
+    const remoteApiKey = process.env.REZE_RVC_API_KEY?.trim() || '';
+    const f0Method: RezeRvcConfig['f0Method'] =
+      rawF0 === 'rmvpe' || rawF0 === 'dio' || rawF0 === 'harvest' || rawF0 === 'auto'
+        ? rawF0
+        : 'dio';
+    return {
+      pythonBin: '',
+      modelPath: '',
+      jarvisDir: '',
+      remoteEndpoint,
+      ...(remoteApiKey ? { remoteApiKey } : {}),
+      f0Method,
+      semitones: Number.isFinite(semitonesNum) ? semitonesNum : 5.0,
+      indexRate: Number.isFinite(indexRateNum) ? indexRateNum : 0.35,
+      protect: Number.isFinite(protectNum) ? protectNum : 0.35,
+    };
+  }
+
+  if (!existsSync(REZE_RVC_SCRIPT_PATH)) return null;
+
+  const pickExisting = (candidates: Array<string | undefined>): string => {
+    for (const c of candidates) {
+      const clean = c?.trim();
+      if (clean && existsSync(clean)) return clean;
+    }
+    return '';
+  };
+
+  const pythonBin = pickExisting([
+    process.env.REZE_RVC_PYTHON,
+    '/opt/cholofino/reze-venv/bin/python',
+    'C:\\Users\\USER\\jarvis-ia\\.venv\\Scripts\\python.exe',
+  ]);
+  const modelPath = pickExisting([
+    process.env.REZE_RVC_MODEL,
+    '/opt/cholofino/reze-rvc/reze_afinado_700.pth',
+    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\afinado\\reze_afinado_700.pth',
+  ]);
+  const indexPath = pickExisting([
+    process.env.REZE_RVC_INDEX,
+    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeMix_diego.index',
+    '/opt/cholofino/reze-rvc/RezeES_diego.index',
+    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeES_diego.index',
+    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeCSM40k.index',
+  ]);
+  const jarvisDir = pickExisting([
+    process.env.REZE_RVC_JARVIS_DIR,
+    '/opt/cholofino/reze-rvc',
+    'C:\\Users\\USER\\jarvis-ia',
+  ]);
+  const rvcDir = pickExisting([
+    process.env.REZE_RVC_CORE_DIR,
+    'C:\\Users\\USER\\rvc-core',
+  ]);
+
+  if (!pythonBin || !modelPath || !jarvisDir) {
+    return null;
+  }
+
+  const rmvpeExists = Boolean(rvcDir && existsSync(resolve(rvcDir, 'assets/rmvpe/rmvpe.pt')));
+  const f0Method: RezeRvcConfig['f0Method'] =
+    rawF0 === 'rmvpe' || rawF0 === 'dio' || rawF0 === 'harvest' || rawF0 === 'auto'
+      ? rawF0
+      : rmvpeExists
+        ? 'rmvpe'
+        : 'dio';
+
+  if (f0Method === 'rmvpe' && !rmvpeExists) {
     return null;
   }
 
   return {
     pythonBin,
     modelPath,
-    ...(existsSync(indexPath) ? { indexPath } : {}),
-    rvcDir,
+    ...(indexPath ? { indexPath } : {}),
+    ...(rvcDir ? { rvcDir } : {}),
     jarvisDir,
-    semitones: 7.0,
-    indexRate: 0.3,
-    protect: 0.33,
+    f0Method,
+    semitones: Number.isFinite(semitonesNum) ? semitonesNum : 5.0,
+    indexRate: Number.isFinite(indexRateNum) ? indexRateNum : 0.35,
+    protect: Number.isFinite(protectNum) ? protectNum : 0.35,
   };
 }
 
@@ -1024,20 +1101,50 @@ export function shouldUseRezeVoiceForVideo(input: {
   for (let i = 0; i < input.slug.length; i++) {
     h = (h * 33 + input.slug.charCodeAt(i)) >>> 0;
   }
-  const rawModulo = Number.parseInt(process.env.REZE_RVC_MODULO || '4', 10);
-  const modulo = Number.isFinite(rawModulo) && rawModulo >= 1 ? rawModulo : 4;
+  const rawModulo = Number.parseInt(process.env.REZE_RVC_MODULO || '2', 10);
+  const modulo = Number.isFinite(rawModulo) && rawModulo >= 1 ? rawModulo : 2;
   return h % modulo === 0;
 }
 
 export function enhanceBroadcastVoiceMp3(
   inMp3Path: string,
   outMp3Path: string,
-  preset: 'broadcast' | 'reze' = 'broadcast'
+  preset: 'broadcast' | 'reze' = 'broadcast',
+  opts?: { trimSilences?: boolean; tempo?: number }
 ): void {
-  const filterChain =
-    preset === 'reze'
-      ? 'highpass=f=95,equalizer=f=300:t=q:w=1.2:g=-3.0,equalizer=f=1400:t=q:w=1.2:g=1.6,equalizer=f=3400:t=q:w=1.3:g=2.8,highshelf=f=8000:g=2.0,acompressor=threshold=-20dB:ratio=2.8:attack=8:release=135:makeup=2.5,alimiter=limit=0.95'
-      : 'highpass=f=85,equalizer=f=260:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.3:g=3.2,highshelf=f=7800:g=2.0,acompressor=threshold=-20dB:ratio=3.0:attack=8:release=140:makeup=3.0,alimiter=limit=0.95';
+  const baseFilters: string[] = [];
+  if (opts?.trimSilences) {
+    baseFilters.push('silenceremove=stop_periods=-1:stop_duration=0.38:stop_threshold=-42dB');
+  }
+  if (typeof opts?.tempo === 'number' && Number.isFinite(opts.tempo) && Math.abs(opts.tempo - 1) > 0.01) {
+    const safeTempo = Math.min(1.2, Math.max(0.9, opts.tempo));
+    baseFilters.push(`atempo=${safeTempo.toFixed(2)}`);
+  }
+  if (preset === 'reze') {
+    baseFilters.push(
+      'highpass=f=95',
+      'equalizer=f=300:t=q:w=1.2:g=-3.0',
+      'equalizer=f=1400:t=q:w=1.2:g=1.6',
+      'equalizer=f=3400:t=q:w=1.3:g=2.8',
+      'equalizer=f=6600:t=q:w=2.0:g=-3.0',
+      'highshelf=f=8000:g=1.5',
+      'acompressor=threshold=-20dB:ratio=2.8:attack=8:release=135:makeup=2.2',
+      'loudnorm=I=-16:TP=-1.5:LRA=9',
+      'alimiter=limit=0.95'
+    );
+  } else {
+    baseFilters.push(
+      'highpass=f=85',
+      'equalizer=f=260:t=q:w=1.2:g=-2.5',
+      'equalizer=f=3200:t=q:w=1.3:g=3.0',
+      'equalizer=f=6600:t=q:w=2.0:g=-3.0',
+      'highshelf=f=7800:g=1.8',
+      'acompressor=threshold=-20dB:ratio=3.0:attack=8:release=140:makeup=2.5',
+      'loudnorm=I=-16:TP=-1.5:LRA=9',
+      'alimiter=limit=0.95'
+    );
+  }
+  const filterChain = baseFilters.join(',');
   execFileSync(
     'ffmpeg',
     [
@@ -1060,11 +1167,49 @@ export function enhanceBroadcastVoiceMp3(
   );
 }
 
-export function convertSpeechWithRezeRvc(input: {
+export async function convertSpeechWithRezeRvc(input: {
   inputAudioPath: string;
   outMp3Path: string;
   config: RezeRvcConfig;
-}): boolean {
+}): Promise<boolean> {
+  if (input.config.remoteEndpoint) {
+    try {
+      const form = new FormData();
+      const audioBytes = readFileSync(input.inputAudioPath);
+      form.append('audio', new Blob([audioBytes], { type: 'audio/mpeg' }), 'input.mp3');
+      form.append('semitones', input.config.semitones.toFixed(1));
+      form.append('index_rate', input.config.indexRate.toFixed(2));
+      form.append('protect', input.config.protect.toFixed(2));
+      form.append('f0_method', input.config.f0Method || 'dio');
+
+      const headers: Record<string, string> = {};
+      if (input.config.remoteApiKey) {
+        headers.Authorization = `Bearer ${input.config.remoteApiKey}`;
+      }
+
+      const res = await fetch(input.config.remoteEndpoint, {
+        method: 'POST',
+        headers,
+        body: form,
+        signal: AbortSignal.timeout(45000),
+      });
+      if (!res.ok) {
+        console.warn(`[Reze RVC] Fallback remoto HTTP ${res.status} a voz broadcast`);
+        return false;
+      }
+      const outBuf = Buffer.from(await res.arrayBuffer());
+      if (outBuf.length <= 1000) {
+        console.warn('[Reze RVC] Fallback remoto a voz broadcast: respuesta vacía');
+        return false;
+      }
+      writeFileSync(input.outMp3Path, outBuf);
+      return existsSync(input.outMp3Path) && statSync(input.outMp3Path).size > 1000;
+    } catch (err) {
+      console.warn('[Reze RVC] Fallback remoto a voz broadcast:', (err as Error).message);
+      return false;
+    }
+  }
+
   try {
     const args = [
       REZE_RVC_SCRIPT_PATH,
@@ -1074,10 +1219,10 @@ export function convertSpeechWithRezeRvc(input: {
       input.outMp3Path,
       '--model',
       input.config.modelPath,
-      '--rvc-dir',
-      input.config.rvcDir,
       '--jarvis-dir',
       input.config.jarvisDir,
+      '--f0-method',
+      input.config.f0Method || 'auto',
       '--semitones',
       input.config.semitones.toFixed(1),
       '--index-rate',
@@ -1085,10 +1230,13 @@ export function convertSpeechWithRezeRvc(input: {
       '--protect',
       input.config.protect.toFixed(2),
     ];
+    if (input.config.rvcDir) {
+      args.push('--rvc-dir', input.config.rvcDir);
+    }
     if (input.config.indexPath) {
       args.push('--index', input.config.indexPath);
     }
-    execFileSync(input.config.pythonBin, args, { stdio: 'pipe', timeout: 120000 });
+    execFileSync(input.config.pythonBin, args, { stdio: 'pipe', timeout: 180000 });
     return existsSync(input.outMp3Path) && statSync(input.outMp3Path).size > 1000;
   } catch (err) {
     console.warn('[Reze RVC] Fallback a voz broadcast:', (err as Error).message);
@@ -1245,6 +1393,8 @@ export async function synthesizeSpeechClip(
     preferredEngine?: 'gemini' | 'piper' | 'edge';
     skipEnhance?: boolean;
     enhancePreset?: 'broadcast' | 'reze';
+    trimSilences?: boolean;
+    tempo?: number;
     edgeRate?: string;
     timeoutMs?: number;
   }
@@ -1254,13 +1404,16 @@ export async function synthesizeSpeechClip(
   const spokenText = toTtsSpokenText(cleanText);
   writeFileSync(scriptPath, spokenText, 'utf-8');
   const synthTarget = resolve(workDir, `synth-${tag}.mp3`);
-  const finalizeClip = (label: string): string => {
+  const finalizeClip = (label: string, extraEnhance?: { trimSilences?: boolean; tempo?: number }): string => {
     if (opts?.skipEnhance) {
       copyFileSync(synthTarget, outMp3Path);
       return label;
     }
     try {
-      enhanceBroadcastVoiceMp3(synthTarget, outMp3Path, opts?.enhancePreset ?? 'broadcast');
+      enhanceBroadcastVoiceMp3(synthTarget, outMp3Path, opts?.enhancePreset ?? 'broadcast', {
+        trimSilences: extraEnhance?.trimSilences ?? opts?.trimSilences,
+        tempo: extraEnhance?.tempo ?? opts?.tempo,
+      });
     } catch {
       copyFileSync(synthTarget, outMp3Path);
     }
@@ -1278,7 +1431,10 @@ export async function synthesizeSpeechClip(
       opts?.geminiVoice
     );
     if (okGemini && existsSync(synthTarget)) {
-      return finalizeClip(`gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`);
+      return finalizeClip(`gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`, {
+        trimSilences: opts?.trimSilences ?? true,
+        tempo: opts?.tempo ?? 1.06,
+      });
     }
   }
 
@@ -2984,11 +3140,18 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       { geminiVoice: selectedVoice.geminiVoice, skipEnhance: true }
     );
     const bodyRvcRaw = resolve(workDir, 'body-reze-raw.mp3');
-    if (convertSpeechWithRezeRvc({ inputAudioPath: bodyRawFile, outMp3Path: bodyRvcRaw, config: rvcConfig })) {
-      enhanceBroadcastVoiceMp3(bodyRvcRaw, bodyAudioFile, 'reze');
+    const keepTimingsPace = usedBaseVoiceLabel.startsWith('edge') && existsSync(bodyTimingsFile);
+    if (await convertSpeechWithRezeRvc({ inputAudioPath: bodyRawFile, outMp3Path: bodyRvcRaw, config: rvcConfig })) {
+      enhanceBroadcastVoiceMp3(bodyRvcRaw, bodyAudioFile, 'reze', {
+        trimSilences: !keepTimingsPace,
+        tempo: keepTimingsPace ? 1.0 : 1.05,
+      });
       rezeApplied = true;
     } else {
-      enhanceBroadcastVoiceMp3(bodyRawFile, bodyAudioFile, 'broadcast');
+      enhanceBroadcastVoiceMp3(bodyRawFile, bodyAudioFile, 'broadcast', {
+        trimSilences: !keepTimingsPace,
+        tempo: keepTimingsPace ? 1.0 : 1.05,
+      });
     }
   } else {
     usedBaseVoiceLabel = await synthesizeSpeechClip(
@@ -3033,10 +3196,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         { geminiVoice: selectedVoice.geminiVoice, preferredEngine: engineKey, skipEnhance: true }
       );
       const outroRvcRaw = resolve(workDir, 'outro-reze-raw.mp3');
-      if (convertSpeechWithRezeRvc({ inputAudioPath: outroRawBase, outMp3Path: outroRvcRaw, config: rvcConfig })) {
-        enhanceBroadcastVoiceMp3(outroRvcRaw, cachedOutroFile, 'reze');
+      if (await convertSpeechWithRezeRvc({ inputAudioPath: outroRawBase, outMp3Path: outroRvcRaw, config: rvcConfig })) {
+        enhanceBroadcastVoiceMp3(outroRvcRaw, cachedOutroFile, 'reze', { trimSilences: true, tempo: 1.04 });
       } else {
-        enhanceBroadcastVoiceMp3(outroRawBase, cachedOutroFile, 'broadcast');
+        enhanceBroadcastVoiceMp3(outroRawBase, cachedOutroFile, 'broadcast', { trimSilences: true, tempo: 1.04 });
       }
     } else {
       await synthesizeSpeechClip(
@@ -4481,15 +4644,15 @@ export async function generateArticleAudioMp3(input: {
         }
       );
       const rezeRaw = resolve(workDir, 'article-reze-raw.mp3');
-      if (convertSpeechWithRezeRvc({ inputAudioPath: baseArticleFile, outMp3Path: rezeRaw, config: rvcConfig })) {
-        enhanceBroadcastVoiceMp3(rezeRaw, outMp3Path, 'reze');
+      if (await convertSpeechWithRezeRvc({ inputAudioPath: baseArticleFile, outMp3Path: rezeRaw, config: rvcConfig })) {
+        enhanceBroadcastVoiceMp3(rezeRaw, outMp3Path, 'reze', { trimSilences: true });
         return {
           audioRelativePath: `/audio/news/${input.slug}.mp3`,
           audioAbsolutePath: outMp3Path,
           voiceUsed: `reze-rvc+${baseVoice}`,
         };
       }
-      enhanceBroadcastVoiceMp3(baseArticleFile, outMp3Path, 'broadcast');
+      enhanceBroadcastVoiceMp3(baseArticleFile, outMp3Path, 'broadcast', { trimSilences: true });
       return {
         audioRelativePath: `/audio/news/${input.slug}.mp3`,
         audioAbsolutePath: outMp3Path,
@@ -4499,6 +4662,7 @@ export async function generateArticleAudioMp3(input: {
 
     const voiceUsed = await synthesizeSpeechClip(script, voice, workDir, 'article', outMp3Path, undefined, {
       preferredEngine: 'edge',
+      trimSilences: true,
       edgeRate: '+6%',
       timeoutMs: 110000,
     });

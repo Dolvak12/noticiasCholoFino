@@ -24,6 +24,7 @@ services:
       QUIET_UNTIL_HOUR: "${QUIET_UNTIL_HOUR:-6}"
       VIDEO_ENGINE: "${VIDEO_ENGINE:-editorial}"
       FB_COMMENT_ONLY_LINK: "${FB_COMMENT_ONLY_LINK:-false}"
+      REZE_RVC_MODULO: "${REZE_RVC_MODULO:-2}"
     volumes:
       - cholofino-out:/app/apps/pipeline/out
 
