@@ -1441,11 +1441,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-compras-navidenas-en-linea-ia-eleva-el-riesgo-de-estafas-en-ecuador-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-compras-navidenas-en-linea-ia-eleva-el-riesgo-de-estafas-en-ecuador-story.jpg",
     "id": "2026-12-17-compras-navidenas-en-linea-ia-eleva-el-riesgo-de-estafas-en-ecuador",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T05:12:53.599Z",
-    "updatedAt": "2026-12-17T11:38:34.645Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T17:17:40.088Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino",
@@ -1641,9 +1641,9 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa-story.jpg",
     "id": "2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa",
     "status": "pending",
-    "attempts": 3,
+    "attempts": 4,
     "createdAt": "2026-12-17T12:59:16.872Z",
-    "updatedAt": "2026-12-17T17:00:03.786Z",
+    "updatedAt": "2026-12-17T17:17:40.010Z",
     "lastError": "video-missing-strict-no-photo-fallback"
   },
   {
