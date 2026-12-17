@@ -1608,10 +1608,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad-story.jpg",
     "id": "2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T04:10:02.688Z",
-    "updatedAt": "2026-12-17T04:10:02.688Z"
+    "updatedAt": "2026-12-17T04:19:19.699Z",
+    "lastError": "editorial-fluff-filtered"
   },
   {
     "slug": "2026-12-17-grupo-consenso-premia-a-400-ninos-en-concurso-navideno-regional",
@@ -1637,7 +1638,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T04:11:05.708Z",
-    "updatedAt": "2026-12-17T04:11:05.708Z"
+    "updatedAt": "2026-12-17T04:19:19.699Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c",
@@ -1667,6 +1669,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T04:18:13.620Z",
-    "updatedAt": "2026-12-17T04:18:13.620Z"
+    "updatedAt": "2026-12-17T04:19:18.849Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
