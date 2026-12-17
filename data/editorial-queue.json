@@ -1,21 +1,4 @@
 {
-  "updatedAt": "2026-12-17T05:21:23.088Z",
-  "items": [
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Emelec cambia de entrenador y prepara una nueva etapa para el 2027",
-        "link": "https://www.elcomercio.com/deportes/futbol/emelec-entrenador-ezequiel-medran-alfredo-arias/",
-        "publishedAt": "2026-12-17T00:18:32.000Z",
-        "rawSummary": "Emelec vuelve a cambiar de entrenador. Ezequiel Medrán deja el banquillo tras una campaña irregular con el 'Ballet Azul'",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-17T05:21:22.282Z",
-      "localScore": 2
-    }
-  ]
+  "updatedAt": "2026-12-17T06:29:05.090Z",
+  "items": []
 }
