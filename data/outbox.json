@@ -1438,11 +1438,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper-story.jpg",
     "id": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T07:37:14.719Z",
-    "updatedAt": "2026-12-17T19:32:42.316Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-17T19:50:19.522Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-17-empresarios-ucranianos-instalan-planta-de-alimentos-de-alta-tecnologia-en-cuen",
