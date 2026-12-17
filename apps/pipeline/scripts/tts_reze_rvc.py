@@ -160,6 +160,10 @@ def stage_extract_f0(
     if np.count_nonzero(voiced_mask) > 5:
         f0_smooth = _sig.medfilt(f0, kernel_size=3)
         f0 = np.where(voiced_mask & (f0_smooth > 0), f0_smooth, f0)
+        triplets = (f0[:-2] > 0) & (f0[1:-1] > 0) & (f0[2:] > 0)
+        if np.any(triplets):
+            weighted = 0.2 * f0[:-2] + 0.6 * f0[1:-1] + 0.2 * f0[2:]
+            f0[1:-1] = np.where(triplets, weighted, f0[1:-1])
 
     f0 = f0[:target_len] * (2.0 ** (float(semitones) / 12.0))
     mel = 1127.0 * np.log(1.0 + f0 / 700.0)

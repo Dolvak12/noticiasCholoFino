@@ -406,18 +406,21 @@ export function buildNewsReelProps(input: {
 
   const validBroll = (input.brollClips || []).filter((c) => Boolean(c?.path));
   const totalDur = Math.max(4, Number(input.totalDurationSec.toFixed(2)));
-  // Front-loaded retention pacing: more cuts inside the first 10s without repeating photos back-to-back
-  const targetByDur = totalDur >= 18 ? 6 : totalDur >= 13 ? 5 : totalDur >= 9 ? 4 : 3;
+  // Front-loaded retention pacing: tighter early cuts inside 0–10s without breaking 6-photo or 20s parity
+  const canUnlockSeven =
+    totalDur >= 24 && (uniquePhotos.length >= 7 || (validBroll.length >= 2 && uniquePhotos.length >= 2));
+  const maxScenes = canUnlockSeven ? 7 : 6;
+  const targetByDur = canUnlockSeven ? 7 : totalDur >= 18 ? 6 : totalDur >= 13 ? 5 : totalDur >= 9 ? 4 : 3;
   let sceneCount =
-    uniquePhotos.length >= 6
-      ? Math.min(6, Math.max(targetByDur, Math.min(6, uniquePhotos.length)))
+    uniquePhotos.length >= maxScenes
+      ? Math.min(maxScenes, Math.max(targetByDur, Math.min(maxScenes, uniquePhotos.length)))
       : uniquePhotos.length >= 2
-        ? Math.min(6, targetByDur)
+        ? Math.min(maxScenes, targetByDur)
         : Math.min(3, targetByDur);
   if (validBroll.length > 0 && totalDur >= 13) {
-    sceneCount = Math.max(sceneCount, Math.min(6, Math.max(targetByDur, 2 + validBroll.length)));
+    sceneCount = Math.max(sceneCount, Math.min(maxScenes, Math.max(targetByDur, 2 + validBroll.length)));
   }
-  const hookDur = Number(Math.min(2.4, Math.max(2.0, totalDur * 0.1)).toFixed(2));
+  const hookDur = Number(Math.min(2.2, Math.max(2.0, totalDur * 0.095)).toFixed(2));
   const remaining = Math.max(1.4, totalDur - hookDur);
   const bodyCount = Math.max(1, sceneCount - 1);
   const weightsByBodyCount: Record<number, readonly number[]> = {
@@ -425,7 +428,8 @@ export function buildNewsReelProps(input: {
     2: [0.42, 0.58],
     3: [0.24, 0.34, 0.42],
     4: [0.18, 0.22, 0.28, 0.32],
-    5: [0.14, 0.16, 0.21, 0.23, 0.26],
+    5: [0.12, 0.14, 0.21, 0.25, 0.28],
+    6: [0.11, 0.13, 0.16, 0.18, 0.20, 0.22],
   };
   const bodyWeights =
     weightsByBodyCount[bodyCount] ||
