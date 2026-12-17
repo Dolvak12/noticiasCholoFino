@@ -754,11 +754,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag-story.jpg",
     "id": "2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T13:58:02.851Z",
-    "updatedAt": "2026-12-16T19:22:25.087Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T02:02:06.884Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-cuenca-implementa-nana-digital-para-simular-cambios-en-el-transito-y-transport",
@@ -1011,11 +1011,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos-story.jpg",
     "id": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T17:53:35.091Z",
-    "updatedAt": "2026-12-16T19:21:43.535Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T02:02:05.884Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026",
