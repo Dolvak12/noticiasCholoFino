@@ -582,11 +582,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-analisis-juridico-consecuencias-del-informe-de-la-onu-sobre-el-caso-sobornos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-analisis-juridico-consecuencias-del-informe-de-la-onu-sobre-el-caso-sobornos-story.jpg",
     "id": "2026-12-16-analisis-juridico-consecuencias-del-informe-de-la-onu-sobre-el-caso-sobornos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T12:47:33.573Z",
-    "updatedAt": "2026-12-16T19:22:24.806Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T00:50:59.622Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne",
@@ -609,11 +609,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne-story.jpg",
     "id": "2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T12:50:07.373Z",
-    "updatedAt": "2026-12-16T19:22:25.386Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T00:50:59.880Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
@@ -1664,6 +1664,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T00:50:42.378Z",
-    "updatedAt": "2026-12-17T00:50:42.378Z"
+    "updatedAt": "2026-12-17T00:51:40.379Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
