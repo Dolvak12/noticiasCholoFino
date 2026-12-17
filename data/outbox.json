@@ -701,11 +701,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-implementa-nana-digital-para-simular-cambios-en-el-transito-y-transport-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-implementa-nana-digital-para-simular-cambios-en-el-transito-y-transport-story.jpg",
     "id": "2026-12-16-cuenca-implementa-nana-digital-para-simular-cambios-en-el-transito-y-transport",
-    "status": "pending",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-16T14:02:33.095Z",
-    "updatedAt": "2026-12-16T19:22:25.588Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T02:14:43.489Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-coro-de-la-unidad-educativa-las-cumbres-comparte-repertorio-navideno",
@@ -1612,7 +1612,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T02:07:51.930Z",
-    "updatedAt": "2026-12-17T02:07:51.930Z"
+    "updatedAt": "2026-12-17T02:14:41.876Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
@@ -1639,7 +1640,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T02:10:48.921Z",
-    "updatedAt": "2026-12-17T02:10:48.921Z"
+    "updatedAt": "2026-12-17T02:14:42.890Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano",
@@ -1665,6 +1667,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T02:13:36.775Z",
-    "updatedAt": "2026-12-17T02:13:36.775Z"
+    "updatedAt": "2026-12-17T02:14:42.936Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
