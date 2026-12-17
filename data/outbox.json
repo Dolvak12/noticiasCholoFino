@@ -1639,7 +1639,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T03:08:23.697Z",
-    "updatedAt": "2026-12-17T03:08:23.697Z"
+    "updatedAt": "2026-12-17T03:16:29.292Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
@@ -1663,6 +1664,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T03:09:44.973Z",
-    "updatedAt": "2026-12-17T03:09:44.973Z"
+    "updatedAt": "2026-12-17T03:16:27.884Z",
+    "lastError": "fb-daily-cap-9/5"
   }
 ]
