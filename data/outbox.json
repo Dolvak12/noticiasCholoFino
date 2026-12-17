@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027/",
-    "mode": "photo",
-    "title": "Universitario de Perú oficializa la llegada de Carlos Gruezo para 2027",
-    "caption": "⚽ ¡Oficial! Carlos Gruezo vuela a Perú para reforzar a Universitario de Deportes. 🇵🇪 El mediocampista ecuatoriano firmó por las temporadas 2027 y 2028, buscando consolidarse en la Liga 1 y la Copa Libertadores. 🏆 Su experiencia mundialista será clave para el mediocampo crema. ¿Crees que Gruezo tendrá éxito en el fútbol peruano?",
-    "tags": [
-      "Carlos Gruezo",
-      "deportes",
-      "futbol",
-      "ecuador",
-      "Copa Libertadores"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Ecuador",
-    "sourceName": "StudioFútbol Ecuador / Diario Expreso / Diario Líbero / Diario OJO",
-    "priorityScore": 7,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027-story.jpg",
-    "id": "2026-12-16-universitario-de-peru-oficializa-la-llegada-de-carlos-gruezo-para-2027",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T04:23:04.702Z",
-    "updatedAt": "2026-12-16T16:28:58.778Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-avianca-sumara-82-vuelos-semanales-en-ecuador-y-abrira-ruta-a-santa-rosa/",
     "mode": "photo",
@@ -1669,5 +1641,30 @@
     "attempts": 0,
     "createdAt": "2026-12-17T05:21:21.694Z",
     "updatedAt": "2026-12-17T05:21:21.694Z"
+  },
+  {
+    "slug": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper/",
+    "mode": "photo",
+    "title": "IESS anuncia mejoras en hospitales de Pichincha y reducción de listas de espera",
+    "caption": "🏥 El IESS anunció mejoras clave para dos hospitales en Pichincha. 📉 Se busca reducir listas de espera de ecografías en Sangolquí desde 2027. 🚑 Se habilitará área de emergencias en el Centro Eloy Alfaro. ¿Cómo ha sido tu experiencia reciente en el sistema de salud?",
+    "tags": [
+      "iess",
+      "pichincha",
+      "salud"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 10,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper-story.jpg",
+    "id": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-17T07:37:14.719Z",
+    "updatedAt": "2026-12-17T07:37:14.719Z"
   }
 ]
