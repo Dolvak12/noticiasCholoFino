@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Judicial
 publishedAt: 2026-12-15T19:17:46.000Z
-updatedAt: 2026-12-17T18:11:45.261Z
+updatedAt: 2026-12-17T18:41:02.809Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/15/convocan-audiencia-formulacion-cargos-cristian-zamora/
@@ -68,3 +68,7 @@ La Fiscalía formalizó la formulación de cargos contra Cristian Zamora y solic
 ## Actualización · 13:11
 
 El 16 de diciembre concluyó la suspensión de seis meses de los derechos políticos del alcalde. Tras este periodo, Zamora anunció su renuncia al cargo alegando motivos de salud. (Fuente: [Diario Extra Ecuador](https://www.extra.ec/noticia/ecuador/cuenca-espera-cristian-zamora-vuelva-formalice-renuncia-alcaldia-171150.html))
+
+## Actualización · 13:41
+
+Cristian Zamora no presentó su renuncia al cargo este jueves 17 de diciembre de 2026, a pesar de haberlo anunciado previamente. El funcionario envió un documento a la Dirección de Talento Humano del Municipio de Cuenca cerca de las 09:50 solicitando la continuidad de Peñaloza. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/17/cristian-zamora-no-renuncio-cuenca/))

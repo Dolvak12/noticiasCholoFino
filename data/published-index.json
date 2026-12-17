@@ -3418,5 +3418,41 @@
     "publishedAt": "2026-12-17T14:16:57.000Z",
     "firstPublishedAt": "2026-12-17T18:14:13.580Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "199f7547f8d48b48",
+    "sourceUrl": "https://www.youtube.com/watch?v=85f9ZwjDK3o",
+    "slug": "2026-12-17-cuenca-coe-cantonal-establece-medidas-preventivas-ante-el-fenomeno-de-el-nino",
+    "normalizedTitle": "Cuenca: COE Cantonal establece medidas preventivas ante el Fenómeno de El Niño",
+    "publishedAt": "2026-12-17T17:39:35+00:00",
+    "firstPublishedAt": "2026-12-17T18:40:53.315Z",
+    "summary": "El Municipio de Cuenca, a través de la Dirección de Gestión de Riesgos, activó protocolos de respuesta ante la posible llegada del Fenómeno de El Niño."
+  },
+  {
+    "urlHash": "a297c954742a86ff",
+    "sourceUrl": "https://www.primicias.ec/politica/cristian-zamora-alcalde-cuenca-prision-preventiva-interpol-difusion-roja-enriquecimiento-ilicito-139686/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora: Fiscalía pide orden de prisión preventiva y difusión roja de Interpol",
+    "publishedAt": "2026-12-17T18:36:09.688Z",
+    "firstPublishedAt": "2026-12-17T18:40:53.400Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1158b80ed4e1879f",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/17/cristian-zamora-no-renuncio-cuenca/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora no renunció a la Alcaldía de Cuenca. Pide que siga Peñaloza",
+    "publishedAt": "2026-12-17T18:05:19.000Z",
+    "firstPublishedAt": "2026-12-17T18:41:02.816Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "53a5c1170a7a521c",
+    "sourceUrl": "https://eluniverso.com/politica/expedientes/fiscalia-solicita-prision-preventiva-y-difusion-roja-de-interpol-contra-cristian-zamora-alcalde-suspendido-de-cuenca-nota/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía solicita prisión preventiva y difusión roja de Interpol contra Cristian Zamora, alcalde suspendido de Cuenca",
+    "publishedAt": "2026-12-17T15:50:43.000Z",
+    "firstPublishedAt": "2026-12-17T18:43:16.086Z",
+    "isUpdate": true
   }
 ]
