@@ -637,11 +637,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca-story.jpg",
     "id": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T13:25:01.716Z",
-    "updatedAt": "2026-12-16T19:22:24.695Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T01:31:46.315Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev",
@@ -665,11 +665,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev-story.jpg",
     "id": "2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T13:28:08.692Z",
-    "updatedAt": "2026-12-16T19:22:25.273Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T01:31:46.679Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-equipo-tecnico-queda-atrapado-en-el-sector-tres-marias-de-la-parroquia-molletu",
@@ -693,11 +693,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-equipo-tecnico-queda-atrapado-en-el-sector-tres-marias-de-la-parroquia-molletu-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-equipo-tecnico-queda-atrapado-en-el-sector-tres-marias-de-la-parroquia-molletu-story.jpg",
     "id": "2026-12-16-equipo-tecnico-queda-atrapado-en-el-sector-tres-marias-de-la-parroquia-molletu",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T13:29:48.588Z",
-    "updatedAt": "2026-12-16T19:22:25.185Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T01:31:46.679Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac",
