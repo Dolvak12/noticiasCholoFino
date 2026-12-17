@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  DEFAULT_CURATED_DAILY_ARTICLES,
+  computeHourlyPacedDailyCap,
+  countPublishedTodayInIndex,
   evaluatePublicationPolicy,
   type PublishedIndexLike,
   type PublicationPolicyResult,
@@ -75,6 +78,9 @@ export async function enforcePipelinePublicationPolicy(input: {
   rewrittenPayload?: unknown;
   dryRun?: boolean;
   publishedThisRun?: number;
+  isBreakingOrCritical?: boolean;
+  useHourlyPacing?: boolean;
+  now?: Date;
 }): Promise<PublicationPolicyResult> {
   const indexEntries = loadPublishedIndexEntries(input.repoRoot);
   const effectiveEntries =
@@ -87,19 +93,51 @@ export async function enforcePipelinePublicationPolicy(input: {
         ]
       : indexEntries;
 
-  const rawMaxDaily = (process.env.MAX_DAILY_ARTICLES ?? '0').trim();
-  const maxDailyArticles =
-    !rawMaxDaily || rawMaxDaily === '0'
+  const rawMaxDaily = (
+    process.env.MAX_DAILY_ARTICLES ?? String(DEFAULT_CURATED_DAILY_ARTICLES)
+  ).trim();
+  const baseMaxDaily =
+    rawMaxDaily === '0'
       ? 0
-      : Math.max(1, Number.parseInt(rawMaxDaily, 10) || 0);
+      : Math.max(
+          1,
+          Number.parseInt(rawMaxDaily || String(DEFAULT_CURATED_DAILY_ARTICLES), 10) ||
+            DEFAULT_CURATED_DAILY_ARTICLES
+        );
+
+  const hourlyPacingActive =
+    baseMaxDaily > 0 &&
+    !input.dryRun &&
+    process.env.FORCE_DAILY_LIMIT !== 'true' &&
+    process.env.DISABLE_HOURLY_PACING !== 'true' &&
+    (Boolean(input.useHourlyPacing) || process.env.ENABLE_HOURLY_PACING === 'true');
+
+  let effectiveMaxDaily = baseMaxDaily;
+  if (hourlyPacingActive) {
+    effectiveMaxDaily = computeHourlyPacedDailyCap({
+      baseDailyMax: baseMaxDaily,
+      now: input.now,
+      isBreakingOrCritical: input.isBreakingOrCritical,
+      allowNightRoutine: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
+    });
+    if (effectiveMaxDaily < 0) {
+      return {
+        allowed: false,
+        reason: 'daily_limit_reached',
+        publishedToday: countPublishedTodayInIndex(effectiveEntries, input.now),
+        maxDaily: baseMaxDaily,
+      };
+    }
+  }
 
   const policy = evaluatePublicationPolicy({
     title: input.title,
     summary: input.summary,
     indexEntries: effectiveEntries,
-    maxDailyArticles,
+    maxDailyArticles: effectiveMaxDaily,
     allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH !== 'false',
     forceDailyLimit: Boolean(input.dryRun) || process.env.FORCE_DAILY_LIMIT === 'true',
+    now: input.now,
   });
 
   if (!policy.allowed && policy.reason === 'crime_review_required' && !input.dryRun) {

@@ -55,18 +55,20 @@ describe('PR #64 — Canales YouTube competidores de Cuenca y publicación web 2
     );
   });
 
-  it('worker-loop.sh activa web 24/7 sin tope diario, lotes de 3, y mantiene pausa nocturna solo en Facebook', () => {
+  it('worker-loop.sh activa cuota curada de 14/día con escalonamiento horario, lotes de 2 y solo urgencias en madrugada', () => {
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-0'));
-    assert.ok(loopSrc.includes('WEB_MAX_ARTICLES_PER_CYCLE:-3'));
+    assert.ok(loopSrc.includes('MAX_DAILY_ARTICLES:-14'));
+    assert.ok(loopSrc.includes('WEB_MAX_ARTICLES_PER_CYCLE:-2'));
     assert.ok(loopSrc.includes('WEB_DAY_INTERVAL_SECONDS:-2400'));
+    assert.ok(loopSrc.includes('ENABLE_HOURLY_PACING'));
 
     const nightStart = loopSrc.indexOf('if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then');
     const nightEnd = loopSrc.indexOf('\n  fi\n\n  CYCLE_COUNT=', nightStart);
     assert.ok(nightStart > 0 && nightEnd > nightStart);
     const nightBlock = loopSrc.slice(nightStart, nightEnd);
 
-    assert.ok(nightBlock.includes('npm run pipeline:run'), 'El bloque nocturno debe seguir publicando en la web 24/7');
+    assert.ok(nightBlock.includes('npm run pipeline:run'), 'El bloque nocturno debe permitir evaluar urgencias nocturnas');
+    assert.ok(nightBlock.includes('ENABLE_HOURLY_PACING="true"'), 'El bloque nocturno debe activar pausa de relleno');
     assert.equal(
       nightBlock.includes('flush-outbox'),
       false,

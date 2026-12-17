@@ -52,10 +52,56 @@ export function isCrimeOrPoliceNews(title: string, summary = ''): boolean {
 /**
  * Returns the calendar date (YYYY-MM-DD) in America/Guayaquil timezone.
  */
+export const DEFAULT_CURATED_DAILY_ARTICLES = 14;
+export const BREAKING_DAILY_OVERFLOW_MAX = 3;
+
 export function getEcuadorDateKey(date: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Guayaquil',
   }).format(date);
+}
+
+export function getEcuadorHour(date: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Guayaquil',
+    hour: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+  return (Number.parseInt(parts.find((p) => p.type === 'hour')?.value || '', 10) || 0) % 24;
+}
+
+/**
+ * Distributes `baseDailyMax` smoothly across daytime hours in Ecuador (06:00-23:00 ECT),
+ * holds routine filler overnight (`-1` between 00:00 and 05:59 ECT unless enabled),
+ * and grants breaking/critical Cuenca stories overflow capacity immediately.
+ */
+export function computeHourlyPacedDailyCap(input: {
+  baseDailyMax: number;
+  now?: Date;
+  isBreakingOrCritical?: boolean;
+  allowNightRoutine?: boolean;
+  breakingOverflowMax?: number;
+}): number {
+  if (input.baseDailyMax <= 0) return 0;
+  const overflow = Math.max(0, input.breakingOverflowMax ?? BREAKING_DAILY_OVERFLOW_MAX);
+  const hourEc = getEcuadorHour(input.now ?? new Date());
+
+  if (hourEc < 6) {
+    if (input.isBreakingOrCritical) {
+      return Math.min(input.baseDailyMax + overflow, Math.max(1, overflow));
+    }
+    if (!input.allowNightRoutine) {
+      return -1;
+    }
+    return Math.min(input.baseDailyMax, 2);
+  }
+
+  if (input.isBreakingOrCritical) {
+    return input.baseDailyMax + overflow;
+  }
+
+  const progress = Math.min(1, Math.max(0, (hourEc - 5) / 17));
+  return Math.min(input.baseDailyMax, Math.max(2, Math.ceil(progress * input.baseDailyMax)));
 }
 
 /**

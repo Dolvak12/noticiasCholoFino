@@ -4,7 +4,9 @@ import {
   isBureaucraticBoilerplate,
   isCuencaAzuayOrHighImpact,
   isEcuadorRelevant,
+  isForeignCuencaSpainStory,
   isHighImpactNational,
+  isNonNewsUtilityPage,
   isOtherCityMunicipalStory,
   isPromotionalAdvertorial,
   scoreCuencaAzuayRelevance,
@@ -16,7 +18,9 @@ export {
   isBureaucraticBoilerplate,
   isCuencaAzuayOrHighImpact,
   isEcuadorRelevant,
+  isForeignCuencaSpainStory,
   isHighImpactNational,
+  isNonNewsUtilityPage,
   isOtherCityMunicipalStory,
   isPromotionalAdvertorial,
   scoreCuencaAzuayRelevance,
@@ -68,6 +72,14 @@ export function evaluateEditorialGuard(
 
   if (isPromotionalAdvertorial(article.title, article.summary)) {
     return { approved: false, reason: 'Publinota o campaña comercial descartada' };
+  }
+
+  if (isForeignCuencaSpainStory(article.title, article.summary)) {
+    return { approved: false, reason: 'Falso positivo geográfico de Cuenca (España) descartado' };
+  }
+
+  if (isNonNewsUtilityPage(article.title, article.summary)) {
+    return { approved: false, reason: 'Directorio, pronóstico estático o anuncio radial descartado' };
   }
 
   if (

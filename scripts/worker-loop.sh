@@ -25,6 +25,13 @@ if [ -z "${FB_VIOLENCE_MIN_GAP_MINUTES:-}" ]; then
   export FB_VIOLENCE_MIN_GAP_MINUTES="5"
 fi
 
+# Migrar en caliente tope diario ilimitado previo (0 -> 14 notas curadas/día con escalonamiento horario)
+# sin recrear el contenedor en Oracle; respeta overrides explícitos distintos o ALLOW_UNLIMITED_DAILY_ARTICLES=true.
+if [ "${ALLOW_UNLIMITED_DAILY_ARTICLES:-false}" != "true" ] && { [ "${MAX_DAILY_ARTICLES:-}" = "0" ] || [ -z "${MAX_DAILY_ARTICLES:-}" ]; }; then
+  export MAX_DAILY_ARTICLES="14"
+fi
+export ENABLE_HOURLY_PACING="${ENABLE_HOURLY_PACING:-true}"
+
 # Autocorrección de edge-tts (>=7.4.2) si el contenedor aún corre sobre una imagen previa
 if command -v python3 >/dev/null 2>&1; then
   if ! python3 -c "import sys; from importlib.metadata import version; v = tuple(int(x) for x in version('edge-tts').split('.')[:3]); sys.exit(0 if v >= (7, 4, 2) else 1)" 2>/dev/null; then
@@ -191,8 +198,8 @@ while true; do
 
   if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then
     CYCLE_COUNT=$((CYCLE_COUNT + 1))
-    echo "[$(date -Iseconds)] === Nivel 1 (Modo Nocturno Web 24/7) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-2}" || echo "WARN: pipeline:run nocturno devolvio error"
+    echo "[$(date -Iseconds)] === Nivel 1 (Modo Nocturno · Solo Urgencias) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
+    MAX_DAILY_ARTICLES="${MAX_DAILY_ARTICLES:-14}" ENABLE_HOURLY_PACING="true" DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-1}" || echo "WARN: pipeline:run nocturno devolvio error"
     npm run validate || echo "WARN: validate nocturno devolvio error"
     mkdir -p apps/web/public/audio/news
     for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/editorial-queue.json data/people-bank.json; do
@@ -215,10 +222,12 @@ while true; do
   CYCLE_COUNT=$((CYCLE_COUNT + 1))
   echo "[$(date -Iseconds)] === Nivel 1 (Docker Worker) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
 
-  MAX_DAILY="${MAX_DAILY_ARTICLES:-0}"
+  MAX_DAILY="${MAX_DAILY_ARTICLES:-14}"
+  export MAX_DAILY_ARTICLES="$MAX_DAILY"
+  export ENABLE_HOURLY_PACING="${ENABLE_HOURLY_PACING:-true}"
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
-  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(0,Math.floor((Math.max(0,Math.min(16,h-6))/16)*m))):0)" 2>/dev/null || echo 0)
-  RUN_LIMIT="${WEB_MAX_ARTICLES_PER_CYCLE:-3}"
+  PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(2,Math.ceil((Math.max(0,Math.min(17,h-5))/17)*m))):0)" 2>/dev/null || echo 0)
+  RUN_LIMIT="${WEB_MAX_ARTICLES_PER_CYCLE:-2}"
 
   # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
   VIDEO_PUBLISHED_THIS_CYCLE=0
