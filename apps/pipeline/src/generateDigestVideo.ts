@@ -114,11 +114,95 @@ interface DigestState {
 }
 
 const DIGEST_INTRO_PHRASES = [
-  'Cuenca en sesenta segundos, las tres claves del día.',
-  'Resumen nocturno del Austro en sesenta segundos.',
-  'Lo que marcó la jornada hoy en Cuenca y Azuay.',
-  'Tres hechos clave hoy en Cuenca. Arrancamos.',
+  'Cuenca en treinta segundos.',
+  'Tres claves hoy en Cuenca.',
+  'Lo clave hoy en Cuenca.',
+  'Cuenca hoy en treinta segundos.',
 ] as const;
+
+const DANGLING_CONNECTORS = new Set([
+  'de',
+  'del',
+  'en',
+  'y',
+  'e',
+  'o',
+  'para',
+  'por',
+  'con',
+  'que',
+  'a',
+  'el',
+  'la',
+  'los',
+  'las',
+  'un',
+  'una',
+  'ante',
+  'tras',
+  'sobre',
+]);
+
+function truncateHeadline(text: string, maxChars: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  const sliced = clean.slice(0, Math.max(12, maxChars - 1)).replace(/\s+\S*$/, '').trim();
+  return sliced || clean.slice(0, maxChars).trim();
+}
+
+export function compactDigestLine(article: Pick<ArticleFrontmatter, 'title' | 'summary'>, maxWords = 15): string {
+  const source = String(article.title || article.summary || '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[⚡🚨🚔🚧🌧️💧⚡🏛️💰⚽🎭🌙🔹•\-–—]+\s*/gu, '')
+    .trim();
+  if (!source) return 'Actualización relevante en Cuenca.';
+  const words = source.split(/\s+/).filter(Boolean);
+  const clipped = words.length > maxWords ? words.slice(0, maxWords) : [...words];
+  while (clipped.length > 5 && DANGLING_CONNECTORS.has(clipped[clipped.length - 1]!.toLowerCase().replace(/[.,:;!?]+$/g, ''))) {
+    clipped.pop();
+  }
+  const sentence = clipped.join(' ').replace(/[.,:;!?]+$/g, '').trim();
+  return `${sentence}.`;
+}
+
+export function buildExpressDigestScript(
+  top3: ReadonlyArray<Pick<ArticleFrontmatter, 'title' | 'summary'>>,
+  dateStr: string
+): string[] {
+  const a1 = top3[0] ?? { title: 'Actualidad en Cuenca', summary: '' };
+  const a2 = top3[1] ?? { title: 'Cobertura en Azuay', summary: '' };
+  const a3 = top3[2] ?? { title: 'Agenda ciudadana en Cuenca', summary: '' };
+  return [
+    `${pickDigestIntroPhrase(dateStr)} Uno: ${compactDigestLine(a1)}`,
+    `Dos: ${compactDigestLine(a2)}`,
+    `Tres: ${compactDigestLine(a3)}`,
+    '¿Cuál te afecta más hoy? Comenta y lee todo en cholofino.com.',
+  ];
+}
+
+export function buildExpressDigestHeadline(
+  top3: ReadonlyArray<Pick<ArticleFrontmatter, 'title'>>
+): string {
+  const lead = truncateHeadline(top3[0]?.title || 'Lo clave de Cuenca hoy', 68);
+  return `⚡ ${lead} · Cuenca en 30s`;
+}
+
+export function buildExpressDigestDescription(
+  top3: ReadonlyArray<Pick<ArticleFrontmatter, 'title'>>
+): string {
+  const t1 = top3[0]?.title || 'Actualidad en Cuenca';
+  const t2 = top3[1]?.title || 'Movilidad y servicios en Cuenca';
+  const t3 = top3[2]?.title || 'Panorama del Austro';
+  return [
+    `⚡ ${t1}`,
+    '',
+    `1️⃣ ${t1}`,
+    `2️⃣ ${t2}`,
+    `3️⃣ ${t3}`,
+    '',
+    '👇 ¿Cuál de estas noticias te afecta más hoy en Cuenca? Reporta o mira el mapa vecinal en cholofino.com/denuncias',
+  ].join('\n');
+}
 
 /**
  * Selects a varied spoken opening phrase deterministically for the daily digest by date string.
@@ -168,7 +252,10 @@ async function hasDigestPublishedOnFacebookToday(todayEc: string): Promise<boole
     return (
       /Las 3 noticias clave de Cuenca/i.test(raw) ||
       /Cuenca en 60 segundos/i.test(raw) ||
-      /#CuencaEn60s\b/i.test(raw)
+      /Cuenca en 30\s*s\b/i.test(raw) ||
+      /Cuenca en 30 segundos/i.test(raw) ||
+      /Resumen diario de Cholofino/i.test(raw) ||
+      /#CuencaEn(?:60|30)s\b/i.test(raw)
     );
   };
 
@@ -330,14 +417,9 @@ async function main() {
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  console.log(`Compilando "Cuenca en 60 segundos" Viral v2 con ${top3.length} notas recientes...`);
+  console.log(`Compilando "Cuenca en 30 segundos" Express con ${top3.length} notas recientes...`);
 
-  const texts = [
-    `${pickDigestIntroPhrase(todayStr)} Uno: ${top3[0].title}. ${firstSentence(top3[0].summary)}`,
-    `Dos: ${top3[1].title}. ${firstSentence(top3[1].summary)}`,
-    `Tres: ${top3[2].title}. ${firstSentence(top3[2].summary)}`,
-    'Para más noticias, visita nuestra página web cholofino.com.',
-  ];
+  const texts = buildExpressDigestScript(top3, todayStr);
 
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
   const clipFiles: string[] = [];
@@ -729,7 +811,7 @@ async function main() {
                       color: '#FBBF24',
                       letterSpacing: '0.14em',
                     },
-                    children: 'CUENCA EN 60 SEGUNDOS',
+                    children: 'CUENCA EN 30 SEGUNDOS',
                   },
                 },
                 ...(activeSponsor
@@ -782,8 +864,10 @@ async function main() {
   const coverFlashName = 'cover_flash.png';
   await renderSafeZoneCoverOverlayPng({
     outPath: resolve(workDir, coverFlashName),
-    coverTitle: 'CUENCA EN 60 SEGUNDOS',
-    tagText: 'RESUMEN DIARIO · 3 CLAVES',
+    coverTitle: cleanSatoriText(
+      compactDigestLine(top3[0], 8).replace(/\.$/, '').toUpperCase().slice(0, 44)
+    ),
+    tagText: 'CUENCA EN 30 SEGUNDOS · 3 CLAVES',
     tpl,
     fonts,
   });
@@ -810,16 +894,10 @@ async function main() {
     try {
       const fbRes = await publishVideoToFacebookPage({
         videoPath: outMp4Path,
-        title: `Cuenca en 60 segundos · Resumen diario (${todayStr})`,
-        description: [
-          '🌙 Las 3 noticias clave de Cuenca y Ecuador hoy:',
-          `1️⃣ ${top3[0].title}`,
-          `2️⃣ ${top3[1].title}`,
-          `3️⃣ ${top3[2].title}`,
-          '📰 Resumen diario de Cholofino Noticias Cuenca.',
-        ].join('\n'),
+        title: buildExpressDigestHeadline(top3),
+        description: buildExpressDigestDescription(top3),
         articleUrl: `${(process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '')}/resumen-diario/`,
-        tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
+        tags: ['CuencaEn30s', 'Cuenca', 'Azuay', 'Ecuador'],
         dryRun: false,
       });
       if (fbRes.published) {

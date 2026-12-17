@@ -211,3 +211,122 @@ export function haversineMeters(
     Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sin2 * sin2;
   return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
 }
+
+export interface ContextualDenunciaPrompt {
+  categoryId: ReportCategoryId;
+  href: string;
+  badge: string;
+  headline: string;
+  description: string;
+  ctaLabel: string;
+}
+
+function normalizePromptText(value: string): string {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function resolveContextualDenunciaPrompt(input: {
+  title?: string;
+  category?: string;
+  tags?: readonly string[];
+  zone?: string;
+}): ContextualDenunciaPrompt {
+  const text = normalizePromptText(
+    `${input.title || ''} ${input.category || ''} ${(input.tags || []).join(' ')} ${input.zone || ''}`
+  );
+
+  if (
+    /\b(transito|movilidad|emov|choque\w*|siniestro\w*|accidente\w*|cierre\s+vial|cierres?\s+de\s+via|molleturo|bus\w*|tranvia|semaforo\w*|hueco\w*|bache\w*|carretera|via\s+cuenca|ordonez\s+lasso|autopista)\b/.test(
+      text
+    )
+  ) {
+    return {
+      categoryId: 'transito_vias',
+      href: '/denuncias/?cat=transito_vias',
+      badge: 'Tránsito y vías en Cuenca',
+      headline: '¿Hay choque, cierre o bache crítico en esta ruta?',
+      description:
+        'Revisa alertas viales activas o avisa al instante sobre tráfico, vías dañadas y controles en Cuenca.',
+      ctaLabel: 'Ver o reportar en Vías Cuenca',
+    };
+  }
+
+  if (
+    /\b(robo|robos|asalto\w*|arranch\w*|estafa\w*|delincuenc\w*|inseguridad|policia|sicariat\w*|detenid\w*|aprehendid\w*|operativo\w*|balacera|ladron\w*|extorsion\w*)\b/.test(
+      text
+    )
+  ) {
+    return {
+      categoryId: 'robo_asalto',
+      href: '/denuncias/?cat=robo_asalto',
+      badge: 'Seguridad ciudadana · Cuenca',
+      headline: '¿Pasó algo parecido en tu sector de Cuenca?',
+      description:
+        'Consulta reportes verificados de robos o alertas de seguridad y suma tu aviso ciudadano en el mapa.',
+      ctaLabel: 'Ver alertas de Robo y Asalto',
+    };
+  }
+
+  if (
+    /\b(etapa|agua\s+potable|fuga\s+de\s+agua|centrosur|emac|basura|desechos|reciclaj\w*|planilla\w*|alcantarillado|apagon\w*|alumbrado|corte\s+(?:de\s+)?(?:agua|luz|energia|electric\w*))\b/.test(
+      text
+    )
+  ) {
+    return {
+      categoryId: 'servicios_basicos',
+      href: '/denuncias/?cat=servicios_basicos',
+      badge: 'Agua, luz y basura · Cuenca',
+      headline: '¿Te afecta un corte de agua, luz o falla de servicio?',
+      description:
+        'Comparte fugas de ETAPA, cortes de Centrosur, cobros en planillas o acumulación de basura en tu barrio.',
+      ctaLabel: 'Reportar falla de Servicios',
+    };
+  }
+
+  if (
+    /\b(lluvia\w*|inundacion\w*|desbord\w*|crecida\w*|rio\s+tomebamba|tomebamba|yanuncay|machangara|deslizamiento\w*|derrumbe\w*|aluvion\w*|clima|emergencia\s+climatic\w*|alcantarilla\w*\s+tapada\w*)\b/.test(
+      text
+    )
+  ) {
+    return {
+      categoryId: 'emergencia_clima',
+      href: '/denuncias/?cat=emergencia_clima',
+      badge: 'Ríos y clima en Cuenca',
+      headline: '¿Subió el río o se tapó una alcantarilla en tu zona?',
+      description:
+        'Revisa puntos con lluvias fuertes, deslizamientos o crecidas en Cuenca y envía evidencia desde tu barrio.',
+      ctaLabel: 'Ver alertas de Ríos y Clima',
+    };
+  }
+
+  if (
+    /\b(barrio\w*|luminaria\w*|ruido|patrullaje|parroquia\w*|vecinos?|vecinal\w*|quingeo|ricaurte|sayausi|sinincay|ba[ñn]os|turi|totoracocha|el\s+vergel)\b/.test(
+      text
+    )
+  ) {
+    return {
+      categoryId: 'seguridad_barrio',
+      href: '/denuncias/?cat=seguridad_barrio',
+      badge: 'Alerta barrial · Cuenca',
+      headline: '¿Pasa esto en tu barrio o parroquia?',
+      description:
+        'Reporta luminarias dañadas, ruido o situaciones vecinales y confirma los avisos de tu sector en Cuenca.',
+      ctaLabel: 'Abrir Alerta Barrial Cuenca',
+    };
+  }
+
+  return {
+    categoryId: 'otro',
+    href: '/denuncias/',
+    badge: 'Alertas de Cuenca y Reportes Ciudadanos',
+    headline: '¿Pasa esto en tu barrio? Mira o reporta en el Mapa de Alertas de Cuenca',
+    description:
+      'Aviso rápido de vías en Molleturo y Azuay, cortes de ETAPA o Centrosur, o envíanos un reporte desde tu barrio.',
+    ctaLabel: 'Reportar en Denuncias Cuenca',
+  };
+}

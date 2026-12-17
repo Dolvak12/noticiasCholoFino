@@ -29,7 +29,7 @@ import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { analyzeImagePixelsLocally } from './imageQuality.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
 import {
-  pickCuencaBankReferencePhoto,
+  pickCuencaBankReferencePhotos,
   selectCuencaBankPhotos,
   selectHighConfidenceRealCuencaCover,
 } from './cuencaPhotoBank.js';
@@ -838,6 +838,7 @@ export async function resolveVisualsForArticle(input: {
   repoRoot: string;
   dryRun?: boolean;
   needMultiSceneImages?: boolean;
+  isBreaking?: boolean;
 }): Promise<ResolvedVisuals> {
   const outNewsDir = resolve(input.webPublicDir, 'images/news');
   const tempVisualDir = resolve(input.repoRoot, 'apps/pipeline/out/tmp-visuals');
@@ -1203,7 +1204,8 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  let cuencaRef: ReturnType<typeof pickCuencaBankReferencePhoto> = null;
+  let cuencaRef: ReturnType<typeof pickCuencaBankReferencePhotos>[number] | null = null;
+  let cuencaRefPaths: string[] = [];
 
   if (!strictMapOnlySafeMode) {
   // 2.4 Rotación editorial hacia foto real verificada de cuenca-bank tras portadas IA consecutivas
@@ -1236,8 +1238,8 @@ export async function resolveVisualsForArticle(input: {
     }
   }
 
-  cuencaRef = !safeIncidentMode
-    ? pickCuencaBankReferencePhoto({
+  const cuencaRefs = !safeIncidentMode
+    ? pickCuencaBankReferencePhotos({
         title: input.title,
         summary: input.summary,
         category: input.category,
@@ -1247,8 +1249,13 @@ export async function resolveVisualsForArticle(input: {
         excludeKeys: usedSet,
         articleLat: mapLat,
         articleLon: mapLon,
+        maxRefs: 2,
       })
-    : null;
+    : [];
+  cuencaRef = cuencaRefs[0] ?? null;
+  cuencaRefPaths = cuencaRefs.map((r) => r.filePath);
+  const featuredTier: 'standard' | 'featured' =
+    input.isBreaking || /\b(cuenca|azuay)\b/i.test(input.zone || '') ? 'featured' : 'standard';
 
   // 2.5 Ilustración editorial IA a medida para portada principal (prioritaria antes que fotos estáticas de relleno en banco local)
   if (!safeIncidentMode && !hasRealPrimary) {
@@ -1261,11 +1268,14 @@ export async function resolveVisualsForArticle(input: {
       zone: input.zone,
       locationLabel,
       sourceName: input.sourceName,
+      repoRoot: input.repoRoot,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'primary',
       referenceImagePath: cuencaRef?.filePath,
+      referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      tier: featuredTier,
     });
     if (aiRes.ok) {
       primaryPhotoPath = targetCover;
@@ -1290,12 +1300,15 @@ export async function resolveVisualsForArticle(input: {
       zone: input.zone,
       locationLabel,
       sourceName: input.sourceName,
+      repoRoot: input.repoRoot,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
       relaxedQa: true,
       referenceImagePath: cuencaRef?.filePath,
+      referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      tier: 'standard',
     });
     if (aiPrimaryRetry.ok) {
       primaryPhotoPath = targetCover;
@@ -1376,12 +1389,15 @@ export async function resolveVisualsForArticle(input: {
       zone: input.zone,
       locationLabel,
       sourceName: input.sourceName,
+      repoRoot: input.repoRoot,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
       aspectRatio: '9:16',
       referenceImagePath: cuencaRef?.filePath,
+      referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      tier: 'standard',
     });
     if (aiSec.ok) {
       secondaryPhotoPath = secTempPath;
@@ -1404,12 +1420,15 @@ export async function resolveVisualsForArticle(input: {
       zone: input.zone,
       locationLabel,
       sourceName: input.sourceName,
+      repoRoot: input.repoRoot,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'tertiary',
       aspectRatio: '9:16',
       referenceImagePath: cuencaRef?.filePath,
+      referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      tier: 'standard',
     });
     if (aiTert.ok) {
       tertiaryPhotoPath = tertTempPath;
@@ -1633,12 +1652,15 @@ export async function resolveVisualsForArticle(input: {
       zone: input.zone,
       locationLabel,
       sourceName: input.sourceName,
+      repoRoot: input.repoRoot,
       existingDHashes: existingCoverIndex.dhashes,
       variantAngle: 'secondary',
       relaxedQa: true,
       referenceImagePath: cuencaRef?.filePath,
+      referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      tier: 'standard',
     });
     if (aiRescue.ok) {
       primaryPhotoPath = targetCover;

@@ -782,7 +782,12 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           </div>
         </section>
 
-        <CuencaAlertsBar />
+        <CuencaAlertsBar
+          title={article.title}
+          category={article.category}
+          tags={article.tags}
+          zone={article.zone}
+        />
 
         <!-- Comunidad Cholofino: cierre de marca con logo + Facebook, Messenger e Instagram en paralaje horizontal -->
         <section

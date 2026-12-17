@@ -36,7 +36,7 @@ describe('PR #76 · Modernización visual del portal, Hero eager, Header limpio 
     const enVivoSrc = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/envivo/index.astro'), 'utf-8');
     const slugSrc = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/noticias/[slug].astro'), 'utf-8');
 
-    assert.ok(alertsSrc.includes('href="/denuncias/"'));
+    assert.ok(alertsSrc.includes('resolveContextualDenunciaPrompt') && alertsSrc.includes('href={ctx.href}'));
     assert.ok(footerSrc.includes('href="/denuncias/"'));
     assert.ok(cuencaHoySrc.includes('href="/denuncias/"'));
     assert.ok(enVivoSrc.includes('Boolean(a.nativeVideoUrl || a.facebookVideoUrl)'));

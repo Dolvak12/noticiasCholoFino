@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
@@ -346,42 +346,145 @@ async function extractCloudflareImageBuffer(res: Response): Promise<Buffer | nul
   return b64 ? Buffer.from(b64, 'base64') : null;
 }
 
+export type CloudflareFlux2Model =
+  | '@cf/black-forest-labs/flux-2-klein-9b'
+  | '@cf/black-forest-labs/flux-2-klein-4b';
+
+const DEFAULT_CF_FLUX2_9B_DAILY_MAX = 3;
+
+function toEcuadorDateStr(date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Guayaquil',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+}
+
+export function getFlux29bDailyMax(): number {
+  const raw = process.env.CF_FLUX2_9B_DAILY_MAX?.trim();
+  if (!raw) return DEFAULT_CF_FLUX2_9B_DAILY_MAX;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed)) return DEFAULT_CF_FLUX2_9B_DAILY_MAX;
+  return Math.max(0, Math.min(10, parsed));
+}
+
+export function resolveCloudflareFlux2Model(input: {
+  tier?: 'standard' | 'featured';
+  variantAngle?: AiVariantAngle;
+  usedToday: number;
+  dailyMax: number;
+}): CloudflareFlux2Model {
+  if (
+    input.tier === 'featured' &&
+    (input.variantAngle ?? 'primary') === 'primary' &&
+    input.usedToday < input.dailyMax
+  ) {
+    return '@cf/black-forest-labs/flux-2-klein-9b';
+  }
+  return '@cf/black-forest-labs/flux-2-klein-4b';
+}
+
+function getFlux29bBudgetPath(repoRoot?: string): string {
+  return resolve(repoRoot || process.cwd(), 'apps/pipeline/out/cache/cf-flux9b-budget.json');
+}
+
+export function loadFlux29bUsedToday(
+  repoRoot?: string,
+  dateStr = toEcuadorDateStr()
+): number {
+  try {
+    const budgetPath = getFlux29bBudgetPath(repoRoot);
+    if (!existsSync(budgetPath)) return 0;
+    const parsed = JSON.parse(readFileSync(budgetPath, 'utf-8')) as Record<string, unknown>;
+    const count = parsed?.[dateStr];
+    return typeof count === 'number' && Number.isFinite(count) ? Math.max(0, count) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function recordFlux29bUse(
+  repoRoot?: string,
+  dateStr = toEcuadorDateStr()
+): number {
+  const budgetPath = getFlux29bBudgetPath(repoRoot);
+  const nextCount = loadFlux29bUsedToday(repoRoot, dateStr) + 1;
+  try {
+    const dir = dirname(budgetPath);
+    if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+    writeFileSync(budgetPath, JSON.stringify({ [dateStr]: nextCount }, null, 2), 'utf-8');
+  } catch {
+    // Non-fatal cache write failure
+  }
+  return nextCount;
+}
+
 async function tryCloudflareFlux2Reference(
   prompt: string,
-  referenceImagePath: string,
+  referenceImagePaths: string | string[],
   aspectRatio: AiAspectRatio = '16:9',
-  relightToDaytime = false
+  relightToDaytime = false,
+  model: CloudflareFlux2Model = '@cf/black-forest-labs/flux-2-klein-4b'
 ): Promise<Buffer | null> {
-  if (isImageProviderCooled('cloudflare-flux-2')) return null;
+  const is9b = model === '@cf/black-forest-labs/flux-2-klein-9b';
+  const cooldownKeys = is9b
+    ? ['cloudflare-flux-2-9b']
+    : ['cloudflare-flux-2', 'cloudflare-flux'];
+  if (isImageProviderCooled(cooldownKeys[0]!)) return null;
+
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
-  if (!accountId || !apiToken || !existsSync(referenceImagePath)) return null;
+  const rawPaths = Array.isArray(referenceImagePaths)
+    ? referenceImagePaths
+    : [referenceImagePaths];
+  const validPaths = Array.from(
+    new Set(rawPaths.map((p) => String(p || '').trim()).filter((p) => p && existsSync(p)))
+  ).slice(0, 2);
+  if (!accountId || !apiToken || validPaths.length === 0) return null;
 
-  let refJpeg: Buffer;
-  try {
-    const rawRef = readFileSync(referenceImagePath);
-    const refWidth = aspectRatio === '9:16' ? 288 : 512;
-    const refHeight = aspectRatio === '9:16' ? 512 : 288;
-    // Keep input_image_0 within a single 512px tile (~5.37 neurons) while preserving aspect framing
-    refJpeg = await sharp(rawRef)
-      .resize(refWidth, refHeight, { fit: 'cover', position: 'centre' })
-      .jpeg({ quality: 84 })
-      .toBuffer();
-  } catch {
-    return null;
+  const refJpegs: Buffer[] = [];
+  const refWidth = aspectRatio === '9:16' ? 288 : 512;
+  const refHeight = aspectRatio === '9:16' ? 512 : 288;
+  for (const refPath of validPaths) {
+    try {
+      const rawRef = readFileSync(refPath);
+      // Keep each input_image within a single 512px tile while preserving aspect framing
+      const buf = await sharp(rawRef)
+        .resize(refWidth, refHeight, { fit: 'cover', position: 'centre' })
+        .jpeg({ quality: 84 })
+        .toBuffer();
+      refJpegs.push(buf);
+    } catch {
+      // Skip unreadable ref and continue if another ref exists
+    }
   }
+  if (refJpegs.length === 0) return null;
 
   const outWidth = aspectRatio === '9:16' ? 576 : 1024;
   const outHeight = aspectRatio === '9:16' ? 1024 : 576;
-  const refPrompt = relightToDaytime
-    ? `Transform the Cuenca Ecuador street layout, leafy riverside trees, red urban buses, and Andean architecture from the reference photo into bright natural daytime midday sunlight under a clear Andean sky — completely remove night darkness, black sky, and glowing streetlights while keeping authentic Cuenca details (${CUENCA_VISUAL_DNA}) and creating a fresh journalistic scene: ${prompt}`.slice(
-        0,
-        740
-      )
-    : `Using the Cuenca Andean architectural setting, lush trees, red city buses when transit appears, and stone facades of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
-        0,
-        700
-      );
+  let refPrompt: string;
+  if (refJpegs.length >= 2) {
+    refPrompt = relightToDaytime
+      ? `Transform the Cuenca Ecuador street layout, leafy riverside trees, red urban buses, and Andean architecture from the first reference into the bright natural daytime midday sunlight, clear Andean sky, and authentic Cuenca architectural context shown in the second reference — remove night darkness while creating a fresh journalistic scene: ${prompt}`.slice(
+          0,
+          760
+        )
+      : `Fuse the authentic Cuenca Ecuador streetscape, leafy trees, red urban buses when transit appears, and Andean architecture from both reference images (without copying either frame verbatim) into a fresh journalistic composition: ${prompt}`.slice(
+          0,
+          760
+        );
+  } else {
+    refPrompt = relightToDaytime
+      ? `Transform the Cuenca Ecuador street layout, leafy riverside trees, red urban buses, and Andean architecture from the reference photo into bright natural daytime midday sunlight under a clear Andean sky — completely remove night darkness, black sky, and glowing streetlights while keeping authentic Cuenca details (${CUENCA_VISUAL_DNA}) and creating a fresh journalistic scene: ${prompt}`.slice(
+          0,
+          740
+        )
+      : `Using the Cuenca Andean architectural setting, lush trees, red city buses when transit appears, and stone facades of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
+          0,
+          700
+        );
+  }
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
@@ -389,18 +492,24 @@ async function tryCloudflareFlux2Reference(
       form.append('prompt', refPrompt);
       form.append('width', String(outWidth));
       form.append('height', String(outHeight));
-      form.append('input_image_0', new Blob([new Uint8Array(refJpeg)], { type: 'image/jpeg' }), 'cuenca-ref.jpg');
+      refJpegs.forEach((jpegBuf, idx) => {
+        form.append(
+          `input_image_${idx}`,
+          new Blob([new Uint8Array(jpegBuf)], { type: 'image/jpeg' }),
+          `cuenca-ref-${idx}.jpg`
+        );
+      });
 
       const res = await fetch(
         `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(
           accountId
-        )}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`,
+        )}/ai/run/${model}`,
         {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${apiToken}`,
           },
-          signal: AbortSignal.timeout(30000),
+          signal: AbortSignal.timeout(45000),
           body: form,
         }
       );
@@ -408,10 +517,10 @@ async function tryCloudflareFlux2Reference(
       if (!res.ok) {
         const errBody = await res.text().catch(() => '');
         console.warn(
-          `[AiImage] Cloudflare FLUX.2 ref error ${res.status} (intento ${attempt}): ${errBody.slice(0, 180)}`
+          `[AiImage] Cloudflare ${is9b ? 'FLUX.2 9B' : 'FLUX.2 4B'} ref error ${res.status} (intento ${attempt}): ${errBody.slice(0, 180)}`
         );
         const decision = await handleCloudflareImageError(
-          ['cloudflare-flux-2', 'cloudflare-flux'],
+          cooldownKeys,
           res.status,
           errBody,
           attempt
@@ -849,13 +958,16 @@ export async function generateAiEditorialImage(input: {
   zone?: string;
   locationLabel?: string;
   sourceName: string;
+  repoRoot?: string;
   existingDHashes?: Iterable<string>;
   variantAngle?: AiVariantAngle;
   aspectRatio?: AiAspectRatio;
   relaxedQa?: boolean;
   referenceImagePath?: string;
+  referenceImagePaths?: string[];
   referenceVisualCue?: string;
   relightToDaytime?: boolean;
+  tier?: 'standard' | 'featured';
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
     console.log('[AiImage] Omitiendo generación IA por política editorial (noticia sensible)');
@@ -871,10 +983,14 @@ export async function generateAiEditorialImage(input: {
     summary: input.summary,
     category: input.category,
   });
-  const canUseFlux2Ref =
-    Boolean(input.referenceImagePath) &&
-    genre !== 'conceptual_press' &&
-    existsSync(input.referenceImagePath!);
+  const refPathCandidates = Array.from(
+    new Set(
+      [...(input.referenceImagePaths || []), input.referenceImagePath]
+        .map((p) => String(p || '').trim())
+        .filter((p) => p && existsSync(p))
+    )
+  ).slice(0, 2);
+  const canUseFlux2Ref = refPathCandidates.length > 0 && genre !== 'conceptual_press';
 
   const aspectRatio: AiAspectRatio = input.aspectRatio || '16:9';
   const baseDynamicPrompt = await buildDynamicEditorialPrompt({
@@ -907,7 +1023,33 @@ export async function generateAiEditorialImage(input: {
         ? input.variantAngle
         : ((input.variantAngle === 'primary' ? 'secondary' : 'tertiary') as AiVariantAngle);
 
+    const flux2Model = canUseFlux2Ref
+      ? resolveCloudflareFlux2Model({
+          tier: input.tier,
+          variantAngle: angleSeed,
+          usedToday: loadFlux29bUsedToday(input.repoRoot),
+          dailyMax: getFlux29bDailyMax(),
+        })
+      : '@cf/black-forest-labs/flux-2-klein-4b';
+    const try9bFirst =
+      canUseFlux2Ref && !skipFlux2OnRetry && flux2Model === '@cf/black-forest-labs/flux-2-klein-9b';
+
     const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
+      ...(try9bFirst
+        ? [
+            {
+              name: 'cloudflare-flux-2-9b-ref',
+              run: () =>
+                tryCloudflareFlux2Reference(
+                  prompt,
+                  refPathCandidates,
+                  aspectRatio,
+                  Boolean(input.relightToDaytime),
+                  '@cf/black-forest-labs/flux-2-klein-9b'
+                ),
+            },
+          ]
+        : []),
       ...(canUseFlux2Ref && !skipFlux2OnRetry
         ? [
             {
@@ -915,9 +1057,10 @@ export async function generateAiEditorialImage(input: {
               run: () =>
                 tryCloudflareFlux2Reference(
                   prompt,
-                  input.referenceImagePath!,
+                  refPathCandidates,
                   aspectRatio,
-                  Boolean(input.relightToDaytime)
+                  Boolean(input.relightToDaytime),
+                  '@cf/black-forest-labs/flux-2-klein-4b'
                 ),
             },
           ]
@@ -946,7 +1089,9 @@ export async function generateAiEditorialImage(input: {
     try {
       const meta = await sharp(rawBuf).metadata();
       if (!meta.width || !meta.height || meta.width < 512 || meta.height < 512) {
-        if (provider === 'cloudflare-flux-2-ref') skipFlux2OnRetry = true;
+        if (provider === 'cloudflare-flux-2-ref' || provider === 'cloudflare-flux-2-9b-ref') {
+          skipFlux2OnRetry = true;
+        }
         continue;
       }
 
@@ -960,7 +1105,9 @@ export async function generateAiEditorialImage(input: {
       const dhash = await computeImageDHash(outBuf);
       if (input.existingDHashes && isVisuallyDuplicate(dhash, input.existingDHashes, 10)) {
         console.log(`[AiImage] Ilustración descartada por similitud dHash (${dhash})`);
-        if (provider === 'cloudflare-flux-2-ref') skipFlux2OnRetry = true;
+        if (provider === 'cloudflare-flux-2-ref' || provider === 'cloudflare-flux-2-9b-ref') {
+          skipFlux2OnRetry = true;
+        }
         continue;
       }
 
@@ -972,7 +1119,9 @@ export async function generateAiEditorialImage(input: {
         });
         if (!qa.ok) {
           console.warn(`[AiImage] Vision QA rechazó intento ${passIdx + 1}: ${qa.reason || 'sin detalle'}`);
-          if (provider === 'cloudflare-flux-2-ref') skipFlux2OnRetry = true;
+          if (provider === 'cloudflare-flux-2-ref' || provider === 'cloudflare-flux-2-9b-ref') {
+            skipFlux2OnRetry = true;
+          }
           continue;
         }
       }
@@ -980,6 +1129,9 @@ export async function generateAiEditorialImage(input: {
       const dir = dirname(input.outPath);
       if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
       writeFileSync(input.outPath, outBuf);
+      if (provider === 'cloudflare-flux-2-9b-ref') {
+        recordFlux29bUse(input.repoRoot);
+      }
 
       return {
         ok: true,
