@@ -30,7 +30,10 @@ factBox:
     value: Javier Bacho, presidente ejecutivo
 citizenImpact: El galardón subraya la importancia de políticas laborales inclusivas; los trabajadores pueden esperar mayores garantías de respeto y seguridad, y otras empresas podrían adoptar medidas similares para mejorar sus entornos de trabajo.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/2090428748122940/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c.mp4
+videoPublished: true
+fbPostId: "2090428748122940"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c.mp3
 tags:
   - cuenca

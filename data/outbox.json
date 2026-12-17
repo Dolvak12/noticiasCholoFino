@@ -624,11 +624,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-mundial-2030-asi-se-repartiran-los-cupos-para-las-selecciones-de-la-conmebol-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-mundial-2030-asi-se-repartiran-los-cupos-para-las-selecciones-de-la-conmebol-story.jpg",
     "id": "2026-12-16-mundial-2030-asi-se-repartiran-los-cupos-para-las-selecciones-de-la-conmebol",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T16:50:43.195Z",
-    "updatedAt": "2026-12-16T19:22:26.387Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.528Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-cuenca-emov-intensifica-controles-de-transito-ante-aumento-de-conductores-ebri",
@@ -709,11 +709,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026-story.jpg",
     "id": "2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T17:55:37.977Z",
-    "updatedAt": "2026-12-16T19:22:25.990Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.422Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
@@ -820,11 +820,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-azuay-prefectura-instala-pasarela-metalica-provisional-en-san-vicente-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-azuay-prefectura-instala-pasarela-metalica-provisional-en-san-vicente-story.jpg",
     "id": "2026-12-16-azuay-prefectura-instala-pasarela-metalica-provisional-en-san-vicente",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T18:50:27.241Z",
-    "updatedAt": "2026-12-16T19:22:24.895Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.372Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-sercop-senala-falencias-de-contratantes-por-suspension-de-compras-en-prefectur",
@@ -850,11 +850,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-sercop-senala-falencias-de-contratantes-por-suspension-de-compras-en-prefectur-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-sercop-senala-falencias-de-contratantes-por-suspension-de-compras-en-prefectur-story.jpg",
     "id": "2026-12-16-sercop-senala-falencias-de-contratantes-por-suspension-de-compras-en-prefectur",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T19:17:47.075Z",
-    "updatedAt": "2026-12-16T19:22:24.396Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.036Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-prefectura-del-azuay-cierra-ano-con-concierto-de-bandas-de-paccha-y-zhidmad",
@@ -878,11 +878,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-prefectura-del-azuay-cierra-ano-con-concierto-de-bandas-de-paccha-y-zhidmad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-prefectura-del-azuay-cierra-ano-con-concierto-de-bandas-de-paccha-y-zhidmad-story.jpg",
     "id": "2026-12-16-prefectura-del-azuay-cierra-ano-con-concierto-de-bandas-de-paccha-y-zhidmad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T19:19:38.628Z",
-    "updatedAt": "2026-12-16T19:22:26.288Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.527Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino",
@@ -905,11 +905,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino-story.jpg",
     "id": "2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T19:21:20.703Z",
-    "updatedAt": "2026-12-16T19:22:25.794Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.419Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia",
@@ -932,11 +932,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia-story.jpg",
     "id": "2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T20:17:27.594Z",
-    "updatedAt": "2026-12-16T20:22:20.956Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.372Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027",
@@ -959,11 +959,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027-story.jpg",
     "id": "2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T20:19:02.010Z",
-    "updatedAt": "2026-12-16T20:22:21.171Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.373Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s",
@@ -986,11 +986,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s-story.jpg",
     "id": "2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T20:20:26.376Z",
-    "updatedAt": "2026-12-16T20:22:21.653Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.418Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-bomberos-de-cuenca-activan-rescate-en-molleturo-y-giron-por-lluvias",
@@ -1014,11 +1014,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-bomberos-de-cuenca-activan-rescate-en-molleturo-y-giron-por-lluvias-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-bomberos-de-cuenca-activan-rescate-en-molleturo-y-giron-por-lluvias-story.jpg",
     "id": "2026-12-16-bomberos-de-cuenca-activan-rescate-en-molleturo-y-giron-por-lluvias",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T21:27:35.793Z",
-    "updatedAt": "2026-12-16T21:33:26.290Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.034Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre",
@@ -1040,11 +1040,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre-story.jpg",
     "id": "2026-12-16-ministerio-de-salud-convoca-a-medicos-familiares-para-plaza-el-29-de-diciembre",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T21:31:34.801Z",
-    "updatedAt": "2026-12-16T21:33:27.884Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.419Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-fiscalia-procesa-a-23-personas-por-2-41-toneladas-de-cocaina-en-galapagos",
@@ -1068,11 +1068,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-fiscalia-procesa-a-23-personas-por-2-41-toneladas-de-cocaina-en-galapagos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-fiscalia-procesa-a-23-personas-por-2-41-toneladas-de-cocaina-en-galapagos-story.jpg",
     "id": "2026-12-16-fiscalia-procesa-a-23-personas-por-2-41-toneladas-de-cocaina-en-galapagos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T22:27:28.485Z",
-    "updatedAt": "2026-12-16T22:31:42.226Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.036Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez",
@@ -1095,11 +1095,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez-story.jpg",
     "id": "2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T22:28:47.477Z",
-    "updatedAt": "2026-12-16T22:31:42.130Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.036Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje",
@@ -1120,11 +1120,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje-story.jpg",
     "id": "2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T22:30:36.598Z",
-    "updatedAt": "2026-12-16T22:31:42.580Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.339Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00",
@@ -1147,11 +1147,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00-story.jpg",
     "id": "2026-12-16-via-cuenca-giron-paso-controlado-en-km-41-desde-las-19-00",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T22:52:55.792Z",
-    "updatedAt": "2026-12-16T23:02:50.973Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.034Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana",
@@ -1174,11 +1174,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana-story.jpg",
     "id": "2026-12-16-cuenca-se-suspenden-clases-en-ponce-enriquez-para-manana",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T22:54:12.920Z",
-    "updatedAt": "2026-12-16T23:02:51.421Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.086Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio",
@@ -1202,11 +1202,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio-story.jpg",
     "id": "2026-12-16-asamblea-nacional-de-ecuador-blindada-ante-protesta-del-fut-por-ley-de-alivio",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T23:01:49.192Z",
-    "updatedAt": "2026-12-16T23:02:52.348Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.528Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
@@ -1228,11 +1228,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad-story.jpg",
     "id": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T23:22:44.913Z",
-    "updatedAt": "2026-12-16T23:27:46.148Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.086Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar",
@@ -1255,11 +1255,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar-story.jpg",
     "id": "2026-12-16-cuenca-quito-y-guayaquil-detectan-16-562-monedas-falsas-de-1-dolar",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T23:25:07.509Z",
-    "updatedAt": "2026-12-16T23:27:46.404Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.371Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho",
@@ -1280,11 +1280,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho-story.jpg",
     "id": "2026-12-16-avenida-del-migrante-y-los-capulies-en-peor-estado-tras-cierre-del-puente-ocho",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T23:47:54.108Z",
-    "updatedAt": "2026-12-16T23:54:42.063Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.085Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028",
@@ -1305,11 +1305,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028-story.jpg",
     "id": "2026-12-16-emuvi-avanza-25-en-rio-amarillo-92-casas-en-sayausi-listas-para-2028",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T23:50:05.694Z",
-    "updatedAt": "2026-12-16T23:54:42.502Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.338Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos",
@@ -1360,11 +1360,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma-story.jpg",
     "id": "2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T02:07:51.930Z",
-    "updatedAt": "2026-12-17T02:14:41.876Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:20:14.035Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
@@ -1554,11 +1554,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c-story.jpg",
     "id": "2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-17T04:18:13.620Z",
-    "updatedAt": "2026-12-17T04:19:18.849Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T11:19:47.066Z",
+    "lastError": "fb-daily-cap-9/5",
+    "postId": "2090428748122940",
+    "videoUrl": "https://www.facebook.com/reel/2090428748122940/",
+    "commentId": "2090428748122940_1007529318671309"
   },
   {
     "slug": "2026-12-17-compras-navidenas-en-linea-ia-eleva-el-riesgo-de-estafas-en-ecuador",
