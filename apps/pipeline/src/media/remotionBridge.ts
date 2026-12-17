@@ -166,8 +166,22 @@ function clipCleanOpeningSubline(text: string, maxLen = 54): string {
 
   const sliced = clean.slice(0, maxLen).trim();
   const lastSpace = sliced.lastIndexOf(' ');
-  const base = (lastSpace > Math.floor(maxLen * 0.45) ? sliced.slice(0, lastSpace) : sliced).trim();
-  return base.replace(/[,:;.\-–—]+$/g, '').trim();
+  let base = (lastSpace > Math.floor(maxLen * 0.45) ? sliced.slice(0, lastSpace) : sliced)
+    .trim()
+    .replace(/[,:;.\-–—]+$/g, '')
+    .trim();
+
+  // Evita dejar números sueltos o palabras colgantes al final del subtítulo de apertura (ej. "... dejó 18")
+  const danglingWordRe =
+    /\s+(?:dej[oó]|deja[nr]?|dejaron|report[oó]|registr[oó]|caus[oó]|tras|por|para|en|de|del|al|con|sin|sobre|entre|hacia|desde|el|la|los|las|un|una|unos|unas|y|o|e|u|que|su|sus|se|le|les)$/i;
+  const danglingNumRe = /\s+\d+(?:[.,]\d+)?$/;
+  for (let pass = 0; pass < 4; pass += 1) {
+    const trimmed = base.replace(danglingNumRe, '').replace(danglingWordRe, '').trim();
+    if (trimmed === base || trimmed.length < 16) break;
+    base = trimmed.replace(/[,:;.\-–—]+$/g, '').trim();
+  }
+
+  return base;
 }
 
 function stripOpeningFillers(text: string): string {

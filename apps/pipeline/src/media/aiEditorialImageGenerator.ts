@@ -208,7 +208,7 @@ export function resolveEditorialVisualGenre(input: {
 }
 
 export const CUENCA_VISUAL_DNA =
-  'authentic Cuenca Ecuador Andean cityscape with lush riverside trees and leafy parks along the Tomebamba and Yanuncay rivers, red terracotta colonial roofs, cobblestone streets, red urban city buses (buses urbanos rojos de Cuenca), zero skyscrapers, zero coastal palm trees';
+  'authentic Cuenca Ecuador Andean cityscape with lush riverside trees and leafy parks along the Tomebamba and Yanuncay rivers, red terracotta colonial roofs, cobblestone streets, solid crimson-red urban city buses (buses urbanos rojos de Cuenca), strictly NO yellow, NO orange, NO cyan, NO blue, NO green or multicolor buses, zero skyscrapers, zero coastal palm trees';
 
 export function buildEditorialPrompt(input: {
   title: string;
@@ -258,8 +258,10 @@ export function buildEditorialPrompt(input: {
     scene = 'Andean mountain highway winding along steep forested slopes with misty clouds in southern Ecuador';
   } else if (/(energia|electric|centrosur|paute|mazar|hidroelectric|luz)/.test(norm)) {
     scene = 'Hydroelectric dam and misty mountain canyon generating clean energy in the Andes';
-  } else if (/(tranvia|bus|transporte|estacion|pasajero)/.test(norm)) {
-    scene = 'Modern light rail tram gliding along a stone-paved boulevard in an Andean city';
+  } else if (/(tranvia)/.test(norm)) {
+    scene = 'Modern red-accented light rail tram (Tranvía de Cuenca) gliding along a stone-paved boulevard with colonial terracotta roofs in Cuenca Ecuador';
+  } else if (/(bus|transporte|estacion|pasajero)/.test(norm)) {
+    scene = 'Solid crimson-red urban city bus of Cuenca Ecuador (bus urbano rojo de Cuenca) along a leafy tree-lined Andean avenue with colonial terracotta roofs, strictly no yellow, orange, cyan, blue or multicolor buses';
   } else if (/(impuesto|sri|economia|negocio|comercio|empleo|banco|mercado|empresa)/.test(norm)) {
     scene = 'Vibrant daytime commercial street, historic balconies, and small businesses in an Andean city center';
   } else if (/(escuela|colegio|universidad|educacion|estudiante|beca)/.test(norm)) {
