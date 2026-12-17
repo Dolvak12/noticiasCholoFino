@@ -1358,11 +1358,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano-story.jpg",
     "id": "2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T02:13:36.775Z",
-    "updatedAt": "2026-12-17T11:38:34.803Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T12:11:06.499Z",
+    "lastError": "editorial-fluff-filtered"
   },
   {
     "slug": "2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue",
@@ -1386,11 +1386,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue-story.jpg",
     "id": "2026-12-17-artesa-lanza-ginger-village-coleccion-navidena-de-ceramica-hecha-a-mano-en-cue",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T03:08:23.697Z",
-    "updatedAt": "2026-12-17T11:38:34.859Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T12:11:06.501Z",
+    "lastError": "editorial-fluff-filtered"
   },
   {
     "slug": "2026-12-17-banco-central-lleva-educacion-financiera-a-mas-de-6-000-personas-en-el-sur-del",
@@ -1556,14 +1556,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-story.jpg",
     "id": "2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-17T05:21:21.694Z",
-    "updatedAt": "2026-12-17T11:51:58.341Z",
-    "lastError": "cooldown-local-0m",
+    "updatedAt": "2026-12-17T12:11:06.030Z",
     "postId": "1218830844157031",
     "videoUrl": "https://www.facebook.com/reel/1218830844157031/",
-    "commentId": "1218830844157031_1695472321987968"
+    "commentId": "1218830844157031_1695472321987968",
+    "storyId": "1187461803730661"
   },
   {
     "slug": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
@@ -1643,7 +1643,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T11:49:08.279Z",
-    "updatedAt": "2026-12-17T11:49:08.279Z"
+    "updatedAt": "2026-12-17T12:11:06.172Z",
+    "lastError": "cooldown-local-0m"
   },
   {
     "slug": "2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl",
@@ -1670,6 +1671,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T11:51:34.974Z",
-    "updatedAt": "2026-12-17T11:51:34.974Z"
+    "updatedAt": "2026-12-17T12:11:06.209Z",
+    "lastError": "cooldown-local-0m"
   }
 ]
