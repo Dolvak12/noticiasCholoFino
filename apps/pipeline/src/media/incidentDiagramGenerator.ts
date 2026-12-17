@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, resolve } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
@@ -1048,4 +1049,110 @@ export async function renderIncidentDiagramScene(input: {
   const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
   await sharp(pngBuf).jpeg({ quality: 88, mozjpeg: true }).toFile(input.outPath);
   return input.outPath;
+}
+
+export type IncidentScenographyStyle = 'stickman-v3' | 'ai-diorama' | 'tactical-dossier';
+export type IncidentDioramaArtStyle = 'vox-isometric' | 'woodcut-noir' | 'architectural-cutaway';
+
+const VALID_SCENOGRAPHY_STYLES = new Set<IncidentScenographyStyle>([
+  'stickman-v3',
+  'ai-diorama',
+  'tactical-dossier',
+]);
+
+const DIORAMA_ART_STYLES: readonly IncidentDioramaArtStyle[] = [
+  'vox-isometric',
+  'woodcut-noir',
+  'architectural-cutaway',
+];
+
+function fnv1aHash32(raw: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+/**
+ * Selects which visual scenography style an incident Reel uses (`stickman-v3`, `ai-diorama`,
+ * or `tactical-dossier`), preventing monotonic stickman repetition and rotating away from the
+ * last two used styles when all candidates are available.
+ */
+export function selectIncidentScenographyStyle(input: {
+  slug: string;
+  archetype: IncidentDiagramArchetype;
+  hasAiImageProvider: boolean;
+  keyPointCount: number;
+  recentStyles?: readonly IncidentScenographyStyle[];
+}): IncidentScenographyStyle {
+  const pool: IncidentScenographyStyle[] = ['stickman-v3'];
+  if (input.hasAiImageProvider) pool.push('ai-diorama');
+  if (input.keyPointCount >= 2) pool.push('tactical-dossier');
+
+  let idx = fnv1aHash32(`${input.slug}::${input.archetype}`) % pool.length;
+
+  if (pool.length > 1 && input.recentStyles && input.recentStyles.length > 0) {
+    const recent = input.recentStyles.filter((s) => pool.includes(s));
+    const lastStyle = recent[recent.length - 1];
+    if (pool.length >= 3 && recent.length >= 2) {
+      const prevTwo = new Set(recent.slice(-2));
+      if (prevTwo.has(pool[idx]!)) {
+        const fresh = pool.find((s) => !prevTwo.has(s));
+        if (fresh) return fresh;
+      }
+    }
+    if (lastStyle && pool[idx] === lastStyle) {
+      idx = (idx + 1) % pool.length;
+    }
+  }
+
+  return pool[idx]!;
+}
+
+/**
+ * Rotates art direction for AI editorial dioramas so consecutive AI scenes look varied.
+ */
+export function selectIncidentDioramaArtStyle(
+  slug: string,
+  archetype: IncidentDiagramArchetype
+): IncidentDioramaArtStyle {
+  const idx = fnv1aHash32(`${slug}::${archetype}::diorama`) % DIORAMA_ART_STYLES.length;
+  return DIORAMA_ART_STYLES[idx]!;
+}
+
+function defaultScenographyHistoryPath(customPath?: string): string {
+  return customPath || resolve(tmpdir(), 'cholofino-scenography-style-history.json');
+}
+
+export function readRecentScenographyStyles(statePath?: string): IncidentScenographyStyle[] {
+  const target = defaultScenographyHistoryPath(statePath);
+  try {
+    if (!existsSync(target)) return [];
+    const parsed = JSON.parse(readFileSync(target, 'utf8'));
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((s): s is IncidentScenographyStyle => VALID_SCENOGRAPHY_STYLES.has(s as IncidentScenographyStyle))
+      .slice(-6);
+  } catch {
+    return [];
+  }
+}
+
+export function recordScenographyStyle(style: IncidentScenographyStyle, statePath?: string): void {
+  const target = defaultScenographyHistoryPath(statePath);
+  try {
+    const prev = readRecentScenographyStyles(target);
+    const next = [...prev, style].slice(-6);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, JSON.stringify(next), 'utf8');
+  } catch {
+    // Historial best-effort en tmpdir; nunca bloquea el render
+  }
 }

@@ -7,7 +7,11 @@ import sharp from 'sharp';
 import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import { BOT_USER_AGENT } from '../config/sources.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
-import type { IncidentDiagramArchetype } from './incidentDiagramGenerator.js';
+import {
+  selectIncidentDioramaArtStyle,
+  type IncidentDiagramArchetype,
+  type IncidentDioramaArtStyle,
+} from './incidentDiagramGenerator.js';
 import type { LoadedFonts } from './videoGenerator.js';
 import { verifyImageRelevanceWithVision } from './visionQa.js';
 
@@ -415,7 +419,7 @@ async function tryCloudflareFlux2Reference(
 
 async function tryCloudflareFlux(
   prompt: string,
-  aspectRatio: AiAspectRatio = '16:9'
+  _aspectRatio: AiAspectRatio = '16:9'
 ): Promise<Buffer | null> {
   if (isImageProviderCooled('cloudflare-flux')) return null;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
@@ -437,8 +441,7 @@ async function tryCloudflareFlux(
           signal: AbortSignal.timeout(24000),
           body: JSON.stringify({
             prompt,
-            width: aspectRatio === '9:16' ? 576 : 1024,
-            height: aspectRatio === '9:16' ? 1024 : 576,
+            steps: 4,
           }),
         }
       );
@@ -1041,28 +1044,52 @@ const ARCHETYPE_AI_PROMPT: Record<
   },
 };
 
+const DIORAMA_ART_DIRECTIVES: Record<
+  IncidentDioramaArtStyle,
+  { label: string; stylePrompt: string }
+> = {
+  'vox-isometric': {
+    label: 'INFOGRAFÍA EDITORIAL',
+    stylePrompt:
+      'Crisp Vox and NYT isometric flat vector press infographic diorama, clean geometric daylight architecture, subtle paper grain texture, bold terracotta and amber focal vectors',
+  },
+  'woodcut-noir': {
+    label: 'CRÓNICA ILUSTRADA',
+    stylePrompt:
+      'Editorial print journalism ink and warm gouache illustration in New Yorker graphic style, warm ivory highlights, charcoal ink contours, terracotta and crimson accents',
+  },
+  'architectural-cutaway': {
+    label: 'ESCENA DEL SECTOR',
+    stylePrompt:
+      'Clean daylight scale-model architectural cutaway of Cuenca Andean streetscape with terracotta tile roofs, cobblestone intersection, warm limestone facades and amber directional cue',
+  },
+};
+
 async function buildDynamicIncidentPrompt(input: {
   archetype: IncidentDiagramArchetype;
+  dioramaStyle: IncidentDioramaArtStyle;
   title: string;
   locationLabel?: string;
 }): Promise<string> {
   const spec = ARCHETYPE_AI_PROMPT[input.archetype];
+  const art = DIORAMA_ART_DIRECTIVES[input.dioramaStyle];
   const basePrompt =
-    `${spec.promptScene}, warm charcoal obsidian, terracotta, stone ivory, and crimson-amber editorial press palette, high-contrast simplified shapes, strictly no dark blue, no navy, no teal-petrol tint, ` +
+    `${art.stylePrompt}. ${spec.promptScene}, warm charcoal obsidian, terracotta, stone ivory, and crimson-amber editorial press palette, high-contrast simplified shapes, strictly no dark blue, no navy, no teal-petrol tint, ` +
     `strictly no blood, no weapons in close-up, no injuries, no recognizable faces, no text, no letters, no shopfront signs, no building lettering, no misspelled words, no numbers, no logos, clean horizontal 16:9 diorama.`;
 
   const userMsg = `Archetype: ${input.archetype}
+Art Direction: ${art.stylePrompt}
 Headline: ${input.title}
 Location: ${input.locationLabel || 'Cuenca, Ecuador'}
 
-Adapt this flat vector editorial architectural diorama concept to match the specific sector scenery and real action of the headline (bus stop, bridge, avenue intersection, market corridor, or Andean rural parish square/mountain roadway when a rural parish like Quingeo/Santa Ana/Tarqui is specified), keeping Vox/NYT clean silhouette press vector art in warm terracotta, charcoal, amber, and crimson tones:
+Adapt this editorial diorama concept to match the specific sector scenery and real action of the headline (bus stop, bridge, avenue intersection, market corridor, or Andean rural parish square/mountain roadway when a rural parish like Quingeo/Santa Ana/Tarqui is specified), keeping crisp press illustration in warm terracotta, charcoal, amber, ivory, and crimson tones:
 Base: ${spec.promptScene}
 Constraints: strictly no dark blue, no navy, no teal-petrol tint, zero blood, zero weapons in close-up, zero fire flames in close-up, zero recognizable faces, strictly zero text, zero store signs, zero painted words on facades, zero numbers/logos.
 Output ONLY a concise 35-50 word English prompt.`;
 
   const dynamicText = await generateShortEditorialPromptText(userMsg, 0.35);
   if (dynamicText) {
-    return `${dynamicText.slice(0, 320)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
+    return `${art.stylePrompt}. ${dynamicText.slice(0, 290)}. Warm charcoal and terracotta editorial palette, strictly no dark blue, no teal-petrol tint, no blood, no weapons in close-up, no injuries, no recognizable faces, zero text, zero shopfront lettering, zero words on walls or facades, no numbers, no logos.`;
   }
 
   return basePrompt;
@@ -1070,7 +1097,7 @@ Output ONLY a concise 35-50 word English prompt.`;
 
 /**
  * Generates a stylized 1080x1920 non-gore editorial graphic illustration for incident reels
- * (kept strictly in its own scene separate from the HD sector map and with y > 1025 clean for captions).
+ * (kept strictly in its own scene separate from the HD sector map and with y > 975 clean for captions).
  */
 export async function generateIncidentEditorialIllustration(input: {
   outPath: string;
@@ -1078,12 +1105,18 @@ export async function generateIncidentEditorialIllustration(input: {
   archetype: IncidentDiagramArchetype;
   title: string;
   locationLabel?: string;
+  dioramaStyle?: IncidentDioramaArtStyle;
+  summaryLine?: string;
+  logoPath?: string;
   fonts: LoadedFonts;
 }): Promise<boolean> {
   if (!hasConfiguredAiImageProvider()) return false;
   const spec = ARCHETYPE_AI_PROMPT[input.archetype];
+  const dioramaStyle = input.dioramaStyle ?? selectIncidentDioramaArtStyle(input.slug, input.archetype);
+  const art = DIORAMA_ART_DIRECTIVES[dioramaStyle];
   const prompt = await buildDynamicIncidentPrompt({
     archetype: input.archetype,
+    dioramaStyle,
     title: input.title,
     locationLabel: input.locationLabel,
   });
@@ -1098,22 +1131,25 @@ export async function generateIncidentEditorialIllustration(input: {
     const meta = await sharp(rawBuf).metadata();
     if (!meta.width || !meta.height || meta.width < 480 || meta.height < 480) return false;
 
-    const blurredBackdropBuf = await sharp(rawBuf)
-      .resize(1080, 1920, { fit: 'cover', position: 'centre' })
-      .blur(18)
-      .modulate({ brightness: 0.46 })
-      .jpeg({ quality: 80 })
-      .toBuffer();
+    const [blurredBackdropBuf, sceneJpg, logoUri] = await Promise.all([
+      sharp(rawBuf)
+        .resize(1080, 1920, { fit: 'cover', position: 'centre' })
+        .blur(18)
+        .modulate({ brightness: 0.44 })
+        .jpeg({ quality: 80 })
+        .toBuffer(),
+      sharp(rawBuf)
+        .resize(936, 444, { fit: 'cover', position: 'centre' })
+        .jpeg({ quality: 90 })
+        .toBuffer(),
+      loadLogoDataUri(input.logoPath),
+    ]);
     const backdropUri = `data:image/jpeg;base64,${blurredBackdropBuf.toString('base64')}`;
-
-    const sceneJpg = await sharp(rawBuf)
-      .resize(912, 512, { fit: 'cover', position: 'centre' })
-      .jpeg({ quality: 88 })
-      .toBuffer();
     const sceneUri = `data:image/jpeg;base64,${sceneJpg.toString('base64')}`;
 
-    const sectorLabel = truncateAtWordBoundary(input.locationLabel || 'Cuenca, Azuay', 48);
-    const headlineShort = truncateAtWordBoundary(input.title, 92);
+    const sectorLabel = truncateAtWordBoundary(input.locationLabel || 'Cuenca, Azuay', 42);
+    const headlineShort = truncateAtWordBoundary(input.title, 90);
+    const takeaway = input.summaryLine ? truncateAtWordBoundary(input.summaryLine, 92) : '';
 
     const frameSvg = await satori(
       {
@@ -1129,7 +1165,7 @@ export async function generateIncidentEditorialIllustration(input: {
             backgroundColor: '#141210',
             color: '#f5f5f4',
             fontFamily: 'Outfit',
-            padding: '256px 56px 0',
+            padding: '284px 44px 0',
             boxSizing: 'border-box',
           },
           children: [
@@ -1171,9 +1207,9 @@ export async function generateIncidentEditorialIllustration(input: {
                   bottom: '0',
                   left: '0',
                   width: '1080px',
-                  height: '920px',
+                  height: '960px',
                   background:
-                    'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.56) 28%, rgba(12, 10, 9, 0.86) 65%, rgba(12, 10, 9, 0.96) 100%)',
+                    'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.56) 24%, rgba(12, 10, 9, 0.86) 62%, rgba(12, 10, 9, 0.96) 100%)',
                 },
               },
             },
@@ -1184,12 +1220,13 @@ export async function generateIncidentEditorialIllustration(input: {
                   position: 'relative',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '14px',
-                  backgroundColor: 'rgba(20, 18, 16, 0.94)',
+                  gap: '12px',
+                  backgroundColor: 'rgba(20, 18, 16, 0.95)',
                   border: '1px solid rgba(255, 255, 255, 0.14)',
                   borderTop: `6px solid ${spec.accent}`,
-                  borderRadius: '6px',
-                  padding: '22px 28px 24px',
+                  borderRadius: '8px',
+                  padding: '20px 26px 20px',
+                  boxShadow: '0 24px 56px rgba(0, 0, 0, 0.55)',
                 },
                 children: [
                   {
@@ -1224,9 +1261,9 @@ export async function generateIncidentEditorialIllustration(input: {
                                 type: 'div',
                                 props: {
                                   style: {
-                                    fontSize: '18px',
+                                    fontSize: '17px',
                                     fontWeight: 900,
-                                    letterSpacing: '0.12em',
+                                    letterSpacing: '0.10em',
                                     color: spec.accent,
                                     textTransform: 'uppercase',
                                   },
@@ -1240,13 +1277,38 @@ export async function generateIncidentEditorialIllustration(input: {
                           type: 'div',
                           props: {
                             style: {
-                              fontFamily: 'Playfair Display',
-                              fontSize: '21px',
-                              fontWeight: 700,
-                              letterSpacing: '0.10em',
-                              color: '#f5f5f4',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
                             },
-                            children: 'CHOLOFINO',
+                            children: [
+                              ...(logoUri
+                                ? [
+                                    {
+                                      type: 'img',
+                                      props: {
+                                        src: logoUri,
+                                        width: 26,
+                                        height: 26,
+                                        style: { width: '26px', height: '26px', borderRadius: '6px' },
+                                      },
+                                    },
+                                  ]
+                                : []),
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    fontFamily: 'Playfair Display',
+                                    fontSize: '20px',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.10em',
+                                    color: '#f5f5f4',
+                                  },
+                                  children: 'CHOLOFINO',
+                                },
+                              },
+                            ],
                           },
                         },
                       ],
@@ -1257,9 +1319,9 @@ export async function generateIncidentEditorialIllustration(input: {
                     props: {
                       style: {
                         fontFamily: 'Playfair Display',
-                        fontSize: '30px',
+                        fontSize: headlineShort.length > 68 ? '28px' : '31px',
                         fontWeight: 700,
-                        lineHeight: 1.15,
+                        lineHeight: 1.14,
                         letterSpacing: '-0.01em',
                         color: '#ffffff',
                       },
@@ -1270,27 +1332,56 @@ export async function generateIncidentEditorialIllustration(input: {
                     type: 'img',
                     props: {
                       src: sceneUri,
-                      width: 912,
-                      height: 512,
+                      width: 936,
+                      height: 444,
                       style: {
-                        width: '912px',
-                        height: '512px',
-                        borderRadius: '4px',
+                        width: '936px',
+                        height: '444px',
+                        borderRadius: '6px',
                         objectFit: 'cover',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        border: '1px solid rgba(255, 255, 255, 0.14)',
                       },
                     },
                   },
+                  ...(takeaway
+                    ? [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              display: 'flex',
+                              alignItems: 'center',
+                              padding: '8px 14px',
+                              borderLeft: `4px solid ${spec.accent}`,
+                              backgroundColor: 'rgba(38, 34, 31, 0.90)',
+                              borderRadius: '4px',
+                              fontSize: '19px',
+                              fontWeight: 700,
+                              lineHeight: 1.24,
+                              color: '#f5f5f4',
+                            },
+                            children: takeaway,
+                          },
+                        },
+                      ]
+                    : []),
                   {
                     type: 'div',
                     props: {
                       style: {
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        width: '100%',
                         fontSize: '14px',
                         fontWeight: 700,
                         letterSpacing: '0.10em',
                         color: '#a8a29e',
                       },
-                      children: 'RECREACIÓN REFERENCIAL · SECTOR',
+                      children: [
+                        { type: 'span', props: { children: `RECREACIÓN EDITORIAL · ${art.label}` } },
+                        { type: 'span', props: { children: 'CONTEXTO VISUAL REFERENCIAL' } },
+                      ],
                     },
                   },
                 ],
@@ -1323,11 +1414,34 @@ export async function generateIncidentEditorialIllustration(input: {
   }
 }
 
+export type EditorialFactsVariant = 'editorial-light' | 'impact-bicolor' | 'tactical-dossier';
+
+export function selectEditorialFactsVariant(input: {
+  slug?: string;
+  isUrgent?: boolean;
+}): EditorialFactsVariant {
+  const pool: readonly EditorialFactsVariant[] = input.isUrgent
+    ? ['tactical-dossier', 'impact-bicolor']
+    : ['tactical-dossier', 'impact-bicolor', 'editorial-light'];
+  const raw = String(input.slug || (input.isUrgent ? 'urgent' : 'editorial'));
+  let hash = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    hash ^= raw.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x85ebca6b);
+  hash ^= hash >>> 13;
+  hash = Math.imul(hash, 0xc2b2ae35);
+  hash ^= hash >>> 16;
+  return pool[(hash >>> 0) % pool.length]!;
+}
+
 /**
  * Renders a 1080x1920 editorial key-points plate modeled after Cholofino's static card variants
- * (`editorial-light` ivory newspaper plate or `impact-bicolor` urgent plate) over full-bleed
- * Cuenca photography, keeping all structured text strictly above y = 975px so subtitles at
- * y >= 1025px sit cleanly over the darkened photograph without a dead black void.
+ * (`editorial-light` ivory newspaper plate, `impact-bicolor` urgent plate, or `tactical-dossier`)
+ * over full-bleed Cuenca photography, keeping all structured text strictly above y = 975px so
+ * subtitles at y >= 1025px sit cleanly over the darkened photograph without a dead black void.
  */
 export async function renderEditorialFactsInfogramScene(input: {
   outPath: string;
@@ -1338,7 +1452,7 @@ export async function renderEditorialFactsInfogramScene(input: {
   isUrgent?: boolean;
   backgroundPhotoPath?: string;
   logoPath?: string;
-  variant?: 'editorial-light' | 'impact-bicolor';
+  variant?: EditorialFactsVariant;
   fonts: LoadedFonts;
 }): Promise<boolean> {
   const cleanPoints = input.keyPoints
@@ -1365,7 +1479,216 @@ export async function renderEditorialFactsInfogramScene(input: {
   const bicolorHighlight = input.isUrgent ? '#f87171' : '#fbbf24';
 
   const plateContent =
-    variant === 'editorial-light'
+    variant === 'tactical-dossier'
+      ? {
+          type: 'div',
+          props: {
+            style: {
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              backgroundColor: 'rgba(18, 16, 14, 0.96)',
+              color: '#f5f5f4',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              borderTop: `6px solid ${accent}`,
+              borderRadius: '8px',
+              padding: '22px 30px 24px',
+              boxShadow: '0 24px 56px rgba(0, 0, 0, 0.58)',
+            },
+            children: [
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '12px',
+                  },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '10px',
+                        },
+                        children: [
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                backgroundColor: accent,
+                                color: '#ffffff',
+                                fontSize: '14px',
+                                fontWeight: 900,
+                                letterSpacing: '0.10em',
+                                padding: '4px 10px',
+                                borderRadius: '4px',
+                              },
+                              children: `DOSSIER · ${badgeText}`,
+                            },
+                          },
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontSize: '16px',
+                                fontWeight: 700,
+                                letterSpacing: '0.07em',
+                                color: '#d6d3d1',
+                              },
+                              children: sectorLabel,
+                            },
+                          },
+                        ],
+                      },
+                    },
+                    {
+                      type: 'div',
+                      props: {
+                        style: {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                        },
+                        children: [
+                          ...(logoUri
+                            ? [
+                                {
+                                  type: 'img',
+                                  props: {
+                                    src: logoUri,
+                                    width: 26,
+                                    height: 26,
+                                    style: { width: '26px', height: '26px', borderRadius: '6px' },
+                                  },
+                                },
+                              ]
+                            : []),
+                          {
+                            type: 'div',
+                            props: {
+                              style: {
+                                fontFamily: 'Playfair Display',
+                                fontSize: '20px',
+                                fontWeight: 700,
+                                letterSpacing: '0.10em',
+                                color: '#f5f5f4',
+                              },
+                              children: 'CHOLOFINO',
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    fontFamily: 'Playfair Display',
+                    fontSize: titleClean.length > 74 ? '30px' : '34px',
+                    fontWeight: 700,
+                    lineHeight: 1.14,
+                    letterSpacing: '-0.015em',
+                    color: '#ffffff',
+                  },
+                  children: titleClean,
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    width: '100%',
+                    height: '1px',
+                    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                  },
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px',
+                  },
+                  children: cleanPoints.map((pt, i) => ({
+                    type: 'div',
+                    props: {
+                      style: {
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: '14px',
+                        backgroundColor: 'rgba(36, 32, 29, 0.92)',
+                        borderLeft: `4px solid ${accent}`,
+                        borderRadius: '6px',
+                        padding: '10px 16px',
+                      },
+                      children: [
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontSize: '20px',
+                              fontWeight: 900,
+                              letterSpacing: '0.06em',
+                              color: bicolorHighlight,
+                              flexShrink: 0,
+                              width: '32px',
+                            },
+                            children: `0${i + 1}`,
+                          },
+                        },
+                        {
+                          type: 'div',
+                          props: {
+                            style: {
+                              fontFamily: 'Outfit',
+                              fontSize: cleanPoints.length >= 3 ? '20px' : '22px',
+                              fontWeight: 700,
+                              lineHeight: 1.24,
+                              color: '#f5f5f4',
+                            },
+                            children: pt,
+                          },
+                        },
+                      ],
+                    },
+                  })),
+                },
+              },
+              {
+                type: 'div',
+                props: {
+                  style: {
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    width: '100%',
+                    paddingTop: '4px',
+                    fontSize: '13px',
+                    fontWeight: 700,
+                    letterSpacing: '0.10em',
+                    color: '#a8a29e',
+                  },
+                  children: [
+                    { type: 'span', props: { children: 'CLAVES VERIFICADAS · CUENCA' } },
+                    { type: 'span', props: { children: 'CHOLOFINO NOTICIAS' } },
+                  ],
+                },
+              },
+            ],
+          },
+        }
+      : variant === 'editorial-light'
       ? {
           type: 'div',
           props: {

@@ -433,13 +433,25 @@ export function groupEditorialCaptions(
       end: Math.max(rawWord.start + 0.08, rawWord.end),
     };
 
+    const prevItem = current[current.length - 1];
+    const gapSec = prevItem ? item.start - prevItem.end : 0;
     const nextChars = charCount + (current.length > 0 ? 1 : 0) + word.length;
     const prevEndedClause =
-      current.length > 0 && /[.!?,;:]$/.test(current[current.length - 1]!.word);
+      Boolean(prevItem) && /[.!?,;:]$/.test(prevItem!.word);
+    const vocalPauseAfterSentence =
+      Boolean(prevItem) &&
+      (gapSec >= 0.24 ||
+        (current.length >= 2 &&
+          gapSec >= 0.16 &&
+          /^[A-ZÁÉÍÓÚÑ]/.test(word) &&
+          /[a-záéíóúñ0-9]$/.test(prevItem!.word)));
 
     if (
       current.length > 0 &&
-      (current.length >= maxWordsPerChunk || nextChars > maxCharsPerChunk || prevEndedClause)
+      (current.length >= maxWordsPerChunk ||
+        nextChars > maxCharsPerChunk ||
+        prevEndedClause ||
+        vocalPauseAfterSentence)
     ) {
       chunks.push({
         words: current,
@@ -727,16 +739,21 @@ async function renderRetentionCalloutCardPng(input: {
   accentColor: string;
   outPath: string;
   fonts: LoadedFonts;
+  width?: number;
+  height?: number;
 }): Promise<void> {
+  const cardWidth = input.width ?? 940;
+  const cardHeight = input.height ?? 176;
+  const compact = cardHeight <= 168;
   const cleanKicker = cleanEditorialText(input.kicker).toUpperCase().slice(0, 34);
-  const cleanHeadline = cleanEditorialText(input.headline).slice(0, 108);
+  const cleanHeadline = cleanEditorialText(input.headline).slice(0, compact ? 96 : 108);
   await renderOutfitSvgToPng(
     {
       type: 'div',
       props: {
         style: {
-          width: '940px',
-          height: '176px',
+          width: `${cardWidth}px`,
+          height: `${cardHeight}px`,
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'flex-start',
@@ -751,7 +768,7 @@ async function renderRetentionCalloutCardPng(input: {
                 display: 'flex',
                 flexDirection: 'row',
                 alignItems: 'stretch',
-                maxWidth: '940px',
+                maxWidth: `${cardWidth}px`,
                 backgroundColor: 'rgba(20, 18, 16, 0.92)',
                 border: '1.5px solid rgba(255, 255, 255, 0.16)',
                 borderRadius: '14px',
@@ -774,15 +791,15 @@ async function renderRetentionCalloutCardPng(input: {
                     style: {
                       display: 'flex',
                       flexDirection: 'column',
-                      padding: '14px 22px 16px 18px',
-                      gap: '6px',
+                      padding: compact ? '12px 18px 14px 16px' : '14px 22px 16px 18px',
+                      gap: compact ? '4px' : '6px',
                     },
                     children: [
                       {
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: '19px',
+                            fontSize: compact ? '17px' : '19px',
                             fontWeight: 900,
                             letterSpacing: '0.09em',
                             color: '#FBBF24',
@@ -794,9 +811,9 @@ async function renderRetentionCalloutCardPng(input: {
                         type: 'div',
                         props: {
                           style: {
-                            fontSize: '31px',
+                            fontSize: compact ? '27px' : '31px',
                             fontWeight: 800,
-                            lineHeight: 1.18,
+                            lineHeight: compact ? 1.15 : 1.18,
                             color: '#FFFFFF',
                             textShadow: '0 2px 10px rgba(0, 0, 0, 0.85)',
                           },
@@ -814,8 +831,8 @@ async function renderRetentionCalloutCardPng(input: {
     },
     input.outPath,
     input.fonts,
-    940,
-    176
+    cardWidth,
+    cardHeight
   );
 }
 
@@ -1220,27 +1237,7 @@ export async function renderNewsReelEditorialLite(input: {
     }
   }
 
-  let debatePromptInfo: { file: string; startSec: number; endSec: number } | null = null;
-  if (props.closingQuestion?.trim() && maxPreOutroSec >= 6.8) {
-    const latestBlockedEnd = blockedTopRanges.reduce((m, r) => Math.max(m, r.endSec), hookEndSec);
-    const dpStart = Number(
-      Math.max(hookEndSec + 0.5, latestBlockedEnd + 0.18, maxPreOutroSec - 3.3).toFixed(3)
-    );
-    const dpEnd = Number(maxPreOutroSec.toFixed(3));
-    if (dpEnd - dpStart >= 1.4) {
-      const dpFile = 'ed_debate_prompt.png';
-      await renderRetentionCalloutCardPng({
-        kicker: 'OPINA EN COMENTARIOS · CUENCA',
-        headline: props.closingQuestion,
-        accentColor: '#F59E0B',
-        outPath: resolve(workDir, dpFile),
-        fonts,
-      });
-      debatePromptInfo = { file: dpFile, startSec: dpStart, endSec: dpEnd };
-    }
-  }
-
-  // 4. Rótulo inferior limpio con barra roja (si aplica, nunca chocando con el CTA de cierre)
+  // 4. Rótulo inferior limpio con barra roja (si aplica, calculado antes del debate para evitar solapamientos en y=1358..1550)
   const ltScene = scenePlacements.find((s) => Boolean(s.lowerThird));
   let lowerThirdInfo: { file: string; startSec: number; endSec: number } | null = null;
   if (ltScene?.lowerThird && ltScene.startSec < maxPreOutroSec - 0.8) {
@@ -1332,10 +1329,42 @@ export async function renderNewsReelEditorialLite(input: {
       185
     );
     const ltStart = Number((ltScene.startSec + 0.15).toFixed(3));
+    const reserveLowerForDebate =
+      Boolean(props.closingQuestion?.trim()) && maxPreOutroSec >= 6.8 ? 1.75 : 0.2;
     const ltEnd = Number(
-      Math.max(ltStart + 0.8, Math.min(ltScene.endSec - 0.2, maxPreOutroSec)).toFixed(3)
+      Math.max(
+        ltStart + 0.8,
+        Math.min(
+          ltScene.endSec - 0.2,
+          Math.max(ltStart + 1.4, maxPreOutroSec - reserveLowerForDebate)
+        )
+      ).toFixed(3)
     );
     lowerThirdInfo = { file: 'ed_lowerthird.png', startSec: ltStart, endSec: ltEnd };
+  }
+
+  // 4a. Pregunta de debate pre-cierre en franja inferior segura (y=1358, bajo subtítulos y sin invadir placas superiores)
+  let debatePromptInfo: { file: string; startSec: number; endSec: number } | null = null;
+  if (props.closingQuestion?.trim() && maxPreOutroSec >= 6.8) {
+    const bottomBlockedEnd = lowerThirdInfo ? lowerThirdInfo.endSec : hookEndSec;
+    const midBeatEnd = midBeatInfo ? midBeatInfo.endSec : hookEndSec;
+    const dpStart = Number(
+      Math.max(hookEndSec + 0.5, bottomBlockedEnd + 0.18, midBeatEnd + 0.15, maxPreOutroSec - 3.3).toFixed(3)
+    );
+    const dpEnd = Number(maxPreOutroSec.toFixed(3));
+    if (dpEnd - dpStart >= 1.4) {
+      const dpFile = 'ed_debate_prompt.png';
+      await renderRetentionCalloutCardPng({
+        kicker: 'OPINA EN COMENTARIOS · CUENCA',
+        headline: props.closingQuestion,
+        accentColor: '#F59E0B',
+        outPath: resolve(workDir, dpFile),
+        fonts,
+        width: 880,
+        height: 164,
+      });
+      debatePromptInfo = { file: dpFile, startSec: dpStart, endSec: dpEnd };
+    }
   }
 
   // 4b. Cierre de marca con revelado horizontal + paralaje en 3 planos (Logo Cholofino + cholofino.com + FB/Messenger/Instagram)
@@ -1975,7 +2004,7 @@ export async function renderNewsReelEditorialLite(input: {
     const dpEnd = debatePromptInfo.endSec.toFixed(3);
     ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', debatePromptInfo.file);
     filterChains.push(
-      `[${currentLabel}][${dpIdx}:v]overlay=x='if(lt(t-${dpSt}\\,0.28)\\,58-110*(1-(t-${dpSt})/0.28)*(1-(t-${dpSt})/0.28)\\,58)':y=292:eof_action=repeat:enable='between(t\\,${dpSt}\\,${dpEnd})'[v_debate]`
+      `[${currentLabel}][${dpIdx}:v]overlay=x='if(lt(t-${dpSt}\\,0.28)\\,58-110*(1-(t-${dpSt})/0.28)*(1-(t-${dpSt})/0.28)\\,58)':y=1358:eof_action=repeat:enable='between(t\\,${dpSt}\\,${dpEnd})'[v_debate]`
     );
     currentLabel = 'v_debate';
   }
