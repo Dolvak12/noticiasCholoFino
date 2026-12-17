@@ -1043,11 +1043,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai-story.jpg",
     "id": "2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T18:48:17.802Z",
-    "updatedAt": "2026-12-16T19:22:24.983Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T03:00:13.314Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-16-azuay-prefectura-instala-pasarela-metalica-provisional-en-san-vicente",
