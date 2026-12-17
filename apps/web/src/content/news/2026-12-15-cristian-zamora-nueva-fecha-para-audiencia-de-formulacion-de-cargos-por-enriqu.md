@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Judicial
 publishedAt: 2026-12-15T19:17:46.000Z
-updatedAt: 2026-12-16T13:30:00.578Z
+updatedAt: 2026-12-17T18:11:45.261Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/15/convocan-audiencia-formulacion-cargos-cristian-zamora/
@@ -60,3 +60,11 @@ La ciudadanía cuencana permanece a la expectativa del desarrollo de esta dilige
 ## Actualización · 08:30
 
 La Fiscalía Provincial del Azuay ha convocado esta audiencia en cuatro ocasiones, siendo la última el pasado 27 de noviembre de 2026. (Fuente: [extra](https://www.extra.ec/noticia/justicia/fiscalia-fija-nueva-fecha-audiencia-cristian-zamora-170980.html))
+
+## Actualización · 13:11
+
+La Fiscalía formalizó la formulación de cargos contra Cristian Zamora y solicitó su prisión preventiva. La acusación se basa en un incremento patrimonial injustificado de 82.398,15 dólares. (Fuente: [Diario Extra Ecuador](https://www.extra.ec/noticia/justicia/fiscalia-formula-cargos-cristian-zamora-pide-prision-preventiva-171162.html))
+
+## Actualización · 13:11
+
+El 16 de diciembre concluyó la suspensión de seis meses de los derechos políticos del alcalde. Tras este periodo, Zamora anunció su renuncia al cargo alegando motivos de salud. (Fuente: [Diario Extra Ecuador](https://www.extra.ec/noticia/ecuador/cuenca-espera-cristian-zamora-vuelva-formalice-renuncia-alcaldia-171150.html))

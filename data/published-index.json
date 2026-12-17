@@ -3345,5 +3345,78 @@
     "publishedAt": "2026-12-17T02:31:23.000Z",
     "firstPublishedAt": "2026-12-17T13:33:23.572Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "52ffe87e64c46e56",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/seguridad/fiscalia-pide-prision-preventiva-alerta-roja-interpol-cristian-zamora/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía pide prisión preventiva y alerta roja de Interpol para Cristian Zamora",
+    "publishedAt": "2026-12-17T15:58:59.000Z",
+    "firstPublishedAt": "2026-12-17T17:43:36.809Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e310a696cf7cf289",
+    "sourceUrl": "https://unsion.tv/noticias/futuro-de-la-alcaldia-de-cuenca-se-mantiene-a-la-expectativa/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Futuro de la Alcaldía de Cuenca se mantiene a la expectativa",
+    "publishedAt": "2026-12-17T16:49:18.000Z",
+    "firstPublishedAt": "2026-12-17T17:43:43.836Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f8bf2152890ac55a",
+    "sourceUrl": "https://unsion.tv/noticias/farmasol-cerro-cerca-de-15-puntos-de-venta-durante-2026/",
+    "slug": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
+    "normalizedTitle": "Farmasol cerró 15 puntos de venta en Cuenca y prepara traslado del centro Oncosol",
+    "publishedAt": "2026-12-17T16:49:17.000Z",
+    "firstPublishedAt": "2026-12-17T17:57:48.847Z",
+    "summary": "La empresa municipal Farmasol EP mantiene 47 locales activos en Cuenca tras cerrar 15 puntos deficitarios. Su gerente, Andrea Durango, confirmó que el centro Oncosol será reubicado en un hospital."
+  },
+  {
+    "urlHash": "009fba2ac0a8979e",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/fiscalia-formula-cargos-cristian-zamora-pide-prision-preventiva-171162.html",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía formula cargos contra Cristian Zamora y pide prisión preventiva",
+    "publishedAt": "2026-12-17T16:01:32.000Z",
+    "firstPublishedAt": "2026-12-17T18:11:34.040Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "52ebf057d48a2551",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/cuenca-espera-cristian-zamora-vuelva-formalice-renuncia-alcaldia-171150.html",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cuenca espera que Cristian Zamora vuelva o formalice su renuncia a la Alcaldía",
+    "publishedAt": "2026-12-17T14:53:37.000Z",
+    "firstPublishedAt": "2026-12-17T18:11:45.270Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "fcdf75b09898b39c",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/instala-audiencia-formulacion-cargos-cristian-zamora-acusa-171151.html",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Se instala audiencia de formulación de cargos contra Cristian Zamora: ¿de qué se lo acusa?",
+    "publishedAt": "2026-12-17T14:51:16.000Z",
+    "firstPublishedAt": "2026-12-17T18:14:01.446Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "baacc9d783ce161f",
+    "sourceUrl": "https://wradio.com.ec/2026/12/17/asamblea-debate-ley-por-el-fenomeno-de-el-nino-en-medio-de-desacuerdos-por-aportes-al-iess/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Asamblea debate ley por el fenómeno de El Niño en medio de desacuerdos por aportes al IESS",
+    "publishedAt": "2026-12-17T14:45:14.000Z",
+    "firstPublishedAt": "2026-12-17T18:14:13.548Z",
+    "summary": "El proyecto de Ley de Alivio Financiero plantea diferimientos de créditos, facilidades tributarias y medidas para apoyar a los afectados por las lluvias. Sin embargo, la propuesta de incorporar los décimos al cálculo de aportaciones al Seguro Social generó el ",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0ed131ad24a295ca",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/17/audiencia-formulacion-cargos-cristian-zamora/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía pide prisión preventiva y difusión roja de Interpol contra Cristian Zamora",
+    "publishedAt": "2026-12-17T14:16:57.000Z",
+    "firstPublishedAt": "2026-12-17T18:14:13.580Z",
+    "isUpdate": true
   }
 ]

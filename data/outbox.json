@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais/",
-    "mode": "video",
-    "title": "El riesgo político de minimizar a las minorías afectadas en Cuenca y el país",
-    "caption": "🏛️ Las estadísticas de satisfacción general ocultan el impacto real sobre las minorías vulnerables en el país. 📊 Reducir un conflicto social a porcentajes debilita la confianza ciudadana y genera descontento a largo plazo. 💬 ¿Cree que las autoridades deben atender cada caso individual o priorizar las cifras generales?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "actualidad",
-      "politica",
-      "sociedad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "W Radio Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais-story.jpg",
-    "id": "2026-12-16-el-riesgo-politico-de-minimizar-a-las-minorias-afectadas-en-cuenca-y-el-pais",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-16T12:20:58.032Z",
-    "updatedAt": "2026-12-16T12:56:43.591Z",
-    "postId": "1192704866633810",
-    "videoUrl": "https://www.facebook.com/reel/1192704866633810/",
-    "commentId": "1192704866633810_1478188400561689",
-    "storyId": "2939996943043546"
-  },
-  {
     "slug": "2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c/",
     "mode": "photo",
@@ -1674,5 +1641,34 @@
     "updatedAt": "2026-12-17T16:24:56.853Z",
     "postId": "1540779625777323_122113812309564475",
     "commentId": "122113812309564475_1643148607033425"
+  },
+  {
+    "slug": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco/",
+    "mode": "video",
+    "title": "Farmasol cerró 15 puntos de venta en Cuenca y prepara traslado del centro Oncosol",
+    "caption": "💊 Farmasol EP mantiene 47 locales activos en Cuenca tras cerrar 15 puntos de venta que registraban pérdidas de hasta 5 000 dólares en zonas rurales y otros cantones. 🏥 La gerencia confirmó que el centro Oncosol será trasladado próximamente a un hospital para garantizar mayor seguridad en los tratamientos oncológicos, mientras que el subsidio social para grupos prioritarios bordea el medio millón de dólares al año. ¿Utiliza habitualmente las farmacias municipales en su barrio?",
+    "tags": [
+      "cuenca",
+      "farmasol",
+      "salud",
+      "azuay",
+      "municipio de cuenca"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco-story.jpg",
+    "id": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-17T17:57:48.806Z",
+    "updatedAt": "2026-12-17T17:57:48.806Z"
   }
 ]
