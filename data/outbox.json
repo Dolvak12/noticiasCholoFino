@@ -1245,11 +1245,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca-story.jpg",
     "id": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T02:10:48.921Z",
-    "updatedAt": "2026-12-17T11:38:34.758Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T14:28:12.982Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano",
