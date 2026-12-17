@@ -367,14 +367,24 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
                   class="mt-1.5 h-1.5 w-full cursor-pointer accent-[var(--accent)]"
                 />
               </div>
-              <button
-                type="button"
-                id="audioSpeedBtn"
-                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold tabular-nums text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
-                title="Cambiar velocidad de lectura"
-              >
-                1x
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  id="audioVoiceBtn"
+                  class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
+                  title="Alternar voz del lector"
+                >
+                  Voz: Luis
+                </button>
+                <button
+                  type="button"
+                  id="audioSpeedBtn"
+                  class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold tabular-nums text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
+                  title="Cambiar velocidad de lectura"
+                >
+                  1x
+                </button>
+              </div>
             </div>
           </div>
         </header>
@@ -965,6 +975,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
       var statusLabel = document.getElementById('audioStatusLabel');
       var timeLabel = document.getElementById('audioTimeLabel');
       var seekInput = document.getElementById('audioSeekInput');
+      var voiceBtn = document.getElementById('audioVoiceBtn');
       var speedBtn = document.getElementById('audioSpeedBtn');
       var prose = document.getElementById('articleBodyProse');
 
@@ -976,6 +987,18 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
         var speechActive = false;
         var requestSeq = 0;
         var currentRate = 1;
+        var currentVoice = 'orus';
+        var forceLiveTts = false;
+        try {
+          var savedVoice = localStorage.getItem('cholofino_tts_voice');
+          if (savedVoice === 'aoede' || savedVoice === 'orus') currentVoice = savedVoice;
+        } catch (e) {}
+        var updateVoiceBtnLabel = function () {
+          if (voiceBtn) {
+            voiceBtn.textContent = currentVoice === 'aoede' ? 'Voz: Andrea' : 'Voz: Luis';
+          }
+        };
+        updateVoiceBtnLabel();
         var activeLabel = 'Voz Cholofino · Ecuador';
 
         var fmtTime = function (sec) {
@@ -1287,14 +1310,13 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
             var playApiChunk = function (chunkIdx) {
               if (mySeq !== requestSeq) return;
               var labelTxt =
-                apiChunks.length > 1
-                  ? 'Voz IA en vivo · Parte ' + (chunkIdx + 1) + '/' + apiChunks.length
-                  : 'Voz Cholofino · Ecuador';
+                (currentVoice === 'aoede' ? 'Voz Andrea' : 'Voz Luis') +
+                (apiChunks.length > 1 ? ' · Parte ' + (chunkIdx + 1) + '/' + apiChunks.length : ' · Ecuador');
               activeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
               fetch('/api/tts/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: apiChunks[chunkIdx] }),
+                body: JSON.stringify({ text: apiChunks[chunkIdx], voice: currentVoice }),
                 signal: activeAbort ? activeAbort.signal : undefined,
               })
                 .then(function (r) {
@@ -1328,7 +1350,9 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
             playApiChunk(0);
           };
 
-          if (articleAudioUrl) {
+          var preferStaticAudio = articleAudioUrl && !forceLiveTts;
+          forceLiveTts = false;
+          if (preferStaticAudio) {
             var el1 = new Audio(articleAudioUrl);
             var fallbackTriggered = false;
             el1.onerror = function () {
@@ -1359,6 +1383,21 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           seekInput.addEventListener('input', function () {
             if (activeAudio && isFinite(activeAudio.duration) && activeAudio.duration > 0) {
               activeAudio.currentTime = (Number(seekInput.value) / 100) * activeAudio.duration;
+            }
+          });
+        }
+        if (voiceBtn) {
+          voiceBtn.addEventListener('click', function () {
+            var wasPlaying = Boolean((activeAudio && !activeAudio.paused) || speechActive || isLoading);
+            currentVoice = currentVoice === 'orus' ? 'aoede' : 'orus';
+            try {
+              localStorage.setItem('cholofino_tts_voice', currentVoice);
+            } catch (e) {}
+            updateVoiceBtnLabel();
+            if (wasPlaying) {
+              hardStopAudio(true);
+              forceLiveTts = true;
+              startAudioHierarchy();
             }
           });
         }
