@@ -554,11 +554,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c-story.jpg",
     "id": "2026-12-16-cuenca-ordenanza-permite-fuegos-artificiales-19-horas-diarias-pese-a-campana-c",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T12:23:47.316Z",
-    "updatedAt": "2026-12-16T19:22:25.485Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T00:25:12.780Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-el-pase-del-nino-rey-recorrera-el-centro-historico-de-cuenca-el-5-de-enero-de",
