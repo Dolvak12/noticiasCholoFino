@@ -1498,8 +1498,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T12:56:28.904Z",
-    "updatedAt": "2026-12-17T19:32:42.277Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-17T22:07:56.491Z",
+    "lastError": "fb-daily-cap-8/5"
   },
   {
     "slug": "2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa",
@@ -1643,10 +1643,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-story.jpg",
     "id": "2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-17T21:48:14.307Z",
-    "updatedAt": "2026-12-17T21:51:54.647Z",
+    "updatedAt": "2026-12-17T22:07:56.117Z",
     "postId": "3000943280266000",
     "videoUrl": "https://www.facebook.com/reel/3000943280266000/",
     "commentId": "3000943280266000_2219074602327896"
@@ -1675,6 +1675,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T21:50:50.600Z",
-    "updatedAt": "2026-12-17T21:50:50.600Z"
+    "updatedAt": "2026-12-17T22:07:56.380Z",
+    "lastError": "fb-daily-cap-8/5"
   }
 ]
