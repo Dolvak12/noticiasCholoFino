@@ -985,11 +985,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-story.jpg",
     "id": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T18:29:37.004Z",
-    "updatedAt": "2026-12-16T19:21:43.194Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T02:29:56.883Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones",
