@@ -7,7 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Legislación
 publishedAt: 2026-12-13T22:40:29.000Z
-updatedAt: 2026-12-15T17:17:56.888Z
+updatedAt: 2026-12-17T00:50:43.994Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/economia/finanzas/aprobacion-informe-primer-debate-ley-organica-de-alivio-financiero-para-las-personas-afectadas-por-el-fenomeno-el-nino-comision-especializada-permanente-de-desarrollo-economico-productivo-y-de-la-microempresa-de-la-asamblea-nacional-ecuador-2026-nota/
@@ -65,3 +65,7 @@ Las aseguradoras deberán cumplir con inspecciones en un plazo máximo de diez d
 ## Actualización · 12:17
 
 El proyecto provocó reacciones y movilizaciones en al menos 20 ciudades del país antes de su tratamiento en el Pleno de la Asamblea. Mientras el presidente Daniel Noboa defiende la iniciativa, el asambleísta Roque Ordóñez cuestionó la falta de socialización y advirtió sobre posibles afectaciones a la economía de los trabajadores. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/proyecto-de-ley-de-alivio-financiero-genera-debate-y-movilizaciones-en-el-pais/))
+
+## Actualización · 19:50
+
+El primer debate de la Ley de Alivio Financiero concluyó el 16 de diciembre en la Asamblea Nacional, en Quito. (Fuente: [Prensa Latina](https://www.prensa-latina.cu/2026/12/16/asamblea-de-ecuador-cierra-primer-debate-de-ley-de-alivio-financiero/))

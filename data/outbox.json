@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos/",
-    "mode": "photo",
-    "title": "Choque contra poste en autopista Cuenca-Azogues deja dos heridos",
-    "caption": "🚨 Choque y volcamiento en la autopista Cuenca-Azogues deja dos heridos. El incidente ocurrió en la urbanización Los Ingenieros, donde un Chevrolet Trooper impactó un poste de hormigón. 🚧 La vía presenta afectaciones y presencia de emergencia. ¿Has transitado por este sector hoy? #Cuenca #Azuay #Tránsito",
-    "tags": [
-      "cuenca",
-      "autopista cuenca azogues",
-      "accidente de transito",
-      "tránsito"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 20,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos-story.jpg",
-    "id": "2026-12-15-choque-contra-poste-en-autopista-cuenca-azogues-deja-dos-heridos",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-15T23:17:50.676Z",
-    "updatedAt": "2026-12-15T23:22:00.983Z",
-    "lastError": "editorial-fluff-filtered"
-  },
-  {
     "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
     "articleUrl": "https://cholofino.com/noticias/2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc/",
     "mode": "photo",
@@ -1667,5 +1639,31 @@
     "createdAt": "2026-12-16T23:50:05.694Z",
     "updatedAt": "2026-12-16T23:54:42.502Z",
     "lastError": "fb-daily-cap-9/5"
+  },
+  {
+    "slug": "2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos/",
+    "mode": "photo",
+    "title": "Asamblea Nacional y UNODC impulsan capacitación contra ciberdelitos",
+    "caption": "🚨 La Asamblea Nacional y la UNODC lanzan una conferencia sobre ciberdelitos para fortalecer la legislación. La presidenta Mishel Mancheno advirtió que sin entender el delito, la normativa sería ciega, y resaltó la gravedad de estafas que pueden vaciar los ahorros familiares. Expertos de la UNODC describieron ataques a instituciones y redes transnacionales. ¿Qué medidas espera que mejoren su seguridad digital?",
+    "tags": [
+      "ecuador",
+      "politica",
+      "ciberdelitos",
+      "asamblea nacional"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Ecuador",
+    "sourceName": "Asamblea Nacional del Ecuador",
+    "priorityScore": 7,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos-story.jpg",
+    "id": "2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-17T00:50:42.378Z",
+    "updatedAt": "2026-12-17T00:50:42.378Z"
   }
 ]

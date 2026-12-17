@@ -3082,5 +3082,23 @@
     "publishedAt": "2026-12-16T09:51:00.000Z",
     "firstPublishedAt": "2026-12-16T23:53:37.695Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "2024ef43252ac67a",
+    "sourceUrl": "https://www.asambleanacional.gob.ec/es/noticia/121157-asamblea-nacional-y-unodc-impulsan-formacion-para",
+    "slug": "2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos",
+    "normalizedTitle": "Asamblea Nacional y UNODC impulsan capacitación contra ciberdelitos",
+    "publishedAt": "2026-12-16T21:27:36.000Z",
+    "firstPublishedAt": "2026-12-17T00:50:42.381Z",
+    "summary": "La Asamblea Nacional, junto a la UNODC, realizó una conferencia para formar a legisladores en la lucha contra los ciberdelitos, destacando la urgencia de normas claras ante fraudes y ataques digitales."
+  },
+  {
+    "urlHash": "3fcfe3c79cbac4a4",
+    "sourceUrl": "https://www.prensa-latina.cu/2026/12/16/asamblea-de-ecuador-cierra-primer-debate-de-ley-de-alivio-financiero/",
+    "slug": "2026-12-13-comision-de-la-asamblea-aprueba-informe-para-primer-debate-de-ley-de-alivio-fi",
+    "normalizedTitle": "Asamblea de Ecuador cierra primer debate de Ley de Alivio Financiero",
+    "publishedAt": "2026-12-16T11:31:00.000Z",
+    "firstPublishedAt": "2026-12-17T00:50:43.999Z",
+    "isUpdate": true
   }
 ]
