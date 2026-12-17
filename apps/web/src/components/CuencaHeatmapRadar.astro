@@ -1,0 +1,684 @@
+---
+import type { CuencaHeatmapDataset } from '../lib/cuencaHeatmap';
+
+interface Props {
+  data: CuencaHeatmapDataset;
+}
+
+const { data } = Astro.props;
+const safeJson = JSON.stringify(data).replace(/</g, '\\u003c');
+const initialSector = data.sectors[0] || null;
+
+const HEAT_BADGE_CLASS: Record<string, string> = {
+  alto: 'bg-red-500/15 text-red-500 border-red-500/35',
+  moderado: 'bg-amber-500/15 text-amber-500 border-amber-500/35',
+  bajo: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/35',
+};
+
+const CAT_PILLS = [
+  { id: 'all', label: 'Todo', icon: '🗺️' },
+  { id: 'hot', label: 'Zonas calientes', icon: '🔥' },
+  { id: 'vias', label: 'Vías', icon: '🚧' },
+  { id: 'seguridad', label: 'Seguridad', icon: '🚨' },
+  { id: 'servicios', label: 'Servicios', icon: '💧' },
+  { id: 'clima', label: 'Clima', icon: '🌧️' },
+] as const;
+
+const WINDOW_PILLS = [
+  { hours: '48', label: '48h' },
+  { hours: '168', label: '7 días' },
+  { hours: '720', label: '30 días' },
+] as const;
+---
+
+<section
+  aria-label="Mapa de calor ciudadano de Cuenca"
+  class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm"
+>
+  <script type="application/json" id="cuencaHeatmapData" set:html={safeJson} />
+
+  <!-- Cabecera móvil-first con estado en vivo y botón GPS -->
+  <div class="border-b border-[var(--border)] px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+        </span>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-500">
+          Radar térmico · Cuenca y Azuay
+        </span>
+      </div>
+      <h2 class="font-editorial mt-0.5 text-xl sm:text-2xl font-extrabold text-[var(--ink)]">
+        Mapa de calor de incidentes y alertas
+      </h2>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div
+        id="heatmapWindowControl"
+        role="group"
+        aria-label="Ventana de tiempo"
+        class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-0.5 text-xs font-bold"
+      >
+        {WINDOW_PILLS.map((w) => (
+          <button
+            type="button"
+            data-heat-window={w.hours}
+            aria-pressed={w.hours === '720' ? 'true' : 'false'}
+            class={`rounded-lg px-2.5 py-1.5 transition-colors ${
+              w.hours === '720'
+                ? 'bg-[var(--ink)] text-[var(--surface)]'
+                : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
+            }`}
+          >
+            {w.label}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        id="heatmapMyZoneBtn"
+        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#b91c1c] px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-red-700 active:scale-95 transition"
+      >
+        <span aria-hidden="true">📍</span>
+        <span>Mi zona</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra de filtros táctil horizontal (optimizada para pulgar en móvil) -->
+  <div class="border-b border-[var(--border)] bg-[var(--surface-alt)]/60 px-4 py-2.5 sm:px-5 flex items-center justify-between gap-3">
+    <div
+      id="heatmapCatBar"
+      role="group"
+      aria-label="Filtrar mapa de calor por tema"
+      class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5"
+    >
+      {CAT_PILLS.map((pill) => (
+        <button
+          type="button"
+          data-heat-cat={pill.id}
+          aria-pressed={pill.id === 'all' ? 'true' : 'false'}
+          class={`shrink-0 min-h-[38px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+            pill.id === 'all'
+              ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
+              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
+          }`}
+        >
+          <span aria-hidden="true">{pill.icon}</span>
+          <span>{pill.label}</span>
+        </button>
+      ))}
+    </div>
+    <span id="heatmapCountStatus" class="hidden sm:inline-block shrink-0 text-xs font-semibold text-[var(--muted)]">
+      {data.totalPoints} señales geolocalizadas
+    </span>
+  </div>
+
+  <!-- Contenido: Mapa térmico + hoja de detalle responsiva -->
+  <div class="grid lg:grid-cols-12">
+    <div class="lg:col-span-7 relative">
+      <div
+        id="cuencaHeatmapCanvas"
+        class="h-[370px] sm:h-[450px] w-full bg-[var(--surface-alt)] z-10"
+        aria-label="Mapa térmico interactivo de Cuenca"
+      ></div>
+
+      <!-- Leyenda compacta flotante abajo izquierda -->
+      <div class="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/85 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+        <span class="inline-flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-red-500"></i> Alto</span>
+        <span class="inline-flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-amber-400"></i> Medio</span>
+        <span class="inline-flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-emerald-400"></i> Bajo</span>
+      </div>
+
+      <!-- Strip horizontal deslizable con los sectores más calientes -->
+      <div class="border-t border-[var(--border)] bg-[var(--surface-alt)]/40 px-3 py-2.5 sm:px-4">
+        <p class="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+          Zonas más activas · Toca una para acercar
+        </p>
+        <div id="heatmapSectorStrip" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+          {data.sectors.slice(0, 10).map((sec, i) => (
+            <button
+              type="button"
+              data-sector-pick={sec.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class={`shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                i === 0
+                  ? 'border-red-500/60 bg-red-500/12 text-[var(--ink)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)]'
+              }`}
+            >
+              <span
+                class={`h-2 w-2 rounded-full ${
+                  sec.heatLevel === 'alto'
+                    ? 'bg-red-500'
+                    : sec.heatLevel === 'moderado'
+                      ? 'bg-amber-500'
+                      : 'bg-emerald-500'
+                }`}
+              />
+              <span>{sec.name}</span>
+              <span class="rounded-md bg-[var(--surface-alt)] px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--muted)]">
+                {sec.totalCount}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel / Bottom-sheet de detalle por sector -->
+    <aside class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+      <div id="heatmapSectorDetail" class="space-y-3.5">
+        {initialSector ? (
+          <>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+                  Sector seleccionado
+                </p>
+                <h3 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
+                  {initialSector.name}
+                </h3>
+              </div>
+              <span class={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold uppercase ${HEAT_BADGE_CLASS[initialSector.heatLevel]}`}>
+                Calor {initialSector.heatLevel} · {initialSector.totalCount}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.vias}</div>
+                <div class="text-[10px] font-bold text-[var(--muted)]">Vías</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.seguridad}</div>
+                <div class="text-[10px] font-bold text-[var(--muted)]">Seguridad</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.servicios}</div>
+                <div class="text-[10px] font-bold text-[var(--muted)]">Servicios</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.clima}</div>
+                <div class="text-[10px] font-bold text-[var(--muted)]">Clima</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
+                Reportes recientes en este punto
+              </p>
+              <ul class="space-y-2">
+                {initialSector.latestArticles.slice(0, 4).map((art) => (
+                  <li>
+                    <a
+                      href={`/noticias/${art.slug}/`}
+                      class="block rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/70 px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors line-clamp-2"
+                    >
+                      {art.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        ) : (
+          <p class="text-sm text-[var(--ink-soft)]">
+            Toca cualquier zona o filtro del mapa para explorar alertas activas en Cuenca.
+          </p>
+        )}
+      </div>
+
+      <div class="border-t border-[var(--border)] pt-3.5 flex flex-wrap items-center justify-between gap-2">
+        <span id="heatmapGpsHint" class="text-[11px] text-[var(--muted)]">
+          Basado en cobertura verificada de Cuenca y Azuay.
+        </span>
+        <a
+          id="heatmapSectorCta"
+          href={initialSector?.topDenunciaHref || '/denuncias/'}
+          data-track-event="citizen_report_click"
+          data-track-label="cuenca_heatmap_cta"
+          class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-extrabold text-white hover:opacity-90 transition"
+        >
+          Reportar en este sector →
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  #cuencaHeatmapCanvas :global(.leaflet-container),
+  #cuencaHeatmapCanvas.leaflet-container {
+    font-family: inherit;
+    background: var(--surface-alt);
+  }
+  :global(html.dark) #cuencaHeatmapCanvas :global(.leaflet-tile-pane) {
+    filter: brightness(0.84) contrast(1.08) saturate(0.9);
+  }
+  #cuencaHeatmapCanvas :global(.cf-heat-badge) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    font-weight: 800;
+    font-size: 12px;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface HeatPoint {
+    slug: string;
+    title: string;
+    categoryLabel: string;
+    heatCategory: 'vias' | 'seguridad' | 'servicios' | 'clima' | 'ciudad';
+    sectorId: string;
+    sectorName: string;
+    lat: number;
+    lng: number;
+    publishedAt: string;
+    ageHours: number;
+    weight: number;
+    denunciaHref: string;
+  }
+
+  interface HeatSector {
+    id: string;
+    name: string;
+    lat: number;
+    lng: number;
+    radiusMeters: number;
+    totalCount: number;
+    heatScore: number;
+    heatLevel: 'alto' | 'moderado' | 'bajo';
+    countsByCategory: Record<'vias' | 'seguridad' | 'servicios' | 'clima' | 'ciudad', number>;
+    topDenunciaHref: string;
+    latestArticles: Array<{
+      slug: string;
+      title: string;
+      heatCategory: string;
+      publishedAt: string;
+      ageHours: number;
+    }>;
+  }
+
+  interface HeatDataset {
+    totalPoints: number;
+    sectors: HeatSector[];
+    points: HeatPoint[];
+  }
+
+  const rawScript = document.getElementById('cuencaHeatmapData');
+  const mapEl = document.getElementById('cuencaHeatmapCanvas');
+
+  if (rawScript && mapEl) {
+    const dataset = JSON.parse(rawScript.textContent || '{}') as HeatDataset;
+    const map = L.map(mapEl, {
+      center: [-2.8974, -79.0045],
+      zoom: 13,
+      zoomControl: true,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap',
+    }).addTo(map);
+
+    const heatLayer = L.layerGroup().addTo(map);
+    const pinLayer = L.layerGroup().addTo(map);
+
+    let activeCat = 'all';
+    let activeWindowHours = 720;
+    let activeSectorId = dataset.sectors[0]?.id || '';
+    let userMarker: L.CircleMarker | null = null;
+
+    const escapeHtml = (str: string): string =>
+      String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const sectorColors = {
+      alto: { fill: '#ef4444', ring: '#dc2626' },
+      moderado: { fill: '#f59e0b', ring: '#d97706' },
+      bajo: { fill: '#10b981', ring: '#059669' },
+    } as const;
+
+    function filteredPoints(): HeatPoint[] {
+      return (dataset.points || []).filter((p) => {
+        if (p.ageHours > activeWindowHours) return false;
+        if (activeCat === 'all' || activeCat === 'hot') return true;
+        return p.heatCategory === activeCat;
+      });
+    }
+
+    function buildDynamicSectors(pts: HeatPoint[]): HeatSector[] {
+      const baseMap = new Map((dataset.sectors || []).map((s) => [s.id, s]));
+      const grouped = new Map<string, HeatPoint[]>();
+      for (const p of pts) {
+        const arr = grouped.get(p.sectorId) || [];
+        arr.push(p);
+        grouped.set(p.sectorId, arr);
+      }
+
+      const out: HeatSector[] = [];
+      for (const [sectorId, list] of grouped.entries()) {
+        const base = baseMap.get(sectorId);
+        if (!base) continue;
+        const counts = { vias: 0, seguridad: 0, servicios: 0, clima: 0, ciudad: 0 };
+        let heatScore = 0;
+        for (const p of list) {
+          counts[p.heatCategory] += 1;
+          heatScore += p.weight;
+        }
+        const heatLevel: 'alto' | 'moderado' | 'bajo' =
+          heatScore >= 8 ? 'alto' : heatScore >= 4 ? 'moderado' : 'bajo';
+        if (activeCat === 'hot' && heatLevel === 'bajo') continue;
+
+        const sorted = [...list].sort((a, b) => a.ageHours - b.ageHours);
+        out.push({
+          ...base,
+          totalCount: sorted.length,
+          heatScore,
+          heatLevel,
+          countsByCategory: counts,
+          topDenunciaHref: sorted[0]?.denunciaHref || base.topDenunciaHref,
+          latestArticles: sorted.slice(0, 6).map((p) => ({
+            slug: p.slug,
+            title: p.title,
+            heatCategory: p.heatCategory,
+            publishedAt: p.publishedAt,
+            ageHours: p.ageHours,
+          })),
+        });
+      }
+      return out.sort((a, b) => b.heatScore - a.heatScore || b.totalCount - a.totalCount);
+    }
+
+    function renderSectorDetail(sec: HeatSector | null) {
+      const detailEl = document.getElementById('heatmapSectorDetail');
+      const ctaEl = document.getElementById('heatmapSectorCta') as HTMLAnchorElement | null;
+      if (!detailEl) return;
+
+      if (!sec) {
+        detailEl.innerHTML =
+          '<p class="text-sm text-[var(--ink-soft)]">No hay alertas para este filtro en la ventana elegida. Amplía a 7 días o 30 días.</p>';
+        if (ctaEl) ctaEl.href = '/denuncias/';
+        return;
+      }
+
+      const badgeCls =
+        sec.heatLevel === 'alto'
+          ? 'bg-red-500/15 text-red-500 border-red-500/35'
+          : sec.heatLevel === 'moderado'
+            ? 'bg-amber-500/15 text-amber-500 border-amber-500/35'
+            : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/35';
+
+      const listHtml = sec.latestArticles
+        .slice(0, 4)
+        .map(
+          (art) => `<li>
+            <a href="/noticias/${encodeURIComponent(art.slug)}/" class="block rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/70 px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors line-clamp-2">
+              ${escapeHtml(art.title)}
+            </a>
+          </li>`
+        )
+        .join('');
+
+      detailEl.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Sector seleccionado</p>
+            <h3 class="font-editorial text-xl font-extrabold text-[var(--ink)]">${escapeHtml(sec.name)}</h3>
+          </div>
+          <span class="rounded-full border px-2.5 py-1 text-[11px] font-extrabold uppercase ${badgeCls}">
+            Calor ${sec.heatLevel} · ${sec.totalCount}
+          </span>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.vias}</div>
+            <div class="text-[10px] font-bold text-[var(--muted)]">Vías</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.seguridad}</div>
+            <div class="text-[10px] font-bold text-[var(--muted)]">Seguridad</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.servicios}</div>
+            <div class="text-[10px] font-bold text-[var(--muted)]">Servicios</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
+            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.clima}</div>
+            <div class="text-[10px] font-bold text-[var(--muted)]">Clima</div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Reportes recientes en este punto</p>
+          <ul class="space-y-2">${listHtml}</ul>
+        </div>
+      `;
+
+      if (ctaEl) {
+        ctaEl.href = sec.topDenunciaHref || '/denuncias/';
+        ctaEl.textContent = `Reportar en ${sec.name.split('/')[0].trim()} →`;
+      }
+    }
+
+    function renderHeatmap(flyToActive = false) {
+      heatLayer.clearLayers();
+      pinLayer.clearLayers();
+
+      const pts = filteredPoints();
+      const sectors = buildDynamicSectors(pts);
+      const countEl = document.getElementById('heatmapCountStatus');
+      if (countEl) {
+        countEl.textContent = `${pts.length} señales en ${sectors.length} sectores`;
+      }
+
+      if (!sectors.some((s) => s.id === activeSectorId)) {
+        activeSectorId = sectors[0]?.id || '';
+      }
+
+      const stripEl = document.getElementById('heatmapSectorStrip');
+      if (stripEl) {
+        stripEl.innerHTML = sectors
+          .slice(0, 10)
+          .map((sec) => {
+            const isSel = sec.id === activeSectorId;
+            const dotCls =
+              sec.heatLevel === 'alto'
+                ? 'bg-red-500'
+                : sec.heatLevel === 'moderado'
+                  ? 'bg-amber-500'
+                  : 'bg-emerald-500';
+            return `<button type="button" data-sector-pick="${escapeHtml(sec.id)}" aria-pressed="${isSel}" class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+              isSel
+                ? 'border-red-500/60 bg-red-500/12 text-[var(--ink)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)]'
+            }"><span class="h-2 w-2 rounded-full ${dotCls}"></span><span>${escapeHtml(sec.name)}</span><span class="rounded-md bg-[var(--surface-alt)] px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--muted)]">${sec.totalCount}</span></button>`;
+          })
+          .join('');
+      }
+
+      for (const sec of sectors) {
+        const pal = sectorColors[sec.heatLevel];
+        const isSelected = sec.id === activeSectorId;
+
+        // Halo térmico externo + núcleo interno tipo mapa de calor
+        L.circle([sec.lat, sec.lng], {
+          radius: sec.radiusMeters * (sec.heatLevel === 'alto' ? 1.25 : 1.0),
+          color: pal.ring,
+          weight: isSelected ? 2 : 0,
+          opacity: 0.55,
+          fillColor: pal.fill,
+          fillOpacity: sec.heatLevel === 'alto' ? 0.22 : sec.heatLevel === 'moderado' ? 0.16 : 0.12,
+        })
+          .on('click', () => {
+            activeSectorId = sec.id;
+            renderHeatmap(true);
+          })
+          .addTo(heatLayer);
+
+        L.circle([sec.lat, sec.lng], {
+          radius: Math.max(380, sec.radiusMeters * 0.48),
+          stroke: false,
+          fillColor: pal.fill,
+          fillOpacity: sec.heatLevel === 'alto' ? 0.34 : 0.24,
+        })
+          .on('click', () => {
+            activeSectorId = sec.id;
+            renderHeatmap(true);
+          })
+          .addTo(heatLayer);
+
+        const badgeIcon = L.divIcon({
+          className: '',
+          html: `<div class="cf-heat-badge" style="background:${pal.fill}">${sec.totalCount}</div>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17],
+        });
+
+        L.marker([sec.lat, sec.lng], { icon: badgeIcon })
+          .bindTooltip(`${sec.name} (${sec.totalCount})`, { direction: 'top', offset: [0, -14] })
+          .on('click', () => {
+            activeSectorId = sec.id;
+            renderHeatmap(true);
+          })
+          .addTo(pinLayer);
+      }
+
+      for (const pt of pts) {
+        if (activeCat === 'hot' && !sectors.some((s) => s.id === pt.sectorId)) continue;
+        L.circleMarker([pt.lat, pt.lng], {
+          radius: 4.5,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: pt.weight >= 3 ? '#dc2626' : pt.weight === 2 ? '#f59e0b' : '#10b981',
+          fillOpacity: 0.9,
+        })
+          .bindPopup(
+            `<div style="min-width:190px;max-width:240px;">
+              <p style="font-size:11px;font-weight:800;text-transform:uppercase;color:#dc2626;margin:0 0 4px;">${escapeHtml(pt.sectorName)}</p>
+              <a href="/noticias/${encodeURIComponent(pt.slug)}/" style="font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;">${escapeHtml(pt.title)}</a>
+            </div>`
+          )
+          .on('click', () => {
+            activeSectorId = pt.sectorId;
+            renderSectorDetail(sectors.find((s) => s.id === pt.sectorId) || null);
+          })
+          .addTo(pinLayer);
+      }
+
+      const selectedSec = sectors.find((s) => s.id === activeSectorId) || sectors[0] || null;
+      renderSectorDetail(selectedSec);
+      if (flyToActive && selectedSec) {
+        map.flyTo([selectedSec.lat, selectedSec.lng], 13.5, { duration: 0.5 });
+      }
+    }
+
+    document.getElementById('heatmapCatBar')?.addEventListener('click', (ev) => {
+      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-heat-cat]');
+      if (!btn) return;
+      activeCat = btn.dataset.heatCat || 'all';
+      document.querySelectorAll<HTMLButtonElement>('[data-heat-cat]').forEach((b) => {
+        const active = b.dataset.heatCat === activeCat;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = `shrink-0 min-h-[38px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
+          active
+            ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
+            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
+        }`;
+      });
+      renderHeatmap(false);
+    });
+
+    document.getElementById('heatmapWindowControl')?.addEventListener('click', (ev) => {
+      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-heat-window]');
+      if (!btn) return;
+      activeWindowHours = Number(btn.dataset.heatWindow || '720');
+      document.querySelectorAll<HTMLButtonElement>('[data-heat-window]').forEach((b) => {
+        const active = Number(b.dataset.heatWindow) === activeWindowHours;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = `rounded-lg px-2.5 py-1.5 transition-colors ${
+          active ? 'bg-[var(--ink)] text-[var(--surface)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
+        }`;
+      });
+      renderHeatmap(false);
+    });
+
+    document.getElementById('heatmapSectorStrip')?.addEventListener('click', (ev) => {
+      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-sector-pick]');
+      if (!btn) return;
+      activeSectorId = btn.dataset.sectorPick || '';
+      renderHeatmap(true);
+    });
+
+    document.getElementById('heatmapMyZoneBtn')?.addEventListener('click', () => {
+      const hintEl = document.getElementById('heatmapGpsHint');
+      if (!navigator.geolocation) {
+        if (hintEl) hintEl.textContent = 'Tu navegador no permite geolocalización; toca tu sector abajo.';
+        return;
+      }
+      if (hintEl) hintEl.textContent = 'Ubicando tu sector en Cuenca...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          const pts = filteredPoints();
+          const sectors = buildDynamicSectors(pts);
+          const pool = sectors.length > 0 ? sectors : dataset.sectors || [];
+          let nearest: HeatSector | null = null;
+          let minDist = Infinity;
+          for (const sec of pool) {
+            const d = Math.hypot(sec.lat - latitude, sec.lng - longitude);
+            if (d < minDist) {
+              minDist = d;
+              nearest = sec;
+            }
+          }
+          if (userMarker) userMarker.remove();
+          userMarker = L.circleMarker([latitude, longitude], {
+            radius: 7,
+            color: '#ffffff',
+            weight: 2.5,
+            fillColor: '#2563eb',
+            fillOpacity: 1,
+          })
+            .bindPopup('Tu ubicación actual')
+            .addTo(map);
+          if (nearest) {
+            activeSectorId = nearest.id;
+            renderHeatmap(false);
+            map.flyTo([nearest.lat, nearest.lng], 14, { duration: 0.6 });
+            if (hintEl) {
+              hintEl.textContent = `Zona más cercana: ${nearest.name} (calor ${nearest.heatLevel}).`;
+            }
+          }
+        },
+        () => {
+          if (hintEl) hintEl.textContent = 'No diste permiso de ubicación; elige tu barrio en la barra.';
+        },
+        { enableHighAccuracy: false, timeout: 7000 }
+      );
+    });
+
+    renderHeatmap(false);
+  }
+</script>

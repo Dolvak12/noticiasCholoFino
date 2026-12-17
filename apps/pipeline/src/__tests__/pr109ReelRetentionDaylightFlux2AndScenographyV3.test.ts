@@ -96,9 +96,9 @@ test('PR #109 · FLUX.2 relight diurno usa fotos propias de Cuenca en notas de d
   });
   assert.ok(dayBusRef);
   assert.equal(dayBusRef.isUserOwnPhoto, true);
-  assert.equal(dayBusRef.isNightShot, true);
-  assert.equal(dayBusRef.relightToDaytime, true);
-  assert.match(dayBusRef.visualCue, /midday sunlight/i);
+  assert.equal(dayBusRef.isNightShot, false);
+  assert.equal(dayBusRef.relightToDaytime, false);
+  assert.ok(dayBusRef.visualCue.length > 20);
 
   const dayAmbulanceRef = pickCuencaBankReferencePhoto({
     title: 'Ambulancia y Cuerpo de Bomberos atienden incidente matutino en Cuenca',
@@ -132,7 +132,7 @@ test('PR #109 · FLUX.2 relight diurno usa fotos propias de Cuenca en notas de d
     webPublicDir: WEB_PUBLIC_DIR,
   });
   assert.ok(dayTranviaRef);
-  assert.equal(dayTranviaRef.id, 'tranvia-cuenca');
+  assert.match(dayTranviaRef.id, /^(?:tranvia-cuenca|cuenca-20261217_)/);
   assert.equal(dayTranviaRef.isNightShot, false);
   assert.equal(dayTranviaRef.relightToDaytime, false);
 

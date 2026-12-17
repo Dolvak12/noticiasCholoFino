@@ -833,5 +833,1413 @@
     "lat": -2.8973261,
     "lon": -79.0053972,
     "capturedAt": "2026-12-11T20:19:23-05:00"
+  },
+  {
+    "id": "cuenca-20261217_060623",
+    "file": "cuenca-20261217_060623.webp",
+    "topics": [
+      "calle",
+      "trafico vehicular",
+      "acera",
+      "arboles",
+      "cuenca",
+      "atardecer",
+      "iluminacion urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T06:06:24-05:00",
+    "timeOfDay": "dusk",
+    "visualCue": "A street scene in Cuenca, Ecuador at dusk with traffic on a concrete road, a weathered sidewalk in the foreground, and street lamps glowing against a twilight sky with lush trees."
+  },
+  {
+    "id": "cuenca-20261217_143651",
+    "file": "cuenca-20261217_143651.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "transporte publico",
+      "interior",
+      "ventana",
+      "asientos",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:36:51-05:00",
+    "timeOfDay": "day",
+    "visualCue": "Interior view from the back of a public bus in Cuenca, Ecuador, featuring grey plastic seats, yellow handrails, and large windows showing a bright overcast daylight sky and blurred urban greenery outside."
+  },
+  {
+    "id": "cuenca-20261217_144123",
+    "file": "cuenca-20261217_144123.webp",
+    "topics": [
+      "bus urbano",
+      "interior",
+      "ventana",
+      "transporte publico",
+      "dia",
+      "calle"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:41:23-05:00",
+    "timeOfDay": "day",
+    "visualCue": "Interior view from a public bus window in Cuenca, Ecuador, looking out at a brick wall, green trees, and a white vehicle on a cloudy day, with yellow handrails and red emergency buttons visible in the foreground."
+  },
+  {
+    "id": "cuenca-20261217_144137",
+    "file": "cuenca-20261217_144137.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "transporte publico",
+      "interior",
+      "ventana",
+      "pasajeros",
+      "cuenca",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:41:37-05:00",
+    "timeOfDay": "day",
+    "visualCue": "Interior perspective from a public bus in Cuenca, Ecuador, featuring yellow handrails and grab handles, with passengers sitting and looking out of windows at a cloudy Andean landscape with stone walls and green trees under natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_144142",
+    "file": "cuenca-20261217_144142.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "avenida",
+      "trafico vehicular",
+      "camion",
+      "peatones",
+      "nubes",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:41:42-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street view in Cuenca, Ecuador, featuring an orange semi-truck parked near a commercial building, asphalt roads with pedestrian crossings, and a cloudy daytime sky, captured from inside a vehicle looking through a window."
+  },
+  {
+    "id": "cuenca-20261217_144147",
+    "file": "cuenca-20261217_144147.webp",
+    "topics": [
+      "dia",
+      "bus rojo",
+      "trafico vehicular",
+      "calle",
+      "acera",
+      "montanas",
+      "cuenca",
+      "interseccion",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:41:47-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide-angle street view in Cuenca, Ecuador, featuring a red public bus, a pedestrian standing at a crosswalk, traffic lights, and distant Andean mountains under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_144147_0",
+    "file": "cuenca-20261217_144147_0.webp",
+    "topics": [
+      "dia",
+      "bus rojo",
+      "calle",
+      "avenida",
+      "montanas",
+      "peaton",
+      "semaforo",
+      "cielo nublado"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:41:47-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide-angle street view in Cuenca, Ecuador, featuring a red public bus on an asphalt road, a pedestrian standing on a sidewalk with grass curbs, traffic lights, and distant Andean mountains under a cloudy daytime sky."
+  },
+  {
+    "id": "cuenca-20261217_144151",
+    "file": "cuenca-20261217_144151.webp",
+    "topics": [
+      "dia",
+      "trafico vehicular",
+      "bus urbano",
+      "camion",
+      "infraestructura vial",
+      "cielo nublado",
+      "arquitectura urbana",
+      "cuenca",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:41:51-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide-angle view from inside a vehicle looking out through a window at a multi-lane highway in Cuenca, featuring a concrete retaining wall, a large cargo truck, urban traffic, and brick buildings under a dramatic overcast cloudy sky with natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_144237",
+    "file": "cuenca-20261217_144237.webp",
+    "topics": [
+      "dia",
+      "avenida",
+      "arboles",
+      "parque",
+      "valla publicitaria",
+      "cielo nublado",
+      "paisaje urbano",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:42:37-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide street in Cuenca, Ecuador, featuring a grassy median with mature trees under an overcast cloudy sky, captured from inside a vehicle with visible window reflections, showing a large billboard structure on the side of the road."
+  },
+  {
+    "id": "cuenca-20261217_144755",
+    "file": "cuenca-20261217_144755.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "calle",
+      "acera",
+      "peatones",
+      "arboles",
+      "arquitectura urbana",
+      "interior",
+      "ventana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:47:55-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A view from inside a public bus looking out through a window at a street in Cuenca, featuring a sidewalk with pedestrians, a small grassy median with a tree, and urban buildings under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_144804",
+    "file": "cuenca-20261217_144804.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "acera",
+      "comercio",
+      "interior",
+      "ventana",
+      "arboles"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:48:04-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street view in Cuenca, Ecuador, seen through a bus window with reflections, showing a sidewalk with a small informal street vendor stand under a tree, overcast daylight, and urban infrastructure."
+  },
+  {
+    "id": "cuenca-20261217_144834",
+    "file": "cuenca-20261217_144834.webp",
+    "topics": [
+      "dia",
+      "trafico vehicular",
+      "calle",
+      "acera",
+      "arquitectura urbana",
+      "reja metalica",
+      "vehiculo",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:48:34-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view in Cuenca featuring a white SUV driving past a brick building with a metal fence in the foreground, captured under soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_144844",
+    "file": "cuenca-20261217_144844.webp",
+    "topics": [
+      "dia",
+      "arquitectura",
+      "calle",
+      "trafico vehicular",
+      "cielo nublado",
+      "ladrillo",
+      "tejas",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:48:44-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a two-story building with exposed brick facade and traditional terracotta tile roof under a cloudy overcast sky, featuring a red pickup truck and a white sedan parked in front, captured from inside a vehicle through a window."
+  },
+  {
+    "id": "cuenca-20261217_144848",
+    "file": "cuenca-20261217_144848.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "avenida",
+      "arquitectura",
+      "trafico vehicular",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:48:48-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view in Cuenca featuring a two-story brick building with a terracotta tiled roof, seen through a vehicle window with reflections, under soft overcast daylight, with a red pickup truck and a white sedan parked in front."
+  },
+  {
+    "id": "cuenca-20261217_145032",
+    "file": "cuenca-20261217_145032.webp",
+    "topics": [
+      "dia",
+      "avenida",
+      "tranvia",
+      "arquitectura moderna",
+      "cielo nublado",
+      "trafico vehicular",
+      "cuenca",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:32-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide street view in Cuenca, Ecuador, featuring a modern building with a terracotta tiled roof, tram tracks running through a grassy median, overhead power lines, and a cloudy daytime sky."
+  },
+  {
+    "id": "cuenca-20261217_145037",
+    "file": "cuenca-20261217_145037.webp",
+    "topics": [
+      "tranvia",
+      "trafico vehicular",
+      "calle",
+      "arboles",
+      "montanas",
+      "dia",
+      "infraestructura urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:37-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram moving through a street intersection in Cuenca, Ecuador, with urban traffic, green landscaping, and distant Andean mountains under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145038",
+    "file": "cuenca-20261217_145038.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "trafico vehicular",
+      "avenida",
+      "montanas",
+      "arboles",
+      "cielo nublado",
+      "infraestructura urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:38-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram moving through an urban intersection in Cuenca, Ecuador, with surrounding traffic, green landscaping, and distant Andean mountains under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145039",
+    "file": "cuenca-20261217_145039.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "trafico vehicular",
+      "calle",
+      "avenida",
+      "montanas",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:39-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram moving along tracks on an asphalt street in Cuenca, Ecuador, with urban traffic, distant Andean mountains under a cloudy daylight sky, and overhead power lines."
+  },
+  {
+    "id": "cuenca-20261217_145040",
+    "file": "cuenca-20261217_145040.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "transporte publico",
+      "trafico vehicular",
+      "calle",
+      "avenida",
+      "montanas",
+      "infraestructura urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:40-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram moving along tracks on an urban street in Cuenca, Ecuador, under a cloudy daylight sky with distant Andean mountains in the background and surrounding city traffic."
+  },
+  {
+    "id": "cuenca-20261217_145041",
+    "file": "cuenca-20261217_145041.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "transporte publico",
+      "cuenca",
+      "calle",
+      "infraestructura urbana",
+      "catenaria"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:41-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red and grey tram moving along urban tracks in Cuenca, Ecuador, under a bright overcast daylight sky, with overhead power lines and asphalt road markings visible."
+  },
+  {
+    "id": "cuenca-20261217_145042",
+    "file": "cuenca-20261217_145042.webp",
+    "topics": [
+      "tranvia",
+      "cuenca",
+      "transporte publico",
+      "arquitectura urbana",
+      "dia",
+      "vias",
+      "espacio publico"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:50:42-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram moving along tracks embedded in a grassy median in an urban setting, with a contemporary building featuring a large mural in the background under soft daylight."
+  },
+  {
+    "id": "cuenca-20261217_145108",
+    "file": "cuenca-20261217_145108.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "tranvia",
+      "arquitectura moderna",
+      "cuenca",
+      "espacio publico",
+      "montanas",
+      "cielo nublado"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:51:08-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street level view in Cuenca, Ecuador, featuring modern glass pillar sculptures on a tiled plaza, a red public bus passing by, tram tracks in the foreground, and distant Andean mountains under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145115",
+    "file": "cuenca-20261217_145115.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "acera",
+      "trafico vehicular",
+      "concesionario",
+      "cruce peatonal",
+      "pavimento"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:51:16-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a paved sidewalk with brick patterns leading to a road intersection in Cuenca, featuring modern car dealership buildings in the background under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145126",
+    "file": "cuenca-20261217_145126.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "acera",
+      "arboles",
+      "trafico vehicular",
+      "arquitectura urbana",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:51:26-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view in Cuenca, Ecuador, featuring a large, dark-barked tree in the foreground overhanging a paved sidewalk, with a white wall and metal fence lining the path, and a street with cars and overcast daylight in the background."
+  },
+  {
+    "id": "cuenca-20261217_145250",
+    "file": "cuenca-20261217_145250.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "arboles",
+      "avenida",
+      "acera",
+      "vegetacion",
+      "urbano"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:52:51-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in Cuenca, Ecuador, featuring a young tree in the foreground, a paved road with yellow lane markings, sidewalk landscaping with small bushes and flowers, and brick-facade buildings under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145251",
+    "file": "cuenca-20261217_145251.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "bus rojo",
+      "calle",
+      "avenida",
+      "comercio",
+      "arboles",
+      "infraestructura urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:52:52-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A bright red public bus driving on an asphalt street in Cuenca, Ecuador, passing by modern commercial buildings and retail stores under a soft overcast daylight sky with lush green landscaping in the foreground."
+  },
+  {
+    "id": "cuenca-20261217_145252",
+    "file": "cuenca-20261217_145252.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "bus rojo",
+      "calle",
+      "comercio",
+      "arboles",
+      "infraestructura urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:52:52-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A side view of a red and white public bus driving on an asphalt road in front of a modern brick commercial building under a bright daylight sky with scattered clouds."
+  },
+  {
+    "id": "cuenca-20261217_145252_0",
+    "file": "cuenca-20261217_145252_0.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "bus rojo",
+      "centro comercial",
+      "calle",
+      "infraestructura urbana",
+      "cables electricos",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:52:52-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A red and white public bus driving on an asphalt street in front of a brick commercial building under a bright daylight sky with scattered clouds."
+  },
+  {
+    "id": "cuenca-20261217_145253",
+    "file": "cuenca-20261217_145253.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "bus rojo",
+      "centro comercial",
+      "calle",
+      "avenida",
+      "infraestructura urbana"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:52:53-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A bright red and white public transit bus driving on an asphalt street in front of a modern brick commercial building under a cloudy daylight sky, with green bushes and yellow bollards in the foreground."
+  },
+  {
+    "id": "cuenca-20261217_145258",
+    "file": "cuenca-20261217_145258.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "avenida",
+      "arboles",
+      "trafico vehicular",
+      "bus urbano",
+      "arquitectura urbana",
+      "acera"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T14:52:58-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in Cuenca, Ecuador, featuring a modern brick commercial building, a sidewalk with young trees in white wooden protectors, a red public bus driving on the road, and a classic blue sedan, under a cloudy overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145414",
+    "file": "cuenca-20261217_145414.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "trafico vehicular",
+      "calle",
+      "avenida",
+      "arboles",
+      "peatones",
+      "acera",
+      "comercio"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T14:54:14-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in Cuenca, Ecuador, featuring a classic blue sedan parked on the side of an urban road, a large white city bus on the left, lush green trees, and pedestrians walking on the sidewalk under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_145416",
+    "file": "cuenca-20261217_145416.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "bus rojo",
+      "trafico vehicular",
+      "calle",
+      "avenida",
+      "acera",
+      "arboles",
+      "cielo nublado"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T14:54:16-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in Cuenca, Ecuador, featuring a red and white urban bus driving on an asphalt road under a cloudy daylight sky, with yellow traffic bollards along the curb, overhead power lines, and urban buildings in the background."
+  },
+  {
+    "id": "cuenca-20261217_145917",
+    "file": "cuenca-20261217_145917.webp",
+    "topics": [
+      "dia",
+      "calle",
+      "arquitectura moderna",
+      "edificio de cristal",
+      "trafico vehicular",
+      "acera",
+      "peatones",
+      "cielo nublado",
+      "ventana",
+      "interior"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T14:59:17-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street view in Cuenca, Ecuador, featuring a modern blue glass office building in the background, a white industrial warehouse, and a metal fence in the foreground under a cloudy overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_150553",
+    "file": "cuenca-20261217_150553.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "estacion",
+      "trafico vehicular",
+      "avenida",
+      "arquitectura urbana",
+      "cielo nublado"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:05:53-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern tram station platform in Cuenca with metal roofing and tracks running through the center, flanked by urban streets with cars, traffic lights, and commercial buildings under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_150600",
+    "file": "cuenca-20261217_150600.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "parada de tranvia",
+      "infraestructura urbana",
+      "calle",
+      "cuenca",
+      "ecuador",
+      "transporte publico"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:06:00-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern tram station platform in Cuenca, Ecuador, featuring a metal roof structure, tram tracks running alongside a paved road, urban street scenery with commercial buildings under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_150617",
+    "file": "cuenca-20261217_150617.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "calle",
+      "avenida",
+      "vehiculo blindado",
+      "infraestructura urbana",
+      "cielo nublado",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:06:17-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in Cuenca, Ecuador, featuring tram tracks running alongside an asphalt road, a yellow armored security vehicle parked near a metal fence, and low-rise commercial buildings under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_150629",
+    "file": "cuenca-20261217_150629.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "avenida",
+      "trafico vehicular",
+      "parada de tranvia",
+      "peatones",
+      "arquitectura urbana",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:06:29-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a modern tram station in Cuenca, Ecuador, featuring tram tracks running along a grassy median, a man waiting at the platform, urban traffic with cars on an asphalt road, and a backdrop of Andean buildings under a bright daylight sky with scattered clouds."
+  },
+  {
+    "id": "cuenca-20261217_150643",
+    "file": "cuenca-20261217_150643.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "trafico vehicular",
+      "avenida",
+      "acera",
+      "montanas",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:06:43-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide street view in Cuenca, Ecuador, featuring tram tracks running through a central grassy median with low hedges, flanked by paved sidewalks, urban traffic with cars, and distant Andean mountains under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_150953",
+    "file": "cuenca-20261217_150953.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "cuenca",
+      "calle",
+      "infraestructura urbana",
+      "transporte publico",
+      "arquitectura comercial"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:09:53-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram arriving at a station platform in a Cuenca street, with urban commercial buildings, parked cars, and a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_150954",
+    "file": "cuenca-20261217_150954.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "calle",
+      "transporte publico",
+      "arquitectura urbana",
+      "cuenca",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:09:55-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red tram arriving at a station platform in Cuenca, Ecuador, with urban street architecture, parked cars in the background, and natural daylight under a cloudy sky."
+  },
+  {
+    "id": "cuenca-20261217_150957",
+    "file": "cuenca-20261217_150957.webp",
+    "topics": [
+      "tranvia",
+      "cuenca",
+      "transporte publico",
+      "dia",
+      "infraestructura urbana",
+      "vias ferreas"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:09:57-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A modern red and green tram moving along tracks in an urban setting in Cuenca, Ecuador, under soft daylight with low-rise commercial buildings in the background."
+  },
+  {
+    "id": "cuenca-20261217_151923",
+    "file": "cuenca-20261217_151923.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:19:23-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in the historic center of Cuenca, Ecuador, featuring tram tracks running down the middle of a stone-paved street, flanked by colonial-style buildings with white and terracotta facades, under a cloudy overcast daylight sky with a red tram approaching in the distance."
+  },
+  {
+    "id": "cuenca-20261217_151928",
+    "file": "cuenca-20261217_151928.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "tranvia",
+      "peatones",
+      "acera",
+      "trafico vehicular"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:19:28-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic Andean city center with colonial architecture, featuring white facades with dark wooden balconies, a paved sidewalk with pedestrians, tram tracks running along the asphalt road, and a soft overcast daylight."
+  },
+  {
+    "id": "cuenca-20261217_151959",
+    "file": "cuenca-20261217_151959.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera",
+      "arboles",
+      "adoquin"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:19:59-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A pedestrian street in the historic center of Cuenca with colonial architecture, stone paved walkways, lush green trees, and people walking under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152003",
+    "file": "cuenca-20261217_152003.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "policia",
+      "pavimento",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:20:03-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street level view of a historic Andean city center in Cuenca with colonial architecture, stone paved pedestrian streets, police officers on motorcycles, and natural daylight under a cloudy sky."
+  },
+  {
+    "id": "cuenca-20261217_152004",
+    "file": "cuenca-20261217_152004.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "calle",
+      "peatones",
+      "arquitectura colonial",
+      "arboles",
+      "acera",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:20:04-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A pedestrian street in a historic Andean city with stone-paved walkways, flanked by colonial-style buildings with light blue and cream facades, lush green trees, and soft overcast natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_152052",
+    "file": "cuenca-20261217_152052.webp",
+    "topics": [
+      "dia",
+      "iglesia",
+      "centro historico",
+      "arquitectura colonial",
+      "plaza",
+      "cuenca",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:20:52-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A low-angle shot of a white colonial-style church with two tall towers and arched entrances, situated in a stone-paved plaza under a bright overcast sky with soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_152100",
+    "file": "cuenca-20261217_152100.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "motocicleta",
+      "cuenca",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:21:00-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial intersection in Cuenca, Ecuador, featuring white buildings with traditional tile roofs, wrought-iron balconies, cobblestone streets, a parked motorcycle, and pedestrians under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152101",
+    "file": "cuenca-20261217_152101.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "plaza",
+      "cuenca",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:21:01-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street level view of a historic Andean city square in Cuenca with colonial architecture, white buildings with tiled roofs, a cobblestone street, a motorcycle parked on the side, and natural overcast daylight."
+  },
+  {
+    "id": "cuenca-20261217_152124",
+    "file": "cuenca-20261217_152124.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera",
+      "comercio"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:21:24-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level perspective of a historic Andean city center featuring tram tracks running down the center of a cobblestone street, flanked by colonial-style buildings with balconies and storefronts under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152128",
+    "file": "cuenca-20261217_152128.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "catedral",
+      "montanas"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:21:28-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial city center in Cuenca with tram tracks running down the cobblestone street, flanked by white neoclassical buildings and a large cathedral, under a cloudy overcast sky with distant Andean mountains in the background."
+  },
+  {
+    "id": "cuenca-20261217_152130",
+    "file": "cuenca-20261217_152130.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "montanas",
+      "peatones",
+      "ecuador"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:21:30-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial street in Cuenca, Ecuador, featuring a modern red tram moving along tracks, flanked by white colonial buildings with balconies, with majestic Andean mountains visible in the background under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152213",
+    "file": "cuenca-20261217_152213.webp",
+    "topics": [
+      "dia",
+      "tranvia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera",
+      "comercio"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:22:14-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial street in Cuenca, Ecuador, featuring traditional buildings with balconies, cobblestone pavement with tram tracks, pedestrians walking along the sidewalk, and soft natural daylight under a cloudy sky."
+  },
+  {
+    "id": "cuenca-20261217_152249",
+    "file": "cuenca-20261217_152249.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "acera",
+      "peatones",
+      "trafico vehicular",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:22:49-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial street in Cuenca, Ecuador, featuring white buildings with arched windows, a cobblestone road with a red pickup truck, and pedestrians walking on a tiled sidewalk under a soft overcast daylight."
+  },
+  {
+    "id": "cuenca-20261217_152253",
+    "file": "cuenca-20261217_152253.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "fachada blanca",
+      "ventanas arqueadas",
+      "cuenca",
+      "ecuador",
+      "calle",
+      "trafico vehicular"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:22:53-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A bright daylight shot of a historic white colonial building in Cuenca with elegant arched windows and blue trim, featuring a sidewalk with parked SUVs in the foreground under a cloudy sky."
+  },
+  {
+    "id": "cuenca-20261217_152330_001",
+    "file": "cuenca-20261217_152330_001.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "bus",
+      "cielo nublado",
+      "cuenca",
+      "edificios historicos"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:23:31-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial street in Cuenca, Ecuador, featuring white neoclassical buildings with balconies, a distant church tower, a public bus on the road, and an overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152347",
+    "file": "cuenca-20261217_152347.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera",
+      "plaza",
+      "arboles"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:23:48-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street level view of a historic colonial city center in Cuenca, Ecuador, featuring white buildings with arched walkways, cobblestone streets, pedestrians crossing the road, a yellow taxi, and lush green trees under soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_152415",
+    "file": "cuenca-20261217_152415.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "arcos",
+      "portales",
+      "peatones",
+      "acera",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:24:15-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A perspective view of a colonial-style covered walkway in Cuenca with white arched pillars, terracotta tiled floors, and traditional wooden doors, illuminated by soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_152420",
+    "file": "cuenca-20261217_152420.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "calle",
+      "taxi amarillo",
+      "parque",
+      "arboles",
+      "arquitectura colonial",
+      "pavimento de piedra"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:24:20-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street scene in the historic center of Cuenca, Ecuador, featuring a yellow taxi driving on cobblestone streets, colonial-style white buildings on the right, a lush public park with tall trees on the left, and a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152444",
+    "file": "cuenca-20261217_152444.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "ladrillo visto",
+      "pasaje",
+      "plaza",
+      "cuenca",
+      "peatones",
+      "arco"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:24:45-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A perspective view of a colonial brick-walled corridor in Cuenca leading to an arched doorway that opens into a bright sunlit plaza with trees and pedestrians, featuring rustic exposed brick textures and natural daylight filtering through the entrance."
+  },
+  {
+    "id": "cuenca-20261217_152451",
+    "file": "cuenca-20261217_152451.webp",
+    "topics": [
+      "dia",
+      "catedral",
+      "centro historico",
+      "arquitectura colonial",
+      "iglesia",
+      "cuenca",
+      "cielo nublado",
+      "turismo"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:24:51-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A low-angle shot of the New Cathedral of Cuenca with its iconic blue domes against a cloudy sky, featuring colonial brick architecture, hanging string lights across the foreground, and a bustling plaza atmosphere with outdoor umbrellas."
+  },
+  {
+    "id": "cuenca-20261217_152558",
+    "file": "cuenca-20261217_152558.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "trafico vehicular",
+      "arboles",
+      "plaza"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:25:59-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic Andean city center featuring colonial architecture with stone facades, a paved pedestrian plaza, mature trees, and a busy street with cars under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152643",
+    "file": "cuenca-20261217_152643.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "acera",
+      "peatones",
+      "arboles",
+      "calle"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:26:43-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial sidewalk in Cuenca, Ecuador, featuring tiled pavement, mature trees, pedestrians walking, and traditional white-walled architecture under soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_152659",
+    "file": "cuenca-20261217_152659.webp",
+    "topics": [
+      "centro historico",
+      "arquitectura colonial",
+      "cuenca",
+      "calle",
+      "taxi",
+      "plaza",
+      "dia"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:27:00-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A majestic neoclassical building in Cuenca with ornate stone columns and arched windows under a soft overcast daylight sky, featuring a yellow taxi parked on a paved street corner with a pedestrian sidewalk."
+  },
+  {
+    "id": "cuenca-20261217_152836",
+    "file": "cuenca-20261217_152836.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "trafico vehicular",
+      "peatones",
+      "iglesia",
+      "acera"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:28:37-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial city center in the Andes with cobblestone streets, pedestrians walking on the sidewalk, a white church tower in the background, and mixed traffic including a red bus under a cloudy daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_152916",
+    "file": "cuenca-20261217_152916.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "bus rojo",
+      "iglesia",
+      "peatones",
+      "acera",
+      "adoquin"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:29:17-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic Andean city center with colonial architecture, featuring a prominent white church tower in the background, a red city bus on a cobblestone street, and soft natural daylight under a cloudy sky."
+  },
+  {
+    "id": "cuenca-20261217_152952",
+    "file": "cuenca-20261217_152952.webp",
+    "topics": [
+      "dia",
+      "bus urbano",
+      "bus rojo",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:29:52-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street level view of a historic colonial street in Cuenca, Ecuador, featuring a bright red public bus driving on a cobblestone road, flanked by white colonial buildings with blue window frames, under soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_153004",
+    "file": "cuenca-20261217_153004.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "plaza",
+      "arquitectura colonial",
+      "arboles",
+      "peatones",
+      "cuenca",
+      "ecuador",
+      "espacio publico"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 1280,
+    "height": 960,
+    "capturedAt": "2026-12-17T15:30:05-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A wide-angle shot of a public plaza in Cuenca, Ecuador, featuring colonial-style buildings with arched porticos, stone-paved ground, lush green trees, and pedestrians under soft natural daylight."
+  },
+  {
+    "id": "cuenca-20261217_153036",
+    "file": "cuenca-20261217_153036.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "acera",
+      "peatones",
+      "cuenca"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:30:37-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a colonial-style building in Cuenca with white stucco walls, blue wooden door frames, and a tiled sidewalk, captured under soft natural daylight with pedestrians walking along the path."
+  },
+  {
+    "id": "cuenca-20261217_153037",
+    "file": "cuenca-20261217_153037.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones",
+      "acera",
+      "trafico vehicular"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:30:38-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street-level view of a historic colonial street in Cuenca, Ecuador, featuring white-walled buildings with traditional balconies, tiled sidewalks, and a cobblestone road under a soft overcast daylight sky."
+  },
+  {
+    "id": "cuenca-20261217_153039",
+    "file": "cuenca-20261217_153039.webp",
+    "topics": [
+      "dia",
+      "centro historico",
+      "arquitectura colonial",
+      "calle",
+      "peatones"
+    ],
+    "creditLabel": "Archivo propio · Cholofino Cuenca",
+    "width": 960,
+    "height": 1280,
+    "capturedAt": "2026-12-17T15:30:40-05:00",
+    "timeOfDay": "day",
+    "visualCue": "A street view in the historic center of Cuenca featuring colonial architecture with white plastered walls, blue wooden balconies, and cobblestone streets under a cloudy daylight sky with pedestrians walking on a tiled sidewalk."
   }
 ]

@@ -113,7 +113,7 @@ test('PR #108: pickCuencaBankReferencePhoto retorna null fuera de Cuenca/Azuay y
     webPublicDir: WEB_PUBLIC_DIR,
   });
   assert.ok(daytimeTranvia);
-  assert.equal(daytimeTranvia.id, 'tranvia-cuenca');
+  assert.match(daytimeTranvia.id, /^(?:tranvia-cuenca|cuenca-20261217_)/);
   assert.equal(daytimeTranvia.isNightShot, false);
   assert.ok(daytimeTranvia.visualCue.length > 20);
   assert.equal(existsSync(daytimeTranvia.filePath), true);

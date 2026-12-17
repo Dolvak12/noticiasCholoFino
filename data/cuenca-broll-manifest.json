@@ -396,5 +396,65 @@
     "timeOfDay": "night",
     "quality": "reject",
     "description": "Toma nocturna borrosa y oscura de una calle con tráfico y reflejos fuertes de luces."
+  },
+  {
+    "id": "cuenca-vid-20261217_152717",
+    "file": "cuenca-vid-20261217_152717.mp4",
+    "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/broll/cuenca/cuenca-vid-20261217_152717.mp4",
+    "durationSec": 10.73,
+    "neighborhood": "Centro Histórico",
+    "topics": [
+      "centro historico",
+      "calle",
+      "motos",
+      "trafico",
+      "arquitectura colonial",
+      "peatones",
+      "dia"
+    ],
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "day",
+    "quality": "good",
+    "description": "Una toma de ángulo bajo que recorre una acera adoquinada en el centro histórico de Cuenca, mostrando motocicletas estacionadas y tráfico vehicular al fondo."
+  },
+  {
+    "id": "cuenca-vid-20261217_152816",
+    "file": "cuenca-vid-20261217_152816.mp4",
+    "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/broll/cuenca/cuenca-vid-20261217_152816.mp4",
+    "durationSec": 12.68,
+    "neighborhood": "Centro Histórico",
+    "topics": [
+      "centro historico",
+      "trafico",
+      "peatones",
+      "calle",
+      "taxi",
+      "bus",
+      "arquitectura colonial"
+    ],
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "day",
+    "quality": "good",
+    "description": "Una toma de ángulo bajo que muestra el flujo de tráfico vehicular y peatones en una calle empedrada del centro histórico de Cuenca."
+  },
+  {
+    "id": "cuenca-vid-20261217_152936",
+    "file": "cuenca-vid-20261217_152936.mp4",
+    "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/broll/cuenca/cuenca-vid-20261217_152936.mp4",
+    "durationSec": 10.37,
+    "neighborhood": "Centro Histórico",
+    "topics": [
+      "dia",
+      "bus rojo",
+      "comercio informal",
+      "peatones",
+      "centro historico",
+      "plaza",
+      "cuenca"
+    ],
+    "creditLabel": "Video propio · Cholofino Cuenca",
+    "timeOfDay": "day",
+    "quality": "good",
+    "description": "Una persona atiende un puesto de snacks bajo una sombrilla colorida en una plaza del centro histórico mientras un bus rojo circula por la calle adyacente."
   }
 ]
