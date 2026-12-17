@@ -30,6 +30,8 @@ factBox:
     value: 17 %
 citizenImpact: Los consumidores experimentan una amplia oferta comercial y promociones en diversos sectores, mientras que los pequeños y medianos negocios deben reforzar su cadena logística y de inventarios para garantizar entregas puntuales durante esta temporada de alta demanda.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122113812309564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de.mp3
 tags:
   - ecuador

@@ -1380,11 +1380,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-grupo-consenso-premia-a-400-ninos-en-concurso-navideno-regional-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-grupo-consenso-premia-a-400-ninos-en-concurso-navideno-regional-story.jpg",
     "id": "2026-12-17-grupo-consenso-premia-a-400-ninos-en-concurso-navideno-regional",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T04:11:05.708Z",
-    "updatedAt": "2026-12-17T11:38:34.494Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T16:24:56.928Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c",
@@ -1668,10 +1668,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de-story.jpg",
     "id": "2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-17T13:32:31.184Z",
-    "updatedAt": "2026-12-17T16:07:12.116Z",
-    "lastError": "cooldown-local-17.6m"
+    "updatedAt": "2026-12-17T16:24:56.853Z",
+    "postId": "1540779625777323_122113812309564475",
+    "commentId": "122113812309564475_1643148607033425"
   }
 ]
