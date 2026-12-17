@@ -1643,10 +1643,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-story.jpg",
     "id": "2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-17T21:48:14.307Z",
-    "updatedAt": "2026-12-17T21:48:14.307Z"
+    "updatedAt": "2026-12-17T21:51:54.647Z",
+    "postId": "3000943280266000",
+    "videoUrl": "https://www.facebook.com/reel/3000943280266000/",
+    "commentId": "3000943280266000_2219074602327896"
   },
   {
     "slug": "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",

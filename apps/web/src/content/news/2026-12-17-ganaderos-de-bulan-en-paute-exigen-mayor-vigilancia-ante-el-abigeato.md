@@ -28,7 +28,10 @@ factBox:
     value: Patrullajes y cámaras de seguridad
 citizenImpact: Los ganaderos de la zona deben formalizar las denuncias de abigeato ante las autoridades competentes para permitir una mejor planificación de los patrullajes preventivos y la asignación de recursos policiales.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/3000943280266000/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato.mp4
+videoPublished: true
+fbPostId: "3000943280266000"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato.mp3
 tags:
   - cuenca
