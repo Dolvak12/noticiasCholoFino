@@ -3181,5 +3181,50 @@
     "publishedAt": "2026-12-16T16:12:08.000Z",
     "firstPublishedAt": "2026-12-17T03:13:16.829Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e2c3158f30eee449",
+    "sourceUrl": "https://unsion.tv/noticias/robos-en-motocicleta-siguen-un-mismo-patron-y-generan-preocupacion-en-cuenca/",
+    "slug": "2026-12-15-cuenca-menor-de-edad-fue-victima-de-asalto-por-sujetos-en-motocicleta-en-huizh",
+    "normalizedTitle": "Robos en motocicleta siguen un mismo patrón y generan preocupación en Cuenca",
+    "publishedAt": "2026-12-17T03:18:41.000Z",
+    "firstPublishedAt": "2026-12-17T04:08:13.894Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1bbdb1c8e1276dd4",
+    "sourceUrl": "https://unsion.tv/noticias/marisol-penaloza-espera-definir-su-continuidad-en-la-alcaldia/",
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "normalizedTitle": "Marisol Peñaloza espera definir su continuidad en la Alcaldía",
+    "publishedAt": "2026-12-17T03:18:43.000Z",
+    "firstPublishedAt": "2026-12-17T04:08:14.672Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "3eed0407fa47bb1c",
+    "sourceUrl": "https://elnuevotiempo.com/sin-ideas-para-navidad-seis-regalos-de-belleza-para-sorprender-segun-cada-personalidad/",
+    "slug": "2026-12-17-guia-de-regalos-de-belleza-en-cuenca-seis-opciones-de-avon-para-navidad",
+    "normalizedTitle": "Guía de regalos de belleza en Cuenca: seis opciones de Avon para Navidad",
+    "publishedAt": "2026-12-17T02:42:56.000Z",
+    "firstPublishedAt": "2026-12-17T04:10:02.689Z",
+    "summary": "Avon presenta seis kits de belleza y perfumería adaptados a distintos perfiles para facilitar las compras navideñas en Cuenca y Ecuador."
+  },
+  {
+    "urlHash": "69d7ce8076649839",
+    "sourceUrl": "https://elnuevotiempo.com/grupo-consenso-reune-a-400-ninos-de-ecuador-y-latinoamerica-en-su-tradicional-concurso-de-tarjetas-navidenas/",
+    "slug": "2026-12-17-grupo-consenso-premia-a-400-ninos-en-concurso-navideno-regional",
+    "normalizedTitle": "Grupo Consenso premia a 400 niños en concurso navideño regional",
+    "publishedAt": "2026-12-17T02:32:17.000Z",
+    "firstPublishedAt": "2026-12-17T04:11:05.710Z",
+    "summary": "La empresa reunió a hijos de colaboradores en Cuenca y de forma virtual para evaluar sus dibujos navideños, otorgando 15 reconocimientos."
+  },
+  {
+    "urlHash": "85d7091103868355",
+    "sourceUrl": "https://elnuevotiempo.com/grupo-mmhealth-recibe-la-condecoracion-al-merito-dolores-cacuango-por-su-compromiso-con-la-equidad-y-la-prevencion-de-la-violencia-de-genero/",
+    "slug": "2026-12-17-prefectura-de-pichincha-otorga-a-mmhealth-la-condecoracion-al-merito-dolores-c",
+    "normalizedTitle": "Prefectura de Pichincha otorga a MMhealth la Condecoración al Mérito Dolores Cacuango",
+    "publishedAt": "2026-12-17T02:26:48.000Z",
+    "firstPublishedAt": "2026-12-17T04:18:13.640Z",
+    "summary": "El grupo empresarial MMhealth recibió la distinción por su gestión en equidad de género y prevención de violencia en el ámbito laboral."
   }
 ]
