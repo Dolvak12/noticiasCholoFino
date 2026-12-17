@@ -3307,5 +3307,43 @@
     "publishedAt": "2026-12-17T11:45:00.000Z",
     "firstPublishedAt": "2026-12-17T12:59:16.887Z",
     "summary": "El Pleno de la Asamblea Nacional programó tres sesiones para debatir y votar nueve proyectos normativos en áreas clave como seguridad, justicia, economía y salud antes de su receso."
+  },
+  {
+    "urlHash": "9f994ff7a0931aa5",
+    "sourceUrl": "https://www.youtube.com/watch?v=1t0UrlJmEls",
+    "slug": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
+    "normalizedTitle": "⚽ UNA VISIÓN AL DEPORTE | 17/12/2026",
+    "publishedAt": "2026-12-17T13:05:27+00:00",
+    "firstPublishedAt": "2026-12-17T13:27:46.193Z",
+    "summary": "Ya estamos en #UnaVisiónAlDeporte #AlBordeDelCampo #ENVIVO por 106.1FM📻 en #Azuay y #Cañar, 🌎radiovisioncuenca.com",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "812a67224093e1c3",
+    "sourceUrl": "https://elnuevotiempo.com/el-movimiento-comercial-que-se-activa-en-ecuador-antes-de-cerrar-el-ano/",
+    "slug": "2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de",
+    "normalizedTitle": "Ventas nacionales en Ecuador crecen 12,8% y dinamizan la logística comercial de fin de año",
+    "publishedAt": "2026-12-17T13:00:03.000Z",
+    "firstPublishedAt": "2026-12-17T13:32:31.191Z",
+    "summary": "Las ventas nacionales alcanzaron USD 27.138 millones en octubre de 2026, impulsadas por la temporada navideña y la planificación logística."
+  },
+  {
+    "urlHash": "b7073f1223bcc095",
+    "sourceUrl": "https://www.youtube.com/watch?v=eH1eA1X27MY&t=0s",
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "normalizedTitle": "Termina la suspensión de Cristian Zamora y la subrogación a Marisol Peñaloza",
+    "publishedAt": "2026-12-17T12:47:51+00:00",
+    "firstPublishedAt": "2026-12-17T13:32:46.182Z",
+    "summary": "Finaliza el periodo de suspensión del alcalde de Cuenca, Cristian Zamora, concluyendo asimismo la subrogación en el cargo asumida por la concejala Marisol Peñaloza. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes an",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "99a892e39583e09c",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/atencion-conductores-estos-tramites-vehiculares-no-podran-realizarse-durante-siete-dias-de-enero-17122026/",
+    "slug": "2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera",
+    "normalizedTitle": "Atención, conductores: estos trámites vehiculares no podrán realizarse durante siete días de enero",
+    "publishedAt": "2026-12-17T02:31:23.000Z",
+    "firstPublishedAt": "2026-12-17T13:33:23.572Z",
+    "isUpdate": true
   }
 ]
