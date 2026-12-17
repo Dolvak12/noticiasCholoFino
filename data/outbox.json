@@ -582,11 +582,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-el-pase-del-nino-rey-recorrera-el-centro-historico-de-cuenca-el-5-de-enero-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-el-pase-del-nino-rey-recorrera-el-centro-historico-de-cuenca-el-5-de-enero-de-story.jpg",
     "id": "2026-12-16-el-pase-del-nino-rey-recorrera-el-centro-historico-de-cuenca-el-5-de-enero-de",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-16T12:26:20.187Z",
-    "updatedAt": "2026-12-16T19:22:25.686Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-17T00:40:21.975Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-16-analisis-juridico-consecuencias-del-informe-de-la-onu-sobre-el-caso-sobornos",
