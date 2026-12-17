@@ -32,7 +32,10 @@ factBox:
     value: USD 500 000 anuales en descuentos
 citizenImpact: Los usuarios de Farmasol EP deben verificar los puntos de venta activos en su sector y parroquia, así como estar atentos al anuncio oficial sobre la nueva ubicación del centro Oncosol en el hospital designado.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1140899162106660/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco.mp4
+videoPublished: true
+fbPostId: "1140899162106660"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco.mp3
 tags:
   - cuenca

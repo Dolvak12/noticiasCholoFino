@@ -1666,9 +1666,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco-story.jpg",
     "id": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-17T17:57:48.806Z",
-    "updatedAt": "2026-12-17T17:57:48.806Z"
+    "updatedAt": "2026-12-17T18:15:13.681Z",
+    "postId": "1140899162106660",
+    "videoUrl": "https://www.facebook.com/reel/1140899162106660/",
+    "commentId": "1140899162106660_29365587153107638"
   }
 ]
