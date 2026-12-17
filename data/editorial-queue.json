@@ -1,4 +1,120 @@
 {
-  "updatedAt": "2026-12-17T00:50:44.021Z",
-  "items": []
+  "updatedAt": "2026-12-17T02:13:40.986Z",
+  "items": [
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "COE Cantonal fortalece acciones para enfrentar el fenómeno de El Niño",
+        "link": "https://www.cuenca.gob.ec/content/coe-cantonal-fortalece-acciones-para-enfrentar-el-fenomeno-de-el-nino",
+        "publishedAt": "2026-12-17T01:31:34.000Z",
+        "rawSummary": "COE Cantonal fortalece acciones para enfrentar el fenómeno de El Niño rpublicas Mié, 16/12/2026 - 20:31 No Siempre primera No",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/1000826644.jpg"
+      },
+      "queuedAt": "2026-12-17T02:13:36.888Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "OFICIAL: LDU anunció la salida de Deyverson",
+        "link": "https://studiofutbol.com.ec/2026/12/16/oficial-ldu-anuncio-la-salida-de-deyverson/?utm_source=rss&utm_medium=rss&utm_campaign=oficial-ldu-anuncio-la-salida-de-deyverson",
+        "publishedAt": "2026-12-17T00:42:45.000Z",
+        "rawSummary": "Liga de Quito oficializó la salida de Deyverson a través de sus redes sociales. El delantero brasileño de 35 años no continuará en el conjunto universitario para la temporada 2027, poniendo fin a su etapa en la institución tras un año de vestir la camiseta alba. El atacante, que llegó en enero de 2026, disputó […] La entrada OFICIAL: LDU anunció la salida de Deyverson se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f4aa.png"
+      },
+      "queuedAt": "2026-12-17T02:13:37.076Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Emelec cambia de entrenador y prepara una nueva etapa para el 2027",
+        "link": "https://www.elcomercio.com/deportes/futbol/emelec-entrenador-ezequiel-medran-alfredo-arias/",
+        "publishedAt": "2026-12-17T00:18:32.000Z",
+        "rawSummary": "Emelec vuelve a cambiar de entrenador. Ezequiel Medrán deja el banquillo tras una campaña irregular con el 'Ballet Azul'",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-17T02:13:37.288Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Jefe de seguridad de Fernando Villavicencio reportó cerca de 100 amenazas contra el candidato",
+        "link": "https://wradio.com.ec/2026/12/16/jefe-de-seguridad-de-fernando-villavicencio-reporto-cerca-de-100-amenazas-contra-el-candidato/",
+        "publishedAt": "2026-12-16T14:54:18.000Z",
+        "rawSummary": "Durante la primera jornada del juicio por el caso Magnicidio FV, el exjefe de seguridad del excandidato presidencial aseguró que alertó sobre el nivel de riesgo y solicitó refuerzos que, según su testimonio, no llegaron oportunamente. La Fiscalía presentó además un audio de una entrevista realizada por el FBI a uno de los ejecutores materiales […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-17T02:13:38.574Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "presidencia-ecuador",
+        "sourceName": "Presidencia de la República del Ecuador",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Ecuador",
+        "title": "Ecuador y Estados Unidos suscriben acuerdo para fortalecer la gestión de bienes incautados",
+        "link": "https://www.presidencia.gob.ec/ecuador-y-estados-unidos-suscriben-acuerdo-para-fortalecer-la-gestion-de-bienes-incautados/",
+        "publishedAt": "2026-12-16T23:09:55.000Z",
+        "rawSummary": "Ecuador y Estados Unidos suscriben acuerdo para fortalecer la gestión de bienes incautados El Gobierno del presidente Daniel Noboa avanza en la modernización de la administración de bienes incautados mediante la cooperación con Estados Unidos. Este miércoles 16 de diciembre de 2026, la Secretaría General Administrativa y de Gestión Inmobiliaria del Sector Público suscribió la Carta de Implementación del Proyecto… Read more →",
+        "publisherLabel": "Presidencia de la República del Ecuador"
+      },
+      "queuedAt": "2026-12-17T02:13:37.691Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "comunicacion-ecuador",
+        "sourceName": "Secretaría General de Comunicación",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "EL PRESIDENTE DANIEL NOBOA RECIBIÓ LAS CARTAS CREDENCIALES DE LOS NUEVOS EMBAJADORES DE COLOMBIA, COSTA RICA Y HONDURAS",
+        "link": "https://www.comunicacion.gob.ec/el-presidente-daniel-noboa-recibio-las-cartas-credenciales-de-los-nuevos-embajadores-de-colombia-costa-rica-y-honduras/",
+        "publishedAt": "2026-12-16T21:00:44.000Z",
+        "rawSummary": "16 de diciembre de 2026 BOLETÍN 487 Quito, Ecuador. – El presidente Daniel Noboa recibió en el Palacio de Gobierno a los embajadores de Colombia, Costa Rica y Honduras, quienes presentaron las cartas credenciales que los acreditan como representantes diplomáticos de sus respectivos países en Ecuador. Las nuevas autoridades son Juan Vélez Uribe, embajador de la República de Colombia; Lilia… Read more → La entrada EL PRESIDENTE DANIEL NOBOA RECIBIÓ LAS CARTAS CREDENCIALES DE LOS NUEVOS EMBAJADORES DE COLOMBIA, COSTA RICA Y HONDURAS se publicó primero en Secretaría General de Comunicación de la Presidencia .",
+        "publisherLabel": "Secretaría General de Comunicación"
+      },
+      "queuedAt": "2026-12-17T02:13:40.284Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Jacobo Bucaram: los 30 días que tiene Estados Unidos para concretar su extradición",
+        "link": "https://www.eldiario.ec/seguridad/jacobo-bucaram-los-30-dias-que-tiene-estados-unidos-para-concretar-su-extradicion-16122026/",
+        "publishedAt": "2026-12-16T14:10:34.000Z",
+        "rawSummary": "Una vez recibida la documentación, la Corte Nacional deberá analizar los requisitos y emitir una resolución.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D14100F55584945701F171818524246721411-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-17T02:13:40.591Z",
+      "localScore": 0
+    }
+  ]
 }

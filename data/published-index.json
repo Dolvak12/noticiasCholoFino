@@ -3100,5 +3100,41 @@
     "publishedAt": "2026-12-16T11:31:00.000Z",
     "firstPublishedAt": "2026-12-17T00:50:43.999Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "6704049b0ea79803",
+    "sourceUrl": "https://elnuevotiempo.com/cinco-riesgos-de-diciembre-que-pueden-convertirse-en-una-emergencia-veterinaria/",
+    "slug": "2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma",
+    "normalizedTitle": "Cuenca: 5 riesgos de diciembre que pueden causar emergencias veterinarias en mascotas",
+    "publishedAt": "2026-12-17T02:01:13.000Z",
+    "firstPublishedAt": "2026-12-17T02:07:51.973Z",
+    "summary": "La temporada navideña trae peligros como toxinas alimentarias y pirotecnia. Expertos advierten sobre señales de alerta para proteger a perros y gatos."
+  },
+  {
+    "urlHash": "c5fd0b7736b90653",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/cga-decomisa-orquideas-extraidas-ilegalmente-de-su-habitat-natural-en-el-arenal",
+    "slug": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
+    "normalizedTitle": "CGA decomisa orquídeas silvestres en feria de El Arenal, Cuenca",
+    "publishedAt": "2026-12-17T00:51:03.000Z",
+    "firstPublishedAt": "2026-12-17T02:10:48.925Z",
+    "summary": "Operativo interinstitucional en el centro de abastos de El Arenal logró la incautación de flora ilegal para proteger la biodiversidad local."
+  },
+  {
+    "urlHash": "6dc756439aa7d227",
+    "sourceUrl": "https://elnuevotiempo.com/la-busqueda-de-exclusividad-impulsa-el-mercado-de-la-personalizacion-hacia-fin-de-ano/",
+    "slug": "2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano",
+    "normalizedTitle": "Cuenca: Crece la demanda de productos personalizados para fin de año",
+    "publishedAt": "2026-12-17T01:42:08.000Z",
+    "firstPublishedAt": "2026-12-17T02:13:36.777Z",
+    "summary": "El 73 % de consumidores latinoamericanos prefieren productos personalizados, impulsando a Epson a lanzar la impresora SureColor F370 y abrir oportunidades para emprendedores cuencanos."
+  },
+  {
+    "urlHash": "154df7cf524e13fd",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/ecuador-registra-10270-atenciones-medicas-por-el-fenomeno-de-el-nino-y-refuerza-las-medidas-contra-el-dengue-y-la-malaria-nota/",
+    "slug": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
+    "normalizedTitle": "Ecuador registra 10.270 atenciones médicas por el fenómeno de El Niño y refuerza las medidas contra el dengue y la malaria",
+    "publishedAt": "2026-12-17T00:58:31.000Z",
+    "firstPublishedAt": "2026-12-17T02:13:39.189Z",
+    "isUpdate": true
   }
 ]
