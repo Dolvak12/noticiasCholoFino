@@ -1494,11 +1494,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais-story.jpg",
     "id": "2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T11:49:08.279Z",
-    "updatedAt": "2026-12-17T12:28:40.932Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-17T20:05:27.500Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl",
