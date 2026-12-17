@@ -3454,5 +3454,32 @@
     "publishedAt": "2026-12-17T15:50:43.000Z",
     "firstPublishedAt": "2026-12-17T18:43:16.086Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "f62635189a258a86",
+    "sourceUrl": "https://unsion.tv/noticias/robo-de-ganado-genera-preocupacion-en-bulan-y-comunidades-piden-mayor-presencia-policial/",
+    "slug": "2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato",
+    "normalizedTitle": "Ganaderos de Bulán en Paute exigen mayor vigilancia ante el abigeato",
+    "publishedAt": "2026-12-17T21:23:44.000Z",
+    "firstPublishedAt": "2026-12-17T21:48:14.313Z",
+    "summary": "La falta de una unidad policial permanente en la parroquia rural de Bulán obliga a los productores a organizar patrullajes comunitarios y sistemas de videovigilancia."
+  },
+  {
+    "urlHash": "1d2004987c19520b",
+    "sourceUrl": "https://unsion.tv/noticias/incertidumbre-sobre-el-futuro-de-la-alcaldia-de-cuenca-no-hay-renuncia-formal-de-cristian/",
+    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "normalizedTitle": "Incertidumbre sobre el futuro de la Alcaldía de Cuenca: no hay renuncia formal de Cristian Zamora",
+    "publishedAt": "2026-12-17T20:54:54.000Z",
+    "firstPublishedAt": "2026-12-17T21:48:14.499Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "87ff24011403ea8b",
+    "sourceUrl": "https://elnuevotiempo.com/ordenanza-de-dos-en-moto-en-cuenca-se-publica-en-el-registro-oficial/",
+    "slug": "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",
+    "normalizedTitle": "Cuenca: Ordenanza que prohíbe dos personas en moto ya está vigente",
+    "publishedAt": "2026-12-17T20:36:15.000Z",
+    "firstPublishedAt": "2026-12-17T21:50:50.612Z",
+    "summary": "La normativa que restringe la circulación de acompañantes en motocicletas en el cantón Cuenca fue publicada en el Registro Oficial y los controles se intensificarán."
   }
 ]
