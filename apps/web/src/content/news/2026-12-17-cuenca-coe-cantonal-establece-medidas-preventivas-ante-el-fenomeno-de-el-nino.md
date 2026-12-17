@@ -29,6 +29,8 @@ factBox:
 citizenImpact: La ciudadanía debe estar atenta a los comunicados oficiales del COE Cantonal y reportar cualquier anomalía en taludes o crecidas de ríos a través de la línea de emergencias 9-1-1 para una atención oportuna.
 youtubeVideoId: 85f9ZwjDK3o
 imageCredit: "Foto: StockSnap (Pixabay) · Archivo visual Cholofino"
+fbPublished: true
+fbPostId: 1540779625777323_122113859847564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-cuenca-coe-cantonal-establece-medidas-preventivas-ante-el-fenomeno-de-el-nino.mp3
 tags:
   - cuenca
