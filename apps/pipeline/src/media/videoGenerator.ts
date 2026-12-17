@@ -966,12 +966,14 @@ export interface RezeRvcConfig {
   semitones: number;
   indexRate: number;
   protect: number;
+  rmsMixRate?: number;
 }
 
 export function resolveRezeRvcConfig(): RezeRvcConfig | null {
-  const semitonesNum = Number.parseFloat(process.env.REZE_RVC_SEMITONES || '5.0');
-  const indexRateNum = Number.parseFloat(process.env.REZE_RVC_INDEX_RATE || '0.35');
-  const protectNum = Number.parseFloat(process.env.REZE_RVC_PROTECT || '0.35');
+  const semitonesNum = Number.parseFloat(process.env.REZE_RVC_SEMITONES || '2.0');
+  const indexRateNum = Number.parseFloat(process.env.REZE_RVC_INDEX_RATE || '0.20');
+  const protectNum = Number.parseFloat(process.env.REZE_RVC_PROTECT || '0.25');
+  const rmsMixNum = Number.parseFloat(process.env.REZE_RVC_RMS_MIX_RATE || '0.25');
   const rawF0 = (process.env.REZE_RVC_F0_METHOD || '').trim().toLowerCase();
 
   const remoteEndpoint = process.env.REZE_RVC_ENDPOINT?.trim() || '';
@@ -988,9 +990,10 @@ export function resolveRezeRvcConfig(): RezeRvcConfig | null {
       remoteEndpoint,
       ...(remoteApiKey ? { remoteApiKey } : {}),
       f0Method,
-      semitones: Number.isFinite(semitonesNum) ? semitonesNum : 5.0,
-      indexRate: Number.isFinite(indexRateNum) ? indexRateNum : 0.35,
-      protect: Number.isFinite(protectNum) ? protectNum : 0.35,
+      semitones: Number.isFinite(semitonesNum) ? semitonesNum : 2.0,
+      indexRate: Number.isFinite(indexRateNum) ? indexRateNum : 0.20,
+      protect: Number.isFinite(protectNum) ? protectNum : 0.25,
+      rmsMixRate: Number.isFinite(rmsMixNum) ? rmsMixNum : 0.25,
     };
   }
 
@@ -1016,9 +1019,9 @@ export function resolveRezeRvcConfig(): RezeRvcConfig | null {
   ]);
   const indexPath = pickExisting([
     process.env.REZE_RVC_INDEX,
-    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeMix_diego.index',
-    '/opt/cholofino/reze-rvc/RezeES_diego.index',
     'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeES_diego.index',
+    '/opt/cholofino/reze-rvc/RezeES_diego.index',
+    'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeMix_diego.index',
     'C:\\Users\\USER\\jarvis-ia\\models\\reze\\RezeCSM40k.index',
   ]);
   const jarvisDir = pickExisting([
@@ -1054,9 +1057,10 @@ export function resolveRezeRvcConfig(): RezeRvcConfig | null {
     ...(rvcDir ? { rvcDir } : {}),
     jarvisDir,
     f0Method,
-    semitones: Number.isFinite(semitonesNum) ? semitonesNum : 5.0,
-    indexRate: Number.isFinite(indexRateNum) ? indexRateNum : 0.35,
-    protect: Number.isFinite(protectNum) ? protectNum : 0.35,
+    semitones: Number.isFinite(semitonesNum) ? semitonesNum : 2.0,
+    indexRate: Number.isFinite(indexRateNum) ? indexRateNum : 0.20,
+    protect: Number.isFinite(protectNum) ? protectNum : 0.25,
+    rmsMixRate: Number.isFinite(rmsMixNum) ? rmsMixNum : 0.25,
   };
 }
 
@@ -1122,13 +1126,12 @@ export function enhanceBroadcastVoiceMp3(
   }
   if (preset === 'reze') {
     baseFilters.push(
-      'highpass=f=95',
-      'equalizer=f=300:t=q:w=1.2:g=-3.0',
-      'equalizer=f=1400:t=q:w=1.2:g=1.6',
-      'equalizer=f=3400:t=q:w=1.3:g=2.8',
-      'equalizer=f=6600:t=q:w=2.0:g=-3.0',
-      'highshelf=f=8000:g=1.5',
-      'acompressor=threshold=-20dB:ratio=2.8:attack=8:release=135:makeup=2.2',
+      'highpass=f=85',
+      'equalizer=f=220:t=q:w=1.1:g=1.4',
+      'equalizer=f=3600:t=q:w=1.4:g=-2.2',
+      'equalizer=f=6400:t=q:w=2.0:g=-3.5',
+      'lowpass=f=10500',
+      'acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=1.8',
       'loudnorm=I=-16:TP=-1.5:LRA=9',
       'alimiter=limit=0.95'
     );
@@ -1181,6 +1184,7 @@ export async function convertSpeechWithRezeRvc(input: {
       form.append('index_rate', input.config.indexRate.toFixed(2));
       form.append('protect', input.config.protect.toFixed(2));
       form.append('f0_method', input.config.f0Method || 'dio');
+      form.append('rms_mix_rate', (input.config.rmsMixRate ?? 0.25).toFixed(2));
 
       const headers: Record<string, string> = {};
       if (input.config.remoteApiKey) {
@@ -1229,6 +1233,8 @@ export async function convertSpeechWithRezeRvc(input: {
       input.config.indexRate.toFixed(2),
       '--protect',
       input.config.protect.toFixed(2),
+      '--rms-mix-rate',
+      (input.config.rmsMixRate ?? 0.25).toFixed(2),
     ];
     if (input.config.rvcDir) {
       args.push('--rvc-dir', input.config.rvcDir);

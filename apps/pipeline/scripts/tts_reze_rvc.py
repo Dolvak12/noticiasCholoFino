@@ -154,6 +154,13 @@ def stage_extract_f0(
         x_new = np.linspace(0.0, 1.0, target_len)
         f0 = np.interp(x_new, x_old, f0)
 
+    from scipy import signal as _sig
+
+    voiced_mask = f0 > 0
+    if np.count_nonzero(voiced_mask) > 5:
+        f0_smooth = _sig.medfilt(f0, kernel_size=3)
+        f0 = np.where(voiced_mask & (f0_smooth > 0), f0_smooth, f0)
+
     f0 = f0[:target_len] * (2.0 ** (float(semitones) / 12.0))
     mel = 1127.0 * np.log(1.0 + f0 / 700.0)
     lo = 1127.0 * np.log(1.0 + 50.0 / 700.0)
@@ -338,9 +345,15 @@ def main() -> None:
         default="auto",
         help="Extractor F0: auto usa rmvpe si existe rvc-core/rmvpe.pt, si no dio",
     )
-    parser.add_argument("--semitones", type=float, default=5.0, help="Transposición F0 en semitonos")
-    parser.add_argument("--index-rate", type=float, default=0.35, help="Peso del índice FAISS")
-    parser.add_argument("--protect", type=float, default=0.35, help="Protección de consonantes")
+    parser.add_argument("--semitones", type=float, default=2.0, help="Transposición F0 en semitonos")
+    parser.add_argument("--index-rate", type=float, default=0.20, help="Peso del índice FAISS")
+    parser.add_argument("--protect", type=float, default=0.25, help="Protección de consonantes")
+    parser.add_argument(
+        "--rms-mix-rate",
+        type=float,
+        default=0.25,
+        help="Mezcla envolvente RMS fuente vs vocoder (0=natural humano, 1=RVC plano)",
+    )
     args = parser.parse_args()
 
     in_path = Path(args.input_audio).resolve()
@@ -364,6 +377,7 @@ def main() -> None:
     audio16k = decode_audio_16k(in_path)
     if len(audio16k) < 800:
         raise RuntimeError("Audio fuente demasiado corto para conversión RVC")
+    src_for_rms = audio16k.copy()
 
     filtered = highpass_48hz(audio16k)
     t_pad = HUBERT_SR
@@ -393,6 +407,32 @@ def main() -> None:
     cut = int(t_pad * rvc_sr / HUBERT_SR)
     if len(out_np) > 2 * cut:
         out_np = out_np[cut:-cut]
+
+    rms_mix = min(1.0, max(0.0, float(args.rms_mix_rate)))
+    if rms_mix < 0.99 and len(out_np) > 0 and len(src_for_rms) > 0:
+        src_aligned = np.interp(
+            np.linspace(0.0, 1.0, len(out_np)),
+            np.linspace(0.0, 1.0, len(src_for_rms)),
+            src_for_rms,
+        ).astype(np.float32)
+        win = max(1, int(rvc_sr * 0.02))
+
+        def _rolling_rms(sig: np.ndarray) -> np.ndarray:
+            sq = np.square(sig.astype(np.float64))
+            pl = win // 2
+            pr = win - 1 - pl
+            ps = np.pad(sq, (pl, pr), mode="edge")
+            cs = np.cumsum(np.insert(ps, 0, 0.0))
+            return np.sqrt(np.maximum((cs[win:] - cs[:-win]) / float(win), 1e-9)).astype(np.float32)
+
+        rms_src = _rolling_rms(src_aligned)
+        rms_out = _rolling_rms(out_np)
+        gain = np.power(rms_src, 1.0 - rms_mix) * np.power(np.maximum(rms_out, 1e-4), rms_mix - 1.0)
+        gain = np.clip(gain, 0.15, 2.5).astype(np.float32)
+        out_np = (out_np * gain).astype(np.float32)
+        del src_aligned, rms_src, rms_out, gain
+    del src_for_rms
+
     peak = float(np.abs(out_np).max()) if len(out_np) else 0.0
     if peak > 0.95:
         out_np = out_np * (0.95 / peak)
