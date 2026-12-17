@@ -1641,9 +1641,9 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa-story.jpg",
     "id": "2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa",
     "status": "pending",
-    "attempts": 4,
+    "attempts": 5,
     "createdAt": "2026-12-17T12:59:16.872Z",
-    "updatedAt": "2026-12-17T17:17:40.010Z",
+    "updatedAt": "2026-12-17T17:35:14.086Z",
     "lastError": "video-missing-strict-no-photo-fallback"
   },
   {
