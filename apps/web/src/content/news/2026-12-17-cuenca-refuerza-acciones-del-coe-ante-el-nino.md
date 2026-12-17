@@ -36,7 +36,10 @@ mapLat: -2.7661652
 mapLon: -79.3968614
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1218830844157031/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino.mp4
+videoPublished: true
+fbPostId: "1218830844157031"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino.mp3
 tags:
   - cuenca

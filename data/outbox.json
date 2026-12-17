@@ -1556,11 +1556,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-story.jpg",
     "id": "2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-17T05:21:21.694Z",
-    "updatedAt": "2026-12-17T11:38:34.373Z",
-    "lastError": "cooldown-local-0m"
+    "updatedAt": "2026-12-17T11:51:58.341Z",
+    "lastError": "cooldown-local-0m",
+    "postId": "1218830844157031",
+    "videoUrl": "https://www.facebook.com/reel/1218830844157031/",
+    "commentId": "1218830844157031_1695472321987968"
   },
   {
     "slug": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
