@@ -881,13 +881,24 @@ async function main() {
       let audioUrl: string | undefined;
       if (!args.dryRun) {
         try {
+          const fullAudioBody = [
+            ...rewritten.bodyParagraphs,
+            ...(rewritten.sections || []).flatMap((sec) => [sec.heading, ...sec.paragraphs]),
+            rewritten.citizenImpact || '',
+          ]
+            .map((part) => String(part || '').trim())
+            .filter(Boolean)
+            .join(' ');
           const audioRes = await generateArticleAudioMp3({
             repoRoot: REPO_ROOT,
             webPublicDir: WEB_PUBLIC_DIR,
             slug,
             title: rewritten.title,
             summary: rewritten.summary,
-            bodyText: rewritten.bodyParagraphs.slice(0, 3).join(' '),
+            bodyText: fullAudioBody,
+            categoryLabel,
+            badge: rewritten.badge,
+            safeIncidentMode: isSafeIncidentMapOnlyStory(rewritten.title, rewritten.summary),
           });
           audioUrl = audioRes.audioRelativePath;
           console.log(`[Audio] Generado MP3 (${audioRes.voiceUsed}): ${audioUrl}`);

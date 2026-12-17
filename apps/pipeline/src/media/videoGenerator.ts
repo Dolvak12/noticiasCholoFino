@@ -150,9 +150,9 @@ export const CHOLOFINO_OUTRO_TEXT =
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
   'Para más noticias, visita nuestra página web cholofino.com.',
-  'Esto fue Cholofino Noticias Cuenca. Para más detalles, visita nuestra página web cholofino.com.',
-  'Si quieres seguir la cobertura de Cuenca y el Austro, visita nuestra página web cholofino.com.',
-  'Infórmate con más reportes y alertas locales en nuestra página web cholofino.com.',
+  'Más en nuestra página web cholofino.com.',
+  'Sigue las alertas en nuestra página web cholofino.com.',
+  'Lee más reportes en nuestra página web cholofino.com.',
 ] as const;
 
 export interface RotatedVideoVoice {
@@ -1024,7 +1024,9 @@ export function shouldUseRezeVoiceForVideo(input: {
   for (let i = 0; i < input.slug.length; i++) {
     h = (h * 33 + input.slug.charCodeAt(i)) >>> 0;
   }
-  return h % 4 === 0;
+  const rawModulo = Number.parseInt(process.env.REZE_RVC_MODULO || '4', 10);
+  const modulo = Number.isFinite(rawModulo) && rawModulo >= 1 ? rawModulo : 4;
+  return h % modulo === 0;
 }
 
 export function enhanceBroadcastVoiceMp3(
@@ -1243,6 +1245,8 @@ export async function synthesizeSpeechClip(
     preferredEngine?: 'gemini' | 'piper' | 'edge';
     skipEnhance?: boolean;
     enhancePreset?: 'broadcast' | 'reze';
+    edgeRate?: string;
+    timeoutMs?: number;
   }
 ): Promise<string> {
   const scriptPath = resolve(workDir, `${tag}.txt`);
@@ -1283,11 +1287,25 @@ export async function synthesizeSpeechClip(
   if (opts?.preferredEngine !== 'piper' && existsSync(EDGE_TTS_SCRIPT_PATH)) {
     try {
       const edgeRaw = resolve(workDir, `edge-${tag}.mp3`);
-      const edgeArgs = [EDGE_TTS_SCRIPT_PATH, '--text-file', scriptPath, '--voice', voice, '--out-mp3', edgeRaw];
+      const edgeArgs = [
+        EDGE_TTS_SCRIPT_PATH,
+        '--text-file',
+        scriptPath,
+        '--voice',
+        voice,
+        '--rate',
+        opts?.edgeRate || '+10%',
+        '--out-mp3',
+        edgeRaw,
+      ];
       if (outTimingsPath) {
         edgeArgs.push('--out-timings', outTimingsPath);
       }
-      execFileSync(PYTHON_BIN, edgeArgs, { stdio: 'pipe', env: process.env, timeout: 60000 });
+      execFileSync(PYTHON_BIN, edgeArgs, {
+        stdio: 'pipe',
+        env: process.env,
+        timeout: opts?.timeoutMs ?? 60000,
+      });
       if (existsSync(edgeRaw)) {
         execFileSync(
           'ffmpeg',
@@ -4414,6 +4432,9 @@ export async function generateArticleAudioMp3(input: {
   title: string;
   summary: string;
   bodyText: string;
+  categoryLabel?: string;
+  badge?: string;
+  safeIncidentMode?: boolean;
   voice?: string;
 }): Promise<{ audioRelativePath: string; audioAbsolutePath: string; voiceUsed: string }> {
   const audioDir = resolve(input.webPublicDir, 'audio/news');
@@ -4423,13 +4444,64 @@ export async function generateArticleAudioMp3(input: {
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  const baseBody = truncateAtSentenceBoundary(`${input.title}. ${input.summary}. ${input.bodyText}`, 1060);
-  const script = `${baseBody} Para más noticias, visita nuestra página web cholofino.com.`.replace(/\.\s*\./g, '.');
+  const baseBody = truncateAtSentenceBoundary(
+    `${input.title}. ${input.summary}. ${input.bodyText}`,
+    4800
+  );
+  const script = `${baseBody} Más detalles en cholofino.com.`.replace(/\.\s*\./g, '.');
   const voice = input.voice?.trim() || process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
   const outMp3Path = resolve(audioDir, `${input.slug}.mp3`);
 
+  const rvcConfig = resolveRezeRvcConfig();
+  const useRezeForArticle = shouldUseRezeVoiceForVideo({
+    slug: input.slug,
+    title: input.title,
+    categoryLabel: input.categoryLabel || 'Actualidad',
+    badge: input.badge,
+    safeIncidentMode: input.safeIncidentMode,
+    explicitVoice: input.voice,
+    rvcConfig,
+  });
+
   try {
-    const voiceUsed = await synthesizeSpeechClip(script, voice, workDir, 'article', outMp3Path);
+    if (useRezeForArticle && rvcConfig) {
+      const baseArticleFile = resolve(workDir, 'article-raw-base.mp3');
+      const baseVoice = await synthesizeSpeechClip(
+        script,
+        VIDEO_VOICE_POOL[1].edgeVoice,
+        workDir,
+        'article',
+        baseArticleFile,
+        undefined,
+        {
+          preferredEngine: 'edge',
+          skipEnhance: true,
+          edgeRate: '+6%',
+          timeoutMs: 110000,
+        }
+      );
+      const rezeRaw = resolve(workDir, 'article-reze-raw.mp3');
+      if (convertSpeechWithRezeRvc({ inputAudioPath: baseArticleFile, outMp3Path: rezeRaw, config: rvcConfig })) {
+        enhanceBroadcastVoiceMp3(rezeRaw, outMp3Path, 'reze');
+        return {
+          audioRelativePath: `/audio/news/${input.slug}.mp3`,
+          audioAbsolutePath: outMp3Path,
+          voiceUsed: `reze-rvc+${baseVoice}`,
+        };
+      }
+      enhanceBroadcastVoiceMp3(baseArticleFile, outMp3Path, 'broadcast');
+      return {
+        audioRelativePath: `/audio/news/${input.slug}.mp3`,
+        audioAbsolutePath: outMp3Path,
+        voiceUsed: baseVoice,
+      };
+    }
+
+    const voiceUsed = await synthesizeSpeechClip(script, voice, workDir, 'article', outMp3Path, undefined, {
+      preferredEngine: 'edge',
+      edgeRate: '+6%',
+      timeoutMs: 110000,
+    });
     return {
       audioRelativePath: `/audio/news/${input.slug}.mp3`,
       audioAbsolutePath: outMp3Path,

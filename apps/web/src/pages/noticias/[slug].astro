@@ -326,25 +326,34 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
             </div>
           </div>
 
-          <!-- Reproductor integrado con la voz editorial de los videos -->
+          <!-- Reproductor integrado visible con jerarquía de audio completo y respaldo multinivel -->
           <div
             id="cholofinoAudioBar"
-            class="hidden mt-4 rounded-md border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2.5 shadow-sm"
+            class="mt-4 rounded-md border border-[var(--border)] border-l-4 border-l-[var(--accent)] bg-[var(--surface-alt)] px-4 py-3 shadow-sm"
             role="region"
             aria-label="Reproductor de audio de la noticia"
           >
+            <div class="mb-2 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.11em]">
+              <span class="inline-flex items-center gap-1.5 text-[var(--accent)]">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+                {article.audioUrl ? 'Audio completo · Voz Cholofino Ecuador' : 'Escuchar noticia completa · Voz IA'}
+              </span>
+              <span class="text-[var(--muted)] tabular-nums">~{Math.max(1, article.readingMinutes)} min</span>
+            </div>
             <div class="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 id="audioPlayPauseBtn"
-                class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white hover:opacity-90 cursor-pointer transition-opacity"
+                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white hover:opacity-90 cursor-pointer transition-opacity shadow-sm"
                 aria-label="Reproducir o pausar"
               >
-                <span id="audioPlayIcon" class="text-xs font-bold leading-none">▶</span>
+                <span id="audioPlayIcon" class="text-sm font-bold leading-none">▶</span>
               </button>
               <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                  <span id="audioStatusLabel" class="truncate text-[var(--ink)]">Voz Cholofino · Ecuador</span>
+                <div class="flex items-center justify-between gap-2 text-[12px] font-semibold">
+                  <span id="audioStatusLabel" class="truncate text-[var(--ink)]">
+                    {article.audioUrl ? 'Listo para escuchar la nota completa' : 'Toca ▶ para escuchar la noticia completa'}
+                  </span>
                   <span id="audioTimeLabel" class="shrink-0 tabular-nums text-[var(--muted)]">0:00 / 0:00</span>
                 </div>
                 <input
@@ -361,7 +370,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
               <button
                 type="button"
                 id="audioSpeedBtn"
-                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] font-bold tabular-nums text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
+                class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] font-bold tabular-nums text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
                 title="Cambiar velocidad de lectura"
               >
                 1x
@@ -1018,6 +1027,39 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           return head.trim().replace(/[.,;:!?]?$/, '.') + outro;
         };
 
+        var splitSpeechChunks = function (fullText, chunkLimit) {
+          var clean = String(fullText || '').replace(/\s+/g, ' ').trim();
+          if (!clean) return [];
+          if (clean.length <= chunkLimit) return [clean];
+          var chunks = [];
+          var cursor = 0;
+          var minBoundary = Math.floor(chunkLimit * 0.55);
+          while (cursor < clean.length) {
+            var remaining = clean.slice(cursor);
+            if (remaining.length <= chunkLimit) {
+              chunks.push(remaining.trim());
+              break;
+            }
+            var slice = remaining.slice(0, chunkLimit);
+            var stopIdx = Math.max(
+              slice.lastIndexOf('. '),
+              slice.lastIndexOf('! '),
+              slice.lastIndexOf('? ')
+            );
+            var cutAt =
+              stopIdx >= minBoundary
+                ? stopIdx + 1
+                : slice.lastIndexOf(' ') >= minBoundary
+                  ? slice.lastIndexOf(' ')
+                  : chunkLimit;
+            var part = remaining.slice(0, cutAt).trim();
+            if (part) chunks.push(part);
+            cursor += cutAt;
+            while (cursor < clean.length && clean[cursor] === ' ') cursor += 1;
+          }
+          return chunks;
+        };
+
         var hardStopAudio = function (resetLoaded, label) {
           requestSeq += 1;
           isLoading = false;
@@ -1092,22 +1134,40 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           }
           hardStopAudio(true);
           var speechSeq = requestSeq;
-          var fullText = buildSpeechText(2100);
-          var utter = new SpeechSynthesisUtterance(fullText);
+          var fullText = buildSpeechText(6000);
+          var speechChunks = splitSpeechChunks(fullText, 260);
+          if (speechChunks.length === 0) return;
           var chosenVoice = pickSpanishVoice();
-          if (chosenVoice) utter.voice = chosenVoice;
-          utter.lang = (chosenVoice && chosenVoice.lang) || 'es-EC';
-          utter.rate = currentRate === 1.25 ? 1.22 : 1.02;
-          utter.onend = function () {
-            if (speechSeq !== requestSeq) return;
-            speechActive = false;
-            setUiPlaying(false, 'Voz Cholofino · Navegador');
-          };
-          utter.onerror = utter.onend;
-          window.speechSynthesis.speak(utter);
           speechActive = true;
-          activeLabel = 'Voz del navegador · Español';
+          activeLabel = 'Voz del navegador · Lectura completa';
           setUiPlaying(true, activeLabel);
+
+          var speakAt = function (chunkIdx) {
+            if (speechSeq !== requestSeq) return;
+            if (chunkIdx >= speechChunks.length) {
+              speechActive = false;
+              setUiPlaying(false, 'Lectura finalizada · Voz del navegador');
+              return;
+            }
+            var utter = new SpeechSynthesisUtterance(speechChunks[chunkIdx]);
+            if (chosenVoice) utter.voice = chosenVoice;
+            utter.lang = (chosenVoice && chosenVoice.lang) || 'es-EC';
+            utter.rate = currentRate === 1 ? 1.02 : currentRate;
+            if (speechChunks.length > 1) {
+              setUiPlaying(true, 'Voz del navegador · Parte ' + (chunkIdx + 1) + '/' + speechChunks.length);
+            }
+            utter.onend = function () {
+              if (speechSeq !== requestSeq) return;
+              speakAt(chunkIdx + 1);
+            };
+            utter.onerror = function () {
+              if (speechSeq !== requestSeq) return;
+              speechActive = false;
+              setUiPlaying(false, 'Voz del navegador · Español');
+            };
+            window.speechSynthesis.speak(utter);
+          };
+          speakAt(0);
         };
 
         var bindAudioElement = function (audioEl, labelText, mySeq) {
@@ -1217,33 +1277,55 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
 
           var tryLevel2Api = function () {
             if (mySeq !== requestSeq) return;
-            var payloadText = buildSpeechText(1250);
-            activeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            fetch('/api/tts/', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ text: payloadText }),
-              signal: activeAbort ? activeAbort.signal : undefined,
-            })
-              .then(function (r) {
-                if (!r.ok) throw new Error('TTS HTTP ' + r.status);
-                return r.blob();
+            var fullPayloadText = buildSpeechText(6000);
+            var apiChunks = splitSpeechChunks(fullPayloadText, 1900);
+            if (apiChunks.length === 0) {
+              isLoading = false;
+              playFallbackSpeech(mySeq);
+              return;
+            }
+            var playApiChunk = function (chunkIdx) {
+              if (mySeq !== requestSeq) return;
+              var labelTxt =
+                apiChunks.length > 1
+                  ? 'Voz IA en vivo · Parte ' + (chunkIdx + 1) + '/' + apiChunks.length
+                  : 'Voz Cholofino · Ecuador';
+              activeAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
+              fetch('/api/tts/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: apiChunks[chunkIdx] }),
+                signal: activeAbort ? activeAbort.signal : undefined,
               })
-              .then(function (blob) {
-                activeAbort = null;
-                if (mySeq !== requestSeq) return;
-                if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
-                activeBlobUrl = URL.createObjectURL(blob);
-                var el = new Audio(activeBlobUrl);
-                return bindAudioElement(el, 'Voz Cholofino · Ecuador', mySeq);
-              })
-              .catch(function (err) {
-                activeAbort = null;
-                if (mySeq !== requestSeq) return;
-                if (err && err.name === 'AbortError') return;
-                isLoading = false;
-                playFallbackSpeech(mySeq);
-              });
+                .then(function (r) {
+                  if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+                  return r.blob();
+                })
+                .then(function (blob) {
+                  activeAbort = null;
+                  if (mySeq !== requestSeq) return;
+                  if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+                  activeBlobUrl = URL.createObjectURL(blob);
+                  var el = new Audio(activeBlobUrl);
+                  return bindAudioElement(el, labelTxt, mySeq).then(function () {
+                    if (mySeq !== requestSeq) return;
+                    if (chunkIdx + 1 < apiChunks.length) {
+                      el.onended = function () {
+                        if (mySeq !== requestSeq) return;
+                        playApiChunk(chunkIdx + 1);
+                      };
+                    }
+                  });
+                })
+                .catch(function (err) {
+                  activeAbort = null;
+                  if (mySeq !== requestSeq) return;
+                  if (err && err.name === 'AbortError') return;
+                  isLoading = false;
+                  playFallbackSpeech(mySeq);
+                });
+            };
+            playApiChunk(0);
           };
 
           if (articleAudioUrl) {
@@ -1257,7 +1339,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
                 tryLevel2Api();
               }
             };
-            bindAudioElement(el1, 'Voz Cholofino · Ecuador', mySeq).catch(function (err) {
+            bindAudioElement(el1, 'Audio completo · Voz Cholofino Ecuador', mySeq).catch(function (err) {
               if (mySeq !== requestSeq) return;
               if (err && err.name === 'AbortError') return;
               if (!fallbackTriggered) {
@@ -1281,8 +1363,10 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           });
         }
         if (speedBtn) {
+          var speedSteps = [1, 1.25, 1.5, 0.85];
           speedBtn.addEventListener('click', function () {
-            currentRate = currentRate === 1 ? 1.25 : 1;
+            var curIdx = speedSteps.indexOf(currentRate);
+            currentRate = speedSteps[(curIdx + 1) % speedSteps.length];
             speedBtn.textContent = currentRate + 'x';
             if (activeAudio) activeAudio.playbackRate = currentRate;
           });

@@ -20,7 +20,7 @@ const ECUADOR_STRONG_ANCHOR_REGEX =
   /\b(ecuador|azuay|austro|tomebamba|yanuncay|etapa\s+ep|emov|guardia ciudadana|centrosur|ecu\s*911|policia nacional del ecuador)\b/i;
 
 export const NON_NEWS_UTILITY_PAGE_REGEX =
-  /\b(datos de contacto y ubicacion|ubicacion de las agencias de atencion|pronostico mensual del tiempo|temperaturas y lluvias previstas|emision de .{3,45} por radio|horarios de atencion de agencias|directorio telefonico|consulta tu planilla aqui)\b/i;
+  /\b(datos de contacto y ubicacion|ubicacion de las agencias de atencion|pronostico mensual del tiempo|temperaturas y lluvias previstas|emision de .{3,45} por radio|emite su (?:informativo|noticiero|programa)|transmite su (?:informativo|noticiero|programa)|horarios de atencion de agencias|directorio telefonico|consulta tu planilla aqui)\b/i;
 
 const SUBJECT_INITIAL_OTHER_CITY_RE =
   /^(?:en\s+|a\s+)?(?:guayaquil|quito|manta|portoviejo|ambato|machala|esmeraldas|riobamba|ibarra|latacunga|santo domingo|milagro|duran|samborondon|babahoyo|quevedo|manabi|santa elena|salinas|otavalo)\b/i;
