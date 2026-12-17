@@ -61,10 +61,10 @@ describe('Growth Kit · Cuenca Alerts, Monetization, Digest Sponsor & Migrants F
     assert.equal(redirect.destination, '/contacto/');
     assert.equal(redirect.permanent, true);
     assert.ok(alertsBar.includes('PUBLIC_WHATSAPP_CHANNEL_URL'));
-    assert.ok(alertsBar.includes('/denuncias/'));
+    assert.ok(alertsBar.includes('resolveContextualDenunciaPrompt') && alertsBar.includes('href={ctx.href}'));
     assert.ok(contacto.includes('id="reporta"'));
     assert.ok(contacto.includes('Impulso Cuenca'));
-    assert.ok(articleTpl.includes('<CuencaAlertsBar />'));
+    assert.ok(articleTpl.includes('<CuencaAlertsBar'));
     assert.ok(footer.includes('/denuncias/'));
   });
 

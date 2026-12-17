@@ -466,9 +466,9 @@ test('PR #108: resolveVisualsForArticle alterna foto real de cuenca-bank tras ra
         });
 
         assert.equal(existsSync(secondResolved.primaryPhotoPath), true);
-        assert.match(secondResolved.imageCredit, /cloudflare-flux-2-ref/);
+        assert.match(secondResolved.imageCredit, /cloudflare-flux-2(?:-9b)?-ref/);
         assert.equal(
-          aiEndpointsCalled.some((u) => u.includes('flux-2-klein-4b')),
+          aiEndpointsCalled.some((u) => /flux-2-klein-(?:9b|4b)/.test(u)),
           true
         );
       }

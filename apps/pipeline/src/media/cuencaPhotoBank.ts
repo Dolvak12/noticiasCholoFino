@@ -97,7 +97,7 @@ const LANDMARK_VISUAL_CUES: Record<string, string> = {
   'catedral-nueva':
     'New Cathedral of Cuenca Ecuador with iconic blue-glazed domes, red brick facade, and Andean colonial historic center square',
   'parque-calderon':
-    'Parque Calderon plaza in Cuenca Ecuador with the blue Cathedral domes, palm trees, and red terracotta colonial rooftops under soft Andean clouds',
+    'Parque Calderon plaza in Cuenca Ecuador with the blue Cathedral domes, historic towering Andean Araucaria pines and lush green trees, and red terracotta colonial rooftops under soft Andean clouds',
   'rio-tomebamba':
     'Tomebamba River corridor in Cuenca Ecuador with overhanging historic El Barranco houses, stone embankments, leafy trees, and red clay roof tiles',
   'puente-roto-barranco':
@@ -485,11 +485,31 @@ export function selectHighConfidenceRealCuencaCover(input: {
   };
 }
 
+function toCuencaReferencePhoto(
+  entry: CuencaBankPhotoEntry,
+  filePath: string,
+  relightToDaytime: boolean
+): CuencaReferencePhoto {
+  return {
+    id: entry.id,
+    filePath,
+    creditLabel: entry.creditLabel,
+    visualCue: buildVisualCueForEntry(entry, relightToDaytime),
+    isNightShot: isNightBankEntry(entry),
+    relightToDaytime,
+    isUserOwnPhoto: isUserOwnBankEntry(entry),
+    ...(typeof entry.lat === 'number' && typeof entry.lon === 'number'
+      ? { lat: entry.lat, lon: entry.lon }
+      : {}),
+  };
+}
+
 /**
- * Picks a real Cuenca/Azuay photo from cuenca-bank to condition FLUX.2 image generation and inject
- * verified local architectural cues. Returns null for stories outside Cuenca/Azuay.
+ * Picks up to `maxRefs` (1 or 2) real Cuenca/Azuay photos from cuenca-bank to condition FLUX.2
+ * multi-reference image generation. Pairs nocturnal user references with bright daytime Cuenca
+ * landmarks during daytime stories so FLUX.2 fuses authentic local architecture and sunlight.
  */
-export function pickCuencaBankReferencePhoto(input: {
+export function pickCuencaBankReferencePhotos(input: {
   title: string;
   summary?: string;
   category: string;
@@ -499,13 +519,15 @@ export function pickCuencaBankReferencePhoto(input: {
   excludeKeys?: ReadonlySet<string>;
   articleLat?: number;
   articleLon?: number;
-}): CuencaReferencePhoto | null {
+  maxRefs?: number;
+}): CuencaReferencePhoto[] {
   if (!isCuencaContextStory(input.title, input.summary, input.category, input.zone)) {
-    return null;
+    return [];
   }
   const loaded = loadCuencaBankManifest(input.webPublicDir);
-  if (!loaded) return null;
+  if (!loaded) return [];
 
+  const maxRefs = Math.max(1, Math.min(2, input.maxRefs ?? 1));
   const { bankDir, entries } = loaded;
   const haystack = normalizeText(`${input.title} ${input.summary || ''} ${input.category}`);
   const isNightStory = NIGHT_STORY_RE.test(haystack);
@@ -577,65 +599,114 @@ export function pickCuencaBankReferencePhoto(input: {
         filePath,
         isNightShot,
         isUserOwnPhoto,
+        hasNoisyInterior,
         score: topicWeightSum + gpsBonus + lightingAdjustment + recentlyUsedPenalty + tieOffset,
       };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x))
     .sort((a, b) => b.score - a.score);
 
+  const daytimeLandmarks = DAYTIME_CUENCA_LANDMARK_IDS.map((landmarkId) =>
+    entries.find((e) => e.id === landmarkId)
+  ).filter((entry): entry is CuencaBankPhotoEntry => {
+    if (!entry) return false;
+    return existsSync(resolve(bankDir, entry.file));
+  });
+
+  const nonNightPool = entries.filter(
+    (e) => !isNightBankEntry(e) && existsSync(resolve(bankDir, e.file))
+  );
+
+  let primaryRef: CuencaReferencePhoto | null = null;
   if (
     scoredMatches.length > 0 &&
     (isNightStory || !scoredMatches[0]!.isNightShot || scoredMatches[0]!.isUserOwnPhoto)
   ) {
     const pick = scoredMatches[0]!;
     const relightToDaytime = !isNightStory && pick.isNightShot;
-    return {
-      id: pick.entry.id,
-      filePath: pick.filePath,
-      creditLabel: pick.entry.creditLabel,
-      visualCue: buildVisualCueForEntry(pick.entry, relightToDaytime),
-      isNightShot: pick.isNightShot,
-      relightToDaytime,
-      isUserOwnPhoto: pick.isUserOwnPhoto,
-      ...(typeof pick.entry.lat === 'number' && typeof pick.entry.lon === 'number'
-        ? { lat: pick.entry.lat, lon: pick.entry.lon }
-        : {}),
-    };
+    primaryRef = toCuencaReferencePhoto(pick.entry, pick.filePath, relightToDaytime);
+  } else {
+    const pool = daytimeLandmarks.length > 0 ? daytimeLandmarks : nonNightPool;
+    const fallbackList = pool.length > 0 ? pool : scoredMatches.map((m) => m.entry);
+    if (fallbackList.length === 0) return [];
+
+    const unusedFirst = fallbackList.filter(
+      (e) => !input.excludeKeys?.has(`cuenca-bank:${e.id}`) && !input.excludeKeys?.has(e.file)
+    );
+    const candidatePool = unusedFirst.length > 0 ? unusedFirst : fallbackList;
+    const chosen = candidatePool[h % candidatePool.length]!;
+    primaryRef = toCuencaReferencePhoto(chosen, resolve(bankDir, chosen.file), false);
   }
 
-  // Fallback determinístico entre hitos diurnos de Cuenca para anclar escenas documentales/patrimonio
-  const daytimeLandmarks = DAYTIME_CUENCA_LANDMARK_IDS.map((landmarkId) =>
-    entries.find((e) => e.id === landmarkId)
-  )
-    .filter((entry): entry is CuencaBankPhotoEntry => {
-      if (!entry) return false;
-      const fp = resolve(bankDir, entry.file);
-      return existsSync(fp);
-    });
+  const results: CuencaReferencePhoto[] = [primaryRef];
+  if (maxRefs < 2) return results;
 
-  const pool =
-    daytimeLandmarks.length > 0
-      ? daytimeLandmarks
-      : entries.filter((e) => !isNightBankEntry(e) && existsSync(resolve(bankDir, e.file)));
+  const isDistinctEntry = (entry: CuencaBankPhotoEntry, filePath: string): boolean =>
+    entry.id !== primaryRef!.id && filePath !== primaryRef!.filePath;
 
-  const fallbackList = pool.length > 0 ? pool : scoredMatches.map((m) => m.entry);
-  if (fallbackList.length === 0) return null;
-
-  const unusedFirst = fallbackList.filter(
-    (e) => !input.excludeKeys?.has(`cuenca-bank:${e.id}`) && !input.excludeKeys?.has(e.file)
-  );
-  const candidatePool = unusedFirst.length > 0 ? unusedFirst : fallbackList;
-  const chosen = candidatePool[h % candidatePool.length]!;
-  return {
-    id: chosen.id,
-    filePath: resolve(bankDir, chosen.file),
-    creditLabel: chosen.creditLabel,
-    visualCue: buildVisualCueForEntry(chosen, false),
-    isNightShot: isNightBankEntry(chosen),
-    relightToDaytime: false,
-    isUserOwnPhoto: isUserOwnBankEntry(chosen),
-    ...(typeof chosen.lat === 'number' && typeof chosen.lon === 'number'
-      ? { lat: chosen.lat, lon: chosen.lon }
-      : {}),
+  const pickLandmarkRef = (): CuencaReferencePhoto | null => {
+    const landmarkBase = (daytimeLandmarks.length > 0 ? daytimeLandmarks : nonNightPool).filter(
+      (e) => isDistinctEntry(e, resolve(bankDir, e.file))
+    );
+    if (landmarkBase.length === 0) return null;
+    const unusedLandmark = landmarkBase.filter(
+      (e) => !input.excludeKeys?.has(`cuenca-bank:${e.id}`) && !input.excludeKeys?.has(e.file)
+    );
+    const pool = unusedLandmark.length > 0 ? unusedLandmark : landmarkBase;
+    const chosen = pool[(h + 1) % pool.length]!;
+    return toCuencaReferencePhoto(chosen, resolve(bankDir, chosen.file), false);
   };
+
+  let secondaryRef: CuencaReferencePhoto | null = null;
+  if (!isNightStory && primaryRef.relightToDaytime) {
+    // Pair night-relight reference with an authentic daytime Cuenca landmark for bright Andean light
+    secondaryRef = pickLandmarkRef();
+  }
+
+  if (!secondaryRef) {
+    const preferredMatch = scoredMatches.find((m) => {
+      if (!isDistinctEntry(m.entry, m.filePath)) return false;
+      if (isNightStory) return m.isNightShot;
+      return !m.isNightShot && !m.hasNoisyInterior;
+    });
+    const fallbackMatch =
+      preferredMatch ||
+      scoredMatches.find(
+        (m) => isDistinctEntry(m.entry, m.filePath) && (isNightStory || !m.hasNoisyInterior)
+      );
+    if (fallbackMatch) {
+      secondaryRef = toCuencaReferencePhoto(
+        fallbackMatch.entry,
+        fallbackMatch.filePath,
+        !isNightStory && fallbackMatch.isNightShot
+      );
+    }
+  }
+
+  if (!secondaryRef) {
+    secondaryRef = pickLandmarkRef();
+  }
+
+  if (secondaryRef) {
+    results.push(secondaryRef);
+  }
+  return results;
+}
+
+/**
+ * Picks a real Cuenca/Azuay photo from cuenca-bank to condition FLUX.2 image generation and inject
+ * verified local architectural cues. Returns null for stories outside Cuenca/Azuay.
+ */
+export function pickCuencaBankReferencePhoto(input: {
+  title: string;
+  summary?: string;
+  category: string;
+  zone?: string;
+  slug: string;
+  webPublicDir: string;
+  excludeKeys?: ReadonlySet<string>;
+  articleLat?: number;
+  articleLon?: number;
+}): CuencaReferencePhoto | null {
+  return pickCuencaBankReferencePhotos({ ...input, maxRefs: 1 })[0] ?? null;
 }
