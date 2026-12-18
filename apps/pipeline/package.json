@@ -21,6 +21,7 @@
     "video-insights": "tsx src/fetchVideoInsights.ts",
     "healthcheck": "tsx src/checkHealth.ts",
     "ingest-cuenca": "tsx src/ingestCuencaMedia.ts",
+    "lora-dataset": "tsx src/buildCuencaLoraDataset.ts",
     "reel": "tsx src/runReelUrl.ts",
     "test": "tsx --test src/__tests__/*.test.ts",
     "typecheck": "tsc --noEmit",

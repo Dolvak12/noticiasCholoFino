@@ -214,6 +214,44 @@ function isPrimarySubjectOnly(entry: CuencaBankPhotoEntry): boolean {
   return getPrimarySubjectTopics(entry).size > 0;
 }
 
+/**
+ * Scores how clean and canonical an exterior Cuenca photo is as a FLUX.2 `image 1` subject
+ * reference (promoting clear red-and-white buses and unoccluded street angles while penalizing
+ * windshield interiors, non-red white buses, rear-only angles, and billboard/signage clutter).
+ */
+export function computeSubjectReferenceCleanliness(entry: CuencaBankPhotoEntry): number {
+  const cue = normalizeText(entry.visualCue || '');
+  const topicsNorm = (entry.topics || []).map((t) => normalizeText(t));
+  let score = 0;
+
+  if (
+    hasNoisyInterior(entry) ||
+    /\b(interior|from inside|through a window|dashboard|windshield)\b/.test(cue)
+  ) {
+    score -= 2.5;
+  }
+  if (/\bwhite city bus\b|\bwhite bus\b/.test(cue)) {
+    score -= 3.5;
+  }
+  if (/\b(rear view|back of|from behind|license plate)\b/.test(cue)) {
+    score -= 2.2;
+  }
+  if (
+    topicsNorm.some((t) => t === 'valla publicitaria' || t === 'publicidad' || t === 'cartel') ||
+    /\b(billboard|advertisement|signage|store sign|graffiti)\b/.test(cue)
+  ) {
+    score -= 1.2;
+  }
+
+  if (/\b(red public bus|red and white|bright red public|red transit bus|red city bus)\b/.test(cue)) {
+    score += 2.2;
+  }
+  if (/\b(side view|three-quarter|front|cobblestone|colonial street|driving on an asphalt)\b/.test(cue)) {
+    score += 1.2;
+  }
+  return score;
+}
+
 function matchesTopicFlexible(haystack: string, keywordNorm: string): boolean {
   if (!haystack || !keywordNorm) return false;
   if (matchesTopicKeyword(haystack, keywordNorm)) return true;
@@ -662,6 +700,7 @@ export function pickCuencaBankReferencePhotos(input: {
           ? -0.25
           : 0;
       const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
+      const subjectCleanlinessBonus = computeSubjectReferenceCleanliness(entry);
 
       return {
         entry,
@@ -669,7 +708,13 @@ export function pickCuencaBankReferencePhotos(input: {
         isNightShot,
         isUserOwnPhoto,
         hasNoisyInterior: noisyInterior,
-        score: topicWeightSum + gpsBonus + lightingAdjustment + recentlyUsedPenalty + tieOffset,
+        score:
+          topicWeightSum +
+          gpsBonus +
+          lightingAdjustment +
+          subjectCleanlinessBonus +
+          recentlyUsedPenalty +
+          tieOffset,
       };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x))

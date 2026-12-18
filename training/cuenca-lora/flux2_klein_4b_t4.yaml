@@ -1,0 +1,60 @@
+# Entrenamiento LoRA en GPU gratuita Google Colab T4 (15 GB VRAM) o Kaggle P100/T4
+# Modelo base: black-forest-labs/FLUX.2-klein-base-4B (Alemania, Apache 2.0)
+# Técnicas aplicadas: cuantización qfloat8 (Transformer + Text Encoder Qwen) + Adán 8-bit + B-LoRA captioning
+
+job: extension
+config:
+  name: "cuencavibes_flux2_klein_4b"
+  process:
+    - type: training
+      training_folder: "/content/drive/MyDrive/cholofino-lora-output"
+      device: cuda
+      trigger_word: "cuencavibes"
+      network:
+        type: lora
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: fp16
+        save_every: 300
+        max_step_saves_to_keep: 4
+      datasets:
+        - folder_path: "/content/cuencavibes_dataset"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [512, 768]
+      train:
+        batch_size: 1
+        steps: 1200
+        gradient_accumulation_steps: 2
+        train_text_encoder: false
+        gradient_checkpointing: true
+        optimizer: adamw8bit
+        lr: 0.0002
+        lr_scheduler: cosine
+        dtype: fp16
+        ema_config:
+          use_ema: false
+      model:
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        arch: "flux2_klein_4b"
+        quantize: true
+        qtype: "qfloat8"
+        quantize_te: true
+        qtype_te: "qfloat8"
+        low_vram: true
+      sample:
+        sampler: "flowmatch"
+        sample_every: 300
+        width: 768
+        height: 432
+        prompts:
+          - "cuencavibes, three-quarter front-right street view of a crimson-red #B81D24 urban bus with white lateral stripe and two rear right-side doors along a worn Cuenca street with yellow curbs #E0B422, concrete utility poles and overhead wires, overcast Andean daylight"
+          - "cuencavibes, everyday street intersection in Cuenca Ecuador with weathered whitewashed walls, terracotta tile roofs, local storefronts, pedestrians and overcast highland sky"
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 3.5
+        sample_steps: 20

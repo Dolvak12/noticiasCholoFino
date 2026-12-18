@@ -1,0 +1,47 @@
+# Entrenamiento LoRA con modelo chino destilado Tongyi-MAI/Z-Image-Turbo (Alibaba Tongyi Lab, 6B S3-DiT, 8 pasos)
+# Usa el adaptador de de-destilación ostris/zimage_turbo_training_adapter_v2 para preservar velocidad Turbo tras entrenar.
+# Nota: ideal en GPUs gratuitas de 16-24 GB VRAM (Kaggle P100/T4 con cuantización o Colab L4/A100).
+
+job: extension
+config:
+  name: "cuencavibes_z_image_turbo_china"
+  process:
+    - type: sd_trainer
+      training_folder: "/content/drive/MyDrive/cholofino-lora-output"
+      device: cuda
+      trigger_word: "cuencavibes"
+      base_model:
+        name_or_path: "Tongyi-MAI/Z-Image-Turbo"
+        is_flux: false
+        quantize: true
+        low_vram: true
+      training_adapter: "ostris/zimage_turbo_training_adapterV2"
+      network:
+        type: lora
+        linear: 16
+        linear_alpha: 16
+        network_kwargs:
+          only_unet: false
+      save:
+        dtype: fp16
+        save_every: 300
+        saved_format: "safetensors"
+      dataset:
+        train_data_dir: "/content/cuencavibes_dataset"
+        caption_ext: "txt"
+        caption_dropout_rate: 0.05
+        resolutions: [512, 768]
+        enable_bucket: true
+      train_batch_size: 1
+      gradient_accumulation_steps: 2
+      max_train_steps: 1200
+      learning_rate: 1.0e-4
+      optimizer: "adamw8bit"
+      lr_scheduler: "cosine"
+      mixed_precision: "bf16"
+      samples:
+        prompt: "cuencavibes, everyday Cuenca Ecuador street with crimson-red urban bus with white lateral stripe, yellow curbs, concrete utility poles and overcast Andean daylight"
+        num_inference_steps: 8
+        guidance_scale: 0.0
+        width: 1024
+        height: 576
