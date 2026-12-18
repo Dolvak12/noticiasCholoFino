@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne/",
-    "mode": "photo",
-    "title": "Juez de Samborondón deja sin efecto el proceso de renovación parcial del CNE",
-    "caption": "🏛️ Un juez de Samborondón dejó sin efecto el proceso de renovación parcial del CNE tras aceptar una acción de protección contra el CPCCS.\n\n📋 La medida ordena retrotraer el concurso a una etapa previa a la elaboración del reglamento y anula la resolución emitida en marzo de 2023.\n\n⚖️ El organismo ciudadano confirmó que acatará la disposición judicial mientras continúa con su defensa institucional.\n\n¿Cómo cree que esta decisión judicial impacta en la estabilidad de las funciones del Estado en el país?",
-    "tags": [
-      "cne",
-      "cpccs",
-      "ecuador",
-      "justicia"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Ecuador",
-    "sourceName": "Radio La Voz del Tomebamba / Diario La Hora",
-    "priorityScore": 16,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne-story.jpg",
-    "id": "2026-12-16-juez-de-samborondon-deja-sin-efecto-el-proceso-de-renovacion-parcial-del-cne",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T12:50:07.373Z",
-    "updatedAt": "2026-12-17T00:50:59.880Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca/",
     "mode": "photo",
@@ -1677,5 +1650,36 @@
     "createdAt": "2026-12-17T21:50:50.600Z",
     "updatedAt": "2026-12-17T22:07:56.380Z",
     "lastError": "fb-daily-cap-8/5"
+  },
+  {
+    "slug": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca/",
+    "mode": "video",
+    "title": "UPS presenta obra navideña con robótica para 2.000 niños en Cuenca",
+    "caption": "🎄 Más de 2.000 niños de Cuenca vivieron una experiencia única en la UPS. 🤖 La obra 'Robots also want Christmas 2' combinó teatro, tecnología y valores navideños en el Teatro Padre Carlos Crespi. 📅 El evento se realizó los días 15 y 16 de diciembre, organizado por el proyecto Pequeños Científicos. ¿Conoces otras iniciativas de la universidad para la comunidad?",
+    "tags": [
+      "cuenca",
+      "carneras ups",
+      "navidad",
+      "robótica",
+      "educacion"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-story.jpg",
+    "id": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-18T01:16:37.242Z",
+    "updatedAt": "2026-12-18T01:16:37.242Z"
   }
 ]
