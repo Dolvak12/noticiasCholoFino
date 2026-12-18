@@ -62,7 +62,7 @@ export function routeCuencaVisualExperts(input: {
       ],
       promptMicroDirective: isTranvia
         ? 'Sparse MoE expert cuenca_transit (cuencatram): prioritize a clean modern crimson-red and metallic-silver Tranvia de Cuenca light-rail tram gliding on embedded boulevard tracks along worn Cuenca streets with yellow curbs (#E0B422) and concrete utility poles, strictly strip illegible decals and route scribbles'
-        : 'Sparse MoE expert cuenca_transit (cuencabus): prioritize a clean three-quarter front-right crimson-red (#B81D24) Cuenca urban city bus with a prominent horizontal white stripe across the middle of the red side body, open visible wheel arches, and two right-side doors along worn Cuenca asphalt with yellow curbs (#E0B422) and concrete utility poles, zero tram roof-stripe bleed, strictly strip bus-side text and illegible route scribbles',
+        : 'Sparse MoE expert cuenca_transit (cuencabus): prioritize a clean three-quarter front-right crimson-red (#B81D24) Cuenca urban city bus with solid red front 70% and mid body (no horizontal mid-body white stripe), a sharp slanted grey diagonal band at the rear wheel separating a solid white rear 30% quarter section, open visible wheel arches, and three black-framed right-side passenger doors along worn Cuenca asphalt with yellow curbs (#E0B422) and concrete utility poles, zero tram roof-stripe bleed, strictly strip bus-side text and illegible route scribbles',
       preferredStreetTopics: ['bus rojo', 'bus urbano', 'tranvia', 'avenida', 'trafico vehicular', 'calle'],
     };
   }

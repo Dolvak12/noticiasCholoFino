@@ -43,7 +43,8 @@ El primer intento con `etri-vilab/koala-700m` produjo ruido RGB puro y una excep
 - **Resultado verificado en Colab L4 (`800` pasos, `35m 07s`, `lr: 1e-4` `constant`):** produjo `cuenca_flux2_klein_4b_v2.safetensors` (`46.2 MB`, `AI_TOOLKIT_EXIT_CODE=0`) guardado en R2 CDN (`lora-weights/cuenca_flux2_klein_4b_v2.safetensors`).
 - **Auditoría visual honesta A/B:**
   - **Río Tomebamba / El Barranco (`flux2_v2_rio_lora.webp`, 9/10):** eliminó por completo la estética de cañón oscuro tropical; parque lineal amplio de césped verde, sauces llorones, cauce pedregoso, sendero ribereño y fachadas claras de El Barranco en lo alto.
-  - **Bus urbano (`flux2_v2_bus_lora.webp`, 7.5/10):** recuperó la franja blanca horizontal en medio de la carrocería roja sin sangrado del techo del Tranvía; quedan por pulir en v3 el guardabarros delantero abierto y la doble puerta lateral derecha.
+  - **Bus urbano (`flux2_v2_bus_lora.webp`, 7.5/10):** separó el bus del Tranvía, pero `v2` todavía forzó una franja blanca horizontal al medio y tapó el guardabarros delantero con una sola puerta.
+  - **Corrección real de diseño SITP Cuenca (para producción y `v3`):** los buses urbanos reales de Cuenca llevan **~70% delantero y medio en rojo carmesí sólido** (sin franja blanca horizontal en medio), **corte diagonal gris/plateado a la altura de la rueda trasera**, **~30% trasero en bloque blanco sólido** hasta el techo, **3 puertas derechas con marco negro** y **pasos de rueda circulares abiertos**.
 
 ### Flujo iterativo `v2 -> v3 -> v4` sin olvido catastrófico
 - **Nunca reentrenes un LoRA antiguo metiendo solo fotos nuevas encima:** en modelos de difusión eso provoca *catastrophic forgetting* y deforma los buses/fachadas ya aprendidos.

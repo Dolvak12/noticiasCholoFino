@@ -21,9 +21,16 @@ test('PR #127 · routeCuencaVisualExperts separa cuencabus de cuencatram y elimi
   assert.equal(busRoute.domain, 'cuenca_transit');
   assert.ok(busRoute.trigger.includes('cuencabus'));
   assert.equal(busRoute.trigger.includes('cuencatram'), false);
-  assert.ok(busRoute.promptMicroDirective.includes('horizontal white stripe across the middle'));
+  assert.ok(busRoute.promptMicroDirective.includes('solid red front 70%'));
+  assert.ok(busRoute.promptMicroDirective.includes('no horizontal'));
+  assert.ok(busRoute.promptMicroDirective.includes('slanted grey'));
+  assert.ok(busRoute.promptMicroDirective.includes('solid white rear'));
   assert.ok(busRoute.promptMicroDirective.includes('open visible wheel arches'));
   assert.ok(busRoute.promptMicroDirective.includes('zero tram roof-stripe bleed'));
+  assert.equal(
+    busRoute.promptMicroDirective.toLowerCase().includes('prominent horizontal white stripe across the middle'),
+    false
+  );
 
   const tramRoute = routeCuencaVisualExperts({
     title: 'Tranvía de Cuenca opera con frecuencias regulares en horario matutino',
@@ -46,9 +53,12 @@ test('PR #127 · routeCuencaVisualExperts separa cuencabus de cuencatram y elimi
   assert.equal(riosRoute.promptMicroDirective.toLowerCase().includes('mossy stone'), false);
 });
 
-test('PR #127 · CUENCA_VISUAL_DNA y buildEditorialPrompt exigen franja central horizontal, guardabarros abiertos y Tomebamba abierto', () => {
+test('PR #127 · CUENCA_VISUAL_DNA y buildEditorialPrompt exigen bloque blanco trasero real (sin franja horizontal media), guardabarros abiertos y Tomebamba abierto', () => {
   const dnaLower = CUENCA_VISUAL_DNA.toLowerCase();
-  assert.ok(dnaLower.includes('running horizontally across the middle of the red side body'));
+  assert.ok(dnaLower.includes('front 70%'));
+  assert.ok(dnaLower.includes('no horizontal stripe along the red midsection'));
+  assert.ok(dnaLower.includes('slanted grey-and-white lateral stripe'));
+  assert.ok(dnaLower.includes('solid white rear panel'));
   assert.ok(dnaLower.includes('open visible wheel arches'));
   assert.ok(dnaLower.includes('wide green grassy linear park riverbanks'));
 
@@ -57,8 +67,12 @@ test('PR #127 · CUENCA_VISUAL_DNA y buildEditorialPrompt exigen franja central 
     category: 'Movilidad',
     zone: 'Cuenca',
   }).toLowerCase();
-  assert.ok(busPrompt.includes('prominent white horizontal stripe running across the middle'));
+  assert.ok(busPrompt.includes('solid crimson-red front 70%'));
+  assert.ok(busPrompt.includes('no horizontal white stripe across the red midsection'));
+  assert.ok(busPrompt.includes('slanted grey-silver and white diagonal lateral stripe'));
+  assert.ok(busPrompt.includes('solid white rear body panel'));
   assert.ok(busPrompt.includes('open visible wheel arches'));
+  assert.equal(busPrompt.includes('prominent horizontal white stripe across the middle'), false);
 
   const riverPrompt = buildEditorialPrompt({
     title: 'Crecida del río Tomebamba mantiene alerta preventiva en Cuenca',
@@ -77,7 +91,10 @@ test('PR #127 · YAML y notebook Colab v2 usan dataset balanced_v2, 800 pasos LR
   assert.ok(yamlText.includes('steps: 800'));
   assert.ok(yamlText.includes('lr_scheduler: "constant"'));
   assert.ok(yamlText.includes('cuencavibes, cuencabus,'));
+  assert.ok(yamlText.includes('solid red front 70%'));
+  assert.ok(yamlText.includes('solid white rear 30%'));
   assert.ok(yamlText.includes('cuencavibes, cuencario,'));
+  assert.equal(yamlText.toLowerCase().includes('prominent horizontal white stripe across the middle'), false);
 
   const nbRaw = readFileSync(resolve(LORA_KIT_DIR, 'train_cuencavibes_cloud.ipynb'), 'utf-8');
   const nb = JSON.parse(nbRaw) as { nbformat?: number; cells?: Array<{ cell_type?: string }> };
@@ -91,7 +108,10 @@ test('PR #127 · YAML y notebook Colab v2 usan dataset balanced_v2, 800 pasos LR
   assert.ok(nbRaw.includes('lr_scheduler: \\"constant\\"'));
   assert.ok(nbRaw.includes('steps = 800'));
   assert.ok(nbRaw.includes('cuencavibes, cuencabus,'));
+  assert.ok(nbRaw.includes('solid red front 70%'));
+  assert.ok(nbRaw.includes('solid white rear 30%'));
   assert.ok(nbRaw.includes('cuencavibes, cuencario,'));
+  assert.equal(nbRaw.toLowerCase().includes('prominent horizontal white stripe across the middle'), false);
 
   const readme = readFileSync(resolve(LORA_KIT_DIR, 'README.md'), 'utf-8');
   assert.ok(readme.includes('cuenca_flux2_klein_4b_v2.safetensors'));
