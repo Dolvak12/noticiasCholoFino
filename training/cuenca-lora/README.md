@@ -34,6 +34,10 @@ El primer intento con `etri-vilab/koala-700m` produjo ruido RGB puro y una excep
 2. `vae/config.json` trae **`"force_upcast": false`** dentro de un `FrozenDict` (`__setattr__` lanza excepción) y desborda en `float16`. Fix: cargar UNet en **`bfloat16`** (cuando L4/Ampere+ lo soporta), convertir **`pipe.vae.to(dtype=torch.float32)`** sin mutar `vae.config`, y en inferencia pedir `output_type='latent'` para decodificar `latents.to(torch.float32) / vae.config.scaling_factor` evitando choque `BFloat16` vs `float32`.
 3. **Estabilizadores para modelos destilados:** pérdida **Huber (`delta=0.1`) + Min-SNR-5** + **Offset Noise (`0.05`)** + `GRAD_ACCUM=2` + `clip_grad_norm_(1.0)` con warmup y coseno.
 
+### Entrenamiento `FLUX.2-klein-base-4B` + Dataset Balanceado (`84` fotos de Cuenca, Ecuador)
+- **Dataset balanceado (`cuencavibes_balanced_dataset.zip` en R2):** `56` fotos diurnas propias + **`28` fotos diurnas de Cuenca, Ecuador curadas visualmente desde Wikimedia Commons (`CC BY-SA 2.0 / 3.0 / 4.0`)** (`cuenca_transit: 31`, `cuenca_centro: 21`, `cuenca_rios: 16`, `cuenca_barrios: 16`), corrigiendo la falta de datos reales del Río Tomebamba, El Barranco, Puente Roto y barrios.
+- **Esquema `ostris/ai-toolkit` verificado en Colab L4:** requiere `type: "sd_trainer"`, `noise_scheduler: "flowmatch"`, `dtype: bf16` (`qfloat8` + `adamw8bit`), desinstalar `kernels` (`0.19.3` choca con `transformers==5.5.3`) y mantener `av` en Python 3.13. Con `600` pasos en L4 entrenó en `26m 23s` produciendo `cuenca_flux2_klein_4b.safetensors` (`46.2 MB`, `AI_TOOLKIT_EXIT_CODE=0`).
+
 ---
 
 ## Flujo automatizado en la nube
