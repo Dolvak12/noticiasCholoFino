@@ -32,7 +32,10 @@ mapLat: -2.9654424
 mapLon: -79.521642
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1864467712352512/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida.mp4
+videoPublished: true
+fbPostId: "1864467712352512"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida.mp3
 tags:
   - azuay
