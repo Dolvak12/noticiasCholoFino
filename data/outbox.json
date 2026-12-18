@@ -1600,7 +1600,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-18T22:11:57.382Z"
+    "updatedAt": "2026-12-18T22:39:39.108Z"
   },
   {
     "slug": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
@@ -1654,7 +1654,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-18T22:37:19.373Z",
-    "updatedAt": "2026-12-18T22:37:19.373Z"
+    "updatedAt": "2026-12-18T22:40:20.002Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-18-juan-dinenno-ex-cuenca-suena-como-refuerzo-para-el-ataque-de-aucas",
@@ -1681,6 +1682,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-18T22:39:23.082Z",
-    "updatedAt": "2026-12-18T22:39:23.082Z"
+    "updatedAt": "2026-12-18T22:40:20.109Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
