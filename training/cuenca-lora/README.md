@@ -1,43 +1,40 @@
-# Entrenamiento LoRA Destilado 100% en la Nube — `cuencavibes`
+# Entrenamiento Sparse MoE / MoLE 100% en la Nube — `cuencavibes`
 
-Este paquete aplica los hallazgos de investigación open source de **China, Europa, Japón y EE. UU.** para que entrenes tu propio LoRA de estética cuencana **sin tocar la GPU de tu laptop ni la RAM de Oracle**.
+Este sistema fusiona los hallazgos reales de **China, Corea del Sur, Japón, Europa y EE. UU.** para entrenar y servir estética auténtica de Cuenca a **alta resolución y bajo costo en la nube**, sin tocar la GPU de tu laptop ni saturar el VPS Oracle (952 Mi RAM).
 
-## Síntesis técnica aplicada desde laboratorios globales
-- **China (`Alibaba Tongyi Lab · Z-Image-Turbo`, `ModelScope`, `ByteDance UNO / USO / DreamO`):**
-  - Config lista para **`Tongyi-MAI/Z-Image-Turbo`** (`6B`, 8 pasos destilados) usando el adaptador de de-destilación **`ostris/zimage_turbo_training_adapterV2`** en [z_image_turbo_china.yaml](./z_image_turbo_china.yaml).
-  - Separación explícita estilo vs. objeto (**USO / RB-Modulation**): en producción ya limpiamos texto, logos y pose trasera heredados de la imagen de referencia para no copiar letras borrosas en buses.
-- **Alemania / Europa (`Black Forest Labs FLUX.2-klein-base-4B`, `B-LoRA`):**
-  - Config cuantizada `qfloat8` para **`FLUX.2-klein-base-4B`** en [flux2_klein_4b_t4.yaml](./flux2_klein_4b_t4.yaml), entrenable gratis en una **T4 de 15 GB** en Google Colab o Kaggle.
-  - Captions estilo **B-LoRA / Kohya** que describen explícitamente cada escena en [buildCuencaLoraDataset.ts](../../apps/pipeline/src/buildCuencaLoraDataset.ts) para que el trigger `cuencavibes` capture la luz andina, veredas desgastadas, postes y colores reales de Cuenca sin sobreajuste.
-- **EE. UU. (`UT Austin / Google RB-Modulation`, `MIT SVDQuant`, `Modal.com`):**
-  - Servidor serverless listo en [modal_cuencavibes_server.py](./modal_cuencavibes_server.py) sobre GPU `L4` (`$0` en reposo; cabe dentro de los `$30/mes` de crédito gratuito de Modal configurando un límite estricto de `$30`).
+## Matriz de ingeniería global aplicada en CholoFino
+
+| Región / Laboratorio | Ingeniería / Modelo | Qué aporta en nuestro proyecto | Archivo |
+| :--- | :--- | :--- | :--- |
+| **China** (`Alibaba Tongyi-MAI`, `KwaiVGI DiffMoE`, `EfficientMoE`, `ByteDance USO`, `DeepSeek`) | **`Z-Image-Turbo` (`6B`, 8 pasos)** + **Sparse MoE (`1 compartido + top-1 enrutado`)** + **Desacoplamiento USO** | Modelo ultra-rápido con adaptador `ostris/zimage_turbo_training_adapterV2`, arquitectura `cuenca_base + experto` y limpieza de texto/pose en refs. | [z_image_turbo_china.yaml](./z_image_turbo_china.yaml), [cuencaMoeVisualRouter.ts](../../apps/pipeline/src/media/cuencaMoeVisualRouter.ts) |
+| **Corea del Sur** (`KAIST`, `ETRI`, `Nota AI`) | **`KOALA-700M`** (`etri-vilab/koala-700m`, destilación *self-attention* de SDXL, 69% menos parámetros) | Genera **1024×1024 nativo** en <8 GB VRAM (ideal para entrenar y servir barato o rápido en Colab/Kaggle/Modal). | [koala_korea_lokr_1024.yaml](./koala_korea_lokr_1024.yaml) |
+| **Japón** (`Kohya`, `LyCORIS`) | **`LyCORIS LoKr`** (factorización por producto de Kronecker) + `AdamW8bit` + `Min-SNR` | Captura texturas finas de calles, tejas y latonería de Cuenca con archivos compactos y cero colapso en datasets de 15–56 fotos. | [koala_korea_lokr_1024.yaml](./koala_korea_lokr_1024.yaml) |
+| **Europa / Alemania / Italia** (`Black Forest Labs`, `B-LoRA`) | **`FLUX.2-klein-base-4B`** cuantizado `qfloat8` + captions desacoplados estilo **B-LoRA** | Cabe justo en una **Colab T4 gratis (15 GB)** y separa objetos de textura andina. | [flux2_klein_4b_t4.yaml](./flux2_klein_4b_t4.yaml), [buildCuencaLoraDataset.ts](../../apps/pipeline/src/buildCuencaLoraDataset.ts) |
+| **EE. UU.** (`UT Austin / Google RB-Modulation`, `ZipLoRA`, `MoLE`, `Modal.com`) | **Fusión dinámica multi-experto (`set_adapters` MoLE)** + `Modal.com` `$0 idle` | Permite mezclar en vivo `cuenca_base` (0.65) + experto dominante (`0.85`) según la noticia. | [modal_cuencavibes_server.py](./modal_cuencavibes_server.py), [aiEditorialImageGenerator.ts](../../apps/pipeline/src/media/aiEditorialImageGenerator.ts) |
 
 ---
 
-## Paso 1: Generar el dataset limpio (ya automatizado)
-```bash
-npm --workspace @cholofino/pipeline run lora-dataset
-```
-Esto filtra tus fotos diurnas propias, excluye tomas desde ventanas/interiores, vallas y buses blancos, y deja los JPG + `.txt` listos en `apps/pipeline/out/lora-dataset/cuencavibes/`.
+## Arquitectura Sparse MoE / MoLE en Producción
 
-## Paso 2: Entrenar 100% en la nube (sin tarjeta en Colab / Kaggle / ModelScope)
-1. **Google Colab / Kaggle (sin tarjeta):** sube [train_cuencavibes_cloud.ipynb](./train_cuencavibes_cloud.ipynb) junto con `cuencavibes_dataset.zip` y ejecuta todas las celdas (~20–30 min en T4 gratis).
-2. **Alternativa china sin tarjeta:** en **ModelScope** (`modelscope.cn` Studio), sube la misma carpeta `cuencavibes/` y usa su flujo gratuito para `Z-Image-Turbo` o `FLUX.2`.
-3. Exporta tu archivo resultante `cuencavibes.safetensors`.
+Cada nota de Cuenca pasa primero por `routeCuencaVisualExperts(...)`:
+- **`cuenca_base`** *(Experto Compartido)*: luz nublada andina neutra, calzada, postes, veredas y estética cotidiana anti-postal.
+- **Top-1 Experto Enrutado:**
+  - `cuenca_transit` -> buses rojos `#B81D24` con franja blanca y Tranvía sin textos inventados.
+  - `cuenca_rios` -> Tomebamba, Yanuncay, orillas de piedra, quebradas, lluvias y arbolado andino (sin buses colados).
+  - `cuenca_centro` -> adoquín andino oscuro, teja envejecida, aleros de madera, fachadas encaladas reales.
+  - `cuenca_barrios` -> comercios cotidianos con puertas enrollables (*lanfor*), ladrillo/cemento y cables aéreos.
 
-## Paso 3: Conectar tu LoRA a CholoFino en producción (24/7)
-**Opción gratis de uso por lotes:** genera 30–80 escenas cuencanas directo en la última celda del notebook y súbelas con `npm --workspace @cholofino/pipeline run ingest-cuenca`.  
-**Opción serverless automática 24/7 en Modal.com:**
-```bash
-pip install modal
-modal volume put cholofino-lora-weights ./cuencavibes.safetensors /cuencavibes.safetensors
-modal secret create cholofino-lora-secret CUSTOM_LORA_API_KEY="TU_CLAVE_SEGURA"
-modal deploy training/cuenca-lora/modal_cuencavibes_server.py
-```
-Luego añade en el `.env` de tu VPS Oracle:
-```env
-CUSTOM_LORA_API_URL=https://TU-SUBDOMINIO--cholofino-cuencavibes-lora-cuencavibesserver-generate.modal.run
-CUSTOM_LORA_API_KEY=TU_CLAVE_SEGURA
-CUSTOM_LORA_TRIGGER=cuencavibes
-```
-El pipeline probará primero tu LoRA en la nube para notas de Cuenca y, si alguna vez falla o se agota el cupo, caerá automáticamente a Cloudflare FLUX.2.
+## Pasos para entrenar y conectar en la nube
+1. **Generar datasets particionados (`cuencavibes/` + `experts/`):**
+   ```bash
+   npm --workspace @cholofino/pipeline run lora-dataset
+   ```
+2. **Entrenar gratis en la nube:** abre [train_cuencavibes_cloud.ipynb](./train_cuencavibes_cloud.ipynb) en **Google Colab** o **Kaggle** (o sube la carpeta a **ModelScope** en China) y entrena primero `cuenca_base` y luego los expertos deseados.
+3. **Servir en Modal.com (con límite de gasto estricto en `$30`):**
+   ```bash
+   modal volume put cholofino-lora-weights ./cuenca_base.safetensors /cuenca_base.safetensors
+   modal volume put cholofino-lora-weights ./cuenca_transit.safetensors /cuenca_transit.safetensors
+   modal secret create cholofino-lora-secret CUSTOM_LORA_API_KEY="TU_CLAVE"
+   modal deploy training/cuenca-lora/modal_cuencavibes_server.py
+   ```
+4. **Activar en Oracle `.env`:** añade `CUSTOM_LORA_API_URL` y `CUSTOM_LORA_API_KEY`. Mientras no se configuren, el worker en Oracle sigue operando gratis 24/7 con Cloudflare FLUX.2 usando la misma micro-directiva MoE por dominio.

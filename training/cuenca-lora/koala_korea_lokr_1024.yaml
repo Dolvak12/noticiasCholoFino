@@ -1,0 +1,45 @@
+# Configuración Corea del Sur (KAIST / ETRI KOALA-700M) + Japón (LyCORIS LoKr)
+# Arquitectura U-Net destilada por self-attention (69% más pequeña que SDXL, nativa 1024x1024 en <= 8 GB VRAM)
+# Ideal para entrenar en la nube en GPUs T4/P100 gratis (~8–12 min por experto MoE) con Kohya sd-scripts + LyCORIS.
+
+model:
+  pretrained_model_name_or_path: "etri-vilab/koala-700m"
+  sdxl: true
+  mixed_precision: "fp16"
+  save_precision: "fp16"
+
+expert:
+  name: "cuenca_base" # Cambiar por: cuenca_transit | cuenca_centro | cuenca_rios | cuenca_barrios
+  trigger_word: "cuencavibes"
+  train_data_dir: "/content/cuencavibes_dataset" # o /content/moe_dataset/experts/<expert>
+  output_dir: "/content/drive/MyDrive/cholofino-lora-output"
+  output_name: "cuenca_base"
+
+lycoris_lokr:
+  network_module: "lycoris.kohya"
+  network_dim: 32
+  network_alpha: 16
+  network_args:
+    - "alg=lokr"
+    - "factor=16"
+    - "conv_dim=16"
+    - "conv_alpha=8"
+
+training:
+  resolution: "1024,1024"
+  enable_bucket: true
+  min_bucket_reso: 512
+  max_bucket_reso: 1024
+  train_batch_size: 1
+  gradient_accumulation_steps: 2
+  max_train_epochs: 14
+  learning_rate: 1.2e-4
+  unet_lr: 1.2e-4
+  text_encoder_lr: 4.0e-5
+  lr_scheduler: "cosine"
+  optimizer_type: "AdamW8bit"
+  gradient_checkpointing: true
+  cache_latents: true
+  min_snr_gamma: 5
+  caption_extension: ".txt"
+  caption_dropout_rate: 0.05
