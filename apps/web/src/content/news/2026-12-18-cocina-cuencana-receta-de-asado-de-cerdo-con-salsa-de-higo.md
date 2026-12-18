@@ -31,6 +31,8 @@ factBox:
 citizenImpact: Los cocineros caseros pueden replicar esta receta utilizando ingredientes disponibles en Cuenca, ideal para cenas especiales donde se busca innovar con la carne de cerdo y el queso local.
 youtubeVideoId: ib9vBdZ4EvU
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122114164953564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-18-cocina-cuencana-receta-de-asado-de-cerdo-con-salsa-de-higo.mp3
 tags:
   - cuenca
