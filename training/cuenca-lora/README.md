@@ -35,8 +35,21 @@ El primer intento con `etri-vilab/koala-700m` produjo ruido RGB puro y una excep
 3. **Estabilizadores para modelos destilados:** pérdida **Huber (`delta=0.1`) + Min-SNR-5** + **Offset Noise (`0.05`)** + `GRAD_ACCUM=2` + `clip_grad_norm_(1.0)` con warmup y coseno.
 
 ### Entrenamiento `FLUX.2-klein-base-4B` + Dataset Balanceado (`84` fotos de Cuenca, Ecuador)
-- **Dataset balanceado (`cuencavibes_balanced_dataset.zip` en R2):** `56` fotos diurnas propias + **`28` fotos diurnas de Cuenca, Ecuador curadas visualmente desde Wikimedia Commons (`CC BY-SA 2.0 / 3.0 / 4.0`)** (`cuenca_transit: 31`, `cuenca_centro: 21`, `cuenca_rios: 16`, `cuenca_barrios: 16`), corrigiendo la falta de datos reales del Río Tomebamba, El Barranco, Puente Roto y barrios.
+- **Dataset balanceado v1 (`cuencavibes_balanced_dataset.zip` en R2):** `56` fotos diurnas propias + **`28` fotos diurnas de Cuenca, Ecuador curadas visualmente desde Wikimedia Commons (`CC BY-SA 2.0 / 3.0 / 4.0`)** (`cuenca_transit: 31`, `cuenca_centro: 21`, `cuenca_rios: 16`, `cuenca_barrios: 16`), corrigiendo la falta de datos reales del Río Tomebamba, El Barranco, Puente Roto y barrios.
 - **Esquema `ostris/ai-toolkit` verificado en Colab L4:** requiere `type: "sd_trainer"`, `noise_scheduler: "flowmatch"`, `dtype: bf16` (`qfloat8` + `adamw8bit`), desinstalar `kernels` (`0.19.3` choca con `transformers==5.5.3`) y mantener `av` en Python 3.13. Con `600` pasos en L4 entrenó en `26m 23s` produciendo `cuenca_flux2_klein_4b.safetensors` (`46.2 MB`, `AI_TOOLKIT_EXIT_CODE=0`).
+
+### Entrenamiento `FLUX.2-klein-base-4B` v2 (Desacople `cuencabus`/`cuencatram`/`cuencario`)
+- **Dataset v2 (`cuencavibes_balanced_v2_dataset.zip` en R2):** `60` muestras deduplicadas con separación estricta de conceptos (`cuencabus: 14`, `cuencatram: 6`, `cuencario: 14`, `cuenca_centro/barrios: 26`), eliminando las `22` ráfagas de Tranvía que contaminaban la franja blanca central de los buses urbanos y filtrando tomas oscuras del río.
+- **Resultado verificado en Colab L4 (`800` pasos, `35m 07s`, `lr: 1e-4` `constant`):** produjo `cuenca_flux2_klein_4b_v2.safetensors` (`46.2 MB`, `AI_TOOLKIT_EXIT_CODE=0`) guardado en R2 CDN (`lora-weights/cuenca_flux2_klein_4b_v2.safetensors`).
+- **Auditoría visual honesta A/B:**
+  - **Río Tomebamba / El Barranco (`flux2_v2_rio_lora.webp`, 9/10):** eliminó por completo la estética de cañón oscuro tropical; parque lineal amplio de césped verde, sauces llorones, cauce pedregoso, sendero ribereño y fachadas claras de El Barranco en lo alto.
+  - **Bus urbano (`flux2_v2_bus_lora.webp`, 7.5/10):** recuperó la franja blanca horizontal en medio de la carrocería roja sin sangrado del techo del Tranvía; quedan por pulir en v3 el guardabarros delantero abierto y la doble puerta lateral derecha.
+
+### Flujo iterativo `v2 -> v3 -> v4` sin olvido catastrófico
+- **Nunca reentrenes un LoRA antiguo metiendo solo fotos nuevas encima:** en modelos de difusión eso provoca *catastrophic forgetting* y deforma los buses/fachadas ya aprendidos.
+- **Protocolo correcto en cada ronda nueva de fotos:**
+  1. Mantén el peso `.safetensors` vigente (`v1`, `v2`, ...) versionado en Cloudflare R2 como respaldo e inferencia activa para poder volver atrás al instante.
+  2. Agrega las fotos nuevas diurnas limpias al dataset maestro en R2 (`balanced_v3` o subiéndolas y activando `DATASET_MODE = 'custom'` con `CUSTOM_R2_ZIP_URL` / `CUSTOM_R2_MANIFEST_URL` en el notebook) y reentrena un LoRA limpio desde `black-forest-labs/FLUX.2-klein-base-4B` (~35 min en Colab L4), o entrena expertos MoLE modulares (`EXPERTO = 'cuenca_transit'` / `'cuenca_rios'`).
 
 ---
 

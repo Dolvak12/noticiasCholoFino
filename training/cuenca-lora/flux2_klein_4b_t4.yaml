@@ -1,10 +1,10 @@
 # Entrenamiento LoRA en GPU Google Colab L4 (24 GB, bf16) o T4 gratis (15 GB VRAM, cambiar dtype a fp16)
 # Modelo base: black-forest-labs/FLUX.2-klein-base-4B (Alemania, Apache 2.0 abierto, gated=False)
-# Técnicas aplicadas: cuantización qfloat8 (Transformer + Text Encoder Qwen3) + AdamW 8-bit + B-LoRA captioning
+# Técnicas aplicadas: cuantización qfloat8 (Transformer + Text Encoder Qwen3) + AdamW 8-bit + B-LoRA disentanglement (cuencabus/cuencatram/cuencario)
 
 job: extension
 config:
-  name: "cuencavibes_flux2_klein_4b"
+  name: "cuencavibes_flux2_klein_4b_v2"
   process:
     - type: "sd_trainer"
       training_folder: "/content/drive/MyDrive/cholofino-lora-output"
@@ -16,7 +16,7 @@ config:
         linear_alpha: 16
       save:
         dtype: bf16 # en GPU T4 usar fp16
-        save_every: 300
+        save_every: 400
         max_step_saves_to_keep: 4
       datasets:
         - folder_path: "/content/cuencavibes_dataset"
@@ -27,7 +27,7 @@ config:
           resolution: [512, 768]
       train:
         batch_size: 1
-        steps: 600
+        steps: 800
         gradient_accumulation_steps: 1
         train_unet: true
         train_text_encoder: false
@@ -35,7 +35,7 @@ config:
         noise_scheduler: "flowmatch"
         optimizer: "adamw8bit"
         lr: 0.0001
-        lr_scheduler: "cosine"
+        lr_scheduler: "constant"
         dtype: bf16 # en GPU T4 usar fp16
         ema_config:
           use_ema: false
@@ -49,13 +49,13 @@ config:
         low_vram: true
       sample:
         sampler: "flowmatch"
-        sample_every: 300
+        sample_every: 400
         sample_start_step: 0
-        width: 768
-        height: 432
+        width: 896
+        height: 512
         prompts:
-          - "cuencavibes, everyday candid street photograph in Cuenca Ecuador, crimson-red urban bus with white lateral stripe and two rear right doors along yellow curbs, overcast Andean daylight"
-          - "cuencavibes, Tomebamba river stone embankment with leafy Andean trees and weathered El Barranco buildings in Cuenca Ecuador, overcast clouds"
+          - "cuencavibes, cuencabus, everyday candid street photograph in Cuenca Ecuador, three-quarter right-side view of a crimson-red urban bus with a prominent horizontal white stripe across the middle of the red body and white rear diagonal panel, open visible wheel arches, two right-side passenger doors, driving along a Cuenca avenue with yellow curbs and utility poles, overcast Andean daylight, clean bus body with zero logos or text"
+          - "cuencavibes, cuencario, everyday candid wide photograph of the Tomebamba river linear park in Cuenca Ecuador, wide open green grassy riverbanks with weeping willow and eucalyptus trees, shallow rocky boulder-strewn riverbed, paved pedestrian path along Avenida 12 de Abril, bright whitewashed and cream colonial El Barranco buildings with terracotta tile roofs perched high on the green slope under bright overcast Andean highland sky"
         neg: ""
         seed: 42
         walk_seed: false
