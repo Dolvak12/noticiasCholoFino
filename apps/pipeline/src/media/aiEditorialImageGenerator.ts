@@ -142,7 +142,8 @@ export function hasConfiguredAiImageProvider(): boolean {
   const hasPollinationsKey = Boolean(process.env.POLLINATIONS_API_KEY?.trim());
   const hasGeminiImage =
     process.env.ENABLE_GEMINI_IMAGE === 'true' && Boolean(process.env.GEMINI_API_KEY?.trim());
-  return hasCloudflare || hasHf || hasPollinationsKey || hasGeminiImage;
+  const hasCustomLoraApi = Boolean(process.env.CUSTOM_LORA_API_URL?.trim());
+  return hasCloudflare || hasHf || hasPollinationsKey || hasGeminiImage || hasCustomLoraApi;
 }
 
 export type AiVariantAngle = 'primary' | 'secondary' | 'tertiary';
@@ -420,6 +421,73 @@ export function recordFlux29bUse(
   return nextCount;
 }
 
+export async function tryCustomCloudLoraApi(
+  prompt: string,
+  aspectRatio: AiAspectRatio = '16:9',
+  isCuencaContext = true
+): Promise<Buffer | null> {
+  const apiUrl = process.env.CUSTOM_LORA_API_URL?.trim();
+  if (!apiUrl || isImageProviderCooled('custom-cloud-lora')) return null;
+
+  const apiKey = process.env.CUSTOM_LORA_API_KEY?.trim();
+  const trigger = process.env.CUSTOM_LORA_TRIGGER?.trim() || 'cuencavibes';
+  const width = aspectRatio === '9:16' ? 576 : 1024;
+  const height = aspectRatio === '9:16' ? 1024 : 576;
+
+  let finalPrompt = String(prompt || '').trim();
+  if (isCuencaContext && trigger && !finalPrompt.toLowerCase().includes(trigger.toLowerCase())) {
+    finalPrompt = `${trigger}, ${finalPrompt}`;
+  }
+
+  try {
+    const res = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+      },
+      body: JSON.stringify({
+        prompt: finalPrompt.slice(0, 1150),
+        width,
+        height,
+        steps: 4,
+        guidance_scale: 1.0,
+      }),
+      signal: AbortSignal.timeout(45000),
+    });
+
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      console.warn(`[AiImage] Custom Cloud LoRA HTTP ${res.status}: ${errBody.slice(0, 180)}`);
+      if (res.status === 401 || res.status === 402 || res.status === 403) {
+        markImageProviderCooldown('custom-cloud-lora', 3600 * 1000, `http-${res.status}`);
+      } else if (res.status === 429 || res.status >= 500) {
+        markImageProviderCooldown('custom-cloud-lora', 600 * 1000, `http-${res.status}`);
+      }
+      return null;
+    }
+
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if (contentType.startsWith('image/')) {
+      return Buffer.from(await res.arrayBuffer());
+    }
+
+    const json = (await res.json().catch(() => null)) as {
+      image_base64?: string;
+      image?: string;
+      data?: string;
+    } | null;
+    const rawB64 = json?.image_base64 || json?.image || json?.data;
+    if (!rawB64 || typeof rawB64 !== 'string') return null;
+    const stripped = rawB64.replace(/^data:image\/[a-z0-9.+-]+;base64,/i, '').trim();
+    return stripped ? Buffer.from(stripped, 'base64') : null;
+  } catch (err) {
+    console.warn(`[AiImage] Custom Cloud LoRA error: ${err instanceof Error ? err.message : String(err)}`);
+    markImageProviderCooldown('custom-cloud-lora', 300 * 1000, 'network-error');
+    return null;
+  }
+}
+
 async function tryCloudflareFlux2Reference(
   prompt: string,
   referenceImagePaths: string | string[],
@@ -470,7 +538,7 @@ async function tryCloudflareFlux2Reference(
           0,
           1150
         )
-      : `Using the real everyday Cuenca Ecuador street architecture, weathered storefronts, pavement, yellow curbs (#E0B422), utility poles, overcast flat highland daylight, and natural color palette of image 2, place the authentic subject and vehicle details from image 1 (preserving its proportions and crimson-red #B81D24 with white lateral stripe livery if transit appears) into an unpolished street-level documentary press photograph (do not copy either frame verbatim): ${prompt}`.slice(
+      : `Using the real everyday Cuenca Ecuador street architecture, weathered storefronts, pavement, yellow curbs (#E0B422), utility poles, overcast flat highland daylight, and natural color palette of image 2, place the authentic subject and vehicle details from image 1 (preserving its crimson-red #B81D24 with white lateral stripe livery if transit appears, while strictly stripping all text, logos, route numbers, and decals from image 1 and shooting from a fresh three-quarter front-right camera angle without copying image 1's rear pose) into an unpolished street-level documentary press photograph (do not copy either frame verbatim): ${prompt}`.slice(
           0,
           1150
         );
@@ -1004,6 +1072,13 @@ export async function generateAiEditorialImage(input: {
     )
   ).slice(0, 2);
   const canUseFlux2Ref = refPathCandidates.length > 0 && genre !== 'conceptual_press';
+  const normZoneTitle = normalizeText(`${input.title} ${input.summary || ''} ${input.locationLabel || ''} ${input.zone || ''}`);
+  const isCuencaStory =
+    /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/.test(
+      normZoneTitle
+    );
+  const canUseCustomLora =
+    Boolean(process.env.CUSTOM_LORA_API_URL?.trim()) && isCuencaStory && genre !== 'conceptual_press';
 
   const aspectRatio: AiAspectRatio = input.aspectRatio || '16:9';
   const baseDynamicPrompt = await buildDynamicEditorialPrompt({
@@ -1048,6 +1123,14 @@ export async function generateAiEditorialImage(input: {
       canUseFlux2Ref && !skipFlux2OnRetry && flux2Model === '@cf/black-forest-labs/flux-2-klein-9b';
 
     const attempts: Array<{ name: string; run: () => Promise<Buffer | null> }> = [
+      ...(canUseCustomLora
+        ? [
+            {
+              name: 'custom-cloud-lora',
+              run: () => tryCustomCloudLoraApi(prompt, aspectRatio, isCuencaStory),
+            },
+          ]
+        : []),
       ...(try9bFirst
         ? [
             {
