@@ -52,15 +52,17 @@ export function routeCuencaVisualExperts(input: {
   );
 
   if (TRANSIT_EXPERT_RE.test(norm)) {
+    const isTranvia = /\btranvia\b/.test(norm);
     return {
       domain: 'cuenca_transit',
-      trigger: 'cuencavibes, cuenca_transit',
+      trigger: isTranvia ? 'cuencavibes, cuenca_transit, cuencatram' : 'cuencavibes, cuenca_transit, cuencabus',
       experts: [
         { name: 'cuenca_base', weight: 0.65, role: 'shared' },
         { name: 'cuenca_transit', weight: 0.85, role: 'routed' },
       ],
-      promptMicroDirective:
-        'Sparse MoE expert cuenca_transit: prioritize a clean three-quarter front-right crimson-red (#B81D24) urban bus or red-and-silver Tranvia tram along worn Cuenca asphalt with yellow curbs (#E0B422) and concrete utility poles, strictly strip bus-side text and illegible route scribbles',
+      promptMicroDirective: isTranvia
+        ? 'Sparse MoE expert cuenca_transit (cuencatram): prioritize a clean modern crimson-red and metallic-silver Tranvia de Cuenca light-rail tram gliding on embedded boulevard tracks along worn Cuenca streets with yellow curbs (#E0B422) and concrete utility poles, strictly strip illegible decals and route scribbles'
+        : 'Sparse MoE expert cuenca_transit (cuencabus): prioritize a clean three-quarter front-right crimson-red (#B81D24) Cuenca urban city bus with a prominent horizontal white stripe across the middle of the red side body, open visible wheel arches, and two right-side doors along worn Cuenca asphalt with yellow curbs (#E0B422) and concrete utility poles, zero tram roof-stripe bleed, strictly strip bus-side text and illegible route scribbles',
       preferredStreetTopics: ['bus rojo', 'bus urbano', 'tranvia', 'avenida', 'trafico vehicular', 'calle'],
     };
   }
@@ -68,13 +70,13 @@ export function routeCuencaVisualExperts(input: {
   if (RIOS_EXPERT_RE.test(norm)) {
     return {
       domain: 'cuenca_rios',
-      trigger: 'cuencavibes, cuenca_rios',
+      trigger: 'cuencavibes, cuenca_rios, cuencario',
       experts: [
         { name: 'cuenca_base', weight: 0.65, role: 'shared' },
         { name: 'cuenca_rios', weight: 0.85, role: 'routed' },
       ],
       promptMicroDirective:
-        'Sparse MoE expert cuenca_rios: emphasize mossy stone river embankments along the Tomebamba and Yanuncay rivers, dense overhanging Andean trees, rushing water under humid overcast highland clouds, keep shoreline candid without unrelated transit buses or retail shutters',
+        'Sparse MoE expert cuenca_rios (cuencario): wide open green grassy linear park riverbanks along the shallow boulder-strewn Tomebamba and Yanuncay rivers in Cuenca Ecuador, weeping willows and eucalyptus trees, paved riverside pedestrian path, bright whitewashed and cream colonial El Barranco buildings with terracotta roofs high above the green slope under bright overcast Andean highland clouds, strictly zero dark mossy tropical canyon or Southeast Asian canal look, keep shoreline candid without unrelated transit buses or retail shutters',
       preferredStreetTopics: ['rio', 'tomebamba', 'arboles', 'parque', 'cajas', 'lluvia', 'montanas'],
     };
   }
