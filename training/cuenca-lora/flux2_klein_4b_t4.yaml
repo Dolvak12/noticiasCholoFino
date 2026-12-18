@@ -1,6 +1,6 @@
-# Entrenamiento LoRA en GPU gratuita Google Colab T4 (15 GB VRAM) o Kaggle P100/T4
-# Modelo base: black-forest-labs/FLUX.2-klein-base-4B (Alemania, Apache 2.0)
-# Técnicas aplicadas: cuantización qfloat8 (Transformer + Text Encoder Qwen) + Adán 8-bit + B-LoRA captioning
+# Entrenamiento LoRA en GPU Google Colab L4 (24 GB, bf16) o T4 gratis (15 GB VRAM, cambiar dtype a fp16)
+# Modelo base: black-forest-labs/FLUX.2-klein-base-4B (Alemania, Apache 2.0 abierto, gated=False)
+# Técnicas aplicadas: cuantización qfloat8 (Transformer + Text Encoder Qwen3) + AdamW 8-bit + B-LoRA captioning
 
 job: extension
 config:
@@ -15,7 +15,7 @@ config:
         linear: 16
         linear_alpha: 16
       save:
-        dtype: fp16
+        dtype: bf16 # en GPU T4 usar fp16
         save_every: 300
         max_step_saves_to_keep: 4
       datasets:
@@ -32,14 +32,14 @@ config:
         train_text_encoder: false
         gradient_checkpointing: true
         optimizer: adamw8bit
-        lr: 0.0002
+        lr: 0.00015
         lr_scheduler: cosine
-        dtype: fp16
+        dtype: bf16 # en GPU T4 usar fp16
         ema_config:
           use_ema: false
       model:
         name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
-        arch: "flux2_klein_4b"
+        arch: "flux2_klein_4b" # verificado en ostris/ai-toolkit flux2_klein_model.py (gated=False)
         quantize: true
         qtype: "qfloat8"
         quantize_te: true
