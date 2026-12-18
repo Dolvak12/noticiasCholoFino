@@ -1651,10 +1651,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida-story.jpg",
     "id": "2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-18T15:05:11.206Z",
-    "updatedAt": "2026-12-18T15:05:11.206Z"
+    "updatedAt": "2026-12-18T15:08:54.982Z",
+    "postId": "2313017345925122",
+    "videoUrl": "https://www.facebook.com/reel/2313017345925122/",
+    "commentId": "2313017345925122_1789636445851338"
   },
   {
     "slug": "2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion",

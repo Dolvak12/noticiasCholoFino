@@ -33,7 +33,10 @@ factBox:
 citizenImpact: Los moradores de la calle El Sauce y alrededores deben mantenerse informados sobre los trabajos de reforestación. Se recomienda reportar a la EMAC cualquier árbol con inclinación peligrosa o raíces expuestas para evitar accidentes durante las lluvias intensas previstas para el próximo año.
 youtubeVideoId: YQET54Q5IBk
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/2313017345925122/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida.mp4
+videoPublished: true
+fbPostId: "2313017345925122"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida.mp3
 tags:
   - cuenca
