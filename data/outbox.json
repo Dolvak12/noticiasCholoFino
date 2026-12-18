@@ -1541,11 +1541,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion-story.jpg",
     "id": "2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-18T15:07:55.889Z",
-    "updatedAt": "2026-12-18T21:34:49.589Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-18T23:15:58.587Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
@@ -1600,7 +1600,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-18T22:39:39.108Z"
+    "updatedAt": "2026-12-18T23:15:57.385Z"
   },
   {
     "slug": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
