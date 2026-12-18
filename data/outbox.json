@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca/",
-    "mode": "photo",
-    "title": "Emisión de Una Visión Al Deporte desde Azuay y Cañar por Radio Visión Cuenca",
-    "caption": "⚽ La programación deportiva mantiene su espacio habitual en el dial 106.1 FM para las provincias de Azuay y Cañar. Según Radio Visión Cuenca, las emisiones se pueden seguir tanto por radio convencional como en su plataforma digital oficial. ¿Sintonizas habitualmente programas deportivos locales en radio o prefieres las plataformas digitales?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "cañar",
-      "radio",
-      "deportes"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Radio Visión Cuenca (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca-story.jpg",
-    "id": "2026-12-16-emision-de-una-vision-al-deporte-desde-azuay-y-canar-por-radio-vision-cuenca",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T13:25:01.716Z",
-    "updatedAt": "2026-12-17T01:31:46.315Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev/",
     "mode": "photo",
@@ -1684,5 +1656,32 @@
     "postId": "1536500578398172",
     "videoUrl": "https://www.facebook.com/reel/1536500578398172/",
     "commentId": "1536500578398172_1708399877613401"
+  },
+  {
+    "slug": "2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad/",
+    "mode": "photo",
+    "title": "Mashpi registra nueva especie de planta: Monopyle tomentosa, vulnerable en Ecuador",
+    "caption": "🌿 Nueva especie de planta descubierta en Ecuador: Monopyle tomentosa. 📍 Registrada en Pichincha, Santo Domingo y Esmeraldas. 📏 Crece entre 400 y 1.000 metros de altitud. ¿Conocías la riqueza botánica de nuestros bosques húmedos?",
+    "tags": [
+      "cuenca",
+      "mashpi",
+      "flora",
+      "nueva-especie",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad-story.jpg",
+    "id": "2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-18T02:58:43.626Z",
+    "updatedAt": "2026-12-18T02:58:43.626Z"
   }
 ]
