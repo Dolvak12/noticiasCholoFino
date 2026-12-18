@@ -30,6 +30,8 @@ factBox:
     value: "'Derechos con dignidad' contra la mendicidad y trabajo infantil"
 citizenImpact: Evita entregar dinero directamente en las calles y avenidas de Cuenca y la provincia, ya que esto incentiva la exposición de menores en el espacio público. Canaliza tu apoyo mediante programas sociales oficiales.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122114132955564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide.mp3
 tags:
   - cuenca
