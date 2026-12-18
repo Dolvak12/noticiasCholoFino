@@ -30,6 +30,8 @@ factBox:
     value: Descarga gratuita en el portal de la UDA
 citizenImpact: Los estudiantes, docentes y lectores interesados en la literatura ecuatoriana pueden descargar gratuitamente las ediciones ilustradas desde la página web de la Universidad del Azuay. La inclusión del cómic facilita el estudio de la novela en institutos y universidades, ofreciendo una alternativa visual para el análisis literario.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122114070357564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado.mp3
 tags:
   - cuenca
