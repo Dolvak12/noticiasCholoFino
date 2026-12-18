@@ -1617,11 +1617,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente-story.jpg",
     "id": "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-17T21:50:50.600Z",
-    "updatedAt": "2026-12-18T01:42:49.879Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-18T11:01:09.280Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
@@ -1679,10 +1679,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad-story.jpg",
     "id": "2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-18T02:58:43.626Z",
-    "updatedAt": "2026-12-18T02:59:43.282Z",
-    "lastError": "fb-daily-cap-9/5"
+    "updatedAt": "2026-12-18T11:01:09.281Z",
+    "lastError": "expired-stale-alert-8h"
   }
 ]
