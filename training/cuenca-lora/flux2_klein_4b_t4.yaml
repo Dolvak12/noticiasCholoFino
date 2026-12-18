@@ -6,12 +6,12 @@ job: extension
 config:
   name: "cuencavibes_flux2_klein_4b"
   process:
-    - type: training
+    - type: "sd_trainer"
       training_folder: "/content/drive/MyDrive/cholofino-lora-output"
-      device: cuda
+      device: cuda:0
       trigger_word: "cuencavibes"
       network:
-        type: lora
+        type: "lora"
         linear: 16
         linear_alpha: 16
       save:
@@ -27,13 +27,15 @@ config:
           resolution: [512, 768]
       train:
         batch_size: 1
-        steps: 1200
-        gradient_accumulation_steps: 2
+        steps: 600
+        gradient_accumulation_steps: 1
+        train_unet: true
         train_text_encoder: false
         gradient_checkpointing: true
-        optimizer: adamw8bit
-        lr: 0.00015
-        lr_scheduler: cosine
+        noise_scheduler: "flowmatch"
+        optimizer: "adamw8bit"
+        lr: 0.0001
+        lr_scheduler: "cosine"
         dtype: bf16 # en GPU T4 usar fp16
         ema_config:
           use_ema: false
@@ -48,13 +50,14 @@ config:
       sample:
         sampler: "flowmatch"
         sample_every: 300
+        sample_start_step: 0
         width: 768
         height: 432
         prompts:
-          - "cuencavibes, three-quarter front-right street view of a crimson-red #B81D24 urban bus with white lateral stripe and two rear right-side doors along a worn Cuenca street with yellow curbs #E0B422, concrete utility poles and overhead wires, overcast Andean daylight"
-          - "cuencavibes, everyday street intersection in Cuenca Ecuador with weathered whitewashed walls, terracotta tile roofs, local storefronts, pedestrians and overcast highland sky"
+          - "cuencavibes, everyday candid street photograph in Cuenca Ecuador, crimson-red urban bus with white lateral stripe and two rear right doors along yellow curbs, overcast Andean daylight"
+          - "cuencavibes, Tomebamba river stone embankment with leafy Andean trees and weathered El Barranco buildings in Cuenca Ecuador, overcast clouds"
         neg: ""
         seed: 42
-        walk_seed: true
+        walk_seed: false
         guidance_scale: 3.5
         sample_steps: 20
