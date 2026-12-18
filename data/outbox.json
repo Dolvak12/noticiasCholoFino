@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos/",
-    "mode": "photo",
-    "title": "Cuenca: Operativo de seguridad en Machángara deja 14 vehículos retenidos",
-    "caption": "🚨 Operativo de seguridad en el sector de Machángara, al norte de Cuenca. 🚔 Las autoridades realizaron un control en el km 12.5 de la Panamericana Norte, dejando como resultado 14 vehículos retenidos y 300 personas registradas. 🚧 La intervención contó con el apoyo de Fuerzas Armadas, Policía Nacional y EMOV. ¿Considera usted que estos controles ayudan a reducir la inseguridad en las vías de la ciudad?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "seguridad",
-      "transito"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos-story.jpg",
-    "id": "2026-12-16-cuenca-operativo-de-seguridad-en-machangara-deja-14-vehiculos-retenidos",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-16T15:40:19.675Z",
-    "updatedAt": "2026-12-16T16:28:58.375Z",
-    "postId": "1540779625777323_122113373385564475",
-    "commentId": "122113373385564475_1517925116890478"
-  },
-  {
     "slug": "2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-sri-suspende-servicios-de-impuestos-vehiculares-en-ecuador-durante-la-primera/",
     "mode": "photo",
@@ -1688,5 +1660,31 @@
     "createdAt": "2026-12-18T15:07:55.889Z",
     "updatedAt": "2026-12-18T16:10:08.378Z",
     "lastError": "fb-daily-cap-5/5"
+  },
+  {
+    "slug": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje/",
+    "mode": "photo",
+    "title": "Tranvía de Cuenca enfrenta déficit de 2 millones y busca evitar alza de pasajes",
+    "caption": "🚧 El Tranvía de Cuenca registra un déficit de 2 millones de dólares anuales. Actualmente, el sistema moviliza a 29.000 personas, pero requiere 45.000 para ser autosuficiente. 🏛️ Para evitar el alza de pasajes, el municipio integrará buses eléctricos y ajustará la línea 100 para alimentar las paradas principales. 🚋 ¿Consideras que estas medidas serán suficientes para que el tranvía sea rentable sin subir la tarifa?",
+    "tags": [
+      "cuenca",
+      "tranvia",
+      "movilidad",
+      "transporte"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-story.jpg",
+    "id": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-18T17:28:27.997Z",
+    "updatedAt": "2026-12-18T17:28:27.997Z"
   }
 ]

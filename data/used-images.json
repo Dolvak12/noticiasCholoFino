@@ -1813,5 +1813,15 @@
     "key": "pixabay:593371",
     "usedAt": "2026-12-18T15:06:45.900Z",
     "dhash": "98c9c9c9e424ecb4"
+  },
+  {
+    "key": "ai:2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje:primary-retry",
+    "usedAt": "2026-12-18T17:27:17.686Z",
+    "dhash": "030d3c383c0f1f1f"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_145108",
+    "usedAt": "2026-12-18T17:27:17.686Z",
+    "dhash": "d37343e3edac13e0"
   }
 ]
