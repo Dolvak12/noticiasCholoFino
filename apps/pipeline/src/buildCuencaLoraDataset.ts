@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import type { CuencaMoeRoutingResult } from './media/cuencaMoeVisualRouter.js';
 import type { CuencaBankPhotoEntry } from './media/cuencaPhotoBank.js';
+import { getR2Config, signR2Request } from './media/r2Storage.js';
 
 const NOISY_LORA_TOPICS = new Set([
   'interior',
@@ -237,6 +238,8 @@ export async function generateCuencaLoraDataset(opts?: {
     cuenca_barrios: 0,
   };
 
+  const cleanNames = new Set<string>();
+  const fileDomains: Record<string, CuencaSparseExpertDomain> = {};
   let written = 0;
   for (const entry of clean) {
     const srcPath = resolve(bankDir, entry.file);
@@ -245,7 +248,8 @@ export async function generateCuencaLoraDataset(opts?: {
       continue;
     }
     const safeName = entry.id.replace(/[^a-zA-Z0-9_-]/g, '_');
-    const outJpg = resolve(datasetDir, `${safeName}.jpg`);
+    const jpgName = `${safeName}.jpg`;
+    const outJpg = resolve(datasetDir, jpgName);
     const outTxt = resolve(datasetDir, `${safeName}.txt`);
 
     await sharp(srcPath)
@@ -257,12 +261,14 @@ export async function generateCuencaLoraDataset(opts?: {
 
     const expertDomain = classifyCuencaExpertDomain(entry);
     const expertDir = resolve(expertsBaseDir, expertDomain);
-    copyFileSync(outJpg, resolve(expertDir, `${safeName}.jpg`));
+    copyFileSync(outJpg, resolve(expertDir, jpgName));
     writeFileSync(
       resolve(expertDir, `${safeName}.txt`),
       buildDisentangledCuencaCaption(entry, `${trigger}, ${expertDomain}`),
       'utf-8'
     );
+    cleanNames.add(jpgName);
+    fileDomains[jpgName] = expertDomain;
     expertCounts[expertDomain] += 1;
     written += 1;
   }
@@ -292,6 +298,7 @@ export async function generateCuencaLoraDataset(opts?: {
       cuenca_centro: { dir: resolve(expertsBaseDir, 'cuenca_centro'), count: expertCounts.cuenca_centro },
       cuenca_barrios: { dir: resolve(expertsBaseDir, 'cuenca_barrios'), count: expertCounts.cuenca_barrios },
     },
+    fileDomains,
   };
   const moeManifestPath = resolve(outBase, 'moe_manifest.json');
   writeFileSync(moeManifestPath, JSON.stringify(moeManifest, null, 2), 'utf-8');
@@ -306,17 +313,72 @@ export async function generateCuencaLoraDataset(opts?: {
   };
 }
 
+export async function uploadLoraAssetToR2(
+  filePath: string,
+  objectKey: string,
+  contentType: string
+): Promise<string | null> {
+  const cfg = getR2Config();
+  if (!cfg || !existsSync(filePath)) return null;
+  const buf = readFileSync(filePath);
+  const cleanKey = objectKey.replace(/^\/+/, '');
+  const signed = signR2Request({
+    method: 'PUT',
+    endpoint: cfg.endpoint,
+    bucket: cfg.bucket,
+    objectKey: cleanKey,
+    accessKeyId: cfg.accessKeyId,
+    secretAccessKey: cfg.secretAccessKey,
+    body: buf,
+    contentType,
+    cacheControl: 'public, max-age=3600',
+  });
+  const res = await fetch(signed.url, {
+    method: 'PUT',
+    headers: signed.headers,
+    body: new Uint8Array(buf),
+    signal: AbortSignal.timeout(90000),
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`R2 PUT ${cleanKey} failed HTTP ${res.status}: ${errText.slice(0, 140)}`);
+  }
+  return `${cfg.publicBaseUrl}/${cleanKey}`;
+}
+
 const isDirectMain =
   Boolean(process.argv[1]) &&
   resolve(fileURLToPath(import.meta.url)).toLowerCase() === resolve(process.argv[1]!).toLowerCase();
 
 if (isDirectMain) {
-  generateCuencaLoraDataset()
-    .then((res) => {
-      console.log('LORA_DATASET_READY:', JSON.stringify(res, null, 2));
-    })
-    .catch((err) => {
-      console.error('LORA_DATASET_ERROR:', err);
-      process.exit(1);
-    });
+  (async () => {
+    const __dirname = dirname(fileURLToPath(import.meta.url));
+    const repoRoot = resolve(__dirname, '../../..');
+    try {
+      const dotenv = await import('dotenv');
+      dotenv.config({ path: resolve(repoRoot, '.env') });
+    } catch {
+      // Optional .env loading
+    }
+    const res = await generateCuencaLoraDataset({ repoRoot });
+    console.log('LORA_DATASET_READY:', JSON.stringify(res, null, 2));
+
+    if (process.argv.includes('--upload-r2') || process.env.UPLOAD_R2 === 'true') {
+      const zipPath = resolve(dirname(res.moeManifestPath), 'cuencavibes_dataset.zip');
+      const uploaded: Record<string, string | null> = {
+        moeManifestUrl: await uploadLoraAssetToR2(
+          res.moeManifestPath,
+          'lora-datasets/moe_manifest.json',
+          'application/json'
+        ),
+        datasetZipUrl: existsSync(zipPath)
+          ? await uploadLoraAssetToR2(zipPath, 'lora-datasets/cuencavibes_dataset.zip', 'application/zip')
+          : null,
+      };
+      console.log('LORA_DATASET_R2_URLS:', JSON.stringify(uploaded, null, 2));
+    }
+  })().catch((err) => {
+    console.error('LORA_DATASET_ERROR:', err);
+    process.exit(1);
+  });
 }
