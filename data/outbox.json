@@ -1631,8 +1631,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-18T15:07:55.889Z",
-    "updatedAt": "2026-12-18T16:10:08.378Z",
-    "lastError": "fb-daily-cap-5/5"
+    "updatedAt": "2026-12-18T21:34:49.589Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
@@ -1658,12 +1658,12 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-18T17:28:27.997Z",
-    "updatedAt": "2026-12-18T17:30:20.884Z",
-    "lastError": "fb-daily-cap-5/5"
+    "updatedAt": "2026-12-18T21:34:49.475Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso/",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso/",
     "mode": "video",
     "title": "Cuenca: Cierre vial en la calle Bolívar por el Pase del Niño de San Alfonso",
     "caption": "🚧 Si circulas por el centro de Cuenca este sábado 19 de diciembre, toma precauciones. La calle Simón Bolívar tendrá cierres progresivos entre las 09:00 y las 10:30 por el Pase del Niño de San Alfonso. 🚔 Agentes de tránsito estarán en las intersecciones para gestionar el flujo vehicular. ¿Qué rutas alternas prefieres usar cuando hay eventos en el centro histórico?",
@@ -1682,11 +1682,11 @@
     "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
     "id": "2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso",
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-18T21:28:54.778Z"
+    "updatedAt": "2026-12-18T21:34:48.884Z"
   }
 ]
