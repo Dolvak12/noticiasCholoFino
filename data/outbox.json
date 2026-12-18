@@ -1676,12 +1676,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida-story.jpg",
     "id": "2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-18T13:15:51.425Z",
-    "updatedAt": "2026-12-18T13:17:05.586Z",
+    "updatedAt": "2026-12-18T13:35:46.977Z",
     "postId": "1864467712352512",
     "videoUrl": "https://www.facebook.com/reel/1864467712352512/",
-    "commentId": "1864467712352512_1475625231450271"
+    "commentId": "1864467712352512_1475625231450271",
+    "storyId": "1489155733357660"
   }
 ]
