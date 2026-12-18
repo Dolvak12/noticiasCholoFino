@@ -1658,7 +1658,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-18T21:34:48.884Z"
+    "updatedAt": "2026-12-18T22:11:57.382Z"
   },
   {
     "slug": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
@@ -1685,6 +1685,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-18T21:50:37.171Z",
-    "updatedAt": "2026-12-18T21:50:37.171Z"
+    "updatedAt": "2026-12-18T22:12:38.418Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
