@@ -1773,5 +1773,15 @@
     "key": "cuenca-bank:cuenca-20261217_145042",
     "usedAt": "2026-12-18T13:07:01.502Z",
     "dhash": "2919019b03e11c0e"
+  },
+  {
+    "key": "ai:2026-12-18-cocina-cuencana-receta-de-asado-de-cerdo-con-salsa-de-higo:primary-retry",
+    "usedAt": "2026-12-18T14:25:31.073Z",
+    "dhash": "9c9fa5b19111377f"
+  },
+  {
+    "key": "ai:2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide:primary-retry",
+    "usedAt": "2026-12-18T14:29:01.626Z",
+    "dhash": "4783935b9bc30b4d"
   }
 ]

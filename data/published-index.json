@@ -3589,5 +3589,23 @@
     "publishedAt": "2026-12-18T12:26:51.000Z",
     "firstPublishedAt": "2026-12-18T13:15:56.892Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "0d65a0b56854ddb2",
+    "sourceUrl": "https://www.youtube.com/watch?v=ib9vBdZ4EvU",
+    "slug": "2026-12-18-cocina-cuencana-receta-de-asado-de-cerdo-con-salsa-de-higo",
+    "normalizedTitle": "Cocina cuencana: receta de asado de cerdo con salsa de higo",
+    "publishedAt": "2026-12-18T14:10:11+00:00",
+    "firstPublishedAt": "2026-12-18T14:26:38.929Z",
+    "summary": "Unsión TV comparte una propuesta gastronómica local que combina pierna de cerdo con higos en dulce y mil hojas de papa."
+  },
+  {
+    "urlHash": "55a11dc93ba99263",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/navidad-incrementa-alertas-mendicidad-trabajo-infantil-azuay/",
+    "slug": "2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide",
+    "normalizedTitle": "Azuay: 346 abordajes frente a mendicidad y trabajo infantil en temporada navideña",
+    "publishedAt": "2026-12-18T14:04:41.000Z",
+    "firstPublishedAt": "2026-12-18T14:30:02.374Z",
+    "summary": "El Ministerio de Trabajo y Desarrollo Humano intensifica operativos en Azuay con el proyecto 'Derechos con dignidad' para frenar la mendicidad callejera."
   }
 ]
