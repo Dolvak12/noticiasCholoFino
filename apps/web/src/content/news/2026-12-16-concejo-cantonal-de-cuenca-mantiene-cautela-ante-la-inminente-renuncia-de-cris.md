@@ -7,7 +7,7 @@ category: politica
 zone: Cuenca
 badge: Política
 publishedAt: 2026-12-16T17:58:46+00:00
-updatedAt: 2026-12-18T11:21:43.673Z
+updatedAt: 2026-12-18T19:37:05.789Z
 author: Redacción Cholofino
 sourceName: La Voz del Tomebamba (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=bcoQ1J1FYd8
@@ -59,3 +59,7 @@ Para los cuencanos, este proceso de transición no debería afectar la prestaci�
 ## Actualización · 06:21
 
 Cristian Zamora no presentó su renuncia este jueves 17 de diciembre de 2026, contrariamente a lo que anunció el pasado 6 de diciembre. El alcalde suspendido, quien se encuentra en México, envió un documento a la Dirección de Talento Humano del Municipio de Cuenca cerca de las 09:50. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/18/cristian-zamora-renuncia-alcaldia-cuenca/))
+
+## Actualización · 14:37
+
+La suspensión de seis meses de los derechos de participación de Cristian Zamora fue impuesta el 28 de mayo por el juez Joaquín Viteri, del Tribunal Contencioso Electoral (TCE). (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/18/cristian-zamora-cuenca-alcalde-suspension/))
