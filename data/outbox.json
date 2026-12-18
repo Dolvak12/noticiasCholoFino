@@ -1648,8 +1648,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-17T21:50:50.600Z",
-    "updatedAt": "2026-12-17T22:07:56.380Z",
-    "lastError": "fb-daily-cap-8/5"
+    "updatedAt": "2026-12-18T01:42:49.879Z",
+    "lastError": "fb-daily-cap-9/5"
   },
   {
     "slug": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
@@ -1677,10 +1677,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-story.jpg",
     "id": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-18T01:16:37.242Z",
-    "updatedAt": "2026-12-18T01:17:56.014Z",
+    "updatedAt": "2026-12-18T01:42:49.607Z",
     "postId": "1536500578398172",
     "videoUrl": "https://www.facebook.com/reel/1536500578398172/",
     "commentId": "1536500578398172_1708399877613401"
