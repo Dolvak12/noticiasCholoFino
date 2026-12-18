@@ -33,6 +33,7 @@ export interface CuencaReferencePhoto {
   relightToDaytime: boolean;
   isUserOwnPhoto: boolean;
   role?: 'subject' | 'streetscape';
+  gpsMatched?: boolean;
   lat?: number;
   lon?: number;
 }
@@ -592,7 +593,8 @@ function toCuencaReferencePhoto(
   entry: CuencaBankPhotoEntry,
   filePath: string,
   relightToDaytime: boolean,
-  role?: 'subject' | 'streetscape'
+  role?: 'subject' | 'streetscape',
+  gpsMatched = false
 ): CuencaReferencePhoto {
   return {
     id: entry.id,
@@ -603,6 +605,7 @@ function toCuencaReferencePhoto(
     relightToDaytime,
     isUserOwnPhoto: isUserOwnBankEntry(entry),
     ...(role ? { role } : {}),
+    ...(gpsMatched ? { gpsMatched: true } : {}),
     ...(typeof entry.lat === 'number' && typeof entry.lon === 'number'
       ? { lat: entry.lat, lon: entry.lon }
       : {}),
@@ -708,6 +711,7 @@ export function pickCuencaBankReferencePhotos(input: {
         isNightShot,
         isUserOwnPhoto,
         hasNoisyInterior: noisyInterior,
+        gpsBonus,
         score:
           topicWeightSum +
           gpsBonus +
@@ -757,7 +761,8 @@ export function pickCuencaBankReferencePhotos(input: {
       pick.entry,
       pick.filePath,
       relightToDaytime,
-      isPrimarySubjectOnly(pick.entry) ? 'subject' : 'streetscape'
+      isPrimarySubjectOnly(pick.entry) ? 'subject' : 'streetscape',
+      pick.gpsBonus > 0
     );
   } else {
     const pool = preferredDayPool.length > 0 ? preferredDayPool : nonNightPool;

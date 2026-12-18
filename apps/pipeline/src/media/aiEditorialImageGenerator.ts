@@ -6,6 +6,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { applyCuencaLabColorCalibration } from './cuencaColorCalibration.js';
 import { routeCuencaVisualExperts, type CuencaMoeRoutingResult } from './cuencaMoeVisualRouter.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import {
@@ -505,7 +506,8 @@ async function tryCloudflareFlux2Reference(
   referenceImagePaths: string | string[],
   aspectRatio: AiAspectRatio = '16:9',
   relightToDaytime = false,
-  model: CloudflareFlux2Model = '@cf/black-forest-labs/flux-2-klein-4b'
+  model: CloudflareFlux2Model = '@cf/black-forest-labs/flux-2-klein-4b',
+  gpsGrounded = false
 ): Promise<Buffer | null> {
   const is9b = model === '@cf/black-forest-labs/flux-2-klein-9b';
   const cooldownKeys = is9b
@@ -550,20 +552,30 @@ async function tryCloudflareFlux2Reference(
           0,
           1150
         )
-      : `Using the real everyday Cuenca Ecuador street architecture, weathered storefronts, pavement, yellow curbs (#E0B422), utility poles, overcast flat highland daylight, and natural color palette of image 2, place the authentic subject and vehicle details from image 1 (preserving its crimson-red #B81D24 with white lateral stripe livery if transit appears, while strictly stripping all text, logos, route numbers, and decals from image 1 and shooting from a fresh three-quarter front-right camera angle without copying image 1's rear pose) into an unpolished street-level documentary press photograph (do not copy either frame verbatim): ${prompt}`.slice(
-          0,
-          1150
-        );
+      : gpsGrounded
+        ? `Preserve approximately 85% of the exact real-world Cuenca Ecuador street layout, weathered buildings, sidewalks, yellow curbs (#E0B422), utility poles, and overcast highland sky from image 1 (plus matching urban palette from image 2 if present), editing only the focal journalistic action cleanly while stripping any logos or garbled bus-side text: ${prompt}`.slice(
+            0,
+            1150
+          )
+        : `Using the real everyday Cuenca Ecuador street architecture, weathered storefronts, pavement, yellow curbs (#E0B422), utility poles, overcast flat highland daylight, and natural color palette of image 2, place the authentic subject and vehicle details from image 1 (preserving its crimson-red #B81D24 with white lateral stripe livery if transit appears, while strictly stripping all text, logos, route numbers, and decals from image 1 and shooting from a fresh three-quarter front-right camera angle without copying image 1's rear pose) into an unpolished street-level documentary press photograph (do not copy either frame verbatim): ${prompt}`.slice(
+            0,
+            1150
+          );
   } else {
     refPrompt = relightToDaytime
       ? `Using the Cuenca street layout and architectural geometry of image 1, transform the scene into bright natural daytime midday sunlight and overcast Andean daylight under a cloudy highland sky — completely remove night darkness while keeping unpolished everyday Cuenca textures (${CUENCA_VISUAL_DNA}): ${prompt}`.slice(
           0,
           1150
         )
-      : `Using the real everyday Cuenca Ecuador streetscape, authentic local textures, overcast highland daylight, and architectural proportions of image 1 (without copying its frame verbatim), create an unpolished street-level documentary press photograph: ${prompt}`.slice(
-          0,
-          1150
-        );
+      : gpsGrounded
+        ? `Preserve approximately 85% of the exact real-world Cuenca Ecuador street layout, weathered buildings, sidewalks, yellow curbs (#E0B422), and overcast highland sky from image 1, modifying only the news subject cleanly while stripping any logos or text: ${prompt}`.slice(
+            0,
+            1150
+          )
+        : `Using the real everyday Cuenca Ecuador streetscape, authentic local textures, overcast highland daylight, and architectural proportions of image 1 (without copying its frame verbatim), create an unpolished street-level documentary press photograph: ${prompt}`.slice(
+            0,
+            1150
+          );
   }
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -1064,6 +1076,7 @@ export async function generateAiEditorialImage(input: {
   referenceImagePaths?: string[];
   referenceVisualCue?: string;
   relightToDaytime?: boolean;
+  gpsGrounded?: boolean;
   tier?: 'standard' | 'featured';
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
@@ -1167,7 +1180,8 @@ export async function generateAiEditorialImage(input: {
                   refPathCandidates,
                   aspectRatio,
                   Boolean(input.relightToDaytime),
-                  '@cf/black-forest-labs/flux-2-klein-9b'
+                  '@cf/black-forest-labs/flux-2-klein-9b',
+                  Boolean(input.gpsGrounded)
                 ),
             },
           ]
@@ -1182,7 +1196,8 @@ export async function generateAiEditorialImage(input: {
                   refPathCandidates,
                   aspectRatio,
                   Boolean(input.relightToDaytime),
-                  '@cf/black-forest-labs/flux-2-klein-4b'
+                  '@cf/black-forest-labs/flux-2-klein-4b',
+                  Boolean(input.gpsGrounded)
                 ),
             },
           ]
@@ -1219,10 +1234,21 @@ export async function generateAiEditorialImage(input: {
 
       const targetWidth = aspectRatio === '9:16' ? 1080 : 1200;
       const targetHeight = aspectRatio === '9:16' ? 1920 : 675;
-      const outBuf = await sharp(rawBuf)
+      let outBuf: Buffer = await sharp(rawBuf)
         .resize(targetWidth, targetHeight, { fit: 'cover', position: 'centre' })
         .webp({ quality: 76, effort: 5 })
         .toBuffer();
+
+      const isNightHeadline = /\b(noche|nocturn\w*|madrugada|anoche|oscuro|oscura)\b/.test(
+        normZoneTitle
+      );
+      if (isCuencaStory && genre !== 'conceptual_press' && !isNightHeadline) {
+        try {
+          outBuf = await applyCuencaLabColorCalibration(outBuf, 0.28);
+        } catch {
+          // Non-fatal Lab calibration error; retain original WebP buffer
+        }
+      }
 
       const dhash = await computeImageDHash(outBuf);
       if (input.existingDHashes && isVisuallyDuplicate(dhash, input.existingDHashes, 10)) {

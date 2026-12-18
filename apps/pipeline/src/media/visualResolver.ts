@@ -1275,6 +1275,7 @@ export async function resolveVisualsForArticle(input: {
       referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      gpsGrounded: Boolean(cuencaRef?.gpsMatched),
       tier: featuredTier,
     });
     if (aiRes.ok) {
@@ -1308,6 +1309,7 @@ export async function resolveVisualsForArticle(input: {
       referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      gpsGrounded: Boolean(cuencaRef?.gpsMatched),
       tier: 'standard',
     });
     if (aiPrimaryRetry.ok) {
@@ -1397,6 +1399,7 @@ export async function resolveVisualsForArticle(input: {
       referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      gpsGrounded: Boolean(cuencaRef?.gpsMatched),
       tier: 'standard',
     });
     if (aiSec.ok) {
@@ -1428,6 +1431,7 @@ export async function resolveVisualsForArticle(input: {
       referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      gpsGrounded: Boolean(cuencaRef?.gpsMatched),
       tier: 'standard',
     });
     if (aiTert.ok) {
@@ -1660,6 +1664,7 @@ export async function resolveVisualsForArticle(input: {
       referenceImagePaths: cuencaRefPaths,
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
+      gpsGrounded: Boolean(cuencaRef?.gpsMatched),
       tier: 'standard',
     });
     if (aiRescue.ok) {

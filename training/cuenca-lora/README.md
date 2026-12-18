@@ -1,40 +1,34 @@
 # Entrenamiento Sparse MoE / MoLE 100% en la Nube — `cuencavibes`
 
-Este sistema fusiona los hallazgos reales de **China, Corea del Sur, Japón, Europa y EE. UU.** para entrenar y servir estética auténtica de Cuenca a **alta resolución y bajo costo en la nube**, sin tocar la GPU de tu laptop ni saturar el VPS Oracle (952 Mi RAM).
+Este sistema fusiona los hallazgos reales de **China, Corea del Sur, Japón, Europa y EE. UU.** para entrenar y servir estética auténtica de Cuenca **100% en la nube**, sin tocar la GPU de tu laptop ni saturar el VPS Oracle (952 Mi RAM).
 
-## Matriz de ingeniería global aplicada en CholoFino
-
-| Región / Laboratorio | Ingeniería / Modelo | Qué aporta en nuestro proyecto | Archivo |
-| :--- | :--- | :--- | :--- |
-| **China** (`Alibaba Tongyi-MAI`, `KwaiVGI DiffMoE`, `EfficientMoE`, `ByteDance USO`, `DeepSeek`) | **`Z-Image-Turbo` (`6B`, 8 pasos)** + **Sparse MoE (`1 compartido + top-1 enrutado`)** + **Desacoplamiento USO** | Modelo ultra-rápido con adaptador `ostris/zimage_turbo_training_adapterV2`, arquitectura `cuenca_base + experto` y limpieza de texto/pose en refs. | [z_image_turbo_china.yaml](./z_image_turbo_china.yaml), [cuencaMoeVisualRouter.ts](../../apps/pipeline/src/media/cuencaMoeVisualRouter.ts) |
-| **Corea del Sur** (`KAIST`, `ETRI`, `Nota AI`) | **`KOALA-700M`** (`etri-vilab/koala-700m`, destilación *self-attention* de SDXL, 69% menos parámetros) | Genera **1024×1024 nativo** en <8 GB VRAM (ideal para entrenar y servir barato o rápido en Colab/Kaggle/Modal). | [koala_korea_lokr_1024.yaml](./koala_korea_lokr_1024.yaml) |
-| **Japón** (`Kohya`, `LyCORIS`) | **`LyCORIS LoKr`** (factorización por producto de Kronecker) + `AdamW8bit` + `Min-SNR` | Captura texturas finas de calles, tejas y latonería de Cuenca con archivos compactos y cero colapso en datasets de 15–56 fotos. | [koala_korea_lokr_1024.yaml](./koala_korea_lokr_1024.yaml) |
-| **Europa / Alemania / Italia** (`Black Forest Labs`, `B-LoRA`) | **`FLUX.2-klein-base-4B`** cuantizado `qfloat8` + captions desacoplados estilo **B-LoRA** | Cabe justo en una **Colab T4 gratis (15 GB)** y separa objetos de textura andina. | [flux2_klein_4b_t4.yaml](./flux2_klein_4b_t4.yaml), [buildCuencaLoraDataset.ts](../../apps/pipeline/src/buildCuencaLoraDataset.ts) |
-| **EE. UU.** (`UT Austin / Google RB-Modulation`, `ZipLoRA`, `MoLE`, `Modal.com`) | **Fusión dinámica multi-experto (`set_adapters` MoLE)** + `Modal.com` `$0 idle` | Permite mezclar en vivo `cuenca_base` (0.65) + experto dominante (`0.85`) según la noticia. | [modal_cuencavibes_server.py](./modal_cuencavibes_server.py), [aiEditorialImageGenerator.ts](../../apps/pipeline/src/media/aiEditorialImageGenerator.ts) |
+**Abrir directo en Google Colab GPU (1 clic):**  
+`https://colab.research.google.com/github/Dolvak12/noticiasCholoFino/blob/main/training/cuenca-lora/train_cuencavibes_cloud.ipynb`
 
 ---
 
-## Arquitectura Sparse MoE / MoLE en Producción
+## Papers arXiv 2025–2026 aplicados e ingeniería en producción
 
-Cada nota de Cuenca pasa primero por `routeCuencaVisualExperts(...)`:
-- **`cuenca_base`** *(Experto Compartido)*: luz nublada andina neutra, calzada, postes, veredas y estética cotidiana anti-postal.
-- **Top-1 Experto Enrutado:**
-  - `cuenca_transit` -> buses rojos `#B81D24` con franja blanca y Tranvía sin textos inventados.
-  - `cuenca_rios` -> Tomebamba, Yanuncay, orillas de piedra, quebradas, lluvias y arbolado andino (sin buses colados).
-  - `cuenca_centro` -> adoquín andino oscuro, teja envejecida, aleros de madera, fachadas encaladas reales.
-  - `cuenca_barrios` -> comercios cotidianos con puertas enrollables (*lanfor*), ladrillo/cemento y cables aéreos.
+| Región / Laboratorio | Papers / Tecnología 2025–2026 | Qué aplicamos en CholoFino | Archivo |
+| :--- | :--- | :--- | :--- |
+| **China** (`Alibaba Tongyi-MAI`, `KwaiVGI DiffMoE`, `ByteDance USO/DreamO`, `DeepSeek`, `MeanFlow`) | `Z-Image-Turbo` (arXiv:2511.22699), **`DiffMoE`** (arXiv mar-2025), **`MeanFlow / pMF`** (arXiv may-2025 / ene-2026), **`Flash-DMD`** (arXiv nov-2025), **`USO`** | Enrutador Sparse MoE (`cuenca_base + top-1`), limpieza anti-fuga de texto/logos/poses y config de entrenamiento rápido. | [cuencaMoeVisualRouter.ts](../../apps/pipeline/src/media/cuencaMoeVisualRouter.ts), [z_image_turbo_china.yaml](./z_image_turbo_china.yaml) |
+| **Corea del Sur** (`KAIST`, `ETRI`, `Nota AI`) | **`KOALA-700M`** (`etri-vilab/koala-700m`, destilación *self-attention* de SDXL), `BK-SDM` (ECCV) | Backbone por defecto en Colab PEFT: **100% abierto sin gateo**, cacheando latentes y texto fuera de VRAM para entrenar `< 4.5 GB VRAM` en T4 gratis. | [train_cuencavibes_cloud.ipynb](./train_cuencavibes_cloud.ipynb), [koala_korea_lokr_1024.yaml](./koala_korea_lokr_1024.yaml) |
+| **Japón** (`Kohya`, `LyCORIS`) | **`LoKr`** (Kronecker) + **`Min-SNR-5`** + **`AdamW8bit`** | Pesado temporal Min-SNR-5 y optimizador 8-bit integrados directo en el entrenamiento PyTorch/PEFT para evitar sobreajuste en 56 fotos. | [train_cuencavibes_cloud.ipynb](./train_cuencavibes_cloud.ipynb) |
+| **Europa / Alemania / Italia** (`Black Forest Labs`, `B-LoRA`) | **`FLUX.2-klein-base-4B`**, `B-LoRA`, `LADD` / `DMA2` (sep-2026) | Captions desacoplados estilo B-LoRA + **Calibración Colorimétrica CIE-Lab empírica** (`meanL=49.7, meanA=-0.08, meanB=-0.48`) medida sobre tus 56 fotos reales. | [cuencaColorCalibration.ts](../../apps/pipeline/src/media/cuencaColorCalibration.ts), [flux2_klein_4b_t4.yaml](./flux2_klein_4b_t4.yaml) |
+| **EE. UU.** (`UT Austin / Google RB-Modulation`, `MIT rCM/SVDQuant`, `ZipLoRA`, `SiD-DiT`, `OminiControl2`) | `RB-Modulation` (ICLR 2025), **`rCM`** (oct-2025), **`SiD-DiT`** (sep-2025), **`Dense2MoE`** (ICCV 2025), **`MoLE`** (`set_adapters`) | **Edición Delta-Change GPS (85% preservación real)** en `cuencaRef.gpsMatched` + API Serverless Modal multi-experto `$0 idle`. | [aiEditorialImageGenerator.ts](../../apps/pipeline/src/media/aiEditorialImageGenerator.ts), [modal_cuencavibes_server.py](./modal_cuencavibes_server.py) |
 
-## Pasos para entrenar y conectar en la nube
-1. **Generar datasets particionados (`cuencavibes/` + `experts/`):**
+---
+
+## Flujo automatizado en la nube
+1. **Generar y publicar dataset limpio en Cloudflare R2 CDN:**
    ```bash
-   npm --workspace @cholofino/pipeline run lora-dataset
+   npm --workspace @cholofino/pipeline run lora-dataset -- --upload-r2
    ```
-2. **Entrenar gratis en la nube:** abre [train_cuencavibes_cloud.ipynb](./train_cuencavibes_cloud.ipynb) en **Google Colab** o **Kaggle** (o sube la carpeta a **ModelScope** en China) y entrena primero `cuenca_base` y luego los expertos deseados.
-3. **Servir en Modal.com (con límite de gasto estricto en `$30`):**
+   Publica `cuencavibes_dataset.zip` y `moe_manifest.json` en Cloudflare R2 para que Google Colab o Kaggle los descarguen directo en segundos sin subir nada desde tu laptop.
+2. **Entrenar en GPU T4 gratis en Google Colab:** abre el link de arriba -> Entorno de ejecución **GPU T4** -> **Ejecutar todo**. El loop con `etri-vilab/koala-700m` cachea latentes y encoders primero, entrena el LoRA PEFT en **~3–6 minutos** y guarda `cuenca_base.safetensors` en Google Drive.
+3. **Servir en Modal.com (límite estricto en `$30` gratis/mes):**
    ```bash
    modal volume put cholofino-lora-weights ./cuenca_base.safetensors /cuenca_base.safetensors
-   modal volume put cholofino-lora-weights ./cuenca_transit.safetensors /cuenca_transit.safetensors
    modal secret create cholofino-lora-secret CUSTOM_LORA_API_KEY="TU_CLAVE"
-   modal deploy training/cuenca-lora/modal_cuencavibes_server.py
+   CUENCAVIBES_BACKBONE=koala_700m modal deploy training/cuenca-lora/modal_cuencavibes_server.py
    ```
-4. **Activar en Oracle `.env`:** añade `CUSTOM_LORA_API_URL` y `CUSTOM_LORA_API_KEY`. Mientras no se configuren, el worker en Oracle sigue operando gratis 24/7 con Cloudflare FLUX.2 usando la misma micro-directiva MoE por dominio.
