@@ -32,6 +32,7 @@ export interface CuencaReferencePhoto {
   isNightShot: boolean;
   relightToDaytime: boolean;
   isUserOwnPhoto: boolean;
+  role?: 'subject' | 'streetscape';
   lat?: number;
   lon?: number;
 }
@@ -159,6 +160,59 @@ const NOISY_INTERIOR_REF_TOPICS: ReadonlySet<string> = new Set([
   'publicidad',
   'farmacia',
 ]);
+
+const NOISY_STREETSCAPE_TOPICS: ReadonlySet<string> = new Set([
+  ...NOISY_INTERIOR_REF_TOPICS,
+  'valla publicitaria',
+]);
+
+const STREETSCAPE_TOPICS: ReadonlySet<string> = new Set([
+  'calle',
+  'avenida',
+  'acera',
+  'infraestructura urbana',
+  'arquitectura urbana',
+  'centro historico',
+  'comercio',
+  'plaza',
+  'arboles',
+  'trafico vehicular',
+  'cielo nublado',
+  'paisaje urbano',
+]);
+
+const SUBJECT_ONLY_TOPICS: ReadonlySet<string> = new Set([
+  'bus urbano',
+  'bus rojo',
+  'tranvia',
+  'ambulancia',
+  'cuerpo de bomberos',
+  'vehiculo de emergencia',
+  'bicicleta publica',
+]);
+
+function hasNoisyInterior(entry: CuencaBankPhotoEntry): boolean {
+  return (entry.topics || []).some((kw) => NOISY_INTERIOR_REF_TOPICS.has(normalizeText(kw)));
+}
+
+function isCleanExteriorStreetscape(entry: CuencaBankPhotoEntry): boolean {
+  const topicsNorm = (entry.topics || []).map((kw) => normalizeText(kw));
+  if (topicsNorm.some((kw) => NOISY_STREETSCAPE_TOPICS.has(kw))) return false;
+  return topicsNorm.some((kw) => STREETSCAPE_TOPICS.has(kw));
+}
+
+function getPrimarySubjectTopics(entry: CuencaBankPhotoEntry): Set<string> {
+  const matched = new Set<string>();
+  for (const kw of entry.topics || []) {
+    const kwNorm = normalizeText(kw);
+    if (SUBJECT_ONLY_TOPICS.has(kwNorm)) matched.add(kwNorm);
+  }
+  return matched;
+}
+
+function isPrimarySubjectOnly(entry: CuencaBankPhotoEntry): boolean {
+  return getPrimarySubjectTopics(entry).size > 0;
+}
 
 function matchesTopicFlexible(haystack: string, keywordNorm: string): boolean {
   if (!haystack || !keywordNorm) return false;
@@ -499,7 +553,8 @@ export function selectHighConfidenceRealCuencaCover(input: {
 function toCuencaReferencePhoto(
   entry: CuencaBankPhotoEntry,
   filePath: string,
-  relightToDaytime: boolean
+  relightToDaytime: boolean,
+  role?: 'subject' | 'streetscape'
 ): CuencaReferencePhoto {
   return {
     id: entry.id,
@@ -509,6 +564,7 @@ function toCuencaReferencePhoto(
     isNightShot: isNightBankEntry(entry),
     relightToDaytime,
     isUserOwnPhoto: isUserOwnBankEntry(entry),
+    ...(role ? { role } : {}),
     ...(typeof entry.lat === 'number' && typeof entry.lon === 'number'
       ? { lat: entry.lat, lon: entry.lon }
       : {}),
@@ -585,21 +641,19 @@ export function pickCuencaBankReferencePhotos(input: {
 
       const isNightShot = isNightBankEntry(entry);
       const isUserOwnPhoto = isUserOwnBankEntry(entry);
-      const hasNoisyInterior = (entry.topics || []).some((kw) =>
-        NOISY_INTERIOR_REF_TOPICS.has(normalizeText(kw))
-      );
+      const noisyInterior = hasNoisyInterior(entry);
       const lightingAdjustment = isNightStory
         ? isNightShot
           ? 2
           : -1.5
         : !isNightShot
           ? isUserOwnPhoto
-            ? hasNoisyInterior
+            ? noisyInterior
               ? 0.5
               : 3.5
             : 2
           : isUserOwnPhoto
-            ? hasNoisyInterior
+            ? noisyInterior
               ? -5
               : -0.8
             : -4;
@@ -614,7 +668,7 @@ export function pickCuencaBankReferencePhotos(input: {
         filePath,
         isNightShot,
         isUserOwnPhoto,
-        hasNoisyInterior,
+        hasNoisyInterior: noisyInterior,
         score: topicWeightSum + gpsBonus + lightingAdjustment + recentlyUsedPenalty + tieOffset,
       };
     })
@@ -646,13 +700,20 @@ export function pickCuencaBankReferencePhotos(input: {
   );
 
   let primaryRef: CuencaReferencePhoto | null = null;
+  let primaryEntry: CuencaBankPhotoEntry | null = null;
   if (
     scoredMatches.length > 0 &&
     (isNightStory || !scoredMatches[0]!.isNightShot || scoredMatches[0]!.isUserOwnPhoto)
   ) {
     const pick = scoredMatches[0]!;
     const relightToDaytime = !isNightStory && pick.isNightShot;
-    primaryRef = toCuencaReferencePhoto(pick.entry, pick.filePath, relightToDaytime);
+    primaryEntry = pick.entry;
+    primaryRef = toCuencaReferencePhoto(
+      pick.entry,
+      pick.filePath,
+      relightToDaytime,
+      isPrimarySubjectOnly(pick.entry) ? 'subject' : 'streetscape'
+    );
   } else {
     const pool = preferredDayPool.length > 0 ? preferredDayPool : nonNightPool;
     const fallbackList = pool.length > 0 ? pool : scoredMatches.map((m) => m.entry);
@@ -663,7 +724,13 @@ export function pickCuencaBankReferencePhotos(input: {
     );
     const candidatePool = unusedFirst.length > 0 ? unusedFirst : fallbackList;
     const chosen = candidatePool[h % candidatePool.length]!;
-    primaryRef = toCuencaReferencePhoto(chosen, resolve(bankDir, chosen.file), false);
+    primaryEntry = chosen;
+    primaryRef = toCuencaReferencePhoto(
+      chosen,
+      resolve(bankDir, chosen.file),
+      false,
+      'streetscape'
+    );
   }
 
   const results: CuencaReferencePhoto[] = [primaryRef];
@@ -682,20 +749,73 @@ export function pickCuencaBankReferencePhotos(input: {
     );
     const pool = unusedLandmark.length > 0 ? unusedLandmark : landmarkBase;
     const chosen = pool[(h + 1) % pool.length]!;
-    return toCuencaReferencePhoto(chosen, resolve(bankDir, chosen.file), false);
+    return toCuencaReferencePhoto(chosen, resolve(bankDir, chosen.file), false, 'streetscape');
+  };
+
+  const pickStreetscapeRef = (): CuencaReferencePhoto | null => {
+    const primarySubjects = primaryEntry ? getPrimarySubjectTopics(primaryEntry) : new Set<string>();
+    const sharesPrimarySubject = (entry: CuencaBankPhotoEntry): boolean => {
+      if (primarySubjects.size === 0) return false;
+      for (const t of getPrimarySubjectTopics(entry)) {
+        if (primarySubjects.has(t)) return true;
+      }
+      return false;
+    };
+
+    const userCleanDayStreetscapes = entries.filter((e) => {
+      const fp = resolve(bankDir, e.file);
+      return (
+        existsSync(fp) &&
+        isDistinctEntry(e, fp) &&
+        !isNightBankEntry(e) &&
+        isUserOwnBankEntry(e) &&
+        isCleanExteriorStreetscape(e)
+      );
+    });
+    const crossSubjectDayStreetscapes = userCleanDayStreetscapes.filter(
+      (e) => !sharesPrimarySubject(e)
+    );
+
+    const anyCleanStreetscapes = entries.filter((e) => {
+      const fp = resolve(bankDir, e.file);
+      return (
+        existsSync(fp) &&
+        isDistinctEntry(e, fp) &&
+        (isNightStory ? isNightBankEntry(e) : !isNightBankEntry(e)) &&
+        isCleanExteriorStreetscape(e)
+      );
+    });
+
+    const pool =
+      !isNightStory && crossSubjectDayStreetscapes.length > 0
+        ? crossSubjectDayStreetscapes
+        : !isNightStory && userCleanDayStreetscapes.length > 0
+          ? userCleanDayStreetscapes
+          : anyCleanStreetscapes;
+
+    if (pool.length === 0) return pickLandmarkRef();
+    const unused = pool.filter(
+      (e) => !input.excludeKeys?.has(`cuenca-bank:${e.id}`) && !input.excludeKeys?.has(e.file)
+    );
+    const candidatePool = unused.length > 0 ? unused : pool;
+    const chosen = candidatePool[(h + 1) % candidatePool.length]!;
+    return toCuencaReferencePhoto(chosen, resolve(bankDir, chosen.file), false, 'streetscape');
   };
 
   let secondaryRef: CuencaReferencePhoto | null = null;
   if (!isNightStory && primaryRef.relightToDaytime) {
-    // Pair night-relight reference with an authentic daytime Cuenca landmark for bright Andean light
-    secondaryRef = pickLandmarkRef();
+    // Pair night-relight reference with an authentic daytime Cuenca streetscape for natural overcast light
+    secondaryRef = pickStreetscapeRef();
+  } else if (primaryRef.role === 'subject') {
+    // Forced Dual-Ref: pair subject photo (image 1) with an open everyday Cuenca streetscape (image 2)
+    secondaryRef = pickStreetscapeRef();
   }
 
   if (!secondaryRef) {
     const preferredMatch = scoredMatches.find((m) => {
       if (!isDistinctEntry(m.entry, m.filePath)) return false;
       if (isNightStory) return m.isNightShot;
-      return !m.isNightShot && !m.hasNoisyInterior;
+      return !m.isNightShot && isCleanExteriorStreetscape(m.entry);
     });
     const fallbackMatch =
       preferredMatch ||
@@ -706,13 +826,14 @@ export function pickCuencaBankReferencePhotos(input: {
       secondaryRef = toCuencaReferencePhoto(
         fallbackMatch.entry,
         fallbackMatch.filePath,
-        !isNightStory && fallbackMatch.isNightShot
+        !isNightStory && fallbackMatch.isNightShot,
+        'streetscape'
       );
     }
   }
 
   if (!secondaryRef) {
-    secondaryRef = pickLandmarkRef();
+    secondaryRef = pickStreetscapeRef();
   }
 
   if (secondaryRef) {
