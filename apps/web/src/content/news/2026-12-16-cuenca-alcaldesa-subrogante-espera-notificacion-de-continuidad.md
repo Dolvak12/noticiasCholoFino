@@ -7,6 +7,7 @@ category: politica
 zone: Cuenca
 badge: Alcaldía
 publishedAt: 2026-12-16T23:03:23+00:00
+updatedAt: 2026-12-18T11:21:47.823Z
 author: Redacción Cholofino
 sourceName: Unsión TV Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=U-kK2bnV9fQ
@@ -55,3 +56,7 @@ La expectativa está vinculada al caso legal del alcalde titular, Cristian Zamor
 ## Qué implica para la ciudadanía
 
 Una posible transición en la alcaldía podría afectar la programación de obras y la gestión de servicios municipales, aunque la administración actual asegura la continuidad operativa mientras se define el futuro.
+
+## Actualización · 06:21
+
+El municipio informó la noche del jueves 17 de diciembre de 2026 que Marisol Peñaloza se mantendrá en el cargo, pese a que para ayer se prevía el regreso de Cristian Zamora tras cumplir una sanción de seis meses de suspensión por violencia política de género contra la concejala Diana González. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/18/marisol-penaloza-mantendra-alcaldesa-cuenca/))

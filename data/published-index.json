@@ -3508,5 +3508,59 @@
     "publishedAt": "2026-12-18T02:33:04.000Z",
     "firstPublishedAt": "2026-12-18T02:58:43.628Z",
     "summary": "Tras 30 años de observación, científicos describen formalmente una nueva planta de la familia Gesneriaceae en los bosques húmedos del país."
+  },
+  {
+    "urlHash": "e09029f784c8df44",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/cristian-zamora-renuncia-alcaldia-cuenca/",
+    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "normalizedTitle": "Cristian Zamora no renuncia a la Alcaldía de Cuenca y prolonga la incertidumbre",
+    "publishedAt": "2026-12-18T09:59:00.000Z",
+    "firstPublishedAt": "2026-12-18T11:21:43.724Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6f793a63450e56eb",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/marisol-penaloza-mantendra-alcaldesa-cuenca/",
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "normalizedTitle": "Marisol Peñaloza se mantendrá como alcaldesa subrogante de Cuenca",
+    "publishedAt": "2026-12-18T11:06:55.000Z",
+    "firstPublishedAt": "2026-12-18T11:21:47.831Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "87c55f2642719b11",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/farmasol-cerro-15-farmacias-cuenca-2026/",
+    "slug": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
+    "normalizedTitle": "Farmasol cierra 15 puntos de venta en Cuenca en 2026",
+    "publishedAt": "2026-12-18T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-18T11:22:04.453Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "938b9b32d99f9b26",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/recital-navidad-dario-bueno-piano-academy-cuenca/",
+    "slug": "2026-12-18-cuenca-recital-de-navidad-de-piano-con-invitado-internacional-en-escuela-centr",
+    "normalizedTitle": "Cuenca: Recital de Navidad de piano con invitado internacional en Escuela Central",
+    "publishedAt": "2026-12-18T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-18T11:24:58.019Z",
+    "summary": "El viernes 18 de diciembre, la Darío Bueno Piano Academy presenta un concierto gratuito en el Auditorio Escuela Central, destacando a estudiantes premiados a nivel nacional y al pianista Ramón Horsley."
+  },
+  {
+    "urlHash": "32134b2d9c145ad2",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/jorge-enrique-adoum-entre-marx-mujer-desnuda-comic/",
+    "slug": "2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado",
+    "normalizedTitle": "Cuenca: UDA lanza cómic de 'Entre Marx y una mujer desnuda' por centenario de Adoum",
+    "publishedAt": "2026-12-18T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-18T11:28:09.084Z",
+    "summary": "La Universidad del Azuay presentó una edición ilustrada de la novela de Jorge Enrique Adoum y una selección de poemas, disponibles para descarga gratuita."
+  },
+  {
+    "urlHash": "69d6d7309fe55dc7",
+    "sourceUrl": "https://eluniverso.com/politica/gobiernos-locales/marisol-penaloza-continuara-como-alcaldesa-subrogante-de-cuenca-ante-impedimento-legal-de-cristian-zamora-nota/",
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "normalizedTitle": "Marisol Peñaloza continuará como alcaldesa subrogante de Cuenca ante impedimento legal de Cristian Zamora",
+    "publishedAt": "2026-12-18T03:30:34.000Z",
+    "firstPublishedAt": "2026-12-18T11:28:09.395Z",
+    "isUpdate": true
   }
 ]

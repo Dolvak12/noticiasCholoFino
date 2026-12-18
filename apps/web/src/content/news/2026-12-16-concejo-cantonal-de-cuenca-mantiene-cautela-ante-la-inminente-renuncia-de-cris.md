@@ -7,6 +7,7 @@ category: politica
 zone: Cuenca
 badge: Política
 publishedAt: 2026-12-16T17:58:46+00:00
+updatedAt: 2026-12-18T11:21:43.673Z
 author: Redacción Cholofino
 sourceName: La Voz del Tomebamba (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=bcoQ1J1FYd8
@@ -54,3 +55,7 @@ La sucesión en la Alcaldía de Cuenca está estrictamente regulada por la ley. 
 ## Qué implica para la ciudadanía
 
 Para los cuencanos, este proceso de transición no debería afectar la prestación de servicios básicos ni la ejecución de obras en curso. La administración municipal tiene la obligación de mantener la operatividad de las empresas públicas y dependencias municipales sin interrupciones durante el cambio de mando.
+
+## Actualización · 06:21
+
+Cristian Zamora no presentó su renuncia este jueves 17 de diciembre de 2026, contrariamente a lo que anunció el pasado 6 de diciembre. El alcalde suspendido, quien se encuentra en México, envió un documento a la Dirección de Talento Humano del Municipio de Cuenca cerca de las 09:50. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/18/cristian-zamora-renuncia-alcaldia-cuenca/))
