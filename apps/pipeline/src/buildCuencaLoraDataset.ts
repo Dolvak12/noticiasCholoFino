@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import type { CuencaMoeRoutingResult } from './media/cuencaMoeVisualRouter.js';
 import type { CuencaBankPhotoEntry } from './media/cuencaPhotoBank.js';
 
 const NOISY_LORA_TOPICS = new Set([
@@ -133,11 +134,78 @@ export function buildDisentangledCuencaCaption(
   return parts.join(', ').replace(/\s+/g, ' ').trim();
 }
 
+export type CuencaSparseExpertDomain = CuencaMoeRoutingResult['domain'];
+
+/**
+ * Assigns each clean Cuenca photo to its primary sparse MoE visual expert (`cuenca_transit`,
+ * `cuenca_rios`, `cuenca_centro`, or `cuenca_barrios`) while keeping all photos in `cuenca_base`.
+ */
+export function classifyCuencaExpertDomain(entry: CuencaBankPhotoEntry): CuencaSparseExpertDomain {
+  const topicsNorm = (entry.topics || []).map((t) => normalizeNorm(t));
+  const cueNorm = normalizeNorm(entry.visualCue || '');
+
+  if (
+    topicsNorm.some((t) =>
+      ['bus rojo', 'bus urbano', 'tranvia', 'transporte publico'].includes(t)
+    ) ||
+    /\b(red public bus|red and white.*bus|transit bus|tram|tranvia|streetcar)\b/.test(cueNorm)
+  ) {
+    return 'cuenca_transit';
+  }
+
+  if (
+    topicsNorm.some((t) =>
+      ['rio', 'tomebamba', 'yanuncay', 'machangara', 'cajas'].includes(t)
+    ) ||
+    /\b(river|tomebamba|yanuncay|embankment|waterfront|park)\b/.test(cueNorm)
+  ) {
+    return 'cuenca_rios';
+  }
+
+  if (
+    topicsNorm.some((t) =>
+      ['centro historico', 'arquitectura colonial', 'iglesia', 'adoquin', 'plaza'].includes(t)
+    ) ||
+    /\b(colonial|cobblestone|cathedral|church tower|historic center)\b/.test(cueNorm)
+  ) {
+    return 'cuenca_centro';
+  }
+
+  return 'cuenca_barrios';
+}
+
+export function partitionCuencaMoeDatasets(entries: readonly CuencaBankPhotoEntry[]): {
+  cuenca_base: CuencaBankPhotoEntry[];
+  experts: Record<CuencaSparseExpertDomain, CuencaBankPhotoEntry[]>;
+  excluded: Array<{ id: string; reason: string }>;
+} {
+  const { clean, excluded } = filterCleanCuencaLoraEntries(entries);
+  const experts: Record<CuencaSparseExpertDomain, CuencaBankPhotoEntry[]> = {
+    cuenca_transit: [],
+    cuenca_rios: [],
+    cuenca_centro: [],
+    cuenca_barrios: [],
+  };
+
+  for (const entry of clean) {
+    experts[classifyCuencaExpertDomain(entry)].push(entry);
+  }
+
+  return { cuenca_base: clean, experts, excluded };
+}
+
 export async function generateCuencaLoraDataset(opts?: {
   repoRoot?: string;
   outDir?: string;
   trigger?: string;
-}): Promise<{ cleanCount: number; excludedCount: number; outDir: string; reportPath: string }> {
+}): Promise<{
+  cleanCount: number;
+  excludedCount: number;
+  outDir: string;
+  reportPath: string;
+  moeManifestPath: string;
+  expertCounts: Record<CuencaSparseExpertDomain, number>;
+}> {
   const __dirname = dirname(fileURLToPath(import.meta.url));
   const repoRoot = opts?.repoRoot || resolve(__dirname, '../../..');
   const bankDir = resolve(repoRoot, 'apps/web/public/images/cuenca-bank');
@@ -147,12 +215,27 @@ export async function generateCuencaLoraDataset(opts?: {
   }
 
   const outBase = opts?.outDir || resolve(repoRoot, 'apps/pipeline/out/lora-dataset');
-  const datasetDir = resolve(outBase, opts?.trigger || 'cuencavibes');
+  const trigger = opts?.trigger || 'cuencavibes';
+  const datasetDir = resolve(outBase, trigger);
+  const expertsBaseDir = resolve(outBase, 'experts');
   mkdirSync(datasetDir, { recursive: true });
+  for (const domain of [
+    'cuenca_transit',
+    'cuenca_rios',
+    'cuenca_centro',
+    'cuenca_barrios',
+  ] as const) {
+    mkdirSync(resolve(expertsBaseDir, domain), { recursive: true });
+  }
 
   const entries = JSON.parse(readFileSync(manifestPath, 'utf-8')) as CuencaBankPhotoEntry[];
-  const { clean, excluded } = filterCleanCuencaLoraEntries(entries);
-  const trigger = opts?.trigger || 'cuencavibes';
+  const { cuenca_base: clean, excluded } = partitionCuencaMoeDatasets(entries);
+  const expertCounts: Record<CuencaSparseExpertDomain, number> = {
+    cuenca_transit: 0,
+    cuenca_rios: 0,
+    cuenca_centro: 0,
+    cuenca_barrios: 0,
+  };
 
   let written = 0;
   for (const entry of clean) {
@@ -171,6 +254,16 @@ export async function generateCuencaLoraDataset(opts?: {
       .toFile(outJpg);
 
     writeFileSync(outTxt, buildDisentangledCuencaCaption(entry, trigger), 'utf-8');
+
+    const expertDomain = classifyCuencaExpertDomain(entry);
+    const expertDir = resolve(expertsBaseDir, expertDomain);
+    copyFileSync(outJpg, resolve(expertDir, `${safeName}.jpg`));
+    writeFileSync(
+      resolve(expertDir, `${safeName}.txt`),
+      buildDisentangledCuencaCaption(entry, `${trigger}, ${expertDomain}`),
+      'utf-8'
+    );
+    expertCounts[expertDomain] += 1;
     written += 1;
   }
 
@@ -183,16 +276,33 @@ export async function generateCuencaLoraDataset(opts?: {
     recommendedSteps: Math.max(1000, Math.min(1800, written * 22)),
     recommendedEpochs: '15-20 (batch_size=1, grad_accum=2)',
     datasetDir,
+    expertCounts,
     excluded,
   };
   const reportPath = resolve(outBase, 'dataset_report.json');
   writeFileSync(reportPath, JSON.stringify(report, null, 2), 'utf-8');
+
+  const moeManifest = {
+    generatedAt: report.generatedAt,
+    architecture: 'Sparse MoLE (1 shared base expert + top-1 sparse domain expert)',
+    sharedExpert: { name: 'cuenca_base', dir: datasetDir, count: written },
+    routedExperts: {
+      cuenca_transit: { dir: resolve(expertsBaseDir, 'cuenca_transit'), count: expertCounts.cuenca_transit },
+      cuenca_rios: { dir: resolve(expertsBaseDir, 'cuenca_rios'), count: expertCounts.cuenca_rios },
+      cuenca_centro: { dir: resolve(expertsBaseDir, 'cuenca_centro'), count: expertCounts.cuenca_centro },
+      cuenca_barrios: { dir: resolve(expertsBaseDir, 'cuenca_barrios'), count: expertCounts.cuenca_barrios },
+    },
+  };
+  const moeManifestPath = resolve(outBase, 'moe_manifest.json');
+  writeFileSync(moeManifestPath, JSON.stringify(moeManifest, null, 2), 'utf-8');
 
   return {
     cleanCount: written,
     excludedCount: excluded.length,
     outDir: datasetDir,
     reportPath,
+    moeManifestPath,
+    expertCounts,
   };
 }
 

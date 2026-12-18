@@ -6,6 +6,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import { isCrimeOrPoliceNews } from '@cholofino/shared';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { routeCuencaVisualExperts, type CuencaMoeRoutingResult } from './cuencaMoeVisualRouter.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import {
   selectIncidentDioramaArtStyle,
@@ -293,6 +294,10 @@ export function buildEditorialPrompt(input: {
     );
   const cuencaDnaCue =
     isCuencaContext && genre !== 'conceptual_press' ? ` Local setting: ${CUENCA_VISUAL_DNA}.` : '';
+  const moeCue =
+    isCuencaContext && genre !== 'conceptual_press'
+      ? ` ${routeCuencaVisualExperts({ title: input.title, category: input.category, zone: input.zone }).promptMicroDirective}.`
+      : '';
 
   const refCue =
     input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
@@ -304,7 +309,7 @@ export function buildEditorialPrompt(input: {
       ? ', natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering'
       : '';
 
-  return `${scene}.${cuencaDnaCue}${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}${finishCue}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
+  return `${scene}.${cuencaDnaCue}${moeCue}${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}${finishCue}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }
 
 async function handleCloudflareImageError(
@@ -424,13 +429,14 @@ export function recordFlux29bUse(
 export async function tryCustomCloudLoraApi(
   prompt: string,
   aspectRatio: AiAspectRatio = '16:9',
-  isCuencaContext = true
+  isCuencaContext = true,
+  moeRoute?: CuencaMoeRoutingResult
 ): Promise<Buffer | null> {
   const apiUrl = process.env.CUSTOM_LORA_API_URL?.trim();
   if (!apiUrl || isImageProviderCooled('custom-cloud-lora')) return null;
 
   const apiKey = process.env.CUSTOM_LORA_API_KEY?.trim();
-  const trigger = process.env.CUSTOM_LORA_TRIGGER?.trim() || 'cuencavibes';
+  const trigger = process.env.CUSTOM_LORA_TRIGGER?.trim() || moeRoute?.trigger || 'cuencavibes';
   const width = aspectRatio === '9:16' ? 576 : 1024;
   const height = aspectRatio === '9:16' ? 1024 : 576;
 
@@ -452,6 +458,12 @@ export async function tryCustomCloudLoraApi(
         height,
         steps: 4,
         guidance_scale: 1.0,
+        ...(moeRoute
+          ? {
+              routing_domain: moeRoute.domain,
+              experts: moeRoute.experts,
+            }
+          : {}),
       }),
       signal: AbortSignal.timeout(45000),
     });
@@ -1020,7 +1032,11 @@ Write a 40-60 word English image generation prompt matching that art direction (
       isCuencaContext && genre !== 'conceptual_press'
         ? ' Natural overcast Andean daylight under cloudy highland sky, unpolished everyday working Cuenca street with ground-floor storefronts, concrete utility poles, subtle overhead wires, dark andesite cobblestone or worn asphalt with yellow curbs (#E0B422) and terracotta sidewalks, modern crimson-red (#B81D24) Cuenca buses with white lateral stripe and two rear right-side doors when buses appear, zero tourist-postcard polish.'
         : '';
-    return `${dynamicText.slice(0, 320)}.${inlineCue}${inlineDna} ${GENRE_STYLE_DIRECTIVE[genre]}, natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering, strictly no dark blue or teal-petrol tint, no orange sunset tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
+    const moeDirective =
+      isCuencaContext && genre !== 'conceptual_press'
+        ? ` ${routeCuencaVisualExperts({ title: input.title, summary: input.summary, category: input.category, zone: input.zone, locationLabel: input.locationLabel }).promptMicroDirective}.`
+        : '';
+    return `${dynamicText.slice(0, 320)}.${inlineCue}${inlineDna}${moeDirective} ${GENRE_STYLE_DIRECTIVE[genre]}, natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering, strictly no dark blue or teal-petrol tint, no orange sunset tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
   }
 
   return buildEditorialPrompt(input);
@@ -1079,6 +1095,16 @@ export async function generateAiEditorialImage(input: {
     );
   const canUseCustomLora =
     Boolean(process.env.CUSTOM_LORA_API_URL?.trim()) && isCuencaStory && genre !== 'conceptual_press';
+  const moeRoute =
+    isCuencaStory && genre !== 'conceptual_press'
+      ? routeCuencaVisualExperts({
+          title: input.title,
+          summary: input.summary,
+          category: input.category,
+          zone: input.zone,
+          locationLabel: input.locationLabel,
+        })
+      : undefined;
 
   const aspectRatio: AiAspectRatio = input.aspectRatio || '16:9';
   const baseDynamicPrompt = await buildDynamicEditorialPrompt({
@@ -1127,7 +1153,7 @@ export async function generateAiEditorialImage(input: {
         ? [
             {
               name: 'custom-cloud-lora',
-              run: () => tryCustomCloudLoraApi(prompt, aspectRatio, isCuencaStory),
+              run: () => tryCustomCloudLoraApi(prompt, aspectRatio, isCuencaStory, moeRoute),
             },
           ]
         : []),
