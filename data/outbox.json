@@ -1684,9 +1684,9 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
     "id": "2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_comment",
+    "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-18T21:28:07.981Z"
+    "updatedAt": "2026-12-18T21:28:54.778Z"
   }
 ]

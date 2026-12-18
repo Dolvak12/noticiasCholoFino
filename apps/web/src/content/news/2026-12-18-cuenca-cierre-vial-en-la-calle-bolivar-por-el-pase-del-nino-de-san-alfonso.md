@@ -32,6 +32,7 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: /images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-map.webp
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+videoPublished: true
 audioUrl: /audio/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso.mp3
 tags:
   - cuenca
