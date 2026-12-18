@@ -158,11 +158,11 @@ const GENRE_STYLE_DIRECTIVE: Record<EditorialVisualGenre, string> = {
   conceptual_press:
     'Editorial press conceptual illustration in the style of The Economist and El Pais, warm cream paper and terracotta palette with charcoal ink and muted crimson accent, clean minimalist visual metaphor, zero faces or awkward hands',
   andean_documentary:
-    'Crisp overcast Andean highland daylight editorial documentary photography in Cuenca Ecuador, cool-neutral natural color balance under cloudy sky, zero orange or Tuscan sunset filter, dark cobblestone or grey asphalt streets with yellow curbs, realistic depth of field',
+    'Unpolished everyday Andean city photojournalism in Cuenca Ecuador under crisp overcast highland daylight, cool-neutral natural color balance under cloudy sky, zero tourist-postcard polish, zero orange or Tuscan sunset filter, dark cobblestone or worn asphalt streets with yellow curbs (#E0B422), realistic depth of field',
   cultural_heritage:
-    'Natural overcast Andean highland daylight magazine photography of Ecuadorian colonial heritage in Cuenca, white and pastel facades, wooden eaves, terracotta clay roofs and diamond-tile sidewalks, authentic documentary framing',
+    'Unpolished everyday Andean city photojournalism of Cuenca Ecuador under natural overcast highland daylight, weathered whitewashed and stucco facades, local storefronts, wooden eaves, aged terracotta tile roofs and worn diamond-tile sidewalks, zero tourist-postcard polish, authentic documentary framing',
   civic_data_focus:
-    'Clean architectural editorial press composition with balanced negative space and neutral overcast Andean daylight, refined modern newspaper magazine aesthetic highlighting civic infrastructure and economic scale',
+    'Clean unpolished everyday Andean city photojournalism with balanced negative space and neutral overcast highland daylight, zero tourist-postcard polish, authentic newspaper magazine aesthetic highlighting Cuenca civic infrastructure and economic scale',
 };
 
 /**
@@ -208,7 +208,7 @@ export function resolveEditorialVisualGenre(input: {
 }
 
 export const CUENCA_VISUAL_DNA =
-  'authentic Cuenca Ecuador Andean streetscape under natural overcast highland daylight with lush riverside trees along the Tomebamba and Yanuncay rivers, green Andean mountains on the horizon, dark-grey andesite cobblestone streets or grey avenues with yellow-painted curbs and terracotta diamond-tile sidewalks, white and pastel colonial facades with wooden eaves, wrought-iron balconies and red terracotta tile roofs, occasional yellow compact taxis, and modern red urban city buses (buses urbanos rojos de Cuenca) with a crimson-red front and mid body, crisp white lateral stripe and white rear panel, panoramic curved windshield, black-framed side windows, and front plus two rear right-side passenger doors (never vintage boxy buses), strictly NO yellow, NO orange, NO cyan, NO blue, NO green or multicolor buses, zero skyscrapers, zero coastal palm trees, zero orange Tuscan sunset tint';
+  'authentic Cuenca Ecuador everyday working Andean streetscape under natural overcast highland daylight with lush riverside trees along the Tomebamba and Yanuncay rivers, green Andean mountains on the horizon, dark-grey andesite cobblestone streets or worn grey asphalt avenues with yellow-painted curbs (#E0B422) and worn terracotta diamond-tile sidewalks, weathered whitewashed and stucco Cuenca buildings with ground-floor local storefronts, metal roll-up shutters, concrete utility poles, subtle overhead electrical wires, wooden eaves, wrought-iron balconies and aged red terracotta tile roofs, occasional yellow compact taxis and local parked cars, and modern red urban city buses (buses urbanos rojos de Cuenca) with crimson-red (#B81D24) front and mid body, crisp white lateral stripe and white rear panel, panoramic curved windshield, black-framed side windows, and front plus two rear right-side passenger doors (never vintage boxy buses), everyday working Andean city grit, zero tourist-postcard polish, zero European fairy-tale restoration, strictly NO yellow, NO orange, NO cyan, NO blue, NO green or multicolor buses, zero skyscrapers, zero coastal palm trees, zero orange Tuscan sunset tint';
 
 export function buildEditorialPrompt(input: {
   title: string;
@@ -245,7 +245,7 @@ export function buildEditorialPrompt(input: {
   } else if (/(navidad|naviden|arbol de navidad|iluminacion|luces|pesebre|pase del nino)/.test(norm)) {
     scene = 'Warm festive Andean colonial plaza at dusk with illuminated tree lights and terracotta rooftops in Cuenca Ecuador';
   } else if (/(bus|transporte|estacion|pasajero)/.test(norm)) {
-    scene = 'Modern crimson-red urban city bus of Cuenca Ecuador (bus urbano rojo de Cuenca) with a crisp white diagonal lateral stripe and white rear body panel, panoramic curved windshield, black-framed windows, front door and two rear right-side passenger doors along a dark andesite cobblestone street with yellow curbs, terracotta diamond-tile sidewalks, colonial wooden eaves, lush Andean trees, and misty mountain hills under soft overcast daylight (never vintage boxy buses, strictly no yellow, orange, cyan, blue or multicolor buses)';
+    scene = 'Three-quarter right-side street view of a modern crimson-red (#B81D24) urban city bus of Cuenca Ecuador (bus urbano rojo de Cuenca) with a crisp white diagonal lateral stripe and white rear body panel, panoramic curved windshield, black-framed windows, front door and two rear right-side passenger doors along a real everyday Cuenca dark andesite cobblestone street with yellow curbs (#E0B422), worn terracotta diamond-tile sidewalks, ground-floor local storefronts, concrete utility poles, subtle overhead wires, lush Andean trees, and misty mountain hills under flat overcast daylight (zero tourist-postcard polish, never vintage boxy buses, strictly no yellow, orange, cyan, blue or multicolor buses)';
   } else if (/(centro historico|casco colonial|habitantes|vivienda|urbanismo|despoblamiento)/.test(norm)) {
     scene = 'Quiet cobblestone colonial street with historic balconies and warm evening lamps in Cuenca Ecuador, architectural editorial illustration';
   } else if (/(agua|etapa|alcantarillado|tuberia|reservorio|planta|caudal)/.test(norm)) {
@@ -466,23 +466,23 @@ async function tryCloudflareFlux2Reference(
   let refPrompt: string;
   if (refJpegs.length >= 2) {
     refPrompt = relightToDaytime
-      ? `Transform the Cuenca Ecuador street layout, leafy riverside trees, red urban buses, and Andean architecture from the first reference into the bright natural daytime midday sunlight, clear Andean sky, and authentic Cuenca architectural context shown in the second reference — remove night darkness while creating a fresh journalistic scene: ${prompt}`.slice(
+      ? `Using the bright natural overcast Andean daylight, everyday Cuenca Ecuador street textures, and unpolished urban setting of image 2, relight and adapt the Cuenca scene from image 1 into full daytime — completely remove night darkness while keeping real Cuenca street grit: ${prompt}`.slice(
           0,
-          760
+          1150
         )
-      : `Fuse the authentic Cuenca Ecuador streetscape, leafy trees, red urban buses when transit appears, and Andean architecture from both reference images (without copying either frame verbatim) into a fresh journalistic composition: ${prompt}`.slice(
+      : `Using the real everyday Cuenca Ecuador street architecture, weathered storefronts, pavement, yellow curbs (#E0B422), utility poles, overcast flat highland daylight, and natural color palette of image 2, place the authentic subject and vehicle details from image 1 (preserving its proportions and crimson-red #B81D24 with white lateral stripe livery if transit appears) into an unpolished street-level documentary press photograph (do not copy either frame verbatim): ${prompt}`.slice(
           0,
-          760
+          1150
         );
   } else {
     refPrompt = relightToDaytime
-      ? `Transform the Cuenca Ecuador street layout, leafy riverside trees, red urban buses, and Andean architecture from the reference photo into bright natural daytime midday sunlight under a clear Andean sky — completely remove night darkness, black sky, and glowing streetlights while keeping authentic Cuenca details (${CUENCA_VISUAL_DNA}) and creating a fresh journalistic scene: ${prompt}`.slice(
+      ? `Using the Cuenca street layout and architectural geometry of image 1, transform the scene into bright natural daytime midday sunlight and overcast Andean daylight under a cloudy highland sky — completely remove night darkness while keeping unpolished everyday Cuenca textures (${CUENCA_VISUAL_DNA}): ${prompt}`.slice(
           0,
-          740
+          1150
         )
-      : `Using the Cuenca Andean architectural setting, lush trees, red city buses when transit appears, and stone facades of the reference image (without copying its exact frame or people), create a new journalistic composition: ${prompt}`.slice(
+      : `Using the real everyday Cuenca Ecuador streetscape, authentic local textures, overcast highland daylight, and architectural proportions of image 1 (without copying its frame verbatim), create an unpolished street-level documentary press photograph: ${prompt}`.slice(
           0,
-          700
+          1150
         );
   }
 
@@ -940,7 +940,7 @@ Visual genre: ${genre}
 Art direction: ${GENRE_STYLE_DIRECTIVE[genre]}
 Camera framing: ${angleCue}${refCueLine}${dnaRuleLine}
 
-Write a 40-60 word English image generation prompt matching that art direction (crisp overcast Andean daylight, no dark blue or teal-petrol cast, no Tuscan orange filter; if buses appear, keep Cuenca red-and-white urban buses with white lateral stripe/rear accent and dual rear side doors) that specifically represents this news topic without generic European/US streets. Output ONLY the prompt text.`;
+Write a 40-60 word English image generation prompt matching that art direction (unpolished everyday Cuenca street realism with weathered storefronts, utility poles, subtle overhead wires, overcast Andean daylight, zero tourist-postcard polish, no dark blue or teal-petrol cast, no Tuscan orange filter; if buses appear, show a three-quarter right-side view of crimson-red #B81D24 Cuenca buses with white lateral stripe/rear accent and two rear right-side doors along yellow curbs #E0B422) that specifically represents this news topic without generic European/US streets. Output ONLY the prompt text.`;
 
   const dynamicText = await generateShortEditorialPromptText(userMsg, 0.45);
   if (dynamicText) {
@@ -950,7 +950,7 @@ Write a 40-60 word English image generation prompt matching that art direction (
         : '';
     const inlineDna =
       isCuencaContext && genre !== 'conceptual_press'
-        ? ' Natural overcast Andean daylight under cloudy highland sky, dark andesite cobblestone or grey asphalt streets with yellow curbs and terracotta sidewalks, modern crimson-red Cuenca buses with white lateral stripe and two rear doors when buses appear.'
+        ? ' Natural overcast Andean daylight under cloudy highland sky, unpolished everyday working Cuenca street with ground-floor storefronts, concrete utility poles, subtle overhead wires, dark andesite cobblestone or worn asphalt with yellow curbs (#E0B422) and terracotta sidewalks, modern crimson-red (#B81D24) Cuenca buses with white lateral stripe and two rear right-side doors when buses appear, zero tourist-postcard polish.'
         : '';
     return `${dynamicText.slice(0, 320)}.${inlineCue}${inlineDna} ${GENRE_STYLE_DIRECTIVE[genre]}, natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering, strictly no dark blue or teal-petrol tint, no orange sunset tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
   }
