@@ -3562,5 +3562,32 @@
     "publishedAt": "2026-12-18T03:30:34.000Z",
     "firstPublishedAt": "2026-12-18T11:28:09.395Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "32bd43d16bea01cf",
+    "sourceUrl": "https://www.lavozdeltomebamba.com/2026/12/18/fiscalia-pidio-difusion-roja-y-prision-preventiva-para-cristian-zamora/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía pidió difusión roja y prisión preventiva para Cristian Zamora",
+    "publishedAt": "2026-12-18T12:20:34.000Z",
+    "firstPublishedAt": "2026-12-18T13:05:52.973Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5227a028839a3629",
+    "sourceUrl": "https://elnuevotiempo.com/coe-provincial-del-azuay-adopta-nuevas-resoluciones-para-atender-las-emergencias-y-recuperar-la-conectividad/",
+    "slug": "2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida",
+    "normalizedTitle": "COE Provincial del Azuay adopta medidas urgentes por emergencias y conectividad",
+    "publishedAt": "2026-12-18T12:47:10.000Z",
+    "firstPublishedAt": "2026-12-18T13:15:51.428Z",
+    "summary": "El COE Provincial de Azuay resolvió fortalecer la ayuda humanitaria, mantener la búsqueda de dos desaparecidos en Abañín y evaluar nuevas vías provisionales."
+  },
+  {
+    "urlHash": "f45369da1671d3a6",
+    "sourceUrl": "https://www.lavozdeltomebamba.com/2026/12/18/marisol-penaloza-continua-como-alcaldesa-subrogante-de-cuenca-tras-comunicaciones-de-cristian-zamora/",
+    "slug": "2026-12-16-cuenca-alcaldesa-subrogante-espera-notificacion-de-continuidad",
+    "normalizedTitle": "Marisol Peñaloza continúa como alcaldesa subrogante de Cuenca tras comunicaciones de Cristian Zamora",
+    "publishedAt": "2026-12-18T12:26:51.000Z",
+    "firstPublishedAt": "2026-12-18T13:15:56.892Z",
+    "isUpdate": true
   }
 ]

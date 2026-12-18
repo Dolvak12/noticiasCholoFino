@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac/",
-    "mode": "video",
-    "title": "Consumidores en Cuenca cuestionan incremento en valores de planilla de la EMAC",
-    "caption": "🏛️ Incremento en planillas de la EMAC genera malestar y cuestionamientos entre los consumidores en Cuenca. 💧 Varios ciudadanos reportan montos que superan incluso al costo del servicio de agua potable de ETAPA EP. 📋 Usuarios exigen explicaciones a las autoridades sobre los criterios de cobro aplicados. ¿Has revisado el valor de tu última planilla municipal y notaste alguna variación en tu sector?",
-    "tags": [
-      "cuenca",
-      "emac ep",
-      "etapa",
-      "servicios",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac-story.jpg",
-    "id": "2026-12-16-consumidores-en-cuenca-cuestionan-incremento-en-valores-de-planilla-de-la-emac",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-16T13:56:30.913Z",
-    "updatedAt": "2026-12-16T14:31:38.543Z",
-    "postId": "1711128850387163",
-    "videoUrl": "https://www.facebook.com/reel/1711128850387163/",
-    "commentId": "1711128850387163_1876223636907249"
-  },
-  {
     "slug": "2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-la-estacion-del-tranvia-y-la-plazoleta-de-santo-domingo-se-iluminan-con-la-mag/",
     "mode": "photo",
@@ -1686,5 +1652,33 @@
     "postId": "1540779625777323_122114070357564475",
     "commentId": "122114070357564475_1181376704436980",
     "storyId": "2713575865744332"
+  },
+  {
+    "slug": "2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida/",
+    "mode": "video",
+    "title": "COE Provincial del Azuay adopta medidas urgentes por emergencias y conectividad",
+    "caption": "🚧 El COE Provincial del Azuay resolvió reforzar la ayuda humanitaria y habilitar un paso provisional en El Carmen de Pijilí para recuperar la conectividad rural.\n\n🔍 Los equipos de rescate mantienen la búsqueda activa de dos personas desaparecidas en la quebrada Abañín, sector El Pongo.\n\n¿Cómo evalúas la respuesta institucional ante las emergencias viales en la provincia?",
+    "tags": [
+      "azuay",
+      "ecuador",
+      "emergencia",
+      "vialidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida-story.jpg",
+    "id": "2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-18T13:15:51.425Z",
+    "updatedAt": "2026-12-18T13:15:51.425Z"
   }
 ]

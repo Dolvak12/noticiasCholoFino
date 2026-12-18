@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Judicial
 publishedAt: 2026-12-15T19:17:46.000Z
-updatedAt: 2026-12-17T18:41:02.809Z
+updatedAt: 2026-12-18T13:05:52.912Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/15/convocan-audiencia-formulacion-cargos-cristian-zamora/
@@ -72,3 +72,7 @@ El 16 de diciembre concluyó la suspensión de seis meses de los derechos polít
 ## Actualización · 13:41
 
 Cristian Zamora no presentó su renuncia al cargo este jueves 17 de diciembre de 2026, a pesar de haberlo anunciado previamente. El funcionario envió un documento a la Dirección de Talento Humano del Municipio de Cuenca cerca de las 09:50 solicitando la continuidad de Peñaloza. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/17/cristian-zamora-no-renuncio-cuenca/))
+
+## Actualización · 08:05
+
+La Fiscalía sustentó su acusación con 13 elementos de convicción en la audiencia telemática desarrollada en Pichincha, solicitando además prohibición de enajenar bienes y difusión roja a través de Interpol. El juez suspendió la diligencia y convocó a las partes para este viernes 18 de diciembre, a las 16:00, hora en que emitirá su resolución. (Fuente: [Radio La Voz del Tomebamba](https://www.lavozdeltomebamba.com/2026/12/18/fiscalia-pidio-difusion-roja-y-prision-preventiva-para-cristian-zamora/))
