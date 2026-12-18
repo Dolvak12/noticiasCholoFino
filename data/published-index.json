@@ -3679,5 +3679,41 @@
     "publishedAt": "2026-12-18T21:24:48.000Z",
     "firstPublishedAt": "2026-12-18T22:39:23.084Z",
     "summary": "El delantero argentino finaliza su contrato con Deportivo Cali el 31 de diciembre. Si no renueva, podría regresar a la LigaPro para reforzar a los orientales."
+  },
+  {
+    "urlHash": "e0e9a2c0b4775d21",
+    "sourceUrl": "https://www.azuay.gob.ec/coe-provincial-del-azuay-adopta-nuevas-resoluciones-para-atender-las-emergencias-y-recuperar-la-conectividad/",
+    "slug": "2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida",
+    "normalizedTitle": "COE Provincial del Azuay adopta nuevas resoluciones para atender las emergencias y recuperar la conectividad",
+    "publishedAt": "2026-12-18T22:25:17.000Z",
+    "firstPublishedAt": "2026-12-18T23:05:03.380Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5acb37415efefcd7",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/cristian-zamora-juez-dicta-prision-preventiva-fiscalia-pide-alerta-roja-interpol-171344.html",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora: juez dicta prisión preventiva y Fiscalía pide alerta roja de Interpol",
+    "publishedAt": "2026-12-18T22:09:52.000Z",
+    "firstPublishedAt": "2026-12-18T23:05:03.483Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "a44e1aca6e3c4039",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/seguridad/cristian-zamora-recibe-prision-preventiva-orden-captura-interpol-2026/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora recibe prisión preventiva y orden de captura de Interpol",
+    "publishedAt": "2026-12-18T22:55:23.000Z",
+    "firstPublishedAt": "2026-12-18T23:05:04.489Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "fdb1dd966e157c32",
+    "sourceUrl": "https://elmercurio.com.ec/principal/2026/12/18/cristian-zamora-enriquecimiento-ilicito/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora recibe prisión preventiva por enriquecimiento ilícito",
+    "publishedAt": "2026-12-18T22:02:21.000Z",
+    "firstPublishedAt": "2026-12-18T23:05:04.593Z",
+    "isUpdate": true
   }
 ]

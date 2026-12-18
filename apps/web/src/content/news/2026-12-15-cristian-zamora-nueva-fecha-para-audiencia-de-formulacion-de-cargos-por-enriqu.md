@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Judicial
 publishedAt: 2026-12-15T19:17:46.000Z
-updatedAt: 2026-12-18T13:05:52.912Z
+updatedAt: 2026-12-18T23:05:04.376Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/15/convocan-audiencia-formulacion-cargos-cristian-zamora/
@@ -76,3 +76,7 @@ Cristian Zamora no presentó su renuncia al cargo este jueves 17 de diciembre de
 ## Actualización · 08:05
 
 La Fiscalía sustentó su acusación con 13 elementos de convicción en la audiencia telemática desarrollada en Pichincha, solicitando además prohibición de enajenar bienes y difusión roja a través de Interpol. El juez suspendió la diligencia y convocó a las partes para este viernes 18 de diciembre, a las 16:00, hora en que emitirá su resolución. (Fuente: [Radio La Voz del Tomebamba](https://www.lavozdeltomebamba.com/2026/12/18/fiscalia-pidio-difusion-roja-y-prision-preventiva-para-cristian-zamora/))
+
+## Actualización · 18:05
+
+Cristian Zamora recibió una orden de captura de Interpol y una prohibición de enajenar bienes por 82 398,15 dólares. (Fuente: [Diario El Comercio](https://www.elcomercio.com/actualidad/seguridad/cristian-zamora-recibe-prision-preventiva-orden-captura-interpol-2026/))
