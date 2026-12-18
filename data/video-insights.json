@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-18T03:00:02.977Z",
+  "updatedAt": "2026-12-18T03:28:01.589Z",
   "pageId": "1540779625777323",
   "graphVersion": "v22.0",
   "permissionStatus": "ok",
   "summary": {
     "reelsAnalyzed": 27,
     "reelsWithRetention": 27,
-    "totalPlays": 6805,
-    "totalInitialPlays": 6236,
+    "totalPlays": 6807,
+    "totalInitialPlays": 6238,
     "totalReplays": 569,
     "avgDurationSec": 33.65,
     "avgWatchSec": 5.69,
@@ -24,7 +24,7 @@
     "worstByAvgWatch": {
       "reelId": "1140899162106660",
       "title": "Farmasol cerró 15 puntos de venta en Cuenca y prepara traslado del centro Oncosol",
-      "avgWatchSec": 1.95,
+      "avgWatchSec": 1.94,
       "completionRatePct": 5.8
     },
     "byCategory": [
@@ -39,16 +39,16 @@
       {
         "category": "Actualidad",
         "reelsCount": 7,
-        "avgWatchSec": 2.5,
+        "avgWatchSec": 2.49,
         "avgCompletionPct": 9.1,
         "avgRetention3sPct": 100,
-        "totalPlays": 1594
+        "totalPlays": 1596
       },
       {
         "category": "Cultura",
         "reelsCount": 1,
-        "avgWatchSec": 2.35,
-        "avgCompletionPct": 8.8,
+        "avgWatchSec": 2.34,
+        "avgCompletionPct": 8.7,
         "avgRetention3sPct": 100,
         "totalPlays": 232
       }
@@ -66,9 +66,9 @@
       "initialPlays": 212,
       "totalPlays": 227,
       "replays": 15,
-      "avgWatchSec": 2.12,
-      "totalViewSec": 447.4,
-      "completionRatePct": 9.3,
+      "avgWatchSec": 2.13,
+      "totalViewSec": 452.5,
+      "completionRatePct": 9.4,
       "replayRatePct": 7.1,
       "retention": {
         "retentionAt3sPct": 100,
@@ -97,9 +97,9 @@
       "initialPlays": 215,
       "totalPlays": 232,
       "replays": 17,
-      "avgWatchSec": 2.35,
-      "totalViewSec": 496.9,
-      "completionRatePct": 8.8,
+      "avgWatchSec": 2.34,
+      "totalViewSec": 503.4,
+      "completionRatePct": 8.7,
       "replayRatePct": 7.9,
       "retention": {
         "retentionAt3sPct": 100,
@@ -129,7 +129,7 @@
       "totalPlays": 262,
       "replays": 14,
       "avgWatchSec": 2.42,
-      "totalViewSec": 597.3,
+      "totalViewSec": 599.3,
       "completionRatePct": 11.5,
       "replayRatePct": 5.6,
       "retention": {
@@ -149,20 +149,20 @@
       "createdTime": "2026-12-17T18:15:13+0000",
       "permalinkUrl": "https://www.facebook.com/reel/1140899162106660/",
       "durationSec": 33.34,
-      "viewsField": 69,
+      "viewsField": 71,
       "slug": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
       "title": "Farmasol cerró 15 puntos de venta en Cuenca y prepara traslado del centro Oncosol",
       "categoryLabel": "Actualidad",
       "zone": "Cuenca",
       "isBreaking": true,
       "insightsAvailable": true,
-      "initialPlays": 68,
-      "totalPlays": 69,
+      "initialPlays": 70,
+      "totalPlays": 71,
       "replays": 1,
-      "avgWatchSec": 1.95,
-      "totalViewSec": 132.6,
+      "avgWatchSec": 1.94,
+      "totalViewSec": 133.9,
       "completionRatePct": 5.8,
-      "replayRatePct": 1.5,
+      "replayRatePct": 1.4,
       "retention": {
         "retentionAt3sPct": 100,
         "retentionAt10sPct": 16.7,
