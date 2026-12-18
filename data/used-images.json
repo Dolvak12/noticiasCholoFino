@@ -1828,5 +1828,15 @@
     "key": "cuenca-bank:cuenca-20261217_151923",
     "usedAt": "2026-12-18T21:26:30.378Z",
     "dhash": "06c7474746060307"
+  },
+  {
+    "key": "ai:2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias:primary-retry",
+    "usedAt": "2026-12-18T21:49:36.751Z",
+    "dhash": "494bb4787c78f197"
+  },
+  {
+    "key": "commons:File:A tractor working in a field near Boddin Farm, Boddin, Angus - geograph.org.uk - 6864735.jpg",
+    "usedAt": "2026-12-18T21:49:36.751Z",
+    "dhash": "1c8b0b8372ee670d"
   }
 ]
