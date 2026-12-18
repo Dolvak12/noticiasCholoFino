@@ -17,6 +17,23 @@ Este sistema fusiona los hallazgos reales de **China, Corea del Sur, Japón, Eur
 | **Europa / Alemania / Italia** (`Black Forest Labs`, `B-LoRA`) | **`FLUX.2-klein-base-4B`**, `B-LoRA`, `LADD` / `DMA2` (sep-2026) | Captions desacoplados estilo B-LoRA + **Calibración Colorimétrica CIE-Lab empírica** (`meanL=49.7, meanA=-0.08, meanB=-0.48`) medida sobre tus 56 fotos reales. | [cuencaColorCalibration.ts](../../apps/pipeline/src/media/cuencaColorCalibration.ts), [flux2_klein_4b_t4.yaml](./flux2_klein_4b_t4.yaml) |
 | **EE. UU.** (`UT Austin / Google RB-Modulation`, `MIT rCM/SVDQuant`, `ZipLoRA`, `SiD-DiT`, `OminiControl2`) | `RB-Modulation` (ICLR 2025), **`rCM`** (oct-2025), **`SiD-DiT`** (sep-2025), **`Dense2MoE`** (ICCV 2025), **`MoLE`** (`set_adapters`) | **Edición Delta-Change GPS (85% preservación real)** en `cuencaRef.gpsMatched` + API Serverless Modal multi-experto `$0 idle`. | [aiEditorialImageGenerator.ts](../../apps/pipeline/src/media/aiEditorialImageGenerator.ts), [modal_cuencavibes_server.py](./modal_cuencavibes_server.py) |
 
+### Investigación 2025–2026 verificada: Latinoamérica + Baja VRAM Global
+
+- **Latinoamérica (Brasil):**
+  - **UFMG — `SymLoRA` (`arXiv:2504.03719`):** adaptadores simétricos de bajo rango que reducen ~50% el tamaño de los pesos entrenables sin pérdida relevante de calidad.
+  - **UNICAMP — `Fisher Information Geodesic Pruning` (`arXiv:2609.16129`):** poda estructural guiada por distancia geodésica en métrica de Fisher, útil para comprimir Vision Transformers y capas densas bajo presupuesto mínimo.
+- **EE. UU. + China (`MIT Han Lab` + `Tsinghua` + `NVIDIA`):**
+  - **`SVDQuant` & motor `Nunchaku` (`ICLR 2025 Spotlight`):** migra outliers de activaciones a pesos y los absorbe en una rama SVD de alta precisión mientras cuantiza el resto a **W4A4 (4-bit)**, recortando **~3.5×** la VRAM de modelos FLUX con soporte nativo para LoRAs sin re-cuantizar.
+  - **`SANA-Sprint` (`NVIDIA / MIT / Tsinghua`, Apache 2.0 abierto):** destilación continua de consistencia (`sCM`) + `LADD` sobre modelos 0.6B/1.6B que comprime 20+ pasos a **1–4 pasos**.
+- **China (`Tsinghua / Zhejiang / ByteDance / Alibaba`):** **`FourTune`** (entrenamiento LoRA nativo **W4A4G4** 4-bit end-to-end), **`MPQ-DM`** (`arXiv:2412.11549`, cuantización mixta 2–4 bits con destilación temporal), **`TR-DQ`** (`arXiv:2503.06564`, rotaciones dinámicas por paso), **`Hyper-SD`** (ByteDance) y **`Z-Image-Turbo`** (Alibaba, Apache 2.0 abierto).
+- **Europa / Alemania (`Black Forest Labs`):** **`FLUX.2-klein-base-4B` y `FLUX.2-klein-4B`** verificados como **Apache 2.0 abiertos (`gated=False`)** — entrenables directo en Colab Pro L4 (24 GB) en `bf16 + qfloat8`.
+
+### Fix verificado en `KOALA-700M` (corrupción RGB y `FrozenDict`)
+El primer intento con `etri-vilab/koala-700m` produjo ruido RGB puro y una excepción `FrozenDict`:
+1. `scheduler/scheduler_config.json` usa **`EulerDiscreteScheduler`**, pero reutilizarlo con `add_noise` en entrenamiento rompe el escalado de ruido. Fix: **`DDPMScheduler.from_config(pipe.scheduler.config)`**.
+2. `vae/config.json` trae **`"force_upcast": false`** dentro de un `FrozenDict` (`__setattr__` lanza excepción) y desborda en `float16`. Fix: cargar UNet en **`bfloat16`** (cuando L4/Ampere+ lo soporta), convertir **`pipe.vae.to(dtype=torch.float32)`** sin mutar `vae.config`, y en inferencia pedir `output_type='latent'` para decodificar `latents.to(torch.float32) / vae.config.scaling_factor` evitando choque `BFloat16` vs `float32`.
+3. **Estabilizadores para modelos destilados:** pérdida **Huber (`delta=0.1`) + Min-SNR-5** + **Offset Noise (`0.05`)** + `GRAD_ACCUM=2` + `clip_grad_norm_(1.0)` con warmup y coseno.
+
 ---
 
 ## Flujo automatizado en la nube
