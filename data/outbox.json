@@ -1490,7 +1490,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T18:13:04.875Z"
+    "updatedAt": "2026-12-19T20:19:06.986Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
@@ -1657,7 +1657,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T20:16:54.899Z",
-    "updatedAt": "2026-12-19T20:16:54.899Z"
+    "updatedAt": "2026-12-19T20:19:48.377Z",
+    "lastError": "cooldown-local-0.7m"
   },
   {
     "slug": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
@@ -1684,6 +1685,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T20:18:50.000Z",
-    "updatedAt": "2026-12-19T20:18:50.000Z"
+    "updatedAt": "2026-12-19T20:19:48.241Z",
+    "lastError": "cooldown-local-0.7m"
   }
 ]
