@@ -30,6 +30,8 @@ factBox:
     value: En mantenimiento preventivo
 citizenImpact: Si utilizas la Bicicleta Pública para tus traslados diarios en Cuenca, debes considerar alternativas de transporte mientras duren los trabajos técnicos de recuperación en el sistema.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122114642295564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-19-emov-suspende-servicio-de-bicicleta-publica-en-cuenca-por-ataque-informatico.mp3
 tags:
   - cuenca
