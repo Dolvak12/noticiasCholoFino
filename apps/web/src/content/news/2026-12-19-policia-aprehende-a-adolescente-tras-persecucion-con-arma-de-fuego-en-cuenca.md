@@ -34,7 +34,10 @@ mapLat: -2.8919
 mapLon: -79.0282
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca-map.webp
 imageCredit: "Mapa sectorial: Av. Ordóñez Lasso, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1152646117660367/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca.mp4
+videoPublished: true
+fbPostId: "1152646117660367"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca.mp3
 tags:
   - cuenca
