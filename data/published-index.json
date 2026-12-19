@@ -3879,5 +3879,68 @@
     "publishedAt": "2026-12-19T15:08:59.000Z",
     "firstPublishedAt": "2026-12-19T16:05:54.214Z",
     "summary": "La Empresa Pública Municipal de Movilidad, Tránsito y Transporte interrumpió la operación del sistema tras un ataque digital a sus servidores externos."
+  },
+  {
+    "urlHash": "8fe932ab924113a4",
+    "sourceUrl": "https://www.primicias.ec/politica/cristian-zamora-alcalde-cuenca-renuncia-marisol-penaloza-139702/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "¿Qué pasa en la Alcaldía de Cuenca? Cristian Zamora no retomó el cargo, pero tampoco presentó su renuncia",
+    "publishedAt": "2026-12-19T18:07:45.857Z",
+    "firstPublishedAt": "2026-12-19T18:08:14.502Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4a382c5af4bf8135",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/cuenca-anuncia-prohibicion-pirotecnia-conato-incendio-arbol-navidad/",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "Cuenca prohibió bengalas y pirotecnia tras conato de incendio en el árbol de Navidad",
+    "publishedAt": "2026-12-19T16:47:47.000Z",
+    "firstPublishedAt": "2026-12-19T18:08:22.300Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "7a914ac64a26c7fc",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/19/cuenca-controles-comercio-informal-navidad-fin-ano/",
+    "slug": "2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c",
+    "normalizedTitle": "Guardia Ciudadana desplegará 276 agentes para control del espacio público en Cuenca",
+    "publishedAt": "2026-12-19T14:47:49.000Z",
+    "firstPublishedAt": "2026-12-19T18:10:25.817Z",
+    "summary": "La entidad municipal intensificará los operativos en zonas comerciales de alta afluencia durante diciembre para regular el comercio informal y el orden urbano."
+  },
+  {
+    "urlHash": "adcaff9b6a1df1f3",
+    "sourceUrl": "https://wradio.com.ec/2026/12/19/que-mas-tiene-que-arder/",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "¿Qué más tiene que arder?",
+    "publishedAt": "2026-12-19T17:58:16.000Z",
+    "firstPublishedAt": "2026-12-19T18:10:41.473Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d709259fba5a7266",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/19/decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-el-bono-navideno-y-como-calcular-cuanto-recibiras/",
+    "slug": "2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m",
+    "normalizedTitle": "Décimo tercer sueldo de jubilados del IESS: cuándo se paga y cómo calcular el monto",
+    "publishedAt": "2026-12-19T17:08:26.000Z",
+    "firstPublishedAt": "2026-12-19T18:12:47.987Z",
+    "summary": "Los jubilados y pensionistas del IESS que acumularon su décimo tercer sueldo recibirán el bono navideño junto con la pensión de diciembre de 2026."
+  },
+  {
+    "urlHash": "675f20b8671dbfa3",
+    "sourceUrl": "https://latinus.us/latam/2026/12/19/fiscalia-de-ecuador-pide-prision-preventiva-y-ficha-roja-de-interpol-contra-alcalde-de-cuenca-por-enriquecimiento-ilicito-se-encue-185770.html",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía de Ecuador pide prisión preventiva y ficha roja de Interpol contra alcalde de Cuenca por enriquecimiento ilícito; se encuentra prófugo en México",
+    "publishedAt": "2026-12-19T00:42:00.000Z",
+    "firstPublishedAt": "2026-12-19T18:12:49.344Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "b5c1e3f8f669edc6",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/estado-de-las-v%C3%ADas-en-ecuador-este-19-de-diciembre-cierres-y-restricciones-por-las-lluvias-asociadas-a-el-ni%C3%B1o/ar-AA2jVCls",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Estado de las vías en Ecuador este 19 de diciembre: cierres y restricciones por las lluvias asociadas a El Niño",
+    "publishedAt": "2026-12-19T06:44:16.000Z",
+    "firstPublishedAt": "2026-12-19T18:12:49.402Z",
+    "isUpdate": true
   }
 ]

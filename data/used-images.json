@@ -1903,5 +1903,35 @@
     "key": "ai:2026-12-19-emov-suspende-servicio-de-bicicleta-publica-en-cuenca-por-ataque-informatico:primary-retry",
     "usedAt": "2026-12-19T16:04:53.806Z",
     "dhash": "0b135351d4e472e3"
+  },
+  {
+    "key": "ai:2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c:primary-retry",
+    "usedAt": "2026-12-19T18:08:56.664Z",
+    "dhash": "0e0cae852d22202f"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152213",
+    "usedAt": "2026-12-19T18:08:56.664Z",
+    "dhash": "1797436313811346"
+  },
+  {
+    "key": "pixabay:275875",
+    "usedAt": "2026-12-19T18:08:56.664Z",
+    "dhash": "6e4ecedeba79eaca"
+  },
+  {
+    "key": "ai:2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m:primary-retry",
+    "usedAt": "2026-12-19T18:11:32.975Z",
+    "dhash": "e4a4c4e6c6caa606"
+  },
+  {
+    "key": "pixabay:10186248",
+    "usedAt": "2026-12-19T18:11:32.975Z",
+    "dhash": "46271d0d878ec613"
+  },
+  {
+    "key": "pixabay:6962202",
+    "usedAt": "2026-12-19T18:11:32.975Z",
+    "dhash": "8f9d3272396d6d4d"
   }
 ]
