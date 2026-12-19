@@ -1463,7 +1463,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T21:35:26.608Z"
+    "updatedAt": "2026-12-19T22:05:40.595Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
@@ -1486,11 +1486,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino-story.jpg",
     "id": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-19T13:52:06.206Z",
-    "updatedAt": "2026-12-19T13:53:14.823Z",
-    "lastError": "cooldown-local-0.8m"
+    "updatedAt": "2026-12-19T22:05:41.338Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca",
