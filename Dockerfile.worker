@@ -26,6 +26,10 @@ RUN python3 -m pip install --no-cache-dir --break-system-packages \
 ARG INSTALL_LOCAL_WHISPER=false
 RUN if [ "$INSTALL_LOCAL_WHISPER" = "true" ]; then python3 -m pip install --no-cache-dir --break-system-packages faster-whisper; fi
 
+# LiteParse + OCRia-nano opcional (Bloque 9 sin requerir SSH manual). Activar con: --build-arg INSTALL_LITEPARSE=true
+ARG INSTALL_LITEPARSE=false
+RUN if [ "$INSTALL_LITEPARSE" = "true" ]; then python3 -m pip install --no-cache-dir --break-system-packages liteparse && python3 -c "from liteparse import models; models.pull('ocria-nano')"; fi
+
 COPY package.json package-lock.json ./
 COPY packages/shared/package.json packages/shared/package.json
 COPY apps/pipeline/package.json apps/pipeline/package.json

@@ -659,6 +659,10 @@ async function main() {
         maxClips: 1,
         minDurationSec: 3,
         preferDaytime: true,
+        disallowSyntheticForEvidence:
+          /(arma|asalto|robo|homicidi|sicariat|menor|adolescente|accidente|siniestro|incendio|detenid|aprehend)/i.test(
+            art.title
+          ),
       });
       const hit = brollHits[0];
       if (hit?.path) {

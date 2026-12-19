@@ -3513,6 +3513,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         minDurationSec: 4.2,
         preferDaytime,
         excludeCloseFaces: strictNoFaces,
+        disallowSyntheticForEvidence: strictNoFaces,
       });
       for (const localClip of localCuencaClips) {
         if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
@@ -3589,6 +3590,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           preferDaytime,
           excludeCloseFaces: true,
           allowNightFallback: true,
+          disallowSyntheticForEvidence: strictNoFaces,
         });
         for (const localClip of fallbackLocal) {
           seenBrollKeys.add(localClip.dedupKey);

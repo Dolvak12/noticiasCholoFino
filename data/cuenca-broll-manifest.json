@@ -18,7 +18,12 @@
     "timeOfDay": "night",
     "quality": "good",
     "hasCloseFaces": true,
-    "description": "Peatones caminando por una vereda colonial iluminada de noche en el centro de la ciudad."
+    "description": "Peatones caminando por una vereda colonial iluminada de noche en el centro de la ciudad.",
+    "sha256": "fc05f12488ad9e98146dad70c0d12efe4f1d53afcdcaf4b1c879c7371442a0bc",
+    "sector": "Centro Histórico",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_193917",
@@ -38,7 +43,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Primer plano nocturno del tronco de un árbol en un parque urbano con vegetación oscura y poca visibilidad."
+    "description": "Primer plano nocturno del tronco de un árbol en un parque urbano con vegetación oscura y poca visibilidad.",
+    "sha256": "15bdd5e775d252412cd5b4844730a3ccc67c93afe4b5304138d1887211f95b32",
+    "sector": "Parque Calderón",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_193953",
@@ -58,7 +68,12 @@
     "timeOfDay": "night",
     "quality": "good",
     "hasCloseFaces": true,
-    "description": "Peatones caminando por los senderos iluminados del parque durante la noche."
+    "description": "Peatones caminando por los senderos iluminados del parque durante la noche.",
+    "sha256": "76b93a75a6b3efce3b42496dc14a4206c18e546fbd0471691b820e0e436d854f",
+    "sector": "Parque Calderón",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_194443",
@@ -78,7 +93,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna de una calle angosta del centro histórico con vehículos estacionados y bolsas de basura en la acera."
+    "description": "Toma nocturna de una calle angosta del centro histórico con vehículos estacionados y bolsas de basura en la acera.",
+    "sha256": "94738a32f90dc58b063edc7e37ca623ed993c90c53c84045ea95f5b67811f48e",
+    "sector": "Centro Histórico",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_194554",
@@ -97,7 +117,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Personas caminando por una vereda estrecha junto a la calle durante la noche con baja calidad de imagen."
+    "description": "Personas caminando por una vereda estrecha junto a la calle durante la noche con baja calidad de imagen.",
+    "sha256": "02e4b2badeba2cda5acc511b9a9d3c6d919dba4fadcd5de8728098f4ed4528f0",
+    "sector": "Centro Histórico",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_194826",
@@ -117,7 +142,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Primer plano nocturno de reja metálica con grafitis en vereda del centro histórico."
+    "description": "Primer plano nocturno de reja metálica con grafitis en vereda del centro histórico.",
+    "sha256": "31bf569b35df82aa2ef82abc489e2d0756900ef72e96ddb2f8329d852b35ef6b",
+    "sector": "Centro Histórico",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_194918",
@@ -138,7 +168,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Descenso nocturno por escalinatas de piedra junto a Café Wunderbar con tomas desenfocadas y movidas."
+    "description": "Descenso nocturno por escalinatas de piedra junto a Café Wunderbar con tomas desenfocadas y movidas.",
+    "sha256": "b6e6d5b8a16fa29c1c4dc25410f519e06ea56a93f889fb31470128e547ce7aab",
+    "sector": "El Barranco / Calle Larga",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195044",
@@ -158,7 +193,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna oscura y desenfocada en primer plano de un muro con grafitis y luces lejanas de tráfico."
+    "description": "Toma nocturna oscura y desenfocada en primer plano de un muro con grafitis y luces lejanas de tráfico.",
+    "sha256": "eca3459ad48f0cc72d7c58bfa4d1ed77a99c17634e4b43c443215c7d98dbe086",
+    "sector": "El Barranco / Río Tomebamba",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195116",
@@ -179,7 +219,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna oscura y borrosa enfocada en un río caudaloso con vegetación en la orilla y un muro de piedra al fondo."
+    "description": "Toma nocturna oscura y borrosa enfocada en un río caudaloso con vegetación en la orilla y un muro de piedra al fondo.",
+    "sha256": "449f1bb57f445c386625d40f3c304202c39579bfe2e96280d45f840e102c9940",
+    "sector": "El Barranco",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195150",
@@ -199,7 +244,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "good",
-    "description": "Ciclista circulando por un sendero peatonal iluminado junto a una vía con tráfico vehicular nocturno."
+    "description": "Ciclista circulando por un sendero peatonal iluminado junto a una vía con tráfico vehicular nocturno.",
+    "sha256": "87aa3b9877d0591e24c1dfa55b2510f25cb2cf7ec4beb3821fb210c97d04c4ad",
+    "sector": "El Barranco / Calle Larga",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195218",
@@ -219,7 +269,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna oscura con fuerte destello de luz artificial y césped borroso sin sujeto informativo."
+    "description": "Toma nocturna oscura con fuerte destello de luz artificial y césped borroso sin sujeto informativo.",
+    "sha256": "aa98a2672051f2564728b0b84f6f8a65c4b278758b548c80f03937f75afd5df2",
+    "sector": "Paseo de los Cañaris / Río Tomebamba",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195257",
@@ -240,7 +295,12 @@
     "timeOfDay": "night",
     "quality": "good",
     "hasCloseFaces": false,
-    "description": "Plano inclinado del río Tomebamba crecido fluyendo de noche entre vegetación urbana."
+    "description": "Plano inclinado del río Tomebamba crecido fluyendo de noche entre vegetación urbana.",
+    "sha256": "485c7e5efb41e6462c9702002be08f255fd539bb8422e6bc92001b136be8d819",
+    "sector": "El Barranco",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195613",
@@ -259,7 +319,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "good",
-    "description": "Peatones caminando por la acera y vehículos transitando por la calle iluminada de noche."
+    "description": "Peatones caminando por la acera y vehículos transitando por la calle iluminada de noche.",
+    "sha256": "0514da56d133979576318502a450f189817d7d5cb6e0fdac224018dfb0f7bab4",
+    "sector": "Centro Histórico",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_195700",
@@ -278,7 +343,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna de una acera vacía junto a escalinatas con iluminación pública."
+    "description": "Toma nocturna de una acera vacía junto a escalinatas con iluminación pública.",
+    "sha256": "ccd3380125ca5652250947ac082b41341b578a554cd29893ca195478b940db8c",
+    "sector": "Centro Histórico",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_200343",
@@ -297,7 +367,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Plano nocturno enfocado en vegetación oscura y cicloparqueadero cerca de una calle iluminada."
+    "description": "Plano nocturno enfocado en vegetación oscura y cicloparqueadero cerca de una calle iluminada.",
+    "sha256": "7b2b3c463f27031f126ded0c006a93b3c5ed57465de093803b64385500926e62",
+    "sector": "Av. Del Estadio",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_200817",
@@ -317,7 +392,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna de una acera vacía junto a un muro de piedra y barandilla con iluminación artificial."
+    "description": "Toma nocturna de una acera vacía junto a un muro de piedra y barandilla con iluminación artificial.",
+    "sha256": "15ced65475ff90e7a863d6e8e823aa54a3f56b7087eac4888637090e97b277d5",
+    "sector": "El Barranco / Calle Larga",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_200905",
@@ -336,7 +416,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma en ángulo picado de unas escalinatas de piedra iluminadas de noche en un parque urbano."
+    "description": "Toma en ángulo picado de unas escalinatas de piedra iluminadas de noche en un parque urbano.",
+    "sha256": "2cd48fc50b71fbdf4b34cb1d91b21f8de0d70415b8d4fe8ca8e750b0bf93bbed",
+    "sector": "Centro Histórico",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_201225",
@@ -356,7 +441,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "good",
-    "description": "Estación de bicicletas públicas EMOV junto a una acera iluminada por la noche."
+    "description": "Estación de bicicletas públicas EMOV junto a una acera iluminada por la noche.",
+    "sha256": "352e34e6de13fb94087c785c9ada8ddf35996584b21000a3a30d66934bb7b7d1",
+    "sector": "Bici Pública EMOV",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_201357",
@@ -375,7 +465,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Plano nocturno con reflejos fuertes de luces y una acera oscura poco informativa."
+    "description": "Plano nocturno con reflejos fuertes de luces y una acera oscura poco informativa.",
+    "sha256": "1e336c932c800c8b5661b8cd48ce7b2513596e85952ba2a8cec746ecf26f6e1c",
+    "sector": "Avenida Las Américas",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261211_201851",
@@ -395,7 +490,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "night",
     "quality": "reject",
-    "description": "Toma nocturna borrosa y oscura de una calle con tráfico y reflejos fuertes de luces."
+    "description": "Toma nocturna borrosa y oscura de una calle con tráfico y reflejos fuertes de luces.",
+    "sha256": "3a8f3ea3c422e369a87b39423900b9cd191294d8482a2a2788f9db4fa5b26e16",
+    "sector": "Avenida Loja",
+    "approvalStatus": "rejected",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261217_152717",
@@ -415,7 +515,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "day",
     "quality": "good",
-    "description": "Una toma de ángulo bajo que recorre una acera adoquinada en el centro histórico de Cuenca, mostrando motocicletas estacionadas y tráfico vehicular al fondo."
+    "description": "Una toma de ángulo bajo que recorre una acera adoquinada en el centro histórico de Cuenca, mostrando motocicletas estacionadas y tráfico vehicular al fondo.",
+    "sha256": "e8307e539ad903478e40a4e77130369b74c3c3f0654b3292a869e7a2cccf4d9f",
+    "sector": "Centro Histórico",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261217_152816",
@@ -435,7 +540,12 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "day",
     "quality": "good",
-    "description": "Una toma de ángulo bajo que muestra el flujo de tráfico vehicular y peatones en una calle empedrada del centro histórico de Cuenca."
+    "description": "Una toma de ángulo bajo que muestra el flujo de tráfico vehicular y peatones en una calle empedrada del centro histórico de Cuenca.",
+    "sha256": "e6ccbc8ee888e7deb51e2f52e63ba3cf9024495f958519c0495a9944a74a7cbb",
+    "sector": "Centro Histórico",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   },
   {
     "id": "cuenca-vid-20261217_152936",
@@ -455,6 +565,11 @@
     "creditLabel": "Video propio · Cholofino Cuenca",
     "timeOfDay": "day",
     "quality": "good",
-    "description": "Una persona atiende un puesto de snacks bajo una sombrilla colorida en una plaza del centro histórico mientras un bus rojo circula por la calle adyacente."
+    "description": "Una persona atiende un puesto de snacks bajo una sombrilla colorida en una plaza del centro histórico mientras un bus rojo circula por la calle adyacente.",
+    "sha256": "9484e4202edb18247b24459134bc71461618e70fa1661b5fbb36fec7fcc696ca",
+    "sector": "Centro Histórico",
+    "approvalStatus": "approved",
+    "syntheticIllustrative": false,
+    "tool": "grabacion-propia-telefono"
   }
 ]

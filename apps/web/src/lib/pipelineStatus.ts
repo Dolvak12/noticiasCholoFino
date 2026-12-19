@@ -41,6 +41,27 @@ export interface PipelineStatusSnapshot {
     cuencaPhotosCount: number;
     cuencaBrollCount: number;
   };
+  broll?: {
+    total: number;
+    approved: number;
+    dayCount: number;
+    nightCount: number;
+    syntheticCount: number;
+    withSha256Count: number;
+  };
+  videoInsights?: {
+    reelsAnalyzed: number;
+    avgDurationSec: number;
+    avgRetention3sPct: number;
+    avgRetention10sPct: number;
+    avgCompletionPct: number;
+  };
+  imageAi?: {
+    productionStatus: string;
+    latestCandidateId: string;
+    latestOverallScore: number;
+    humanApproved: boolean;
+  };
   throughput7d: DailyThroughputPoint[];
   recentOutbox: SanitizedOutboxEntry[];
 }
@@ -115,9 +136,70 @@ export function buildPipelineStatusSnapshot(
   const cuencaPhotos = readJsonArraySafe<unknown>(
     resolve(repoRoot, 'apps/web/public/images/cuenca-bank/manifest.json')
   );
-  const cuencaBroll = readJsonArraySafe<unknown>(
-    resolve(repoRoot, 'data/cuenca-broll-manifest.json')
-  );
+  const cuencaBroll = readJsonArraySafe<{
+    quality?: string;
+    approvalStatus?: string;
+    timeOfDay?: string;
+    syntheticIllustrative?: boolean;
+    sha256?: string;
+  }>(resolve(repoRoot, 'data/cuenca-broll-manifest.json'));
+  const brollApproved = cuencaBroll.filter(
+    (b) => b && b.quality !== 'reject' && b.approvalStatus !== 'rejected'
+  ).length;
+  const brollDay = cuencaBroll.filter((b) => b && b.timeOfDay === 'day').length;
+  const brollNight = cuencaBroll.filter((b) => b && b.timeOfDay === 'night').length;
+  const brollSynthetic = cuencaBroll.filter((b) => b && Boolean(b.syntheticIllustrative)).length;
+  const brollWithSha256 = cuencaBroll.filter((b) => b && Boolean(b.sha256)).length;
+
+  let videoInsightsSummary: PipelineStatusSnapshot['videoInsights'];
+  try {
+    const viPath = resolve(repoRoot, 'data/video-insights.json');
+    if (existsSync(viPath)) {
+      const vi = JSON.parse(readFileSync(viPath, 'utf-8')) as {
+        summary?: Record<string, number>;
+      };
+      if (vi?.summary) {
+        videoInsightsSummary = {
+          reelsAnalyzed: Number(vi.summary.reelsAnalyzed || 0),
+          avgDurationSec: Number(vi.summary.avgDurationSec || 0),
+          avgRetention3sPct: Number(vi.summary.avgRetention3sPct || 0),
+          avgRetention10sPct: Number(vi.summary.avgRetention10sPct || 0),
+          avgCompletionPct: Number(vi.summary.avgCompletionPct || 0),
+        };
+      }
+    }
+  } catch {
+    // opcional
+  }
+
+  let imageAiSummary: PipelineStatusSnapshot['imageAi'];
+  try {
+    const regPath = resolve(repoRoot, 'data/image-ai-registry.json');
+    if (existsSync(regPath)) {
+      const reg = JSON.parse(readFileSync(regPath, 'utf-8')) as {
+        productionStatus?: string;
+        versions?: Array<{
+          id?: string;
+          status?: string;
+          scores?: { overall?: number };
+          humanReview?: { approved?: boolean };
+        }>;
+      };
+      const candidate =
+        reg.versions?.find((v) => v.status === 'experimental_candidate') ||
+        reg.versions?.[reg.versions.length - 1];
+      if (candidate) {
+        imageAiSummary = {
+          productionStatus: String(reg.productionStatus || 'disconnected'),
+          latestCandidateId: String(candidate.id || 'unknown'),
+          latestOverallScore: Number(candidate.scores?.overall || 0),
+          humanApproved: Boolean(candidate.humanReview?.approved),
+        };
+      }
+    }
+  } catch {
+    // opcional
+  }
 
   let pendingCount = 0;
   let deferredCapCount = 0;
@@ -253,6 +335,16 @@ export function buildPipelineStatusSnapshot(
       cuencaPhotosCount: cuencaPhotos.length,
       cuencaBrollCount: cuencaBroll.length,
     },
+    broll: {
+      total: cuencaBroll.length,
+      approved: brollApproved,
+      dayCount: brollDay,
+      nightCount: brollNight,
+      syntheticCount: brollSynthetic,
+      withSha256Count: brollWithSha256,
+    },
+    ...(videoInsightsSummary ? { videoInsights: videoInsightsSummary } : {}),
+    ...(imageAiSummary ? { imageAi: imageAiSummary } : {}),
     throughput7d: days,
     recentOutbox,
   };

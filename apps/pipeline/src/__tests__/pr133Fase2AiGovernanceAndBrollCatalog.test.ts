@@ -64,7 +64,8 @@ describe('PR #133 — Fase 2: Gobernanza IA de imágenes, aprendizaje de vídeo 
     const summary = summarizeCuencaBrollCoverage(realManifest);
     assert.ok(summary.total >= 20);
     assert.ok(summary.approved >= 9);
-    assert.ok(summary.missingSha256Count > 0);
+    // PR #139 calculó y persistió SHA-256 real en el 100% de los 23 clips del manifiesto.
+    assert.equal(summary.missingSha256Count, 0);
 
     const syntheticHits = searchCuencaBrollCatalog(realManifest, { allowSynthetic: false });
     assert.equal(syntheticHits.every((e) => !e.syntheticIllustrative), true);

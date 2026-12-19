@@ -65,6 +65,7 @@ import {
   evaluateAdvertorialFilter,
   logRejectedAdvertorial,
 } from './editorial/advertorialFilter.js';
+import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import {
   isSafeIncidentMapOnlyStory,
   resolveVisualsForArticle,
@@ -86,10 +87,12 @@ import {
 } from './publish/fbPublisher.js';
 import { enqueueOutboxItem, loadOutbox } from './publish/outbox.js';
 import {
+  classifyEditorialPriorityTier,
   countOverflowDispatchedFacebookTodayEc,
   countRegularDispatchedFacebookTodayEc,
   evaluateFacebookDailyCap,
   evaluateVideoRenderFeasibility,
+  isAutoReelEligibleByPriority,
 } from './publish/outboxPolicy.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 
@@ -461,6 +464,30 @@ async function main() {
 
       // 3. Redacción periodística propia y validada con Zod
       const rewritten = await paraphraseArticle(raw, llm, enrichment);
+      const qualityReport = evaluateEditorialQuality({
+        title: rewritten.title,
+        summary: rewritten.summary,
+        keyPoints: rewritten.keyPoints,
+        bodyParagraphs: rewritten.bodyParagraphs,
+        sections: rewritten.sections,
+        factBox: rewritten.factBox,
+        citizenImpact: rewritten.citizenImpact,
+        locationQuery: rewritten.locationQuery,
+        category: rewritten.category,
+        zone: rewritten.zone,
+        sources: [
+          { name: raw.sourceName, url: raw.link },
+          ...(enrichment.additionalSources || []).map((s) => ({ name: s.name, url: s.url })),
+        ],
+      });
+      console.log(
+        `[EditorialQA] ${rewritten.title.slice(0, 60)}: score=${qualityReport.score}/100 (${qualityReport.grade}) review=${qualityReport.requiresHumanReview}`
+      );
+      if (qualityReport.safetyFlags.length > 0) {
+        console.warn(
+          `[EditorialQA Safety] Alertas en "${rewritten.title.slice(0, 60)}": ${qualityReport.safetyFlags.join(' | ')}`
+        );
+      }
       const staleCopy = detectStaleEventDateInArticle(
         {
           title: rewritten.title,
@@ -724,9 +751,23 @@ async function main() {
           breakingOverflowEligible: effectiveBreakingOverflow,
           overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
         }).allowed;
+      const editorialTier = classifyEditorialPriorityTier({
+        title: rewritten.title,
+        categoryLabel,
+        zone: rewritten.zone,
+        isBreaking: clusterIsBreaking,
+        breakingOverflowEligible: effectiveBreakingOverflow,
+        videoOnly: forceViolenceVideo,
+        priorityScore: clusterPriorityScore,
+      });
+      const reelEligibility = isAutoReelEligibleByPriority(editorialTier);
+      console.log(
+        `[PriorityTier] ${slug}: ${editorialTier} (reel=${reelEligibility.mode}, score=${clusterPriorityScore})`
+      );
       const videoCandidateRequested =
-        ((args.withVideo && publishedCount === 0) ||
-          (forceViolenceVideo && videosGeneratedThisRun < 5)) &&
+        ((args.withVideo && publishedCount === 0 && (args.forceFb || reelEligibility.eligible)) ||
+          (forceViolenceVideo && videosGeneratedThisRun < 5) ||
+          (args.withVideo && reelEligibility.mode === 'priority_immediate' && editorialTier === 'P0' && videosGeneratedThisRun < 3)) &&
         effectivePromoteToSocial;
       const videoFeasibility = evaluateVideoRenderFeasibility({
         title: rewritten.title,
