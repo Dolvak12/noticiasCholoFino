@@ -1541,11 +1541,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-story.jpg",
     "id": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-18T17:28:27.997Z",
-    "updatedAt": "2026-12-18T21:34:49.475Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-19T01:30:04.039Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso",
@@ -1573,7 +1573,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-18T23:15:57.385Z"
+    "updatedAt": "2026-12-19T01:29:14.590Z"
   },
   {
     "slug": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
@@ -1681,6 +1681,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T01:28:48.183Z",
-    "updatedAt": "2026-12-19T01:28:48.183Z"
+    "updatedAt": "2026-12-19T01:30:03.759Z",
+    "lastError": "cooldown-local-0.8m"
   }
 ]
