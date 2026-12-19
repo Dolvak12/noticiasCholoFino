@@ -1460,10 +1460,12 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-story.jpg",
     "storyImageUrl": "https://cholofino.com/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-story.jpg",
     "id": "2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de",
-    "status": "posted_needs_comment",
+    "status": "done",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T22:05:40.595Z"
+    "updatedAt": "2026-12-19T11:28:54.000Z",
+    "commentId": "external-webhook-no-post-id",
+    "dispatchedAt": "2026-12-19T11:28:54.000Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",

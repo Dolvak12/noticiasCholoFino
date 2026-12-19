@@ -40,6 +40,7 @@ export interface OutboxReceipt {
   storyId?: string;
   attempts: number;
   createdAt: string;
+  dispatchedAt?: string;
   updatedAt: string;
   lastError?: string;
 }
