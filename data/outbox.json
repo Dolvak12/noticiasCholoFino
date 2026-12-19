@@ -1463,7 +1463,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T21:27:40.837Z"
+    "updatedAt": "2026-12-19T21:35:26.608Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
@@ -1663,7 +1663,7 @@
   },
   {
     "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el/",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el/",
     "mode": "video",
     "title": "53 centros de acopio habilitados en Ecuador para apoyar a damnificados por El Niño",
     "caption": "📦 53 centros de acopio operan en 23 provincias del país para recibir donaciones destinadas a las familias damnificadas por las recientes inundaciones. 💧 La atención se cumple de lunes a domingo, de 08:00 a 18:00, con puntos distribuidos en la Costa, Sierra y Amazonía. 🥫 Se solicita agua, alimentos no perecibles, toldos y repelentes. ¿Ya conoces cuál es el punto de acopio más cercano en tu localidad?",
@@ -1681,7 +1681,7 @@
     "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
     "id": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
     "status": "pending",
     "attempts": 0,
