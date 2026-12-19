@@ -1863,5 +1863,15 @@
     "key": "cuenca-bank:cuenca-20261217_152659",
     "usedAt": "2026-12-19T02:38:33.195Z",
     "dhash": "a2994c4ecbd8dea1"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_153039",
+    "usedAt": "2026-12-19T11:26:01.969Z",
+    "dhash": "6e1684c4c4a547c5"
+  },
+  {
+    "key": "commons:File:Cuenca Ecuador175.JPG",
+    "usedAt": "2026-12-19T11:26:01.969Z",
+    "dhash": "7365734567a363ba"
   }
 ]

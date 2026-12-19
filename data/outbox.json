@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris/",
-    "mode": "photo",
-    "title": "Concejo Cantonal de Cuenca mantiene cautela ante la inminente renuncia de Cristian Zamora",
-    "caption": "🏛️ Incertidumbre en el Municipio de Cuenca tras el anuncio de renuncia del alcalde Cristian Zamora. Los concejales mantienen una postura de cautela y aguardan la formalización del documento para definir los pasos a seguir en la administración municipal. 🚔 La prioridad del cuerpo edilicio es garantizar la estabilidad y continuidad de los servicios para todos los ciudadanos. ¿Qué expectativas tiene sobre la gestión municipal en este periodo de transición? Para más noticias, visita nuestra página web cholofino.com.",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "municipio-de-cuenca",
-      "cristian zamora"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris-story.jpg",
-    "id": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T18:29:37.004Z",
-    "updatedAt": "2026-12-17T02:29:56.883Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones/",
     "mode": "photo",
@@ -1686,5 +1659,33 @@
     "createdAt": "2026-12-19T02:39:33.591Z",
     "updatedAt": "2026-12-19T11:07:15.085Z",
     "lastError": "expired-stale-alert-8h"
+  },
+  {
+    "slug": "2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de/",
+    "mode": "video",
+    "title": "Oficios tradicionales e indumentaria navideña dinamizan el Centro Histórico de Cuenca",
+    "caption": "🎄 El comercio y los oficios tradicionales dinamizan el Centro Histórico de Cuenca a pocos días del Pase del Niño Viajero. 🧵 En sectores como El Vado y la calle Tarqui, artesanos registran alta demanda de trajes y arreglos para imágenes religiosas. 🎁 Las ferias en la plaza de San Francisco y calles aledañas concentran la venta de artículos festivos. ¿Ya tienes todo listo para estas festividades en la ciudad?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "nino-viajero",
+      "comercio",
+      "artesanos"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 14,
+    "isBreaking": false,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-story.jpg",
+    "id": "2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T11:27:58.586Z",
+    "updatedAt": "2026-12-19T11:27:58.586Z"
   }
 ]
