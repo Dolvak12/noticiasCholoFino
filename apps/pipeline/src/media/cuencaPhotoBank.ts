@@ -639,6 +639,8 @@ export function pickCuencaBankReferencePhotos(input: {
   const { bankDir, entries } = loaded;
   const haystack = normalizeText(`${input.title} ${input.summary || ''} ${input.category}`);
   const isNightStory = NIGHT_STORY_RE.test(haystack);
+  const isBusOnlyStory = /\b(?:bus|buses)\b/.test(haystack) && !/\btranvia\b/.test(haystack);
+  const isTramOnlyStory = /\btranvia\b/.test(haystack) && !/\b(?:bus|buses)\b/.test(haystack);
   const hasArticleCoords =
     typeof input.articleLat === 'number' &&
     Number.isFinite(input.articleLat) &&
@@ -650,6 +652,16 @@ export function pickCuencaBankReferencePhotos(input: {
     .map((entry, idx) => {
       const filePath = resolve(bankDir, entry.file);
       if (!existsSync(filePath)) return null;
+
+      const entryTopicsNorm = (entry.topics || []).map((t) => normalizeText(t));
+      const entryIsTram =
+        entry.id.includes('tranvia') ||
+        (entryTopicsNorm.includes('tranvia') && !entryTopicsNorm.some((t) => t.includes('bus')));
+      const entryIsBus =
+        entryTopicsNorm.some((t) => t === 'bus' || t === 'bus urbano' || t === 'bus rojo') &&
+        !entryTopicsNorm.includes('tranvia');
+      if (isBusOnlyStory && entryIsTram) return null;
+      if (isTramOnlyStory && entryIsBus) return null;
 
       let topicWeightSum = 0;
       let specificTopicHits = 0;

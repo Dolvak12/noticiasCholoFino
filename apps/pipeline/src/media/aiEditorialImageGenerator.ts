@@ -213,6 +213,12 @@ export function resolveEditorialVisualGenre(input: {
 export const CUENCA_VISUAL_DNA =
   'authentic Cuenca Ecuador everyday working Andean streetscape under natural overcast highland daylight with wide green grassy linear park riverbanks and weeping willow riverside trees along the shallow rocky Tomebamba and Yanuncay rivers, green Andean mountains on the horizon, dark-grey andesite cobblestone streets or worn grey asphalt avenues with yellow-painted curbs (#E0B422) and worn terracotta diamond-tile sidewalks, weathered whitewashed and stucco Cuenca buildings with ground-floor local storefronts, metal roll-up shutters, concrete utility poles, subtle overhead electrical wires, wooden eaves, wrought-iron balconies and aged red terracotta tile roofs, occasional yellow compact taxis and local parked cars, and modern red urban city buses (buses urbanos rojos de Cuenca) with solid crimson-red (#B81D24) front 70% and mid body (no horizontal stripe along the red midsection), a slanted grey-and-white lateral stripe diagonal cut at the rear wheel separating a solid white rear panel covering the back 30% quarter and rear roof edge, open visible wheel arches, panoramic curved windshield, black-framed side windows, and front plus two rear right-side passenger doors (never vintage boxy buses), everyday working Andean city grit, zero tourist-postcard polish, zero European fairy-tale restoration, strictly NO yellow, NO orange, NO cyan, NO blue, NO green or multicolor buses, zero skyscrapers, zero coastal palm trees, zero orange Tuscan sunset tint';
 
+export const CUENCA_RIOS_VISUAL_DNA =
+  'authentic Cuenca Ecuador Tomebamba and Yanuncay river linear park under natural overcast highland daylight, wide open green grassy riverbanks, weeping willow and eucalyptus trees, shallow boulder-strewn riverbed, paved riverside pedestrian walkway, bright whitewashed and cream El Barranco colonial houses with red terracotta tile roofs perched high above the green slope, misty green Andean mountains on the horizon, candid documentary photojournalism';
+
+export const CUENCA_URBAN_VISUAL_DNA =
+  'authentic Cuenca Ecuador everyday working Andean streetscape under natural overcast highland daylight, green Andean mountains on the horizon, dark-grey andesite cobblestone streets or worn grey asphalt avenues with yellow-painted curbs (#E0B422) and worn terracotta diamond-tile sidewalks, weathered whitewashed and stucco Cuenca buildings with ground-floor local storefronts, concrete utility poles, subtle overhead electrical wires, wooden eaves, wrought-iron balconies and aged red terracotta tile roofs, everyday working Andean city grit, zero tourist-postcard polish';
+
 export function buildEditorialPrompt(input: {
   title: string;
   category: string;
@@ -250,7 +256,7 @@ export function buildEditorialPrompt(input: {
   } else if (/(navidad|naviden|arbol de navidad|iluminacion|luces|pesebre|pase del nino)/.test(norm)) {
     scene = 'Warm festive Andean colonial plaza at dusk with illuminated tree lights and terracotta rooftops in Cuenca Ecuador';
   } else if (/(bus|transporte|estacion|pasajero)/.test(norm)) {
-    scene = 'Three-quarter right-side street view of a modern crimson-red (#B81D24) urban city bus of Cuenca Ecuador (bus urbano rojo de Cuenca) with a solid crimson-red front 70% and mid body (no horizontal white stripe across the red midsection), a sharp slanted grey-silver and white diagonal lateral stripe at the rear wheel dividing a solid white rear body panel covering the back 30% quarter, open visible wheel arches, panoramic curved windshield, black-framed windows, front door and two rear right-side passenger doors along a real everyday Cuenca dark andesite cobblestone street with yellow curbs (#E0B422), worn terracotta diamond-tile sidewalks, ground-floor local storefronts, concrete utility poles, subtle overhead wires, lush Andean trees, and misty mountain hills under flat overcast daylight (zero tourist-postcard polish, never vintage boxy buses, strictly no yellow, orange, cyan, blue or multicolor buses)';
+    scene = 'Three-quarter right-side street view of a modern crimson-red (#B81D24) urban city bus of Cuenca Ecuador (bus urbano rojo de Cuenca) standing on four rubber tires inside open visible wheel arches on a real everyday Cuenca dark andesite cobblestone street, with a solid crimson-red front 70% and mid body (no horizontal white stripe across the red midsection), a sharp slanted grey-silver and white diagonal lateral stripe at the rear wheel dividing a solid white rear body panel covering the back 30% quarter, panoramic curved windshield, black-framed windows, front door and two rear right-side passenger doors along yellow curbs (#E0B422), worn terracotta diamond-tile sidewalks, ground-floor local storefronts, concrete utility poles, subtle overhead wires, lush Andean trees, and misty mountain hills under flat overcast daylight (zero tourist-postcard polish, never vintage boxy buses, strictly no yellow, orange, cyan, blue or multicolor buses)';
   } else if (/(centro historico|casco colonial|habitantes|vivienda|urbanismo|despoblamiento)/.test(norm)) {
     scene = 'Quiet cobblestone colonial street with historic balconies and warm evening lamps in Cuenca Ecuador, architectural editorial illustration';
   } else if (/(agua|etapa|alcantarillado|tuberia|reservorio|planta|caudal)/.test(norm)) {
@@ -295,12 +301,19 @@ export function buildEditorialPrompt(input: {
     /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/i.test(
       `${norm} ${zoneClean}`
     );
-  const cuencaDnaCue =
-    isCuencaContext && genre !== 'conceptual_press' ? ` Local setting: ${CUENCA_VISUAL_DNA}.` : '';
-  const moeCue =
+  const moeRoute =
     isCuencaContext && genre !== 'conceptual_press'
-      ? ` ${routeCuencaVisualExperts({ title: input.title, category: input.category, zone: input.zone }).promptMicroDirective}.`
-      : '';
+      ? routeCuencaVisualExperts({ title: input.title, category: input.category, zone: input.zone })
+      : null;
+  const selectedDna = !moeRoute
+    ? ''
+    : moeRoute.domain === 'cuenca_rios'
+      ? CUENCA_RIOS_VISUAL_DNA
+      : moeRoute.domain === 'cuenca_transit' && !/\btranvia\b/.test(norm)
+        ? CUENCA_VISUAL_DNA
+        : CUENCA_URBAN_VISUAL_DNA;
+  const cuencaDnaCue = selectedDna ? ` Local setting: ${selectedDna}.` : '';
+  const moeCue = moeRoute ? ` ${moeRoute.promptMicroDirective}.` : '';
 
   const refCue =
     input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
@@ -1017,13 +1030,30 @@ async function buildDynamicEditorialPrompt(input: {
     /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/.test(
       normCtx
     );
+  const moeRoute =
+    isCuencaContext && genre !== 'conceptual_press'
+      ? routeCuencaVisualExperts({
+          title: input.title,
+          summary: input.summary,
+          category: input.category,
+          zone: input.zone,
+          locationLabel: input.locationLabel,
+        })
+      : null;
+  const isCuencaBusStory = Boolean(moeRoute?.trigger.includes('cuencabus'));
+  const isCuencaRioStory = moeRoute?.domain === 'cuenca_rios';
+  const domainDna = isCuencaRioStory
+    ? CUENCA_RIOS_VISUAL_DNA
+    : isCuencaBusStory
+      ? CUENCA_VISUAL_DNA
+      : CUENCA_URBAN_VISUAL_DNA;
   const refCueLine =
     input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
       ? `\nLocal Cuenca visual reference: ${input.referenceVisualCue.trim()}`
       : '';
   const dnaRuleLine =
     isCuencaContext && genre !== 'conceptual_press'
-      ? `\nLocal Cuenca Street DNA (preserve strictly, zero Tuscan orange/gold glow): ${CUENCA_VISUAL_DNA}`
+      ? `\nLocal Cuenca Street DNA (preserve strictly, zero Tuscan orange/gold glow): ${domainDna}`
       : '';
 
   const userMsg = `Headline: ${input.title}
@@ -1034,7 +1064,13 @@ Visual genre: ${genre}
 Art direction: ${GENRE_STYLE_DIRECTIVE[genre]}
 Camera framing: ${angleCue}${refCueLine}${dnaRuleLine}
 
-Write a 40-60 word English image generation prompt matching that art direction (unpolished everyday Cuenca street realism with weathered storefronts, utility poles, subtle overhead wires, overcast Andean daylight, zero tourist-postcard polish, no dark blue or teal-petrol cast, no Tuscan orange filter; if buses appear, show a three-quarter right-side view of crimson-red #B81D24 Cuenca buses with white lateral stripe/rear accent and two rear right-side doors along yellow curbs #E0B422) that specifically represents this news topic without generic European/US streets. Output ONLY the prompt text.`;
+Write a 40-60 word English image generation prompt matching that art direction (${
+    isCuencaRioStory
+      ? 'wide open green grassy linear park riverbanks along the shallow boulder-strewn Tomebamba and Yanuncay rivers, weeping willows and eucalyptus trees, paved riverside pedestrian path, bright whitewashed terracotta-roofed El Barranco buildings high above the green slope under overcast Andean daylight'
+      : isCuencaBusStory
+        ? 'three-quarter right-side view of a crimson-red #B81D24 Cuenca urban city bus standing on four rubber tires inside open visible wheel arches, solid red front 70% body, sharp slanted grey diagonal cut at the rear wheel, solid white rear 30% quarter panel, three black-framed right-side passenger doors along yellow curbs #E0B422 and utility poles under overcast Andean daylight'
+        : 'unpolished everyday Cuenca street realism with weathered storefronts, utility poles, subtle overhead wires, overcast Andean daylight, zero tourist-postcard polish, no dark blue or teal-petrol cast, no orange sunset tint'
+  }) that specifically represents this news topic without generic European/US streets. Output ONLY the prompt text.`;
 
   const dynamicText = await generateShortEditorialPromptText(userMsg, 0.45);
   if (dynamicText) {
@@ -1044,12 +1080,13 @@ Write a 40-60 word English image generation prompt matching that art direction (
         : '';
     const inlineDna =
       isCuencaContext && genre !== 'conceptual_press'
-        ? ' Natural overcast Andean daylight under cloudy highland sky, unpolished everyday working Cuenca street with ground-floor storefronts, concrete utility poles, subtle overhead wires, dark andesite cobblestone or worn asphalt with yellow curbs (#E0B422) and terracotta sidewalks, modern crimson-red (#B81D24) Cuenca buses with white lateral stripe and two rear right-side doors when buses appear, zero tourist-postcard polish.'
+        ? isCuencaRioStory
+          ? ' Natural overcast Andean daylight under cloudy highland sky, wide open green grassy Tomebamba linear park riverbanks, weeping willow and eucalyptus trees, shallow boulder-strewn riverbed, paved pedestrian path, whitewashed El Barranco colonial houses high above the slope.'
+          : isCuencaBusStory
+            ? ' Natural overcast Andean daylight under cloudy highland sky, unpolished everyday working Cuenca street with concrete utility poles, dark andesite cobblestone or worn asphalt with yellow curbs (#E0B422), crimson-red (#B81D24) urban bus standing on four rubber tires inside open visible wheel arches with solid red front 70%, sharp slanted grey diagonal cut at rear wheel, solid white rear 30% quarter panel, and three black-framed right-side passenger doors.'
+            : ' Natural overcast Andean daylight under cloudy highland sky, unpolished everyday working Cuenca street with ground-floor storefronts, concrete utility poles, subtle overhead wires, dark andesite cobblestone or worn asphalt with yellow curbs (#E0B422) and terracotta sidewalks.'
         : '';
-    const moeDirective =
-      isCuencaContext && genre !== 'conceptual_press'
-        ? ` ${routeCuencaVisualExperts({ title: input.title, summary: input.summary, category: input.category, zone: input.zone, locationLabel: input.locationLabel }).promptMicroDirective}.`
-        : '';
+    const moeDirective = moeRoute ? ` ${moeRoute.promptMicroDirective}.` : '';
     return `${dynamicText.slice(0, 320)}.${inlineCue}${inlineDna}${moeDirective} ${GENRE_STYLE_DIRECTIVE[genre]}, natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering, strictly no dark blue or teal-petrol tint, no orange sunset tint, strictly no text, no letters, no numbers, no signs, no logos, no watermarks, no recognizable faces.`;
   }
 

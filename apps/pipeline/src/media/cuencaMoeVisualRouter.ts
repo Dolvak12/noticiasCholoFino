@@ -62,7 +62,7 @@ export function routeCuencaVisualExperts(input: {
       ],
       promptMicroDirective: isTranvia
         ? 'Sparse MoE expert cuenca_transit (cuencatram): prioritize a clean modern crimson-red and metallic-silver Tranvia de Cuenca light-rail tram gliding on embedded boulevard tracks along worn Cuenca streets with yellow curbs (#E0B422) and concrete utility poles, strictly strip illegible decals and route scribbles'
-        : 'Sparse MoE expert cuenca_transit (cuencabus): prioritize a clean three-quarter front-right crimson-red (#B81D24) Cuenca urban city bus with solid red front 70% and mid body (no horizontal mid-body white stripe), a sharp slanted grey diagonal band at the rear wheel separating a solid white rear 30% quarter section, open visible wheel arches, and three black-framed right-side passenger doors along worn Cuenca asphalt with yellow curbs (#E0B422) and concrete utility poles, zero tram roof-stripe bleed, strictly strip bus-side text and illegible route scribbles',
+        : 'Sparse MoE expert cuenca_transit (cuencabus): clean three-quarter front-right crimson-red (#B81D24) Cuenca urban city bus standing on four rubber tires inside open visible wheel arches on worn Cuenca asphalt with yellow curbs (#E0B422) and concrete utility poles, solid crimson-red front 70% body, sharp slanted grey diagonal cut at the rear wheel, solid white rear 30% quarter panel up to the roof edge, three black-framed right-side passenger doors, clean unpainted body panels',
       preferredStreetTopics: ['bus rojo', 'bus urbano', 'tranvia', 'avenida', 'trafico vehicular', 'calle'],
     };
   }
@@ -76,7 +76,7 @@ export function routeCuencaVisualExperts(input: {
         { name: 'cuenca_rios', weight: 0.85, role: 'routed' },
       ],
       promptMicroDirective:
-        'Sparse MoE expert cuenca_rios (cuencario): wide open green grassy linear park riverbanks along the shallow boulder-strewn Tomebamba and Yanuncay rivers in Cuenca Ecuador, weeping willows and eucalyptus trees, paved riverside pedestrian path, bright whitewashed and cream colonial El Barranco buildings with terracotta roofs high above the green slope under bright overcast Andean highland clouds, strictly zero dark mossy tropical canyon or Southeast Asian canal look, keep shoreline candid without unrelated transit buses or retail shutters',
+        'Sparse MoE expert cuenca_rios (cuencario): wide open green grassy linear park riverbanks along the shallow boulder-strewn Tomebamba and Yanuncay rivers in Cuenca Ecuador, weeping willows and eucalyptus trees, paved riverside pedestrian path, bright whitewashed and cream colonial El Barranco buildings with terracotta roofs high above the green slope under bright overcast Andean highland clouds, peaceful riverside nature view',
       preferredStreetTopics: ['rio', 'tomebamba', 'arboles', 'parque', 'cajas', 'lluvia', 'montanas'],
     };
   }

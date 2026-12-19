@@ -5,14 +5,16 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { buildEditorialPrompt, CUENCA_VISUAL_DNA } from '../media/aiEditorialImageGenerator.js';
 import { routeCuencaVisualExperts } from '../media/cuencaMoeVisualRouter.js';
+import { pickCuencaBankReferencePhotos } from '../media/cuencaPhotoBank.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const PIPELINE_ROOT = resolve(__dirname, '../..');
 const REPO_ROOT = resolve(PIPELINE_ROOT, '../..');
+const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 const LORA_KIT_DIR = resolve(REPO_ROOT, 'training/cuenca-lora');
 
-test('PR #127 · routeCuencaVisualExperts separa cuencabus de cuencatram y elimina cañón musgoso en cuencario', () => {
+test('PR #127 · routeCuencaVisualExperts separa cuencabus de cuencatram y elimina cañón musgoso y negaciones en cuencario', () => {
   const busRoute = routeCuencaVisualExperts({
     title: 'Operativo en buses urbanos de la avenida Remigio Crespo en Cuenca',
     category: 'Movilidad',
@@ -21,12 +23,12 @@ test('PR #127 · routeCuencaVisualExperts separa cuencabus de cuencatram y elimi
   assert.equal(busRoute.domain, 'cuenca_transit');
   assert.ok(busRoute.trigger.includes('cuencabus'));
   assert.equal(busRoute.trigger.includes('cuencatram'), false);
-  assert.ok(busRoute.promptMicroDirective.includes('solid red front 70%'));
-  assert.ok(busRoute.promptMicroDirective.includes('no horizontal'));
-  assert.ok(busRoute.promptMicroDirective.includes('slanted grey'));
-  assert.ok(busRoute.promptMicroDirective.includes('solid white rear'));
+  assert.ok(busRoute.promptMicroDirective.includes('solid crimson-red front 70%'));
+  assert.ok(busRoute.promptMicroDirective.includes('rubber tires'));
+  assert.ok(busRoute.promptMicroDirective.includes('slanted grey diagonal'));
+  assert.ok(busRoute.promptMicroDirective.includes('solid white rear 30%'));
   assert.ok(busRoute.promptMicroDirective.includes('open visible wheel arches'));
-  assert.ok(busRoute.promptMicroDirective.includes('zero tram roof-stripe bleed'));
+  assert.equal(busRoute.promptMicroDirective.toLowerCase().includes('tram'), false);
   assert.equal(
     busRoute.promptMicroDirective.toLowerCase().includes('prominent horizontal white stripe across the middle'),
     false
@@ -116,4 +118,37 @@ test('PR #127 · YAML y notebook Colab v2 usan dataset balanced_v2, 800 pasos LR
   const readme = readFileSync(resolve(LORA_KIT_DIR, 'README.md'), 'utf-8');
   assert.ok(readme.includes('cuenca_flux2_klein_4b_v2.safetensors'));
   assert.ok(readme.includes('DATASET_MODE'));
+});
+
+test('PR #129 · pickCuencaBankReferencePhotos bloquea Tranvía en notas de bus y prompts de ríos no mencionan buses ni tranvía', () => {
+  const busRefs = pickCuencaBankReferencePhotos({
+    title: 'Operativo municipal de control y frecuencias en buses urbanos de Cuenca',
+    summary: 'La EMOV revisa frecuencias de buses urbanos rojos en avenidas de Cuenca.',
+    category: 'Movilidad',
+    zone: 'Cuenca',
+    slug: 'pr129-bus-ref-isolation',
+    webPublicDir: WEB_PUBLIC_DIR,
+    maxRefs: 2,
+  });
+  assert.ok(busRefs.length >= 1);
+  assert.equal(
+    busRefs.some((r) => r.id.includes('tranvia')),
+    false,
+    `Expected no tranvia ref for bus-only story, got: ${busRefs.map((r) => r.id).join(', ')}`
+  );
+
+  const rioRoute = routeCuencaVisualExperts({
+    title: 'Monitoreo preventivo del caudal del río Tomebamba y El Barranco en Cuenca',
+    summary: 'ETAPA vigila las orillas y parques lineales del río Tomebamba.',
+    category: 'Actualidad',
+    zone: 'Cuenca',
+  });
+  assert.equal(/\bbus(?:es)?\b|\btranvia\b|\btram\b/i.test(rioRoute.promptMicroDirective), false);
+
+  const rioPrompt = buildEditorialPrompt({
+    title: 'Monitoreo preventivo del caudal del río Tomebamba y El Barranco en Cuenca',
+    category: 'Actualidad',
+    zone: 'Cuenca',
+  });
+  assert.equal(/\bbus(?:es)?\b|\btranvia\b|\btram\b/i.test(rioPrompt), false);
 });
