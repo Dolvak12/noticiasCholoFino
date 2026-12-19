@@ -3751,5 +3751,23 @@
     "publishedAt": "2026-12-18T23:12:20.000Z",
     "firstPublishedAt": "2026-12-19T01:28:49.176Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "2be4ea822a55899a",
+    "sourceUrl": "https://www.youtube.com/watch?v=mvUQzzjNWyo",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "Incendio en árbol de Navidad de la Plaza San Francisco en Cuenca",
+    "publishedAt": "2026-12-19T02:21:25+00:00",
+    "firstPublishedAt": "2026-12-19T02:39:33.680Z",
+    "summary": "Un artefacto pirotécnico habría provocado fuego en la estructura navideña del Centro Histórico, según registros de Unsión TV."
+  },
+  {
+    "urlHash": "2e0b72802b6e30a8",
+    "sourceUrl": "https://unsion.tv/noticias/cristian-zamora-se-pronuncia-tras-decision-judicial-en-su-contra/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora se pronuncia tras decisión judicial en su contra",
+    "publishedAt": "2026-12-19T02:05:43.000Z",
+    "firstPublishedAt": "2026-12-19T02:39:41.387Z",
+    "isUpdate": true
   }
 ]

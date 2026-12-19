@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026/",
-    "mode": "photo",
-    "title": "Cuenca acoge las Olimpiadas de los Árbitros Profesionales de Fútbol 2026",
-    "caption": "🏃‍♂️ La pista Jefferson Pérez en Miraflores recibió a los árbitros del fútbol ecuatoriano para sus Olimpiadas 2026. 🏅 17 delegaciones provinciales compitieron en pruebas de velocidad y relevos, destacando el esfuerzo de los jueces locales en los 4x400 metros. ⚽ Este encuentro busca fortalecer la unión del gremio más allá de las canchas. ¿Qué disciplina deportiva cree que debería incluirse en futuros encuentros de este tipo?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "arbitros",
-      "atletismo"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "El Mercurio",
-    "priorityScore": 6,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026-story.jpg",
-    "id": "2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T17:55:37.977Z",
-    "updatedAt": "2026-12-17T11:20:14.422Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris/",
     "mode": "photo",
@@ -1683,5 +1656,33 @@
     "createdAt": "2026-12-19T01:28:48.183Z",
     "updatedAt": "2026-12-19T01:30:03.759Z",
     "lastError": "cooldown-local-0.8m"
+  },
+  {
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca/",
+    "mode": "photo",
+    "title": "Incendio en árbol de Navidad de la Plaza San Francisco en Cuenca",
+    "caption": "🚨 Un incendio afectó el árbol de Navidad en la Plaza San Francisco de Cuenca. Según registros de Unsión TV, el fuego se originó tras el impacto de un artefacto pirotécnico. 🎄 La estructura, encendida el 13 de diciembre por la Fundación Iluminar, sufrió daños en su base. 📍 El incidente ocurrió en el Centro Histórico, zona de alta afluencia. ¿Crees que se debe restringir el uso de pirotecnia en espacios públicos?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "incendio",
+      "plaza san francisco",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca-story.jpg",
+    "id": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T02:39:33.591Z",
+    "updatedAt": "2026-12-19T02:39:33.591Z"
   }
 ]
