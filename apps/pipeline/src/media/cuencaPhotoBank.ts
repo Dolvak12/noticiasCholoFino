@@ -641,6 +641,17 @@ export function pickCuencaBankReferencePhotos(input: {
   const isNightStory = NIGHT_STORY_RE.test(haystack);
   const isBusOnlyStory = /\b(?:bus|buses)\b/.test(haystack) && !/\btranvia\b/.test(haystack);
   const isTramOnlyStory = /\btranvia\b/.test(haystack) && !/\b(?:bus|buses)\b/.test(haystack);
+  const isRiverOrNatureStory =
+    /\b(rio|rios|tomebamba|yanuncay|machangara|tarqui|barranco|cajas|parque lineal|parque el paraiso|bosque|quebrada|crecida)\b/.test(
+      haystack
+    ) && !/\b(?:bus|buses|tranvia)\b/.test(haystack);
+  const hasTransitVehicleTopic = (entry: CuencaBankPhotoEntry): boolean => {
+    const topicsNorm = (entry.topics || []).map((t) => normalizeText(t));
+    return (
+      entry.id.includes('tranvia') ||
+      topicsNorm.some((t) => t === 'bus' || t === 'bus urbano' || t === 'bus rojo' || t === 'tranvia')
+    );
+  };
   const hasArticleCoords =
     typeof input.articleLat === 'number' &&
     Number.isFinite(input.articleLat) &&
@@ -662,6 +673,7 @@ export function pickCuencaBankReferencePhotos(input: {
         !entryTopicsNorm.includes('tranvia');
       if (isBusOnlyStory && entryIsTram) return null;
       if (isTramOnlyStory && entryIsBus) return null;
+      if (isRiverOrNatureStory && hasTransitVehicleTopic(entry)) return null;
 
       let topicWeightSum = 0;
       let specificTopicHits = 0;
@@ -803,7 +815,7 @@ export function pickCuencaBankReferencePhotos(input: {
 
   const pickLandmarkRef = (): CuencaReferencePhoto | null => {
     const landmarkBase = (preferredDayPool.length > 0 ? preferredDayPool : nonNightPool).filter(
-      (e) => isDistinctEntry(e, resolve(bankDir, e.file))
+      (e) => isDistinctEntry(e, resolve(bankDir, e.file)) && (!isRiverOrNatureStory || !hasTransitVehicleTopic(e))
     );
     if (landmarkBase.length === 0) return null;
     const unusedLandmark = landmarkBase.filter(
@@ -831,7 +843,8 @@ export function pickCuencaBankReferencePhotos(input: {
         isDistinctEntry(e, fp) &&
         !isNightBankEntry(e) &&
         isUserOwnBankEntry(e) &&
-        isCleanExteriorStreetscape(e)
+        isCleanExteriorStreetscape(e) &&
+        (!isRiverOrNatureStory || !hasTransitVehicleTopic(e))
       );
     });
     const crossSubjectDayStreetscapes = userCleanDayStreetscapes.filter(
@@ -844,7 +857,8 @@ export function pickCuencaBankReferencePhotos(input: {
         existsSync(fp) &&
         isDistinctEntry(e, fp) &&
         (isNightStory ? isNightBankEntry(e) : !isNightBankEntry(e)) &&
-        isCleanExteriorStreetscape(e)
+        isCleanExteriorStreetscape(e) &&
+        (!isRiverOrNatureStory || !hasTransitVehicleTopic(e))
       );
     });
 

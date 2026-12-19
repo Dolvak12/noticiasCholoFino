@@ -704,6 +704,62 @@ async function tryCloudflareFlux(
   return null;
 }
 
+/**
+ * Compacts long multi-directive prompts into concise positive-only phrasing for 4-step fast
+ * diffusion models (`flux/schnell`, `z-image/turbo`) that hallucinate garbled text or objects
+ * when fed verbose duplicated DNA clauses and negative triggers (`no text`, `no horizontal...`).
+ */
+export function compactPromptForFastDiffusion(prompt: string): string {
+  let cleaned = prompt
+    .replace(/\s*strictly no text[\s\S]*$/i, '')
+    .replace(/\(\s*#[0-9a-f]{3,8}\s*\)/gi, '')
+    .replace(/#[0-9a-f]{3,8}\b/gi, '')
+    .replace(/\b\d{1,3}%\s*/g, '')
+    .replace(/Sparse MoE expert cuenca_\w+(?:\s*\([^)]*\))?:\s*/gi, '')
+    .replace(/\bLocal setting:\s*/gi, '')
+    .replace(/\bArchitectural setting note:\s*/gi, '')
+    .replace(/\(\s*no horizontal[^)]*\)/gi, '')
+    .replace(/\(\s*zero tourist-postcard polish[^)]*\)/gi, '')
+    .replace(/,?\s*strictly no dark blue[^,.]*/gi, '')
+    .replace(/,?\s*strictly no yellow[^,.()]*/gi, '')
+    .replace(/,?\s*no dark blue or teal-petrol (?:color )?cast/gi, '')
+    .replace(/,?\s*no orange sunset tint/gi, '')
+    .replace(/,?\s*no horizontal[^,.]*/gi, '')
+    .replace(/,?\s*never vintage boxy buses/gi, '')
+    .replace(/,?\s*zero glossy plastic 3D rendering/gi, '')
+    .replace(/,?\s*zero tourist-postcard polish/gi, '')
+    .replace(/,?\s*zero European fairy-tale restoration/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+,/g, ',')
+    .replace(/,\s*,+/g, ',')
+    .trim();
+
+  const rawSentences = cleaned
+    .split(/[.!?]+\s+/)
+    .map((s) => s.trim().replace(/[.,;:]+$/, ''))
+    .filter((s) => s.length >= 12);
+
+  const kept: string[] = [];
+  const seenPrefixes = new Set<string>();
+  let totalLen = 0;
+  for (const s of rawSentences) {
+    const key = s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').slice(0, 36);
+    if (seenPrefixes.has(key)) continue;
+    if (kept.length > 0 && totalLen + s.length + 2 > 460) break;
+    kept.push(s);
+    seenPrefixes.add(key);
+    totalLen += s.length + 2;
+  }
+
+  let out = kept.join('. ').trim();
+  if (!out) out = cleaned.slice(0, 440).trim();
+  if (out.length > 460) out = out.slice(0, 460).replace(/\s+\S*$/, '').trim();
+  if (/\b(?:bus|buses|tram|tranvia|vehicle)\b/i.test(out) && !/\bblank\b/i.test(out)) {
+    out = `${out}, blank clean painted surfaces, crisp documentary photojournalism`;
+  }
+  return out;
+}
+
 async function tryHuggingFaceFlux(
   prompt: string,
   aspectRatio: AiAspectRatio = '16:9'
@@ -712,17 +768,18 @@ async function tryHuggingFaceFlux(
   const token = process.env.HF_TOKEN?.trim();
   if (!token) return null;
 
+  const compactPrompt = compactPromptForFastDiffusion(prompt);
   const hfImageSize = aspectRatio === '9:16' ? 'portrait_16_9' : 'landscape_16_9';
   const endpoints = [
     {
       name: 'fal-ai/flux/schnell',
       url: 'https://router.huggingface.co/fal-ai/fal-ai/flux/schnell',
-      body: { prompt, image_size: hfImageSize, num_inference_steps: 4 },
+      body: { prompt: compactPrompt, image_size: hfImageSize, num_inference_steps: 4 },
     },
     {
       name: 'fal-ai/z-image/turbo',
       url: 'https://router.huggingface.co/fal-ai/fal-ai/z-image/turbo',
-      body: { prompt, image_size: hfImageSize },
+      body: { prompt: compactPrompt, image_size: hfImageSize },
     },
   ] as const;
 
