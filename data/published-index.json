@@ -3942,5 +3942,41 @@
     "publishedAt": "2026-12-19T06:44:16.000Z",
     "firstPublishedAt": "2026-12-19T18:12:49.402Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "681dab97eaf35b4b",
+    "sourceUrl": "https://eluniverso.com/deportes/futbol/jorge-sampaoli-extecnico-de-emelec-anuncia-acciones-legales-contra-lequipe-por-una-publicacion-sobre-su-etapa-en-marsella-nota/",
+    "slug": "2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su",
+    "normalizedTitle": "Jorge Sampaoli anuncia acciones legales contra L’Équipe por acusación sobre su etapa en el Marsella",
+    "publishedAt": "2026-12-19T17:13:15.000Z",
+    "firstPublishedAt": "2026-12-19T20:16:54.901Z",
+    "summary": "El entrenador argentino Jorge Sampaoli emprenderá acciones legales contra el diario francés L’Équipe tras una publicación que involucra su gestión en el Olympique de Marsella."
+  },
+  {
+    "urlHash": "6a11c8e431ebc158",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/vias-ecuador-sabado-hay-cierres-pasos-restringidos-lluvias-171369.html",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Estado de las vías en Ecuador este sábado: hay cierres y pasos restringidos por lluvias",
+    "publishedAt": "2026-12-19T15:38:03.000Z",
+    "firstPublishedAt": "2026-12-19T20:16:54.977Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "327908392e445238",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/19/nacimiento-navideno-tradiciones-ecuador-cuenca/",
+    "slug": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
+    "normalizedTitle": "Tradiciones del Ecuador se exhiben en nacimiento navideño en Cuenca",
+    "publishedAt": "2026-12-19T14:36:03.000Z",
+    "firstPublishedAt": "2026-12-19T20:18:50.002Z",
+    "summary": "Una familia cuencana mantiene una tradición de 40 años al montar un pesebre que reúne manifestaciones culturales de varias regiones del país."
+  },
+  {
+    "urlHash": "6b47832a896be645",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/cristian-zamora-esta-en-mexico-y-ahora-enfrenta-prision-preventiva-en-ecuador-19122026/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora está en México y ahora enfrenta prisión preventiva en Ecuador",
+    "publishedAt": "2026-12-19T08:55:42.000Z",
+    "firstPublishedAt": "2026-12-19T20:18:50.292Z",
+    "isUpdate": true
   }
 ]

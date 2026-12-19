@@ -1,141 +1,6 @@
 {
-  "updatedAt": "2026-12-19T18:12:49.675Z",
+  "updatedAt": "2026-12-19T20:18:51.383Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuencana reúne las tradiciones del Ecuador en nacimiento navideño",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/19/nacimiento-navideno-tradiciones-ecuador-cuenca/",
-        "publishedAt": "2026-12-19T14:36:03.000Z",
-        "rawSummary": "Un nacimiento navideño que representa las fiestas populares, las costumbres y las manifestaciones religiosas de distintas regiones del Ecuador se exhibe en la vivienda de la familia Coronel Galán. Marta Coronel mantiene esta tradición desde hace 40 años y cada diciembre incorpora nuevas figuras y escenas al pesebre. “Este año, el espacio disponible para el... La entrada Cuencana reúne las tradiciones del Ecuador en nacimiento navideño se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-19T18:12:48.627Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-19T18:07:49.476Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
-      },
-      "queuedAt": "2026-12-19T18:12:48.084Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
-        "publishedAt": "2026-12-19T18:07:48.978Z",
-        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.181Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
-        "publishedAt": "2026-12-19T18:07:48.977Z",
-        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.279Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
-        "publishedAt": "2026-12-19T18:07:47.574Z",
-        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.304Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-cuenca",
-        "sourceName": "Primicias · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Conciertos de Karol G, La Oreja de Van Gogh, Luis Miguel, Don Omar y más shows anunciados para el 2027 en Ecuador",
-        "link": "https://www.primicias.ec/entretenimiento/musica/conciertos-ecuador2027-karolg-oreja-gogh-camilo-quito-guayaquil-cuenca-134528/",
-        "publishedAt": "2026-12-19T18:07:45.857Z",
-        "rawSummary": "Música",
-        "publisherLabel": "Primicias · Cuenca",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/08/6ac7facb19ab5.jpeg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.386Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
-        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-19T18:07:44.357Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.412Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Jorge Sampaoli, extécnico de Emelec, anuncia acciones legales contra L’Équipe por una publicación sobre su etapa en Marsella",
-        "link": "https://eluniverso.com/deportes/futbol/jorge-sampaoli-extecnico-de-emelec-anuncia-acciones-legales-contra-lequipe-por-una-publicacion-sobre-su-etapa-en-marsella-nota/",
-        "publishedAt": "2026-12-19T17:13:15.000Z",
-        "rawSummary": "El entrenador argentino negó haber consumido marihuana junto con Pablo Longoria y cuestionó que el diario francés difundiera esa versión sin consultarlo.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/IQ7XgWMeJ8utSWw3DR5d_k82nCg=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/4PMA5BIC4VB7JGQOV476ADYT6M.jpg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.498Z",
-      "localScore": 2
-    },
     {
       "item": {
         "sourceId": "wradio-cuenca",
@@ -149,42 +14,24 @@
         "rawSummary": "Para entender el alcance jurídico de un escenario como el que rodea el caso de Christian Zamora -respetando siempre la presunción de inocencia mientras no exista sentencia firme-: en abstracto, una autoridad condenada por enriquecimiento ilícito que permaneciera prófuga podría envejecer intentando eludir la justicia, pero no lograría que la pena prescriba por el solo […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-19T18:12:49.379Z",
+      "queuedAt": "2026-12-19T20:18:50.098Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Comerciantes del Nuevo Tarqui en Manta limpian locales tras inundaciones por lluvias",
-        "link": "https://www.eldiario.ec/manta/comerciantes-del-nuevo-tarqui-en-manta-limpian-locales-tras-inundaciones-por-lluvias-19122026/",
-        "publishedAt": "2026-12-19T05:07:00.000Z",
-        "rawSummary": "Comerciantes del Nuevo Tarqui en Manta retiran lodo y agua de sus locales este sábado tras las inundaciones causadas por lluvias y desbordamientos.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D141F0F55514944761F131F18524246741016-2000x1125.jpg"
+        "defaultZone": "Cuenca",
+        "title": "Diario El Mercurio reconoce a ‘canillitas’ por fiestas de Navidad",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/19/diario-mercurio-reconoce-canillitas-fiestas-navidad/",
+        "publishedAt": "2026-12-19T10:00:00.000Z",
+        "rawSummary": "Acompañada de sus dos nietos y su nuera, María Lazo llegó al homenaje organizado por Diario El Mercurio sin imaginar que se llevaría una cocina como premio, durante el agasajo navideño realizado ayer dedicado a los ‘canillitas’. María lleva 50 años dedicada a la venta de periódicos en su puesto, ubicado en las calles Benigno... La entrada Diario El Mercurio reconoce a ‘canillitas’ por fiestas de Navidad se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-19T18:12:49.588Z",
+      "queuedAt": "2026-12-19T20:18:51.374Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Estado de las vías en Ecuador este sábado: hay cierres y pasos restringidos por lluvias",
-        "link": "https://www.extra.ec/noticia/ecuador/vias-ecuador-sabado-hay-cierres-pasos-restringidos-lluvias-171369.html",
-        "publishedAt": "2026-12-19T15:38:03.000Z",
-        "rawSummary": "Deslizamientos, socavones e inundaciones afectan carreteras de varias provincias de Ecuador. Conoce qué vías están cerradas y cuáles tienen circulación parcial",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/19/6b26a0095cae4.jpeg"
-      },
-      "queuedAt": "2026-12-19T18:12:48.586Z",
-      "localScore": 0
     },
     {
       "item": {
@@ -199,7 +46,40 @@
         "rawSummary": "El presidente Daniel Noboa dijo que hay 53 centros de acopio para recibir las donaciones para los damnificados de El Niño.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-19T18:12:49.675Z",
+      "queuedAt": "2026-12-19T20:18:50.994Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Daniel Noboa informa que más de 57 mil familias tienen habilitado el bono por las lluvias",
+        "link": "https://www.extra.ec/noticia/ecuador/daniel-noboa-informa-57-mil-familias-habilitado-bono-lluvias-171364.html",
+        "publishedAt": "2026-12-19T13:46:18.000Z",
+        "rawSummary": "“Hay momentos que definen el carácter colectivo de una nación”, dijo Daniel Noboa, al informar sobre bonos, ayuda humanitaria y evacuaciones",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/19/6b2689158d6ab.jpeg"
+      },
+      "queuedAt": "2026-12-19T20:18:51.280Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-ecuador-nacional",
+        "sourceName": "Primicias",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Fenómeno de El Niño en Ecuador: conozca dónde donar para ayudar a los damnificados",
+        "link": "https://www.primicias.ec/sociedad/fenomeno-elnino-donaciones-ecuador-centros-acopio-damnificados-139867/",
+        "publishedAt": "2026-12-19T10:25:00.000Z",
+        "rawSummary": "Hay puntos de recepción de ayuda para los damnificados por el fenómeno de El Niño en la Costa, Sierra y Amazonía. Consulte su ubicación en una herramienta interactiva.",
+        "publisherLabel": "Primicias"
+      },
+      "queuedAt": "2026-12-19T20:18:50.785Z",
       "localScore": 0
     }
   ]

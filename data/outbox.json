@@ -1,59 +1,5 @@
 [
   {
-    "slug": "2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino/",
-    "mode": "photo",
-    "title": "Ministerio de Gobierno ejecuta 6.200 controles de precios ante El Niño",
-    "caption": "🚨 El Gobierno intensifica controles en mercados para frenar la especulación ante El Niño. 📉 Más de 6.200 operativos se han realizado desde septiembre en 10 provincias. 📸 Ya hay 69 citaciones a comerciantes por incumplir normas de peso y precio. ¿Has notado cambios en los precios de tu barrio? Cuéntanos.",
-    "tags": [
-      "ecuador",
-      "precios",
-      "nino-viajero",
-      "ministerio-de-gobierno"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Ecuador",
-    "sourceName": "Ministerio de Gobierno",
-    "priorityScore": 9,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino-story.jpg",
-    "id": "2026-12-16-ministerio-de-gobierno-ejecuta-6-200-controles-de-precios-ante-el-nino",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T19:21:20.703Z",
-    "updatedAt": "2026-12-17T11:20:14.419Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
-    "slug": "2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia/",
-    "mode": "photo",
-    "title": "Azogues: Farmasol busca local de 72 m² para nueva farmacia",
-    "caption": "🚧 Farmasol EP Cuenca busca arrendar un local de 72 m² en Azogues para abrir una farmacia. 🏥 El inmueble debe estar en buen estado, con baño privado, servicios de agua, luz y recolección de basura, y contar con seguridad. 📞 Los interesados pueden consultar los pliegos en compraspublicas.gob.ec y llamar al 07‑2 817‑718 ext. 184. ¿Conoces algún espacio que cumpla con estas condiciones?",
-    "tags": [
-      "autopista cuenca azogues",
-      "farmasol",
-      "cañar",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Farmasol EP Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia-story.jpg",
-    "id": "2026-12-16-azogues-farmasol-busca-local-de-72-m-para-nueva-farmacia",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T20:17:27.594Z",
-    "updatedAt": "2026-12-17T11:20:14.372Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027/",
     "mode": "photo",
@@ -1686,5 +1632,58 @@
     "createdAt": "2026-12-19T18:12:47.986Z",
     "updatedAt": "2026-12-19T18:13:53.987Z",
     "lastError": "cooldown-local-0.8m"
+  },
+  {
+    "slug": "2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su/",
+    "mode": "photo",
+    "title": "Jorge Sampaoli anuncia acciones legales contra L’Équipe por acusación sobre su etapa en el Marsella",
+    "caption": "⚽ El exentrenador de Emelec Jorge Sampaoli anunció acciones legales contra el diario francés L’Équipe tras una publicación sobre su etapa en el Olympique de Marsella. ⚖️ El estratega negó las acusaciones difundidas y cuestionó la falta de contraste periodístico antes de la divulgación. ¿Consideras que los medios deben ser sancionados por difundir información sin verificar con los protagonistas?",
+    "tags": [
+      "jorge sampaoli",
+      "emelec",
+      "deportes",
+      "ecuador"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 10,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su-story.jpg",
+    "id": "2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T20:16:54.899Z",
+    "updatedAt": "2026-12-19T20:16:54.899Z"
+  },
+  {
+    "slug": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca/",
+    "mode": "photo",
+    "title": "Tradiciones del Ecuador se exhiben en nacimiento navideño en Cuenca",
+    "caption": "🎄 Las tradiciones de distintas regiones del Ecuador cobran vida en un pesebre montado en una vivienda de Cuenca.\n\n📍 La obra colectiva incluye escenas de pueblos cañaris, saraguros, el Chota, Esmeraldas y el Corpus Christi cuencano.\n\n🏛️ El espacio permanece abierto a los visitantes en las calles Rafael María Arizaga y Padre Aguirre.\n\n¿Qué tradiciones navideñas mantienes vigentes en tu familia?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "navidad",
+      "tradiciones",
+      "cultura"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 10,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-story.jpg",
+    "id": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T20:18:50.000Z",
+    "updatedAt": "2026-12-19T20:18:50.000Z"
   }
 ]
