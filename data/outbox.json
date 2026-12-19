@@ -1656,7 +1656,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T11:45:09.194Z"
+    "updatedAt": "2026-12-19T13:52:25.983Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
@@ -1682,6 +1682,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T13:52:06.206Z",
-    "updatedAt": "2026-12-19T13:52:06.206Z"
+    "updatedAt": "2026-12-19T13:53:14.823Z",
+    "lastError": "cooldown-local-0.8m"
   }
 ]
