@@ -232,12 +232,13 @@ const WINDOW_PILLS = [
         )}
       </div>
 
-      <div class="border-t border-[var(--border)] pt-3.5 flex flex-wrap items-center justify-between gap-2">
-        <span id="heatmapGpsHint" class="text-[11px] text-[var(--muted)]">
-          Basado en cobertura verificada de Cuenca y Azuay.
-        </span>
-        <a
-          id="heatmapSectorCta"
+      <div class="border-t border-[var(--border)] pt-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="heatmapGpsHint" class="text-[11px] text-[var(--muted)]">
+            Basado en cobertura verificada de Cuenca y Azuay.
+          </span>
+          <a
+            id="heatmapSectorCta"
           href={initialSector?.topDenunciaHref || '/denuncias/'}
           data-track-event="citizen_report_click"
           data-track-label="cuenca_heatmap_cta"
@@ -245,6 +246,15 @@ const WINDOW_PILLS = [
         >
           Reportar en este sector →
         </a>
+        </div>
+        <details class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/70 px-3 py-2 text-[11px] text-[var(--ink-soft)]">
+          <summary class="cursor-pointer font-bold text-[var(--ink)] select-none">
+            Metodología del semáforo (alto / moderado / bajo)
+          </summary>
+          <p class="mt-1.5 leading-relaxed">
+            Los colores reflejan únicamente la <strong>concentración y recencia</strong> de noticias y alertas verificadas publicadas por Cholofino dentro de la ventana elegida (48h, 7 o 30 días): <strong class="text-red-500">rojo</strong> (mayor acumulación reciente), <strong class="text-amber-500">ámbar</strong> (actividad moderada) y <strong class="text-emerald-500">verde</strong> (pocos reportes en el periodo). <strong>No</strong> constituye un índice delictivo oficial ni reemplaza las alertas de ECU 911, ETAPA EP, EMOV EP o Centrosur.
+          </p>
+        </details>
       </div>
     </aside>
   </div>
