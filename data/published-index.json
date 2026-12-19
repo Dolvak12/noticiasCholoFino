@@ -3978,5 +3978,41 @@
     "publishedAt": "2026-12-19T08:55:42.000Z",
     "firstPublishedAt": "2026-12-19T20:18:50.292Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "c7938a3073c38604",
+    "sourceUrl": "https://eluniverso.com/politica/expedientes/prision-preventiva-y-varios-frentes-de-investigacion-rodean-a-cristian-zamora-alcalde-suspendido-de-cuenca-nota/",
+    "slug": "2026-12-16-concejo-cantonal-de-cuenca-mantiene-cautela-ante-la-inminente-renuncia-de-cris",
+    "normalizedTitle": "Prisión preventiva y varios frentes de investigación rodean a Cristian Zamora, alcalde suspendido de Cuenca",
+    "publishedAt": "2026-12-19T20:33:07.000Z",
+    "firstPublishedAt": "2026-12-19T21:25:11.741Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "fed8210d9723b98c",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/53-centros-acopio-ayudar-damnificados-el-nino-provincia-por-provincia/",
+    "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
+    "normalizedTitle": "53 centros de acopio habilitados en Ecuador para apoyar a damnificados por El Niño",
+    "publishedAt": "2026-12-19T21:02:05.000Z",
+    "firstPublishedAt": "2026-12-19T21:27:35.475Z",
+    "summary": "El Gobierno Nacional habilitó 53 puntos de recepción de ayuda humanitaria en 23 provincias del país para atender a las familias afectadas por inundaciones y desbordamientos."
+  },
+  {
+    "urlHash": "c1c1212de826b7e4",
+    "sourceUrl": "https://www.eluniverso.com/comunidad/ecuador/estos-son-los-puntos-de-donacion-habilitados-por-el-gobierno-en-ecuador-ante-el-fenomeno-de-el-nino-nota/",
+    "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
+    "normalizedTitle": "Estos son los puntos de donación habilitados por el Gobierno en Ecuador ante el fenómeno de El Niño",
+    "publishedAt": "2026-12-19T12:41:00.000Z",
+    "firstPublishedAt": "2026-12-19T21:27:35.636Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "cc08fdb71de058d8",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/daniel-noboa-detalla-ayuda-gobierno-afectados-el-nino-costa-galapagos/",
+    "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
+    "normalizedTitle": "Daniel Noboa detalla la ayuda del Gobierno a los afectados por El Niño en la Costa y Galápagos",
+    "publishedAt": "2026-12-19T14:26:01.000Z",
+    "firstPublishedAt": "2026-12-19T21:27:35.721Z",
+    "isUpdate": true
   }
 ]

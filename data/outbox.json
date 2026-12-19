@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027/",
-    "mode": "photo",
-    "title": "Cuenca Juniors nombra a Juan Carlos “Pechón” León como técnico 2027",
-    "caption": "🚧 Cuenca Juniors anuncia a Juan Carlos “Pechón” León como su nuevo técnico para 2027. El entrenador llega tras la salida de Leonardo Vanegas y firmará por dos temporadas, con inicio previsto para la segunda semana de enero. El club busca revertir una campaña con solo una victoria en el hexagonal de ascenso. ¿Qué esperas del nuevo proyecto deportivo?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "futbol",
-      "serieb"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Vistazo / Studiofutbol",
-    "priorityScore": 11,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027-story.jpg",
-    "id": "2026-12-16-cuenca-juniors-nombra-a-juan-carlos-pechon-leon-como-tecnico-2027",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T20:19:02.010Z",
-    "updatedAt": "2026-12-17T11:20:14.373Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-embalse-mazar-a-2-127-91-msnm-descenso-de-1-18-m-y-caudal-al-64-m-s/",
     "mode": "photo",
@@ -1687,5 +1660,32 @@
     "createdAt": "2026-12-19T20:18:50.000Z",
     "updatedAt": "2026-12-19T20:19:48.241Z",
     "lastError": "cooldown-local-0.7m"
+  },
+  {
+    "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el/",
+    "mode": "video",
+    "title": "53 centros de acopio habilitados en Ecuador para apoyar a damnificados por El Niño",
+    "caption": "📦 53 centros de acopio operan en 23 provincias del país para recibir donaciones destinadas a las familias damnificadas por las recientes inundaciones. 💧 La atención se cumple de lunes a domingo, de 08:00 a 18:00, con puntos distribuidos en la Costa, Sierra y Amazonía. 🥫 Se solicita agua, alimentos no perecibles, toldos y repelentes. ¿Ya conoces cuál es el punto de acopio más cercano en tu localidad?",
+    "tags": [
+      "quito",
+      "ecuador",
+      "actualidad",
+      "solidaridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Quito",
+    "sourceName": "Diario El Comercio / El Telégrafo / Primicias / Forbes Ecuador",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
+    "id": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T21:27:35.474Z",
+    "updatedAt": "2026-12-19T21:27:35.474Z"
   }
 ]
