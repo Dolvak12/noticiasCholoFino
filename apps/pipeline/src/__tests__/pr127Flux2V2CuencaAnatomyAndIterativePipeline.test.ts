@@ -3,9 +3,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { buildEditorialPrompt, CUENCA_VISUAL_DNA } from '../media/aiEditorialImageGenerator.js';
+import {
+  buildEditorialPrompt,
+  compactPromptForFastDiffusion,
+  CUENCA_VISUAL_DNA,
+} from '../media/aiEditorialImageGenerator.js';
 import { routeCuencaVisualExperts } from '../media/cuencaMoeVisualRouter.js';
 import { pickCuencaBankReferencePhotos } from '../media/cuencaPhotoBank.js';
+import { hasSecondaryOpenAiVisionConfig } from '../media/visionQa.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -151,4 +156,54 @@ test('PR #129 · pickCuencaBankReferencePhotos bloquea Tranvía en notas de bus 
     zone: 'Cuenca',
   });
   assert.equal(/\bbus(?:es)?\b|\btranvia\b|\btram\b/i.test(rioPrompt), false);
+});
+
+test('PR #130 · ríos sin referencias de bus/tranvía, compactador FLUX rápido y fallback OpenRouter VisionQA', () => {
+  const rioRefs = pickCuencaBankReferencePhotos({
+    title: 'Monitoreo preventivo del caudal del río Tomebamba y El Barranco en Cuenca',
+    summary: 'ETAPA vigila las orillas y parques lineales del río Tomebamba.',
+    category: 'Actualidad',
+    zone: 'Cuenca',
+    slug: 'pr130-river-ref-no-transit',
+    webPublicDir: WEB_PUBLIC_DIR,
+    maxRefs: 2,
+  });
+  assert.ok(rioRefs.length >= 1);
+  assert.equal(
+    rioRefs.some((r) => /tranvia|bus/i.test(`${r.id} ${r.visualCue}`)),
+    false,
+    `Expected zero bus/tram refs for river story, got: ${rioRefs.map((r) => r.id).join(', ')}`
+  );
+
+  const verboseBusPrompt = buildEditorialPrompt({
+    title: 'Operativo municipal de control y frecuencias en buses urbanos de Cuenca',
+    category: 'Movilidad',
+    zone: 'Cuenca',
+  });
+  const compact = compactPromptForFastDiffusion(verboseBusPrompt);
+  assert.ok(compact.length <= 530, `Expected compact prompt <= 530 chars, got ${compact.length}`);
+  assert.equal(/no text|no letters|no numbers|Sparse MoE expert/i.test(compact), false);
+  assert.equal(/#[0-9a-f]{3,8}\b/i.test(compact), false);
+  assert.equal(/\b\d{1,3}%/.test(compact), false);
+  assert.ok(/rubber tires/i.test(compact) && /wheel arches/i.test(compact));
+  assert.ok(/blank clean painted surfaces/i.test(compact));
+
+  const saved = {
+    NVIDIA_API_KEY: process.env.NVIDIA_API_KEY,
+    MISTRAL_API_KEY: process.env.MISTRAL_API_KEY,
+    DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY,
+    OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
+  };
+  try {
+    delete process.env.NVIDIA_API_KEY;
+    delete process.env.MISTRAL_API_KEY;
+    delete process.env.DEEPSEEK_API_KEY;
+    process.env.OPENROUTER_API_KEY = 'sk-or-test';
+    assert.equal(hasSecondaryOpenAiVisionConfig(), true);
+  } finally {
+    for (const [k, v] of Object.entries(saved)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
 });

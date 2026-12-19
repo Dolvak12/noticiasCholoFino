@@ -62,7 +62,8 @@ export function hasSecondaryOpenAiVisionConfig(): boolean {
   const dsKey = process.env.DEEPSEEK_API_KEY?.trim();
   const dsModel = process.env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash';
   const hasDeepSeekVision = Boolean(dsKey && !/v4-pro/i.test(dsModel));
-  return hasNvidia || hasMistral || hasDeepSeekVision;
+  const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY?.trim());
+  return hasNvidia || hasMistral || hasDeepSeekVision || hasOpenRouter;
 }
 
 /**
@@ -112,6 +113,17 @@ export async function callSecondaryVisionQa(
       url: `${base}/chat/completions`,
       key: dsKey,
       model: dsModel,
+    });
+  }
+
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+  if (openRouterKey) {
+    const model = process.env.OPENROUTER_VISION_MODEL?.trim() || 'openrouter/free';
+    candidates.push({
+      name: `openrouter:${model}`,
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      key: openRouterKey,
+      model,
     });
   }
 
