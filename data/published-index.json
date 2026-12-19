@@ -3715,5 +3715,41 @@
     "publishedAt": "2026-12-18T22:02:21.000Z",
     "firstPublishedAt": "2026-12-18T23:05:04.593Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "363c7380746b2fb6",
+    "sourceUrl": "https://www.primicias.ec/politica/cristian-zamora-alcalde-cuenca-prision-preventiva-enriquecimiento-ilicito-interpol-139836/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Cristian Zamora, alcalde suspendido de Cuenca, recibe prisión preventiva",
+    "publishedAt": "2026-12-19T01:26:11.214Z",
+    "firstPublishedAt": "2026-12-19T01:26:24.288Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e17888a2ed81d1f1",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/via-cuenca-molleturo-el-empalme-permanece-cerrada-por-deslizamiento/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Vía E582 Cuenca‑Molleturo cerrada en km 95 por deslizamiento",
+    "publishedAt": "2026-12-19T00:27:11.000Z",
+    "firstPublishedAt": "2026-12-19T01:28:48.186Z",
+    "summary": "El tramo de la carretera E582 que conecta Cuenca con Molleturo y El Empalme permanece bloqueado en el kilómetro 95 a causa de un deslizamiento de material y lluvias que impiden iniciar los trabajos de limpieza."
+  },
+  {
+    "urlHash": "ac210d7caac17a11",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/18/cerrada-via-cuenca-molleturo/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Cerrada la vía Cuenca – Molleturo – El Empalme",
+    "publishedAt": "2026-12-18T23:04:47.000Z",
+    "firstPublishedAt": "2026-12-19T01:28:48.577Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f1590f233c36b5b7",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/18/fiscalia-procesa-al-alcalde-suspendido-de-cuenca-por-presunto-enriquecimiento-ilicito-y-juez-dicta-prision-preventiva/",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Fiscalía procesa al alcalde suspendido de Cuenca por presunto enriquecimiento ilícito y juez dicta prisión preventiva",
+    "publishedAt": "2026-12-18T23:12:20.000Z",
+    "firstPublishedAt": "2026-12-19T01:28:49.176Z",
+    "isUpdate": true
   }
 ]

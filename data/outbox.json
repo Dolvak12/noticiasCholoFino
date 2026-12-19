@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos/",
-    "mode": "photo",
-    "title": "Ministerio de Salud despliega atención médica en nueve provincias por efectos de El Niño",
-    "caption": "🚨 10.270 atenciones médicas se han registrado en nueve provincias del país debido a la emergencia por el Fenómeno de El Niño. 🏥 El Ministerio de Salud mantiene brigadas activas en 34 albergues y ha distribuido más de 26.000 mosquiteros para prevenir enfermedades como el dengue y zika. 💉 Además, se han aplicado más de 712 mil vacunas contra la influenza. ¿Considera que las medidas de prevención en su sector son suficientes para enfrentar la temporada de lluvias?",
-    "tags": [
-      "ecuador",
-      "salud",
-      "nino-viajero",
-      "emergencia"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Ministerio de Salud Pública",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos-story.jpg",
-    "id": "2026-12-16-ministerio-de-salud-despliega-atencion-medica-en-nueve-provincias-por-efectos",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T17:53:35.091Z",
-    "updatedAt": "2026-12-17T02:02:05.884Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-cuenca-acoge-las-olimpiadas-de-los-arbitros-profesionales-de-futbol-2026/",
     "mode": "photo",
@@ -1684,5 +1657,30 @@
     "createdAt": "2026-12-18T22:39:23.082Z",
     "updatedAt": "2026-12-18T22:40:20.109Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento/",
+    "mode": "photo",
+    "title": "Vía E582 Cuenca‑Molleturo cerrada en km 95 por deslizamiento",
+    "caption": "🚧 Tu ruta a la costa está interrumpida: la carretera E582 entre Cuenca y Molleturo cerró en el kilómetro 95 por un deslizamiento de tierra. La lluvia impide que la maquinaria retire los escombros, por lo que no hay fecha de reapertura. Consulta los canales oficiales y elige vías alternas como la vía a Girón o el paso por Azogues. ¿Cómo vas a reorganizar tu viaje?",
+    "tags": [
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Comercio",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento-story.jpg",
+    "id": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T01:28:48.183Z",
+    "updatedAt": "2026-12-19T01:28:48.183Z"
   }
 ]
