@@ -1,8 +1,45 @@
 {
-  "schemaVersion": "1.0.0",
+  "version": 1,
+  "schemaVersion": "1.1.0",
   "updatedAt": "2026-12-19",
   "status": "active",
+  "brandName": "Cholofino Noticias",
+  "cityFocus": "Cuenca y Azuay",
   "sourceMetricsFile": "data/video-insights.json",
+  "pacing": {
+    "hookRatio": 0.14,
+    "hookMinSec": 2.0,
+    "hookMaxSec": 2.8,
+    "scene2Ratio": 0.36,
+    "scene3Ratio": 0.28,
+    "scene4MinSec": 3.0,
+    "transitionSec": 0.16
+  },
+  "audio": {
+    "enableSidechainDucking": true,
+    "bedBaseVolume": 0.18,
+    "duckThreshold": 0.03,
+    "duckRatio": 6,
+    "enableTransitionSfx": true,
+    "sfxVolume": 0.17
+  },
+  "captions": {
+    "wordsPerChunk": 3,
+    "highlightActiveWord": true,
+    "uppercaseEmphasis": true
+  },
+  "camera": {
+    "portraitPunchInZoom": 1.15,
+    "landscapeMaxZoom": 1.12,
+    "alternatePanDirections": true
+  },
+  "styleRules": [
+    "Cortes ágiles fotográficos a todo color cada 2.5-4.4s sin placas negras de relleno ni pantallas grises.",
+    "Apertura de gancho visual a color con titular editorial superior limpio y rostro/sujeto protagonista visible.",
+    "Rotar arquetipos de montaje (kinetic-viral, documentary-punch, editorial-flash) variando cámara y transiciones.",
+    "Subtítulos en frases naturales de 2 a 3 palabras sin huérfanos en conjunciones ni preposiciones.",
+    "Mezcla broadcast a -14 LUFS con ducking automático."
+  ],
   "baselineSnapshot": {
     "reelsAnalyzed": 31,
     "avgDurationSec": 32.38,
@@ -24,5 +61,6 @@
     "targetRetention10sPct": 42,
     "targetCompletionPct": 22,
     "maxStandardDurationSec": 22
-  }
+  },
+  "feedbackLog": []
 }
