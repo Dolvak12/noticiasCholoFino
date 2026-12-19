@@ -56,6 +56,39 @@ export function classifyEditorialPriorityTier(input: {
   return 'P2';
 }
 
+export function isAutoReelEligibleByPriority(tier: EditorialPriorityTier): {
+  eligible: boolean;
+  mode: 'priority_immediate' | 'standard_quota' | 'web_only';
+  reason: string;
+} {
+  if (tier === 'P0') {
+    return {
+      eligible: true,
+      mode: 'priority_immediate',
+      reason: 'P0 (emergencia/seguridad/alerta crítica): elegible para generación automática prioritaria de Reel.',
+    };
+  }
+  if (tier === 'P1') {
+    return {
+      eligible: true,
+      mode: 'priority_immediate',
+      reason: 'P1 (alto impacto local en Cuenca/Azuay): elegible para generación automática prioritaria de Reel.',
+    };
+  }
+  if (tier === 'P2') {
+    return {
+      eligible: true,
+      mode: 'standard_quota',
+      reason: 'P2 (interés general): elegible según cupo diario disponible.',
+    };
+  }
+  return {
+    eligible: false,
+    mode: 'web_only',
+    reason: 'P3 (evergreen/crónica/guía): publicación web sin consumir cupo automático de Reels urgentes.',
+  };
+}
+
 export function getOutboxMaxAgeMs(title: string): number {
   return isTimeSensitiveAlertTitle(title) ? OUTBOX_ALERT_MAX_AGE_MS : OUTBOX_GENERAL_MAX_AGE_MS;
 }
