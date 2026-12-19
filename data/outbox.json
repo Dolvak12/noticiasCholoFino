@@ -1602,7 +1602,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T13:52:25.983Z"
+    "updatedAt": "2026-12-19T16:06:12.281Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
@@ -1659,7 +1659,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T16:03:33.690Z",
-    "updatedAt": "2026-12-19T16:03:33.690Z"
+    "updatedAt": "2026-12-19T16:06:53.519Z",
+    "lastError": "cooldown-local-0.7m"
   },
   {
     "slug": "2026-12-19-emov-suspende-servicio-de-bicicleta-publica-en-cuenca-por-ataque-informatico",
@@ -1686,6 +1687,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T16:05:54.212Z",
-    "updatedAt": "2026-12-19T16:05:54.212Z"
+    "updatedAt": "2026-12-19T16:07:01.703Z",
+    "lastError": "cooldown-local-0.8m"
   }
 ]
