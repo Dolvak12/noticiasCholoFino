@@ -35,6 +35,9 @@ export const GET: APIRoute = async ({ site }) => {
 - Página oficial de Facebook: https://www.facebook.com/profile.php?id=61596934272297
 - Contacto ciudadano / pauta (Facebook Messenger): https://m.me/1540779625777323
 - Monitor diario de servicio: ${baseUrl}/cuenca-hoy/
+- Crónicas y reportajes locales: ${baseUrl}/cronica-cuenca/
+- Red de denuncias ciudadanas: ${baseUrl}/denuncias/
+- Principios editoriales y rectificaciones: ${baseUrl}/sobre/
 - Archivo índice breve: ${baseUrl}/llms.txt
 
 ## Directorio y Guías Permanentes de Cuenca y Azuay

@@ -31,9 +31,12 @@ export const GET: APIRoute = async ({ site }) => {
 - Página oficial de Facebook: https://www.facebook.com/profile.php?id=61596934272297
 - Contacto editorial y reportes ciudadanos: Facebook Messenger (https://m.me/1540779625777323) y ${baseUrl}/contacto/
 
-## Guías ciudadanas y monitor en vivo
+## Guías ciudadanas, territorio y transparencia editorial
 
 - [Cuenca Hoy: vías, agua ETAPA, energía y movilidad](${baseUrl}/cuenca-hoy/)
+- [Crónica Cuenca: contexto, barrios, memoria y reportajes locales](${baseUrl}/cronica-cuenca/)
+- [Red de Denuncias Ciudadanas en Cuenca (con moderación y límites de privacidad)](${baseUrl}/denuncias/)
+- [Sobre Cholofino: redacción, principios editoriales y rectificaciones](${baseUrl}/sobre/)
 - [Guías prácticas de Cuenca](${baseUrl}/guias/)
 - [Guía del Tranvía de Cuenca y movilidad EMOV](${baseUrl}/guias/tranvia-cuenca/)
 - [Guía ETAPA EP y Centrosur: planillas, cortes y líneas 100 / 136](${baseUrl}/guias/servicios-etapa-centrosur-cuenca/)
