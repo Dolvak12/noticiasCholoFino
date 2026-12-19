@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones/",
-    "mode": "photo",
-    "title": "SNGR denuncia falta de articulación con municipios azuayos ante inundaciones",
-    "caption": "🚨 Alerta en Azuay: La SNGR denuncia falta de coordinación con municipios ante inundaciones. 📉 El coordinador zonal Froilán Salinas advirtió que los mandos medios locales no muestran la predisposición necesaria para articular la respuesta de emergencia. ⚠️ Esto podría retrasar la ayuda en zonas afectadas por las lluvias. ¿Crees que se está atendiendo bien la crisis en tu cantón?",
-    "tags": [
-      "azua",
-      "clima",
-      "sng",
-      "municipios",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones-story.jpg",
-    "id": "2026-12-16-sngr-denuncia-falta-de-articulacion-con-municipios-azuayos-ante-inundaciones",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-16T18:46:07.693Z",
-    "updatedAt": "2026-12-16T18:52:08.680Z",
-    "postId": "1540779625777323_122113414167564475",
-    "commentId": "122113414167564475_1936112040708243"
-  },
-  {
     "slug": "2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-ministerio-de-salud-activa-canal-unico-de-alertas-de-corrupcion-en-todo-el-pai/",
     "mode": "photo",
@@ -1687,5 +1657,31 @@
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
     "updatedAt": "2026-12-19T11:45:09.194Z"
+  },
+  {
+    "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino/",
+    "mode": "photo",
+    "title": "Gobierno habilita bono para más de 57.000 familias ante emergencia por El Niño",
+    "caption": "🚨 El Gobierno Nacional habilitó el bono de contingencia para más de 57.000 familias afectadas por las fuertes lluvias del fenómeno de El Niño en Ecuador. 🌧️ Las precipitaciones han dejado 12 víctimas mortales de manera preliminar y graves inundaciones en provincias como Manabí y Los Ríos. 📦 Existen 53 centros de acopio habilitados a nivel nacional para recibir donaciones de agua y alimentos. ¿Cómo evalúas la respuesta institucional frente a esta emergencia climática en la Costa?",
+    "tags": [
+      "ecuador",
+      "fenomeno del nino",
+      "gobierno nacional",
+      "bono de contingencia"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Metro Ecuador",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino-story.jpg",
+    "id": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-19T13:52:06.206Z",
+    "updatedAt": "2026-12-19T13:52:06.206Z"
   }
 ]

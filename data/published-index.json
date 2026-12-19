@@ -3815,5 +3815,51 @@
     "publishedAt": "2026-12-19T11:42:37.601Z",
     "firstPublishedAt": "2026-12-19T11:44:54.889Z",
     "summary": "El cantautor mexicano confirmó presentaciones en Ecuador tras la cancelación de su gira en 2025. Las entradas ya se encuentran disponibles en una plataforma digital."
+  },
+  {
+    "urlHash": "16e3e06ffd4046f8",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/incendio-en-arbol-navideno-gigante-de-cuenca-estaria-ligado-al-uso-de-pirotecnia-quedan-prohibidos-el-uso-y-la-venta-de-bengalas-en-el-centro-historico-nota/",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "Incendio en árbol navideño gigante de Cuenca estaría ligado al uso de pirotecnia: ‘Quedan prohibidos el uso y la venta de bengalas en el centro histórico’",
+    "publishedAt": "2026-12-19T12:54:28.000Z",
+    "firstPublishedAt": "2026-12-19T13:49:38.783Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "397d6d0ac7c02ba7",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/19/estado-vias-cuenca-molleturo-19-diciembre/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Este es el estado de las vías de Azuay la mañana del 19 de diciembre",
+    "publishedAt": "2026-12-19T12:23:37.000Z",
+    "firstPublishedAt": "2026-12-19T13:49:45.894Z",
+    "summary": "Actualización del estado de las vías 07:30 Varias carreteras de la provincia del Azuay presentan problemas la mañana de este 19 de diciembre de 2026, de acuerdo al reporte del ECU911. A continuación le compartimos las zonas que debe tomar en cuenta si va a via",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e76e04ccdb2530c6",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/19/daniel-noboa-anuncia-bonos-para-mas-de-57000-familias-ante-la-emergencia-por-el-nino-en-ecuador/",
+    "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
+    "normalizedTitle": "Gobierno habilita bono para más de 57.000 familias ante emergencia por El Niño",
+    "publishedAt": "2026-12-19T13:25:19.000Z",
+    "firstPublishedAt": "2026-12-19T13:52:06.208Z",
+    "summary": "El Ejecutivo desplegó asistencia y activó un bono de contingencia en siete provincias del país tras las graves inundaciones y deslizamientos registrados en la Costa."
+  },
+  {
+    "urlHash": "e2b788d44579abf5",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/19/arbol-navidad-cuenca-incendio-prohibicion-de-pirotecnia/",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "Alcaldía prohíbe la venta y uso de pirotecnia en el Centro Histórico de Cuenca",
+    "publishedAt": "2026-12-19T12:11:03.000Z",
+    "firstPublishedAt": "2026-12-19T13:52:06.304Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "c583a18aad441d2d",
+    "sourceUrl": "https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-prohibe-la-venta-y-uso-de-pirotecnia-en-el-centro-historico-tras",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "Alcaldía de Cuenca prohíbe la venta y uso de pirotecnia en el Centro Histórico tras incendio del árbol navideño",
+    "publishedAt": "2026-12-19T02:54:05.000Z",
+    "firstPublishedAt": "2026-12-19T13:52:07.773Z",
+    "isUpdate": true
   }
 ]

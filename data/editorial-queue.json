@@ -1,22 +1,73 @@
 {
-  "updatedAt": "2026-12-19T11:44:55.674Z",
+  "updatedAt": "2026-12-19T13:52:07.912Z",
   "items": [
     {
       "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Alcaldía de Cuenca prohíbe la venta y uso de pirotecnia en el Centro Histórico tras incendio del árbol navideño",
-        "link": "https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-prohibe-la-venta-y-uso-de-pirotecnia-en-el-centro-historico-tras",
-        "publishedAt": "2026-12-19T02:54:05.000Z",
-        "rawSummary": "Alcaldía de Cuenca prohíbe la venta y uso de pirotecnia en el Centro Histórico tras incendio del árbol navideño rpublicas Vie, 18/12/2026 - 21:54 No Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/default_images/noti_nofoto.png"
+        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
+        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
+        "publishedAt": "2026-12-19T13:49:10.697Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
       },
-      "queuedAt": "2026-12-19T11:44:55.474Z",
-      "localScore": 4
+      "queuedAt": "2026-12-19T13:52:06.483Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
+        "publishedAt": "2026-12-19T13:49:10.539Z",
+        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
+      },
+      "queuedAt": "2026-12-19T13:52:06.508Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
+        "publishedAt": "2026-12-19T13:49:10.539Z",
+        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
+      },
+      "queuedAt": "2026-12-19T13:52:06.593Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
+        "publishedAt": "2026-12-19T13:49:09.047Z",
+        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
+      },
+      "queuedAt": "2026-12-19T13:52:06.673Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -27,12 +78,12 @@
         "defaultZone": "Cuenca",
         "title": "Conciertos de Karol G, La Oreja de Van Gogh, Luis Miguel, Don Omar y más shows anunciados para el 2027 en Ecuador",
         "link": "https://www.primicias.ec/entretenimiento/musica/conciertos-ecuador2027-karolg-oreja-gogh-camilo-quito-guayaquil-cuenca-134528/",
-        "publishedAt": "2026-12-19T11:42:37.601Z",
+        "publishedAt": "2026-12-19T13:49:07.511Z",
         "rawSummary": "Música",
         "publisherLabel": "Primicias · Cuenca",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/08/6ac7facb19ab5.jpeg"
       },
-      "queuedAt": "2026-12-19T11:44:54.991Z",
+      "queuedAt": "2026-12-19T13:52:06.709Z",
       "localScore": 2
     },
     {
@@ -44,12 +95,28 @@
         "defaultZone": "Cuenca",
         "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
         "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
-        "publishedAt": "2026-12-19T11:42:36.108Z",
+        "publishedAt": "2026-12-19T13:49:06.013Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
       },
-      "queuedAt": "2026-12-19T11:44:55.088Z",
+      "queuedAt": "2026-12-19T13:52:06.791Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "Jorge Sampaoli demandará a L’Équipe por una publicación sobre su etapa en el Marsella",
+        "link": "https://studiofutbol.com.ec/2026/12/19/jorge-sampaoli-demandara-a-lequipe-por-una-publicacion-sobre-su-etapa-en-el-marsella/?utm_source=rss&utm_medium=rss&utm_campaign=jorge-sampaoli-demandara-a-lequipe-por-una-publicacion-sobre-su-etapa-en-el-marsella",
+        "publishedAt": "2026-12-19T13:14:09.000Z",
+        "rawSummary": "Jorge Sampaoli anunció que iniciará acciones legales contra el diario francés L’Équipe, al que acusa de difundir información falsa sobre su paso por el Olympique de Marsella. Según la publicación, el entrenador argentino y Pablo Longoria habrían fumado marihuana juntos durante la temporada 2021-2022. Sampaoli negó esa versión y afirmó que ningún periodista del medio […] La entrada Jorge Sampaoli demandará a L’Équipe por una publicación sobre su etapa en el Marsella se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
+      },
+      "queuedAt": "2026-12-19T13:52:06.822Z",
       "localScore": 2
     },
     {
@@ -65,7 +132,23 @@
         "rawSummary": "Acompañada de sus dos nietos y su nuera, María Lazo llegó al homenaje organizado por Diario El Mercurio sin imaginar que se llevaría una cocina como premio, durante el agasajo navideño realizado ayer dedicado a los ‘canillitas’. María lleva 50 años dedicada a la venta de periódicos en su puesto, ubicado en las calles Benigno... La entrada Diario El Mercurio reconoce a ‘canillitas’ por fiestas de Navidad se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-19T11:44:55.193Z",
+      "queuedAt": "2026-12-19T13:52:06.908Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "El Mercurio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "femicida busca Ecuadr detenido EE.UU",
+        "link": "https://elmercurio.com.ec/tag/femicida-busca-ecuadr-detenido-ee-uu/",
+        "publishedAt": "2026-12-19T04:26:00.000Z",
+        "rawSummary": "Brayan Stalin Y., uno de los más buscados por violencia de género en Ecuador, fue capturado en Corona, Nueva York, en los Estados Unidos (EE.UU), durante un operativo entre autoridades ecuatorianas y ...",
+        "publisherLabel": "El Mercurio"
+      },
+      "queuedAt": "2026-12-19T13:52:06.983Z",
       "localScore": 2
     },
     {
@@ -82,7 +165,24 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/bGs0xAZ39Kzcd6tBforcDgx3_Pw=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/FDBSC5YXX5GV5LND3X6APODMAY.jpg"
       },
-      "queuedAt": "2026-12-19T11:44:55.392Z",
+      "queuedAt": "2026-12-19T13:52:07.110Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Pronóstico del clima en Ecuador para el fin de semana: ¿en qué provincias se esperan lluvias este sábado?",
+        "link": "https://eluniverso.com/comunidad/ecuador/pronostico-del-clima-en-ecuador-para-el-fin-de-semana-en-que-provincias-se-esperan-lluvias-este-sabado-nota/",
+        "publishedAt": "2026-12-19T02:38:27.000Z",
+        "rawSummary": "El Inamhi prevé lluvias moderadas en seis provincias del Litoral.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/HJMNm5xOwmFQcAVO9MTIwvZQllE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/M3LEUNJTMVGKXEL4XCTTRDMD3A.jpg"
+      },
+      "queuedAt": "2026-12-19T13:52:07.885Z",
       "localScore": 0
     }
   ]

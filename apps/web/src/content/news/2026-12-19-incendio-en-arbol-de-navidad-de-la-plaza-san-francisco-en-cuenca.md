@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Cuenca, Sucesos
 publishedAt: 2026-12-19T02:21:25+00:00
+updatedAt: 2026-12-19T13:52:07.764Z
 author: Redacción Cholofino
 sourceName: Unsión TV Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=mvUQzzjNWyo
@@ -65,3 +66,11 @@ La información se basa en registros audiovisuales y versiones preliminares, por
 El evento resalta la necesidad de extremar precauciones con el uso de pirotecnia en espacios públicos y cerca de estructuras inflamables. Se recomienda a los ciudadanos no lanzar artefactos pirotécnicos en plazas o zonas con afluencia de personas.
 
 Las autoridades locales podrían revisar los protocolos de seguridad para las próximas semanas, especialmente en vísperas de Navidad y Año Nuevo, cuando la afluencia en el Centro Histórico aumenta significativamente.
+
+## Actualización · 08:49
+
+El árbol navideño afectado tiene más de 30 metros de altura y las autoridades prohibieron el uso y la venta de bengalas en el centro histórico. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/incendio-en-arbol-navideno-gigante-de-cuenca-estaria-ligado-al-uso-de-pirotecnia-quedan-prohibidos-el-uso-y-la-venta-de-bengalas-en-el-centro-historico-nota/))
+
+## Actualización · 08:52
+
+La Alcaldía de Cuenca prohibió la venta y uso de pirotecnia en el Centro Histórico tras el incendio del árbol navideño. (Fuente: [Alcaldía de Cuenca](https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-prohibe-la-venta-y-uso-de-pirotecnia-en-el-centro-historico-tras))
