@@ -1,22 +1,39 @@
 {
-  "updatedAt": "2026-12-19T10:37:02.301Z",
+  "updatedAt": "2026-12-19T11:44:55.674Z",
   "items": [
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Alcaldía de Cuenca prohíbe la venta y uso de pirotecnia en el Centro Histórico tras incendio del árbol navideño",
+        "link": "https://www.cuenca.gob.ec/content/alcaldia-de-cuenca-prohibe-la-venta-y-uso-de-pirotecnia-en-el-centro-historico-tras",
+        "publishedAt": "2026-12-19T02:54:05.000Z",
+        "rawSummary": "Alcaldía de Cuenca prohíbe la venta y uso de pirotecnia en el Centro Histórico tras incendio del árbol navideño rpublicas Vie, 18/12/2026 - 21:54 No Siempre primera No",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/default_images/noti_nofoto.png"
+      },
+      "queuedAt": "2026-12-19T11:44:55.474Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "primicias-cuenca",
+        "sourceName": "Primicias · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-19T10:36:49.977Z",
-        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
+        "defaultZone": "Cuenca",
+        "title": "Conciertos de Karol G, La Oreja de Van Gogh, Luis Miguel, Don Omar y más shows anunciados para el 2027 en Ecuador",
+        "link": "https://www.primicias.ec/entretenimiento/musica/conciertos-ecuador2027-karolg-oreja-gogh-camilo-quito-guayaquil-cuenca-134528/",
+        "publishedAt": "2026-12-19T11:42:37.601Z",
+        "rawSummary": "Música",
+        "publisherLabel": "Primicias · Cuenca",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/08/6ac7facb19ab5.jpeg"
       },
-      "queuedAt": "2026-12-19T10:37:01.417Z",
-      "localScore": 6
+      "queuedAt": "2026-12-19T11:44:54.991Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -25,168 +42,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
-        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-19T10:36:45.445Z",
+        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
+        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
+        "publishedAt": "2026-12-19T11:42:36.108Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
       },
-      "queuedAt": "2026-12-19T10:37:01.201Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
-        "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
-        "publishedAt": "2026-12-19T10:36:45.445Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.688Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
-        "publishedAt": "2026-12-19T10:36:45.445Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.715Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
-        "publishedAt": "2026-12-19T10:36:45.445Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.794Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
-        "publishedAt": "2026-12-19T10:36:45.445Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.820Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-19T10:36:50.119Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.278Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-19T10:36:50.119Z",
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.303Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
-        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-19T10:36:50.119Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
-      },
-      "queuedAt": "2026-12-19T10:37:01.391Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-19T10:36:49.977Z",
-        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
-      },
-      "queuedAt": "2026-12-19T10:37:01.495Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-19T10:36:49.977Z",
-        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
-      },
-      "queuedAt": "2026-12-19T10:37:01.582Z",
-      "localScore": 4
+      "queuedAt": "2026-12-19T11:44:55.088Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -195,15 +59,31 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Oficios tradicionales en las festividades de Navidad",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/19/oficios-tradicionales-festividades-navidad/",
+        "title": "Diario El Mercurio reconoce a ‘canillitas’ por fiestas de Navidad",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/19/diario-mercurio-reconoce-canillitas-fiestas-navidad/",
         "publishedAt": "2026-12-19T10:00:00.000Z",
-        "rawSummary": "A menos de una semana de la Navidad, Cuenca vive un ambiente diferente, en el que las tradiciones, el comercio y las festividades se conjugan para celebrar uno de los momentos más esperados del año. En su local, Luz González, de 93 años, recibe a numerosas personas que tienen la costumbre de alquilar trajes para... La entrada Oficios tradicionales en las festividades de Navidad se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-18-at-3.44.43-PM-1-1024x768.jpeg"
+        "rawSummary": "Acompañada de sus dos nietos y su nuera, María Lazo llegó al homenaje organizado por Diario El Mercurio sin imaginar que se llevaría una cocina como premio, durante el agasajo navideño realizado ayer dedicado a los ‘canillitas’. María lleva 50 años dedicada a la venta de periódicos en su puesto, ubicado en las calles Benigno... La entrada Diario El Mercurio reconoce a ‘canillitas’ por fiestas de Navidad se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-19T10:37:02.301Z",
-      "localScore": 4
+      "queuedAt": "2026-12-19T11:44:55.193Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Una de las jornadas más devastadoras de El Niño en Ecuador deja este viernes fallecidos, evacuados y daños en casas",
+        "link": "https://eluniverso.com/comunidad/ecuador/una-de-las-jornadas-mas-devastadoras-de-el-nino-en-ecuador-deja-este-viernes-fallecidos-evacuados-y-danos-en-casas-nota/",
+        "publishedAt": "2026-12-19T03:03:23.000Z",
+        "rawSummary": "El Gobierno Nacional monitorea la situación.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/bGs0xAZ39Kzcd6tBforcDgx3_Pw=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/FDBSC5YXX5GV5LND3X6APODMAY.jpg"
+      },
+      "queuedAt": "2026-12-19T11:44:55.392Z",
+      "localScore": 0
     }
   ]
 }
