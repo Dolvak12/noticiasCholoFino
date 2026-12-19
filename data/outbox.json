@@ -1544,7 +1544,7 @@
     "status": "posted_needs_comment",
     "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T16:06:12.281Z"
+    "updatedAt": "2026-12-19T18:13:04.875Z"
   },
   {
     "slug": "2026-12-19-gobierno-habilita-bono-para-mas-de-57-000-familias-ante-emergencia-por-el-nino",
@@ -1657,7 +1657,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T18:10:25.815Z",
-    "updatedAt": "2026-12-19T18:10:25.815Z"
+    "updatedAt": "2026-12-19T18:13:53.841Z",
+    "lastError": "cooldown-local-0.8m"
   },
   {
     "slug": "2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m",
@@ -1683,6 +1684,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T18:12:47.986Z",
-    "updatedAt": "2026-12-19T18:12:47.986Z"
+    "updatedAt": "2026-12-19T18:13:53.987Z",
+    "lastError": "cooldown-local-0.8m"
   }
 ]
