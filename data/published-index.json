@@ -3861,5 +3861,23 @@
     "publishedAt": "2026-12-19T02:54:05.000Z",
     "firstPublishedAt": "2026-12-19T13:52:07.773Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "a53387b8747a6838",
+    "sourceUrl": "https://elmercurio.com.ec/sucesos/2026/12/19/adolescente-arma-de-fuego-moto-cuenca/",
+    "slug": "2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca",
+    "normalizedTitle": "Policía aprehende a adolescente tras persecución con arma de fuego en Cuenca",
+    "publishedAt": "2026-12-19T15:28:45.000Z",
+    "firstPublishedAt": "2026-12-19T16:03:33.708Z",
+    "summary": "Un menor de 17 años fue interceptado en el sector del Mercado El Arenal tras huir de una patrulla en motocicleta sin placas por la avenida Ordóñez Lasso."
+  },
+  {
+    "urlHash": "64664f9cb22c2c1b",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/19/emov-suspende-bicicleta-publica-cuenca-ataque-informatico/",
+    "slug": "2026-12-19-emov-suspende-servicio-de-bicicleta-publica-en-cuenca-por-ataque-informatico",
+    "normalizedTitle": "EMOV suspende servicio de Bicicleta Pública en Cuenca por ataque informático",
+    "publishedAt": "2026-12-19T15:08:59.000Z",
+    "firstPublishedAt": "2026-12-19T16:05:54.214Z",
+    "summary": "La Empresa Pública Municipal de Movilidad, Tránsito y Transporte interrumpió la operación del sistema tras un ataque digital a sus servidores externos."
   }
 ]
