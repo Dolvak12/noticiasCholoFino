@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "productionStatus": "disconnected",
+  "productionGuardEnv": "ENABLE_CUSTOM_LORA_PROD",
+  "note": "La IA generativa propia permanece aislada del flujo editorial de producción. No confundir ingeniería de prompts (descripciones de bus/río/anti-postal) con entrenamiento real de pesos.",
+  "learningDistinction": {
+    "modelTraining": [
+      "Fine-tuning LoKr sobre KOALA-700M con dataset curado de Cuenca (bajo techo arquitectónico, descartado para producción).",
+      "Fine-tuning LoRA v1 y v2 sobre FLUX.2-klein-base-4B en Colab L4 con 84 fotos balanceadas (56 propias + 28 Wikimedia Commons CC BY-SA)."
+    ],
+    "promptEngineeringOnly": [
+      "Ajustes de taxonomía visual del bus SITP Cuenca (~70% rojo carmesí, diagonal gris trasera, bloque blanco posterior, 3 puertas derechas).",
+      "Separación de prompts de río (CUENCA_RIOS_VISUAL_DNA) vs tránsito urbano (CUENCA_URBAN_VISUAL_DNA).",
+      "Compactación de prompts para modelos rápidos de 4 pasos (strip de códigos hex, porcentajes y negaciones)."
+    ]
+  },
+  "versions": [
+    {
+      "id": "koala-700m-v2",
+      "baseModel": "kakaobrain/koala-700m-llava-cap",
+      "weightsUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/lora-weights/koala_cuenca_v2.safetensors",
+      "datasetCount": 56,
+      "steps": 600,
+      "status": "archived_rejected",
+      "humanReview": {
+        "approved": false,
+        "notes": "Estética de río ajena a Cuenca (aspecto tropical/asiático), ventanas deformadas y artefactos en cauce."
+      },
+      "scores": {
+        "busAnatomy": 4.0,
+        "riverAuthenticity": 2.0,
+        "urbanRealism": 4.5,
+        "overall": 3.5
+      }
+    },
+    {
+      "id": "flux2-klein-4b-v1",
+      "baseModel": "black-forest-labs/FLUX.2-klein-base-4B",
+      "weightsUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/lora-weights/cuenca_flux2_klein_4b.safetensors",
+      "sizeMb": 46.2,
+      "datasetCount": 84,
+      "status": "experimental_superseded",
+      "humanReview": {
+        "approved": false,
+        "notes": "Mejor geometría que KOALA, pero todavía sin la cromática trasera correcta del bus urbano."
+      },
+      "scores": {
+        "busAnatomy": 6.5,
+        "riverAuthenticity": 7.0,
+        "urbanRealism": 7.5,
+        "overall": 7.0
+      }
+    },
+    {
+      "id": "flux2-klein-4b-v2",
+      "baseModel": "black-forest-labs/FLUX.2-klein-base-4B",
+      "weightsUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/lora-weights/cuenca_flux2_klein_4b_v2.safetensors",
+      "sizeMb": 46.2,
+      "datasetCount": 84,
+      "steps": 800,
+      "trainDuration": "35m 07s (Colab Pro L4)",
+      "status": "experimental_candidate",
+      "humanReview": {
+        "approved": false,
+        "notes": "Río Tomebamba con avance claro (9/10 en prueba curada); buses todavía requieren 6–10 fotos nítidas >=1024px de perfil derecho/trasero antes de v3."
+      },
+      "scores": {
+        "busAnatomy": 7.5,
+        "riverAuthenticity": 9.0,
+        "urbanRealism": 8.0,
+        "overall": 8.17
+      }
+    }
+  ],
+  "openGaps": [
+    "Faltan 6–10 fotografías propias diurnas >=1024px de buses SITP Cuenca (lateral derecho completo y 3/4 trasero) para entrenar v3.",
+    "Falta dataset curado de barrios periféricos (Monay, Ricaurte, Baños, Sayausí, Turi) y días soleados/nublados variados.",
+    "Se requiere suite ciega de evaluación humana (>=10 escenas por categoría) antes de aprobar reconexión a producción."
+  ],
+  "promotionCriteria": {
+    "minOverallScore": 8.5,
+    "minBusAnatomyScore": 8.5,
+    "minRiverAuthenticityScore": 8.5,
+    "requiresExplicitHumanSignOff": true,
+    "requiresOptInEnvFlag": "ENABLE_CUSTOM_LORA_PROD=true"
+  }
+}
