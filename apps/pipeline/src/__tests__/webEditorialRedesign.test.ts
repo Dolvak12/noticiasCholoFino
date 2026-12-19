@@ -6,36 +6,32 @@ import { describe, it } from 'node:test';
 const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 const read = (p: string) => readFileSync(resolve(REPO_ROOT, p), 'utf-8');
 
-describe('Rediseño editorial de la web: menos aspecto de plantilla IA, más lectura de diario', () => {
-  it('usa Newsreader para titulares y Figtree para interfaz, sin Playfair ni Outfit', () => {
+describe('Recuperación editorial histórica (referencia fb5df334) manteniendo honestidad y funciones nuevas', () => {
+  it('usa Playfair Display para titulares y Outfit para interfaz', () => {
     const layout = read('apps/web/src/layouts/BaseLayout.astro');
     const css = read('apps/web/src/styles/global.css');
-    assert.ok(layout.includes("@fontsource-variable/newsreader/opsz.css"));
-    assert.ok(layout.includes("@fontsource-variable/figtree/index.css"));
-    assert.equal(/playfair|outfit/i.test(layout), false);
-    assert.ok(css.includes("--font-serif: 'Newsreader Variable'"));
-    assert.ok(css.includes("--font-sans: 'Figtree Variable'"));
+    assert.ok(layout.includes("@fontsource/playfair-display/700.css"));
+    assert.ok(layout.includes("@fontsource/outfit/400.css"));
+    assert.ok(css.includes("--font-serif: 'Playfair Display'"));
+    assert.ok(css.includes("--font-sans: 'Outfit'"));
   });
 
-  it('papel blanco y modo oscuro neutro, sin fondos azul marino', () => {
+  it('recupera papel crema cálido, acento izquierdo en H2 y modo oscuro azul marino (#0b1120)', () => {
     const css = read('apps/web/src/styles/global.css');
-    assert.ok(css.includes('--bg: #ffffff;'));
-    assert.ok(css.includes('--bg: #121212;'));
-    assert.equal(css.includes('#0b1120'), false);
+    assert.ok(css.includes('--bg: #f8f7f4;'));
+    assert.ok(css.includes('--bg: #0b1120;'));
+    assert.ok(css.includes('border-left: 4px solid var(--accent);'));
     assert.equal(css.includes('sponsorGlowFlow 4s linear infinite'), false);
   });
 
-  it('cabecera y tarjetas sin azul marino, sin cápsulas en mayúsculas ni degradados sobre la foto', () => {
+  it('restaura masthead oscuro y tarjetas editoriales con overlay en hero, preservando Denuncias y Lo más reciente', () => {
     const header = read('apps/web/src/components/Header.astro');
     const card = read('apps/web/src/components/NewsCard.astro');
     const home = read('apps/web/src/pages/index.astro');
-    for (const src of [header, card, home]) {
-      assert.equal(src.includes('#0b1120'), false);
-      assert.equal(src.includes('#090d16'), false);
-    }
-    assert.equal(card.includes('uppercase'), false);
-    assert.equal(card.includes('bg-gradient-to-t from-slate-950'), false);
-    assert.ok(card.includes('class="kicker"'));
+    assert.ok(header.includes('bg-[#0b1120]'));
+    assert.ok(header.includes('cholofino-logo.svg?v=2'));
+    assert.ok(header.includes("href: '/denuncias/'"));
+    assert.ok(card.includes('bg-gradient-to-t from-slate-950/95'));
     assert.ok(home.includes('Lo más reciente'));
     assert.ok(home.includes('href="/denuncias/"'));
   });
