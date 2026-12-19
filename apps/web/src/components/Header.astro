@@ -25,32 +25,32 @@ const navLinks = [
 ];
 ---
 
-<header class="site-header sticky top-0 z-40 bg-[var(--surface)]">
-  <!-- Nivel 1: cabecera blanca con logo, fecha y accesos -->
-  <div class="border-b border-[var(--border)]">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3">
+<header class="site-header sticky top-0 z-40 shadow-sm">
+  <!-- Nivel 1: Masthead editorial histórico oscuro -->
+  <div class="bg-[#0b1120] text-slate-100 border-b border-slate-800/90">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5">
       <a href="/" class="flex items-center gap-2 sm:gap-3 group min-w-0" aria-label="Cholofino, ir a la portada">
         <img
           src="/images/cholofino-logo.svg?v=2"
           alt="Logo Cholofino Noticias"
           width="42"
           height="42"
-          class="h-8 w-8 sm:h-11 sm:w-11 shrink-0 rounded-lg object-cover"
+          class="h-8 w-8 sm:h-11 sm:w-11 shrink-0 rounded-lg border border-slate-700 object-cover bg-[#0b1120]"
           loading="eager"
           decoding="async"
         />
         <div class="min-w-0">
-          <span class="font-editorial block text-[20px] min-[390px]:text-[23px] sm:text-[32px] font-semibold leading-none tracking-[-0.025em] text-[var(--ink)] whitespace-nowrap">
+          <span class="font-editorial block text-[20px] min-[390px]:text-[23px] sm:text-[26px] font-extrabold leading-none tracking-tight text-white group-hover:text-red-400 transition-colors whitespace-nowrap">
             Cholofino
           </span>
-          <span class="mt-1 hidden sm:block text-[12px] font-medium text-[var(--muted)] whitespace-nowrap">
-            Noticias de Cuenca, Azuay y Ecuador
+          <span class="mt-0.5 block text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.18em] text-slate-400 whitespace-nowrap">
+            Cuenca · Azuay · Ecuador
           </span>
         </div>
       </a>
 
-      <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
-        <div class="hidden lg:flex flex-col items-end mr-3 text-[12px] leading-tight text-[var(--muted)]">
+      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div class="hidden lg:flex flex-col items-end mr-2 text-[12px] leading-tight text-slate-300">
           <span>{todayLabel}</span>
           <span id="cuencaWeatherPill" title="Temperatura actual en Cuenca, Ecuador">
             <span id="cuencaWeatherText">Cuenca · Azuay</span>
@@ -61,12 +61,12 @@ const navLinks = [
           type="button"
           data-open-pwa
           data-pwa-header-btn
-          class="hidden relative inline-flex h-8 sm:h-9 items-center justify-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-alt)] px-2 sm:px-2.5 text-[12px] font-bold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+          class="hidden relative inline-flex h-8 sm:h-9 items-center justify-center gap-1 rounded-full border border-slate-700 bg-slate-900 px-2 sm:px-2.5 text-[12px] font-bold text-slate-100 hover:border-red-400 hover:text-white transition-colors cursor-pointer"
           aria-label="Instalar aplicación Cholofino"
           title="Instalar la app de Cholofino"
         >
-          <span data-pwa-ready-dot class="hidden h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
-          <svg class="h-[15px] w-[15px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span data-pwa-ready-dot class="hidden h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          <svg class="h-[15px] w-[15px] shrink-0 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
           </svg>
           <span class="leading-none">App</span>
@@ -75,7 +75,7 @@ const navLinks = [
         <button
           type="button"
           id="globalSearchToggle"
-          class="inline-flex h-8 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-3 text-[14px] font-medium text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+          class="inline-flex h-8 sm:h-9 items-center justify-center gap-1 sm:gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-1.5 sm:px-3 text-[13px] font-medium text-slate-200 hover:border-slate-500 hover:text-white transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="globalSearchDrawer"
           aria-label="Buscar noticias"
@@ -104,7 +104,7 @@ const navLinks = [
         <button
           type="button"
           data-theme-toggle
-          class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full text-[var(--ink-soft)] hover:bg-[var(--surface-alt)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+          class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500 hover:text-white transition-colors cursor-pointer"
           aria-label="Cambiar entre modo claro y oscuro"
           title="Modo claro u oscuro"
         >

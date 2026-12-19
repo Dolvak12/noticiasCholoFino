@@ -14,6 +14,8 @@
     "@cholofino/shared": "*",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/outfit": "^5.2.5",
+    "@fontsource/playfair-display": "^5.2.5",
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.1.4",
     "astro": "~5.18.2",
