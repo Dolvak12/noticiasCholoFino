@@ -1543,10 +1543,11 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
     "storyImageUrl": "https://cholofino.com/images/news/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso-story.jpg",
     "id": "2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso",
-    "status": "posted_needs_comment",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-18T21:28:07.981Z",
-    "updatedAt": "2026-12-19T02:40:18.079Z"
+    "updatedAt": "2026-12-19T11:07:15.084Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
@@ -1570,11 +1571,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias-story.jpg",
     "id": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-18T21:50:37.171Z",
-    "updatedAt": "2026-12-18T22:12:38.418Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-19T11:07:15.087Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-18-alcaldia-de-cuenca-analisis-juridico-sobre-situacion-legal-y-desenlaces",
@@ -1597,11 +1598,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-alcaldia-de-cuenca-analisis-juridico-sobre-situacion-legal-y-desenlaces-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-alcaldia-de-cuenca-analisis-juridico-sobre-situacion-legal-y-desenlaces-story.jpg",
     "id": "2026-12-18-alcaldia-de-cuenca-analisis-juridico-sobre-situacion-legal-y-desenlaces",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-18T22:37:19.373Z",
-    "updatedAt": "2026-12-18T22:40:20.002Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-19T11:07:15.086Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-18-juan-dinenno-ex-cuenca-suena-como-refuerzo-para-el-ataque-de-aucas",
@@ -1625,11 +1626,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-juan-dinenno-ex-cuenca-suena-como-refuerzo-para-el-ataque-de-aucas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-juan-dinenno-ex-cuenca-suena-como-refuerzo-para-el-ataque-de-aucas-story.jpg",
     "id": "2026-12-18-juan-dinenno-ex-cuenca-suena-como-refuerzo-para-el-ataque-de-aucas",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-18T22:39:23.082Z",
-    "updatedAt": "2026-12-18T22:40:20.109Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-19T11:07:15.087Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
@@ -1651,11 +1652,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento-story.jpg",
     "id": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-19T01:28:48.183Z",
-    "updatedAt": "2026-12-19T01:30:03.759Z",
-    "lastError": "cooldown-local-0.8m"
+    "updatedAt": "2026-12-19T11:07:15.086Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
@@ -1680,10 +1681,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca-story.jpg",
     "id": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-19T02:39:33.591Z",
-    "updatedAt": "2026-12-19T02:42:27.795Z",
-    "lastError": "cooldown-local-2.2m"
+    "updatedAt": "2026-12-19T11:07:15.085Z",
+    "lastError": "expired-stale-alert-8h"
   }
 ]
