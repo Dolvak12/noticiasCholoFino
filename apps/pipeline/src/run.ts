@@ -72,6 +72,7 @@ import {
 } from './media/visualResolver.js';
 import { offloadArticleMediaToR2 } from './media/r2Storage.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
+import { analyzeVideoInsightsFile } from './media/videoLearningSummary.js';
 import {
   appendArticleUpdate,
   pingIndexNow,
@@ -158,6 +159,13 @@ async function main() {
 
   console.log('=== Cholofino Pipeline v6.0 ===');
   console.log(`Modo: ${args.dryRun ? 'DRY-RUN (sin escribir ni publicar)' : 'PRODUCCIÓN'}`);
+
+  const videoLearning = analyzeVideoInsightsFile(REPO_ROOT);
+  if (videoLearning) {
+    console.log(
+      `[VideoLearning] Reels=${videoLearning.reelsAnalyzed} | 3s=${videoLearning.avgRetention3sPct}% -> 10s=${videoLearning.avgRetention10sPct}% (caída ${videoLearning.dropOff3to10PctPoints} pts) | bottleneck=${videoLearning.bottleneck} | acción="${videoLearning.actions[0] || 'mantener'}"`
+    );
+  }
 
   const rawMaxDaily = (
     process.env.MAX_DAILY_ARTICLES ?? String(DEFAULT_CURATED_DAILY_ARTICLES)
