@@ -18,6 +18,44 @@ export function isTimeSensitiveAlertTitle(title: string): boolean {
   return TIME_SENSITIVE_ALERT_RE.test(normalizeText(title));
 }
 
+export type EditorialPriorityTier = 'P0' | 'P1' | 'P2' | 'P3';
+
+const P0_URGENT_RE =
+  /(arma de fuego|asesinat|sicariat|homicidi|robo|asalto|hurto|incendio|deslizamiento|derrumbe|inundacion|emergencia|alerta roja|persecucion|aprehende|detenido.*arma)/i;
+const P3_EVERGREEN_RE = /(reportaje|cronica|guia|analisis|receta|perfil)/i;
+
+/**
+ * Classifies news items into operational priority tiers P0-P3 for dispatch and Reel automation.
+ */
+export function classifyEditorialPriorityTier(input: {
+  title: string;
+  categoryLabel?: string;
+  zone?: string;
+  isBreaking?: boolean;
+  breakingOverflowEligible?: boolean;
+  videoOnly?: boolean;
+  priorityScore?: number;
+}): EditorialPriorityTier {
+  const titleNorm = normalizeText(input.title);
+  if (input.videoOnly || input.breakingOverflowEligible || P0_URGENT_RE.test(titleNorm)) {
+    return 'P0';
+  }
+  const catNorm = normalizeText(input.categoryLabel || '');
+  const zoneNorm = normalizeText(input.zone || '');
+  const isLocal = zoneNorm === 'cuenca' || zoneNorm === 'azuay';
+  if (
+    input.isBreaking ||
+    (input.priorityScore ?? 0) >= 14 ||
+    (isLocal && /^(sucesos|actualidad|politica|servicios|movilidad)$/.test(catNorm))
+  ) {
+    return 'P1';
+  }
+  if (P3_EVERGREEN_RE.test(titleNorm) || catNorm === 'reportajes' || catNorm === 'opinion') {
+    return 'P3';
+  }
+  return 'P2';
+}
+
 export function getOutboxMaxAgeMs(title: string): number {
   return isTimeSensitiveAlertTitle(title) ? OUTBOX_ALERT_MAX_AGE_MS : OUTBOX_GENERAL_MAX_AGE_MS;
 }
@@ -231,12 +269,12 @@ function getEcuadorDateKey(ms: number): string {
  * (`done`, `posted_needs_comment`, or `posted_needs_story`), or null if none exist.
  */
 export function getMinutesSinceLastDispatchedOutbox<
-  T extends { status?: string; updatedAt?: string; createdAt?: string },
+  T extends { status?: string; dispatchedAt?: string; updatedAt?: string; createdAt?: string },
 >(items: T[], nowMs = Date.now()): number | null {
   let latestMs = Number.NEGATIVE_INFINITY;
   for (const item of items) {
     if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
-    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    const ms = Date.parse(item.dispatchedAt || item.updatedAt || item.createdAt || '');
     if (Number.isFinite(ms) && ms <= nowMs && ms > latestMs) {
       latestMs = ms;
     }
@@ -249,13 +287,13 @@ export function getMinutesSinceLastDispatchedOutbox<
  * Counts outbox items already dispatched to Facebook during the current America/Guayaquil day.
  */
 export function countDispatchedFacebookTodayEc<
-  T extends { status?: string; updatedAt?: string; createdAt?: string },
+  T extends { status?: string; dispatchedAt?: string; updatedAt?: string; createdAt?: string },
 >(items: T[], nowMs = Date.now()): number {
   const todayEc = getEcuadorDateKey(nowMs);
   let count = 0;
   for (const item of items) {
     if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
-    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    const ms = Date.parse(item.dispatchedAt || item.updatedAt || item.createdAt || '');
     if (!Number.isFinite(ms)) continue;
     if (getEcuadorDateKey(ms) === todayEc) count++;
   }
@@ -269,6 +307,7 @@ export function countDispatchedFacebookTodayEc<
 export function countRegularDispatchedFacebookTodayEc<
   T extends {
     status?: string;
+    dispatchedAt?: string;
     updatedAt?: string;
     createdAt?: string;
     breakingOverflowEligible?: boolean;
@@ -280,7 +319,7 @@ export function countRegularDispatchedFacebookTodayEc<
   for (const item of items) {
     if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
     if (item.breakingOverflowEligible || item.videoOnly) continue;
-    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    const ms = Date.parse(item.dispatchedAt || item.updatedAt || item.createdAt || '');
     if (!Number.isFinite(ms)) continue;
     if (getEcuadorDateKey(ms) === todayEc) count++;
   }
@@ -291,14 +330,14 @@ export function countRegularDispatchedFacebookTodayEc<
  * Counts emergency breaking overflow posts dispatched today in America/Guayaquil.
  */
 export function countOverflowDispatchedFacebookTodayEc<
-  T extends { status?: string; updatedAt?: string; createdAt?: string; breakingOverflowEligible?: boolean },
+  T extends { status?: string; dispatchedAt?: string; updatedAt?: string; createdAt?: string; breakingOverflowEligible?: boolean },
 >(items: T[], nowMs = Date.now()): number {
   const todayEc = getEcuadorDateKey(nowMs);
   let count = 0;
   for (const item of items) {
     if (!DISPATCHED_STATUSES.has(String(item.status || ''))) continue;
     if (!item.breakingOverflowEligible) continue;
-    const ms = Date.parse(item.updatedAt || item.createdAt || '');
+    const ms = Date.parse(item.dispatchedAt || item.updatedAt || item.createdAt || '');
     if (!Number.isFinite(ms)) continue;
     if (getEcuadorDateKey(ms) === todayEc) count++;
   }

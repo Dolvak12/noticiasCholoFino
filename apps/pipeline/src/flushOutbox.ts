@@ -163,14 +163,17 @@ async function main() {
 
   for (const item of selectOutboxDispatchOrder(items, nowMs)) {
     if (item.status === 'done' || item.status === 'failed') continue;
+    let itemMutated = false;
     const normalizedArticleUrl = resolveCanonicalUrl(item.articleUrl, siteUrl);
     if (normalizedArticleUrl !== item.articleUrl) {
       item.articleUrl = normalizedArticleUrl;
+      itemMutated = true;
       changed = true;
     }
     const normalizedStoryUrl = resolveCanonicalUrl(item.storyImageUrl, siteUrl);
     if (normalizedStoryUrl !== item.storyImageUrl) {
       item.storyImageUrl = normalizedStoryUrl;
+      itemMutated = true;
       changed = true;
     }
     const staleness = evaluateOutboxStaleness(item, nowMs);
@@ -178,6 +181,7 @@ async function main() {
       item.status = 'failed';
       item.lastError = staleness.reason || 'expired-stale';
       item.updatedAt = new Date().toISOString();
+      itemMutated = true;
       changed = true;
       continue;
     }
@@ -186,6 +190,7 @@ async function main() {
       item.status = 'failed';
       item.lastError = item.lastError || 'max-attempts-reached';
       item.updatedAt = new Date().toISOString();
+      itemMutated = true;
       changed = true;
       continue;
     }
@@ -349,6 +354,7 @@ async function main() {
 
         item.attempts++;
         item.updatedAt = new Date().toISOString();
+        itemMutated = true;
         changed = true;
 
         const remoteVideoUrl = resolveRemoteVideoUrlForItem(REPO_ROOT, item);
@@ -414,15 +420,21 @@ async function main() {
               continue;
             }
             publishedNewPostThisRun = true;
+            item.dispatchedAt = new Date().toISOString();
             item.postId = res.videoId;
             item.videoUrl = res.videoUrl;
             item.commentId = res.commentId;
+            itemMutated = true;
+            changed = true;
             markArticleSocialMetadata(REPO_ROOT, item.slug, {
               fbPostId: res.videoId,
               facebookVideoUrl: res.videoUrl,
               videoPublished: true,
             });
             if (res.commentId) {
+              item.status = 'posted_needs_story';
+            } else if (!res.videoId) {
+              item.commentId = 'external-webhook-no-post-id';
               item.status = 'posted_needs_story';
             } else if (res.commentPermissionDenied) {
               item.commentId = 'link-in-caption-fallback';
@@ -478,13 +490,19 @@ async function main() {
             delete item.videoPath;
           }
           publishedNewPostThisRun = true;
+          item.dispatchedAt = new Date().toISOString();
           item.postId = res.postId;
           item.commentId = res.commentId;
+          itemMutated = true;
+          changed = true;
           markArticleSocialMetadata(REPO_ROOT, item.slug, {
             fbPublished: true,
             fbPostId: res.postId,
           });
           if (res.commentId) {
+            item.status = 'posted_needs_story';
+          } else if (!res.postId) {
+            item.commentId = 'external-webhook-no-post-id';
             item.status = 'posted_needs_story';
           } else if (res.commentPermissionDenied) {
             item.commentId = 'link-in-caption-fallback';
@@ -495,10 +513,21 @@ async function main() {
         }
       }
 
-      // Fase 2: Garantizar 1er comentario si faltó en la primera pasada
+      // Fase 2: Garantizar 1er comentario si faltó en la primera pasada (y recuperar ítems zombi sin postId de webhooks externos)
+      if (item.status === 'posted_needs_comment' && !item.postId) {
+        item.dispatchedAt = item.dispatchedAt || item.createdAt;
+        item.commentId = item.commentId || 'external-webhook-no-post-id';
+        item.status = 'posted_needs_story';
+        itemMutated = true;
+        changed = true;
+        console.warn(
+          `[Outbox Recovery] Graduando ítem sin postId ${item.slug} fuera de posted_needs_comment para evitar bloqueo de cooldown.`
+        );
+      }
       if (item.status === 'posted_needs_comment' && item.postId && !item.commentId) {
         item.attempts++;
         item.updatedAt = new Date().toISOString();
+        itemMutated = true;
         changed = true;
         if (
           item.lastError &&
@@ -534,6 +563,7 @@ async function main() {
       if (item.status === 'posted_needs_story') {
         item.attempts++;
         item.updatedAt = new Date().toISOString();
+        itemMutated = true;
         changed = true;
         const storiesToday = countStoriesPublishedTodayEc(items, Date.now());
         const allowStory =
@@ -587,10 +617,14 @@ async function main() {
       }
     } catch (err) {
       item.lastError = (err as Error).message;
+      itemMutated = true;
+      changed = true;
       console.warn(`[Outbox] Error procesando ${item.slug}:`, item.lastError);
     }
 
-    item.updatedAt = new Date().toISOString();
+    if (itemMutated) {
+      item.updatedAt = new Date().toISOString();
+    }
   }
 
   if (changed) {
