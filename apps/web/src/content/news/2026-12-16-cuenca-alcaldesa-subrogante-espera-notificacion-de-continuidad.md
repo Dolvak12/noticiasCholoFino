@@ -7,7 +7,7 @@ category: politica
 zone: Cuenca
 badge: Alcaldía
 publishedAt: 2026-12-16T23:03:23+00:00
-updatedAt: 2026-12-18T13:15:56.884Z
+updatedAt: 2026-12-19T10:37:01.070Z
 author: Redacción Cholofino
 sourceName: Unsión TV Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=U-kK2bnV9fQ
@@ -64,3 +64,7 @@ El municipio informó la noche del jueves 17 de diciembre de 2026 que Marisol Pe
 ## Actualización · 08:15
 
 Cristian Zamora ingresó tres comunicaciones el jueves 17 de diciembre de 2026: a las 09:50 a Talento Humano sobre su salud, un oficio a Seguridad y Salud Ocupacional con certificado médico, y a las 13:52 a la Secretaría del Concejo Cantonal, documento físico con firma electrónica que la Municipalidad debe verificar bajo el artículo 140 del Código Orgánico Administrativo. (Fuente: [Radio La Voz del Tomebamba](https://www.lavozdeltomebamba.com/2026/12/18/marisol-penaloza-continua-como-alcaldesa-subrogante-de-cuenca-tras-comunicaciones-de-cristian-zamora/))
+
+## Actualización · 05:37
+
+Un juez aceptó el pedido de la Fiscalía de dictar prisión preventiva y solicitar difusión roja a Interpol para Cristian Zamora por presunto enriquecimiento ilícito. La FGE determinó un incremento patrimonial injustificado de 82.398,15 dólares, mientras Marisol Peñaloza toma el mando de la Alcaldía. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/19/prision-aamora-penaloza-alcaldesa/))
