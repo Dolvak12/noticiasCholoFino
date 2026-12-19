@@ -1519,15 +1519,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca-story.jpg",
     "id": "2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-19T16:03:33.690Z",
-    "updatedAt": "2026-12-19T23:03:26.611Z",
-    "lastError": "cooldown-local-0.7m",
+    "updatedAt": "2026-12-19T23:22:07.485Z",
     "dispatchedAt": "2026-12-19T23:03:53.999Z",
     "postId": "1152646117660367",
     "videoUrl": "https://www.facebook.com/reel/1152646117660367/",
-    "commentId": "1152646117660367_1715308206952485"
+    "commentId": "1152646117660367_1715308206952485",
+    "storyId": "1693155455498724"
   },
   {
     "slug": "2026-12-19-emov-suspende-servicio-de-bicicleta-publica-en-cuenca-por-ataque-informatico",
