@@ -9,6 +9,7 @@ import {
 } from '../publish/outboxPolicy.js';
 import {
   loadCuencaBrollManifest,
+  selectCuencaLocalBrollClips,
   summarizeCuencaBrollCoverage,
 } from '../media/cuencaBrollBank.js';
 
@@ -90,12 +91,42 @@ describe('PR #139 — Cableado real en producción, SHA-256 B-roll y prueba E2E 
     assert.equal(qa.safetyFlags.length, 0);
   });
 
-  it('el manifiesto real data/cuenca-broll-manifest.json tiene SHA-256 en el 100% de sus 23 clips', () => {
+  it('el manifiesto real tiene 27+ clips con 100% SHA-256 y bloquea los 4 clips ilustrativos IA en incidentes', async () => {
     const manifest = loadCuencaBrollManifest(REPO_ROOT);
     const cov = summarizeCuencaBrollCoverage(manifest);
-    assert.equal(cov.total, 23);
+    assert.ok(cov.total >= 27, `total esperado >=27, obtenido ${cov.total}`);
     assert.equal(cov.missingSha256Count, 0, 'Todos los clips deben tener hash SHA-256 verificado');
-    assert.equal(cov.syntheticCount, 0);
+    assert.ok(cov.syntheticCount >= 4, `syntheticCount esperado >=4, obtenido ${cov.syntheticCount}`);
+    assert.ok(cov.dayCount >= 7, `dayCount esperado >=7, obtenido ${cov.dayCount}`);
+
+    const illustrativeHits = await selectCuencaLocalBrollClips({
+      title: 'Operación de buses urbanos y movilidad en Avenida Solano de Cuenca',
+      zone: 'Cuenca',
+      slug: 'movilidad-solano-test',
+      repoRoot: REPO_ROOT,
+      strictRelevance: true,
+      preferDaytime: true,
+      disallowSyntheticForEvidence: false,
+    });
+    assert.ok(
+      illustrativeHits.some((c) => c.id === 'cuenca-synth-av-solano-bus-day'),
+      'Debe recuperar el B-roll diurno ilustrativo de Av. Solano en notas de movilidad'
+    );
+
+    const incidentHits = await selectCuencaLocalBrollClips({
+      title: 'Operativo policial por arma de fuego en Avenida Solano de Cuenca',
+      zone: 'Cuenca',
+      slug: 'incidente-solano-test',
+      repoRoot: REPO_ROOT,
+      strictRelevance: true,
+      preferDaytime: true,
+      disallowSyntheticForEvidence: true,
+    });
+    assert.equal(
+      incidentHits.some((c) => c.id.startsWith('cuenca-synth-')),
+      false,
+      'PROHIBIDO usar B-roll sintético como evidencia en incidentes de seguridad'
+    );
   });
 
   it('pipelineStatus.ts expone KPIs en vivo de broll, videoInsights e imageAi para /estado/', () => {
