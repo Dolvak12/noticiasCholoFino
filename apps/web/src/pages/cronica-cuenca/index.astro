@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const allEntries = await getCollection('news');
+const articles = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+
+const isCuencaScope = (a: (typeof articles)[number]) =>
+  a.zone === 'Cuenca' ||
+  a.zone === 'Azuay' ||
+  /\b(cuenca|azuay|tomebamba|yanuncay|molleturo|gualaceo|paute|giron|tranvia|etapa|emov)\b/i.test(
+    `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
+  );
+
+const isChronicleDepth = (a: (typeof articles)[number]) =>
+  (a.readingMinutes ?? 0) >= 3 ||
+  (a.sections?.length ?? 0) >= 2 ||
+  /\b(cronica|historia|memoria|patrimonio|barrio|oficio|tradicion|cultura|reportaje)\b/i.test(
+    `${a.title} ${a.summary} ${a.badge || ''} ${(a.tags || []).join(' ')}`
+  );
+
+const localStories = articles.filter(isCuencaScope);
+const cronicas = localStories.filter(isChronicleDepth);
+const feed = (cronicas.length >= 4 ? cronicas : localStories).slice(0, 18);
+---
+
+<BaseLayout
+  title="Crónica Cuenca — Contexto, barrios, memoria y reportajes locales | Cholofino"
+  description="Crónicas, historias de barrio, patrimonio y contexto de fondo sobre Cuenca y el Azuay. Periodismo local en profundidad complementario a Cuenca Hoy."
+  canonicalPath="/cronica-cuenca/"
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Crónica Cuenca', path: '/cronica-cuenca/' },
+  ]}
+>
+  <section class="mx-auto max-w-7xl px-4 pt-8 pb-14 space-y-8">
+    <header class="border-b-2 border-[var(--ink)] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+          Sección Editorial · Contexto y Territorio
+        </p>
+        <h1 class="font-editorial mt-1 text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+          Crónica Cuenca
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed">
+          Reportajes, memoria barrial, patrimonio, oficios y análisis en profundidad sobre Cuenca y el Azuay. Para alertas inmediatas de vías y servicios, consulta{' '}
+          <a href="/cuenca-hoy/" class="font-semibold text-[var(--accent)] hover:underline">Cuenca Hoy</a>.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a
+          href="/cuenca-hoy/"
+          class="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+        >
+          Alertas Cuenca Hoy
+        </a>
+        <a
+          href="/denuncias/"
+          class="inline-flex items-center rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-white hover:opacity-90 transition-opacity"
+        >
+          Red de Denuncias
+        </a>
+      </div>
+    </header>
+
+    {feed.length > 0 ? (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {feed.map((article, idx) => (
+          <NewsCard article={article} variant={idx === 0 ? 'standard' : 'standard'} />
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center text-[var(--ink-soft)]">
+        Aún no hay crónicas clasificadas. Visita <a href="/cuenca-hoy/" class="font-semibold text-[var(--accent)] underline">Cuenca Hoy</a> para la cobertura local más reciente.
+      </div>
+    )}
+  </section>
+</BaseLayout>
