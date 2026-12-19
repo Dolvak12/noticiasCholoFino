@@ -1683,9 +1683,9 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de-story.jpg",
     "id": "2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_comment",
+    "attempts": 1,
     "createdAt": "2026-12-19T11:27:58.586Z",
-    "updatedAt": "2026-12-19T11:27:58.586Z"
+    "updatedAt": "2026-12-19T11:28:53.059Z"
   }
 ]

@@ -28,6 +28,7 @@ factBox:
     value: Confección de trajes y ferias navideñas
 citizenImpact: La ciudadanía que transite por el Centro Histórico de Cuenca durante estos días debe tomar precauciones ante la alta afluencia peatonal y vehicular en zonas comerciales como San Francisco, El Vado y las calles Tarqui y Padre Aguirre.
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+videoPublished: true
 audioUrl: /audio/news/2026-12-19-oficios-tradicionales-e-indumentaria-navidena-dinamizan-el-centro-historico-de.mp3
 tags:
   - cuenca
