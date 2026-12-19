@@ -10,12 +10,121 @@ export interface CuencaBrollEntry {
   lat?: number;
   lon?: number;
   neighborhood: string;
+  sector?: string;
+  parroquia?: string;
   topics: string[];
   creditLabel: string;
   timeOfDay?: 'day' | 'night';
   quality?: 'good' | 'reject';
+  approvalStatus?: 'approved' | 'pending' | 'rejected';
   hasCloseFaces?: boolean;
   description?: string;
+  tool?: string;
+  account?: string;
+  model?: string;
+  resolution?: string;
+  orientation?: 'portrait' | 'landscape' | 'square';
+  sha256?: string;
+  syntheticIllustrative?: boolean;
+}
+
+export interface CuencaBrollSearchFilters {
+  query?: string;
+  sector?: string;
+  timeOfDay?: 'day' | 'night';
+  includeRejected?: boolean;
+  allowSynthetic?: boolean;
+  orientation?: 'portrait' | 'landscape' | 'square';
+}
+
+export interface CuencaBrollCoverageSummary {
+  total: number;
+  approved: number;
+  rejected: number;
+  pending: number;
+  dayCount: number;
+  nightCount: number;
+  syntheticCount: number;
+  missingGpsCount: number;
+  missingSha256Count: number;
+  sectors: Record<string, number>;
+}
+
+/**
+ * Searches the Cuenca B-roll catalog using non-breaking filters (sector, day/night, synthetic flag, text).
+ */
+export function searchCuencaBrollCatalog(
+  entries: CuencaBrollEntry[],
+  filters: CuencaBrollSearchFilters = {}
+): CuencaBrollEntry[] {
+  const q = normalizeText(filters.query || '');
+  const sectorFilter = normalizeText(filters.sector || '');
+  return entries.filter((entry) => {
+    const isRejected = entry.quality === 'reject' || entry.approvalStatus === 'rejected';
+    if (!filters.includeRejected && isRejected) return false;
+    if (filters.allowSynthetic === false && entry.syntheticIllustrative) return false;
+    if (filters.timeOfDay && entry.timeOfDay !== filters.timeOfDay) return false;
+    if (filters.orientation && entry.orientation !== filters.orientation) return false;
+    if (sectorFilter) {
+      const haySector = normalizeText(`${entry.sector || ''} ${entry.parroquia || ''} ${entry.neighborhood || ''}`);
+      if (!haySector.includes(sectorFilter)) return false;
+    }
+    if (q) {
+      const hay = normalizeText(
+        `${entry.id} ${entry.neighborhood} ${entry.sector || ''} ${entry.parroquia || ''} ${entry.description || ''} ${(entry.topics || []).join(' ')}`
+      );
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+/**
+ * Computes coverage metrics over the B-roll manifest to surface gaps (sectors, day/night, GPS, SHA-256).
+ */
+export function summarizeCuencaBrollCoverage(
+  entries: CuencaBrollEntry[]
+): CuencaBrollCoverageSummary {
+  const sectors: Record<string, number> = {};
+  let approved = 0;
+  let rejected = 0;
+  let pending = 0;
+  let dayCount = 0;
+  let nightCount = 0;
+  let syntheticCount = 0;
+  let missingGpsCount = 0;
+  let missingSha256Count = 0;
+
+  for (const e of entries) {
+    if (e.quality === 'reject' || e.approvalStatus === 'rejected') {
+      rejected += 1;
+    } else if (e.approvalStatus === 'pending') {
+      pending += 1;
+    } else {
+      approved += 1;
+    }
+    if (e.timeOfDay === 'day') dayCount += 1;
+    else if (e.timeOfDay === 'night') nightCount += 1;
+    if (e.syntheticIllustrative) syntheticCount += 1;
+    if (typeof e.lat !== 'number' || typeof e.lon !== 'number') missingGpsCount += 1;
+    if (!e.sha256) missingSha256Count += 1;
+
+    const sectorKey = (e.sector || e.neighborhood || 'Sin sector').trim() || 'Sin sector';
+    sectors[sectorKey] = (sectors[sectorKey] || 0) + 1;
+  }
+
+  return {
+    total: entries.length,
+    approved,
+    rejected,
+    pending,
+    dayCount,
+    nightCount,
+    syntheticCount,
+    missingGpsCount,
+    missingSha256Count,
+    sectors,
+  };
 }
 
 const BROLL_GENERIC_TOPICS: ReadonlySet<string> = new Set([
@@ -117,6 +226,8 @@ export async function selectCuencaLocalBrollClips(input: {
   preferDaytime?: boolean;
   excludeCloseFaces?: boolean;
   allowNightFallback?: boolean;
+  /** Bloque 3: prohíbe clips sintéticos/IA como evidencia en sucesos de seguridad o incidentes. */
+  disallowSyntheticForEvidence?: boolean;
 }): Promise<SelectedCuencaBrollClip[]> {
   const isCuencaZone = input.zone === 'Cuenca' || input.zone === 'Azuay';
   const haystack = normalizeText(`${input.title} ${input.summary || ''}`);
@@ -139,7 +250,8 @@ export async function selectCuencaLocalBrollClips(input: {
   const buildRanked = (ignoreNightFilter: boolean) =>
     entries
       .map((entry, idx) => {
-        if (entry.quality === 'reject') return null;
+        if (entry.quality === 'reject' || entry.approvalStatus === 'rejected') return null;
+        if (input.disallowSyntheticForEvidence && entry.syntheticIllustrative) return null;
         if (input.excludeCloseFaces && entry.hasCloseFaces) return null;
         if ((entry.durationSec || 0) < minDurationSec) return null;
         if (!ignoreNightFilter && input.strictRelevance && input.preferDaytime && entry.timeOfDay === 'night') {

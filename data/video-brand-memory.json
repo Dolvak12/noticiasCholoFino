@@ -1,40 +1,28 @@
 {
-  "version": 1,
-  "brandName": "Cholofino Noticias",
-  "cityFocus": "Cuenca y Azuay",
-  "pacing": {
-    "hookRatio": 0.14,
-    "hookMinSec": 2.0,
-    "hookMaxSec": 2.8,
-    "scene2Ratio": 0.36,
-    "scene3Ratio": 0.28,
-    "scene4MinSec": 3.0,
-    "transitionSec": 0.16
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "status": "active",
+  "sourceMetricsFile": "data/video-insights.json",
+  "baselineSnapshot": {
+    "reelsAnalyzed": 31,
+    "avgDurationSec": 32.38,
+    "avgWatchSec": 5.1,
+    "avgRetention3sPct": 99.3,
+    "avgRetention10sPct": 28.0,
+    "avgCompletionPct": 13.9,
+    "avgReplayRatePct": 9.0
   },
-  "audio": {
-    "enableSidechainDucking": true,
-    "bedBaseVolume": 0.18,
-    "duckThreshold": 0.03,
-    "duckRatio": 6,
-    "enableTransitionSfx": true,
-    "sfxVolume": 0.17
-  },
-  "captions": {
-    "wordsPerChunk": 3,
-    "highlightActiveWord": true,
-    "uppercaseEmphasis": true
-  },
-  "camera": {
-    "portraitPunchInZoom": 1.15,
-    "landscapeMaxZoom": 1.12,
-    "alternatePanDirections": true
-  },
-  "styleRules": [
-    "Cortes ágiles fotográficos a todo color cada 2.5-4.4s sin placas negras de relleno ni pantallas grises.",
-    "Apertura de gancho visual a color con titular editorial superior limpio y rostro/sujeto protagonista visible.",
-    "Rotar arquetipos de montaje (kinetic-viral, documentary-punch, editorial-flash) variando cámara y transiciones.",
-    "Subtítulos en frases naturales de 2 a 3 palabras sin huérfanos en conjunciones ni preposiciones.",
-    "Mezcla broadcast a -14 LUFS con ducking automático."
+  "diagnosedBottleneck": "El gancho inicial (0–3s) sostiene 99.3%, pero la retención cae a 28.0% al segundo 10. La fuga principal ocurre entre el segundo 3 y el 10 por planos largos o falta de segundo impacto visual.",
+  "editorialRules": [
+    "Duración objetivo de Reels estándar: 15–22 segundos; solo sucesos complejos o investigaciones hasta 26–32 segundos.",
+    "Lanzar un segundo dato duro verificable o cambio de plano antes del segundo 5 para cortar la caída 3s→10s.",
+    "Rotar estilos visuales (B-roll real de Cuenca, mapa editorial, tarjeta de datos, escenografía ilustrada) sin monopolizar stickman.",
+    "En sucesos policiales, menores o accidentes, PROHIBIDO usar B-roll sintético o generado por IA como evidencia visual.",
+    "Cerrar con pregunta local respetuosa (sin engagement bait) y CTA web cholofino.com."
   ],
-  "feedbackLog": []
+  "targets": {
+    "targetRetention10sPct": 42,
+    "targetCompletionPct": 22,
+    "maxStandardDurationSec": 22
+  }
 }

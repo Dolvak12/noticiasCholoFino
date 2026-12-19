@@ -144,7 +144,10 @@ export function hasConfiguredAiImageProvider(): boolean {
   const hasPollinationsKey = Boolean(process.env.POLLINATIONS_API_KEY?.trim());
   const hasGeminiImage =
     process.env.ENABLE_GEMINI_IMAGE === 'true' && Boolean(process.env.GEMINI_API_KEY?.trim());
-  const hasCustomLoraApi = Boolean(process.env.CUSTOM_LORA_API_URL?.trim());
+  // Bloque 2.1: La IA propia (LoRA/MoE) permanece desconectada de producción salvo opt-in explícito.
+  const hasCustomLoraApi =
+    process.env.ENABLE_CUSTOM_LORA_PROD === 'true' &&
+    Boolean(process.env.CUSTOM_LORA_API_URL?.trim());
   return hasCloudflare || hasHf || hasPollinationsKey || hasGeminiImage || hasCustomLoraApi;
 }
 
@@ -1202,8 +1205,12 @@ export async function generateAiEditorialImage(input: {
     /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/.test(
       normZoneTitle
     );
+  // Bloque 2.1: desconectada de producción por defecto; solo se activa con ENABLE_CUSTOM_LORA_PROD=true.
   const canUseCustomLora =
-    Boolean(process.env.CUSTOM_LORA_API_URL?.trim()) && isCuencaStory && genre !== 'conceptual_press';
+    process.env.ENABLE_CUSTOM_LORA_PROD === 'true' &&
+    Boolean(process.env.CUSTOM_LORA_API_URL?.trim()) &&
+    isCuencaStory &&
+    genre !== 'conceptual_press';
   const moeRoute =
     isCuencaStory && genre !== 'conceptual_press'
       ? routeCuencaVisualExperts({
