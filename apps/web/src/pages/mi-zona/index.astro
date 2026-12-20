@@ -1,0 +1,483 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CUENCA_SECTORS } from '../../lib/cuencaGeo';
+import { buildMiZonaPayload, MI_ZONA_OTHER } from '../../lib/miZona';
+
+const articles = (await getCollection('news')).map((e) => e.data);
+const payload = buildMiZonaPayload(articles);
+const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+const zones = CUENCA_SECTORS.filter((z) => z !== MI_ZONA_OTHER);
+
+const ICON = {
+  vias: 'M4 20h16 M8 20l3-15h2l3 15 M9.4 13h5.2',
+  servicios: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+  seguridad: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z',
+  pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  lock: 'M7 11V7a5 5 0 0 1 10 0v4 M5 11h14v10H5z',
+  check: 'M20 6 9 17l-5-5',
+};
+const TODAY_ROWS = [
+  { id: 'vias', label: 'Vías', color: '#b45309' },
+  { id: 'servicios', label: 'Agua y luz', color: '#2563eb' },
+  { id: 'seguridad', label: 'Seguridad', color: '#dc2626' },
+] as const;
+---
+
+<BaseLayout
+  title="Mi zona: lo que pasa hoy en tu barrio de Cuenca — Cholofino"
+  description="Elige tu barrio de Cuenca y mira en un minuto lo que te afecta hoy: vías, agua y luz, seguridad y los reportes de tus vecinos."
+  canonicalPath="/mi-zona/"
+  activeCategory="mi-zona"
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Mi zona', path: '/mi-zona/' },
+  ]}
+>
+  <style is:global>
+    .mz-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; padding: 2px 16px 6px; margin: 0 -16px; scrollbar-width: none; }
+    .mz-track::-webkit-scrollbar { display: none; }
+    .mz-story { flex: 0 0 82%; max-width: 340px; scroll-snap-align: start; }
+    .mz-skel { height: 10px; border-radius: 999px; background: var(--border); }
+    @media (prefers-reduced-motion: no-preference) {
+      .mz-pop { animation: mzPop .45s cubic-bezier(.2,.8,.2,1) both; }
+    }
+    @keyframes mzPop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+  </style>
+
+  <script type="application/json" id="miZonaData" set:html={safeJson} />
+
+  <div class="mx-auto max-w-xl px-4 pt-5 pb-28 md:pb-12">
+    <!-- ============ ELEGIR ZONA (primera vez o "Cambiar") ============ -->
+    <section id="mzPicker" class="hidden" aria-labelledby="mzPickerTitle">
+      <p class="kicker">Mi zona</p>
+      <h1 id="mzPickerTitle" class="font-editorial mt-1 text-[28px] font-semibold leading-tight text-[var(--ink)]">¿Cuál es tu zona de Cuenca?</h1>
+      <p class="mt-1.5 text-[15px] leading-snug text-[var(--ink-soft)]">Te mostramos solo lo que te afecta, en un minuto. Se guarda en este teléfono.</p>
+
+      <button
+        type="button"
+        id="mzGpsBtn"
+        class="mt-4 flex w-full min-h-[50px] items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-4 text-[15px] font-semibold text-[var(--surface)] active:scale-[0.98] transition"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.pin} /></svg>
+        Usar mi ubicación
+      </button>
+      <p id="mzGpsHint" class="mt-1.5 text-center text-[12px] text-[var(--muted)]">Solo la usamos para elegir tu zona; no guardamos tu ubicación.</p>
+
+      <p class="mt-5 text-[13px] font-semibold text-[var(--muted)]">O elige de la lista</p>
+      <div class="mt-2 grid grid-cols-2 gap-2" role="list">
+        {zones.map((z) => (
+          <button
+            type="button"
+            data-zone={z}
+            role="listitem"
+            class="min-h-[48px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-[14px] font-semibold leading-tight text-[var(--ink)] hover:border-[var(--ink)] active:scale-[0.98] transition"
+          >
+            {z}
+          </button>
+        ))}
+        <button
+          type="button"
+          data-zone={MI_ZONA_OTHER}
+          class="col-span-2 min-h-[44px] rounded-xl border border-dashed border-[var(--border-strong)] px-3 text-[14px] font-semibold text-[var(--ink-soft)]"
+        >
+          Otro sector de Cuenca
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ PARTE DIARIO DE LA ZONA ============ -->
+    <section id="mzMain" class="hidden" aria-live="polite">
+      <div class="flex items-end justify-between gap-3">
+        <div class="min-w-0">
+          <p class="kicker" id="mzDate">Mi zona</p>
+          <h1 class="font-editorial mt-0.5 text-[30px] font-semibold leading-tight text-[var(--ink)]" id="mzZoneName">Tu zona</h1>
+        </div>
+        <button type="button" id="mzChangeBtn" class="shrink-0 rounded-full border border-[var(--border-strong)] px-3.5 py-2 text-[13px] font-semibold text-[var(--ink)]">Cambiar</button>
+      </div>
+      <p id="mzSyncNote" class="mt-1 text-[12px] text-[var(--muted)]">Guardada en este teléfono.</p>
+
+      <!-- Tu zona hoy -->
+      <div class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[15px] font-semibold text-[var(--ink)]">Tu zona hoy</h2>
+          <span class="text-[12px] text-[var(--muted)]">últimas 48 h</span>
+        </div>
+        <ul class="mt-2 divide-y divide-[var(--border)]">
+          {TODAY_ROWS.map((row) => (
+            <li class="flex items-start gap-3 py-3">
+              <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={`background:${row.color}1a;color:${row.color}`}>
+                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON[row.id]} /></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-semibold" style={`color:${row.color}`}>{row.label}</p>
+                <div data-today={row.id} class="text-[14px] leading-snug text-[var(--ink)]">
+                  <span class="mz-skel block w-3/4 mt-1.5"></span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Historias de la zona -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[15px] font-semibold text-[var(--ink)]">Lo último en tu zona</h2>
+          <span id="mzStoryCount" class="text-[12px] text-[var(--muted)]"></span>
+        </div>
+        <div id="mzStories" class="mz-track mt-2" tabindex="0" aria-label="Historias de tu zona"></div>
+        <div id="mzDots" class="mt-2 flex justify-center gap-1.5" aria-hidden="true"></div>
+      </div>
+
+      <!-- Vecinos: premio por entrar -->
+      <div id="mzVecinos" class="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+        <!-- Sin sesión -->
+        <div id="mzVecinosLocked" class="p-4">
+          <div class="relative" aria-hidden="true">
+            <div class="space-y-2.5 blur-[3px] select-none">
+              <div class="flex items-center gap-3 rounded-xl bg-[var(--surface-alt)] p-3"><span class="h-8 w-8 rounded-full bg-amber-500/60"></span><div class="flex-1 space-y-1.5"><span class="mz-skel block w-2/3"></span><span class="mz-skel block w-1/3"></span></div></div>
+              <div class="flex items-center gap-3 rounded-xl bg-[var(--surface-alt)] p-3"><span class="h-8 w-8 rounded-full bg-blue-500/60"></span><div class="flex-1 space-y-1.5"><span class="mz-skel block w-1/2"></span><span class="mz-skel block w-1/4"></span></div></div>
+            </div>
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--surface)] shadow-lg">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICON.lock} /></svg>
+              </span>
+            </span>
+          </div>
+          <h2 class="font-editorial mt-4 text-[22px] font-semibold leading-tight text-[var(--ink)]">
+            Mira lo que reportan tus vecinos en <span data-zone-name>tu zona</span>
+          </h2>
+          <ul class="mt-2.5 space-y-1.5 text-[14px] leading-snug text-[var(--ink-soft)]">
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.check} /></svg><span>Reportes con foto y punto en el mapa, revisados antes de publicarse</span></li>
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.check} /></svg><span>Tu zona guardada en tu cuenta, en cualquier teléfono</span></li>
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICON.check} /></svg><span>Gratis, sin pedir teléfono ni cédula</span></li>
+          </ul>
+          <button
+            type="button"
+            id="mzLoginBtn"
+            data-track-event="citizen_report_click"
+            data-track-label="mi_zona_login"
+            class="mt-4 flex w-full min-h-[50px] items-center justify-center rounded-full bg-[var(--accent)] px-4 text-[15px] font-semibold text-white hover:bg-[var(--accent-hover)] active:scale-[0.98] transition"
+          >
+            Entrar gratis
+          </button>
+          <p class="mt-2 text-center text-[12px] text-[var(--muted)]">Con Google o tu correo. Vuelves aquí al terminar.</p>
+        </div>
+
+        <!-- Con sesión -->
+        <div id="mzVecinosLive" class="hidden p-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-[15px] font-semibold text-[var(--ink)]">Reportes de vecinos · <span data-zone-name>tu zona</span></h2>
+            <span class="text-[12px] text-[var(--muted)]">7 días</span>
+          </div>
+          <ul id="mzVecinosList" class="mt-2 divide-y divide-[var(--border)]"></ul>
+          <a
+            id="mzVecinosAll"
+            href="/denuncias/?mi-barrio=1"
+            class="mt-3 flex w-full min-h-[46px] items-center justify-center rounded-full border border-[var(--border-strong)] px-4 text-[14px] font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
+          >
+            Ver todos en Denuncias →
+          </a>
+        </div>
+      </div>
+
+      <!-- Puente a Denuncias -->
+      <a
+        href="/denuncias/"
+        data-track-event="citizen_report_click"
+        data-track-label="mi_zona_bridge"
+        class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[var(--ink)] p-4 text-[var(--surface)]"
+      >
+        <span class="min-w-0">
+          <span class="block text-[15px] font-semibold">¿Viste algo en <span data-zone-name>tu zona</span> que no está aquí?</span>
+          <span class="block text-[13px] opacity-75">Repórtalo con foto en 1 minuto.</span>
+        </span>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white text-[20px] leading-none" aria-hidden="true">+</span>
+      </a>
+
+      <p class="mt-5 text-[12px] leading-snug text-[var(--muted)]">
+        «Tu zona hoy» y las historias se arman con noticias verificadas de Cholofino que nombran tu barrio o vía. No reemplaza las alertas de ECU 911, ETAPA EP, EMOV EP o Centrosur. Mira toda la ciudad en <a href="/cuenca-hoy/" class="underline">Cuenca Hoy</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getSupabaseClient, isSupabaseConfigured } from '../../lib/supabaseClient';
+  import {
+    AUTH_NEXT_STORAGE_KEY,
+    MI_ZONA_STORAGE_KEY,
+    buildZoneBrief,
+    isValidZone,
+    nearestZone,
+    type MiZonaItem,
+    type MiZonaPayload,
+  } from '../../lib/miZona';
+
+  type Stored = { zone: string; lastVisit: number };
+  type Report = { id: string; category: string; title: string; parish_or_sector: string; confirmations_count: number; created_at: string };
+
+  const CAT_LABEL: Record<string, string> = { vias: 'Vías', servicios: 'Agua y luz', seguridad: 'Seguridad', clima: 'Clima', ciudad: 'Ciudad' };
+  const CAT_COLOR: Record<string, string> = { vias: '#b45309', servicios: '#2563eb', seguridad: '#dc2626', clima: '#0d9488', ciudad: '#6b665e' };
+
+  const payload = JSON.parse(document.getElementById('miZonaData')?.textContent || '{"items":[]}') as MiZonaPayload;
+  const pickerEl = document.getElementById('mzPicker');
+  const mainEl = document.getElementById('mzMain');
+  const supabase = isSupabaseConfigured ? getSupabaseClient() : null;
+  let accessToken = '';
+
+  const esc = (s: string) =>
+    String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function timeAgo(iso: string): string {
+    const h = (Date.now() - Date.parse(iso)) / 3600000;
+    if (!Number.isFinite(h)) return '';
+    if (h < 1) return 'hace minutos';
+    if (h < 24) return `hace ${Math.round(h)} h`;
+    const d = Math.round(h / 24);
+    return d === 1 ? 'ayer' : `hace ${d} días`;
+  }
+
+  function readStored(): Stored | null {
+    try {
+      const raw = JSON.parse(localStorage.getItem(MI_ZONA_STORAGE_KEY) || 'null') as Stored | null;
+      return raw && isValidZone(raw.zone) ? raw : null;
+    } catch {
+      return null;
+    }
+  }
+  function writeStored(st: Stored) {
+    try {
+      localStorage.setItem(MI_ZONA_STORAGE_KEY, JSON.stringify(st));
+    } catch {}
+  }
+
+  function showPicker() {
+    pickerEl?.classList.remove('hidden');
+    mainEl?.classList.add('hidden');
+    window.scrollTo({ top: 0 });
+  }
+
+  function storyCard(item: MiZonaItem, isNew: boolean, scope: 'zona' | 'ciudad'): string {
+    const color = CAT_COLOR[item.cat] || CAT_COLOR.ciudad;
+    return `<a href="/noticias/${encodeURIComponent(item.slug)}/" class="mz-story flex min-h-[170px] flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+      <span class="flex items-center gap-1.5 text-[12px] font-semibold">
+        <i class="inline-block h-2 w-2 rounded-full" style="background:${color}"></i>
+        <span style="color:${color}">${esc(CAT_LABEL[item.cat] || 'Ciudad')}</span>
+        <span class="font-normal text-[var(--muted)]">· ${timeAgo(item.publishedAt)}${scope === 'ciudad' ? ' · toda la ciudad' : ''}</span>
+        ${isNew ? '<span class="ml-auto rounded-full bg-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-white">Nuevo</span>' : ''}
+      </span>
+      <span class="mt-2 block text-[16px] font-semibold leading-snug text-[var(--ink)] line-clamp-4">${esc(item.title)}</span>
+      <span class="mt-3 text-[13px] font-semibold text-[var(--accent)]">Leer →</span>
+    </a>`;
+  }
+
+  function render(zone: string, prevVisit: number) {
+    pickerEl?.classList.add('hidden');
+    mainEl?.classList.remove('hidden');
+    document.querySelectorAll('[data-zone-name]').forEach((el) => (el.textContent = zone));
+    const nameEl = document.getElementById('mzZoneName');
+    if (nameEl) nameEl.textContent = zone;
+    const dateEl = document.getElementById('mzDate');
+    if (dateEl) {
+      dateEl.textContent = `Mi zona · ${new Date().toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Guayaquil' })}`;
+    }
+
+    const brief = buildZoneBrief(payload.items || [], zone, Date.now(), prevVisit);
+
+    (['vias', 'servicios', 'seguridad'] as const).forEach((cat) => {
+      const slot = document.querySelector(`[data-today="${cat}"]`);
+      if (!slot) return;
+      const it = brief.today[cat];
+      slot.innerHTML = it
+        ? `<a href="/noticias/${encodeURIComponent(it.slug)}/" class="font-semibold hover:text-[var(--accent)]">${esc(it.title)}</a> <span class="text-[12px] text-[var(--muted)]">· ${timeAgo(it.publishedAt)}</span>`
+        : `<span class="inline-flex items-center gap-1.5 text-[var(--ink-soft)]"><svg class="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin novedades publicadas</span>`;
+    });
+
+    const track = document.getElementById('mzStories');
+    const dots = document.getElementById('mzDots');
+    const countEl = document.getElementById('mzStoryCount');
+    if (track) {
+      const cards = [
+        ...brief.stories.map((i) => storyCard(i, prevVisit > 0 && Date.parse(i.publishedAt) > prevVisit, 'zona')),
+        ...brief.cityFill.map((i) => storyCard(i, false, 'ciudad')),
+      ];
+      const done = `<div class="mz-story flex min-h-[170px] flex-col items-center justify-center rounded-2xl bg-[var(--ink)] p-4 text-center text-[var(--surface)]" data-story-done>
+        <span class="mz-done-icon flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="mt-3 block text-[18px] font-semibold">Ya estás al día</span>
+        <span class="mt-1 block text-[13px] opacity-75">en ${esc(zone)}. Vuelve mañana: te marcamos lo nuevo.</span>
+      </div>`;
+      track.innerHTML = cards.join('') + done;
+      if (countEl) {
+        countEl.textContent = brief.newSinceLastVisit > 0
+          ? `${brief.newSinceLastVisit} ${brief.newSinceLastVisit === 1 ? 'nueva' : 'nuevas'} desde tu última visita`
+          : brief.stories.length
+            ? `${brief.stories.length} en 7 días`
+            : 'Sin noticias de tu barrio esta semana';
+      }
+      const total = cards.length + 1;
+      if (dots) {
+        dots.innerHTML = Array.from({ length: total }, (_, i) => `<span data-dot="${i}" class="h-1.5 rounded-full transition-all ${i === 0 ? 'w-5 bg-[var(--ink)]' : 'w-1.5 bg-[var(--border-strong)]'}"></span>`).join('');
+      }
+      track.scrollTo({ left: 0 });
+      track.onscroll = () => {
+        const first = track.firstElementChild as HTMLElement | null;
+        const step = first ? first.offsetWidth + 12 : track.clientWidth;
+        const idx = Math.min(total - 1, Math.round(track.scrollLeft / step));
+        dots?.querySelectorAll<HTMLElement>('[data-dot]').forEach((d, i) => {
+          d.className = `h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-[var(--ink)]' : 'w-1.5 bg-[var(--border-strong)]'}`;
+        });
+        if (idx === total - 1 || track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
+          track.querySelector('.mz-done-icon')?.classList.add('mz-pop');
+        }
+      };
+    }
+
+    if (accessToken) loadVecinos(zone);
+  }
+
+  let cachedReports: Report[] | null = null;
+
+  /** Una sola consulta por visita: reportes aprobados recientes + perfil (zona guardada en la cuenta). */
+  async function fetchDenunciasOnce(): Promise<{ reports: Report[]; accountZone: string } | null> {
+    try {
+      const res = await fetch('/api/denuncias/?limit=40&offset=0&sort=recent', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (res.status === 401) {
+        accessToken = '';
+        return null;
+      }
+      const data = await res.json();
+      if (!data?.ok) return null;
+      cachedReports = (data.approvedReports || []) as Report[];
+      return { reports: cachedReports, accountZone: String(data?.profile?.neighborhood || '') };
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadVecinos(zone: string) {
+    const locked = document.getElementById('mzVecinosLocked');
+    const live = document.getElementById('mzVecinosLive');
+    const list = document.getElementById('mzVecinosList');
+    if (!accessToken) return;
+    locked?.classList.add('hidden');
+    live?.classList.remove('hidden');
+    if (list && !cachedReports) list.innerHTML = '<li class="py-3"><span class="mz-skel block w-2/3"></span></li>';
+    try {
+      if (!cachedReports) {
+        const got = await fetchDenunciasOnce();
+        if (!got) {
+          if (!accessToken) {
+            locked?.classList.remove('hidden');
+            live?.classList.add('hidden');
+          } else if (list) {
+            list.innerHTML = '<li class="py-3 text-[14px] text-[var(--ink-soft)]">No se pudieron cargar los reportes. Inténtalo en un momento.</li>';
+          }
+          return;
+        }
+      }
+      const weekAgo = Date.now() - 7 * 86400000;
+      const mine = (cachedReports || [])
+        .filter((r) => r.parish_or_sector === zone && Date.parse(r.created_at) >= weekAgo)
+        .slice(0, 3);
+      if (!list) return;
+      list.innerHTML = mine.length
+        ? mine
+            .map(
+              (r) => `<li class="py-3">
+                <a href="/denuncias/?mi-barrio=1" class="block">
+                  <span class="block text-[14px] font-semibold leading-snug text-[var(--ink)]">${esc(r.title)}</span>
+                  <span class="mt-0.5 block text-[12px] text-[var(--muted)]">${timeAgo(r.created_at)} · Yo también lo vi · ${Number(r.confirmations_count || 0)}</span>
+                </a>
+              </li>`
+            )
+            .join('')
+        : `<li class="py-3 text-[14px] text-[var(--ink-soft)]">Aún no hay reportes de vecinos en ${esc(zone)} esta semana. <a href="/denuncias/" class="font-semibold text-[var(--accent)]">Sé el primero →</a></li>`;
+    } catch {
+      if (list) list.innerHTML = '<li class="py-3 text-[14px] text-[var(--ink-soft)]">Sin conexión. Inténtalo de nuevo en un momento.</li>';
+    }
+  }
+
+  async function syncZoneToAccount(zone: string) {
+    if (!accessToken) return;
+    try {
+      const res = await fetch('/api/denuncias/?action=set_neighborhood', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ neighborhood: zone }),
+      });
+      const json = await res.json();
+      const note = document.getElementById('mzSyncNote');
+      if (note && json?.ok) note.textContent = 'Guardada en tu cuenta ✓';
+    } catch {}
+  }
+
+  function chooseZone(zone: string) {
+    if (!isValidZone(zone)) return;
+    const prev = readStored();
+    writeStored({ zone, lastVisit: Date.now() });
+    render(zone, prev?.lastVisit || 0);
+    syncZoneToAccount(zone);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-zone]').forEach((btn) => {
+    btn.addEventListener('click', () => chooseZone(btn.dataset.zone || ''));
+  });
+  document.getElementById('mzChangeBtn')?.addEventListener('click', showPicker);
+  document.getElementById('mzGpsBtn')?.addEventListener('click', () => {
+    const hint = document.getElementById('mzGpsHint');
+    if (!navigator.geolocation) {
+      if (hint) hint.textContent = 'Tu navegador no permite ubicación: elige tu zona de la lista.';
+      return;
+    }
+    if (hint) hint.textContent = 'Buscando tu zona…';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => chooseZone(nearestZone(pos.coords.latitude, pos.coords.longitude)),
+      () => {
+        if (hint) hint.textContent = 'No diste permiso de ubicación: elige tu zona de la lista.';
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+    );
+  });
+  document.getElementById('mzLoginBtn')?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(AUTH_NEXT_STORAGE_KEY, JSON.stringify({ path: '/mi-zona/', t: Date.now() }));
+    } catch {}
+    window.location.href = '/denuncias/?desde=mi-zona';
+  });
+
+  // Arranque: zona local → se pinta al instante; si hay sesión, la zona de la cuenta manda.
+  const stored = readStored();
+  if (stored) {
+    writeStored({ zone: stored.zone, lastVisit: Date.now() });
+    render(stored.zone, stored.lastVisit || 0);
+  } else {
+    showPicker();
+  }
+
+  supabase?.auth.getSession().then(async ({ data }) => {
+    const session = data.session;
+    if (!session) return;
+    accessToken = session.access_token;
+    const note = document.getElementById('mzSyncNote');
+    const got = await fetchDenunciasOnce();
+    if (!got) return;
+    const accountZone = got.accountZone;
+    const current = readStored();
+    if (accountZone && isValidZone(accountZone)) {
+      if (!current || current.zone !== accountZone) {
+        writeStored({ zone: accountZone, lastVisit: current?.lastVisit || Date.now() });
+        render(accountZone, current?.lastVisit || 0);
+      } else {
+        loadVecinos(current.zone);
+      }
+      if (note) note.textContent = 'Guardada en tu cuenta ✓';
+    } else if (current) {
+      loadVecinos(current.zone);
+      syncZoneToAccount(current.zone);
+    }
+  });
+</script>
