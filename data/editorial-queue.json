@@ -1,55 +1,208 @@
 {
-  "updatedAt": "2026-12-20T03:51:39.288Z",
+  "updatedAt": "2026-12-20T04:54:30.200Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Asamblea Nacional debatirá reformas al Código Monetario y proyecto para la prevención de la obesidad, este lunes",
-        "link": "https://eluniverso.com/politica/asamblea-nacional/asamblea-nacional-debatira-reformas-codigo-monetario-proyecto-prevencion-obesidad-lunes-nota/",
-        "publishedAt": "2026-12-20T01:38:27.000Z",
-        "rawSummary": "Este lunes, el legislativo tendrá dos sesiones en las que conocerá tres informes para segundo debate de proyectos de ley.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/BmX3iHC9QwGgCs2If7AZeBiL8Z0=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/WEC4DAQCLVHPVGTTYEP4MCXBPM.jpg"
+        "defaultZone": "Azuay",
+        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
+        "publishedAt": "2026-12-20T04:54:19.374Z",
+        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
       },
-      "queuedAt": "2026-12-20T03:51:38.598Z",
-      "localScore": 0
+      "queuedAt": "2026-12-20T04:54:29.973Z",
+      "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Inamhi pronostica lluvias en Ecuador para la noche del 19 y madrugada del 20 de diciembre",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/inamhi-pronostica-lluvias-para-noche-del-19-y-madrugada-20-diciembre/",
-        "publishedAt": "2026-12-19T22:27:11.000Z",
-        "rawSummary": "El Inamhi pronostica lluvias de distinta intensidad en Ecuador durante la noche del 19 y la madrugada del 20 de diciembre. Quito tendrá precipitaciones leves en el sur y occidente",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Cuenca",
+        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
+        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
+        "publishedAt": "2026-12-20T04:54:14.839Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
       },
-      "queuedAt": "2026-12-20T03:51:38.888Z",
-      "localScore": 0
+      "queuedAt": "2026-12-20T04:54:29.517Z",
+      "localScore": 6
     },
     {
       "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "China, Israel y Alemania entregan ayuda humanitaria a Ecuador para enfrentar los estragos de El Niño",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/19/china-israel-y-alemania-entregan-ayuda-humanitaria-a-ecuador-para-enfrentar-los-estragos-de-el-nino/",
-        "publishedAt": "2026-12-19T22:04:06.000Z",
-        "rawSummary": "La cooperación internacional no reembolsable incluye recursos económicos, kits alimenticios y financiamiento para alojamientos temporales.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/7V3EFLPZOFALLNSIMZ4ST7YOQA.jpg?auth=61a67f63136fc33bd247f1f619d204e02927774dc379626cdff7941043e9b32e&smart=true&width=1200&height=675"
+        "defaultZone": "Cuenca",
+        "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
+        "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
+        "publishedAt": "2026-12-20T04:54:14.839Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
       },
-      "queuedAt": "2026-12-20T03:51:38.991Z",
-      "localScore": 0
+      "queuedAt": "2026-12-20T04:54:30.013Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
+        "publishedAt": "2026-12-20T04:54:14.839Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
+      },
+      "queuedAt": "2026-12-20T04:54:30.095Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
+        "publishedAt": "2026-12-20T04:54:14.839Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
+      },
+      "queuedAt": "2026-12-20T04:54:30.174Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
+        "publishedAt": "2026-12-20T04:54:14.839Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
+      },
+      "queuedAt": "2026-12-20T04:54:30.200Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
+        "publishedAt": "2026-12-20T04:54:19.547Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
+      },
+      "queuedAt": "2026-12-20T04:54:29.601Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
+        "publishedAt": "2026-12-20T04:54:19.547Z",
+        "rawSummary": "Reportajes de 24 Horas",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
+      },
+      "queuedAt": "2026-12-20T04:54:29.694Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
+        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
+        "publishedAt": "2026-12-20T04:54:19.547Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
+      },
+      "queuedAt": "2026-12-20T04:54:29.775Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
+        "publishedAt": "2026-12-20T04:54:19.375Z",
+        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
+      },
+      "queuedAt": "2026-12-20T04:54:29.800Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
+        "publishedAt": "2026-12-20T04:54:19.375Z",
+        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+      },
+      "queuedAt": "2026-12-20T04:54:29.876Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Vecinos denuncian ruido excesivo en salón de eventos cerca del Supermaxi Estadio",
+        "link": "https://www.youtube.com/watch?v=hFaGM7DWBFs&t=2s",
+        "publishedAt": "2026-12-20T04:39:57+00:00",
+        "rawSummary": "Moradores del sector del Supermaxi Estadio denuncian que un salón de eventos mantiene música a alto volumen hasta altas horas de la madrugada durante tres días consecutivos. Los afectados señalan que la situación no se detiene y solicitan la intervención urgente de las autoridades. Lugares: Supermaxi Estadio, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:02] Señor es unción televisión por favor, dennos una mano. [00:06] Ya van tres días con este inconveniente con este [00:13] salón de eventos o no sé qué, [00:15] solo ahí pueden ver el ruido que es, [00:18] la señora no le interesa, no hay ninguna forma de [00:23] pararle. Les agradezco de antemano.",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-20T04:54:29.490Z",
+      "localScore": 4
     }
   ]
 }
