@@ -1,106 +1,21 @@
 {
-  "updatedAt": "2026-12-20T10:47:27.584Z",
+  "updatedAt": "2026-12-20T12:18:29.289Z",
   "items": [
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-20T10:46:59.393Z",
-        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:27.115Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
-        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-20T10:46:54.783Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
+        "title": "Fundación Amaru adquiere 500 hectáreas de páramos y bosques andinos en Molleturo",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/20/fundacion-amaru-adquiere-500-hectareas-de-paramos-y-bosques-andinos-en-molleturo/",
+        "publishedAt": "2026-12-20T10:00:00.000Z",
+        "rawSummary": "La Fundación Amaru adquirió 500 hectáreas de páramos y bosques andinos en la parroquia Molleturo, cantón Cuenca, para ampliar las áreas destinadas a la conservación de ecosistemas y biodiversidad. La operación se concretó con financiamiento de la organización estadounidense Natura International, informó la fundación el 19 de diciembre de 2026. Los terrenos son adyacentes a... La entrada Fundación Amaru adquiere 500 hectáreas de páramos y bosques andinos en Molleturo se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Fundacion-Amaru-adquiere-500-hectareas-de-paramos-y-bosques-andinos-en-Molleturo-Cuenca-3-1024x682.jpg"
       },
-      "queuedAt": "2026-12-20T10:47:26.890Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
-        "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
-        "publishedAt": "2026-12-20T10:46:54.783Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:27.392Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
-        "publishedAt": "2026-12-20T10:46:54.783Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:27.483Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
-        "publishedAt": "2026-12-20T10:46:54.783Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:27.508Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
-        "publishedAt": "2026-12-20T10:46:54.783Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:27.583Z",
+      "queuedAt": "2026-12-20T12:18:28.288Z",
       "localScore": 6
     },
     {
@@ -110,49 +25,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-20T10:46:59.675Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:26.917Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-20T10:46:59.675Z",
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
-      },
-      "queuedAt": "2026-12-20T10:47:26.997Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
-        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-20T10:46:59.675Z",
+        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
+        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
+        "publishedAt": "2026-12-20T11:58:19.690Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
       },
-      "queuedAt": "2026-12-20T10:47:27.088Z",
-      "localScore": 4
+      "queuedAt": "2026-12-20T12:18:28.377Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -161,15 +42,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-20T10:46:59.393Z",
-        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "title": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
+        "link": "https://www.extra.ec/noticia/justicia/mapa-empresarial-jennifer-calle-negocios-baldor-bermeo-otros-cuatro-procesados-159412.html",
+        "publishedAt": "2026-12-20T11:58:19.523Z",
+        "rawSummary": "Los negocios con Baldor Bermeo y el opaco mapa empresarial de Jennifer Calle",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/30/6a6bab4a6ce4d.jpeg"
       },
-      "queuedAt": "2026-12-20T10:47:27.194Z",
-      "localScore": 4
+      "queuedAt": "2026-12-20T12:18:28.403Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -178,15 +59,15 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-20T10:46:59.393Z",
-        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "title": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
+        "link": "https://www.extra.ec/noticia/provincias/hipotesis-maneja-policia-luego-hallazgo-seis-asesinados-oro-109761.html",
+        "publishedAt": "2026-12-20T11:58:19.523Z",
+        "rawSummary": "Las hipótesis que maneja la Policía luego del hallazgo de seis asesinados en El Oro",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/17/66c11ac8c8a71.jpeg"
       },
-      "queuedAt": "2026-12-20T10:47:27.221Z",
-      "localScore": 4
+      "queuedAt": "2026-12-20T12:18:28.479Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -195,15 +76,65 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
-        "link": "https://www.extra.ec/noticia/ecuador/lluvias-provocan-crecida-desbordamiento-rios-cuenca-170597.html",
-        "publishedAt": "2026-12-20T10:46:57.979Z",
-        "rawSummary": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
+        "title": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
+        "link": "https://www.extra.ec/noticia/ecuador/chicha-pase-nino-viajero-bendice-previo-gran-dia-170721.html",
+        "publishedAt": "2026-12-20T11:58:18.097Z",
+        "rawSummary": "La chicha para el Pase del Niño Viajero se bendice previo al gran día",
         "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/11/6b1c796f06bbb.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/13/6b1f18a711648.jpeg"
       },
-      "queuedAt": "2026-12-20T10:47:27.289Z",
-      "localScore": 4
+      "queuedAt": "2026-12-20T12:18:28.506Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Corte Constitucional falla a favor de tres privados de libertad que alegaron malos tratos de militares en 2024",
+        "link": "https://www.primicias.ec/seguridad/corte-constitucional-fallo-militares-ministerio-defensa-presos-carceles-137227/",
+        "publishedAt": "2026-12-20T11:58:15.024Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/16/6afb2d85b059c.jpeg"
+      },
+      "queuedAt": "2026-12-20T12:18:28.681Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Kapak Raymi: significado, rituales y sincretismo con la Navidad",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/20/kapak-raymi-cuenca-significado-sincretismo-navidad/",
+        "publishedAt": "2026-12-20T10:00:00.000Z",
+        "rawSummary": "El Kapak Raymi se celebra cada 21 de diciembre y es una de las cuatro fiestas ancestrales del calendario andino. Su cercanía con la Navidad dio lugar, en algunos territorios, a formas de sincretismo en las que las tradiciones indígenas y católicas se entrelazaron. Diego Pesántez, taita y arquitecto vinculado con la arquitectura natural y... La entrada Kapak Raymi: significado, rituales y sincretismo con la Navidad se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/ceremonia-del-Kapak-Raymi-en-El-Vado-Cuenca-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-20T12:18:28.782Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ecuador registra 74 fallecidos y más de 140.000 damnificados por las lluvias asociadas al Fenómeno de El Niño",
+        "link": "https://elnuevotiempo.com/ecuador-registra-74-fallecidos-y-mas-de-140-000-damnificados-por-las-lluvias-asociadas-al-fenomeno-de-el-nino/",
+        "publishedAt": "2026-12-20T00:02:41.000Z",
+        "rawSummary": "Ecuador enfrenta una de las emergencias climáticas más graves de los últimos meses. Las intensas precipitaciones asociadas al fenómeno de […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-20T12:18:28.892Z",
+      "localScore": 2
     }
   ]
 }

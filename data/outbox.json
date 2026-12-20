@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez/",
-    "mode": "photo",
-    "title": "Juicio por magnicidio de Villavicencio se suspende por recusación a juez",
-    "caption": "⚖️ El juicio por el magnicidio de Fernando Villavicencio quedó suspendido este 16 de diciembre. 🛑 La defensa de José Serrano recusó al juez Gandhy Cervantes alegando un conflicto de interés por un operativo de 2011. 📝 La familia de la víctima critica la maniobra para retrasar el proceso. ¿Crees que esta medida afecta la celeridad de la justicia en Ecuador?",
-    "tags": [
-      "juicio",
-      "fernando villavicencio",
-      "justicia",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "W Radio Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez-story.jpg",
-    "id": "2026-12-16-juicio-por-magnicidio-de-villavicencio-se-suspende-por-recusacion-a-juez",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-16T22:28:47.477Z",
-    "updatedAt": "2026-12-17T11:20:14.036Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje",
     "articleUrl": "https://cholofino.com/noticias/2026-12-16-mayancela-bomberos-rescatan-perrita-y-cachorro-atrapados-en-drenaje/",
     "mode": "photo",
@@ -1713,5 +1686,34 @@
     "createdAt": "2026-12-20T11:27:18.505Z",
     "updatedAt": "2026-12-20T11:28:13.508Z",
     "lastError": "cooldown-local-25.4m"
+  },
+  {
+    "slug": "2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca/",
+    "mode": "video",
+    "title": "Grace Youth Orchestra consolida la integración de menores migrantes en Cuenca mediante la música",
+    "caption": "🎭 28 niños y jóvenes migrantes de distintas nacionalidades integran la orquesta Grace Youth Orchestra en Cuenca. 🎻 El proyecto musical busca frenar el acoso escolar y facilitar la adaptación social a través del arte. 📈 La fundación proyecta alcanzar 50 estudiantes y conseguir sede propia para el próximo año. ¿De qué manera cree que el arte fortalece la integración social en la ciudad?",
+    "tags": [
+      "cuenca",
+      "migracion",
+      "orquesta",
+      "fundacion grace",
+      "cultura"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca-story.jpg",
+    "id": "2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-20T12:18:28.121Z",
+    "updatedAt": "2026-12-20T12:18:28.121Z"
   }
 ]
