@@ -1691,11 +1691,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc-story.jpg",
     "id": "2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-20T13:24:24.880Z",
-    "updatedAt": "2026-12-20T13:55:14.815Z",
-    "lastError": "cooldown-local-18.3m"
+    "updatedAt": "2026-12-20T14:10:23.375Z",
+    "lastError": "cooldown-local-18.3m",
+    "dispatchedAt": "2026-12-20T14:10:48.119Z",
+    "postId": "1527337885917728",
+    "videoUrl": "https://www.facebook.com/reel/1527337885917728/",
+    "commentId": "1527337885917728_2646940295781345"
   },
   {
     "slug": "2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc",

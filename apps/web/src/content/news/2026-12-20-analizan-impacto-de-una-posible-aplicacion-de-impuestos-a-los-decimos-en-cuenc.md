@@ -29,7 +29,10 @@ factBox:
 citizenImpact: Los ciudadanos deben estar atentos a los debates legislativos oficiales y revisar sus presupuestos familiares ante cualquier cambio normativo que afecte los ingresos adicionales anuales.
 youtubeVideoId: GxeW05lWH2c
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1527337885917728/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc.mp4
+videoPublished: true
+fbPostId: "1527337885917728"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc.mp3
 tags:
   - cuenca
