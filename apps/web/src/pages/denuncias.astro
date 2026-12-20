@@ -39,6 +39,10 @@ const CATEGORY_ICONS: Record<string, string> = {
       .cf-sheet-grip { display: none; }
     }
     .cf-sheet--guide { overflow: hidden; }
+    @media (min-width: 768px) { .cf-sheet--invite { width: min(460px, calc(100% - 48px)); } }
+    .cf-invite-bar { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 18px; background: rgba(20, 20, 20, 0.94); box-shadow: 0 10px 30px rgba(0,0,0,.25); transform: translateY(16px); opacity: 0; pointer-events: none; transition: transform .22s ease, opacity .22s ease; }
+    .cf-invite-bar.is-visible { transform: none; opacity: 1; pointer-events: auto; }
+    @media (min-width: 768px) { .cf-invite-bar { bottom: 20px; left: auto; right: 20px; width: 380px; } }
     @media (prefers-reduced-motion: no-preference) {
       .cf-dialog[open] .cf-sheet { animation: cfSheetUp .32s cubic-bezier(.2,.8,.2,1); }
       @media (min-width: 768px) { .cf-dialog[open] .cf-sheet { animation: cfPopIn .24s cubic-bezier(.2,.8,.2,1); } }
@@ -291,6 +295,7 @@ const CATEGORY_ICONS: Record<string, string> = {
             <button
               type="button"
               data-focus-login
+              data-invite="publicar"
               class="flex w-full items-center gap-3 text-left cursor-pointer"
             >
               <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
@@ -305,6 +310,7 @@ const CATEGORY_ICONS: Record<string, string> = {
                 <button
                   type="button"
                   data-focus-login
+                  data-invite="publicar"
                   class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--surface-alt)] px-3 py-1.5 hover:bg-[var(--border)] cursor-pointer"
                 >
                   <svg class="h-3.5 w-3.5" style={`color:${cat.color}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -319,7 +325,7 @@ const CATEGORY_ICONS: Record<string, string> = {
           <!-- Tira visual de categorías -->
           <div class="no-scrollbar flex gap-3 overflow-x-auto pb-1" aria-hidden="true">
             {REPORT_CATEGORIES.slice(0, 5).map((cat) => (
-              <button type="button" data-focus-login class="cf-story">
+              <button type="button" data-focus-login data-invite="ver" class="cf-story">
                 <span class="cf-story-ring" style={`--ring:${cat.color}`}>
                   <span class="cf-story-face text-white" style={`background:${cat.color}`}>
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -358,12 +364,35 @@ const CATEGORY_ICONS: Record<string, string> = {
                   />
                 </div>
                 <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-2.5 text-[13px] font-semibold text-[var(--muted)]">
-                  <button type="button" data-focus-login class="hover:text-[var(--accent)] cursor-pointer">Yo también lo vi · 18</button>
-                  <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Ver en el mapa</button>
-                  <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Compartir</button>
+                  <button type="button" data-focus-login data-invite="confirmar" class="hover:text-[var(--accent)] cursor-pointer">Yo también lo vi · 18</button>
+                  <button type="button" data-focus-login data-invite="mapa" class="hover:text-[var(--ink)] cursor-pointer">Ver en el mapa</button>
+                  <button type="button" data-focus-login data-invite="compartir" class="hover:text-[var(--ink)] cursor-pointer">Compartir</button>
                 </div>
               </div>
             </article>
+
+            <!-- Invitación dentro del muro: deja claro que esto es un ejemplo y qué gana al entrar -->
+            <div class="cf-invite-inline rounded-xl border border-dashed border-[var(--accent)]/45 bg-[var(--accent)]/[0.05] p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
+              <div class="flex items-start gap-3">
+                <span class="flex -space-x-2 shrink-0" aria-hidden="true">
+                  <span class="h-8 w-8 rounded-full border-2 border-[var(--surface)]" style="background:#D97706"></span>
+                  <span class="h-8 w-8 rounded-full border-2 border-[var(--surface)]" style="background:#2563EB"></span>
+                  <span class="h-8 w-8 rounded-full border-2 border-[var(--surface)]" style="background:#0D9488"></span>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-[15px] font-semibold leading-snug text-[var(--ink)]">Esto es solo un ejemplo</p>
+                  <p class="mt-0.5 text-[13px] leading-snug text-[var(--ink-soft)]">Entra para ver los reportes reales de hoy cerca de ti y avisar a tus vecinos.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-focus-login
+                data-invite="ver"
+                class="mt-3 w-full sm:mt-0 sm:w-auto shrink-0 inline-flex min-h-[42px] items-center justify-center rounded-full bg-[var(--accent)] px-5 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] cursor-pointer"
+              >
+                Entrar gratis
+              </button>
+            </div>
 
             <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
               <div class="flex items-start gap-3">
@@ -378,9 +407,9 @@ const CATEGORY_ICONS: Record<string, string> = {
                   <p class="mt-1.5 text-[15px] font-semibold text-[var(--ink)] leading-snug">Fuga de agua en la esquina desde la mañana</p>
                   <p class="mt-1 text-[13px] text-[var(--ink-soft)]">El agua corre por la vereda y ya hay un bache. Avisamos a ETAPA.</p>
                   <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-2.5 text-[13px] font-semibold text-[var(--muted)]">
-                    <button type="button" data-focus-login class="hover:text-[var(--accent)] cursor-pointer">Yo también lo vi · 12</button>
-                    <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Ver en el mapa</button>
-                    <button type="button" data-focus-login class="hover:text-[var(--ink)] cursor-pointer">Compartir</button>
+                    <button type="button" data-focus-login data-invite="confirmar" class="hover:text-[var(--accent)] cursor-pointer">Yo también lo vi · 12</button>
+                    <button type="button" data-focus-login data-invite="mapa" class="hover:text-[var(--ink)] cursor-pointer">Ver en el mapa</button>
+                    <button type="button" data-focus-login data-invite="compartir" class="hover:text-[var(--ink)] cursor-pointer">Compartir</button>
                   </div>
                 </div>
               </div>
@@ -392,13 +421,33 @@ const CATEGORY_ICONS: Record<string, string> = {
           </p>
         </div>
 
+        <!-- Barra de invitación en celular: aparece cuando la tarjeta de acceso ya quedó arriba -->
+        <div
+          id="loginInviteBar"
+          class="cf-invite-bar lg:hidden"
+          aria-hidden="true"
+        >
+          <div class="min-w-0">
+            <p class="truncate text-[14px] font-semibold text-white">Únete a tus vecinos de Cuenca</p>
+            <p class="truncate text-[12px] text-white/70">Gratis · sin teléfono ni cédula</p>
+          </div>
+          <button type="button" data-focus-login data-invite="ver" tabindex="-1" class="shrink-0 inline-flex min-h-[40px] items-center rounded-full bg-white px-4 text-[14px] font-semibold text-[#141414] cursor-pointer">
+            Entrar
+          </button>
+        </div>
+
         <!-- Tarjeta de Login limpia (primero en móvil para 0 fricción) -->
-        <div class="order-1 lg:order-2 lg:col-span-5 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-28">
+        <div id="denunciasLoginCard" class="order-1 lg:order-2 lg:col-span-5 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-28">
           <div class="flex items-center justify-between gap-2">
             <p class="kicker">Entra en un toque</p>
             <span class="text-[12px] text-[var(--muted)]">Gratis · Sin spam</span>
           </div>
           <h3 class="font-editorial mt-1 text-[24px] font-semibold leading-tight text-[var(--ink)]">Entra y mira lo que pasa en tu barrio</h3>
+          <ul class="mt-3 space-y-1.5 text-[14px] leading-snug text-[var(--ink-soft)]" aria-label="Qué puedes hacer al entrar">
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mira los <strong class="font-semibold text-[var(--ink)]">reportes reales de hoy</strong> en el mapa de tu barrio</span></li>
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Confirma con «Yo también lo vi» lo que pasó cerca de ti</span></li>
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Publica con foto: lo revisamos antes de que salga</span></li>
+          </ul>
 
           <!-- Aviso contextual cuando llegan desde un enlace compartido o invitación -->
           <div id="sharedEntryBanner" class="hidden mt-3.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/8 p-3 text-[13px] leading-snug text-[var(--ink)]">
@@ -1099,6 +1148,50 @@ const CATEGORY_ICONS: Record<string, string> = {
         </form>
       </div>
           <div id="composerMapSlot" class="cf-composer-map min-w-0"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- =========================================================
+         INVITACIÓN A ENTRAR (cuando alguien sin sesión toca una acción del muro)
+         ========================================================= -->
+    <dialog id="loginInviteDialog" class="cf-dialog" aria-labelledby="loginInviteTitle">
+      <div class="cf-sheet cf-sheet--invite">
+        <div class="cf-sheet-grip" aria-hidden="true"></div>
+        <div class="px-5 pb-5 pt-4 sm:px-7 sm:pb-7 sm:pt-6">
+          <div class="flex items-start justify-between gap-3">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)]" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <button type="button" data-invite-close class="rounded-full px-3 py-1.5 text-[13px] font-semibold text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">Ahora no</button>
+          </div>
+          <h2 id="loginInviteTitle" class="font-editorial mt-3 text-[24px] font-semibold leading-tight text-[var(--ink)]">Únete a tus vecinos en Denuncias Cuenca</h2>
+          <p id="loginInviteDesc" class="mt-1.5 text-[15px] leading-snug text-[var(--ink-soft)]">Entra en un toque para ver los reportes reales de hoy cerca de ti.</p>
+          <ul class="mt-4 space-y-2 text-[14px] leading-snug text-[var(--ink-soft)]">
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y sin pedir teléfono ni cédula</span></li>
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tu reporte se revisa antes de publicarse</span></li>
+            <li class="flex gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Solo para el cantón Cuenca</span></li>
+          </ul>
+          <button
+            type="button"
+            id="inviteGoogleBtn"
+            class="mt-5 w-full flex min-h-[50px] items-center justify-center gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-[15px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] active:scale-[0.98] transition-all cursor-pointer"
+          >
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+            </svg>
+            Continuar con Google
+          </button>
+          <button
+            type="button"
+            id="inviteEmailBtn"
+            class="mt-2.5 w-full min-h-[48px] rounded-full bg-[var(--accent)] px-4 text-[15px] font-semibold text-white hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-all cursor-pointer"
+          >
+            Entrar con mi correo
+          </button>
         </div>
       </div>
     </dialog>
@@ -2681,9 +2774,91 @@ const CATEGORY_ICONS: Record<string, string> = {
       setTimeout(() => g?.focus(), 350);
     }
 
-    document.querySelectorAll('[data-focus-login]').forEach((el) => {
-      el.addEventListener('click', focusLogin);
+    // ---------- Invitación a entrar (sin sesión) ----------
+    // Antes cada botón del muro de ejemplo solo hacía scroll a la tarjeta de acceso; ahora abre una
+    // ventana corta que explica qué gana al entrar según lo que tocó, con Google o correo a un toque.
+    const loginInviteDialog = document.getElementById('loginInviteDialog') as HTMLDialogElement | null;
+    const INVITE_COPY: Record<string, { title: string; desc: string }> = {
+      publicar: {
+        title: 'Entra para publicar tu reporte',
+        desc: 'Cuenta qué pasó, sube una foto y marca el punto en el mapa. Lo revisamos antes de publicarlo.',
+      },
+      confirmar: {
+        title: 'Entra para confirmar lo que viste',
+        desc: 'Tu «Yo también lo vi» ayuda a que los vecinos sepan qué reportes son reales.',
+      },
+      mapa: {
+        title: 'Entra para ver el mapa en vivo',
+        desc: 'Los reportes reales de hoy, con su punto exacto en Cuenca.',
+      },
+      compartir: {
+        title: 'Entra para compartir alertas reales',
+        desc: 'Comparte con tu familia y tus vecinos los reportes verificados de tu sector.',
+      },
+      ver: {
+        title: 'Únete a tus vecinos en Denuncias Cuenca',
+        desc: 'Entra en un toque para ver los reportes reales de hoy cerca de ti.',
+      },
+    };
+
+    function openLoginInvite(context: string) {
+      if (!loginInviteDialog || currentAccessToken) {
+        focusLogin();
+        return;
+      }
+      const copy = INVITE_COPY[context] || INVITE_COPY.ver;
+      const titleEl = document.getElementById('loginInviteTitle');
+      const descEl = document.getElementById('loginInviteDesc');
+      if (titleEl) titleEl.textContent = copy.title;
+      if (descEl) descEl.textContent = copy.desc;
+      if (!loginInviteDialog.open) loginInviteDialog.showModal();
+      document.body.style.overflow = 'hidden';
+      (document.getElementById('inviteGoogleBtn') as HTMLButtonElement | null)?.focus({ preventScroll: true });
+    }
+
+    loginInviteDialog?.addEventListener('close', () => {
+      document.body.style.overflow = '';
     });
+    loginInviteDialog?.addEventListener('click', (ev) => {
+      if (ev.target === loginInviteDialog) loginInviteDialog.close();
+    });
+    loginInviteDialog?.querySelectorAll('[data-invite-close]').forEach((el) => {
+      el.addEventListener('click', () => loginInviteDialog.close());
+    });
+    document.getElementById('inviteGoogleBtn')?.addEventListener('click', () => {
+      loginInviteDialog?.close();
+      const g = document.getElementById('googleSignInBtn') as HTMLButtonElement | null;
+      if (g && !g.disabled) g.click();
+      else focusLogin();
+    });
+    document.getElementById('inviteEmailBtn')?.addEventListener('click', () => {
+      loginInviteDialog?.close();
+      const cardEl = document.getElementById('denunciasLoginCard');
+      cardEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const emailEl = document.getElementById('magicEmail') as HTMLInputElement | null;
+      setTimeout(() => emailEl?.focus({ preventScroll: true }), 450);
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-focus-login]').forEach((el) => {
+      el.addEventListener('click', () => openLoginInvite(el.dataset.invite || 'ver'));
+    });
+
+    // Barra flotante (celular): visible solo cuando la tarjeta de acceso ya quedó arriba de la pantalla.
+    (() => {
+      const bar = document.getElementById('loginInviteBar');
+      const card = document.getElementById('denunciasLoginCard');
+      if (!bar || !card || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          bar.classList.toggle('is-visible', passed);
+          bar.setAttribute('aria-hidden', passed ? 'false' : 'true');
+          bar.querySelector('button')?.setAttribute('tabindex', passed ? '0' : '-1');
+        },
+        { threshold: 0 }
+      );
+      io.observe(card);
+    })();
 
     function openComposer(catId?: string | null) {
       if (!currentAccessToken || !composerDialog) {

@@ -24,7 +24,7 @@ export const CUENCA_HEATMAP_SECTORS: ReadonlyArray<CuencaHeatmapSectorDef> = [
     lng: -79.0045,
     radiusMeters: 950,
     patterns: [
-      /\b(centro historico|parque calderon|calle larga|calle bolivar|catedral|casco colonial|municipio|alcaldia|concejo cantonal|puente republicano)\b/,
+      /\b(centro historico|parque calderon|calle larga|calle bolivar|catedral|casco colonial|puente republicano)\b/,
     ],
   },
   {
@@ -57,7 +57,7 @@ export const CUENCA_HEATMAP_SECTORS: ReadonlyArray<CuencaHeatmapSectorDef> = [
     lat: -2.9052,
     lng: -79.0192,
     radiusMeters: 950,
-    patterns: [/\b(el batan|batan|remigio crespo|av\.?\s*loja|primero de mayo|1 de mayo)\b/],
+    patterns: [/\b(el batan|batan|remigio crespo|av\.?\s*loja|av(?:enida|\.)?\s*(?:primero|1) de mayo)\b/],
   },
   {
     id: 'monay',
@@ -65,7 +65,7 @@ export const CUENCA_HEATMAP_SECTORS: ReadonlyArray<CuencaHeatmapSectorDef> = [
     lat: -2.9068,
     lng: -78.9725,
     radiusMeters: 1200,
-    patterns: [/\b(monay|ciudadela del chofer|cdla\.?\s*del chofer|el vecino|tomebamba)\b/],
+    patterns: [/\b(monay|ciudadela del chofer|cdla\.?\s*del chofer|el vecino)\b/],
   },
   {
     id: 'ricaurte',
@@ -121,7 +121,7 @@ export const CUENCA_HEATMAP_SECTORS: ReadonlyArray<CuencaHeatmapSectorDef> = [
     lat: -2.815,
     lng: -79.225,
     radiusMeters: 2800,
-    patterns: [/\b(molleturo|cajas|el cajas|tamarindo|marianza|llaviuco)\b/],
+    patterns: [/\b(molleturo|el cajas|parque nacional cajas|via al cajas|tamarindo|marianza|llaviuco)\b/],
   },
   {
     id: 'via-giron-pasaje',
@@ -198,11 +198,57 @@ export interface CuencaHeatmapSectorSummary {
   }>;
 }
 
+/**
+ * Noticias de Cuenca/Azuay que no nombran un barrio o vía concreta (p. ej. "Municipio de Cuenca
+ * aprueba…"). Antes se sumaban al Centro Histórico e inflaban su "calor"; ahora se listan aparte
+ * como "Toda la ciudad" y NO pintan ningún círculo en el mapa.
+ */
+export interface CuencaHeatmapCitywideItem {
+  slug: string;
+  title: string;
+  heatCategory: HeatmapCategory;
+  publishedAt: string;
+  ageHours: number;
+}
+
 export interface CuencaHeatmapDataset {
   generatedAt: string;
   totalPoints: number;
   sectors: CuencaHeatmapSectorSummary[];
   points: CuencaHeatmapPoint[];
+  citywide: CuencaHeatmapCitywideItem[];
+}
+
+/** Coordenada genérica que devuelven los geocodificadores para "Cuenca" a secas (centro de la ciudad). */
+export const CUENCA_GENERIC_CENTROID = { lat: -2.8974072, lng: -79.0041726 } as const;
+
+/**
+ * Sector concreto para el mapa de calor: solo si el texto nombra el barrio/vía o si hay coordenadas
+ * reales (no el centroide genérico de "Cuenca"). Sin eso devuelve null y la nota va a "Toda la ciudad".
+ */
+export function resolveSpecificCuencaSector(
+  text: string,
+  lat?: number,
+  lng?: number
+): CuencaHeatmapSectorDef | null {
+  const norm = normalizeText(text);
+  for (const sector of CUENCA_HEATMAP_SECTORS) {
+    if (sector.patterns.some((re) => re.test(norm))) return sector;
+  }
+  if (typeof lat === 'number' && typeof lng === 'number' && isPointInsideCuenca(lat, lng)) {
+    if (haversineMeters({ lat, lng }, CUENCA_GENERIC_CENTROID) <= 150) return null;
+    let best: CuencaHeatmapSectorDef | null = null;
+    let minMeters = Infinity;
+    for (const sector of CUENCA_HEATMAP_SECTORS) {
+      const dist = haversineMeters({ lat, lng }, { lat: sector.lat, lng: sector.lng });
+      if (dist < minMeters) {
+        minMeters = dist;
+        best = sector;
+      }
+    }
+    return best;
+  }
+  return null;
 }
 
 function normalizeText(value: string): string {
@@ -310,6 +356,7 @@ export function buildCuencaHeatmapDataset(
 ): CuencaHeatmapDataset {
   const bucketMap = new Map<string, CuencaHeatmapPoint[]>();
   const points: CuencaHeatmapPoint[] = [];
+  const citywide: CuencaHeatmapCitywideItem[] = [];
 
   for (const article of articles) {
     const combinedText = `${article.title} ${article.summary || ''} ${article.locationLabel || ''} ${(article.tags || []).join(' ')} ${article.zone || ''}`;
@@ -317,7 +364,6 @@ export function buildCuencaHeatmapDataset(
     const sector = classifyCuencaSector(combinedText, article.mapLat, article.mapLon);
     if (!sector && !isLocalZone) continue;
 
-    const resolvedSector = sector || CUENCA_HEATMAP_SECTORS[0]!;
     const pubMs = Date.parse(article.publishedAt);
     const ageHours = Number.isFinite(pubMs)
       ? Math.max(0.1, Number(((nowMs - pubMs) / 3600000).toFixed(1)))
@@ -325,10 +371,25 @@ export function buildCuencaHeatmapDataset(
     if (ageHours > 720 && points.length >= 24) continue;
 
     const heatCategory = classifyCuencaHeatmapCategory(combinedText);
+    const specificSector = resolveSpecificCuencaSector(combinedText, article.mapLat, article.mapLon);
+    if (!specificSector) {
+      if (ageHours <= 720) {
+        citywide.push({
+          slug: article.slug,
+          title: article.title,
+          heatCategory,
+          publishedAt: article.publishedAt,
+          ageHours,
+        });
+      }
+      continue;
+    }
+    const resolvedSector = specificSector;
     const hasExactCoords =
       typeof article.mapLat === 'number' &&
       typeof article.mapLon === 'number' &&
-      isPointInsideCuenca(article.mapLat, article.mapLon);
+      isPointInsideCuenca(article.mapLat, article.mapLon) &&
+      haversineMeters({ lat: article.mapLat, lng: article.mapLon }, CUENCA_GENERIC_CENTROID) > 150;
 
     const { dLat, dLng } = hasExactCoords
       ? { dLat: 0, dLng: 0 }
@@ -409,5 +470,6 @@ export function buildCuencaHeatmapDataset(
     totalPoints: points.length,
     sectors,
     points: points.slice(0, 120),
+    citywide: citywide.sort((a, b) => a.ageHours - b.ageHours).slice(0, 60),
   };
 }

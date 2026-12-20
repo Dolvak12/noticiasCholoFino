@@ -8,68 +8,92 @@ interface Props {
 const { data } = Astro.props;
 const safeJson = JSON.stringify(data).replace(/</g, '\\u003c');
 const initialSector = data.sectors[0] || null;
+const citywideCount = (data.citywide || []).length;
 
+// Lenguaje simple para el semáforo (mismo cálculo de siempre: concentración + recencia).
+const LEVEL_LABEL: Record<string, string> = {
+  alto: 'Mucha actividad',
+  moderado: 'Actividad media',
+  bajo: 'Poca actividad',
+};
 const HEAT_BADGE_CLASS: Record<string, string> = {
-  alto: 'bg-red-500/15 text-red-500 border-red-500/35',
-  moderado: 'bg-amber-500/15 text-amber-500 border-amber-500/35',
-  bajo: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/35',
+  alto: 'bg-red-500/12 text-red-700 dark:text-red-300 border-red-500/35',
+  moderado: 'bg-amber-500/14 text-amber-800 dark:text-amber-300 border-amber-500/40',
+  bajo: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/35',
+};
+
+// Íconos de trazo (en vez de emojis) para que los filtros se lean igual en todos los teléfonos.
+const ICONS: Record<string, string> = {
+  all: 'M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z M9 3v15 M15 6v15',
+  hot: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3-1-5 0-8z',
+  vias: 'M4 20h16 M8 20l3-15h2l3 15 M9.4 13h5.2',
+  seguridad: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z',
+  servicios: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+  clima: 'M7 15a4 4 0 1 1 .9-7.9A5 5 0 0 1 17.5 9 3.5 3.5 0 0 1 17 16H7 M8 19l-1 2 M12 19l-1 2 M16 19l-1 2',
+  ciudad: 'M4 21V9l8-6 8 6v12 M9 21v-6h6v6',
+  pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
 };
 
 const CAT_PILLS = [
-  { id: 'all', label: 'Todo', icon: '🗺️' },
-  { id: 'hot', label: 'Zonas calientes', icon: '🔥' },
-  { id: 'vias', label: 'Vías', icon: '🚧' },
-  { id: 'seguridad', label: 'Seguridad', icon: '🚨' },
-  { id: 'servicios', label: 'Servicios', icon: '💧' },
-  { id: 'clima', label: 'Clima', icon: '🌧️' },
+  { id: 'all', label: 'Todo', color: 'currentColor' },
+  { id: 'hot', label: 'Solo zonas calientes', color: '#dc2626' },
+  { id: 'vias', label: 'Vías', color: '#d97706' },
+  { id: 'seguridad', label: 'Seguridad', color: '#dc2626' },
+  { id: 'servicios', label: 'Agua y luz', color: '#2563eb' },
+  { id: 'clima', label: 'Clima', color: '#0d9488' },
 ] as const;
 
 const WINDOW_PILLS = [
-  { hours: '48', label: '48h' },
+  { hours: '48', label: '48 h' },
   { hours: '168', label: '7 días' },
   { hours: '720', label: '30 días' },
 ] as const;
+
+const PILL_ON = 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]';
+const PILL_OFF =
+  'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)]';
 ---
 
 <section
   aria-label="Mapa de calor ciudadano de Cuenca"
-  class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm"
+  class="cf-heat mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm"
 >
   <script type="application/json" id="cuencaHeatmapData" set:html={safeJson} />
 
-  <!-- Cabecera móvil-first con estado en vivo y botón GPS -->
-  <div class="border-b border-[var(--border)] px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
-    <div class="min-w-0">
-      <div class="flex items-center gap-2">
-        <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
-        </span>
-        <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-500">
-          Radar térmico · Cuenca y Azuay
-        </span>
-      </div>
-      <h2 class="font-editorial mt-0.5 text-xl sm:text-2xl font-extrabold text-[var(--ink)]">
-        Mapa de calor de incidentes y alertas
-      </h2>
+  <!-- Cabecera: qué es y cómo se lee, en una sola mirada -->
+  <div class="px-4 pt-4 pb-3 sm:px-5 sm:pt-5">
+    <div class="flex items-center gap-2">
+      <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+      </span>
+      <span class="text-[12px] font-semibold text-[var(--accent)]">Radar térmico · Cuenca y Azuay</span>
     </div>
+    <h2 class="font-editorial mt-1 text-[22px] sm:text-[26px] font-semibold leading-tight text-[var(--ink)]">
+      ¿Dónde se concentran las alertas en Cuenca?
+    </h2>
+    <p class="mt-1 max-w-2xl text-[14px] leading-snug text-[var(--ink-soft)]">
+      Cada círculo es un barrio o una vía. <strong class="font-semibold text-[var(--ink)]">Más grande y más rojo = más noticias y alertas recientes</strong> en ese lugar. Toca uno para ver qué pasó.
+    </p>
+  </div>
 
-    <div class="flex items-center gap-2 shrink-0">
+  <!-- Controles: periodo + mi zona (fila 1), temas (fila 2) -->
+  <div class="border-y border-[var(--border)] bg-[var(--surface-alt)]/50 px-4 py-3 sm:px-5 space-y-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden sm:inline text-[12px] font-semibold text-[var(--muted)]">Periodo</span>
       <div
         id="heatmapWindowControl"
         role="group"
-        aria-label="Ventana de tiempo"
-        class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-0.5 text-xs font-bold"
+        aria-label="Periodo de tiempo"
+        class="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 text-[13px] font-semibold"
       >
         {WINDOW_PILLS.map((w) => (
           <button
             type="button"
             data-heat-window={w.hours}
             aria-pressed={w.hours === '720' ? 'true' : 'false'}
-            class={`min-h-[38px] rounded-lg px-3 py-1.5 transition-colors ${
-              w.hours === '720'
-                ? 'bg-[var(--ink)] text-[var(--surface)]'
-                : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
+            class={`cf-win min-h-[36px] rounded-full px-3 sm:px-3.5 transition-colors ${
+              w.hours === '720' ? 'bg-[var(--ink)] text-[var(--surface)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
             }`}
           >
             {w.label}
@@ -80,152 +104,140 @@ const WINDOW_PILLS = [
       <button
         type="button"
         id="heatmapMyZoneBtn"
-        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#b91c1c] px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-red-700 active:scale-95 transition"
+        class="ml-auto inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--accent)] bg-[var(--surface)] px-3 sm:px-3.5 text-[13px] font-semibold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white active:scale-95 transition"
       >
-        <span aria-hidden="true">📍</span>
-        <span>Mi zona</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONS.pin} /></svg>
+        <span><span class="hidden sm:inline">Ver </span>Mi zona</span>
       </button>
     </div>
-  </div>
 
-  <!-- Barra de filtros táctil horizontal (optimizada para pulgar en móvil) -->
-  <div class="border-b border-[var(--border)] bg-[var(--surface-alt)]/60 px-4 py-2.5 sm:px-5 flex items-center justify-between gap-3">
-    <div
-      id="heatmapCatBar"
-      role="group"
-      aria-label="Filtrar mapa de calor por tema"
-      class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5"
-    >
-      {CAT_PILLS.map((pill) => (
-        <button
-          type="button"
-          data-heat-cat={pill.id}
-          aria-pressed={pill.id === 'all' ? 'true' : 'false'}
-          class={`shrink-0 min-h-[38px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-            pill.id === 'all'
-              ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
-              : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
-          }`}
-        >
-          <span aria-hidden="true">{pill.icon}</span>
-          <span>{pill.label}</span>
-        </button>
-      ))}
+    <div class="flex items-center justify-between gap-3">
+      <div
+        id="heatmapCatBar"
+        role="group"
+        aria-label="Filtrar mapa de calor por tema"
+        class="cf-fade-x no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5"
+      >
+        {CAT_PILLS.map((pill) => (
+          <button
+            type="button"
+            data-heat-cat={pill.id}
+            aria-pressed={pill.id === 'all' ? 'true' : 'false'}
+            class={`cf-cat shrink-0 min-h-[36px] inline-flex items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition-colors ${
+              pill.id === 'all' ? PILL_ON : PILL_OFF
+            }`}
+          >
+            <svg class="h-4 w-4 shrink-0" style={pill.id === 'all' ? '' : `color:${pill.color}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONS[pill.id]} /></svg>
+            <span>{pill.label}</span>
+          </button>
+        ))}
+      </div>
+      <span id="heatmapCountStatus" class="hidden md:inline-block shrink-0 text-[12px] text-[var(--muted)]">
+        {data.totalPoints} noticias ubicadas
+      </span>
     </div>
-    <span id="heatmapCountStatus" class="hidden sm:inline-block shrink-0 text-xs font-semibold text-[var(--muted)]">
-      {data.totalPoints} señales geolocalizadas
-    </span>
   </div>
 
-  <!-- Contenido: Mapa térmico + hoja de detalle responsiva -->
+  <!-- Contenido: mapa + detalle -->
   <div class="grid lg:grid-cols-12">
     <div class="lg:col-span-7 min-w-0">
       <div class="relative">
         <div
           id="cuencaHeatmapCanvas"
-          class="h-[370px] sm:h-[450px] w-full bg-[var(--surface-alt)] z-10"
+          class="h-[380px] sm:h-[450px] w-full bg-[var(--surface-alt)] z-10"
           aria-label="Mapa térmico interactivo de Cuenca"
         ></div>
 
-        <!-- Leyenda compacta flotante abajo izquierda del mapa (sin pisar el strip de sectores) -->
-        <div class="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-2 rounded-xl border border-white/15 bg-[#141413]/85 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-          <span class="inline-flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-red-500"></i> Alto</span>
-          <span class="inline-flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-amber-400"></i> Medio</span>
-          <span class="inline-flex items-center gap-1"><i class="h-2.5 w-2.5 rounded-full bg-emerald-400"></i> Bajo</span>
+        <!-- Leyenda: explica círculos y puntos con palabras -->
+        <div class="pointer-events-none absolute top-2 right-2 lg:top-auto lg:right-auto lg:bottom-3 lg:left-3 z-20 rounded-xl bg-[#141414]/88 px-2.5 py-1.5 sm:px-3 sm:py-2 text-[11px] leading-tight text-white backdrop-blur-sm">
+          <p class="hidden lg:block font-semibold text-white/80">Actividad en el periodo</p>
+          <div class="lg:mt-1.5 flex items-center gap-2.5">
+            <span class="inline-flex items-center gap-1"><i class="h-3 w-3 rounded-full bg-red-500"></i> Mucha</span>
+            <span class="inline-flex items-center gap-1"><i class="h-3 w-3 rounded-full bg-amber-400"></i> Media</span>
+            <span class="inline-flex items-center gap-1"><i class="h-3 w-3 rounded-full bg-emerald-400"></i> Poca</span>
+            <span class="inline-flex items-center gap-1 border-l border-white/25 pl-2.5"><i class="h-2 w-2 rounded-full bg-white ring-2 ring-[#141414]"></i> 1 noticia</span>
+          </div>
+        </div>
+
+        <!-- Celular: botón para mover el mapa (así el dedo hace scroll de la página sin quedar atrapado) -->
+        <button
+          type="button"
+          id="heatmapDragToggle"
+          aria-pressed="false"
+          class="lg:hidden absolute left-2 bottom-[100px] z-20 inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 text-[12px] font-semibold text-[var(--ink)] shadow-md ring-1 ring-black/10"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3 M9 5l3-3 3 3 M15 19l-3 3-3-3 M19 9l3 3-3 3 M2 12h20 M12 2v20"/></svg>
+          <span id="heatmapDragLabel">Mover mapa</span>
+        </button>
+
+        <!-- Celular: resumen del sector elegido encima del mapa, sin tener que bajar -->
+        <div
+          id="heatmapMiniCard"
+          class="lg:hidden absolute inset-x-2 bottom-[26px] z-20 flex items-center justify-between gap-3 rounded-2xl bg-[var(--surface)] p-3 shadow-lg ring-1 ring-black/10"
+          aria-live="polite"
+        >
+          <div class="min-w-0">
+            <p id="heatmapMiniName" class="truncate text-[15px] font-semibold text-[var(--ink)]">{initialSector?.name || 'Cuenca'}</p>
+            <p id="heatmapMiniMeta" class="truncate text-[12px] text-[var(--ink-soft)]">
+              {initialSector ? `${initialSector.totalCount} noticias · ${LEVEL_LABEL[initialSector.heatLevel]}` : 'Toca un círculo del mapa'}
+            </p>
+          </div>
+          <button type="button" id="heatmapMiniBtn" class="shrink-0 inline-flex min-h-[40px] items-center rounded-full bg-[var(--ink)] px-3.5 text-[13px] font-semibold text-[var(--surface)]">
+            Ver noticias ↓
+          </button>
         </div>
       </div>
 
-      <!-- Strip horizontal deslizable con los sectores más calientes -->
-      <div class="border-t border-[var(--border)] bg-[var(--surface-alt)]/40 px-3 py-2.5 sm:px-4">
-        <p class="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
-          Zonas más activas · Toca una para acercar
+      <!-- Ranking de zonas -->
+      <div class="border-t border-[var(--border)] px-3 py-2.5 sm:px-4">
+        <p class="mb-1.5 text-[12px] font-semibold text-[var(--muted)]">
+          Zonas con más alertas · toca una para acercarte
         </p>
-        <div id="heatmapSectorStrip" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+        <div id="heatmapSectorStrip" class="cf-fade-x no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
           {data.sectors.slice(0, 10).map((sec, i) => (
             <button
               type="button"
               data-sector-pick={sec.id}
               aria-pressed={i === 0 ? 'true' : 'false'}
-              class={`shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
-                i === 0
-                  ? 'border-red-500/60 bg-red-500/12 text-[var(--ink)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)]'
+              class={`shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition ${
+                i === 0 ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--ink)]'
               }`}
             >
-              <span
-                class={`h-2 w-2 rounded-full ${
-                  sec.heatLevel === 'alto'
-                    ? 'bg-red-500'
-                    : sec.heatLevel === 'moderado'
-                      ? 'bg-amber-500'
-                      : 'bg-emerald-500'
-                }`}
-              />
+              <span class={`h-2.5 w-2.5 rounded-full ${sec.heatLevel === 'alto' ? 'bg-red-500' : sec.heatLevel === 'moderado' ? 'bg-amber-500' : 'bg-emerald-500'}`} />
               <span>{sec.name}</span>
-              <span class="rounded-md bg-[var(--surface-alt)] px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--muted)]">
-                {sec.totalCount}
-              </span>
+              <span class="text-[12px] opacity-70">{sec.totalCount}</span>
             </button>
           ))}
         </div>
       </div>
     </div>
 
-    <!-- Panel / Bottom-sheet de detalle por sector -->
+    <!-- Panel de detalle del sector -->
     <aside class="lg:col-span-5 min-w-0 border-t lg:border-t-0 lg:border-l border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-4">
-      <div id="heatmapSectorDetail" class="space-y-3.5">
+      <div id="heatmapSectorDetail" class="space-y-3" aria-live="polite">
         {initialSector ? (
           <>
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                  Sector seleccionado
-                </p>
-                <h3 class="font-editorial text-xl font-extrabold text-[var(--ink)]">
-                  {initialSector.name}
-                </h3>
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-[12px] font-semibold text-[var(--muted)]">Sector seleccionado</p>
+                <h3 class="font-editorial text-[21px] font-semibold leading-tight text-[var(--ink)]">{initialSector.name}</h3>
               </div>
-              <span class={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold uppercase ${HEAT_BADGE_CLASS[initialSector.heatLevel]}`}>
-                Calor {initialSector.heatLevel} · {initialSector.totalCount}
+              <span class={`shrink-0 rounded-full border px-2.5 py-1 text-[12px] font-semibold ${HEAT_BADGE_CLASS[initialSector.heatLevel]}`}>
+                {LEVEL_LABEL[initialSector.heatLevel]}
               </span>
             </div>
-
-            <div class="grid grid-cols-4 gap-2 text-center">
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.vias}</div>
-                <div class="text-[10px] font-bold text-[var(--muted)]">Vías</div>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.seguridad}</div>
-                <div class="text-[10px] font-bold text-[var(--muted)]">Seguridad</div>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.servicios}</div>
-                <div class="text-[10px] font-bold text-[var(--muted)]">Servicios</div>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-                <div class="text-sm font-extrabold text-[var(--ink)]">{initialSector.countsByCategory.clima}</div>
-                <div class="text-[10px] font-bold text-[var(--muted)]">Clima</div>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">
-                Reportes recientes en este punto
-              </p>
-              <ul class="space-y-2">
-                {initialSector.latestArticles.slice(0, 4).map((art) => (
-                  <li>
-                    <a
-                      href={`/noticias/${art.slug}/`}
-                      class="block rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/70 px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors line-clamp-2"
-                    >
-                      {art.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p class="text-[14px] text-[var(--ink-soft)]">
+              <strong class="text-[var(--ink)]">{initialSector.totalCount} noticias y alertas</strong> en los últimos 30 días.
+            </p>
+            <ul class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {initialSector.latestArticles.slice(0, 4).map((art) => (
+                <li>
+                  <a href={`/noticias/${art.slug}/`} class="block py-2.5 text-[14px] font-medium leading-snug text-[var(--ink)] hover:text-[var(--accent)]">
+                    {art.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </>
         ) : (
           <p class="text-sm text-[var(--ink-soft)]">
@@ -234,37 +246,48 @@ const WINDOW_PILLS = [
         )}
       </div>
 
-      <div class="border-t border-[var(--border)] pt-3.5 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="heatmapGpsHint" class="text-[11px] text-[var(--muted)]">
-            Basado en cobertura verificada de Cuenca y Azuay.
-          </span>
-          <a
-            id="heatmapSectorCta"
+      <div class="space-y-2.5">
+        <a
+          id="heatmapSectorCta"
           href={initialSector?.topDenunciaHref || '/denuncias/'}
           data-track-event="citizen_report_click"
           data-track-label="cuenca_heatmap_cta"
-          class="inline-flex min-h-[40px] items-center justify-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-extrabold text-white hover:opacity-90 transition"
+          class="flex min-h-[46px] w-full items-center justify-center rounded-full bg-[var(--accent)] px-4 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] transition"
         >
           Reportar en este sector →
         </a>
-        </div>
-        <details class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/70 px-3 py-1.5 text-[11px] text-[var(--ink-soft)]">
-          <summary class="flex min-h-[36px] cursor-pointer items-center font-bold text-[var(--ink)] select-none">
+        <p id="heatmapGpsHint" class="text-center text-[12px] text-[var(--muted)]">
+          Basado en cobertura verificada de Cuenca y Azuay.
+        </p>
+        <details class="rounded-xl border border-[var(--border)] px-3 py-1 text-[12px] text-[var(--ink-soft)]">
+          <summary class="flex min-h-[36px] cursor-pointer items-center font-semibold text-[var(--ink)] select-none">
             Metodología del semáforo (alto / moderado / bajo)
           </summary>
-          <p class="mt-1.5 leading-relaxed">
-            Los colores reflejan únicamente la <strong>concentración y recencia</strong> de noticias y alertas verificadas publicadas por Cholofino dentro de la ventana elegida (48h, 7 o 30 días): <strong class="text-red-500">rojo</strong> (mayor acumulación reciente), <strong class="text-amber-500">ámbar</strong> (actividad moderada) y <strong class="text-emerald-500">verde</strong> (pocos reportes en el periodo). <strong>No</strong> constituye un índice delictivo oficial ni reemplaza las alertas de ECU 911, ETAPA EP, EMOV EP o Centrosur.
+          <p class="mt-1 pb-2 leading-relaxed">
+            Los colores reflejan únicamente la <strong>concentración y recencia</strong> de noticias y alertas verificadas publicadas por Cholofino dentro de la ventana elegida (48h, 7 o 30 días): <strong class="text-red-600">rojo</strong> (mayor acumulación reciente), <strong class="text-amber-600">ámbar</strong> (actividad moderada) y <strong class="text-emerald-600">verde</strong> (pocos reportes en el periodo). Cada noticia suma 3 puntos si tiene menos de 48 h, 2 si tiene menos de 7 días y 1 si es más antigua; 8 puntos o más es rojo y 4 o más es ámbar. Solo cuentan las notas que nombran un barrio, parroquia o vía (o traen coordenadas reales); las noticias generales de la ciudad se listan aparte en «Toda la ciudad» y no pintan el mapa. <strong>No</strong> constituye un índice delictivo oficial ni reemplaza las alertas de ECU 911, ETAPA EP, EMOV EP o Centrosur.
           </p>
         </details>
       </div>
     </aside>
   </div>
+  {citywideCount > 0 && (
+    <p class="border-t border-[var(--border)] px-4 py-2.5 text-[12px] text-[var(--muted)] sm:px-5">
+      Además hay {citywideCount} noticias de Cuenca sin barrio específico: búscalas en «Toda la ciudad», al final de la lista de zonas.
+    </p>
+  )}
 </section>
 
 <style>
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* Pista visual de que la fila sigue hacia la derecha (celular) */
+  @media (max-width: 1023px) {
+    .cf-fade-x {
+      -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+      mask-image: linear-gradient(to right, #000 82%, transparent);
+      padding-right: 32px;
+    }
+  }
 
   #cuencaHeatmapCanvas :global(.leaflet-container),
   #cuencaHeatmapCanvas.leaflet-container {
@@ -278,15 +301,32 @@ const WINDOW_PILLS = [
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
+    min-width: 34px;
     height: 34px;
+    padding: 0 6px;
     border-radius: 9999px;
-    font-weight: 800;
-    font-size: 12px;
+    font-weight: 700;
+    font-size: 13px;
     color: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    border: 2px solid #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
     cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  #cuencaHeatmapCanvas :global(.cf-heat-badge.is-selected) {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 4px rgba(20, 20, 20, 0.85), 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  #cuencaHeatmapCanvas :global(.cf-heat-label) {
+    margin-top: 4px;
+    white-space: nowrap;
+    border-radius: 9999px;
+    background: rgba(20, 20, 20, 0.85);
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
   }
 </style>
 
@@ -294,11 +334,13 @@ const WINDOW_PILLS = [
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
 
+  type HeatCat = 'vias' | 'seguridad' | 'servicios' | 'clima' | 'ciudad';
+
   interface HeatPoint {
     slug: string;
     title: string;
     categoryLabel: string;
-    heatCategory: 'vias' | 'seguridad' | 'servicios' | 'clima' | 'ciudad';
+    heatCategory: HeatCat;
     sectorId: string;
     sectorName: string;
     lat: number;
@@ -307,6 +349,14 @@ const WINDOW_PILLS = [
     ageHours: number;
     weight: number;
     denunciaHref: string;
+  }
+
+  interface HeatArticle {
+    slug: string;
+    title: string;
+    heatCategory: string;
+    publishedAt: string;
+    ageHours: number;
   }
 
   interface HeatSector {
@@ -318,33 +368,80 @@ const WINDOW_PILLS = [
     totalCount: number;
     heatScore: number;
     heatLevel: 'alto' | 'moderado' | 'bajo';
-    countsByCategory: Record<'vias' | 'seguridad' | 'servicios' | 'clima' | 'ciudad', number>;
+    countsByCategory: Record<HeatCat, number>;
     topDenunciaHref: string;
-    latestArticles: Array<{
-      slug: string;
-      title: string;
-      heatCategory: string;
-      publishedAt: string;
-      ageHours: number;
-    }>;
+    latestArticles: HeatArticle[];
   }
 
   interface HeatDataset {
     totalPoints: number;
     sectors: HeatSector[];
     points: HeatPoint[];
+    citywide?: Array<HeatArticle & { heatCategory: HeatCat }>;
   }
+
+  const CITYWIDE_ID = '__toda-la-ciudad';
+  const CAT_LABEL: Record<string, string> = {
+    vias: 'Vías',
+    seguridad: 'Seguridad',
+    servicios: 'Agua y luz',
+    clima: 'Clima',
+    ciudad: 'Ciudad',
+  };
+  const CAT_COLOR: Record<string, string> = {
+    vias: '#b45309',
+    seguridad: '#dc2626',
+    servicios: '#2563eb',
+    clima: '#0d9488',
+    ciudad: '#6b665e',
+  };
+  const LEVEL_LABEL = { alto: 'Mucha actividad', moderado: 'Actividad media', bajo: 'Poca actividad' } as const;
+  const LEVEL_BADGE = {
+    alto: 'bg-red-500/12 text-red-700 dark:text-red-300 border-red-500/35',
+    moderado: 'bg-amber-500/14 text-amber-800 dark:text-amber-300 border-amber-500/40',
+    bajo: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/35',
+  } as const;
+  const WINDOW_TEXT: Record<number, string> = { 48: 'las últimas 48 horas', 168: 'los últimos 7 días', 720: 'los últimos 30 días' };
+  const PILL_ON = 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]';
+  const PILL_OFF = 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)]';
 
   const rawScript = document.getElementById('cuencaHeatmapData');
   const mapEl = document.getElementById('cuencaHeatmapCanvas');
 
   if (rawScript && mapEl) {
     const dataset = JSON.parse(rawScript.textContent || '{}') as HeatDataset;
+    const isSmallTouch =
+      window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 1023px)').matches;
     const map = L.map(mapEl, {
       center: [-2.8974, -79.0045],
-      zoom: 13,
+      zoom: isSmallTouch ? 12 : 13,
       zoomControl: true,
       scrollWheelZoom: false,
+      // En celular el mapa no atrapa el dedo: se mueve solo después de tocar "Mover mapa".
+      dragging: !isSmallTouch,
+    });
+
+    const dragBtn = document.getElementById('heatmapDragToggle');
+    const dragLabel = document.getElementById('heatmapDragLabel');
+    if (!isSmallTouch) dragBtn?.classList.add('hidden');
+    dragBtn?.addEventListener('click', () => {
+      const on = !map.dragging.enabled();
+      if (on) map.dragging.enable();
+      else map.dragging.disable();
+      dragBtn.setAttribute('aria-pressed', String(on));
+      dragBtn.style.background = on ? 'var(--ink)' : '';
+      dragBtn.style.color = on ? 'var(--surface)' : '';
+      if (dragLabel) dragLabel.textContent = on ? 'Listo' : 'Mover mapa';
+    });
+
+    function setMiniCard(name: string, meta: string) {
+      const n = document.getElementById('heatmapMiniName');
+      const m = document.getElementById('heatmapMiniMeta');
+      if (n) n.textContent = name;
+      if (m) m.textContent = meta;
+    }
+    document.getElementById('heatmapMiniBtn')?.addEventListener('click', () => {
+      document.getElementById('heatmapSectorDetail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -368,17 +465,31 @@ const WINDOW_PILLS = [
         .replace(/"/g, '&quot;');
 
     const sectorColors = {
-      alto: { fill: '#ef4444', ring: '#dc2626' },
-      moderado: { fill: '#f59e0b', ring: '#d97706' },
-      bajo: { fill: '#10b981', ring: '#059669' },
+      alto: { fill: '#ef4444', ring: '#b91c1c' },
+      moderado: { fill: '#f59e0b', ring: '#b45309' },
+      bajo: { fill: '#10b981', ring: '#047857' },
     } as const;
 
+    function timeAgo(hours: number): string {
+      if (hours < 1) return 'hace minutos';
+      if (hours < 24) return `hace ${Math.round(hours)} h`;
+      const d = Math.round(hours / 24);
+      return d === 1 ? 'ayer' : `hace ${d} días`;
+    }
+
+    function matchesFilters(ageHours: number, cat: string): boolean {
+      if (ageHours > activeWindowHours) return false;
+      if (activeCat === 'all' || activeCat === 'hot') return true;
+      return cat === activeCat;
+    }
+
     function filteredPoints(): HeatPoint[] {
-      return (dataset.points || []).filter((p) => {
-        if (p.ageHours > activeWindowHours) return false;
-        if (activeCat === 'all' || activeCat === 'hot') return true;
-        return p.heatCategory === activeCat;
-      });
+      return (dataset.points || []).filter((p) => matchesFilters(p.ageHours, p.heatCategory));
+    }
+
+    function filteredCitywide() {
+      if (activeCat === 'hot') return [];
+      return (dataset.citywide || []).filter((a) => matchesFilters(a.ageHours, a.heatCategory));
     }
 
     function buildDynamicSectors(pts: HeatPoint[]): HeatSector[] {
@@ -424,68 +535,90 @@ const WINDOW_PILLS = [
       return out.sort((a, b) => b.heatScore - a.heatScore || b.totalCount - a.totalCount);
     }
 
+    function articleListHtml(items: HeatArticle[]): string {
+      return items
+        .slice(0, 4)
+        .map(
+          (art) => `<li>
+            <a href="/noticias/${encodeURIComponent(art.slug)}/" class="group block py-2.5">
+              <span class="flex items-center gap-1.5 text-[12px] text-[var(--muted)]">
+                <i class="inline-block h-2 w-2 rounded-full" style="background:${CAT_COLOR[art.heatCategory] || CAT_COLOR.ciudad}"></i>
+                <span class="font-semibold" style="color:${CAT_COLOR[art.heatCategory] || CAT_COLOR.ciudad}">${escapeHtml(CAT_LABEL[art.heatCategory] || 'Ciudad')}</span>
+                <span>· ${timeAgo(art.ageHours)}</span>
+              </span>
+              <span class="mt-0.5 block text-[14px] font-medium leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] line-clamp-2">${escapeHtml(art.title)}</span>
+            </a>
+          </li>`
+        )
+        .join('');
+    }
+
+    function renderCitywideDetail(items: HeatArticle[]) {
+      const detailEl = document.getElementById('heatmapSectorDetail');
+      const ctaEl = document.getElementById('heatmapSectorCta') as HTMLAnchorElement | null;
+      if (!detailEl) return;
+      setMiniCard('Toda la ciudad', `${items.length} noticias sin barrio · no suman calor`);
+      detailEl.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[12px] font-semibold text-[var(--muted)]">Sin barrio específico</p>
+            <h3 class="font-editorial text-[21px] font-semibold leading-tight text-[var(--ink)]">Toda la ciudad</h3>
+          </div>
+          <span class="shrink-0 rounded-full border border-[var(--border)] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink-soft)]">${items.length} noticias</span>
+        </div>
+        <p class="text-[14px] text-[var(--ink-soft)]">Noticias de Cuenca de ${WINDOW_TEXT[activeWindowHours] || 'este periodo'} que no nombran un barrio o vía. <strong class="text-[var(--ink)]">No suman calor en el mapa.</strong></p>
+        <ul class="divide-y divide-[var(--border)] border-y border-[var(--border)]">${articleListHtml(items)}</ul>`;
+      if (ctaEl) {
+        ctaEl.href = '/denuncias/';
+        ctaEl.textContent = 'Reportar algo en tu barrio →';
+      }
+    }
+
     function renderSectorDetail(sec: HeatSector | null) {
       const detailEl = document.getElementById('heatmapSectorDetail');
       const ctaEl = document.getElementById('heatmapSectorCta') as HTMLAnchorElement | null;
       if (!detailEl) return;
 
       if (!sec) {
-        detailEl.innerHTML =
-          '<p class="text-sm text-[var(--ink-soft)]">No hay alertas para este filtro en la ventana elegida. Amplía a 7 días o 30 días.</p>';
-        if (ctaEl) ctaEl.href = '/denuncias/';
+        setMiniCard('Sin alertas', 'Prueba con 7 o 30 días');
+        detailEl.innerHTML = `
+          <p class="text-[12px] font-semibold text-[var(--muted)]">Sin alertas</p>
+          <p class="text-[15px] text-[var(--ink)]">No hay noticias para este filtro en ${WINDOW_TEXT[activeWindowHours] || 'este periodo'}.</p>
+          <p class="text-[13px] text-[var(--ink-soft)]">Prueba con <strong>7 días</strong> o <strong>30 días</strong>, o vuelve a <strong>Todo</strong>.</p>`;
+        if (ctaEl) {
+          ctaEl.href = '/denuncias/';
+          ctaEl.textContent = 'Reportar en este sector →';
+        }
         return;
       }
 
-      const badgeCls =
-        sec.heatLevel === 'alto'
-          ? 'bg-red-500/15 text-red-500 border-red-500/35'
-          : sec.heatLevel === 'moderado'
-            ? 'bg-amber-500/15 text-amber-500 border-amber-500/35'
-            : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/35';
-
-      const listHtml = sec.latestArticles
-        .slice(0, 4)
+      setMiniCard(sec.name, `${sec.totalCount} ${sec.totalCount === 1 ? 'noticia' : 'noticias'} · ${LEVEL_LABEL[sec.heatLevel]}`);
+      const cats = (Object.keys(sec.countsByCategory) as HeatCat[])
+        .filter((c) => sec.countsByCategory[c] > 0)
+        .sort((a, b) => sec.countsByCategory[b] - sec.countsByCategory[a]);
+      const top = cats[0];
+      const chips = cats
         .map(
-          (art) => `<li>
-            <a href="/noticias/${encodeURIComponent(art.slug)}/" class="block rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/70 px-3 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors line-clamp-2">
-              ${escapeHtml(art.title)}
-            </a>
-          </li>`
+          (c) =>
+            `<span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-alt)] px-2.5 py-1 text-[12px] font-semibold text-[var(--ink)]"><i class="inline-block h-2 w-2 rounded-full" style="background:${CAT_COLOR[c]}"></i>${sec.countsByCategory[c]} ${escapeHtml(CAT_LABEL[c])}</span>`
         )
         .join('');
 
       detailEl.innerHTML = `
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Sector seleccionado</p>
-            <h3 class="font-editorial text-xl font-extrabold text-[var(--ink)]">${escapeHtml(sec.name)}</h3>
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[12px] font-semibold text-[var(--muted)]">Sector seleccionado</p>
+            <h3 class="font-editorial text-[21px] font-semibold leading-tight text-[var(--ink)]">${escapeHtml(sec.name)}</h3>
           </div>
-          <span class="rounded-full border px-2.5 py-1 text-[11px] font-extrabold uppercase ${badgeCls}">
-            Calor ${sec.heatLevel} · ${sec.totalCount}
-          </span>
+          <span class="shrink-0 rounded-full border px-2.5 py-1 text-[12px] font-semibold ${LEVEL_BADGE[sec.heatLevel]}">${LEVEL_LABEL[sec.heatLevel]}</span>
         </div>
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.vias}</div>
-            <div class="text-[10px] font-bold text-[var(--muted)]">Vías</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.seguridad}</div>
-            <div class="text-[10px] font-bold text-[var(--muted)]">Seguridad</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.servicios}</div>
-            <div class="text-[10px] font-bold text-[var(--muted)]">Servicios</div>
-          </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-2">
-            <div class="text-sm font-extrabold text-[var(--ink)]">${sec.countsByCategory.clima}</div>
-            <div class="text-[10px] font-bold text-[var(--muted)]">Clima</div>
-          </div>
-        </div>
-        <div class="space-y-2">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--muted)]">Reportes recientes en este punto</p>
-          <ul class="space-y-2">${listHtml}</ul>
-        </div>
+        <p class="text-[14px] text-[var(--ink-soft)]">
+          <strong class="text-[var(--ink)]">${sec.totalCount} ${sec.totalCount === 1 ? 'noticia' : 'noticias y alertas'}</strong> en ${WINDOW_TEXT[activeWindowHours] || 'el periodo'}${
+            top && top !== 'ciudad' && cats.length > 1 ? `, la mayoría sobre <strong class="text-[var(--ink)]">${escapeHtml(CAT_LABEL[top].toLowerCase())}</strong>` : ''
+          }.
+        </p>
+        <div class="flex flex-wrap gap-1.5">${chips}</div>
+        <ul class="divide-y divide-[var(--border)] border-y border-[var(--border)]">${articleListHtml(sec.latestArticles)}</ul>
       `;
 
       if (ctaEl) {
@@ -494,102 +627,94 @@ const WINDOW_PILLS = [
       }
     }
 
+    function stripButtonHtml(id: string, label: string, count: number, dotCls: string, isSel: boolean): string {
+      return `<button type="button" data-sector-pick="${escapeHtml(id)}" aria-pressed="${isSel}" class="shrink-0 min-h-[40px] inline-flex items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition ${
+        isSel
+          ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
+          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--ink)]'
+      }"><span class="h-2.5 w-2.5 rounded-full ${dotCls}"></span><span>${escapeHtml(label)}</span><span class="text-[12px] opacity-70">${count}</span></button>`;
+    }
+
     function renderHeatmap(flyToActive = false) {
       heatLayer.clearLayers();
       pinLayer.clearLayers();
 
       const pts = filteredPoints();
       const sectors = buildDynamicSectors(pts);
+      const city = filteredCitywide();
       const countEl = document.getElementById('heatmapCountStatus');
       if (countEl) {
-        countEl.textContent = `${pts.length} señales en ${sectors.length} sectores`;
+        countEl.textContent = `${pts.length} noticias ubicadas en ${sectors.length} zonas`;
       }
 
-      if (!sectors.some((s) => s.id === activeSectorId)) {
-        activeSectorId = sectors[0]?.id || '';
+      const citySelected = activeSectorId === CITYWIDE_ID && city.length > 0;
+      if (!citySelected && !sectors.some((s) => s.id === activeSectorId)) {
+        activeSectorId = sectors[0]?.id || (city.length > 0 ? CITYWIDE_ID : '');
       }
 
       const stripEl = document.getElementById('heatmapSectorStrip');
       if (stripEl) {
-        stripEl.innerHTML = sectors
+        const dot = (lvl: string) => (lvl === 'alto' ? 'bg-red-500' : lvl === 'moderado' ? 'bg-amber-500' : 'bg-emerald-500');
+        let html = sectors
           .slice(0, 10)
-          .map((sec) => {
-            const isSel = sec.id === activeSectorId;
-            const dotCls =
-              sec.heatLevel === 'alto'
-                ? 'bg-red-500'
-                : sec.heatLevel === 'moderado'
-                  ? 'bg-amber-500'
-                  : 'bg-emerald-500';
-            return `<button type="button" data-sector-pick="${escapeHtml(sec.id)}" aria-pressed="${isSel}" class="shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
-              isSel
-                ? 'border-red-500/60 bg-red-500/12 text-[var(--ink)]'
-                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)]'
-            }"><span class="h-2 w-2 rounded-full ${dotCls}"></span><span>${escapeHtml(sec.name)}</span><span class="rounded-md bg-[var(--surface-alt)] px-1.5 py-0.5 text-[10px] font-extrabold text-[var(--muted)]">${sec.totalCount}</span></button>`;
-          })
+          .map((sec) => stripButtonHtml(sec.id, sec.name, sec.totalCount, dot(sec.heatLevel), sec.id === activeSectorId))
           .join('');
+        if (city.length > 0) {
+          html += stripButtonHtml(CITYWIDE_ID, 'Toda la ciudad', city.length, 'bg-[var(--muted)]', activeSectorId === CITYWIDE_ID);
+        }
+        stripEl.innerHTML = html;
       }
 
-      for (const sec of sectors) {
+      // Primero los verdes, al final los rojos: así los calientes quedan encima.
+      const drawOrder = [...sectors].sort((a, b) => a.heatScore - b.heatScore);
+      for (const sec of drawOrder) {
         const pal = sectorColors[sec.heatLevel];
         const isSelected = sec.id === activeSectorId;
-
-        // Halo térmico externo + núcleo interno tipo mapa de calor
-        L.circle([sec.lat, sec.lng], {
-          radius: sec.radiusMeters * (sec.heatLevel === 'alto' ? 1.25 : 1.0),
-          color: pal.ring,
-          weight: isSelected ? 2 : 0,
-          opacity: 0.55,
-          fillColor: pal.fill,
-          fillOpacity: sec.heatLevel === 'alto' ? 0.22 : sec.heatLevel === 'moderado' ? 0.16 : 0.12,
-        })
-          .on('click', () => {
-            activeSectorId = sec.id;
-            renderHeatmap(true);
-          })
-          .addTo(heatLayer);
+        const pick = () => {
+          activeSectorId = sec.id;
+          renderHeatmap(true);
+        };
 
         L.circle([sec.lat, sec.lng], {
-          radius: Math.max(380, sec.radiusMeters * 0.48),
-          stroke: false,
+          radius: sec.radiusMeters * (sec.heatLevel === 'alto' ? 1.2 : 1.0),
+          color: isSelected ? '#141414' : pal.ring,
+          weight: isSelected ? 2.5 : 1,
+          opacity: isSelected ? 0.9 : 0.35,
           fillColor: pal.fill,
-          fillOpacity: sec.heatLevel === 'alto' ? 0.34 : 0.24,
+          fillOpacity: sec.heatLevel === 'alto' ? 0.26 : sec.heatLevel === 'moderado' ? 0.2 : 0.14,
         })
-          .on('click', () => {
-            activeSectorId = sec.id;
-            renderHeatmap(true);
-          })
+          .on('click', pick)
           .addTo(heatLayer);
 
+        const shortName = sec.name.split('/')[0].trim();
         const badgeIcon = L.divIcon({
           className: '',
-          html: `<div class="cf-heat-badge" style="background:${pal.fill}">${sec.totalCount}</div>`,
-          iconSize: [34, 34],
-          iconAnchor: [17, 17],
+          html: `<div style="display:flex;flex-direction:column;align-items:center;transform:translateY(-6px)"><div class="cf-heat-badge${isSelected ? ' is-selected' : ''}" style="background:${pal.fill}">${sec.totalCount}</div>${
+            isSelected || sec.heatLevel === 'alto' ? `<div class="cf-heat-label">${escapeHtml(shortName)}</div>` : ''
+          }</div>`,
+          iconSize: [120, 60],
+          iconAnchor: [60, 17],
         });
 
-        L.marker([sec.lat, sec.lng], { icon: badgeIcon })
-          .bindTooltip(`${sec.name} (${sec.totalCount})`, { direction: 'top', offset: [0, -14] })
-          .on('click', () => {
-            activeSectorId = sec.id;
-            renderHeatmap(true);
-          })
+        L.marker([sec.lat, sec.lng], { icon: badgeIcon, zIndexOffset: isSelected ? 1000 : sec.heatScore })
+          .bindTooltip(`${escapeHtml(sec.name)} · ${sec.totalCount} ${sec.totalCount === 1 ? 'noticia' : 'noticias'}`, { direction: 'top', offset: [0, -22] })
+          .on('click', pick)
           .addTo(pinLayer);
       }
 
       for (const pt of pts) {
         if (activeCat === 'hot' && !sectors.some((s) => s.id === pt.sectorId)) continue;
         L.circleMarker([pt.lat, pt.lng], {
-          radius: 4.5,
-          color: '#ffffff',
+          radius: 4,
+          color: '#141414',
           weight: 1.5,
-          fillColor: pt.weight >= 3 ? '#dc2626' : pt.weight === 2 ? '#f59e0b' : '#10b981',
-          fillOpacity: 0.9,
+          fillColor: '#ffffff',
+          fillOpacity: 1,
         })
           .bindPopup(
             `<div style="min-width:190px;max-width:240px;">
-              <p style="font-size:11px;font-weight:800;text-transform:uppercase;color:#dc2626;margin:0 0 4px;">${escapeHtml(pt.sectorName)}</p>
-              <a href="/noticias/${encodeURIComponent(pt.slug)}/" style="font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;">${escapeHtml(pt.title)}</a>
+              <p style="font-size:11px;font-weight:700;color:${CAT_COLOR[pt.heatCategory] || '#6b665e'};margin:0 0 4px;">${escapeHtml(CAT_LABEL[pt.heatCategory] || 'Ciudad')} · ${escapeHtml(pt.sectorName)} · ${timeAgo(pt.ageHours)}</p>
+              <a href="/noticias/${encodeURIComponent(pt.slug)}/" style="font-size:13px;font-weight:600;color:#141414;text-decoration:none;">${escapeHtml(pt.title)}</a>
             </div>`
           )
           .on('click', () => {
@@ -599,6 +724,11 @@ const WINDOW_PILLS = [
           .addTo(pinLayer);
       }
 
+      if (activeSectorId === CITYWIDE_ID) {
+        renderCitywideDetail(city);
+        if (flyToActive) map.flyTo([-2.8974, -79.0045], 12.5, { duration: 0.5 });
+        return;
+      }
       const selectedSec = sectors.find((s) => s.id === activeSectorId) || sectors[0] || null;
       renderSectorDetail(selectedSec);
       if (flyToActive && selectedSec) {
@@ -613,10 +743,8 @@ const WINDOW_PILLS = [
       document.querySelectorAll<HTMLButtonElement>('[data-heat-cat]').forEach((b) => {
         const active = b.dataset.heatCat === activeCat;
         b.setAttribute('aria-pressed', String(active));
-        b.className = `shrink-0 min-h-[38px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-          active
-            ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
-            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
+        b.className = `cf-cat shrink-0 min-h-[36px] inline-flex items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition-colors ${
+          active ? PILL_ON : PILL_OFF
         }`;
       });
       renderHeatmap(false);
@@ -629,7 +757,7 @@ const WINDOW_PILLS = [
       document.querySelectorAll<HTMLButtonElement>('[data-heat-window]').forEach((b) => {
         const active = Number(b.dataset.heatWindow) === activeWindowHours;
         b.setAttribute('aria-pressed', String(active));
-        b.className = `rounded-lg px-2.5 py-1.5 transition-colors ${
+        b.className = `cf-win min-h-[36px] rounded-full px-3 sm:px-3.5 transition-colors ${
           active ? 'bg-[var(--ink)] text-[var(--surface)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
         }`;
       });
@@ -646,7 +774,7 @@ const WINDOW_PILLS = [
     document.getElementById('heatmapMyZoneBtn')?.addEventListener('click', () => {
       const hintEl = document.getElementById('heatmapGpsHint');
       if (!navigator.geolocation) {
-        if (hintEl) hintEl.textContent = 'Tu navegador no permite geolocalización; toca tu sector abajo.';
+        if (hintEl) hintEl.textContent = 'Tu navegador no permite geolocalización; toca tu sector en la lista.';
         return;
       }
       if (hintEl) hintEl.textContent = 'Ubicando tu sector en Cuenca...';
@@ -680,12 +808,12 @@ const WINDOW_PILLS = [
             renderHeatmap(false);
             map.flyTo([nearest.lat, nearest.lng], 14, { duration: 0.6 });
             if (hintEl) {
-              hintEl.textContent = `Zona más cercana: ${nearest.name} (calor ${nearest.heatLevel}).`;
+              hintEl.textContent = `Zona más cercana: ${nearest.name} (${LEVEL_LABEL[nearest.heatLevel].toLowerCase()}).`;
             }
           }
         },
         () => {
-          if (hintEl) hintEl.textContent = 'No diste permiso de ubicación; elige tu barrio en la barra.';
+          if (hintEl) hintEl.textContent = 'No diste permiso de ubicación; elige tu barrio en la lista.';
         },
         { enableHighAccuracy: false, timeout: 7000 }
       );
