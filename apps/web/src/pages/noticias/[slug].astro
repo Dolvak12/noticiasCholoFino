@@ -13,6 +13,7 @@ import CuencaAlertsBar from '../../components/CuencaAlertsBar.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { isOriginalArticle, matchContextualGuides } from '../../lib/guides';
+import { resolveAuthorUrl } from '../../lib/authors';
 import {
   buildOsmEmbedUrl,
   buildOsmPermalinkUrl,
@@ -131,6 +132,7 @@ const displayRelated = related
 const contextualGuides = matchContextualGuides(article, 2);
 const hasCuencaHoyGuide = contextualGuides.some((g) => g.href === '/cuenca-hoy/');
 const hasNamedAuthor = Boolean(article.author && article.author !== 'Redacción Cholofino');
+const resolvedAuthorUrl = resolveAuthorUrl(article.author, article.authorUrl);
 const mapCoords = resolveArticleMapCoords({
   mapLat: article.mapLat,
   mapLon: article.mapLon,
@@ -166,7 +168,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
     section: categoryLabel,
     author: article.author,
     authorRole: article.authorRole,
-    authorUrl: article.authorUrl,
+    authorUrl: resolvedAuthorUrl,
     isOriginalInvestigation: article.isOriginalInvestigation || article.sourceType === 'original',
     additionalSources: article.additionalSources,
     tags: article.tags,
@@ -238,7 +240,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
               <span>
                 Por{' '}
                 <a
-                  href={article.authorUrl || (article.author !== 'Redacción Cholofino' ? '/sobre/#equipo' : '/sobre/#redaccion')}
+                  href={resolvedAuthorUrl}
                   rel="author"
                   class="font-bold text-[var(--ink)] hover:text-[var(--accent)] hover:underline"
                 >
@@ -265,6 +267,12 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
                 </svg>
                 {article.readingMinutes} min lectura
               </span>
+              <a
+                href="/sobre/#rectificaciones"
+                class="inline-flex items-center gap-1 font-medium text-[var(--muted)] hover:text-[var(--accent)] hover:underline transition-colors"
+              >
+                Verificación y rectificaciones
+              </a>
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5">

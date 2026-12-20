@@ -1,0 +1,174 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { AUTHOR_PROFILES, resolveAuthorProfile, type AuthorProfile } from '../../lib/authors';
+
+export async function getStaticPaths() {
+  return AUTHOR_PROFILES.map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile },
+  }));
+}
+
+interface Props {
+  profile: AuthorProfile;
+}
+
+const { profile } = Astro.props;
+const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
+const profileUrl = `${siteBase}${profile.url}`;
+
+const allEntries = await getCollection('news');
+const allSorted = allEntries
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
+const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
+
+const authoredArticles = allSorted.filter((article) => {
+  const resolved = resolveAuthorProfile(article.author);
+  if (resolved) {
+    return resolved.slug === profile.slug;
+  }
+  return profile.slug === 'redaccion-cholofino';
+});
+
+const originalCount = authoredArticles.filter(
+  (a) => a.isOriginalInvestigation || a.sourceType === 'original'
+).length;
+const officialCount = authoredArticles.filter(
+  (a) => a.sourceType === 'official' || a.sourceType === 'bulletin'
+).length;
+const displayedArticles = authoredArticles.slice(0, 30);
+
+const profileSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: profileUrl,
+  name: `${profile.name} — Cholofino Noticias`,
+  description: profile.bio,
+  mainEntity:
+    profile.type === 'Person'
+      ? {
+          '@type': 'Person',
+          name: profile.name,
+          url: profileUrl,
+          jobTitle: profile.role,
+          description: profile.bio,
+          knowsAbout: profile.knowsAbout,
+          sameAs: profile.sameAs,
+          worksFor: {
+            '@type': 'NewsMediaOrganization',
+            name: 'Cholofino Noticias',
+            url: siteBase,
+          },
+        }
+      : {
+          '@type': 'NewsMediaOrganization',
+          name: profile.name,
+          url: profileUrl,
+          description: profile.bio,
+          knowsAbout: profile.knowsAbout,
+          sameAs: profile.sameAs,
+          parentOrganization: {
+            '@type': 'NewsMediaOrganization',
+            name: 'Cholofino Noticias',
+            url: siteBase,
+          },
+        },
+};
+---
+
+<BaseLayout
+  title={`${profile.name} — Perfil Editorial | Cholofino Noticias`}
+  description={`${profile.name}: ${profile.role}. ${profile.bio}`}
+  canonicalPath={profile.url}
+  tickerItems={tickerItems}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Sobre Cholofino', path: '/sobre/' },
+    { name: profile.name, path: profile.url },
+  ]}
+  extraSchemas={[profileSchema]}
+>
+  <section class="mx-auto max-w-5xl px-3 sm:px-4 pt-10 pb-14 space-y-8">
+    <header class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+        <span>{profile.type === 'Person' ? 'Firma Editorial' : 'Mesa de Redacción'}</span>
+        <span aria-hidden="true">·</span>
+        <span class="text-[var(--muted)]">{profile.location}</span>
+      </div>
+
+      <h1 class="font-editorial text-3xl sm:text-4xl font-extrabold text-[var(--ink)]">
+        {profile.name}
+      </h1>
+
+      <p class="text-sm sm:text-base font-semibold text-[var(--ink-soft)]">
+        {profile.role}
+      </p>
+
+      <p class="text-sm sm:text-base text-[var(--ink-soft)] leading-relaxed max-w-3xl">
+        {profile.bio}
+      </p>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        {profile.knowsAbout.map((topic) => (
+          <span class="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1 text-xs font-medium text-[var(--ink-soft)]">
+            {topic}
+          </span>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 max-w-md pt-3 border-t border-[var(--border)]">
+        <div>
+          <p class="text-2xl font-extrabold text-[var(--ink)]">{authoredArticles.length}</p>
+          <p class="text-xs text-[var(--muted)]">Notas publicadas</p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-[var(--accent)]">{originalCount}</p>
+          <p class="text-xs text-[var(--muted)]">Investigación propia</p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-[var(--ink)]">{officialCount}</p>
+          <p class="text-xs text-[var(--muted)]">Boletín oficial</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+        <a href="/sobre/#principios" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">
+          Principios editoriales →
+        </a>
+        <a href="/sobre/#rectificaciones" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">
+          Política de rectificaciones →
+        </a>
+        <a href="/contacto/" class="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-1.5 text-[var(--ink)] hover:border-[var(--accent)]">
+          Contacto editorial →
+        </a>
+      </div>
+    </header>
+
+    <section class="space-y-4">
+      <div class="flex items-baseline justify-between border-b-2 border-[var(--ink)] pb-2">
+        <h2 class="font-editorial text-2xl font-bold text-[var(--ink)]">
+          Publicaciones recientes de {profile.name}
+        </h2>
+        <span class="text-xs text-[var(--muted)]">
+          Mostrando {displayedArticles.length} de {authoredArticles.length}
+        </span>
+      </div>
+
+      {displayedArticles.length > 0 ? (
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {displayedArticles.map((article) => (
+            <NewsCard article={article} variant="standard" />
+          ))}
+        </div>
+      ) : (
+        <p class="text-sm text-[var(--muted)]">
+          Aún no hay publicaciones firmadas por este perfil.
+        </p>
+      )}
+    </section>
+  </section>
+</BaseLayout>
