@@ -1609,8 +1609,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T12:18:28.121Z",
-    "updatedAt": "2026-12-20T12:51:37.179Z",
-    "lastError": "cooldown-local-32.7m"
+    "updatedAt": "2026-12-20T16:13:29.677Z",
+    "lastError": "fb-reserved-breaking-slot-4/5"
   },
   {
     "slug": "2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc",
@@ -1705,7 +1705,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T15:43:59.779Z",
-    "updatedAt": "2026-12-20T15:43:59.779Z"
+    "updatedAt": "2026-12-20T16:13:29.778Z",
+    "lastError": "cooldown-local-15.2m"
   },
   {
     "slug": "2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende",
