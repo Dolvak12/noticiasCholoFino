@@ -1,5 +1,6 @@
 import { XMLParser } from 'fast-xml-parser';
 import {
+  isForeignCuencaSpainStory,
   normalizeForMatch,
   sanitizeText,
   stripHydrographicCuenca,
@@ -227,7 +228,7 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
         imageUrl: candidateImg && candidateImg.startsWith('https://') ? candidateImg : undefined,
       });
     }
-    return items;
+    return applySourceFilter(source, items);
   }
 
   if (source.type === 'html-list') {
@@ -312,9 +313,12 @@ export async function ingestSource(source: NewsSource): Promise<RawNewsItem[]> {
 }
 
 function applySourceFilter(source: NewsSource, items: RawNewsItem[]): RawNewsItem[] {
-  if (!source.requiredRegex) return items;
+  const withoutForeignSpain = items.filter(
+    (item) => !isForeignCuencaSpainStory(item.title, item.rawSummary, item.link)
+  );
+  if (!source.requiredRegex) return withoutForeignSpain;
   const re = new RegExp(source.requiredRegex, 'i');
-  return items.filter((item) => {
+  return withoutForeignSpain.filter((item) => {
     const clean = stripHydrographicCuenca(normalizeForMatch(`${item.title} ${item.rawSummary}`));
     return re.test(clean);
   });

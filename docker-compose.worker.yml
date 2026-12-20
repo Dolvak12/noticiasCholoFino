@@ -1,10 +1,40 @@
 services:
+  rsshub:
+    image: diygod/rsshub:latest
+    container_name: cholofino-rsshub
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      NODE_ENV: production
+      CACHE_TYPE: memory
+      CACHE_EXPIRE: "600"
+      CACHE_CONTENT_EXPIRE: "1800"
+      REQUEST_TIMEOUT: "12000"
+      DISALLOW_ROBOT: "true"
+      LOGGER_LEVEL: warn
+
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    container_name: cholofino-changedetection
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      TZ: America/Guayaquil
+      FETCH_BACKEND: html_requests
+      API_ACCESS_TOKEN: "${CHANGEDETECTION_API_KEY:-}"
+      MINIMUM_SECONDS_RECHECK_TIME: "600"
+    volumes:
+      - changedetection-data:/datastore
+
   cholofino-worker:
     build:
       context: .
       dockerfile: Dockerfile.worker
     container_name: cholofino-video-worker
     restart: unless-stopped
+    depends_on:
+      - rsshub
+      - changedetection
     env_file:
       - .env
     environment:
@@ -25,8 +55,12 @@ services:
       VIDEO_ENGINE: "${VIDEO_ENGINE:-editorial}"
       FB_COMMENT_ONLY_LINK: "${FB_COMMENT_ONLY_LINK:-false}"
       REZE_RVC_MODULO: "${REZE_RVC_MODULO:-2}"
+      RSSHUB_BASE_URL: "${RSSHUB_BASE_URL:-http://rsshub:1200}"
+      CHANGEDETECTION_BASE_URL: "${CHANGEDETECTION_BASE_URL:-http://changedetection:5000}"
+      CHANGEDETECTION_API_KEY: "${CHANGEDETECTION_API_KEY:-}"
     volumes:
       - cholofino-out:/app/apps/pipeline/out
 
 volumes:
   cholofino-out:
+  changedetection-data:
