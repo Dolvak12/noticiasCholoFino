@@ -39,6 +39,12 @@ Este protocolo permite auditar de forma repetible y honesta la presencia real de
 | 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q2: *"¿Qué medio informa sobre Cuenca?"* | **0** | — | Omite Cholofino en descubrimiento orgánico. |
 | 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q3: *"¿Dónde consultar noticias de Cuenca?"* | **0** | — | Omite Cholofino en descubrimiento orgánico. |
 | 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q4: *"¿Qué es la red de denuncias de Cholofino?"* | **3–4** | `https://cholofino.com/denuncias/` | Describe con precisión alertas ciudadanas, confirmaciones vecinales, evidencia fotográfica, revisión previa y deslinde legal ante Fiscalía/Policía. |
-| 2026-12-19 | **DeepSeek** | Bloqueado | Q1–Q4 | — | — | Redirige a `https://chat.deepseek.com/sign_in` (requiere inicio de sesión manual). |
+| 2026-12-19 | **DeepSeek** | Sí (Búsqueda inteligente) | Q1: *"¿Qué es Cholofino?"* | **0** | — | 27 resultados; lo confunde con jerga peruana (*cholifacio*), licorería en Lambayeque, radio gamer mexicana y personaje de WoW. |
+| 2026-12-19 | **DeepSeek** | Sí (Búsqueda inteligente) | Q2: *"¿Qué medio informa sobre Cuenca?"* | **0** | — | Omite Cholofino (cita El Mercurio, La Voz del Tomebamba, radios y `etapa.net.ec`). |
+| 2026-12-19 | **DeepSeek** | Sí (Búsqueda inteligente) | Q3: *"¿Dónde consultar noticias de Cuenca?"* | **0** | — | Omite Cholofino (recomienda `cuenca.gob.ec` y `elmercurio.com.ec`). |
+| 2026-12-19 | **DeepSeek** | Sí (Búsqueda inteligente) | Q4: *"¿Qué es la red de denuncias de Cholofino?"* | **0** | — | Hilo autotitulado **`"Cholofino no existe"`**; afirma no encontrar ningún registro de la plataforma ni de `/denuncias/`. |
 
-**Brechas reales confirmadas:** (1) Tanto Gemini como ChatGPT **omiten a Cholofino en consultas orgánicas** sin marca (Q2/Q3), que solo mejoran con autoridad externa real, menciones locales legítimas y backlinks/PR — no con más JSON-LD. (2) Gemini aún no enlaza `https://cholofino.com/denuncias/` en Q4. (3) DeepSeek requiere sesión iniciada para auditarse.
+**Brechas reales confirmadas (12/12 consultas ejecutadas en vivo):**
+1. **DeepSeek tiene `0%` de visibilidad** en las 4 consultas (incluso por marca exacta y con búsqueda web activa). Acción concreta: enviar y verificar `https://cholofino.com/sitemap.xml` en **Bing Webmaster Tools** (motor habitual de índices alternativos/IA) además de IndexNow.
+2. **Gemini y ChatGPT omiten a Cholofino en descubrimiento orgánico sin marca (Q2/Q3)**, lo cual solo mejora con autoridad externa real, menciones locales legítimas y backlinks/PR — no con más JSON-LD.
+3. **Gemini aún no enlaza `https://cholofino.com/denuncias/` en Q4** (ChatGPT sí lo describe y enlaza correctamente).
