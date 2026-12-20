@@ -3,7 +3,28 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DEFAULT_REPO_ROOT = resolve(__dirname, '../../../..');
+
+function resolveDefaultRepoRoot(): string {
+  const candidates = [
+    process.cwd(),
+    resolve(process.cwd(), '../..'),
+    resolve(process.cwd(), '..'),
+    resolve(__dirname, '../../../..'),
+    resolve(__dirname, '../../../../..'),
+    resolve(__dirname, '../../../../../..'),
+  ];
+  for (const cand of candidates) {
+    if (
+      existsSync(resolve(cand, 'data/outbox.json')) ||
+      existsSync(resolve(cand, 'data/cuenca-broll-manifest.json'))
+    ) {
+      return cand;
+    }
+  }
+  return resolve(process.cwd(), '../..');
+}
+
+const DEFAULT_REPO_ROOT = resolveDefaultRepoRoot();
 
 export interface SanitizedOutboxEntry {
   slug: string;
