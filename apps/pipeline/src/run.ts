@@ -49,7 +49,11 @@ import {
   type QueuedEditorialItem,
 } from './store/editorialQueue.js';
 import { createLLMProvider } from './ai/provider.js';
-import { paraphraseArticle, type RewrittenArticle } from './ai/paraphraser.js';
+import {
+  paraphraseArticle,
+  reviseArticleForEditorialQuality,
+  type RewrittenArticle,
+} from './ai/paraphraser.js';
 import {
   evaluateEditorialGuard,
   isCuencaAzuayOrHighImpact,
@@ -502,23 +506,61 @@ async function main() {
       }
 
       // 3. Redacción periodística propia y validada con Zod
-      const rewritten = await paraphraseArticle(raw, llm, enrichment);
-      const qualityReport = evaluateEditorialQuality({
-        title: rewritten.title,
-        summary: rewritten.summary,
-        keyPoints: rewritten.keyPoints,
-        bodyParagraphs: rewritten.bodyParagraphs,
-        sections: rewritten.sections,
-        factBox: rewritten.factBox,
-        citizenImpact: rewritten.citizenImpact,
-        locationQuery: rewritten.locationQuery,
-        category: rewritten.category,
-        zone: rewritten.zone,
-        sources: [
-          { name: raw.sourceName, url: raw.link },
-          ...(enrichment.additionalSources || []).map((s) => ({ name: s.name, url: s.url })),
-        ],
-      });
+      let rewritten = await paraphraseArticle(raw, llm, enrichment);
+      const qualitySources = [
+        { name: raw.sourceName, url: raw.link },
+        ...(enrichment.additionalSources || []).map((s) => ({ name: s.name, url: s.url })),
+      ];
+      const scoreDraft = (draft: RewrittenArticle) =>
+        evaluateEditorialQuality({
+          title: draft.title,
+          summary: draft.summary,
+          keyPoints: draft.keyPoints,
+          bodyParagraphs: draft.bodyParagraphs,
+          sections: draft.sections,
+          factBox: draft.factBox,
+          citizenImpact: draft.citizenImpact,
+          locationQuery: draft.locationQuery,
+          category: draft.category,
+          zone: draft.zone,
+          sources: qualitySources,
+        });
+      let qualityReport = scoreDraft(rewritten);
+      if (
+        llm.name !== 'extractive' &&
+        (qualityReport.indicators.factualSeparation.score < 10 ||
+          qualityReport.indicators.sourceAttribution.score < 10 ||
+          qualityReport.safetyFlags.length > 0 ||
+          qualityReport.score < 85)
+      ) {
+        const revised = await reviseArticleForEditorialQuality(
+          rewritten,
+          qualityReport,
+          raw,
+          llm,
+          enrichment
+        );
+        if (revised) {
+          const revisedReport = scoreDraft(revised);
+          const reducesSafetyFlags =
+            revisedReport.safetyFlags.length < qualityReport.safetyFlags.length;
+          const keepsSafetyAndImprovesScore =
+            revisedReport.safetyFlags.length <= qualityReport.safetyFlags.length &&
+            (revisedReport.score > qualityReport.score ||
+              (revisedReport.score === qualityReport.score &&
+                (revisedReport.indicators.factualSeparation.score >
+                  qualityReport.indicators.factualSeparation.score ||
+                  revisedReport.indicators.sourceAttribution.score >
+                    qualityReport.indicators.sourceAttribution.score)));
+          if (reducesSafetyFlags || keepsSafetyAndImprovesScore) {
+            console.log(
+              `[EditorialQA AutoFix] score ${qualityReport.score}->${revisedReport.score} (factualSeparation ${qualityReport.indicators.factualSeparation.score}->${revisedReport.indicators.factualSeparation.score})`
+            );
+            rewritten = revised;
+            qualityReport = revisedReport;
+          }
+        }
+      }
       console.log(
         `[EditorialQA] ${rewritten.title.slice(0, 60)}: score=${qualityReport.score}/100 (${qualityReport.grade}) review=${qualityReport.requiresHumanReview}`
       );
