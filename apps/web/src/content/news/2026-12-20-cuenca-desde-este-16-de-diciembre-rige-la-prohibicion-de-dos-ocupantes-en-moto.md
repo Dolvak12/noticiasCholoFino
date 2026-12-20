@@ -33,6 +33,8 @@ factBox:
 citizenImpact: Los motociclistas en Cuenca deben revisar las excepciones familiares permitidas y evitar llevar pasajeros no autorizados ni personal de delivery para prevenir multas y la retención temporal del vehículo.
 youtubeVideoId: hBaiAQvLYw0
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122114898219564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-20-cuenca-desde-este-16-de-diciembre-rige-la-prohibicion-de-dos-ocupantes-en-moto.mp3
 tags:
   - cuenca
