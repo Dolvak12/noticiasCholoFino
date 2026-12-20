@@ -34,7 +34,10 @@ mapLat: -2.8130241
 mapLon: -79.0022028
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc-map.webp
 imageCredit: "Mapa sectorial: Chiquintad, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/961547580374345/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc.mp4
+videoPublished: true
+fbPostId: "961547580374345"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc.mp3
 tags:
   - cuenca

@@ -1721,9 +1721,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc-story.jpg",
     "id": "2026-12-20-dos-conductores-de-transporte-comercial-detenidos-por-conducir-ebrios-en-cuenc",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-20T13:35:34.483Z",
-    "updatedAt": "2026-12-20T13:35:34.483Z"
+    "updatedAt": "2026-12-20T13:36:33.342Z",
+    "dispatchedAt": "2026-12-20T13:36:57.306Z",
+    "postId": "961547580374345",
+    "videoUrl": "https://www.facebook.com/reel/961547580374345/",
+    "commentId": "961547580374345_2674177983098984"
   }
 ]
