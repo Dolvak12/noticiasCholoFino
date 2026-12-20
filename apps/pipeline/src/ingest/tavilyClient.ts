@@ -26,6 +26,7 @@ export const CUENCA_RESEARCH_DOMAINS = [
   'wradio.com.ec',
   'elnuevotiempo.com',
   'codigocuenca.com',
+  'cronicacuenca.com',
   'cuenca.gob.ec',
   'azuay.gob.ec',
   'etapa.net.ec',
@@ -55,6 +56,7 @@ export const CUENCA_BREAKING_DOMAINS = [
   'unsion.tv',
   'telerama.ec',
   'codigocuenca.com',
+  'cronicacuenca.com',
   'ecuavisa.com',
   'teleamazonas.com',
   'primicias.ec',
@@ -70,7 +72,7 @@ export const CUENCA_BREAKING_DOMAINS = [
 ] as const;
 
 export const COMPETITOR_SOCIAL_HANDLES_RE =
-  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca)\/|facebook\.com\/(?:toquillaradio|GuardiaCiudadanaCuenca|Azuay24|cronicacuenca|UnsionTV|rtomebamba|wradioec|lamegasepega)\//i;
+  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca|cronica_cuenca_)\/|facebook\.com\/(?:toquillaradio|GuardiaCiudadanaCuenca|Azuay24|cronicacuenca|UnsionTV|rtomebamba|wradioec|lamegasepega)\//i;
 
 export const CUENCA_DISCOVERY_DOMAINS = [
   'unsion.tv',
@@ -82,6 +84,7 @@ export const CUENCA_DISCOVERY_DOMAINS = [
   'wradio.com.ec',
   'elnuevotiempo.com',
   'codigocuenca.com',
+  'cronicacuenca.com',
   'cuenca.gob.ec',
   'etapa.net.ec',
   'guardiaciudadanacuenca.gob.ec',
