@@ -46,7 +46,7 @@ export function estimateOcrTextConfidence(text: string): number {
 }
 
 export async function isLiteParseCliAvailable(
-  binary = process.env.LITEPARSE_BIN || 'liteparse'
+  binary = process.env.LITEPARSE_BIN || 'lit'
 ): Promise<boolean> {
   try {
     await execFileAsync(binary, ['--version'], { timeout: 5_000 });
@@ -94,7 +94,7 @@ export async function parseDocumentWithOcriaNano(
     warnings.push('Documento duplicado (SHA-256 ya procesado previamente).');
   }
 
-  const binary = options.binary || process.env.LITEPARSE_BIN || 'liteparse';
+  const binary = options.binary || process.env.LITEPARSE_BIN || 'lit';
   const runner =
     options.runCommand ||
     (async (bin: string, args: string[]) => {
@@ -132,7 +132,7 @@ export async function parseDocumentWithOcriaNano(
       metadata.filePath,
       '--ocr-backend',
       'ocria-nano',
-      '--output-format',
+      '--format',
       'markdown',
     ]);
     const markdownText = (stdout || '').trim();
