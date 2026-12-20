@@ -2028,5 +2028,20 @@
     "key": "cuenca-bank:cuenca-20261217_144237",
     "usedAt": "2026-12-20T19:20:26.101Z",
     "dhash": "cecc242232efc307"
+  },
+  {
+    "key": "ai:2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada:primary-retry",
+    "usedAt": "2026-12-20T21:30:22.521Z",
+    "dhash": "cfd1b9f3f331f10f"
+  },
+  {
+    "key": "ai:2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
+    "usedAt": "2026-12-20T21:34:36.557Z",
+    "dhash": "61330bce4ee4e18c"
+  },
+  {
+    "key": "pixabay:1140760",
+    "usedAt": "2026-12-20T21:34:36.557Z",
+    "dhash": "cbc98c9e93db8b9b"
   }
 ]
