@@ -188,31 +188,34 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-2.5 shrink-0">
+        <div class="flex flex-col gap-2.5 shrink-0 sm:flex-row sm:flex-wrap lg:flex-col lg:items-stretch">
           <a
             href="/denuncias/"
             data-track-event="citizen_report_click"
             data-track-label="cuenca_hoy_hero"
-            class="inline-flex items-center justify-center rounded-xl bg-[#b91c1c] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-red-700 transition-colors"
+            class="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[var(--accent)] px-5 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors"
           >
-            Denuncias Cuenca →
+            Denuncias Cuenca: reporta algo →
           </a>
-          <a
-            href={fbPageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-event="fb_follow_click"
-            data-track-label="cuenca_hoy_hero"
-            class="inline-flex items-center justify-center rounded-xl bg-[#1877F2] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#1464d2] transition-colors"
-          >
-            Seguir en Facebook →
-          </a>
-          <a
-            href="/guias/"
-            class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#141210] hover:bg-amber-400 transition-colors"
-          >
-            Guías de Cuenca →
-          </a>
+          <div class="flex gap-2.5">
+            <a
+              href="/guias/"
+              class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-full border border-white/30 px-4 text-[13px] font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              Guías de Cuenca
+            </a>
+            <a
+              href={fbPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-event="fb_follow_click"
+              data-track-label="cuenca_hoy_hero"
+              class="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full border border-white/30 px-4 text-[13px] font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              <svg class="h-4 w-4 text-[#4f9bff]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+              Seguir en Facebook
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -232,7 +235,30 @@ const fbMessengerUrl = 'https://m.me/1540779625777323';
           Para emergencias viales y clima en Cuenca y el Azuay llama al <strong>911</strong> (ECU 911); para cortes o roturas de agua potable contacta a <strong>ETAPA EP al 100</strong>; para fallas eléctricas marca al <strong>136 de Centrosur</strong>; y verifica desvíos urbanos o del Tranvía en <strong>emov.gob.ec</strong> y <strong>tranvia.cuenca.gob.ec</strong>.
         </p>
       </div>
-      <div class="overflow-x-auto">
+      <!-- Móvil: tarjetas que se leen sin desplazar hacia el costado (la tabla queda para pantallas anchas) -->
+      <ul class="grid gap-2.5 sm:hidden">
+        {[
+          { n: 'ECU 911 Austro', s: 'Vías estatales y emergencias', c: '911 · ecu911.gob.ec', tel: '911', u: 'Accidentes, derrumbes en Molleturo o Girón' },
+          { n: 'ETAPA EP', s: 'Agua potable y alcantarillado', c: '100 · etapa.net.ec', tel: '100', u: 'Cortes programados, fugas y consulta de planillas' },
+          { n: 'Centrosur', s: 'Energía eléctrica Austro', c: '136 · centrosur.gob.ec', tel: '136', u: 'Cortes de luz por alimentador o alumbrado público' },
+          { n: 'EMOV EP / Tranvía', s: 'Movilidad urbana de Cuenca', c: 'emov.gob.ec · tranvia.cuenca.gob.ec', tel: '', u: 'Contraflujos, operativos y horarios del Tranvía' },
+        ].map((row) => (
+          <li class="flex items-start justify-between gap-3 rounded-xl border border-[var(--border)] p-3">
+            <div class="min-w-0">
+              <p class="text-[15px] font-semibold text-[var(--ink)]">{row.n}</p>
+              <p class="text-[13px] text-[var(--ink-soft)]">{row.s}</p>
+              <p class="mt-1 text-[12px] text-[var(--muted)]">{row.u}</p>
+              <p class="mt-1 text-[12px] font-semibold text-[var(--ink-soft)]">{row.c}</p>
+            </div>
+            {row.tel && (
+              <a href={`tel:${row.tel}`} class="shrink-0 inline-flex min-h-[40px] items-center rounded-full bg-[var(--ink)] px-3.5 text-[14px] font-semibold text-[var(--surface)]">
+                Llamar {row.tel}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="hidden sm:block overflow-x-auto">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
             <tr class="border-b border-[var(--border)] text-[var(--muted)] uppercase text-[11px]">
