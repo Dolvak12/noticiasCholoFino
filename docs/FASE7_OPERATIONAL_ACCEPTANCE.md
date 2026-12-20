@@ -1,7 +1,7 @@
 # FASE 7 — Auditoría Operativa y Aceptación del Plan Maestro (`cholofino.com`)
 
-**Actualizado:** 2026-12-19 (post PR `#141` `9cb1d8b6`, PR `#142` `9e987a70`, PR `#143` y prueba aislada `chore/upgrade-astro-7` `6509c928`)  
-**Commits clave en `main`:** `3e48511e` (`#131`) → `5d3a1ccb` (`#132`) → `b68f6101` (`#133`) → `3aeb65d7` (`#134`) → `e5796c1f` (`#135`) → `851d0a31` (`#136`) → `40738bcc` (`#137`) → `74124ac8` (`#138`) → `7782f18d` (publicación en vivo Oracle) → `c31eaab2` (`#139`) → `5f78116d` (`#140`) → `9cb1d8b6` (`#141`) → `9e987a70` (`#142`) → **`#143`**.
+**Actualizado:** 2026-12-19 (PR `#144` Astro 7.5.2 + Node v22.24.0 + auditoría en vivo de paneles Oracle Cloud y Supabase)  
+**Commits clave en `main`:** `3e48511e` (`#131`) → `5d3a1ccb` (`#132`) → `b68f6101` (`#133`) → `3aeb65d7` (`#134`) → `e5796c1f` (`#135`) → `851d0a31` (`#136`) → `40738bcc` (`#137`) → `74124ac8` (`#138`) → `7782f18d` (publicación en vivo Oracle) → `c31eaab2` (`#139`) → `5f78116d` (`#140`) → `9cb1d8b6` (`#141`) → `9e987a70` (`#142`) → `870fab50` (`#143`) → `39183122` (worker Oracle) → **`#144` (Astro 7.5.2)**.
 
 ---
 
@@ -12,7 +12,7 @@
 - **Verificación en vivo de los 6 registros pendientes (`HEAD` web + worker Oracle):**
   - **6/6** devolvieron **`HTTP 200`** en `https://cholofino.com/noticias/<slug>/`.
   - **1/6 se publicó en vivo durante esta sesión (`7782f18d`, 18:40 ECT):** `2026-12-19-emov-suspende-servicio-de-bicicleta-publica-en-cuenca-por-ataque-informatico` → `status: "done"`, `attempts: 2`, `dispatchedAt: "2026-12-19T23:37:25.526Z"`, `postId: "1540779625777323_122114642295564475"`, `commentId: "122114642295564475_4805426359685572"`, `storyId: "1787727982287375"`, `fbPublished: true`.
-  - **5/6 siguen en cola normal** (`lastError: "cooldown-local-0.7m/0.8m"`): `guardia-ciudadana-desplegara-276-agentes` (`breaking`), `decimo-tercer-sueldo-de-jubilados-del-iess` (`breaking`), `jorge-sampaoli`, `tradiciones-del-ecuador` y `53-centros-de-acopio` (`breaking`, `mode: video`).
+  - **4/6 siguen en cola normal** (en `39183122`, todas `attempts: 0`, `lastError: "cooldown-local-0.7m/0.8m"`): `decimo-tercer-sueldo-de-jubilados-del-iess` (`6.35h`), `jorge-sampaoli` (`4.28h`), `tradiciones-del-ecuador` (`4.24h`) y `53-centros-de-acopio` (`3.10h`). `guardia-ciudadana-desplegara-276-agentes` ya salió de pendientes en `39183122`.
 
 ---
 
@@ -33,26 +33,25 @@
 | **B6.1–6.3 · Schema.org, `llms.txt`, `llms-full.txt`, RSS, Sitemaps** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Live `200 OK` en las 10/10 rutas clave con `ethicsPolicy`, `actionableFeedbackPolicy`, `/cronica-cuenca/`, `/denuncias/`, `/cuenca-hoy/` y `/sobre/`. |
 | **B6.4–6.5 · Benchmark en vivo ChatGPT, Gemini, DeepSeek** | `PENDIENTE` | Solo existe la plantilla `docs/ai-visibility-benchmark.md`. Pendiente de corrida manual en sesión limpia. |
 | **B7 · Denuncias: privacidad honesta, PII y migraciones RLS en repo** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Live `200 /denuncias/` muestra `Límites reales de privacidad` y `no prometemos anonimato absoluto`. `api/denuncias.ts` valida auth/PII/cuenca-bounds. Migración `002_denuncias_security_hardening.sql` bloquea escritura directa en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` y limita Storage (`<6/24h`). |
-| **B7 · Verificación RLS aplicada en dashboard Supabase** | `BLOQUEADO POR DEPENDENCIA EXTERNA` | Confirmar en el panel externo de Supabase que las migraciones `001–004` estén ejecutadas en producción. |
+| **B7 · Verificación RLS aplicada en dashboard Supabase** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Inspeccionado en `cholofino-cuenca` (`ikibqrqelfivpdsgtoum`): **RLS activo** + badge `API Disabled` en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` (solo `*_select_own` para `authenticated`) y `citizen_report_pulses` (sin políticas). *Nota:* `/database/migrations` muestra `"No migrations"` porque `001`–`004` se ejecutaron manualmente fuera del tracking de Supabase CLI. |
 | **B8 · Cuenca Hoy móvil: metodología y autonomía** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Live `200 /cuenca-hoy/` (`199,368 B`) incluye `cuencaHoyPrefsBar`, `Metodología del semáforo` y `cholofino_cuenca_hoy_muted_boards_v1`. |
 | **B9 · `OCRia-nano-1.5` / `liteparse`** | `IMPLEMENTADO PARCIALMENTE` | Adaptador `ocrDocumentParser.ts` + `ARG INSTALL_LITEPARSE=false` en `Dockerfile.worker` (permite instalar sin SSH al reconstruir imagen). Sin llamador en ingesta activa y sin binario instalado aún. |
 | **B10 · Sección Crónica Cuenca** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Live `200 https://cholofino.com/cronica-cuenca/` y enlace en `Footer.astro` sin alterar `MobileBottomNav`. |
 | **B11 · Cabeceras HTTP (`HSTS`, `CSP`, `XFO`), auth `api/` y XSS** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Live `HSTS`, `CSP`, `X-Frame-Options: SAMEORIGIN` en 10/10 rutas; `timingSafeEqual` en `api/*.ts`; `0` usos de `define:vars`. |
-| **B11 · Remediación de CVEs (`astro` / `zod`)** | `IMPLEMENTADO Y VERIFICADO EN ENTORNO DE PRUEBAS` | Rama aislada **`chore/upgrade-astro-7` (`6509c928`)** probada: **`npm audit` baja de `12` (`1 critical, 2 high, 8 moderate, 1 low`) a `9` (`0 critical, 0 high, 9 moderate, 0 low`)** y `pipeline typecheck` pasa (`0`). **No fusionada** porque `Astro 7.5.2` exige **`Node.js >= 22.23.4`** (esta máquina local usa `v22.11.0`). |
-| **B12 · Panel de indicadores `/estado/`** | `IMPLEMENTADO Y VERIFICADO EN ENTORNO DE PRUEBAS` | `pipelineStatus.ts` y `/estado/index.astro` exponen y renderizan 4 tarjetas KPI sanitizadas sin `define:vars`: **`Banco B-roll Cuenca`**, **`Aprendizaje Vídeo (Reels)`**, **`IA Propia de Imágenes`** y **`Calidad Editorial (Corpus)`** (`pr141`, `pr143` pass + `astro build` 752 págs). |
-| **Infra · SSH Oracle (`129.80.107.89:22`) y CI GitHub Actions** | `BLOQUEADO POR DEPENDENCIA EXTERNA` | Timeout TCP 22 (OCI Security List / CGNAT) y bloqueo de facturación en `Dolvak12`. |
+| **B11 · Remediación de CVEs (`astro` / `zod`)** | `IMPLEMENTADO Y VERIFICADO EN ENTORNO DE PRUEBAS` | **`chore/upgrade-astro-7` (`#144`)** actualizado con Node `v22.24.0` (`engines.node >=22.23.4`) y BOM UTF-8 eliminado de `apps/web/package.json`: **`npm audit` baja de `12` (`1 critical, 2 high, 8 moderate, 1 low`) a `9` (`0 critical, 0 high, 0 low, 9 moderate`)**, `typecheck` OK, **`467/467` tests pass (`100` suites)** y `astro build` **752 páginas en 31.24s**. *(Nota: `validate:seo` reportó 2 slugs 404 preexistentes en `/videos/index.html`, ya 404 en prod.)* |
+| **B12 · Panel de indicadores `/estado/`** | `IMPLEMENTADO Y VERIFICADO EN PRODUCCIÓN` | Live `200 OK` en `https://cholofino.com/estado/` y `/estado-stats.json` con las 4 tarjetas KPI sanitizadas sin `define:vars`: **`Banco B-roll Cuenca`**, **`Aprendizaje Vídeo (Reels)`**, **`IA Propia de Imágenes`** y **`Calidad Editorial (Corpus)`**. |
+| **Infra · SSH Oracle (`129.80.107.89:22`) y CI GitHub Actions** | `BLOQUEADO POR DEPENDENCIA EXTERNA` | En Oracle Cloud (`cholofino-worker-247`, `Running`), `Default Security List for cholofino-vcn` **ya tiene TCP 22 abierto (`0.0.0.0/0`)**. Desde la Wi-Fi local fallan `TCP22`, `TCP443` y `Ping`, confirmando bloqueo ISP/Wi-Fi o firewall interno de la VM (mientras el worker sigue publicando y subiendo commits como `39183122`). CI de GitHub Actions sigue sujeto a facturación de `Dolvak12`. |
 
 ---
 
 ## 3. Resultados exactos de pruebas y compilación
 - **`main` (`40738bcc` — `task-23224`):** `typecheck` OK · **`456/456` pass** (`97` suites, `0` fail, `0` skipped, `91.59s`) · `astro build` **752 páginas en 17.16s**.
 - **PR `#139` (`c31eaab2` — `task-23295`):** `typecheck` OK · `pr133` + `pr139` **8/8 pass** (y `pr131`/`pr132`/`pr134`/`viralVideoDirector` pass en `task-23290`) · `astro build` **752 páginas en 16.98s**.
-- **Rama aislada `chore/upgrade-astro-7` (`6509c928` — `task-23306`/`23310`):** `npm audit` **`critical: 0, high: 0, low: 0, moderate: 9`** · `pipeline typecheck` exit `0` · `astro build` exit `1` exclusivamente por `Node.js v22.11.0 < >=22.23.4`.
+- **PR `#144` (`chore/upgrade-astro-7` — Astro 7.5.2 + Node v22.24.0):** `npm audit` **`critical: 0, high: 0, low: 0, moderate: 9`** · `@cholofino/shared` y `@cholofino/pipeline` `typecheck` OK · **`467/467` pass** (`100` suites, `0` fail, `0` skipped, `93.22s`) · `astro build` **752 páginas en 31.24s**. *(Preexistente fuera de alcance: `validate:seo` marcó 4 enlaces hacia 2 slugs `/videos/...` que ya devuelven `404` en producción: `2026-12-19-oficios-tradicionales...` y `2026-12-18-cuenca-cierre-vial...`.)*
 
 ---
 
 ## 4. Próximas acciones concretas (orden de impacto)
-1. **Iniciar sesión en Google / Gemini** dentro del panel del navegador integrado para que el subagente `Gemini Cuenca B-Roll Producer` genere, descargue y catalogue los 3 clips diurnos de Cuenca (Río Tomebamba, Av. Solano + bus SITP, Mirador de Turi).
-2. **Actualizar Node.js a `>=22.23.4`** en local, Vercel Project Settings y `Dockerfile.worker` para poder compilar y fusionar **`chore/upgrade-astro-7`**, cerrando el 100% de las vulnerabilidades críticas y altas.
-3. **Reconstruir la imagen Docker de Oracle** con `--build-arg INSTALL_LITEPARSE=true` (evita SSH manual) cuando se recupere acceso al panel OCI, y confirmar en el dashboard de Supabase que las migraciones `001–004` están aplicadas.
-4. **Aportar 6–10 fotos diurnas `>=1024px` de buses SITP** (lateral derecho y 3/4 trasero) para `v3` del LoRA y ejecutar la primera corrida manual de `docs/ai-visibility-benchmark.md`.
+1. **Corregir los 2 enlaces `/videos/...` 404 preexistentes** (`oficios-tradicionales` y `cuenca-cierre-vial`) para volver a dejar `validate:seo` en verde, y opcionalmente registrar `001`–`004` en el historial de migraciones de Supabase CLI.
+2. **Probar acceso a la VM de Oracle desde otra red o vía OCI Cloud Shell** (la Security List ya permite TCP 22) y reconstruir la imagen Docker con `--build-arg INSTALL_LITEPARSE=true` cuando se necesite `OCRia-nano`.
+3. **Aportar 6–10 fotos diurnas `>=1024px` de buses SITP** (lateral derecho y 3/4 trasero) para `v3` del LoRA y ejecutar la primera corrida manual de `docs/ai-visibility-benchmark.md`.

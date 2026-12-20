@@ -3,26 +3,28 @@
 **Fecha de auditoría:** 2026-12-19  
 **Alcance:** `apps/web/`, `apps/pipeline/`, `api/`, `vercel.json`, `npm audit --json` y alertas reportadas por GitHub Dependabot en `main`.
 
-> **Criterio de honestidad:** Esta revisión cubre análisis estático de código, cabeceras HTTP y dependencias locales. No sustituye pruebas de penetración externas ni auditoría de reglas RLS dentro del panel de Supabase.
+> **Criterio de honestidad:** Esta revisión cubre análisis estático de código, cabeceras HTTP, dependencias locales (`npm audit --json`) e inspección visual directa de los paneles de Oracle Cloud y Supabase. No sustituye pruebas de penetración externas.
 
 ## 1. Hallazgos por categoría OWASP Top 10 (2021)
 
 | Categoría | Estado | Evidencia verificada | Riesgo / Acción pendiente |
 |---|---|---|---|
-| **A01 Broken Access Control** | Controlado en código | `api/cron-news.ts`, `fb-comment.ts`, `fb-story.ts`, `health-monitor.ts`, `telegram-webhook.ts` exigen Bearer/secreto con `timingSafeEqual` y fallan cerrado (`503`) si `CRON_SECRET` falta. `api/denuncias.ts` verifica usuario Supabase y `is_banned`. | Auditar políticas RLS directamente en el dashboard de Supabase y la lista de seguridad TCP 22 de Oracle Cloud (`129.80.107.89`). |
+| **A01 Broken Access Control** | Controlado y verificado | `api/cron-news.ts`, `fb-comment.ts`, `fb-story.ts`, `health-monitor.ts`, `telegram-webhook.ts` exigen Bearer/secreto con `timingSafeEqual` y fallan cerrado (`503`) si `CRON_SECRET` falta. `api/denuncias.ts` verifica usuario Supabase y `is_banned`. En Supabase (`cholofino-cuenca`), **RLS está activo** con badge `API Disabled` en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` (solo política `*_select_own` para `authenticated`) y `citizen_report_pulses` (sin políticas). En Oracle Cloud (`cholofino-worker-247`), la regla Ingress TCP 22 (`0.0.0.0/0`) ya está abierta en `Default Security List for cholofino-vcn`. | Verificar firewall interno de la VM (`ufw`/`iptables`) o bloqueo ISP/Wi-Fi (desde Wi-Fi local fallan TCP 22, TCP 443 y Ping hacia `129.80.107.89`). |
 | **A02 Cryptographic Failures** | Endurecido | Se añadió `Strict-Transport-Security` (`max-age=63072000; includeSubDomains; preload`) en `vercel.json`. Sin secretos hardcodeados en `api/*.ts`. | Verificar rotación periódica de `FB_PAGE_TOKEN`, `CRON_SECRET` y `GROQ_API_KEY`. |
 | **A03 Injection / XSS** | Controlado | Guard automatizado (`xssDefineVars.test.ts`): **0 usos de `define:vars`** en archivos `.astro`. `safeJsonLd` escapa `<` como `\\u003c`. `api/denuncias.ts` valida regex estricta en `photo_path`, `sector`, `UUID` y límites geográficos de Cuenca. | Mantener el test `xssDefineVars.test.ts` en cada PR. |
 | **A04 Insecure Design** | Mitigado | La IA propia de imágenes está aislada tras `ENABLE_CUSTOM_LORA_PROD=true`; B-roll sintético puede bloquearse como evidencia (`disallowSyntheticForEvidence`); `/denuncias/` declara límites reales de privacidad (no promete anonimato absoluto). | Evaluar *rate limiting* distribuido en `api/tts.ts` si se incrementa el tráfico público. |
 | **A05 Security Misconfiguration** | Controlado | `vercel.json` aplica `CSP`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` y `HSTS`. | Considerar endurecer `script-src` para reducir `'unsafe-inline'` mediante nonces/hashes en una iteración futura. |
-| **A06 Vulnerable Components** | **Atención requerida (abierto)** | `npm audit --json` detectó **12 vulnerabilidades** locales (**1 crítica**, **2 altas**, **8 moderadas**, **1 baja**); GitHub Dependabot reporta **32 alertas** en la rama principal (**2 críticas**, **5 altas**, **18 moderadas**, **7 bajas**). | Todas las correcciones críticas/altas de `npm audit` exigen saltos **mayores rompientes** (`astro@7.5.2`, que actualiza `zod`/`svgo`/`css-select`, o *downgrade* inválido de `@remotion/cli@2.6.8`). **No** se ejecutó `npm audit fix --force` para evitar romper producción. Planificar ventana de migración controlada Astro 6→7 con pruebas completas. |
+| **A06 Vulnerable Components** | **Críticas y altas cerradas** | Tras actualizar `astro` a `^7.5.2` (y quitar BOM UTF-8 en `apps/web/package.json`) bajo Node `v22.24.0`, `npm audit --json` bajó de **12** (`1 critical, 2 high, 8 moderate, 1 low`) a **9** (**`0 critical, 0 high, 0 low, 9 moderate`**). | Las 9 moderadas remanentes corresponden a la cadena de `@remotion/*`/`semver` (npm propone *downgrade* inválido a `@remotion/cli@2.6.8`; no aplicado para no romper Remotion 4). |
 | **A07 Auth Failures** | Controlado | Comparación en tiempo constante (`timingSafeEqual`) en endpoints protegidos. | Revisar expiración y alcance de tokens en `api/tts.ts` y webhooks. |
-| **A08 Software & Data Integrity** | Parcial | Adaptador `ocrDocumentParser.ts` usa SHA-256 anti-duplicados; `cuencaBrollBank.ts` incorpora campo `sha256`. | Completar cálculo de `sha256` para los 23 clips existentes del manifiesto B-roll (hoy 23/23 carecen del hash). |
+| **A08 Software & Data Integrity** | Controlado | Adaptador `ocrDocumentParser.ts` usa SHA-256 anti-duplicados; los 31 clips de `data/cuenca-broll-manifest.json` ya tienen `sha256` real. | Mantener verificación SHA-256 al sumar nuevos clips B-roll o documentos OCR. |
 | **A09 Logging & Monitoring** | Activo | Logs estructurados JSONL con redacción de secretos y healthcheck en pipeline. | Mantener alertas Telegram ante errores silenciosos de `outbox.json` (caso zombi corregido en PR #131). |
 | **A10 SSRF** | Mitigado | URLs de fuentes validadas y timeouts explícitos (`AbortSignal.timeout`) en llamadas `fetch`. | Verificar restricciones de host/red en nuevos adaptadores de ingesta. |
 
-## 2. Detalle de `npm audit --json` (local, 2026-12-19)
-- **[CRITICAL]** `astro` (`*`) → `fixAvailable: astro@7.5.2` (`isSemVerMajor: true`)
-- **[HIGH]** `zod` (`<4.6.6`) → `fixAvailable: astro@7.5.2` (`isSemVerMajor: true`)
-- **[HIGH]** `zod-to-ts` (`<=1.2.0`) → `fixAvailable: astro@7.5.2` (`isSemVerMajor: true`)
-- **[MODERATE]** `@remotion/bundler`, `@remotion/cli`, `@remotion/studio`, `@remotion/studio-server`, `semver` → sugerencia de npm propone *downgrade* a `@remotion/cli@2.6.8` (no recomendado; rompe Remotion 4)
-- **[MODERATE]** `css-select`, `css-what`, `svgo` → `fixAvailable: astro@7.5.2` (`isSemVerMajor: true`)
+## 2. Detalle de `npm audit --json` (post-migración Astro 7.5.2, Node v22.24.0)
+- **Total:** `9` vulnerabilidades (**`0 critical`, `0 high`, `0 low`, `9 moderate`**)
+- **[RESOLVED]** `astro` (`CRITICAL` RCE AVIF + `HIGH` advisories), `zod` (`<4.6.6`), `zod-to-ts`, `css-select`, `css-what`, `svgo` — resueltos al actualizar a `astro@7.5.2` (con `engines.node >=22.23.4`).
+- **[OPEN · MODERATE]** `@remotion/bundler`, `@remotion/cli`, `@remotion/studio`, `@remotion/studio-server`, `semver` — npm sugiere *downgrade* a `@remotion/cli@2.6.8` (no recomendado; rompe Remotion 4).
+
+## 3. Verificación directa en Supabase (`cholofino-cuenca` / `ikibqrqelfivpdsgtoum`)
+- **RLS activo** y badge `API Disabled` en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` (únicamente política `*_select_own` para `authenticated`) y `citizen_report_pulses` (RLS activo, 0 políticas).
+- **Historial de migraciones:** `/database/migrations` muestra `"No migrations"` porque `001`–`004` se aplicaron manualmente fuera del tracking de Supabase CLI; las tablas y políticas ya existen y protegen escritura vía `service_role`.
