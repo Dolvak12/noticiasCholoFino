@@ -1,185 +1,208 @@
 {
-  "updatedAt": "2026-12-20T21:36:20.892Z",
+  "updatedAt": "2026-12-20T22:06:47.976Z",
   "items": [
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Fundación Amaru adquiere 500 hectáreas de páramos y bosques andinos en Molleturo",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/20/fundacion-amaru-adquiere-500-hectareas-de-paramos-y-bosques-andinos-en-molleturo/",
-        "publishedAt": "2026-12-20T10:00:00.000Z",
-        "rawSummary": "La Fundación Amaru adquirió 500 hectáreas de páramos y bosques andinos en la parroquia Molleturo, cantón Cuenca, para ampliar las áreas destinadas a la conservación de ecosistemas y biodiversidad. La operación se concretó con financiamiento de la organización estadounidense Natura International, informó la fundación el 19 de diciembre de 2026. Los terrenos son adyacentes a... La entrada Fundación Amaru adquiere 500 hectáreas de páramos y bosques andinos en Molleturo se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Fundacion-Amaru-adquiere-500-hectareas-de-paramos-y-bosques-andinos-en-Molleturo-Cuenca-3-1024x682.jpg"
+        "defaultZone": "Azuay",
+        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
+        "publishedAt": "2026-12-20T22:06:21.717Z",
+        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
       },
-      "queuedAt": "2026-12-20T21:36:20.892Z",
+      "queuedAt": "2026-12-20T22:06:47.514Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Azuay campeón de las XVII Olimpiadas Deportivas del arbitraje ecuatoriano",
-        "link": "https://elnuevotiempo.com/azuay-campeon-de-las-xvii-olimpiadas-deportivas-del-arbitraje-ecuatoriano/",
-        "publishedAt": "2026-12-20T13:21:02.000Z",
-        "rawSummary": "Con un acumulado de 85 puntos, la delegación del Azuay se proclamó campeona de las XVII Olimpiadas Deportivas de los […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)",
-        "imageUrl": "https://elnuevotiempo.com/wp-content/uploads/2026/12/tablita-s-300x171.png"
+        "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
+        "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
+        "publishedAt": "2026-12-20T22:06:17.207Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
       },
-      "queuedAt": "2026-12-20T21:36:20.189Z",
+      "queuedAt": "2026-12-20T22:06:47.786Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
+        "publishedAt": "2026-12-20T22:06:17.207Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
+      },
+      "queuedAt": "2026-12-20T22:06:47.811Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
+        "publishedAt": "2026-12-20T22:06:17.207Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
+      },
+      "queuedAt": "2026-12-20T22:06:47.889Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
+        "publishedAt": "2026-12-20T22:06:17.207Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
+      },
+      "queuedAt": "2026-12-20T22:06:47.975Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
+        "publishedAt": "2026-12-20T22:06:21.875Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
+      },
+      "queuedAt": "2026-12-20T22:06:47.381Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "HOLA.com",
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Sale a la luz el incidente de Federico de Dinamarca con un agente de tráfico mientras iba en el coche con Mary y sus hijos",
-        "link": "https://www.hola.com/realeza/20261220942110/federico-dinamarca-mary-y-hijos-incidente-agente-trafico-coche/",
-        "publishedAt": "2026-12-20T10:12:00.000Z",
-        "rawSummary": "Cuando están a punto de cumplirse tres años desde que ascendiera al trono tras la abdicación de la reina Margarita, ha salido a la luz una simpática pero inesperada anécdota de la etapa de Federico de ...",
-        "publisherLabel": "HOLA.com"
+        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
+        "publishedAt": "2026-12-20T22:06:21.875Z",
+        "rawSummary": "Reportajes de 24 Horas",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
       },
-      "queuedAt": "2026-12-20T21:36:20.787Z",
+      "queuedAt": "2026-12-20T22:06:47.405Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Huairasinchi Chery HIMLA 2026 reunió a 200 deportistas en una de las competencias de aventura más exigentes del país",
-        "link": "https://elnuevotiempo.com/huairasinchi-chery-himla-2026-reunio-a-200-deportistas-en-una-de-las-competencias-de-aventura-mas-exigentes-del-pais/",
-        "publishedAt": "2026-12-20T14:26:46.000Z",
-        "rawSummary": "Resistencia, estrategia y trabajo en equipo marcaron la edición número 22 del Huairasinchi Chery HIMLA 2026, una de las competencias […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
+        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
+        "publishedAt": "2026-12-20T22:06:21.875Z",
+        "rawSummary": "Noticias",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-20T21:36:20.491Z",
-      "localScore": 2
+      "queuedAt": "2026-12-20T22:06:47.489Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Expansión Política on MSN",
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
+        "publishedAt": "2026-12-20T22:06:21.717Z",
+        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
+      },
+      "queuedAt": "2026-12-20T22:06:47.594Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
+        "publishedAt": "2026-12-20T22:06:21.717Z",
+        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+      },
+      "queuedAt": "2026-12-20T22:06:47.680Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Michelle Núñez, exalcaldesa de Valle de Bravo, enfrenta otra orden de aprehensión por lavado de dinero",
-        "link": "https://www.msn.com/es-mx/noticias/other/michelle-n%C3%BA%C3%B1ez-exalcaldesa-de-valle-de-bravo-enfrenta-otra-orden-de-aprehensi%C3%B3n-por-lavado-de-dinero/ar-AA2jZyDY",
-        "publishedAt": "2026-12-20T11:44:41.000Z",
-        "rawSummary": "La investigación federal se suma a los procesos que enfrenta en el Estado de México por presunta extorsión agravada y secuestro exprés.",
-        "publisherLabel": "Expansión Política on MSN"
+        "title": "SNAI traslada a 160 presos, presuntos integrantes de Los Lobos, desde la cárcel de El Inca a Turi",
+        "link": "https://www.primicias.ec/seguridad/snai-traslada-grupo-presos-integrantes-lobos-carcel-inca-mes-138705/",
+        "publishedAt": "2026-12-20T22:06:17.207Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/04/6b13516c25d94.jpeg"
       },
-      "queuedAt": "2026-12-20T21:36:19.786Z",
-      "localScore": 2
+      "queuedAt": "2026-12-20T22:06:47.286Z",
+      "localScore": 4
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "Diario y Radio Universidad de Chile",
+        "sourceId": "lavoz-tomebamba-yt-yt",
+        "sourceName": "La Voz del Tomebamba (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "\"La situación es gravísima\": Ministro de Minería advierte poco avance en Los Bronces y convoca a mesa de expertos",
-        "link": "https://radio.uchile.cl/2026/12/20/la-situacion-es-gravisima-ministro-de-mineria-advierte-poco-avance-en-los-bronces-y-convoca-a-mesa-de-expertos/",
-        "publishedAt": "2026-12-20T11:24:00.000Z",
-        "rawSummary": "El ministro de Minería calificó la situación como gravísima y convocó una mesa de expertos, mientras diputados ingresaron una denuncia penal y Greenpeace exigió revocar el permiso.",
-        "publisherLabel": "Diario y Radio Universidad de Chile"
+        "title": "𝐃𝐞𝐬𝐜𝐮𝐛𝐫𝐢𝐞𝐧𝐝𝐨 𝐂𝐮𝐞𝐧𝐜𝐚",
+        "link": "https://www.youtube.com/watch?v=geWnR_8Hc74",
+        "publishedAt": "2026-12-20T21:45:12+00:00",
+        "rawSummary": "\"𝐃𝐞𝐬𝐜𝐮𝐛𝐫𝐢𝐞𝐧𝐝𝐨 𝐂𝐮𝐞𝐧𝐜𝐚, 𝟐𝟕 𝐚ñ𝐨𝐬 𝐣𝐮𝐧𝐭𝐨 𝐚 𝐭í\" El especial de aniversario del programa radial, que se tramite por La Voz del Tomebamba, Nuestros invitados 𝐒𝐚𝐧𝐭𝐡𝐢𝐚𝐠𝐨 𝐈𝐥𝐥𝐞𝐬𝐚𝐜𝐚𝐬-𝐄𝐥 𝐇𝐨𝐦𝐛𝐫𝐞 𝐕𝐨𝐳 y 𝐄𝐭𝐞𝐫𝐧𝐚𝐦𝐞𝐧𝐭𝐞 𝐃ú𝐨, música en vivo y poesía. Celebra con nosotros los 27 años junto al mejor público del mundo.",
+        "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-20T21:36:20.522Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "El Espectador on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Impuesto a la riqueza: por qué es la manzana de la discordia de la reforma tributaria",
-        "link": "https://www.msn.com/es-co/dinero/noticias/impuesto-a-la-riqueza-por-qu%C3%A9-es-la-manzana-de-la-discordia-de-la-reforma-tributaria/ar-AA2jZywZ",
-        "publishedAt": "2026-12-20T11:00:00.000Z",
-        "rawSummary": "Según el Observatorio Fiscal de la Javeriana, sin el impuesto al patrimonio el 10 % de los declarantes con más ingresos terminaría pagando menos que hoy.",
-        "publisherLabel": "El Espectador on MSN"
-      },
-      "queuedAt": "2026-12-20T21:36:19.896Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Metro Ecuador on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Lluvias en Ecuador: estas son las zonas con precipitaciones previstas hasta la madrugada del 21 de diciembre",
-        "link": "https://www.msn.com/es-xl/noticias/otras/lluvias-en-ecuador-estas-son-las-zonas-con-precipitaciones-previstas-hasta-la-madrugada-del-21-de-diciembre/ar-AA2jZVej",
-        "publishedAt": "2026-12-20T10:56:38.000Z",
-        "rawSummary": "El Inamhi prevé lluvias leves y moderadas en Ecuador entre la noche del 20 y la madrugada del 21 de diciembre. Revisa las localidades y los horario ...",
-        "publisherLabel": "Metro Ecuador on MSN"
-      },
-      "queuedAt": "2026-12-20T21:36:20.595Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Clases no presenciales este lunes 21 de diciembre en cinco provincias de Ecuador por lluvias",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/clases-no-presenciales-este-lunes-21-diciembre-cinco-provincias/",
-        "publishedAt": "2026-12-20T21:21:31.000Z",
-        "rawSummary": "El Ministerio de Educación informó sobre las clases para este 21 de diciembre en cinco provincias de Ecuador afectadas por las lluvias.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-20T21:36:19.999Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "El Niño en Ecuador: ¿qué localidades de la Costa tendrán lluvias en las próximas horas?",
-        "link": "https://eluniverso.com/comunidad/ecuador/el-nino-en-ecuador-que-localidades-de-la-costa-tendran-lluvias-en-las-proximas-horas-nota/",
-        "publishedAt": "2026-12-20T20:00:00.000Z",
-        "rawSummary": "El Inamhi publicó una nueva alerta climática para la noche de este domingo y la madrugada del lunes.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/UodBzexG0pjW2TXcIS1MsznPeBs=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/MKGK53SX3VEULNN74UIKWKW4NI.jpg"
-      },
-      "queuedAt": "2026-12-20T21:36:20.102Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Gobierno y sector empresarial coordinan ayuda para las familias afectadas por El Niño en Ecuador",
-        "link": "https://eluniverso.com/comunidad/guayaquil/gobierno-y-sector-empresarial-coordinan-ayuda-para-las-familias-afectadas-por-el-nino-en-ecuador-nota/",
-        "publishedAt": "2026-12-20T18:20:03.000Z",
-        "rawSummary": "La Vicepresidencia de la República indicó que esto ayudará a establecer una hoja de ruta que permita organizar los aportes del sector privado.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/fA-d_FFcP9zykoiilKJas8zo2Fg=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/EXTCLSAY4FAKPKFSNJUGBSAMNA.jpg"
-      },
-      "queuedAt": "2026-12-20T21:36:20.382Z",
-      "localScore": 0
+      "queuedAt": "2026-12-20T22:06:47.194Z",
+      "localScore": 4
     }
   ]
 }
