@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { filterGoogleNewsEntries } from '../lib/googleNewsEligibility';
 
 function escapeXml(str: string): string {
   return str
@@ -24,13 +25,11 @@ function resolveImageUrl(baseUrl: string, coverImage: string): string {
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
   const entries = await getCollection('news');
-  const cutoff = Date.now() - 1000 * 60 * 60 * 48;
-
-  const recent = entries
-    .map((e) => e.data)
-    .filter((n) => new Date(n.publishedAt).getTime() >= cutoff)
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, 100);
+  const recent = filterGoogleNewsEntries(
+    entries.map((e) => e.data),
+    Date.now(),
+    100
+  );
 
   const itemsXml = recent
     .map((n) => {
