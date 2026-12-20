@@ -31,20 +31,28 @@ const { activeCategory = 'portada' } = Astro.props;
     </a>
 
     <a
-      href="/actualidad/"
+      href="/mi-zona/"
+      aria-label="Mi zona: lo que pasa hoy en tu barrio"
       class:list={[
         'relative flex flex-col items-center justify-center gap-1 transition-colors',
-        activeCategory === 'actualidad' ? 'text-[var(--accent)]' : 'text-[var(--muted)]',
+        activeCategory === 'mi-zona' ? 'text-[var(--accent)]' : 'text-[var(--muted)]',
       ]}
     >
-      {activeCategory === 'actualidad' && (
+      {activeCategory === 'mi-zona' && (
         <span class="absolute top-0 inset-x-3 h-0.5 bg-[var(--accent)] rounded-b" aria-hidden="true"></span>
       )}
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-        <circle cx="12" cy="10" r="3"/>
-      </svg>
-      <span>Cuenca</span>
+      <span class="relative">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <path d="M9 13v-2.5L12 8l3 2.5V13"/>
+        </svg>
+        <!-- Globito: noticias nuevas de tu zona desde tu última visita (solo si elegiste zona) -->
+        <span
+          data-mi-zona-badge
+          class="hidden absolute -top-1.5 -right-2.5 min-w-[17px] h-[17px] rounded-full bg-[var(--accent)] px-1 text-[10px] font-bold leading-[17px] text-white text-center ring-2 ring-[var(--surface)]"
+        ></span>
+      </span>
+      <span>Mi zona</span>
     </a>
 
     <a
@@ -108,3 +116,31 @@ const { activeCategory = 'portada' } = Astro.props;
     </a>
   </div>
 </nav>
+
+<script>
+  import { MI_ZONA_STORAGE_KEY, buildZoneBrief, type MiZonaPayload } from '../lib/miZona';
+
+  (() => {
+    const badge = document.querySelector<HTMLElement>('[data-mi-zona-badge]');
+    if (!badge || window.location.pathname.startsWith('/mi-zona')) return;
+    let stored: { zone?: string; lastVisit?: number } | null = null;
+    try {
+      stored = JSON.parse(localStorage.getItem(MI_ZONA_STORAGE_KEY) || 'null');
+    } catch {}
+    if (!stored?.zone || !stored.lastVisit) return;
+    const zone = stored.zone;
+    const lastVisit = stored.lastVisit;
+    fetch('/mi-zona/datos.json')
+      .then((r) => (r.ok ? (r.json() as Promise<MiZonaPayload>) : null))
+      .then((payload) => {
+        if (!payload) return;
+        const n = buildZoneBrief(payload.items || [], zone, Date.now(), lastVisit).newSinceLastVisit;
+        if (n > 0) {
+          badge.textContent = n > 9 ? '9+' : String(n);
+          badge.classList.remove('hidden');
+          badge.parentElement?.parentElement?.setAttribute('aria-label', `Mi zona: ${n} ${n === 1 ? 'noticia nueva' : 'noticias nuevas'} en ${zone}`);
+        }
+      })
+      .catch(() => {});
+  })();
+</script>

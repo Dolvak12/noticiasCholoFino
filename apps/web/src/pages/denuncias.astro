@@ -1403,6 +1403,7 @@ const CATEGORY_ICONS: Record<string, string> = {
     import L from 'leaflet';
     import 'leaflet/dist/leaflet.css';
     import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabaseClient';
+    import { AUTH_NEXT_STORAGE_KEY, readSafeAuthNext } from '../lib/miZona';
     import { detectInAppBrowser, detectMailProvider } from '../lib/authHelpers';
     import {
       detectSensitivePii,
@@ -1498,6 +1499,7 @@ const CATEGORY_ICONS: Record<string, string> = {
     let myReferralCode = '';
     let myNeighborhood = '';
     let filterOnlyMyNeighborhood = false;
+    let miBarrioParamApplied = false;
     let activeShareCardBlob: Blob | null = null;
     let activeShareCardUrl = '';
     let activeShareCardFilename = 'cholofino-alerta-cuenca.png';
@@ -2157,6 +2159,13 @@ const CATEGORY_ICONS: Record<string, string> = {
 
       myReferralCode = String(data.profile?.referralCode || '');
       myNeighborhood = String(data.profile?.neighborhood || '');
+      // Viene desde «Mi zona» con ?mi-barrio=1: abre el muro ya filtrado por su barrio (una sola vez).
+      if (!miBarrioParamApplied && myNeighborhood && appendOffset === 0) {
+        miBarrioParamApplied = true;
+        try {
+          if (new URLSearchParams(window.location.search || '').get('mi-barrio') === '1') filterOnlyMyNeighborhood = true;
+        } catch {}
+      }
       syncNeighborhoodAndInviteUi();
 
       const rankInfo = computeNeighborRank({
@@ -2325,6 +2334,15 @@ const CATEGORY_ICONS: Record<string, string> = {
       }
       currentAccessToken = session.access_token;
       currentUserId = session.user.id;
+      // Volver a la página que pidió el login (solo rutas permitidas, p. ej. /mi-zona/).
+      try {
+        const nextPath = readSafeAuthNext(localStorage.getItem(AUTH_NEXT_STORAGE_KEY));
+        localStorage.removeItem(AUTH_NEXT_STORAGE_KEY);
+        if (nextPath && nextPath !== window.location.pathname) {
+          window.location.replace(nextPath);
+          return;
+        }
+      } catch {}
       const email = session.user.email || 'Vecino Cuenca';
       const meta = (session.user.user_metadata || {}) as Record<string, any>;
       const displayName =
