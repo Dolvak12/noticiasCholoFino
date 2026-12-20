@@ -76,6 +76,7 @@ import {
   analyzeVideoInsightsFile,
   syncVideoBrandMemoryFromInsights,
 } from './media/videoLearningSummary.js';
+import { syncSocialVisualMemoryFromOutbox } from './media/visualBrandMemory.js';
 import {
   appendArticleUpdate,
   pingIndexNow,
@@ -181,6 +182,20 @@ async function main() {
         syncErr instanceof Error ? syncErr.message : String(syncErr)
       );
     }
+  }
+
+  try {
+    const visualSync = syncSocialVisualMemoryFromOutbox(REPO_ROOT);
+    if (visualSync.updated) {
+      console.log(
+        `[VisualLearning] social-visual-memory.json sincronizado (posts=${visualSync.postsAnalyzed}, light=${visualSync.editorialLightSharePct}%, impact=${visualSync.impactBicolorSharePct}%${visualSync.appliedAdjustments.length > 0 ? `, ajustes="${visualSync.appliedAdjustments.join('; ')}"` : ''})`
+      );
+    }
+  } catch (visualErr) {
+    console.warn(
+      '[VisualLearning] Error no fatal sincronizando memoria visual:',
+      visualErr instanceof Error ? visualErr.message : String(visualErr)
+    );
   }
 
   const rawMaxDaily = (

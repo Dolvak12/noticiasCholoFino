@@ -23,11 +23,11 @@ const isReelLayout = showNativePlayer || Boolean(parsed?.isReel);
 
 {showStage && (
   <div
-    class="fb-embed-shell rounded-xl border border-slate-800 bg-[#0b1120] overflow-hidden shadow-lg"
+    class="fb-embed-shell rounded-xl border border-stone-800 bg-[#141413] overflow-hidden shadow-lg"
     data-fb-embed-url={parsed?.embedUrl || ''}
     data-fb-title={title}
   >
-    <div class="flex items-center justify-between border-b border-slate-800 bg-[#111827] px-4 py-2.5 text-xs text-slate-200">
+    <div class="flex items-center justify-between border-b border-stone-800 bg-[#1c1b19] px-4 py-2.5 text-xs text-stone-200">
       <div class="flex items-center gap-2 font-semibold">
         <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-[#1877F2] text-[11px] font-bold text-white">
           {showNativePlayer ? '▶' : 'f'}
@@ -51,7 +51,7 @@ const isReelLayout = showNativePlayer || Boolean(parsed?.isReel);
 
     <div
       class:list={[
-        'relative w-full bg-slate-950 text-white flex items-center justify-center overflow-hidden',
+        'relative w-full bg-[#141413] text-white flex items-center justify-center overflow-hidden',
         isReelLayout ? 'mx-auto max-w-[360px] aspect-[9/16]' : 'aspect-video',
       ]}
       data-fb-stage={!showNativePlayer ? 'true' : undefined}
@@ -80,7 +80,7 @@ const isReelLayout = showNativePlayer || Boolean(parsed?.isReel);
             />
           )}
           <div
-            class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/35"
+            class="absolute inset-0 bg-gradient-to-t from-[#141413] via-[#141413]/60 to-[#141413]/35"
             aria-hidden="true"
           ></div>
           <div class="relative z-10 p-6 text-center max-w-lg">

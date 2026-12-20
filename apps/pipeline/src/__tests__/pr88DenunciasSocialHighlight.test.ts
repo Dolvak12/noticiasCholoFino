@@ -8,8 +8,9 @@ const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 describe('PR #88 · Denuncias destaca estilo red social silenciosa en web y móvil', () => {
   it('Header.astro destaca la pestaña Denuncias como píldora viva sobre el masthead histórico', () => {
     const header = readFileSync(resolve(REPO_ROOT, 'apps/web/src/components/Header.astro'), 'utf-8');
-    // Bloque 1 (PR #132) restauró el masthead editorial histórico oscuro (#0b1120 de fb5df334)
-    assert.ok(header.toLowerCase().includes('#0b1120'));
+    // PR #151 eliminó el azulado-negro (#0b1120) y fijó carbón neutro (#141413)
+    assert.ok(header.toLowerCase().includes('#141413'));
+    assert.equal(header.toLowerCase().includes('#0b1120'), false);
     assert.equal(header.toLowerCase().includes('#090d16'), false);
     assert.ok(header.includes("if (item.key === 'denuncias')"));
     assert.ok(header.includes('animate-ping'));

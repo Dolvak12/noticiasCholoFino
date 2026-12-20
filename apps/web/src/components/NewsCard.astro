@@ -21,7 +21,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
 
 {variant === 'hero-overlay' && (
   <article
-    class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 h-[340px] sm:h-[460px] lg:h-[500px]"
+    class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-[#141413] h-[340px] sm:h-[460px] lg:h-[500px]"
     data-zone={article.zone}
     data-search={`${article.title} ${article.zone} ${article.sourceName}`.toLowerCase()}
   >
@@ -38,7 +38,7 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       />
       <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-transparent"
+        class="absolute inset-0 bg-gradient-to-t from-[#141413]/95 via-[#141413]/45 to-transparent"
         aria-hidden="true"
       ></div>
     </a>
@@ -195,13 +195,13 @@ const responsiveSrcset = smCover !== article.coverImage ? `${smCover} 600w, ${ar
         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
       />
       {(article.nativeVideoUrl || article.facebookVideoUrl) && (
-        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-white">
+        <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-[#141413]/85 px-2 py-0.5 text-[11px] font-semibold text-white">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           {article.nativeVideoUrl ? 'Reel' : 'Video FB'}
         </span>
       )}
       {article.audioUrl && (
-        <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded bg-slate-950/85 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+        <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded bg-[#141413]/85 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           Audio
         </span>

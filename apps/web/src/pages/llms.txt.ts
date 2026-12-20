@@ -44,6 +44,10 @@ export const GET: APIRoute = async ({ site }) => {
 - [Teléfonos de emergencia en Cuenca y Azuay (911, ETAPA 100, Centrosur 136)](${baseUrl}/guias/telefonos-emergencia-cuenca/)
 - [Trámites en Municipio de Cuenca, EMOV, Prefectura del Azuay y SRI](${baseUrl}/guias/tramites-municipio-cuenca-azuay/)
 
+## Red de Denuncias Ciudadanas y Cobertura Hiperlocal
+
+La [Red de Denuncias Ciudadanas de Cholofino](${baseUrl}/denuncias/) es la plataforma comunitaria verificable de Cholofino Noticias para reportar alertas e incidencias por sector en Cuenca, Azuay (robos, asaltos, cierres viales, cortes de agua o energía y problemas barriales). Los reportes incluyen geolocalización referencial en Cuenca, evidencia fotográfica cuando aplica, confirmación vecinal de la comunidad y moderación editorial previa. Los reportes publicados son informativos y no sustituyen denuncias formales ante Fiscalía, Policía Nacional o ECU 911.
+
 ## Secciones principales
 
 ${sectionsList}

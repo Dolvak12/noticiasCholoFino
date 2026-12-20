@@ -6,6 +6,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { renderCleanEditorialBackdropBuffer } from './editorialFallbackCover.js';
 import type { GeneratedMediaAssets, MediaProvider } from './provider.js';
+import { loadSocialVisualMemory } from './visualBrandMemory.js';
 
 const require = createRequire(import.meta.url);
 
@@ -49,8 +50,8 @@ function loadEditorialFonts(): LoadedFonts {
 }
 
 const CATEGORY_ACCENT: Record<string, string> = {
-  Actualidad: '#dc2626',
-  Política: '#1d4ed8',
+  Actualidad: '#b91c1c',
+  Política: '#44403c',
   Negocios: '#0f766e',
   Deportes: '#15803d',
   Cultura: '#b45309',
@@ -58,6 +59,8 @@ const CATEGORY_ACCENT: Record<string, string> = {
 
 function cleanEditorialText(str: string): string {
   return String(str || '')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\u00A0/g, ' ')
     .replace(/[→➔➜]/g, '>>')
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
     .replace(/\s+/g, ' ')
@@ -153,8 +156,10 @@ export function selectEditorialCardVariant(input: {
     return 'editorial-light';
   }
 
-  const bucket = hashSeed(input.slug || input.title) % 3;
-  return bucket === 2 ? 'impact-bicolor' : 'editorial-light';
+  const visualMemory = loadSocialVisualMemory();
+  const editorialLightWeight = visualMemory.variantWeights['editorial-light'];
+  const bucket = (hashSeed(input.slug || input.title) % 100) / 100;
+  return bucket < editorialLightWeight ? 'editorial-light' : 'impact-bicolor';
 }
 
 const STOPWORDS_ES = new Set([
@@ -211,7 +216,6 @@ const HIGH_SIGNAL_TOKENS = new Set([
   'austro',
   'ecuador',
   'emov',
-  'etapa',
   'dinased',
   'centrosur',
   'tranvia',
@@ -236,11 +240,23 @@ const HIGH_SIGNAL_TOKENS = new Set([
   'corte',
 ]);
 
+function isEtapaUtilityContext(rawToken: string, fullTitle: string): boolean {
+  const bare = foldAscii(rawToken).replace(/[^a-z0-9]/g, '');
+  if (bare !== 'etapa') return false;
+  const foldedTitle = foldAscii(fullTitle);
+  if (/\bsu\s+etapa\b/i.test(foldedTitle)) return false;
+  if (/^ETAPA$/.test(rawToken.replace(/[^A-Za-z]/g, ''))) return true;
+  return /\b(etapa\s+ep|agua\s+potable|alcantarillado|acueducto|hidro|cortes?\s+de\s+agua|cuenca)\b/i.test(
+    foldedTitle
+  );
+}
+
 /**
  * Divide el titular en palabras resaltando cifras, entidades y focos clave sin saturar el bloque.
  */
 export function splitBicolorHeadline(title: string): BicolorHeadlineToken[] {
-  const words = cleanEditorialText(title)
+  const cleanedTitle = cleanEditorialText(title);
+  const words = cleanedTitle
     .split(/\s+/)
     .filter(Boolean);
   if (words.length === 0) return [];
@@ -250,6 +266,7 @@ export function splitBicolorHeadline(title: string): BicolorHeadlineToken[] {
     const bare = foldAscii(raw).replace(/[^a-z0-9%$]/g, '');
     if (!bare || STOPWORDS_ES.has(bare)) return false;
     if (/[\d%$]/.test(raw) || /\busd\b/i.test(bare)) return true;
+    if (bare === 'etapa') return isEtapaUtilityContext(raw, cleanedTitle);
     return HIGH_SIGNAL_TOKENS.has(bare);
   });
 
@@ -275,10 +292,10 @@ export function splitBicolorHeadline(title: string): BicolorHeadlineToken[] {
     let added = 0;
     for (let i = words.length - 1; i >= 0 && added < Math.min(3, maxHighlights); i -= 1) {
       const bare = foldAscii(words[i]!).replace(/[^a-z0-9]/g, '');
-      if (bare && !STOPWORDS_ES.has(bare)) {
-        highlightedFlags[i] = true;
-        added += 1;
-      }
+      if (!bare || STOPWORDS_ES.has(bare)) continue;
+      if (bare === 'etapa' && !isEtapaUtilityContext(words[i]!, cleanedTitle)) continue;
+      highlightedFlags[i] = true;
+      added += 1;
     }
     if (added === 0 && words.length > 0) {
       highlightedFlags[words.length - 1] = true;
@@ -328,7 +345,7 @@ export class EditorialCardGenerator implements MediaProvider {
     const outDir = resolve(this.webPublicDir, 'images/news');
     if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
 
-    const accent = CATEGORY_ACCENT[input.categoryLabel] ?? '#dc2626';
+    const accent = CATEGORY_ACCENT[input.categoryLabel] ?? '#b91c1c';
     const webCoverRelativePath = `/images/news/${input.slug}-cover.webp`;
     const webCoverSmRelativePath = `/images/news/${input.slug}-cover-sm.webp`;
     const fbCardRelativePath = `/images/news/${input.slug}-fb.jpg`;
@@ -448,8 +465,8 @@ export class EditorialCardGenerator implements MediaProvider {
     const headlineSizeSerif =
       cleanTitle.length > 105 ? 42 : cleanTitle.length > 82 ? 48 : cleanTitle.length > 56 ? 56 : 62;
     const isSecurityImpact = SECURITY_ALERT_PATTERN.test(foldAscii(cleanTitle));
-    const impactAccentColor = isSecurityImpact ? '#ef4444' : '#f59e0b';
-    const impactHighlightTextColor = isSecurityImpact ? '#fca5a5' : '#fbbf24';
+    const impactAccentColor = isSecurityImpact ? '#b91c1c' : '#d97706';
+    const impactHighlightTextColor = isSecurityImpact ? '#fde68a' : '#fbbf24';
 
     // 2. Tarjeta Facebook 4:5 (1080x1350 JPEG) con 3 plantillas editoriales propias
     let fbTree: Record<string, unknown>;
@@ -503,13 +520,13 @@ export class EditorialCardGenerator implements MediaProvider {
                   top: '0',
                   left: '0',
                   width: '1080px',
-                  height: '240px',
+                  height: '200px',
                   background:
-                    'linear-gradient(180deg, rgba(7, 11, 22, 0.72) 0%, rgba(7, 11, 22, 0.28) 55%, rgba(7, 11, 22, 0) 100%)',
+                    'linear-gradient(180deg, rgba(18, 17, 16, 0.58) 0%, rgba(18, 17, 16, 0.22) 55%, rgba(18, 17, 16, 0) 100%)',
                 },
               },
             },
-            // Scrim inferior cinematográfico alto contraste
+            // Scrim inferior cinematográfico en carbón neutro cálido
             {
               type: 'div',
               props: {
@@ -518,9 +535,9 @@ export class EditorialCardGenerator implements MediaProvider {
                   bottom: '0',
                   left: '0',
                   width: '1080px',
-                  height: '860px',
+                  height: '660px',
                   background:
-                    'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.56) 34%, rgba(7, 11, 22, 0.90) 68%, rgba(7, 11, 22, 0.98) 100%)',
+                    'linear-gradient(180deg, rgba(18, 17, 16, 0) 0%, rgba(18, 17, 16, 0.48) 38%, rgba(18, 17, 16, 0.86) 72%, rgba(18, 17, 16, 0.95) 100%)',
                 },
               },
             },
@@ -543,7 +560,7 @@ export class EditorialCardGenerator implements MediaProvider {
                     props: {
                       style: {
                         backgroundColor: impactAccentColor,
-                        color: isSecurityImpact ? '#ffffff' : '#090d18',
+                        color: isSecurityImpact ? '#ffffff' : '#141210',
                         padding: '10px 22px',
                         borderRadius: '10px',
                         fontSize: '21px',
@@ -561,7 +578,7 @@ export class EditorialCardGenerator implements MediaProvider {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '12px',
-                        backgroundColor: 'rgba(7, 11, 22, 0.78)',
+                        backgroundColor: 'rgba(20, 19, 17, 0.78)',
                         border: '1px solid rgba(255, 255, 255, 0.22)',
                         padding: '8px 18px',
                         borderRadius: '12px',
@@ -621,7 +638,7 @@ export class EditorialCardGenerator implements MediaProvider {
                         fontSize: '25px',
                         fontWeight: 700,
                         letterSpacing: '0.20em',
-                        color: '#f8fafc',
+                        color: '#fafaf9',
                         textTransform: 'uppercase',
                       },
                       children: cleanCategory.toLocaleUpperCase('es-EC'),
@@ -687,7 +704,7 @@ export class EditorialCardGenerator implements MediaProvider {
                               fontSize: '18px',
                               fontWeight: 700,
                               letterSpacing: '0.12em',
-                              color: '#cbd5e1',
+                              color: '#d6d3d1',
                               textTransform: 'uppercase',
                             },
                             children: `CHOLOFINO NOTICIAS · ${cleanZone.toLocaleUpperCase('es-EC')}`,
@@ -849,7 +866,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                   style: {
                                     fontSize: '23px',
                                     fontWeight: 700,
-                                    color: '#475569',
+                                    color: '#57534e',
                                   },
                                   children: eyebrowDate,
                                 },
@@ -949,9 +966,9 @@ export class EditorialCardGenerator implements MediaProvider {
                         bottom: '0',
                         left: '0',
                         width: '1080px',
-                        height: '165px',
+                        height: '136px',
                         background:
-                          'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.28) 42%, rgba(7, 11, 22, 0.72) 76%, rgba(7, 11, 22, 0.90) 100%)',
+                          'linear-gradient(180deg, rgba(18, 17, 16, 0) 0%, rgba(18, 17, 16, 0.30) 44%, rgba(18, 17, 16, 0.72) 78%, rgba(18, 17, 16, 0.88) 100%)',
                       },
                     },
                   },
@@ -966,9 +983,10 @@ export class EditorialCardGenerator implements MediaProvider {
                               alignSelf: 'center',
                               margin: '64px 62px 96px',
                               padding: '44px 48px',
-                              borderRadius: '20px',
-                              backgroundColor: 'rgba(15, 23, 42, 0.88)',
-                              border: `2px solid ${accent}`,
+                              borderRadius: '18px',
+                              backgroundColor: 'rgba(247, 246, 242, 0.95)',
+                              border: '1px solid #d6d3d1',
+                              borderLeft: `8px solid ${accent}`,
                               display: 'flex',
                               flexDirection: 'column',
                               justifyContent: 'center',
@@ -982,7 +1000,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                     fontSize: '32px',
                                     fontWeight: 700,
                                     lineHeight: 1.38,
-                                    color: '#f8fafc',
+                                    color: '#141210',
                                   },
                                   children: cleanSummary,
                                 },
@@ -994,7 +1012,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                     fontSize: '25px',
                                     fontWeight: 400,
                                     lineHeight: 1.35,
-                                    color: '#cbd5e1',
+                                    color: '#44403c',
                                   },
                                   children: `• ${truncateAtWordBoundary(pt, 110)}`,
                                 },
@@ -1024,7 +1042,7 @@ export class EditorialCardGenerator implements MediaProvider {
                               fontSize: '18px',
                               fontWeight: 700,
                               letterSpacing: '0.12em',
-                              color: '#e2e8f0',
+                              color: '#e7e5e4',
                               textTransform: 'uppercase',
                             },
                             children: `CUENCA · AUSTRO · ECUADOR`,
@@ -1066,8 +1084,8 @@ export class EditorialCardGenerator implements MediaProvider {
             justifyContent: 'space-between',
             position: 'relative',
             overflow: 'hidden',
-            backgroundColor: '#11100f',
-            color: '#f8fafc',
+            backgroundColor: '#141413',
+            color: '#fafaf9',
             fontFamily: 'Outfit',
           },
           children: [
@@ -1100,13 +1118,13 @@ export class EditorialCardGenerator implements MediaProvider {
                   top: '0',
                   left: '0',
                   width: '1080px',
-                  height: '280px',
+                  height: '240px',
                   background:
-                    'linear-gradient(180deg, rgba(7, 11, 22, 0.84) 0%, rgba(7, 11, 22, 0.36) 55%, rgba(7, 11, 22, 0) 100%)',
+                    'linear-gradient(180deg, rgba(18, 17, 16, 0.72) 0%, rgba(18, 17, 16, 0.30) 55%, rgba(18, 17, 16, 0) 100%)',
                 },
               },
             },
-            // Scrim inferior cinematográfico
+            // Scrim inferior en carbón neutro cálido
             {
               type: 'div',
               props: {
@@ -1115,9 +1133,9 @@ export class EditorialCardGenerator implements MediaProvider {
                   bottom: '0',
                   left: '0',
                   width: '1080px',
-                  height: '820px',
+                  height: '720px',
                   background:
-                    'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.50) 32%, rgba(7, 11, 22, 0.90) 68%, rgba(7, 11, 22, 0.98) 100%)',
+                    'linear-gradient(180deg, rgba(18, 17, 16, 0) 0%, rgba(18, 17, 16, 0.46) 36%, rgba(18, 17, 16, 0.86) 72%, rgba(18, 17, 16, 0.96) 100%)',
                 },
               },
             },
@@ -1236,7 +1254,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                   style: {
                                     fontSize: '24px',
                                     fontWeight: 700,
-                                    color: '#f1f5f9',
+                                    color: '#f5f5f4',
                                   },
                                   children: eyebrowDate,
                                 },
@@ -1288,7 +1306,7 @@ export class EditorialCardGenerator implements MediaProvider {
                               fontSize: '26px',
                               fontWeight: 400,
                               lineHeight: 1.38,
-                              color: '#cbd5e1',
+                              color: '#d6d3d1',
                             },
                             children: cleanSummary,
                           },
@@ -1315,7 +1333,7 @@ export class EditorialCardGenerator implements MediaProvider {
                               fontSize: '18px',
                               fontWeight: 700,
                               letterSpacing: '0.12em',
-                              color: '#94a3b8',
+                              color: '#a8a29e',
                               textTransform: 'uppercase',
                             },
                             children: 'CUENCA · AUSTRO · ECUADOR',
@@ -1394,8 +1412,8 @@ export class EditorialCardGenerator implements MediaProvider {
             justifyContent: 'space-between',
             position: 'relative',
             overflow: 'hidden',
-            backgroundColor: '#11100f',
-            color: '#f8fafc',
+            backgroundColor: '#141413',
+            color: '#fafaf9',
             fontFamily: 'Outfit',
           },
           children: [
@@ -1427,9 +1445,9 @@ export class EditorialCardGenerator implements MediaProvider {
                   top: '0',
                   left: '0',
                   width: '1080px',
-                  height: '460px',
+                  height: '380px',
                   background:
-                    'linear-gradient(180deg, rgba(7, 11, 22, 0.88) 0%, rgba(7, 11, 22, 0.42) 55%, rgba(7, 11, 22, 0) 100%)',
+                    'linear-gradient(180deg, rgba(18, 17, 16, 0.72) 0%, rgba(18, 17, 16, 0.30) 55%, rgba(18, 17, 16, 0) 100%)',
                 },
               },
             },
@@ -1441,9 +1459,9 @@ export class EditorialCardGenerator implements MediaProvider {
                   bottom: '0',
                   left: '0',
                   width: '1080px',
-                  height: '1020px',
+                  height: '860px',
                   background:
-                    'linear-gradient(180deg, rgba(7, 11, 22, 0) 0%, rgba(7, 11, 22, 0.56) 28%, rgba(7, 11, 22, 0.92) 64%, rgba(7, 11, 22, 0.98) 100%)',
+                    'linear-gradient(180deg, rgba(18, 17, 16, 0) 0%, rgba(18, 17, 16, 0.48) 32%, rgba(18, 17, 16, 0.88) 68%, rgba(18, 17, 16, 0.96) 100%)',
                 },
               },
             },
@@ -1481,7 +1499,7 @@ export class EditorialCardGenerator implements MediaProvider {
                     type: 'div',
                     props: {
                       style: {
-                        backgroundColor: 'rgba(7, 11, 22, 0.82)',
+                        backgroundColor: 'rgba(20, 19, 17, 0.80)',
                         color: '#ffffff',
                         padding: '10px 20px',
                         borderRadius: '12px',
@@ -1560,7 +1578,7 @@ export class EditorialCardGenerator implements MediaProvider {
                             style: {
                               fontSize: '24px',
                               fontWeight: 700,
-                              color: '#e2e8f0',
+                              color: '#e7e5e4',
                             },
                             children: eyebrowDate,
                           },
@@ -1589,7 +1607,7 @@ export class EditorialCardGenerator implements MediaProvider {
                       style: {
                         fontSize: '30px',
                         lineHeight: 1.42,
-                        color: '#cbd5e1',
+                        color: '#d6d3d1',
                       },
                       children: cleanSummary,
                     },
@@ -1601,8 +1619,8 @@ export class EditorialCardGenerator implements MediaProvider {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        backgroundColor: 'rgba(15, 23, 42, 0.88)',
-                        border: `2px solid ${accent}`,
+                        backgroundColor: '#f7f6f2',
+                        border: '1px solid rgba(255, 255, 255, 0.28)',
                         padding: '20px 30px',
                         borderRadius: '14px',
                       },
@@ -1613,7 +1631,7 @@ export class EditorialCardGenerator implements MediaProvider {
                             style: {
                               fontSize: '23px',
                               fontWeight: 700,
-                              color: '#f8fafc',
+                              color: '#44403c',
                               letterSpacing: '0.03em',
                             },
                             children: 'LEE LA NOTA COMPLETA EN',
@@ -1623,12 +1641,28 @@ export class EditorialCardGenerator implements MediaProvider {
                           type: 'div',
                           props: {
                             style: {
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '10px',
                               fontSize: '26px',
                               fontWeight: 900,
-                              color: '#fbbf24',
+                              color: '#141210',
                               letterSpacing: '0.03em',
                             },
-                            children: 'CHOLOFINO.COM',
+                            children: [
+                              {
+                                type: 'div',
+                                props: {
+                                  style: {
+                                    width: '8px',
+                                    height: '8px',
+                                    borderRadius: '4px',
+                                    backgroundColor: '#b91c1c',
+                                  },
+                                },
+                              },
+                              'CHOLOFINO.COM',
+                            ],
                           },
                         },
                       ],
@@ -1708,10 +1742,11 @@ export class EditorialCardGenerator implements MediaProvider {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 padding: '64px 64px 58px',
-                backgroundColor: '#11100f',
-                color: '#f8fafc',
+                boxSizing: 'border-box',
+                backgroundColor: '#f7f6f2',
+                color: '#141210',
                 fontFamily: 'Outfit',
-                borderTop: `14px solid ${accent}`,
+                borderTop: `6px solid ${accent}`,
               },
               children: [
                 {
@@ -1721,7 +1756,7 @@ export class EditorialCardGenerator implements MediaProvider {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      borderBottom: '2px solid rgba(255,255,255,0.14)',
+                      borderBottom: '2px solid #e7e5e4',
                       paddingBottom: '24px',
                     },
                     children: [
@@ -1770,7 +1805,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                   fontFamily: 'Playfair Display',
                                   fontSize: '28px',
                                   fontWeight: 700,
-                                  color: '#ffffff',
+                                  color: '#141210',
                                 },
                                 children: 'CHOLOFINO',
                               },
@@ -1800,7 +1835,7 @@ export class EditorialCardGenerator implements MediaProvider {
                             fontSize: '112px',
                             fontWeight: 700,
                             lineHeight: 1,
-                            color: '#fbbf24',
+                            color: '#b45309',
                           },
                           children: spec.num,
                         },
@@ -1813,8 +1848,8 @@ export class EditorialCardGenerator implements MediaProvider {
                             fontSize: spec.body.length > 120 ? '44px' : '52px',
                             fontWeight: 700,
                             lineHeight: 1.24,
-                            color: '#ffffff',
-                            borderLeft: `8px solid ${accent}`,
+                            color: '#141210',
+                            borderLeft: `6px solid ${accent}`,
                             paddingLeft: '28px',
                           },
                           children: spec.body,
@@ -1829,8 +1864,8 @@ export class EditorialCardGenerator implements MediaProvider {
                                   display: 'flex',
                                   flexDirection: 'column',
                                   gap: '8px',
-                                  backgroundColor: '#1c1917',
-                                  border: '2px solid rgba(251, 191, 36, 0.45)',
+                                  backgroundColor: '#ffffff',
+                                  border: '1px solid #d6d3d1',
                                   borderRadius: '14px',
                                   padding: '22px 26px',
                                 },
@@ -1841,7 +1876,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                       style: {
                                         fontSize: '20px',
                                         fontWeight: 700,
-                                        color: '#fbbf24',
+                                        color: '#b45309',
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.07em',
                                       },
@@ -1854,7 +1889,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                       style: {
                                         fontSize: '28px',
                                         fontWeight: 700,
-                                        color: '#f8fafc',
+                                        color: '#141210',
                                       },
                                       children: spec.fact.value,
                                     },
@@ -1873,8 +1908,8 @@ export class EditorialCardGenerator implements MediaProvider {
                                   display: 'flex',
                                   flexDirection: 'column',
                                   gap: '8px',
-                                  backgroundColor: '#1c1917',
-                                  border: '2px solid rgba(217, 119, 6, 0.45)',
+                                  backgroundColor: '#ffffff',
+                                  border: '1px solid #d6d3d1',
                                   borderRadius: '14px',
                                   padding: '24px 28px',
                                 },
@@ -1885,7 +1920,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                       style: {
                                         fontSize: '20px',
                                         fontWeight: 700,
-                                        color: '#d97706',
+                                        color: '#b45309',
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.07em',
                                       },
@@ -1899,7 +1934,7 @@ export class EditorialCardGenerator implements MediaProvider {
                                         fontSize: '30px',
                                         fontWeight: 700,
                                         lineHeight: 1.32,
-                                        color: '#ffffff',
+                                        color: '#141210',
                                       },
                                       children: spec.debate,
                                     },
@@ -1924,7 +1959,7 @@ export class EditorialCardGenerator implements MediaProvider {
                       {
                         type: 'div',
                         props: {
-                          style: { fontSize: '21px', color: '#94a3b8', fontWeight: 700 },
+                          style: { fontSize: '21px', color: '#57534e', fontWeight: 700 },
                           children: cleanEditorialText(`${cleanZone} · ${cleanCategory} · ${cleanPublished}`),
                         },
                       },
@@ -1932,13 +1967,14 @@ export class EditorialCardGenerator implements MediaProvider {
                         type: 'div',
                         props: {
                           style: {
-                            backgroundColor: accent,
-                            color: '#ffffff',
+                            backgroundColor: '#1c1917',
+                            color: '#f7f6f2',
                             padding: '20px 28px',
                             borderRadius: '12px',
                             fontSize: '24px',
                             fontWeight: 700,
                             textAlign: 'center',
+                            borderBottom: '3px solid #fbbf24',
                           },
                           children: spec.footer,
                         },

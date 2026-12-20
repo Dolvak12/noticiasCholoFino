@@ -4262,7 +4262,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                               style: {
                                 display: 'flex',
                                 justifyContent: 'center',
-                                backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                                backgroundColor: 'rgba(20, 19, 17, 0.88)',
                                 border: `2px solid ${tpl.accent}`,
                                 color: '#FDE68A',
                                 padding: '16px 26px',

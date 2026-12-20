@@ -16,22 +16,24 @@ describe('Recuperación editorial histórica (referencia fb5df334) manteniendo h
     assert.ok(css.includes("--font-sans: 'Outfit'"));
   });
 
-  it('recupera papel crema cálido, acento izquierdo en H2 y modo oscuro azul marino (#0b1120)', () => {
+  it('recupera papel crema cálido, acento izquierdo en H2 y modo oscuro carbón neutro (#141413) sin azul marino', () => {
     const css = read('apps/web/src/styles/global.css');
     assert.ok(css.includes('--bg: #f8f7f4;'));
-    assert.ok(css.includes('--bg: #0b1120;'));
+    assert.ok(css.includes('--bg: #141413;'));
+    assert.equal(css.includes('#0b1120'), false);
     assert.ok(css.includes('border-left: 4px solid var(--accent);'));
     assert.equal(css.includes('sponsorGlowFlow 4s linear infinite'), false);
   });
 
-  it('restaura masthead oscuro y tarjetas editoriales con overlay en hero, preservando Denuncias y Lo más reciente', () => {
+  it('restaura masthead oscuro carbón neutro y tarjetas editoriales con overlay en hero, preservando Denuncias y Lo más reciente', () => {
     const header = read('apps/web/src/components/Header.astro');
     const card = read('apps/web/src/components/NewsCard.astro');
     const home = read('apps/web/src/pages/index.astro');
-    assert.ok(header.includes('bg-[#0b1120]'));
+    assert.ok(header.includes('bg-[#141413]'));
+    assert.equal(header.includes('#0b1120'), false);
     assert.ok(header.includes('cholofino-logo.svg?v=2'));
     assert.ok(header.includes("href: '/denuncias/'"));
-    assert.ok(card.includes('bg-gradient-to-t from-slate-950/95'));
+    assert.ok(card.includes('from-[#141413]/95'));
     assert.ok(home.includes('Lo más reciente'));
     assert.ok(home.includes('href="/denuncias/"'));
   });

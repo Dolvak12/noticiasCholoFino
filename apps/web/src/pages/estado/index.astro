@@ -16,13 +16,13 @@ const statusMeta =
     : snapshot.overallStatus === 'degraded'
       ? {
           label: 'Con retrasos en cola',
-          badgeClass: 'bg-amber-400 text-slate-950',
+          badgeClass: 'bg-amber-400 text-[#141210]',
           borderClass: 'border-amber-400/60',
           dotClass: 'bg-amber-400',
         }
       : {
           label: 'Operativo',
-          badgeClass: 'bg-emerald-500 text-slate-950',
+          badgeClass: 'bg-emerald-500 text-[#141210]',
           borderClass: 'border-emerald-500/50',
           dotClass: 'bg-emerald-400',
         };
@@ -54,7 +54,7 @@ const statusBadge = (status: string): string => {
   ]}
 >
   <section class="mx-auto max-w-6xl px-3 sm:px-5 pt-8 pb-14">
-    <div class={`rounded-2xl border ${statusMeta.borderClass} bg-[#0b1120] p-6 sm:p-8 text-white shadow-xl`}>
+    <div class={`rounded-2xl border ${statusMeta.borderClass} bg-[#181715] p-6 sm:p-8 text-white shadow-xl`}>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class={`inline-block h-3 w-3 rounded-full ${statusMeta.dotClass}`} />
@@ -78,19 +78,19 @@ const statusBadge = (status: string): string => {
       </p>
 
       <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <div class="rounded-xl border border-stone-800 bg-[#23211e]/80 p-4">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Publicadas 24h (Web)</p>
           <p class="mt-1 text-3xl font-black text-white">{snapshot.editorial.publishedLast24h}</p>
           <p class="mt-1 text-xs text-slate-400">Total histórico: {snapshot.editorial.totalPublished}</p>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <div class="rounded-xl border border-stone-800 bg-[#23211e]/80 p-4">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Despachos FB 24h</p>
           <p class="mt-1 text-3xl font-black text-emerald-400">{snapshot.queue.doneLast24h}</p>
           <p class="mt-1 text-xs text-slate-400">Expiradas / fallidas: {snapshot.queue.failedCount}</p>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <div class="rounded-xl border border-stone-800 bg-[#23211e]/80 p-4">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Cola Pendiente</p>
           <p class="mt-1 text-3xl font-black text-amber-300">{snapshot.queue.pendingCount}</p>
           <p class="mt-1 text-xs text-slate-400">
@@ -98,7 +98,7 @@ const statusBadge = (status: string): string => {
           </p>
         </div>
 
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+        <div class="rounded-xl border border-stone-800 bg-[#23211e]/80 p-4">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Banco Local Cuenca</p>
           <p class="mt-1 text-2xl sm:text-3xl font-black text-sky-300">
             {snapshot.editorial.cuencaPhotosCount} fotos
@@ -109,7 +109,7 @@ const statusBadge = (status: string): string => {
     </div>
 
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2 rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white">
+      <div class="lg:col-span-2 rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg font-extrabold">Throughput últimos 7 días (Hora Ecuador)</h2>
@@ -175,7 +175,7 @@ const statusBadge = (status: string): string => {
         </div>
       </div>
 
-      <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white flex flex-col justify-between">
+      <div class="rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white flex flex-col justify-between">
         <div>
           <h2 class="text-lg font-extrabold">Reglas Activas de Producción</h2>
           <ul class="mt-4 space-y-3 text-sm text-slate-300">
@@ -201,7 +201,7 @@ const statusBadge = (status: string): string => {
             </li>
           </ul>
         </div>
-        <p class="mt-5 rounded-xl bg-slate-900/90 p-3 text-xs text-slate-400">
+        <p class="mt-5 rounded-xl bg-[#23211e]/90 p-3 text-xs text-stone-300">
           Esta pantalla se regenera en cada publicación automática enviada a GitHub/Vercel. Para alertas instantáneas en tiempo real, activa tu webhook/bot en Telegram.
         </p>
       </div>
@@ -210,7 +210,7 @@ const statusBadge = (status: string): string => {
     {(snapshot.broll || snapshot.videoInsights || snapshot.imageAi || snapshot.editorialQuality || snapshot.ocr) && (
       <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {snapshot.broll && (
-          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+          <div class="rounded-2xl border border-stone-800 bg-[#181715] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Banco B-roll Cuenca</p>
             <p class="mt-1 text-2xl font-extrabold">{snapshot.broll.approved} / {snapshot.broll.total} <span class="text-sm font-semibold text-slate-400">aprobados</span></p>
             <p class="mt-2 text-xs text-slate-300">
@@ -220,7 +220,7 @@ const statusBadge = (status: string): string => {
           </div>
         )}
         {snapshot.videoInsights && (
-          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+          <div class="rounded-2xl border border-stone-800 bg-[#181715] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Aprendizaje Vídeo (Reels)</p>
             <p class="mt-1 text-2xl font-extrabold">{snapshot.videoInsights.avgRetention3sPct}% → {snapshot.videoInsights.avgRetention10sPct}%</p>
             <p class="mt-2 text-xs text-slate-300">
@@ -230,7 +230,7 @@ const statusBadge = (status: string): string => {
           </div>
         )}
         {snapshot.imageAi && (
-          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+          <div class="rounded-2xl border border-stone-800 bg-[#181715] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-rose-400">IA Propia de Imágenes</p>
             <p class="mt-1 text-xl font-extrabold uppercase">{snapshot.imageAi.productionStatus === 'disconnected' ? 'Aislada de prod.' : snapshot.imageAi.productionStatus}</p>
             <p class="mt-2 text-xs text-slate-300">
@@ -242,7 +242,7 @@ const statusBadge = (status: string): string => {
           </div>
         )}
         {snapshot.editorialQuality && (
-          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+          <div class="rounded-2xl border border-stone-800 bg-[#181715] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Calidad Editorial (Corpus)</p>
             <p class="mt-1 text-2xl font-extrabold">{snapshot.editorialQuality.avgScore}<span class="text-sm font-semibold text-slate-400">/100</span></p>
             <p class="mt-2 text-xs text-slate-300">
@@ -254,7 +254,7 @@ const statusBadge = (status: string): string => {
           </div>
         )}
         {snapshot.ocr && (
-          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+          <div class="rounded-2xl border border-stone-800 bg-[#181715] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-violet-400">OCR Documental (OCRia-nano)</p>
             <p class="mt-1 text-2xl font-extrabold">{snapshot.ocr.okCount} <span class="text-sm font-semibold text-slate-400">/ {snapshot.ocr.totalProcessed} OK</span></p>
             <p class="mt-2 text-xs text-slate-300">
@@ -268,7 +268,7 @@ const statusBadge = (status: string): string => {
       </div>
     )}
 
-    <div class="mt-6 rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white overflow-x-auto">
+    <div class="mt-6 rounded-2xl border border-stone-800 bg-[#181715] p-6 text-white overflow-x-auto">
       <h2 class="text-lg font-extrabold mb-4">Últimos 15 movimientos en Outbox</h2>
       <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
         <thead>

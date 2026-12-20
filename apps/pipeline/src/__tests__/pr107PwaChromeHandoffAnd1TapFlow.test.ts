@@ -85,8 +85,9 @@ describe('PR #107 · Flujo PWA 1-toque en Chrome y salto directo desde Brave/Web
     assert.ok(header.includes('data-pwa-ready-dot'));
     assert.ok(header.includes('<span class="leading-none">App</span>'));
     assert.equal(header.includes('<span class="sr-only">App</span>'), false);
-    // Bloque 1 (PR #132) restauró el masthead editorial histórico oscuro (#0b1120 de fb5df334)
-    assert.ok(header.includes('#0b1120'));
+    // PR #151 eliminó el azulado-negro (#0b1120) y fijó carbón neutro (#141413)
+    assert.ok(header.includes('#141413'));
+    assert.equal(header.includes('#0b1120'), false);
     assert.equal(header.includes('#090d16'), false);
   });
 });
