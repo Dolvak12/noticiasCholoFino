@@ -1557,11 +1557,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m-story.jpg",
     "id": "2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-19T18:12:47.986Z",
-    "updatedAt": "2026-12-19T18:13:53.987Z",
-    "lastError": "cooldown-local-0.8m"
+    "updatedAt": "2026-12-20T01:19:06.347Z",
+    "dispatchedAt": "2026-12-20T01:19:05.499Z",
+    "postId": "1540779625777323_122114658069564475",
+    "commentId": "122114658069564475_1499090212361283"
   },
   {
     "slug": "2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su",
@@ -1674,7 +1676,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T01:06:21.692Z",
-    "updatedAt": "2026-12-20T01:06:21.692Z"
+    "updatedAt": "2026-12-20T01:18:56.479Z",
+    "lastError": "cooldown-local-34.6m"
   },
   {
     "slug": "2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em",
@@ -1702,6 +1705,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T01:18:06.331Z",
-    "updatedAt": "2026-12-20T01:18:06.331Z"
+    "updatedAt": "2026-12-20T01:18:56.610Z",
+    "lastError": "cooldown-local-34.6m"
   }
 ]

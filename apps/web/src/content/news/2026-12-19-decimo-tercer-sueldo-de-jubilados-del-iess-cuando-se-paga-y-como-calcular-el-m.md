@@ -35,6 +35,8 @@ additionalSources:
   - name: El Diario Ecuador
     url: https://www.eldiario.ec/ecuador/decimo-tercer-sueldo-para-jubilados-ecuador-2026-monto-consulta-17122026/
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122114658069564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m.mp3
 tags:
   - iess
