@@ -53,10 +53,11 @@ describe('PR #84: Nuevo logo, Cuenca en 60s con B-roll y bloqueo de placas azule
     assert.ok(existsSync(resolve(REPO_ROOT, 'apps/web/public/images/sponsors/choloFino-icon.webp')));
   });
 
-  it('compacta Header.astro en móvil manteniendo masthead histórico (#0b1120) y actualiza CACHE_NAME en sw.js', () => {
+  it('compacta Header.astro en móvil manteniendo masthead carbón neutro (#141413) y actualiza CACHE_NAME en sw.js', () => {
     const header = readFileSync(resolve(REPO_ROOT, 'apps/web/src/components/Header.astro'), 'utf-8');
-    // Bloque 1 (PR #132) restauró el masthead editorial histórico oscuro (#0b1120 de fb5df334)
-    assert.ok(header.toLowerCase().includes('#0b1120'));
+    // PR #151 eliminó el azulado-negro (#0b1120) y fijó carbón neutro (#141413)
+    assert.ok(header.toLowerCase().includes('#141413'));
+    assert.equal(header.toLowerCase().includes('#0b1120'), false);
     assert.ok(header.includes('text-[20px] min-[390px]:text-[23px]'));
     assert.ok(header.includes('h-8 w-8 sm:h-11 sm:w-11'));
     assert.ok(header.includes('/images/cholofino-logo.svg?v=2'));

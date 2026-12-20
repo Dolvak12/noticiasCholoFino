@@ -2,7 +2,7 @@
 
 /*
   Identidad editorial histórica recuperada (referencia fb5df334): papel crema cálido,
-  tinta oscura y acento rojo; modo oscuro azul marino (#0b1120).
+  tinta carbón oscura y acento carmesí; modo oscuro carbón neutro (#141413) sin azul marino.
   Titulares en Playfair Display y textos de interfaz en Outfit.
 */
 :root {
@@ -12,11 +12,11 @@
   --bg: #f8f7f4;
   --surface: #ffffff;
   --surface-alt: #f1efe9;
-  --ink: #0f172a;
-  --ink-soft: #334155;
-  --muted: #64748b;
+  --ink: #141210;
+  --ink-soft: #3f3c37;
+  --muted: #6b665e;
   --border: #e2dfd7;
-  --border-strong: #cbd5e1;
+  --border-strong: #d6d3d1;
 
   --accent: #b91c1c;
   --accent-hover: #991b1b;
@@ -27,19 +27,19 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-alt: #182235;
-  --ink: #f1f5f9;
-  --ink-soft: #cbd5e1;
-  --muted: #94a3b8;
-  --border: #1e293b;
-  --border-strong: #334155;
+  --bg: #141413;
+  --surface: #1c1b19;
+  --surface-alt: #252420;
+  --ink: #f5f4f0;
+  --ink-soft: #d6d3cd;
+  --muted: #a8a29e;
+  --border: #2e2c28;
+  --border-strong: #44403c;
 
-  --accent: #ef4444;
-  --accent-hover: #dc2626;
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
+  --accent: #dc4c46;
+  --accent-hover: #ef615b;
+  --amber: #f5b14c;
+  --amber-soft: rgba(245, 177, 76, 0.14);
 
   color-scheme: dark;
 }

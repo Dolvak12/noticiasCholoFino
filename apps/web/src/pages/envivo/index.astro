@@ -51,7 +51,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
               class:list={[
                 'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer',
                 idx === 0
-                  ? 'border-[#ef4444] text-white bg-slate-900 rounded-t-md'
+                  ? 'border-[#dc4c46] text-white bg-[#1f1d1a] rounded-t-md'
                   : 'border-transparent text-slate-400 hover:text-white',
               ]}
             >
@@ -71,7 +71,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
                 title={sig.title}
                 posterImage={sig.coverImage}
               />
-              <div class="mt-4 rounded-xl border border-slate-800 bg-[#111827] p-5">
+              <div class="mt-4 rounded-xl border border-stone-800 bg-[#1c1b19] p-5">
                 <p class="text-xs font-bold uppercase tracking-wider text-red-400">
                   {sig.zone} · Fuente: {sig.sourceName}
                 </p>
@@ -93,7 +93,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
         </div>
 
         <aside class="lg:col-span-4 space-y-5">
-          <div class="rounded-xl border border-slate-800 bg-[#111827] p-5">
+          <div class="rounded-xl border border-stone-800 bg-[#1c1b19] p-5">
             <h2 class="font-editorial border-l-4 border-[#b91c1c] pl-2.5 text-lg font-extrabold uppercase text-white">
               Minuto a minuto · Cuenca
             </h2>
@@ -111,7 +111,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
             </div>
           </div>
 
-          <div class="rounded-xl border border-slate-800 bg-[#111827] p-5 space-y-3">
+          <div class="rounded-xl border border-stone-800 bg-[#1c1b19] p-5 space-y-3">
             <h3 class="font-editorial text-lg font-bold text-white">¿Tienes un reporte en Cuenca?</h3>
             <p class="text-sm text-slate-300">
               Sube emergencias viales, cortes de servicios o denuncias ciudadanas con ubicación y foto verificada.
@@ -154,7 +154,7 @@ const tickerItems = articles.slice(0, 5).map((a) => ({ title: a.title, slug: a.s
             var active = t.getAttribute('data-live-tab') === targetIdx;
             t.setAttribute('aria-selected', active ? 'true' : 'false');
             t.className = active
-              ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer border-[#ef4444] text-white bg-slate-900 rounded-t-md'
+              ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer border-[#dc4c46] text-white bg-[#1f1d1a] rounded-t-md'
               : 'px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors cursor-pointer border-transparent text-slate-400 hover:text-white';
           });
           panels.forEach(function (p) {

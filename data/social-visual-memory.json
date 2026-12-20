@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-20",
+  "status": "active",
+  "preferredSurface": "warm-editorial-paper-and-neutral-charcoal",
+  "bannedPalettes": [
+    "#0b1120",
+    "#111827",
+    "#182235",
+    "#0f172a",
+    "#070b16",
+    "#090d18",
+    "rgba(7, 11, 22",
+    "rgba(15, 23, 42"
+  ],
+  "variantWeights": {
+    "editorial-light": 0.72,
+    "impact-bicolor": 0.28,
+    "editorial-dark": 0
+  },
+  "typographyGuards": {
+    "normalizeUnicodeDashes": true,
+    "strictAcronymHighlight": [
+      "ETAPA"
+    ]
+  },
+  "styleRules": [
+    "Prohibido usar fondos azulado-negro (#0b1120, #0f172a, #070b16) combinados con rojo intenso en tarjetas, historias, carruseles o modo oscuro web.",
+    "Priorizar papel marfil editorial (#f7f6f2) en tarjetas estándar y carruseles, y carbón neutro cálido (#141413 / rgba(18, 17, 16, ...)) en scrims fotográficos y modo oscuro.",
+    "Normalizar guiones tipográficos Unicode (U+2010..U+2015, U+2212) a ASCII '-' para evitar cajas de glifo faltante en Playfair Display.",
+    "Resaltar ETAPA solo cuando aparece como sigla institucional o en contexto de agua/servicios de Cuenca, nunca la palabra común 'etapa'."
+  ],
+  "metricsSnapshot": {
+    "postsAnalyzed": 0,
+    "editorialLightSharePct": 72,
+    "impactBicolorSharePct": 28,
+    "lastSyncOutboxCount": 0
+  },
+  "feedbackLog": [
+    {
+      "date": "2026-12-20",
+      "source": "editorial-director",
+      "note": "Se rechazó el retorno al fondo azulado-negro con rojos en web y tarjetas sociales; fijado carbón neutro cálido y papel marfil con guarda anti-regresión."
+    }
+  ]
+}
