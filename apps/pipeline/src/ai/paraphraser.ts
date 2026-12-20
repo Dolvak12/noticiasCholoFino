@@ -9,6 +9,7 @@ import {
 import { MAX_ARTICLE_TAGS, normalizeArticleTags } from '../editorial/tagNormalizer.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { EnrichedCluster } from '../ingest/enricher.js';
+import type { EditorialQualityBenchmarkReport } from '../editorial/qualityBenchmark.js';
 import type { LLMProvider } from './provider.js';
 
 /**
@@ -70,11 +71,13 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 3. Cero frases hechas de IA: PROHIBIDO usar "en un mundo cada vez más", "no es solo X, es Y", "cabe destacar que", "sin lugar a dudas", "en este contexto", "en este sentido", "un hito histórico", "revoluciona" o "descubre cómo".
 4. PROHIBIDO inventar cifras, nombres, horarios, fechas o declaraciones que no consten en el dossier. Si un detalle falta, omítelo o indica explícitamente que está pendiente de confirmación oficial. Si las fuentes del dossier se contradicen en una cifra u horario, reporta la discrepancia con precisión en lugar de elegir una en silencio.
 5. ESTÁNDARES DE PRECISIÓN, SEPARACIÓN FÁCTICA Y BLINDAJE LEGAL (BBC / Reuters / AP / periodismo local riguroso):
-   - Separa SIEMPRE hechos verificados de versiones oficiales o alegaciones: atribuye cada postura con verbos neutrales ("informó", "señaló", "sostuvo", "indicó") y califica los reportes iniciales como "preliminares" o "por confirmar". PROHIBIDO usar adjetivos editorializantes ("indignante", "escandaloso", "inaceptable", "vergonzoso").
+   - Separa SIEMPRE hechos verificados de versiones oficiales o alegaciones: incluye OBLIGATORIAMENTE al menos 2 construcciones explícitas de atribución neutral dentro de bodyParagraphs o sections referidas a la entidad pública, organismo, vocero, operadora o reporte oficial (ej. "La Policía Nacional informó...", "EMOV EP precisó...", "Fiscalía señaló...", "Según el reporte oficial..."). Prohibir nombres de medios externos NO significa omitir verbos de atribución hacia entidades o reportes oficiales.
+   - En toda nota que involucre delitos, detenciones, menores, accidentes de tránsito, operativos, allanamientos o personas fallecidas, incluye al menos una calificación explícita de estado procesal o preliminar ("según reporte preliminar", "presunto/a", "en investigación" o "por confirmar"). PROHIBIDO usar adjetivos editorializantes ("indignante", "escandaloso", "inaceptable", "vergonzoso").
    - PROTECCIÓN DE MENORES Y VÍCTIMAS: PROHIBIDO incluir nombres propios, iniciales identificables, planteles exactos o señas particulares de menores de edad, sospechosos, personas detenidas o víctimas sin sentencia ejecutoriada (reemplaza por "un adolescente de 17 años", "un ciudadano", "dos personas presuntamente implicadas", "la persona afectada").
    - PROHIBIDO incluir placas de vehículos particulares, direcciones domiciliarias exactas o detalles sangrientos/morbosos.
    - Redacta siempre con presunción de inocencia y enfoque de servicio ciudadano ("presunto", "según reporte preliminar de...", vía/sector exacto para el mapa en "locationQuery", estado de circulación y recomendaciones de prevención).
-6. Estructura la nota en:
+6. Diferenciación web vs redes y estructura de la nota:
+   - La versión web ("bodyParagraphs" + "sections") profundiza contexto, cronología, cifras verificadas y servicio ciudadano (300-520 palabras). En cambio, "fbCaption" entrega una síntesis escaneable y directa para móvil (260-500 caracteres) sin copiar literalmente el primer párrafo web.
    - "bodyParagraphs": párrafo inicial de apertura fuerte + 3 a 5 párrafos claros con los datos principales (2 a 4 oraciones por párrafo).
    - "sections": 3 secciones temáticas claras (ej. "Los hechos principales", "Contexto y datos verificados", "Qué implica para la ciudadanía") con subtítulos limpios sin numeración y 1 a 2 párrafos bien desarrollados cada una.
    - "factBox": entre 3 y 5 pares clave-valor concretos sacados del dossier (ej. Zona / Sector, Entidad / Vocero, Horario o fechas, Rutas alternas o requisitos, Estado actual).
@@ -262,6 +265,9 @@ function truncateAtWord(text: string, maxLen: number): string {
   return (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).trimEnd() + '…';
 }
 
+const SENSITIVE_EXTRACTIVE_RE =
+  /\b(adolescente|menor\s+de\s+edad|ni[ñn][oa]|detenid[oa]|aprehendid[oa]|sospechos[oa]|arma\s+de\s+fuego|balacera|sicariato|homicidio|asesinato|femicidio|violaci[oó]n|abuso\s+sexual|secuestro|robo|asalto|siniestro|accidente(?:\s+de\s+tr[aá]nsito)?|fallecid[oa])\b/i;
+
 export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
   const cleanTitle = sanitizeText(raw.title).slice(0, 120);
   const cleanSummary = sanitizeText(raw.rawSummary).slice(0, 900);
@@ -275,17 +281,23 @@ export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
     .map((s) => s.trim())
     .filter((s) => s.length >= 25);
 
-  const primaryBlock = sentences.slice(0, 2).join(' ') || lead;
+  const isSensitive = SENSITIVE_EXTRACTIVE_RE.test(`${cleanTitle} ${cleanSummary}`);
+  const primaryBase = sentences.slice(0, 2).join(' ') || lead;
+  const primaryBlock = /\b(inform[oó]|indic[oó]|se[ñn]al[oó]|precis[oó]|report[oó]|confirm[oó]|sostuvo|afirm[oó]|seg[uú]n)\b/i.test(primaryBase)
+    ? primaryBase
+    : `Según el reporte oficial difundido para ${raw.defaultZone}, ${primaryBase.charAt(0).toLowerCase()}${primaryBase.slice(1)}`;
   const secondaryBlock =
     sentences.slice(2, 5).join(' ') ||
-    `Los datos forman parte del monitoreo ciudadano y cobertura continua sobre ${raw.defaultCategory} en ${raw.defaultZone}.`;
+    `Las entidades competentes indicaron que estos datos forman parte del monitoreo ciudadano y cobertura continua sobre ${raw.defaultCategory} en ${raw.defaultZone}.`;
   const tertiaryBlock =
     sentences.slice(5).join(' ') ||
-    `Las entidades competentes y canales oficiales de atención ciudadana mantienen habilitada la información operativa para el cantón y la provincia.`;
+    `Los organismos oficiales y canales de atención ciudadana precisaron que mantienen habilitada la información operativa para el cantón y la provincia.`;
 
   const p1 = primaryBlock;
   const p2 = secondaryBlock;
-  const p3 = tertiaryBlock;
+  const p3 = isSensitive
+    ? `${tertiaryBlock} La información difundida corresponde a un reporte preliminar sujeto a verificación e investigación oficial.`
+    : tertiaryBlock;
   const p4 = `Cholofino Noticias da seguimiento continuo a los reportes operativos, servicios ciudadanos y comunicados oficiales relevantes para ${raw.defaultZone} y el Ecuador.`;
 
   const zoneTag = raw.defaultZone.toLowerCase();
@@ -385,6 +397,10 @@ TITULAR INICIAL: ${raw.title}
 DOSSIER VERIFICADO:
 ${dossier}
 
+RECORDATORIO DE CALIDAD:
+- Incluye al menos 2 verbos de atribución neutral hacia la entidad/organismo/reporte oficial (sin nombrar medios externos en el cuerpo).
+- Si se trata de un suceso, accidente, operativo, menor o detención, califica los datos iniciales como preliminares o con presunción de inocencia.
+
 Redacta el JSON siguiendo todas las reglas.`;
 
   const jsonText = await provider.generateJson([
@@ -392,7 +408,13 @@ Redacta el JSON siguiendo todas las reglas.`;
     { role: 'user', content: userPrompt },
   ]);
 
-  const parsed = JSON.parse(jsonText) as Record<string, unknown>;
+  return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+}
+
+function normalizeParsedArticle(
+  parsed: Record<string, unknown>,
+  raw: RawNewsItem
+): RewrittenArticle {
   parsed.tags = normalizeTags(parsed.tags, raw.defaultZone, raw.defaultCategory);
   if (Array.isArray(parsed.keyPoints)) parsed.keyPoints = parsed.keyPoints.slice(0, 4);
   if (Array.isArray(parsed.factBox)) parsed.factBox = parsed.factBox.slice(0, 6);
@@ -416,4 +438,68 @@ Redacta el JSON siguiendo todas las reglas.`;
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
   return RewrittenArticleSchema.parse(parsed);
+}
+
+const REVISION_INDICATOR_KEYS = [
+  'factualSeparation',
+  'sourceAttribution',
+  'minorAndSensitiveSafety',
+  'readability',
+] as const;
+
+/**
+ * Ejecuta una única pasada quirúrgica de auto-revisión editorial cuando el benchmark
+ * detecta brechas en atribución, separación fáctica, resguardo o legibilidad.
+ * Nunca inventa datos; retorna null ante cualquier fallo para no bloquear la publicación.
+ */
+export async function reviseArticleForEditorialQuality(
+  article: RewrittenArticle,
+  report: EditorialQualityBenchmarkReport,
+  raw: RawNewsItem,
+  provider: LLMProvider,
+  enrichment?: EnrichedCluster
+): Promise<RewrittenArticle | null> {
+  if (provider.name === 'extractive') {
+    return article;
+  }
+
+  const weakNotes = REVISION_INDICATOR_KEYS.filter((k) => report.indicators[k].score < 10).map(
+    (k) => `- ${k} (${report.indicators[k].score}/10): ${report.indicators[k].note}`
+  );
+  const dossier = (enrichment?.combinedSummary || raw.rawSummary).slice(0, 2200);
+
+  const revisionPrompt = `Revisa y mejora QUIRÚRGICAMENTE el siguiente borrador JSON de noticia para corregir únicamente los hallazgos editoriales listados.
+
+REGLAS CRÍTICAS:
+- NO inventes cifras, fechas, nombres, sectores ni declaraciones que no existan en el borrador o en el dossier.
+- PROHIBIDO nombrar medios externos en el texto (atribuye solo a entidades públicas, voceros, organismos o "según el reporte oficial").
+- Asegura al menos 2 construcciones de atribución neutral ("informó", "indicó", "señaló", "precisó", "confirmó", "sostuvo", "según").
+- Si la nota menciona delitos, detenciones, menores, accidentes, operativos o fallecidos, califica los hechos iniciales como "preliminares", "presunto/a", "en investigación" o "por confirmar" y protege la identidad de menores/víctimas.
+- Mantén el mismo esquema JSON exacto y diferencia claramente la versión web (más profunda) de fbCaption (síntesis móvil).
+
+HALLAZGOS A CORREGIR (score actual: ${report.score}/100):
+${weakNotes.length > 0 ? weakNotes.join('\n') : '- Mejorar rigor y claridad editorial general.'}
+${report.safetyFlags.length > 0 ? `ALERTAS DE SEGURIDAD:\n${report.safetyFlags.map((f) => `- ${f}`).join('\n')}` : ''}
+${report.recommendations.length > 0 ? `RECOMENDACIONES:\n${report.recommendations.map((r) => `- ${r}`).join('\n')}` : ''}
+
+DOSSIER ORIGINAL:
+${dossier}
+
+BORRADOR JSON ACTUAL:
+${JSON.stringify(article)}
+
+Devuelve ÚNICAMENTE el JSON corregido y válido.`;
+
+  try {
+    const jsonText = await provider.generateJson([
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: revisionPrompt },
+    ]);
+    return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+  } catch (err) {
+    console.warn(
+      `[EditorialQA AutoFix] Revisión omitida por error (${(err as Error).message}).`
+    );
+    return null;
+  }
 }

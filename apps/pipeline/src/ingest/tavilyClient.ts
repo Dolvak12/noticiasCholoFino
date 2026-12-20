@@ -72,7 +72,7 @@ export const CUENCA_BREAKING_DOMAINS = [
 ] as const;
 
 export const COMPETITOR_SOCIAL_HANDLES_RE =
-  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca|cronica_cuenca_)\/|facebook\.com\/(?:toquillaradio|GuardiaCiudadanaCuenca|Azuay24|cronicacuenca|UnsionTV|rtomebamba|wradioec|lamegasepega)\//i;
+  /tiktok\.com\/@(?:cuenca360ec|elmercurioec|lavozdeltomebamba|unsiontv|teleramadigital|cuencacityec|radiovisioncuenca|cronica_cuenca_)\/|facebook\.com\/(?:toquillaradio|GuardiaCiudadanaCuenca|Azuay24|cronicacuenca|UnsionTV|rtomebamba|wradioec|lamegasepega|elmercurioec|BomberosCuenca|ECU911Austro|FiscaliaEcuador|PoliciaEcuador)\//i;
 
 export const CUENCA_DISCOVERY_DOMAINS = [
   'unsion.tv',
@@ -227,6 +227,11 @@ export function inferSourceNameFromUrl(urlStr: string): string {
         rtomebamba: 'La Voz del Tomebamba (Radar Social)',
         wradioec: 'W Radio Cuenca (Radar Social)',
         lamegasepega: 'Radio Mega 103.3 (Radar Social)',
+        elmercurioec: 'Diario El Mercurio (Radar Social)',
+        bomberoscuenca: 'Bomberos Cuenca (Radar Social)',
+        ecu911austro: 'ECU 911 Austro (Radar Social)',
+        fiscaliaecuador: 'Fiscalía General del Estado (Radar Social)',
+        policiaecuador: 'Policía Nacional Ecuador (Radar Social)',
       };
       if (fbKnown[fbKey]) return fbKnown[fbKey];
       return fbSeg ? `${fbSeg} (Radar Social)` : 'Facebook (Radar Social)';
@@ -639,7 +644,7 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
 
   const breakingHits = await tavilySearchNews(repoRoot, {
     query:
-      'Cuenca Azuay última hora DINASED robo asalto fallecimiento muerte violenta asesinato linchamiento "justicia por mano propia" Quingeo operativo policía Guardia Ciudadana CACM-C EMOV accidente',
+      'Cuenca Azuay última hora DINASED Fiscalía "prisión preventiva" Turi "Ponce Enríquez" sicariato robo asalto fallecimiento muerte violenta asesinato linchamiento "justicia por mano propia" Quingeo operativo policía Guardia Ciudadana CACM-C EMOV accidente',
     includeDomains: CUENCA_BREAKING_DOMAINS,
     maxResults: 8,
     timeRange: 'day',
@@ -649,7 +654,7 @@ export async function discoverBreakingAndCompetitorNewsViaTavily(
   const socialHits = canSpendTavilyCredits(repoRoot, 1, now)
     ? await tavilySearchNews(repoRoot, {
         query:
-          'Cuenca Azuay Quingeo ("Toquilla Digital" OR toquillaradio OR GuardiaCiudadanaCuenca OR "Cuenca 360" OR cuenca360ec OR Azuay24 OR cronicacuenca) linchamiento OR "justicia por mano propia" OR robo OR asalto OR EMOV OR operativo OR accidente',
+          'Cuenca Azuay ("cronicacuenca" OR "Crónica Cuenca" OR Azuay24 OR GuardiaCiudadanaCuenca OR "Cuenca 360" OR cuenca360ec OR toquillaradio OR BomberosCuenca OR ECU911Austro OR elmercurioec OR lavozdeltomebamba) (sicariato OR asesinato OR homicidio OR balacera OR robo OR asalto OR detenido OR operativo OR accidente OR Fiscalía OR Turi OR linchamiento)',
         includeDomains: ['tiktok.com', 'facebook.com'],
         maxResults: 8,
         timeRange: 'day',
