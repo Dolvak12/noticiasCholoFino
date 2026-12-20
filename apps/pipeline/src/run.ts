@@ -33,6 +33,7 @@ import {
   discoverBreakingAndCompetitorNewsViaTavily,
   discoverCuencaNewsViaTavily,
 } from './ingest/tavilyClient.js';
+import { discoverDistilledSidecarNews } from './ingest/sidecarFeedRadar.js';
 import {
   detectStaleEventDateInArticle,
   evaluateFreshnessIso,
@@ -285,6 +286,18 @@ async function main() {
     }
   } catch (err) {
     console.warn('[Ingesta] Radar Tavily Última Hora/Competencia omitido:', (err as Error).message);
+  }
+
+  try {
+    const sidecarItems = await discoverDistilledSidecarNews(REPO_ROOT);
+    if (sidecarItems.length > 0) {
+      console.log(
+        `[Ingesta] distilled-sidecars (RSSHub/Changedetection): ${sidecarItems.length} ítems`
+      );
+      rawPool.push(...sidecarItems);
+    }
+  } catch (err) {
+    console.warn('[Ingesta] Sidecars destilados omitidos:', (err as Error).message);
   }
 
   // Bloques de noticieros de YouTube ya transcritos por el vigía (yt-watch) entran PRIMERO.

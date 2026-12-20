@@ -164,6 +164,11 @@ should_run_video_cycle() {
 
 start_yt_watch
 
+# Siembra idempotente de los 7 portales sin RSS en changedetection.io (best-effort, no bloquea el arranque)
+if [ -n "${CHANGEDETECTION_BASE_URL:-}" ]; then
+  (sleep 10 && npm run seed:changedetection --workspace=@cholofino/pipeline || true) >> /app/apps/pipeline/out/changedetection-seed.log 2>&1 &
+fi
+
 while true; do
   start_yt_watch
   if [ -n "${GITHUB_TOKEN:-}" ]; then

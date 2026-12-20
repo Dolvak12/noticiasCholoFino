@@ -14,7 +14,10 @@ export const OTHER_CITY_HYPERLOCAL_REGEX =
   /\b(en quito|a quito|desde quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|amt quito|epmmop|emaseo|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|desde guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|atm guayaquil|segura ep|interagua|suburbio de guayaquil|puerto principal|guayaquilen[oa]s?|quiten[oa]s?|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas|prefectura de pichincha|municipio de pichincha|hospitales de pichincha|en loja|municipio de loja|prefectura de loja|pasaje urbano en loja|universitario de peru|aucas oficializa)\b/i;
 
 export const FOREIGN_CUENCA_SPAIN_REGEX =
-  /\b(guardia civil|castilla[- ]la mancha|junta de comunidades|ayuntamiento de cuenca|diputacion de cuenca|serrania de cuenca|comunidad autonoma|gobierno de espana|audiencia provincial|policia nacional de espana|renfe|ave madrid)\b/i;
+  /\b(guardia civil|castilla[- ]la mancha|junta de comunidades|ayuntamiento de cuenca|diputacion de cuenca|serrania de cuenca|comunidad autonoma|gobierno de espana|audiencia provincial|policia nacional de espana|renfe|ave madrid|el provencio|tarancon|las pedroneras|mota del cuervo|quintanar del rey|san clemente|horcajo de santiago|villanueva de la jara|albacete|toledo|ciudad real|comunidad de madrid|partido popular|(?:ex)?concejala?\s+del\s+pp|\bpsoe\b|\bvox\b|cortes de castilla|subdelegacion del gobierno)\b/i;
+
+export const FOREIGN_SPAIN_NEWS_HOST_RE =
+  /(?:^|\.)(?:abc\.es|vocesdecuenca\.com|lasnoticiasdecuenca\.es|encastillalamancha\.es|eldiadigital\.es|europapress\.es|elpais\.com|elmundo\.es|20minutos\.es|clm24\.es|cuencanews\.es)$/i;
 
 const ECUADOR_STRONG_ANCHOR_REGEX =
   /\b(ecuador|azuay|austro|tomebamba|yanuncay|etapa\s+ep|emov|guardia ciudadana|centrosur|ecu\s*911|policia nacional del ecuador)\b/i;
@@ -61,9 +64,22 @@ export function isPromotionalAdvertorial(title: string, summary = ''): boolean {
   return PROMOTIONAL_ADVERTORIAL_REGEX.test(normalizeForMatch(`${title} ${summary.slice(0, 500)}`));
 }
 
-export function isForeignCuencaSpainStory(title: string, summary = ''): boolean {
+export function isForeignCuencaSpainStory(title: string, summary = '', link = ''): boolean {
   const norm = normalizeForMatch(`${title} ${summary.slice(0, 900)}`);
-  return FOREIGN_CUENCA_SPAIN_REGEX.test(norm) && !ECUADOR_STRONG_ANCHOR_REGEX.test(norm);
+  if (ECUADOR_STRONG_ANCHOR_REGEX.test(norm)) {
+    return false;
+  }
+  if (link) {
+    try {
+      const host = new URL(link).hostname.toLowerCase();
+      if (FOREIGN_SPAIN_NEWS_HOST_RE.test(host)) {
+        return true;
+      }
+    } catch {
+      // Ignorar enlaces no parseables y evaluar solo por texto
+    }
+  }
+  return FOREIGN_CUENCA_SPAIN_REGEX.test(norm);
 }
 
 export function isNonNewsUtilityPage(title: string, summary = ''): boolean {
