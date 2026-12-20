@@ -1589,8 +1589,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T20:16:54.899Z",
-    "updatedAt": "2026-12-19T20:19:48.377Z",
-    "lastError": "cooldown-local-0.7m"
+    "updatedAt": "2026-12-20T01:49:29.403Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
@@ -1617,8 +1617,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-19T20:18:50.000Z",
-    "updatedAt": "2026-12-19T20:19:48.241Z",
-    "lastError": "cooldown-local-0.7m"
+    "updatedAt": "2026-12-20T01:49:29.351Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
@@ -1676,8 +1676,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T01:06:21.692Z",
-    "updatedAt": "2026-12-20T01:18:56.479Z",
-    "lastError": "cooldown-local-34.6m"
+    "updatedAt": "2026-12-20T01:49:28.996Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em",
@@ -1705,7 +1705,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T01:18:06.331Z",
-    "updatedAt": "2026-12-20T01:18:56.610Z",
-    "lastError": "cooldown-local-34.6m"
+    "updatedAt": "2026-12-20T01:49:29.181Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
