@@ -1676,7 +1676,7 @@
   {
     "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
     "articleUrl": "https://cholofino.com/noticias/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el/",
-    "mode": "video",
+    "mode": "photo",
     "title": "53 centros de acopio habilitados en Ecuador para apoyar a damnificados por El Niño",
     "caption": "📦 53 centros de acopio operan en 23 provincias del país para recibir donaciones destinadas a las familias damnificadas por las recientes inundaciones. 💧 La atención se cumple de lunes a domingo, de 08:00 a 18:00, con puntos distribuidos en la Costa, Sierra y Amazonía. 🥫 Se solicita agua, alimentos no perecibles, toldos y repelentes. ¿Ya conoces cuál es el punto de acopio más cercano en tu localidad?",
     "tags": [
@@ -1690,15 +1690,16 @@
     "sourceName": "Diario El Comercio / El Telégrafo / Primicias / Forbes Ecuador",
     "priorityScore": 14,
     "isBreaking": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
     "storyImageUrl": "https://cholofino.com/images/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el-story.jpg",
     "id": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-19T21:27:35.474Z",
-    "updatedAt": "2026-12-19T21:28:27.677Z",
-    "lastError": "cooldown-local-0.8m"
+    "updatedAt": "2026-12-20T00:44:23.414Z",
+    "dispatchedAt": "2026-12-20T00:44:21.711Z",
+    "postId": "1540779625777323_122114653347564475",
+    "commentId": "122114653347564475_1150723347860401"
   }
 ]

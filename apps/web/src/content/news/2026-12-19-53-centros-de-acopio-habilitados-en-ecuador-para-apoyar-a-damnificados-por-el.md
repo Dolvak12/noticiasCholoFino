@@ -39,6 +39,8 @@ additionalSources:
   - name: Forbes Ecuador
     url: https://www.forbes.com.ec/today/53-centros-acopio-millon-euros-asi-articula-asistencia-damnificados-n104917
 imageCredit: "Mapa sectorial: Quito, Pichincha (OpenStreetMap) · Fuente: Diario El Comercio / El Telégrafo / Primicias / Forbes Ecuador"
+fbPublished: true
+fbPostId: 1540779625777323_122114653347564475
 audioUrl: /audio/news/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el.mp3
 tags:
   - quito
