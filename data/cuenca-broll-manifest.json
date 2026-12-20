@@ -842,5 +842,41 @@
     "orientation": "portrait",
     "sha256": "855fc250df1d7dbab167770c911cb5adac74dce2f067b58e8e03d2be2bfa2929",
     "syntheticIllustrative": true
+  },
+  {
+    "id": "cuenca-gemini-tomebamba-barranco-dia-01",
+    "file": "gemini-veo-tomebamba-barranco-dia-01.mp4",
+    "r2Url": "https://cholofino-media-cdn.antonioalvar500.workers.dev/broll/cuenca/gemini-veo-tomebamba-barranco-dia-01.mp4",
+    "durationSec": 10.03,
+    "lat": -2.9006,
+    "lon": -79.0059,
+    "neighborhood": "El Barranco / Río Tomebamba",
+    "sector": "Río Tomebamba / Barranco",
+    "parroquia": "El Sagrario",
+    "topics": [
+      "rio tomebamba",
+      "barranco",
+      "agua",
+      "ambiente",
+      "lluvias",
+      "clima",
+      "centro historico",
+      "patrimonio",
+      "turismo",
+      "cuenca"
+    ],
+    "creditLabel": "Video ilustrativo generado con IA (Gemini Video Generation) · Cholofino Cuenca",
+    "timeOfDay": "day",
+    "quality": "high",
+    "approvalStatus": "approved",
+    "hasCloseFaces": false,
+    "description": "Paneo diurno generativo real (10.03s, H.264 + AAC estéreo, 24fps) sobre el río Tomebamba y los muros de piedra del Barranco en Cuenca, con cantos rodados, vegetación andina y casas coloniales con balcones de madera y teja bajo cielo nublado.",
+    "tool": "gemini-video-generation",
+    "account": "antonioalvar500@gmail.com",
+    "model": "gemini-auto-video-generation",
+    "resolution": "720x1280",
+    "orientation": "portrait",
+    "sha256": "c43bccbb8316e0f9291b5dd5473291f21f82f7229f0e10210194d69a9d055b66",
+    "syntheticIllustrative": true
   }
 ]
