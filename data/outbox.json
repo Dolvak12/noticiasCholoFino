@@ -1721,7 +1721,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T21:31:58.774Z",
-    "updatedAt": "2026-12-20T21:31:58.774Z"
+    "updatedAt": "2026-12-20T21:37:13.454Z",
+    "lastError": "fb-daily-cap-7/5"
   },
   {
     "slug": "2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
@@ -1747,6 +1748,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T21:36:19.621Z",
-    "updatedAt": "2026-12-20T21:36:19.621Z"
+    "updatedAt": "2026-12-20T21:37:21.678Z",
+    "lastError": "fb-daily-cap-7/5"
   }
 ]
