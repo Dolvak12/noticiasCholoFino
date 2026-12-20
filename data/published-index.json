@@ -4150,5 +4150,32 @@
     "publishedAt": "2026-12-20T16:14:28.000Z",
     "firstPublishedAt": "2026-12-20T16:58:42.977Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "a82ebcc4954d180e",
+    "sourceUrl": "https://unsion.tv/noticias/cuenca-prepara-una-reserva-propia-de-ayuda-humanitaria-ante-los-meses-mas-criticos-de-el-n/",
+    "slug": "2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en",
+    "normalizedTitle": "Cuenca prepara por primera vez una reserva propia de ayuda humanitaria para enfrentar el fenómeno de El Niño",
+    "publishedAt": "2026-12-20T18:53:42.000Z",
+    "firstPublishedAt": "2026-12-20T19:19:30.127Z",
+    "summary": "El Municipio de Cuenca alista una reserva preliminar de suministros valorada en 60.000 dólares para responder a emergencias invernales, mientras se reportan familias afectadas y en riesgo de aislamiento en parroquias rurales."
+  },
+  {
+    "urlHash": "5f15a48457f9c6f2",
+    "sourceUrl": "https://unsion.tv/noticias/en-cuenca-entra-en-vigencia-la-prohibicion-de-circular-dos-personas-en-motocicleta/",
+    "slug": "2026-12-20-cuenca-desde-este-16-de-diciembre-rige-la-prohibicion-de-dos-ocupantes-en-moto",
+    "normalizedTitle": "En Cuenca entra en vigencia la prohibición de circular dos personas en motocicleta",
+    "publishedAt": "2026-12-20T18:53:39.000Z",
+    "firstPublishedAt": "2026-12-20T19:19:30.210Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d2d7f55736cdd211",
+    "sourceUrl": "https://unsion.tv/noticias/robos-paralizacion-y-un-avance-del-27-asi-esta-la-uvc-yanuncay/",
+    "slug": "2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz",
+    "normalizedTitle": "UVC Yanuncay en Cuenca registra un avance del 27 % tras casi dos años de paralización",
+    "publishedAt": "2026-12-20T18:53:35.000Z",
+    "firstPublishedAt": "2026-12-20T19:22:14.432Z",
+    "summary": "La construcción de la Unidad de Vigilancia Comunitaria en el sector Parque Los Libertadores se retomó en noviembre con una inversión estimada en 7,8 millones de dólares y prevé concluir en 2027."
   }
 ]

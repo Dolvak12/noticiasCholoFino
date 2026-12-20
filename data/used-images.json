@@ -2008,5 +2008,25 @@
     "key": "ai:2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende:primary-retry",
     "usedAt": "2026-12-20T15:55:38.087Z",
     "dhash": "1b1695312561693b"
+  },
+  {
+    "key": "ai:2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en",
+    "usedAt": "2026-12-20T19:17:58.603Z",
+    "dhash": "b818251391656961"
+  },
+  {
+    "key": "ai:2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz:primary-retry",
+    "usedAt": "2026-12-20T19:20:26.101Z",
+    "dhash": "0f9c1c12b8b2b007"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152420",
+    "usedAt": "2026-12-20T19:20:26.101Z",
+    "dhash": "cdcd0d8381406c91"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_144237",
+    "usedAt": "2026-12-20T19:20:26.101Z",
+    "dhash": "cecc242232efc307"
   }
 ]
