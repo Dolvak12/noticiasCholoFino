@@ -51,6 +51,14 @@ describe('Cuenca Hoy · mapa de calor claro + invitación a entrar en Denuncias'
     assert.ok(radar.includes('Metodología del semáforo'));
   });
 
+  it('en celular: resumen del sector encima del mapa, mapa que no atrapa el dedo y pistas de desplazamiento', () => {
+    const radar = readFileSync(resolve(REPO_ROOT, 'apps/web/src/components/CuencaHeatmapRadar.astro'), 'utf-8');
+    assert.ok(radar.includes('id="heatmapMiniCard"'));
+    assert.ok(radar.includes('id="heatmapDragToggle"'));
+    assert.ok(radar.includes('dragging: !isSmallTouch'));
+    assert.ok(radar.includes('cf-fade-x'));
+  });
+
   it('/denuncias/ invita a entrar con una ventana contextual, tarjeta en el muro y barra en celular', () => {
     const src = readFileSync(resolve(REPO_ROOT, 'apps/web/src/pages/denuncias.astro'), 'utf-8');
     assert.ok(src.includes('id="loginInviteDialog"'));
