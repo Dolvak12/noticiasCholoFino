@@ -4014,5 +4014,50 @@
     "publishedAt": "2026-12-19T14:26:01.000Z",
     "firstPublishedAt": "2026-12-19T21:27:35.721Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "73edfab6a5951403",
+    "sourceUrl": "https://www.primicias.ec/sociedad/iluminaciones-navidenas-adornos-circuitos-2026-paseos-quito-guayaquil-cuenca-139877/",
+    "slug": "2026-12-20-cuenca-despliega-mas-de-170-000-luces-led-en-su-centro-historico-con-respaldo",
+    "normalizedTitle": "Cuenca despliega más de 170.000 luces LED en su Centro Histórico con respaldo solar",
+    "publishedAt": "2026-12-20T00:56:25.204Z",
+    "firstPublishedAt": "2026-12-20T01:06:21.710Z",
+    "summary": "Las principales ciudades del país configuran sus circuitos navideños para diciembre de 2026. Cuenca lidera en volumen lumínico con apoyo de energía fotovoltaica, mientras Quito y Guayaquil presentan pesebres y proyecciones."
+  },
+  {
+    "urlHash": "eed13fde8096e8c7",
+    "sourceUrl": "https://eluniverso.com/politica/ejecutivo/cancilleria-confirma-ayuda-internacional-afectaciones-fenomeno-el-nino-ecuador-nota/",
+    "slug": "2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em",
+    "normalizedTitle": "Cancillería confirma cooperación internacional no reembolsable para atender emergencias por el fenómeno de El Niño en Ecuador",
+    "publishedAt": "2026-12-19T22:50:35.000Z",
+    "firstPublishedAt": "2026-12-20T01:18:06.343Z",
+    "summary": "Gobiernos y organismos internacionales destinan fondos, alimentos, plantas potabilizadoras y botes de rescate para mitigar los estragos del fenómeno de El Niño en el país."
+  },
+  {
+    "urlHash": "c0904874d3a522fb",
+    "sourceUrl": "https://www.elheraldo.hn/mundo/dictan-prision-preventiva-contra-alcalde-ecuador-piden-notificacion-roja-de-interpol-LP32977095",
+    "slug": "2026-12-15-cristian-zamora-nueva-fecha-para-audiencia-de-formulacion-de-cargos-por-enriqu",
+    "normalizedTitle": "Dictan prisión preventiva contra alcalde de Ecuador y piden notificación roja de Interpol",
+    "publishedAt": "2026-12-19T15:47:00.000Z",
+    "firstPublishedAt": "2026-12-20T01:18:06.492Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "586d56ab5bd1543d",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/el-ni%C3%B1o-en-ecuador-estos-son-los-53-puntos-de-donaci%C3%B3n-habilitados-para-ayudar-a-las-familias-damnificadas/ar-AA2jWMfv",
+    "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
+    "normalizedTitle": "El Niño en Ecuador: estos son los 53 puntos de donación habilitados para ayudar a las familias damnificadas",
+    "publishedAt": "2026-12-19T13:38:55.000Z",
+    "firstPublishedAt": "2026-12-20T01:18:07.316Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "c2e1b03cbe05f888",
+    "sourceUrl": "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-51-vias-afectadas-ecuador-19-diciembre-136410/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Lluvias afectan 51 vías en Ecuador este sábado 19 de diciembre",
+    "publishedAt": "2026-12-19T07:45:00.000Z",
+    "firstPublishedAt": "2026-12-20T01:18:08.155Z",
+    "isUpdate": true
   }
 ]

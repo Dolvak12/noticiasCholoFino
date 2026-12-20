@@ -1943,5 +1943,30 @@
     "key": "ai:2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca:primary-retry",
     "usedAt": "2026-12-19T20:18:00.937Z",
     "dhash": "4d6252585a59ded9"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152101",
+    "usedAt": "2026-12-20T00:57:49.384Z",
+    "dhash": "c863c68c040c2a89"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152100",
+    "usedAt": "2026-12-20T00:57:49.384Z",
+    "dhash": "8485859e321b9b2a"
+  },
+  {
+    "key": "ai:2026-12-20-cuenca-despliega-mas-de-170-000-luces-led-en-su-centro-historico-con-respaldo:tert",
+    "usedAt": "2026-12-20T00:57:49.384Z",
+    "dhash": "26e03133899c1b8d"
+  },
+  {
+    "key": "ai:2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em:primary-retry",
+    "usedAt": "2026-12-20T01:07:56.996Z",
+    "dhash": "69c9ebd3b3365f6f"
+  },
+  {
+    "key": "pixabay:2254603",
+    "usedAt": "2026-12-20T01:07:56.996Z",
+    "dhash": "b24ddececce4d3cf"
   }
 ]

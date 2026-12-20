@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Vialidad
 publishedAt: 2026-12-19T00:27:11.000Z
+updatedAt: 2026-12-20T01:18:08.146Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/via-cuenca-molleturo-el-empalme-permanece-cerrada-por-deslizamiento/
@@ -63,3 +64,7 @@ Hasta la fecha, no se ha comunicado una hora ni una fecha para reabrir el paso, 
 Los usuarios deben evitar el tramo del km 95 y considerar rutas alternativas como la vía a Girón o el paso por Azogues.
 
 Se recomienda seguir los canales oficiales de información para estar al tanto de cualquier cambio en el estado de la carretera.
+
+## Actualización · 20:18
+
+El balance actualizado a las 14:58 de este sábado 19 de diciembre reporta que las lluvias afectan a 51 vías en Ecuador, mientras que la Secretaría de Gestión de Riesgos contabilizó 97,01 kilómetros dañados. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-51-vias-afectadas-ecuador-19-diciembre-136410/))
