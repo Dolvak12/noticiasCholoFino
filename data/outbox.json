@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos/",
-    "mode": "photo",
-    "title": "Asamblea Nacional y UNODC impulsan capacitación contra ciberdelitos",
-    "caption": "🚨 La Asamblea Nacional y la UNODC lanzan una conferencia sobre ciberdelitos para fortalecer la legislación. La presidenta Mishel Mancheno advirtió que sin entender el delito, la normativa sería ciega, y resaltó la gravedad de estafas que pueden vaciar los ahorros familiares. Expertos de la UNODC describieron ataques a instituciones y redes transnacionales. ¿Qué medidas espera que mejoren su seguridad digital?",
-    "tags": [
-      "ecuador",
-      "politica",
-      "ciberdelitos",
-      "asamblea nacional"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Ecuador",
-    "sourceName": "Asamblea Nacional del Ecuador",
-    "priorityScore": 7,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos-story.jpg",
-    "id": "2026-12-16-asamblea-nacional-y-unodc-impulsan-capacitacion-contra-ciberdelitos",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-17T00:50:42.378Z",
-    "updatedAt": "2026-12-17T13:07:37.981Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma/",
     "mode": "photo",
@@ -1750,5 +1723,31 @@
     "createdAt": "2026-12-20T21:36:19.621Z",
     "updatedAt": "2026-12-20T21:37:21.678Z",
     "lastError": "fb-daily-cap-7/5"
+  },
+  {
+    "slug": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire/",
+    "mode": "photo",
+    "title": "Programa radial 'Descubriendo Cuenca' celebra 27 años de trayectoria al aire",
+    "caption": "📻 El programa radial Descubriendo Cuenca celebra 27 años de transmisión continua al servicio de la audiencia local con invitados especiales, música y poesía en vivo. 🎤🎶 Los festejos incluyen la participación de figuras destacadas del arte y la locución regional. ¿Cuál es tu programa radial favorito en Cuenca?",
+    "tags": [
+      "cuenca",
+      "cultura",
+      "radio",
+      "ecuador"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-story.jpg",
+    "id": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-20T23:25:58.194Z",
+    "updatedAt": "2026-12-20T23:25:58.194Z"
   }
 ]
