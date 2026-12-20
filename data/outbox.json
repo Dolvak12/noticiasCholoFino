@@ -1556,8 +1556,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T12:18:28.121Z",
-    "updatedAt": "2026-12-20T17:58:03.984Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-20T19:38:26.184Z",
+    "lastError": "fb-daily-cap-7/5"
   },
   {
     "slug": "2026-12-20-analizan-impacto-de-una-posible-aplicacion-de-impuestos-a-los-decimos-en-cuenc",
@@ -1712,7 +1712,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-20T19:19:30.122Z",
-    "updatedAt": "2026-12-20T19:19:30.122Z"
+    "updatedAt": "2026-12-20T19:38:26.295Z",
+    "lastError": "fb-daily-cap-7/5"
   },
   {
     "slug": "2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz",
