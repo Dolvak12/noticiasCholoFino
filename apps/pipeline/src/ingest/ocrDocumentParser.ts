@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
@@ -172,4 +173,82 @@ export async function parseDocumentWithOcriaNano(
       metadata,
     };
   }
+}
+
+export interface OcrAuditEntry {
+  processedAt: string;
+  sha256: string | null;
+  status: OcrExtractionResult['status'];
+  confidenceEstimate: number;
+  isDuplicate: boolean;
+  requiresHumanReview: boolean;
+  institution?: string;
+}
+
+export interface OcrAuditLog {
+  totalProcessed: number;
+  okCount: number;
+  runtimeUnavailableCount: number;
+  duplicateCount: number;
+  avgConfidence: number;
+  lastRunAt: string | null;
+  recentRuns: OcrAuditEntry[];
+}
+
+export function appendOcrAuditRecord(
+  repoRoot: string,
+  result: OcrExtractionResult,
+  options: { nowIso?: string } = {}
+): OcrAuditLog {
+  const logPath = resolve(repoRoot, 'data/ocr-audit-log.json');
+  let prev: Partial<OcrAuditLog> = {};
+  if (existsSync(logPath)) {
+    try {
+      prev = JSON.parse(readFileSync(logPath, 'utf-8')) as Partial<OcrAuditLog>;
+    } catch {
+      prev = {};
+    }
+  }
+
+  const processedAt = options.nowIso || new Date().toISOString();
+  const entry: OcrAuditEntry = {
+    processedAt,
+    sha256: result.sha256,
+    status: result.status,
+    confidenceEstimate: result.confidenceEstimate,
+    isDuplicate: result.isDuplicate,
+    requiresHumanReview: result.requiresHumanReview,
+    ...(result.metadata.institution ? { institution: result.metadata.institution } : {}),
+  };
+
+  const prevTotal = Number(prev.totalProcessed ?? 0);
+  const prevOk = Number(prev.okCount ?? 0);
+  const prevUnavailable = Number(prev.runtimeUnavailableCount ?? 0);
+  const prevDup = Number(prev.duplicateCount ?? 0);
+  const prevAvgConf = Number(prev.avgConfidence ?? 0);
+
+  const okCount = prevOk + (result.status === 'ok' ? 1 : 0);
+  const avgConfidence =
+    result.status === 'ok'
+      ? Number(((prevAvgConf * prevOk + result.confidenceEstimate) / okCount).toFixed(2))
+      : prevAvgConf;
+
+  const recentRuns = [
+    ...(Array.isArray(prev.recentRuns) ? prev.recentRuns : []),
+    entry,
+  ].slice(-25);
+
+  const nextLog: OcrAuditLog = {
+    totalProcessed: prevTotal + 1,
+    okCount,
+    runtimeUnavailableCount: prevUnavailable + (result.status === 'runtime_unavailable' ? 1 : 0),
+    duplicateCount: prevDup + (result.isDuplicate ? 1 : 0),
+    avgConfidence,
+    lastRunAt: processedAt,
+    recentRuns,
+  };
+
+  mkdirSync(dirname(logPath), { recursive: true });
+  writeFileSync(logPath, JSON.stringify(nextLog, null, 2) + '\n', 'utf-8');
+  return nextLog;
 }

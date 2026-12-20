@@ -1,4 +1,12 @@
-import { parseDocumentWithOcriaNano } from './ingest/ocrDocumentParser.js';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  appendOcrAuditRecord,
+  parseDocumentWithOcriaNano,
+} from './ingest/ocrDocumentParser.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(__dirname, '../../..');
 
 function readArg(argv: string[], prefix: string): string | undefined {
   const hit = argv.find((a) => a.startsWith(prefix));
@@ -25,6 +33,15 @@ async function main() {
     ...(sourceUrl ? { sourceUrl } : {}),
     ...(documentDate ? { documentDate } : {}),
   });
+
+  try {
+    appendOcrAuditRecord(REPO_ROOT, result);
+  } catch (err) {
+    console.warn(
+      '[ocr:parse] Aviso: no se pudo registrar auditoría OCR:',
+      err instanceof Error ? err.message : String(err)
+    );
+  }
 
   console.log(JSON.stringify(result, null, 2));
   if (result.status !== 'ok') {
