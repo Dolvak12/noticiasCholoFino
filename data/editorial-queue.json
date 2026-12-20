@@ -1,21 +1,22 @@
 {
-  "updatedAt": "2026-12-20T01:18:08.160Z",
+  "updatedAt": "2026-12-20T03:51:39.288Z",
   "items": [
     {
       "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El peculado y el enriquecimiento ilícito",
-        "link": "https://wradio.com.ec/2026/12/19/el-peculado-y-el-enriquecimiento-ilicito/",
-        "publishedAt": "2026-12-19T11:29:09.000Z",
-        "rawSummary": "Para entender el alcance jurídico de un escenario como el que rodea el caso de Christian Zamora -respetando siempre la presunción de inocencia mientras no exista sentencia firme-: en abstracto, una autoridad condenada por enriquecimiento ilícito que permaneciera prófuga podría envejecer intentando eludir la justicia, pero no lograría que la pena prescriba por el solo […]",
-        "publisherLabel": "W Radio Cuenca"
+        "defaultZone": "Ecuador",
+        "title": "Asamblea Nacional debatirá reformas al Código Monetario y proyecto para la prevención de la obesidad, este lunes",
+        "link": "https://eluniverso.com/politica/asamblea-nacional/asamblea-nacional-debatira-reformas-codigo-monetario-proyecto-prevencion-obesidad-lunes-nota/",
+        "publishedAt": "2026-12-20T01:38:27.000Z",
+        "rawSummary": "Este lunes, el legislativo tendrá dos sesiones en las que conocerá tres informes para segundo debate de proyectos de ley.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/BmX3iHC9QwGgCs2If7AZeBiL8Z0=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/WEC4DAQCLVHPVGTTYEP4MCXBPM.jpg"
       },
-      "queuedAt": "2026-12-20T01:18:06.994Z",
-      "localScore": 2
+      "queuedAt": "2026-12-20T03:51:38.598Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -30,7 +31,7 @@
         "rawSummary": "El Inamhi pronostica lluvias de distinta intensidad en Ecuador durante la noche del 19 y la madrugada del 20 de diciembre. Quito tendrá precipitaciones leves en el sur y occidente",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-20T01:18:07.124Z",
+      "queuedAt": "2026-12-20T03:51:38.888Z",
       "localScore": 0
     },
     {
@@ -47,7 +48,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/7V3EFLPZOFALLNSIMZ4ST7YOQA.jpg?auth=61a67f63136fc33bd247f1f619d204e02927774dc379626cdff7941043e9b32e&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-20T01:18:07.197Z",
+      "queuedAt": "2026-12-20T03:51:38.991Z",
       "localScore": 0
     }
   ]

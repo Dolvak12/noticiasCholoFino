@@ -4059,5 +4059,23 @@
     "publishedAt": "2026-12-19T07:45:00.000Z",
     "firstPublishedAt": "2026-12-20T01:18:08.155Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "320d15a9a21d4af3",
+    "sourceUrl": "https://eluniverso.com/politica/asamblea-nacional/asamblea-nacional-habilita-casas-legislativas-centros-acopio-recibir-donaciones-afectados-fenomeno-el-nino-nota/",
+    "slug": "2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect",
+    "normalizedTitle": "Casas legislativas de Ecuador son habilitadas como centros de acopio por efectos de El Niño",
+    "publishedAt": "2026-12-20T02:01:56.000Z",
+    "firstPublishedAt": "2026-12-20T03:49:46.375Z",
+    "summary": "La Asamblea Nacional dispuso la apertura de oficinas provinciales a nivel nacional para recolectar ayuda humanitaria destinada a los damnificados por las emergencias climáticas."
+  },
+  {
+    "urlHash": "26e68be2cdf3ac83",
+    "sourceUrl": "https://wradio.com.ec/2026/12/19/el-peculado-y-el-enriquecimiento-ilicito/",
+    "slug": "2026-12-19-imprescriptibilidad-en-delitos-de-corrupcion-y-vacios-de-autoridad-en-cuenca",
+    "normalizedTitle": "Imprescriptibilidad en delitos de corrupción y vacíos de autoridad en Cuenca",
+    "publishedAt": "2026-12-19T11:29:09.000Z",
+    "firstPublishedAt": "2026-12-20T03:51:38.478Z",
+    "summary": "Análisis sobre el alcance legal del enriquecimiento ilícito y el peculado en el sistema ecuatoriano, frente a la situación institucional que atraviesa la Alcaldía de Cuenca."
   }
 ]
