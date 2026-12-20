@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T12:51:14.895Z",
+  "updatedAt": "2026-12-20T13:35:35.706Z",
   "items": [
     {
       "item": {
@@ -10,12 +10,12 @@
         "defaultZone": "Azuay",
         "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
         "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-20T12:40:12.317Z",
+        "publishedAt": "2026-12-20T13:15:13.162Z",
         "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:13.279Z",
+      "queuedAt": "2026-12-20T13:35:35.396Z",
       "localScore": 6
     },
     {
@@ -27,29 +27,12 @@
         "defaultZone": "Cuenca",
         "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
         "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-20T12:40:07.803Z",
+        "publishedAt": "2026-12-20T13:15:08.687Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:12.981Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
-        "publishedAt": "2026-12-20T12:40:07.803Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
-      },
-      "queuedAt": "2026-12-20T12:51:13.578Z",
+      "queuedAt": "2026-12-20T13:35:35.074Z",
       "localScore": 6
     },
     {
@@ -61,12 +44,12 @@
         "defaultZone": "Cuenca",
         "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
         "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
-        "publishedAt": "2026-12-20T12:40:07.803Z",
+        "publishedAt": "2026-12-20T13:15:08.687Z",
         "rawSummary": "Sucesos",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:13.607Z",
+      "queuedAt": "2026-12-20T13:35:35.673Z",
       "localScore": 6
     },
     {
@@ -78,29 +61,44 @@
         "defaultZone": "Cuenca",
         "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
         "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
-        "publishedAt": "2026-12-20T12:40:07.803Z",
+        "publishedAt": "2026-12-20T13:15:08.687Z",
         "rawSummary": "Sucesos",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:13.697Z",
+      "queuedAt": "2026-12-20T13:35:35.703Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
-        "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
-        "publishedAt": "2026-12-20T12:40:07.802Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
+        "title": "Entra en vigencia ordenanza que prohíbe dos ocupantes en motocicleta en Cuenca",
+        "link": "https://www.youtube.com/watch?v=hBaiAQvLYw0&t=0s",
+        "publishedAt": "2026-12-20T13:03:52+00:00",
+        "rawSummary": "Desde este 16 de diciembre entró en vigencia la ordenanza en Cuenca que limita el uso de la motocicleta a una sola persona, con excepciones para familiares directos, grupos prioritarios y menores. Los infractores enfrentan una multa del 15% del salario básico unificado y la retención del vehículo de 7 a 15 días. Las autoridades locales y de control realizarán operativos conjuntos para prevenir delitos y socializar la normativa. Personas citadas: Javier Bermúdez (Gobernador del Azuay); Jennifer Acosta (Periodista de Unción Noticias). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] En Cuenca está prohibida la circulación de dos personas en moto, salvo excepciones expresas. [00:07] Esto, tras la publicación en el Registro Oficial el 16 de diciembre de la ordenanza que limita el uso de la motocicleta a una sola persona y habilita los controles y sanciones por parte de la EMOP EP. [00:20] Solo se permite acompañante en casos de cónyuge o conviviente, hijos, hermanos, mujeres, adultos mayores, personas con discapacidad y menores de 12 años. [00:32] En el servicio de delivery no se admite pasajero. [00:34] Quien incumpla la norma enfrenta la retención de la moto por 7 días, 15 si reincide, y una multa del 15% del salario básico unificado. [00:44] Actualmente desarrollaremos una campaña de difusión para socializar estas reglas con todos ustedes. [00:53] El objetivo no es sancionar, sino prevenir y proteger la vida de los cuencanos. [00:59] El gobernador del Azuay, Javier Bermúdez, advirtió que la ordenanza no elimina por sí sola la inseguridad, pero sirve como una herramienta de control para frenar delitos junto a la Policía y las Fuerzas Armadas. [01:12] De ahí decir que mañana vamos a vivir todos en un en un edén de flores y es el paraíso terrenal, eso no existe. [01:20] Y pidió emitir cuanto antes el reglamento interno para aplicar las sanciones con seguridad jurídica. [01:27] Bermúdez precisó que la medida permite operativos conjuntos en los que la EMOP sanciona la falta de tránsito y la fuerza pública revisa antecedentes, armas o delitos flagrantes. [01:39] La naturaleza de la normativa hace que yo, como agente civil, le detengo por dos en moto, por la infracción de tránsito de dos en moto. [01:47] Pero si a mi lado está el policía, ¿qué dice el policía? [01:50] No, pues, le hago cateo, le veo los antecedentes y también le veo las armas. [01:58] Además, recomendó a la empresa municipal chatarrizar las motos que permanecen en los patios de retención para liberar espacio. [02:05] ¿Cuál es lo importante? [02:07] Lo importante no es tener pues el canchón lleno, mejor si tenemos el canchón lleno, señor gerente, chatarricen las motos viejas. [02:14] Chatarricen y retire. [02:17] Lo bueno es que se están retirando de la gente. [02:20] Para Unción Noticias, Jennifer Acosta.",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-20T12:51:14.846Z",
+      "queuedAt": "2026-12-20T13:35:34.892Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Prisión preventiva para un hombre que vendía droga en la Feria Libre",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/20/droga-feria-libre-cuenca-detencion/",
+        "publishedAt": "2026-12-20T11:12:14.000Z",
+        "rawSummary": "Un hombre recibió prisión preventiva tras ser aprehendido en delito flagrante mientras vendía sustancias ilícitas en el sector de la Feria Libre, en Cuenca. La aprehensión ocurrió en la madrugada del sábado 19 de diciembre de 2026, durante un operativo conjunto de la Policía Nacional y las Fuerzas Armadas. Según la información oficial, el detenido... La entrada Prisión preventiva para un hombre que vendía droga en la Feria Libre se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-20T13:35:34.974Z",
       "localScore": 6
     },
     {
@@ -112,12 +110,12 @@
         "defaultZone": "Cuenca",
         "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
         "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-20T12:40:12.487Z",
+        "publishedAt": "2026-12-20T13:15:13.305Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:13.088Z",
+      "queuedAt": "2026-12-20T13:35:35.105Z",
       "localScore": 4
     },
     {
@@ -129,12 +127,12 @@
         "defaultZone": "Cuenca",
         "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
         "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-20T12:40:12.487Z",
+        "publishedAt": "2026-12-20T13:15:13.305Z",
         "rawSummary": "Reportajes de 24 Horas",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:13.115Z",
+      "queuedAt": "2026-12-20T13:35:35.193Z",
       "localScore": 4
     },
     {
@@ -146,12 +144,12 @@
         "defaultZone": "Cuenca",
         "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
         "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-20T12:40:12.487Z",
+        "publishedAt": "2026-12-20T13:15:13.305Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-20T12:51:13.189Z",
+      "queuedAt": "2026-12-20T13:35:35.295Z",
       "localScore": 4
     },
     {
@@ -163,12 +161,12 @@
         "defaultZone": "Azuay",
         "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-20T12:40:12.317Z",
+        "publishedAt": "2026-12-20T13:15:13.162Z",
         "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
       },
-      "queuedAt": "2026-12-20T12:51:13.374Z",
+      "queuedAt": "2026-12-20T13:35:35.480Z",
       "localScore": 4
     },
     {
@@ -180,30 +178,30 @@
         "defaultZone": "Azuay",
         "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
         "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-20T12:40:12.317Z",
+        "publishedAt": "2026-12-20T13:15:13.162Z",
         "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:13.400Z",
+      "queuedAt": "2026-12-20T13:35:35.512Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Cinco presos de alta peligrosidad trasladados a la Penitenciaria de Litoral",
-        "link": "https://www.teleamazonas.com/presos-azuay-canar-trasladados-penitenciaria/",
-        "publishedAt": "2026-12-20T12:40:12.487Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287b5de1384.webp"
+        "title": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
+        "link": "https://www.extra.ec/noticia/ecuador/lluvias-provocan-crecida-desbordamiento-rios-cuenca-170597.html",
+        "publishedAt": "2026-12-20T13:15:11.703Z",
+        "rawSummary": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/11/6b1c796f06bbb.jpeg"
       },
-      "queuedAt": "2026-12-20T12:51:14.894Z",
-      "localScore": 2
+      "queuedAt": "2026-12-20T13:35:35.589Z",
+      "localScore": 4
     }
   ]
 }
