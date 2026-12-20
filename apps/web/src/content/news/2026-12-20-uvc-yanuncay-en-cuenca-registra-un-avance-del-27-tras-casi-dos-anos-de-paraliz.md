@@ -32,6 +32,8 @@ factBox:
     value: 8 meses
 citizenImpact: Los habitantes del sector Yanuncay y los barrios del sur de Cuenca deben considerar el movimiento de maquinaria y personal en las inmediaciones del Parque Los Libertadores, mientras se espera que la culminación de la obra refuerce la presencia policial y los servicios periciales en la zona.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122114920413564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz.mp3
 tags:
   - cuenca
