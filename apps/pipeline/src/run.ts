@@ -72,7 +72,10 @@ import {
 } from './media/visualResolver.js';
 import { offloadArticleMediaToR2 } from './media/r2Storage.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
-import { analyzeVideoInsightsFile } from './media/videoLearningSummary.js';
+import {
+  analyzeVideoInsightsFile,
+  syncVideoBrandMemoryFromInsights,
+} from './media/videoLearningSummary.js';
 import {
   appendArticleUpdate,
   pingIndexNow,
@@ -165,6 +168,19 @@ async function main() {
     console.log(
       `[VideoLearning] Reels=${videoLearning.reelsAnalyzed} | 3s=${videoLearning.avgRetention3sPct}% -> 10s=${videoLearning.avgRetention10sPct}% (caída ${videoLearning.dropOff3to10PctPoints} pts) | bottleneck=${videoLearning.bottleneck} | acción="${videoLearning.actions[0] || 'mantener'}"`
     );
+    try {
+      const syncRes = syncVideoBrandMemoryFromInsights(REPO_ROOT);
+      if (syncRes.updated) {
+        console.log(
+          `[VideoLearning] video-brand-memory.json actualizado (${syncRes.appliedAdjustments.join(', ') || 'baseline sincronizado'})`
+        );
+      }
+    } catch (syncErr) {
+      console.warn(
+        '[VideoLearning] Error no fatal sincronizando memoria de marca:',
+        syncErr instanceof Error ? syncErr.message : String(syncErr)
+      );
+    }
   }
 
   const rawMaxDaily = (

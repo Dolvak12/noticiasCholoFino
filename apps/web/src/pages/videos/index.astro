@@ -20,6 +20,7 @@ interface NativeReelItem {
   publishedAt: string;
   articleHref: string;
   isDigest: boolean;
+  hasWatchPage: boolean;
 }
 
 const nativeReels: NativeReelItem[] = [];
@@ -39,6 +40,7 @@ for (const art of sorted) {
     publishedAt: art.publishedAt,
     articleHref: `/noticias/${art.slug}/`,
     isDigest: false,
+    hasWatchPage: true,
   });
 }
 
@@ -82,6 +84,7 @@ try {
           publishedAt: matched.publishedAt,
           articleHref: `/noticias/${matched.slug}/`,
           isDigest: false,
+          hasWatchPage: Boolean(matched.nativeVideoUrl || matched.facebookVideoUrl),
         });
       } else {
         const isDigest = /resumen|cuenca-en-60/i.test(slug);
@@ -98,6 +101,7 @@ try {
           publishedAt: asset.updated_at || new Date().toISOString(),
           articleHref: isDigest ? '/resumen-diario/' : '/',
           isDigest,
+          hasWatchPage: false,
         });
       }
     }
@@ -131,7 +135,7 @@ const schemaItems = [
     uploadDate: r.publishedAt,
     contentUrl: r.mp4Url,
     embedUrl: r.mp4Url,
-    url: `${siteBase}${r.isDigest ? '/resumen-diario/' : `/videos/${r.slug}/`}`,
+    url: `${siteBase}${r.hasWatchPage ? `/videos/${r.slug}/` : r.articleHref}`,
   })),
   ...fbVideoArticles.map((a) => ({
     name: a.title,
@@ -225,14 +229,14 @@ const videoCollectionSchema =
                 </p>
                 <h3 class="font-editorial text-lg font-bold leading-snug text-[var(--ink)]">
                   <a
-                    href={reel.isDigest ? reel.articleHref : `/videos/${reel.slug}/`}
+                    href={reel.hasWatchPage ? `/videos/${reel.slug}/` : reel.articleHref}
                     class="hover:text-[var(--accent)] transition-colors"
                   >
                     {reel.title}
                   </a>
                 </h3>
                 <div class="flex flex-wrap items-center gap-3">
-                  {!reel.isDigest && (
+                  {reel.hasWatchPage && (
                     <a
                       href={`/videos/${reel.slug}/`}
                       class="inline-block text-xs font-bold text-[var(--accent)] hover:underline"

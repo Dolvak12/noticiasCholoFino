@@ -92,6 +92,13 @@ export interface PipelineStatusSnapshot {
     weakestIndicatorKey: string;
     weakestIndicatorScore: number;
   };
+  ocr?: {
+    totalProcessed: number;
+    okCount: number;
+    runtimeUnavailableCount: number;
+    avgConfidence: number;
+    lastRunAt: string | null;
+  };
   throughput7d: DailyThroughputPoint[];
   recentOutbox: SanitizedOutboxEntry[];
 }
@@ -259,6 +266,35 @@ export function buildPipelineStatusSnapshot(
     // opcional
   }
 
+  let ocrSummary: PipelineStatusSnapshot['ocr'] = {
+    totalProcessed: 0,
+    okCount: 0,
+    runtimeUnavailableCount: 0,
+    avgConfidence: 0,
+    lastRunAt: null,
+  };
+  try {
+    const ocrPath = resolve(repoRoot, 'data/ocr-audit-log.json');
+    if (existsSync(ocrPath)) {
+      const ocrRaw = JSON.parse(readFileSync(ocrPath, 'utf-8')) as {
+        totalProcessed?: number;
+        okCount?: number;
+        runtimeUnavailableCount?: number;
+        avgConfidence?: number;
+        lastRunAt?: string | null;
+      };
+      ocrSummary = {
+        totalProcessed: Number(ocrRaw.totalProcessed || 0),
+        okCount: Number(ocrRaw.okCount || 0),
+        runtimeUnavailableCount: Number(ocrRaw.runtimeUnavailableCount || 0),
+        avgConfidence: Number(ocrRaw.avgConfidence || 0),
+        lastRunAt: typeof ocrRaw.lastRunAt === 'string' ? ocrRaw.lastRunAt : null,
+      };
+    }
+  } catch {
+    // opcional
+  }
+
   let pendingCount = 0;
   let deferredCapCount = 0;
   let failedCount = 0;
@@ -404,6 +440,7 @@ export function buildPipelineStatusSnapshot(
     ...(videoInsightsSummary ? { videoInsights: videoInsightsSummary } : {}),
     ...(imageAiSummary ? { imageAi: imageAiSummary } : {}),
     ...(editorialQualitySummary ? { editorialQuality: editorialQualitySummary } : {}),
+    ocr: ocrSummary,
     throughput7d: days,
     recentOutbox,
   };

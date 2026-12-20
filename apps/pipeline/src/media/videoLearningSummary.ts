@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export interface VideoInsightsSnapshot {
@@ -85,5 +85,113 @@ export function analyzeVideoInsightsFile(repoRoot: string): VideoLearningReport 
     };
   } catch {
     return null;
+  }
+}
+
+export interface VideoBrandSyncResult {
+  updated: boolean;
+  report: VideoLearningReport | null;
+  reason: 'synced' | 'already_synced' | 'missing_insights' | 'missing_brand_memory' | 'error';
+  appliedAdjustments: string[];
+}
+
+export function syncVideoBrandMemoryFromInsights(
+  repoRoot: string,
+  options: { nowIso?: string } = {}
+): VideoBrandSyncResult {
+  const insightsPath = resolve(repoRoot, 'data/video-insights.json');
+  const brandMemoryPath = resolve(repoRoot, 'data/video-brand-memory.json');
+  if (!existsSync(insightsPath)) {
+    return { updated: false, report: null, reason: 'missing_insights', appliedAdjustments: [] };
+  }
+  if (!existsSync(brandMemoryPath)) {
+    return { updated: false, report: null, reason: 'missing_brand_memory', appliedAdjustments: [] };
+  }
+
+  try {
+    const rawInsights = JSON.parse(readFileSync(insightsPath, 'utf-8')) as VideoInsightsSnapshot;
+    const report = analyzeVideoInsightsFile(repoRoot);
+    if (!report) {
+      return { updated: false, report: null, reason: 'error', appliedAdjustments: [] };
+    }
+
+    const brandMemory = JSON.parse(readFileSync(brandMemoryPath, 'utf-8')) as Record<string, unknown>;
+    const insightsUpdatedAt = String(rawInsights.updatedAt || '');
+    const existingLog = Array.isArray(brandMemory.feedbackLog)
+      ? (brandMemory.feedbackLog as Array<Record<string, unknown>>)
+      : [];
+
+    if (
+      insightsUpdatedAt &&
+      existingLog.some((entry) => entry && entry.insightsUpdatedAt === insightsUpdatedAt)
+    ) {
+      return { updated: false, report, reason: 'already_synced', appliedAdjustments: [] };
+    }
+
+    const appliedAdjustments: string[] = [];
+    const pacing = { ...((brandMemory.pacing as Record<string, unknown>) || {}) };
+    const audio = { ...((brandMemory.audio as Record<string, unknown>) || {}) };
+
+    if (report.bottleneck === 'mid_3_10s') {
+      const currentScene2 = Number(pacing.scene2Ratio ?? 0.36);
+      const nextScene2 = Math.min(currentScene2, 0.32);
+      if (nextScene2 !== currentScene2) {
+        pacing.scene2Ratio = nextScene2;
+        appliedAdjustments.push(`pacing.scene2Ratio:${currentScene2}->${nextScene2}`);
+      }
+      if (pacing.jCutPreRollSec !== 0.18) {
+        pacing.jCutPreRollSec = 0.18;
+        appliedAdjustments.push('pacing.jCutPreRollSec=0.18');
+      }
+      if (audio.enableJCutOverlap !== true) {
+        audio.enableJCutOverlap = true;
+        appliedAdjustments.push('audio.enableJCutOverlap=true');
+      }
+    } else if (report.bottleneck === 'hook_0_3s') {
+      const currentHookMax = Number(pacing.hookMaxSec ?? 2.8);
+      const nextHookMax = Math.min(currentHookMax, 2.4);
+      if (nextHookMax !== currentHookMax) {
+        pacing.hookMaxSec = nextHookMax;
+        appliedAdjustments.push(`pacing.hookMaxSec:${currentHookMax}->${nextHookMax}`);
+      }
+    }
+
+    const syncedAt = options.nowIso || new Date().toISOString();
+    const updatedBaseline = {
+      reelsAnalyzed: report.reelsAnalyzed,
+      avgDurationSec: report.avgDurationSec,
+      avgWatchSec: report.avgWatchSec,
+      avgRetention3sPct: report.avgRetention3sPct,
+      avgRetention10sPct: report.avgRetention10sPct,
+      avgCompletionPct: report.avgCompletionPct,
+      avgReplayRatePct: Number(rawInsights.summary?.avgReplayRatePct ?? 0),
+    };
+
+    const nextLog = [
+      ...existingLog,
+      {
+        syncedAt,
+        insightsUpdatedAt: insightsUpdatedAt || syncedAt.slice(0, 10),
+        bottleneck: report.bottleneck,
+        dropOff3to10PctPoints: report.dropOff3to10PctPoints,
+        appliedAdjustments,
+      },
+    ].slice(-20);
+
+    const nextMemory: Record<string, unknown> = {
+      ...brandMemory,
+      updatedAt: syncedAt.slice(0, 10),
+      pacing,
+      audio,
+      baselineSnapshot: updatedBaseline,
+      diagnosedBottleneck:
+        report.actions[0] || String(brandMemory.diagnosedBottleneck || ''),
+      feedbackLog: nextLog,
+    };
+
+    writeFileSync(brandMemoryPath, JSON.stringify(nextMemory, null, 2) + '\n', 'utf-8');
+    return { updated: true, report, reason: 'synced', appliedAdjustments };
+  } catch {
+    return { updated: false, report: null, reason: 'error', appliedAdjustments: [] };
   }
 }

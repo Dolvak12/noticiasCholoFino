@@ -207,8 +207,8 @@ const statusBadge = (status: string): string => {
       </div>
     </div>
 
-    {(snapshot.broll || snapshot.videoInsights || snapshot.imageAi || snapshot.editorialQuality) && (
-      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    {(snapshot.broll || snapshot.videoInsights || snapshot.imageAi || snapshot.editorialQuality || snapshot.ocr) && (
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {snapshot.broll && (
           <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Banco B-roll Cuenca</p>
@@ -250,6 +250,18 @@ const statusBadge = (status: string): string => {
             </p>
             <p class="mt-1 text-xs text-slate-400">
               Menor indicador: <strong>{snapshot.editorialQuality.weakestIndicatorKey}</strong> ({snapshot.editorialQuality.weakestIndicatorScore}/10)
+            </p>
+          </div>
+        )}
+        {snapshot.ocr && (
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-400">OCR Documental (OCRia-nano)</p>
+            <p class="mt-1 text-2xl font-extrabold">{snapshot.ocr.okCount} <span class="text-sm font-semibold text-slate-400">/ {snapshot.ocr.totalProcessed} OK</span></p>
+            <p class="mt-2 text-xs text-slate-300">
+              Confianza media: <strong>{snapshot.ocr.avgConfidence}</strong> · Sin runtime: <strong>{snapshot.ocr.runtimeUnavailableCount}</strong>
+            </p>
+            <p class="mt-1 text-xs text-slate-400">
+              Última corrida: {snapshot.ocr.lastRunAt ? snapshot.ocr.lastRunAt.slice(0, 10) : 'Sin ejecuciones aún'}
             </p>
           </div>
         )}

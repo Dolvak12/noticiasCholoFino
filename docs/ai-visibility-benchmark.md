@@ -26,9 +26,15 @@ Este protocolo permite auditar de forma repetible y honesta la presencia real de
 - **No** mezclar resultados con memoria previa de la cuenta ni con prompts que mencionen "cholofino" cuando se evalúa descubrimiento orgánico (consultas 1, 2, 4, 5, 6, 7 y 8).
 - Los activos técnicos ya desplegados para descubribilidad (`NewsMediaOrganization`, `NewsArticle`, `BreadcrumbList`, `WebSite`, `llms.txt`, `llms-full.txt`, `rss.xml`, `news-sitemap.xml`, `sitemap.xml`) facilitan el rastreo, pero **no garantizan** citación ni posicionamiento automático.
 
-## 4. Plantilla de resultados (pendiente de primera corrida manual en vivo)
-| Fecha | Motor | Web search | Consulta # | Nivel (0–4) | URL citada | Notas |
+## 4. Resultados medidos en vivo
+
+### Corrida inicial (2026-12-19, búsqueda web sobre `"Cholofino" Cuenca noticias denuncias`)
+| Fecha | Motor | Web search | Consulta | Nivel (0–4) | URL citada | Notas |
 |---|---|---|---|---|---|---|
-| YYYY-MM-DD | ChatGPT | Sí/No | 1..8 | — | — | Pendiente de medición |
-| YYYY-MM-DD | Gemini | Sí/No | 1..8 | — | — | Pendiente de medición |
-| YYYY-MM-DD | DeepSeek | Sí/No | 1..8 | — | — | Pendiente de medición |
+| 2026-12-19 | Google / AI Search (grounding) | Sí | `"Cholofino" Cuenca noticias denuncias` | **3 (Citación con enlace)** | `https://cholofino.com/` | Identifica correctamente a Cholofino Noticias como medio digital hiperlocal de Cuenca, Azuay y Ecuador (actualidad, ETAPA, vialidad Molleturo, deportes y reportes ciudadanos). |
+| 2026-12-19 | Google / AI Search (grounding) | Sí | Subconsulta de denuncias | **2 (Identificación parcial)** | `*.vercel.app` (alias antiguo) | Describe denuncias por Facebook Messenger y `@CholofinoSoporteBot`, pero **no cita aún** `https://cholofino.com/denuncias/` ni consolida 100% en el dominio canónico. |
+| Pendiente | ChatGPT | Sí/No | 1..8 | — | — | Pendiente de corrida manual en sesión limpia |
+| Pendiente | Gemini | Sí/No | 1..8 | — | — | Pendiente de corrida manual en sesión limpia |
+| Pendiente | DeepSeek | Sí/No | 1..8 | — | — | Pendiente de corrida manual en sesión limpia |
+
+**Acción concreta derivada:** verificar que todas las URLs antiguas `vercel.app` sigan redirigiendo `301` al dominio canónico `https://cholofino.com/` y reforzar menciones directas hacia `https://cholofino.com/denuncias/` en páginas institucionales y `llms.txt`.
