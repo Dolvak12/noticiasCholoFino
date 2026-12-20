@@ -28,6 +28,8 @@ factBox:
     value: 276 agentes, 82 motos y 30 vehículos
 citizenImpact: La ciudadanía que transite por zonas comerciales debe tomar en cuenta los controles y planificar sus recorridos, considerando que se restringirá el comercio no autorizado en calles y aceras.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122114648181564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c.mp3
 tags:
   - cuenca
