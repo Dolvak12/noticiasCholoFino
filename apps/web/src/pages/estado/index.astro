@@ -207,8 +207,8 @@ const statusBadge = (status: string): string => {
       </div>
     </div>
 
-    {(snapshot.broll || snapshot.videoInsights || snapshot.imageAi) && (
-      <div class="mt-6 grid gap-4 md:grid-cols-3">
+    {(snapshot.broll || snapshot.videoInsights || snapshot.imageAi || snapshot.editorialQuality) && (
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {snapshot.broll && (
           <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
             <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Banco B-roll Cuenca</p>
@@ -238,6 +238,18 @@ const statusBadge = (status: string): string => {
             </p>
             <p class="mt-1 text-xs text-slate-400">
               Aprobación humana: <strong class={snapshot.imageAi.humanApproved ? 'text-emerald-400' : 'text-amber-300'}>{snapshot.imageAi.humanApproved ? 'Sí' : 'Pendiente'}</strong>
+            </p>
+          </div>
+        )}
+        {snapshot.editorialQuality && (
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Calidad Editorial (Corpus)</p>
+            <p class="mt-1 text-2xl font-extrabold">{snapshot.editorialQuality.avgScore}<span class="text-sm font-semibold text-slate-400">/100</span></p>
+            <p class="mt-2 text-xs text-slate-300">
+              Muestra: <strong>{snapshot.editorialQuality.articlesAnalyzed}</strong> · A:{snapshot.editorialQuality.gradeCounts.A} B:{snapshot.editorialQuality.gradeCounts.B} C:{snapshot.editorialQuality.gradeCounts.C} D:{snapshot.editorialQuality.gradeCounts.D}
+            </p>
+            <p class="mt-1 text-xs text-slate-400">
+              Menor indicador: <strong>{snapshot.editorialQuality.weakestIndicatorKey}</strong> ({snapshot.editorialQuality.weakestIndicatorScore}/10)
             </p>
           </div>
         )}

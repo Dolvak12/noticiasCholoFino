@@ -62,6 +62,15 @@ export interface PipelineStatusSnapshot {
     latestOverallScore: number;
     humanApproved: boolean;
   };
+  editorialQuality?: {
+    articlesAnalyzed: number;
+    avgScore: number;
+    medianScore: number;
+    gradeCounts: { A: number; B: number; C: number; D: number };
+    humanReviewRatePct: number;
+    weakestIndicatorKey: string;
+    weakestIndicatorScore: number;
+  };
   throughput7d: DailyThroughputPoint[];
   recentOutbox: SanitizedOutboxEntry[];
 }
@@ -194,6 +203,34 @@ export function buildPipelineStatusSnapshot(
           latestCandidateId: String(candidate.id || 'unknown'),
           latestOverallScore: Number(candidate.scores?.overall || 0),
           humanApproved: Boolean(candidate.humanReview?.approved),
+        };
+      }
+    }
+  } catch {
+    // opcional
+  }
+
+  let editorialQualitySummary: PipelineStatusSnapshot['editorialQuality'];
+  try {
+    const eqPath = resolve(repoRoot, 'data/editorial-quality-baseline.json');
+    if (existsSync(eqPath)) {
+      const eq = JSON.parse(readFileSync(eqPath, 'utf-8')) as {
+        articlesAnalyzed?: number;
+        avgScore?: number;
+        medianScore?: number;
+        gradeCounts?: { A: number; B: number; C: number; D: number };
+        humanReviewRatePct?: number;
+        weakestIndicator?: { key?: string; avgScore?: number };
+      };
+      if (eq?.articlesAnalyzed) {
+        editorialQualitySummary = {
+          articlesAnalyzed: Number(eq.articlesAnalyzed),
+          avgScore: Number(eq.avgScore || 0),
+          medianScore: Number(eq.medianScore || 0),
+          gradeCounts: eq.gradeCounts || { A: 0, B: 0, C: 0, D: 0 },
+          humanReviewRatePct: Number(eq.humanReviewRatePct || 0),
+          weakestIndicatorKey: String(eq.weakestIndicator?.key || 'unknown'),
+          weakestIndicatorScore: Number(eq.weakestIndicator?.avgScore || 0),
         };
       }
     }
@@ -345,6 +382,7 @@ export function buildPipelineStatusSnapshot(
     },
     ...(videoInsightsSummary ? { videoInsights: videoInsightsSummary } : {}),
     ...(imageAiSummary ? { imageAi: imageAiSummary } : {}),
+    ...(editorialQualitySummary ? { editorialQuality: editorialQualitySummary } : {}),
     throughput7d: days,
     recentOutbox,
   };

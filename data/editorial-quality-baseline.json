@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-20T00:01:22.532Z",
+  "sampleSize": 40,
+  "articlesAnalyzed": 40,
+  "avgScore": 86.8,
+  "medianScore": 87,
+  "gradeCounts": {
+    "A": 30,
+    "B": 10,
+    "C": 0,
+    "D": 0
+  },
+  "humanReviewRatePct": 2.5,
+  "safetyFlagCount": 1,
+  "weakestIndicator": {
+    "key": "structureAndScannability",
+    "avgScore": 6.4
+  },
+  "indicatorAverages": {
+    "headlinePrecision": 10,
+    "leadClarity": 10,
+    "localContext": 7.97,
+    "sourceAttribution": 8.05,
+    "verifiableData": 8.43,
+    "structureAndScannability": 6.4,
+    "factualSeparation": 7.6,
+    "minorAndSensitiveSafety": 9.9,
+    "readability": 9.85,
+    "readerUtility": 8.57
+  },
+  "disclaimer": "La evaluación automática detecta patrones y vacíos estructurales; no sustituye la verificación fáctica ni el criterio editorial humano."
+}
