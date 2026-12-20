@@ -1660,8 +1660,8 @@
   },
   {
     "slug": "2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f/",
-    "mode": "video",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f/",
+    "mode": "photo",
     "title": "Aumentan las reservas de pasajes hacia Cuenca para los feriados de Navidad y Fin de Año",
     "caption": "🚍 Aumentan las reservas de pasajes desde Guayaquil hacia Cuenca para los feriados de Navidad y Fin de Año.\n\n📊 Cooperativas de transporte proyectan un incremento de hasta el 50 % en la demanda de pasajeros frente a un asueto regular.\n\n💵 El costo del pasaje se mantiene en 15 dólares y se prevé la incorporación de unidades adicionales para cubrir las rutas.\n\n¿Viajarás a Cuenca o visitarás a tu familia en este cierre de año?",
     "tags": [
@@ -1676,16 +1676,18 @@
     "sourceName": "Diario El Universo",
     "priorityScore": 17,
     "isBreaking": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-story.jpg",
     "id": "2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-20T11:27:18.505Z",
-    "updatedAt": "2026-12-20T11:28:13.508Z",
-    "lastError": "cooldown-local-25.4m"
+    "updatedAt": "2026-12-20T12:21:59.224Z",
+    "dispatchedAt": "2026-12-20T12:18:53.349Z",
+    "postId": "1540779625777323_122114812317564475",
+    "commentId": "122114812317564475_29448404748162001",
+    "storyId": "1783267410066340"
   },
   {
     "slug": "2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca",

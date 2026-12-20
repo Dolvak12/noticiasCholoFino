@@ -30,6 +30,8 @@ factBox:
     value: Desde las 04:00 hasta las 22:00
 citizenImpact: Se recomienda a los viajeros planificar sus desplazamientos y asegurar las reservas de pasajes y hospedaje con anticipación ante el aumento de la demanda en las terminales de transporte hacia Cuenca.
 imageCredit: "Cuenca y Azuay · Archivo fotográfico Cholofino · Fuente: Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122114812317564475
 audioUrl: /audio/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f.mp3
 tags:
   - cuenca
