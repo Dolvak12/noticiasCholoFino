@@ -7,6 +7,7 @@ cd /app
 # Nivel 1 de jerarquía: programación por horarios pico Cuenca/Ecuador (06:00-00:00 ECT) y silencio nocturno (00:00-06:00 ECT)
 INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7200}"
 QUIET_UNTIL="${QUIET_UNTIL_HOUR:-6}"
+OUTBOX_MID_INTERVAL_SECONDS="${OUTBOX_MID_INTERVAL_SECONDS:-1800}"
 
 # Bloquear formato de video legado ('legacy'): forzar 'editorial' salvo 'remotion' explícito
 if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
@@ -64,8 +65,41 @@ alert() {
   fi
 }
 
+# Devuelve 0 solo si data/outbox.json cambió en campos de publicación reales (no solo updatedAt/lastError/attempts).
+outbox_has_meaningful_change() {
+  if [ ! -f data/outbox.json ]; then
+    return 1
+  fi
+  node -e "
+    const { execFileSync } = require('node:child_process');
+    const fs = require('node:fs');
+    const keyFields = (x) => [
+      x?.id || x?.slug || '',
+      x?.status || '',
+      x?.postId || '',
+      x?.videoUrl || '',
+      x?.commentId || '',
+      x?.storyId || '',
+      x?.dispatchedAt || ''
+    ].join('|');
+    const cur = JSON.parse(fs.readFileSync('data/outbox.json', 'utf8'));
+    if (!Array.isArray(cur)) process.exit(0);
+    let prev;
+    try {
+      const raw = execFileSync('git', ['show', 'HEAD:data/outbox.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      prev = JSON.parse(raw);
+    } catch {
+      process.exit(0);
+    }
+    if (!Array.isArray(prev) || prev.length !== cur.length) process.exit(0);
+    const prevSet = new Set(prev.map(keyFields));
+    const changed = cur.some((x) => !prevSet.has(keyFields(x)));
+    process.exit(changed ? 0 : 1);
+  " 2>/dev/null
+}
+
 # Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake),
-# despierta de inmediato ante noticias urgentes/violentas (out/wake-urgent), y cada 15 min vacía pendientes del outbox.
+# despierta de inmediato ante noticias urgentes/violentas (out/wake-urgent), y cada 30 min vacía pendientes del outbox.
 sleep_or_wake() {
   local remaining="$1"
   local min_wake="${2:-0}"
@@ -83,7 +117,7 @@ sleep_or_wake() {
       echo "[$(date -Iseconds)] Despertado por el vigía de YouTube: hay noticias nuevas en el buzón (tras ${elapsed}s)."
       return 0
     fi
-    if [ "$elapsed" -gt 0 ] && [ $((elapsed % 900)) -eq 0 ]; then
+    if [ "$elapsed" -gt 0 ] && [ $((elapsed % OUTBOX_MID_INTERVAL_SECONDS)) -eq 0 ]; then
       local cur_hour=$((10#$(date +%H)))
       if [ "$cur_hour" -ge "$QUIET_UNTIL" ] && node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));process.exit(Array.isArray(d)&&d.some(x=>x&&(x.status==='pending'||x.status==='posted_needs_comment'||x.status==='posted_needs_story'))?0:1)}catch{process.exit(1)}" 2>/dev/null; then
         if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -95,18 +129,18 @@ sleep_or_wake() {
             git merge --ff-only origin/main >/dev/null 2>&1 || true
           fi
         fi
-        echo "[$(date -Iseconds)] Revisión intermedia de Outbox (15 min): despachando pendientes/urgentes..."
+        echo "[$(date -Iseconds)] Revisión intermedia de Outbox ($((OUTBOX_MID_INTERVAL_SECONDS / 60)) min): despachando pendientes/urgentes..."
         npm run pipeline:flush-outbox || echo "WARN: flush-outbox intermedio devolvio error"
-        for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
-          [ -e "$p" ] && git add -- "$p" || true
-        done
-        if ! git diff --staged --quiet; then
-          if git diff --staged --name-only | grep -q '^apps/web/'; then
-            git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
-          else
+        if outbox_has_meaningful_change || ! git diff --quiet -- apps/web/src/content/news data/published-index.json 2>/dev/null || [ -n "$(git ls-files --others --exclude-standard -- apps/web/src/content/news 2>/dev/null)" ]; then
+          for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
+            [ -e "$p" ] && git add -- "$p" || true
+          done
+          if ! git diff --staged --quiet; then
             git commit -m "chore(worker-l1): actualizar outbox y estado FB [skip ci]" || true
+            push_main_safe "outbox-mid" || true
           fi
-          push_main_safe "outbox-mid" || true
+        else
+          echo "[$(date -Iseconds)] Outbox intermedio sin cambios de publicación reales (solo reintento/updatedAt); omitiendo commit/push."
         fi
       fi
     fi
@@ -211,7 +245,11 @@ while true; do
       [ -e "$p" ] && git add -- "$p" || true
     done
     if ! git diff --staged --quiet; then
-      git commit -m "chore(worker-l1): publicacion nocturna web 24/7" || true
+      if git diff --staged --name-only | grep -q '^apps/web/'; then
+        git commit -m "chore(worker-l1): publicacion nocturna web 24/7" || true
+      else
+        git commit -m "chore(worker-l1): actualizar indices nocturnos [skip ci]" || true
+      fi
       push_main_safe "nocturno" || true
     else
       echo "Sin notas nuevas en ciclo nocturno 24/7 ($HOUR:00 ECT)."
@@ -270,7 +308,11 @@ while true; do
   done
   if ! git diff --staged --quiet; then
     CYCLE_PUBLISHED=1
-    git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
+    if git diff --staged --name-only | grep -q '^apps/web/'; then
+      git commit -m "chore(worker-l1): publicacion automatica Cholofino" || true
+    else
+      git commit -m "chore(worker-l1): actualizar indices [skip ci]" || true
+    fi
     push_main_safe "inicial" || true
   else
     echo "Sin notas nuevas para commit en este ciclo."
@@ -279,20 +321,23 @@ while true; do
   # Despachar Outbox después de subir a GitHub: espera HTTP 200 real en Vercel antes de publicar en FB + 1er comentario garantizado
   npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
   # published-index va también aquí: las actualizaciones anexadas registran su URL en el índice.
-  for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
-    [ -e "$p" ] && git add -- "$p" || true
-  done
-  if ! git diff --staged --quiet; then
-    if git diff --staged --name-only | grep -q '^apps/web/'; then
-      git commit -m "chore(worker-l1): actualizar outbox y estado FB" || true
-    else
+  # Siempre [skip ci] para evitar doble despliegue en Vercel tras el commit inicial de la misma nota.
+  if outbox_has_meaningful_change || ! git diff --quiet -- apps/web/src/content/news data/published-index.json 2>/dev/null || [ -n "$(git ls-files --others --exclude-standard -- apps/web/src/content/news 2>/dev/null)" ]; then
+    for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
+      [ -e "$p" ] && git add -- "$p" || true
+    done
+    if ! git diff --staged --quiet; then
       git commit -m "chore(worker-l1): actualizar outbox y estado FB [skip ci]" || true
+      push_main_safe "outbox" || true
     fi
-    push_main_safe "outbox" || true
+  else
+    echo "[$(date -Iseconds)] Outbox post-ciclo sin cambios de publicación reales; omitiendo commit/push."
   fi
 
   npm run pipeline:healthcheck || echo "WARN: healthcheck fallo"
 
+  # Agrupar estado diario (pulso, digest e insights) en un único commit+push con [skip ci].
+  DAILY_STATE_CHANGED=0
   if [ "$HOUR" -ge 16 ] && [ "$HOUR" -le 17 ] && [ "$LAST_PULSE_DATE" != "$TODAY" ]; then
     if [ "$VIDEO_PUBLISHED_THIS_CYCLE" -eq 1 ]; then
       echo "Pausa natural de 5 min antes de Pulso Ciudadano para no juntar dos publicaciones..."
@@ -300,11 +345,7 @@ while true; do
     fi
     echo "Publicando Pulso Ciudadano de Cuenca ($TODAY)..."
     npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
-    [ -e data/pulse-state.json ] && git add data/pulse-state.json || true
-    if ! git diff --staged --quiet; then
-      git commit -m "chore(worker-l1): registrar pulso ciudadano [skip ci]" || true
-      push_main_safe "pulso" || true
-    fi
+    [ -e data/pulse-state.json ] && git add data/pulse-state.json && DAILY_STATE_CHANGED=1 || true
   fi
 
   if [ "$HOUR" -ge 19 ] && [ "$HOUR" -le 21 ] && [ "$LAST_DIGEST_DATE" != "$TODAY" ]; then
@@ -314,21 +355,25 @@ while true; do
     fi
     echo "Generando y subiendo Cuenca en 60 segundos ($TODAY)..."
     npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
-    [ -e data/digest-state.json ] && git add data/digest-state.json || true
-    if ! git diff --staged --quiet; then
-      git commit -m "chore(worker-l1): registrar resumen diario [skip ci]" || true
-      push_main_safe "digest" || true
-    fi
+    [ -e data/digest-state.json ] && git add data/digest-state.json && DAILY_STATE_CHANGED=1 || true
   fi
 
   if [ "$HOUR" -ge 20 ] && [ "$HOUR" -le 22 ] && [ "$LAST_INSIGHTS_DATE" != "$TODAY" ]; then
     echo "Recolectando métricas de retención Reels en Meta ($TODAY)..."
     npm run pipeline:video-insights && LAST_INSIGHTS_DATE="$TODAY" || echo "WARN: video-insights fallo"
-    [ -e data/video-insights.json ] && git add data/video-insights.json || true
-    if ! git diff --staged --quiet; then
-      git commit -m "chore(worker-l1): actualizar metricas de retencion Reels [skip ci]" || true
-      push_main_safe "insights" || true
+    [ -e data/video-insights.json ] && git add data/video-insights.json && DAILY_STATE_CHANGED=1 || true
+  fi
+
+  if [ "$DAILY_STATE_CHANGED" -eq 1 ] && ! git diff --staged --quiet; then
+    if git diff --staged --name-only | grep -q '^data/pulse-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(digest-state|video-insights)\.json$'; then
+      DAILY_COMMIT_MSG="chore(worker-l1): registrar pulso ciudadano [skip ci]"
+    elif git diff --staged --name-only | grep -q '^data/digest-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|video-insights)\.json$'; then
+      DAILY_COMMIT_MSG="chore(worker-l1): registrar resumen diario [skip ci]"
+    else
+      DAILY_COMMIT_MSG="chore(worker-l1): registrar estado diario (pulso/digest/insights) [skip ci]"
     fi
+    git commit -m "$DAILY_COMMIT_MSG" || true
+    push_main_safe "estado-diario" || true
   fi
 
   PUBLISHED_TODAY=$(count_published_today_ec)
