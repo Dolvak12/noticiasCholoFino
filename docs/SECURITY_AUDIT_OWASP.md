@@ -20,10 +20,12 @@
 | **A09 Logging & Monitoring** | Activo | Logs estructurados JSONL con redacción de secretos y healthcheck en pipeline. | Mantener alertas Telegram ante errores silenciosos de `outbox.json` (caso zombi corregido en PR #131). |
 | **A10 SSRF** | Mitigado | URLs de fuentes validadas y timeouts explícitos (`AbortSignal.timeout`) en llamadas `fetch`. | Verificar restricciones de host/red en nuevos adaptadores de ingesta. |
 
-## 2. Detalle de `npm audit --json` (post-migración Astro 7.5.2, Node v22.24.0)
-- **Total:** `9` vulnerabilidades (**`0 critical`, `0 high`, `0 low`, `9 moderate`**)
-- **[RESOLVED]** `astro` (`CRITICAL` RCE AVIF + `HIGH` advisories), `zod` (`<4.6.6`), `zod-to-ts`, `css-select`, `css-what`, `svgo` — resueltos al actualizar a `astro@7.5.2` (con `engines.node >=22.23.4`).
-- **[OPEN · MODERATE]** `@remotion/bundler`, `@remotion/cli`, `@remotion/studio`, `@remotion/studio-server`, `semver` — npm sugiere *downgrade* a `@remotion/cli@2.6.8` (no recomendado; rompe Remotion 4).
+## 2. Detalle de `npm audit --json` y Dependabot (post-migración Astro 7.5.2, Node v22.24.0)
+- **Local `npm audit`:** `9` vulnerabilidades (**`0 critical`, `0 high`, `0 low`, `9 moderate`**)
+- **GitHub Dependabot (`main`):** **`4` alertas abiertas (todas `medium`)**, trazadas con `npm ls semver css-what`:
+  - **`#48` (`semver@7.5.3`, `GHSA-rfgr-cjwv-66j6`, ReDoS en parseo de rangos):** heredada únicamente por `@remotion/cli@4.0.549` / `@remotion/studio@4.0.549` / `@remotion/studio-server@4.0.549` (CLI de renderizado, **no** se ejecuta en endpoints HTTP públicos). Solución sin romper Remotion 4: esperar bump de `@remotion/*` o aplicar override controlado cuando se valide.
+  - **`#44`, `#45`, `#46` (`css-what@7.0.0`, `GHSA-9j36-46c5-8qff` / `GHSA-2xp8-p559-r942` / `GHSA-4x64-245j-54h4`):** heredadas únicamente por `astro@7.5.2 -> svgo@4.1.0` (optimización estática SVG en **build-time**, **no** expuesta a entradas de usuarios en runtime). `linkedom` en pipeline ya usa `css-what@8.1.0`.
+- **[RESOLVED]** `astro` (`CRITICAL` RCE AVIF + `HIGH` advisories), `zod` (`<4.6.6`), `zod-to-ts`, `css-select` — resueltos en PR `#144` (`astro@7.5.2`, `engines.node >=22.23.4`).
 
 ## 3. Verificación directa en Supabase (`cholofino-cuenca` / `ikibqrqelfivpdsgtoum`)
 - **RLS activo** y badge `API Disabled` en `citizen_profiles`, `citizen_reports`, `citizen_report_confirmations` (únicamente política `*_select_own` para `authenticated`) y `citizen_report_pulses` (RLS activo, 0 políticas).

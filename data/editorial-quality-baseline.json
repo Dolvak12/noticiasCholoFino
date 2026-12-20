@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-20T00:01:22.532Z",
+  "generatedAt": "2026-12-20T03:22:36.595Z",
   "sampleSize": 40,
   "articlesAnalyzed": 40,
-  "avgScore": 86.8,
-  "medianScore": 87,
+  "avgScore": 91.8,
+  "medianScore": 91,
   "gradeCounts": {
-    "A": 30,
-    "B": 10,
+    "A": 39,
+    "B": 1,
     "C": 0,
     "D": 0
   },
-  "humanReviewRatePct": 2.5,
-  "safetyFlagCount": 1,
+  "humanReviewRatePct": 0,
+  "safetyFlagCount": 0,
   "weakestIndicator": {
-    "key": "structureAndScannability",
-    "avgScore": 6.4
+    "key": "factualSeparation",
+    "avgScore": 7.53
   },
   "indicatorAverages": {
     "headlinePrecision": 10,
     "leadClarity": 10,
-    "localContext": 7.97,
+    "localContext": 7.85,
     "sourceAttribution": 8.05,
-    "verifiableData": 8.43,
-    "structureAndScannability": 6.4,
-    "factualSeparation": 7.6,
-    "minorAndSensitiveSafety": 9.9,
-    "readability": 9.85,
-    "readerUtility": 8.57
+    "verifiableData": 9.22,
+    "structureAndScannability": 10,
+    "factualSeparation": 7.53,
+    "minorAndSensitiveSafety": 10,
+    "readability": 10,
+    "readerUtility": 9.18
   },
   "disclaimer": "La evaluación automática detecta patrones y vacíos estructurales; no sustituye la verificación fáctica ni el criterio editorial humano."
 }

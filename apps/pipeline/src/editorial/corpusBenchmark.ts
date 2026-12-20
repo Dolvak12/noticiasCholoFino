@@ -67,9 +67,20 @@ function parseBodySectionsAndParagraphs(markdown: string): {
     sections.push({ heading: currentHeading, paragraphs: currentParagraphs });
   }
   return {
-    bodyParagraphs: bodyParagraphs.length > 0 ? bodyParagraphs : sections.flatMap((s) => s.paragraphs),
+    bodyParagraphs: [...bodyParagraphs, ...sections.flatMap((s) => s.paragraphs)],
     sections,
   };
+}
+
+function readPublishedAtMs(filePath: string): number {
+  try {
+    const raw = readFileSync(filePath, 'utf-8');
+    const { data } = splitFrontmatter(raw);
+    const ms = Date.parse(String(data.publishedAt || ''));
+    return Number.isFinite(ms) ? ms : 0;
+  } catch {
+    return 0;
+  }
 }
 
 export function computeEditorialQualityBaseline(
@@ -80,9 +91,10 @@ export function computeEditorialQualityBaseline(
   const files = existsSync(newsDir)
     ? readdirSync(newsDir)
         .filter((f) => f.endsWith('.md'))
-        .sort()
-        .reverse()
+        .map((f) => ({ file: f, ts: readPublishedAtMs(resolve(newsDir, f)) }))
+        .sort((a, b) => b.ts - a.ts || b.file.localeCompare(a.file))
         .slice(0, sampleSize)
+        .map((x) => x.file)
     : [];
 
   const indicatorTotals: Record<EditorialIndicatorKey, number> = {

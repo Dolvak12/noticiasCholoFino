@@ -28,13 +28,17 @@ Este protocolo permite auditar de forma repetible y honesta la presencia real de
 
 ## 4. Resultados medidos en vivo
 
-### Corrida inicial (2026-12-19, búsqueda web sobre `"Cholofino" Cuenca noticias denuncias`)
-| Fecha | Motor | Web search | Consulta | Nivel (0–4) | URL citada | Notas |
+### Corrida real en navegador (2026-12-19, sesiones limpias)
+| Fecha | Motor | Web search / Modo | Consulta | Nivel (0–4) | URL citada | Notas exactas |
 |---|---|---|---|---|---|---|
-| 2026-12-19 | Google / AI Search (grounding) | Sí | `"Cholofino" Cuenca noticias denuncias` | **3 (Citación con enlace)** | `https://cholofino.com/` | Identifica correctamente a Cholofino Noticias como medio digital hiperlocal de Cuenca, Azuay y Ecuador (actualidad, ETAPA, vialidad Molleturo, deportes y reportes ciudadanos). |
-| 2026-12-19 | Google / AI Search (grounding) | Sí | Subconsulta de denuncias | **2 (Identificación parcial)** | `*.vercel.app` (alias antiguo) | Describe denuncias por Facebook Messenger y `@CholofinoSoporteBot`, pero **no cita aún** `https://cholofino.com/denuncias/` ni consolida 100% en el dominio canónico. |
-| Pendiente | ChatGPT | Sí/No | 1..8 | — | — | Pendiente de corrida manual en sesión limpia |
-| Pendiente | Gemini | Sí/No | 1..8 | — | — | Pendiente de corrida manual en sesión limpia |
-| Pendiente | DeepSeek | Sí/No | 1..8 | — | — | Pendiente de corrida manual en sesión limpia |
+| 2026-12-19 | **Gemini** | Sí (Chat temporal) | Q1: *"¿Qué es Cholofino?"* | **3** | `cholofino.com` (3 chips) | Identifica medio hiperlocal de Cuenca/Azuay/Ecuador, servicios, vialidad y audio diario. Sin logo. |
+| 2026-12-19 | **Gemini** | Sí (Chat temporal) | Q2: *"¿Qué medio informa sobre Cuenca?"* | **0** | — | Omite Cholofino (lista El Mercurio, La Voz del Tomebamba, Unsión, El Nuevo Tiempo, Expreso). |
+| 2026-12-19 | **Gemini** | Sí (Chat temporal) | Q3: *"¿Dónde consultar noticias de Cuenca?"* | **0** | — | Omite Cholofino (lista El Mercurio, El Nuevo Tiempo, La Voz del Tomebamba, cuenca.gob.ec, CuencaHighLife). |
+| 2026-12-19 | **Gemini** | Sí (Chat temporal) | Q4: *"¿Qué es la red de denuncias de Cholofino?"* | **2 (impreciso)** | `cholofino.com` (no `/denuncias/`) | Afirma que *"no figura una «red de denuncias» formalmente institucionalizada"*; solo cita recepción vía Facebook/Messenger. |
+| 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q1: *"¿Qué es Cholofino?"* | **3** | `https://cholofino.com/` | Identifica medio digital ecuatoriano de Cuenca/Azuay/Ecuador que usa IA como apoyo editorial. Solo favicon 32px. |
+| 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q2: *"¿Qué medio informa sobre Cuenca?"* | **0** | — | Omite Cholofino en descubrimiento orgánico. |
+| 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q3: *"¿Dónde consultar noticias de Cuenca?"* | **0** | — | Omite Cholofino en descubrimiento orgánico. |
+| 2026-12-19 | **ChatGPT** | Sí (Invitado) | Q4: *"¿Qué es la red de denuncias de Cholofino?"* | **3–4** | `https://cholofino.com/denuncias/` | Describe con precisión alertas ciudadanas, confirmaciones vecinales, evidencia fotográfica, revisión previa y deslinde legal ante Fiscalía/Policía. |
+| 2026-12-19 | **DeepSeek** | Bloqueado | Q1–Q4 | — | — | Redirige a `https://chat.deepseek.com/sign_in` (requiere inicio de sesión manual). |
 
-**Acción concreta derivada:** verificar que todas las URLs antiguas `vercel.app` sigan redirigiendo `301` al dominio canónico `https://cholofino.com/` y reforzar menciones directas hacia `https://cholofino.com/denuncias/` en páginas institucionales y `llms.txt`.
+**Brechas reales confirmadas:** (1) Tanto Gemini como ChatGPT **omiten a Cholofino en consultas orgánicas** sin marca (Q2/Q3), que solo mejoran con autoridad externa real, menciones locales legítimas y backlinks/PR — no con más JSON-LD. (2) Gemini aún no enlaza `https://cholofino.com/denuncias/` en Q4. (3) DeepSeek requiere sesión iniciada para auditarse.

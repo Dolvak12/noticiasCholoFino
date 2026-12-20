@@ -1,0 +1,19 @@
+{
+  "totalProcessed": 1,
+  "okCount": 1,
+  "runtimeUnavailableCount": 0,
+  "duplicateCount": 0,
+  "avgConfidence": 0.86,
+  "lastRunAt": "2026-12-20T03:23:48.915Z",
+  "recentRuns": [
+    {
+      "processedAt": "2026-12-20T03:23:48.915Z",
+      "sha256": "b2d11cb9af62ff6ec5f7020c88db20f38e73cff88c7a30aabd37008f2fb4ee7b",
+      "status": "ok",
+      "confidenceEstimate": 0.86,
+      "isDuplicate": false,
+      "requiresHumanReview": false,
+      "institution": "ETAPA EP"
+    }
+  ]
+}
