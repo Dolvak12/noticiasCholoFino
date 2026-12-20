@@ -1560,11 +1560,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su-story.jpg",
     "id": "2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-19T20:16:54.899Z",
-    "updatedAt": "2026-12-20T01:49:29.403Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-20T11:05:57.631Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
@@ -1588,11 +1588,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-story.jpg",
     "id": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-19T20:18:50.000Z",
-    "updatedAt": "2026-12-20T01:49:29.351Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-20T11:05:57.631Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
@@ -1647,11 +1647,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-cuenca-despliega-mas-de-170-000-luces-led-en-su-centro-historico-con-respaldo-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-cuenca-despliega-mas-de-170-000-luces-led-en-su-centro-historico-con-respaldo-story.jpg",
     "id": "2026-12-20-cuenca-despliega-mas-de-170-000-luces-led-en-su-centro-historico-con-respaldo",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-20T01:06:21.692Z",
-    "updatedAt": "2026-12-20T01:49:28.996Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-20T11:02:41.820Z",
+    "lastError": "duplicate-already-on-fb-event-1540779625777323_122114660547564475"
   },
   {
     "slug": "2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em",
@@ -1676,11 +1676,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em-story.jpg",
     "id": "2026-12-19-cancilleria-confirma-cooperacion-internacional-no-reembolsable-para-atender-em",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-20T01:18:06.331Z",
-    "updatedAt": "2026-12-20T01:49:29.181Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-20T11:02:42.489Z",
+    "lastError": "duplicate-already-on-fb-event-1540779625777323_122114660547564475"
   },
   {
     "slug": "2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect",
@@ -1704,10 +1704,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect-story.jpg",
     "id": "2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-20T03:49:46.373Z",
-    "updatedAt": "2026-12-20T03:52:27.868Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-20T11:05:57.630Z",
+    "dispatchedAt": "2026-12-20T11:02:52.021Z",
+    "postId": "1540779625777323_122114790741564475",
+    "commentId": "122114790741564475_1871765857397964",
+    "storyId": "1482249000774879"
   }
 ]
