@@ -30,6 +30,8 @@ factBox:
     value: Atención vial y emergencias por lluvias
 citizenImpact: Las autoridades locales y de gestión de riesgos coordinarán la habilitación de vías afectadas y la revisión de asentamientos en zonas de riesgo, por lo que la ciudadanía debe mantenerse informada mediante canales oficiales sobre cierres viales y alertas preventivas.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122114873505564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende.mp3
 tags:
   - ecuador

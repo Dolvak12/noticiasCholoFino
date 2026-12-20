@@ -1729,9 +1729,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende-story.jpg",
     "id": "2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-20T15:57:08.115Z",
-    "updatedAt": "2026-12-20T15:57:08.115Z"
+    "updatedAt": "2026-12-20T15:58:18.236Z",
+    "dispatchedAt": "2026-12-20T15:58:16.741Z",
+    "postId": "1540779625777323_122114873505564475",
+    "commentId": "122114873505564475_1476485000753117"
   }
 ]
