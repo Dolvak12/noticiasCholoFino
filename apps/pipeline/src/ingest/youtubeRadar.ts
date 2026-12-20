@@ -162,6 +162,16 @@ export const YOUTUBE_CHANNELS: YoutubeChannelConfig[] = [
     defaultCategory: 'actualidad',
     defaultZone: 'Cuenca',
   },
+  {
+    id: 'cronica-cuenca-yt',
+    name: 'Crónica Cuenca (YouTube)',
+    rssUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCz7Yi_6oN4Se9wsNeKhlvxg',
+    channelPageUrl: 'https://www.youtube.com/@cronicacuenca9494',
+    channelIdEnv: 'YT_CRONICACUENCA_CHANNEL_ID',
+    sourceType: 'verified-media',
+    defaultCategory: 'actualidad',
+    defaultZone: 'Cuenca',
+  },
 ];
 
 const xmlParser = new XMLParser({

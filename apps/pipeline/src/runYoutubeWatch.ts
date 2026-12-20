@@ -41,7 +41,7 @@ const TRANSCRIBE_SCRIPT = resolve(__dirname, '../scripts/yt_transcribe.py');
 const STATE_PATH = resolve(getYoutubeOutDir(REPO_ROOT), 'yt-state.json');
 
 export const DEFAULT_WATCH_CHANNELS =
-  'unsion-tv,telerama,lavoz-tomebamba-yt,el-mercurio-yt,wradio-cuenca-yt,radio-vision-cuenca-yt,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
+  'unsion-tv,telerama,lavoz-tomebamba-yt,el-mercurio-yt,wradio-cuenca-yt,radio-vision-cuenca-yt,cronica-cuenca-yt,alcaldia-cuenca,cristian-zamora-yt,emov-cuenca-yt,vocero593';
 const MAX_AGE_HOURS = Number.parseInt(process.env.YT_WATCH_MAX_AGE_HOURS || '8', 10);
 export const MAX_VIDEOS_PER_TICK = Number.parseInt(
   process.env.YT_WATCH_MAX_VIDEOS_PER_TICK || '4',
