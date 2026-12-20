@@ -207,6 +207,55 @@ const statusBadge = (status: string): string => {
       </div>
     </div>
 
+    {(snapshot.broll || snapshot.videoInsights || snapshot.imageAi || snapshot.editorialQuality) && (
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {snapshot.broll && (
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Banco B-roll Cuenca</p>
+            <p class="mt-1 text-2xl font-extrabold">{snapshot.broll.approved} / {snapshot.broll.total} <span class="text-sm font-semibold text-slate-400">aprobados</span></p>
+            <p class="mt-2 text-xs text-slate-300">
+              Día: <strong>{snapshot.broll.dayCount}</strong> · Noche: <strong>{snapshot.broll.nightCount}</strong> · IA ilustrativo: <strong>{snapshot.broll.syntheticCount}</strong>
+            </p>
+            <p class="mt-1 text-xs text-emerald-400">SHA-256 verificados: {snapshot.broll.withSha256Count}/{snapshot.broll.total}</p>
+          </div>
+        )}
+        {snapshot.videoInsights && (
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Aprendizaje Vídeo (Reels)</p>
+            <p class="mt-1 text-2xl font-extrabold">{snapshot.videoInsights.avgRetention3sPct}% → {snapshot.videoInsights.avgRetention10sPct}%</p>
+            <p class="mt-2 text-xs text-slate-300">
+              Retención 3s → 10s ({snapshot.videoInsights.reelsAnalyzed} Reels) · Completación: <strong>{snapshot.videoInsights.avgCompletionPct}%</strong>
+            </p>
+            <p class="mt-1 text-xs text-slate-400">Duración media: {snapshot.videoInsights.avgDurationSec}s</p>
+          </div>
+        )}
+        {snapshot.imageAi && (
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-400">IA Propia de Imágenes</p>
+            <p class="mt-1 text-xl font-extrabold uppercase">{snapshot.imageAi.productionStatus === 'disconnected' ? 'Aislada de prod.' : snapshot.imageAi.productionStatus}</p>
+            <p class="mt-2 text-xs text-slate-300">
+              Candidato: <strong>{snapshot.imageAi.latestCandidateId}</strong> ({snapshot.imageAi.latestOverallScore}/10)
+            </p>
+            <p class="mt-1 text-xs text-slate-400">
+              Aprobación humana: <strong class={snapshot.imageAi.humanApproved ? 'text-emerald-400' : 'text-amber-300'}>{snapshot.imageAi.humanApproved ? 'Sí' : 'Pendiente'}</strong>
+            </p>
+          </div>
+        )}
+        {snapshot.editorialQuality && (
+          <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-white">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Calidad Editorial (Corpus)</p>
+            <p class="mt-1 text-2xl font-extrabold">{snapshot.editorialQuality.avgScore}<span class="text-sm font-semibold text-slate-400">/100</span></p>
+            <p class="mt-2 text-xs text-slate-300">
+              Muestra: <strong>{snapshot.editorialQuality.articlesAnalyzed}</strong> · A:{snapshot.editorialQuality.gradeCounts.A} B:{snapshot.editorialQuality.gradeCounts.B} C:{snapshot.editorialQuality.gradeCounts.C} D:{snapshot.editorialQuality.gradeCounts.D}
+            </p>
+            <p class="mt-1 text-xs text-slate-400">
+              Menor indicador: <strong>{snapshot.editorialQuality.weakestIndicatorKey}</strong> ({snapshot.editorialQuality.weakestIndicatorScore}/10)
+            </p>
+          </div>
+        )}
+      </div>
+    )}
+
     <div class="mt-6 rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-white overflow-x-auto">
       <h2 class="text-lg font-extrabold mb-4">Últimos 15 movimientos en Outbox</h2>
       <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">

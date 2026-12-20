@@ -9,6 +9,7 @@ import { BOT_USER_AGENT } from '../config/sources.js';
 import { applyCuencaLabColorCalibration } from './cuencaColorCalibration.js';
 import { routeCuencaVisualExperts, type CuencaMoeRoutingResult } from './cuencaMoeVisualRouter.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
+import { isCustomLoraEnabledInProduction } from './imageAiGovernance.js';
 import {
   selectIncidentDioramaArtStyle,
   type IncidentDiagramArchetype,
@@ -145,9 +146,7 @@ export function hasConfiguredAiImageProvider(): boolean {
   const hasGeminiImage =
     process.env.ENABLE_GEMINI_IMAGE === 'true' && Boolean(process.env.GEMINI_API_KEY?.trim());
   // Bloque 2.1: La IA propia (LoRA/MoE) permanece desconectada de producción salvo opt-in explícito.
-  const hasCustomLoraApi =
-    process.env.ENABLE_CUSTOM_LORA_PROD === 'true' &&
-    Boolean(process.env.CUSTOM_LORA_API_URL?.trim());
+  const hasCustomLoraApi = isCustomLoraEnabledInProduction();
   return hasCloudflare || hasHf || hasPollinationsKey || hasGeminiImage || hasCustomLoraApi;
 }
 
@@ -1207,8 +1206,7 @@ export async function generateAiEditorialImage(input: {
     );
   // Bloque 2.1: desconectada de producción por defecto; solo se activa con ENABLE_CUSTOM_LORA_PROD=true.
   const canUseCustomLora =
-    process.env.ENABLE_CUSTOM_LORA_PROD === 'true' &&
-    Boolean(process.env.CUSTOM_LORA_API_URL?.trim()) &&
+    isCustomLoraEnabledInProduction() &&
     isCuencaStory &&
     genre !== 'conceptual_press';
   const moeRoute =

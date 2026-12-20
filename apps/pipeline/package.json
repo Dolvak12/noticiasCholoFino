@@ -26,7 +26,9 @@
     "test": "tsx --test src/__tests__/*.test.ts",
     "typecheck": "tsc --noEmit",
     "yt-watch": "tsx src/runYoutubeWatch.ts",
-    "people-add": "tsx src/addPerson.ts"
+    "people-add": "tsx src/addPerson.ts",
+    "ocr:parse": "tsx src/parseOfficialDocument.ts",
+    "qa:corpus": "tsx src/editorial/corpusBenchmark.ts"
   },
   "dependencies": {
     "@cholofino/shared": "*",
