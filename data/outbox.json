@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino/",
-    "mode": "video",
-    "title": "Cuenca refuerza acciones del COE ante El Niño",
-    "caption": "🚧 El COE de Cuenca activa 400 kits y 40 camas para enfrentar El Niño. 🚔 Se prioriza agua segura en Chaucha y Molleturo y se habilitan dos camionetas 4x4 con Starlink para la DGR. 📢 Mensajes oficiales indican no cruzar ríos crecidos y reportar árboles peligrosos al 911. ¿Qué medidas tomarías en tu barrio ante esta alerta?",
-    "tags": [
-      "cuenca",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Alcaldía de Cuenca",
-    "priorityScore": 10,
-    "isBreaking": false,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino-story.jpg",
-    "id": "2026-12-17-cuenca-refuerza-acciones-del-coe-ante-el-nino",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-17T05:21:21.694Z",
-    "updatedAt": "2026-12-17T12:11:06.030Z",
-    "postId": "1218830844157031",
-    "videoUrl": "https://www.facebook.com/reel/1218830844157031/",
-    "commentId": "1218830844157031_1695472321987968",
-    "storyId": "1187461803730661"
-  },
-  {
     "slug": "2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-iess-anuncia-mejoras-en-hospitales-de-pichincha-y-reduccion-de-listas-de-esper/",
     "mode": "photo",
@@ -1766,5 +1734,30 @@
     "createdAt": "2026-12-21T14:53:55.274Z",
     "updatedAt": "2026-12-21T14:56:10.730Z",
     "lastError": "cooldown-local-23.4m"
+  },
+  {
+    "slug": "2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal/",
+    "mode": "photo",
+    "title": "Ecuador registra inundaciones y deslaves en varias provincias por el temporal",
+    "caption": "🚨 Ecuador enfrenta una emergencia por inundaciones y deslaves en varias provincias del país. 🌧️ La situación climática ha afectado a diversas familias, generando un llamado urgente a la solidaridad ciudadana en estas fechas. 🚧 Se recomienda a la población mantenerse informada por canales oficiales y extremar precauciones en zonas de riesgo. ¿Cómo se encuentra la situación climática en tu sector actualmente?",
+    "tags": [
+      "ecuador",
+      "clima",
+      "emergencia"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Telerama Digital (YouTube)",
+    "priorityScore": 20,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-story.jpg",
+    "id": "2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T15:11:36.389Z",
+    "updatedAt": "2026-12-21T15:11:36.389Z"
   }
 ]
