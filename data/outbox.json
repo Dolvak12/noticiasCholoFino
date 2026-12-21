@@ -1591,11 +1591,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno-story.jpg",
     "id": "2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-21T15:54:00.315Z",
-    "updatedAt": "2026-12-21T18:37:50.685Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-21T23:58:55.989Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal",
