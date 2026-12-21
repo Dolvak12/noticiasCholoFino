@@ -2133,5 +2133,20 @@
     "key": "ai:2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
     "usedAt": "2026-12-21T15:10:26.086Z",
     "dhash": "0000838343000836"
+  },
+  {
+    "key": "ai:2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno:primary-retry",
+    "usedAt": "2026-12-21T15:45:08.215Z",
+    "dhash": "318d19d8595838c7"
+  },
+  {
+    "key": "ai:2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal",
+    "usedAt": "2026-12-21T15:56:13.968Z",
+    "dhash": "191b0f9b8d96468f"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152003",
+    "usedAt": "2026-12-21T15:56:13.968Z",
+    "dhash": "8e3e3e1c32baa6a7"
   }
 ]

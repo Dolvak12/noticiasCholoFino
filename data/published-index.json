@@ -4349,5 +4349,32 @@
     "publishedAt": "2026-12-21T14:54:35+00:00",
     "firstPublishedAt": "2026-12-21T15:11:36.476Z",
     "summary": "Diversas provincias del país enfrentan emergencias por inundaciones y deslaves, motivando llamados a la solidaridad ciudadana ante el temporal."
+  },
+  {
+    "urlHash": "b582f0c58ddabe1b",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/21/cuenca-clausura-farmacia-incumplir-horario-nocturno/",
+    "slug": "2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno",
+    "normalizedTitle": "Arcsa clausura farmacia en Cuenca durante operativos de control nocturno",
+    "publishedAt": "2026-12-21T15:19:47.000Z",
+    "firstPublishedAt": "2026-12-21T15:54:00.318Z",
+    "summary": "Una farmacia fue clausurada en Cuenca tras un operativo de control de turnos nocturnos realizado por Arcsa durante el fin de semana."
+  },
+  {
+    "urlHash": "af77bb593eb9b07e",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/21/decomiso-armas-licor-carcel-turi-cuenca/",
+    "slug": "2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal",
+    "normalizedTitle": "Cárcel de Turi: Policía decomisa 8 hojas de afeitar, celular y licor artesanal",
+    "publishedAt": "2026-12-21T15:00:17.000Z",
+    "firstPublishedAt": "2026-12-21T15:57:30.291Z",
+    "summary": "La Unidad de Contingencia Penitenciaria de la Policía Nacional incautó varios objetos prohibidos en la cárcel de Turi, entre ellos ocho hojas de afeitar, un teléfono móvil y licor artesanal."
+  },
+  {
+    "urlHash": "a90703bd6888ee03",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/21/cuenca-se-prepara-para-el-pase-del-nino-viajero-estos-son-los-horarios-del-24-de-diciembre/",
+    "slug": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
+    "normalizedTitle": "Cuenca se prepara para el Pase del Niño Viajero: estos son los horarios del 24 de diciembre",
+    "publishedAt": "2026-12-21T15:11:14.000Z",
+    "firstPublishedAt": "2026-12-21T15:57:30.502Z",
+    "isUpdate": true
   }
 ]
