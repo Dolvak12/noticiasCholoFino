@@ -1501,8 +1501,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T13:09:23.294Z",
-    "updatedAt": "2026-12-21T13:15:25.247Z",
-    "lastError": "cooldown-local-22.8m"
+    "updatedAt": "2026-12-21T16:13:57.912Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-21-via-ambato-banos-parcialmente-habilitada-por-deslizamiento-de-tierra-en-el-sec",
@@ -1529,8 +1529,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T13:11:59.479Z",
-    "updatedAt": "2026-12-21T13:15:25.110Z",
-    "lastError": "cooldown-local-22.8m"
+    "updatedAt": "2026-12-21T16:13:57.809Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-21-municipio-de-cuenca-vence-en-demanda-definitiva-por-usd-650-000-interpuesta-po",
@@ -1588,8 +1588,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T13:39:34.593Z",
-    "updatedAt": "2026-12-21T13:59:13.406Z",
-    "lastError": "cooldown-local-18.3m"
+    "updatedAt": "2026-12-21T16:13:57.878Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica",
@@ -1649,8 +1649,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T14:30:58.280Z",
-    "updatedAt": "2026-12-21T14:55:45.975Z",
-    "lastError": "cooldown-local-23m"
+    "updatedAt": "2026-12-21T16:13:57.686Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-21-gobierno-cancela-359-77-millones-al-iess-por-deuda-historica-de-2022-y-2023",
@@ -1677,8 +1677,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T14:53:55.274Z",
-    "updatedAt": "2026-12-21T14:56:10.730Z",
-    "lastError": "cooldown-local-23.4m"
+    "updatedAt": "2026-12-21T16:13:57.773Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
@@ -1735,7 +1735,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T15:54:00.315Z",
-    "updatedAt": "2026-12-21T15:54:00.315Z"
+    "updatedAt": "2026-12-21T16:13:57.394Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal",
