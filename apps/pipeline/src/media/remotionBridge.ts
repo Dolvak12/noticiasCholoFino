@@ -270,7 +270,22 @@ export function buildKineticOpeningHook(input: {
   const strippedHook = stripOpeningFillers(cleanHook) || cleanHook;
 
   if (matchedStat) {
-    const heroLine = matchedStat.toUpperCase();
+    let heroLine = matchedStat.toUpperCase();
+    // Si la cifra quedó huérfana (ej. "15%"), enriquecer con la etiqueta de factBox.
+    if (!heroLine.includes(' ') && heroLine.length <= 6 && Array.isArray(input.factBox)) {
+      const bareStat = matchedStat.toLowerCase().replace(/\s+/g, '');
+      const matchingFact = input.factBox.find((f) =>
+        String(f?.value || '').toLowerCase().replace(/\s+/g, '').includes(bareStat)
+      );
+      const shortLabel = String(matchingFact?.label || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 24)
+        .trim();
+      if (shortLabel) {
+        heroLine = `${heroLine} · ${shortLabel.toUpperCase()}`.slice(0, 34);
+      }
+    }
     let subCandidate = strippedTitle;
     if (subCandidate.toLowerCase().includes(matchedStat.toLowerCase()) && strippedHook) {
       subCandidate = strippedHook;

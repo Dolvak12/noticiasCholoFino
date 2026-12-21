@@ -369,6 +369,8 @@ while true; do
       DAILY_COMMIT_MSG="chore(worker-l1): registrar pulso ciudadano [skip ci]"
     elif git diff --staged --name-only | grep -q '^data/digest-state\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|video-insights)\.json$'; then
       DAILY_COMMIT_MSG="chore(worker-l1): registrar resumen diario [skip ci]"
+    elif git diff --staged --name-only | grep -q '^data/video-insights\.json$' && ! git diff --staged --name-only | grep -qE '^data/(pulse-state|digest-state)\.json$'; then
+      DAILY_COMMIT_MSG="chore(worker-l1): actualizar metricas de retencion Reels [skip ci]"
     else
       DAILY_COMMIT_MSG="chore(worker-l1): registrar estado diario (pulso/digest/insights) [skip ci]"
     fi
