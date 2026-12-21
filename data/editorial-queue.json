@@ -1,134 +1,6 @@
 {
-  "updatedAt": "2026-12-21T00:23:37.688Z",
+  "updatedAt": "2026-12-21T03:19:03.782Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Nuevo Día",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Casper Smart fue arrestado por un presunto delito de violencia doméstica",
-        "link": "https://www.elnuevodia.com/entretenimiento/farandula/notas/casper-smart-fue-arrestado-por-un-presunto-delito-de-violencia-domestica/",
-        "publishedAt": "2026-12-20T15:14:00.000Z",
-        "rawSummary": "El bailarín Casper Smart, quien tuvo un romance con la cantante y actriz Jennifer López fue arrestado en Los Ángeles por un presunto delito de violencia doméstica, reportó el sitio web de farándula ...",
-        "publisherLabel": "El Nuevo Día"
-      },
-      "queuedAt": "2026-12-21T00:23:37.203Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Huairasinchi Chery HIMLA 2026 reunió a 200 deportistas en una de las competencias de aventura más exigentes del país",
-        "link": "https://elnuevotiempo.com/huairasinchi-chery-himla-2026-reunio-a-200-deportistas-en-una-de-las-competencias-de-aventura-mas-exigentes-del-pais/",
-        "publishedAt": "2026-12-20T14:26:46.000Z",
-        "rawSummary": "Resistencia, estrategia y trabajo en equipo marcaron la edición número 22 del Huairasinchi Chery HIMLA 2026, una de las competencias […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-21T00:23:37.282Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Lluvias fuertes y tormentas hasta Navidad: Inamhi emite nueva advertencia meteorológica para Ecuador",
-        "link": "https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-tormentas-hasta-navidad-inamhi-emite-nueva-advertencia-meteorologica-para-ecuador-nota/",
-        "publishedAt": "2026-12-20T14:06:00.000Z",
-        "rawSummary": "El Inamhi emitió la tarde de este domingo una alerta en la que prevé lluvias fuertes y tormentas ocasionales desde la tarde del lunes 21.",
-        "publisherLabel": "El Universo"
-      },
-      "queuedAt": "2026-12-21T00:23:37.103Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "Diario y Radio Universidad de Chile",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "\"La situación es gravísima\": Ministro de Minería advierte poco avance en Los Bronces y convoca a mesa de expertos",
-        "link": "https://radio.uchile.cl/2026/12/20/la-situacion-es-gravisima-ministro-de-mineria-advierte-poco-avance-en-los-bronces-y-convoca-a-mesa-de-expertos/",
-        "publishedAt": "2026-12-20T11:24:00.000Z",
-        "rawSummary": "El ministro de Minería calificó la situación como gravísima y convocó una mesa de expertos, mientras diputados ingresaron una denuncia penal y Greenpeace exigió revocar el permiso.",
-        "publisherLabel": "Diario y Radio Universidad de Chile"
-      },
-      "queuedAt": "2026-12-21T00:23:37.386Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "El Espectador on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Impuesto a la riqueza: por qué es la manzana de la discordia de la reforma tributaria",
-        "link": "https://www.msn.com/es-co/dinero/noticias/impuesto-a-la-riqueza-por-qu%C3%A9-es-la-manzana-de-la-discordia-de-la-reforma-tributaria/ar-AA2jZywZ",
-        "publishedAt": "2026-12-20T11:00:00.000Z",
-        "rawSummary": "Según el Observatorio Fiscal de la Javeriana, sin el impuesto al patrimonio el 10 % de los declarantes con más ingresos terminaría pagando menos que hoy.",
-        "publisherLabel": "El Espectador on MSN"
-      },
-      "queuedAt": "2026-12-21T00:23:36.274Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Metro Ecuador on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Lluvias en Ecuador: estas son las zonas con precipitaciones previstas hasta la madrugada del 21 de diciembre",
-        "link": "https://www.msn.com/es-xl/noticias/otras/lluvias-en-ecuador-estas-son-las-zonas-con-precipitaciones-previstas-hasta-la-madrugada-del-21-de-diciembre/ar-AA2jZVej",
-        "publishedAt": "2026-12-20T10:56:38.000Z",
-        "rawSummary": "El Inamhi prevé lluvias leves y moderadas en Ecuador entre la noche del 20 y la madrugada del 21 de diciembre. Revisa las localidades y los horario ...",
-        "publisherLabel": "Metro Ecuador on MSN"
-      },
-      "queuedAt": "2026-12-21T00:23:37.408Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Fenómeno de El Niño golpea al turismo en Ecuador y provoca 50% de cancelaciones para feriado de fin de año",
-        "link": "https://www.elcomercio.com/actualidad/negocios/fenomeno-de-el-nino-golpea-al-turismo-en-ecuador-y-provoca-50-de-cancelaciones-para-feriado-de-fin-de-ano/",
-        "publishedAt": "2026-12-20T22:00:00.000Z",
-        "rawSummary": "Las lluvias afectan las reservas para Navidad y fin de año en Ecuador. Los gremios turísticos advierten pérdidas económicas.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-21T00:23:37.004Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Clases no presenciales este lunes 21 de diciembre en cinco provincias de Ecuador por lluvias",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/clases-no-presenciales-este-lunes-21-diciembre-cinco-provincias/",
-        "publishedAt": "2026-12-20T21:21:31.000Z",
-        "rawSummary": "El Ministerio de Educación informó sobre las clases para este 21 de diciembre en cinco provincias de Ecuador afectadas por las lluvias.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-21T00:23:37.075Z",
-      "localScore": 0
-    },
     {
       "item": {
         "sourceId": "ministerio-gobierno",
@@ -142,7 +14,7 @@
         "rawSummary": "(009) El Gobierno Nacional, a través del Ministerio de Gobierno y su Servicio de Protección Integral (SPI), brinda acompañamiento psicosocial a 376 personas, de 122 familias, que permanecen en los dos alojamientos temporales habilitados en San Vicente. Entre ellas hay 140 menores de edad, 23 adultos mayores, 25 personas con discapacidad y 4 mujeres embarazadas. La atención está a cargo… Read more →",
         "publisherLabel": "Ministerio de Gobierno"
       },
-      "queuedAt": "2026-12-21T00:23:37.688Z",
+      "queuedAt": "2026-12-21T03:19:02.929Z",
       "localScore": 0
     }
   ]

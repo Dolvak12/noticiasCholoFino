@@ -4222,5 +4222,32 @@
     "publishedAt": "2026-12-20T04:34:00.000Z",
     "firstPublishedAt": "2026-12-21T00:23:36.967Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "3a4181bcde511c34",
+    "sourceUrl": "https://elnuevotiempo.com/huairasinchi-chery-himla-2026-reunio-a-200-deportistas-en-una-de-las-competencias-de-aventura-mas-exigentes-del-pais/",
+    "slug": "2026-12-20-huairasinchi-chery-himla-2026-reune-a-200-deportistas-en-alta-competencia-de-a",
+    "normalizedTitle": "Huairasinchi Chery HIMLA 2026 reúne a 200 deportistas en alta competencia de aventura",
+    "publishedAt": "2026-12-20T14:26:46.000Z",
+    "firstPublishedAt": "2026-12-21T03:17:25.798Z",
+    "summary": "La vigésima segunda edición del Huairasinchi congregó a 59 equipos nacionales e internacionales en recorridos de hasta 240 kilómetros entre Tungurahua y Cotopaxi."
+  },
+  {
+    "urlHash": "463174cd417a83d1",
+    "sourceUrl": "https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-tormentas-hasta-navidad-inamhi-emite-nueva-advertencia-meteorologica-para-ecuador-nota/",
+    "slug": "2026-12-20-inamhi-emite-alerta-por-lluvias-fuertes-y-tormentas-en-ecuador-hasta-navidad",
+    "normalizedTitle": "Inamhi emite alerta por lluvias fuertes y tormentas en Ecuador hasta Navidad",
+    "publishedAt": "2026-12-20T14:06:00.000Z",
+    "firstPublishedAt": "2026-12-21T03:19:02.523Z",
+    "summary": "El Inamhi pronosticó precipitaciones intensas y tormentas desde el lunes 21 hasta el viernes 25 de diciembre en gran parte del país."
+  },
+  {
+    "urlHash": "486a0e57a8fb8db5",
+    "sourceUrl": "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-fuertes-ecuador-inamhi-advertencia-25-diciembre-136447/",
+    "slug": "2026-12-15-inamhi-emite-alerta-de-lluvias-intensas-y-riesgo-de-inundaciones-en-11-provinc",
+    "normalizedTitle": "Navidad bajo alerta por lluvias: Inamhi advierte tormentas fuertes en Ecuador hasta el 25 de diciembre",
+    "publishedAt": "2026-12-20T10:04:00.000Z",
+    "firstPublishedAt": "2026-12-21T03:19:03.739Z",
+    "isUpdate": true
   }
 ]

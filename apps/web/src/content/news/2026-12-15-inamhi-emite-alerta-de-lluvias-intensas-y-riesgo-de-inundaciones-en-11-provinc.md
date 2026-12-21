@@ -7,7 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Clima
 publishedAt: 2026-12-15T22:41:02.000Z
-updatedAt: 2026-12-16T16:50:44.576Z
+updatedAt: 2026-12-21T03:19:03.725Z
 author: Redacción Cholofino
 sourceName: Metro Ecuador / Vistazo
 sourceUrl: https://www.metroecuador.com.ec/noticias/2026/12/15/nueva-alerta-por-lluvias-y-tormentas-en-ecuador-estas-son-las-provincias-en-riesgo-de-inundaciones/
@@ -65,3 +65,7 @@ Los residentes deben revisar el estado de sus techos y sistemas de drenaje, evit
 ## Actualización · 11:50
 
 El INAMHI emitió una alerta de corto plazo específica para este miércoles 16 de diciembre, la cual detalla el horario exacto de las precipitaciones y los cantones que se encuentran en riesgo. (Fuente: [El Diario Ecuador](https://www.eldiario.ec/ecuador/lluvias-en-ecuador-hoy-16-diciembre-tormentas-cuatro-provincias-hora-16122026/))
+
+## Actualización · 22:19
+
+El Inamhi extendió la alerta de tormentas fuertes hasta el 25 de diciembre y contempla lluvias de intensidad moderada a fuerte en la Costa y Galápagos desde la tarde de este lunes 21. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-fuertes-ecuador-inamhi-advertencia-25-diciembre-136447/))
