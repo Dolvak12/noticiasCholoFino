@@ -33,6 +33,8 @@ factBox:
 citizenImpact: La ciudadanía debe mantenerse atenta a los informes de rendición de cuentas del cabildo para conocer el estado de los juicios pendientes y el uso de los recursos destinados a la defensa legal de la ciudad.
 youtubeVideoId: 4RiVo2-AvBA
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115154455564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-21-municipio-de-cuenca-vence-en-demanda-definitiva-por-usd-650-000-interpuesta-po.mp3
 tags:
   - cuenca
