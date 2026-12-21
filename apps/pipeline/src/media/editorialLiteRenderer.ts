@@ -1055,9 +1055,20 @@ export async function renderNewsReelEditorialLite(input: {
   const parsedBig = bigNumScene?.bigNumber
     ? parseEditorialBigNumber(bigNumScene.bigNumber, bigNumScene.bigNumberLabel)
     : null;
-  const formatBigNumDisplay = (val: number, decimals: number, prefix: string) => {
+  const formatBigNumDisplay = (
+    val: number,
+    decimals: number,
+    prefix: string,
+    suffix?: string
+  ) => {
     const formatted = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('es-EC');
-    return `${prefix ? `${prefix} ` : ''}${formatted}`;
+    const cleanSuffix = (suffix || '').trim();
+    const unitSuffix = /^(%|K|M|B|km|h|d|g\/l)$/i.test(cleanSuffix)
+      ? cleanSuffix === '%' || cleanSuffix === 'K' || cleanSuffix === 'M' || cleanSuffix === 'B'
+        ? cleanSuffix
+        : ` ${cleanSuffix}`
+      : '';
+    return `${prefix ? `${prefix} ` : ''}${formatted}${unitSuffix}`;
   };
   let bigNumTimeline: {
     animStartSec: number;
@@ -1070,7 +1081,7 @@ export async function renderNewsReelEditorialLite(input: {
     );
     const finalFile = 'ed_bignum.png';
     await renderBigNumberCardPng(
-      formatBigNumDisplay(parsedBig.target, parsedBig.decimals, parsedBig.prefix),
+      formatBigNumDisplay(parsedBig.target, parsedBig.decimals, parsedBig.prefix, parsedBig.suffix),
       parsedBig.label,
       resolve(workDir, finalFile),
       fonts
@@ -1083,13 +1094,13 @@ export async function renderNewsReelEditorialLite(input: {
       const s2End = Number((bnStart + 0.30).toFixed(3));
       const s3Start = Number((bnStart + 0.301).toFixed(3));
       await renderBigNumberCardPng(
-        formatBigNumDisplay(parsedBig.target * 0.35, parsedBig.decimals, parsedBig.prefix),
+        formatBigNumDisplay(parsedBig.target * 0.35, parsedBig.decimals, parsedBig.prefix, parsedBig.suffix),
         parsedBig.label,
         resolve(workDir, 'ed_bignum_s1.png'),
         fonts
       );
       await renderBigNumberCardPng(
-        formatBigNumDisplay(parsedBig.target * 0.72, parsedBig.decimals, parsedBig.prefix),
+        formatBigNumDisplay(parsedBig.target * 0.72, parsedBig.decimals, parsedBig.prefix, parsedBig.suffix),
         parsedBig.label,
         resolve(workDir, 'ed_bignum_s2.png'),
         fonts
@@ -2121,9 +2132,13 @@ export async function renderNewsReelEditorialLite(input: {
       '-c:v',
       'libx264',
       '-preset',
-      'superfast',
+      'veryfast',
       '-crf',
-      '24',
+      '26',
+      '-maxrate',
+      '3200k',
+      '-bufsize',
+      '6400k',
       '-threads',
       '2',
       '-pix_fmt',

@@ -98,6 +98,29 @@ export function truncateAtWordBoundary(value: string, maxChars: number): string 
   return `${base.replace(/[,;:\-–—]+$/u, '').trimEnd()}…`;
 }
 
+/**
+ * Formats key-point bullets for editorial facts cards without trailing ellipses (`…` / `...`).
+ * Prefers full sentences or clean word breaks within `maxChars`.
+ */
+export function cleanKeyPointNoEllipsis(value: string, maxChars = 130): string {
+  const clean = String(value || '')
+    .replace(/[→➔➜]/g, '>>')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+    .replace(/\.{3,}$|…+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean) return '';
+  if (clean.length <= maxChars) return clean;
+  const window = clean.slice(0, maxChars).trimEnd();
+  const lastSentenceEnd = Math.max(window.lastIndexOf('. '), window.lastIndexOf('; '));
+  if (lastSentenceEnd >= 45) {
+    return `${window.slice(0, lastSentenceEnd).trimEnd()}.`;
+  }
+  const lastSpace = window.lastIndexOf(' ');
+  const base = lastSpace >= Math.floor(maxChars * 0.55) ? window.slice(0, lastSpace) : window;
+  return base.replace(/[,;:\-–—]+$/u, '').trimEnd();
+}
+
 export async function loadBackdropDataUri(photoPath?: string): Promise<string | null> {
   if (!photoPath || !existsSync(photoPath)) return null;
   try {
@@ -675,7 +698,7 @@ async function tryCloudflareFlux(
           },
           signal: AbortSignal.timeout(24000),
           body: JSON.stringify({
-            prompt,
+            prompt: compactPromptForFastDiffusion(prompt).slice(0, 1950).trim(),
             steps: 4,
           }),
         }
@@ -1896,7 +1919,7 @@ export async function renderEditorialFactsInfogramScene(input: {
   fonts: LoadedFonts;
 }): Promise<boolean> {
   const cleanPoints = input.keyPoints
-    .map((p) => truncateAtWordBoundary(p, 88))
+    .map((p) => cleanKeyPointNoEllipsis(p, 130))
     .filter((p) => p.length >= 10)
     .slice(0, 3);
   if (cleanPoints.length < 2) return false;
