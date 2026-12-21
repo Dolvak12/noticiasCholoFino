@@ -156,6 +156,21 @@ export function syncVideoBrandMemoryFromInsights(
       }
     }
 
+    if (report.avgDurationSec > 24 || report.bottleneck === 'mid_3_10s') {
+      const currentMaxChars = Number.isFinite(Number(pacing.maxNarrationChars))
+        ? Number(pacing.maxNarrationChars)
+        : 560;
+      const nextMaxChars = Math.max(320, currentMaxChars - 80);
+      if (nextMaxChars !== currentMaxChars) {
+        pacing.maxNarrationChars = nextMaxChars;
+        appliedAdjustments.push(`pacing.maxNarrationChars:${currentMaxChars}->${nextMaxChars}`);
+      }
+      if (pacing.targetMaxDurationSec !== 22) {
+        pacing.targetMaxDurationSec = 22;
+        appliedAdjustments.push('pacing.targetMaxDurationSec=22');
+      }
+    }
+
     const syncedAt = options.nowIso || new Date().toISOString();
     const updatedBaseline = {
       reelsAnalyzed: report.reelsAnalyzed,
@@ -194,4 +209,41 @@ export function syncVideoBrandMemoryFromInsights(
   } catch {
     return { updated: false, report: null, reason: 'error', appliedAdjustments: [] };
   }
+}
+
+/**
+ * Reads the self-learned narration character cap from `data/video-brand-memory.json`
+ * (clamped safely to [260, 600]) so Reels actually converge toward the 15-22s target.
+ */
+export function readLearnedMaxNarrationChars(repoRoot: string, fallback = 560): number {
+  const brandMemoryPath = resolve(repoRoot, 'data/video-brand-memory.json');
+  if (!existsSync(brandMemoryPath)) return fallback;
+  try {
+    const raw = JSON.parse(readFileSync(brandMemoryPath, 'utf-8')) as {
+      pacing?: { maxNarrationChars?: unknown };
+    };
+    const val = Number(raw?.pacing?.maxNarrationChars);
+    if (!Number.isFinite(val)) return fallback;
+    return Math.min(600, Math.max(260, Math.round(val)));
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Clips narration cleanly at sentence or word boundaries up to `maxChars`.
+ */
+export function clipNarrationAtBoundary(text: string, maxChars: number): string {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  const slice = clean.slice(0, maxChars);
+  const lastPeriod = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+  if (lastPeriod >= Math.floor(maxChars * 0.55)) {
+    return slice.slice(0, lastPeriod + 1).trim();
+  }
+  const lastSpace = slice.lastIndexOf(' ');
+  if (lastSpace >= Math.floor(maxChars * 0.55)) {
+    return `${slice.slice(0, lastSpace).replace(/[,;:\-–—]+$/u, '').trim()}.`;
+  }
+  return slice.trim();
 }

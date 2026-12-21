@@ -1,19 +1,22 @@
 {
   "version": 1,
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-21",
   "status": "active",
   "brandName": "Cholofino Noticias",
   "cityFocus": "Cuenca y Azuay",
   "sourceMetricsFile": "data/video-insights.json",
   "pacing": {
     "hookRatio": 0.14,
-    "hookMinSec": 2.0,
+    "hookMinSec": 2,
     "hookMaxSec": 2.8,
-    "scene2Ratio": 0.36,
+    "scene2Ratio": 0.32,
     "scene3Ratio": 0.28,
-    "scene4MinSec": 3.0,
-    "transitionSec": 0.16
+    "scene4MinSec": 3,
+    "transitionSec": 0.16,
+    "jCutPreRollSec": 0.18,
+    "maxNarrationChars": 480,
+    "targetMaxDurationSec": 22
   },
   "audio": {
     "enableSidechainDucking": true,
@@ -21,7 +24,8 @@
     "duckThreshold": 0.03,
     "duckRatio": 6,
     "enableTransitionSfx": true,
-    "sfxVolume": 0.17
+    "sfxVolume": 0.17,
+    "enableJCutOverlap": true
   },
   "captions": {
     "wordsPerChunk": 3,
@@ -41,15 +45,15 @@
     "Mezcla broadcast a -14 LUFS con ducking automático."
   ],
   "baselineSnapshot": {
-    "reelsAnalyzed": 31,
-    "avgDurationSec": 32.38,
-    "avgWatchSec": 5.1,
-    "avgRetention3sPct": 99.3,
-    "avgRetention10sPct": 28.0,
+    "reelsAnalyzed": 34,
+    "avgDurationSec": 31.72,
+    "avgWatchSec": 4.96,
+    "avgRetention3sPct": 99.4,
+    "avgRetention10sPct": 28.3,
     "avgCompletionPct": 13.9,
-    "avgReplayRatePct": 9.0
+    "avgReplayRatePct": 8.9
   },
-  "diagnosedBottleneck": "El gancho inicial (0–3s) sostiene 99.3%, pero la retención cae a 28.0% al segundo 10. La fuga principal ocurre entre el segundo 3 y el 10 por planos largos o falta de segundo impacto visual.",
+  "diagnosedBottleneck": "Caída fuerte de 71.1 puntos entre 3s y 10s: adelantar segundo dato duro y cambio de plano antes del segundo 5.",
   "editorialRules": [
     "Duración objetivo de Reels estándar: 15–22 segundos; solo sucesos complejos o investigaciones hasta 26–32 segundos.",
     "Lanzar un segundo dato duro verificable o cambio de plano antes del segundo 5 para cortar la caída 3s→10s.",
@@ -62,5 +66,19 @@
     "targetCompletionPct": 22,
     "maxStandardDurationSec": 22
   },
-  "feedbackLog": []
+  "feedbackLog": [
+    {
+      "syncedAt": "2026-12-21T00:35:03.128Z",
+      "insightsUpdatedAt": "2026-12-20T03:52:35.380Z",
+      "bottleneck": "mid_3_10s",
+      "dropOff3to10PctPoints": 71.1,
+      "appliedAdjustments": [
+        "pacing.scene2Ratio:0.36->0.32",
+        "pacing.jCutPreRollSec=0.18",
+        "audio.enableJCutOverlap=true",
+        "pacing.maxNarrationChars:560->480",
+        "pacing.targetMaxDurationSec=22"
+      ]
+    }
+  ]
 }

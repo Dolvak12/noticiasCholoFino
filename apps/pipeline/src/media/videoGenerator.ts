@@ -3458,11 +3458,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       .replace(/[\u0300-\u036f]/g, '');
     const isExplicitlyNight =
       /\b(noche|madrugada|nocturn|velada|anoche|0[0-5]:\d{2}|2[0-3]:\d{2})\b/i.test(timeHaystack);
-    const preferDaytime =
-      !isExplicitlyNight &&
-      /\b(0?[6-9]:\d{2}|1[0-7]:\d{2}|ma[nñ]ana|diurn|jornada|mantenimiento|escuela|clases|colegio|tramite|municipio|obra)\b/i.test(
-        timeHaystack
-      );
+    // Con 32 clips diurnos aprobados de Cuenca, preferir día por defecto salvo noticias explícitamente nocturnas.
+    const preferDaytime = !isExplicitlyNight;
 
     const safeContextualQueries = useContextualSafeQueries
       ? buildSafeContextualBrollQueries({
@@ -3497,43 +3494,55 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const seenBrollKeys = loadUsedBrollKeys(input.repoRoot);
     const recordedClips: Array<{ keys: string[]; slug: string; tags?: string }> = [];
 
-    // 0. Priorizar máximo 1 clip real propio de Cuenca aprobado por Vision (para no agotar ni repetir tomas nocturnas)
+    // 0. Priorizar banco propio aprobado de Cuenca (38 clips aprobados / 32 diurnos) antes de caer a Pixabay extranjero
     try {
-      const localCuencaClips = await selectCuencaLocalBrollClips({
-        title: input.title,
-        summary: `${input.hook} ${input.narration.slice(0, 240)}`,
-        zone: displayLocation,
-        slug: input.slug,
-        repoRoot: input.repoRoot,
-        excludeKeys: seenBrollKeys,
-        maxClips: 1,
-        articleLat: input.mapLat,
-        articleLon: input.mapLon,
-        strictRelevance: true,
-        minDurationSec: 4.2,
-        preferDaytime,
-        excludeCloseFaces: strictNoFaces,
-        disallowSyntheticForEvidence: strictNoFaces,
-      });
-      for (const localClip of localCuencaClips) {
-        if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
-        seenBrollKeys.add(localClip.dedupKey);
-        recordedClips.push({ keys: [localClip.dedupKey], slug: input.slug, tags: localClip.tags });
-        const startSec =
-          typeof localClip.startSec === 'number' && localClip.startSec > 0
-            ? localClip.startSec
-            : computeBrollStartOffset(
-                localClip.duration,
-                targetSceneDurSec,
-                input.slug,
-                out.length
-              );
-        const destBrollPath = resolve(workDir, `cuenca_broll_${out.length + 1}.mp4`);
-        copyFileSync(localClip.path, destBrollPath);
-        out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });
-        console.log(
-          `[Video B-Roll] Clip propio Cuenca (${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
-        );
+      const collectLocalCuenca = async (strictRelevance: boolean) => {
+        const needed = MAX_EDITORIAL_BROLL_CLIPS - out.length;
+        if (needed <= 0) return;
+        const localCuencaClips = await selectCuencaLocalBrollClips({
+          title: input.title,
+          summary: `${input.hook} ${input.narration.slice(0, 240)}`,
+          zone: displayLocation,
+          slug: input.slug,
+          repoRoot: input.repoRoot,
+          excludeKeys: seenBrollKeys,
+          maxClips: needed,
+          articleLat: input.mapLat,
+          articleLon: input.mapLon,
+          strictRelevance,
+          minDurationSec: 4.2,
+          preferDaytime,
+          excludeCloseFaces: strictNoFaces,
+          disallowSyntheticForEvidence: strictNoFaces,
+        });
+        for (const localClip of localCuencaClips) {
+          if (out.length >= MAX_EDITORIAL_BROLL_CLIPS) break;
+          seenBrollKeys.add(localClip.dedupKey);
+          recordedClips.push({ keys: [localClip.dedupKey], slug: input.slug, tags: localClip.tags });
+          const startSec =
+            typeof localClip.startSec === 'number' && localClip.startSec > 0
+              ? localClip.startSec
+              : computeBrollStartOffset(
+                  localClip.duration,
+                  targetSceneDurSec,
+                  input.slug,
+                  out.length
+                );
+          const destBrollPath = resolve(workDir, `cuenca_broll_${out.length + 1}.mp4`);
+          copyFileSync(localClip.path, destBrollPath);
+          out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });
+          console.log(
+            `[Video B-Roll] Clip propio Cuenca (${strictRelevance ? 'estricto' : 'general'}, ${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
+          );
+        }
+      };
+
+      await collectLocalCuenca(true);
+      const isCuencaOrAzuayStory = /\b(cuenca|azuay|tomebamba|yanuncay|tarqui|machangara|ricaurte|sayausi|gualaceo|paute|ba[nñ]os|monay|turi|tranvia|etapa|emov|centrosur)\b/i.test(
+        `${displayLocation} ${input.title}`
+      );
+      if (isCuencaOrAzuayStory && out.length < MAX_EDITORIAL_BROLL_CLIPS) {
+        await collectLocalCuenca(false);
       }
     } catch (err) {
       console.warn('[Video B-Roll] Omitido banco local Cuenca:', (err as Error).message);
