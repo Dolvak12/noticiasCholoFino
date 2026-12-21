@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa/",
-    "mode": "photo",
-    "title": "Asamblea prevé aprobar nueve proyectos de ley antes de la vacancia legislativa de diciembre",
-    "caption": "🏛️ La Asamblea Nacional prevé aprobar nueve proyectos de ley antes de la vacancia legislativa programada para el 23 de diciembre. 🚨 Entre los temas centrales figuran reformas al COIP, el cálculo de intereses bancarios y normativas de seguridad social. 📋 El Pleno sesionará los días 17, 21 y 22 de diciembre para agotar el debate de estas iniciativas. ¿Considera que estas leyes ayudarán a mejorar la seguridad y la economía del país?",
-    "tags": [
-      "asamblea nacional",
-      "leyes",
-      "ecuador",
-      "politica",
-      "economía"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Universo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa-story.jpg",
-    "id": "2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa",
-    "status": "failed",
-    "attempts": 6,
-    "createdAt": "2026-12-17T12:59:16.872Z",
-    "updatedAt": "2026-12-17T21:05:53.087Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de/",
     "mode": "photo",
@@ -1758,5 +1730,32 @@
     "createdAt": "2026-12-21T17:36:39.907Z",
     "updatedAt": "2026-12-21T17:37:51.189Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale/",
+    "mode": "photo",
+    "title": "MIT despliega 20 equipos camineros en la Zona 6 para atender emergencias viales",
+    "caption": "🚧 El MIT desplegó 20 equipos camineros en la Zona 6 para atender emergencias viales durante el feriado. 🛠️ Según el coordinador zonal, Mario Vintimilla, se suma la maquinaria de contratistas en obras de reconstrucción para reforzar la respuesta. ¿Viajas por la red vial estatal en el Austro? Mantén precaución y reporta cualquier daño a las autoridades.",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "mit",
+      "vialidad",
+      "feriado"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale-story.jpg",
+    "id": "2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T18:08:36.606Z",
+    "updatedAt": "2026-12-21T18:08:36.606Z"
   }
 ]
