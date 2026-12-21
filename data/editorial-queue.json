@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T13:12:00.584Z",
+  "updatedAt": "2026-12-21T13:39:35.086Z",
   "items": [
     {
       "item": {
@@ -10,12 +10,12 @@
         "defaultZone": "Azuay",
         "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
         "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-21T13:06:02.503Z",
+        "publishedAt": "2026-12-21T13:33:34.179Z",
         "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
       },
-      "queuedAt": "2026-12-21T13:12:00.188Z",
+      "queuedAt": "2026-12-21T13:37:52.303Z",
       "localScore": 6
     },
     {
@@ -27,12 +27,12 @@
         "defaultZone": "Cuenca",
         "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
         "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
-        "publishedAt": "2026-12-21T13:05:57.991Z",
+        "publishedAt": "2026-12-21T13:33:29.683Z",
         "rawSummary": "Sucesos",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
       },
-      "queuedAt": "2026-12-21T13:12:00.507Z",
+      "queuedAt": "2026-12-21T13:37:52.387Z",
       "localScore": 6
     },
     {
@@ -44,28 +44,46 @@
         "defaultZone": "Cuenca",
         "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
         "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
-        "publishedAt": "2026-12-21T13:05:57.991Z",
+        "publishedAt": "2026-12-21T13:33:29.683Z",
         "rawSummary": "Sucesos",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
       },
-      "queuedAt": "2026-12-21T13:12:00.583Z",
+      "queuedAt": "2026-12-21T13:37:52.413Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "A la espera de la sesión de Concejo Cantonal de Cuenca para definir el futuro de la administración de la Alcaldía",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/21/expectativa-sesion-concejo-cantonal-cuenca/",
-        "publishedAt": "2026-12-21T10:30:00.000Z",
-        "rawSummary": "Este lunes 21 de diciembre se conocerá el orden del día de la sesión que el Concejo Cantonal de Cuenca tendrá mañana, martes 22. Los concejales esperan con expectativa. Un grupo de ocho ediles pidió informes sobre la situación de la Alcaldía de Cuenca: Jenny Bermeo, Iván Abril, Román Carabajo, Mónica Pesántez, Nube Sotamba, Rocío... La entrada A la espera de la sesión de Concejo Cantonal de Cuenca para definir el futuro de la administración de la Alcaldía se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
+        "publishedAt": "2026-12-21T13:33:29.683Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
       },
-      "queuedAt": "2026-12-21T13:11:59.685Z",
+      "queuedAt": "2026-12-21T13:37:52.490Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
+        "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
+        "publishedAt": "2026-12-21T13:33:29.683Z",
+        "rawSummary": "Sucesos",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
+      },
+      "queuedAt": "2026-12-21T13:37:52.516Z",
       "localScore": 6
     },
     {
@@ -77,12 +95,12 @@
         "defaultZone": "Cuenca",
         "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
         "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-21T13:06:02.686Z",
+        "publishedAt": "2026-12-21T13:33:34.475Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
       },
-      "queuedAt": "2026-12-21T13:11:59.897Z",
+      "queuedAt": "2026-12-21T13:37:51.989Z",
       "localScore": 4
     },
     {
@@ -94,12 +112,12 @@
         "defaultZone": "Cuenca",
         "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
         "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-21T13:06:02.686Z",
+        "publishedAt": "2026-12-21T13:33:34.475Z",
         "rawSummary": "Reportajes de 24 Horas",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
       },
-      "queuedAt": "2026-12-21T13:11:59.997Z",
+      "queuedAt": "2026-12-21T13:37:52.089Z",
       "localScore": 4
     },
     {
@@ -111,12 +129,12 @@
         "defaultZone": "Cuenca",
         "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
         "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-21T13:06:02.686Z",
+        "publishedAt": "2026-12-21T13:33:34.475Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-21T13:12:00.093Z",
+      "queuedAt": "2026-12-21T13:37:52.117Z",
       "localScore": 4
     },
     {
@@ -128,12 +146,12 @@
         "defaultZone": "Azuay",
         "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-21T13:06:02.503Z",
+        "publishedAt": "2026-12-21T13:33:34.180Z",
         "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
       },
-      "queuedAt": "2026-12-21T13:12:00.285Z",
+      "queuedAt": "2026-12-21T13:37:52.196Z",
       "localScore": 4
     },
     {
@@ -145,29 +163,12 @@
         "defaultZone": "Azuay",
         "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
         "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-21T13:06:02.503Z",
+        "publishedAt": "2026-12-21T13:33:34.180Z",
         "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
       },
-      "queuedAt": "2026-12-21T13:12:00.382Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-cuenca",
-        "sourceName": "Diario Extra · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
-        "link": "https://www.extra.ec/noticia/ecuador/lluvias-provocan-crecida-desbordamiento-rios-cuenca-170597.html",
-        "publishedAt": "2026-12-21T13:06:00.999Z",
-        "rawSummary": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
-        "publisherLabel": "Diario Extra · Cuenca",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/11/6b1c796f06bbb.jpeg"
-      },
-      "queuedAt": "2026-12-21T13:12:00.474Z",
+      "queuedAt": "2026-12-21T13:37:52.276Z",
       "localScore": 4
     },
     {
@@ -179,29 +180,29 @@
         "defaultZone": "Cuenca",
         "title": "SNAI traslada a 160 presos, presuntos integrantes de Los Lobos, desde la cárcel de El Inca a Turi",
         "link": "https://www.primicias.ec/seguridad/snai-traslada-grupo-presos-integrantes-lobos-carcel-inca-mes-138705/",
-        "publishedAt": "2026-12-21T13:05:57.991Z",
+        "publishedAt": "2026-12-21T13:33:29.683Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/04/6b13516c25d94.jpeg"
       },
-      "queuedAt": "2026-12-21T13:11:59.815Z",
+      "queuedAt": "2026-12-21T13:37:51.900Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Azuay ocupa el segundo lugar en abigeato en Ecuador: delito tendrá penas más severas en el COIP",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/21/abigeato-azuay-robo-ganado-sanciones-coip/",
-        "publishedAt": "2026-12-21T10:00:00.000Z",
-        "rawSummary": "Azuay ocupa el segundo lugar entre las provincias con más registros de abigeato en Ecuador. Entre enero y noviembre de 2026, registró 190 casos frente a los 156 del mismo período de 2025, un incremento del 21,8 %, según datos de la fiscalía general del Estado. Pichincha encabeza el registro nacional, con 201 casos; seguida... La entrada Azuay ocupa el segundo lugar en abigeato en Ecuador: delito tendrá penas más severas en el COIP se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "defaultZone": "Quito",
+        "title": "Daniel Noboa habla de bonos, viviendas y reubicación para los afectados por las lluvias",
+        "link": "https://www.elcomercio.com/actualidad/politica/daniel-noboa-habla-bonos-viviendas-y-reubicacion-afectados-lluvias/",
+        "publishedAt": "2026-12-21T13:21:48.000Z",
+        "rawSummary": "El Ejecutivo plantea acciones de emergencia y soluciones habitacionales, mientras pide mayor coordinación a los gobiernos locales.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-21T13:11:59.779Z",
-      "localScore": 4
+      "queuedAt": "2026-12-21T13:39:35.085Z",
+      "localScore": 0
     }
   ]
 }

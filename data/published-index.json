@@ -4285,5 +4285,33 @@
     "publishedAt": "2026-12-21T12:22:52.000Z",
     "firstPublishedAt": "2026-12-21T13:11:59.490Z",
     "summary": "Un deslizamiento en la vía E30 restringe la circulación vehicular. Equipos operativos se dirigen al sector para ejecutar labores de limpieza."
+  },
+  {
+    "urlHash": "9d98924b1035d565",
+    "sourceUrl": "https://www.youtube.com/watch?v=4RiVo2-AvBA&t=0s",
+    "slug": "2026-12-21-municipio-de-cuenca-vence-en-demanda-definitiva-por-usd-650-000-interpuesta-po",
+    "normalizedTitle": "Municipio de Cuenca vence en demanda definitiva por USD 650.000 interpuesta por Consuelo Orellana",
+    "publishedAt": "2026-12-21T13:15:18+00:00",
+    "firstPublishedAt": "2026-12-21T13:36:10.779Z",
+    "summary": "Un fallo definitivo dictaminó la pérdida de una demanda millonaria en contra del cabildo cuencano."
+  },
+  {
+    "urlHash": "7b756e50b1460df2",
+    "sourceUrl": "https://wradio.com.ec/2026/12/21/senora-alcaldesa-no-confunda-control-con-suerte/",
+    "slug": "2026-12-19-incendio-en-arbol-de-navidad-de-la-plaza-san-francisco-en-cuenca",
+    "normalizedTitle": "Señora alcaldesa, no confunda control con suerte",
+    "publishedAt": "2026-12-21T13:20:17.000Z",
+    "firstPublishedAt": "2026-12-21T13:37:28.192Z",
+    "summary": "No nos venda como éxito de prevención lo que, en el mejor de los casos, fue una respuesta eficaz ante una emergencia que no debió ocurrir, una vez más producto de la pirotecnia. Ahora resulta que todo estaba bajo control. Que había cámaras de vigilancia, que l",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d40ed7b313d05e39",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/21/se-detuvo-a-ayudar-a-personas-afectadas-por-un-deslizamiento-y-perdio-la-vida-policia-fue-localizado-en-bolivar/",
+    "slug": "2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b",
+    "normalizedTitle": "Policía que auxiliaba a víctimas de un deslizamiento fue hallado sin vida en Bolívar",
+    "publishedAt": "2026-12-21T13:23:19.000Z",
+    "firstPublishedAt": "2026-12-21T13:39:34.776Z",
+    "summary": "Un agente de la Policía Nacional que se detuvo a ayudar en un deslizamiento en Bolívar fue localizado sin vida tras dos días de búsqueda."
   }
 ]
