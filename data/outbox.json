@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma/",
-    "mode": "photo",
-    "title": "Cuenca: 5 riesgos de diciembre que pueden causar emergencias veterinarias en mascotas",
-    "caption": "🐶🎄 Diciembre trae riesgos ocultos para tus mascotas en Cuenca. El chocolate, las uvas y la pirotecnia son las principales causas de emergencias veterinarias esta temporada. 🚨\n\nEvita darles sobras de comida y asegura los adornos navideños. Si notas vómitos, encías pálidas o apatía extrema, acude al veterinario de inmediato. 🏥\n\n¿Tienes algún consejo para mantener a tu mascota segura durante las fiestas?",
-    "tags": [
-      "cuenca",
-      "mascotas",
-      "navidad",
-      "veterinaria",
-      "prevencion"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma-story.jpg",
-    "id": "2026-12-17-cuenca-5-riesgos-de-diciembre-que-pueden-causar-emergencias-veterinarias-en-ma",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-17T02:07:51.930Z",
-    "updatedAt": "2026-12-17T11:20:14.035Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca/",
     "mode": "photo",
@@ -1750,5 +1722,32 @@
     "createdAt": "2026-12-20T23:25:58.194Z",
     "updatedAt": "2026-12-20T23:26:44.805Z",
     "lastError": "fb-daily-cap-7/5"
+  },
+  {
+    "slug": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2/",
+    "mode": "photo",
+    "title": "Cuenca afina los preparativos para el tradicional Pase del Niño Viajero este 24 de diciembre",
+    "caption": "🎄 Las familias cuencanas afinan los últimos detalles de carros alegóricos y comparsas para el tradicional Pase del Niño Viajero. La romería religiosa recorrerá las calles de la ciudad este 24 de diciembre desde las 10:00. 🚧 Ciudadanos preparan vehículos artesanales y coreografías con hasta 50 integrantes para rendir devoción a la imagen. ¿A qué hora tienes previsto sumarte al recorrido este año en Cuenca?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "nino-viajero",
+      "navidad",
+      "cultura"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-story.jpg",
+    "id": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T11:01:22.593Z",
+    "updatedAt": "2026-12-21T11:01:22.593Z"
   }
 ]
