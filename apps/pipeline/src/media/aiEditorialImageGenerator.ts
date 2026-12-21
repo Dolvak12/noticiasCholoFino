@@ -178,6 +178,7 @@ export type AiAspectRatio = '16:9' | '9:16';
 
 export type EditorialVisualGenre =
   | 'conceptual_press'
+  | 'ink_watercolor_editorial'
   | 'andean_documentary'
   | 'cultural_heritage'
   | 'civic_data_focus';
@@ -185,6 +186,8 @@ export type EditorialVisualGenre =
 const GENRE_STYLE_DIRECTIVE: Record<EditorialVisualGenre, string> = {
   conceptual_press:
     'Editorial press conceptual illustration in the style of The Economist and El Pais, warm cream paper and terracotta palette with charcoal ink and muted crimson accent, clean minimalist visual metaphor, zero faces or awkward hands',
+  ink_watercolor_editorial:
+    'Minimalist hand-drawn pen-and-ink and flat gouache watercolor editorial illustration in the style of The New Yorker and modern literary essays on a clean warm cream paper background (#FAF3E0), crisp fine charcoal-black ink outlines, muted terracotta red, warm ochre, sage green and slate-blue color accents, simple centered symbolic architecture or everyday objects resting on a clean horizon line with abundant uncluttered cream negative space, calm timeless magazine aesthetic, strictly zero text, zero letters, zero words on books or signs, zero faces, zero photorealism, zero 3D gloss',
   andean_documentary:
     'Unpolished everyday Andean city photojournalism in Cuenca Ecuador under crisp overcast highland daylight, cool-neutral natural color balance under cloudy sky, zero tourist-postcard polish, zero orange or Tuscan sunset filter, dark cobblestone or worn asphalt streets with yellow curbs (#E0B422), realistic depth of field',
   cultural_heritage:
@@ -193,9 +196,19 @@ const GENRE_STYLE_DIRECTIVE: Record<EditorialVisualGenre, string> = {
     'Clean unpolished everyday Andean city photojournalism with balanced negative space and neutral overcast highland daylight, zero tourist-postcard polish, authentic newspaper magazine aesthetic highlighting Cuenca civic infrastructure and economic scale',
 };
 
+function stableGenreHash(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
 /**
- * Classifies an editorial story into one of 4 distinct visual art directions
- * so Cholofino covers avoid uniform generic AI styling across categories.
+ * Classifies an editorial story into one of 5 distinct visual art directions
+ * (including minimalist hand-drawn ink & watercolor editorial illustration)
+ * so Cholofino covers maintain rich variety across categories.
  */
 export function resolveEditorialVisualGenre(input: {
   title: string;
@@ -204,6 +217,11 @@ export function resolveEditorialVisualGenre(input: {
 }): EditorialVisualGenre {
   const norm = normalizeText(`${input.title} ${input.summary || ''}`);
   const cat = normalizeText(input.category);
+
+  const isInkWatercolorTopic =
+    /\b(justicia|tribunal|juzgado|corte|constitucion\w*|abogad\w*|arbitraje|olimpiada\w*|ley\s+organica|ordenanza|concejo|asamblea|biblioteca|libro\w*|lectura|universidad|colegio|escuela|beca\w*|educaci\w*|academia|literatura|investigaci\w*|explicador|analisis|editorial|cronica\s+historica|patrimonio\s+documental|derechos\s+humanos|legislativ\w*|defensoria|contraloria)\b/.test(
+      norm
+    );
 
   const isCultural =
     cat === 'cultura' ||
@@ -217,8 +235,14 @@ export function resolveEditorialVisualGenre(input: {
       norm
     );
 
+  const isExplicitTaxWorkflow =
+    /\b(sri|tributari\w*|impuesto\w*|declaracion\w*|formulario\s+104)\b/.test(norm);
+
   if (hasQuantitativeCivicFocus && !isCultural) {
     return 'civic_data_focus';
+  }
+  if (isInkWatercolorTopic && !isExplicitTaxWorkflow) {
+    return 'ink_watercolor_editorial';
   }
   if (
     cat === 'politica' ||
@@ -227,10 +251,20 @@ export function resolveEditorialVisualGenre(input: {
       norm
     )
   ) {
+    if (!isExplicitTaxWorkflow && stableGenreHash(norm) % 2 === 1) {
+      return 'ink_watercolor_editorial';
+    }
     return 'conceptual_press';
   }
   if (isCultural) {
     return 'cultural_heritage';
+  }
+  if (
+    /\b(ambiente|ecologia|bosque|flora|fauna|radio|periodismo|comunicacion|historia|aniversario|memoria)\b/.test(
+      norm
+    )
+  ) {
+    return 'ink_watercolor_editorial';
   }
   return 'andean_documentary';
 }
@@ -322,12 +356,33 @@ export function buildEditorialPrompt(input: {
       ? 'vertical 9:16 editorial composition with main subject centered in the upper-middle safe zone and uncluttered top/bottom margins'
       : 'wide 16:9 composition';
 
+  const isIllustratedGenre =
+    genre === 'conceptual_press' || genre === 'ink_watercolor_editorial';
+
+  if (genre === 'ink_watercolor_editorial') {
+    if (/(justicia|tribunal|juzgado|corte|arbitraje|ley|decreto|ordenanza|concejo|asamblea|legislativ|educacion|universidad|colegio|escuela|beca|libro|biblioteca|academia)/.test(norm)) {
+      scene = 'Centered minimalist terracotta neoclassical civic facade with two crisp ivory columns and stone steps flanked by small sage-green botanical stems and neat stacks of blank closed and open hardcover books resting on a clean horizon line';
+    } else if (/(agua|rio|etapa|ambiente|lluvia|bosque|ecologia|energia|mazar)/.test(norm)) {
+      scene = 'Centered minimalist arched stone bridge spanning a calm muted slate-blue river with terracotta embankment accents and delicate sage-green riverside reeds resting on a clean horizon line';
+    } else if (/(impuesto|sri|economia|negocio|banco|comercio|empleo|presupuesto|decimo|tarifa)/.test(norm)) {
+      scene = 'Centered minimalist brass balance scale resting beside neatly stacked blank ledgers, coins, and a terracotta folder on a clean flat horizon line';
+    } else if (/(salud|hospital|clinica|iess|medicina|vacuna)/.test(norm)) {
+      scene = 'Centered minimalist cream-and-terracotta community clinic facade with arched doorway flanked by calm sage-green botanical leaves on a clean horizon line';
+    } else if (/(tranvia|bus|via|carretera|movilidad|transito)/.test(norm)) {
+      scene = 'Centered minimalist vintage streetlamp, neat arched stone curb, and simple terracotta-accented civic tram silhouette resting on a clean flat horizon line';
+    } else if (/(radio|programa|periodismo|comunicacion|musica|teatro|cultura|patrimonio|historia)/.test(norm)) {
+      scene = 'Centered minimalist terracotta colonial doorway with wooden shutters, warm ochre lantern, and a vintage tabletop radio or acoustic instrument resting beside small potted plants on a clean horizon line';
+    } else {
+      scene = 'Centered minimalist terracotta-roofed colonial facade with crisp white columns and small botanical stems resting on a clean horizon line';
+    }
+  }
+
   const isCuencaContext =
     /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/i.test(
       `${norm} ${zoneClean}`
     );
   const moeRoute =
-    isCuencaContext && genre !== 'conceptual_press'
+    isCuencaContext && !isIllustratedGenre
       ? routeCuencaVisualExperts({ title: input.title, category: input.category, zone: input.zone })
       : null;
   const selectedDna = !moeRoute
@@ -341,14 +396,13 @@ export function buildEditorialPrompt(input: {
   const moeCue = moeRoute ? ` ${moeRoute.promptMicroDirective}.` : '';
 
   const refCue =
-    input.referenceVisualCue?.trim() && genre !== 'conceptual_press'
+    input.referenceVisualCue?.trim() && !isIllustratedGenre
       ? ` Grounded in Cuenca local architectural context (${input.referenceVisualCue.trim()}).`
       : '';
 
-  const finishCue =
-    genre !== 'conceptual_press'
-      ? ', natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering'
-      : '';
+  const finishCue = !isIllustratedGenre
+    ? ', natural 35mm documentary press texture, matte authentic materials, zero glossy plastic 3D rendering'
+    : '';
 
   return `${scene}.${cuencaDnaCue}${moeCue}${refCue}${angleCue} ${GENRE_STYLE_DIRECTIVE[genre]}${finishCue}, natural lighting, no dark blue or teal-petrol color cast, ${framingCue}, strictly no text, no letters, no numbers, no logos, no watermarks, no recognizable political faces.`;
 }

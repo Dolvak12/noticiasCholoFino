@@ -28,8 +28,14 @@ export const NON_NEWS_UTILITY_PAGE_REGEX =
 const SUBJECT_INITIAL_OTHER_CITY_RE =
   /^(?:en\s+|a\s+)?(?:guayaquil|quito|manta|portoviejo|ambato|machala|esmeraldas|riobamba|ibarra|latacunga|santo domingo|milagro|duran|samborondon|babahoyo|quevedo|manabi|santa elena|salinas|otavalo)\b/i;
 
+export const FOREIGN_COUNTRY_PRIMARY_REGEX =
+  /\b(chile|chilen[oa]s?|gobierno\s+chileno|region\s+metropolitana|sernageomin|rio\s+mapocho|mapocho|lo\s+barnechea|santiago\s+de\s+chile|carabineros\s+de\s+chile|los\s+bronces|peru|peruan[oa]s?|lima\b|callao|arequipa|cusco|colombia|colombian[oa]s?|bogota|medellin|cali\b|barranquilla|argentina|argentin[oa]s?|buenos\s+aires|cordoba\s+argentina|rosario\s+argentina|mexico|mexican[oa]s?|cdmx|ciudad\s+de\s+mexico|guadalajara|monterrey|bolivia|bolivian[oa]s?|la\s+paz\b|santa\s+cruz\s+de\s+la\s+sierra|cochabamba|brasil|brasilen[oa]s?|sao\s+paulo|rio\s+de\s+janeiro|brasilia|venezuela|venezolan[oa]s?|caracas|maracaibo|paraguay|paraguay[oa]s?|asuncion\b|uruguay|uruguay[oa]s?|montevideo|espana|espanol(?:a|es)?|madrid|barcelona|sevilla|valencia\s+espana|estados\s+unidos|washington\s+d\.?c\.?|nueva\s+york|miami|panama|costa\s+rica|san\s+jose\s+de\s+costa\s+rica|guatemala|honduras|el\s+salvador|nicaragua|cuba|republica\s+dominicana|santo\s+domingo\s+rd)\b/i;
+
+export const FOREIGN_NON_EC_HOST_RE =
+  /(?:^|\.)(?:aceroyroca\.com)\b|\.(?:cl|ar|pe|mx|co|ve|bo|py|uy|es)$/i;
+
 export const HYDROGRAPHIC_BASIN_REGEX =
-  /\b(?:la\s+)?cuenca\s+(?:del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula)|hidrografica|alta|media|baja|fluvial)\b/gi;
+  /\b(?:las?\s+)?cuencas?\s+(?:del?\s+(?:rio|estero|arroyo|lago|valle)\s+[a-z0-9]+|del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula|mapocho|maipo|rimac|magdalena|cauca|parana|plata|orinoco|tomebamba|yanuncay|machangara|paute|tarqui)|hidrograficas?|altas?|medias?|bajas?|fluviales?|mineras?|petroleras?)\b/gi;
 
 export const BUREAUCRATIC_BOILERPLATE_REGEX =
   /\b(donativos oficiales|donativos y protocolares|registro de activos de informacion|matriz lotaip|lotaip|rendicion de cuentas formulario|resolucion administrativa|resoluciones de delegacion|delegacion administrativa|procesos? de contratacion|actas de sesion ordinaria|convocatoria a concurso de meritos|infima cuantia|comision multisectorial para revisar tdr|\btdr\b|presentacion de cotizaciones|proformas para adquisicion|reforma estatutaria)\b/i;
@@ -80,6 +86,33 @@ export function isForeignCuencaSpainStory(title: string, summary = '', link = ''
     }
   }
   return FOREIGN_CUENCA_SPAIN_REGEX.test(norm);
+}
+
+/**
+ * Detects international news (Chile, Peru, Colombia, Spain, etc.) that has no Ecuador
+ * or Cuenca/Azuay anchor after stripping generic river/geological "cuenca del río ..." phrases.
+ */
+export function isForeignNonEcuadorStory(title: string, summary = '', link = ''): boolean {
+  if (isForeignCuencaSpainStory(title, summary, link)) {
+    return true;
+  }
+  const stripped = stripHydrographicCuenca(normalizeForMatch(`${title} ${summary.slice(0, 1200)}`));
+  const hasEcuadorAnchor = ECUADOR_GEO_REGEX.test(stripped);
+  const hasCuencaAnchor = (stripped.match(CUENCA_STRONG_TERMS) || []).length > 0;
+  if (hasEcuadorAnchor || hasCuencaAnchor) {
+    return false;
+  }
+  if (link) {
+    try {
+      const host = new URL(link).hostname.toLowerCase();
+      if (FOREIGN_NON_EC_HOST_RE.test(host)) {
+        return true;
+      }
+    } catch {
+      // Ignorar enlaces no parseables y evaluar solo por texto
+    }
+  }
+  return FOREIGN_COUNTRY_PRIMARY_REGEX.test(stripped);
 }
 
 export function isNonNewsUtilityPage(title: string, summary = ''): boolean {
@@ -138,11 +171,11 @@ export function isCuencaAzuayOrHighImpact(raw: {
     };
   }
 
-  if (isForeignCuencaSpainStory(raw.title, raw.rawSummary)) {
+  if (isForeignNonEcuadorStory(raw.title, raw.rawSummary)) {
     return {
       accepted: false,
       localScore: 0,
-      reason: 'Falso positivo geográfico de Cuenca (España) u otra jurisdicción extranjera',
+      reason: 'Nota internacional fuera de Ecuador (sin anclaje territorial ecuatoriano)',
     };
   }
 

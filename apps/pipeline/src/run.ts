@@ -10,6 +10,7 @@ import {
   computeHourlyPacedDailyCap,
   countPublishedTodayInIndex,
   formatDateEc,
+  isForeignNonEcuadorStory,
   normalizeForMatch,
   slugify,
   stripHydrographicCuenca,
@@ -673,6 +674,21 @@ async function main() {
             isUpdate: true,
           });
         }
+        continue;
+      }
+      const isForeignFinal = isForeignNonEcuadorStory(rewritten.title, rewritten.summary, raw.link);
+      if (isForeignFinal) {
+        quarantinedCount++;
+        const qPath = sendToQuarantine(
+          REPO_ROOT,
+          `foreign-${slugify(rewritten.title).slice(0, 48)}`,
+          'Nota internacional fuera de Ecuador',
+          {
+            raw,
+            rewritten,
+          }
+        );
+        console.warn(`[Cuarentena Geo] Omitida nota internacional: ${rewritten.title} -> ${qPath}`);
         continue;
       }
       const isCuencaAzuayFinal = rewritten.zone === 'Cuenca' || rewritten.zone === 'Azuay';
