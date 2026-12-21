@@ -1,6 +1,7 @@
 import {
   isBureaucraticBoilerplate,
   isForeignCuencaSpainStory,
+  isForeignNonEcuadorStory,
   isNonNewsUtilityPage,
   isPromotionalAdvertorial,
   normalizeForMatch,
@@ -137,6 +138,17 @@ export function distillBreakingSignal(input: DistilledSignalInput): DistilledSig
       tier: 'DROP_NOISE',
       score: 0,
       reasons: ['falso positivo geográfico Cuenca (España)'],
+      cleanTitle,
+      cleanSummary,
+    };
+  }
+
+  if (isForeignNonEcuadorStory(cleanTitle, cleanSummary, input.link)) {
+    return {
+      accepted: false,
+      tier: 'DROP_NOISE',
+      score: 0,
+      reasons: ['nota internacional fuera de Ecuador'],
       cleanTitle,
       cleanSummary,
     };

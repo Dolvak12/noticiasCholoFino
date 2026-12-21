@@ -244,17 +244,21 @@ export function evaluateEditorialQuality(
   sourceScore = Math.max(0, Math.min(10, sourceScore));
 
   // 5. Verifiable data
-  let dataScore = 2;
+  let dataScore = 1;
   const numericHits = fullText.match(/\b\d+(?:[.,:/-]\d+)*\b/g) || [];
-  if (numericHits.length >= 4) dataScore += 4;
-  else if (numericHits.length >= 2) dataScore += 3;
+  if (numericHits.length >= 5) dataScore += 5;
+  else if (numericHits.length >= 3) dataScore += 3;
+  else if (numericHits.length >= 2) dataScore += 2;
   else if (numericHits.length >= 1) dataScore += 1;
   const factCount = (input.factBox || []).length;
-  if (factCount >= 3) dataScore += 4;
-  else if (factCount >= 1) dataScore += 2;
+  if (factCount >= 4) dataScore += 4;
+  else if (factCount >= 3) dataScore += 3;
+  else if (factCount >= 1) dataScore += 1;
   dataScore = Math.min(10, dataScore);
-  if (dataScore < 6) {
-    recommendations.push('Incorporar cifras, horarios, fechas o un recuadro de datos verificables (factBox).');
+  if (totalWords < 280 || numericHits.length < 2 || dataScore < 7) {
+    recommendations.push(
+      'Enriquecer la nota con cifras, fechas, montos, comparativas y al menos 4 datos verificables en factBox cuando consten en las fuentes.'
+    );
   }
 
   // 6. Structure and scannability
