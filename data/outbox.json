@@ -1695,15 +1695,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa-story.jpg",
     "id": "2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-21T12:20:31.099Z",
-    "updatedAt": "2026-12-21T12:52:08.869Z",
-    "lastError": "cooldown-local-64.8m",
+    "updatedAt": "2026-12-21T13:15:24.772Z",
     "dispatchedAt": "2026-12-21T12:52:34.256Z",
     "postId": "1060909509654965",
     "videoUrl": "https://www.facebook.com/reel/1060909509654965/",
-    "commentId": "1060909509654965_4681697802149583"
+    "commentId": "1060909509654965_4681697802149583",
+    "storyId": "29582964168024702"
   },
   {
     "slug": "2026-12-21-sindicatura-del-municipio-responde-a-concejales-sobre-alcaldia-subrogante-en-c",
@@ -1729,7 +1729,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T13:09:23.294Z",
-    "updatedAt": "2026-12-21T13:09:23.294Z"
+    "updatedAt": "2026-12-21T13:15:25.247Z",
+    "lastError": "cooldown-local-22.8m"
   },
   {
     "slug": "2026-12-21-via-ambato-banos-parcialmente-habilitada-por-deslizamiento-de-tierra-en-el-sec",
@@ -1756,6 +1757,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T13:11:59.479Z",
-    "updatedAt": "2026-12-21T13:11:59.479Z"
+    "updatedAt": "2026-12-21T13:15:25.110Z",
+    "lastError": "cooldown-local-22.8m"
   }
 ]
