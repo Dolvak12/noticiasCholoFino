@@ -3494,6 +3494,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const seenBrollKeys = loadUsedBrollKeys(input.repoRoot);
     const recordedClips: Array<{ keys: string[]; slug: string; tags?: string }> = [];
 
+    const isCuencaOrAzuayStory = /\b(cuenca|azuay|tomebamba|yanuncay|tarqui|machangara|ricaurte|sayausi|gualaceo|paute|ba[nñ]os|monay|turi|tranvia|etapa|emov|centrosur)\b/i.test(
+      `${displayLocation} ${input.title}`
+    );
+
     // 0. Priorizar banco propio aprobado de Cuenca (38 clips aprobados / 32 diurnos) antes de caer a Pixabay extranjero
     try {
       const collectLocalCuenca = async (strictRelevance: boolean) => {
@@ -3538,14 +3542,16 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       };
 
       await collectLocalCuenca(true);
-      const isCuencaOrAzuayStory = /\b(cuenca|azuay|tomebamba|yanuncay|tarqui|machangara|ricaurte|sayausi|gualaceo|paute|ba[nñ]os|monay|turi|tranvia|etapa|emov|centrosur)\b/i.test(
-        `${displayLocation} ${input.title}`
-      );
       if (isCuencaOrAzuayStory && out.length < MAX_EDITORIAL_BROLL_CLIPS) {
         await collectLocalCuenca(false);
       }
     } catch (err) {
       console.warn('[Video B-Roll] Omitido banco local Cuenca:', (err as Error).message);
+    }
+
+    // Si una noticia de Cuenca/Azuay ya obtuvo B-roll propio local, no mezclar clips extranjeros de Pixabay.
+    if (isCuencaOrAzuayStory && out.length >= 1) {
+      return out;
     }
 
     for (const q of queryCandidates.slice(0, 7)) {

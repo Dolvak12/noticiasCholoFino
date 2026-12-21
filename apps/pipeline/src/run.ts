@@ -79,6 +79,8 @@ import { offloadArticleMediaToR2 } from './media/r2Storage.js';
 import { generateArticleAudioMp3, generateNewsVideo } from './media/videoGenerator.js';
 import {
   analyzeVideoInsightsFile,
+  clipNarrationAtBoundary,
+  readLearnedMaxNarrationChars,
   syncVideoBrandMemoryFromInsights,
 } from './media/videoLearningSummary.js';
 import { syncSocialVisualMemoryFromOutbox } from './media/visualBrandMemory.js';
@@ -955,7 +957,10 @@ async function main() {
             hook: activeVideoScript.hook,
             coverTitle: activeVideoScript.coverTitle,
             closingQuestion: activeVideoScript.closingQuestion,
-            narration: activeVideoScript.narration,
+            narration: clipNarrationAtBoundary(
+              activeVideoScript.narration,
+              readLearnedMaxNarrationChars(REPO_ROOT, 560)
+            ),
             visualQueries: activeVideoScript.visualQueries,
             keyPoints: rewritten.keyPoints,
             factBox: rewritten.factBox,

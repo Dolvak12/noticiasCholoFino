@@ -207,6 +207,46 @@ export function resolveAvailableCuencaBrollSlice(
   return null;
 }
 
+const SPECIALIZED_AIRPORT_ENTRY_RE = /\b(aeropuerto|vuelo|vuelos|avion|aviones|pista|aerolinea|terminal aerea)\b/i;
+const SPECIALIZED_AIRPORT_NEWS_RE = /\b(aeropuerto|vuelo|vuelos|avion|aviones|aereo|aerea|aerolinea|mariscal la mar)\b/i;
+const SPECIALIZED_STADIUM_ENTRY_RE = /\b(estadio|futbol|cancha|deportivo cuenca|serrano aguilar)\b/i;
+const SPECIALIZED_STADIUM_NEWS_RE = /\b(estadio|futbol|liga|partido|deportivo|cuenca fc|torneo|campeonato|gol|cancha)\b/i;
+const RURAL_OR_RIVER_ENTRY_RE = /\b(paute|gualaceo|chordeleg|sigsig|giron|sayausi|santa barbara|tomebamba|yanuncay|tarqui|machangara)\b/i;
+const URBAN_MOBILITY_NEWS_RE = /\b(moto|motocicleta|motocicletas|transito|movilidad|trafico|avenida|calle|ordenanza|emov|vehiculo|vehiculos|bus|buses|tranvia|semaforo|multa|multas|sancion|conducir|conductor|conductores|licencia|casco|ocupantes)\b/i;
+const URBAN_CUENCA_ENTRY_RE = /\b(avenida|calle|trafico|transito|movilidad|centro historico|solano|ordonez lasso|monay|autopista|terminal|tranvia|bus|buses|calderon|catedral|barranco)\b/i;
+
+/**
+ * Prevents off-topic specialized Cuenca/Azuay B-roll (e.g. airport planes, stadiums, rural rivers)
+ * from appearing in unrelated urban mobility/city stories during the relaxed local fallback pass.
+ */
+export function isRelaxedCuencaBrollCompatible(
+  entry: CuencaBrollEntry,
+  haystackNormalized: string
+): boolean {
+  const entryHay = normalizeText(
+    `${entry.id} ${entry.neighborhood} ${entry.sector || ''} ${entry.parroquia || ''} ${entry.description || ''} ${(entry.topics || []).join(' ')}`
+  );
+  if (SPECIALIZED_AIRPORT_ENTRY_RE.test(entryHay) && !SPECIALIZED_AIRPORT_NEWS_RE.test(haystackNormalized)) {
+    return false;
+  }
+  if (SPECIALIZED_STADIUM_ENTRY_RE.test(entryHay) && !SPECIALIZED_STADIUM_NEWS_RE.test(haystackNormalized)) {
+    return false;
+  }
+  const ruralOrRiverMatch = entryHay.match(RURAL_OR_RIVER_ENTRY_RE);
+  if (ruralOrRiverMatch) {
+    const matchedTerm = ruralOrRiverMatch[1] || '';
+    const newsMentionsRuralOrWater =
+      (matchedTerm && haystackNormalized.includes(matchedTerm)) ||
+      /\b(rio|rios|caudal|lluvia|lluvias|inundacion|deslizamiento|derrumbe|el nino|etapa|agua|embalse|azuay)\b/i.test(
+        haystackNormalized
+      );
+    if (URBAN_MOBILITY_NEWS_RE.test(haystackNormalized) && !newsMentionsRuralOrWater) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /**
  * Selects real vertical Cuenca B-roll clips recorded by Cholofino (hosted on Cloudflare R2)
  * before falling back to foreign stock video providers, respecting the shared 45-day cooldown ledger.
@@ -257,6 +297,9 @@ export async function selectCuencaLocalBrollClips(input: {
         if (!ignoreNightFilter && input.strictRelevance && input.preferDaytime && entry.timeOfDay === 'night') {
           return null;
         }
+        if (!input.strictRelevance && !isRelaxedCuencaBrollCompatible(entry, haystack)) {
+          return null;
+        }
 
         const slice = resolveAvailableCuencaBrollSlice(entry, input.excludeKeys);
         if (!slice) {
@@ -294,12 +337,21 @@ export async function selectCuencaLocalBrollClips(input: {
         }
 
         const topicHits = input.strictRelevance ? specificTopicHits : fallbackTopicHits;
+        let urbanMobilityBonus = 0;
+        if (!input.strictRelevance && URBAN_MOBILITY_NEWS_RE.test(haystack)) {
+          const entryHay = normalizeText(
+            `${entry.id} ${entry.neighborhood} ${entry.sector || ''} ${(entry.topics || []).join(' ')}`
+          );
+          if (URBAN_CUENCA_ENTRY_RE.test(entryHay)) {
+            urbanMobilityBonus = 1.5;
+          }
+        }
         const tieOffset = ((idx + h) % Math.max(1, entries.length)) * 0.01;
         return {
           entry,
           dedupKey,
           startSec: slice.startSec,
-          score: topicHits * 2 + gpsBonus + tieOffset,
+          score: topicHits * 2 + gpsBonus + urbanMobilityBonus + tieOffset,
         };
       })
       .filter((x): x is NonNullable<typeof x> => Boolean(x))
