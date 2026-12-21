@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de/",
-    "mode": "photo",
-    "title": "Ventas nacionales en Ecuador crecen 12,8% y dinamizan la logística comercial de fin de año",
-    "caption": "📈 Las ventas nacionales en Ecuador alcanzaron los USD 27.138 millones en octubre de 2026, registrando un incremento del 12,8% frente al año anterior. 🏬 El sector comercial lidera este dinamismo con un crecimiento del 17% impulsado por las compras de fin de año. 📦 Detrás de cada producto en vitrina se consolida una compleja estrategia de almacenamiento y distribución logística. ¿Cómo vive este movimiento comercial en su negocio o localidad?",
-    "tags": [
-      "ecuador",
-      "comercio",
-      "economía",
-      "ventas",
-      "logistica"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de-story.jpg",
-    "id": "2026-12-17-ventas-nacionales-en-ecuador-crecen-12-8-y-dinamizan-la-logistica-comercial-de",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-17T13:32:31.184Z",
-    "updatedAt": "2026-12-17T16:24:56.853Z",
-    "postId": "1540779625777323_122113812309564475",
-    "commentId": "122113812309564475_1643148607033425"
-  },
-  {
     "slug": "2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-farmasol-cerro-15-puntos-de-venta-en-cuenca-y-prepara-traslado-del-centro-onco/",
     "mode": "video",
@@ -1758,5 +1729,33 @@
     "createdAt": "2026-12-21T18:08:36.606Z",
     "updatedAt": "2026-12-21T18:09:33.743Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez/",
+    "mode": "photo",
+    "title": "Bomberos de Cuenca no enviará personal al litoral; prioriza Ponce Enríquez",
+    "caption": "🚒 Bomberos de Cuenca no enviará personal al litoral. Sixto Heras, primer jefe, confirmó que la prioridad es mantener la capacidad operativa en la provincia. 📍 La atención se centra en Camilo Ponce Enríquez y sectores cercanos. Esta decisión se tomó tras coordinaciones con la SNGR. ¿Qué opinas sobre la priorización de recursos locales frente a la ayuda externa?",
+    "tags": [
+      "cuenca",
+      "cuerpo de bomberos",
+      "sng",
+      "gestion de riesgos",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez-story.jpg",
+    "id": "2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T18:21:08.082Z",
+    "updatedAt": "2026-12-21T18:21:08.082Z"
   }
 ]
