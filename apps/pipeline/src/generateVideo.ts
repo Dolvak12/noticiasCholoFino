@@ -7,6 +7,10 @@ import YAML from 'yaml';
 import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
 import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from './media/visualResolver.js';
 import { generateNewsVideo } from './media/videoGenerator.js';
+import {
+  clipNarrationAtBoundary,
+  readLearnedMaxNarrationChars,
+} from './media/videoLearningSummary.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -173,14 +177,18 @@ async function main() {
     (p) => p !== primary && p !== secondary && p !== tertiary
   ).slice(0, 3);
 
-  console.log(`Generando video broadcast 9:16 para: ${fm.slug}`);
+  const learnedMaxChars = readLearnedMaxNarrationChars(REPO_ROOT, 560);
+  const learnedNarration = clipNarrationAtBoundary(narration, learnedMaxChars);
+  console.log(
+    `Generando video broadcast 9:16 para: ${fm.slug} (locución máx=${learnedMaxChars} chars, real=${learnedNarration.length})`
+  );
   const result = await generateNewsVideo({
     repoRoot: REPO_ROOT,
     webPublicDir: WEB_PUBLIC_DIR,
     slug: fm.slug,
     title: fm.title,
     hook: fm.summary,
-    narration: narration.slice(0, 560),
+    narration: learnedNarration,
     keyPoints,
     factBox: fm.factBox,
     categoryLabel,
