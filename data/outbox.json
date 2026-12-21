@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca/",
-    "mode": "photo",
-    "title": "CGA decomisa orquídeas silvestres en feria de El Arenal, Cuenca",
-    "caption": "🌿 Operativo en El Arenal: La CGA y la Policía Ambiental decomisaron orquídeas extraídas ilegalmente de su hábitat natural. 🚔 La intervención se realizó en la Feria Libre con apoyo del Ministerio del Ambiente para frenar la comercialización de flora silvestre. ⚖️ Las acciones se basan en el COIP y la Ordenanza de Biodiversidad para proteger el patrimonio natural de Cuenca. ¿Conocías las sanciones por comprar plantas silvestres sin procedencia legal?",
-    "tags": [
-      "cuenca",
-      "biodiversidad",
-      "cga",
-      "orquideas",
-      "el-arenal"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Alcaldía de Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca-story.jpg",
-    "id": "2026-12-17-cga-decomisa-orquideas-silvestres-en-feria-de-el-arenal-cuenca",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-17T02:10:48.921Z",
-    "updatedAt": "2026-12-17T14:28:12.982Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-cuenca-crece-la-demanda-de-productos-personalizados-para-fin-de-ano/",
     "mode": "photo",
@@ -1753,5 +1725,34 @@
     "postId": "1540779625777323_122115110853564475",
     "commentId": "122115110853564475_4086870018275429",
     "storyId": "1644820136854308"
+  },
+  {
+    "slug": "2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa/",
+    "mode": "video",
+    "title": "Cuenca: Medio de comunicación denuncia ataque digital tras informar sobre situación legal de la Alcaldía",
+    "caption": "🚨 Medios locales de Cuenca denuncian campaña de ataques digitales y perfiles falsos en redes sociales. 🚔 El hostigamiento ocurrió tras difundir información sobre la situación legal del alcalde. 💻 Gremios exigen garantías para el ejercicio periodístico. ¿Crees que estas prácticas afectan la libertad de expresión en la ciudad?",
+    "tags": [
+      "cuenca",
+      "periodismo",
+      "redes sociales",
+      "ecuador",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa-story.jpg",
+    "id": "2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T12:20:31.099Z",
+    "updatedAt": "2026-12-21T12:20:31.099Z"
   }
 ]
