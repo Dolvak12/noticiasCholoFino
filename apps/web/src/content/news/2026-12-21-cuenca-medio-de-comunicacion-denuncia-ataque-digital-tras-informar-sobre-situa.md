@@ -33,7 +33,10 @@ factBox:
 citizenImpact: La ciudadanía debe evaluar la veracidad de los contenidos en redes sociales y diferenciar el debate constructivo de las campañas de desinformación automatizadas que buscan polarizar la opinión pública en Cuenca.
 youtubeVideoId: 3K1VTUwyneA
 imageCredit: "Foto: Cristian Zamora (Wikipedia / Wikimedia Commons) · Fuente informativa: La Voz del Tomebamba (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/1060909509654965/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa.mp4
+videoPublished: true
+fbPostId: "1060909509654965"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa.mp3
 tags:
   - cuenca
