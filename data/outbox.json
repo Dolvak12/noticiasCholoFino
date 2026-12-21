@@ -1756,9 +1756,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal-story.jpg",
     "id": "2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-21T15:57:30.289Z",
-    "updatedAt": "2026-12-21T15:57:30.289Z"
+    "updatedAt": "2026-12-21T15:58:39.811Z",
+    "dispatchedAt": "2026-12-21T15:58:38.393Z",
+    "postId": "1540779625777323_122115200949564475",
+    "commentId": "122115200949564475_2025232915107840"
   }
 ]

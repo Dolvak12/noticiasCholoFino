@@ -33,6 +33,8 @@ factBox:
     value: Investigación preliminar en curso
 citizenImpact: El decomiso refuerza la seguridad dentro del penal y muestra la vigilancia activa de la Policía; la ciudadanía no necesita tomar acciones inmediatas, pero puede estar atenta a futuros comunicados de la autoridad penitenciaria.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115200949564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-21-carcel-de-turi-policia-decomisa-8-hojas-de-afeitar-celular-y-licor-artesanal.mp3
 tags:
   - cuenca
