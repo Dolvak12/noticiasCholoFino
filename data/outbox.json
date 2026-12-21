@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica/",
-    "mode": "photo",
-    "title": "Caso Jordán: asambleísta Milton Aguas analiza la coyuntura política",
-    "caption": "🏛️ El asambleísta Milton Aguas analizó los detalles del caso Jordán durante una entrevista transmitida para las provincias de Azuay y Cañar. 📻 El espacio abordó el rol de la fiscalización legislativa y la situación política actual del país. 💬 ¿Considera que los procesos de control político en la Asamblea generan resultados transparentes para la ciudadanía?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "asamblea nacional",
-      "ecuador"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "sourceName": "Radio Visión Cuenca (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica-story.jpg",
-    "id": "2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-17T12:56:28.904Z",
-    "updatedAt": "2026-12-18T01:18:21.234Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-asamblea-preve-aprobar-nueve-proyectos-de-ley-antes-de-la-vacancia-legislativa/",
     "mode": "photo",
@@ -1759,5 +1732,30 @@
     "createdAt": "2026-12-21T17:02:37.823Z",
     "updatedAt": "2026-12-21T17:04:44.143Z",
     "lastError": "fb-daily-cap-6/5"
+  },
+  {
+    "slug": "2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d/",
+    "mode": "photo",
+    "title": "Cuenca y Ecuador: Resumen de la jornada informativa según reporte de Telerama Digital",
+    "caption": "🚨 La actualidad de Cuenca y el país fue analizada en la reciente emisión de Telerama Digital. 🎙️ Hernán Samaniego y Andrea Jimbo presentaron los temas más relevantes de la jornada, incluyendo entrevistas y denuncias comunitarias. 🏛️ ¿Qué temas de la ciudad te gustaría que se profundicen en los próximos espacios informativos?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "telerama"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Telerama Digital (YouTube)",
+    "priorityScore": 20,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d-story.jpg",
+    "id": "2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T17:36:39.907Z",
+    "updatedAt": "2026-12-21T17:36:39.907Z"
   }
 ]

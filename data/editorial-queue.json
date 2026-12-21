@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T17:02:38.981Z",
+  "updatedAt": "2026-12-21T17:36:49.372Z",
   "items": [
     {
       "item": {
@@ -14,7 +14,7 @@
         "rawSummary": "Conductores reportan baches profundos en la autopista Cuenca-Azogues, en el sector del bypass hacia el distribuidor de Monay, agravados por las lluvias y el alto tráfico vehicular. Los huecos en la calzada, incluyendo el carril hacia el camposanto Santa Ana, provocan daños en vehículos, maniobras peligrosas sin direccionales y retrasos en la circulación. Se exige atención urgente para evitar siniestros de tránsito en la zona. Lugares: autopista Cuenca-Azogues, Monay, camposanto Santa Ana. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Telerama llega hasta la autopista Cuenca Azogues. [00:03] En este sector donde se adecuó un bypass para unir los carriles que vienen desde el control sur y que pueden integrarse hasta lo que es el distribuidor de Monay y es el paso elevado. [00:14] Una zona que por el uso, por la cantidad de vehículos y obviamente también por la falta de atención, tiene unos baches enormes, son huecos bastante profundos que ahora que ha estado lloviendo, pues se tapan de agua y pues no todos se fijan de la profundidad de estas deformaciones en la calzada y obviamente a más de uno le ha pasado factura el golpe en el vehículo, ¿no? [00:38] Y aparte, tenemos un altísimo tráfico que estoy viendo hacia atrás, pasándole a Max que tenemos filas largas de los vehículos que buscan integrarse hasta este punto y obviamente qué pasa con este tipo de baches, vienen a retrasar mucho más la marcha de los automotores. [00:54] Entonces, por ahí, uno, seguridad para obviamente los conductores y dos, para evitar pues mayores problemas en el tráfico. [01:02] Pero así como tenemos huecos en este punto, en el carril, por ejemplo, que nos lleva hacia el campo Santo Santanna, también tenemos varios baches que deben ser solucionados. [01:13] Esto para evitar accidentes, porque más de uno cuando va rápido lo que hace es cambiarse de carril sin direccionales, sin nada y obviamente eso puede generar algún tipo de inconveniente en la vía, algún siniestro de tránsito.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-21T17:02:38.284Z",
+      "queuedAt": "2026-12-21T17:36:48.608Z",
       "localScore": 8
     },
     {
@@ -26,12 +26,29 @@
         "defaultZone": "Azuay",
         "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
         "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-21T16:56:55.495Z",
+        "publishedAt": "2026-12-21T17:32:33.342Z",
         "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
       },
-      "queuedAt": "2026-12-21T17:02:38.698Z",
+      "queuedAt": "2026-12-21T17:36:49.187Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "primicias-carcel-turi",
+        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
+        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
+        "publishedAt": "2026-12-21T17:32:28.781Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Primicias · Cárcel de Turi",
+        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
+      },
+      "queuedAt": "2026-12-21T17:36:48.478Z",
       "localScore": 6
     },
     {
@@ -43,12 +60,12 @@
         "defaultZone": "Cuenca",
         "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
         "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
-        "publishedAt": "2026-12-21T16:56:50.968Z",
+        "publishedAt": "2026-12-21T17:32:28.781Z",
         "rawSummary": "Sucesos",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
       },
-      "queuedAt": "2026-12-21T17:02:38.824Z",
+      "queuedAt": "2026-12-21T17:36:49.294Z",
       "localScore": 6
     },
     {
@@ -60,29 +77,12 @@
         "defaultZone": "Cuenca",
         "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
         "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
-        "publishedAt": "2026-12-21T16:56:50.968Z",
+        "publishedAt": "2026-12-21T17:32:28.781Z",
         "rawSummary": "Sucesos",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
       },
-      "queuedAt": "2026-12-21T17:02:38.895Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
-        "publishedAt": "2026-12-21T16:56:50.968Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
-      },
-      "queuedAt": "2026-12-21T17:02:38.980Z",
+      "queuedAt": "2026-12-21T17:36:49.325Z",
       "localScore": 6
     },
     {
@@ -94,12 +94,12 @@
         "defaultZone": "Cuenca",
         "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
         "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-21T16:56:55.674Z",
+        "publishedAt": "2026-12-21T17:32:33.497Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
       },
-      "queuedAt": "2026-12-21T17:02:38.382Z",
+      "queuedAt": "2026-12-21T17:36:48.699Z",
       "localScore": 4
     },
     {
@@ -111,12 +111,12 @@
         "defaultZone": "Cuenca",
         "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
         "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-21T16:56:55.674Z",
+        "publishedAt": "2026-12-21T17:32:33.497Z",
         "rawSummary": "Reportajes de 24 Horas",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
       },
-      "queuedAt": "2026-12-21T17:02:38.478Z",
+      "queuedAt": "2026-12-21T17:36:48.795Z",
       "localScore": 4
     },
     {
@@ -128,29 +128,12 @@
         "defaultZone": "Cuenca",
         "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
         "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-21T16:56:55.674Z",
+        "publishedAt": "2026-12-21T17:32:33.497Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-21T17:02:38.573Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-21T16:56:55.496Z",
-        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
-      },
-      "queuedAt": "2026-12-21T17:02:38.605Z",
+      "queuedAt": "2026-12-21T17:36:48.904Z",
       "localScore": 4
     },
     {
@@ -162,29 +145,46 @@
         "defaultZone": "Azuay",
         "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-21T16:56:55.495Z",
+        "publishedAt": "2026-12-21T17:32:33.343Z",
         "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
       },
-      "queuedAt": "2026-12-21T17:02:38.773Z",
+      "queuedAt": "2026-12-21T17:36:49.003Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "extra-ponce-enriquez",
+        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Azuay",
+        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
+        "publishedAt": "2026-12-21T17:32:33.343Z",
+        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+      },
+      "queuedAt": "2026-12-21T17:36:49.098Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "extra-cuenca",
+        "sourceName": "Diario Extra · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "SNAI traslada a 160 presos, presuntos integrantes de Los Lobos, desde la cárcel de El Inca a Turi",
-        "link": "https://www.primicias.ec/seguridad/snai-traslada-grupo-presos-integrantes-lobos-carcel-inca-mes-138705/",
-        "publishedAt": "2026-12-21T16:56:50.968Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/04/6b13516c25d94.jpeg"
+        "title": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
+        "link": "https://www.extra.ec/noticia/ecuador/lluvias-provocan-crecida-desbordamiento-rios-cuenca-170597.html",
+        "publishedAt": "2026-12-21T17:32:31.882Z",
+        "rawSummary": "Lluvias provocan crecida y desbordamiento de ríos en Cuenca",
+        "publisherLabel": "Diario Extra · Cuenca",
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/11/6b1c796f06bbb.jpeg"
       },
-      "queuedAt": "2026-12-21T17:02:38.092Z",
+      "queuedAt": "2026-12-21T17:36:49.219Z",
       "localScore": 4
     },
     {
@@ -200,7 +200,7 @@
         "rawSummary": "El mejor regalo de Navidad: la gracia Ps. Fredy Morocho – Iglesia Calvary Chapel Cuenca En esta Navidad, el mejor regalo no se compra ni se gana, simplemente se recibe: la gracia de Dios. A través del pesebre, recordamos el inicio de una historia de amor y salvación que transformó a la humanidad. Para reflexionar sobre este mensaje, nos acompaña Fredy Morocho, pastor de la Iglesia Calvary Chapel Cuenca, quien nos invita a descubrir el verdadero significado de recibir un abrazo de gracia. #Navida",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-21T17:02:38.173Z",
+      "queuedAt": "2026-12-21T17:36:48.572Z",
       "localScore": 4
     }
   ]
