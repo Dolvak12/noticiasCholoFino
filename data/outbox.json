@@ -1755,9 +1755,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-story.jpg",
     "id": "2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-21T15:11:36.389Z",
-    "updatedAt": "2026-12-21T15:11:36.389Z"
+    "updatedAt": "2026-12-21T15:13:20.554Z",
+    "dispatchedAt": "2026-12-21T15:13:18.989Z",
+    "postId": "1540779625777323_122115185115564475",
+    "commentId": "122115185115564475_1857383265289814"
   }
 ]

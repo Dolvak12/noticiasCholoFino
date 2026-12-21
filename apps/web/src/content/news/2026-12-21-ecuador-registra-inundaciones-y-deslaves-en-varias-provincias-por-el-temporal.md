@@ -31,6 +31,8 @@ factBox:
 citizenImpact: La ciudadanía debe mantenerse alerta ante posibles cierres viales y riesgos de deslizamientos en zonas rurales y urbanas. Se recomienda verificar el estado de las rutas antes de viajar y colaborar con los centros de acopio oficiales para apoyar a los damnificados.
 youtubeVideoId: uQwJMVzTTYY
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115185115564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal.mp3
 tags:
   - ecuador
