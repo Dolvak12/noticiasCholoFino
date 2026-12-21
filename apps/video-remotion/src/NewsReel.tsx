@@ -106,6 +106,7 @@ const SceneLayer: React.FC<{
           target={parsedNumber.target}
           decimals={parsedNumber.decimals}
           prefix={parsedNumber.prefix}
+          suffix={parsedNumber.suffix}
           label={parsedNumber.label}
           progress={counterProgress}
           opacity={counterFade}
@@ -123,19 +124,30 @@ const SceneLayer: React.FC<{
   );
 };
 
+const UNIT_SUFFIX_RE = /^(%|K|M|B|km|h|d|g\/l|m|s)$/i;
+
 const BigNumberBlock: React.FC<{
   target: number;
   decimals: number;
   prefix: string;
+  suffix?: string;
   label: string;
   progress: number;
   opacity: number;
-}> = ({ target, decimals, prefix, label, progress, opacity }) => {
+}> = ({ target, decimals, prefix, suffix = '', label, progress, opacity }) => {
   const current = target * progress;
   const formatted =
     decimals > 0
       ? current.toFixed(decimals)
       : Math.round(current).toLocaleString('es-EC');
+  const trimmedSuffix = suffix.trim();
+  const isUnitSuffix = UNIT_SUFFIX_RE.test(trimmedSuffix);
+  const inlineSuffix = isUnitSuffix
+    ? /^(%|K|M|B)$/i.test(trimmedSuffix)
+      ? trimmedSuffix
+      : ` ${trimmedSuffix}`
+    : '';
+  const showLabel = Boolean(label) && label.trim().toLowerCase() !== trimmedSuffix.toLowerCase();
 
   return (
     <div
@@ -162,6 +174,7 @@ const BigNumberBlock: React.FC<{
       >
         {prefix ? `${prefix} ` : ''}
         {formatted}
+        {inlineSuffix}
       </div>
       <div
         style={{
@@ -172,7 +185,7 @@ const BigNumberBlock: React.FC<{
           marginBottom: 14,
         }}
       />
-      {label ? (
+      {showLabel ? (
         <div
           style={{
             fontSize: 38,
@@ -476,13 +489,16 @@ const WordCaptionsOverlay: React.FC<{
                 fontWeight: 900,
                 lineHeight: 1.16,
                 letterSpacing: '-0.015em',
-                color: isCurrent ? RED_WORD : '#FFFFFF',
+                backgroundColor: isCurrent ? '#FBBF24' : 'transparent',
+                color: isCurrent ? '#141210' : '#FFFFFF',
+                padding: isCurrent ? '2px 12px' : '2px 2px',
+                borderRadius: 10,
                 transform: isCurrent ? 'scale(1.04)' : 'scale(1)',
                 transformOrigin: 'left center',
                 display: 'inline-block',
                 maxWidth: '100%',
                 overflowWrap: 'break-word',
-                textShadow: '0 4px 16px rgba(0,0,0,0.9)',
+                textShadow: isCurrent ? 'none' : '0 4px 16px rgba(0,0,0,0.9)',
               }}
             >
               {w.word}

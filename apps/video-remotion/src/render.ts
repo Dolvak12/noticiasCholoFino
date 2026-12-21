@@ -128,21 +128,59 @@ export interface RenderNewsReelOptions {
   concurrency?: number;
 }
 
+/**
+ * Converts file:// URIs to filesystem paths so the local media server can serve
+ * them over 127.0.0.1 instead of hitting Chromium's file:// origin restrictions.
+ */
+export function normalizeLocalMediaPath(mediaPath?: string): string | undefined {
+  if (!mediaPath) return undefined;
+  const trimmed = mediaPath.trim();
+  if (!trimmed) return undefined;
+  if (/^file:\/\//i.test(trimmed)) {
+    try {
+      return fileURLToPath(trimmed);
+    } catch {
+      return trimmed;
+    }
+  }
+  return trimmed;
+}
+
+export function resolveLocalMediaCandidates(props: NewsReelProps): string[] {
+  const normalizedLogo = normalizeLocalMediaPath(props.logoPath);
+  const normalizedAudio = normalizeLocalMediaPath(props.audioPath);
+  const sceneImages = props.scenes.map((s) => normalizeLocalMediaPath(s.imagePath));
+  return [
+    ...sceneImages,
+    normalizedAudio,
+    normalizedLogo,
+  ].filter((p): p is string => Boolean(p));
+}
+
 export async function renderNewsReelWithRemotion(
   options: RenderNewsReelOptions
 ): Promise<{ outputPath: string; durationInFrames: number; renderMs: number }> {
   const started = Date.now();
-  const localPaths = [
-    ...options.props.scenes.map((s) => s.imagePath),
-    options.props.audioPath,
-  ];
+  const normalizedLogo = normalizeLocalMediaPath(options.props.logoPath);
+  const normalizedAudio = normalizeLocalMediaPath(options.props.audioPath) || options.props.audioPath;
+  const normalizedScenes = options.props.scenes.map((s) => ({
+    ...s,
+    imagePath: normalizeLocalMediaPath(s.imagePath) || s.imagePath,
+  }));
+  const localPaths = resolveLocalMediaCandidates({
+    ...options.props,
+    audioPath: normalizedAudio,
+    logoPath: normalizedLogo,
+    scenes: normalizedScenes,
+  });
   const mediaServer = await startLocalMediaServer(localPaths);
 
   try {
     const mappedProps: NewsReelProps = {
       ...options.props,
-      audioPath: mediaServer.urlMap.get(options.props.audioPath) || options.props.audioPath,
-      scenes: options.props.scenes.map((s) => ({
+      audioPath: mediaServer.urlMap.get(normalizedAudio) || normalizedAudio,
+      logoPath: normalizedLogo ? mediaServer.urlMap.get(normalizedLogo) || normalizedLogo : options.props.logoPath,
+      scenes: normalizedScenes.map((s) => ({
         ...s,
         imagePath: mediaServer.urlMap.get(s.imagePath) || s.imagePath,
       })),
