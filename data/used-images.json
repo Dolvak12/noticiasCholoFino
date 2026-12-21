@@ -2148,5 +2148,15 @@
     "key": "cuenca-bank:cuenca-20261217_152003",
     "usedAt": "2026-12-21T15:56:13.968Z",
     "dhash": "8e3e3e1c32baa6a7"
+  },
+  {
+    "key": "ai:2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo:primary-retry",
+    "usedAt": "2026-12-21T16:58:31.215Z",
+    "dhash": "767b6d6d790f0f27"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_145040",
+    "usedAt": "2026-12-21T16:58:31.215Z",
+    "dhash": "9bb6e23662f79d43"
   }
 ]

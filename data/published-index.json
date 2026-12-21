@@ -4376,5 +4376,23 @@
     "publishedAt": "2026-12-21T15:11:14.000Z",
     "firstPublishedAt": "2026-12-21T15:57:30.502Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "2df07cc2794118a9",
+    "sourceUrl": "https://www.youtube.com/watch?v=qx2E93tQhqQ&t=0s",
+    "slug": "2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo",
+    "normalizedTitle": "Cuenca: Denuncian que buses ignoran bahías de parada en la avenida 24 de Mayo",
+    "publishedAt": "2026-12-21T16:47:25+00:00",
+    "firstPublishedAt": "2026-12-21T16:59:50.410Z",
+    "summary": "Usuarios reportan que unidades de transporte público se detienen en media vía, obstaculizando el flujo vehicular en una de las arterias principales de la ciudad."
+  },
+  {
+    "urlHash": "bf5f54c3ccb6c974",
+    "sourceUrl": "https://eluniverso.com/politica/expedientes/caso-magnicidio-fv-el-23-de-diciembre-proximo-se-analizara-la-recusacion-de-jose-serrano-contra-el-juez-gandhy-cervantes-nota/",
+    "slug": "2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e",
+    "normalizedTitle": "Caso Villavicencio: audiencia de recusación contra juez Gandhy Cervantes será el 23 de diciembre",
+    "publishedAt": "2026-12-21T16:21:20.000Z",
+    "firstPublishedAt": "2026-12-21T17:02:37.847Z",
+    "summary": "La diligencia judicial que busca apartar al magistrado del caso por el asesinato de Fernando Villavicencio se realizará este miércoles, tras la demanda presentada por el exministro José Serrano."
   }
 ]

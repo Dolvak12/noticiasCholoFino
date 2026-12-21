@@ -1,62 +1,5 @@
 [
   {
-    "slug": "2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais/",
-    "mode": "photo",
-    "title": "Unsión TV emite su informativo matutino de Cuenca y el sur del país",
-    "caption": "📺 Unsión TV emite su informativo matutino de Cuenca. 📅 Hoy 17 de diciembre, la señal local cubre la actualidad de la región austral. 📍 Enfoque en la dinámica de la capital azuaya. ¿Qué tema local crees que debe priorizarse hoy en la agenda de Cuenca?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "unsion tv",
-      "noticias locales"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais-story.jpg",
-    "id": "2026-12-17-unsion-tv-emite-su-informativo-matutino-de-cuenca-y-el-sur-del-pais",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-17T11:49:08.279Z",
-    "updatedAt": "2026-12-17T20:05:27.500Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
-    "slug": "2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl/",
-    "mode": "photo",
-    "title": "Crecimiento inmobiliario en Cuenca: exigen límites a la expansión urbana sin planificación",
-    "caption": "🏗️ El crecimiento inmobiliario descontrolado en Cuenca genera alertas sobre el futuro del patrimonio y los servicios básicos en la ciudad. 🏙️ Sectores sociales exigen mayor planificación técnica al Municipio y límites claros al avance del cemento. ¿Cree que las construcciones actuales respetan la identidad de su barrio?",
-    "tags": [
-      "cuenca",
-      "municipio de cuenca",
-      "urbanismo",
-      "patrimonio",
-      "construccion"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "W Radio Cuenca",
-    "priorityScore": 14,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl-story.jpg",
-    "id": "2026-12-17-crecimiento-inmobiliario-en-cuenca-exigen-limites-a-la-expansion-urbana-sin-pl",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-17T11:51:34.974Z",
-    "updatedAt": "2026-12-17T13:59:45.074Z",
-    "postId": "1540779625777323_122113758465564475",
-    "commentId": "122113758465564475_2208848853083287",
-    "storyId": "1153099117719911"
-  },
-  {
     "slug": "2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-caso-jordan-asambleista-milton-aguas-analiza-la-coyuntura-politica/",
     "mode": "photo",
@@ -1764,5 +1707,55 @@
     "dispatchedAt": "2026-12-21T15:58:38.393Z",
     "postId": "1540779625777323_122115200949564475",
     "commentId": "122115200949564475_2025232915107840"
+  },
+  {
+    "slug": "2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo/",
+    "mode": "photo",
+    "title": "Cuenca: Denuncian que buses ignoran bahías de parada en la avenida 24 de Mayo",
+    "caption": "🚧 Denuncian que buses ignoran las bahías de parada en la avenida 24 de Mayo en Cuenca. Según el reporte ciudadano, una unidad se detuvo en media vía en cuatro ocasiones, obstaculizando el tráfico. 🚌 Se solicita a la EMOV EP incrementar los controles para garantizar el uso correcto de la infraestructura vial. ¿Has presenciado este tipo de maniobras en otras calles de la ciudad?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "transito"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo-story.jpg",
+    "id": "2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T16:59:50.409Z",
+    "updatedAt": "2026-12-21T16:59:50.409Z"
+  },
+  {
+    "slug": "2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e/",
+    "mode": "photo",
+    "title": "Caso Villavicencio: audiencia de recusación contra juez Gandhy Cervantes será el 23 de diciembre",
+    "caption": "🚨 El caso por el asesinato de Fernando Villavicencio enfrenta una nueva pausa judicial. Este 23 de diciembre se resolverá la recusación presentada por José Serrano contra el juez Gandhy Cervantes. ⚖️ La diligencia busca determinar si el magistrado debe apartarse del proceso por una supuesta enemistad derivada de operativos policiales pasados. ¿Consideras que este tipo de recursos legales afectan la celeridad de la justicia en el país?",
+    "tags": [
+      "ecuador",
+      "justicia",
+      "fernando villavicencio"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e-story.jpg",
+    "id": "2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-21T17:02:37.823Z",
+    "updatedAt": "2026-12-21T17:02:37.823Z"
   }
 ]
