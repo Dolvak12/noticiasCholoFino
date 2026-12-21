@@ -32,6 +32,8 @@ factBox:
     value: Preparativos finales en barrios
 citizenImpact: La ciudadanía debe tomar en cuenta los desplazamientos previstos en la avenida 10 de Agosto, Loja, 12 de Abril y el redondel de los Corazones durante el paso de las delegaciones este 24 de diciembre.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115110853564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2.mp3
 tags:
   - cuenca

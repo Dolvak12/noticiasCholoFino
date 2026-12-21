@@ -1663,11 +1663,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada-story.jpg",
     "id": "2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-20T21:31:58.774Z",
-    "updatedAt": "2026-12-20T21:37:13.454Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-21T11:19:57.856Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
@@ -1690,11 +1690,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce-story.jpg",
     "id": "2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-20T21:36:19.621Z",
-    "updatedAt": "2026-12-21T03:21:50.180Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-21T11:19:57.856Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
@@ -1717,11 +1717,11 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-story.jpg",
     "storyImageUrl": "https://cholofino.com/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-story.jpg",
     "id": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-20T23:25:58.194Z",
-    "updatedAt": "2026-12-20T23:26:44.805Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-21T11:19:57.855Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
@@ -1745,9 +1745,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-story.jpg",
     "id": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-21T11:01:22.593Z",
-    "updatedAt": "2026-12-21T11:01:22.593Z"
+    "updatedAt": "2026-12-21T11:19:57.854Z",
+    "dispatchedAt": "2026-12-21T11:16:52.031Z",
+    "postId": "1540779625777323_122115110853564475",
+    "commentId": "122115110853564475_4086870018275429",
+    "storyId": "1644820136854308"
   }
 ]
