@@ -1756,6 +1756,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-21T18:08:36.606Z",
-    "updatedAt": "2026-12-21T18:08:36.606Z"
+    "updatedAt": "2026-12-21T18:09:33.743Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
