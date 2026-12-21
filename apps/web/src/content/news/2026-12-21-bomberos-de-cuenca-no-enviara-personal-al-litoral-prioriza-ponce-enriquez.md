@@ -33,6 +33,8 @@ factBox:
 citizenImpact: La ciudadanía de Cuenca y Azuay debe mantener sus protocolos de prevención activos, ya que los recursos de rescate del Cuerpo de Bomberos de Cuenca estarán concentrados en la provincia. No se espera afectación en la atención de emergencias locales, pero se recomienda reportar cualquier incidente de inmediato a través de los canales oficiales.
 youtubeVideoId: NhA5HDgA3XA
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115233703564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez.mp3
 tags:
   - cuenca

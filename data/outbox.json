@@ -1753,9 +1753,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez-story.jpg",
     "id": "2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-21T18:21:08.082Z",
-    "updatedAt": "2026-12-21T18:21:08.082Z"
+    "updatedAt": "2026-12-21T18:22:24.824Z",
+    "dispatchedAt": "2026-12-21T18:22:23.035Z",
+    "postId": "1540779625777323_122115233703564475",
+    "commentId": "122115233703564475_1147395158161527"
   }
 ]
