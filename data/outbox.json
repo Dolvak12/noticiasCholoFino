@@ -1444,11 +1444,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b-story.jpg",
     "id": "2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-21T13:39:34.593Z",
-    "updatedAt": "2026-12-21T18:37:51.375Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-21T21:52:38.432Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica",
