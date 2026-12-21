@@ -4204,5 +4204,23 @@
     "publishedAt": "2026-12-20T21:45:12+00:00",
     "firstPublishedAt": "2026-12-20T23:25:58.195Z",
     "summary": "El espacio radial conmemora más de dos décadas de transmisión continua con invitados especiales, música en vivo y poesía."
+  },
+  {
+    "urlHash": "cfe86a305cff9caa",
+    "sourceUrl": "https://elnuevotiempo.com/azuay-campeon-de-las-xvii-olimpiadas-deportivas-del-arbitraje-ecuatoriano/",
+    "slug": "2026-12-20-azuay-se-consagra-campeon-de-las-xvii-olimpiadas-del-arbitraje-ecuatoriano",
+    "normalizedTitle": "Azuay se consagra campeón de las XVII Olimpiadas del Arbitraje Ecuatoriano",
+    "publishedAt": "2026-12-20T13:21:02.000Z",
+    "firstPublishedAt": "2026-12-21T00:23:36.127Z",
+    "summary": "La delegación anfitriona acumuló 85 puntos y se quedó con el título general tras cinco días de competencias disputadas en Cuenca."
+  },
+  {
+    "urlHash": "a246b198fefc3d6a",
+    "sourceUrl": "https://caracol.com.co/2026/12/20/policia-de-cartagena-capturo-dos-hombres-por-presunto-por-ilegal-de-armas-de-fuego/",
+    "slug": "2026-12-19-policia-aprehende-a-adolescente-tras-persecucion-con-arma-de-fuego-en-cuenca",
+    "normalizedTitle": "Policía de Cartagena capturó dos hombres por presunto por ilegal de armas de fuego",
+    "publishedAt": "2026-12-20T04:34:00.000Z",
+    "firstPublishedAt": "2026-12-21T00:23:36.967Z",
+    "isUpdate": true
   }
 ]

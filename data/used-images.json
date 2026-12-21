@@ -2048,5 +2048,20 @@
     "key": "cuenca-bank:cuenca-20261217_150957",
     "usedAt": "2026-12-20T23:25:31.432Z",
     "dhash": "6c3c2c0c0c2c3cfc"
+  },
+  {
+    "key": "ai:2026-12-20-azuay-se-consagra-campeon-de-las-xvii-olimpiadas-del-arbitraje-ecuatoriano:primary-retry",
+    "usedAt": "2026-12-21T00:22:41.877Z",
+    "dhash": "31393b1909270f1b"
+  },
+  {
+    "key": "pixabay:646943",
+    "usedAt": "2026-12-21T00:22:41.877Z",
+    "dhash": "f6effedcdcc4d0d2"
+  },
+  {
+    "key": "pixabay:4167069",
+    "usedAt": "2026-12-21T00:22:41.877Z",
+    "dhash": "22f4c2ccac763a7d"
   }
 ]

@@ -1,208 +1,149 @@
 {
-  "updatedAt": "2026-12-20T22:06:47.976Z",
+  "updatedAt": "2026-12-21T00:23:37.688Z",
   "items": [
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-20T22:06:21.717Z",
-        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
-      },
-      "queuedAt": "2026-12-20T22:06:47.514Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Nuevo Día",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
-        "link": "https://www.primicias.ec/sucesos/presos-muertos-carcel-turi-cuenca-lunes-19-octubre-135452/",
-        "publishedAt": "2026-12-20T22:06:17.207Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/21/6ad928bb8356f.jpeg"
+        "title": "Casper Smart fue arrestado por un presunto delito de violencia doméstica",
+        "link": "https://www.elnuevodia.com/entretenimiento/farandula/notas/casper-smart-fue-arrestado-por-un-presunto-delito-de-violencia-domestica/",
+        "publishedAt": "2026-12-20T15:14:00.000Z",
+        "rawSummary": "El bailarín Casper Smart, quien tuvo un romance con la cantante y actriz Jennifer López fue arrestado en Los Ángeles por un presunto delito de violencia doméstica, reportó el sitio web de farándula ...",
+        "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-20T22:06:47.786Z",
-      "localScore": 6
+      "queuedAt": "2026-12-21T00:23:37.203Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Policía ofrece recompensa por dos reos que se fugaron de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/plan-recompensa-presos-reos-fuga-carcel-turi-bloque-seguridad-telefono-correo-134787/",
-        "publishedAt": "2026-12-20T22:06:17.207Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/13/6ace57dba347c.jpeg"
+        "title": "Huairasinchi Chery HIMLA 2026 reunió a 200 deportistas en una de las competencias de aventura más exigentes del país",
+        "link": "https://elnuevotiempo.com/huairasinchi-chery-himla-2026-reunio-a-200-deportistas-en-una-de-las-competencias-de-aventura-mas-exigentes-del-pais/",
+        "publishedAt": "2026-12-20T14:26:46.000Z",
+        "rawSummary": "Resistencia, estrategia y trabajo en equipo marcaron la edición número 22 del Huairasinchi Chery HIMLA 2026, una de las competencias […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-20T22:06:47.811Z",
-      "localScore": 6
+      "queuedAt": "2026-12-21T00:23:37.282Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Estas son las identidades de los dos presos fugados de la cárcel de Turi, en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/fuga-presos-carcel-turi-cuenca-robo-narcotrafico-policia-azuay-133585/",
-        "publishedAt": "2026-12-20T22:06:17.207Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/09/28/6aba7bd0ec0cd.jpeg"
+        "title": "Lluvias fuertes y tormentas hasta Navidad: Inamhi emite nueva advertencia meteorológica para Ecuador",
+        "link": "https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-tormentas-hasta-navidad-inamhi-emite-nueva-advertencia-meteorologica-para-ecuador-nota/",
+        "publishedAt": "2026-12-20T14:06:00.000Z",
+        "rawSummary": "El Inamhi emitió la tarde de este domingo una alerta en la que prevé lluvias fuertes y tormentas ocasionales desde la tarde del lunes 21.",
+        "publisherLabel": "El Universo"
       },
-      "queuedAt": "2026-12-20T22:06:47.889Z",
-      "localScore": 6
+      "queuedAt": "2026-12-21T00:23:37.103Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "Diario y Radio Universidad de Chile",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Granadas, más de 300 cartuchos, armas y cuchillos decomisados en la cárcel de Turi en Cuenca",
-        "link": "https://www.primicias.ec/sucesos/carcel-turi-cuenca-granadas-cartuchos-armas-cuchillos-control-policia-114950/",
-        "publishedAt": "2026-12-20T22:06:17.207Z",
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/01/29/697bc163dc4d4.jpeg"
+        "title": "\"La situación es gravísima\": Ministro de Minería advierte poco avance en Los Bronces y convoca a mesa de expertos",
+        "link": "https://radio.uchile.cl/2026/12/20/la-situacion-es-gravisima-ministro-de-mineria-advierte-poco-avance-en-los-bronces-y-convoca-a-mesa-de-expertos/",
+        "publishedAt": "2026-12-20T11:24:00.000Z",
+        "rawSummary": "El ministro de Minería calificó la situación como gravísima y convocó una mesa de expertos, mientras diputados ingresaron una denuncia penal y Greenpeace exigió revocar el permiso.",
+        "publisherLabel": "Diario y Radio Universidad de Chile"
       },
-      "queuedAt": "2026-12-20T22:06:47.975Z",
-      "localScore": 6
+      "queuedAt": "2026-12-21T00:23:37.386Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "El Espectador on MSN",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-20T22:06:21.875Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
+        "title": "Impuesto a la riqueza: por qué es la manzana de la discordia de la reforma tributaria",
+        "link": "https://www.msn.com/es-co/dinero/noticias/impuesto-a-la-riqueza-por-qu%C3%A9-es-la-manzana-de-la-discordia-de-la-reforma-tributaria/ar-AA2jZywZ",
+        "publishedAt": "2026-12-20T11:00:00.000Z",
+        "rawSummary": "Según el Observatorio Fiscal de la Javeriana, sin el impuesto al patrimonio el 10 % de los declarantes con más ingresos terminaría pagando menos que hoy.",
+        "publisherLabel": "El Espectador on MSN"
       },
-      "queuedAt": "2026-12-20T22:06:47.381Z",
-      "localScore": 4
+      "queuedAt": "2026-12-21T00:23:36.274Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "Metro Ecuador on MSN",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-20T22:06:21.875Z",
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
+        "title": "Lluvias en Ecuador: estas son las zonas con precipitaciones previstas hasta la madrugada del 21 de diciembre",
+        "link": "https://www.msn.com/es-xl/noticias/otras/lluvias-en-ecuador-estas-son-las-zonas-con-precipitaciones-previstas-hasta-la-madrugada-del-21-de-diciembre/ar-AA2jZVej",
+        "publishedAt": "2026-12-20T10:56:38.000Z",
+        "rawSummary": "El Inamhi prevé lluvias leves y moderadas en Ecuador entre la noche del 20 y la madrugada del 21 de diciembre. Revisa las localidades y los horario ...",
+        "publisherLabel": "Metro Ecuador on MSN"
       },
-      "queuedAt": "2026-12-20T22:06:47.405Z",
-      "localScore": 4
+      "queuedAt": "2026-12-21T00:23:37.408Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
-        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-20T22:06:21.875Z",
-        "rawSummary": "Noticias",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
+        "defaultZone": "Quito",
+        "title": "Fenómeno de El Niño golpea al turismo en Ecuador y provoca 50% de cancelaciones para feriado de fin de año",
+        "link": "https://www.elcomercio.com/actualidad/negocios/fenomeno-de-el-nino-golpea-al-turismo-en-ecuador-y-provoca-50-de-cancelaciones-para-feriado-de-fin-de-ano/",
+        "publishedAt": "2026-12-20T22:00:00.000Z",
+        "rawSummary": "Las lluvias afectan las reservas para Navidad y fin de año en Ecuador. Los gremios turísticos advierten pérdidas económicas.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-20T22:06:47.489Z",
-      "localScore": 4
+      "queuedAt": "2026-12-21T00:23:37.004Z",
+      "localScore": 0
     },
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-20T22:06:21.717Z",
-        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
+        "defaultZone": "Quito",
+        "title": "Clases no presenciales este lunes 21 de diciembre en cinco provincias de Ecuador por lluvias",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/clases-no-presenciales-este-lunes-21-diciembre-cinco-provincias/",
+        "publishedAt": "2026-12-20T21:21:31.000Z",
+        "rawSummary": "El Ministerio de Educación informó sobre las clases para este 21 de diciembre en cinco provincias de Ecuador afectadas por las lluvias.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-20T22:06:47.594Z",
-      "localScore": 4
+      "queuedAt": "2026-12-21T00:23:37.075Z",
+      "localScore": 0
     },
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-20T22:06:21.717Z",
-        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+        "sourceId": "ministerio-gobierno",
+        "sourceName": "Ministerio de Gobierno",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Ecuador",
+        "title": "Gobierno Nacional despliega equipos de los Centros Violeta para apoyar a familias en alojamientos de San Vicente",
+        "link": "https://www.ministeriodegobierno.gob.ec/gobierno-nacional-despliega-equipos-de-los-centros-violeta-para-apoyar-a-familias-en-alojamientos-de-san-vicente/",
+        "publishedAt": "2026-12-20T14:22:27.000Z",
+        "rawSummary": "(009) El Gobierno Nacional, a través del Ministerio de Gobierno y su Servicio de Protección Integral (SPI), brinda acompañamiento psicosocial a 376 personas, de 122 familias, que permanecen en los dos alojamientos temporales habilitados en San Vicente. Entre ellas hay 140 menores de edad, 23 adultos mayores, 25 personas con discapacidad y 4 mujeres embarazadas. La atención está a cargo… Read more →",
+        "publisherLabel": "Ministerio de Gobierno"
       },
-      "queuedAt": "2026-12-20T22:06:47.680Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "SNAI traslada a 160 presos, presuntos integrantes de Los Lobos, desde la cárcel de El Inca a Turi",
-        "link": "https://www.primicias.ec/seguridad/snai-traslada-grupo-presos-integrantes-lobos-carcel-inca-mes-138705/",
-        "publishedAt": "2026-12-20T22:06:17.207Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/04/6b13516c25d94.jpeg"
-      },
-      "queuedAt": "2026-12-20T22:06:47.286Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "𝐃𝐞𝐬𝐜𝐮𝐛𝐫𝐢𝐞𝐧𝐝𝐨 𝐂𝐮𝐞𝐧𝐜𝐚",
-        "link": "https://www.youtube.com/watch?v=geWnR_8Hc74",
-        "publishedAt": "2026-12-20T21:45:12+00:00",
-        "rawSummary": "\"𝐃𝐞𝐬𝐜𝐮𝐛𝐫𝐢𝐞𝐧𝐝𝐨 𝐂𝐮𝐞𝐧𝐜𝐚, 𝟐𝟕 𝐚ñ𝐨𝐬 𝐣𝐮𝐧𝐭𝐨 𝐚 𝐭í\" El especial de aniversario del programa radial, que se tramite por La Voz del Tomebamba, Nuestros invitados 𝐒𝐚𝐧𝐭𝐡𝐢𝐚𝐠𝐨 𝐈𝐥𝐥𝐞𝐬𝐚𝐜𝐚𝐬-𝐄𝐥 𝐇𝐨𝐦𝐛𝐫𝐞 𝐕𝐨𝐳 y 𝐄𝐭𝐞𝐫𝐧𝐚𝐦𝐞𝐧𝐭𝐞 𝐃ú𝐨, música en vivo y poesía. Celebra con nosotros los 27 años junto al mejor público del mundo.",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
-      },
-      "queuedAt": "2026-12-20T22:06:47.194Z",
-      "localScore": 4
+      "queuedAt": "2026-12-21T00:23:37.688Z",
+      "localScore": 0
     }
   ]
 }
