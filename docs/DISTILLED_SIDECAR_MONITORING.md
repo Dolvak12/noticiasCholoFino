@@ -14,7 +14,7 @@ Arquitectura ligera de **cero navegadores pesados** (sin Chrome/Puppeteer) y **c
 ## Activación en Oracle Cloud VPS (cuando haya acceso SSH por datos móviles)
 
 ```bash
-ssh -i "$env:USERPROFILE\.ssh\cholofino_oracle_ed25519" ubuntu@129.80.107.89
+ssh -i "$env:USERPROFILE\.ssh\cholofino_oracle_ed25519" ubuntu@IP_DEL_SERVIDOR
 cd /opt/cholofino && git pull --ff-only origin main
 docker compose -f docker-compose.worker.yml up -d
 docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Image}}"

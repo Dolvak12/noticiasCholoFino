@@ -250,7 +250,7 @@ Otros scripts disponibles en `package.json`: `pipeline:cards`, `pipeline:sponsor
 
 ### C. Bloqueos activos y pendientes reales
 - **Bloqueo externo 1 — GitHub Actions Billing Lock:** GitHub muestra `"The job was not started because your account is locked due to a billing issue."` Mientras siga bloqueado, `ci.yml` falla en los PRs (Vercel Preview sí pasa en verde) y el respaldo Nivel 2 (`auto-publish.yml`, `reel-ingest.yml`) no se ejecuta.
-- **Bloqueo externo 2 — Oracle Cloud VPS (`129.80.107.89:22`):** SSH dio *timeout* en dos intentos seguidos tras la última publicación del worker (`3e299c4`, 21:21 ECT). Falta revisar el estado de la VM y reglas de red/puerto 22 en Oracle Cloud Console y ejecutar `git pull && docker compose -f docker-compose.n8n.yml up -d --build cholofino-worker`.
+- **Bloqueo externo 2 — Oracle Cloud VPS (`IP_DEL_SERVIDOR:22`):** SSH dio *timeout* en dos intentos seguidos tras la última publicación del worker (`3e299c4`, 21:21 ECT). Falta revisar el estado de la VM y reglas de red/puerto 22 en Oracle Cloud Console y ejecutar `git pull && docker compose -f docker-compose.n8n.yml up -d --build cholofino-worker`.
 - **Pendientes Fase 1:** completar **T2** (cuarentena persistente en Upstash Redis / Vercel KV + workflow `publish-approved.yml` conectado al botón *Aprobar* de Telegram) y cargar `FB_APP_SECRET` en Vercel Production.
 - **Pendiente de Meta:** permiso `pages_manage_engagement` para que el primer comentario de Facebook no devuelva error `403`.
 - **Pendientes Fase 2 y Fase 3 (Plan 70 → 80):**
