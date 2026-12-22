@@ -28,6 +28,7 @@ import {
   isStrictVideoOnlyCrimeStory,
 } from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
+import { aprobadasPorPublicar, claveRevision, decisionDe, estaRetenida, textoAprobado } from './editorial/revisionHumana.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
 import {
@@ -309,10 +310,13 @@ async function main() {
     console.log(`[YouTube Inbox] ${youtubePool.length} bloques de noticiero listos para investigar y redactar.`);
   }
   const queuedPool = loadEditorialQueue(REPO_ROOT);
+  const aprobadas = aprobadasPorPublicar(REPO_ROOT);
+  if (aprobadas.length > 0) console.log(`[Revisión Humana] ${aprobadas.length} notas aprobadas entran a esta vuelta.`);
   const mergedPool = [
-    ...youtubePool,
+    ...aprobadas,
+    ...youtubePool.filter((y) => !aprobadas.some((a) => a.link === y.link)),
     ...mergeFreshAndQueuedItems(rawPool, queuedPool).filter(
-      (it) => !youtubePool.some((y) => y.link === it.link)
+      (it) => !youtubePool.some((y) => y.link === it.link) && !aprobadas.some((a) => a.link === it.link)
     ),
   ];
   const consumedYoutubeLinks = new Set<string>();
@@ -413,6 +417,13 @@ async function main() {
       console.log(
         `[Filtro Anti-Publicidad] Omitida (score=${advertorialCheck.score}): ${raw.title}`
       );
+      continue;
+    }
+
+    // Retenida y sin aprobar: no se vuelve a gastar IA en ella.
+    const clave = claveRevision(raw, raw.title);
+    if (estaRetenida(REPO_ROOT, clave) && decisionDe(REPO_ROOT, clave) !== 'aprobada') {
+      markYoutubeConsumed();
       continue;
     }
 
@@ -522,7 +533,8 @@ async function main() {
       }
 
       // 3. Redacción periodística propia y validada con Zod
-      let rewritten = await paraphraseArticle(raw, llm, enrichment);
+      const revisado = textoAprobado(REPO_ROOT, clave);
+      let rewritten = revisado ?? (await paraphraseArticle(raw, llm, enrichment));
       const qualitySources = [
         { name: raw.sourceName, url: raw.link },
         ...(enrichment.additionalSources || []).map((s) => ({ name: s.name, url: s.url })),
@@ -543,6 +555,7 @@ async function main() {
         });
       let qualityReport = scoreDraft(rewritten);
       if (
+        !revisado &&
         llm.name !== 'extractive' &&
         (qualityReport.indicators.factualSeparation.score < 10 ||
           qualityReport.indicators.sourceAttribution.score < 10 ||

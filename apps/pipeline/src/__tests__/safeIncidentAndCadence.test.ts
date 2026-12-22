@@ -163,6 +163,18 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
 
       process.env.MAX_DAILY_ARTICLES = '8';
       writeFileSync(resolve(tmpRoot, 'data/published-index.json'), JSON.stringify(sevenToday), 'utf-8');
+      // Sin permiso explícito un suceso espera revisión; con ALLOW_AUTO_CRIME_PUBLISH=true entra al tope diario.
+      const esperaRevision = await enforcePipelinePublicationPolicy({
+        repoRoot: tmpRoot,
+        slug: `${todayEc}-asalto-feria-libre-0`,
+        title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
+        summary: 'Uniformados desplegaron operativo.',
+        sourceName: 'Policía Nacional',
+        dryRun: true,
+      });
+      assert.equal(esperaRevision.reason, 'crime_review_required');
+
+      process.env.ALLOW_AUTO_CRIME_PUBLISH = 'true';
       const allowedEighth = await enforcePipelinePublicationPolicy({
         repoRoot: tmpRoot,
         slug: `${todayEc}-asalto-feria-libre`,

@@ -8,7 +8,7 @@ import {
   type PublishedIndexLike,
   type PublicationPolicyResult,
 } from '@cholofino/shared';
-import { sendToQuarantine } from '../ai/guard.js';
+import { claveRevision, decisionDe, estaRetenida, retener } from './revisionHumana.js';
 
 /**
  * Loads `data/published-index.json` entries for shared daily rate-limit checks.
@@ -24,11 +24,26 @@ export function loadPublishedIndexEntries(repoRoot: string): PublishedIndexLike[
   }
 }
 
+/** Lo que la persona necesita leer para decidir: puntos clave, cuerpo y secciones. */
+function textoPlano(rewritten: unknown): string {
+  const r = (rewritten ?? {}) as {
+    keyPoints?: string[];
+    bodyParagraphs?: string[];
+    sections?: Array<{ heading: string; paragraphs: string[] }>;
+  };
+  return [
+    ...(r.keyPoints ?? []).map((k) => `• ${k}`),
+    ...(r.bodyParagraphs ?? []),
+    ...(r.sections ?? []).flatMap((x) => [x.heading, ...x.paragraphs]),
+  ].join('\n\n');
+}
+
 async function notifyCrimeReviewOnTelegram(
-  slug: string,
+  clave: string,
   title: string,
   sourceName: string,
-  summary: string
+  summary: string,
+  texto: string
 ): Promise<void> {
   const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID?.trim();
@@ -38,8 +53,9 @@ async function notifyCrimeReviewOnTelegram(
     `[Revisión obligatoria · Sucesos/Policía]\n\n` +
     `${title}\n\n` +
     `Fuente: ${sourceName}\n` +
-    `Resumen: ${summary.slice(0, 260)}\n` +
-    `Archivo retenido en quarantine/${slug}.json`;
+    `Resumen: ${summary.slice(0, 260)}\n\n` +
+    `${texto.slice(0, 3000)}\n\n` +
+    `Si la apruebas, este mismo texto sale en la siguiente vuelta.`;
 
   try {
     await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
@@ -52,8 +68,8 @@ async function notifyCrimeReviewOnTelegram(
         reply_markup: {
           inline_keyboard: [
             [
-              { text: '✅ Aprobar', callback_data: `approve:${slug.slice(0, 50)}` },
-              { text: '❌ Descartar', callback_data: `reject:${slug.slice(0, 50)}` },
+              { text: '✅ Aprobar', callback_data: `approve:${clave}` },
+              { text: '❌ Descartar', callback_data: `reject:${clave}` },
             ],
           ],
         },
@@ -130,32 +146,28 @@ export async function enforcePipelinePublicationPolicy(input: {
     }
   }
 
+  const clave = claveRevision(input.rawPayload, input.slug);
   const policy = evaluatePublicationPolicy({
     title: input.title,
     summary: input.summary,
     indexEntries: effectiveEntries,
     maxDailyArticles: effectiveMaxDaily,
-    allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH !== 'false',
+    // Sucesos: solo salen con aprobación de una persona. Publicarlos solos exige pedirlo de forma explícita.
+    allowAutoCrimePublish:
+      process.env.ALLOW_AUTO_CRIME_PUBLISH === 'true' || decisionDe(input.repoRoot, clave) === 'aprobada',
     forceDailyLimit: Boolean(input.dryRun) || process.env.FORCE_DAILY_LIMIT === 'true',
     now: input.now,
   });
 
-  if (!policy.allowed && policy.reason === 'crime_review_required' && !input.dryRun) {
-    const qPath = sendToQuarantine(
-      input.repoRoot,
-      input.slug,
-      'Requiere aprobación humana (sucesos/policía)',
-      {
-        raw: input.rawPayload,
-        rewritten: input.rewrittenPayload,
-      }
-    );
-    console.warn(`[Revisión Humana] ${input.slug} retenida en cuarentena: ${qPath}`);
+  if (!policy.allowed && policy.reason === 'crime_review_required' && !input.dryRun && !estaRetenida(input.repoRoot, clave)) {
+    const qPath = retener(input.repoRoot, clave, input.rawPayload, input.rewrittenPayload);
+    console.warn(`[Revisión Humana] ${input.slug} retenida: ${qPath}`);
     await notifyCrimeReviewOnTelegram(
-      input.slug,
+      clave,
       input.title,
       input.sourceName,
-      input.summary || ''
+      input.summary || '',
+      textoPlano(input.rewrittenPayload)
     );
   }
 

@@ -179,6 +179,45 @@ ${input.userText.trim() || '(Envió un archivo adjunto sin texto)'}${input.hasAt
   return `Hola, gracias por escribir a Cholofino Noticias. Puedes revisar las notas actualizadas de Cuenca y el Azuay en ${base}/cuenca-hoy/ o contarnos qué reporte ciudadano o consulta de pauta necesitas.`;
 }
 
+/** Guarda la decisión en data/aprobaciones.json; el worker la lee en su siguiente vuelta. */
+async function guardarDecision(clave: string, decision: 'aprobada' | 'descartada'): Promise<string> {
+  const token = (process.env.GITHUB_TOKEN || '').trim();
+  const repo = (process.env.GITHUB_REPO || 'Dolvak12/noticiasCholoFino').trim();
+  if (!token) return 'No se guardó: falta GITHUB_TOKEN en Vercel.';
+  const url = `https://api.github.com/repos/${repo}/contents/data/aprobaciones.json`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    'User-Agent': 'CholofinoTelegram/1.0',
+    Accept: 'application/vnd.github+json',
+  };
+  // El segundo intento cubre dos botones tocados a la vez (GitHub responde 409 si el archivo cambió).
+  for (let intento = 0; intento < 2; intento++) {
+    try {
+      const actual = await fetch(`${url}?ref=main`, { headers, signal: AbortSignal.timeout(5000) });
+      if (!actual.ok && actual.status !== 404) break;
+      const previo = actual.ok ? ((await actual.json()) as { sha: string; content: string }) : undefined;
+      const lista = previo ? JSON.parse(Buffer.from(previo.content, 'base64').toString('utf-8')) : {};
+      lista[clave] = { decision, fecha: new Date().toISOString() };
+      const put = await fetch(url, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          message: `chore(editorial): nota ${decision} ${clave} [skip ci]`,
+          content: Buffer.from(`${JSON.stringify(lista, null, 2)}\n`).toString('base64'),
+          sha: previo?.sha,
+          branch: 'main',
+        }),
+      });
+      if (put.ok) return decision === 'aprobada' ? 'Aprobada. Sale en la siguiente vuelta del worker.' : 'Descartada. No se publicará.';
+      if (put.status !== 409) break;
+    } catch {
+      break;
+    }
+  }
+  return 'No se pudo guardar la decisión. Vuelve a tocar el botón.';
+}
+
 async function moderateCitizenReportInSupabase(
   reportIdOrPrefix: string,
   decision: 'approved' | 'rejected'
@@ -326,10 +365,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         reportMatch[1].toLowerCase() === 'approve_report' ? 'approved' : 'rejected'
       );
       ackText = modRes.message;
-    } else if (match?.[1] === 'approve') {
-      ackText = `Nota marcada como APROBADA (${match[2]}). Puedes publicarla revisando apps/pipeline/quarantine/${match[2]}*.json.`;
-    } else if (match?.[1] === 'reject') {
-      ackText = `Nota DESCARTADA (${match[2]}). Permanece fuera de publicación.`;
+    } else if (match) {
+      ackText = await guardarDecision(match[2], match[1].toLowerCase() === 'approve' ? 'aprobada' : 'descartada');
     }
 
     await fetch(`https://api.telegram.org/bot${botToken}/answerCallbackQuery`, {
