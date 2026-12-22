@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-22T19:22:19.703Z",
+  "updatedAt": "2026-12-22T20:47:04.076Z",
   "hechosDuros": [
     {
-      "hora": "2026-12-22T19:19:18.038Z",
+      "hora": "2026-12-22T20:42:50.341Z",
       "titulo": "Incendio destruyó tres talleres y un inmueble en el sector de Mollobamba, en Cuenca",
       "fuente": "W Radio Cuenca (API)",
-      "resultado": "Error al redactar (ZodError)"
+      "resultado": "Error al redactar (ZodError: imageCredit)"
     }
   ],
   "items": [
@@ -23,7 +23,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/gaopal-incendio.jpg"
       },
-      "queuedAt": "2026-12-22T19:22:07.301Z",
+      "queuedAt": "2026-12-22T20:46:44.480Z",
       "localScore": 6
     },
     {
@@ -39,8 +39,25 @@
         "rawSummary": "Ciudadanos alertan sobre el grave deterioro de los juegos infantiles en el parque San Marino, ubicado en el sector Jardines del Machángara. Las estructuras presentan tubos metálicos expuestos e inestabilidad, lo que pone en riesgo de accidentes a los niños. El espacio fue inaugurado en noviembre de 2019 y los vecinos solicitan a la EMA una intervención urgente para su mantenimiento. Lugares: parque San Marino, calle Londres, Jardines del Machángara, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Juegos infantiles rotos, tubos metálicos que sobresalen y estructuras inestables. [00:06] Estas son las condiciones que denuncian los ciudadanos en el parque San Marino, ubicado en la calle Londres en el sector de Jardines del Machángara, al norte de Cuenca. [00:15] La preocupación radica en que los niños, mientras juegan, podrían sufrir golpes, caídas, raspaduras e incluso cortes debido a los tubos metálicos expuestos. [00:40] Recordemos que este parque fue inaugurado en noviembre de 2019, con una inversión municipal de más de 435,000 dólares. [00:49] A 7 años de su inauguración, los juegos infantiles requieren trabajos de mantenimiento y reparación. [00:55] Es importante que los niños cuenten con espacios de recreación y buenas condiciones donde puedan jugar y divertirse con seguridad. [01:02] Ante esta situación, los ciudadanos solicitan a la EMA una intervención oportuna antes de que se produzca un accidente.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T19:22:08.573Z",
+      "queuedAt": "2026-12-22T20:46:59.416Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "MUNICIPIO DE CUENCA RECHAZA EL VANDALISMO CONTRA EL PUENTE ROTO Y REAFIRMA SU COMPROMISO CON LA PROTECCIÓN DEL PATRIMONIO",
+        "link": "https://www.cuenca.gob.ec/content/municipio-de-cuenca-rechaza-el-vandalismo-contra-el-puente-roto-y-reafirma-su-compromiso",
+        "publishedAt": "2026-12-22T19:33:04.000Z",
+        "rawSummary": "MUNICIPIO DE CUENCA RECHAZA EL VANDALISMO CONTRA EL PUENTE ROTO Y REAFIRMA SU COMPROMISO CON LA PROTECCIÓN DEL PATRIMONIO rpublicas Mar, 22/12/2026 - 14:33 Si Siempre primera No",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/IrUZZrDo.jpg"
+      },
+      "queuedAt": "2026-12-22T20:46:58.909Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -56,7 +73,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/gBeubWr1.jpg"
       },
-      "queuedAt": "2026-12-22T19:22:14.898Z",
+      "queuedAt": "2026-12-22T20:46:59.101Z",
       "localScore": 4
     },
     {
@@ -72,7 +89,7 @@
         "rawSummary": "Representantes de los comerciantes de juegos pirotécnicos en Cuenca se pronunciaron en contra de las campañas que buscan prohibir la venta de estos productos. Argumentan que su actividad es una tradición autorizada por las Fuerzas Armadas y que genera sustento para cerca de 2,500 familias en la ciudad. Los vendedores sostienen que los productos cuentan con regulación y que las críticas sobre el impacto en personas con discapacidad o adultos mayores son generalizaciones. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] por el ataque, el ataque constante que tenemos por redes sociales, en radio, que quieren prohibir, que la pirotecnia es mala, que que causa diferentes problemas a qué, a las personas. [00:12] No es así. [00:13] No, pues, no es, porque generalizan, ellos generalizan diciendo que todos los adultos mayores sufren por el ruido y no es así, porque cuando nos compran, ¿quién nos compra a nosotros? [00:23] La persona mayor con su nieto. [00:26] Y él dice, ¿qué dice él, el adulto mayor? [00:28] Mira, ese es bonito porque hace luces. [00:30] Yo cuando era joven, eso compró mi papá. [00:32] Ahora, no solamente son los adultos mayores, son personas con discapacidad. [00:36] Sí, pero también nos generalicemos, no son todas las personas con discapacidad que no les gustan los juegos pirotécnicos, también hay que les gustan. [00:43] Hay comunidades, el hijo de ella sufre este autismo, pero sí le gusta la pirotecnia, ¿por qué generalizamos? [00:51] Que nos quieren prohibir que nosotros vendamos en parques. [00:56] ¿Quién les prohíbe? [00:57] Ahorita, no, mandó un manifiesto, no me acuerdo cuál es de un comunicado, no me acuerdo, pero ay, me olvidé, pero ¿qué pasa? [01:06] Nos quieren prohibir la venta en los parques y cuando viene la venta. [01:10] ¿Les han prohibido en algún momento? [01:11] Ah, no, ahorita, ahorita está se está debatiendo. [01:14] Ya, ahora, ¿en qué les perjudica a ustedes? [01:16] Porque ustedes dicen vender, ¿qué? [01:18] Específicamente. [01:19] Ya, nosotros vendemos todos los juegos pirotécnicos que son autorizados por ¿quién? [01:22] Por las Fuerzas Armadas. [01:24] Todos los juegos pirotécnicos que son examinados por las Fuerzas Armadas, nosotros estamos autorizados. [01:30] Es que no, pues, es algo tradicional, quieren eliminar lo que es algo tradicional aquí en la ciudad de Cuenca. [01:38] La tradición no tiene nada que ver con los derechos. [01:40] Es que así mismo como ellos tienen derechos y los derechos de nosotros, no solamente de nosotros como vendedores, claro, ahorita estamos hablando como vendedores, ¿y el que consume? [01:49] Ellos no pueden reclamar porque están trabajando, pero el día que es la venta, ellos se acercan a comprar. [01:54] Si no, si no hubiera compra, nosotros para qué nos dedicamos a juegos, a vender juegos pirotécnicos. [02:00] Hablan de la vulneración al derecho al trabajo, ¿en qué les han vulnerado a ustedes? [02:03] Es que ahorita lo que están queriendo, ahorita lo que están queriendo es eh que nos afecta, claro que nos va a afectar porque no vamos a tener para poder sustentar a nuestra familia, todo lo q",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T19:22:06.014Z",
+      "queuedAt": "2026-12-22T20:46:41.926Z",
       "localScore": 4
     },
     {
@@ -88,24 +105,41 @@
         "rawSummary": "Ante las quejas por el ruido de la pirotecnia, los comerciantes sugirieron que quienes no toleran estos productos deben evitar los lugares donde se utilizan o buscar alternativas personales para no exponerse. Insistieron en que la venta es una actividad económica legítima y que no se debe prohibir una tradición por la molestia de un sector de la población. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [03:22] Evitarlo.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T19:22:06.400Z",
+      "queuedAt": "2026-12-22T20:46:43.091Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "centrosur-cuenca",
-        "sourceName": "Empresa Eléctrica Centrosur",
-        "sourceType": "official",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Donald Trump convocó a Daniel Noboa y otros presidentes a una cena del Escudo de las Américas el 29 de diciembre",
+        "link": "https://eluniverso.com/politica/ejecutivo/donald-trump-convoco-a-daniel-noboa-y-otros-presidentes-a-una-cena-del-escudo-de-las-americas-el-29-de-diciembre-nota/",
+        "publishedAt": "2026-12-22T19:58:37.000Z",
+        "rawSummary": "El Escudo de las Américas fue presentado el 7 de marzo de 2026, durante una cumbre realizada en Doral, Florida.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/xTw5LzoNS5VjNkHyc1sp8Q_lDXk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/CWUB5ALJO5DZVBOSF3Y5ELQ7TU.jpg"
+      },
+      "queuedAt": "2026-12-22T20:47:03.708Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "telerama-yt",
+        "sourceName": "Telerama Digital (YouTube)",
+        "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Gobierno Nacional a través de Centrosur moderniza el alumbrado público de Honorato Vásquez",
-        "link": "https://www.centrosur.gob.ec/gobierno-nacional-a-traves-de-centrosur-moderniza-el-alumbrado-publico-de-honorato-vasquez/",
-        "publishedAt": "2026-12-22T17:26:51.000Z",
-        "rawSummary": "Cañar, Ecuador. – La obra representó una inversión de USD 22.268,97, financiada por el Gobierno Nacional, a través de Centrosur, y contempló el reemplazo de 55 luminarias tradicionales de vapor de sodio por modernas luminarias con tecnología LED de 150 vatios, instaladas en las principales calles de la parroquia. Esta intervención beneficia directamente a 1.200... La entrada Gobierno Nacional a través de Centrosur moderniza el alumbrado público de Honorato Vásquez se publicó primero en Centrosur .",
-        "publisherLabel": "Empresa Eléctrica Centrosur"
+        "title": "Hoy preparamos: Postre para noche buena",
+        "link": "https://www.youtube.com/watch?v=yrpgCJyCI40",
+        "publishedAt": "2026-12-22T19:57:10+00:00",
+        "rawSummary": "INGREDIENTES: PARA LA BASE - 250galletas tipo maría - 100 gramos de mantequilla sin sal derretida PARA EL MOUSSE DE CHOCOLATE BLANCO - 300 gramos de leche entera - 3 yemas de huevo - 60 gramos de azúcar granulada - 25 gramos de fécula de maíz - 200 gramos de chocolate blanco - 300 gramos de queso mascarpone PARA LA CONFITURA DE FRUTOS ROJOS - 400 gramos de mix de frutos rojos (fresas, frambuesas, arándanos y ciruelas) - 120 gramos de azúcar granulada blanca - 1 cucharada de gelatina de fresa",
+        "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-22T19:22:15.300Z",
-      "localScore": 4
+      "queuedAt": "2026-12-22T20:46:41.527Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -114,46 +148,13 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Definen el plan de seguridad para el Gran Pase del Niño Viajero en Cuenca",
-        "link": "https://elnuevotiempo.com/definen-el-plan-de-seguridad-para-el-gran-pase-del-nino-viajero-en-cuenca/",
-        "publishedAt": "2026-12-22T16:48:07.000Z",
-        "rawSummary": "El Plan Operativo y de Seguridad para el Gran Pase del Niño Viajero 2026 programado para el próximo jueves 24 […]",
+        "title": "¿Cómo cuidar nuestra salud bucal durante las festividades de diciembre?",
+        "link": "https://elnuevotiempo.com/como-cuidar-nuestra-salud-bucal-durante-las-festividades-de-diciembre/",
+        "publishedAt": "2026-12-22T19:14:57.000Z",
+        "rawSummary": "Diciembre es una de las épocas del año en las que cambian las rutinas familiares. Las reuniones, cenas, viajes y […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-22T19:22:07.094Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Concurso: ¿cómo celebrar la fiesta de Navidad? La mejor respuesta se gana un microondas.",
-        "link": "https://www.youtube.com/watch?v=tp-K7YfoNYQ",
-        "publishedAt": "2026-12-22T13:50:16+00:00",
-        "rawSummary": "Concurso: ¿cómo celebrar la fiesta de Navidad? La mejor respuesta se gana un microondas. Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Ecuavisa: Un incendio consumió un inmueble y tres talleres en ... — Ecuador Un incendio consumió un inmueble y tres talleres en Mollobamba, Cuenca Según informó el ECU 911, el fuego afectó a un inmueble de estructura metálica y madera, además de un galpón donde funcionaban un taller de aceites, una carpintería y un taller de a (https://www.ecuavisa.com/ecuador/incendio-consumio-inmueble-tres-talleres-mollobamba-cuenca-20261222-0010.html) - Diario El Mercurio (Cuenca): Cuenca, entre la incertidumbre y el desprestigio, según ... — El proceso contra Cristian Zamora pone a prueba la imagen institucional de Cuenca y la confianza en sus autoridades. (https://elmercurio.com.ec/cuenca/2026/12/22/imagen-cuenca-exautoridades-zamora/)",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
-      },
-      "queuedAt": "2026-12-22T19:21:54.175Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Acción Social Municipal mantiene activa la campaña de donaciones ante los efectos del fenómeno de El Niño",
-        "link": "https://www.cuenca.gob.ec/content/accion-social-municipal-mantiene-activa-la-campana-de-donaciones-ante-los-efectos-del",
-        "publishedAt": "2026-12-22T19:10:36.000Z",
-        "rawSummary": "Acción Social Municipal mantiene activa la campaña de donaciones ante los efectos del fenómeno de El Niño rpublicas Mar, 22/12/2026 - 14:10 Si Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/_BwIU3uV.jpg"
-      },
-      "queuedAt": "2026-12-22T19:22:05.120Z",
+      "queuedAt": "2026-12-22T20:47:03.899Z",
       "localScore": 2
     },
     {
@@ -169,24 +170,7 @@
         "rawSummary": "FAMPROJECT, empresa ecuatoriana especializada en la comercialización y distribución de equipamiento, reactivos y tecnología para laboratorios clínicos, inaugura sus nuevas […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-22T19:22:19.703Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Excesos de diciembre aumentan las consultas por problemas digestivos",
-        "link": "https://unsion.tv/noticias/excesos-de-diciembre-aumentan-las-consultas-por-problemas-digestivos/",
-        "publishedAt": "2026-12-22T19:05:41.000Z",
-        "rawSummary": "Los excesos en la comida y los cambios de hábitos propios de diciembre pasan factura al sistema digestivo y elevan las consultas de gastroenterología. Acidez, reflujo e hinchazón abdominal están entre las molestias habituales en esta temporada. Un especialista explica cuándo estos síntomas dejan de ser pasajeros, cómo prevenirlos y por qué el estrés también puede afectar la digestión. Liliana Llanes conversó con él y nos cuenta.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/kcUwxNLZbPw/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-22T19:22:05.573Z",
+      "queuedAt": "2026-12-22T20:47:04.076Z",
       "localScore": 2
     },
     {
@@ -202,8 +186,25 @@
         "rawSummary": "Dos sujetos a bordo de una motocicleta interceptaron a un ciudadano que cargaba combustible en una gasolinera de la parroquia La Unión. Bajo amenazas, los delincuentes despojaron a la víctima de sus pertenencias y huyeron del lugar. El incidente fue captado por las cámaras de seguridad de la estación de servicio. Lugares: parroquia La Unión. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Un hombre que se encontraba cargando combustible en una gasolinera fue víctima de un asalto. [00:04] El sujeto, que se movilizaba en una motocicleta, fue abordado por dos individuos que llegaron en otra moto. [00:09] Uno de los delincuentes descendió del vehículo y, bajo amenazas, le arrebató sus pertenencias. [00:14] Tras cometer el robo, los asaltantes huyeron rápidamente del lugar. [00:18] El hecho quedó registrado por las cámaras de seguridad de la estación de servicio.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-22T19:21:53.574Z",
+      "queuedAt": "2026-12-22T20:46:41.182Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Deslizamiento de tierra cierra la vía Briceño-Canoa en San Vicente por las lluvias",
+        "link": "https://eluniverso.com/comunidad/ecuador/san-vicente-cerrada-la-via-briceno-canoa-por-deslizamiento-nota/",
+        "publishedAt": "2026-12-22T19:33:37.000Z",
+        "rawSummary": "El ECU911 coordinó la atención con la Policía Nacional y Gestión de Riesgos, mientras recomendó a los conductores utilizar rutas alternas.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/OiN3kP7QJftj2qNhTL04SjUixnw=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JQSGJJGNSZASVGZCFWFKI6VKLI.jpeg"
+      },
+      "queuedAt": "2026-12-22T20:46:58.789Z",
+      "localScore": 0
     }
   ]
 }

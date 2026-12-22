@@ -1,37 +1,5 @@
 [
   {
-    "slug": "2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida/",
-    "mode": "video",
-    "title": "Cuenca: Tala preventiva de eucaliptos en calle El Sauce por riesgo de caída",
-    "caption": "🚧 Tala preventiva en la calle El Sauce, Cuenca. Gestión de Riesgos y EMAC retiraron eucaliptos de 20 metros por riesgo de caída ante las lluvias de El Niño. 🌧️ Se plantarán 10 árboles nativos por cada uno retirado. ¿Conoces algún árbol en tu barrio que esté en riesgo de caer?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "nino-viajero",
-      "emac ep",
-      "gestion de riesgos"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Telerama Digital (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida-story.jpg",
-    "id": "2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-18T15:05:11.206Z",
-    "updatedAt": "2026-12-18T15:24:34.523Z",
-    "postId": "2313017345925122",
-    "videoUrl": "https://www.facebook.com/reel/2313017345925122/",
-    "commentId": "2313017345925122_1789636445851338"
-  },
-  {
     "slug": "2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion/",
     "mode": "photo",
@@ -1753,5 +1721,31 @@
     "attempts": 0,
     "createdAt": "2026-12-22T19:21:52.942Z",
     "updatedAt": "2026-12-22T19:21:52.942Z"
+  },
+  {
+    "slug": "2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti/",
+    "mode": "photo",
+    "title": "Cuenca: excesos en cenas navideñas disparan las consultas por problemas digestivos",
+    "caption": "🚨 ¡Cuidado con los excesos! Las consultas por problemas digestivos aumentan en Cuenca debido a las cenas de diciembre. 🍽️ El gastroenterólogo José Guzmán recomienda masticar 30 veces cada bocado y evitar comer todo en una sola sentada. 🩺 ¿Has sentido molestias estomacales tras las reuniones de esta semana?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "salud",
+      "navidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti-story.jpg",
+    "id": "2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T20:46:39.688Z",
+    "updatedAt": "2026-12-22T20:46:39.688Z"
   }
 ]
