@@ -8,8 +8,11 @@ import {
   extractScrapeAtlasEntries,
   resolveFetchTimeoutMs,
   SCRAPEATLAS_CUENCA_SOURCES,
+  selectScrapeAtlasSweepSources,
+  type ScrapeAtlasSource,
   type ScrapeAtlasStateFile,
 } from '../ingest/scrapeAtlasRadar.js';
+import { distillBreakingSignal } from '../ingest/signalDistiller.js';
 
 const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 const RUN_TS = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/run.ts'), 'utf8');
@@ -69,6 +72,12 @@ test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl
     assert.equal(fbEntries.length, 1);
     assert.equal(fbEntries[0].link, 'https://www.facebook.com/cronicacuenca/posts/1001');
 
+    const tiktokTestSource: ScrapeAtlasSource = {
+      id: 'test-tt-cronicacuenca',
+      platform: 'tiktok',
+      sourceName: '@cronica_cuenca_ (Test)',
+      handle: 'cronica_cuenca_',
+    };
     const ttEntries = extractScrapeAtlasEntries(
       {
         data: {
@@ -81,7 +90,7 @@ test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl
           ],
         },
       },
-      SCRAPEATLAS_CUENCA_SOURCES[1]
+      tiktokTestSource
     );
     assert.equal(ttEntries.length, 1);
     assert.equal(ttEntries[0].link, 'https://www.tiktok.com/@cronica_cuenca_/video/7451234567890');
@@ -96,7 +105,7 @@ test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl
         const headers = new Headers(init?.headers);
         callsSeen.push({ url, apiKey: headers.get('x-api-key') });
 
-        if (url.includes('/v1/facebook/profile/posts') && url.includes('cronicacuenca')) {
+        if (url.includes('cronicacuenca')) {
           return jsonResponse({
             data: {
               posts: [
@@ -124,27 +133,28 @@ test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl
           });
         }
 
-        if (url.includes('/v1/tiktok/profile/videos')) {
+        if (url.includes('troncallive')) {
           return jsonResponse({
-            videos: [
-              {
-                id: '99887766',
-                description:
-                  'Aprehendido tras operativo por robo con arma de fuego en el Parque Calderón, Cuenca.',
-                shareUrl: 'https://www.tiktok.com/@cronica_cuenca_/video/99887766',
-                createTime: freshUnixSec,
-                cover: 'https://p16-sign.tiktokcdn.com/fake-cover.jpg',
-              },
-              {
-                id: '11223344',
-                description: 'Feliz martes a todos, buenos días con café y buena música.',
-                createTime: freshUnixSec,
-              },
-            ],
+            data: {
+              posts: [
+                {
+                  message:
+                    'Crónica roja en La Troncal, Cañar: con 5 impactos de bala acabaron con la vida de un ciudadano.',
+                  url: 'https://www.facebook.com/troncallive/posts/99887766',
+                  createdAt: freshUnixSec,
+                  imageUrl: 'https://scontent.fbcdn.net/fake-crime-photo.jpg',
+                },
+                {
+                  message: 'Feliz martes a todos, buenos días con café y buena música.',
+                  url: 'https://www.facebook.com/troncallive/posts/11223344',
+                  createdAt: freshUnixSec,
+                },
+              ],
+            },
           });
         }
 
-        return jsonResponse({ posts: [] });
+        return jsonResponse({ data: { posts: [] } });
       },
     });
 
@@ -153,7 +163,11 @@ test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl
     assert.equal(items.length, 2);
     assert.ok(items.every((it) => it.imageUrl === undefined), 'No debe arrastrar imágenes de redes');
     assert.ok(items.some((it) => it.link.includes('cronicacuenca/posts/2001')));
-    assert.ok(items.some((it) => it.link.includes('tiktok.com/@cronica_cuenca_/video/99887766')));
+    assert.ok(items.some((it) => it.link.includes('troncallive/posts/99887766')));
+    assert.equal(
+      items.find((it) => it.link.includes('troncallive/posts/99887766'))?.defaultZone,
+      'Azuay'
+    );
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
@@ -374,11 +388,11 @@ test('PR #176: canary-first ejecuta fuente 1 primero y paraleliza las restantes 
         const url = String(input);
         inFlight += 1;
         maxInFlight = Math.max(maxInFlight, inFlight);
-        const tag = url.includes('cronicacuenca') && url.includes('facebook')
+        const tag = url.includes('cronicacuenca')
           ? 'canary'
-          : url.includes('tiktok')
-            ? 'tt'
-            : 'fb2';
+          : url.includes('Azuay24')
+            ? 'azuay24'
+            : 'rotating';
         order.push(`start:${tag}`);
         await new Promise((r) => setTimeout(r, tag === 'canary' ? 5 : 25));
         inFlight -= 1;
@@ -389,6 +403,104 @@ test('PR #176: canary-first ejecuta fuente 1 primero y paraleliza las restantes 
     assert.deepEqual(items, []);
     assert.equal(order[0], 'start:canary');
     assert.equal(maxInFlight, 2, 'Las 2 fuentes restantes deben ejecutarse en paralelo tras el canary');
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #177: Opción A rota 1 crédito entre 4 páginas de Azuay/Cañar sin pasar de 3 llamadas/barrido ni 12/día', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-rot-'));
+  const startMs = Date.parse('2026-12-22T15:00:00.000Z'); // 10:00 EC
+  const seenPerSweep: string[][] = [];
+  let currentSweep: string[] = [];
+
+  try {
+    for (let i = 0; i < 4; i += 1) {
+      currentSweep = [];
+      await discoverScrapeAtlasNews(tempRoot, {
+        apiKey: 'sa_test_key',
+        nowMs: startMs + i * 50 * 60 * 1000,
+        dailyMaxCalls: 12,
+        fetchFn: async (input) => {
+          currentSweep.push(decodeURIComponent(String(input)));
+          return jsonResponse({ data: { posts: [] } });
+        },
+      });
+      seenPerSweep.push(currentSweep);
+    }
+
+    assert.equal(seenPerSweep.length, 4);
+    assert.ok(seenPerSweep.every((sweep) => sweep.length === 3), 'Cada barrido debe usar exactamente 3 créditos');
+    assert.ok(seenPerSweep[0].some((u) => u.includes('troncallive')));
+    assert.ok(seenPerSweep[1].some((u) => u.includes('LavozdelAustro')));
+    assert.ok(seenPerSweep[2].some((u) => u.includes('RedInformativaCuenca')));
+    assert.ok(seenPerSweep[3].some((u) => u.includes('azoguesunido')));
+
+    const statePath = join(tempRoot, 'apps/pipeline/out/cache/scrapeatlas-state.json');
+    const state = JSON.parse(readFileSync(statePath, 'utf-8')) as ScrapeAtlasStateFile;
+    assert.equal(state.callsToday, 12);
+    assert.equal(state.rotationCursor, 0);
+
+    const preview = selectScrapeAtlasSweepSources(SCRAPEATLAS_CUENCA_SOURCES, 2);
+    assert.equal(preview.selected.length, 3);
+    assert.equal(preview.selected[2].id, 'scrapeatlas-fb-redinformativacuenca');
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #177: Cañar P0 de violencia pasa distillBreakingSignal y crimeFocusOnly bloquea ruido/servicios no violentos', async () => {
+  const nowMs = Date.parse('2026-12-22T15:00:00.000Z');
+  const freshIso = '2026-12-22T14:30:00.000Z';
+
+  const canarViolence = distillBreakingSignal({
+    title: 'Crónica roja en La Troncal, Cañar: hombre recibe 5 impactos de bala frente a farmacia',
+    summary: 'La Policía Nacional acordonó el sitio tras una muerte violenta registrada este mediodía en La Troncal.',
+    link: 'https://www.facebook.com/troncallive/posts/5001',
+    publishedAt: freshIso,
+    origin: 'rsshub-social',
+    nowMs,
+  });
+  assert.equal(canarViolence.accepted, true);
+  assert.equal(canarViolence.tier, 'P0_CRIME_EMERGENCY');
+
+  const canarNonCrime = distillBreakingSignal({
+    title: 'Corte de agua programado en Azogues y Biblián este viernes por mantenimiento',
+    summary: 'EMAPAL informó sobre la suspensión del servicio en varios sectores del cantón Azogues.',
+    link: 'https://www.facebook.com/azoguesunido/posts/5002',
+    publishedAt: freshIso,
+    origin: 'rsshub-social',
+    nowMs,
+  });
+  assert.equal(canarNonCrime.accepted, false, 'Fuera de Azuay solo deben entrar emergencias/violencia P0 de Cañar');
+
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-crime-'));
+  try {
+    const items = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs,
+      sources: [SCRAPEATLAS_CUENCA_SOURCES[0]],
+      fetchFn: async () =>
+        jsonResponse({
+          data: {
+            posts: [
+              {
+                text: 'Corte de luz programado por Centrosur en sectores del centro de Cuenca hoy.',
+                url: 'https://www.facebook.com/cronicacuenca/posts/noncrime',
+                createdAt: freshIso,
+              },
+              {
+                text: 'Ataque armado en el sector Monay en Cuenca deja un cuerpo sin vida; Dinased investiga.',
+                url: 'https://www.facebook.com/cronicacuenca/posts/crime-p0',
+                createdAt: freshIso,
+              },
+            ],
+          },
+        }),
+    });
+    assert.equal(items.length, 1);
+    assert.equal(items[0].link, 'https://www.facebook.com/cronicacuenca/posts/crime-p0');
+    assert.equal(items[0].imageUrl, undefined);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }

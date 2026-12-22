@@ -13,28 +13,90 @@ export interface ScrapeAtlasSource {
   sourceName: string;
   url?: string;
   handle?: string;
+  slot?: 'core' | 'rotating';
+  crimeFocusOnly?: boolean;
+  defaultZone?: 'Cuenca' | 'Azuay';
 }
 
+/**
+ * Opción A — mismo presupuesto de 3 llamadas/barrido (12/día):
+ * - 2 fijas (core): CrónicaCuenca + Azuay 24/7
+ * - 1 rotativa por barrido: Troncal Live (Cañar) -> El Azuayo (Austro) -> Red Informativa Cuenca -> Azogues Unido (Cañar)
+ * Todas enfocadas en crónica roja y emergencias graves (P0_CRIME_EMERGENCY) sin copiar imágenes de terceros.
+ */
 export const SCRAPEATLAS_CUENCA_SOURCES: ScrapeAtlasSource[] = [
   {
     id: 'scrapeatlas-fb-cronicacuenca',
     platform: 'facebook',
     sourceName: 'CrónicaCuenca (ScrapeAtlas)',
     url: 'https://www.facebook.com/cronicacuenca',
-  },
-  {
-    id: 'scrapeatlas-tt-cronicacuenca',
-    platform: 'tiktok',
-    sourceName: '@cronica_cuenca_ (ScrapeAtlas)',
-    handle: 'cronica_cuenca_',
+    slot: 'core',
+    crimeFocusOnly: true,
+    defaultZone: 'Cuenca',
   },
   {
     id: 'scrapeatlas-fb-azuay24',
     platform: 'facebook',
     sourceName: 'Azuay 24/7 (ScrapeAtlas)',
     url: 'https://www.facebook.com/Azuay24',
+    slot: 'core',
+    crimeFocusOnly: true,
+    defaultZone: 'Cuenca',
+  },
+  {
+    id: 'scrapeatlas-fb-troncallive',
+    platform: 'facebook',
+    sourceName: 'Troncal Live · Cañar (ScrapeAtlas)',
+    url: 'https://www.facebook.com/troncallive',
+    slot: 'rotating',
+    crimeFocusOnly: true,
+    defaultZone: 'Azuay',
+  },
+  {
+    id: 'scrapeatlas-fb-lavozdelaustro',
+    platform: 'facebook',
+    sourceName: 'El Azuayo · Austro (ScrapeAtlas)',
+    url: 'https://www.facebook.com/LavozdelAustro',
+    slot: 'rotating',
+    crimeFocusOnly: true,
+    defaultZone: 'Azuay',
+  },
+  {
+    id: 'scrapeatlas-fb-redinformativacuenca',
+    platform: 'facebook',
+    sourceName: 'Red Informativa Cuenca (ScrapeAtlas)',
+    url: 'https://www.facebook.com/RedInformativaCuenca',
+    slot: 'rotating',
+    crimeFocusOnly: true,
+    defaultZone: 'Cuenca',
+  },
+  {
+    id: 'scrapeatlas-fb-azoguesunido',
+    platform: 'facebook',
+    sourceName: 'Azogues Unido · Cañar (ScrapeAtlas)',
+    url: 'https://www.facebook.com/azoguesunido',
+    slot: 'rotating',
+    crimeFocusOnly: true,
+    defaultZone: 'Azuay',
   },
 ];
+
+export function selectScrapeAtlasSweepSources(
+  sources: ScrapeAtlasSource[],
+  rotationCursor: number
+): { selected: ScrapeAtlasSource[]; nextCursor: number; usedRotating: boolean } {
+  const core = sources.filter((s) => s.slot !== 'rotating');
+  const rotating = sources.filter((s) => s.slot === 'rotating');
+  if (rotating.length === 0) {
+    return { selected: core, nextCursor: 0, usedRotating: false };
+  }
+  const safeIdx = ((Math.floor(rotationCursor) % rotating.length) + rotating.length) % rotating.length;
+  return {
+    selected: [...core, rotating[safeIdx]],
+    nextCursor: (safeIdx + 1) % rotating.length,
+    usedRotating: true,
+  };
+}
 
 export interface ScrapeAtlasRawEntry {
   title: string;
@@ -48,6 +110,7 @@ export interface ScrapeAtlasStateFile {
   callsToday: number;
   cooldownUntilMs: number;
   lastFetchedAtMs: number;
+  rotationCursor?: number;
   lastStatus?: number;
   lastLatencyMs?: number;
   timeoutsToday?: number;
@@ -303,6 +366,7 @@ function loadState(statePath: string, todayEc: string): ScrapeAtlasStateFile {
     callsToday: 0,
     cooldownUntilMs: 0,
     lastFetchedAtMs: 0,
+    rotationCursor: 0,
     timeoutsToday: 0,
     lastItems: [],
   };
@@ -315,6 +379,10 @@ function loadState(statePath: string, todayEc: string): ScrapeAtlasStateFile {
       callsToday: sameDay && Number.isFinite(parsed.callsToday) ? Math.max(0, Math.floor(parsed.callsToday!)) : 0,
       cooldownUntilMs: Number.isFinite(parsed.cooldownUntilMs) ? parsed.cooldownUntilMs! : 0,
       lastFetchedAtMs: Number.isFinite(parsed.lastFetchedAtMs) ? parsed.lastFetchedAtMs! : 0,
+      rotationCursor:
+        typeof parsed.rotationCursor === 'number' && Number.isFinite(parsed.rotationCursor)
+          ? Math.max(0, Math.floor(parsed.rotationCursor))
+          : 0,
       lastStatus: typeof parsed.lastStatus === 'number' ? parsed.lastStatus : undefined,
       lastLatencyMs: typeof parsed.lastLatencyMs === 'number' ? parsed.lastLatencyMs : undefined,
       timeoutsToday: sameDay && Number.isFinite(parsed.timeoutsToday) ? Math.max(0, Math.floor(parsed.timeoutsToday!)) : 0,
@@ -514,7 +582,11 @@ export async function discoverScrapeAtlasNews(
   }
 
   const remainingBudget = Math.max(0, dailyMaxCalls - state.callsToday);
-  const candidates = sources
+  const { selected: sweepSources, nextCursor, usedRotating } = selectScrapeAtlasSweepSources(
+    sources,
+    state.rotationCursor ?? 0
+  );
+  const candidates = sweepSources
     .map((source) => ({ source, endpoint: buildSourceEndpoint(baseUrl, source) }))
     .filter((entry): entry is { source: ScrapeAtlasSource; endpoint: string } => Boolean(entry.endpoint));
   const batch = candidates.slice(0, remainingBudget);
@@ -524,6 +596,7 @@ export async function discoverScrapeAtlasNews(
       `[ScrapeAtlas] Tope diario limita lote a ${batch.length}/${candidates.length} fuentes (${state.callsToday}/${dailyMaxCalls}).`
     );
   }
+  const rotatingIncludedInBatch = usedRotating && batch.some((b) => b.source.slot === 'rotating');
 
   // Canary-first: valida la primera fuente antes de paralelizar el resto.
   const canaryResult = await fetchSourceWithSafeRetry(
@@ -579,6 +652,7 @@ export async function discoverScrapeAtlasNews(
         nowMs,
       });
       if (!distilled.accepted) continue;
+      if (res.source.crimeFocusOnly && distilled.tier !== 'P0_CRIME_EMERGENCY') continue;
 
       seen.add(key);
       scored.push({
@@ -588,7 +662,7 @@ export async function discoverScrapeAtlasNews(
           sourceName: res.source.sourceName,
           sourceType: isOfficialEcuadorDomain(entry.link) ? 'official' : 'verified-media',
           defaultCategory: 'actualidad',
-          defaultZone: 'Cuenca',
+          defaultZone: res.source.defaultZone ?? 'Cuenca',
           title: distilled.cleanTitle,
           link: entry.link,
           publishedAt: entry.publishedAt,
@@ -604,6 +678,8 @@ export async function discoverScrapeAtlasNews(
 
   if (quotaOrAuthBlocked) {
     state.cooldownUntilMs = nowMs + COOLDOWN_MS;
+  } else if (rotatingIncludedInBatch) {
+    state.rotationCursor = nextCursor;
   }
 
   const finalItems = scored

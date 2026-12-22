@@ -1,4 +1,5 @@
 import {
+  isAzuayCanarStrict,
   isBureaucraticBoilerplate,
   isForeignCuencaSpainStory,
   isForeignNonEcuadorStory,
@@ -49,7 +50,7 @@ const CUENCA_HYPERLOCAL_SPOT_RE =
   /\b(tomebamba|yanuncay|machangara|tarqui|molleturo|el cajas|cajas|turi|monay|ricaurte|banos|sayausi|quingeo|el valle|san joaquin|nulti|paccha|llacao|sinincay|sidcay|cumbe|santa ana|checa|chiquintad|chaucha|feria libre|el arenal|terminal terrestre|parque calderon|san blas|san sebastian|totoracocha|el vecino|bellavista|el batan|huayna capac|ordonez lasso|avenida espana|remigio crespo|solano|las americas|gran colombia|calle larga|gualaceo|paute|sigsig|giron|santa isabel|ponce enriquez|chordeleg|nabon|zona 6)\b/i;
 
 const P0_CRIME_EMERGENCY_RE =
-  /\b(sicariato|asesinat[oa]|asesinad[oa]|homicidio|femicidio|balacera|tiroteo|arma\s+de\s+fuego|armad[oa]s?|fallecid[oa]|muerte\s+violenta|secuestro|extorsion|vacuna[sd]?|linchamiento|justicia\s+por\s+mano\s+propia|allanamiento|dinased|carcel\s+de\s+turi|ponce\s+enriquez|incendio|rescate|deslizamiento|derrumbe|inundacion|accidente\s+de\s+transito|siniestro|atropell[oa]|choque|volcamiento|aprehend(?:id[oa]s?|io|ieron)|detenid[oa]s?|prision\s+preventiva|rob(?:o|os|ad[oa]s?|aron)|asalt(?:o|os|ad[oa]s?|aron)|abigeato)\b/i;
+  /\b(sicariato|asesinat[oa]|asesinad[oa]|homicidio|femicidio|balacera|tiroteo|ataque\s+armad[oa]|impactos?\s+de\s+bala|balead[oa]s?|acribillad[oa]s?|arma\s+de\s+fuego|arma\s+blanca|cortopunzante[s]?|armad[oa]s?|fallecid[oa]|muerte\s+violenta|cuerpo\s+sin\s+vida|hallad[oa]s?\s+sin\s+vida|sin\s+signos\s+vitales|cad[aá]ver(?:es)?|crimen(?:es)?|secuestro|extorsion|vacuna[sd]?|linchamiento|justicia\s+por\s+mano\s+propia|allanamiento|dinased|carcel\s+de\s+turi|ponce\s+enriquez|incendio|rescate|deslizamiento|derrumbe|inundacion|accidente\s+de\s+transito|siniestro|atropell[oa]|choque|volcamiento|aprehend(?:id[oa]s?|io|ieron)|detenid[oa]s?|prision\s+preventiva|rob(?:o|os|ad[oa]s?|aron)|asalt(?:o|os|ad[oa]s?|aron)|abigeato)\b/i;
 
 const P1_LOCAL_ALERT_SERVICE_RE =
   /\b(emov|etapa|centrosur|emac|corte\s+de\s+agua|corte\s+de\s+luz|suspension\s+de\s+agua|cierre\s+vial|via\s+molleturo|via\s+cuenca|ecu\s*911|bomberos|guardia\s+ciudadana|cacm[- ]?c|fiscalia|policia\s+nacional|operativo|alerta|lluvia[s]?|creciente|desvio|desvios|tranvia)\b/i;
@@ -193,8 +194,9 @@ export function distillBreakingSignal(input: DistilledSignalInput): DistilledSig
   const localScore = scoreCuencaAzuayRelevance(combined);
   const fromStrictCuencaSite =
     input.origin === 'changedetection' && isStrictCuencaHost(input.link);
+  const isCanarAustro = isAzuayCanarStrict(combined);
 
-  if (localScore < 2 && !fromStrictCuencaSite) {
+  if (localScore < 2 && !fromStrictCuencaSite && !isCanarAustro) {
     return {
       accepted: false,
       tier: 'DROP_NOISE',
@@ -212,6 +214,9 @@ export function distillBreakingSignal(input: DistilledSignalInput): DistilledSig
   } else if (fromStrictCuencaSite) {
     score += 30;
     reasons.push('dominio_institucional_cuenca');
+  } else if (isCanarAustro) {
+    score += 35;
+    reasons.push('territorio_canar_austro');
   }
 
   if (CUENCA_HYPERLOCAL_SPOT_RE.test(folded)) {
@@ -228,6 +233,22 @@ export function distillBreakingSignal(input: DistilledSignalInput): DistilledSig
     score += 25;
     tier = input.origin === 'changedetection' ? 'P2_SERVICE_OFFICIAL' : 'P1_LOCAL_ALERT';
     reasons.push('alerta_o_servicio_local');
+  }
+
+  if (
+    localScore < 2 &&
+    !fromStrictCuencaSite &&
+    isCanarAustro &&
+    tier !== 'P0_CRIME_EMERGENCY'
+  ) {
+    return {
+      accepted: false,
+      tier: 'DROP_NOISE',
+      score: 15,
+      reasons: ['canar_solo_p0_emergencia_violencia'],
+      cleanTitle,
+      cleanSummary,
+    };
   }
 
   if (ageMs <= 3 * 60 * 60 * 1000) {
