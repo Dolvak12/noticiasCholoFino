@@ -274,9 +274,14 @@ export function getVisionQaModels(): string[] {
   return list;
 }
 
+/** A 512 px un letrero inventado ("CUENECA") no se lee: las ilustraciones de IA se revisan más grandes. */
+export function medidasRevision(mode: VisionQaInput['mode']): { ancho: number; alto: number; calidad: number } {
+  return mode === 'ai' ? { ancho: 1024, alto: 640, calidad: 82 } : { ancho: 512, alto: 320, calidad: 72 };
+}
+
 function buildVisionPrompt(input: VisionQaInput): string {
   if (input.mode === 'ai') {
-    return `Eres editor gráfico de un diario de Cuenca, Ecuador. Estás revisando una ilustración editorial simbólica y referencial para acompañar el titular: "${input.title}" (no requiere texto ni mapas literales). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde NO si tiene texto visible, letras, palabras garabateadas, texto ilegible o garabatos pintados en los costados del bus o letreros, marcas de agua, logos, rostros o manos deformes, buses urbanos que no sean rojos (se permite el detalle o franja lateral/trasera blanca típica de los buses rojos de Cuenca; ningún bus amarillo, naranja, celeste, azul, verde o multicolor ajeno a Cuenca), rascacielos modernos de vidrio o palmeras costeras en noticias de Cuenca/Azuay, o si muestra un animal/objeto absurdo y ajeno al tema.`;
+    return `Eres editor gráfico de un diario de Cuenca, Ecuador. Estás revisando una ilustración editorial simbólica y referencial para acompañar el titular: "${input.title}" (no requiere texto ni mapas literales). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde NO si tiene texto visible, letras, palabras garabateadas, letreros de locales con nombres inventados o mal escritos, texto ilegible o garabatos pintados en los costados del bus o letreros, marcas de agua, logos, rostros o manos deformes, buses urbanos que no sean rojos (se permite el detalle o franja lateral/trasera blanca típica de los buses rojos de Cuenca; ningún bus amarillo, naranja, celeste, azul, verde o multicolor ajeno a Cuenca), rascacielos modernos de vidrio o palmeras costeras en noticias de Cuenca/Azuay, o si muestra un animal/objeto absurdo y ajeno al tema.`;
   }
   if (input.mode === 'official') {
     return `Eres editor gráfico de un diario de Cuenca, Ecuador. Estás revisando una imagen proveniente de un portal institucional para acompañar el titular: "${input.title}" (Categoría: ${input.category}). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI si es una fotografía real o escena pertinente al hecho. Responde NO únicamente si es un afiche/flyer cargado de texto grande, infografía con párrafos, captura de documento o pantalla, logo gigante, o algo completamente ajeno a la noticia.`;
@@ -307,9 +312,10 @@ export async function verifyImageRelevanceWithVision(
 
   let thumb: Buffer;
   try {
+    const { ancho, alto, calidad } = medidasRevision(input.mode);
     thumb = await sharp(imgBuf)
-      .resize(512, 320, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 72 })
+      .resize(ancho, alto, { fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: calidad })
       .toBuffer();
   } catch {
     return { ok: input.mode !== 'stock', reason: 'image_decode_failed' };
