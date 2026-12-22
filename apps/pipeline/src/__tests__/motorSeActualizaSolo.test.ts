@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -57,21 +57,18 @@ it('una nota cuyo despliegue falló sale con el siguiente aunque ese cambio no t
     git('commit', '-qm', ruta);
     return git('rev-parse', 'HEAD');
   };
-  const omite = (previo: string) => {
-    try {
-      execFileSync('sh', ['-c', ignoreCommand], { cwd: dir, stdio: 'pipe', env: { ...process.env, VERCEL_GIT_PREVIOUS_SHA: previo } });
-      return true;
-    } catch {
-      return false;
-    }
-  };
+  // Vercel solo entiende 0 (omitir) y 1 (construir); cualquier otro código lo marca como despliegue fallido.
+  const codigo = (previo: string) =>
+    spawnSync('sh', ['-c', ignoreCommand], { cwd: dir, env: { ...process.env, VERCEL_GIT_PREVIOUS_SHA: previo } }).status;
   try {
     git('init', '-q');
     const publicado = cambio('apps/web/a.md', '1');
     const frenado = cambio('apps/web/b.md', '1');
     cambio('apps/pipeline/src/run.ts', '1');
-    assert.equal(omite(publicado), false);
-    assert.equal(omite(frenado), true);
+    assert.equal(codigo(publicado), 1);
+    assert.equal(codigo(frenado), 0);
+    // Vercel clona con poco historial: si no tiene el commit anterior, construye.
+    assert.equal(codigo('533dcc1e8852feec01fded0b69ecd2365387ea5f'), 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
