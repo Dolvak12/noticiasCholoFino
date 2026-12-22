@@ -41,7 +41,7 @@ const VACIAS = new Set(
   )
 );
 
-function raices(texto: string): Set<string> {
+export function raices(texto: string): Set<string> {
   return new Set(
     sinTildes(texto)
       .replace(/[^a-z0-9\s]/g, ' ')

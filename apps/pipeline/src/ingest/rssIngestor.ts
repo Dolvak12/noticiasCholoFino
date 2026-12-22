@@ -23,6 +23,8 @@ export interface RawNewsItem {
   rawSummary: string;
   publisherLabel: string;
   imageUrl?: string;
+  /** El listado no trae fecha: `publishedAt` es la hora de lectura, no la de la noticia. */
+  fechaSupuesta?: boolean;
 }
 
 const xmlParser = new XMLParser({
@@ -99,7 +101,7 @@ function extractImageFromHtml(htmlRaw: unknown): string | undefined {
 
 const NON_ARTICLE_PATH_RE = /\/(?:tag|etiqueta|temas?|autor|author|category|categoria|page|archivo|search|perfil)\b/i;
 
-function extractArticleDateFromHtml(blockHtml: string, articleUrl: string): string {
+function extractArticleDateFromHtml(blockHtml: string, articleUrl: string): string | undefined {
   const timeMatch = blockHtml.match(/<time[^>]+datetime=["']([^"']+)["']/i);
   if (timeMatch?.[1]) {
     return normalizeIso(timeMatch[1]);
@@ -108,7 +110,7 @@ function extractArticleDateFromHtml(blockHtml: string, articleUrl: string): stri
   if (urlDateMatch) {
     return normalizeIso(`${urlDateMatch[1]}-${urlDateMatch[2]}-${urlDateMatch[3]}T12:00:00Z`);
   }
-  return new Date().toISOString();
+  return undefined;
 }
 
 /**
@@ -167,6 +169,7 @@ export function parseHtmlArticleListing(
     const pMatch = cand.blockHtml.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
     const summaryText = pMatch?.[1] ? sanitizeText(pMatch[1].replace(/<[^>]+>/g, ' ')) : '';
     const imageUrl = extractImageFromHtml(cand.blockHtml);
+    const fecha = extractArticleDateFromHtml(cand.blockHtml, parsed.href);
 
     items.push({
       sourceId: source.id,
@@ -176,7 +179,8 @@ export function parseHtmlArticleListing(
       defaultZone: source.defaultZone,
       title,
       link: parsed.href,
-      publishedAt: extractArticleDateFromHtml(cand.blockHtml, parsed.href),
+      publishedAt: fecha ?? new Date().toISOString(),
+      ...(fecha ? {} : { fechaSupuesta: true }),
       rawSummary: summaryText || title,
       publisherLabel: source.name,
       ...(imageUrl ? { imageUrl } : {}),
