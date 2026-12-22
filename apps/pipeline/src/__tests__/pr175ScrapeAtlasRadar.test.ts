@@ -1,0 +1,276 @@
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { test } from 'node:test';
+import {
+  discoverScrapeAtlasNews,
+  extractScrapeAtlasEntries,
+  SCRAPEATLAS_CUENCA_SOURCES,
+  type ScrapeAtlasStateFile,
+} from '../ingest/scrapeAtlasRadar.js';
+
+const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
+const RUN_TS = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/run.ts'), 'utf8');
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+test('PR #175: sin SCRAPEATLAS_API_KEY devuelve [] con 0 llamadas fetch', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-'));
+  const prevKey = process.env.SCRAPEATLAS_API_KEY;
+  delete process.env.SCRAPEATLAS_API_KEY;
+  let calls = 0;
+
+  try {
+    const items = await discoverScrapeAtlasNews(tempRoot, {
+      fetchFn: async () => {
+        calls += 1;
+        return jsonResponse({});
+      },
+    });
+    assert.deepEqual(items, []);
+    assert.equal(calls, 0);
+  } finally {
+    if (prevKey !== undefined) process.env.SCRAPEATLAS_API_KEY = prevKey;
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl undefined', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-'));
+  // 2026-12-22 15:00 UTC = 10:00 America/Guayaquil (ventana diurna)
+  const nowMs = Date.parse('2026-12-22T15:00:00.000Z');
+  const freshIso = '2026-12-22T14:00:00.000Z';
+  const freshUnixSec = Math.floor(Date.parse('2026-12-22T13:30:00.000Z') / 1000);
+  const oldIso = '2026-12-19T10:00:00.000Z';
+
+  try {
+    // Validación directa del parser
+    const fbEntries = extractScrapeAtlasEntries(
+      {
+        data: {
+          posts: [
+            {
+              text: 'Accidente de tránsito en la av. Ordóñez Lasso en Cuenca deja dos heridos esta mañana.',
+              permalink: 'https://www.facebook.com/cronicacuenca/posts/1001',
+              createdAt: freshIso,
+            },
+          ],
+        },
+      },
+      SCRAPEATLAS_CUENCA_SOURCES[0]
+    );
+    assert.equal(fbEntries.length, 1);
+    assert.equal(fbEntries[0].link, 'https://www.facebook.com/cronicacuenca/posts/1001');
+
+    const ttEntries = extractScrapeAtlasEntries(
+      {
+        data: {
+          videos: [
+            {
+              id: '7451234567890',
+              caption: 'Operativo policial y aprehendido por robo en el sector Feria Libre de Cuenca.',
+              createTime: freshUnixSec,
+            },
+          ],
+        },
+      },
+      SCRAPEATLAS_CUENCA_SOURCES[1]
+    );
+    assert.equal(ttEntries.length, 1);
+    assert.equal(ttEntries[0].link, 'https://www.tiktok.com/@cronica_cuenca_/video/7451234567890');
+    assert.equal(ttEntries[0].publishedAt, new Date(freshUnixSec * 1000).toISOString());
+
+    const callsSeen: Array<{ url: string; apiKey: string | null }> = [];
+    const items = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs,
+      fetchFn: async (input, init) => {
+        const url = String(input);
+        const headers = new Headers(init?.headers);
+        callsSeen.push({ url, apiKey: headers.get('x-api-key') });
+
+        if (url.includes('/v1/facebook/profile/posts') && url.includes('cronicacuenca')) {
+          return jsonResponse({
+            data: {
+              posts: [
+                {
+                  message:
+                    'Choque múltiple en la Av. Ordóñez Lasso, sector Sayausí en Cuenca: dos heridos y vía cerrada.',
+                  postUrl: 'https://www.facebook.com/cronicacuenca/posts/2001',
+                  image: 'https://scontent.fbcdn.net/fake-photo.jpg',
+                  publishedAt: freshIso,
+                },
+                {
+                  message:
+                    'Incendio forestal en la provincia de Cuenca, España moviliza a bomberos de Castilla-La Mancha.',
+                  postUrl: 'https://www.facebook.com/cronicacuenca/posts/2002',
+                  publishedAt: freshIso,
+                },
+                {
+                  message:
+                    'Accidente de tránsito en Cuenca ocurrido hace varios días sin novedades recientes.',
+                  postUrl: 'https://www.facebook.com/cronicacuenca/posts/2003',
+                  publishedAt: oldIso,
+                },
+              ],
+            },
+          });
+        }
+
+        if (url.includes('/v1/tiktok/profile/videos')) {
+          return jsonResponse({
+            videos: [
+              {
+                id: '99887766',
+                description:
+                  'Aprehendido tras operativo por robo con arma de fuego en el Parque Calderón, Cuenca.',
+                shareUrl: 'https://www.tiktok.com/@cronica_cuenca_/video/99887766',
+                createTime: freshUnixSec,
+                cover: 'https://p16-sign.tiktokcdn.com/fake-cover.jpg',
+              },
+              {
+                id: '11223344',
+                description: 'Feliz martes a todos, buenos días con café y buena música.',
+                createTime: freshUnixSec,
+              },
+            ],
+          });
+        }
+
+        return jsonResponse({ posts: [] });
+      },
+    });
+
+    assert.equal(callsSeen.length, 3);
+    assert.ok(callsSeen.every((c) => c.apiKey === 'sa_test_key'));
+    assert.equal(items.length, 2);
+    assert.ok(items.every((it) => it.imageUrl === undefined), 'No debe arrastrar imágenes de redes');
+    assert.ok(items.some((it) => it.link.includes('cronicacuenca/posts/2001')));
+    assert.ok(items.some((it) => it.link.includes('tiktok.com/@cronica_cuenca_/video/99887766')));
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #175: respeta caché 45m, ventana diurna EC y tope diario SCRAPEATLAS_DAILY_MAX_CALLS', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-'));
+  const dayNowMs = Date.parse('2026-12-22T15:00:00.000Z'); // 10:00 EC
+  const nightNowMs = Date.parse('2026-12-22T06:00:00.000Z'); // 01:00 EC
+  let fetchCalls = 0;
+
+  try {
+    // 1) Ventana nocturna -> 0 llamadas
+    const nightItems = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs: nightNowMs,
+      fetchFn: async () => {
+        fetchCalls += 1;
+        return jsonResponse({ posts: [] });
+      },
+    });
+    assert.deepEqual(nightItems, []);
+    assert.equal(fetchCalls, 0);
+
+    // 2) Tope diario = 2 -> solo 2 de 3 fuentes se consultan
+    const first = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs: dayNowMs,
+      dailyMaxCalls: 2,
+      fetchFn: async () => {
+        fetchCalls += 1;
+        return jsonResponse({
+          posts: [
+            {
+              text: 'Deslizamiento en la vía Molleturo Cuenca cierra el tránsito vehicular hoy.',
+              url: `https://www.facebook.com/cronicacuenca/posts/cap-${fetchCalls}`,
+              createdAt: '2026-12-22T14:30:00.000Z',
+            },
+          ],
+        });
+      },
+    });
+    assert.equal(fetchCalls, 2);
+    assert.equal(first.length, 2);
+
+    // 3) Dentro de 45 min -> sirve caché con 0 llamadas extra
+    const cached = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs: dayNowMs + 20 * 60 * 1000,
+      dailyMaxCalls: 2,
+      fetchFn: async () => {
+        fetchCalls += 1;
+        return jsonResponse({ posts: [] });
+      },
+    });
+    assert.equal(fetchCalls, 2);
+    assert.equal(cached.length, 2);
+
+    // 4) Pasados 45 min con tope ya agotado -> 0 llamadas extra y fail-open []
+    const afterTtl = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs: dayNowMs + 50 * 60 * 1000,
+      dailyMaxCalls: 2,
+      fetchFn: async () => {
+        fetchCalls += 1;
+        return jsonResponse({ posts: [] });
+      },
+    });
+    assert.equal(fetchCalls, 2);
+    assert.deepEqual(afterTtl, []);
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #175: HTTP 402 y 429 activan cooldown 60 min y fallan en abierto', async () => {
+  for (const status of [402, 429]) {
+    const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-cd-'));
+    const nowMs = Date.parse('2026-12-22T15:00:00.000Z');
+    let calls = 0;
+
+    try {
+      const first = await discoverScrapeAtlasNews(tempRoot, {
+        apiKey: 'sa_test_key',
+        nowMs,
+        fetchFn: async () => {
+          calls += 1;
+          return jsonResponse({ error: 'quota_or_rate' }, status);
+        },
+      });
+      assert.deepEqual(first, []);
+      assert.equal(calls, 1, `Debe cortar el lote tras HTTP ${status}`);
+
+      const statePath = join(tempRoot, 'apps/pipeline/out/cache/scrapeatlas-state.json');
+      assert.ok(existsSync(statePath));
+      const state = JSON.parse(readFileSync(statePath, 'utf-8')) as ScrapeAtlasStateFile;
+      assert.equal(state.cooldownUntilMs, nowMs + 60 * 60 * 1000);
+      assert.equal(state.lastStatus, status);
+
+      // 30 min después sigue en cooldown -> 0 llamadas
+      const second = await discoverScrapeAtlasNews(tempRoot, {
+        apiKey: 'sa_test_key',
+        nowMs: nowMs + 30 * 60 * 1000,
+        fetchFn: async () => {
+          calls += 1;
+          return jsonResponse({ posts: [] });
+        },
+      });
+      assert.deepEqual(second, []);
+      assert.equal(calls, 1);
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
+  }
+});
+
+test('PR #175: run.ts importa y llama discoverScrapeAtlasNews', () => {
+  assert.match(RUN_TS, /import\s+\{\s*discoverScrapeAtlasNews\s*\}\s+from\s+'\.\/ingest\/scrapeAtlasRadar\.js';/);
+  assert.match(RUN_TS, /discoverScrapeAtlasNews\(REPO_ROOT\)/);
+  assert.match(RUN_TS, /\[Ingesta\] scrapeatlas:/);
+});
