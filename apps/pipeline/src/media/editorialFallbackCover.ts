@@ -4,6 +4,8 @@ import { dirname, resolve } from 'node:path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
+import { renderFondoTinta, renderPortadaTinta } from './escenaTinta.js';
+import { classifyIncidentDiagramArchetype } from './incidentDiagramGenerator.js';
 
 const require = createRequire(import.meta.url);
 
@@ -87,8 +89,8 @@ function clampHeadline(title: string, maxLen = 104): string {
 export type CleanBackdropVariant = 'radar' | 'studio' | 'grid';
 
 /**
- * Renders a 100% text-free, letter-free, logo-free dark broadcast backdrop buffer
- * so fallback video beats and card containers never leak giant cropped text plates.
+ * Fondo sin letras para notas sin foto: paisaje andino en tinta sobre papel crema.
+ * Los fondos oscuros con haces de luz, radares o cuadrículas quedaron prohibidos por el editor.
  */
 export async function renderCleanEditorialBackdropBuffer(input: {
   category: string;
@@ -100,84 +102,15 @@ export async function renderCleanEditorialBackdropBuffer(input: {
   const width = Math.max(320, Math.round(input.width || 1200));
   const height = Math.max(320, Math.round(input.height || 675));
   const variant = input.variant || 'radar';
-  const key = (input.category || 'actualidad').toLowerCase().trim();
-  const palette = CATEGORY_PALETTE[key] || CATEGORY_PALETTE.actualidad;
-
-  const cx = Math.round(width * 0.5);
-  const cy = Math.round(height * (variant === 'studio' ? 0.38 : 0.48));
-  const minDim = Math.min(width, height);
-
-  let patternSvg = '';
-  if (variant === 'radar') {
-    const r1 = Math.round(minDim * 0.22);
-    const r2 = Math.round(minDim * 0.36);
-    const r3 = Math.round(minDim * 0.5);
-    const r4 = Math.round(minDim * 0.66);
-    patternSvg = `
-      <circle cx="${cx}" cy="${cy}" r="${r1}" fill="none" stroke="${palette.accent}" stroke-opacity="0.24" stroke-width="2"/>
-      <circle cx="${cx}" cy="${cy}" r="${r2}" fill="none" stroke="#a8a29e" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="10 10"/>
-      <circle cx="${cx}" cy="${cy}" r="${r3}" fill="none" stroke="#a8a29e" stroke-opacity="0.10" stroke-width="1.5"/>
-      <circle cx="${cx}" cy="${cy}" r="${r4}" fill="none" stroke="${palette.accent}" stroke-opacity="0.12" stroke-width="1"/>
-      <line x1="${cx}" y1="0" x2="${cx}" y2="${height}" stroke="#a8a29e" stroke-opacity="0.08" stroke-width="1.5"/>
-      <line x1="0" y1="${cy}" x2="${width}" y2="${cy}" stroke="#a8a29e" stroke-opacity="0.08" stroke-width="1.5"/>
-      <line x1="${Math.round(cx - r3)}" y1="${Math.round(cy - r3 * 0.6)}" x2="${Math.round(cx + r3)}" y2="${Math.round(cy + r3 * 0.6)}" stroke="${palette.accent}" stroke-opacity="0.16" stroke-width="2"/>
-    `;
-  } else if (variant === 'studio') {
-    patternSvg = `
-      <polygon points="${Math.round(width * 0.15)},0 ${Math.round(width * 0.45)},0 ${Math.round(width * 0.85)},${height} ${Math.round(width * 0.42)},${height}" fill="${palette.accent}" fill-opacity="0.08"/>
-      <polygon points="${Math.round(width * 0.58)},0 ${Math.round(width * 0.88)},0 ${Math.round(width * 0.48)},${height} ${Math.round(width * 0.12)},${height}" fill="#f59e0b" fill-opacity="0.05"/>
-      <rect x="${Math.round(width * 0.08)}" y="${Math.round(height * 0.18)}" width="${Math.round(width * 0.84)}" height="3" rx="1.5" fill="${palette.accent}" fill-opacity="0.28"/>
-      <rect x="${Math.round(width * 0.08)}" y="${Math.round(height * 0.82)}" width="${Math.round(width * 0.84)}" height="2" rx="1" fill="#f5f5f4" fill-opacity="0.10"/>
-    `;
-  } else {
-    const lines: string[] = [];
-    const step = Math.max(64, Math.round(minDim / 10));
-    for (let x = step; x < width; x += step) {
-      lines.push(
-        `<line x1="${x}" y1="0" x2="${x}" y2="${height}" stroke="#d6d3d1" stroke-opacity="0.06" stroke-width="1"/>`
-      );
-    }
-    for (let y = step; y < height; y += step) {
-      lines.push(
-        `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#d6d3d1" stroke-opacity="0.06" stroke-width="1"/>`
-      );
-    }
-    lines.push(
-      `<rect x="0" y="${Math.round(height * 0.5) - 2}" width="${width}" height="4" fill="${palette.accent}" fill-opacity="0.20"/>`
-    );
-    patternSvg = lines.join('\n');
-  }
-
-  const svg = Buffer.from(
-    `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${palette.bgTop}"/>
-          <stop offset="100%" stop-color="${palette.bgBottom}"/>
-        </linearGradient>
-        <radialGradient id="glow" cx="${Math.round((cx / width) * 100)}%" cy="${Math.round((cy / height) * 100)}%" r="65%">
-          <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.26"/>
-          <stop offset="55%" stop-color="#1c1917" stop-opacity="0.08"/>
-          <stop offset="100%" stop-color="#09090b" stop-opacity="0.76"/>
-        </radialGradient>
-      </defs>
-      <rect width="${width}" height="${height}" fill="url(#bgGrad)"/>
-      <rect width="${width}" height="${height}" fill="url(#glow)"/>
-      ${patternSvg}
-      <rect x="0" y="0" width="${width}" height="6" fill="${palette.accent}" fill-opacity="0.9"/>
-    </svg>`
+  const pipeline = sharp(
+    await renderFondoTinta({ width, height, tipo: variant === 'studio' ? 'ciudad' : variant === 'grid' ? 'cerros' : 'via' })
   );
-
-  const pipeline = sharp(svg).resize(width, height);
   if (input.format === 'webp') return pipeline.webp({ quality: 86 }).toBuffer();
   if (input.format === 'png') return pipeline.png().toBuffer();
   return pipeline.jpeg({ quality: 88 }).toBuffer();
 }
 
-/**
- * Generates a 100% text-free, letter-free, logo-free dark broadcast backdrop
- * so fallback video beats and card containers never leak giant cropped text plates.
- */
+/** Guarda en disco el fondo de reserva en tinta (ver renderCleanEditorialBackdropBuffer). */
 export async function generateCleanEditorialBackdrop(input: {
   outPath: string;
   category: string;
@@ -222,20 +155,19 @@ export async function generateUniqueEditorialCover(input: {
   const dir = dirname(input.outPath);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
+  // En un suceso la portada es la escena dibujada, sin letras encima; en lo demás, titular sobre el paisaje.
+  const archetype = classifyIncidentDiagramArchetype(input.title);
+  const paisaje = await renderPortadaTinta({ archetype, title: input.title, width: 1200, height: 675 });
+  if (archetype) {
+    await sharp(paisaje).webp({ quality: 88 }).toFile(input.outPath);
+    return input.outPath;
+  }
+
   const fonts = loadEditorialFonts();
   const key = (input.category || 'actualidad').toLowerCase().trim();
   const palette = CATEGORY_PALETTE[key] || CATEGORY_PALETTE.actualidad;
   const headline = clampHeadline(input.title);
   const zoneLabel = cleanPlateText(input.zone || 'Cuenca · Azuay').toUpperCase().slice(0, 28);
-  const dateStamp =
-    cleanPlateText(input.dateLabel || '') ||
-    new Date().toLocaleDateString('es-EC', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'America/Guayaquil',
-    });
-
   const headlineFontSize = headline.length > 74 ? 40 : headline.length > 52 ? 46 : 52;
 
   const tree = {
@@ -247,12 +179,11 @@ export async function generateUniqueEditorialCover(input: {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        justifyContent: 'flex-start',
         paddingTop: '48px',
         paddingBottom: '48px',
         boxSizing: 'border-box',
-        background: `linear-gradient(135deg, ${palette.bgTop} 0%, ${palette.bgBottom} 100%)`,
-        color: '#f8fafc',
+        color: '#231D19',
         fontFamily: 'Outfit',
         position: 'relative',
         overflow: 'hidden',
@@ -314,7 +245,7 @@ export async function generateUniqueEditorialCover(input: {
                       type: 'div',
                       props: {
                         style: {
-                          color: '#d6d3d1',
+                          color: '#57504A',
                           fontSize: '18px',
                           fontWeight: 700,
                           letterSpacing: '0.08em',
@@ -329,7 +260,7 @@ export async function generateUniqueEditorialCover(input: {
                 type: 'div',
                 props: {
                   style: {
-                    color: '#e7e5e4',
+                    color: '#231D19',
                     fontSize: '17px',
                     fontWeight: 700,
                     letterSpacing: '0.12em',
@@ -354,7 +285,7 @@ export async function generateUniqueEditorialCover(input: {
               borderLeft: `8px solid ${palette.accent}`,
               paddingLeft: '28px',
               paddingRight: '12px',
-              marginTop: '12px',
+              marginTop: '34px',
               marginBottom: '12px',
               overflow: 'hidden',
             },
@@ -369,43 +300,10 @@ export async function generateUniqueEditorialCover(input: {
                     fontSize: `${headlineFontSize}px`,
                     fontWeight: 700,
                     lineHeight: 1.15,
-                    color: '#ffffff',
+                    color: '#231D19',
                     wordBreak: 'break-word',
                   },
                   children: headline,
-                },
-              },
-            ],
-          },
-        },
-        {
-          type: 'div',
-          props: {
-            style: {
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              width: '1064px',
-              maxWidth: '1064px',
-              borderTop: '1px solid rgba(255,255,255,0.16)',
-              paddingTop: '20px',
-              color: '#94a3b8',
-              fontSize: '19px',
-              overflow: 'hidden',
-            },
-            children: [
-              {
-                type: 'div',
-                props: {
-                  style: { fontWeight: 700, color: '#cbd5e1' },
-                  children: 'Cobertura local · Redacción Cholofino',
-                },
-              },
-              {
-                type: 'div',
-                props: {
-                  style: { color: '#94a3b8', flexShrink: 0 },
-                  children: `${dateStamp} · Cuenca, Ecuador`,
                 },
               },
             ],
@@ -430,8 +328,8 @@ export async function generateUniqueEditorialCover(input: {
   });
   const pngBuffer = resvg.render().asPng();
 
-  await sharp(pngBuffer)
-    .resize(1200, 675, { fit: 'cover' })
+  await sharp(paisaje)
+    .composite([{ input: pngBuffer }])
     .webp({ quality: 88 })
     .toFile(input.outPath);
 

@@ -346,7 +346,9 @@ test('PR #109 · Editorial-Lite renderiza ed_mid_beat.png + ed_debate_prompt.png
     });
     assert.equal(existsSync(renderRes.outputPath), true);
     assert.equal(existsSync(resolve(renderWork, 'ed_mid_beat.png')), true);
-    assert.equal(existsSync(resolve(renderWork, 'ed_debate_prompt.png')), true);
+    // El locutor no dice la pregunta en este guion: va en el cierre y no tapa la noticia.
+    assert.equal(existsSync(resolve(renderWork, 'ed_debate_prompt.png')), false);
+    assert.equal(existsSync(resolve(renderWork, 'ed_outro_question.png')), true);
   } finally {
     cleanupTempDir(workDir);
   }
@@ -363,7 +365,7 @@ test('PR #109 · Escenografía v3 mejora escena andina stickman, tarjeta spotlig
     resolve(PIPELINE_ROOT, 'src/media/incidentDiagramGenerator.ts'),
     'utf-8'
   );
-  assert.ok(diagSrc.includes('PASO ${activeStep} DE 3'));
+  assert.ok(diagSrc.includes('renderEscenaTintaFija('));
   assert.equal(diagSrc.includes("children: '→'"), false);
 
   const vgSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/videoGenerator.ts'), 'utf-8');

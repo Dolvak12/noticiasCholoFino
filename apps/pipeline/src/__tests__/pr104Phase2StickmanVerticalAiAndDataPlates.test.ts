@@ -258,7 +258,9 @@ describe('PR #104 · Fase 2 Visual: Escenografías Stickman LLM, IA obligatoria 
     assert.ok(vrSrc.includes("aspectRatio: '9:16'"));
 
     const vgSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf8');
-    assert.ok(vgSrc.includes('planStickmanStoryboardSteps('));
+    // Los rótulos salen de los datos de la nota; el motor ya no le pide a un modelo que escriba los pasos del suceso.
+    assert.equal(vgSrc.includes('planStickmanStoryboardSteps('), false);
+    assert.ok(vgSrc.includes('renderIncidentDiagramClip('));
     assert.ok(vgSrc.includes('incident_diagram_step2.jpg'));
   });
 });

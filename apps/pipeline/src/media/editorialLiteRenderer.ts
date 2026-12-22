@@ -10,6 +10,7 @@ import {
   type RemotionCaptionWord,
   type RemotionNewsReelProps,
 } from './remotionBridge.js';
+import { renderFondoTinta } from './escenaTinta.js';
 import { buildEditorialSoundDesignSfxArgs } from './videoDirector.js';
 import type { LoadedFonts } from './videoGenerator.js';
 
@@ -661,8 +662,10 @@ export function splitScenesIntoShots<
   },
 >(scenes: readonly T[]): Array<T & { continua: boolean; cerrado: boolean }> {
   return scenes.flatMap((s, idx) => {
+    // Un dibujo animado tampoco se parte: el corte rompería la acción a la mitad.
     const fija =
-      !s.videoPath && (/editorial_facts_card|incident_diagram_/i.test(s.imagePath) || MAP_SCENE_FILE_RE.test(s.imagePath));
+      /incident_diagram_/i.test(s.imagePath) ||
+      (!s.videoPath && (/editorial_facts_card/i.test(s.imagePath) || MAP_SCENE_FILE_RE.test(s.imagePath)));
     const n = fija || idx === scenes.length - 1 || s.durationSec <= 3 ? 1 : Math.ceil(s.durationSec / 2.6);
     const parte = s.durationSec / n;
     const inicio = s.videoStartSec ?? 0;
@@ -684,14 +687,54 @@ export function splitScenesIntoShots<
   });
 }
 
+/** "Has utilizado este servicio" no se lee como pregunta: siempre salen los dos signos. */
+export function conSignosDePregunta(pregunta: string): string {
+  const limpia = cleanEditorialText(pregunta)
+    .replace(/\s*(?:Comenta abajo|Comenta|Te leemos)\.?$/i, '')
+    .trim();
+  if (!limpia) return '';
+  const abierta = limpia.includes('¿') ? limpia : `¿${limpia}`;
+  return abierta.includes('?') ? abierta : `${abierta.replace(/[.!…]+$/, '')}?`;
+}
+
+/** Pregunta del cierre, en tinta sobre el papel, encima de la marca. */
+async function renderOutroQuestionPng(input: { question: string; outPath: string; fonts: LoadedFonts }): Promise<void> {
+  const texto = conSignosDePregunta(input.question);
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '960px',
+          height: '170px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          fontFamily: 'Outfit',
+          fontSize: `${texto.length > 56 ? 46 : texto.length > 34 ? 56 : 72}px`,
+          fontWeight: 900,
+          lineHeight: 1.08,
+          letterSpacing: '-0.02em',
+          color: '#231D19',
+        },
+        children: texto,
+      },
+    },
+    input.outPath,
+    input.fonts,
+    960,
+    170
+  );
+}
+
 async function renderFullscreenQuestionPng(input: {
   question: string;
   accentColor: string;
   outPath: string;
   fonts: LoadedFonts;
 }): Promise<void> {
-  const palabras = cleanEditorialText(input.question)
-    .replace(/\s*(?:Comenta abajo|Comenta|Te leemos)\.?$/i, '')
+  const palabras = conSignosDePregunta(input.question)
     .toUpperCase()
     .split(' ')
     .filter(Boolean);
@@ -910,6 +953,25 @@ export async function renderNewsReelEditorialLite(input: {
   const badgeText = cleanEditorialText(props.badgeLabel || '').toUpperCase().slice(0, 22);
   const accentColor = props.isUrgent ? RED_ACCENT : '#D97706';
   const hookAccentColor = props.isUrgent ? '#F87171' : '#FBBF24';
+  // El sombreado que hace legible el texto sobre fotos va en su propia capa: encima del papel lo ensuciaba.
+  await renderOutfitSvgToPng(
+    {
+      type: 'div',
+      props: {
+        style: {
+          width: '1080px',
+          height: '1920px',
+          display: 'flex',
+          background:
+            'linear-gradient(180deg, rgba(6,8,12,0.58) 0%, rgba(6,8,12,0.30) 22%, rgba(6,8,12,0.0) 42%, rgba(6,8,12,0.0) 52%, rgba(6,8,12,0.34) 72%, rgba(6,8,12,0.62) 100%)',
+        },
+      },
+    },
+    resolve(workDir, 'ed_shade.png'),
+    fonts,
+    1080,
+    1920
+  );
   await renderOutfitSvgToPng(
     {
       type: 'div',
@@ -919,8 +981,6 @@ export async function renderNewsReelEditorialLite(input: {
           height: '1920px',
           display: 'flex',
           position: 'relative',
-          background:
-            'linear-gradient(180deg, rgba(6,8,12,0.58) 0%, rgba(6,8,12,0.30) 22%, rgba(6,8,12,0.0) 42%, rgba(6,8,12,0.0) 52%, rgba(6,8,12,0.34) 72%, rgba(6,8,12,0.62) 100%)',
         },
         children: [
           {
@@ -1229,8 +1289,11 @@ export async function renderNewsReelEditorialLite(input: {
     blockedTopRanges.push({ startSec: mapPulseInfo.startSec, endSec: mapPulseInfo.endSec });
   }
 
-  const reserveForDebateSec =
-    Boolean(props.closingQuestion?.trim()) && maxPreOutroSec >= 6.8 ? 2.1 : 0.18;
+  // La pregunta solo ocupa la pantalla cuando el locutor la dice; si no, va en el cierre y no tapa la noticia.
+  const preguntaDichaEn = props.closingQuestion?.trim()
+    ? props.captions.find((c) => c.word.includes('¿') && c.start > hookEndSec + 1 && c.start < maxPreOutroSec - 1.4)?.start
+    : undefined;
+  const reserveForDebateSec = preguntaDichaEn !== undefined && maxPreOutroSec >= 6.8 ? 2.1 : 0.18;
   let midBeatInfo: { file: string; startSec: number; endSec: number } | null = null;
   if (props.midBeatCallout && maxPreOutroSec > 3.6) {
     const candidateIdx = [2, 1, 3].find((idx) => {
@@ -1244,7 +1307,14 @@ export async function renderNewsReelEditorialLite(input: {
       const targetScene = scenePlacements[candidateIdx]!;
       const mbStart = Number(Math.max(hookEndSec + 0.25, targetScene.startSec + 0.12).toFixed(3));
       const mbEnd = Number(
-        Math.min(targetScene.startSec + 3.1, maxPreOutroSec - reserveForDebateSec).toFixed(3)
+        Math.min(
+          targetScene.startSec + 3.1,
+          maxPreOutroSec - reserveForDebateSec,
+          // Los dibujos y mapas traen su propio texto arriba: el dato sale antes de que entren.
+          ...scenePlacements
+            .filter((s, i) => i > candidateIdx && (/editorial_facts_card|incident_diagram_/i.test(s.imagePath) || MAP_SCENE_FILE_RE.test(s.imagePath)))
+            .map((s) => s.startSec - 0.05)
+        ).toFixed(3)
       );
       if (
         mbEnd - mbStart >= 1.0 &&
@@ -1356,8 +1426,7 @@ export async function renderNewsReelEditorialLite(input: {
       185
     );
     const ltStart = Number((ltScene.startSec + 0.15).toFixed(3));
-    const reserveLowerForDebate =
-      Boolean(props.closingQuestion?.trim()) && maxPreOutroSec >= 6.8 ? 1.75 : 0.2;
+    const reserveLowerForDebate = preguntaDichaEn !== undefined && maxPreOutroSec >= 6.8 ? 1.75 : 0.2;
     const ltEnd = Number(
       Math.max(
         ltStart + 0.8,
@@ -1372,12 +1441,10 @@ export async function renderNewsReelEditorialLite(input: {
 
   // 4a. Pregunta de debate pre-cierre en franja inferior segura (y=1358, bajo subtítulos y sin invadir placas superiores)
   let debatePromptInfo: { file: string; startSec: number; endSec: number } | null = null;
-  if (props.closingQuestion?.trim() && maxPreOutroSec >= 6.8) {
+  if (props.closingQuestion?.trim() && preguntaDichaEn !== undefined && maxPreOutroSec >= 6.8) {
     const bottomBlockedEnd = lowerThirdInfo ? lowerThirdInfo.endSec : hookEndSec;
     const midBeatEnd = midBeatInfo ? midBeatInfo.endSec : hookEndSec;
-    // Si el locutor hace la pregunta, aparece cuando la dice; si no, a mitad del video, donde más gente se va.
-    const dichaEn = props.captions.find((c) => c.word.includes('¿') && c.start > hookEndSec + 1 && c.start < maxPreOutroSec - 1.4)?.start;
-    let dpInicio = Math.max(hookEndSec + 0.5, bottomBlockedEnd + 0.18, midBeatEnd + 0.15, dichaEn ?? maxPreOutroSec * 0.55);
+    let dpInicio = Math.max(hookEndSec + 0.5, bottomBlockedEnd + 0.18, midBeatEnd + 0.15, preguntaDichaEn);
     // No se monta sobre la cifra ni sobre el mapa si después de ellos todavía cabe.
     for (const r of [...blockedTopRanges].sort((x, y) => x.startSec - y.startSec)) {
       if (rangesOverlap(dpInicio, dpInicio + 2.1, r.startSec, r.endSec) && r.endSec + 1.4 < maxPreOutroSec) {
@@ -1404,6 +1471,7 @@ export async function renderNewsReelEditorialLite(input: {
     logoFile: string;
     brandFile: string;
     socialsFile: string;
+    questionFile?: string;
     startSec: number;
     endSec: number;
   } | null = null;
@@ -1413,24 +1481,16 @@ export async function renderNewsReelEditorialLite(input: {
     const brandOutPath = resolve(workDir, 'ed_outro_brand.png');
     const socialsOutPath = resolve(workDir, 'ed_outro_socials.png');
 
-    await renderOutfitSvgToPng(
-      {
-        type: 'div',
-        props: {
-          style: {
-            width: '1080px',
-            height: '1920px',
-            display: 'flex',
-            backgroundImage:
-              'linear-gradient(135deg, rgba(12, 10, 9, 0.88) 0%, rgba(20, 17, 15, 0.78) 52%, rgba(28, 12, 12, 0.88) 100%)',
-          },
-        },
-      },
-      veilPath,
-      fonts,
-      1080,
-      1920
-    );
+    // El cierre va sobre el mismo papel de las escenas dibujadas, sin velo oscuro.
+    writeFileSync(veilPath, await renderFondoTinta({ width: 1080, height: 1920, tipo: 'cerros', baja: 90 }));
+    const conPregunta = Boolean(props.closingQuestion?.trim()) && !debatePromptInfo;
+    if (conPregunta) {
+      await renderOutroQuestionPng({
+        question: props.closingQuestion!,
+        outPath: resolve(workDir, 'ed_outro_question.png'),
+        fonts,
+      });
+    }
 
     const logoDataUri = await resolveOutroLogoDataUri(props.logoPath);
     await renderOutfitSvgToPng(
@@ -1507,7 +1567,7 @@ export async function renderNewsReelEditorialLite(input: {
                   fontSize: '50px',
                   fontWeight: 900,
                   letterSpacing: '0.14em',
-                  color: '#FFFFFF',
+                  color: '#231D19',
                   lineHeight: 1,
                 },
                 children: 'CHOLOFINO',
@@ -1606,7 +1666,7 @@ export async function renderNewsReelEditorialLite(input: {
                   {
                     type: 'div',
                     props: {
-                      style: { fontSize: '18px', fontWeight: 700, color: '#E5E7EB' },
+                      style: { fontSize: '18px', fontWeight: 700, color: '#231D19' },
                       children: 'Facebook',
                     },
                   },
@@ -1669,7 +1729,7 @@ export async function renderNewsReelEditorialLite(input: {
                   {
                     type: 'div',
                     props: {
-                      style: { fontSize: '18px', fontWeight: 700, color: '#E5E7EB' },
+                      style: { fontSize: '18px', fontWeight: 700, color: '#231D19' },
                       children: 'Messenger',
                     },
                   },
@@ -1749,7 +1809,7 @@ export async function renderNewsReelEditorialLite(input: {
                   {
                     type: 'div',
                     props: {
-                      style: { fontSize: '18px', fontWeight: 700, color: '#E5E7EB' },
+                      style: { fontSize: '18px', fontWeight: 700, color: '#231D19' },
                       children: 'Instagram',
                     },
                   },
@@ -1770,6 +1830,7 @@ export async function renderNewsReelEditorialLite(input: {
       logoFile: 'ed_outro_logo.png',
       brandFile: 'ed_outro_brand.png',
       socialsFile: 'ed_outro_socials.png',
+      ...(conPregunta ? { questionFile: 'ed_outro_question.png' } : {}),
       startSec: Number(Math.max(0.5, props.outroStartSec).toFixed(3)),
       endSec: Number(totalDurationSec.toFixed(3)),
     };
@@ -1973,6 +2034,16 @@ export async function renderNewsReelEditorialLite(input: {
   const totalSecStr = totalDurationSec.toFixed(3);
   let currentLabel = baseVideoLabel;
 
+  const enPapel = scenePlacements
+    .filter((s) => /incident_diagram_|editorial_facts_card/i.test(s.imagePath))
+    .map((s) => `between(t\\,${s.startSec.toFixed(3)}\\,${s.endSec.toFixed(3)})`);
+  const shadeIdx = nextInputIdx++;
+  ffmpegInputs.push('-i', 'ed_shade.png');
+  filterChains.push(
+    `[${currentLabel}][${shadeIdx}:v]overlay=0:0:eof_action=repeat${enPapel.length > 0 ? `:enable='not(${enPapel.join('+')})'` : ''}[v_shade]`
+  );
+  currentLabel = 'v_shade';
+
   if (outroBrandInfo) {
     const st = outroBrandInfo.startSec;
     const end = outroBrandInfo.endSec;
@@ -2111,34 +2182,42 @@ export async function renderNewsReelEditorialLite(input: {
     const stStr = st.toFixed(3);
     const endStr = end.toFixed(3);
 
-    // Plano 1 (Logo Cholofino): revelado horizontal desde la derecha + deriva paralaje suave
-    const rem1 = Math.max(0.45, end - st - 0.52).toFixed(3);
+    const yLogo = outroBrandInfo.questionFile ? 460 : 390;
+    if (outroBrandInfo.questionFile) {
+      const qIdx = nextInputIdx++;
+      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.questionFile);
+      filterChains.push(
+        `[${currentLabel}][${qIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.4)\\,60+1040*(1-(t-${stStr})/0.4)*(1-(t-${stStr})/0.4)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_oq]`
+      );
+      currentLabel = 'v_oq';
+    }
+
+    // Las tres capas entran escalonadas y se quedan centradas: con deriva acababan descuadradas entre sí.
+    // Plano 1 (Logo Cholofino): revelado horizontal desde la derecha
     const logoIdx = nextInputIdx++;
     ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.logoFile);
     filterChains.push(
-      `[${currentLabel}][${logoIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.52)\\,360+780*(1-(t-${stStr})/0.52)*(1-(t-${stStr})/0.52)\\,360+18-36*(t-${stStr}-0.52)/${rem1})':y=375:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_ologo]`
+      `[${currentLabel}][${logoIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.52)\\,360+780*(1-(t-${stStr})/0.52)*(1-(t-${stStr})/0.52)\\,360)':y=${yLogo}:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_ologo]`
     );
     currentLabel = 'v_ologo';
 
-    // Plano 2 (CHOLOFINO + cholofino.com): escalonado +0.10s con paralaje medio
+    // Plano 2 (CHOLOFINO + cholofino.com): escalonado +0.10s
     const st2 = Math.min(end - 0.35, st + 0.10);
     const st2Str = st2.toFixed(3);
-    const rem2 = Math.max(0.4, end - st2 - 0.56).toFixed(3);
     const brandIdx = nextInputIdx++;
     ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.brandFile);
     filterChains.push(
-      `[${currentLabel}][${brandIdx}:v]overlay=x='if(lt(t-${st2Str}\\,0.56)\\,100+940*(1-(t-${st2Str})/0.56)*(1-(t-${st2Str})/0.56)\\,100+34-68*(t-${st2Str}-0.56)/${rem2})':y=650:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'[v_obrand]`
+      `[${currentLabel}][${brandIdx}:v]overlay=x='if(lt(t-${st2Str}\\,0.56)\\,100+940*(1-(t-${st2Str})/0.56)*(1-(t-${st2Str})/0.56)\\,100)':y=${yLogo + 268}:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'[v_obrand]`
     );
     currentLabel = 'v_obrand';
 
-    // Plano 3 (Iconos Facebook · Messenger · Instagram): escalonado +0.20s con paralaje rápido frontal
+    // Plano 3 (Iconos Facebook · Messenger · Instagram): escalonado +0.20s
     const st3 = Math.min(end - 0.25, st + 0.20);
     const st3Str = st3.toFixed(3);
-    const rem3 = Math.max(0.35, end - st3 - 0.60).toFixed(3);
     const socIdx = nextInputIdx++;
     ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.socialsFile);
     filterChains.push(
-      `[${currentLabel}][${socIdx}:v]overlay=x='if(lt(t-${st3Str}\\,0.60)\\,100+1040*(1-(t-${st3Str})/0.60)*(1-(t-${st3Str})/0.60)\\,100+56-112*(t-${st3Str}-0.60)/${rem3})':y=824:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_osoc]`
+      `[${currentLabel}][${socIdx}:v]overlay=x='if(lt(t-${st3Str}\\,0.60)\\,100+1040*(1-(t-${st3Str})/0.60)*(1-(t-${st3Str})/0.60)\\,100)':y=${yLogo + 434}:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_osoc]`
     );
     currentLabel = 'v_osoc';
   }

@@ -154,7 +154,7 @@ async function main() {
     ...(visuals.extraPhotoPaths || []),
   ].filter(
     (p): p is string =>
-      Boolean(p && existsSync(p) && !/(?:-map-9x16\.jpg|-map\.webp|-sec\.webp)$/i.test(p))
+      Boolean(p && existsSync(p) && !(visuals.primaryIsTextPlate && p === visuals.primaryPhotoPath) && !/(?:-map-9x16\.jpg|-map\.webp|-sec\.webp)$/i.test(p))
   );
   const uniqueNonMap = Array.from(new Set(nonMapCandidates));
 
