@@ -4610,5 +4610,23 @@
     "publishedAt": "2026-12-22T21:15:26.000Z",
     "firstPublishedAt": "2026-12-22T22:34:04.988Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "7a65b75b2477be76",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/via-cuenca-molleturo-cajas-cerrada/",
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "normalizedTitle": "Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme",
+    "publishedAt": "2026-12-22T22:31:43.000Z",
+    "firstPublishedAt": "2026-12-22T23:46:29.074Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bc0c4e84028467b4",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/22/catedral-cuenca-misas-eucaristias-navidad/",
+    "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
+    "normalizedTitle": "Estos son los horarios de las misas por Navidad y Año Nuevo en la Catedral Nueva",
+    "publishedAt": "2026-12-22T23:15:00.000Z",
+    "firstPublishedAt": "2026-12-22T23:46:51.720Z",
+    "isUpdate": true
   }
 ]

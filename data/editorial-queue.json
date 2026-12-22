@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:36:10.581Z",
+  "updatedAt": "2026-12-22T23:46:55.275Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -8,13 +8,116 @@
       "resultado": "publicada"
     },
     {
-      "hora": "2026-12-22T22:33:15.795Z",
+      "hora": "2026-12-22T23:46:29.074Z",
+      "titulo": "Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-22T23:46:29.188Z",
       "titulo": "Incendio destruyó tres talleres y un inmueble en el sector de Mollobamba, en Cuenca",
       "fuente": "W Radio Cuenca",
-      "resultado": "publicada"
+      "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuenca: las aguas termales de Baños son las más calientes de Ecuador",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/aguas-termales-banos-cuenca-mas-caliente-ecuador/",
+        "publishedAt": "2026-12-22T22:10:52.000Z",
+        "rawSummary": "Las aguas termales en la parroquia Baños de Cuenca, son las más calientes de Ecuador. Esta característica se debe a que es una zona de gran importancia geológica, particularmente por el movimiento del agua subterránea. Baños es uno de los atractivos turísticos rurales más cercanos de la capital azuaya, considerando que está a solo unos... La entrada Cuenca: las aguas termales de Baños son las más calientes de Ecuador se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Captura-de-pantalla-2026-12-22-162241-1024x652.png"
+      },
+      "queuedAt": "2026-12-22T23:46:53.893Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-yt-yt",
+        "sourceName": "Diario El Mercurio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Prefectura del Azuay lanza campaña de 120 cirugías gratuitas",
+        "link": "https://www.youtube.com/watch?v=oGa38nHSa2s&t=0s",
+        "publishedAt": "2026-12-22T23:35:16+00:00",
+        "rawSummary": "La Prefectura del Azuay, en alianza con el Hospital Santa Inés, llevará a cabo una jornada de cirugías gratuitas enfocada principalmente en casos de labio leporino y reconstrucciones. El proceso iniciará con un triaje el 23 de enero en la Casa de la Provincia, donde 20 médicos estadounidenses evaluarán a los pacientes. La meta es beneficiar a al menos 120 personas, incluyendo niños, adolescentes y adultos mayores de toda la provincia. Lugares: Azuay, Casa de la Provincia, Hospital Santa Inés. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Nosotros tenemos una meta como mínimo de 120 personas para realizar estas operaciones. [00:07] Bueno, esta es nuestra tercera misión, tenemos el apoyo del Hospital Santa Inés, donde se van a realizar las operaciones en el mes de marzo. [00:16] La Prefectura del Azuay ha tomado esta iniciativa justamente para beneficiar a todas las personas, niños, adolescentes, mujeres y adultos mayores que ya hayan tenido algún tipo de malformación, sobre todo en el tema de labio leporino. [00:30] Lo que queremos es, los médicos quieren hacer una reconstrucción en el caso de que ya hayan habido pues operaciones iniciales, ¿no? [00:38] Entonces, eso es un poco el proyecto que se está manteniendo ahora. [00:42] En el mes de enero, el 23 de enero, justamente va a haber ya un primer encuentro con los usuarios o con los beneficiarios. [00:51] Va a ser aquí en las instalaciones de la Casa de la Provincia, se van a adecuar espacios para que podamos todos, las personas puedan venir con sus familias y podamos hacer ya el primer triaje. [01:01] Para el primer triaje están viniendo 20 médicos de Estados Unidos, donde ellos les harán una evaluación y pues ellos serán los que determinen si es que son o no prospectos para esta operación, ¿no? [01:15] En el tema del triaje son los médicos los que ellos nos dan la última palabra si es que los niños o las personas pueden continuar con el siguiente paso que sería la operación en marzo. [01:26] Tenemos una base de datos bastante amplia, ya se han hecho varias operaciones, hace dos meses tuvimos una operación de hernia, de hernias para niños, más un tema pediátrico, se operaron a 80 niños. [01:38] Entonces, con un link se puede ir llenando la información para que las personas que necesiten de este servicio, pues puedan ellos inscribirse. [01:48] Pueden inscribirse en un link, en un link que la Prefectura vamos a poder informar a través de los medios digitales, a través de números de teléfono donde podremos nosotros ir receptando toda la información de las personas. [02:03] Más bien aprovecho para que hacer una invitación para que podamos a nivel provincial, lo que queremos es que todos los niños, personas de otras parroquias puedan acercarse y que pueda llegar a los lugares más lejanos, ¿no? [02:20] Acá cabe recalcar que las operaciones son totalmente gratuitas, se la va a realizar en el Hospital Santa Inés. [02:28] Nosotros tenemos una meta como mínimo de 120 personas para realizar estas operaciones, considerando obviamente que las operaciones son un poquito más extensas en su tiempo porque son ya cirugías, entonces nosotros aspir",
+        "publisherLabel": "Diario El Mercurio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-22T23:46:46.198Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuenca ofrecerá 120 cirugías gratuitas de labio leporino y paladar hendido. ¿Cómo participar?",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/22/cirugias-labio-leporino-cuenca-gratuitas/",
+        "publishedAt": "2026-12-22T23:30:00.000Z",
+        "rawSummary": "La Prefectura del Azuay impulsará en Cuenca una nueva misión de cirugías gratuitas para pacientes con labio leporino y paladar hendido, proyecto liderado por la técnica de equidad e inclusión Andrea Tamayo. Esta tercera edición del programa médico se desarrolla en alianza con las fundaciones internacionales Healing Hands y Face of Tomorrow, la organización nacional... La entrada Cuenca ofrecerá 120 cirugías gratuitas de labio leporino y paladar hendido. ¿Cómo participar? se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-22T23:46:50.493Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Pase del Niño Viajero 2026: conozca el recorrido, los cierres viales y puntos de encuentro",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/22/pase-nino-recorrido-2026-cuenca/",
+        "publishedAt": "2026-12-22T23:00:00.000Z",
+        "rawSummary": "El Pase del Niño Viajero 2026 recorrerá este jueves 24 de diciembre el Centro Histórico de Cuenca, con un plan operativo y de seguridad que ya está listo. Se estima que unas 90 mil personas participarán en esta tradición, considerada una de las más importantes de los cuencanos. El recorrido comenzará a las 10:00 en... La entrada Pase del Niño Viajero 2026: conozca el recorrido, los cierres viales y puntos de encuentro se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-22T23:46:36.483Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¡Rauw Alejandro sorprende a sus seguidores! El cantante confirma que es padre y presenta a su hijo",
+        "link": "https://wradio.com.ec/2026/12/22/rauw-alejandro-sorprende-a-sus-seguidores-el-cantante-confirma-que-es-padre-y-presenta-a-su-hijo/",
+        "publishedAt": "2026-12-22T23:08:58.000Z",
+        "rawSummary": "El artista puertorriqueño compartió fotografías junto a su bebé y Valeria Alejandra. Una emotiva publicación en redes sociales confirmó una noticia que había mantenido en privado durante varios meses. El cantante puertorriqueño Rauw Alejandro sorprendió a sus millones de seguidores al revelar públicamente una nueva etapa de su vida: la paternidad. A través de sus […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-22T23:46:36.301Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Denuncian vandalismo en el Puente Roto tras proceso de recuperación",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/vandalizan-arco-puente-roto-cuenca/",
+        "publishedAt": "2026-12-22T22:49:59.000Z",
+        "rawSummary": "Unas 720 horas de trabajo le tomó al personal de Áreas Históricas y Patrimoniales del Municipio de Cuenca recuperar el Puente Roto. Pero, este martes, 22 de diciembre de 2026, uno de los arcos amaneció vandalizado. Así se denunció desde la dirección municipal, cuyos funcionarios condenaron el daño a los bienes patrimoniales de la ciudad.... La entrada Denuncian vandalismo en el Puente Roto tras proceso de recuperación se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-22T23:46:51.980Z",
+      "localScore": 4
+    },
     {
       "item": {
         "sourceId": "municipio-gualaceo",
@@ -29,75 +132,7 @@
         "publisherLabel": "GAD Municipal de Gualaceo",
         "imageUrl": "https://gualaceo.gob.ec/wp-content/uploads/2026/12/CONVOCATORIA-A-SESION-EXTRAORDINARIA-23.12.2026-PARA-REDES-819x1024.jpg"
       },
-      "queuedAt": "2026-12-22T22:33:44.492Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Comerciantes de pirotecnia en Cuenca rechazan prohibición y piden diálogo al Municipio",
-        "link": "https://unsion.tv/noticias/comerciantes-de-pirotecnia-en-cuenca-rechazan-prohibicion-y-piden-dialogo-al-municipio/",
-        "publishedAt": "2026-12-22T21:15:27.000Z",
-        "rawSummary": "Comerciantes de pirotecnia y monigotes realizaron un plantón en Cuenca para expresar su rechazo a la prohibición de comercializar estos productos en el cantón. Los dirigentes del gremio sostienen que el ruido no afecta a todos los grupos vulnerables y solicitan mesas de diálogo con el Municipio para buscar alternativas que permitan proteger el sustento de alrededor de 400 familias dedicadas a esta actividad.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/MVHr-_dUF48/maxresdefault.jpg"
-      },
-      "queuedAt": "2026-12-22T22:33:46.981Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "etapa-cuenca",
-        "sourceName": "ETAPA EP Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Precalificación de potenciales aliados estratégicos para la ampliación del Portafolio Institucional de los Servicios SVA (Servicio de Valor Agregado)",
-        "link": "https://www.etapa.net.ec/precalificacion-de-potenciales-aliados-estrategicos-para-la-ampliacion-del-portafolio-institucional-de-los-servicios-sva-servicio-de-valor-agregado/",
-        "publishedAt": "2026-12-22T21:05:32.000Z",
-        "rawSummary": "La empresa ETAPA EP DESCARGA DOCUMENTO Condiciones_cotizaciones_proformas Especificaciones_Tecnicas.pdf The post Precalificación de potenciales aliados estratégicos para la ampliación del Portafolio Institucional de los Servicios SVA (Servicio de Valor Agregado) first appeared on ETAPA EP .",
-        "publisherLabel": "ETAPA EP Cuenca",
-        "imageUrl": "https://www.etapa.net.ec/wp-content/uploads/2026/09/post-convocatoria1.jpg-2.jpeg"
-      },
-      "queuedAt": "2026-12-22T22:35:58.487Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "etapa-cuenca",
-        "sourceName": "ETAPA EP Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Precalificación de potenciales aliados estratégicos para la ampliación del Portafolio Institucional de los Servicios XaaS (Everything as a Service)",
-        "link": "https://www.etapa.net.ec/precalificacion-de-potenciales-aliados-estrategicos-para-la-ampliacion-del-portafolio-institucional-de-los-servicios-xaas-everything-as-a-service/",
-        "publishedAt": "2026-12-22T21:05:12.000Z",
-        "rawSummary": "De conformidad con el Reglamento de Asociatividad de ETAPA EP, reformado mediante Resolución de Directorio Nro. 002-2026-04; la Resolución Nro. ETAPAEP-GG-2026-0140-R, que declaró de interés empresarial el proyecto “Servicios XaaS”; y Memorando Nro. M-1535-2026-GC, en el cual se autorizó el inicio de este proceso, ETAPA EP convoca a los interesados a participar en el proceso […] The post Precalificación de potenciales aliados estratégicos para la ampliación del Portafolio Institucional de los Servicios XaaS (Everything as a Service) first appeared on ETAPA EP .",
-        "publisherLabel": "ETAPA EP Cuenca",
-        "imageUrl": "https://www.etapa.net.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-16.49.39.jpeg"
-      },
-      "queuedAt": "2026-12-22T22:35:59.496Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "MUNICIPIO DE CUENCA RECHAZA EL VANDALISMO CONTRA EL PUENTE ROTO Y REAFIRMA SU COMPROMISO CON LA PROTECCIÓN DEL PATRIMONIO",
-        "link": "https://www.cuenca.gob.ec/content/municipio-de-cuenca-rechaza-el-vandalismo-contra-el-puente-roto-y-reafirma-su-compromiso",
-        "publishedAt": "2026-12-22T19:33:04.000Z",
-        "rawSummary": "MUNICIPIO DE CUENCA RECHAZA EL VANDALISMO CONTRA EL PUENTE ROTO Y REAFIRMA SU COMPROMISO CON LA PROTECCIÓN DEL PATRIMONIO rpublicas Mar, 22/12/2026 - 14:33 Si Siempre primera No",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://www.cuenca.gob.ec/sites/default/files/noticias/IrUZZrDo.jpg"
-      },
-      "queuedAt": "2026-12-22T22:36:10.580Z",
+      "queuedAt": "2026-12-22T23:46:52.985Z",
       "localScore": 4
     },
     {
@@ -113,7 +148,7 @@
         "rawSummary": "Representantes de los comerciantes de juegos pirotécnicos en Cuenca se pronunciaron en contra de las campañas que buscan prohibir la venta de estos productos. Argumentan que su actividad es una tradición autorizada por las Fuerzas Armadas y que genera sustento para cerca de 2,500 familias en la ciudad. Los vendedores sostienen que los productos cuentan con regulación y que las críticas sobre el impacto en personas con discapacidad o adultos mayores son generalizaciones. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] por el ataque, el ataque constante que tenemos por redes sociales, en radio, que quieren prohibir, que la pirotecnia es mala, que que causa diferentes problemas a qué, a las personas. [00:12] No es así. [00:13] No, pues, no es, porque generalizan, ellos generalizan diciendo que todos los adultos mayores sufren por el ruido y no es así, porque cuando nos compran, ¿quién nos compra a nosotros? [00:23] La persona mayor con su nieto. [00:26] Y él dice, ¿qué dice él, el adulto mayor? [00:28] Mira, ese es bonito porque hace luces. [00:30] Yo cuando era joven, eso compró mi papá. [00:32] Ahora, no solamente son los adultos mayores, son personas con discapacidad. [00:36] Sí, pero también nos generalicemos, no son todas las personas con discapacidad que no les gustan los juegos pirotécnicos, también hay que les gustan. [00:43] Hay comunidades, el hijo de ella sufre este autismo, pero sí le gusta la pirotecnia, ¿por qué generalizamos? [00:51] Que nos quieren prohibir que nosotros vendamos en parques. [00:56] ¿Quién les prohíbe? [00:57] Ahorita, no, mandó un manifiesto, no me acuerdo cuál es de un comunicado, no me acuerdo, pero ay, me olvidé, pero ¿qué pasa? [01:06] Nos quieren prohibir la venta en los parques y cuando viene la venta. [01:10] ¿Les han prohibido en algún momento? [01:11] Ah, no, ahorita, ahorita está se está debatiendo. [01:14] Ya, ahora, ¿en qué les perjudica a ustedes? [01:16] Porque ustedes dicen vender, ¿qué? [01:18] Específicamente. [01:19] Ya, nosotros vendemos todos los juegos pirotécnicos que son autorizados por ¿quién? [01:22] Por las Fuerzas Armadas. [01:24] Todos los juegos pirotécnicos que son examinados por las Fuerzas Armadas, nosotros estamos autorizados. [01:30] Es que no, pues, es algo tradicional, quieren eliminar lo que es algo tradicional aquí en la ciudad de Cuenca. [01:38] La tradición no tiene nada que ver con los derechos. [01:40] Es que así mismo como ellos tienen derechos y los derechos de nosotros, no solamente de nosotros como vendedores, claro, ahorita estamos hablando como vendedores, ¿y el que consume? [01:49] Ellos no pueden reclamar porque están trabajando, pero el día que es la venta, ellos se acercan a comprar. [01:54] Si no, si no hubiera compra, nosotros para qué nos dedicamos a juegos, a vender juegos pirotécnicos. [02:00] Hablan de la vulneración al derecho al trabajo, ¿en qué les han vulnerado a ustedes? [02:03] Es que ahorita lo que están queriendo, ahorita lo que están queriendo es eh que nos afecta, claro que nos va a afectar porque no vamos a tener para poder sustentar a nuestra familia, todo lo q",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T22:36:01.785Z",
+      "queuedAt": "2026-12-22T23:46:54.896Z",
       "localScore": 4
     },
     {
@@ -129,24 +164,8 @@
         "rawSummary": "Ante las quejas por el ruido de la pirotecnia, los comerciantes sugirieron que quienes no toleran estos productos deben evitar los lugares donde se utilizan o buscar alternativas personales para no exponerse. Insistieron en que la venta es una actividad económica legítima y que no se debe prohibir una tradición por la molestia de un sector de la población. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [03:22] Evitarlo.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T22:36:02.503Z",
+      "queuedAt": "2026-12-22T23:46:55.274Z",
       "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Arquitectura: La construcción de espacios educativos más seguros y sostenibles para nuevas generaciones",
-        "link": "https://elnuevotiempo.com/arquitectura-la-construccion-de-espacios-educativos-mas-seguros-y-sostenibles-para-nuevas-generaciones/",
-        "publishedAt": "2026-12-22T21:13:28.000Z",
-        "rawSummary": "Saint-Gobain Imptek aportó soluciones de impermeabilización y construcción ligera para el nuevo campus del Colegio Americano de Quito, recientemente inaugurado […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-22T22:36:09.486Z",
-      "localScore": 2
     },
     {
       "item": {
@@ -161,7 +180,7 @@
         "rawSummary": "La sentencia del juicio por la muerte de Maradona abre una nueva etapa judicial en el camino hacia la prisión de los condenados.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-22T22:33:31.895Z",
+      "queuedAt": "2026-12-22T23:46:46.491Z",
       "localScore": 2
     },
     {
@@ -177,41 +196,23 @@
         "rawSummary": "INGREDIENTES: PARA LA BASE - 250galletas tipo maría - 100 gramos de mantequilla sin sal derretida PARA EL MOUSSE DE CHOCOLATE BLANCO - 300 gramos de leche entera - 3 yemas de huevo - 60 gramos de azúcar granulada - 25 gramos de fécula de maíz - 200 gramos de chocolate blanco - 300 gramos de queso mascarpone PARA LA CONFITURA DE FRUTOS ROJOS - 400 gramos de mix de frutos rojos (fresas, frambuesas, arándanos y ciruelas) - 120 gramos de azúcar granulada blanca - 1 cucharada de gelatina de fresa",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-22T22:36:01.311Z",
+      "queuedAt": "2026-12-22T23:46:54.275Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "asamblea-nacional",
-        "sourceName": "Asamblea Nacional del Ecuador",
-        "sourceType": "official",
-        "defaultCategory": "politica",
-        "defaultZone": "Ecuador",
-        "title": "Asamblea aprueba reformas para fortalecer la carrera militar, la disciplina y la seguridad jurídica de las Fuerzas Armadas",
-        "link": "https://www.asambleanacional.gob.ec/es/noticia/121420-asamblea-aprueba-reformas-para-fortalecer-la-carrera",
-        "publishedAt": "2026-12-22T21:31:11.000Z",
-        "rawSummary": "El Pleno de la Asamblea Nacional, con 86 votos, aprobó el proyecto de Ley Orgánica Reformatoria a la Ley Orgánica de Personal y Disciplina de las Fuerzas Armadas, que incorpora cambios en la carrera militar, los procesos de formación y ascenso, el régimen disciplinario y el reconocimiento de beneficios por desvinculación. Idioma Español Sección: Boletines de Prensa",
-        "publisherLabel": "Asamblea Nacional del Ecuador",
-        "imageUrl": "https://www.asambleanacional.gob.ec/sites/default/files/styles/noticias/public/field/imagen/whatsapp_image_2026-12-22_at_16.32.24.jpeg?itok=aKjE9_qZ"
-      },
-      "queuedAt": "2026-12-22T22:33:46.295Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Deslizamiento de tierra cierra la vía Briceño-Canoa en San Vicente por las lluvias",
-        "link": "https://eluniverso.com/comunidad/ecuador/san-vicente-cerrada-la-via-briceno-canoa-por-deslizamiento-nota/",
-        "publishedAt": "2026-12-22T19:33:37.000Z",
-        "rawSummary": "El ECU911 coordinó la atención con la Policía Nacional y Gestión de Riesgos, mientras recomendó a los conductores utilizar rutas alternas.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/OiN3kP7QJftj2qNhTL04SjUixnw=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/JQSGJJGNSZASVGZCFWFKI6VKLI.jpeg"
+        "defaultZone": "Quito",
+        "title": "Militares tendrán nuevas reglas de ascenso por aprobación de Ley de Personal de Fuerzas Armadas",
+        "link": "https://www.elcomercio.com/actualidad/seguridad/militares-tendran-nuevas-reglas-de-ascenso-por-aprobacion-de-ley-de-personal-de-fuerzas-armadas/",
+        "publishedAt": "2026-12-22T22:24:30.000Z",
+        "rawSummary": "La Asamblea Nacional aprobó las reformas a la Ley de Personal y Disciplina de las Fuerzas Armadas. Los cambios incluyen nuevas condiciones para los ascensos militares, sanciones disciplinarias, etc.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-22T22:36:10.333Z",
+      "queuedAt": "2026-12-22T23:46:52.588Z",
       "localScore": 0
     }
   ]
