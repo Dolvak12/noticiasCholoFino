@@ -1357,11 +1357,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-sindicatura-del-municipio-responde-a-concejales-sobre-alcaldia-subrogante-en-c-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-sindicatura-del-municipio-responde-a-concejales-sobre-alcaldia-subrogante-en-c-story.jpg",
     "id": "2026-12-21-sindicatura-del-municipio-responde-a-concejales-sobre-alcaldia-subrogante-en-c",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-21T13:09:23.294Z",
-    "updatedAt": "2026-12-21T18:37:51.442Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-22T01:20:33.788Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-21-via-ambato-banos-parcialmente-habilitada-por-deslizamiento-de-tierra-en-el-sec",
