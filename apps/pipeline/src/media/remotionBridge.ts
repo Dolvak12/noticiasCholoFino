@@ -436,6 +436,8 @@ export function buildNewsReelProps(input: {
   brollClips?: ReadonlyArray<{ path: string; startSec?: number; durationSec?: number; tag?: string }>;
   logoPath?: string;
   closingQuestion?: string;
+  /** Mapa del lugar exacto: en sucesos con dibujos ocupa la escena 4 y ningún clip lo tapa. */
+  placeMapPath?: string;
 }): RemotionNewsReelProps {
   const uniquePhotos = Array.from(
     new Set(input.photoPaths.filter((p) => Boolean(p)))
@@ -517,6 +519,7 @@ export function buildNewsReelProps(input: {
   // Tres dibujos seguidos son nueve segundos sin imagen real: con clips suficientes van el primero y el último, intercalados.
   const dibujos = uniquePhotos.map((_, i) => i).filter((i) => /incident_diagram_/i.test(uniquePhotos[i]!));
   const intercalar = validBroll.length >= 3 && repetibles.length > 0 && dibujos.length >= 2 && durations.length >= 6;
+  const escenaMapa = intercalar && input.placeMapPath ? 3 : -1;
   const dibujoEn: Record<number, number> = intercalar ? { 2: dibujos[0]!, 4: dibujos[dibujos.length - 1]! } : {};
   const scenePhotoIndices: number[] = [];
   let prevPhotoIdx = -1;
@@ -558,6 +561,7 @@ export function buildNewsReelProps(input: {
   for (const idx of input.featuredPerson ? [1, 2, 3, 4] : [0, 1, 2, 3, 4]) {
     if (idx < durations.length - 1) {
       if (input.featuredPerson && idx === lowerThirdIdx) continue;
+      if (idx === escenaMapa) continue;
       if (protectedGraphicRe.test(uniquePhotos[scenePhotoIndices[idx]!] || '')) continue;
       candidateBrollIndices.push(idx);
     }
@@ -628,7 +632,7 @@ export function buildNewsReelProps(input: {
   });
   const scenes: RemotionSceneInput[] = durations.map((dur, idx) => {
     const assignedBroll = assignedBrollByScene.get(idx);
-    const imgPath = uniquePhotos[scenePhotoIndices[idx]!]!;
+    const imgPath = idx === escenaMapa ? input.placeMapPath! : uniquePhotos[scenePhotoIndices[idx]!]!;
     return {
       imagePath: imgPath,
       ...(assignedBroll

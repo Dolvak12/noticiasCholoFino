@@ -1,0 +1,917 @@
+import { execFileSync } from 'node:child_process';
+import { closeSync, openSync, rmSync, writeSync } from 'node:fs';
+import { Resvg } from '@resvg/resvg-js';
+import satori from 'satori';
+import sharp from 'sharp';
+import type { IncidentDiagramArchetype } from './incidentDiagramGenerator.js';
+import type { LoadedFonts } from './videoGenerator.js';
+
+/**
+ * Escenas de sucesos dibujadas en tinta sobre papel crema, a pantalla completa y con movimiento.
+ * Se dibujan por código (sin gastar créditos) y solo muestran lo que dicen los datos de la nota.
+ */
+
+export type EscenaTinta =
+  | 'choque-poste'
+  | 'choque-dos'
+  | 'choque-moto'
+  | 'atropello'
+  | 'vehiculo'
+  | 'incendio'
+  | 'incendio-casa'
+  | 'incendio-arbol'
+  | 'incendio-monte'
+  | 'incendio-auto'
+  | 'derrumbe'
+  | 'agua'
+  | 'patrulla'
+  | 'cinta'
+  | 'robo'
+  | 'vecinos'
+  | 'carcel'
+  | 'estafa'
+  | 'denuncia'
+  | 'ambulancia'
+  | 'bomberos'
+  | 'desvio'
+  | 'juzgado'
+  | 'camara'
+  | 'lugar';
+
+const TINTA = '#231D19';
+const PAPEL = '#F6ECD6';
+const TERRACOTA = '#B4532F';
+const OCRE = '#D9A441';
+const SALVIA = '#8C9C78';
+const PIZARRA = '#6B7B80';
+const CALLE = '#4B4541';
+const HUESO = '#FFFAEE';
+
+const W = 1080;
+const H = 1920;
+/** Donde se apoyan las ruedas y los pies: por encima de los subtítulos (y=1025 en adelante). */
+const SUELO = 985;
+const FPS_DIBUJO = 12;
+
+const plano = (s: string) =>
+  String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+const TIPO: Record<IncidentDiagramArchetype, EscenaTinta> = {
+  traffic_crash: 'vehiculo',
+  fire_rescue: 'incendio',
+  road_blockade_landslide: 'derrumbe',
+  police_operation: 'patrulla',
+  homicide_investigation: 'cinta',
+  moto_robbery: 'robo',
+  community_lynching: 'vecinos',
+  jail_riot_turi: 'carcel',
+  fraud_scam_commerce: 'estafa',
+  citizen_denuncia: 'denuncia',
+};
+
+/** Escena principal. Sin un detalle claro en el texto se queda en la versión que no afirma nada de más. */
+function escenaPrincipal(archetype: IncidentDiagramArchetype, texto: string): EscenaTinta {
+  const t = plano(texto);
+  if (archetype === 'traffic_crash') {
+    if (/\batropell/.test(t)) return 'atropello';
+    if (/\b(poste|arbol|muro|pared|parterre|barrera|guardavia)\b/.test(t)) return 'choque-poste';
+    if (/\b(moto|motos|motocicleta|motociclista)\b/.test(t)) return 'choque-moto';
+    if (/\b(dos|tres|varios) (vehiculos|carros|autos|buses)|choque (entre|multiple|frontal)|colision/.test(t)) return 'choque-dos';
+    return 'vehiculo';
+  }
+  if (archetype === 'fire_rescue') {
+    // Qué se quemó tiene que salir del texto; si no lo dice, solo hay fuego y humo.
+    if (/\barbol(es)? (de navidad|navide)/.test(t)) return 'incendio-arbol';
+    if (/\b(forestal\w*|bosque\w*|pajonal\w*|paramo|montana|cerro|vegetacion|matorral\w*)\b/.test(t)) return 'incendio-monte';
+    if (/\b(vehiculo|auto|carro|camioneta|bus|camion)\b/.test(t)) return 'incendio-auto';
+    if (/\b(casa|vivienda\w*|bodega|local|edificio|edificacion|departamento|hotel|fabrica|mercado|inmueble|taller|estructural)\b/.test(t)) return 'incendio-casa';
+    return 'incendio';
+  }
+  if (archetype === 'road_blockade_landslide' && /\b(desbord|inunda|aluvion|creciente)/.test(t)) return 'agua';
+  if (archetype === 'moto_robbery' && !/\b(moto|motos|motocicleta|motochorr\w*)\b/.test(t)) return 'patrulla';
+  return TIPO[archetype];
+}
+
+/** Para los pasos 2 y 3 manda el dato que se lee en pantalla. */
+function escenaDelDato(dato: string): EscenaTinta | null {
+  const t = plano(dato);
+  if (/\b(fiscal\w*|juez|jueza|juzgado|audiencia|sentencia\w*|prision preventiva|tribunal|juicio)\b/.test(t)) return 'juzgado';
+  if (/\b(bombero\w*|casaca roja)\b/.test(t)) return 'bomberos';
+  if (/\b(herid\w*|lesionad\w*|paramedic\w*|ambulancia|hospital\w*|casa de salud|atencion medica)\b/.test(t)) return 'ambulancia';
+  if (/\b(policia\w*|patruller\w*|detenid\w*|aprehen\w*|captur\w*|operativo\w*|agentes)\b/.test(t)) return 'patrulla';
+  if (/\b(camara\w*|video|videos|grabacion\w*|grabad\w*)\b/.test(t)) return 'camara';
+  if (/\b(desvio\w*|via cerrada|cierre|cerrad\w*|congestion\w*|transito|ruta alterna|circulacion|forma parcial|paso (parcial|restringido)|un carril)\b/.test(t)) return 'desvio';
+  if (/\b(vehiculo\w*|automovil|carro|camioneta|conductor\w*|perdi\w+ (el control|pista))\b/.test(t)) return 'vehiculo';
+  if (/\b(vecin\w*|morador\w*|comuner\w*|ciudadan\w*)\b/.test(t)) return 'vecinos';
+  return null;
+}
+
+export function elegirEscenaTinta(input: {
+  archetype: IncidentDiagramArchetype;
+  title: string;
+  keyPoints?: readonly string[];
+  paso: 1 | 2 | 3;
+}): { escena: EscenaTinta; dato: string; colorVehiculo: string } {
+  const datos = (input.keyPoints || []).map((k) => k.replace(/\s+/g, ' ').trim()).filter((k) => k.length >= 10);
+  const todo = `${input.title}. ${datos.join('. ')}`;
+  const principal = escenaPrincipal(input.archetype, todo);
+  const usadas: EscenaTinta[] = [principal];
+  let escena = principal;
+  for (let p = 2; p <= input.paso; p++) {
+    const propuesta = datos[p - 1] ? escenaDelDato(datos[p - 1]!) : null;
+    // Sin dato visual propio: el paso 2 se acerca a la escena principal y el 3 muestra el lugar.
+    escena = propuesta && !usadas.includes(propuesta) ? propuesta : p === 2 ? principal : 'lugar';
+    usadas.push(escena);
+  }
+  return {
+    escena,
+    // Sin dato para este paso se repite el titular: nunca una frase inventada.
+    dato: datos[input.paso - 1] || input.title.replace(/\s+/g, ' ').trim(),
+    colorVehiculo: colorDelVehiculo(todo),
+  };
+}
+
+const COLORES: Array<[RegExp, string]> = [
+  [/verde/, '#6F8A5E'],
+  [/roj[oa]/, '#B23A2A'],
+  [/blanc[oa]/, '#F1EADC'],
+  [/negr[oa]/, '#3A3532'],
+  [/azul/, '#5C7690'],
+  [/amarill[oa]/, '#E0B23E'],
+  [/(gris|plom[oa]|plateado)/, '#9A9A94'],
+];
+
+function colorDelVehiculo(texto: string): string {
+  const m = plano(texto).match(
+    /\b(?:vehiculo|auto|automovil|carro|camioneta|chevrolet|kia|hyundai|toyota|mazda|nissan|suzuki|ford|jeep|trooper)\b[^.,;]{0,40}?\b(verde|roj[oa]|blanc[oa]|negr[oa]|azul|amarill[oa]|gris|plom[oa]|plateado)\b/
+  );
+  const color = m && COLORES.find(([re]) => re.test(m[1]!));
+  return color ? color[1] : OCRE;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Trazo a mano: cada punto tiembla un poco y el temblor cambia pocas veces por segundo, como en la animación dibujada.
+
+type P = readonly [number, number];
+
+function azar(n: number): number {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+class Lapiz {
+  private n = 0;
+  constructor(private readonly hervor: number) {}
+
+  private punto([x, y]: P, fuerza: number): P {
+    this.n += 1;
+    const s = this.n * 7.3 + this.hervor * 91.7;
+    return [x + (azar(s) - 0.5) * fuerza, y + (azar(s + 3.1) - 0.5) * fuerza];
+  }
+
+  private ruta(pts: readonly P[], cerrada: boolean, suave: boolean, fuerza: number): string {
+    const q = pts.map((p) => this.punto(p, fuerza));
+    const f = (v: number) => v.toFixed(1);
+    if (!suave) return `M${q.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}${cerrada ? 'Z' : ''}`;
+    const n = q.length;
+    const en = (i: number): P => (cerrada ? q[(i + n) % n]! : q[Math.max(0, Math.min(n - 1, i))]!);
+    let d = `M${f(q[0]![0])} ${f(q[0]![1])}`;
+    for (let i = 0; i < (cerrada ? n : n - 1); i++) {
+      const [a, b, c, e] = [en(i - 1), en(i), en(i + 1), en(i + 2)];
+      d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;
+    }
+    return cerrada ? `${d}Z` : d;
+  }
+
+  /** Mancha de color un poco corrida respecto de la línea, como una impresión en dos tintas. */
+  forma(pts: readonly P[], color: string, o: { suave?: boolean; grosor?: number; corrida?: number; fuerza?: number } = {}): string {
+    const d = this.ruta(pts, true, Boolean(o.suave), o.fuerza ?? 3.2);
+    const c = o.corrida ?? 5;
+    const g = o.grosor ?? 6;
+    return `<path d="${d}" fill="${color}" transform="translate(${c} ${c})"/>${g ? `<path d="${d}" fill="none" stroke="${TINTA}" stroke-width="${g}" stroke-linejoin="round"/>` : ''}`;
+  }
+
+  linea(pts: readonly P[], grosor = 6, color = TINTA, suave = false): string {
+    return `<path d="${this.ruta(pts, false, suave, 3)}" fill="none" stroke="${color}" stroke-width="${grosor}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  caja(x: number, y: number, w: number, h: number, color: string, o: { grosor?: number; corrida?: number } = {}): string {
+    return this.forma([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], color, o);
+  }
+
+  circulo(x: number, y: number, r: number, color: string, o: { grosor?: number; corrida?: number } = {}): string {
+    const pts = Array.from({ length: 10 }, (_, i): P => {
+      const a = (i / 10) * Math.PI * 2;
+      return [x + Math.cos(a) * r, y + Math.sin(a) * r];
+    });
+    return this.forma(pts, color, { ...o, suave: true, fuerza: Math.min(3, r * 0.12) });
+  }
+}
+
+const en = (x: number, y: number, contenido: string, o: { giro?: number; escala?: number; espejo?: boolean } = {}) =>
+  `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(o.giro ?? 0).toFixed(2)}) scale(${(o.espejo ? -1 : 1) * (o.escala ?? 1)} ${o.escala ?? 1})">${contenido}</g>`;
+
+const entre = (v: number) => Math.max(0, Math.min(1, v));
+const frena = (v: number) => 1 - (1 - entre(v)) ** 3;
+const acelera = (v: number) => entre(v) ** 1.6;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Objetos. Origen en el suelo, al centro del objeto.
+
+function rueda(l: Lapiz, x: number, giro: number, r = 46): string {
+  const rayos = [0, 60, 120]
+    .map((a) => {
+      const t = ((a + giro) * Math.PI) / 180;
+      const [c, s] = [Math.cos(t) * r * 0.42, Math.sin(t) * r * 0.42];
+      return l.linea([[x - c, -r - s], [x + c, -r + s]], 4);
+    })
+    .join('');
+  return l.circulo(x, -r, r, '#38322E', { corrida: 0 }) + l.circulo(x, -r, r * 0.5, HUESO, { grosor: 4, corrida: 0 }) + rayos;
+}
+
+function auto(l: Lapiz, color: string, giro: number, o: { golpe?: number; alto?: boolean } = {}): string {
+  const g = (o.golpe ?? 0) * 46;
+  const t = o.alto ? 34 : 0;
+  const carroceria: P[] = [
+    [-262, -70], [-266, -150], [-238, -176], [-176, -184], [-128, -268 - t], [72, -268 - t], [136, -186],
+    [226 - g * 0.6, -172 - g * 0.5], [262 - g, -146 - g * 0.2], [266 - g * 1.1, -70],
+  ];
+  return (
+    l.forma(carroceria, color, { grosor: 7 }) +
+    l.forma([[-150, -186], [-114, -248 - t], [-30, -248 - t], [-30, -186]], '#DCE3DC', { grosor: 5, corrida: 3 }) +
+    l.forma([[-12, -186], [-12, -248 - t], [60, -248 - t], [104, -186]], '#DCE3DC', { grosor: 5, corrida: 3 }) +
+    l.linea([[-20, -180], [-20, -84]], 5) +
+    l.linea([[-2, -152], [24, -152]], 6) +
+    l.linea([[-256, -112], [250 - g, -112]], 4) +
+    l.forma([[232 - g, -150], [258 - g, -146], [258 - g, -124], [232 - g, -126]], '#F3D27A', { grosor: 4, corrida: 1 }) +
+    l.forma([[-264, -150], [-244, -152], [-244, -122], [-264, -122]], TERRACOTA, { grosor: 4, corrida: 1 }) +
+    rueda(l, -160, giro) +
+    rueda(l, 158 - g * 0.3, giro)
+  );
+}
+
+function sirena(l: Lapiz, x: number, y: number, t: number): string {
+  const izq = Math.floor(t * 5) % 2 === 0;
+  const rayos = [-150, -115, -65, -30]
+    .map((a) => {
+      const r = (a * Math.PI) / 180;
+      return l.linea([[x + Math.cos(r) * 62, y - 14 + Math.sin(r) * 46], [x + Math.cos(r) * 104, y - 14 + Math.sin(r) * 82]], 7, izq ? TERRACOTA : PIZARRA);
+    })
+    .join('');
+  return l.caja(x - 46, y - 24, 46, 24, izq ? '#D64B30' : HUESO, { corrida: 0, grosor: 5 }) + l.caja(x, y - 24, 46, 24, izq ? HUESO : '#5C7690', { corrida: 0, grosor: 5 }) + rayos;
+}
+
+function patrulla(l: Lapiz, giro: number, t: number): string {
+  return (
+    auto(l, HUESO, giro) +
+    l.forma([[-256, -150], [244, -150], [250, -116], [-258, -116]], PIZARRA, { grosor: 4, corrida: 0 }) +
+    l.linea([[-20, -180], [-20, -84]], 5) +
+    sirena(l, -28, -270, t)
+  );
+}
+
+function furgon(l: Lapiz, giro: number, t: number, tipo: 'ambulancia' | 'bomberos'): string {
+  const color = tipo === 'ambulancia' ? HUESO : '#C24530';
+  const cuerpo =
+    l.forma([[-300, -70], [-300, -330], [96, -330], [96, -70]], color, { grosor: 7 }) +
+    l.forma([[96, -70], [96, -282], [196, -282], [262, -178], [286, -168], [286, -70]], color, { grosor: 7 }) +
+    l.forma([[122, -184], [122, -258], [184, -258], [230, -184]], '#DCE3DC', { grosor: 5, corrida: 3 }) +
+    l.forma([[262, -150], [284, -148], [284, -122], [262, -122]], '#F3D27A', { grosor: 4, corrida: 1 });
+  const detalle =
+    tipo === 'ambulancia'
+      ? l.caja(-300, -146, 396, 28, TERRACOTA, { corrida: 0, grosor: 4 }) +
+        l.forma(
+          [[-122, -300], [-82, -300], [-82, -264], [-46, -264], [-46, -226], [-82, -226], [-82, -190], [-122, -190], [-122, -226], [-158, -226], [-158, -264], [-122, -264]],
+          TERRACOTA,
+          { grosor: 5, corrida: 2 }
+        )
+      : l.caja(-272, -214, 336, 92, '#E9DDC4', { corrida: 0, grosor: 5 }) +
+        [-188, -104, -20].map((x) => l.linea([[x, -210], [x, -126]], 5)).join('') +
+        l.linea([[-316, -352], [120, -352]], 8) +
+        l.linea([[-316, -378], [120, -378]], 8) +
+        Array.from({ length: 9 }, (_, i) => l.linea([[-300 + i * 50, -352], [-300 + i * 50, -378]], 5)).join('');
+  return cuerpo + detalle + sirena(l, 146, -284, t) + rueda(l, -196, giro, 50) + rueda(l, 178, giro, 50);
+}
+
+function moto(l: Lapiz, giro: number, conductor: string | null): string {
+  const base =
+    l.forma([[-92, -96], [-20, -124], [58, -124], [84, -92], [30, -58], [-46, -56]], '#38322E', { grosor: 6 }) +
+    l.forma([[-6, -136], [58, -146], [80, -116], [6, -108]], TERRACOTA, { grosor: 5 }) +
+    l.linea([[72, -128], [92, -176], [66, -188]], 8) +
+    l.linea([[84, -120], [120, -48]], 9) +
+    rueda(l, -108, giro, 46) +
+    rueda(l, 120, giro, 46);
+  if (!conductor) return base;
+  return (
+    base +
+    l.forma([[-58, -126], [-46, -232], [4, -248], [30, -190], [4, -128]], conductor, { suave: true, grosor: 6 }) +
+    l.linea([[4, -216], [52, -178], [74, -184]], 15) +
+    l.linea([[-24, -128], [34, -108], [22, -48]], 17) +
+    l.circulo(2, -286, 36, '#38322E') +
+    l.forma([[12, -304], [40, -296], [38, -274], [10, -276]], '#DCE3DC', { grosor: 4, corrida: 1 })
+  );
+}
+
+function persona(l: Lapiz, ropa: string, o: { paso?: number; brazo?: 'abajo' | 'telefono' | 'alto'; sombrero?: boolean; chaleco?: boolean } = {}): string {
+  const a = Math.sin((o.paso ?? 0) * Math.PI * 2) * 26;
+  const quieto = o.paso === undefined;
+  const pie = quieto ? 17 : a;
+  const brazo =
+    o.brazo === 'telefono'
+      ? l.linea([[36, -206], [66, -170], [50, -232]], 15) + l.caja(38, -262, 24, 40, '#38322E', { corrida: 0, grosor: 4 })
+      : o.brazo === 'alto'
+        ? l.linea([[36, -210], [82, -250], [96, -312]], 15)
+        : l.linea([[36, -206], [50, -150], [44, -108]], 15);
+  return (
+    l.linea([[-14, -104], [-14 - pie * 0.5, -52], [-14 - pie, -4]], 20) +
+    l.linea([[14, -104], [14 + pie * 0.5, -52], [14 + pie, -4]], 20) +
+    l.linea([[-36, -206], [-52, -152], [-46, -110]], 15) +
+    l.forma([[-40, -96], [-46, -200], [-24, -232], [24, -232], [46, -200], [40, -96]], ropa, { grosor: 6 }) +
+    (o.chaleco ? l.linea([[-42, -168], [42, -168]], 11, '#F3D27A') + l.linea([[-41, -136], [41, -136]], 11, '#F3D27A') : l.linea([[0, -228], [0, -100]], 4)) +
+    brazo +
+    l.circulo(0, -266, 32, '#C58A62') +
+    (o.sombrero
+      ? l.forma([[-58, -278], [58, -278], [34, -290], [28, -326], [-28, -326], [-34, -290]], HUESO, { grosor: 5, corrida: 2 }) + l.linea([[-32, -291], [32, -291]], 8)
+      : l.forma([[-34, -262], [-36, -290], [-8, -306], [26, -298], [36, -272], [14, -282]], '#38322E', { suave: true, grosor: 3, corrida: 0 }))
+  );
+}
+
+function poste(l: Lapiz): string {
+  return (
+    l.forma([[-17, 0], [-11, -560], [11, -560], [17, 0]], '#C9C0AF', { grosor: 7 }) +
+    l.forma([[-92, -528], [92, -528], [92, -510], [-92, -510]], '#8A6A4C', { grosor: 5 }) +
+    [-76, 0, 76].map((x) => l.caja(x - 7, -552, 14, 24, HUESO, { corrida: 1, grosor: 4 })).join('')
+  );
+}
+
+function casa(l: Lapiz, color: string, w = 330, h = 240): string {
+  const m = w / 2;
+  return (
+    l.caja(-m, -h, w, h, color, { grosor: 7 }) +
+    l.forma([[-m - 34, -h], [-m + 40, -h - 108], [m - 40, -h - 108], [m + 34, -h]], TERRACOTA, { grosor: 7 }) +
+    Array.from({ length: 6 }, (_, i) => {
+      const f = (i + 0.5) / 6;
+      return l.linea([[-m + 48 + f * (w - 96), -h - 100], [-m - 18 + f * (w + 36), -h - 8]], 4);
+    }).join('') +
+    l.caja(-34, -128, 68, 128, '#7A5A41', { grosor: 5 }) +
+    l.caja(-m + 34, -176, 66, 70, '#DCE3DC', { grosor: 5 }) +
+    l.caja(m - 100, -176, 66, 70, '#DCE3DC', { grosor: 5 })
+  );
+}
+
+function humo(l: Lapiz, t: number, o: { alto?: number; color?: string; cuantos?: number } = {}): string {
+  const n = o.cuantos ?? 6;
+  const alto = o.alto ?? 330;
+  return Array.from({ length: n }, (_, i) => {
+    const f = (t * 0.42 + i / n) % 1;
+    const r = 22 + f * 58;
+    return `<g opacity="${(0.92 * (1 - f * f)).toFixed(2)}">${l.circulo(Math.sin(f * 5 + i) * 26 + f * 60, -f * alto, r, o.color ?? '#A89F94', { grosor: 5, corrida: 3 })}</g>`;
+  }).join('');
+}
+
+function llama(l: Lapiz, t: number, s: number, fase: number): string {
+  const v = 1 + Math.sin(t * 13 + fase) * 0.13;
+  const d = Math.sin(t * 9 + fase) * 12;
+  return en(
+    0, 0,
+    l.forma([[-52, 0], [-60, -62], [-30, -98 * v], [-22 + d, -176 * v], [14, -118], [30 + d, -146 * v], [58, -66], [46, 0]], '#D8562B', { suave: true }) +
+      l.forma([[-26, 0], [-30, -40], [-4 + d * 0.5, -96 * v], [24, -44], [22, 0]], '#F0BC4C', { suave: true, grosor: 4 }),
+    { escala: s }
+  );
+}
+
+function cono(l: Lapiz): string {
+  return l.forma([[-30, -8], [-9, -92], [9, -92], [30, -8]], '#D8562B') + l.linea([[-20, -46], [20, -46]], 11, HUESO) + l.caja(-42, -12, 84, 12, '#D8562B', { corrida: 0 });
+}
+
+function cinta(l: Lapiz, x1: number, x2: number, y: number, t: number): string {
+  const n = 16;
+  const onda = (f: number) => Math.sin(f * Math.PI) * 26 + Math.sin(f * 9 + t * 5) * 7;
+  const pasos = Array.from({ length: n + 1 }, (_, i) => i / n);
+  const arriba = pasos.map((f): P => [x1 + (x2 - x1) * f, y + onda(f)]);
+  const abajo = pasos.map((f): P => [x1 + (x2 - x1) * f, y + onda(f) + 40]).reverse();
+  return (
+    l.forma([...arriba, ...abajo], '#F0BC3F', { corrida: 0, grosor: 5 }) +
+    pasos
+      .slice(0, -1)
+      .filter((_, i) => i % 2 === 0)
+      .map((f) => {
+        const x = x1 + (x2 - x1) * f;
+        const y0 = y + onda(f);
+        return `<path d="M${x + 24} ${y0 + 3}L${x + 46} ${y0 + 3}L${x + 26} ${y0 + 37}L${x + 4} ${y0 + 37}Z" fill="${TINTA}"/>`;
+      })
+      .join('')
+  );
+}
+
+function impacto(l: Lapiz, x: number, y: number, f: number): string {
+  if (f <= 0 || f >= 1) return '';
+  return [-160, -128, -96, -60, -24, 12]
+    .map((a, i) => {
+      const r = (a * Math.PI) / 180;
+      const r1 = 40 + f * 120;
+      const r2 = r1 + 70 * (1 - f) + (i % 2) * 20;
+      return l.linea([[x + Math.cos(r) * r1, y + Math.sin(r) * r1], [x + Math.cos(r) * r2, y + Math.sin(r) * r2]], 11, i % 2 ? TERRACOTA : TINTA);
+    })
+    .join('');
+}
+
+function roca(l: Lapiz, r: number, giro: number): string {
+  return en(0, 0, l.forma([[-r, r * 0.2], [-r * 0.6, -r * 0.7], [r * 0.2, -r], [r, -r * 0.2], [r * 0.7, r * 0.7], [-r * 0.4, r * 0.8]], '#8A7B6A') + l.linea([[-r * 0.3, -r * 0.3], [r * 0.1, 0]], 4), { giro });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Fondo: papel, cerros, tejados y calle. Sin luces de estudio ni degradados.
+
+export type FondoTinta = 'ciudad' | 'via' | 'cerros';
+
+function fondo(l: Lapiz, tipo: FondoTinta, desplaza = 0, baja = 0): string {
+  const cerro = (y: number, alto: number, color: string, semilla: number, dx: number) => {
+    const pts = Array.from({ length: 9 }, (_, i): P => [-120 + i * 165 + dx, y - alto * (0.35 + 0.65 * azar(semilla + i * 2.7))]);
+    return l.forma([[-160, SUELO], ...pts, [W + 160, SUELO]], color, { suave: true, grosor: 5, corrida: 6 });
+  };
+  const casitas =
+    tipo === 'ciudad'
+      ? [70, 226, 372, 700, 846, 1004]
+          .map((x, i) => {
+            const h = 96 + azar(i + 4) * 74;
+            const w = 128 + azar(i + 9) * 34;
+            const c = [HUESO, '#E8C98F', '#E3D3B4', '#D9A68A'][i % 4]!;
+            return en(
+              x + desplaza * 0.5, 886,
+              l.caja(-w / 2, -h, w, h, c, { grosor: 5, corrida: 4 }) +
+                l.forma([[-w / 2 - 14, -h], [-w / 2 + 20, -h - 44], [w / 2 - 20, -h - 44], [w / 2 + 14, -h]], TERRACOTA, { grosor: 5, corrida: 4 }) +
+                l.caja(-w / 2 + 20, -h + 26, 26, 34, '#DCE3DC', { grosor: 4, corrida: 1 }) +
+                l.caja(w / 2 - 46, -h + 26, 26, 34, '#DCE3DC', { grosor: 4, corrida: 1 })
+            );
+          })
+          .join('')
+      : tipo === 'via'
+        ? [40, 190, 900, 1040]
+            .map((x, i) => en(x + desplaza * 0.5, 890, l.linea([[0, 0], [0, -70]], 9) + l.circulo(0, -104, 44 + azar(i) * 16, SALVIA, { grosor: 5 })))
+            .join('')
+        : '';
+  return (
+    `<rect width="${W}" height="${H}" fill="${PAPEL}"/>` +
+    // Aguada de color arriba: sostiene el rótulo blanco de la marca.
+    l.forma([[-40, -40], [W + 40, -40], [W + 40, 262], [860, 288], [640, 266], [420, 292], [190, 270], [-40, 284]], SALVIA, { suave: true, grosor: 0, corrida: 0, fuerza: 2 }) +
+    `<g transform="translate(0 ${baja})">` +
+    cerro(800, 170, '#C9CDB2', 11, desplaza * 0.15) +
+    cerro(870, 130, SALVIA, 37, desplaza * 0.3) +
+    casitas +
+    l.forma([[-40, 886], [W + 40, 886], [W + 40, 940], [-40, 940]], '#E3CFA4', { grosor: 6, corrida: 0 }) +
+    `<rect y="940" width="${W}" height="${H - 940}" fill="${CALLE}"/>` +
+    l.linea([[-20, 940], [W + 20, 940]], 7) +
+    Array.from({ length: 7 }, (_, i) => {
+      const x = (((i * 220 + desplaza) % 1540) + 1540) % 1540 - 220;
+      return `<rect x="${x.toFixed(1)}" y="1366" width="118" height="15" rx="5" fill="#D9C58F" opacity="0.75"/>`;
+    }).join('') +
+    '</g>'
+  );
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Un cuadro de la escena en el segundo `t`. */
+export function dibujarEscenaTinta(input: {
+  escena: EscenaTinta;
+  t: number;
+  colorVehiculo?: string;
+  volcado?: boolean;
+  /** Plano cerrado de la misma escena. */
+  cerca?: boolean;
+}): string {
+  const { t } = input;
+  const l = new Lapiz(Math.floor(t * 5) % 3);
+  const color = input.colorVehiculo || OCRE;
+  const llega = (desde: number, hasta: number, dur = 1.1) => desde + (hasta - desde) * frena(t / dur);
+  const giroLlegada = (dur = 1.1) => frena(t / dur) * 900;
+  let tipoFondo: FondoTinta = 'ciudad';
+  let sacude = 0;
+  let cuerpo = '';
+
+  switch (input.escena) {
+    case 'choque-poste': {
+      tipoFondo = 'via';
+      const golpe = 0.7;
+      const f = entre((t - golpe) / 0.5);
+      const x = t < golpe ? -330 + 760 * acelera(t / golpe) : 430 - 26 * frena(f);
+      sacude = t >= golpe ? 1 - f : 0;
+      cuerpo =
+        l.linea([[-20, 566], [760, 546 + f * 24], [W + 20, 566]], 4, TINTA, true) +
+        en(748, SUELO - 6, poste(l), { giro: frena(f) * 10, escala: 0.8 }) +
+        en(x, SUELO + 18, auto(l, color, t < golpe ? t * 900 : 640, { golpe: f, alto: true }), { giro: input.volcado ? -13 * frena(f) : -4 * frena(f), escala: 1.18 }) +
+        (t > golpe ? en(700, SUELO - 190, humo(l, t - golpe, { cuantos: 5, alto: 260 })) : '') +
+        impacto(l, 726, SUELO - 130, (t - golpe) / 0.55);
+      break;
+    }
+    case 'choque-dos':
+    case 'choque-moto': {
+      const golpe = 0.7;
+      const f = entre((t - golpe) / 0.5);
+      const avance = acelera(t / golpe);
+      sacude = t >= golpe ? 1 - f : 0;
+      const izq = t < golpe ? -340 + 590 * avance : 250 - 22 * frena(f);
+      const esMoto = input.escena === 'choque-moto';
+      const der = t < golpe ? W + 340 - (esMoto ? 560 : 510) * avance : (esMoto ? 860 : 910) - 60 + 24 * frena(f);
+      cuerpo =
+        en(izq, SUELO + 18, auto(l, color, t * 700, { golpe: f }), { escala: 0.98 }) +
+        en(der, SUELO + 18, esMoto ? moto(l, -t * 700, null) : auto(l, '#8E9AA0', -t * 700, { golpe: f }), {
+          escala: esMoto ? 1.2 : 0.98,
+          espejo: true,
+          giro: esMoto ? 16 * frena(f) : 0,
+        }) +
+        (t > golpe ? en(560, SUELO - 150, humo(l, t - golpe, { cuantos: 5, alto: 240 })) : '') +
+        impacto(l, 560, SUELO - 130, (t - golpe) / 0.55);
+      break;
+    }
+    case 'atropello': {
+      const x = llega(-320, 300, 1);
+      cuerpo =
+        Array.from({ length: 5 }, (_, i) => `<path d="M${640 + i * 88} 948L${692 + i * 88} 948L${724 + i * 96} 1040L${658 + i * 96} 1040Z" fill="${HUESO}"/>`).join('') +
+        en(x, SUELO + 18, auto(l, color, giroLlegada(1)), { escala: 1.08, giro: t < 1 ? 1.5 : 0 }) +
+        [690, 850, 1000].map((cx, i) => (t > 1 + i * 0.16 ? en(cx, SUELO + 34 - 60 * (1 - frena((t - 1 - i * 0.16) / 0.25)), cono(l)) : '')).join('');
+      break;
+    }
+    case 'vehiculo': {
+      tipoFondo = 'via';
+      cuerpo =
+        (input.volcado
+          ? en(430, SUELO - 300, auto(l, color, t * 240, { golpe: 0.9 }), { escala: 1.2, giro: 176 })
+          : en(430, SUELO + 18, auto(l, color, 0, { golpe: 0.9 }), { escala: 1.2, giro: -2 })) +
+        en(650, SUELO - 180, humo(l, t, { cuantos: 5, alto: 260 })) +
+        [840, 980].map((cx, i) => (t > 0.35 + i * 0.2 ? en(cx, SUELO + 34 - 60 * (1 - frena((t - 0.35 - i * 0.2) / 0.25)), cono(l), { escala: 1.15 }) : '')).join('');
+      break;
+    }
+    case 'incendio':
+      cuerpo =
+        en(560, SUELO - 120, humo(l, t, { cuantos: 8, alto: 330, color: '#7D746B' })) +
+        [[330, 0.8], [470, 1.15], [620, 1.35], [760, 0.95]].map(([x, s], i) => en(x!, SUELO + 6, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('');
+      break;
+    case 'incendio-casa':
+      cuerpo =
+        en(620, SUELO - 330, humo(l, t, { cuantos: 7, alto: 170, color: '#7D746B' })) +
+        en(560, SUELO - 20, casa(l, '#E8C98F', 520, 270)) +
+        [[380, 300, 0.72], [560, 318, 0.95], [730, 300, 0.8]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('') +
+        [[402, 0.62], [718, 0.62]].map(([x, s], i) => en(x!, SUELO - 112, llama(l, t, s!, i + 4))).join('');
+      break;
+    case 'incendio-arbol':
+      cuerpo =
+        en(600, SUELO - 280, humo(l, t, { cuantos: 7, alto: 220, color: '#7D746B' })) +
+        en(540, SUELO,
+          l.caja(-22, -60, 44, 60, '#7A5A41') +
+          [[190, -60, -190], [150, -160, -290], [104, -262, -392]].map(([w, y0, y1]) => l.forma([[-w!, y0!], [0, y1!], [w!, y0!]], '#5F7A52', { grosor: 7 })).join('') +
+          [[-90, -92], [40, -100], [112, -84], [-48, -190], [62, -200], [-10, -290]].map(([x, y], i) => l.circulo(x!, y!, 14, i % 2 ? OCRE : TERRACOTA, { grosor: 4, corrida: 1 })).join('')
+        ) +
+        [[450, 40, 0.8], [640, 60, 0.95], [540, 210, 0.75]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.55 + 0.45 * frena(t / 0.6)), i * 2))).join('');
+      break;
+    case 'incendio-monte':
+      tipoFondo = 'cerros';
+      cuerpo =
+        en(420, 760, humo(l, t, { cuantos: 7, alto: 220, color: '#7D746B' })) +
+        en(760, 740, humo(l, t + 1.3, { cuantos: 6, alto: 200, color: '#8E847A' })) +
+        [130, 960].map((x) => en(x, 900, l.linea([[0, 0], [0, -80]], 10) + l.circulo(0, -118, 56, '#6C7F5B'))).join('') +
+        [[250, 0.7], [390, 1], [540, 1.2], [690, 1.05], [830, 0.75]].map(([x, s], i) => en(x!, 900, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('');
+      break;
+    case 'incendio-auto':
+      tipoFondo = 'via';
+      cuerpo =
+        en(610, SUELO - 260, humo(l, t, { cuantos: 7, alto: 220, color: '#7D746B' })) +
+        en(500, SUELO + 18, auto(l, color, 0), { escala: 1.2 }) +
+        [[640, 196, 0.85], [740, 180, 0.7], [540, 300, 0.6]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('');
+      break;
+    case 'derrumbe': {
+      tipoFondo = 'cerros';
+      const cae = (i: number) => entre((t - 0.15 - i * 0.14) / 0.75);
+      cuerpo =
+        l.forma([[-60, SUELO + 20], [-60, 520], [120, 540], [250, 640], [360, 800], [520, SUELO + 20]], '#9B7B58', { suave: false, grosor: 7 }) +
+        l.linea([[60, 620], [180, 760], [250, 900]], 5) +
+        l.linea([[150, 610], [270, 780], [360, 930]], 5) +
+        [[620, 62], [470, 78], [760, 46], [560, 40], [880, 34], [690, 84]]
+          .map(([x, r], i) => {
+            const f = cae(i);
+            return en(230 + (x! - 230) * f, 640 + (SUELO + 20 - r! * 0.6 - 640) * f * f, roca(l, r!, f * 320 + i * 40));
+          })
+          .join('') +
+        en(620, SUELO - 20, `<g opacity="${(0.8 * entre(t - 0.7)).toFixed(2)}">${humo(l, t, { cuantos: 4, alto: 130, color: '#CDB893' })}</g>`) +
+        (t > 1.2 ? en(960, SUELO + 36, cono(l), { escala: 1.2 }) : '');
+      break;
+    }
+    case 'agua': {
+      const nivel = SUELO + 60 - 130 * frena(t / 2.4);
+      const olas = (dy: number, fase: number): P[] => Array.from({ length: 13 }, (_, i): P => [-60 + i * 100, nivel + dy + Math.sin(i * 1.3 + t * 4 + fase) * 13]);
+      cuerpo =
+        en(330, SUELO - 20, casa(l, '#E8C98F', 380, 260)) +
+        en(800, SUELO - 20, casa(l, HUESO, 330, 230)) +
+        l.forma([...olas(0, 0), [W + 60, 1330], [-60, 1330]], '#7C8E90', { suave: true, grosor: 7 }) +
+        l.linea(olas(56, 2), 6, HUESO, true) +
+        l.linea(olas(104, 4), 5, HUESO, true) +
+        en(600, nivel + 20 + Math.sin(t * 3) * 8, l.forma([[-74, 0], [-66, -34], [70, -26], [78, 6]], '#8A6A4C'), { giro: Math.sin(t * 2) * 8 });
+      break;
+    }
+    case 'patrulla':
+      cuerpo =
+        en(llega(-340, 420), SUELO + 18, patrulla(l, giroLlegada(), t), { escala: 1.2 }) +
+        (t > 0.9 ? en(llega(1200, 900, 1.9), SUELO + 14, persona(l, PIZARRA, { chaleco: true, ...(t < 1.9 ? { paso: t * 1.6 } : {}) }), { espejo: true, escala: 1.12 }) : '');
+      break;
+    case 'cinta':
+      cuerpo =
+        en(600, SUELO - 24, patrulla(l, 0, t), { escala: 0.92 }) +
+        en(90, SUELO + 40, l.caja(-13, -270, 26, 270, '#8A6A4C')) +
+        en(990, SUELO + 40, l.caja(-13, -270, 26, 270, '#8A6A4C')) +
+        cinta(l, 92, 92 + 898 * frena(t / 0.9), SUELO - 170, t) +
+        (t > 0.5 ? cinta(l, 990 - 898 * frena((t - 0.5) / 0.9), 990, SUELO - 74, t + 2) : '');
+      break;
+    case 'robo':
+      cuerpo =
+        en(790, SUELO + 10, persona(l, OCRE, { brazo: t > 1 ? 'alto' : 'telefono' }), { escala: 1.2, espejo: true }) +
+        en(-220 + 620 * frena(t / 1.4) + Math.max(0, t - 1.4) * 34, SUELO + 24, moto(l, t * 800, '#6B5B4E'), { escala: 1.36 }) +
+        [0, 1, 2].map((i) => l.linea([[40 - i * 20, SUELO - 210 + i * 70], [150 - i * 14, SUELO - 210 + i * 70]], 8)).join('');
+      break;
+    case 'vecinos': {
+      const ropas = [TERRACOTA, SALVIA, OCRE, PIZARRA, '#A86F52'];
+      cuerpo = ropas
+        .map((r, i) => {
+          const f = frena((t - i * 0.12) / 0.9);
+          const camina = f < 0.97;
+          return en(-160 + (170 + i * 186 + 160) * f, SUELO + 12 - (i % 2) * 26, persona(l, r, { sombrero: i % 2 === 0, brazo: i === 3 ? 'telefono' : i === 1 && Math.floor(t * 3) % 2 ? 'alto' : 'abajo', ...(camina ? { paso: t * 1.8 + i * 0.3 } : {}) }), { escala: 1.16 });
+        })
+        .join('');
+      break;
+    }
+    case 'carcel':
+      tipoFondo = 'cerros';
+      cuerpo =
+        l.caja(-30, 690, W + 60, 290, '#D8CBB2', { grosor: 7 }) +
+        [120, 330, 540, 750, 960].map((x) => l.caja(x - 40, 776, 80, 64, '#5A524B', { grosor: 5 }) + [-18, 0, 18].map((d) => l.linea([[x + d, 778], [x + d, 838]], 5)).join('')).join('') +
+        l.linea(Array.from({ length: 28 }, (_, i): P => [-20 + i * 42, 676 + (i % 2) * -30]), 5, TINTA, true) +
+        en(880, 700, l.caja(-58, -150, 116, 150, '#C9BB9E', { grosor: 7 }) + l.forma([[-84, -150], [0, -214], [84, -150]], TERRACOTA, { grosor: 7 }) + l.caja(-34, -118, 68, 46, '#F0D68A', { grosor: 5 })) +
+        en(llega(-340, 330), SUELO + 24, patrulla(l, giroLlegada(), t), { escala: 0.9 });
+      break;
+    case 'estafa':
+      cuerpo =
+        l.caja(170, 590, 740, 400, '#E8C98F', { grosor: 7 }) +
+        Array.from({ length: 7 }, (_, i) => l.forma([[150 + i * 111, 590], [261 + i * 111, 590], [257 + i * 111, 674], [205 + i * 111, 700], [154 + i * 111, 674]], i % 2 ? HUESO : TERRACOTA, { grosor: 5, corrida: 2 })).join('') +
+        en(390, SUELO - 60, persona(l, SALVIA), { escala: 1.05 }) +
+        l.caja(220, 880, 400, 112, '#8A6A4C', { grosor: 7 }) +
+        en(llega(1200, 780, 1), SUELO + 14, persona(l, PIZARRA, { brazo: 'alto', ...(t < 1 ? { paso: t * 1.7 } : {}) }), { escala: 1.15, espejo: true }) +
+        (t > 1 ? en(560 + Math.sin(t * 3) * 6, 780, l.caja(-66, -34, 132, 68, '#BFCBA4', { grosor: 5 }) + l.circulo(0, 0, 20, HUESO, { grosor: 4 }), { giro: -8 + Math.sin(t * 4) * 4 }) : '');
+      break;
+    case 'denuncia':
+      cuerpo =
+        l.forma([[520, 1000], [580, 962], [720, 956], [840, 978], [856, 1010], [760, 1040], [600, 1036]], '#2C2724', { suave: true, grosor: 7, corrida: 0 }) +
+        [900, 480].map((x) => en(x, SUELO + 44, cono(l))).join('') +
+        en(260, SUELO + 12, persona(l, TERRACOTA, { brazo: 'telefono' }), { escala: 1.26 }) +
+        en(690, 860 - 90 * (1 - frena(t / 0.6)) + Math.sin(t * 4) * 9, l.forma([[0, 60], [-76, -56], [-62, -122], [0, -152], [62, -122], [76, -56]], TERRACOTA, { suave: true, grosor: 7 }) + l.circulo(0, -72, 28, HUESO));
+      break;
+    case 'ambulancia':
+      cuerpo = en(llega(-380, 560, 1.3), SUELO + 18, furgon(l, giroLlegada(1.3), t, 'ambulancia'), { escala: 1.22 });
+      break;
+    case 'bomberos':
+      cuerpo =
+        en(llega(-380, 440, 1.3), SUELO + 18, furgon(l, giroLlegada(1.3), t, 'bomberos'), { escala: 1.1 }) +
+        (t > 1.1 ? en(llega(1200, 910, 2), SUELO + 14, persona(l, '#D9A441', { chaleco: true, ...(t < 2 ? { paso: t * 1.6 } : {}) }), { escala: 1.1, espejo: true }) : '');
+      break;
+    case 'desvio':
+      tipoFondo = 'via';
+      cuerpo =
+        [130, 360, 720, 950].map((x, i) => (t > i * 0.14 ? en(x, SUELO + 34 - 70 * (1 - frena((t - i * 0.14) / 0.25)), cono(l), { escala: 1.2 }) : '')).join('') +
+        en(540, SUELO + 10,
+          l.linea([[-150, 0], [-150, -210]], 14) + l.linea([[150, 0], [150, -210]], 14) +
+          l.caja(-250, -330, 500, 128, '#E9A03B', { grosor: 7 }) +
+          [0, 1, 2].map((i) => {
+            const enc = Math.floor(t * 4) % 3 === i;
+            return l.linea([[-150 + i * 120, -306], [-96 + i * 120, -266], [-150 + i * 120, -226]], 20, enc ? TINTA : '#B97A24');
+          }).join('')
+        );
+      break;
+    case 'juzgado':
+      cuerpo = en(540, SUELO - 20 + 26 * (1 - frena(t / 0.7)),
+        l.caja(-360, -40, 720, 40, '#D8CBB2', { grosor: 7 }) + l.caja(-326, -76, 652, 36, '#E3D8C2', { grosor: 7 }) +
+        [-262, -132, 0, 132, 262].map((x) => l.caja(x - 26, -300, 52, 224, HUESO, { grosor: 6 }) + l.linea([[x - 6, -286], [x - 6, -90]], 4) + l.linea([[x + 10, -286], [x + 10, -90]], 4)).join('') +
+        l.caja(-332, -340, 664, 40, '#E3D8C2', { grosor: 7 }) +
+        l.forma([[-352, -340], [0, -470], [352, -340]], TERRACOTA, { grosor: 7 }) +
+        en(0, -372, l.linea([[0, -52], [0, 14]], 7) + en(0, -44, l.linea([[-58, 0], [58, 0]], 7) + l.linea([[-58, 0], [-74, 34], [-42, 34], [-58, 0]], 4) + l.linea([[58, 0], [42, 34], [74, 34], [58, 0]], 4), { giro: Math.sin(t * 2.4) * 9 }))
+      );
+      break;
+    case 'camara':
+      cuerpo =
+        en(200, SUELO - 6, poste(l), { escala: 0.8 }) +
+        en(290, 610, en(0, 0, l.caja(-70, -46, 190, 92, '#C9C0AF', { grosor: 7 }) + l.circulo(132, 0, 36, '#38322E') + l.circulo(132, 0, 14, '#8FA5A8', { grosor: 3 }) + l.circulo(-44, -20, 9, Math.floor(t * 3) % 2 ? '#D8562B' : '#7A3524', { grosor: 3, corrida: 0 }), { giro: 24 + Math.sin(t * 1.5) * 12 })) +
+        `<path d="M405 668L${760 + Math.sin(t * 1.5) * 90} ${SUELO + 30}L${1080 + Math.sin(t * 1.5) * 90} ${SUELO + 30}Z" fill="#F0BC3F" opacity="0.32"/>` +
+        en(llega(1300, 780, 1.8), SUELO + 18, auto(l, color, -giroLlegada(1.8)), { escala: 0.92, espejo: true });
+      break;
+    case 'lugar':
+    default: {
+      const cae = frena(t / 0.55);
+      cuerpo =
+        en(540, SUELO + 6, `<ellipse rx="${(150 + ((t * 90) % 150)).toFixed(0)}" ry="${(30 + ((t * 18) % 30)).toFixed(0)}" fill="none" stroke="${HUESO}" stroke-width="7" opacity="${(1 - ((t * 0.6) % 1)).toFixed(2)}"/>`) +
+        en(540, SUELO - 420 * (1 - cae), l.forma([[0, 0], [-128, -196], [-112, -314], [0, -370], [112, -314], [128, -196]], TERRACOTA, { suave: true, grosor: 9 }) + l.circulo(0, -236, 50, HUESO, { grosor: 7 }));
+      break;
+    }
+  }
+
+  const sx = sacude > 0 ? (azar(t * 97) - 0.5) * 34 * sacude : 0;
+  const sy = sacude > 0 ? (azar(t * 53) - 0.5) * 26 * sacude : 0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g transform="translate(${(sx + W / 2).toFixed(1)} ${(sy + SUELO).toFixed(1)}) scale(${((input.cerca ? 1.3 : 1) + Math.min(t, 6) * 0.012).toFixed(4)}) translate(${-W / 2} ${-SUELO})">${fondo(new Lapiz(0), tipoFondo)}${cuerpo}</g></svg>`;
+}
+
+/** Portada horizontal sin letras: la escena del suceso o, si no es suceso, el paisaje. */
+export async function renderPortadaTinta(input: {
+  archetype: IncidentDiagramArchetype | null;
+  title: string;
+  width: number;
+  height: number;
+}): Promise<Buffer> {
+  const e = input.archetype ? elegirEscenaTinta({ archetype: input.archetype, title: input.title, paso: 1 }) : null;
+  const svg = e
+    ? dibujarEscenaTinta({ escena: e.escena, t: 2.6, colorVehiculo: e.colorVehiculo, volcado: /\bvolc/.test(plano(input.title)) })
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${fondo(new Lapiz(1), 'ciudad')}</svg>`;
+  const alto = Math.round((W * input.height) / input.width);
+  return sharp(new Resvg(svg, { fitTo: { mode: 'zoom', value: input.width / W } }).render().asPng())
+    .extract({ left: 0, top: Math.round(((e ? 1062 - alto : 300) * input.width) / W), width: input.width, height: input.height })
+    .png()
+    .toBuffer();
+}
+
+/** Fondo de reserva para cuando una nota no tiene foto: paisaje en tinta, nunca una pantalla oscura con luces. */
+export async function renderFondoTinta(input: { width: number; height: number; tipo: FondoTinta; baja?: number }): Promise<Buffer> {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${fondo(new Lapiz(1), input.tipo, 0, input.baja ?? 0)}</svg>`;
+  const png = new Resvg(svg).render().asPng();
+  // En horizontal interesa la franja de cerros y tejados, no el centro (que es calle).
+  const base = sharp(png);
+  if (input.width > input.height) {
+    const alto = Math.min(H, Math.round((W * input.height) / input.width));
+    base.extract({ left: 0, top: Math.max(0, Math.round(790 - alto / 2)), width: W, height: alto });
+  }
+  return base.resize(input.width, input.height, { fit: 'cover' }).png().toBuffer();
+}
+
+/** Placa con los datos clave, legible en un teléfono: papel, letra grande y el paisaje abajo. */
+export async function renderDatosTinta(input: { outPath: string; etiqueta: string; datos: readonly string[]; fonts: LoadedFonts }): Promise<boolean> {
+  const datos = input.datos.map((d) => datoParaRotulo(d, 88)).filter((d) => d.length >= 10).slice(0, 3);
+  if (datos.length < 2) return false;
+  const svg = await satori(
+    {
+      type: 'div',
+      props: {
+        style: { width: `${W}px`, height: '500px', display: 'flex', flexDirection: 'column', paddingTop: '14px', paddingLeft: '64px', fontFamily: 'Outfit' },
+        children: [
+          { type: 'div', props: { style: { fontSize: '22px', fontWeight: 900, letterSpacing: '0.12em', color: TERRACOTA, marginBottom: '14px' }, children: input.etiqueta.slice(0, 60) } },
+          ...datos.map((d, i) => ({
+            type: 'div',
+            props: {
+              style: { display: 'flex', width: '950px', marginBottom: '16px' },
+              children: [
+                { type: 'div', props: { style: { width: '64px', fontSize: '46px', fontWeight: 900, lineHeight: 1, color: TERRACOTA }, children: String(i + 1) } },
+                { type: 'div', props: { style: { width: '880px', fontSize: datos.length === 3 ? '38px' : '46px', fontWeight: 700, lineHeight: 1.16, color: TINTA }, children: d } },
+              ],
+            },
+          })),
+        ],
+      },
+    } as unknown as Parameters<typeof satori>[0],
+    {
+      width: W,
+      height: 500,
+      fonts: [
+        { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
+        { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
+        { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },
+      ],
+    }
+  );
+  await sharp(await renderFondoTinta({ width: W, height: H, tipo: 'ciudad', baja: 60 }))
+    .composite([{ input: new Resvg(svg).render().asPng(), left: 0, top: 296 }])
+    .jpeg({ quality: 90 })
+    .toFile(input.outPath);
+  return true;
+}
+
+async function rotuloPng(dato: string, etiqueta: string, fonts: LoadedFonts): Promise<Buffer> {
+  const largo = dato.length;
+  const size = largo > 96 ? 42 : largo > 70 ? 48 : largo > 44 ? 56 : 66;
+  const familia = fonts.serifBold ? 'Playfair Display' : 'Outfit';
+  const svg = await satori(
+    {
+      type: 'div',
+      props: {
+        style: { width: `${W}px`, height: '330px', display: 'flex', flexDirection: 'column', paddingTop: '14px', paddingLeft: '64px', fontFamily: 'Outfit' },
+        children: [
+          {
+            type: 'div',
+            props: {
+              style: { fontSize: '20px', fontWeight: 900, letterSpacing: '0.12em', color: TERRACOTA, marginBottom: '10px' },
+              children: etiqueta,
+            },
+          },
+          {
+            type: 'div',
+            props: {
+              style: { width: '940px', fontFamily: familia, fontSize: `${size}px`, fontWeight: 700, lineHeight: 1.14, color: TINTA, letterSpacing: '-0.01em' },
+              children: dato,
+            },
+          },
+        ],
+      },
+    } as unknown as Parameters<typeof satori>[0],
+    {
+      width: W,
+      height: 330,
+      fonts: [
+        ...(fonts.serifBold ? [{ name: 'Playfair Display', data: fonts.serifBold, weight: 700 as const, style: 'normal' as const }] : []),
+        { name: 'Outfit', data: fonts.sansRegular, weight: 400, style: 'normal' },
+        { name: 'Outfit', data: fonts.sansBold, weight: 700, style: 'normal' },
+        { name: 'Outfit', data: fonts.sansBlack, weight: 900, style: 'normal' },
+      ],
+    }
+  );
+  return new Resvg(svg).render().asPng();
+}
+
+/** Corta en frase o palabra completa, sin puntos suspensivos ni conectores colgando. */
+export function datoParaRotulo(dato: string, max = 104): string {
+  const limpio = dato.replace(/\s+/g, ' ').trim().replace(/[.;:,]+$/, '');
+  if (limpio.length <= max) return limpio;
+  const corte = limpio.slice(0, max);
+  // Mejor cerrar en una coma o antes de otra acción ("… y trasladaron …") que a media idea.
+  const otraAccion = [...corte.matchAll(/ y (?=[a-záéíóú]+(?:ron|ó|aba|ían) )/gi)].pop()?.index ?? -1;
+  const pausa = Math.max(corte.lastIndexOf(', '), corte.lastIndexOf('; '), otraAccion);
+  let r = pausa > max * 0.45 ? corte.slice(0, pausa) : corte.slice(0, corte.lastIndexOf(' '));
+  const sinColgantes = (x: string) => {
+    let y = x;
+    while (/\s(?:en|de|del|a|al|la|el|los|las|un|una|y|o|que|se|su|por|para|con|sin|tras|contra|sobre|entre|según)$/i.test(y)) y = y.slice(0, y.lastIndexOf(' '));
+    return y;
+  };
+  r = sinColgantes(r);
+  // "por trabajos | de mantenimiento": lo que sigue completa la última palabra, así que esa palabra también se va.
+  if (/^ (?:de|del) /i.test(limpio.slice(r.length))) r = sinColgantes(r.slice(0, r.lastIndexOf(' ')));
+  return r.replace(/[.;:,]+$/, '');
+}
+
+type OpcionesEscena = {
+  archetype: IncidentDiagramArchetype;
+  title: string;
+  keyPoints?: readonly string[];
+  locationLabel?: string;
+  paso: 1 | 2 | 3;
+  etiqueta: string;
+  fonts: LoadedFonts;
+  outPath: string;
+};
+
+function preparar(input: OpcionesEscena) {
+  const e = elegirEscenaTinta(input);
+  const dato = datoParaRotulo(e.escena === 'lugar' && input.locationLabel && !input.keyPoints?.[input.paso - 1] ? input.locationLabel : e.dato);
+  const volcado = /\bvolc/.test(plano(`${input.title} ${(input.keyPoints || []).join(' ')}`));
+  const cerca = input.paso === 2 && e.escena === elegirEscenaTinta({ ...input, paso: 1 }).escena;
+  return { ...e, dato, volcado, cerca };
+}
+
+/** Imagen fija de la escena (la usan los motores sin video y la revisión visual). */
+export async function renderEscenaTintaFija(input: OpcionesEscena): Promise<string> {
+  const { escena, dato, colorVehiculo, volcado, cerca } = preparar(input);
+  const base = new Resvg(dibujarEscenaTinta({ escena, t: 2.6, colorVehiculo, volcado, cerca })).render().asPng();
+  await sharp(base)
+    .composite([{ input: await rotuloPng(dato, input.etiqueta, input.fonts), left: 0, top: 296 }])
+    .jpeg({ quality: 90 })
+    .toFile(input.outPath);
+  return input.outPath;
+}
+
+/** La misma escena en movimiento. Devuelve la duración real del clip. */
+export async function renderEscenaTintaAnimada(input: OpcionesEscena & { durationSec: number }): Promise<number> {
+  const { escena, dato, colorVehiculo, volcado, cerca } = preparar(input);
+  const cuadros = Math.max(FPS_DIBUJO, Math.ceil(Math.min(9, input.durationSec) * FPS_DIBUJO));
+  const rotulo = `${input.outPath}.rotulo.png`;
+  const crudo = `${input.outPath}.rgba`;
+  await sharp(await rotuloPng(dato, input.etiqueta, input.fonts)).toFile(rotulo);
+  try {
+    const fd = openSync(crudo, 'w');
+    try {
+      for (let i = 0; i < cuadros; i++) {
+        writeSync(fd, new Resvg(dibujarEscenaTinta({ escena, t: i / FPS_DIBUJO, colorVehiculo, volcado, cerca })).render().pixels);
+      }
+    } finally {
+      closeSync(fd);
+    }
+    execFileSync(
+      'ffmpeg',
+      [
+        '-y', '-loglevel', 'error',
+        '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS_DIBUJO), '-i', crudo,
+        '-i', rotulo,
+        '-filter_complex', '[0:v][1:v]overlay=0:296,format=yuv420p[v]',
+        '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-an', input.outPath,
+      ],
+      { stdio: 'pipe', timeout: 120_000 }
+    );
+  } finally {
+    rmSync(crudo, { force: true });
+    rmSync(rotulo, { force: true });
+  }
+  return cuadros / FPS_DIBUJO;
+}

@@ -1,14 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
-import { Resvg } from '@resvg/resvg-js';
-import satori from 'satori';
-import sharp from 'sharp';
 import {
   generateShortEditorialPromptText,
-  loadBackdropDataUri,
   truncateAtWordBoundary,
 } from './aiEditorialImageGenerator.js';
+import { renderEscenaTintaAnimada, renderEscenaTintaFija } from './escenaTinta.js';
 import type { LoadedFonts } from './videoGenerator.js';
 
 export type IncidentDiagramArchetype =
@@ -103,7 +100,7 @@ export function classifyIncidentDiagramArchetype(
     return 'community_lynching';
   }
   if (
-    /\b(asesinat\w*|homicidi\w*|intento\s+de\s+homicidio|sicariat\w*|femicid\w*|balacer\w*|tiroteo|dinased|levantamiento\s+de\s+cadaver|hallan\s+sin\s+vida|cuerpo\s+sin\s+vida|muerte\s+violenta)\b/i.test(
+    /\b(asesinat\w*|homicidi\w*|intento\s+de\s+homicidio|sicariat\w*|femicid\w*|balacer\w*|tiroteo|dinased|levantamiento\s+de\s+cadaver|hallan\s+sin\s+vida|cuerpo\s+sin\s+vida|muerte\s+violenta|investigan\s+(?:la\s+)?muerte|(?:hallad|encontrad)[oa]s?\s+(?:sin\s+vida|muert[oa]s?))\b/i.test(
       folded
     )
   ) {
@@ -594,8 +591,9 @@ const ARCHETYPE_METADATA: Record<
 };
 
 /**
- * Renders an independent 1080x1920 stickman storyboard visual scene for Reels,
- * keeping y > 960 dark and clean for subtitles and avoiding overlap with HD maps.
+ * Escena de suceso a pantalla completa: dibujo en tinta sobre papel crema con el dato real de la nota.
+ * El texto sale de los puntos clave verificados; los rótulos de `steps` ya no se muestran porque podían afirmar
+ * cosas que la nota no decía ("siniestro entre vehículos" en un choque contra un poste).
  */
 export async function renderIncidentDiagramScene(input: {
   archetype: IncidentDiagramArchetype;
@@ -611,444 +609,40 @@ export async function renderIncidentDiagramScene(input: {
 }): Promise<string> {
   const dir = dirname(input.outPath);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-
-  const meta = ARCHETYPE_METADATA[input.archetype];
-  const steps =
-    input.steps && input.steps.length === 3
-      ? input.steps
-      : getDefaultStickmanSteps(input.archetype, input.locationLabel || input.zone);
-  const activeStep: 1 | 2 | 3 = input.activeStep || 3;
-  const activeStepObj = steps[activeStep - 1] || steps[0]!;
-
-  const heroPoseSvg = renderStickmanPoseSvg(activeStepObj.pose, meta.accent);
-  const heroPng = await sharp(Buffer.from(heroPoseSvg), { density: 192 })
-    .resize(400, 314, { fit: 'contain', background: { r: 251, g: 247, b: 240, alpha: 0 } })
-    .png()
-    .toBuffer();
-  const heroPoseUri = `data:image/png;base64,${heroPng.toString('base64')}`;
-
-  const backdropUri = await loadBackdropDataUri(input.backgroundPhotoPath);
-  const sectorText = truncateAtWordBoundary(input.locationLabel || input.zone || 'Cuenca', 48);
-  const summaryLine = truncateAtWordBoundary(input.keyPoints?.[0] || input.title || '', 104);
-  const stepTitle = truncateAtWordBoundary(activeStepObj.label, 24).toUpperCase();
-  const stepNarrative = truncateAtWordBoundary(activeStepObj.caption, 86);
-
-  const timelineNodes: Array<Record<string, unknown>> = [];
-  steps.forEach((step, idx) => {
-    const isCurrent = step.step === activeStep;
-    const isCompleted = step.step < activeStep;
-    const isFuture = step.step > activeStep;
-    timelineNodes.push({
-      type: 'div',
-      props: {
-        style: {
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: '10px',
-          backgroundColor: isCurrent ? '#faf7f2' : isCompleted ? '#292524' : 'rgba(41, 37, 36, 0.55)',
-          borderRadius: '12px',
-          padding: '10px 12px',
-          border: isCurrent
-            ? `3px solid ${meta.accent}`
-            : isCompleted
-              ? '1.5px solid #57534e'
-              : '1.5px solid rgba(255, 255, 255, 0.12)',
-          opacity: isFuture ? 0.52 : 1,
-        },
-        children: [
-          {
-            type: 'div',
-            props: {
-              style: {
-                width: '32px',
-                height: '32px',
-                borderRadius: '999px',
-                backgroundColor: isCurrent ? meta.accent : isCompleted ? '#57534e' : '#44403c',
-                color: '#ffffff',
-                fontSize: '16px',
-                fontWeight: 900,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              },
-              children: String(step.step),
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '2px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontSize: '15px',
-                      fontWeight: 900,
-                      letterSpacing: '0.04em',
-                      color: isCurrent ? '#1c1917' : '#f5f5f4',
-                      textTransform: 'uppercase',
-                    },
-                    children: truncateAtWordBoundary(step.label, 18),
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontSize: '13px',
-                      fontWeight: 700,
-                      color: isCurrent ? meta.accent : '#a8a29e',
-                    },
-                    children: isCurrent ? 'EN ESCENA' : isCompleted ? 'REGISTRADO' : 'SIGUIENTE',
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    });
-    if (idx < 2) {
-      timelineNodes.push({
-        type: 'div',
-        props: {
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '24px',
-          },
-          children: [
-            {
-              type: 'svg',
-              props: {
-                width: 18,
-                height: 18,
-                viewBox: '0 0 18 18',
-                fill: 'none',
-                children: [
-                  {
-                    type: 'path',
-                    props: {
-                      d: 'M3 9H14M10 5L14 9L10 13',
-                      stroke: meta.accent,
-                      strokeWidth: 2.5,
-                      strokeLinecap: 'round',
-                      strokeLinejoin: 'round',
-                    },
-                  },
-                ],
-              },
-            },
-          ],
-        },
-      });
-    }
+  return renderEscenaTintaFija({
+    archetype: input.archetype,
+    title: input.title,
+    keyPoints: input.keyPoints,
+    locationLabel: input.locationLabel,
+    paso: input.activeStep || 3,
+    etiqueta: ARCHETYPE_METADATA[input.archetype].badge,
+    fonts: input.fonts,
+    outPath: input.outPath,
   });
+}
 
-  const svg = await satori(
-    {
-      type: 'div',
-      props: {
-        style: {
-          width: '1080px',
-          height: '1920px',
-          display: 'flex',
-          flexDirection: 'column',
-          position: 'relative',
-          overflow: 'hidden',
-          background: 'linear-gradient(180deg, #1c1917 0%, #141210 50%, #0c0a09 100%)',
-          color: '#f5f5f4',
-          fontFamily: 'Outfit',
-          padding: '248px 48px 0',
-          boxSizing: 'border-box',
-        },
-        children: [
-          ...(backdropUri
-            ? [
-                {
-                  type: 'img',
-                  props: {
-                    src: backdropUri,
-                    width: 1080,
-                    height: 1920,
-                    style: {
-                      position: 'absolute',
-                      top: '0',
-                      left: '0',
-                      width: '1080px',
-                      height: '1920px',
-                      objectFit: 'cover',
-                    },
-                  },
-                },
-              ]
-            : []),
-          {
-            type: 'div',
-            props: {
-              style: {
-                position: 'absolute',
-                top: '0',
-                left: '0',
-                width: '1080px',
-                height: '320px',
-                background:
-                  'linear-gradient(180deg, rgba(12, 10, 9, 0.90) 0%, rgba(12, 10, 9, 0.68) 65%, rgba(12, 10, 9, 0) 100%)',
-              },
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                position: 'absolute',
-                bottom: '0',
-                left: '0',
-                width: '1080px',
-                height: '960px',
-                background:
-                  'linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.62) 22%, rgba(12, 10, 9, 0.90) 58%, rgba(12, 10, 9, 0.98) 100%)',
-              },
-            },
-          },
-          {
-            type: 'div',
-            props: {
-              style: {
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px',
-                backgroundColor: 'rgba(20, 18, 16, 0.95)',
-                border: '1px solid rgba(255, 255, 255, 0.16)',
-                borderTop: `6px solid ${meta.accent}`,
-                borderRadius: '14px',
-                padding: '20px 24px 22px',
-              },
-              children: [
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                    },
-                    children: [
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                          },
-                          children: [
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  width: '4px',
-                                  height: '20px',
-                                  backgroundColor: meta.accent,
-                                },
-                              },
-                            },
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  fontSize: '17px',
-                                  fontWeight: 900,
-                                  letterSpacing: '0.10em',
-                                  color: input.archetype === 'traffic_crash' || input.archetype === 'road_blockade_landslide' ? '#fbbf24' : '#f87171',
-                                },
-                                children: `${meta.badge} · ${sectorText.toUpperCase()}`,
-                              },
-                            },
-                          ],
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            fontFamily: 'Playfair Display',
-                            fontSize: '21px',
-                            fontWeight: 700,
-                            letterSpacing: '0.10em',
-                            color: '#f5f5f4',
-                          },
-                          children: 'CHOLOFINO',
-                        },
-                      },
-                    ],
-                  },
-                },
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontFamily: 'Playfair Display',
-                      fontSize: '30px',
-                      fontWeight: 700,
-                      lineHeight: 1.14,
-                      color: '#ffffff',
-                    },
-                    children: `${meta.heading} · ${sectorText}`,
-                  },
-                },
-                // Hero Active-Step Spotlight Card
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      gap: '22px',
-                      backgroundColor: '#faf7f2',
-                      borderRadius: '14px',
-                      border: `3px solid ${meta.accent}`,
-                      padding: '16px 20px',
-                    },
-                    children: [
-                      {
-                        type: 'img',
-                        props: {
-                          src: heroPoseUri,
-                          width: 400,
-                          height: 314,
-                          style: {
-                            width: '400px',
-                            height: '314px',
-                            borderRadius: '10px',
-                            objectFit: 'contain',
-                            flexShrink: 0,
-                          },
-                        },
-                      },
-                      {
-                        type: 'div',
-                        props: {
-                          style: {
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
-                            gap: '10px',
-                            flex: 1,
-                          },
-                          children: [
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  display: 'flex',
-                                  alignSelf: 'flex-start',
-                                  backgroundColor: meta.accent,
-                                  color: '#ffffff',
-                                  fontSize: '15px',
-                                  fontWeight: 900,
-                                  letterSpacing: '0.08em',
-                                  padding: '5px 12px',
-                                  borderRadius: '999px',
-                                },
-                                children: `PASO ${activeStep} DE 3`,
-                              },
-                            },
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  fontSize: '28px',
-                                  fontWeight: 900,
-                                  lineHeight: 1.12,
-                                  color: '#1c1917',
-                                },
-                                children: stepTitle,
-                              },
-                            },
-                            {
-                              type: 'div',
-                              props: {
-                                style: {
-                                  fontSize: '23px',
-                                  fontWeight: 700,
-                                  lineHeight: 1.26,
-                                  color: '#292524',
-                                },
-                                children: stepNarrative,
-                              },
-                            },
-                            ...(summaryLine
-                              ? [
-                                  {
-                                    type: 'div',
-                                    props: {
-                                      style: {
-                                        fontSize: '17px',
-                                        fontWeight: 400,
-                                        lineHeight: 1.26,
-                                        color: '#57534e',
-                                        borderTop: '1px solid #d6d3d1',
-                                        paddingTop: '8px',
-                                      },
-                                      children: summaryLine,
-                                    },
-                                  },
-                                ]
-                              : []),
-                          ],
-                        },
-                      },
-                    ],
-                  },
-                },
-                // 3-Step Timeline Progress Strip
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexDirection: 'row',
-                      alignItems: 'stretch',
-                      width: '100%',
-                    },
-                    children: timelineNodes,
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-    } as unknown as Parameters<typeof satori>[0],
-    {
-      width: 1080,
-      height: 1920,
-      fonts: [
-        ...(input.fonts.serifBold
-          ? [{ name: 'Playfair Display', data: input.fonts.serifBold, weight: 700 as const, style: 'normal' as const }]
-          : []),
-        { name: 'Outfit', data: input.fonts.sansRegular, weight: 400, style: 'normal' },
-        { name: 'Outfit', data: input.fonts.sansBold, weight: 700, style: 'normal' },
-        { name: 'Outfit', data: input.fonts.sansBlack, weight: 900, style: 'normal' },
-      ],
-    }
-  );
-
-  const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: 1080 } }).render().asPng();
-  await sharp(pngBuf).jpeg({ quality: 88, mozjpeg: true }).toFile(input.outPath);
-  return input.outPath;
+/** La misma escena, dibujada cuadro a cuadro. Devuelve la duración del clip. */
+export async function renderIncidentDiagramClip(input: {
+  archetype: IncidentDiagramArchetype;
+  title: string;
+  locationLabel: string;
+  keyPoints?: readonly string[];
+  activeStep: 1 | 2 | 3;
+  durationSec: number;
+  outPath: string;
+  fonts: LoadedFonts;
+}): Promise<number> {
+  return renderEscenaTintaAnimada({
+    archetype: input.archetype,
+    title: input.title,
+    keyPoints: input.keyPoints,
+    locationLabel: input.locationLabel,
+    paso: input.activeStep,
+    etiqueta: ARCHETYPE_METADATA[input.archetype].badge,
+    fonts: input.fonts,
+    outPath: input.outPath,
+    durationSec: input.durationSec,
+  });
 }
 
 export type IncidentScenographyStyle = 'stickman-v3' | 'ai-diorama' | 'tactical-dossier';

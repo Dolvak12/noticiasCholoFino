@@ -13,13 +13,15 @@ import {
   recordUsedBrollClips,
 } from './brollLedger.js';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
+import { renderDatosTinta } from './escenaTinta.js';
+import { revisarReel } from './revisionReel.js';
 import { fetchPexelsVideoClip, fetchPixabayVideoClip, fetchWikimediaVideoClip } from './pixabayClient.js';
 import { selectCuencaLocalBrollClips } from './cuencaBrollBank.js';
 import {
   classifyIncidentDiagramArchetype,
-  planStickmanStoryboardSteps,
   readRecentScenographyStyles,
   recordScenographyStyle,
+  renderIncidentDiagramClip,
   renderIncidentDiagramScene,
   selectIncidentDioramaArtStyle,
   selectIncidentScenographyStyle,
@@ -35,7 +37,6 @@ import {
   generateIncidentEditorialIllustration,
   hasConfiguredAiImageProvider,
   renderEditorialFactsInfogramScene,
-  selectEditorialFactsVariant,
 } from './aiEditorialImageGenerator.js';
 import { generateCuencaOsmMap } from './osmMapGenerator.js';
 import {
@@ -301,6 +302,16 @@ export function pickClosingQuestion(title: string, categoryLabel: string, zone: 
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+  // El suceso manda sobre el lugar: un incendio en una feria navideña no se cierra con "¿Vas a ir?".
+  if (/\b(incendio\w*|fuego|llamas|explosion\w*)\b/.test(hay)) {
+    return `¿Vives cerca de la zona?`;
+  }
+  if (/\b(derrumbe\w*|deslizamiento\w*|socavon\w*|vias|carreteras)\b/.test(hay)) {
+    return `¿Viajas por esa vía?`;
+  }
+  if (/\b(robos?|robaron|robad[oa]s?|asalt\w*|detenid\w*|aprehendid\w*|extorsion\w*|estafa\w*)\b/.test(hay)) {
+    return `¿Te sientes seguro en tu sector?`;
+  }
   if (/\b(feria|festival|concierto|exposicion|pase del nino|festividad|feriado|navidad|navidena|navideno)\b/.test(hay)) {
     return `¿Vas a ir?`;
   }
@@ -323,6 +334,31 @@ export function pickClosingQuestion(title: string, categoryLabel: string, zone: 
     return `¿Dónde hace falta más control en ${zone}?`;
   }
   return `¿Y tú qué opinas?`;
+}
+
+/** Muertes, violencia sexual y casos de menores: el reel cierra solo con la marca. */
+export function esNotaDolorosa(texto: string): boolean {
+  return /\b(muert\w*|muere\w*|murio|murieron|fallec\w*|asesin\w*|homicid\w*|femicid\w*|sicari\w*|cadaver\w*|sin vida|suicid\w*|violacion|violad[oa]\w*|abus\w* sexual\w*|velorio|sepelio|desaparecid\w*)\b/i.test(
+    texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  );
+}
+
+/** "Cuenca, Azuay" pone el pin en el centro de la ciudad y no dice dónde pasó: así el mapa no se muestra como lugar. */
+export function esLugarPreciso(lugar?: string): boolean {
+  const l = (lugar || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return l.split(/[,·]/).some((p) => p.trim().length > 2 && !/^(canton |provincia (de|del) |ciudad de )?(cuenca|azuay|ecuador|canar|azogues)$/.test(p.trim()));
+}
+
+/** Pantalla oscura y casi sin detalle (degradados, haces de luz, radares). Una foto nocturna real tiene mucho más contraste. */
+export async function esFondoOscuroVacio(ruta: string): Promise<boolean> {
+  try {
+    // stats() mide el archivo de entrada, no el resultado de la cadena: primero se reduce y se pasa a gris.
+    const gris = await sharp(readFileSync(ruta)).resize(108, 192, { fit: 'cover' }).greyscale().png().toBuffer();
+    const { channels } = await sharp(gris).stats();
+    return channels[0]!.mean < 46 && channels[0]!.stdev < 19;
+  } catch {
+    return false;
+  }
 }
 
 export interface VideoGenerateInput {
@@ -3434,9 +3470,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const entityBadge = extractVideoEntityBadge(input.factBox, input.title, input.entityLabel);
   const titleLines = buildConciseKineticTitleLines(input.coverTitle, input.title);
   const coverTitleText = (input.coverTitle || titleLines.join(' ')).trim();
-  const closingQuestionText = (
-    input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, readableLocation)
-  ).trim();
+  // Con muertes o violencia sexual no se le pide opinión a la gente.
+  const closingQuestionText = esNotaDolorosa(`${input.title} ${input.hook}`)
+    ? ''
+    : (input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, readableLocation)).trim();
   const musicTone = pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode);
   const musicBedPath = ensureMusicBedForTone(input.repoRoot, musicTone);
 
@@ -3766,13 +3803,18 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
     if (diagramArchetype && scenePhotos.length < 6) {
       const recentStyles = readRecentScenographyStyles();
-      const chosenStyle = selectIncidentScenographyStyle({
-        slug: input.slug,
-        archetype: diagramArchetype,
-        hasAiImageProvider: hasConfiguredAiImageProvider(),
-        keyPointCount: cleanKeyPointCount,
-        recentStyles,
-      });
+      // Escenas en tinta siempre: varían según los datos de cada nota, no gastan créditos y no dependen del azar.
+      // La rotación anterior (diorama y dossier) queda disponible con VIDEO_ROTAR_ESCENAS=true.
+      const chosenStyle: IncidentScenographyStyle =
+        process.env.VIDEO_ROTAR_ESCENAS === 'true'
+          ? selectIncidentScenographyStyle({
+              slug: input.slug,
+              archetype: diagramArchetype,
+              hasAiImageProvider: hasConfiguredAiImageProvider(),
+              keyPointCount: cleanKeyPointCount,
+              recentStyles,
+            })
+          : 'stickman-v3';
       console.log(
         `[Video Escenografía] Estilo seleccionado: ${chosenStyle} (archetype=${diagramArchetype}, slug=${input.slug})`
       );
@@ -3831,13 +3873,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               scenePhotos.splice(Math.min(2, scenePhotos.length), 0, companionDiorama);
             } else {
               try {
-                const summarySteps = await planStickmanStoryboardSteps({
-                  archetype: diagramArchetype,
-                  title: input.title,
-                  summary: `${input.hook} ${input.narration.slice(0, 260)}`,
-                  locationLabel: input.locationLabel || displayLocation,
-                  keyPoints: input.keyPoints,
-                });
                 const summaryPath = resolve(workDir, 'incident_diagram_scene.jpg');
                 await renderIncidentDiagramScene({
                   archetype: diagramArchetype,
@@ -3846,8 +3881,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                   keyPoints: input.keyPoints,
                   zone: input.zone,
                   backgroundPhotoPath: editorialBackdropPhoto,
-                  steps: summarySteps,
-                  activeStep: 3,
+                  activeStep: 1,
                   outPath: summaryPath,
                   fonts,
                 });
@@ -3862,13 +3896,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
       if (!scenographyApplied) {
         try {
-          const storyboardSteps = await planStickmanStoryboardSteps({
-            archetype: diagramArchetype,
-            title: input.title,
-            summary: `${input.hook} ${input.narration.slice(0, 260)}`,
-            locationLabel: input.locationLabel || displayLocation,
-            keyPoints: input.keyPoints,
-          });
           if (scenePhotos.length < 4) {
             const step1Path = resolve(workDir, 'incident_diagram_step1.jpg');
             const step2Path = resolve(workDir, 'incident_diagram_step2.jpg');
@@ -3880,7 +3907,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               keyPoints: input.keyPoints,
               zone: input.zone,
               backgroundPhotoPath: editorialBackdropPhoto,
-              steps: storyboardSteps,
               activeStep: 1,
               outPath: step1Path,
               fonts,
@@ -3892,7 +3918,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               keyPoints: input.keyPoints,
               zone: input.zone,
               backgroundPhotoPath: editorialBackdropPhoto,
-              steps: storyboardSteps,
               activeStep: 2,
               outPath: step2Path,
               fonts,
@@ -3904,7 +3929,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               keyPoints: input.keyPoints,
               zone: input.zone,
               backgroundPhotoPath: editorialBackdropPhoto,
-              steps: storyboardSteps,
               activeStep: 3,
               outPath: step3Path,
               fonts,
@@ -3920,7 +3944,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               keyPoints: input.keyPoints,
               zone: input.zone,
               backgroundPhotoPath: editorialBackdropPhoto,
-              steps: storyboardSteps,
               activeStep: 2,
               outPath: step2Path,
               fonts,
@@ -3932,7 +3955,6 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               keyPoints: input.keyPoints,
               zone: input.zone,
               backgroundPhotoPath: editorialBackdropPhoto,
-              steps: storyboardSteps,
               activeStep: 3,
               outPath: step3Path,
               fonts,
@@ -3947,8 +3969,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
               keyPoints: input.keyPoints,
               zone: input.zone,
               backgroundPhotoPath: editorialBackdropPhoto,
-              steps: storyboardSteps,
-              activeStep: 3,
+              activeStep: 1,
               outPath: diagramPath,
               fonts,
             });
@@ -3992,19 +4013,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     if (!factsCardAlreadyAdded && needFactsInfogram && scenePhotos.length < 6 && cleanKeyPointCount >= 2) {
       try {
         const factsCardPath = resolve(workDir, 'editorial_facts_card.jpg');
-        const factsOk = await renderEditorialFactsInfogramScene({
+        const factsOk = await renderDatosTinta({
           outPath: factsCardPath,
-          badge: input.badge,
-          title: input.title,
-          locationLabel: input.locationLabel || displayLocation,
-          keyPoints: input.keyPoints,
-          isUrgent: Boolean(input.safeIncidentMode),
-          variant: selectEditorialFactsVariant({
-            slug: input.slug,
-            isUrgent: Boolean(input.safeIncidentMode),
-          }),
-          backgroundPhotoPath: editorialBackdropPhoto,
-          logoPath: existsSync(logoPath) ? logoPath : undefined,
+          etiqueta: `CLAVES · ${(input.locationLabel || displayLocation).toUpperCase()}`,
+          datos: input.keyPoints,
           fonts,
         });
         if (factsOk) {
@@ -4025,6 +4037,23 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       outAudioPath: mixedAudioPath,
       audioConfig: beatPlan.audio,
     });
+
+    const placeMapPath =
+      diagramArchetype && explicitMapSrc && esLugarPreciso(input.locationLabel)
+        ? await prepareSceneImageForRemotion({
+            sourcePath: explicitMapSrc,
+            outPath: resolve(workDir, 'remotion_scene_map_lugar.jpg'),
+            cropTopMapHeader: true,
+          }).catch(() => undefined)
+        : undefined;
+
+    // Control final sin intervención humana: una pantalla oscura y vacía nunca llega al video.
+    for (const foto of scenePhotos) {
+      if (await esFondoOscuroVacio(foto)) {
+        console.warn(`[Video Control] Fondo oscuro sin contenido reemplazado por paisaje en tinta: ${basename(foto)}`);
+        await generateCleanEditorialBackdrop({ outPath: foto, category: input.categoryLabel, width: 1080, height: 1920, variant: 'studio' });
+      }
+    }
 
     const reelProps = buildNewsReelProps({
       title: input.title,
@@ -4049,21 +4078,77 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       mixedAudioPath,
       closingQuestion: closingQuestionText,
       ...(existsSync(logoPath) ? { logoPath } : {}),
+      ...(placeMapPath ? { placeMapPath } : {}),
     });
 
-    const renderRes =
+    // Los dibujos se animan cuando ya se sabe cuánto dura cada escena; si algo falla queda la versión fija.
+    if (diagramArchetype) {
+      for (const scene of reelProps.scenes) {
+        const paso = scene.videoPath ? null : scene.imagePath.match(/incident_diagram_(?:step([123])|scene)\.jpg$/);
+        if (!paso) continue;
+        const clipPath = scene.imagePath.replace(/\.jpg$/, '.mp4');
+        try {
+          scene.videoDurationSec = await renderIncidentDiagramClip({
+            archetype: diagramArchetype,
+            title: input.title,
+            locationLabel: input.locationLabel || displayLocation,
+            keyPoints: input.keyPoints,
+            activeStep: Number(paso[1] || 1) as 1 | 2 | 3,
+            durationSec: scene.durationSec + 0.8,
+            outPath: clipPath,
+            fonts,
+          });
+          scene.videoPath = clipPath;
+          scene.videoStartSec = 0;
+        } catch (err) {
+          console.warn('[Video Dibujo] Se usa la escena fija:', (err as Error).message);
+        }
+      }
+    }
+
+    const renderizar = () =>
       videoEngine === 'remotion'
-        ? await renderNewsReelViaRemotion({
+        ? renderNewsReelViaRemotion({
             repoRoot: input.repoRoot,
             props: reelProps,
             outMp4Path,
           })
-        : await renderNewsReelEditorialLite({
+        : renderNewsReelEditorialLite({
             props: reelProps,
             workDir,
             outMp4Path,
             fonts,
           });
+    const renderRes = await renderizar();
+
+    // El motor revisa su propio video y lo corrige sin esperar a nadie. Si ni así queda bien, no se publica:
+    // quien llama sigue con la nota y sus fotos.
+    let qaStatus: VideoGenerateResult['qaStatus'] = 'passed';
+    let fallas = revisarReel(outMp4Path, outroStart);
+    if (fallas.length > 0) {
+      const paisaje = resolve(workDir, 'control_paisaje.jpg');
+      await generateCleanEditorialBackdrop({ outPath: paisaje, category: input.categoryLabel, width: 1080, height: 1920, variant: 'studio' });
+      let inicio = 0;
+      for (const scene of reelProps.scenes) {
+        const fin = inicio + scene.durationSec;
+        const desde = inicio;
+        if (fallas.some((f) => f.segundo >= desde - 0.5 && f.segundo < fin)) {
+          scene.imagePath = paisaje;
+          delete scene.videoPath;
+          delete scene.videoTag;
+        }
+        inicio = fin;
+      }
+      console.warn(`[Video Control] Se corrige y se vuelve a armar: ${fallas.map((f) => `${f.tipo} en ${f.segundo}s`).join(', ')}`);
+      await renderizar();
+      fallas = revisarReel(outMp4Path, outroStart);
+      if (fallas.length > 0) {
+        rmSync(outMp4Path, { force: true });
+        throw new Error(`El video no pasó la revisión automática (${fallas.map((f) => f.tipo).join(', ')})`);
+      }
+      qaStatus = 'repaired';
+    }
+    console.log(`[Video Control] Revisión automática: ${qaStatus === 'repaired' ? 'corregido y aprobado' : 'aprobado'}`);
     const engineLabel = videoEngine === 'remotion' ? 'Remotion' : 'Editorial-Lite';
     console.log(
       `[${engineLabel}] Render listo en ${(renderRes.renderMs / 1000).toFixed(1)}s: ${outMp4Path}`
@@ -4079,7 +4164,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       videoAbsolutePath: outMp4Path,
       durationSeconds: totalEditorialDuration,
       voice: usedVoiceLabel,
-      qaStatus: 'skipped',
+      qaStatus,
       qaNote: `${videoEngine === 'remotion' ? 'remotion' : 'editorial-lite'} render ${(renderRes.renderMs / 1000).toFixed(1)}s`,
     };
   }
