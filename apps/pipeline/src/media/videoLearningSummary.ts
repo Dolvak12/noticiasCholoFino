@@ -220,11 +220,15 @@ export function readLearnedMaxNarrationChars(repoRoot: string, fallback = 560): 
   if (!existsSync(brandMemoryPath)) return fallback;
   try {
     const raw = JSON.parse(readFileSync(brandMemoryPath, 'utf-8')) as {
-      pacing?: { maxNarrationChars?: unknown };
+      pacing?: { maxNarrationChars?: unknown; targetMaxDurationSec?: unknown };
     };
     const val = Number(raw?.pacing?.maxNarrationChars);
     if (!Number.isFinite(val)) return fallback;
-    return Math.min(600, Math.max(260, Math.round(val)));
+    // La voz lee unos 15 caracteres por segundo y el cierre ocupa 2,5 s: sin este tope, 480 caracteres daban reels de 30 s
+    // aunque el objetivo guardado fuera 22 s.
+    const objetivo = Number(raw?.pacing?.targetMaxDurationSec);
+    const porDuracion = Number.isFinite(objetivo) && objetivo > 0 ? (objetivo - 2.5) * 15 : Infinity;
+    return Math.min(600, Math.max(260, Math.round(Math.min(val, porDuracion))));
   } catch {
     return fallback;
   }

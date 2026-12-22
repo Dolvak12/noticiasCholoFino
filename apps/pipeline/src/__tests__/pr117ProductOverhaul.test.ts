@@ -126,9 +126,9 @@ test('PR #117 · Digest Express ~30s reduce duración verbal, personaliza titula
   assert.ok(desc.includes('cholofino.com/denuncias'));
 });
 
-test('PR #117 · paraphraser.ts exige guion ágil de 36-54 palabras y pregunta breve antes del cierre', () => {
+test('PR #117 · paraphraser.ts exige guion ágil de 34-44 palabras y pregunta breve antes del cierre', () => {
   const src = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/ai/paraphraser.ts'), 'utf-8');
-  assert.ok(src.includes('36 a 54 palabras en notas diarias'));
+  assert.ok(src.includes('34 a 44 palabras en notas diarias'));
   assert.ok(src.includes('Consumidores cuestionan...'));
   assert.ok(src.includes('incluye justo antes del cierre una pregunta breve natural para Cuenca'));
 });

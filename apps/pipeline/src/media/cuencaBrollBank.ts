@@ -177,6 +177,7 @@ export interface SelectedCuencaBrollClip {
   startSec?: number;
   dedupKey: string;
   tags: string;
+  synthetic?: boolean;
 }
 
 /**
@@ -387,6 +388,7 @@ export async function selectCuencaLocalBrollClips(input: {
       duration: Math.max(3, item.entry.durationSec || 6),
       startSec: item.startSec,
       dedupKey: item.dedupKey,
+      synthetic: Boolean(item.entry.syntheticIllustrative),
       tags: `cuenca_propio, ${item.entry.neighborhood}, ${item.entry.topics.slice(0, 3).join(', ')}`,
     });
   }

@@ -42,7 +42,10 @@ test('syncVideoBrandMemoryFromInsights lowers maxNarrationChars toward 320 floor
 
     const r1 = syncVideoBrandMemoryFromInsights(dir, { nowIso: '2026-12-20T13:00:00.000Z' });
     assert.equal(r1.updated, true);
-    assert.equal(readLearnedMaxNarrationChars(dir, 560), 480);
+    // Se guardan 480 caracteres, pero 480 dan unos 34 s: manda el objetivo de 22 s.
+    const guardada = JSON.parse(readFileSync(join(dir, 'data/video-brand-memory.json'), 'utf-8'));
+    assert.equal(guardada.pacing.maxNarrationChars, 480);
+    assert.equal(readLearnedMaxNarrationChars(dir, 560), 293);
     assert.ok(r1.appliedAdjustments.some((a) => a.includes('pacing.maxNarrationChars:560->480')));
     assert.ok(r1.appliedAdjustments.includes('pacing.targetMaxDurationSec=22'));
 
@@ -57,7 +60,8 @@ test('syncVideoBrandMemoryFromInsights lowers maxNarrationChars toward 320 floor
     );
     const r2 = syncVideoBrandMemoryFromInsights(dir, { nowIso: '2026-12-20T14:00:00.000Z' });
     assert.equal(r2.updated, true);
-    assert.equal(readLearnedMaxNarrationChars(dir, 560), 320);
+    assert.equal(JSON.parse(readFileSync(join(dir, 'data/video-brand-memory.json'), 'utf-8')).pacing.maxNarrationChars, 320);
+    assert.equal(readLearnedMaxNarrationChars(dir, 560), 293);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
