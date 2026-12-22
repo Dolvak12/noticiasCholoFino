@@ -33,6 +33,8 @@ factBox:
 citizenImpact: Los pacientes de Cuenca deben mantener sus recetas médicas actualizadas y consultar con sus profesionales de salud sobre la disponibilidad de medicamentos en sus centros de atención. La Dirección Provincial de Salud del Azuay ha indicado que la llegada de los nuevos insumos será progresiva, por lo que la normalización del inventario no será inmediata.
 youtubeVideoId: wH7WPEbv8fM
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122115458547564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-salud-azuay-gobierno-anuncia-llegada-progresiva-de-medicamentos-a-cuenca.mp3
 tags:
   - cuenca
