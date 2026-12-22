@@ -4511,5 +4511,32 @@
     "publishedAt": "2026-12-22T15:22:05.000Z",
     "firstPublishedAt": "2026-12-22T16:00:14.784Z",
     "summary": "Las precipitaciones del fin de semana causaron deslizamientos preliminares en las carreteras estatales de Azuay que conectan con la Costa."
+  },
+  {
+    "urlHash": "719a2afb85b38a6d",
+    "sourceUrl": "https://www.youtube.com/watch?v=DxQw-RA8H5c&t=0s",
+    "slug": "2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027",
+    "normalizedTitle": "Santa Isabel tendrá consulta popular para prohibir la minería metálica en 2027",
+    "publishedAt": "2026-12-22T18:06:21+00:00",
+    "firstPublishedAt": "2026-12-22T18:21:56.197Z",
+    "summary": "La Corte Constitucional dio luz verde a la consulta popular impulsada por el Municipio de Santa Isabel. El proceso busca frenar la minería metálica en las tres cuencas hídricas del cantón azuayo."
+  },
+  {
+    "urlHash": "29e4ec49a32b4f81",
+    "sourceUrl": "https://www.youtube.com/watch?v=vE0IVEWqO2g&t=0s",
+    "slug": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
+    "normalizedTitle": "Reformas al COIP endurecen sanciones por conducir bajo efectos del alcohol en Ecuador",
+    "publishedAt": "2026-12-22T14:17:19+00:00",
+    "firstPublishedAt": "2026-12-22T18:25:00.223Z",
+    "summary": "La Asamblea Nacional aprobó cambios en el Código Orgánico Integral Penal que eliminan conciliaciones en siniestros con ebriedad y aumentan penas para conductores."
+  },
+  {
+    "urlHash": "061bf9758cf70558",
+    "sourceUrl": "https://unsion.tv/noticias/cuenca-canaliza-ayuda-para-manabi-y-prepara-reservas-ante-el-nino/",
+    "slug": "2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en",
+    "normalizedTitle": "Cuenca canaliza ayuda para Manabí y prepara reservas ante El Niño",
+    "publishedAt": "2026-12-22T17:15:36.000Z",
+    "firstPublishedAt": "2026-12-22T18:25:04.185Z",
+    "isUpdate": true
   }
 ]
