@@ -147,6 +147,34 @@ describe('redacción de notas', () => {
     assert.equal(RewrittenArticleSchema.safeParse(repararForma({ ...corta, bodyParagraphs: [] })).success, false);
   });
 
+  it('un campo fuera de formato no tumba un hecho duro y nada se inventa', () => {
+    const cuerpo = [
+      'Un incendio destruyó tres talleres en Mollobamba durante la madrugada de este martes.',
+      'Bomberos de Cuenca informó que llegó con seis unidades y controló el fuego en cuatro horas.',
+      'La causa está en investigación, según el reporte preliminar de la institución.',
+      'La vía quedó habilitada a las siete de la mañana, señaló la EMOV.',
+    ];
+    const r = RewrittenArticleSchema.parse(
+      repararForma(
+        {
+          title: 'Incendio destruyó tres talleres en Mollobamba',
+          summary: 'Incendio en Mollobamba.',
+          keyPoints: [],
+          bodyParagraphs: cuerpo,
+          category: 'Sucesos', zone: 'Baños', badge: 'Emergencia en la parroquia Baños de Cuenca', tags: ['cuenca', 'bomberos'],
+          fbCaption: '',
+        },
+        { category: 'actualidad', zone: 'Cuenca' }
+      )
+    );
+    assert.equal(r.category, 'actualidad');
+    assert.equal(r.zone, 'Cuenca');
+    assert.ok(r.badge.length <= 26 && 'Emergencia en la parroquia Baños de Cuenca'.startsWith(r.badge));
+    assert.deepEqual(r.keyPoints, cuerpo.slice(0, 2));
+    assert.ok(cuerpo.includes(r.summary));
+    assert.ok(r.fbCaption.includes(cuerpo[0]!));
+  });
+
   it('la web publica los párrafos 2 en adelante sin repetir lo que ya dicen las secciones', () => {
     const md = buildMarkdownBody(
       [nota.bodyParagraphs[0], nota.bodyParagraphs[1], 'La norma rige desde el 16 de diciembre en todo el cantón Cuenca y está vigente.'],

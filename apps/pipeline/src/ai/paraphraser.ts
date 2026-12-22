@@ -439,9 +439,13 @@ function acortar(t: unknown, max: number): unknown {
 
 /**
  * Una nota corta y buena no se pierde por la forma: se quitan las partes opcionales incompletas y se
- * reparten los párrafos. No agrega texto; si falta algo obligatorio, el esquema la sigue rechazando.
+ * reparten los párrafos. No agrega información: lo que falta se toma del propio cuerpo de la nota. Sin cuerpo
+ * suficiente, el esquema la sigue rechazando.
  */
-export function repararForma(p: Record<string, unknown>): Record<string, unknown> {
+export function repararForma(
+  p: Record<string, unknown>,
+  porDefecto: { category?: string; zone?: string } = {}
+): Record<string, unknown> {
   const textos = (v: unknown): string[] =>
     (Array.isArray(v) ? v : []).filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean);
   const r: Record<string, unknown> = { ...p, title: acortar(p.title, 125), summary: acortar(p.summary, 250) };
@@ -482,6 +486,26 @@ export function repararForma(p: Record<string, unknown>): Record<string, unknown
     if (typeof v === 'string' && v.trim().length >= min) r[campo] = v;
     else delete r[campo];
   }
+  // El 22 de diciembre un incendio en Mollobamba se perdió porque un solo campo no cabía en el formato.
+  const categoria = String(p.category ?? '').toLowerCase().trim();
+  r.category = CategorySchema.safeParse(categoria).success ? categoria : (porDefecto.category ?? 'actualidad');
+  const zona = String(p.zone ?? '').trim();
+  r.zone = ZoneSchema.options.find((z) => z.toLowerCase() === zona.toLowerCase()) ?? porDefecto.zone ?? 'Ecuador';
+  const etiqueta = String(p.badge ?? '').replace(/\s+/g, ' ').trim();
+  r.badge = etiqueta.length < 2 ? r.zone : etiqueta.length <= 26 ? etiqueta : etiqueta.slice(0, 27).replace(/\s+\S*$/, '').slice(0, 26);
+
+  const frases = cuerpo.flatMap((x) => x.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡"“])/)).map((x) => x.trim());
+  const claves = r.keyPoints as string[];
+  for (const f of frases) {
+    if (claves.length >= 2) break;
+    if (f.length >= 30 && f.length <= 180 && !claves.includes(f)) claves.push(f);
+  }
+  if (String(r.summary ?? '').trim().length < 45) {
+    const bajada = frases.find((f) => f.length >= 45 && f.length <= 250);
+    if (bajada) r.summary = bajada;
+  }
+  if (String(p.fbCaption ?? '').trim().length < 40) r.fbCaption = acortar([r.summary, cuerpo[0]].filter(Boolean).join('\n\n'), 600);
+
   if (p.videoScript !== undefined && !VideoScriptSchema.safeParse(p.videoScript).success) delete r.videoScript;
   if (p.featuredPeople !== undefined) {
     r.featuredPeople = textos(p.featuredPeople).filter((x) => x.length >= 4 && x.length <= 60).slice(0, 3);
@@ -515,7 +539,7 @@ function normalizeParsedArticle(
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
-  return pulirNota(RewrittenArticleSchema.parse(repararForma(parsed)));
+  return pulirNota(RewrittenArticleSchema.parse(repararForma(parsed, { category: raw.defaultCategory, zone: raw.defaultZone })));
 }
 
 const REVISION_INDICATOR_KEYS = [
