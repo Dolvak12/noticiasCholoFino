@@ -62,11 +62,24 @@ export function buildMarkdownBody(paragraphs: string[], sections?: ArticleSectio
   return blocks.join('\n\n').trim();
 }
 
+/** Quita los últimos tramos completos hasta que quepa: "A / B / C" queda en "A / B", nunca a media palabra. */
+export function recortarPorTramos(texto: string, max: number, separador: string): string {
+  const partes = texto.trim().split(separador);
+  while (partes.length > 1 && partes.join(separador).length > max) partes.pop();
+  const r = partes.join(separador);
+  return r.length <= max ? r : r.slice(0, max).replace(/\s+\S*$/, '');
+}
+
 export function writeArticleMarkdown(input: PublishWebInput): string {
   const body = buildMarkdownBody(input.paragraphs, input.sections);
   const newsDir = resolve(input.repoRoot, 'apps/web/src/content/news');
   const validated = ArticleFrontmatterSchema.parse({
     ...input.frontmatter,
+    // Un rótulo largo no puede botar la nota: el incendio de Mollobamba se perdió dos veces porque el crédito del
+    // mapa (atribución + aviso + varias fuentes) pasaba de 160 letras. Las fuentes ya se listan al pie.
+    sourceName: recortarPorTramos(input.frontmatter.sourceName, 120, ' / '),
+    ...(input.frontmatter.imageCredit ? { imageCredit: recortarPorTramos(input.frontmatter.imageCredit, 160, ' · ') } : {}),
+    ...(input.frontmatter.locationLabel ? { locationLabel: recortarPorTramos(input.frontmatter.locationLabel, 120, ', ') } : {}),
     tags: normalizeArticleTags(input.frontmatter.tags, {
       fallbackZone: input.frontmatter.zone,
       fallbackCategory: input.frontmatter.category,

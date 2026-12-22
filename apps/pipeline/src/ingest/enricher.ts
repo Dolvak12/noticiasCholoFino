@@ -174,8 +174,9 @@ export const CRITICAL_VIOLENCE_CRIME_RE = new RegExp(
   'i'
 );
 
+// El \b inicial es obligatorio: sin él, "aprobó" y "aprobar" contaban como robo y la nota no salía en Facebook.
 const STRICT_VIDEO_ONLY_CRIME_RE = new RegExp(
-  `(dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
+  `\\b(?:dinased|levantamiento de cadaver|muerte violenta|criminalistica|robo[s]?|roba[nr]?|robad[oa]s?|robaron|asalto[s]?|asaltan|asaltaron|asaltante[s]?|atraco[s]?|hurtaron|asesinat\\w*|intento de asesinato|tentativa de (?:asesinato|homicidio|femicidio)|homicid\\w*|sicariat\\w*|femicid\\w*|balacer\\w*|tiroteo|balead[oa]|apunala[dr]|secuestr\\w*|extorsion|abuso[s]? sexual(?:es)?|abuso infantil|abuso a menor|violacion(?:es)?|atentado|${RURAL_CUENCA_AND_SAFETY_RE_PART})`,
   'i'
 );
 
