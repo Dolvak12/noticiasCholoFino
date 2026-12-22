@@ -89,7 +89,7 @@ interface SidecarCacheFile {
 
 const DEFAULT_CACHE_TTL_MS = 15 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 8000;
-const MAX_CHANGEDETECTION_WATCHES = 8;
+const MAX_CHANGEDETECTION_WATCHES = 12;
 
 const xmlParser = new XMLParser({
   ignoreAttributes: false,

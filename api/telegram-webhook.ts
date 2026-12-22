@@ -246,6 +246,99 @@ async function moderateCitizenReportInSupabase(
   };
 }
 
+function inferCitizenReportCategory(text: string): string {
+  const norm = text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (/\b(robo|asalto|sicariato|balacera|arma|homicidio|asesinat|secuestro|extorsion|detenid|aprehend|allanamiento)\b/.test(norm)) {
+    return 'robo_asalto';
+  }
+  if (/\b(choque|accidente|siniestro|emov|via|vias|cierre|desvio|trafico|transito|atropell|volcamiento|molleturo)\b/.test(norm)) {
+    return 'transito_vias';
+  }
+  if (/\b(agua|etapa|luz|energia|centrosur|corte|suspension|alcantarillado|basura|emac)\b/.test(norm)) {
+    return 'servicios_basicos';
+  }
+  if (/\b(lluvia|inundacion|desbordamiento|deslizamiento|derrumbe|incendio|sismo|alerta|emergencia|bomberos|riesgos)\b/.test(norm)) {
+    return 'emergencia_clima';
+  }
+  if (/\b(policia|guardia|operativo|patrullaje|inseguridad|denuncia|barrio|vecino)\b/.test(norm)) {
+    return 'seguridad_barrio';
+  }
+  return 'otro';
+}
+
+async function enqueueEditorialTipInSupabase(
+  rawText: string,
+  senderLabel: string
+): Promise<{ ok: boolean; message: string }> {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || '')
+    .trim()
+    .replace(/\/$/, '');
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!supabaseUrl || !serviceKey) {
+    return {
+      ok: false,
+      message: 'Supabase no está configurado en variables de entorno para encolar alertas P0.',
+    };
+  }
+
+  const cleanText = rawText.replace(/\s+/g, ' ').trim();
+  if (cleanText.length < 15) {
+    return {
+      ok: false,
+      message: 'Incluye al menos una frase clara (15+ caracteres). Ejemplo: /alerta Choque en Av. Ordóñez Lasso y cierre de dos carriles',
+    };
+  }
+
+  const firstLine = rawText.split(/\r?\n/)[0]?.trim() || cleanText;
+  const firstSentence = firstLine.split(/(?<=[.!?])\s+/)[0]?.trim() || firstLine;
+  const title = firstSentence.slice(0, 115);
+  const description = cleanText.slice(0, 1200);
+  const category = inferCitizenReportCategory(cleanText);
+
+  try {
+    const res = await fetch(`${supabaseUrl}/rest/v1/citizen_reports`, {
+      method: 'POST',
+      headers: {
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      },
+      signal: AbortSignal.timeout(6000),
+      body: JSON.stringify({
+        category,
+        title,
+        description,
+        parish_or_sector: 'Cuenca',
+        lat: -2.9001,
+        lng: -79.0059,
+        status: 'approved',
+        moderation_note: 'EDITORIAL_P0_TELEGRAM',
+        moderated_at: new Date().toISOString(),
+      }),
+    });
+    if (!res.ok) {
+      return { ok: false, message: `No se pudo encolar la alerta en Supabase (HTTP ${res.status}).` };
+    }
+    const inserted = (await res.json()) as Array<{ id?: string; title?: string }>;
+    const shortId = inserted[0]?.id ? inserted[0].id.slice(0, 8) : 'ok';
+    return {
+      ok: true,
+      message: [
+        `Alerta P0 encolada (${shortId}) · categoría: ${category}`,
+        `Titular base: "${title}"`,
+        `Enviada por: ${senderLabel}`,
+        `El worker de Oracle la recogerá en el próximo ciclo, la corroborará con fuentes oficiales/abiertas y redactará la nota si cumple filtros.`,
+      ].join('\n'),
+    };
+  } catch (err) {
+    return { ok: false, message: `Error conectando con Supabase: ${(err as Error).message}` };
+  }
+}
+
 async function sendTelegramMessage(
   botToken: string,
   chatId: number | string,
@@ -361,10 +454,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const lower = text.toLowerCase();
 
   const cmdMod = text.match(/^\/(aprobar|rechazar)\s+([a-f0-9-]{6,36})/i);
+  const cmdAlert = text.match(/^\/(?:alerta|p0)\s+([\s\S]+)$/i);
   if (cmdMod && adminChatId && String(chatId) === String(adminChatId)) {
     const decision = cmdMod[1].toLowerCase() === 'aprobar' ? 'approved' : 'rejected';
     const modRes = await moderateCitizenReportInSupabase(cmdMod[2], decision);
     reply = modRes.message;
+  } else if (cmdAlert && adminChatId && String(chatId) === String(adminChatId)) {
+    const tipRes = await enqueueEditorialTipInSupabase(cmdAlert[1], senderLabel);
+    reply = tipRes.message;
   } else if (lower.startsWith('/start')) {
     const payload = text.split(/\s+/)[1] || '';
     if (payload.includes('pauta')) {

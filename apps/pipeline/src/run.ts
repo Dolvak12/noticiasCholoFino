@@ -31,6 +31,7 @@ import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
 import { sigueRetenida } from './editorial/revisionAutomatica.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
+import { loadEditorialTips, consumeLocalEditorialTips } from './ingest/editorialTipInbox.js';
 import {
   discoverBreakingAndCompetitorNewsViaTavily,
   discoverCuencaNewsViaTavily,
@@ -305,6 +306,13 @@ async function main() {
     console.warn('[Ingesta] Sidecars destilados omitidos:', (err as Error).message);
   }
 
+  // Alertas P0 de redacción (buzón local MCP/Oracle + /alerta y /p0 en Telegram vía Supabase).
+  const editorialTips = await loadEditorialTips(REPO_ROOT);
+  if (editorialTips.length > 0) {
+    console.log(`[Mesa de Redacción P0] ${editorialTips.length} alerta(s) listas para corroborar y redactar.`);
+    rawPool.unshift(...editorialTips);
+  }
+
   // Bloques de noticieros de YouTube ya transcritos por el vigía (yt-watch) entran PRIMERO.
   const youtubePool = loadYoutubeInbox(REPO_ROOT);
   if (youtubePool.length > 0) {
@@ -312,9 +320,12 @@ async function main() {
   }
   const queuedPool = loadEditorialQueue(REPO_ROOT);
   const mergedPool = [
+    ...editorialTips,
     ...youtubePool,
     ...mergeFreshAndQueuedItems(rawPool, queuedPool).filter(
-      (it) => !youtubePool.some((y) => y.link === it.link)
+      (it) =>
+        !youtubePool.some((y) => y.link === it.link) &&
+        !editorialTips.some((t) => t.link === it.link)
     ),
   ];
   const consumedYoutubeLinks = new Set<string>();
@@ -1393,6 +1404,7 @@ async function main() {
     saveEditorialQueue(REPO_ROOT, deferredQueue, 12, Date.now(), 14, pasos);
     // Lo diferido por tope ya vive en la cola editorial; lo decidido (publicado, dup, filtrado) sale del inbox.
     consumeYoutubeInbox(REPO_ROOT, consumedYoutubeLinks);
+    consumeLocalEditorialTips(REPO_ROOT, consumedYoutubeLinks);
     if (publishedCount > 0 || updatedCount > 0 || skippedDupCount > 0) {
       store.save();
       if (process.env.DEFER_SEO_PING !== 'true') {
