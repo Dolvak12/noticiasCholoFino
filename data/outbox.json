@@ -1644,11 +1644,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo-story.jpg",
     "id": "2026-12-21-cuenca-denuncian-que-buses-ignoran-bahias-de-parada-en-la-avenida-24-de-mayo",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-21T16:59:50.409Z",
-    "updatedAt": "2026-12-21T18:37:50.974Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-22T01:05:10.900Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e",
@@ -1670,11 +1670,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e-story.jpg",
     "id": "2026-12-21-caso-villavicencio-audiencia-de-recusacion-contra-juez-gandhy-cervantes-sera-e",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-21T17:02:37.823Z",
-    "updatedAt": "2026-12-21T18:37:51.089Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-22T01:05:10.901Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d",
