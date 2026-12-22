@@ -1,55 +1,22 @@
 {
-  "updatedAt": "2026-12-22T15:22:09.320Z",
+  "updatedAt": "2026-12-22T15:48:35.782Z",
   "items": [
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Prefectura del Azuay rehabilita vía en la comunidad",
-        "link": "https://www.youtube.com/watch?v=UWxyDjRoLb8&t=0s",
-        "publishedAt": "2026-12-22T12:38:33+00:00",
-        "rawSummary": "La Prefectura del Azuay ejecuta trabajos de colocación de carpeta asfáltica para la rehabilitación vial en beneficio de las comunidades de la provincia. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] En la Comunidad 22 12 2026 Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo - Diario El Universo: Empresas eléctricas en Ecuador harán mantenimientos ... — Empresas eléctricas en Ecuador harán mantenimientos programados durante la madrugada para fortalecer infraestructura desde el 12 de diciembre ... Azuay (Cuenca). (https://www.eluniverso.com/comunidad/ecuador/empresas-electricas-en-ecuador-haran-mantenimientos-programados-durante-la-madrugada-para-fortalecer-infraestructura-desde-el-12-de-diciembre-nota) - Diario El Nuevo Tiempo: PREFECTURA DEL AZUAY REHABILITA 600 METROS ... — La Prefectura del Azuay inició este sábado 19 de diciembre los trabajos de colocación de carpeta asfáltica en 600 metros de la vía a la comunidad ... 21/12/2026 (https://elnuevotiempo.com/prefectura-del-azuay-rehabilita-600-metros-de-la-via-a-tutupali-grande) - Diario El Universo: ¿Viajará por la Costa? Este es el estado de las carreteras este lunes 21 de diciembre | Ecuador | Comunidad — ESMERALDAS - Socavón, sector Winchele, km 8+000. - Pérdida de la mesa, sector Chinca, km 32+700. - Colapso de alcantarilla, sector Viche, km 45+000. Vía E20, Esmeraldas - Quinindé, tramo Viche - Quinindé. - Colapso de talud, sector El Roto, km 53+000. - Colaps (https://www.eluniverso.com/comunidad/ecuador/viajara-por-la-costa-este-es-el-estado-de-las-carreteras-este-lunes-21-de-diciembre-nota)",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "title": "Lluvias y trabajos viales mantienen con restricciones la circulación en Azuay",
+        "link": "https://unsion.tv/noticias/lluvias-y-trabajos-viales-mantienen-con-restricciones-la-circulacion-en-azuay/",
+        "publishedAt": "2026-12-22T15:22:05.000Z",
+        "rawSummary": "Las lluvias del fin de semana provocaron derrumbes en varios tramos de la provincia. En la vía Cuenca-Molleturo-Naranjal se reportan afectaciones entre los kilómetros 71 y 101, mientras que en la Cuenca-Girón-Pasaje se ejecutan trabajos permanentes para atender los deslizamientos entre los kilómetros 76 y 105 y mantener la conectividad vial.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/W8Izh9rvYnA/maxresdefault.jpg"
       },
-      "queuedAt": "2026-12-22T15:22:08.913Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-22T15:07:49.721Z",
-        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
-      },
-      "queuedAt": "2026-12-22T15:22:09.207Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
-        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-22T15:07:45.203Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
-      },
-      "queuedAt": "2026-12-22T15:22:08.694Z",
-      "localScore": 6
+      "queuedAt": "2026-12-22T15:48:35.186Z",
+      "localScore": 10
     },
     {
       "item": {
@@ -58,31 +25,64 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-22T15:07:49.875Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
-      },
-      "queuedAt": "2026-12-22T15:22:09.078Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-22T15:07:49.875Z",
+        "title": "Policía despliega operativos en Cuenca tras la fuga de dos reos del Turi",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/policia-operativos-cuenca-fuga-reos-turi-129135/",
+        "publishedAt": "2026-12-22T15:41:05.677Z",
         "rawSummary": "Reportajes de 24 Horas",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/29/6abbad3e959b4.jpeg"
       },
-      "queuedAt": "2026-12-22T15:22:09.104Z",
+      "queuedAt": "2026-12-22T15:48:34.278Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/presos-muertos-carcel-turi-cuenca-policia-101496/",
+        "publishedAt": "2026-12-22T15:41:05.677Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/08/29/68b217ae62f3e.jpeg"
+      },
+      "queuedAt": "2026-12-22T15:48:34.387Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "lavoz-tomebamba-yt-yt",
+        "sourceName": "La Voz del Tomebamba (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Denuncian deterioro de juegos infantiles en el parque San Marino al norte de Cuenca",
+        "link": "https://www.youtube.com/watch?v=mlGtpWIAyAw&t=0s",
+        "publishedAt": "2026-12-22T15:19:34+00:00",
+        "rawSummary": "Ciudadanos alertan sobre el grave deterioro de los juegos infantiles en el parque San Marino, ubicado en el sector Jardines del Machángara. Las estructuras presentan tubos metálicos expuestos e inestabilidad, lo que pone en riesgo de accidentes a los niños. El espacio fue inaugurado en noviembre de 2019 y los vecinos solicitan a la EMA una intervención urgente para su mantenimiento. Lugares: parque San Marino, calle Londres, Jardines del Machángara, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Juegos infantiles rotos, tubos metálicos que sobresalen y estructuras inestables. [00:06] Estas son las condiciones que denuncian los ciudadanos en el parque San Marino, ubicado en la calle Londres en el sector de Jardines del Machángara, al norte de Cuenca. [00:15] La preocupación radica en que los niños, mientras juegan, podrían sufrir golpes, caídas, raspaduras e incluso cortes debido a los tubos metálicos expuestos. [00:40] Recordemos que este parque fue inaugurado en noviembre de 2019, con una inversión municipal de más de 435,000 dólares. [00:49] A 7 años de su inauguración, los juegos infantiles requieren trabajos de mantenimiento y reparación. [00:55] Es importante que los niños cuenten con espacios de recreación y buenas condiciones donde puedan jugar y divertirse con seguridad. [01:02] Ante esta situación, los ciudadanos solicitan a la EMA una intervención oportuna antes de que se produzca un accidente.",
+        "publisherLabel": "La Voz del Tomebamba (YouTube)"
+      },
+      "queuedAt": "2026-12-22T15:48:35.485Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Snai confirma 12 presos muertos en la Penitenciaría de Litoral, en Turi y en Esmeraldas",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/presos-fallecidos-turi-penitenciaria-litoral-105596/",
+        "publishedAt": "2026-12-22T15:41:05.677Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/01/690695cd70c60.jpeg"
+      },
+      "queuedAt": "2026-12-22T15:48:34.308Z",
       "localScore": 4
     },
     {
@@ -92,14 +92,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
-        "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-22T15:07:49.875Z",
+        "title": "Cárcel de Turi: Desmantelan exclusiva mini suite de alias 'Palanqueta', líder de los Lobos",
+        "link": "https://www.teleamazonas.com/celda-palanqueta-carcel-turi-lobos/",
+        "publishedAt": "2026-12-22T15:41:05.677Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287d5cbd08e.webp"
       },
-      "queuedAt": "2026-12-22T15:22:09.179Z",
+      "queuedAt": "2026-12-22T15:48:34.485Z",
       "localScore": 4
     },
     {
@@ -109,14 +109,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-22T15:07:49.721Z",
-        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
+        "title": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
+        "link": "https://www.extra.ec/noticia/ecuador/nueve-personas-detenidas-operativos-antidrogas-azuay-169737.html",
+        "publishedAt": "2026-12-22T15:41:05.315Z",
+        "rawSummary": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/03/6b1193e37c84f.jpeg"
       },
-      "queuedAt": "2026-12-22T15:22:09.286Z",
+      "queuedAt": "2026-12-22T15:48:34.685Z",
       "localScore": 4
     },
     {
@@ -126,14 +126,30 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Azuay",
-        "title": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
-        "link": "https://www.extra.ec/noticia/provincias/masacre-ponce-enriquez-asesinados-llevado-esmeraldas-109665.html",
-        "publishedAt": "2026-12-22T15:07:49.721Z",
-        "rawSummary": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
+        "title": "Baldor Bermeo y su red de empresas: ¿Quién es el exalcalde de Camilo Ponce Enríquez capturado?",
+        "link": "https://www.extra.ec/noticia/justicia/elias-bermeo-red-empresas-exalcalde-camilo-ponce-enriquez-capturado-159224.html",
+        "publishedAt": "2026-12-22T15:41:05.315Z",
+        "rawSummary": "Baldor Bermeo y su red de empresas: ¿Quién es el exalcalde de Camilo Ponce Enríquez capturado?",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2024/08/15/66be88257a1b3.jpeg"
+        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/28/6a68e42f15474.webp"
       },
-      "queuedAt": "2026-12-22T15:22:09.318Z",
+      "queuedAt": "2026-12-22T15:48:34.785Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Incendio destruyó tres talleres y un inmueble en el sector de Mollobamba, en Cuenca",
+        "link": "https://wradio.com.ec/2026/12/22/incendio-destruyo-tres-talleres-y-un-inmueble-en-el-sector-de-mollobamba-en-cuenca/",
+        "publishedAt": "2026-12-22T15:29:58.000Z",
+        "rawSummary": "Un incendio estructural de gran magnitud consumió tres talleres y un inmueble durante la madrugada de este martes 22 de diciembre de 2026, en el sector de Mollobamba, sobre la autopista Azogues-Cuenca. La emergencia dejó importantes pérdidas materiales, aunque no se reportaron personas heridas ni víctimas que perdieran la vida. La alerta ingresó al sistema […]",
+        "publisherLabel": "W Radio Cuenca"
+      },
+      "queuedAt": "2026-12-22T15:48:34.000Z",
       "localScore": 4
     },
     {
@@ -149,55 +165,39 @@
         "rawSummary": "Organizada por Jorge Narváez, la tradicional carrera de viudas se lleva a cabo en Cuenca como parte de las celebraciones de fin de año, reuniendo a la comunidad en un evento familiar. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Tema: Las viudas se toman Cuenca con una divertida carrera Jorge Narváez Organizador de Viudas Run 2026 #CarreraDeViudas #FinDeAño #2026 #FinDeAñoCuenca #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-22T15:21:58.979Z",
+      "queuedAt": "2026-12-22T15:48:35.673Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceId": "lavoz-tomebamba-yt-yt",
+        "sourceName": "La Voz del Tomebamba (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Análisis sobre las elecciones del CPCCS en 2026",
-        "link": "https://www.youtube.com/watch?v=jHfbCfRIeSM&t=0s",
-        "publishedAt": "2026-12-22T11:31:37+00:00",
-        "rawSummary": "Rafael Estrella, exdocente de la Universidad de Cuenca y estudioso de temas electorales, realiza un análisis sobre las elecciones del CPCCS en 2026. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Unsion Noticias Segunda Emisión 22 12 2026 Tema: Análisis sobre las elecciones del CPCCS en 2026 Rafael Estrella Ex Docente de la Universidad de Cuenca y Estudioso de temas electorales Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+        "title": "Incendio estructural consume tres talleres y un local de lubricantes en Santa María del Vergel",
+        "link": "https://www.youtube.com/watch?v=YQl6zQaDPS4&t=0s",
+        "publishedAt": "2026-12-22T13:35:13+00:00",
+        "rawSummary": "Un incendio estructural registrado la madrugada de este martes 22 de diciembre afectó a dos predios en el sector de Santa María del Vergel, en Cuenca, dejando como saldo la pérdida total de tres talleres y un local de lubricantes. No se registraron personas heridas, aunque una adulta mayor que habitaba en uno de los inmuebles fue evacuada a la casa de familiares. El fuego también causó daños en la infraestructura, bienes esenciales y un vehículo, mientras las autoridades coordinan la entrega de asistencia humanitaria. Lugares: Santa María del Vergel, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] NO HAY PERSONAS HERIDAS [00:00] INCENDIO ESTRUCTURAL CONSUME [00:01] TRES TALLERES Y UN LOCAL DE [00:01] LUBRICANTES EN SANTA MARÍA DEL [00:02] VERGEL [00:02] Cuenca, 22 de diciembre de 2026",
+        "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T15:22:08.993Z",
+      "queuedAt": "2026-12-22T15:48:34.175Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "wradio-cuenca-yt-yt",
-        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "#envivo | W Radio - Navidad y control de peso",
-        "link": "https://www.youtube.com/watch?v=Z2k5SQbz4Bg",
-        "publishedAt": "2026-12-22T14:41:56+00:00",
-        "rawSummary": "#envivo | W Radio - En las reuniones navideñas se pueden dar algunos excesos en la alimentación, cómo repercute esto para las personas que están en tratamiento con fármacos para bajar de peso?",
-        "publisherLabel": "W Radio Cuenca (YouTube)"
+        "title": "22 años de prisión para sacerdote por violación en Cotocollao",
+        "link": "https://elnuevotiempo.com/22-anos-de-prision-para-sacerdote-por-violacion-en-cotocollao/",
+        "publishedAt": "2026-12-22T14:15:41.000Z",
+        "rawSummary": "La Fiscalía General del Estado demostró que Jimmy M., sacerdote en la parroquia de Cotocollao, al norte de Quito, utilizó […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-22T15:22:08.783Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Alex el Bendecido promociona el tema \"Avanza\"",
-        "link": "https://www.youtube.com/watch?v=R65Q6Hw-V6Q",
-        "publishedAt": "2026-12-22T14:13:18+00:00",
-        "rawSummary": "Tema: Alex el Bendecido promociona el tema \"Avanza\" Alex Góngora Artista Urbano #MúsicaEcuador #AlexElBendecido #ArtistaUrbano #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-22T15:22:08.885Z",
+      "queuedAt": "2026-12-22T15:48:35.782Z",
       "localScore": 2
     }
   ]

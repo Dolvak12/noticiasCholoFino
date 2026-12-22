@@ -4475,5 +4475,32 @@
     "publishedAt": "2026-12-22T14:06:38.000Z",
     "firstPublishedAt": "2026-12-22T14:27:16.024Z",
     "summary": "El certamen reunió a 19 instituciones educativas de la provincia de Azuay y congregó a cerca de 700 estudiantes en su edición 2026."
+  },
+  {
+    "urlHash": "0182e72c9148b389",
+    "sourceUrl": "https://www.youtube.com/watch?v=cHVykPqOqXs&t=0s",
+    "slug": "2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v",
+    "normalizedTitle": "Azuay habilita cinco centros de acopio para apoyar a los damnificados de San Vicente",
+    "publishedAt": "2026-12-22T15:32:46+00:00",
+    "firstPublishedAt": "2026-12-22T15:44:18.790Z",
+    "summary": "El Gobierno Nacional dispuso cinco puntos de recepción en Cuenca, Gualaceo y Paute para recolectar ayuda humanitaria destinada a las familias afectadas por las inundaciones en Manabí."
+  },
+  {
+    "urlHash": "4194e5244c32fbca",
+    "sourceUrl": "https://www.youtube.com/watch?v=cHVykPqOqXs&t=149s",
+    "slug": "2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a",
+    "normalizedTitle": "Municipio de Cuenca destina 60.000 dólares para crear reservas de emergencia ante el fenómeno de El Niño",
+    "publishedAt": "2026-12-22T15:32:46+00:00",
+    "firstPublishedAt": "2026-12-22T15:48:33.902Z",
+    "summary": "La municipalidad alista una reserva de suministros para atender a comunidades vulnerables ante el incremento de lluvias previsto para 2027."
+  },
+  {
+    "urlHash": "596a7c2e11ee9abb",
+    "sourceUrl": "https://unsion.tv/noticias/bomberos-de-cuenca-mantendra-su-capacidad-operativa-ante-posibles-emergencias-por-el-nino/",
+    "slug": "2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez",
+    "normalizedTitle": "Bomberos de Cuenca mantendrá su capacidad operativa ante posibles emergencias por El Niño",
+    "publishedAt": "2026-12-22T15:22:07.000Z",
+    "firstPublishedAt": "2026-12-22T15:48:35.082Z",
+    "isUpdate": true
   }
 ]
