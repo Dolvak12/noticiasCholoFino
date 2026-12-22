@@ -85,7 +85,7 @@ const OFFICIAL_ENTITY_RE =
   /\b(etapa(?:\s+ep)?|emov(?:\s+ep)?|emac(?:\s+ep)?|municipi[oa]\s+de\s+cuenca|alcald[ií]a|prefectura\s+del\s+azuay|polic[ií]a\s+nacional|dinased|fiscal[ií]a|bomberos|riesgos|sngr|inocar|inamhi|ministerio|arcotel|sri|iess|msp|tranv[ií]a|consejo\s+de\s+la\s+judicatura|cne|corte\s+constitucional|defensor[ií]a)\b/i;
 
 const ATTRIBUTION_VERB_RE =
-  /\b(inform[oó]|indic[oó]|se[ñn]al[oó]|precis[oó]|report[oó]|confirm[oó]|sostuvo|afirm[oó]|explic[oó]|detall[oó]|anunci[oó]|comunic[oó]|advirti[oó]|seg[uú]n)\b/i;
+  /\b(inform[oó]|indic[oó]|se[ñn]al[oó]|precis[oó]|report[oó]|confirm[oó]|sostuvo|afirm[oó]|explic[oó]|detall[oó]|anunci[oó]|comunic[oó]|advirti[oó]|seg[uú]n)(?![a-záéíóúñ])/i;
 
 const LOCAL_CUENCA_RE =
   /\b(cuenca|azuay|tomebamba|yanuncay|tarqui|mach[aá]ngara|molleturo|el\s+vecino|totoracocha|san\s+blas|san\s+sebasti[aá]n|sucre|gil\s+ram[ií]rez|huayna\s+c[aá]pac|bellavista|el\s+bat[aá]n|ca[ñn]aribamba|yanuncay|monay|ricaurte|ba[ñn]os|sayaus[ií]|san\s+joaqu[ií]n|turi|el\s+valle|nulti|ord[oó][ñn]ez\s+lasso|remigio\s+crespo|solano|huaynacapac|parque\s+calder[oó]n|feria\s+libre|terminal\s+terrestre|panamericana|gir[oó]n|gualaceo|paute|sig[s]?ig|santa\s+isabel|paute|camilo\s+ponce)\b/i;
