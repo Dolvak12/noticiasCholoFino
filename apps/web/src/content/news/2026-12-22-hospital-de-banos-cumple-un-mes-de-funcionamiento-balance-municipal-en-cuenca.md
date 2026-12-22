@@ -33,7 +33,10 @@ factBox:
 citizenImpact: Los habitantes de la parroquia Baños y sectores aledaños deben verificar los horarios de atención y servicios disponibles en el centro de salud municipal para sus consultas médicas generales.
 youtubeVideoId: gMn0Mp9ADQ4
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/2184493832275850/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca.mp4
+videoPublished: true
+fbPostId: "2184493832275850"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca.mp3
 tags:
   - cuenca
