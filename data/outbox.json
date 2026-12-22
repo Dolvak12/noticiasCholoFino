@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente/",
-    "mode": "photo",
-    "title": "Cuenca: Ordenanza que prohíbe dos personas en moto ya está vigente",
-    "caption": "🚧 La ordenanza que prohíbe circular con acompañantes en moto en Cuenca ya es oficial. 🚔 La EMOV EP intensificará los controles en todo el cantón para verificar que se cumpla la normativa de vehículos unipersonales. 🚨 Infractores enfrentan la retención de su moto por siete días y una multa del 15% del salario básico. ¿Crees que esta medida ayudará a mejorar la seguridad en las calles de la ciudad?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "transito",
-      "motocicletas"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente-story.jpg",
-    "id": "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-17T21:50:50.600Z",
-    "updatedAt": "2026-12-18T11:01:09.280Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca/",
     "mode": "video",
@@ -1761,5 +1734,31 @@
     "postId": "2184493832275850",
     "videoUrl": "https://www.facebook.com/reel/2184493832275850/",
     "commentId": "2184493832275850_1125500833871252"
+  },
+  {
+    "slug": "2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov/",
+    "mode": "photo",
+    "title": "Operativos de control a dos ocupantes en moto arrancan en Cuenca, según EMOV",
+    "caption": "🚔 Nuevos operativos de control a motocicletas con dos ocupantes iniciaron este día en las calles de Cuenca bajo la supervisión de la EMOV EP. 🚨 Las revisiones buscan verificar documentos y normas viales. ¿Consideras necesarias estas medidas de control en la ciudad?",
+    "tags": [
+      "cuenca",
+      "transito",
+      "motocicletas",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov-story.jpg",
+    "id": "2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T13:52:19.738Z",
+    "updatedAt": "2026-12-22T13:52:19.738Z"
   }
 ]
