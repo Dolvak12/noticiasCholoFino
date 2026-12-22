@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca/",
-    "mode": "video",
-    "title": "UPS presenta obra navideña con robótica para 2.000 niños en Cuenca",
-    "caption": "🎄 Más de 2.000 niños de Cuenca vivieron una experiencia única en la UPS. 🤖 La obra 'Robots also want Christmas 2' combinó teatro, tecnología y valores navideños en el Teatro Padre Carlos Crespi. 📅 El evento se realizó los días 15 y 16 de diciembre, organizado por el proyecto Pequeños Científicos. ¿Conoces otras iniciativas de la universidad para la comunidad?",
-    "tags": [
-      "cuenca",
-      "carneras ups",
-      "navidad",
-      "robótica",
-      "educacion"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca-story.jpg",
-    "id": "2026-12-18-ups-presenta-obra-navidena-con-robotica-para-2-000-ninos-en-cuenca",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-18T01:16:37.242Z",
-    "updatedAt": "2026-12-18T01:42:49.607Z",
-    "postId": "1536500578398172",
-    "videoUrl": "https://www.facebook.com/reel/1536500578398172/",
-    "commentId": "1536500578398172_1708399877613401"
-  },
-  {
     "slug": "2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-mashpi-registra-nueva-especie-de-planta-monopyle-tomentosa-vulnerable-en-ecuad/",
     "mode": "photo",
@@ -1762,5 +1728,32 @@
     "createdAt": "2026-12-22T13:52:19.738Z",
     "updatedAt": "2026-12-22T13:56:15.205Z",
     "lastError": "cooldown-local-15.1m"
+  },
+  {
+    "slug": "2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca/",
+    "mode": "photo",
+    "title": "Unidad Educativa Ausubel gana el VIII Festival de Villancicos de Cuenca",
+    "caption": "🎵🎄 La Unidad Educativa Ausubel se quedó con el primer lugar del VIII Festival de Villancicos de Cuenca tras una reñida final que reunió a cerca de 700 estudiantes de 19 planteles de Azuay. El evento repartió incentivos económicos y destacó la interpretación del tradicional Villancico Morlaco. ¿Cuál es tu coro navideño favorito en la ciudad?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "villancicos",
+      "concurso",
+      "educacion"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca-story.jpg",
+    "id": "2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T14:27:16.019Z",
+    "updatedAt": "2026-12-22T14:27:16.019Z"
   }
 ]
