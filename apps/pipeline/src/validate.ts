@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { ArticleFrontmatterSchema, SponsorsConfigSchema } from '@cholofino/shared';
+import { ArticleFrontmatterSchema, revisarHistorias, SponsorsConfigSchema, type ArticleFrontmatter } from '@cholofino/shared';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -26,6 +26,7 @@ function main() {
   const errors: string[] = [];
   const seenIds = new Set<string>();
   const seenSlugs = new Set<string>();
+  const articulos: ArticleFrontmatter[] = [];
   const coverHashToFiles = new Map<string, string[]>();
 
   const files = readdirSync(NEWS_DIR).filter((f) => f.endsWith('.md'));
@@ -51,6 +52,7 @@ function main() {
       }
       seenIds.add(parsed.id);
       seenSlugs.add(parsed.slug);
+      articulos.push(parsed);
 
       if (parsed.coverImage.startsWith('/')) {
         const coverAbs = resolve(WEB_PUBLIC_DIR, parsed.coverImage.slice(1));
@@ -75,6 +77,13 @@ function main() {
     errors.push(`sponsors.json: ${(err as Error).message}`);
   }
 
+  try {
+    const historias = JSON.parse(readFileSync(resolve(REPO_ROOT, 'apps/web/src/content/historias.json'), 'utf-8'));
+    for (const p of revisarHistorias(historias, articulos)) errors.push(`historias.json: ${p}`);
+  } catch (err) {
+    errors.push(`historias.json: ${(err as Error).message}`);
+  }
+
   if (errors.length > 0) {
     console.error('❌ Validación fallida:');
     for (const e of errors) console.error(' -', e);
@@ -87,7 +96,7 @@ function main() {
     }
   }
 
-  console.log(`✅ Validación OK: ${files.length} noticias y sponsors.json cumplen Zod.`);
+  console.log(`✅ Validación OK: ${files.length} noticias, sponsors.json e historias.json cumplen las reglas.`);
 }
 
 main();

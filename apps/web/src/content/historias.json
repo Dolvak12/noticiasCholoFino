@@ -1,0 +1,50 @@
+{
+  "historias": [
+    {
+      "id": "inundaciones-estero-de-piedras-molleturo",
+      "titulo": "Inundaciones en Estero de Piedras, Molleturo",
+      "resumen": "El desbordamiento del río a inicios de diciembre anegó viviendas en la zona baja de Molleturo. Aquí está lo que pasó desde entonces y qué ayuda llegó.",
+      "estado": "propuesta",
+      "notas": [
+        "2026-12-05-molleturo-desbordamiento-en-estero-piedras-deja-viviendas-anegadas-y-afecta-la",
+        "2026-12-05-alcaldia-de-cuenca-atiende-emergencia-en-molleturo-por-el-rio-estero-de-piedra",
+        "2026-12-06-molleturo-bajo-el-agua-47-familias-afectadas-por-inundaciones-en-estero-de-pie",
+        "2026-12-07-alcaldia-de-cuenca-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
+        "2026-12-08-molleturo-se-declara-en-emergencia-por-danos-invernales-y-falta-de-recursos",
+        "2026-12-08-molleturo-alcaldia-entrega-ayuda-humanitaria-y-despliega-maquinaria-en-estero",
+        "2026-12-16-cuenca-envia-brigadas-medicas-a-estero-de-piedras-luz-de-america-y-pueblo-nuev"
+      ]
+    },
+    {
+      "id": "cierre-via-cuenca-giron-pasaje-km-41",
+      "titulo": "Cierre de la vía Cuenca–Girón–Pasaje en el kilómetro 41",
+      "resumen": "Trabajos en el sector El Pongo para recuperar la mesa vial tras el aluvión del 2 de diciembre, con cierres que se fueron ampliando.",
+      "estado": "propuesta",
+      "notas": [
+        "2026-12-14-via-cuenca-giron-pasaje-cerrada-hasta-las-22-00-por-trabajos-en-el-kilometro-4",
+        "2026-12-15-via-cuenca-giron-pasaje-cierre-vehicular-se-extiende-hasta-el-miercoles-16-de"
+      ]
+    },
+    {
+      "id": "sudamericano-atletismo-u18-cuenca-2026",
+      "titulo": "Sudamericano de Atletismo Sub-18 en Cuenca",
+      "resumen": "El campeonato que reunió a 300 atletas de 10 países en la pista Jefferson Pérez, desde la inauguración hasta el medallero final.",
+      "estado": "propuesta",
+      "notas": [
+        "2026-12-09-cuenca-inicia-sudamericano-de-atletismo-sub-18-en-pista-jefferson-perez",
+        "2026-12-13-stiven-mendez-conquista-la-medalla-de-oro-en-el-sudamericano-de-atletismo",
+        "2026-12-15-cuenca-acoge-sudamericano-u18-ecuador-logra-21-medallas-y-9-oros"
+      ]
+    },
+    {
+      "id": "ordenanza-motos-un-solo-ocupante-cuenca",
+      "titulo": "Cuenca prohíbe dos ocupantes en motocicleta",
+      "resumen": "La ordenanza que limita las motos a una sola persona en el cantón: cuándo entró en vigencia, qué excepciones tiene y cómo se controla.",
+      "estado": "propuesta",
+      "notas": [
+        "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",
+        "2026-12-20-cuenca-desde-este-16-de-diciembre-rige-la-prohibicion-de-dos-ocupantes-en-moto"
+      ]
+    }
+  ]
+}

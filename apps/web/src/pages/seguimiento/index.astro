@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDateTimeEc } from '@cholofino/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { enDesarrollo, historiasPublicadas } from '../../lib/historias';
+
+const articulos = (await getCollection('news'))
+  .map((e) => e.data)
+  .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+const historias = historiasPublicadas(articulos);
+const descripcion = 'Las noticias de Cuenca y el Azuay que siguen abiertas, con todo lo que ha pasado en orden y la fuente de cada dato.';
+---
+
+<BaseLayout
+  title="Seguimiento de noticias en Cuenca y Azuay — Cholofino"
+  description={descripcion}
+  canonicalPath="/seguimiento/"
+  noindex={historias.length === 0}
+  tickerItems={articulos.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }))}
+  breadcrumbs={[
+    { name: 'Portada', path: '/' },
+    { name: 'Seguimiento', path: '/seguimiento/' },
+  ]}
+>
+  <section class="mx-auto max-w-3xl px-4 pt-8 pb-12">
+    <h1 class="font-editorial text-[34px] sm:text-[44px] font-semibold leading-[1.05] text-[var(--ink)]">Seguimiento</h1>
+    <p class="mt-3 text-base leading-relaxed text-[var(--ink-soft)]">{descripcion}</p>
+    {historias.length === 0 && (
+      <p class="mt-8 text-[var(--ink-soft)]">Todavía no hay cronologías publicadas. Mira <a class="font-semibold text-[var(--accent)] hover:underline" href="/cuenca-hoy/">lo de hoy en Cuenca</a>.</p>
+    )}
+    <ul class="mt-6">
+      {historias.map((h) => (
+        <li class="border-t border-[var(--border)] py-5">
+          <h2 class="font-editorial text-2xl font-semibold leading-snug text-[var(--ink)]">
+            <a class="hover:text-[var(--accent)] hover:underline" href={`/seguimiento/${h.id}/`}>{h.titulo}</a>
+          </h2>
+          <p class="mt-1.5 leading-relaxed text-[var(--ink-soft)]">{h.resumen}</p>
+          <p class="mt-2 text-sm text-[var(--muted)]">
+            {enDesarrollo(h) && <strong class="text-[var(--accent)]">En desarrollo · </strong>}
+            {h.notas.length} notas · última: {formatDateTimeEc(h.ultima.publishedAt)}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

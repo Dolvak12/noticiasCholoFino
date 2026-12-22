@@ -27,8 +27,9 @@ describe('PR #137 — Fase 6: Seguridad OWASP/HSTS y tablero consolidado del Pla
     assert.ok(sec.includes('32 alertas'));
 
     const status = readFileSync(statusPath, 'utf-8');
-    assert.ok(status.includes('PRs #131 → #137'));
+    // Las cifras cambian con cada publicación: se exige que existan, no un valor fijo.
+    assert.match(status, /PRs #131 → #\d+/);
     assert.ok(status.includes('desconectada de producción'));
-    assert.ok(status.includes('752 páginas'));
+    assert.match(status, /\d+`? páginas/);
   });
 });

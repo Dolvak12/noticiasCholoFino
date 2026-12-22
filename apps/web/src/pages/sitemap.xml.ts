@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { CategorySchema, getTagCounts, MIN_TAG_ARTICLES } from '@cholofino/shared';
+import { historiasPublicadas } from '../lib/historias';
 
 function escapeXml(str: string): string {
   return str
@@ -39,6 +40,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/guias/telefonos-emergencia-cuenca/',
     '/guias/tramites-municipio-cuenca-azuay/',
     '/resumen-diario/',
+    ...(historiasPublicadas(sorted).length > 0 ? ['/seguimiento/'] : []),
     '/denuncias/',
     '/marca/',
     '/envivo/',
@@ -70,6 +72,17 @@ export const GET: APIRoute = async ({ site }) => {
       (tagSlug) => `  <url>
     <loc>${escapeXml(`${baseUrl}/tema/${tagSlug}/`)}</loc>
     <priority>0.6</priority>
+  </url>`
+    )
+    .join('\n');
+
+  const historias = historiasPublicadas(sorted);
+  const historiasXml = historias
+    .map(
+      (h) => `  <url>
+    <loc>${escapeXml(`${baseUrl}/seguimiento/${h.id}/`)}</loc>
+    <lastmod>${escapeXml(h.ultima.publishedAt)}</lastmod>
+    <priority>0.8</priority>
   </url>`
     )
     .join('\n');
@@ -107,6 +120,7 @@ export const GET: APIRoute = async ({ site }) => {
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${staticXml}
 ${tagXml}
+${historiasXml}
 ${videoWatchXml}
 ${newsXml}
 </urlset>`;

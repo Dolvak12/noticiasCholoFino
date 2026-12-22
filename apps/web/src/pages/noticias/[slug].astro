@@ -12,6 +12,8 @@ import FacebookVideoEmbed from '../../components/FacebookVideoEmbed.astro';
 import CuencaAlertsBar from '../../components/CuencaAlertsBar.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import Cronologia from '../../components/Cronologia.astro';
+import { historiasPublicadas } from '../../lib/historias';
 import { isOriginalArticle, matchContextualGuides } from '../../lib/guides';
 import { resolveAuthorUrl } from '../../lib/authors';
 import {
@@ -64,6 +66,8 @@ const related = sorted
 const latestSidebar = sorted.filter((a) => a.slug !== article.slug).slice(0, 4);
 const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
 const categoryLabel = CATEGORY_LABELS[article.category];
+const historia = historiasPublicadas(sorted).find((h) => h.notas.some((n) => n.slug === article.slug));
+const notaMasReciente = historia && historia.ultima.slug !== article.slug ? historia.ultima : undefined;
 const sourceTypeLabels = {
   official: 'fuente oficial',
   bulletin: 'boletín institucional',
@@ -418,6 +422,14 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           )}
         </figure>
 
+        {notaMasReciente && (
+          <p class="mt-5 border-l-[3px] border-[var(--amber)] bg-[var(--surface-alt)] px-4 py-3 text-sm text-[var(--ink)]">
+            <strong>Hay novedades de esta noticia.</strong>{' '}
+            <a class="font-semibold text-[var(--accent)] underline underline-offset-2" href={`/noticias/${notaMasReciente.slug}/`}>{notaMasReciente.title}</a>{' '}
+            <span class="text-[var(--muted)]">({formatDateTimeEc(notaMasReciente.publishedAt)})</span>
+          </p>
+        )}
+
         {article.keyPoints && article.keyPoints.length > 0 && (
           <section
             aria-label={`Resumen en ${article.keyPoints.length} claves`}
@@ -465,6 +477,16 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
         <div id="articleBodyProse" class="editorial-prose mt-7">
           <Content />
         </div>
+
+        {historia && (
+          <section class="mt-8 border-t-2 border-[var(--ink)] pt-4" aria-labelledby="cronologia-titulo">
+            <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="cronologia-titulo" class="text-lg font-bold text-[var(--ink)]">Cómo ha avanzado esta noticia</h2>
+              <a class="text-sm font-semibold text-[var(--accent)] hover:underline" href={`/seguimiento/${historia.id}/`}>Ver la cronología completa</a>
+            </div>
+            <Cronologia historia={historia} actual={article.slug} />
+          </section>
+        )}
 
         <!-- Enlazado interno contextual estático (SEO y navegación) -->
         <aside
