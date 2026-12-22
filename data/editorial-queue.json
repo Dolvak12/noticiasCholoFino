@@ -1,14 +1,31 @@
 {
-  "updatedAt": "2026-12-22T16:51:11.698Z",
+  "updatedAt": "2026-12-22T17:00:09.302Z",
   "hechosDuros": [
     {
-      "hora": "2026-12-22T16:50:43.285Z",
+      "hora": "2026-12-22T16:59:29.407Z",
       "titulo": "Incendio destruyó tres talleres y un inmueble en el sector de Mollobamba, en Cuenca",
-      "fuente": "W Radio Cuenca (API)",
+      "fuente": "W Radio Cuenca",
       "resultado": "Error al redactar (ZodError)"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "farmasol-cuenca",
+        "sourceName": "Farmasol EP Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "FARMASOL REQUIERE ARRENDAR UN BIEN INMUEBLE PARA FARMACIA, UBICADO EN EL VERGEL, EN LA PARROQUIA HUAYNA CÁPAC DEL CANTÓN CUENCA, PROVINCIA DEL AZUAY",
+        "link": "https://www.farmasol.gob.ec/2026/12/22/farmasol-requiere-arrendar-un-bien-inmueble-para-farmacia-ubicado-en-la-via-principal-al-valle-en-la-parroquia-el-valle-del-canton-cuenca-provincia-del-azuay-duplicate-1/",
+        "publishedAt": "2026-12-22T16:48:03.000Z",
+        "rawSummary": "Metraje mínimo: 58,80 m2Condiciones Mínimas El inmueble será destinado al funcionamiento del punto de venta Farmasol El Vergel Condiciones: Edificación en buen estado de conservación, paredes enlucidas y pintadas, circulación amplia y buena ventilación. Baño privado (mínimo 1). Iluminación adecuada, natural y artificial. Servicios básicos:...",
+        "publisherLabel": "Farmasol EP Cuenca",
+        "imageUrl": "https://www.farmasol.gob.ec/sites/default/files/famasol_requier_2023.jpg"
+      },
+      "queuedAt": "2026-12-22T17:00:09.300Z",
+      "localScore": 8
+    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -23,23 +40,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/gaopal-incendio.jpg"
       },
-      "queuedAt": "2026-12-22T16:50:54.811Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El hombre récord deja Deportivo Cuenca, jugó 343 partidos",
-        "link": "https://elnuevotiempo.com/el-hombre-record-deja-deportivo-cuenca-jugo-343-partidos/",
-        "publishedAt": "2026-12-22T15:53:46.000Z",
-        "rawSummary": "Andrés ‘Pollo’ López llegó al club Deportivo Cuenca con apenas 13 años, procedente de su natal Gualaceo. Su debut en […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-22T16:51:11.695Z",
+      "queuedAt": "2026-12-22T16:59:39.177Z",
       "localScore": 6
     },
     {
@@ -55,23 +56,23 @@
         "rawSummary": "Ciudadanos alertan sobre el grave deterioro de los juegos infantiles en el parque San Marino, ubicado en el sector Jardines del Machángara. Las estructuras presentan tubos metálicos expuestos e inestabilidad, lo que pone en riesgo de accidentes a los niños. El espacio fue inaugurado en noviembre de 2019 y los vecinos solicitan a la EMA una intervención urgente para su mantenimiento. Lugares: parque San Marino, calle Londres, Jardines del Machángara, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Juegos infantiles rotos, tubos metálicos que sobresalen y estructuras inestables. [00:06] Estas son las condiciones que denuncian los ciudadanos en el parque San Marino, ubicado en la calle Londres en el sector de Jardines del Machángara, al norte de Cuenca. [00:15] La preocupación radica en que los niños, mientras juegan, podrían sufrir golpes, caídas, raspaduras e incluso cortes debido a los tubos metálicos expuestos. [00:40] Recordemos que este parque fue inaugurado en noviembre de 2019, con una inversión municipal de más de 435,000 dólares. [00:49] A 7 años de su inauguración, los juegos infantiles requieren trabajos de mantenimiento y reparación. [00:55] Es importante que los niños cuenten con espacios de recreación y buenas condiciones donde puedan jugar y divertirse con seguridad. [01:02] Ante esta situación, los ciudadanos solicitan a la EMA una intervención oportuna antes de que se produzca un accidente.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:51:04.303Z",
+      "queuedAt": "2026-12-22T16:59:54.174Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Municipio de Santa Isabel solicita catastro hídrico para consulta antiminera",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/22/municipio-santa-isabel-solicita-catastro-hidrico-consulta-popular/",
-        "publishedAt": "2026-12-22T16:40:22.000Z",
-        "rawSummary": "La Municipalidad de Santa Isabel solicitó al Ministerio del Ambiente y Agua la entrega de un catastro de las fuentes hídricas del cantón, con el propósito de avanzar en el proceso de consulta popular que busca prohibir la minería metálica en esta jurisdicción. La alcaldesa de Santa Isabel, Anabel Lalvay, informó este martes 22 de... La entrada Municipio de Santa Isabel solicita catastro hídrico para consulta antiminera se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Definen el plan de seguridad para el Gran Pase del Niño Viajero en Cuenca",
+        "link": "https://elnuevotiempo.com/definen-el-plan-de-seguridad-para-el-gran-pase-del-nino-viajero-en-cuenca/",
+        "publishedAt": "2026-12-22T16:48:07.000Z",
+        "rawSummary": "El Plan Operativo y de Seguridad para el Gran Pase del Niño Viajero 2026 programado para el próximo jueves 24 […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-22T16:51:09.383Z",
+      "queuedAt": "2026-12-22T16:59:38.684Z",
       "localScore": 4
     },
     {
@@ -88,7 +89,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/ZDR3JAHE45GNLPD6CT6GK6KKNE.png?auth=3be000ce6a295e213ad4a743b650905d1a8c406b5cd311b7a1e4ffd5616e28cf&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-22T16:50:46.095Z",
+      "queuedAt": "2026-12-22T16:59:29.875Z",
       "localScore": 4
     },
     {
@@ -104,7 +105,23 @@
         "rawSummary": "Organizada por Jorge Narváez, la tradicional carrera de viudas se lleva a cabo en Cuenca como parte de las celebraciones de fin de año, reuniendo a la comunidad en un evento familiar. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Tema: Las viudas se toman Cuenca con una divertida carrera Jorge Narváez Organizador de Viudas Run 2026 #CarreraDeViudas #FinDeAño #2026 #FinDeAñoCuenca #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:51:04.986Z",
+      "queuedAt": "2026-12-22T16:59:57.787Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Reformas al COIP endurecen penas y multas por conducir bajo los efectos del alcohol",
+        "link": "https://www.youtube.com/watch?v=vE0IVEWqO2g&t=0s",
+        "publishedAt": "2026-12-22T14:17:19+00:00",
+        "rawSummary": "El sargento Hugo Gómez, exdirector provincial de la CTE en Azuay, explicó el alcance de las reformas al COIP aprobadas por la Asamblea Nacional respecto a las sanciones por conducir en estado de embriaguez. Los rangos de sanción para conductores particulares contemplan penas de 5 a 30 días de prisión, multas de 1 a 3 salarios básicos unificados y pérdida de puntos o suspensión de licencia. Para el transporte público y escolar se mantiene el límite de 0,1 gramos de alcohol por litro de sangre, incorporando además la retención del vehículo por 24 horas y la eliminación de conciliaciones en siniestros de tránsito con ebriedad. Personas citadas: Hugo Gómez (Exdirector provincial de la CTE en Azuay). Lugares: Azuay, Ecuador. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Todo lo que se viene es positivo para el país. [00:03] Creo que tenemos una asamblea que está trabajando. [00:06] Hace meses atrás reformaron los estatutos y nuevas situaciones sobre la ley de tránsito. [00:13] Y obviamente tenían que venir nuevos cambios también en el COIP. [00:16] Si reformaron la ley de tránsito, tenían que también reformar el COIP para poder sancionar ciertas ciertas situaciones, irregularidades que se dan en todo el país, en la seguridad vial, en conjunto también en los operativos que se ha dado, en ciertas situaciones que debe mejorar. [00:34] Entendemos que la asamblea hace con esa visión para reducir la siniestralidad, proteger la vida de las personas, para arrancar el crimen organizado, que a lo mejor se encuentra por ahí incluido en esta situación. [00:49] Entonces es positivo cada una de estas reformas al COIP. [00:53] Hasta ahora, sargento, el primer rango para conductores particulares llega a 0,8 grados de alcohol en la sangre, con la reforma baja el 0,5. [01:02] En términos prácticos, ¿cómo quedan los tres rangos y qué significa pasar de 5 a 15 días de prisión en este tramo intermedio? [01:11] Bueno, como le indiqué, esta situación va a mejorar, porque a pesar de que se ha pedido conciencia, las instituciones se han dedicado a hacer socialización, invitando para que la gente tome conciencia y cumpla con las normativas de tránsito. [01:29] Al ver esta situación, yo creo que es el primer punto de partida y obviamente tiene que ser las sanciones drásticas para que la gente cumpla y pueda desarrollarse una seguridad con éxito dentro de cada campo, ¿no? [01:46] Claro, dentro de este proceso. [01:48] Tenemos un rango, tenemos un rango y vamos a hacer también una comparación con la ley actual, obviamente con la que nos rige hasta ahora, porque el 17 pasó al Ejecutivo y esperemos que se publique en registro oficial y podrá ya ejecutarse a partir de la fecha que se publique, ¿no? [02:04] Que ya entre en vigencia. [02:05] Obviamente, que entre en vigencia. [02:07] Pero las nuevas sanciones para conducir el estado de embriaguez son a partir de 3 al 8 gramos por litro, perdón un ratito. [02:23] La nueva sanción es 5 días de prisión, un salario básico unificado y menos 5 puntos en la licencia. [02:30] Más de 0,5 puntos hasta 0,8 es 15 días de prisión, dos salarios básicos unificados y menos 10 puntos en la licencia. [02:41] Y más de 8 gramos es 30 días de prisión, tres salarios básicos unificados y la suspensión de la licencia por 60 días. [02:51] Entonces, hay una comparación de la ley anterior con las reformas que se ha dado.",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-22T16:59:30.406Z",
       "localScore": 4
     },
     {
@@ -120,23 +137,23 @@
         "rawSummary": "Concurso: ¿cómo celebrar la fiesta de Navidad? La mejor respuesta se gana un microondas. Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Ecuavisa: Un incendio consumió un inmueble y tres talleres en ... — Ecuador Un incendio consumió un inmueble y tres talleres en Mollobamba, Cuenca Según informó el ECU 911, el fuego afectó a un inmueble de estructura metálica y madera, además de un galpón donde funcionaban un taller de aceites, una carpintería y un taller de a (https://www.ecuavisa.com/ecuador/incendio-consumio-inmueble-tres-talleres-mollobamba-cuenca-20261222-0010.html) - Diario El Mercurio (Cuenca): Cuenca, entre la incertidumbre y el desprestigio, según ... — El proceso contra Cristian Zamora pone a prueba la imagen institucional de Cuenca y la confianza en sus autoridades. (https://elmercurio.com.ec/cuenca/2026/12/22/imagen-cuenca-exautoridades-zamora/)",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:50:46.884Z",
+      "queuedAt": "2026-12-22T16:59:30.682Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "wradio-cuenca-wp",
-        "sourceName": "W Radio Cuenca (API)",
+        "sourceId": "wradio-cuenca",
+        "sourceName": "W Radio Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "Asamblea aprueba reformas al Código Monetario para proteger a usuarios de bancos y cooperativas",
         "link": "https://wradio.com.ec/2026/12/22/asamblea-aprueba-reformas-al-codigo-monetario-para-proteger-a-usuarios-de-bancos-y-cooperativas/",
         "publishedAt": "2026-12-22T15:43:30.000Z",
-        "rawSummary": "La Asamblea Nacional aprobó, con 84 votos a favor, 61 en contra y dos abstenciones, una reforma al Código Orgánico Monetario y Financiero que incorpora cambios en el cobro de intereses, las gestiones de cobranza, la protección frente a fraudes electrónicos y el acceso al crédito. La propuesta busca fortalecer los derechos de los usuarios del sistema financiero ecuatoriano. La aprobación se realizó el lunes 21 de diciembre de 2026, durante el segundo y definitivo debate legislativo. El proyecto contempla 31 modificaciones que buscan corregir vacíos regulatorios y establecer mayores controles sobre las prácticas de bancos, cooperativas y otras entidades financieras. Uno de los principales cambios es la prohibición del anatocismo, práctica que consiste en cobrar intereses sobre intereses. Con la reforma, los intereses por mora deberán calcularse exclusivamente sobre el capital de las cuotas vencidas e impagas, sin incluir valores que todavía no han cumplido su plazo de pago. Además, las entidades que incumplan estas disposiciones podrán recibir sanciones y deberán restituir los valores cobrados indebidamente. Límites a las cobranzas y protección de los deudores Otro aspecto importante está relacionado con las gestiones de cobranza extrajudicial. La reforma establece que los bancos y cooperativas no podrán trasladar a sus clientes los costos ordinarios de recuperación de cartera. También se prohíbe realizar llamadas o gestiones de cobro a familiares, empleadores y otras personas que no formen parte de la obligación crediticia. Las instituciones tampoco podrán revelar a terceros información sobre las deudas o la situación de mora de sus clientes. La normativa busca evitar prácticas de hostigamiento, intimidación o presión indebida contra quienes mantienen obligaciones pendientes. En cuanto a las tarjetas de crédito, se incorporan disposiciones para regular el pago mínimo y evitar que los mecanismos de cobro agraven el endeudamiento de los usuarios. Mayor transparencia en los créditos Las instituciones financieras deberán informar de manera clara y desglosada sobre los costos de cada operación crediticia. Esto incluye intereses, comisiones, seguros y el costo total anual del financiamiento. Los clientes también deberán recibir información actualizada sobre el capital pendiente, los intereses y las condiciones de sus préstamos, especialmente cuando existan tasas variables o reajustables. En materia de fraudes electrónicos, la reforma fortalece los mecanismos de protección. Las entidades financieras deberán demostrar que el usuario autorizó las operaciones cuestionadas y atender los reclamos correspondientes dentro de los plazos establecidos. Asimismo, se fortalece la figura del defensor del cliente y las atribuciones de la Superintendencia de Bancos para aplicar sanciones ante incumplimientos. Inclusión financiera y pagos digitales La reforma también plantea facilitar el acceso al crédito formal para personas que no cuentan con historial financiero o que han tenido dificultades para acceder a préstamos debido a antecedentes de mora. Para ello, la Junta de Política y Regulación Financiera tendrá un plazo de 180 días para establecer un régimen especial de tasas de interés destinado a promover la inclusión financiera. Otro componente contempla la implementación de plataformas de pagos electrónicos en tiempo real, bajo responsabilidad del Banco Central del Ecuador, con un plazo de hasta dos años para desarrollar esta infraestructura. El proyecto también incorpora disposiciones relacionadas con monedas estables digitales denominadas en dólares, sujetas a condiciones de respaldo, regulación y control. ¿Qué falta para que entre en vigencia? Pese a la aprobación legislativa, la reforma todavía debe pasar al Ejecutivo. El presidente Daniel Noboa tendrá que pronunciarse mediante sanción u objeción dentro del procedimiento constitucional. De esta manera, los cambios aprobados aún no deben considerarse vigentes. Su aplicación dependerá del trámite correspondiente y de las disposiciones reglamentarias que se establezcan. La reforma abre un nuevo escenario para los usuarios del sistema financiero, especialmente quienes mantienen créditos, tarjetas de crédito o cuentas de ahorro, al plantear mayores obligaciones de transparencia y mecanismos de protección frente a cobros indebidos. Fuente: Ecuavisa",
-        "publisherLabel": "W Radio Cuenca (API)"
+        "rawSummary": "La Asamblea Nacional aprobó, con 84 votos a favor, 61 en contra y dos abstenciones, una reforma al Código Orgánico Monetario y Financiero que incorpora cambios en el cobro de intereses, las gestiones de cobranza, la protección frente a fraudes electrónicos y el acceso al crédito. La propuesta busca fortalecer los derechos de los usuarios […]",
+        "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-22T16:51:04.090Z",
+      "queuedAt": "2026-12-22T16:59:53.488Z",
       "localScore": 2
     },
     {
@@ -152,7 +169,7 @@
         "rawSummary": "#envivo | Cada fin de año nos proponemos nuevas metas, y posiblemente no las cumplimos... Cómo trazarnos propósitos realistas y aterrizados? Escucha esta entrevista.",
         "publisherLabel": "W Radio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:51:04.820Z",
+      "queuedAt": "2026-12-22T16:59:57.080Z",
       "localScore": 2
     },
     {
@@ -168,7 +185,7 @@
         "rawSummary": "Dos sujetos a bordo de una motocicleta interceptaron a un ciudadano que cargaba combustible en una gasolinera de la parroquia La Unión. Bajo amenazas, los delincuentes despojaron a la víctima de sus pertenencias y huyeron del lugar. El incidente fue captado por las cámaras de seguridad de la estación de servicio. Lugares: parroquia La Unión. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Un hombre que se encontraba cargando combustible en una gasolinera fue víctima de un asalto. [00:04] El sujeto, que se movilizaba en una motocicleta, fue abordado por dos individuos que llegaron en otra moto. [00:09] Uno de los delincuentes descendió del vehículo y, bajo amenazas, le arrebató sus pertenencias. [00:14] Tras cometer el robo, los asaltantes huyeron rápidamente del lugar. [00:18] El hecho quedó registrado por las cámaras de seguridad de la estación de servicio.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:50:46.681Z",
+      "queuedAt": "2026-12-22T16:59:30.110Z",
       "localScore": 2
     },
     {
@@ -184,25 +201,8 @@
         "rawSummary": "La Fiscalía General del Estado demostró que Jimmy M., sacerdote en la parroquia de Cotocollao, al norte de Quito, utilizó […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-22T16:51:05.109Z",
+      "queuedAt": "2026-12-22T16:59:58.389Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "China ofrece ampliar su ayuda a Ecuador ante la emergencia del fenómeno de El Niño",
-        "link": "https://eluniverso.com/comunidad/ecuador/china-ofrece-ampliar-su-ayuda-a-ecuador-ante-la-emergencia-del-fenomeno-de-el-nino-nota/",
-        "publishedAt": "2026-12-22T16:31:45.000Z",
-        "rawSummary": "\"China ya ha proporcionado ayuda financiera y material a Ecuador\", dijo hoy en rueda de prensa el portavoz de la Cancillería china Guo Jiakun.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/67Pfjffqwqm5L05M6PI8smMHubY=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/6B7LQJSN5NEH5JZETTSW4EEMCE.jpg"
-      },
-      "queuedAt": "2026-12-22T16:51:10.380Z",
-      "localScore": 0
     }
   ]
 }
