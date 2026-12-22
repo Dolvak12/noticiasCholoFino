@@ -49,6 +49,7 @@ import {
   loadEditorialQueue,
   mergeFreshAndQueuedItems,
   saveEditorialQueue,
+  type PasoHechoDuro,
   type QueuedEditorialItem,
 } from './store/editorialQueue.js';
 import { createLLMProvider } from './ai/provider.js';
@@ -339,7 +340,39 @@ async function main() {
   let skippedDupCount = 0;
   const deferredQueue: QueuedEditorialItem[] = [];
 
+  const pasos: PasoHechoDuro[] = [];
+  let enCurso: { titulo: string; fuente: string; publicadas: number } | undefined;
+  let ultimoMotivo = '';
+  const escuchar = (original: typeof console.log) => (...partes: unknown[]) => {
+    const texto = String(partes[0] ?? '');
+    // Solo los avisos de filtros propios; un error externo podría traer direcciones o claves.
+    if (/^\[(?:Filtro|Cuarentena|Coherencia|Revisión|Dedup|Ritmo|Cuota)/.test(texto)) ultimoMotivo = texto;
+    original(...partes);
+  };
+  const [logOriginal, warnOriginal] = [console.log, console.warn];
+  console.log = escuchar(logOriginal);
+  console.warn = escuchar(warnOriginal);
+  const cerrarPaso = () => {
+    if (enCurso) {
+      pasos.push({
+        hora: new Date().toISOString(),
+        titulo: enCurso.titulo.slice(0, 140),
+        fuente: enCurso.fuente.slice(0, 60),
+        resultado:
+          publishedCount > enCurso.publicadas
+            ? 'publicada'
+            : ultimoMotivo.replace(/(?:->|https?:|\/)\S*.*$/, '').trim().slice(0, 180) || 'en cola o ya publicada',
+      });
+    }
+    enCurso = undefined;
+    ultimoMotivo = '';
+  };
+
   for (const cluster of clusters) {
+    cerrarPaso();
+    if (esDuroReciente(cluster)) {
+      enCurso = { titulo: cluster.primary.title, fuente: cluster.primary.sourceName, publicadas: publishedCount };
+    }
     const limitReachedForRun = publishedCount >= args.limit;
     const clusterBreakingPreCheck =
       isCuencaAzuayCriticalBreakingCluster(cluster) || isBreakingHighImpactCluster(cluster);
@@ -1351,11 +1384,13 @@ async function main() {
       if (!isLocalAzuay) nationalPublishedCount++;
     } catch (err) {
       console.error(`[Error procesando "${raw.title}"]:`, (err as Error).message);
+      ultimoMotivo = `Error al redactar (${(err as Error).name})`;
     }
   }
 
   if (!args.dryRun) {
-    saveEditorialQueue(REPO_ROOT, deferredQueue, 12);
+    cerrarPaso();
+    saveEditorialQueue(REPO_ROOT, deferredQueue, 12, Date.now(), 14, pasos);
     // Lo diferido por tope ya vive en la cola editorial; lo decidido (publicado, dup, filtrado) sale del inbox.
     consumeYoutubeInbox(REPO_ROOT, consumedYoutubeLinks);
     if (publishedCount > 0 || updatedCount > 0 || skippedDupCount > 0) {

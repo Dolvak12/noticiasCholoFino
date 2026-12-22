@@ -417,7 +417,8 @@ ${bloqueAntecedentes(antecedentes)}
 RECORDATORIO DE CALIDAD:
 - Extensión para este dossier: entre ${extension.min} y ${extension.max} palabras sumando "bodyParagraphs" y "sections", con ${extension.secciones}.
 - Incluye al menos 2 verbos de atribución neutral hacia la entidad/organismo/reporte oficial (sin nombrar medios externos en el cuerpo).
-- Si se trata de un suceso, accidente, operativo, menor o detención, califica los datos iniciales como preliminares o con presunción de inocencia.
+- Si hay delitos, detenidos o menores, usa presunción de inocencia. Si la causa o las cifras aún no son definitivas, dilo una vez ("según el reporte preliminar").
+- Hoy es ${new Intl.DateTimeFormat('es-EC', { dateStyle: 'full', timeZone: 'America/Guayaquil' }).format(new Date())}.
 
 Redacta el JSON siguiendo todas las reglas.`;
 
@@ -427,6 +428,65 @@ Redacta el JSON siguiendo todas las reglas.`;
   ]);
 
   return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+}
+
+/** Corta en el límite de una palabra. */
+function acortar(t: unknown, max: number): unknown {
+  if (typeof t !== 'string' || t.length <= max) return t;
+  const corte = t.slice(0, max - 1);
+  return `${corte.slice(0, Math.max(corte.lastIndexOf(' '), max - 30)).replace(/[\s,;:.]+$/, '')}…`;
+}
+
+/**
+ * Una nota corta y buena no se pierde por la forma: se quitan las partes opcionales incompletas y se
+ * reparten los párrafos. No agrega texto; si falta algo obligatorio, el esquema la sigue rechazando.
+ */
+export function repararForma(p: Record<string, unknown>): Record<string, unknown> {
+  const textos = (v: unknown): string[] =>
+    (Array.isArray(v) ? v : []).filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean);
+  const r: Record<string, unknown> = { ...p, title: acortar(p.title, 125), summary: acortar(p.summary, 250) };
+  r.keyPoints = textos(p.keyPoints).filter((k) => k.length >= 12).map((k) => acortar(k, 180));
+
+  let cuerpo = textos(p.bodyParagraphs).filter((x) => x.length >= 20);
+  if (p.sections !== undefined) {
+    const secciones = (Array.isArray(p.sections) ? p.sections : [])
+      .map((s) => ({ heading: String(s?.heading ?? '').trim(), paragraphs: textos(s?.paragraphs) }))
+      .map((s) => ({ heading: String(acortar(s.heading, 90)), paragraphs: s.paragraphs.filter((x) => x.length >= 40).slice(0, 3) }))
+      .filter((s) => s.heading.length >= 6 && s.paragraphs.length > 0)
+      .slice(0, 4);
+    if (secciones.length >= 2) {
+      r.sections = secciones;
+    } else {
+      delete r.sections;
+      cuerpo = [...cuerpo, ...secciones.flatMap((s) => s.paragraphs)];
+    }
+  }
+  while (cuerpo.length > 0 && cuerpo.length < 4) {
+    const i = cuerpo.reduce((m, x, k) => (x.length > cuerpo[m]!.length ? k : m), 0);
+    const frases = cuerpo[i]!.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡"“])/);
+    if (frases.length < 2) break;
+    const mitad = Math.ceil(frases.length / 2);
+    const partes = [frases.slice(0, mitad).join(' '), frases.slice(mitad).join(' ')];
+    if (partes.some((x) => x.length < 20)) break;
+    cuerpo.splice(i, 1, ...partes);
+  }
+  r.bodyParagraphs = cuerpo.slice(0, 12);
+
+  if (p.factBox !== undefined) {
+    const filas = (Array.isArray(p.factBox) ? p.factBox : []).filter((f) => FactBoxItemSchema.safeParse(f).success);
+    if (filas.length >= 2) r.factBox = filas;
+    else delete r.factBox;
+  }
+  for (const [campo, min, max] of [['citizenImpact', 30, 420], ['locationQuery', 3, 90]] as const) {
+    const v = acortar(p[campo], max);
+    if (typeof v === 'string' && v.trim().length >= min) r[campo] = v;
+    else delete r[campo];
+  }
+  if (p.videoScript !== undefined && !VideoScriptSchema.safeParse(p.videoScript).success) delete r.videoScript;
+  if (p.featuredPeople !== undefined) {
+    r.featuredPeople = textos(p.featuredPeople).filter((x) => x.length >= 4 && x.length <= 60).slice(0, 3);
+  }
+  return r;
 }
 
 function normalizeParsedArticle(
@@ -455,7 +515,7 @@ function normalizeParsedArticle(
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
-  return pulirNota(RewrittenArticleSchema.parse(parsed));
+  return pulirNota(RewrittenArticleSchema.parse(repararForma(parsed)));
 }
 
 const REVISION_INDICATOR_KEYS = [
@@ -495,7 +555,7 @@ REGLAS CRÍTICAS:
 - NO inventes cifras, fechas, nombres, sectores ni declaraciones que no existan en el borrador o en el dossier.
 - PROHIBIDO nombrar medios externos en el texto (atribuye solo a entidades públicas, voceros, organismos o "según el reporte oficial").
 - Asegura al menos 2 construcciones de atribución neutral ("informó", "indicó", "señaló", "precisó", "confirmó", "sostuvo", "según").
-- Si la nota menciona delitos, detenciones, menores, accidentes, operativos o fallecidos, califica los hechos iniciales como "preliminares", "presunto/a", "en investigación" o "por confirmar" y protege la identidad de menores/víctimas.
+- Si la nota menciona delitos, detenciones, menores, accidentes, operativos o fallecidos, di una vez qué causa, cifra o responsabilidad sigue "preliminar", "en investigación" o "por confirmar", usa "presunto/a" solo con personas o delitos, y protege la identidad de menores/víctimas.
 - Mantén el mismo esquema JSON exacto y diferencia claramente la versión web (más profunda) de fbCaption (síntesis móvil).
 
 HALLAZGOS A CORREGIR (score actual: ${report.score}/100):
@@ -519,7 +579,8 @@ Devuelve ÚNICAMENTE el JSON corregido y válido.`;
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: revisionPrompt },
     ]);
-    return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+    const revisado = normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+    return revisado && pulirNota(revisado);
   } catch (err) {
     console.warn(
       `[EditorialQA AutoFix] Revisión omitida por error (${(err as Error).message}).`
