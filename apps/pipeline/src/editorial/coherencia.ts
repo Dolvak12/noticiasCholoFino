@@ -40,6 +40,56 @@ export function normaOmitida(a: RewrittenArticle, antecedentes: Antecedente[]): 
   });
 }
 
+// Palabras de institución o de trámite: que coincidan no quiere decir que sea la misma noticia.
+const DE_OFICIO = new Set(
+  'concej canton munici alcald asambl gobier prefec minist reform nacion polici aprueb proyec inform situac estado solici genera emerge'.split(' ')
+);
+
+function claveDeHecho(titulo: string): Set<string> {
+  const r = new Set([...raices(titulo)].filter((w) => !DE_OFICIO.has(w)));
+  if (/\bvias?\b/.test(plano(titulo))) r.add('via');
+  return r;
+}
+
+/**
+ * Antes de pegar una "Actualización" los dos titulares deben compartir al menos dos palabras propias. El 22 de
+ * diciembre el estado de los hospitales terminó pegado en una nota sobre la subrogación de la Alcaldía.
+ */
+export function mismoHecho(publicado: string, nuevo: string): boolean {
+  const a = claveDeHecho(publicado);
+  return [...claveDeHecho(nuevo)].filter((w) => a.has(w)).length >= 2;
+}
+
+const CAUSA = /\b(?:por|debido a|tras|a causa de|a raiz de|responde a|como consecuencia de)\b/;
+const comunes = (texto: string, clave: Set<string>) => [...raices(texto)].filter((w) => clave.has(w)).length;
+
+/**
+ * "Cierre de la vía Cuenca-Molleturo y colocación de puente en Ponce Enríquez" eran dos noticias de un mismo video y
+ * salió publicado que la vía cerró por el puente. Devuelve el problema si el borrador une dos hechos que la fuente no une.
+ */
+export function causaSinRespaldo(fuente: { title: string; texto: string }, a: RewrittenArticle): string | null {
+  if (CAUSA.test(plano(fuente.title))) return null;
+  const corte = fuente.title.search(/\s+y\s+/i);
+  if (corte < 0) return null;
+  const [uno, dos] = [fuente.title.slice(0, corte), fuente.title.slice(corte).replace(/^\s+y\s+/i, '')];
+  const [k1, k2] = [raices(uno), raices(dos)];
+  if (k1.size < 2 || k2.size < 2) return null;
+  const une = (frase: string): boolean => {
+    const f = plano(frase);
+    const m = f.match(CAUSA);
+    if (!m || m.index === undefined) return false;
+    const antes = f.slice(0, m.index);
+    const despues = f.slice(m.index + m[0].length);
+    return (comunes(antes, k1) >= 1 && comunes(despues, k2) >= 2) || (comunes(antes, k2) >= 1 && comunes(despues, k1) >= 2);
+  };
+  const frases = (t: string) => t.split(/(?<=[.!?])\s+|\n+/);
+  if (frases(fuente.texto).some(une)) return null;
+  const culpable = [a.title, ...frases([a.summary, ...a.keyPoints, ...a.bodyParagraphs].join('\n'))].find(une);
+  return culpable
+    ? `La fuente trae dos noticias distintas ("${uno.trim()}" y "${dos.trim()}") y el borrador dice que una causó la otra: "${culpable.trim().slice(0, 160)}". Escribe solo sobre la primera, sin causa si el dossier no la da.`
+    : null;
+}
+
 interface Choque {
   borrador: string;
   publicado: string;
@@ -96,8 +146,15 @@ export async function asegurarCoherencia(
   article: RewrittenArticle,
   antecedentes: Antecedente[],
   llm: LLMProvider,
-  corregir: (a: RewrittenArticle, problemas: string[]) => Promise<RewrittenArticle | null>
+  corregir: (a: RewrittenArticle, problemas: string[]) => Promise<RewrittenArticle | null>,
+  fuente?: { title: string; texto: string }
 ): Promise<ResultadoCoherencia> {
+  const mezcla = fuente ? causaSinRespaldo(fuente, article) : null;
+  if (fuente && mezcla) {
+    const corregida = await corregir(article, [mezcla]);
+    if (!corregida || causaSinRespaldo(fuente, corregida)) return { article, publicable: false, motivos: [mezcla] };
+    article = corregida;
+  }
   if (antecedentes.length === 0) return { article, publicable: true, motivos: [] };
   let actual = article;
   let choques = await buscarChoques(actual, antecedentes, llm);

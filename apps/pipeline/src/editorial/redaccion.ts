@@ -17,6 +17,7 @@ export const REGLAS_REDACCION = `CÓMO SE ESCRIBE (manda sobre cualquier otra in
 - "factBox" solo lleva datos que existen. Si no hay cifra, no pongas la fila.
 - "citizenImpact" es una acción concreta de esta noticia. Si no la hay, di qué se sabrá y cuándo.
 - "Presunto" va solo con una persona o un delito ("presunto robo"). "Preliminar" va solo con un informe, una cifra o una causa ("según el informe preliminar"). Un derrumbe, un incendio, una lluvia o un cierre ocurrieron: nunca son presuntos ni preliminares.
+- Un despacho puede juntar dos noticias en un titular ("Cierre de la vía y colocación de un puente"). Escribe solo la primera. Nunca digas que una causó la otra si el dossier no lo dice.
 - El día de la semana y la fecha deben coincidir con el calendario. Si dudas, escribe solo la fecha.
 - Frases prohibidas por vacías: "en el marco de", "con el objetivo de garantizar", "de manera específica", "dicha institución", "la medida genera expectativa", "queda sujeto a los boletines oficiales", "se recomienda circular con precaución".`;
 
