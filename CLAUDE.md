@@ -232,7 +232,18 @@ Otros scripts disponibles en `package.json`: `pipeline:cards`, `pipeline:sponsor
 
 ---
 
-## 8. Estado real del proyecto (Corte: 6 de diciembre de 2026)
+## 8. Estado real del proyecto
+
+### 8.0 Actualización: 22 de diciembre de 2026 (manda sobre lo que sigue)
+- **Dominio:** la web vive en `https://cholofino.com`.
+- **En `main`:** solicitudes 166 y 167. Reels de 18 a 22 s con video real al abrir, revisión automática de sucesos, secciones de 24 notas por página, buscador que baja el archivo solo al buscar, créditos de ilustración legibles y noticias vivas (`/seguimiento/`).
+- **Sucesos:** `editorial/revisionAutomatica.ts` decide sin aprobación humana, por decisión del dueño. Exige autoridad citada, fuente oficial o dos fuentes, calidad de 70 o más y no nombrar a un particular. Lo demás queda en `apps/pipeline/out/revision` y se reintenta. `ALLOW_AUTO_CRIME_PUBLISH=false` retiene todo.
+- **Cronologías:** se publican solo las marcadas a mano en `historias.json`; `npm run historias` propone candidatas.
+- **Worker de Oracle:** activo; toma `main` en cada vuelta, no hay que entrar para actualizar el motor.
+- **Despliegues "CANCELED" en Vercel** de commits que solo tocan `data/`: son normales (`ignoreCommand`).
+- **Pendiente externo:** GitHub Actions sigue detenido por facturación. Los cuatro checks se corren en local antes de cada push.
+
+### 8.1 Corte anterior: 6 de diciembre de 2026 (histórico)
 
 ### A. Ya desplegado y vivo en `main` (`01fa29c`, live en Vercel)
 - Endpoints serverless endurecidos (`CRON_SECRET`, `timingSafeEqual`, firma HMAC cruda en `api/fb-messenger.ts`, validación estricta de origen en `/api/tts`).
