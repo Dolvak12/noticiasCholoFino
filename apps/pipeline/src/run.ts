@@ -37,6 +37,7 @@ import {
   discoverCuencaNewsViaTavily,
 } from './ingest/tavilyClient.js';
 import { discoverDistilledSidecarNews } from './ingest/sidecarFeedRadar.js';
+import { discoverScrapeAtlasNews } from './ingest/scrapeAtlasRadar.js';
 import {
   detectStaleEventDateInArticle,
   evaluateFreshnessIso,
@@ -304,6 +305,16 @@ async function main() {
     }
   } catch (err) {
     console.warn('[Ingesta] Sidecars destilados omitidos:', (err as Error).message);
+  }
+
+  try {
+    const scrapeAtlasItems = await discoverScrapeAtlasNews(REPO_ROOT);
+    if (scrapeAtlasItems.length > 0) {
+      console.log(`[Ingesta] scrapeatlas: ${scrapeAtlasItems.length} ítems`);
+      rawPool.push(...scrapeAtlasItems);
+    }
+  } catch (err) {
+    console.warn('[Ingesta] Radar ScrapeAtlas omitido:', (err as Error).message);
   }
 
   // Alertas P0 de redacción (buzón local MCP/Oracle + /alerta y /p0 en Telegram vía Supabase).
