@@ -34,6 +34,8 @@ additionalSources:
   - name: El Mercurio
     url: https://news.google.com/rss/articles/CBMirwFBVV95cUxOV2tRazRFSmJQWHBwemd1VkktQVdvc3p2UmktMWVaZnA2SXh2bFRDcWxMSG0tRjE1RXg0Yjh6UE5YSzAtOTk5RldWNVhrQVBBWFFGemMxRGM1cGNPUFVhd1pOdnU1Um5nR0F3R2tlTHFUTUhhNzdxeWd4XzVDUEM1Zm5ZdW1uOHVxSlBWa3RKWnk4WGthbHdCdll0U1B6VWVKYmRNeTFiRWtWQkRFOGZz?oc=5
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115702489564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027.mp3
 tags:
   - cuenca
