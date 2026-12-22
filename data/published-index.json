@@ -4538,5 +4538,41 @@
     "publishedAt": "2026-12-22T17:15:36.000Z",
     "firstPublishedAt": "2026-12-22T18:25:04.185Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "1649aeb21b39f571",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/22/emov-ep-en-cuenca-estos-servicios-no-atenderan-en-navidad-y-asi-funcionaran-el-24-y-26-de-diciembre/",
+    "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
+    "normalizedTitle": "EMOV EP en Cuenca: horarios de atención para trámites y SERT en Navidad",
+    "publishedAt": "2026-12-22T16:03:08.000Z",
+    "firstPublishedAt": "2026-12-22T19:21:52.980Z",
+    "summary": "La empresa municipal ajusta sus horarios de atención para el 24, 25 y 26 de diciembre. Conozca qué servicios estarán operativos y cuáles suspenderán sus actividades por el feriado."
+  },
+  {
+    "urlHash": "6a4aea1d2c4a3642",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/dervicios-emov-cuenca-revision-tecnica-navidad/",
+    "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
+    "normalizedTitle": "Estos son los horarios y servicios de la EMOV en Cuenca durante el feriado de Navidad",
+    "publishedAt": "2026-12-22T16:53:07.000Z",
+    "firstPublishedAt": "2026-12-22T19:22:06.974Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "71d89ab291a7cfa6",
+    "sourceUrl": "https://wradio.com.ec/2026/12/22/asamblea-aprueba-reformas-al-codigo-monetario-para-proteger-a-usuarios-de-bancos-y-cooperativas/",
+    "slug": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
+    "normalizedTitle": "Asamblea aprueba reformas al Código Monetario para proteger a usuarios de bancos y cooperativas",
+    "publishedAt": "2026-12-22T15:43:30.000Z",
+    "firstPublishedAt": "2026-12-22T19:22:08.433Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2669c498311de26a",
+    "sourceUrl": "https://www.primicias.ec/sociedad/lluvias-ecuador-inamhi-pronostico-del15al19-diciembre2026-fenomeno-elnino-139540/",
+    "slug": "2026-12-20-inamhi-emite-alerta-por-lluvias-fuertes-y-tormentas-en-ecuador-hasta-navidad",
+    "normalizedTitle": "El Niño en Ecuador: Inamhi emite nueva alerta por fuertes lluvias hasta el 19 de diciembre",
+    "publishedAt": "2026-12-22T19:15:19.603Z",
+    "firstPublishedAt": "2026-12-22T19:22:18.574Z",
+    "isUpdate": true
   }
 ]

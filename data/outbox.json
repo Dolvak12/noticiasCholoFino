@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide/",
-    "mode": "photo",
-    "title": "Azuay: 346 abordajes frente a mendicidad y trabajo infantil en temporada navideña",
-    "caption": "🚨 346 abordajes registra el Ministerio de Trabajo en Azuay para frenar la mendicidad y el trabajo infantil durante esta temporada navideña en Cuenca y otros cantones.\n\n📊 La iniciativa beneficia de forma directa e indirecta a unas 8.000 personas mediante planes de reinserción familiar y talleres preventivos articulados con los municipios.\n\n🤔 ¿Consideras que las campañas actuales logran reducir la presencia de menores en las calles de la ciudad?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "mendicidad",
-      "trabajo infantil",
-      "actualidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide-story.jpg",
-    "id": "2026-12-18-azuay-346-abordajes-frente-a-mendicidad-y-trabajo-infantil-en-temporada-navide",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-18T14:30:02.372Z",
-    "updatedAt": "2026-12-18T14:34:32.944Z",
-    "postId": "1540779625777323_122114132955564475",
-    "commentId": "122114132955564475_1180310788098003",
-    "storyId": "2522389248291523"
-  },
-  {
     "slug": "2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-cuenca-tala-preventiva-de-eucaliptos-en-calle-el-sauce-por-riesgo-de-caida/",
     "mode": "video",
@@ -1757,5 +1727,31 @@
     "createdAt": "2026-12-22T18:25:00.218Z",
     "updatedAt": "2026-12-22T18:27:26.373Z",
     "lastError": "fb-daily-cap-7/5"
+  },
+  {
+    "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad/",
+    "mode": "photo",
+    "title": "EMOV EP en Cuenca: horarios de atención para trámites y SERT en Navidad",
+    "caption": "🚧 La EMOV EP ajusta sus horarios por Navidad en Cuenca. El 25 de diciembre no habrá atención en ningún servicio. 🚔 El jueves 24, los centros de revisión y el SERT atenderán hasta las 17:00 y 16:00 respectivamente. 🗓️ El sábado 26, la matriculación funcionará de 08:00 a 12:00, pero sin revisión técnica. ¿Tiene algún trámite pendiente para esta semana?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "transito",
+      "navidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Metro Ecuador",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-story.jpg",
+    "id": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T19:21:52.942Z",
+    "updatedAt": "2026-12-22T19:21:52.942Z"
   }
 ]

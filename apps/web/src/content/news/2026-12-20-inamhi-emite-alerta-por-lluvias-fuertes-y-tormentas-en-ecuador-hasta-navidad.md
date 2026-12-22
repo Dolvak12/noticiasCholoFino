@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Clima
 publishedAt: 2026-12-20T14:06:00.000Z
+updatedAt: 2026-12-22T19:22:18.491Z
 author: Redacción Cholofino
 sourceName: El Universo / Teleamazonas / El Comercio
 sourceUrl: https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-tormentas-hasta-navidad-inamhi-emite-nueva-advertencia-meteorologica-para-ecuador-nota/
@@ -67,3 +68,7 @@ A esto se suma el impacto de las elevadas temperaturas superficiales del mar vin
 Ante la vigencia de la alerta hasta el 25 de diciembre, los organismos de control recomiendan a la ciudadanía mantenerse informada a través de canales oficiales y evitar cruzar pasos de agua crecidos o transitar por vías con acumulación hídrica.
 
 Se sugiere asegurar techos, limpiar sumideros en domicilios particulares y prever tiempos de traslado ante posibles interrupciones en la red vial interprovincial.
+
+## Actualización · 14:22
+
+La nueva alerta emitida por el Inamhi establece un periodo de vigencia distinto que finaliza el 19 de diciembre. (Fuente: [Primicias · Cañar](https://www.primicias.ec/sociedad/lluvias-ecuador-inamhi-pronostico-del15al19-diciembre2026-fenomeno-elnino-139540/))
