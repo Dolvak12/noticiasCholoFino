@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import {
   discoverScrapeAtlasNews,
   extractScrapeAtlasEntries,
+  resolveFetchTimeoutMs,
   SCRAPEATLAS_CUENCA_SOURCES,
   type ScrapeAtlasStateFile,
 } from '../ingest/scrapeAtlasRadar.js';
@@ -273,4 +274,122 @@ test('PR #175: run.ts importa y llama discoverScrapeAtlasNews', () => {
   assert.match(RUN_TS, /import\s+\{\s*discoverScrapeAtlasNews\s*\}\s+from\s+'\.\/ingest\/scrapeAtlasRadar\.js';/);
   assert.match(RUN_TS, /discoverScrapeAtlasNews\(REPO_ROOT\)/);
   assert.match(RUN_TS, /\[Ingesta\] scrapeatlas:/);
+});
+
+test('PR #176: resolveFetchTimeoutMs usa 28000 ms por defecto y aplica clamp [5000, 60000]', () => {
+  const prev = process.env.SCRAPEATLAS_FETCH_TIMEOUT_MS;
+  delete process.env.SCRAPEATLAS_FETCH_TIMEOUT_MS;
+  try {
+    assert.equal(resolveFetchTimeoutMs(), 28000);
+    assert.equal(resolveFetchTimeoutMs(1000), 5000);
+    assert.equal(resolveFetchTimeoutMs(90000), 60000);
+    process.env.SCRAPEATLAS_FETCH_TIMEOUT_MS = '32000';
+    assert.equal(resolveFetchTimeoutMs(), 32000);
+  } finally {
+    if (prev !== undefined) process.env.SCRAPEATLAS_FETCH_TIMEOUT_MS = prev;
+    else delete process.env.SCRAPEATLAS_FETCH_TIMEOUT_MS;
+  }
+});
+
+test('PR #176: HTTP 503 reintenta 1 vez sin doble cobro de crédito', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-503-'));
+  const nowMs = Date.parse('2026-12-22T15:00:00.000Z');
+  let attempts = 0;
+
+  try {
+    const items = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs,
+      retryDelayMs: 0,
+      sources: [SCRAPEATLAS_CUENCA_SOURCES[0]],
+      fetchFn: async () => {
+        attempts += 1;
+        if (attempts === 1) return jsonResponse({ error: 'upstream_busy' }, 503);
+        return jsonResponse({
+          data: {
+            posts: [
+              {
+                text: 'Operativo policial y cierre vial en Av. Ordóñez Lasso en Cuenca tras choque.',
+                url: 'https://www.facebook.com/cronicacuenca/posts/retry-ok',
+                createdAt: '2026-12-22T14:20:00.000Z',
+              },
+            ],
+          },
+        });
+      },
+    });
+
+    assert.equal(attempts, 2);
+    assert.equal(items.length, 1);
+    const statePath = join(tempRoot, 'apps/pipeline/out/cache/scrapeatlas-state.json');
+    const state = JSON.parse(readFileSync(statePath, 'utf-8')) as ScrapeAtlasStateFile;
+    assert.equal(state.callsToday, 1, 'HTTP 503 es gratis: solo debe contarse 1 crédito cobrado');
+    assert.equal(state.timeoutsToday, 0);
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #176: timeout del cliente NO reintenta (evita doble cobro) e incrementa timeoutsToday', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-to-'));
+  const nowMs = Date.parse('2026-12-22T15:00:00.000Z');
+  let attempts = 0;
+
+  try {
+    const items = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs,
+      retryDelayMs: 0,
+      sources: [SCRAPEATLAS_CUENCA_SOURCES[0]],
+      fetchFn: async () => {
+        attempts += 1;
+        throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+      },
+    });
+
+    assert.equal(attempts, 1, 'Nunca debe reintentar tras timeout/aborto del cliente');
+    assert.deepEqual(items, []);
+    const statePath = join(tempRoot, 'apps/pipeline/out/cache/scrapeatlas-state.json');
+    const state = JSON.parse(readFileSync(statePath, 'utf-8')) as ScrapeAtlasStateFile;
+    assert.equal(state.timeoutsToday, 1);
+    assert.equal(state.callsToday, 1, 'Conteo conservador ante resultado incierto');
+    assert.ok(nowMs - state.lastFetchedAtMs > 0, 'Debe aplicar backoff corto de 15 min');
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('PR #176: canary-first ejecuta fuente 1 primero y paraleliza las restantes solo si responde ok', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-par-'));
+  const nowMs = Date.parse('2026-12-22T15:00:00.000Z');
+  let inFlight = 0;
+  let maxInFlight = 0;
+  const order: string[] = [];
+
+  try {
+    const items = await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      nowMs,
+      fetchFn: async (input) => {
+        const url = String(input);
+        inFlight += 1;
+        maxInFlight = Math.max(maxInFlight, inFlight);
+        const tag = url.includes('cronicacuenca') && url.includes('facebook')
+          ? 'canary'
+          : url.includes('tiktok')
+            ? 'tt'
+            : 'fb2';
+        order.push(`start:${tag}`);
+        await new Promise((r) => setTimeout(r, tag === 'canary' ? 5 : 25));
+        inFlight -= 1;
+        return jsonResponse({ data: { posts: [] } });
+      },
+    });
+
+    assert.deepEqual(items, []);
+    assert.equal(order[0], 'start:canary');
+    assert.equal(maxInFlight, 2, 'Las 2 fuentes restantes deben ejecutarse en paralelo tras el canary');
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
 });
