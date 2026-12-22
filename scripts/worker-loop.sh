@@ -98,6 +98,16 @@ outbox_has_meaningful_change() {
   " 2>/dev/null
 }
 
+# Devuelve 0 si main trae cambios del motor que este worker aún no tiene. Las publicaciones propias
+# (apps/web, data) no cuentan. Se consulta cada 5 min: una mejora entra sola, sin esperar el ciclo de 2 horas.
+motor_actualizado() {
+  [ -n "${GITHUB_TOKEN:-}" ] || return 1
+  local b64_auth
+  b64_auth=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+  timeout 60 git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch -q origin main 2>/dev/null || return 1
+  [ -n "$(git diff --name-only HEAD...origin/main -- apps/pipeline/src packages/shared/src scripts/worker-loop.sh 2>/dev/null)" ]
+}
+
 # Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake),
 # despierta de inmediato ante noticias urgentes/violentas (out/wake-urgent), y cada 30 min vacía pendientes del outbox.
 sleep_or_wake() {
@@ -110,6 +120,10 @@ sleep_or_wake() {
     if [ -f "$wake_urgent" ] && [ "$elapsed" -ge 60 ]; then
       rm -f "$wake_urgent" "$wake"
       echo "[$(date -Iseconds)] Despertado INMEDIATO por noticia urgente/violenta de YouTube (tras ${elapsed}s)."
+      return 0
+    fi
+    if [ "$elapsed" -gt 0 ] && [ $((elapsed % 300)) -eq 0 ] && [ $((10#$(date +%H))) -ge "$QUIET_UNTIL" ] && motor_actualizado; then
+      echo "[$(date -Iseconds)] Despertado por una versión nueva del motor en GitHub (tras ${elapsed}s)."
       return 0
     fi
     if [ -f "$wake" ] && [ "$elapsed" -ge "$min_wake" ]; then
