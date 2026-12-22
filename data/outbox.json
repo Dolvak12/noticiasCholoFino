@@ -1701,7 +1701,7 @@
     "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr/",
     "mode": "photo",
-    "title": "Cierre total en la vía Cuenca-Molleturo por instalación de puente en Ponce Enríquez",
+    "title": "Dos deslizamientos mantienen cerrada la vía Cuenca-Molleturo: cuál es la ruta alterna",
     "caption": "🚧 Cierre total en la vía Cuenca-Molleturo. Este martes 22 de diciembre, el paso vehicular está suspendido por la instalación de un puente en el sector de San Vicente, en Ponce Enríquez. 🚨 La medida es parte de la emergencia de 60 días decretada por la Prefectura del Azuay para atender la infraestructura y a las familias afectadas por las lluvias. 🌧️ ¿Tienes previsto viajar por esta zona hoy?",
     "tags": [
       "cuenca",
@@ -1718,10 +1718,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-story.jpg",
     "id": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-22T22:31:15.973Z",
-    "updatedAt": "2026-12-22T22:31:15.973Z"
+    "updatedAt": "2026-12-22T23:50:22.000Z",
+    "lastError": "retirada-por-el-editor-causa-incorrecta"
   },
   {
     "slug": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
