@@ -1726,9 +1726,9 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027-story.jpg",
     "id": "2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027",
     "status": "pending",
-    "attempts": 2,
+    "attempts": 3,
     "createdAt": "2026-12-22T18:21:56.189Z",
-    "updatedAt": "2026-12-22T18:42:38.570Z",
+    "updatedAt": "2026-12-22T18:55:34.904Z",
     "lastError": "video-missing-strict-no-photo-fallback"
   },
   {
