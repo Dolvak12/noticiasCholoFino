@@ -36,6 +36,8 @@ mapLat: -2.7785
 mapLon: -79.3542
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115622893564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias.mp3
 tags:
   - cuenca

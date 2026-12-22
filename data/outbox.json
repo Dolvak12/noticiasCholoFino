@@ -1756,10 +1756,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias-story.jpg",
     "id": "2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-22T16:00:14.585Z",
-    "updatedAt": "2026-12-22T16:16:50.691Z",
-    "lastError": "cooldown-local-15.8m"
+    "updatedAt": "2026-12-22T16:32:12.580Z",
+    "dispatchedAt": "2026-12-22T16:32:11.248Z",
+    "postId": "1540779625777323_122115622893564475",
+    "commentId": "122115622893564475_1188044387269779"
   }
 ]
