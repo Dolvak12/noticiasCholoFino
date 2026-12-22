@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado/",
-    "mode": "photo",
-    "title": "Cuenca: UDA lanza cómic de 'Entre Marx y una mujer desnuda' por centenario de Adoum",
-    "caption": "📚 La novela 'Entre Marx y una mujer desnuda' regresa con un giro visual. 🎨 La UDA presentó una edición ilustrada con cómic y una selección de poemas de Jorge Enrique Adoum. 📖 Ambas obras están disponibles para descarga gratuita en el portal de la Casa Editora. ¿Conocías la faceta gráfica de la obra de Adoum?",
-    "tags": [
-      "cuenca",
-      "jorge-enrique-adoum",
-      "uda",
-      "literatura",
-      "cómic"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 12,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado-story.jpg",
-    "id": "2026-12-18-cuenca-uda-lanza-comic-de-entre-marx-y-una-mujer-desnuda-por-centenario-de-ado",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-18T11:28:09.081Z",
-    "updatedAt": "2026-12-18T11:32:22.782Z",
-    "postId": "1540779625777323_122114070357564475",
-    "commentId": "122114070357564475_1181376704436980",
-    "storyId": "2713575865744332"
-  },
-  {
     "slug": "2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-coe-provincial-del-azuay-adopta-medidas-urgentes-por-emergencias-y-conectivida/",
     "mode": "video",
@@ -1760,5 +1730,33 @@
     "createdAt": "2026-12-22T15:48:33.899Z",
     "updatedAt": "2026-12-22T15:49:35.380Z",
     "lastError": "fb-daily-cap-5/5"
+  },
+  {
+    "slug": "2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias/",
+    "mode": "photo",
+    "title": "Vías de Azuay operan con paso parcial tras derrumbes preliminares por lluvias",
+    "caption": "🚧 Las lluvias del fin de semana provocaron derrumbes preliminares y restricciones viales en las rutas estatales de Azuay que conectan con la Costa. 🌧️ El MIT informó que la vía Cuenca-Molleturo registra afectaciones entre los km 71 y 101, mientras la Cuenca-Girón opera con paso parcial por trabajos de mantenimiento. 🚜 ¿Encontraste retrasos en tu viaje hacia la Costa?",
+    "tags": [
+      "cuenca",
+      "azuay",
+      "vialidad",
+      "clima",
+      "movilidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Unsión TV Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias-story.jpg",
+    "id": "2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T16:00:14.585Z",
+    "updatedAt": "2026-12-22T16:00:14.585Z"
   }
 ]
