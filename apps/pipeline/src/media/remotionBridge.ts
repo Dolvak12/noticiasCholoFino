@@ -17,6 +17,8 @@ export interface RemotionSceneInput {
   videoPath?: string;
   videoStartSec?: number;
   videoDurationSec?: number;
+  /** Rótulo honesto para clips que no son del hecho: archivo o recreación. */
+  videoTag?: string;
   durationSec: number;
   lowerThird?: RemotionLowerThird;
   bigNumber?: string;
@@ -95,8 +97,11 @@ export function extractNumericStatForReel(input: {
     }
   }
 
+  // "Avenida 24 de Mayo" o "21 de diciembre" llevan números, pero no son una cifra que valga una placa gigante.
+  const noEsCifra =
+    /\b(?:avenida|av\.|calle|km|kil[oó]metro|parroquia|\d{1,2}\s+de\s+[a-záéíóú]+|\d{1,2}[:h]\d{2})/i;
   for (const f of input.factBox || []) {
-    if (/\d/.test(f.value)) {
+    if (/^\D{0,5}\d/.test(f.value) && !noEsCifra.test(f.value)) {
       return {
         bigNumber: f.value.replace(/\s+/g, ' ').trim().slice(0, 48),
         bigNumberLabel: f.label.slice(0, 72),
@@ -209,6 +214,8 @@ function stripOpeningFillers(text: string): string {
  */
 export function buildKineticOpeningHook(input: {
   title: string;
+  /** Titular corto escrito para la portada; si existe, manda sobre el recorte automático del título. */
+  coverTitle?: string;
   hook?: string;
   badge?: string;
   zone?: string;
@@ -237,6 +244,17 @@ export function buildKineticOpeningHook(input: {
     eyebrowParts.push(cleanLoc.toUpperCase());
   }
   const eyebrow = clipAtWordBoundary(eyebrowParts.join(' · ') || 'CUENCA HOY', 32).replace(/…$/, '');
+
+  const cover = (input.coverTitle || '').replace(/\s+/g, ' ').trim();
+  if (cover.length >= 8 && cover.length <= 46) {
+    const sub = clipCleanOpeningSubline(cleanHook || stripOpeningFillers(cleanTitle), 54);
+    return {
+      eyebrow,
+      heroLine: cover.toUpperCase(),
+      ...(sub && sub.toLowerCase() !== cover.toLowerCase() ? { subLine: sub } : {}),
+      hasNumericPunch: /\d/.test(cover),
+    };
+  }
 
   const statSources = [
     cleanTitle,
@@ -321,6 +339,10 @@ export function buildKineticOpeningHook(input: {
       }
       heroWords.push(w);
     }
+    // "CHOQUE CONTRA POSTE EN" deja la frase colgando: la preposición baja a la segunda línea.
+    while (heroWords.length > 2 && /^(?:en|de|del|a|al|la|el|los|las|un|una|y|o|e|que|se|su|sus|por|para|con|sin|tras|ante|sobre|entre|desde)$/i.test(heroWords[heroWords.length - 1]!)) {
+      heroWords.pop();
+    }
     heroRaw = heroWords.join(' ');
     const rest = words.slice(heroWords.length).join(' ').trim();
     subRaw = rest.length >= 10 ? rest : strippedHook !== strippedTitle ? strippedHook : '';
@@ -358,7 +380,9 @@ export function buildMidReelRetentionBeat(input: {
     .filter((k) => k.length >= 14);
 
   let chosenHeadline = '';
-  for (const candidate of [cleanKeyPoints[1], cleanKeyPoints[0], ...cleanKeyPoints.slice(2)]) {
+  // Primero los datos que caben enteros: una frase cortada no engancha.
+  const enOrden = [cleanKeyPoints[1], cleanKeyPoints[0], ...cleanKeyPoints.slice(2)].filter((k): k is string => Boolean(k));
+  for (const candidate of [...enOrden.filter((k) => k.length <= 76), ...enOrden]) {
     if (!candidate) continue;
     const candLow = candidate.toLowerCase();
     if (candLow === titleNorm || candLow === hookNorm) continue;
@@ -385,12 +409,13 @@ export function buildMidReelRetentionBeat(input: {
 
   return {
     kicker: clipAtWordBoundary(kickerRaw, 28).replace(/…$/, ''),
-    headline: clipAtWordBoundary(chosenHeadline, 76),
+    headline: clipCleanOpeningSubline(chosenHeadline, 76),
   };
 }
 
 export function buildNewsReelProps(input: {
   title: string;
+  coverTitle?: string;
   hook: string;
   sourceName: string;
   badge: string;
@@ -408,7 +433,7 @@ export function buildNewsReelProps(input: {
   outroDurationSec: number;
   bodyWordTimings?: ReadonlyArray<{ word: string; start: number; end: number }>;
   mixedAudioPath: string;
-  brollClips?: ReadonlyArray<{ path: string; startSec?: number; durationSec?: number }>;
+  brollClips?: ReadonlyArray<{ path: string; startSec?: number; durationSec?: number; tag?: string }>;
   logoPath?: string;
   closingQuestion?: string;
 }): RemotionNewsReelProps {
@@ -483,9 +508,33 @@ export function buildNewsReelProps(input: {
         }
       : undefined;
 
+  // La placa de datos sale una sola vez y después del segundo 5: entre 3 y 10 s es donde más gente se va y hace falta imagen.
+  const placaRe = /incident_diagram_|editorial_facts_card/i;
+  const tarjeta = uniquePhotos.findIndex((p) => /editorial_facts_card/i.test(p));
+  const repetibles = uniquePhotos.map((_, i) => i).filter((i) => !placaRe.test(uniquePhotos[i]!));
+  const orden = uniquePhotos.map((_, i) => i).filter((i) => i !== tarjeta);
+  const posTarjeta = tarjeta >= 0 && orden.length > 0 ? Math.min(3, durations.length - 2) : -1;
+  // Tres dibujos seguidos son nueve segundos sin imagen real: con clips suficientes van el primero y el último, intercalados.
+  const dibujos = uniquePhotos.map((_, i) => i).filter((i) => /incident_diagram_/i.test(uniquePhotos[i]!));
+  const intercalar = validBroll.length >= 3 && repetibles.length > 0 && dibujos.length >= 2 && durations.length >= 6;
+  const dibujoEn: Record<number, number> = intercalar ? { 2: dibujos[0]!, 4: dibujos[dibujos.length - 1]! } : {};
   const scenePhotoIndices: number[] = [];
   let prevPhotoIdx = -1;
   for (let idx = 0; idx < durations.length; idx++) {
+    if (intercalar) {
+      scenePhotoIndices.push(dibujoEn[idx] ?? repetibles[idx % repetibles.length]!);
+      continue;
+    }
+    if (posTarjeta >= 1 && repetibles.length > 0) {
+      const turno = idx - (idx > posTarjeta ? 1 : 0);
+      let elegida = idx === posTarjeta ? tarjeta : turno < orden.length ? orden[turno]! : repetibles[turno % repetibles.length]!;
+      if (elegida === prevPhotoIdx && repetibles.length > 1) {
+        elegida = repetibles[(repetibles.indexOf(elegida) + 1) % repetibles.length]!;
+      }
+      scenePhotoIndices.push(elegida);
+      prevPhotoIdx = elegida;
+      continue;
+    }
     let photoIdx =
       idx < uniquePhotos.length
         ? idx
@@ -505,8 +554,9 @@ export function buildNewsReelProps(input: {
   const protectedGraphicRe = /incident_diagram_|editorial_facts_card|remotion_scene_map/i;
   const lowerThirdIdx = lowerThird && durations.length >= 4 ? Math.min(2, durations.length - 2) : -1;
   const candidateBrollIndices: number[] = [];
-  for (const idx of [1, 2, 3, 4]) {
-    if (idx >= 1 && idx < durations.length - 1) {
+  // El primer cuadro decide si se quedan: con clip propio se abre en movimiento, salvo que la nota sea sobre una persona.
+  for (const idx of input.featuredPerson ? [1, 2, 3, 4] : [0, 1, 2, 3, 4]) {
+    if (idx < durations.length - 1) {
       if (input.featuredPerson && idx === lowerThirdIdx) continue;
       if (protectedGraphicRe.test(uniquePhotos[scenePhotoIndices[idx]!] || '')) continue;
       candidateBrollIndices.push(idx);
@@ -514,9 +564,9 @@ export function buildNewsReelProps(input: {
   }
   const assignedBrollByScene = new Map<
     number,
-    { path: string; startSec?: number; durationSec?: number }
+    { path: string; startSec?: number; durationSec?: number; tag?: string }
   >();
-  for (let i = 0; i < Math.min(3, validBroll.length, candidateBrollIndices.length); i++) {
+  for (let i = 0; i < Math.min(4, validBroll.length, candidateBrollIndices.length); i++) {
     assignedBrollByScene.set(candidateBrollIndices[i]!, validBroll[i]!);
   }
 
@@ -554,6 +604,24 @@ export function buildNewsReelProps(input: {
     }
   }
 
+  // La placa de datos no pasa de 3 s: el resto de su tiempo va a escenas con imagen.
+  const placaIdx = durations.findIndex((_, i) => /editorial_facts_card/i.test(uniquePhotos[scenePhotoIndices[i]!] || ''));
+  if (placaIdx >= 0 && durations[placaIdx]! > 3) {
+    const receptoras = durations
+      .map((_, i) => i)
+      .filter((i) => i > 0 && i !== placaIdx && !clampedBrollIndices.has(i) && !placaRe.test(uniquePhotos[scenePhotoIndices[i]!] || ''));
+    if (receptoras.length > 0) {
+      const sobra = durations[placaIdx]! - 3;
+      durations[placaIdx] = 3;
+      let repartido = 0;
+      receptoras.forEach((i, k) => {
+        const parte = k === receptoras.length - 1 ? sobra - repartido : Number((sobra / receptoras.length).toFixed(2));
+        durations[i] = Number((durations[i]! + parte).toFixed(2));
+        repartido += parte;
+      });
+    }
+  }
+
   const statSceneIdx = durations.findIndex((_, idx) => {
     const photo = uniquePhotos[scenePhotoIndices[idx]!] || '';
     return idx >= 1 && idx < durations.length - 1 && !/incident_diagram_|editorial_facts_card/i.test(photo);
@@ -566,6 +634,7 @@ export function buildNewsReelProps(input: {
       ...(assignedBroll
         ? {
             videoPath: assignedBroll.path,
+            ...(assignedBroll.tag ? { videoTag: assignedBroll.tag } : {}),
             ...(typeof assignedBroll.startSec === 'number'
               ? { videoStartSec: assignedBroll.startSec }
               : {}),
@@ -616,6 +685,7 @@ export function buildNewsReelProps(input: {
 
   const kineticHook = buildKineticOpeningHook({
     title: input.title,
+    coverTitle: input.coverTitle,
     hook: input.hook,
     badge: input.badge,
     zone: input.zone,

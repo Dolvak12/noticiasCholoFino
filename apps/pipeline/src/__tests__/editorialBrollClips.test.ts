@@ -74,7 +74,7 @@ describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4'
     }
   });
 
-  it('asigna hasta 2 B-roll en escenas intermedias respetando foto real en gancho, outro y lowerThird de persona', () => {
+  it('abre con clip en movimiento, respeta foto real en outro y no pisa el lowerThird de persona', () => {
     const propsPlain = buildNewsReelProps({
       title: 'Cuenca: 400 mil viajes mensuales en transporte urbano',
       hook: 'Renovación de rutas.',
@@ -98,7 +98,8 @@ describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4'
     });
 
     assert.ok(propsPlain.scenes.length >= 4);
-    assert.equal(propsPlain.scenes[0]?.videoPath, undefined, 'Gancho inicial siempre foto real');
+    // Con foto fija al abrir se perdía el 71 % de la audiencia entre 3 y 10 s (data/video-insights.json).
+    assert.equal(propsPlain.scenes[0]?.videoPath, '/tmp/broll-a.mp4', 'El gancho abre en movimiento');
     assert.equal(
       propsPlain.scenes[propsPlain.scenes.length - 1]?.videoPath,
       undefined,
@@ -132,6 +133,7 @@ describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4'
       mixedAudioPath: '/tmp/audio.mp3',
     });
 
+    assert.equal(propsPerson.scenes[0]?.videoPath, undefined, 'Una nota sobre una persona abre con su foto');
     for (const scene of propsPerson.scenes) {
       if (scene.lowerThird) {
         assert.equal(scene.videoPath, undefined, 'No mezclar B-roll sobre lowerThird de persona');
@@ -222,7 +224,7 @@ describe('B-roll ledger, asignación de escenas y render editorial-lite con MP4'
       });
 
       assert.ok(props.scenes.length >= 3);
-      assert.equal(props.scenes[1]?.videoPath, brollMp4);
+      assert.equal(props.scenes[0]?.videoPath, brollMp4);
 
       await renderNewsReelEditorialLite({
         props,

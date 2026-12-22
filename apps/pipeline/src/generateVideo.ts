@@ -109,15 +109,12 @@ async function main() {
     .filter(Boolean);
   const p1 = bodyParagraphs[0] || fm.summary;
   const p1FirstSentence = (p1.split(/(?<=[.!?])\s+/)[0] || p1).trim();
-  const summaryRedundant = p1FirstSentence
-    .toLowerCase()
-    .includes(fm.summary.slice(0, 30).toLowerCase());
-  const narrationParts = [
-    fm.title.endsWith('.') ? fm.title : `${fm.title}.`,
-    summaryRedundant ? '' : fm.summary,
-    p1FirstSentence,
-    `Información confirmada por ${fm.sourceName}.`,
-  ].filter(Boolean);
+  // Título, resumen y primer párrafo cuentan lo mismo: con el titular y los puntos clave cada frase aporta un dato nuevo.
+  const narrationParts = (
+    fm.keyPoints?.length
+      ? [fm.title, ...fm.keyPoints]
+      : [fm.title, p1FirstSentence]
+  ).map((t) => (/[.!?]$/.test(t) ? t : `${t}.`));
   const rawNarration = narrationParts.join(' ');
   const narration =
     rawNarration.length <= 540

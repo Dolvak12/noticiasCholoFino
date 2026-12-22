@@ -28,6 +28,7 @@ import {
   isStrictVideoOnlyCrimeStory,
 } from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
+import { sigueRetenida } from './editorial/revisionAutomatica.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
 import {
@@ -413,6 +414,11 @@ async function main() {
       console.log(
         `[Filtro Anti-Publicidad] Omitida (score=${advertorialCheck.score}): ${raw.title}`
       );
+      continue;
+    }
+
+    if (sigueRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length)) {
+      markYoutubeConsumed();
       continue;
     }
 

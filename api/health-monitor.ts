@@ -152,16 +152,26 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     done: 0,
     failed: 0,
   };
+  // Con token se usa la API de GitHub, que también sirve si algún día el repo pasa a privado.
+  const leerDato = (archivo: string) =>
+    githubToken
+      ? fetch(`https://api.github.com/repos/${githubRepo}/contents/data/${archivo}?ref=main`, {
+          headers: {
+            Accept: 'application/vnd.github.raw+json',
+            'User-Agent': 'CholofinoHealthMonitor/2.0',
+            Authorization: `Bearer ${githubToken}`,
+          },
+          signal: AbortSignal.timeout(5000),
+        })
+      : fetch(`https://raw.githubusercontent.com/${githubRepo}/main/data/${archivo}`, {
+          signal: AbortSignal.timeout(5000),
+        });
   const retryHealth = { auth: 0, rate_limit: 0, budget_exceeded: 0, other: 0 };
 
   try {
     const [failRes, outboxRes] = await Promise.all([
-      fetch(`https://raw.githubusercontent.com/${githubRepo}/main/data/publish-failures.json`, {
-        signal: AbortSignal.timeout(5000),
-      }),
-      fetch(`https://raw.githubusercontent.com/${githubRepo}/main/data/outbox.json`, {
-        signal: AbortSignal.timeout(5000),
-      }),
+      leerDato('publish-failures.json'),
+      leerDato('outbox.json'),
     ]);
     if (failRes.ok) {
       const parsed = (await failRes.json()) as Array<{

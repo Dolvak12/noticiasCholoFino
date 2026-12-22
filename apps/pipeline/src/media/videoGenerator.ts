@@ -149,10 +149,8 @@ export const CHOLOFINO_OUTRO_TEXT =
   'Para más noticias, visita nuestra página web cholofino.com.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
-  'Para más noticias, visita nuestra página web cholofino.com.',
   'Más en nuestra página web cholofino.com.',
-  'Sigue las alertas en nuestra página web cholofino.com.',
-  'Lee más reportes en nuestra página web cholofino.com.',
+  'Sigue en nuestra página web cholofino.com.',
 ] as const;
 
 export interface RotatedVideoVoice {
@@ -303,19 +301,28 @@ export function pickClosingQuestion(title: string, categoryLabel: string, zone: 
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
+  if (/\b(feria|festival|concierto|exposicion|pase del nino|festividad|feriado|navidad|navidena|navideno)\b/.test(hay)) {
+    return `¿Vas a ir?`;
+  }
+  if (/\b(choque|accidente|siniestro|heridos|volcamiento)\b/.test(hay)) {
+    return `¿Pasas por esa vía?`;
+  }
+  if (/\b(bus|buses|taxi|taxis|moto|motos|parada|paradas)\b/.test(hay)) {
+    return `¿Te ha pasado esto en ${/^(avenida|calle|plaza|plazoleta|autopista|v[ií]a)\b/i.test(zone) ? `la ${zone}` : zone}?`;
+  }
   if (/\b(via|molleturo|giron|cajas|transito|tranvia|emov|carretera|puente)\b/.test(hay)) {
-    return `¿Cómo viste el tráfico o la vía hoy en ${zone}? Te leemos`;
+    return `¿Cómo está la vía hoy en ${zone}?`;
   }
   if (/\b(agua|etapa|luz|centrosur|paute|apagon|energia)\b/.test(hay)) {
-    return `¿Tuviste novedades con el servicio en tu barrio de ${zone}? Comenta`;
+    return `¿Hay problemas con el servicio en tu barrio?`;
   }
   if (/\b(futbol|deportivo|copa|liga|estadio|gol)\b/.test(hay)) {
-    return `¿Cuál es tu pronóstico y opinión sobre este partido? Comenta abajo`;
+    return `¿Cuál es tu pronóstico?`;
   }
   if (/\b(seguridad|policia|ecu 911|operativo|delito)\b/.test(hay)) {
-    return `¿Qué zona de ${zone} requiere mayor atención según tu experiencia?`;
+    return `¿Dónde hace falta más control en ${zone}?`;
   }
-  return `¿Cómo repercute esta noticia en tu sector de ${zone}? Comenta abajo`;
+  return `¿Y tú qué opinas?`;
 }
 
 export interface VideoGenerateInput {
@@ -3108,7 +3115,7 @@ export function buildSafeContextualBrollQueries(input: {
   return Array.from(new Set((input.visualQueries || []).filter(Boolean)));
 }
 
-const MAX_EDITORIAL_BROLL_CLIPS = 3;
+const MAX_EDITORIAL_BROLL_CLIPS = 4;
 
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
   const explicitVoiceLock =
@@ -3211,7 +3218,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   const cachedOutroFile = resolve(
     outroCacheDir,
-    `outro-v6-cta-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${outroVariantIdx}.mp3`
+    `outro-v6-cta-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-corto${outroVariantIdx}.mp3`
   );
   if (!existsSync(cachedOutroFile)) {
     if (rezeApplied && rvcConfig) {
@@ -3422,7 +3429,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const coverBadgeTag = formatVideoCornerTag(input.badge, displayLocation, 42);
   const readableLocation = displayLocation
     .toLowerCase()
-    .replace(/(^|[\s\-·,/])(\p{L})/gu, (_m, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`);
+    .replace(/(^|[\s\-·,/])(\p{L})/gu, (_m, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`)
+    .replace(/(?<=\s)(De|Del|La|Las|Los|El|Y)(?=\s)/g, (p) => p.toLowerCase());
   const entityBadge = extractVideoEntityBadge(input.factBox, input.title, input.entityLabel);
   const titleLines = buildConciseKineticTitleLines(input.coverTitle, input.title);
   const coverTitleText = (input.coverTitle || titleLines.join(' ')).trim();
@@ -3442,7 +3450,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     );
 
   const resolveThematicBrollClips = async (targetSceneDurSec: number) => {
-    const out: Array<{ path: string; startSec: number; durationSec?: number }> = [];
+    const out: Array<{ path: string; startSec: number; durationSec?: number; tag?: string }> = [];
     const hasPexels = Boolean(process.env.PEXELS_API_KEY?.trim());
     const hasPixabay = Boolean(process.env.PIXABAY_API_KEY?.trim());
     if (input.enableBrollVideo === false) {
@@ -3534,7 +3542,12 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
                 );
           const destBrollPath = resolve(workDir, `cuenca_broll_${out.length + 1}.mp4`);
           copyFileSync(localClip.path, destBrollPath);
-          out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });
+          out.push({
+            path: destBrollPath,
+            startSec,
+            durationSec: localClip.duration,
+            tag: localClip.synthetic ? 'Imagen ilustrativa' : 'Imágenes de archivo',
+          });
           console.log(
             `[Video B-Roll] Clip propio Cuenca (${strictRelevance ? 'estricto' : 'general'}, ${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
           );
@@ -3551,6 +3564,14 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
     // Si una noticia de Cuenca/Azuay ya obtuvo B-roll propio local, no mezclar clips extranjeros de Pixabay.
     if (isCuencaOrAzuayStory && out.length >= 1) {
+      // El primer clip abre el video: si hay una toma real de la ciudad, va antes que una ilustrativa.
+      const real = out.findIndex((c) => c.tag === 'Imágenes de archivo');
+      if (real > 0) out.unshift(...out.splice(real, 1));
+      // Las grabaciones de celular empiezan acomodando el encuadre: para abrir se salta el primer segundo y medio.
+      const primero = out[0]!;
+      if (primero.durationSec && primero.durationSec > 6) {
+        primero.startSec = Number(Math.max(primero.startSec, primero.durationSec * 0.15).toFixed(2));
+      }
       return out;
     }
 
@@ -3580,7 +3601,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         for (const k of clipKeys) seenBrollKeys.add(k);
         recordedClips.push({ keys: clipKeys, slug: input.slug, tags: clip.tags });
         const startSec = computeBrollStartOffset(clip.duration, targetSceneDurSec, input.slug, slotIndex);
-        out.push({ path: clip.path, startSec, durationSec: clip.duration });
+        out.push({ path: clip.path, startSec, durationSec: clip.duration, tag: 'Imagen referencial' });
         console.log(
           `[Video B-Roll] Clip ${out.length} verificado (${clip.duration}s, inicio ${startSec}s): ${clip.tags}`
         );
@@ -3613,7 +3634,12 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
           const startSec = computeBrollStartOffset(localClip.duration, targetSceneDurSec, input.slug, 0);
           const destBrollPath = resolve(workDir, 'cuenca_broll_fallback_1.mp4');
           copyFileSync(localClip.path, destBrollPath);
-          out.push({ path: destBrollPath, startSec, durationSec: localClip.duration });
+          out.push({
+            path: destBrollPath,
+            startSec,
+            durationSec: localClip.duration,
+            tag: localClip.synthetic ? 'Imagen ilustrativa' : 'Imágenes de archivo',
+          });
           console.log(
             `[Video B-Roll] Clip respaldo Cuenca (${localClip.duration}s, inicio ${startSec}s): ${localClip.tags}`
           );
@@ -4002,6 +4028,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
     const reelProps = buildNewsReelProps({
       title: input.title,
+      coverTitle: input.coverTitle,
       hook: input.hook,
       sourceName: input.sourceName,
       badge: input.badge,

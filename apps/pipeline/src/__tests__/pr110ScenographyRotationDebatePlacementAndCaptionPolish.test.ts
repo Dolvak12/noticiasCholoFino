@@ -217,15 +217,15 @@ test('PR #110 · groupEditorialCaptions corta en pausas vocálicas y reinicios d
   );
 });
 
-test('PR #110 · debate prompt baja a y=1358 sin invadir tarjetas superiores y videoGenerator preserva stickman + rotación', () => {
+test('PR #110 · la pregunta ocupa la pantalla sin montarse sobre la cifra ni el mapa y videoGenerator preserva stickman + rotación', () => {
   const edSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/editorialLiteRenderer.ts'), 'utf8');
   const vgSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/videoGenerator.ts'), 'utf8');
   const aiSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/aiEditorialImageGenerator.ts'), 'utf8');
   const diagSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/incidentDiagramGenerator.ts'), 'utf8');
 
-  // El debate overlay ya no se monta sobre y=292 sino en la franja inferior segura y=1358
   assert.match(edSrc, /\[v_debate\]/);
-  assert.ok(edSrc.includes('y=1358:eof_action=repeat:enable='));
+  assert.ok(edSrc.includes('renderFullscreenQuestionPng'));
+  assert.match(edSrc, /for \(const r of \[\.\.\.blockedTopRanges\]/);
   assert.ok(!edSrc.includes("y=292:eof_action=repeat:enable='between(t\\\\,${dpSt}"));
 
   // lowerThirdInfo se calcula antes que debatePromptInfo para garantizar no-solapamiento

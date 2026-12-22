@@ -386,7 +386,7 @@ describe('PR #106 · #1 Meta Reels Insights, #2 Pre-gate de render y #3 Hook cin
       const heroMeta = await sharp(readFileSync(resolve(renderDir, 'ed_hook_hero.png'))).metadata();
       const subMeta = await sharp(readFileSync(resolve(renderDir, 'ed_hook_sub.png'))).metadata();
       assert.equal(heroMeta.width, 890);
-      assert.equal(heroMeta.height, 260);
+      assert.equal(heroMeta.height, 360);
       assert.equal(subMeta.width, 890);
       assert.equal(subMeta.height, 124);
     } finally {

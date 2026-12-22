@@ -11,6 +11,28 @@ import { isSafeIncidentMapOnlyStory, resolveVisualsForArticle } from '../media/v
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../../..');
 
+const NOTA_COMPLETA = {
+  keyPoints: [
+    'La Policía Nacional atendió un presunto robo en el sector Feria Libre.',
+    'El operativo se desplegó el lunes 21 de diciembre a las 18:00.',
+    'La Fiscalía del Azuay investiga lo ocurrido.',
+  ],
+  bodyParagraphs: [
+    'La Policía Nacional informó que el lunes 21 de diciembre atendió un presunto robo en el sector Feria Libre, en la avenida de las Américas, en el oeste de Cuenca. El operativo reunió a 12 uniformados y duró cerca de dos horas, según el reporte institucional.',
+    'Según la institución, no hubo personas heridas. La Fiscalía del Azuay abrió una investigación previa y pidió las grabaciones de las cámaras del ECU 911 instaladas en la zona.',
+    'La Policía recomendó a los comerciantes y compradores reportar cualquier novedad al 911 y denunciar los robos en la Fiscalía dentro de las primeras horas.',
+  ],
+  factBox: [
+    { label: 'Lugar', value: 'Feria Libre, Cuenca' },
+    { label: 'Fuente principal', value: 'Policía Nacional' },
+    { label: 'Uniformados', value: '12' },
+  ],
+  citizenImpact: 'Quienes compran en la Feria Libre pueden reportar emergencias al 911 y denunciar robos en la Fiscalía del Azuay.',
+  locationQuery: 'Feria Libre, Cuenca',
+  category: 'actualidad' as const,
+  zone: 'Cuenca' as const,
+};
+
 describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () => {
   it('flags accidents, robberies, and crime alerts for map-only safe mode while leaving normal news untouched', () => {
     assert.equal(
@@ -169,6 +191,8 @@ describe('PR #15 · Safe Incident Auto-Publishing & 9/day Balanced Cadence', () 
         title: 'Policía atiende presunto robo en sector Feria Libre de Cuenca',
         summary: 'Uniformados desplegaron operativo sin novedad mayor en la zona.',
         sourceName: 'Policía Nacional',
+        rawPayload: { link: 'https://www.policia.gob.ec/operativo', sourceType: 'official' },
+        rewrittenPayload: NOTA_COMPLETA,
         dryRun: true,
       });
       assert.equal(allowedEighth.allowed, true);
