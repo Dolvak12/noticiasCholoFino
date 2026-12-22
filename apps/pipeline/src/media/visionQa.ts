@@ -9,6 +9,8 @@ export interface VisionQaInput {
   summary?: string;
   mode: 'stock' | 'ai' | 'official' | 'broll' | 'portrait';
   subjectName?: string;
+  /** Dibujo en tinta sobre papel crema. */
+  tinta?: boolean;
 }
 
 export interface VisionQaResult {
@@ -280,6 +282,9 @@ export function medidasRevision(mode: VisionQaInput['mode']): { ancho: number; a
 }
 
 function buildVisionPrompt(input: VisionQaInput): string {
+  if (input.mode === 'ai' && input.tinta) {
+    return `Eres editor gráfico de un diario de Cuenca, Ecuador. Debe ser un dibujo en tinta y acuarela sobre papel crema, sencillo y simbólico, para acompañar el titular: "${input.title}". Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Las rayitas ilegibles dentro de un libro abierto se permiten. Responde NO si parece una fotografía, si hay palabras o letras que se puedan leer (en lomos, portadas, letreros o fachadas), rostros o manos deformes, banderas, logos, marcas de agua, o si lo dibujado no tiene relación con el titular.`;
+  }
   if (input.mode === 'ai') {
     return `Eres editor gráfico de un diario de Cuenca, Ecuador. Estás revisando una ilustración editorial simbólica y referencial para acompañar el titular: "${input.title}" (no requiere texto ni mapas literales). Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde NO si tiene texto visible, letras, palabras garabateadas, letreros de locales con nombres inventados o mal escritos, texto ilegible o garabatos pintados en los costados del bus o letreros, marcas de agua, logos, rostros o manos deformes, buses urbanos que no sean rojos (se permite el detalle o franja lateral/trasera blanca típica de los buses rojos de Cuenca; ningún bus amarillo, naranja, celeste, azul, verde o multicolor ajeno a Cuenca), rascacielos modernos de vidrio o palmeras costeras en noticias de Cuenca/Azuay, o si muestra un animal/objeto absurdo y ajeno al tema.`;
   }

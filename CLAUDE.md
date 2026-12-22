@@ -238,6 +238,7 @@ Otros scripts disponibles en `package.json`: `pipeline:cards`, `pipeline:sponsor
 - **Dominio:** la web vive en `https://cholofino.com`.
 - **En `main`:** solicitudes 166 y 167. Reels de 18 a 22 s con video real al abrir, revisión automática de sucesos, secciones de 24 notas por página, buscador que baja el archivo solo al buscar, créditos de ilustración legibles y noticias vivas (`/seguimiento/`).
 - **Sucesos:** `editorial/revisionAutomatica.ts` decide sin aprobación humana, por decisión del dueño. Exige autoridad citada, fuente oficial o dos fuentes, calidad de 70 o más y no nombrar a un particular. Lo demás queda en `apps/pipeline/out/revision` y se reintenta. `ALLOW_AUTO_CRIME_PUBLISH=false` retiene todo.
+- **Dibujo en tinta sobre papel crema:** todo el estilo vive en `media/estiloTinta.ts`; no mezclarlo con el ADN de foto callejera. Si la foto del banco es del tema o del lugar de la nota, se redibuja en tinta. `proporcionPapelCrema` descarta lo que salga como foto. Aplica a portadas y a escenas verticales de reels.
 - **Cronologías:** se publican solo las marcadas a mano en `historias.json`; `npm run historias` propone candidatas.
 - **Worker de Oracle:** activo; toma `main` en cada vuelta, no hay que entrar para actualizar el motor.
 - **Despliegues "CANCELED" en Vercel** de commits que solo tocan `data/`: son normales (`ignoreCommand`).
