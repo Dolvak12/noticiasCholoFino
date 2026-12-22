@@ -4583,5 +4583,32 @@
     "publishedAt": "2026-12-22T19:05:41.000Z",
     "firstPublishedAt": "2026-12-22T20:46:39.701Z",
     "summary": "El consumo excesivo de alimentos y alcohol durante las festividades de diciembre aumenta las molestias estomacales. Especialistas recomiendan moderación y atención a las señales del cuerpo."
+  },
+  {
+    "urlHash": "a502debadac4d7dc",
+    "sourceUrl": "https://www.youtube.com/watch?v=npKJ3T8GH1A&t=0s",
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "normalizedTitle": "Cierre total en la vía Cuenca-Molleturo por instalación de puente en Ponce Enríquez",
+    "publishedAt": "2026-12-22T22:18:35+00:00",
+    "firstPublishedAt": "2026-12-22T22:31:15.977Z",
+    "summary": "La circulación vehicular en la vía Cuenca-Molleturo permanece suspendida este martes debido a trabajos de colocación de un puente en el sector de San Vicente."
+  },
+  {
+    "urlHash": "269d2f8063075398",
+    "sourceUrl": "https://wradio.com.ec/2026/12/22/incendio-destruyo-tres-talleres-y-un-inmueble-en-el-sector-de-mollobamba-en-cuenca/",
+    "slug": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
+    "normalizedTitle": "Incendio destruyó tres talleres y una vivienda en el sector Mollobamba de Cuenca",
+    "publishedAt": "2026-12-22T15:29:58.000Z",
+    "firstPublishedAt": "2026-12-22T22:33:15.792Z",
+    "summary": "Un incendio estructural de gran magnitud consumió tres talleres y un inmueble durante la madrugada de este martes 22 de diciembre de 2026. No se registraron personas heridas ni fallecidas tras la emergencia."
+  },
+  {
+    "urlHash": "d76cbd4e03890928",
+    "sourceUrl": "https://unsion.tv/noticias/hospitales-de-banos-y-el-valle-bajo-revision-su-estado-genera-cruce-entre-zamora-y-penaloz/",
+    "slug": "2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca",
+    "normalizedTitle": "Hospitales de Baños y El Valle, bajo revisión; su estado genera cruce entre Zamora y Peñaloza",
+    "publishedAt": "2026-12-22T21:15:26.000Z",
+    "firstPublishedAt": "2026-12-22T22:34:04.988Z",
+    "isUpdate": true
   }
 ]

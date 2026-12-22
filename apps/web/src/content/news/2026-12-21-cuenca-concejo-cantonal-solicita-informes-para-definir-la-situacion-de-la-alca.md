@@ -7,6 +7,7 @@ category: politica
 zone: Cuenca
 badge: Alcaldía
 publishedAt: 2026-12-21T10:30:00.000Z
+updatedAt: 2026-12-22T22:34:01.890Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/21/expectativa-sesion-concejo-cantonal-cuenca/
@@ -60,3 +61,7 @@ Los concejales explicaron que, de tratarse de convocatorias extraordinarias, el 
 ## Seguridad jurídica en la administración local
 
 Especialistas en derecho administrativo coinciden en que el Concejo Cantonal, en su calidad de máximo órgano de representación ciudadana en Cuenca, debe exigir la fundamentación documental de cada paso en la transición. La emisión de resoluciones normativas claras resulta indispensable para proteger la institucionalidad y evitar eventuales observaciones o impugnaciones a los actos firmados durante la subrogación.
+
+## Actualización · 17:34
+
+El Municipio detectó 113 observaciones en los equipos del Hospital de Baños, de las cuales 13 aún están pendientes de solución. Asimismo, el Hospital de El Valle sigue bajo revisión y se estima que la construcción del centro de salud de Ricaurte concluirá a finales de febrero de 2027. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/hospitales-de-banos-y-el-valle-bajo-revision-su-estado-genera-cruce-entre-zamora-y-penaloz/))

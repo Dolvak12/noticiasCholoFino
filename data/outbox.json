@@ -1,60 +1,5 @@
 [
   {
-    "slug": "2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion/",
-    "mode": "photo",
-    "title": "Inversión empresarial en Ecuador apunta al crecimiento hacia 2027 bajo gestión de riesgos",
-    "caption": "📈 La inversión empresarial en Ecuador muestra crecimiento hacia 2027, exigiendo mayor atención en la protección de activos ante riesgos climáticos y operativos. 🌧️ El Banco Central reportó un incremento interanual del 10% en la formación bruta de capital fijo, mientras la gestión de riesgos se vuelve clave para evitar pérdidas por inundaciones. 🏢 ¿Ha revisado tu empresa las pólizas de seguros para evitar el infraseguro?",
-    "tags": [
-      "ecuador",
-      "inversión",
-      "seguros",
-      "economía",
-      "banco central"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion-story.jpg",
-    "id": "2026-12-18-inversion-empresarial-en-ecuador-apunta-al-crecimiento-hacia-2027-bajo-gestion",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-18T15:07:55.889Z",
-    "updatedAt": "2026-12-18T23:15:58.587Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
-    "slug": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje/",
-    "mode": "photo",
-    "title": "Tranvía de Cuenca enfrenta déficit de 2 millones y busca evitar alza de pasajes",
-    "caption": "🚧 El Tranvía de Cuenca registra un déficit de 2 millones de dólares anuales. Actualmente, el sistema moviliza a 29.000 personas, pero requiere 45.000 para ser autosuficiente. 🏛️ Para evitar el alza de pasajes, el municipio integrará buses eléctricos y ajustará la línea 100 para alimentar las paradas principales. 🚋 ¿Consideras que estas medidas serán suficientes para que el tranvía sea rentable sin subir la tarifa?",
-    "tags": [
-      "cuenca",
-      "tranvia",
-      "movilidad",
-      "transporte"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje-story.jpg",
-    "id": "2026-12-18-tranvia-de-cuenca-enfrenta-deficit-de-2-millones-y-busca-evitar-alza-de-pasaje",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-18T17:28:27.997Z",
-    "updatedAt": "2026-12-19T01:30:04.039Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-cuenca-cierre-vial-en-la-calle-bolivar-por-el-pase-del-nino-de-san-alfonso/",
     "mode": "video",
@@ -1751,5 +1696,57 @@
     "createdAt": "2026-12-22T20:46:39.688Z",
     "updatedAt": "2026-12-22T20:52:25.799Z",
     "lastError": "waiting-vercel-200"
+  },
+  {
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr/",
+    "mode": "photo",
+    "title": "Cierre total en la vía Cuenca-Molleturo por instalación de puente en Ponce Enríquez",
+    "caption": "🚧 Cierre total en la vía Cuenca-Molleturo. Este martes 22 de diciembre, el paso vehicular está suspendido por la instalación de un puente en el sector de San Vicente, en Ponce Enríquez. 🚨 La medida es parte de la emergencia de 60 días decretada por la Prefectura del Azuay para atender la infraestructura y a las familias afectadas por las lluvias. 🌧️ ¿Tienes previsto viajar por esta zona hoy?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "vialidad",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-story.jpg",
+    "id": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T22:31:15.973Z",
+    "updatedAt": "2026-12-22T22:31:15.973Z"
+  },
+  {
+    "slug": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen/",
+    "mode": "photo",
+    "title": "Incendio destruyó tres talleres y una vivienda en el sector Mollobamba de Cuenca",
+    "caption": "🚨 Incendio de gran magnitud destruyó tres talleres y una vivienda en el sector Mollobamba, en la autopista Azogues-Cuenca. La emergencia ocurrió a las 02:04 de este martes 22 de diciembre. 🚒 Bomberos de Cuenca controlaron las llamas y confirmaron que no existen personas heridas. 🏠 Acción Social Municipal coordina la ayuda para los afectados. ¿Conoces las medidas de seguridad para prevenir incendios en talleres?",
+    "tags": [
+      "cuenca",
+      "incendio",
+      "cuerpo de bomberos",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca / Diario El Mercurio · Cuenca / El Mercurio / FM Mundo",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen-story.jpg",
+    "id": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T22:33:15.786Z",
+    "updatedAt": "2026-12-22T22:33:15.786Z"
   }
 ]
