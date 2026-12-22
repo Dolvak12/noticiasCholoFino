@@ -19,10 +19,13 @@ const sponsor: SponsorItem | undefined = sponsorId
   : candidates[0];
 
 const isExternal = sponsor ? sponsor.ctaLink.startsWith('http') : false;
+// El PNG original (197 KB) se usa para las tarjetas; en pantalla mide 56 px.
+const PNG = '/images/sponsors/tecnano-real-logo.png';
+const logoLigero = !sponsor?.logo || sponsor.logo === PNG ? PNG.replace('.png', '-168.webp') : sponsor.logo;
 const isTecNano = sponsor?.id === 'house-tecnano';
 const tecNanoWebUrl = `https://tecnano-solutions.vercel.app/?utm_source=cholofino&utm_medium=banner&utm_campaign=pauta_local&utm_content=${placement}`;
 const tecNanoWaUrl =
-  'https://wa.me/593981638097?text=Hola%20Tec%C3%B1a%C3%B1o%20Solutions%2C%20vi%20su%20anuncio%20en%20Cholofino%20y%20quiero%20automatizar%20mi%20negocio.';
+  'https://wa.me/593979226075?text=Hola%20Tec%C3%B1a%C3%B1o%20Solutions%2C%20vi%20su%20anuncio%20en%20Cholofino%20y%20quiero%20automatizar%20mi%20negocio.';
 ---
 
 {sponsor && placement === 'top' && (
@@ -43,7 +46,7 @@ const tecNanoWaUrl =
         class="flex items-center gap-4 min-w-0 group"
       >
         <img
-          src={sponsor.logo || '/images/sponsors/tecnano-real-logo.png'}
+          src={logoLigero}
           alt={`Logo ${sponsor.name}`}
           width="56"
           height="56"
@@ -99,7 +102,7 @@ const tecNanoWaUrl =
       class="mt-3 flex items-center gap-3 group"
     >
       <img
-        src={sponsor.logo || '/images/sponsors/tecnano-real-logo.png'}
+        src={logoLigero}
         alt={sponsor.name}
         width="44"
         height="44"
