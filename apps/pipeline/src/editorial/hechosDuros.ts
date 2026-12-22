@@ -23,10 +23,19 @@ const HECHO =
 const NO_ES_HECHO =
   /\b(?:simulacro|campana|prevencion|(?:control|tala|medida|operativo)s? preventiv[oa]s?|taller|capacita\w*|estadistic\w*|en lo que va d|balance|cifras de|aniversario|homenaje|indulto|proyecto|ordenanza|plan de|liga ?pro|campeones|campeonato|copa|futbol|clasico|gol(?:es)?|pelicula|obra de teatro|recital|abono|seguro|prevenir|recomendaciones|resumen|natural de|pase del nino|desfile|procesion|rescate (?:cultural|patrimonial|de tradiciones|del patrimonio))\b/i;
 
-/** Mira el titular; el resumen solo sirve para ubicar el lugar. */
+/** "CrónicaCuenca (ScrapeAtlas) [P0_CRIME_EMERGENCY]" → "CrónicaCuenca". */
+export function nombreVisibleFuente(nombre: string): string {
+  return nombre.replace(/\s*\(ScrapeAtlas\)/gi, '').replace(/\s*\[P\d[^\]]*\]/g, '').trim();
+}
+
+/** Titulares de redes que anuncian urgencia sin decir qué pasó: "URGENTE | Cuenca". */
+const SOLO_URGENCIA = /^\W*(?:urgente|ultima hora|alerta|atencion|ahora|de ultimo momento)\b/i;
+
+/** Mira el titular; el resumen ubica el lugar y solo aporta el hecho si el titular es un "urgente" vacío. */
 export function esHechoDuro(titulo: string, resumen = ''): boolean {
   const t = normalizeForMatch(titulo);
-  if (!HECHO.test(t) || NO_ES_HECHO.test(t)) return false;
+  const inicio = SOLO_URGENCIA.test(t) ? normalizeForMatch(resumen.slice(0, 160)) : '';
+  if (!HECHO.test(`${t} ${inicio}`) || NO_ES_HECHO.test(`${t} ${inicio}`)) return false;
   return AUSTRO.test(`${t} ${normalizeForMatch(resumen.slice(0, 400))}`);
 }
 

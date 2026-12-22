@@ -87,7 +87,7 @@ function escenaPrincipal(archetype: IncidentDiagramArchetype, texto: string): Es
     if (/\barbol(es)? (de navidad|navide)/.test(t)) return 'incendio-arbol';
     if (/\b(forestal\w*|bosque\w*|pajonal\w*|paramo|montana|cerro|vegetacion|matorral\w*)\b/.test(t)) return 'incendio-monte';
     if (/\b(vehiculo|auto|carro|camioneta|bus|camion)\b/.test(t)) return 'incendio-auto';
-    if (/\b(casa|vivienda\w*|bodega|local|edificio|edificacion|departamento|hotel|fabrica|mercado|inmueble|taller|estructural)\b/.test(t)) return 'incendio-casa';
+    if (/\b(casas?|viviendas?|bodegas?|local|locales|edificio|edificacion|departamento|hotel|fabrica|mercado|inmuebles?|taller|talleres|estructural)\b/.test(t)) return 'incendio-casa';
     return 'incendio';
   }
   if (archetype === 'road_blockade_landslide' && /\b(desbord|inunda|aluvion|creciente)/.test(t)) return 'agua';

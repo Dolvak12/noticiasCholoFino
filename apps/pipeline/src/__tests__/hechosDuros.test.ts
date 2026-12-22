@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
@@ -7,7 +7,7 @@ import type { NewsSource } from '@cholofino/shared';
 import type { RewrittenArticle } from '../ai/paraphraser.js';
 import type { LLMProvider } from '../ai/provider.js';
 import { asegurarCoherencia } from '../editorial/coherencia.js';
-import { cupoDelDia, esHechoDuro } from '../editorial/hechosDuros.js';
+import { cupoDelDia, esHechoDuro, nombreVisibleFuente } from '../editorial/hechosDuros.js';
 import { isBreakingHighImpactCluster } from '../ingest/enricher.js';
 import { parseHtmlArticleListing, tieneFechaDudosa, type RawNewsItem } from '../ingest/rssIngestor.js';
 import { vigilarSucesos } from '../ingest/vigiaSucesos.js';
@@ -142,5 +142,25 @@ describe('coherencia con lo publicado', () => {
     const falso = { ...choque, publicado: 'Una frase que nunca publicamos en el diario' };
     const r = await asegurarCoherencia(borrador, [previa], llm([{ choques: [falso] }]), async () => null);
     assert.equal(r.publicable, true);
+  });
+});
+
+describe('Señales de redes', () => {
+  it('un "URGENTE" vacío cuenta como hecho duro por lo que dice el texto', () => {
+    assert.equal(esHechoDuro('URGENTE | Cuenca', 'Accidente de tránsito en la autopista Cuenca-Azogues deja heridos.'), true);
+    assert.equal(esHechoDuro('URGENTE | Cuenca', 'Mañana es el desfile del Pase del Niño.'), false);
+    assert.equal(esHechoDuro('Concejo sesiona en Cuenca', 'Un accidente retrasó la sesión.'), false);
+  });
+  it('el lector ve el nombre de la página, no el de la herramienta', () => {
+    assert.equal(nombreVisibleFuente('CrónicaCuenca (ScrapeAtlas) [P0_CRIME_EMERGENCY]'), 'CrónicaCuenca');
+    assert.equal(nombreVisibleFuente('Azuay 24/7 (ScrapeAtlas)'), 'Azuay 24/7');
+    assert.equal(nombreVisibleFuente('Unsión TV Cuenca'), 'Unsión TV Cuenca');
+  });
+  it('una fuente sin fecha comprobada no actualiza notas publicadas', () => {
+    const src = readFileSync(new URL('../run.ts', import.meta.url), 'utf8');
+    for (const llamada of ['dup.matchSlug &&', "postDup.kind !== 'url' &&"]) {
+      const i = src.indexOf(llamada);
+      assert.ok(i > 0 && src.slice(i, i + 260).includes('tieneFechaDudosa(raw'), llamada);
+    }
   });
 });

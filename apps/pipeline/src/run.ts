@@ -78,7 +78,7 @@ import {
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
-import { cupoDelDia, esHechoDuro } from './editorial/hechosDuros.js';
+import { cupoDelDia, esHechoDuro, nombreVisibleFuente } from './editorial/hechosDuros.js';
 import { anotarRetenida } from './editorial/revisionAutomatica.js';
 import {
   isSafeIncidentMapOnlyStory,
@@ -311,7 +311,14 @@ async function main() {
     const scrapeAtlasItems = await discoverScrapeAtlasNews(REPO_ROOT);
     if (scrapeAtlasItems.length > 0) {
       console.log(`[Ingesta] scrapeatlas: ${scrapeAtlasItems.length} ítems`);
-      rawPool.push(...scrapeAtlasItems);
+      // El lector ve la página que informó, no la herramienta con la que se leyó.
+      rawPool.push(
+        ...scrapeAtlasItems.map((it) => ({
+          ...it,
+          sourceName: nombreVisibleFuente(it.sourceName),
+          ...(it.publisherLabel ? { publisherLabel: nombreVisibleFuente(it.publisherLabel) } : {}),
+        }))
+      );
     }
   } catch (err) {
     console.warn('[Ingesta] Radar ScrapeAtlas omitido:', (err as Error).message);
@@ -497,6 +504,8 @@ async function main() {
         !args.dryRun &&
         dup.kind !== 'url' &&
         dup.matchSlug &&
+        // Sin fecha comprobada no se sabe si el dato es nuevo: así se coló una alerta vieja como actualización.
+        !tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) &&
         updatedCount < maxUpdatesPerRun &&
         process.env.DEDUP_APPEND_UPDATES !== 'false'
       ) {
@@ -723,6 +732,7 @@ async function main() {
         if (
           !args.dryRun &&
           postDup.kind !== 'url' &&
+          (!tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) || Boolean(enrichment.extractedPublishedAt)) &&
           updatedCount < maxUpdatesPerRun &&
           process.env.DEDUP_APPEND_UPDATES !== 'false'
         ) {
@@ -1406,7 +1416,9 @@ async function main() {
       if (!isLocalAzuay) nationalPublishedCount++;
     } catch (err) {
       console.error(`[Error procesando "${raw.title}"]:`, (err as Error).message);
-      ultimoMotivo = `Error al redactar (${(err as Error).name})`;
+      // Con el nombre del campo se sabe qué falló sin entrar al servidor.
+      const campos = ((err as { issues?: Array<{ path?: unknown[] }> }).issues || []).map((i) => (i.path || []).join('.')).filter(Boolean);
+      ultimoMotivo = `Error al redactar (${(err as Error).name}${campos.length > 0 ? `: ${[...new Set(campos)].slice(0, 4).join(', ')}` : ''})`;
     }
   }
 
