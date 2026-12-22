@@ -1724,11 +1724,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale-story.jpg",
     "id": "2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-21T18:08:36.606Z",
-    "updatedAt": "2026-12-21T18:37:50.890Z",
-    "lastError": "fb-daily-cap-7/5"
+    "updatedAt": "2026-12-22T02:21:17.401Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-21-bomberos-de-cuenca-no-enviara-personal-al-litoral-prioriza-ponce-enriquez",
