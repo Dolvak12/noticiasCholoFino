@@ -1,23 +1,6 @@
 {
-  "updatedAt": "2026-12-21T18:21:10.881Z",
+  "updatedAt": "2026-12-22T06:00:48.191Z",
   "items": [
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Policía despliega operativos en Cuenca tras la fuga de dos reos del Turi",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/policia-operativos-cuenca-fuga-reos-turi-129135/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/29/6abbad3e959b4.jpeg"
-      },
-      "queuedAt": "2026-12-21T18:21:08.476Z",
-      "localScore": 6
-    },
     {
       "item": {
         "sourceId": "teleamazonas-carcel-turi",
@@ -27,29 +10,45 @@
         "defaultZone": "Cuenca",
         "title": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
         "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/presos-muertos-carcel-turi-cuenca-policia-101496/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
+        "publishedAt": "2026-12-22T05:57:47.741Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/08/29/68b217ae62f3e.jpeg"
       },
-      "queuedAt": "2026-12-21T18:21:08.892Z",
+      "queuedAt": "2026-12-22T06:00:47.297Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "link": "https://www.extra.ec/noticia/ecuador/mineria-ilegal-azuay-bocaminas-ponce-enriquez-161072.html",
-        "publishedAt": "2026-12-21T18:17:50.706Z",
-        "rawSummary": "Minería ilegal en Azuay: hallan 3 bocaminas y material mineral en Camilo Ponce Enríquez",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/08/21/6a889e646a4f2.jpeg"
+        "defaultZone": "Cuenca",
+        "title": "Policía despliega operativos en Cuenca tras la fuga de dos reos del Turi",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/policia-operativos-cuenca-fuga-reos-turi-129135/",
+        "publishedAt": "2026-12-22T05:57:47.740Z",
+        "rawSummary": "Reportajes de 24 Horas",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/29/6abbad3e959b4.jpeg"
       },
-      "queuedAt": "2026-12-21T18:21:10.684Z",
+      "queuedAt": "2026-12-22T06:00:47.496Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Anuncian llegada progresiva de medicamentos a Cuenca, sin detalle de cantidades",
+        "link": "https://www.youtube.com/watch?v=wH7WPEbv8fM&t=0s",
+        "publishedAt": "2026-12-22T01:18:02+00:00",
+        "rawSummary": "El Gobierno Nacional anunció la llegada progresiva de medicamentos adquiridos en India y otros países a Cuenca, a través de la Empresa Pública de Abastecimiento, Infraestructura y Logística en Salud. Este anuncio se produce en medio de denuncias ciudadanas por la falta de fármacos en las casas de salud. La Dirección Provincial de Salud del Azuay reconoció que aún no cuenta con información detallada sobre las cantidades ni los tipos de medicamentos que recibirá la provincia. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] #AZUAY | Anuncian llegada progresiva de medicamentos a Cuenca, sin detalle de cantidades Los medicamentos adquiridos por el Gobierno Nacional en India y otros países llegarían progresivamente a Cuenca, a través de la Empresa Pública de Abastecimiento, Infraestructura y Logística en Salud. El anuncio se da en medio de denuncias ciudadanas por la falta de fármacos en las casas de salud. Sin embargo, la Dirección Provincial de Salud del Azuay reconoció que todavía no cuenta con información detallada sobre las cantidades ni los tipos de medicamentos que recibiría la provincia. 🎙️ Informa @eve_michelle17 #UnsionTV #Salud #Medicamentos #Cuenca #Azuay",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-22T06:00:47.799Z",
       "localScore": 6
     },
     {
@@ -61,12 +60,12 @@
         "defaultZone": "Cuenca",
         "title": "Snai confirma 12 presos muertos en la Penitenciaría de Litoral, en Turi y en Esmeraldas",
         "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/presos-fallecidos-turi-penitenciaria-litoral-105596/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
+        "publishedAt": "2026-12-22T05:57:47.741Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/01/690695cd70c60.jpeg"
       },
-      "queuedAt": "2026-12-21T18:21:08.677Z",
+      "queuedAt": "2026-12-22T06:00:47.211Z",
       "localScore": 4
     },
     {
@@ -78,46 +77,12 @@
         "defaultZone": "Cuenca",
         "title": "Cárcel de Turi: Desmantelan exclusiva mini suite de alias 'Palanqueta', líder de los Lobos",
         "link": "https://www.teleamazonas.com/celda-palanqueta-carcel-turi-lobos/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
+        "publishedAt": "2026-12-22T05:57:47.741Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/68287d5cbd08e.webp"
       },
-      "queuedAt": "2026-12-21T18:21:09.180Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
-        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
-      },
-      "queuedAt": "2026-12-21T18:21:10.093Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
-      },
-      "queuedAt": "2026-12-21T18:21:10.279Z",
+      "queuedAt": "2026-12-22T06:00:47.394Z",
       "localScore": 4
     },
     {
@@ -129,12 +94,46 @@
         "defaultZone": "Cuenca",
         "title": "SNAI niega incidentes en la cárcel de Turi tras reporte de moradores sobre gritos en el centro",
         "link": "https://www.teleamazonas.com/snai-niega-incidentes-carcel-turi-ecuador/",
-        "publishedAt": "2026-12-21T18:17:50.856Z",
+        "publishedAt": "2026-12-22T05:57:47.741Z",
         "rawSummary": "Noticias",
         "publisherLabel": "Teleamazonas · Cárcel de Turi",
         "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/05/17/6828d89a25f56.webp"
       },
-      "queuedAt": "2026-12-21T18:21:10.389Z",
+      "queuedAt": "2026-12-22T06:00:48.010Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Esto se sabe de la fuga de dos presos de la cárcel de Turi tras romper barrotes de una ventana",
+        "link": "https://www.teleamazonas.com/actualidad/noticias/seguridad/fuga-dos-presos-carcel-turi-cuenca-129040/",
+        "publishedAt": "2026-12-22T05:57:47.740Z",
+        "rawSummary": "Seguridad",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2025/11/25/69262f157fd9a.jpeg"
+      },
+      "queuedAt": "2026-12-22T06:00:48.093Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "teleamazonas-carcel-turi",
+        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
+        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
+        "publishedAt": "2026-12-22T05:57:47.740Z",
+        "rawSummary": "Reportajes de 24 Horas",
+        "publisherLabel": "Teleamazonas · Cárcel de Turi",
+        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
+      },
+      "queuedAt": "2026-12-22T06:00:48.190Z",
       "localScore": 4
     },
     {
@@ -146,12 +145,12 @@
         "defaultZone": "Azuay",
         "title": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
         "link": "https://www.extra.ec/noticia/ecuador/nueve-personas-detenidas-operativos-antidrogas-azuay-169737.html",
-        "publishedAt": "2026-12-21T18:17:50.706Z",
+        "publishedAt": "2026-12-22T05:57:47.587Z",
         "rawSummary": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/12/03/6b1193e37c84f.jpeg"
       },
-      "queuedAt": "2026-12-21T18:21:09.293Z",
+      "queuedAt": "2026-12-22T06:00:47.593Z",
       "localScore": 4
     },
     {
@@ -163,29 +162,12 @@
         "defaultZone": "Azuay",
         "title": "Baldor Bermeo y su red de empresas: ¿Quién es el exalcalde de Camilo Ponce Enríquez capturado?",
         "link": "https://www.extra.ec/noticia/justicia/elias-bermeo-red-empresas-exalcalde-camilo-ponce-enriquez-capturado-159224.html",
-        "publishedAt": "2026-12-21T18:17:50.706Z",
+        "publishedAt": "2026-12-22T05:57:47.587Z",
         "rawSummary": "Baldor Bermeo y su red de empresas: ¿Quién es el exalcalde de Camilo Ponce Enríquez capturado?",
         "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
         "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2026/07/28/6a68e42f15474.webp"
       },
-      "queuedAt": "2026-12-21T18:21:09.479Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "extra-ponce-enriquez",
-        "sourceName": "Diario Extra · Camilo Ponce Enríquez",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "link": "https://www.extra.ec/noticia/provincias/inseguridad-camilo-ponce-enriquez-el-curioso-castigo-para-un-presunto-ladron-135697.html",
-        "publishedAt": "2026-12-21T18:17:50.706Z",
-        "rawSummary": "Inseguridad Camilo Ponce Enríquez: El curioso castigo para un presunto ladrón",
-        "publisherLabel": "Diario Extra · Camilo Ponce Enríquez",
-        "imageUrl": "https://imagenes.extra.ec/files/image_414_276/uploads/2025/08/29/68b1e0604b8ed.png"
-      },
-      "queuedAt": "2026-12-21T18:21:10.879Z",
+      "queuedAt": "2026-12-22T06:00:47.676Z",
       "localScore": 4
     },
     {
@@ -197,12 +179,28 @@
         "defaultZone": "Cuenca",
         "title": "SNAI traslada a 160 presos, presuntos integrantes de Los Lobos, desde la cárcel de El Inca a Turi",
         "link": "https://www.primicias.ec/seguridad/snai-traslada-grupo-presos-integrantes-lobos-carcel-inca-mes-138705/",
-        "publishedAt": "2026-12-21T18:17:46.125Z",
+        "publishedAt": "2026-12-22T05:57:43.029Z",
         "rawSummary": "Seguridad",
         "publisherLabel": "Primicias · Cárcel de Turi",
         "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/04/6b13516c25d94.jpeg"
       },
-      "queuedAt": "2026-12-21T18:21:09.881Z",
+      "queuedAt": "2026-12-22T06:00:47.896Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "64 drones iluminan el cielo de Cuenca junto al árbol navideño de 35.5 metros",
+        "link": "https://www.youtube.com/watch?v=6I7MFHMhGVE&t=0s",
+        "publishedAt": "2026-12-22T03:52:15+00:00",
+        "rawSummary": "Este lunes 21 de diciembre de 2026, un espectáculo aéreo con 64 drones iluminó el cielo de Cuenca junto al árbol navideño de 35.5 metros de altura. La presentación, que combinó identidad local y tecnología, proyectó figuras como ángeles, las cúpulas de la Catedral y un colibrí, además de mensajes como 'Feliz Navidad' y 'Cuenca', ante decenas de familias reunidas. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] ✨ Este lunes 21 de diciembre de 2026, 64 drones iluminaron el cielo de Cuenca en un espectáculo aéreo junto al árbol navideño de 35.5 metros de altura. La presentación combinó identidad local y tecnología ante decenas de familias reunidas en la ciudad. 👨‍👩‍👧‍👦 Los equipos proyectaron figuras como ángeles, las cúpulas de la Catedral y un colibrí. También se pudieron observar mensajes como “Feliz Navidad”, “Cuenca”. 📻 Escucha W Radio 90.1 FM en Cuenca y sigue nuestra cobertura en redes sociales. #Cuenca #Azuay #WRadio #Navidad #Drones",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-22T06:00:47.976Z",
       "localScore": 4
     }
   ]
