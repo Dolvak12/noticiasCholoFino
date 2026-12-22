@@ -227,7 +227,7 @@ export function resolveEditorialVisualGenre(input: {
   const cat = normalizeText(input.category);
 
   const isInkWatercolorTopic =
-    /\b(justicia|tribunal|juzgado|corte|constitucion\w*|abogad\w*|arbitraje|olimpiada\w*|ley\s+organica|ordenanza|concejo|asamblea|biblioteca|libro\w*|lectura|universidad|colegio|escuela|beca\w*|educaci\w*|academia|literatura|investigaci\w*|explicador|analisis|editorial|cronica\s+historica|patrimonio\s+documental|derechos\s+humanos|legislativ\w*|defensoria|contraloria)\b/.test(
+    /\b(justicia|tribunal|juzgado|corte|constitucion\w*|abogad\w*|arbitraje|olimpiada\w*|ley\s+organica|ordenanza|concejo|asamblea|biblioteca|libro\w*|lectura|universidad|colegio|escuela|beca\w*|educaci\w*|academia|literatura|investigaci\w*|explicador|analisis|editorial|cronica\s+historica|patrimonio\s+documental|derechos\s+humanos|legislativ\w*|defensoria|contraloria|salud|medic[oa]s?|medicamento\w*|digestiv\w*|gastro\w*|nutricion\w*|alimentacion|enfermedad\w*|vacuna\w*|sintoma\w*|ansiedad|psicolog\w*|consultas?\s+(?:medicas?|por))\b/.test(
       norm
     );
 
