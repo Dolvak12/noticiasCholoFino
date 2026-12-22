@@ -37,6 +37,8 @@ mapLon: -79.0079
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v-map.webp
 youtubeVideoId: cHVykPqOqXs
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-9b-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122115592785564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v.mp3
 tags:
   - azuay

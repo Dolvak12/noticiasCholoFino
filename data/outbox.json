@@ -1698,11 +1698,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v-story.jpg",
     "id": "2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-22T15:44:18.788Z",
-    "updatedAt": "2026-12-22T15:49:27.072Z",
-    "lastError": "cooldown-local-26.8m"
+    "updatedAt": "2026-12-22T16:01:02.699Z",
+    "dispatchedAt": "2026-12-22T16:01:00.665Z",
+    "postId": "1540779625777323_122115592785564475",
+    "commentId": "122115592785564475_3274114822793320"
   },
   {
     "slug": "2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a",
