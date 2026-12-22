@@ -33,6 +33,8 @@ factBox:
     value: 1.200 dólares
 citizenImpact: La comunidad educativa de Cuenca y Azuay celebra la culminación de este espacio cultural que fomenta las tradiciones navideñas y el talento artístico en la infancia y juventud.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115583023564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca.mp3
 tags:
   - cuenca
