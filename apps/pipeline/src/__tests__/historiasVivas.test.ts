@@ -33,14 +33,24 @@ describe('Noticias vivas', () => {
   });
 
   it('detecta notas inexistentes, repetidas y aprobaciones sin responsable', () => {
-    assert.match(revisarHistorias(historia({ notas: ['nota-a', 'no-existe'] }), [A, B]).join(), /no existe la nota/);
-    assert.match(revisarHistorias(historia({ aprobadaPor: undefined }), [A, B]).join(), /falta quién la aprobó/);
+    assert.match(revisarHistorias(historia({ notas: ['nota-a', 'no-existe'] }), [A, B]).errores.join(), /no existe la nota/);
+    assert.match(revisarHistorias(historia({ aprobadaPor: undefined }), [A, B]).errores.join(), /falta quién la aprobó/);
     const dos = { historias: [historia({}).historias[0], { ...historia({}).historias[0], id: 'prueba-2' }] };
-    assert.match(revisarHistorias(dos, [A, B]).join(), /ya está en/);
+    assert.match(revisarHistorias(dos, [A, B]).errores.join(), /ya está en/);
+  });
+
+  it('una entrada mal escrita se descarta sola y una propuesta incompleta solo avisa', () => {
+    const buena = historia({}).historias[0]!;
+    const mixta = { historias: [buena, { id: 'X' }] };
+    assert.equal(armarHistorias(mixta, [A, B]).length, 1);
+    assert.match(revisarHistorias(mixta, [A, B]).errores.join(), /historia 2/);
+    const r = revisarHistorias(historia({ estado: 'propuesta', notas: ['nota-a', 'no-existe'] }), [A, B]);
+    assert.deepEqual(r.errores, []);
+    assert.match(r.avisos.join(), /no existe la nota/);
   });
 
   it('las historias del sitio apuntan a notas reales', () => {
-    assert.deepEqual(revisarHistorias(CONFIG, leerNotas()), []);
+    assert.deepEqual(revisarHistorias(CONFIG, leerNotas()).errores, []);
   });
 
   it('no propone unir cierres en kilómetros distintos', () => {

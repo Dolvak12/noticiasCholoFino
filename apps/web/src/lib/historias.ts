@@ -4,7 +4,7 @@ import config from '../content/historias.json';
 export type Historia = HistoriaArmada<ArticleFrontmatter>;
 
 /** Para revisar en local cómo quedarían las propuestas: MOSTRAR_PROPUESTAS=1 npm run dev */
-const incluirPropuestas = process.env.MOSTRAR_PROPUESTAS === '1';
+const incluirPropuestas = import.meta.env.DEV && process.env.MOSTRAR_PROPUESTAS === '1';
 
 export function historiasPublicadas(articulos: ArticleFrontmatter[]): Historia[] {
   return armarHistorias(config, articulos, { incluirPropuestas });

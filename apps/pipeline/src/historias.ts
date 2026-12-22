@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { ArticleFrontmatterSchema, HistoriasConfigSchema, type ArticleFrontmatter } from '@cholofino/shared';
+import { ArticleFrontmatterSchema, formatDateEc, HistoriasConfigSchema, type ArticleFrontmatter } from '@cholofino/shared';
 import { proponerHistorias } from './editorial/proponerHistorias.js';
 
 /**
@@ -31,7 +31,7 @@ function main() {
   console.log(`${propuestas.length} propuestas por revisar. Ninguna se publica sola.\n`);
   for (const p of propuestas) {
     console.log(`${p.sensible ? '⚠ SENSIBLE · ' : ''}parecido ${p.parecido.toFixed(2)} · ${p.fuentes.length} fuente(s)`);
-    for (const n of p.notas) console.log(`  ${usadas.has(n.slug) ? '✓' : ' '} ${n.publishedAt.slice(0, 10)}  ${n.title}\n      ${n.slug}`);
+    for (const n of p.notas) console.log(`  ${usadas.has(n.slug) ? '✓' : ' '} ${formatDateEc(n.publishedAt)}  ${n.title}\n      ${n.slug}`);
     console.log('');
   }
 }

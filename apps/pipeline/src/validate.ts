@@ -79,7 +79,9 @@ function main() {
 
   try {
     const historias = JSON.parse(readFileSync(resolve(REPO_ROOT, 'apps/web/src/content/historias.json'), 'utf-8'));
-    for (const p of revisarHistorias(historias, articulos)) errors.push(`historias.json: ${p}`);
+    const { errores, avisos } = revisarHistorias(historias, articulos);
+    for (const p of errores) errors.push(`historias.json: ${p}`);
+    for (const a of avisos) console.warn(`⚠️ historias.json: ${a}`);
   } catch (err) {
     errors.push(`historias.json: ${(err as Error).message}`);
   }

@@ -43,13 +43,27 @@ export interface HistoriaArmada<T extends NotaDeHistoria> extends Omit<HistoriaC
 
 const cuando = (n: NotaDeHistoria) => new Date(n.publishedAt).getTime();
 
+/** Lee la lista entrada por entrada: una historia mal escrita no debe tumbar las demás ni el sitio. */
+function leerHistorias(config: unknown): { historias: HistoriaConfig[]; problemas: string[] } {
+  const lista = z.object({ historias: z.array(z.unknown()) }).safeParse(config);
+  if (!lista.success) return { historias: [], problemas: ['falta la lista "historias"'] };
+  const historias: HistoriaConfig[] = [];
+  const problemas: string[] = [];
+  lista.data.historias.forEach((h, i) => {
+    const leida = HistoriaSchema.safeParse(h);
+    if (leida.success) historias.push(leida.data);
+    else for (const e of leida.error.issues) problemas.push(`historia ${i + 1}, ${e.path.join('.') || 'entrada'}: ${e.message}`);
+  });
+  return { historias, problemas };
+}
+
 /** Une la configuración aprobada con las notas publicadas. Una nota que ya no existe se omite. */
 export function armarHistorias<T extends NotaDeHistoria>(
   config: unknown,
   articulos: T[],
   opciones: { incluirPropuestas?: boolean } = {}
 ): HistoriaArmada<T>[] {
-  const { historias } = HistoriasConfigSchema.parse(config);
+  const { historias } = leerHistorias(config);
   const porSlug = new Map(articulos.map((a) => [a.slug, a]));
   return historias
     .filter((h) => (h.estado === 'aprobada' && h.aprobadaPor) || opciones.incluirPropuestas)
@@ -64,24 +78,26 @@ export function armarHistorias<T extends NotaDeHistoria>(
     .sort((a, b) => cuando(b.ultima) - cuando(a.ultima));
 }
 
-/** Revisa la configuración antes de publicar. Devuelve los problemas en lenguaje claro. */
-export function revisarHistorias(config: unknown, articulos: NotaDeHistoria[]): string[] {
-  const leido = HistoriasConfigSchema.safeParse(config);
-  if (!leido.success) return leido.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+/**
+ * Revisa la configuración antes de publicar, en lenguaje claro.
+ * `errores` detiene la publicación. `avisos` no: una propuesta sin aprobar no sale en el sitio.
+ */
+export function revisarHistorias(config: unknown, articulos: NotaDeHistoria[]): { errores: string[]; avisos: string[] } {
+  const { historias, problemas } = leerHistorias(config);
+  const avisos: string[] = [];
   const porSlug = new Map(articulos.map((a) => [a.slug, a]));
-  const problemas: string[] = [];
   const ids = new Set<string>();
   const dueno = new Map<string, string>();
-  for (const h of leido.data.historias) {
+  for (const h of historias) {
     if (ids.has(h.id)) problemas.push(`historia repetida "${h.id}"`);
     ids.add(h.id);
     if (h.estado === 'aprobada' && !h.aprobadaPor) problemas.push(`${h.id}: falta quién la aprobó`);
     for (const slug of h.notas) {
       const nota = porSlug.get(slug);
-      if (!nota) problemas.push(`${h.id}: no existe la nota "${slug}"`);
+      if (!nota) (h.estado === 'aprobada' ? problemas : avisos).push(`${h.id}: no existe la nota "${slug}"`);
       if (dueno.has(slug)) problemas.push(`${h.id}: la nota "${slug}" ya está en "${dueno.get(slug)}"`);
       dueno.set(slug, h.id);
     }
   }
-  return problemas;
+  return { errores: problemas, avisos };
 }
