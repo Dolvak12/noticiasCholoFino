@@ -9,7 +9,7 @@ import type { LLMProvider } from '../ai/provider.js';
 import { asegurarCoherencia } from '../editorial/coherencia.js';
 import { cupoDelDia, esHechoDuro } from '../editorial/hechosDuros.js';
 import { isBreakingHighImpactCluster } from '../ingest/enricher.js';
-import { parseHtmlArticleListing, type RawNewsItem } from '../ingest/rssIngestor.js';
+import { parseHtmlArticleListing, tieneFechaDudosa, type RawNewsItem } from '../ingest/rssIngestor.js';
 import { vigilarSucesos } from '../ingest/vigiaSucesos.js';
 
 describe('hechos duros', () => {
@@ -88,7 +88,12 @@ describe('hechos duros', () => {
     const fuente = { id: 'p', name: 'P', url: 'https://p.ec/', sourceType: 'verified-media', defaultCategory: 'actualidad', defaultZone: 'Azuay', allowedHosts: ['p.ec'], maxItemsPerFetch: 5 } as unknown as NewsSource;
     const html = `<article><h2><a href="https://p.ec/sucesos/bus-azogues/">Dos muertos deja accidente de bus en Azogues</a></h2></article>
       <article><time datetime="2026-12-21T10:00:00Z"></time><h2><a href="https://p.ec/sucesos/choque-azogues/">Choque en Azogues deja tres personas heridas</a></h2></article>`;
-    assert.deepEqual(parseHtmlArticleListing(html, 'https://p.ec/', fuente).map((n) => Boolean(n.fechaSupuesta)), [true, false]);
+    assert.deepEqual(parseHtmlArticleListing(html, 'https://p.ec/', fuente).map((n) => n.fechaSupuesta), [true, false]);
+    const enCola = (extra: Partial<RawNewsItem>) => ({ sourceId: 'teleamazonas-carcel-turi', link: 'https://t.ec/presos-turi-1/', ...extra }) as RawNewsItem;
+    const listados = new Set(['teleamazonas-carcel-turi']);
+    assert.equal(tieneFechaDudosa(enCola({}), listados), true);
+    assert.equal(tieneFechaDudosa(enCola({ fechaSupuesta: false }), listados), false);
+    assert.equal(tieneFechaDudosa(enCola({ sourceId: 'wradio-cuenca' }), listados), false);
   });
 });
 

@@ -114,6 +114,15 @@ function extractArticleDateFromHtml(blockHtml: string, articleUrl: string): stri
 }
 
 /**
+ * Listados sin fecha, o guardados en cola antes de que existiera la marca: su hora es la de lectura.
+ * Así llegaron a la cola, con fecha de hoy, noticias de otros meses sobre la cárcel de Turi.
+ */
+export function tieneFechaDudosa(item: RawNewsItem, listados: ReadonlySet<string>): boolean {
+  if (item.fechaSupuesta !== undefined) return item.fechaSupuesta;
+  return listados.has(item.sourceId) && !/\/20\d{2}\/(?:0[1-9]|1[0-2])\/\d{2}\//.test(item.link);
+}
+
+/**
  * Extrae titulares y enlaces de portales de noticias desde listados HTML (etiquetas/secciones)
  * respetando allowedHosts, deduplicación por URL y filtros regionales de la fuente.
  */
@@ -180,7 +189,7 @@ export function parseHtmlArticleListing(
       title,
       link: parsed.href,
       publishedAt: fecha ?? new Date().toISOString(),
-      ...(fecha ? {} : { fechaSupuesta: true }),
+      fechaSupuesta: !fecha,
       rawSummary: summaryText || title,
       publisherLabel: source.name,
       ...(imageUrl ? { imageUrl } : {}),

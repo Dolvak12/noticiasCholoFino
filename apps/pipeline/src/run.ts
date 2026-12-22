@@ -17,7 +17,7 @@ import {
   type ArticleFrontmatter,
 } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from './config/sources.js';
-import { ingestSource, type RawNewsItem } from './ingest/rssIngestor.js';
+import { ingestSource, tieneFechaDudosa, type RawNewsItem } from './ingest/rssIngestor.js';
 import {
   clusterRawItems,
   computeClusterPriorityScore,
@@ -116,6 +116,7 @@ import { publishToTelegramChannel } from './publish/telegramPublisher.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
+const LISTADOS_SIN_FECHA = new Set(OFFICIAL_SOURCES.filter((f) => f.type === 'html-list').map((f) => f.id));
 dotenv.config({ path: resolve(REPO_ROOT, '.env') });
 dotenv.config();
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
@@ -326,6 +327,7 @@ async function main() {
   const clusters = clusterRawItems(mergedPool);
   // Los hechos duros recientes se atienden primero: la corrida solo publica un par de notas.
   const esDuroReciente = (c: (typeof clusters)[number]) =>
+    !tieneFechaDudosa(c.primary, LISTADOS_SIN_FECHA) &&
     esHechoDuro(c.primary.title, c.primary.rawSummary) &&
     Date.now() - Date.parse(c.primary.publishedAt) < 12 * 3600_000;
   clusters.sort((a, b) => Number(esDuroReciente(b)) - Number(esDuroReciente(a)));
@@ -494,6 +496,8 @@ async function main() {
 
     if (limitReachedForRun || dailyCapReachedForRun) {
       markYoutubeConsumed();
+      // Sin fecha comprobada no ocupa un lugar en la cola: su fuente se vuelve a leer en cada corrida.
+      if (tieneFechaDudosa(raw, LISTADOS_SIN_FECHA)) continue;
       deferredQueue.push({
         item: raw,
         queuedAt: new Date().toISOString(),
@@ -536,7 +540,7 @@ async function main() {
         }
       }
 
-      if (raw.fechaSupuesta && !enrichment.extractedPublishedAt) {
+      if (tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) && !enrichment.extractedPublishedAt) {
         markYoutubeConsumed();
         console.log(`[Filtro Vigencia] Omitida: no se pudo comprobar la fecha de "${raw.title}"`);
         continue;
