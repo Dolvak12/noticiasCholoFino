@@ -33,6 +33,8 @@ factBox:
 citizenImpact: Si te movilizas en moto por Cuenca, recuerda portar siempre licencia, matrícula y casco homologado, ya que los controles viales y revisiones a dos ocupantes se encuentran activos en las calles.
 youtubeVideoId: lUeqvoPSfIg
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122115567741564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-operativos-de-control-a-dos-ocupantes-en-moto-arrancan-en-cuenca-segun-emov.mp3
 tags:
   - cuenca
