@@ -1,22 +1,45 @@
 {
-  "updatedAt": "2026-12-22T16:00:26.379Z",
+  "updatedAt": "2026-12-22T16:51:11.698Z",
+  "hechosDuros": [
+    {
+      "hora": "2026-12-22T16:50:43.285Z",
+      "titulo": "Incendio destruyó tres talleres y un inmueble en el sector de Mollobamba, en Cuenca",
+      "fuente": "W Radio Cuenca (API)",
+      "resultado": "Error al redactar (ZodError)"
+    }
+  ],
   "items": [
     {
       "item": {
-        "sourceId": "primicias-carcel-turi",
-        "sourceName": "Primicias · Cárcel de Turi",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "198 presos de la cárcel de El Inca de Quito son trasladados a Turi, en Azuay, confirma el SNAI",
-        "link": "https://www.primicias.ec/seguridad/traslado-presos-carcel-inca-quito-turi-cuenca-azuay-27mayo-snai-123885/",
-        "publishedAt": "2026-12-22T15:53:40.691Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Seguridad",
-        "publisherLabel": "Primicias · Cárcel de Turi",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/05/27/6a176ee616ae0.jpeg"
+        "title": "Dos incendios simultáneos en Cuenca dejan pérdidas materiales y tres personas afectadas",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/dos-incendios-simultaneos-cuenca-martes/",
+        "publishedAt": "2026-12-22T16:19:22.000Z",
+        "rawSummary": "Dos incendios estructurales simultáneos afectaron dos inmuebles en Cuenca la madrugada de este martes, 22 de diciembre de 2026. Se registraron personas afectadas y daños materiales. Uno de ellos se registró en la parroquia Ricaurte, en el sector de la Unidad Educativa Sudamericano. En este punto, se presentó un incendio en una vivienda que consumió... La entrada Dos incendios simultáneos en Cuenca dejan pérdidas materiales y tres personas afectadas se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/gaopal-incendio.jpg"
       },
-      "queuedAt": "2026-12-22T16:00:25.282Z",
+      "queuedAt": "2026-12-22T16:50:54.811Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El hombre récord deja Deportivo Cuenca, jugó 343 partidos",
+        "link": "https://elnuevotiempo.com/el-hombre-record-deja-deportivo-cuenca-jugo-343-partidos/",
+        "publishedAt": "2026-12-22T15:53:46.000Z",
+        "rawSummary": "Andrés ‘Pollo’ López llegó al club Deportivo Cuenca con apenas 13 años, procedente de su natal Gualaceo. Su debut en […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-22T16:51:11.695Z",
       "localScore": 6
     },
     {
@@ -32,25 +55,40 @@
         "rawSummary": "Ciudadanos alertan sobre el grave deterioro de los juegos infantiles en el parque San Marino, ubicado en el sector Jardines del Machángara. Las estructuras presentan tubos metálicos expuestos e inestabilidad, lo que pone en riesgo de accidentes a los niños. El espacio fue inaugurado en noviembre de 2019 y los vecinos solicitan a la EMA una intervención urgente para su mantenimiento. Lugares: parque San Marino, calle Londres, Jardines del Machángara, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Juegos infantiles rotos, tubos metálicos que sobresalen y estructuras inestables. [00:06] Estas son las condiciones que denuncian los ciudadanos en el parque San Marino, ubicado en la calle Londres en el sector de Jardines del Machángara, al norte de Cuenca. [00:15] La preocupación radica en que los niños, mientras juegan, podrían sufrir golpes, caídas, raspaduras e incluso cortes debido a los tubos metálicos expuestos. [00:40] Recordemos que este parque fue inaugurado en noviembre de 2019, con una inversión municipal de más de 435,000 dólares. [00:49] A 7 años de su inauguración, los juegos infantiles requieren trabajos de mantenimiento y reparación. [00:55] Es importante que los niños cuenten con espacios de recreación y buenas condiciones donde puedan jugar y divertirse con seguridad. [01:02] Ante esta situación, los ciudadanos solicitan a la EMA una intervención oportuna antes de que se produzca un accidente.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:00:23.886Z",
+      "queuedAt": "2026-12-22T16:51:04.303Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "teleamazonas-carcel-turi",
-        "sourceName": "Teleamazonas · Cárcel de Turi",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Dos privados de libertad se fugan de la cárcel de Turi con una sábana",
-        "link": "https://www.teleamazonas.com/actualidad/reportajes-24horas/privados-libertad-fugan-carcel-turi-sabana-129036/",
-        "publishedAt": "2026-12-22T15:53:48.181Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Reportajes de 24 Horas",
-        "publisherLabel": "Teleamazonas · Cárcel de Turi",
-        "imageUrl": "https://imagenes.teleamazonas.com/files/image_270_150/uploads/2026/09/28/6aba845eedab8.jpeg"
+        "title": "Municipio de Santa Isabel solicita catastro hídrico para consulta antiminera",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/22/municipio-santa-isabel-solicita-catastro-hidrico-consulta-popular/",
+        "publishedAt": "2026-12-22T16:40:22.000Z",
+        "rawSummary": "La Municipalidad de Santa Isabel solicitó al Ministerio del Ambiente y Agua la entrega de un catastro de las fuentes hídricas del cantón, con el propósito de avanzar en el proceso de consulta popular que busca prohibir la minería metálica en esta jurisdicción. La alcaldesa de Santa Isabel, Anabel Lalvay, informó este martes 22 de... La entrada Municipio de Santa Isabel solicita catastro hídrico para consulta antiminera se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-22T16:00:26.379Z",
+      "queuedAt": "2026-12-22T16:51:09.383Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "metro-ecuador",
+        "sourceName": "Metro Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "EMOV EP en Cuenca: estos servicios no atenderán en Navidad y así funcionarán el 24 y 26 de diciembre",
+        "link": "https://www.metroecuador.com.ec/noticias/2026/12/22/emov-ep-en-cuenca-estos-servicios-no-atenderan-en-navidad-y-asi-funcionaran-el-24-y-26-de-diciembre/",
+        "publishedAt": "2026-12-22T16:03:08.000Z",
+        "rawSummary": "Consulta los horarios de la EMOV en Cuenca por Navidad 2026: revisión vehicular, matriculación, retención vehicular y SERT para el 24, 25 y 26 de diciembre",
+        "publisherLabel": "Metro Ecuador",
+        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/ZDR3JAHE45GNLPD6CT6GK6KKNE.png?auth=3be000ce6a295e213ad4a743b650905d1a8c406b5cd311b7a1e4ffd5616e28cf&smart=true&width=1200&height=675"
+      },
+      "queuedAt": "2026-12-22T16:50:46.095Z",
       "localScore": 4
     },
     {
@@ -66,98 +104,24 @@
         "rawSummary": "Organizada por Jorge Narváez, la tradicional carrera de viudas se lleva a cabo en Cuenca como parte de las celebraciones de fin de año, reuniendo a la comunidad en un evento familiar. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Tema: Las viudas se toman Cuenca con una divertida carrera Jorge Narváez Organizador de Viudas Run 2026 #CarreraDeViudas #FinDeAño #2026 #FinDeAñoCuenca #EnFamiliaUnsion Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:00:24.582Z",
+      "queuedAt": "2026-12-22T16:51:04.986Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "primicias-canar",
-        "sourceName": "Primicias · Cañar",
+        "sourceId": "lavoz-tomebamba-yt-yt",
+        "sourceName": "La Voz del Tomebamba (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Celec reactiva la construcción de hidroeléctrica San Antonio, en Cañar, con un presupuesto de USD 19 millones",
-        "link": "https://www.primicias.ec/economia/celec-proceso-contratacion-central-hidroelectrica-sanantonio-mazar-dudas-canar-137475/",
-        "publishedAt": "2026-12-22T15:53:45.143Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Economía",
-        "publisherLabel": "Primicias · Cañar",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/18/6afe151e35ccc.jpeg"
+        "defaultZone": "Cuenca",
+        "title": "Concurso: ¿cómo celebrar la fiesta de Navidad? La mejor respuesta se gana un microondas.",
+        "link": "https://www.youtube.com/watch?v=tp-K7YfoNYQ",
+        "publishedAt": "2026-12-22T13:50:16+00:00",
+        "rawSummary": "Concurso: ¿cómo celebrar la fiesta de Navidad? La mejor respuesta se gana un microondas. Cobertura adicional verificada (puente ante bloqueo de audio en YouTube): - Ecuavisa: Un incendio consumió un inmueble y tres talleres en ... — Ecuador Un incendio consumió un inmueble y tres talleres en Mollobamba, Cuenca Según informó el ECU 911, el fuego afectó a un inmueble de estructura metálica y madera, además de un galpón donde funcionaban un taller de aceites, una carpintería y un taller de a (https://www.ecuavisa.com/ecuador/incendio-consumio-inmueble-tres-talleres-mollobamba-cuenca-20261222-0010.html) - Diario El Mercurio (Cuenca): Cuenca, entre la incertidumbre y el desprestigio, según ... — El proceso contra Cristian Zamora pone a prueba la imagen institucional de Cuenca y la confianza en sus autoridades. (https://elmercurio.com.ec/cuenca/2026/12/22/imagen-cuenca-exautoridades-zamora/)",
+        "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:00:20.607Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-canar",
-        "sourceName": "Primicias · Cañar",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Jefe de Bomberos de Cañar cumple prisión preventiva, Fiscalía detalla las acusaciones en su contra",
-        "link": "https://www.primicias.ec/sucesos/prision-jefe-bomberos-canar-peculado-contratos-irregulares-informe-contraloria-138925/",
-        "publishedAt": "2026-12-22T15:53:45.142Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cañar",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/12/08/6b188df159a7b.jpeg"
-      },
-      "queuedAt": "2026-12-22T16:00:21.084Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-canar",
-        "sourceName": "Primicias · Cañar",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Fiscalía allana el Cuerpo de Bomberos de Cañar y detiene a dos personas por presunto peculado de USD 300.000",
-        "link": "https://www.primicias.ec/sucesos/bomberos-canar-peculado-allanamientos-detenidos-fiscalia-300-000-138823/",
-        "publishedAt": "2026-12-22T15:53:45.142Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Cañar",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/files/fp/uploads/2026/12/07/6b16f95a71d51.r_d.431-257-6358.jpeg"
-      },
-      "queuedAt": "2026-12-22T16:00:21.408Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-azogues",
-        "sourceName": "Primicias · Azogues",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Cuatro detenidos por presunto tráfico ilícito de migrantes en Ecuador, cobraban hasta USD 20.000 por persona",
-        "link": "https://www.primicias.ec/sucesos/detenidos-cuenca-azogues-trafico-migrantes-agencia-viajes-estados-unidos-136606/",
-        "publishedAt": "2026-12-22T15:53:43.683Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Azogues",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/11/06/6aee45bcf3459.png"
-      },
-      "queuedAt": "2026-12-22T16:00:21.913Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "primicias-azogues",
-        "sourceName": "Primicias · Azogues",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "Desaparición de José Luis Barrera desata protesta en night club de Azogues donde habría sido visto por última vez",
-        "link": "https://www.primicias.ec/sucesos/desaparicion-jose-luis-barrera-night-club-azogues-protesta-canar-135891/",
-        "publishedAt": "2026-12-22T15:53:43.683Z",
-        "fechaSupuesta": true,
-        "rawSummary": "Sucesos",
-        "publisherLabel": "Primicias · Azogues",
-        "imageUrl": "https://imagenes.primicias.ec/files/webp_550_308/uploads/2026/10/28/6ae219406f8e9.jpeg"
-      },
-      "queuedAt": "2026-12-22T16:00:22.474Z",
-      "localScore": 2
+      "queuedAt": "2026-12-22T16:50:46.884Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -172,7 +136,7 @@
         "rawSummary": "La Asamblea Nacional aprobó, con 84 votos a favor, 61 en contra y dos abstenciones, una reforma al Código Orgánico Monetario y Financiero que incorpora cambios en el cobro de intereses, las gestiones de cobranza, la protección frente a fraudes electrónicos y el acceso al crédito. La propuesta busca fortalecer los derechos de los usuarios del sistema financiero ecuatoriano. La aprobación se realizó el lunes 21 de diciembre de 2026, durante el segundo y definitivo debate legislativo. El proyecto contempla 31 modificaciones que buscan corregir vacíos regulatorios y establecer mayores controles sobre las prácticas de bancos, cooperativas y otras entidades financieras. Uno de los principales cambios es la prohibición del anatocismo, práctica que consiste en cobrar intereses sobre intereses. Con la reforma, los intereses por mora deberán calcularse exclusivamente sobre el capital de las cuotas vencidas e impagas, sin incluir valores que todavía no han cumplido su plazo de pago. Además, las entidades que incumplan estas disposiciones podrán recibir sanciones y deberán restituir los valores cobrados indebidamente. Límites a las cobranzas y protección de los deudores Otro aspecto importante está relacionado con las gestiones de cobranza extrajudicial. La reforma establece que los bancos y cooperativas no podrán trasladar a sus clientes los costos ordinarios de recuperación de cartera. También se prohíbe realizar llamadas o gestiones de cobro a familiares, empleadores y otras personas que no formen parte de la obligación crediticia. Las instituciones tampoco podrán revelar a terceros información sobre las deudas o la situación de mora de sus clientes. La normativa busca evitar prácticas de hostigamiento, intimidación o presión indebida contra quienes mantienen obligaciones pendientes. En cuanto a las tarjetas de crédito, se incorporan disposiciones para regular el pago mínimo y evitar que los mecanismos de cobro agraven el endeudamiento de los usuarios. Mayor transparencia en los créditos Las instituciones financieras deberán informar de manera clara y desglosada sobre los costos de cada operación crediticia. Esto incluye intereses, comisiones, seguros y el costo total anual del financiamiento. Los clientes también deberán recibir información actualizada sobre el capital pendiente, los intereses y las condiciones de sus préstamos, especialmente cuando existan tasas variables o reajustables. En materia de fraudes electrónicos, la reforma fortalece los mecanismos de protección. Las entidades financieras deberán demostrar que el usuario autorizó las operaciones cuestionadas y atender los reclamos correspondientes dentro de los plazos establecidos. Asimismo, se fortalece la figura del defensor del cliente y las atribuciones de la Superintendencia de Bancos para aplicar sanciones ante incumplimientos. Inclusión financiera y pagos digitales La reforma también plantea facilitar el acceso al crédito formal para personas que no cuentan con historial financiero o que han tenido dificultades para acceder a préstamos debido a antecedentes de mora. Para ello, la Junta de Política y Regulación Financiera tendrá un plazo de 180 días para establecer un régimen especial de tasas de interés destinado a promover la inclusión financiera. Otro componente contempla la implementación de plataformas de pagos electrónicos en tiempo real, bajo responsabilidad del Banco Central del Ecuador, con un plazo de hasta dos años para desarrollar esta infraestructura. El proyecto también incorpora disposiciones relacionadas con monedas estables digitales denominadas en dólares, sujetas a condiciones de respaldo, regulación y control. ¿Qué falta para que entre en vigencia? Pese a la aprobación legislativa, la reforma todavía debe pasar al Ejecutivo. El presidente Daniel Noboa tendrá que pronunciarse mediante sanción u objeción dentro del procedimiento constitucional. De esta manera, los cambios aprobados aún no deben considerarse vigentes. Su aplicación dependerá del trámite correspondiente y de las disposiciones reglamentarias que se establezcan. La reforma abre un nuevo escenario para los usuarios del sistema financiero, especialmente quienes mantienen créditos, tarjetas de crédito o cuentas de ahorro, al plantear mayores obligaciones de transparencia y mecanismos de protección frente a cobros indebidos. Fuente: Ecuavisa",
         "publisherLabel": "W Radio Cuenca (API)"
       },
-      "queuedAt": "2026-12-22T16:00:23.097Z",
+      "queuedAt": "2026-12-22T16:51:04.090Z",
       "localScore": 2
     },
     {
@@ -188,7 +152,23 @@
         "rawSummary": "#envivo | Cada fin de año nos proponemos nuevas metas, y posiblemente no las cumplimos... Cómo trazarnos propósitos realistas y aterrizados? Escucha esta entrevista.",
         "publisherLabel": "W Radio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-22T16:00:25.503Z",
+      "queuedAt": "2026-12-22T16:51:04.820Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "telerama-yt",
+        "sourceName": "Telerama Digital (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Asalto a mano armada en gasolinera de la parroquia La Unión",
+        "link": "https://www.youtube.com/watch?v=tFAq-LLfDTs&t=0s",
+        "publishedAt": "2026-12-22T15:26:46+00:00",
+        "rawSummary": "Dos sujetos a bordo de una motocicleta interceptaron a un ciudadano que cargaba combustible en una gasolinera de la parroquia La Unión. Bajo amenazas, los delincuentes despojaron a la víctima de sus pertenencias y huyeron del lugar. El incidente fue captado por las cámaras de seguridad de la estación de servicio. Lugares: parroquia La Unión. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Un hombre que se encontraba cargando combustible en una gasolinera fue víctima de un asalto. [00:04] El sujeto, que se movilizaba en una motocicleta, fue abordado por dos individuos que llegaron en otra moto. [00:09] Uno de los delincuentes descendió del vehículo y, bajo amenazas, le arrebató sus pertenencias. [00:14] Tras cometer el robo, los asaltantes huyeron rápidamente del lugar. [00:18] El hecho quedó registrado por las cámaras de seguridad de la estación de servicio.",
+        "publisherLabel": "Telerama Digital (YouTube)"
+      },
+      "queuedAt": "2026-12-22T16:50:46.681Z",
       "localScore": 2
     },
     {
@@ -204,8 +184,25 @@
         "rawSummary": "La Fiscalía General del Estado demostró que Jimmy M., sacerdote en la parroquia de Cotocollao, al norte de Quito, utilizó […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-22T16:00:24.973Z",
+      "queuedAt": "2026-12-22T16:51:05.109Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "China ofrece ampliar su ayuda a Ecuador ante la emergencia del fenómeno de El Niño",
+        "link": "https://eluniverso.com/comunidad/ecuador/china-ofrece-ampliar-su-ayuda-a-ecuador-ante-la-emergencia-del-fenomeno-de-el-nino-nota/",
+        "publishedAt": "2026-12-22T16:31:45.000Z",
+        "rawSummary": "\"China ya ha proporcionado ayuda financiera y material a Ecuador\", dijo hoy en rueda de prensa el portavoz de la Cancillería china Guo Jiakun.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/67Pfjffqwqm5L05M6PI8smMHubY=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/6B7LQJSN5NEH5JZETTSW4EEMCE.jpg"
+      },
+      "queuedAt": "2026-12-22T16:51:10.380Z",
+      "localScore": 0
     }
   ]
 }
