@@ -20,6 +20,9 @@ export const CUENCA_CHANGEDETECTION_WATCHES: ChangedetectionWatchSeed[] = [
     title: 'Gestión de Riesgos · Noticias',
   },
   { url: 'https://cronicacuenca.com/', title: 'Crónica Cuenca · Portada' },
+  { url: 'https://www.policia.gob.ec/noticias/', title: 'Policía Nacional del Ecuador · Noticias' },
+  { url: 'https://www.etapa.net.ec/', title: 'ETAPA EP Cuenca' },
+  { url: 'https://www.centrosur.gob.ec/', title: 'Centrosur Cuenca / Azuay' },
 ];
 
 function normalizeWatchUrl(raw: string): string {
