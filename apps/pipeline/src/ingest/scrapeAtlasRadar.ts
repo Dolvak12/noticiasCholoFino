@@ -49,12 +49,17 @@ export interface ScrapeAtlasStateFile {
   cooldownUntilMs: number;
   lastFetchedAtMs: number;
   lastStatus?: number;
+  lastLatencyMs?: number;
+  timeoutsToday?: number;
+  lastError?: string;
   lastItems: RawNewsItem[];
 }
 
 export interface DiscoverScrapeAtlasOptions {
   nowMs?: number;
   ttlMs?: number;
+  timeoutMs?: number;
+  retryDelayMs?: number;
   dailyMaxCalls?: number;
   allowNight?: boolean;
   apiKey?: string;
@@ -68,7 +73,11 @@ const DEFAULT_CACHE_TTL_MS = 45 * 60 * 1000;
 const DEFAULT_DAILY_MAX_CALLS = 36;
 const HARD_MAX_DAILY_CALLS = 200;
 const COOLDOWN_MS = 60 * 60 * 1000;
-const FETCH_TIMEOUT_MS = 12000;
+const DEFAULT_FETCH_TIMEOUT_MS = 28000;
+const MIN_FETCH_TIMEOUT_MS = 5000;
+const MAX_FETCH_TIMEOUT_MS = 60000;
+const TRANSIENT_RETRY_DELAY_MS = 1200;
+const ALL_FAILED_BACKOFF_MS = 15 * 60 * 1000;
 const MAX_ENTRIES_PER_SOURCE = 15;
 const ECUADOR_TZ = 'America/Guayaquil';
 
@@ -127,6 +136,15 @@ function resolveCacheTtlMs(override?: number): number {
   const envVal = Number.parseInt(process.env.SCRAPEATLAS_CACHE_TTL_MS || '', 10);
   if (Number.isFinite(envVal) && envVal >= 0) return envVal;
   return DEFAULT_CACHE_TTL_MS;
+}
+
+export function resolveFetchTimeoutMs(override?: number): number {
+  const raw =
+    typeof override === 'number' && Number.isFinite(override)
+      ? override
+      : Number.parseInt(process.env.SCRAPEATLAS_FETCH_TIMEOUT_MS || '', 10);
+  if (!Number.isFinite(raw)) return DEFAULT_FETCH_TIMEOUT_MS;
+  return Math.max(MIN_FETCH_TIMEOUT_MS, Math.min(MAX_FETCH_TIMEOUT_MS, Math.floor(raw)));
 }
 
 function normalizeUrlKey(raw: string): string {
@@ -285,6 +303,7 @@ function loadState(statePath: string, todayEc: string): ScrapeAtlasStateFile {
     callsToday: 0,
     cooldownUntilMs: 0,
     lastFetchedAtMs: 0,
+    timeoutsToday: 0,
     lastItems: [],
   };
   if (!existsSync(statePath)) return empty;
@@ -297,11 +316,135 @@ function loadState(statePath: string, todayEc: string): ScrapeAtlasStateFile {
       cooldownUntilMs: Number.isFinite(parsed.cooldownUntilMs) ? parsed.cooldownUntilMs! : 0,
       lastFetchedAtMs: Number.isFinite(parsed.lastFetchedAtMs) ? parsed.lastFetchedAtMs! : 0,
       lastStatus: typeof parsed.lastStatus === 'number' ? parsed.lastStatus : undefined,
+      lastLatencyMs: typeof parsed.lastLatencyMs === 'number' ? parsed.lastLatencyMs : undefined,
+      timeoutsToday: sameDay && Number.isFinite(parsed.timeoutsToday) ? Math.max(0, Math.floor(parsed.timeoutsToday!)) : 0,
+      lastError: typeof parsed.lastError === 'string' ? parsed.lastError : undefined,
       lastItems: Array.isArray(parsed.lastItems) ? parsed.lastItems : [],
     };
   } catch {
     return empty;
   }
+}
+
+interface SourceFetchResult {
+  source: ScrapeAtlasSource;
+  status?: number;
+  payload?: unknown;
+  latencyMs: number;
+  timedOut: boolean;
+  quotaOrAuthBlocked: boolean;
+  billedCall: boolean;
+  errorMessage?: string;
+}
+
+function isTimeoutError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const name = 'name' in err ? String((err as { name?: unknown }).name || '') : '';
+  const msg = 'message' in err ? String((err as { message?: unknown }).message || '') : '';
+  return name === 'TimeoutError' || name === 'AbortError' || /timeout|aborted/i.test(msg);
+}
+
+function delayMs(ms: number): Promise<void> {
+  if (ms <= 0) return Promise.resolve();
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+/**
+ * Consulta una fuente con política de reintento segura para créditos:
+ * - Reintenta 1 vez SOLO ante HTTP 502/503/504 explícitos (llamadas fallidas son gratis en ScrapeAtlas).
+ * - NUNCA reintenta ante timeout/aborto del cliente (riesgo de doble cobro si upstream sí terminó)
+ *   ni ante HTTP 401/402/403/429.
+ */
+async function fetchSourceWithSafeRetry(
+  source: ScrapeAtlasSource,
+  endpoint: string,
+  apiKey: string,
+  timeoutMs: number,
+  retryDelayMs: number,
+  fetchFn: typeof fetch
+): Promise<SourceFetchResult> {
+  const startedAt = Date.now();
+  const maxAttempts = 2;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const res = await fetchFn(endpoint, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: {
+          'x-api-key': apiKey,
+          Accept: 'application/json',
+        },
+      });
+      const latencyMs = Date.now() - startedAt;
+
+      if (res.status === 401 || res.status === 402 || res.status === 403 || res.status === 429) {
+        console.warn(`[ScrapeAtlas] ${source.id} HTTP ${res.status}; activando cooldown 60 min (fail-open).`);
+        return {
+          source,
+          status: res.status,
+          latencyMs,
+          timedOut: false,
+          quotaOrAuthBlocked: true,
+          billedCall: false,
+          errorMessage: `HTTP ${res.status}`,
+        };
+      }
+
+      if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < maxAttempts) {
+        console.warn(`[ScrapeAtlas] ${source.id} HTTP ${res.status} (transitorio); reintentando 1 vez...`);
+        await delayMs(retryDelayMs);
+        continue;
+      }
+
+      if (!res.ok) {
+        console.warn(`[ScrapeAtlas] ${source.id} HTTP ${res.status}; fail-open.`);
+        return {
+          source,
+          status: res.status,
+          latencyMs,
+          timedOut: false,
+          quotaOrAuthBlocked: false,
+          billedCall: false,
+          errorMessage: `HTTP ${res.status}`,
+        };
+      }
+
+      const payload = (await res.json()) as unknown;
+      return {
+        source,
+        status: res.status,
+        payload,
+        latencyMs,
+        timedOut: false,
+        quotaOrAuthBlocked: false,
+        billedCall: true,
+      };
+    } catch (err) {
+      const latencyMs = Date.now() - startedAt;
+      const timedOut = isTimeoutError(err);
+      const message = err instanceof Error ? err.message : String(err);
+      console.warn(
+        `[ScrapeAtlas] ${source.id} omitido (${timedOut ? `timeout tras ${latencyMs}ms, sin reintento` : message}).`
+      );
+      return {
+        source,
+        latencyMs,
+        timedOut,
+        quotaOrAuthBlocked: false,
+        billedCall: timedOut,
+        errorMessage: message,
+      };
+    }
+  }
+
+  return {
+    source,
+    latencyMs: Date.now() - startedAt,
+    timedOut: false,
+    quotaOrAuthBlocked: false,
+    billedCall: false,
+    errorMessage: 'reintentos agotados',
+  };
 }
 
 function saveState(statePath: string, state: ScrapeAtlasStateFile): void {
@@ -317,7 +460,8 @@ function saveState(statePath: string, state: ScrapeAtlasStateFile): void {
  * Radar social ScrapeAtlas estrictamente presupuestado y fail-open.
  * - Sin SCRAPEATLAS_API_KEY: devuelve [] con 0 llamadas.
  * - Ventana diurna Ecuador (06:00–22:59 America/Guayaquil) salvo SCRAPEATLAS_ALLOW_NIGHT=true.
- * - Caché 45 min, tope diario SCRAPEATLAS_DAILY_MAX_CALLS (default 36, máx 200).
+ * - Timeout default 28 s (SCRAPEATLAS_FETCH_TIMEOUT_MS, rango 5–60 s) y reintento único solo en HTTP 502/503/504.
+ * - Ejecución canary-first + resto en paralelo dentro del tope diario SCRAPEATLAS_DAILY_MAX_CALLS (default 36, máx 200).
  * - Cooldown 60 min ante HTTP 401/402/403/429.
  * - Pasa cada entrada por distillBreakingSignal y fuerza imageUrl: undefined.
  */
@@ -334,6 +478,11 @@ export async function discoverScrapeAtlasNews(
 
   const nowMs = options.nowMs ?? Date.now();
   const ttlMs = resolveCacheTtlMs(options.ttlMs);
+  const timeoutMs = resolveFetchTimeoutMs(options.timeoutMs);
+  const retryDelayMs =
+    typeof options.retryDelayMs === 'number' && Number.isFinite(options.retryDelayMs) && options.retryDelayMs >= 0
+      ? options.retryDelayMs
+      : TRANSIENT_RETRY_DELAY_MS;
   const dailyMaxCalls = clampDailyMaxCalls(options.dailyMaxCalls ?? process.env.SCRAPEATLAS_DAILY_MAX_CALLS);
   const allowNight = options.allowNight ?? process.env.SCRAPEATLAS_ALLOW_NIGHT === 'true';
   const sources = options.sources ?? SCRAPEATLAS_CUENCA_SOURCES;
@@ -364,92 +513,118 @@ export async function discoverScrapeAtlasNews(
     return [];
   }
 
+  const remainingBudget = Math.max(0, dailyMaxCalls - state.callsToday);
+  const candidates = sources
+    .map((source) => ({ source, endpoint: buildSourceEndpoint(baseUrl, source) }))
+    .filter((entry): entry is { source: ScrapeAtlasSource; endpoint: string } => Boolean(entry.endpoint));
+  const batch = candidates.slice(0, remainingBudget);
+  if (batch.length === 0) return [];
+  if (batch.length < candidates.length) {
+    console.warn(
+      `[ScrapeAtlas] Tope diario limita lote a ${batch.length}/${candidates.length} fuentes (${state.callsToday}/${dailyMaxCalls}).`
+    );
+  }
+
+  // Canary-first: valida la primera fuente antes de paralelizar el resto.
+  const canaryResult = await fetchSourceWithSafeRetry(
+    batch[0].source,
+    batch[0].endpoint,
+    apiKey,
+    timeoutMs,
+    retryDelayMs,
+    fetchFn
+  );
+
+  const results: SourceFetchResult[] = [canaryResult];
+  let quotaOrAuthBlocked = canaryResult.quotaOrAuthBlocked;
+
+  if (!quotaOrAuthBlocked && batch.length > 1) {
+    const restResults = await Promise.all(
+      batch
+        .slice(1)
+        .map((entry) =>
+          fetchSourceWithSafeRetry(entry.source, entry.endpoint, apiKey, timeoutMs, retryDelayMs, fetchFn)
+        )
+    );
+    results.push(...restResults);
+    quotaOrAuthBlocked = restResults.some((r) => r.quotaOrAuthBlocked);
+  }
+
   const scored: Array<{ score: number; item: RawNewsItem }> = [];
   const seen = new Set<string>();
-  let executedAnyCall = false;
+  let succeededCount = 0;
+  let maxLatencyMs = 0;
 
-  for (const source of sources) {
-    if (state.callsToday >= dailyMaxCalls) {
-      console.warn(`[ScrapeAtlas] Tope diario alcanzado (${state.callsToday}/${dailyMaxCalls}); deteniendo lote.`);
-      break;
-    }
+  for (const res of results) {
+    maxLatencyMs = Math.max(maxLatencyMs, res.latencyMs);
+    if (res.status !== undefined) state.lastStatus = res.status;
+    if (res.billedCall) state.callsToday += 1;
+    if (res.timedOut) state.timeoutsToday = (state.timeoutsToday ?? 0) + 1;
+    if (res.errorMessage) state.lastError = `${res.source.id}: ${res.errorMessage}`;
 
-    const endpoint = buildSourceEndpoint(baseUrl, source);
-    if (!endpoint) continue;
+    if (res.payload === undefined) continue;
+    succeededCount += 1;
 
-    state.callsToday += 1;
-    executedAnyCall = true;
+    const entries = extractScrapeAtlasEntries(res.payload, res.source);
+    for (const entry of entries) {
+      const key = normalizeUrlKey(entry.link);
+      if (seen.has(key)) continue;
 
-    try {
-      const res = await fetchFn(endpoint, {
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        headers: {
-          'x-api-key': apiKey,
-          Accept: 'application/json',
-        },
+      const distilled = distillBreakingSignal({
+        title: entry.title,
+        summary: entry.summary,
+        link: entry.link,
+        publishedAt: entry.publishedAt,
+        origin: 'rsshub-social',
+        nowMs,
       });
-      state.lastStatus = res.status;
+      if (!distilled.accepted) continue;
 
-      if (res.status === 401 || res.status === 402 || res.status === 403 || res.status === 429) {
-        state.cooldownUntilMs = nowMs + COOLDOWN_MS;
-        console.warn(`[ScrapeAtlas] ${source.id} HTTP ${res.status}; activando cooldown 60 min (fail-open).`);
-        break;
-      }
-
-      if (!res.ok) {
-        console.warn(`[ScrapeAtlas] ${source.id} HTTP ${res.status}; fail-open.`);
-        continue;
-      }
-
-      const payload = (await res.json()) as unknown;
-      const entries = extractScrapeAtlasEntries(payload, source);
-
-      for (const entry of entries) {
-        const key = normalizeUrlKey(entry.link);
-        if (seen.has(key)) continue;
-
-        const distilled = distillBreakingSignal({
-          title: entry.title,
-          summary: entry.summary,
+      seen.add(key);
+      scored.push({
+        score: distilled.score,
+        item: {
+          sourceId: res.source.id,
+          sourceName: res.source.sourceName,
+          sourceType: isOfficialEcuadorDomain(entry.link) ? 'official' : 'verified-media',
+          defaultCategory: 'actualidad',
+          defaultZone: 'Cuenca',
+          title: distilled.cleanTitle,
           link: entry.link,
           publishedAt: entry.publishedAt,
-          origin: 'rsshub-social',
-          nowMs,
-        });
-        if (!distilled.accepted) continue;
-
-        seen.add(key);
-        scored.push({
-          score: distilled.score,
-          item: {
-            sourceId: source.id,
-            sourceName: source.sourceName,
-            sourceType: isOfficialEcuadorDomain(entry.link) ? 'official' : 'verified-media',
-            defaultCategory: 'actualidad',
-            defaultZone: 'Cuenca',
-            title: distilled.cleanTitle,
-            link: entry.link,
-            publishedAt: entry.publishedAt,
-            rawSummary: distilled.cleanSummary,
-            publisherLabel: `${source.sourceName} [${distilled.tier}]`,
-            imageUrl: undefined,
-          },
-        });
-      }
-    } catch (err) {
-      console.warn(`[ScrapeAtlas] ${source.id} omitido (${(err as Error).message}).`);
+          rawSummary: distilled.cleanSummary,
+          publisherLabel: `${res.source.sourceName} [${distilled.tier}]`,
+          imageUrl: undefined,
+        },
+      });
     }
+  }
+
+  state.lastLatencyMs = maxLatencyMs;
+
+  if (quotaOrAuthBlocked) {
+    state.cooldownUntilMs = nowMs + COOLDOWN_MS;
   }
 
   const finalItems = scored
     .sort((a, b) => b.score - a.score)
     .map(({ item }) => item);
 
-  if (executedAnyCall) {
+  if (succeededCount > 0) {
+    state.lastError = undefined;
     state.lastFetchedAtMs = nowMs;
     state.lastItems = finalItems;
-    saveState(statePath, state);
+  } else if (!quotaOrAuthBlocked) {
+    // Backoff corto (15 min) tras fallo total para recuperar sin martillar ni esperar 45 min.
+    state.lastFetchedAtMs = Math.max(0, nowMs - ttlMs + ALL_FAILED_BACKOFF_MS);
+    if (state.lastFetchedAtMs > 0 && nowMs - state.lastFetchedAtMs > 2 * ttlMs) {
+      state.lastItems = [];
+    }
+  } else {
+    state.lastFetchedAtMs = nowMs;
+    state.lastItems = [];
   }
 
-  return finalItems;
+  saveState(statePath, state);
+  return succeededCount > 0 ? finalItems : [];
 }
