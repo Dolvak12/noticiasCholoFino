@@ -1,4 +1,5 @@
 ---
+import { creditoLegible } from '../../lib/creditos';
 import { getCollection, render } from 'astro:content';
 import {
   CATEGORY_LABELS,
@@ -144,6 +145,8 @@ const mapCoords = resolveArticleMapCoords({
   zone: article.zone,
 });
 const osmEmbedUrl = mapCoords ? buildOsmEmbedUrl(mapCoords) : '';
+// En celular basta la versión de 600 px: la de 1200 retrasaba la nota en 3G.
+const tamanosPortada = '(max-width: 640px) 58vw, (max-width: 1024px) 100vw, 820px';
 const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
 ---
 
@@ -155,7 +158,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
   preloadImage={{
     href: article.coverImage,
     srcset: responsiveSrcset,
-    sizes: '(max-width: 1024px) 100vw, 820px',
+    sizes: tamanosPortada,
   }}
   canonicalPath={`/noticias/${article.slug}/`}
   tickerItems={tickerItems}
@@ -406,7 +409,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           <img
             src={article.coverImage}
             srcset={responsiveSrcset}
-            sizes="(max-width: 1024px) 100vw, 820px"
+            sizes={tamanosPortada}
             alt={article.title}
             width="1200"
             height="675"
@@ -417,7 +420,7 @@ const osmPermalinkUrl = mapCoords ? buildOsmPermalinkUrl(mapCoords) : '';
           />
           {article.imageCredit && (
             <figcaption class="border-t border-[var(--border)] px-4 py-2 text-xs text-[var(--muted)]">
-              {article.imageCredit}
+              {creditoLegible(article.imageCredit)}
             </figcaption>
           )}
         </figure>

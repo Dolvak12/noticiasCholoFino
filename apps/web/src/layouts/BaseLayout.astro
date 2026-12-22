@@ -52,7 +52,7 @@ const {
   breadcrumbs,
   extraSchemas = [],
   tickerItems = [],
-  activeCategory = 'portada',
+  activeCategory = '',
 } = Astro.props;
 
 const siteBase = (Astro.site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
@@ -1461,6 +1461,8 @@ const breadcrumbSchema =
               if (
                 host === 'wa.me' ||
                 host.endsWith('.wa.me') ||
+                host === 'tecnanoec.com' ||
+                host === 'www.tecnanoec.com' ||
                 host === 'tecnano-solutions.vercel.app' ||
                 host === 'tecnanosolutions.com' ||
                 host === 'www.tecnanosolutions.com'
