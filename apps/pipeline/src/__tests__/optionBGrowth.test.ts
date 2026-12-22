@@ -13,7 +13,7 @@ describe('Growth Kit · Cuenca Alerts, Monetization, Digest Sponsor & Migrants F
   it('resolves active digest sponsor preferring paid local tier over house fallback', () => {
     const prodSponsor = resolveActiveDigestSponsor(REPO_ROOT);
     assert.ok(prodSponsor);
-    assert.equal(prodSponsor.name, 'Tecñaño Solutions');
+    assert.equal(prodSponsor.name, 'TecÑaño EC');
 
     const tmpRoot = mkdtempSync(join(tmpdir(), 'cholofino-sponsor-test-'));
     try {

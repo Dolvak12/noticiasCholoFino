@@ -9,6 +9,7 @@ const sorted = allEntries
   .map((e) => e.data)
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
+const POR_TANDA = 24;
 const tickerItems = sorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
 const topTags = Array.from(
   new Set(sorted.flatMap((a) => a.tags.map((t) => t.trim()).filter(Boolean)))
@@ -33,7 +34,7 @@ const topTags = Array.from(
         Buscar noticias en Cholofino
       </h1>
       <p class="mt-2 text-sm text-[var(--ink-soft)]">
-        Filtra al instante por titular, institución, barrio, ciudad o categoría sin consumir datos adicionales.
+        Filtra al instante por titular, institución, barrio, ciudad o categoría.
       </p>
 
       <div class="mt-5 grid gap-3 sm:grid-cols-12">
@@ -95,16 +96,36 @@ const topTags = Array.from(
     </div>
 
     <div id="archiveResultsGrid" class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((article) => (
-        <div
-          data-archive-item
-          data-zone={article.zone}
-          data-category={article.category}
-          data-haystack={`${article.title} ${article.summary} ${article.sourceName} ${article.zone} ${article.tags.join(' ')} ${(article.keyPoints || []).join(' ')}`.toLowerCase()}
-        >
-          <NewsCard article={article} variant="standard" />
-        </div>
+      {sorted.slice(0, POR_TANDA).map((article) => (
+        <NewsCard article={article} variant="standard" />
       ))}
+    </div>
+
+    <!-- Molde de tarjeta: el resto del archivo se dibuja desde /search-index.json solo cuando hace falta -->
+    <template id="archiveCardTpl">
+      <article class="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-all hover:shadow-md hover:border-[var(--border-strong)]">
+        <a data-f="link" data-lite-media class="relative block overflow-hidden bg-[var(--surface-alt)] aspect-[16/9]">
+          <img data-f="img" width="640" height="360" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+        </a>
+        <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
+          <div>
+            <div class="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+              <span data-f="cat" class="text-[var(--accent)]"></span><span>·</span><span data-f="zone"></span>
+            </div>
+            <h2 class="font-editorial text-[18px] sm:text-[19px] font-bold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors"><a data-f="title"></a></h2>
+            <p data-f="summary" class="mt-2 line-clamp-2 text-sm text-[var(--ink-soft)] leading-relaxed"></p>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs text-[var(--muted)] tabular-nums">
+            <span>Cholofino Noticias</span><span data-f="date"></span>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <div class="mt-8 text-center">
+      <button type="button" id="archiveMoreBtn" class:list={['inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] px-6 text-[14px] font-semibold text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer', { hidden: sorted.length <= POR_TANDA }]}>
+        Ver más noticias
+      </button>
     </div>
 
     <p
@@ -123,7 +144,14 @@ const topTags = Array.from(
       var resetBtn = document.getElementById('archiveResetBtn');
       var countEl = document.getElementById('archiveResultCount');
       var emptyEl = document.getElementById('archiveEmptyMsg');
-      var items = Array.prototype.slice.call(document.querySelectorAll('[data-archive-item]'));
+      var grid = document.getElementById('archiveResultsGrid');
+      var tpl = document.getElementById('archiveCardTpl');
+      var moreBtn = document.getElementById('archiveMoreBtn');
+      var TANDA = 24;
+      var limite = TANDA;
+      var indice = null;
+      var cargando = null;
+      var pintado = false;
 
       function normalize(str) {
         return (str || '')
@@ -132,31 +160,78 @@ const topTags = Array.from(
           .replace(/[\u0300-\u036f]/g, '');
       }
 
-      var normalizedHaystacks = items.map(function (el) {
-        return normalize(el.getAttribute('data-haystack') || '');
-      });
+      function cargar() {
+        if (indice) return Promise.resolve(indice);
+        if (!cargando) {
+          cargando = fetch('/search-index.json')
+            .then(function (r) {
+              if (!r.ok) throw new Error('indice ' + r.status);
+              return r.json();
+            })
+            .then(function (lista) {
+              lista.forEach(function (n) {
+                n._h = normalize([n.title, n.summary, n.sourceName, n.zone, (n.tags || []).join(' '), (n.keyPoints || []).join(' ')].join(' '));
+              });
+              indice = lista;
+              return lista;
+            })
+            .catch(function (e) {
+              cargando = null;
+              throw e;
+            });
+        }
+        return cargando;
+      }
+
+      function tarjeta(n) {
+        var el = tpl.content.firstElementChild.cloneNode(true);
+        var f = function (k) { return el.querySelector('[data-f="' + k + '"]'); };
+        var href = '/noticias/' + encodeURIComponent(n.slug) + '/';
+        f('link').setAttribute('href', href);
+        f('title').setAttribute('href', href);
+        f('title').textContent = n.title;
+        f('img').setAttribute('src', n.coverImageSm);
+        f('img').setAttribute('alt', n.title);
+        f('cat').textContent = n.categoryLabel;
+        f('zone').textContent = n.zone;
+        f('summary').textContent = n.summary;
+        f('date').textContent = n.publishedLabel;
+        return el;
+      }
 
       function applyFilter() {
         var q = normalize((input && input.value) || '').trim();
         var z = (zoneSel && zoneSel.value) || 'Todas';
         var c = (catSel && catSel.value) || 'Todas';
-        var visible = 0;
-
-        items.forEach(function (el, idx) {
-          var matchZ = z === 'Todas' || el.getAttribute('data-zone') === z;
-          var matchC = c === 'Todas' || el.getAttribute('data-category') === c;
-          var matchQ = !q || normalizedHaystacks[idx].indexOf(q) !== -1;
-          var show = matchZ && matchC && matchQ;
-          el.classList.toggle('hidden', !show);
-          if (show) visible++;
+        // Sin filtros ni "ver más" ya están dibujadas las primeras: no se descarga nada.
+        if (!pintado && !q && z === 'Todas' && c === 'Todas' && limite === TANDA) return;
+        cargar().then(function (lista) {
+          if (q !== normalize((input && input.value) || '').trim()) return;
+          var res = lista.filter(function (n) {
+            return (z === 'Todas' || n.zone === z) && (c === 'Todas' || n.category === c) && (!q || n._h.indexOf(q) !== -1);
+          });
+          var frag = document.createDocumentFragment();
+          res.slice(0, limite).forEach(function (n) { frag.appendChild(tarjeta(n)); });
+          grid.replaceChildren(frag);
+          pintado = true;
+          if (countEl) countEl.textContent = res.length + (res.length === 1 ? ' resultado encontrado' : ' resultados encontrados');
+          if (emptyEl) emptyEl.classList.toggle('hidden', res.length > 0);
+          if (moreBtn) moreBtn.classList.toggle('hidden', res.length <= limite);
+        }).catch(function () {
+          if (countEl) countEl.textContent = 'No se pudo cargar el archivo. Revisa tu conexión e intenta otra vez.';
         });
+      }
 
-        if (countEl) {
-          countEl.textContent = visible + (visible === 1 ? ' resultado encontrado' : ' resultados encontrados');
-        }
-        if (emptyEl) {
-          emptyEl.classList.toggle('hidden', visible > 0);
-        }
+      function nuevoFiltro() {
+        limite = TANDA;
+        applyFilter();
+      }
+
+      if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+          limite += TANDA;
+          applyFilter();
+        });
       }
 
       try {
@@ -165,15 +240,15 @@ const topTags = Array.from(
         if (qParam && input) input.value = qParam;
       } catch (e) {}
 
-      if (input) input.addEventListener('input', applyFilter);
-      if (zoneSel) zoneSel.addEventListener('change', applyFilter);
-      if (catSel) catSel.addEventListener('change', applyFilter);
+      if (input) input.addEventListener('input', nuevoFiltro);
+      if (zoneSel) zoneSel.addEventListener('change', nuevoFiltro);
+      if (catSel) catSel.addEventListener('change', nuevoFiltro);
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           if (input) input.value = '';
           if (zoneSel) zoneSel.value = 'Todas';
           if (catSel) catSel.value = 'Todas';
-          applyFilter();
+          nuevoFiltro();
         });
       }
 

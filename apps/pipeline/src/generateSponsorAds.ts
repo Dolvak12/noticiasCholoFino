@@ -163,7 +163,7 @@ async function main() {
                   type: 'div',
                   props: {
                     style: { fontSize: '14px', color: '#9CA3AF' },
-                    children: 'tecnano-solutions.vercel.app · +593 98 163 8097',
+                    children: 'tecnanoec.com · +593 97 922 6075',
                   },
                 },
               ],
@@ -261,7 +261,7 @@ async function main() {
               children: [
                 {
                   type: 'div',
-                  props: { style: { fontSize: '17px', color: '#FACC15', fontWeight: 700 }, children: 'tecnano-solutions.vercel.app' },
+                  props: { style: { fontSize: '17px', color: '#FACC15', fontWeight: 700 }, children: 'tecnanoec.com' },
                 },
                 {
                   type: 'div',

@@ -6,9 +6,19 @@ import NewsCard from '../../components/NewsCard.astro';
 import SponsorSlot from '../../components/SponsorSlot.astro';
 
 export async function getStaticPaths() {
-  return CategorySchema.options.map((categoria) => ({
-    params: { categoria },
-  }));
+  // 24 notas por página: con todo el archivo junto, Actualidad pesaba 725 KB y no terminaba nunca.
+  const POR_PAGINA = 24;
+  const porCategoria = new Map<string, number>();
+  for (const e of await getCollection('news')) {
+    porCategoria.set(e.data.category, (porCategoria.get(e.data.category) ?? 0) + 1);
+  }
+  return CategorySchema.options.flatMap((categoria) => {
+    const total = Math.max(1, Math.ceil((porCategoria.get(categoria) ?? 0) / POR_PAGINA));
+    return Array.from({ length: total }, (_, i) => ({
+      params: { categoria, page: i === 0 ? undefined : String(i + 1) },
+      props: { pagina: i + 1, totalPaginas: total, POR_PAGINA },
+    }));
+  });
 }
 
 const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
@@ -25,6 +35,7 @@ const CATEGORY_DESCRIPTIONS: Record<Category, string> = {
 };
 
 const { categoria } = Astro.params;
+const { pagina, totalPaginas, POR_PAGINA } = Astro.props;
 const cat = categoria as Category;
 const label = CATEGORY_LABELS[cat];
 const sectionDescription = CATEGORY_DESCRIPTIONS[cat];
@@ -35,7 +46,10 @@ const allSorted = allEntries
   .map((e) => e.data)
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
 
-const items = allSorted.filter((a) => a.category === cat);
+const todas = allSorted.filter((a) => a.category === cat);
+const items = todas.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA);
+const rutaPagina = (n: number) => (n <= 1 ? `/${cat}/` : `/${cat}/${n}/`);
+const sufijo = pagina > 1 ? `, página ${pagina}` : '';
 const tickerItems = allSorted.slice(0, 4).map((a) => ({ title: a.title, slug: a.slug }));
 const collectionSchema =
   items.length > 0
@@ -45,13 +59,13 @@ const collectionSchema =
           '@type': 'CollectionPage',
           name: `${label} — Cholofino Noticias`,
           description: sectionDescription,
-          url: `${siteBase}/${cat}/`,
+          url: `${siteBase}${rutaPagina(pagina)}`,
           inLanguage: 'es-EC',
           mainEntity: {
             '@type': 'ItemList',
             itemListElement: items.slice(0, 15).map((item, idx) => ({
               '@type': 'ListItem',
-              position: idx + 1,
+              position: (pagina - 1) * POR_PAGINA + idx + 1,
               url: `${siteBase}/noticias/${item.slug}/`,
               name: item.title,
             })),
@@ -62,9 +76,9 @@ const collectionSchema =
 ---
 
 <BaseLayout
-  title={`${label} — Cholofino Noticias`}
+  title={`${label}${sufijo} — Cholofino Noticias`}
   description={sectionDescription}
-  canonicalPath={`/${cat}/`}
+  canonicalPath={rutaPagina(pagina)}
   tickerItems={tickerItems}
   activeCategory={cat}
   breadcrumbs={[
@@ -85,7 +99,7 @@ const collectionSchema =
         {sectionDescription}
       </p>
       <p class="mt-1.5 text-xs text-[var(--muted)]">
-        {items.length} {items.length === 1 ? 'noticia publicada' : 'noticias publicadas'} en Cuenca y Ecuador.
+        {todas.length} {todas.length === 1 ? 'noticia publicada' : 'noticias publicadas'}{totalPaginas > 1 && ` · Página ${pagina} de ${totalPaginas}`}
       </p>
     </div>
 
@@ -101,6 +115,22 @@ const collectionSchema =
           Aún no hay publicaciones en {label}. Nuestra redacción actualiza esta sección continuamente con nuevos boletines y despachos verificados.
         </p>
       </div>
+    )}
+
+    {totalPaginas > 1 && (
+      <nav class="mt-10 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-5 text-[14px] font-semibold" aria-label={`Páginas de ${label}`}>
+        {pagina > 1 ? (
+          <a href={rutaPagina(pagina - 1)} rel="prev" class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] px-4 text-[var(--ink)] hover:border-[var(--ink)]">← Más recientes</a>
+        ) : (
+          <span></span>
+        )}
+        <span class="text-[13px] font-medium text-[var(--muted)] tabular-nums">{pagina} / {totalPaginas}</span>
+        {pagina < totalPaginas ? (
+          <a href={rutaPagina(pagina + 1)} rel="next" class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-strong)] px-4 text-[var(--ink)] hover:border-[var(--ink)]">Anteriores →</a>
+        ) : (
+          <span></span>
+        )}
+      </nav>
     )}
   </section>
 </BaseLayout>

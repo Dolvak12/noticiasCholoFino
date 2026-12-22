@@ -3,7 +3,7 @@
   "sponsors": [
     {
       "id": "house-tecnano",
-      "name": "Tecñaño Solutions",
+      "name": "TecÑaño EC",
       "tier": "house",
       "active": true,
       "slots": [
@@ -15,8 +15,8 @@
       "description": "Automatizamos la atención de tu negocio en Cuenca: respuestas al instante, citas en tu agenda y recordatorios para tus clientes.",
       "image": "/images/sponsors/tecnano-card-v2.webp",
       "logo": "/images/sponsors/tecnano-real-logo.png",
-      "ctaText": "Visitar web de Tecñaño",
-      "ctaLink": "https://tecnano-solutions.vercel.app/"
+      "ctaText": "Visitar web de TecÑaño",
+      "ctaLink": "https://tecnanoec.com/"
     },
     {
       "id": "local-pauta-cuenca",
