@@ -37,6 +37,8 @@ mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-policia-nacional-incauta-droga-y-armas-en-centro-penitenciario-de-azuay-map.webp
 youtubeVideoId: 7eMA6ACUMuk
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: La Voz del Tomebamba (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122115476037564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-policia-nacional-incauta-droga-y-armas-en-centro-penitenciario-de-azuay.mp3
 tags:
   - cuenca

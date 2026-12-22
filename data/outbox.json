@@ -1722,11 +1722,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-policia-nacional-incauta-droga-y-armas-en-centro-penitenciario-de-azuay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-policia-nacional-incauta-droga-y-armas-en-centro-penitenciario-de-azuay-story.jpg",
     "id": "2026-12-22-policia-nacional-incauta-droga-y-armas-en-centro-penitenciario-de-azuay",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-22T06:00:47.087Z",
-    "updatedAt": "2026-12-22T11:22:45.483Z",
-    "lastError": "cooldown-local-18.3m"
+    "updatedAt": "2026-12-22T11:41:12.317Z",
+    "dispatchedAt": "2026-12-22T11:38:05.749Z",
+    "postId": "1540779625777323_122115476037564475",
+    "commentId": "122115476037564475_1970574294318731",
+    "storyId": "1496032445970549"
   },
   {
     "slug": "2026-12-22-salud-azuay-gobierno-anuncia-llegada-progresiva-de-medicamentos-a-cuenca",
