@@ -10,6 +10,7 @@ import { createLLMProvider } from './ai/provider.js';
 import { isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { fetchRecentYoutubeVideos, YOUTUBE_CHANNELS, type YoutubeVideoEntry } from './ingest/youtubeRadar.js';
 import type { RawNewsItem } from './ingest/rssIngestor.js';
+import { vigilarSucesos } from './ingest/vigiaSucesos.js';
 import { getYoutubeOutDir, writeYoutubeInboxItems, type YoutubeInboxItem } from './ingest/youtubeInbox.js';
 import {
   CRITICAL_SAFETY_BREAKING_RE,
@@ -533,6 +534,12 @@ async function main() {
       console.log(`[yt-watch manual] ${filtered.length}/${stories.length} filtradas Cuenca/Azuay/Austro, ${written} nuevas al buzón.`);
     }
     return;
+  }
+
+  if (!dryRun) {
+    await vigilarSucesos(REPO_ROOT, store).catch((err) =>
+      console.warn(`[Vigía sucesos] Omitido: ${(err as Error).message.slice(0, 140)}`)
+    );
   }
 
   const videos = await fetchRecentYoutubeVideos(channels);

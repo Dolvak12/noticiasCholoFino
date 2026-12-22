@@ -10,6 +10,7 @@ import {
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { buscarAntecedentes } from './editorial/redaccion.js';
+import { asegurarCoherencia } from './editorial/coherencia.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
@@ -135,7 +136,8 @@ async function main() {
   }
 
   const llm = createLLMProvider();
-  const rewritten = await paraphraseArticle(raw, llm, {
+  const antecedentes = buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) });
+  const borrador = await paraphraseArticle(raw, llm, {
     cluster: {
       primary: raw,
       related: [],
@@ -144,7 +146,13 @@ async function main() {
     combinedSummary: body.slice(0, 3500),
     sourceNames: [args.source],
     additionalSources: [],
-  }, buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) }));
+  }, antecedentes);
+  const coherencia = await asegurarCoherencia(borrador, antecedentes, llm, async () => null);
+  if (!coherencia.publicable) {
+    console.error(`[Reel Ingest] ${coherencia.motivos.join(' ')}`);
+    process.exit(1);
+  }
+  const rewritten = coherencia.article;
 
   const guard = evaluateEditorialGuard(raw, rewritten);
   if (!guard.approved) {

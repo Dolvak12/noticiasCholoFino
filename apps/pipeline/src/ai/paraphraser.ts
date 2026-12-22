@@ -476,7 +476,8 @@ export async function reviseArticleForEditorialQuality(
   raw: RawNewsItem,
   provider: LLMProvider,
   enrichment?: EnrichedCluster,
-  antecedentes: Antecedente[] = []
+  antecedentes: Antecedente[] = [],
+  problemas: string[] = []
 ): Promise<RewrittenArticle | null> {
   if (provider.name === 'extractive') {
     return article;
@@ -501,6 +502,7 @@ HALLAZGOS A CORREGIR (score actual: ${report.score}/100):
 ${weakNotes.length > 0 ? weakNotes.join('\n') : '- Mejorar rigor y claridad editorial general.'}
 ${report.safetyFlags.length > 0 ? `ALERTAS DE SEGURIDAD:\n${report.safetyFlags.map((f) => `- ${f}`).join('\n')}` : ''}
 ${report.recommendations.length > 0 ? `RECOMENDACIONES:\n${report.recommendations.map((r) => `- ${r}`).join('\n')}` : ''}
+${problemas.length > 0 ? `PROBLEMAS DE COHERENCIA (corrígelos primero):\n${problemas.map((p) => `- ${p}`).join('\n')}` : ''}
 ${redaccion.length > 0 ? `REDACCIÓN:\n${redaccion.map((h) => `- ${h}`).join('\n')}` : ''}
 
 DOSSIER ORIGINAL:

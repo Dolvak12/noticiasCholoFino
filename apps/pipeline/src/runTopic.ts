@@ -14,6 +14,7 @@ import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { buscarAntecedentes } from './editorial/redaccion.js';
+import { asegurarCoherencia } from './editorial/coherencia.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
@@ -109,12 +110,18 @@ async function main() {
 
   const llm = createLLMProvider(args.provider);
   const enrichment = await enrichCluster(topCluster, llm);
-  const rewritten = await paraphraseArticle(
-    topCluster.primary,
+  const antecedentes = buscarAntecedentes(REPO_ROOT, {
+    title: topCluster.primary.title,
+    summary: topCluster.primary.rawSummary.slice(0, 600),
+  });
+  const coherencia = await asegurarCoherencia(
+    await paraphraseArticle(topCluster.primary, llm, enrichment, antecedentes),
+    antecedentes,
     llm,
-    enrichment,
-    buscarAntecedentes(REPO_ROOT, { title: topCluster.primary.title, summary: topCluster.primary.rawSummary.slice(0, 600) })
+    async () => null
   );
+  if (!coherencia.publicable) throw new Error(coherencia.motivos.join(' '));
+  const rewritten = coherencia.article;
   const guard = evaluateEditorialGuard(topCluster.primary, rewritten);
   if (!guard.approved) {
     throw new Error(`Nota rechazada por compuerta editorial: ${guard.reason}`);

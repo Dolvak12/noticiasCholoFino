@@ -74,6 +74,9 @@ import {
 } from './editorial/advertorialFilter.js';
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
+import { asegurarCoherencia } from './editorial/coherencia.js';
+import { cupoDelDia, esHechoDuro } from './editorial/hechosDuros.js';
+import { anotarRetenida } from './editorial/revisionAutomatica.js';
 import {
   isSafeIncidentMapOnlyStory,
   resolveVisualsForArticle,
@@ -225,13 +228,6 @@ async function main() {
     process.env.FORCE_DAILY_LIMIT !== 'true' &&
     process.env.DISABLE_HOURLY_PACING !== 'true' &&
     process.env.ENABLE_HOURLY_PACING === 'true';
-  const effectiveRoutineMax = hourlyPacingEnabled
-    ? computeHourlyPacedDailyCap({
-        baseDailyMax: maxDailyArticles,
-        isBreakingOrCritical: false,
-        allowNightRoutine: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
-      })
-    : maxDailyArticles;
   const effectiveBreakingMax = hourlyPacingEnabled
     ? computeHourlyPacedDailyCap({
         baseDailyMax: maxDailyArticles,
@@ -241,7 +237,9 @@ async function main() {
     : maxDailyArticles > 0
       ? maxDailyArticles + BREAKING_DAILY_OVERFLOW_MAX
       : 0;
-  const publishedTodayEc = countPublishedTodayInIndex(loadPublishedIndexEntries(REPO_ROOT));
+  const entradasDelIndice = loadPublishedIndexEntries(REPO_ROOT);
+  const publicadasEstaCorrida: Array<{ firstPublishedAt: string; normalizedTitle: string; summary: string }> = [];
+  const publishedTodayEc = countPublishedTodayInIndex(entradasDelIndice);
   if (
     !args.dryRun &&
     process.env.FORCE_DAILY_LIMIT !== 'true' &&
@@ -326,6 +324,11 @@ async function main() {
 
   // Agrupar despachos de distintas fuentes que cubran el mismo hecho
   const clusters = clusterRawItems(mergedPool);
+  // Los hechos duros recientes se atienden primero: la corrida solo publica un par de notas.
+  const esDuroReciente = (c: (typeof clusters)[number]) =>
+    esHechoDuro(c.primary.title, c.primary.rawSummary) &&
+    Date.now() - Date.parse(c.primary.publishedAt) < 12 * 3600_000;
+  clusters.sort((a, b) => Number(esDuroReciente(b)) - Number(esDuroReciente(a)));
 
   let publishedCount = 0;
   let videosGeneratedThisRun = 0;
@@ -338,14 +341,19 @@ async function main() {
     const limitReachedForRun = publishedCount >= args.limit;
     const clusterBreakingPreCheck =
       isCuencaAzuayCriticalBreakingCluster(cluster) || isBreakingHighImpactCluster(cluster);
-    const effectiveCapForCluster = clusterBreakingPreCheck
-      ? effectiveBreakingMax
-      : effectiveRoutineMax;
+    const clusterDuro = esHechoDuro(cluster.primary.title, cluster.primary.rawSummary);
     const dailyCapReachedForRun =
       !args.dryRun &&
       process.env.FORCE_DAILY_LIMIT !== 'true' &&
       maxDailyArticles > 0 &&
-      (effectiveCapForCluster < 0 || publishedTodayEc + publishedCount >= effectiveCapForCluster);
+      !cupoDelDia({
+        entradas: [...entradasDelIndice, ...publicadasEstaCorrida],
+        topeBase: maxDailyArticles,
+        duro: clusterDuro,
+        urgente: clusterBreakingPreCheck,
+        conRitmo: hourlyPacingEnabled,
+        nocheRutina: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
+      }).permitido;
 
     const raw = cluster.primary;
     const markYoutubeConsumed = () => {
@@ -528,6 +536,12 @@ async function main() {
         }
       }
 
+      if (raw.fechaSupuesta && !enrichment.extractedPublishedAt) {
+        markYoutubeConsumed();
+        console.log(`[Filtro Vigencia] Omitida: no se pudo comprobar la fecha de "${raw.title}"`);
+        continue;
+      }
+
       // 3. Redacción periodística propia y validada con Zod
       const antecedentes = buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) });
       let rewritten = await paraphraseArticle(raw, llm, enrichment, antecedentes);
@@ -599,6 +613,17 @@ async function main() {
           `[EditorialQA Safety] Alertas en "${rewritten.title.slice(0, 60)}": ${qualityReport.safetyFlags.join(' | ')}`
         );
       }
+      const coherencia = await asegurarCoherencia(rewritten, antecedentes, llm, (borrador, problemas) =>
+        reviseArticleForEditorialQuality(borrador, scoreDraft(borrador), raw, llm, enrichment, antecedentes, problemas)
+      );
+      if (!coherencia.publicable) {
+        markYoutubeConsumed();
+        quarantinedCount++;
+        if (!args.dryRun) anotarRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, coherencia.motivos);
+        console.warn(`[Coherencia] Retenida "${rewritten.title.slice(0, 70)}": ${coherencia.motivos.join(' ')}`);
+        continue;
+      }
+      rewritten = coherencia.article;
       const staleCopy = detectStaleEventDateInArticle(
         {
           title: rewritten.title,
@@ -808,7 +833,8 @@ async function main() {
         rawPayload: raw,
         rewrittenPayload: rewritten,
         dryRun: args.dryRun,
-        publishedThisRun: publishedCount,
+        publicadasEstaCorrida,
+        hechoDuro: clusterDuro || esHechoDuro(rewritten.title, rewritten.summary),
         isBreakingOrCritical: Boolean(effectiveBreakingOverflow || clusterIsBreaking || forceViolenceVideo),
         useHourlyPacing: hourlyPacingEnabled,
       });
@@ -1056,7 +1082,7 @@ async function main() {
             ...(rewritten.sections || []).flatMap((sec) => [sec.heading, ...sec.paragraphs]),
             rewritten.citizenImpact || '',
           ]
-            .map((part) => String(part || '').trim())
+            .map((part) => String(part || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim())
             .filter(Boolean)
             .join(' ');
           const audioRes = await generateArticleAudioMp3({
@@ -1313,6 +1339,11 @@ async function main() {
       console.log(`[Web] Publicada nota: ${mdPath}`);
       markYoutubeConsumed();
       publishedCount++;
+      publicadasEstaCorrida.push({
+        firstPublishedAt: new Date().toISOString(),
+        normalizedTitle: rewritten.title,
+        summary: rewritten.summary,
+      });
       if (!isLocalAzuay) nationalPublishedCount++;
     } catch (err) {
       console.error(`[Error procesando "${raw.title}"]:`, (err as Error).message);

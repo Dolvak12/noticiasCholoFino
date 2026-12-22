@@ -1,9 +1,8 @@
+import { cupoDelDia, esHechoDuro } from './hechosDuros.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   DEFAULT_CURATED_DAILY_ARTICLES,
-  computeHourlyPacedDailyCap,
-  countPublishedTodayInIndex,
   evaluatePublicationPolicy,
   isCrimeOrPoliceNews,
   type PublishedIndexLike,
@@ -40,21 +39,14 @@ export async function enforcePipelinePublicationPolicy(input: {
   rawPayload?: unknown;
   rewrittenPayload?: unknown;
   dryRun?: boolean;
-  publishedThisRun?: number;
+  publicadasEstaCorrida?: Array<{ firstPublishedAt: string; normalizedTitle: string; summary: string }>;
+  hechoDuro?: boolean;
   isBreakingOrCritical?: boolean;
   useHourlyPacing?: boolean;
   now?: Date;
 }): Promise<PublicationPolicyResult> {
   const indexEntries = loadPublishedIndexEntries(input.repoRoot);
-  const effectiveEntries =
-    input.publishedThisRun && input.publishedThisRun > 0
-      ? [
-          ...indexEntries,
-          ...Array.from({ length: input.publishedThisRun }, () => ({
-            publishedAt: new Date().toISOString(),
-          })),
-        ]
-      : indexEntries;
+  const effectiveEntries = [...indexEntries, ...(input.publicadasEstaCorrida ?? [])];
 
   const rawMaxDaily = (
     process.env.MAX_DAILY_ARTICLES ?? String(DEFAULT_CURATED_DAILY_ARTICLES)
@@ -75,22 +67,18 @@ export async function enforcePipelinePublicationPolicy(input: {
     process.env.DISABLE_HOURLY_PACING !== 'true' &&
     (Boolean(input.useHourlyPacing) || process.env.ENABLE_HOURLY_PACING === 'true');
 
-  let effectiveMaxDaily = baseMaxDaily;
-  if (hourlyPacingActive) {
-    effectiveMaxDaily = computeHourlyPacedDailyCap({
-      baseDailyMax: baseMaxDaily,
-      now: input.now,
-      isBreakingOrCritical: input.isBreakingOrCritical,
-      allowNightRoutine: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
-    });
-    if (effectiveMaxDaily < 0) {
-      return {
-        allowed: false,
-        reason: 'daily_limit_reached',
-        publishedToday: countPublishedTodayInIndex(effectiveEntries, input.now),
-        maxDaily: baseMaxDaily,
-      };
-    }
+  const sinTope = Boolean(input.dryRun) || process.env.FORCE_DAILY_LIMIT === 'true';
+  const cupo = cupoDelDia({
+    entradas: effectiveEntries,
+    topeBase: baseMaxDaily,
+    duro: input.hechoDuro ?? esHechoDuro(input.title, input.summary),
+    urgente: Boolean(input.isBreakingOrCritical),
+    conRitmo: hourlyPacingActive,
+    nocheRutina: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
+    ahora: input.now,
+  });
+  if (!sinTope && !cupo.permitido) {
+    return { allowed: false, reason: 'daily_limit_reached', publishedToday: cupo.publicadas, maxDaily: baseMaxDaily };
   }
 
   const raw = input.rawPayload as Partial<RawNewsItem> | undefined;
@@ -106,13 +94,15 @@ export async function enforcePipelinePublicationPolicy(input: {
     title: input.title,
     summary: input.summary,
     indexEntries: effectiveEntries,
-    maxDailyArticles: effectiveMaxDaily,
+    // El cupo ya se revisó arriba; aquí solo queda la compuerta de sucesos.
+    maxDailyArticles: 0,
     // ALLOW_AUTO_CRIME_PUBLISH=false retiene todos los sucesos, pasen o no la revisión.
     allowAutoCrimePublish: process.env.ALLOW_AUTO_CRIME_PUBLISH !== 'false' && revision?.aprobada !== false,
     forceDailyLimit: Boolean(input.dryRun) || process.env.FORCE_DAILY_LIMIT === 'true',
     now: input.now,
   });
 
+  policy.maxDaily = baseMaxDaily;
   if (policy.reason === 'crime_review_required' && !input.dryRun) {
     const motivos = revision?.motivos ?? [];
     console.warn(`[Revisión automática] Retenida ${input.slug}: ${motivos.join(' ') || 'sucesos desactivados'}`);
