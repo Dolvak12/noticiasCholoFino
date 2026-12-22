@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { describe, it } from 'node:test';
+import {
+  bloqueAntecedentes,
+  buscarAntecedentes,
+  dicenLoMismo,
+  extensionSegunDossier,
+  hallazgosDeRedaccion,
+  pulirNota,
+} from '../editorial/redaccion.js';
+import { paraphraseArticle } from '../ai/paraphraser.js';
+import { buildMarkdownBody } from '../publish/webPublisher.js';
+import type { LLMProvider } from '../ai/provider.js';
+
+const REPO = resolve(import.meta.dirname, '../../../..');
+
+const nota = {
+  bodyParagraphs: [
+    'La EMOV comenzó este lunes los controles a motos con dos ocupantes en Cuenca. Se recomienda circular con precaución y portar los documentos.',
+    'La ordenanza fija una multa de 72 dólares y la retención de la moto por siete días.',
+  ],
+  sections: [
+    { heading: 'Antecedentes y cronología verificada', paragraphs: ['La norma está vigente desde el 16 de diciembre en todo el cantón.'] },
+    { heading: 'Multa de $72 y moto retenida siete días', paragraphs: ['El pago se hace en las oficinas de la EMOV en Cuenca.'] },
+  ],
+  factBox: [
+    { label: 'Multa', value: '$72' },
+    { label: 'Retención', value: '7 días' },
+    { label: 'Cifra clave', value: 'Pendiente de balance oficial' },
+  ],
+};
+
+describe('redacción de notas', () => {
+  it('señala subtítulos de plantilla, frases vacías y fichas sin dato, y no toca los propios', () => {
+    const h = hallazgosDeRedaccion(nota).join('\n');
+    assert.match(h, /Antecedentes y cronología verificada/);
+    assert.match(h, /circular con precaución/);
+    assert.match(h, /Pendiente de balance oficial/);
+    assert.doesNotMatch(h, /Multa de \$72 y moto/);
+  });
+
+  it('la limpieza solo quita: conserva los datos y los mínimos del esquema', () => {
+    const limpia = pulirNota(nota);
+    assert.equal(limpia.bodyParagraphs[0], 'La EMOV comenzó este lunes los controles a motos con dos ocupantes en Cuenca.');
+    assert.equal(limpia.bodyParagraphs[1], nota.bodyParagraphs[1]);
+    assert.deepEqual(limpia.factBox.map((f) => f.label), ['Multa', 'Retención']);
+    const corta = pulirNota({ ...nota, factBox: nota.factBox.slice(1) });
+    assert.equal(corta.factBox.length, 2);
+  });
+
+  it('pide menos palabras cuando el dossier trae poco', () => {
+    assert.ok(extensionSegunDossier('dato '.repeat(80)).max <= 240);
+    assert.equal(extensionSegunDossier('dato '.repeat(900)).max, 680);
+  });
+
+  it('encuentra la nota propia sobre el mismo tema y descarta las de otro', () => {
+    const raiz = mkdtempSync(resolve(tmpdir(), 'chf-'));
+    const dir = resolve(raiz, 'apps/web/src/content/news');
+    mkdirSync(dir, { recursive: true });
+    const escribir = (slug: string, title: string, summary: string, fecha: string) =>
+      writeFileSync(resolve(dir, `${slug}.md`), `---\nslug: ${slug}\ntitle: "${title}"\nsummary: "${summary}"\npublishedAt: ${fecha}\nkeyPoints:\n  - "La multa es del 15% del salario básico."\n---\n\nTexto.\n`);
+    escribir('ordenanza', 'Cuenca: Ordenanza que prohíbe dos personas en moto ya está vigente', 'La norma restringe a los acompañantes u ocupantes en motocicletas.', '2026-12-17T10:00:00Z');
+    escribir('asalto', 'Menor de edad fue víctima de asalto por sujetos en motocicleta', 'Ocurrió en Huizhil.', '2026-12-15T10:00:00Z');
+    escribir('vieja', 'Ordenanza que prohíbe dos ocupantes en moto entra a debate', 'Los ocupantes en motocicletas.', '2026-06-01T10:00:00Z');
+    const rubros = ['Feria', 'Concierto', 'Museo', 'Mercado', 'Escuela', 'Parque', 'Piscina', 'Biblioteca', 'Teatro', 'Cosecha'];
+    for (let i = 0; i < 60; i++) escribir(`otra-${i}`, `${rubros[i % 10]} abre sus puertas`, `Visita gratuita numero${i}.`, '2026-12-18T10:00:00Z');
+    const lista = buscarAntecedentes(
+      raiz,
+      { title: 'Arrancan operativos a dos ocupantes en moto por ordenanza', summary: 'La EMOV controla motocicletas con acompañantes.' },
+      { ahora: new Date('2026-12-22T12:00:00Z') }
+    );
+    assert.deepEqual(lista.map((a) => a.slug), ['ordenanza']);
+    assert.match(bloqueAntecedentes(lista), /2026-12-17.*prohíbe dos personas en moto.*15%/s);
+  });
+
+  it('el redactor recibe los antecedentes, la extensión y las reglas, y devuelve la nota limpia', async () => {
+    let enviado = '';
+    const llm = {
+      name: 'simulado',
+      generateJson: async (m: Array<{ content: string }>) => {
+        enviado = m.map((x) => x.content).join('\n');
+        return JSON.stringify({
+          title: 'EMOV controla motos con dos ocupantes en Cuenca',
+          summary: 'Los controles empezaron este lunes; la multa es de 72 dólares y la moto queda retenida.',
+          keyPoints: ['Los controles empezaron este lunes.', 'La multa es de 72 dólares.', 'La moto queda retenida siete días.'],
+          bodyParagraphs: [...nota.bodyParagraphs, 'Los agentes recorren las avenidas Loja y de las Américas desde las siete de la mañana.', 'Los familiares directos tienen una excepción si llevan documentos que lo prueben.'],
+          sections: nota.sections,
+          factBox: nota.factBox,
+          citizenImpact: 'Si viajas con un familiar directo, lleva un documento que pruebe el parentesco.',
+          category: 'actualidad',
+          zone: 'Cuenca',
+          badge: 'Movilidad',
+          tags: ['cuenca', 'emov'],
+          fbCaption: 'La EMOV ya controla motos con dos ocupantes en Cuenca. La multa es de 72 dólares.',
+          videoScript: { hook: 'Ya hay controles a motos en Cuenca.', narration: 'La EMOV controla desde este lunes a las motos que llevan dos personas en Cuenca. La multa es de 72 dólares.', visualQueries: ['motorcycle traffic', 'city street'] },
+          imagePrompt: 'Motorcycle on a colonial street in Cuenca, Ecuador, morning light',
+        });
+      },
+    } as unknown as LLMProvider;
+    const raw = {
+      sourceId: 'x', sourceName: 'EMOV', sourceType: 'official', defaultCategory: 'actualidad', defaultZone: 'Cuenca',
+      title: 'Operativos a dos ocupantes en moto', link: 'https://www.emov.gob.ec/x', publishedAt: '2026-12-22T10:00:00Z',
+      rawSummary: 'La EMOV inició operativos a motocicletas con dos ocupantes en Cuenca.',
+    } as unknown as Parameters<typeof paraphraseArticle>[0];
+    const r = await paraphraseArticle(raw, llm, undefined, [
+      { slug: 'a', fecha: '2026-12-17', title: 'Ordenanza que prohíbe dos personas en moto ya está vigente', summary: 'Rige.', keyPoints: [] },
+    ]);
+    assert.match(enviado, /LO QUE CHOLOFINO YA PUBLICÓ[\s\S]*prohíbe dos personas en moto/);
+    assert.match(enviado, /entre 170 y 240 palabras/);
+    assert.match(enviado, /ningún consejo puede invitar a incumplirla/);
+    assert.ok(!r.factBox?.some((f) => /pendiente/i.test(f.value)));
+    assert.ok(!r.bodyParagraphs[0].includes('precaución'));
+  });
+
+  it('la web publica los párrafos 2 en adelante sin repetir lo que ya dicen las secciones', () => {
+    const md = buildMarkdownBody(
+      [nota.bodyParagraphs[0], nota.bodyParagraphs[1], 'La norma rige desde el 16 de diciembre en todo el cantón Cuenca y está vigente.'],
+      nota.sections
+    );
+    assert.match(md, /multa de 72 dólares/);
+    assert.equal(md.match(/16 de diciembre/g)?.length, 1);
+    assert.ok(md.indexOf('multa de 72') < md.indexOf('## '));
+    assert.ok(!dicenLoMismo(nota.bodyParagraphs[0], nota.bodyParagraphs[1]));
+  });
+
+  it('ningún redactor vuelve a ofrecer subtítulos de plantilla como modelo', () => {
+    for (const f of ['apps/pipeline/src/ai/paraphraser.ts', 'apps/pipeline/src/runYoutube.ts', 'api/cron-news.ts']) {
+      assert.doesNotMatch(
+        readFileSync(resolve(REPO, f), 'utf-8'),
+        /"heading": "(?:Los hechos|Contexto|Qué (?:pasó|implica)|Las cifras|Antecedentes|Plazos|Puntos clave)/,
+        f
+      );
+    }
+  });
+});

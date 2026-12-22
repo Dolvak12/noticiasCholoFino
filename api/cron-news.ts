@@ -848,7 +848,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
 
     const prompt = `Eres editor jefe de Cholofino Noticias (Cuenca y Ecuador).
-Redacta en español de Ecuador un REPORTAJE WEB PROFUNDO Y DETALLADO (320 a 500 palabras en total entre lead y secciones) basado SOLO en este despacho de ${chosen.sourceName}. NUNCA inventes datos ni copies frases literales. Mantén "summary" corto (1-2 frases) para redes, y desarrolla todos los detalles, cifras, cronología, impacto y contexto en las 3 secciones del cuerpo web.
+Redacta en español de Ecuador un nota clara y completa (180 a 420 palabras según lo que traiga el despacho; nunca rellenes) basado SOLO en este despacho de ${chosen.sourceName}. NUNCA inventes datos ni copies frases literales. Mantén "summary" corto (1-2 frases) para redes, y desarrolla todos los detalles, cifras, cronología y contexto en 2 o 3 secciones. Los subtítulos son propios de la noticia, nunca genéricos como "Contexto" o "Qué implica para la ciudadanía".
 Responde ÚNICAMENTE JSON válido:
 {
   "title": "Titular claro (max 110 chars)",
@@ -866,9 +866,8 @@ Responde ÚNICAMENTE JSON válido:
   "citizenImpact": "Qué cambia o qué debe tomar en cuenta la ciudadanía en Cuenca o Ecuador...",
   "lead": "Párrafo inicial periodístico completo (3-4 oraciones)...",
   "sections": [
-    {"heading": "Los hechos principales", "paragraphs": ["Párrafo detallado 1...", "Párrafo detallado 2..."]},
-    {"heading": "Contexto y antecedentes", "paragraphs": ["Párrafo de contexto con cifras y actores..."]},
-    {"heading": "Qué implica para la ciudadanía", "paragraphs": ["Párrafo práctico para lectores locales..."]}
+    {"heading": "<dato más útil de esta sección, en 4 a 9 palabras>", "paragraphs": ["...", "..."]},
+    {"heading": "<otro dato propio de esta noticia>", "paragraphs": ["..."]}
   ],
   "tags": ["cuenca", "ecuador"]
 }

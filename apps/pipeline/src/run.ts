@@ -73,6 +73,7 @@ import {
   logRejectedAdvertorial,
 } from './editorial/advertorialFilter.js';
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
+import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
 import {
   isSafeIncidentMapOnlyStory,
   resolveVisualsForArticle,
@@ -528,7 +529,8 @@ async function main() {
       }
 
       // 3. Redacción periodística propia y validada con Zod
-      let rewritten = await paraphraseArticle(raw, llm, enrichment);
+      const antecedentes = buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) });
+      let rewritten = await paraphraseArticle(raw, llm, enrichment, antecedentes);
       const qualitySources = [
         { name: raw.sourceName, url: raw.link },
         ...(enrichment.additionalSources || []).map((s) => ({ name: s.name, url: s.url })),
@@ -553,14 +555,16 @@ async function main() {
         (qualityReport.indicators.factualSeparation.score < 10 ||
           qualityReport.indicators.sourceAttribution.score < 10 ||
           qualityReport.safetyFlags.length > 0 ||
-          qualityReport.score < 85)
+          qualityReport.score < 85 ||
+          hallazgosDeRedaccion(rewritten).length > 0)
       ) {
         const revised = await reviseArticleForEditorialQuality(
           rewritten,
           qualityReport,
           raw,
           llm,
-          enrichment
+          enrichment,
+          antecedentes
         );
         if (revised) {
           const revisedReport = scoreDraft(revised);
@@ -574,7 +578,11 @@ async function main() {
                   qualityReport.indicators.factualSeparation.score ||
                   revisedReport.indicators.sourceAttribution.score >
                     qualityReport.indicators.sourceAttribution.score)));
-          if (reducesSafetyFlags || keepsSafetyAndImprovesScore) {
+          const mejoraRedaccion =
+            revisedReport.safetyFlags.length <= qualityReport.safetyFlags.length &&
+            revisedReport.score >= Math.max(70, qualityReport.score - 5) &&
+            hallazgosDeRedaccion(revised).length < hallazgosDeRedaccion(rewritten).length;
+          if (reducesSafetyFlags || keepsSafetyAndImprovesScore || mejoraRedaccion) {
             console.log(
               `[EditorialQA AutoFix] score ${qualityReport.score}->${revisedReport.score} (factualSeparation ${qualityReport.indicators.factualSeparation.score}->${revisedReport.indicators.factualSeparation.score})`
             );

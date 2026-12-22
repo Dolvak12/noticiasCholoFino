@@ -9,6 +9,7 @@ import {
 } from '@cholofino/shared';
 import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
+import { buscarAntecedentes } from './editorial/redaccion.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
@@ -143,7 +144,7 @@ async function main() {
     combinedSummary: body.slice(0, 3500),
     sourceNames: [args.source],
     additionalSources: [],
-  });
+  }, buscarAntecedentes(REPO_ROOT, { title: raw.title, summary: raw.rawSummary.slice(0, 600) }));
 
   const guard = evaluateEditorialGuard(raw, rewritten);
   if (!guard.approved) {

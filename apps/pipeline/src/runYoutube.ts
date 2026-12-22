@@ -1,3 +1,4 @@
+import { REGLAS_REDACCION, bloqueAntecedentes, buscarAntecedentes, pulirNota } from './editorial/redaccion.js';
 import dotenv from 'dotenv';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -152,6 +153,8 @@ async function main() {
   const systemPrompt = `Eres editor jefe de Cholofino Noticias (Cuenca y Ecuador).
 Recibirás título, descripción, subtítulos automáticos [MM:SS] de un video de YouTube y titulares escritos en medios ecuatorianos para corregir ortografía exacta de nombres, lugares y cifras.
 
+${REGLAS_REDACCION}
+
 REGLAS ESTRICTAS:
 - NUNCA copies subtítulos rotos ni inventes datos que no consten en título, descripción o cruce escrito.
 - Responde ÚNICAMENTE con un JSON válido con esta ESTRUCTURA EXACTA:
@@ -161,8 +164,8 @@ REGLAS ESTRICTAS:
   "keyPoints": ["Dato clave 1", "Dato clave 2", "Dato clave 3"],
   "bodyParagraphs": ["Párrafo entrada...", "Párrafo 2...", "Párrafo 3...", "Párrafo 4..."],
   "sections": [
-    { "heading": "Puntos clave de la transmisión", "paragraphs": ["...", "..."] },
-    { "heading": "Contexto y verificación", "paragraphs": ["..."] }
+    { "heading": "<el dato más útil de esta sección, en 4 a 9 palabras>", "paragraphs": ["...", "..."] },
+    { "heading": "<otro dato propio de esta noticia>", "paragraphs": ["..."] }
   ],
   "factBox": [
     { "label": "Medio / Canal", "value": "..." },
@@ -198,6 +201,7 @@ ${crossBlock}
 
 TRANSCRIPT CON MINUTOS:
 ${transcript.fullText || 'Sin subtítulos disponibles.'}
+${bloqueAntecedentes(buscarAntecedentes(REPO_ROOT, { title: target.title, summary: target.description }))}
 
 Redacta el JSON completo incluyendo "videoChapters".`;
 
@@ -206,7 +210,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     { role: 'user', content: userPrompt },
   ]);
 
-  const parsed = YoutubeArticleSchema.parse(JSON.parse(rawJson));
+  const parsed = pulirNota(YoutubeArticleSchema.parse(JSON.parse(rawJson)));
   if (isGenericYoutubeLivestreamWrapper(parsed.title, parsed.summary)) {
     throw new Error(
       `Nota de YouTube rechazada por título o resumen genérico de transmisión: ${parsed.title}`

@@ -7,6 +7,7 @@ import {
   type ArticleFrontmatter,
 } from '@cholofino/shared';
 import { normalizeArticleTags } from '../editorial/tagNormalizer.js';
+import { dicenLoMismo } from '../editorial/redaccion.js';
 
 export interface ArticleSectionInput {
   heading: string;
@@ -21,7 +22,7 @@ export interface PublishWebInput {
   siteUrl: string;
 }
 
-function buildMarkdownBody(paragraphs: string[], sections?: ArticleSectionInput[]): string {
+export function buildMarkdownBody(paragraphs: string[], sections?: ArticleSectionInput[]): string {
   if (!sections || sections.length === 0) {
     return paragraphs.join('\n\n').trim();
   }
@@ -32,6 +33,15 @@ function buildMarkdownBody(paragraphs: string[], sections?: ArticleSectionInput[
 
   if (lead) {
     blocks.push(lead);
+  }
+
+  // Los párrafos 2 en adelante traen los datos principales: antes se perdían cuando había secciones.
+  const enSecciones = sections.flatMap((s) => s.paragraphs);
+  const vistos = lead ? [lead] : [];
+  for (const p of paragraphs.slice(1).map((x) => x.trim()).filter(Boolean)) {
+    if ([...vistos, ...enSecciones].some((otro) => dicenLoMismo(p, otro))) continue;
+    vistos.push(p);
+    blocks.push(p);
   }
 
   for (const sec of sections) {
