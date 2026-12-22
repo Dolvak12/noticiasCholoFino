@@ -2178,5 +2178,15 @@
     "key": "ai:2026-12-22-salud-azuay-gobierno-anuncia-llegada-progresiva-de-medicamentos-a-cuenca:primary-retry",
     "usedAt": "2026-12-22T07:10:35.295Z",
     "dhash": "9e5af4b161713207"
+  },
+  {
+    "key": "ai:2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca:primary-retry",
+    "usedAt": "2026-12-22T13:27:54.165Z",
+    "dhash": "c925b92d38f8f813"
+  },
+  {
+    "key": "ai:2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca:tert",
+    "usedAt": "2026-12-22T13:27:54.165Z",
+    "dhash": "ff7eeaf0e9ec7ffb"
   }
 ]

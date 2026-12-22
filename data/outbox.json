@@ -1,38 +1,5 @@
 [
   {
-    "slug": "2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato/",
-    "mode": "video",
-    "title": "Ganaderos de Bulán en Paute exigen mayor vigilancia ante el abigeato",
-    "caption": "🚨 Ganaderos de Bulán en Paute se organizan ante el robo de ganado. La falta de una UPC permanente ha obligado a los vecinos a instalar cámaras y realizar patrullajes nocturnos en las rutas hacia Azogues. 🚔 Las autoridades locales insisten en la importancia de denunciar cada caso para exigir mayor presencia policial. 🚧 ¿Qué medidas de seguridad adicionales considera necesarias para proteger las zonas rurales de Azuay?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "paute",
-      "seguridad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoOnly": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato-story.jpg",
-    "id": "2026-12-17-ganaderos-de-bulan-en-paute-exigen-mayor-vigilancia-ante-el-abigeato",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-17T21:48:14.307Z",
-    "updatedAt": "2026-12-17T22:07:56.117Z",
-    "postId": "3000943280266000",
-    "videoUrl": "https://www.facebook.com/reel/3000943280266000/",
-    "commentId": "3000943280266000_2219074602327896"
-  },
-  {
     "slug": "2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente",
     "articleUrl": "https://cholofino.com/noticias/2026-12-17-cuenca-ordenanza-que-prohibe-dos-personas-en-moto-ya-esta-vigente/",
     "mode": "photo",
@@ -1761,5 +1728,34 @@
     "postId": "1540779625777323_122115458547564475",
     "commentId": "122115458547564475_2043167520422151",
     "storyId": "1165393116468715"
+  },
+  {
+    "slug": "2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca/",
+    "mode": "video",
+    "title": "Hospital de Baños cumple un mes de funcionamiento: balance municipal en Cuenca",
+    "caption": "🏥 El hospital de Baños cumplió su primer mes de servicio en la parroquia con evaluaciones sobre su atención médica. 📋 El coordinador municipal Andrés Valdiviezo presentó el balance operativo de estas cuatro semanas. 🩺 ¿Has utilizado los servicios de este nuevo centro de salud en tu sector?",
+    "tags": [
+      "cuenca",
+      "baños",
+      "municipio de cuenca",
+      "salud",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca-story.jpg",
+    "id": "2026-12-22-hospital-de-banos-cumple-un-mes-de-funcionamiento-balance-municipal-en-cuenca",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-22T13:39:28.204Z",
+    "updatedAt": "2026-12-22T13:39:28.204Z"
   }
 ]
