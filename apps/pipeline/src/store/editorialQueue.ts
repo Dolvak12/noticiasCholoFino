@@ -8,8 +8,17 @@ export interface QueuedEditorialItem {
   localScore: number;
 }
 
+/** Qué pasó con cada hecho duro que vio el motor, para saber por qué uno no salió. */
+export interface PasoHechoDuro {
+  hora: string;
+  titulo: string;
+  fuente: string;
+  resultado: string;
+}
+
 interface EditorialQueueFile {
   updatedAt: string;
+  hechosDuros?: PasoHechoDuro[];
   items: QueuedEditorialItem[];
 }
 
@@ -99,7 +108,8 @@ export function saveEditorialQueue(
   candidates: QueuedEditorialItem[],
   maxItems = 12,
   nowMs = Date.now(),
-  maxAgeHours = 14
+  maxAgeHours = 14,
+  hechosDuros: PasoHechoDuro[] = []
 ): void {
   const queuePath = getEditorialQueuePath(repoRoot);
   const dir = dirname(queuePath);
@@ -129,8 +139,16 @@ export function saveEditorialQueue(
     if (deduped.length >= maxItems) break;
   }
 
+  let previos: PasoHechoDuro[] = [];
+  try {
+    previos = (JSON.parse(readFileSync(queuePath, 'utf-8')) as Partial<EditorialQueueFile>).hechosDuros ?? [];
+  } catch {
+    // Primera vez o archivo ilegible.
+  }
+  const titulos = new Set(hechosDuros.map((h) => h.titulo));
   const payload: EditorialQueueFile = {
     updatedAt: new Date(nowMs).toISOString(),
+    hechosDuros: [...previos.filter((h) => !titulos.has(h.titulo)), ...hechosDuros].slice(-40),
     items: deduped,
   };
   writeFileSync(queuePath, JSON.stringify(payload, null, 2) + '\n', 'utf-8');

@@ -10,8 +10,9 @@ import {
   extensionSegunDossier,
   hallazgosDeRedaccion,
   pulirNota,
+  quitarDudaAbsurda,
 } from '../editorial/redaccion.js';
-import { paraphraseArticle } from '../ai/paraphraser.js';
+import { paraphraseArticle, repararForma, RewrittenArticleSchema } from '../ai/paraphraser.js';
 import { buildMarkdownBody } from '../publish/webPublisher.js';
 import type { LLMProvider } from '../ai/provider.js';
 
@@ -51,8 +52,15 @@ describe('redacción de notas', () => {
     assert.equal(corta.factBox.length, 2);
   });
 
+  it('quita la duda de lo que sí ocurrió y la deja donde corresponde', () => {
+    assert.equal(quitarDudaAbsurda('Vías de Azuay operan con paso parcial tras derrumbes preliminares por lluvias'), 'Vías de Azuay operan con paso parcial tras derrumbes por lluvias');
+    assert.equal(quitarDudaAbsurda('Hay constantes deslizamientos presuntos de material y un estimado preliminar de 20 equipos.'), 'Hay constantes deslizamientos de material y unos 20 equipos.');
+    for (const t of ['Dos detenidos por presunto robo.', 'Según el informe preliminar, hubo tres heridos.', 'Investigan un presunto incendio provocado.', 'La causa preliminar es una fuga de gas.'])
+      assert.equal(quitarDudaAbsurda(t), t);
+  });
+
   it('pide menos palabras cuando el dossier trae poco', () => {
-    assert.ok(extensionSegunDossier('dato '.repeat(80)).max <= 240);
+    assert.ok(extensionSegunDossier('dato '.repeat(80)).max <= 260);
     assert.equal(extensionSegunDossier('dato '.repeat(900)).max, 680);
   });
 
@@ -109,10 +117,34 @@ describe('redacción de notas', () => {
       { slug: 'a', fecha: '2026-12-17', title: 'Ordenanza que prohíbe dos personas en moto ya está vigente', summary: 'Rige.', keyPoints: [] },
     ]);
     assert.match(enviado, /LO QUE CHOLOFINO YA PUBLICÓ[\s\S]*prohíbe dos personas en moto/);
-    assert.match(enviado, /entre 170 y 240 palabras/);
+    assert.match(enviado, /entre 200 y 260 palabras/);
     assert.match(enviado, /ningún consejo puede invitar a incumplirla/);
     assert.ok(!r.factBox?.some((f) => /pendiente/i.test(f.value)));
     assert.ok(!r.bodyParagraphs[0].includes('precaución'));
+  });
+
+  it('una nota corta y buena no se pierde por la forma', () => {
+    const corta = {
+      title: 'Incendio destruyó tres talleres en Mollobamba, en Cuenca',
+      summary: 'El fuego consumió tres talleres y un inmueble; Bomberos de Cuenca lo controló en la madrugada.',
+      keyPoints: ['Tres talleres destruidos.', 'Un inmueble afectado.'],
+      bodyParagraphs: [
+        'Un incendio destruyó tres talleres en Mollobamba. Ocurrió en la madrugada de este martes. Bomberos de Cuenca llegó con seis unidades. No hay personas heridas.',
+        'La causa está en investigación, según Bomberos. La vía quedó habilitada a las siete de la mañana.',
+      ],
+      sections: [{ heading: 'Seis unidades de Bomberos', paragraphs: ['El trabajo duró cuatro horas y evitó que el fuego pasara a las viviendas vecinas.'] }],
+      factBox: [{ label: 'Unidades', value: '6' }],
+      citizenImpact: 'Vía abierta.',
+      category: 'actualidad', zone: 'Cuenca', badge: 'Emergencia', tags: ['cuenca', 'bomberos'],
+      fbCaption: 'Un incendio destruyó tres talleres en Mollobamba, en Cuenca.',
+    };
+    assert.equal(RewrittenArticleSchema.safeParse(corta).success, false);
+    const r = RewrittenArticleSchema.parse(repararForma(corta));
+    assert.ok(r.bodyParagraphs.length >= 4);
+    assert.equal(r.sections, undefined);
+    const original = [...corta.bodyParagraphs, ...corta.sections[0]!.paragraphs].join(' ').split(/\s+/).sort();
+    assert.deepEqual(r.bodyParagraphs.join(' ').split(/\s+/).sort(), original);
+    assert.equal(RewrittenArticleSchema.safeParse(repararForma({ ...corta, bodyParagraphs: [] })).success, false);
   });
 
   it('la web publica los párrafos 2 en adelante sin repetir lo que ya dicen las secciones', () => {

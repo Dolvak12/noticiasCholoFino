@@ -16,6 +16,8 @@ export const REGLAS_REDACCION = `CÓMO SE ESCRIBE (manda sobre cualquier otra in
 - No expliques motivos, efectos ni reacciones que no estén en el dossier ("una estrategia común para", "genera expectativa", "responde a la presión de gremios").
 - "factBox" solo lleva datos que existen. Si no hay cifra, no pongas la fila.
 - "citizenImpact" es una acción concreta de esta noticia. Si no la hay, di qué se sabrá y cuándo.
+- "Presunto" va solo con una persona o un delito ("presunto robo"). "Preliminar" va solo con un informe, una cifra o una causa ("según el informe preliminar"). Un derrumbe, un incendio, una lluvia o un cierre ocurrieron: nunca son presuntos ni preliminares.
+- El día de la semana y la fecha deben coincidir con el calendario. Si dudas, escribe solo la fecha.
 - Frases prohibidas por vacías: "en el marco de", "con el objetivo de garantizar", "de manera específica", "dicha institución", "la medida genera expectativa", "queda sujeto a los boletines oficiales", "se recomienda circular con precaución".`;
 
 const sinTildes = (t: string): string =>
@@ -29,8 +31,9 @@ const contarPalabras = (t: string): number => t.trim().split(/\s+/).filter(Boole
 /** Extensión según lo que trae el dossier: pedir 420 palabras a un reporte de 80 obliga a rellenar. */
 export function extensionSegunDossier(dossier: string): { min: number; max: number; secciones: string } {
   const n = contarPalabras(dossier);
-  if (n < 150) return { min: 170, max: 240, secciones: '2 secciones de un párrafo' };
-  if (n < 350) return { min: 220, max: 340, secciones: '2 secciones' };
+  // El filtro de notas cortas exige 160 palabras y el redactor suele quedarse por debajo de lo pedido.
+  if (n < 150) return { min: 200, max: 260, secciones: '2 secciones de un párrafo' };
+  if (n < 350) return { min: 230, max: 340, secciones: '2 secciones' };
   if (n < 700) return { min: 320, max: 480, secciones: '2 o 3 secciones' };
   return { min: 420, max: 680, secciones: '3 o 4 secciones' };
 }
@@ -150,7 +153,25 @@ const RELLENO = [
 const DATO_VACIO =
   /^(?:pendiente|sin (?:detalle|cifra|dato|especificar|informacion)|por confirmar|no (?:especific|detall|dispon|inform|precis)|anuncio reciente|inicio operativo|en ejecucion y|en verificacion|n\/?a\b)/;
 
+const OCURRIO = '(?:derrumbes?|deslizamientos?|deslaves?|lluvias?|inundaci(?:ón|ones)|incendios?|cierres?|choques?|volcamientos?|complicaciones|daños|equipos|deslizamientos? de material)';
+const DUDA_ABSURDA = [
+  new RegExp(`\\b(${OCURRIO})\\s+(?:preliminar(?:es)?|presunt[oa]s?)(?![\\p{L}])`, 'giu'),
+  new RegExp(`(?<![\\p{L}])(?:presunt[oa]s?|preliminar(?:es)?)\\s+(${OCURRIO})(?![\\p{L}])(?!\\s+(?:provocad|intencional))`, 'giu'),
+];
+
+/** Quita la duda de lo que sí ocurrió ("derrumbes preliminares"); la deja en personas, delitos, causas y cifras. */
+export function quitarDudaAbsurda(t: string): string {
+  return DUDA_ABSURDA.reduce((x, re) => x.replace(re, '$1'), t)
+    .replace(/\s+de (?:manera|forma) preliminar(?=[\s,.;])/gi, '')
+    .replace(/\bun estimado preliminar de (?=\d)/gi, 'unos ')
+    .replace(/^\p{Ll}/u, (c) => (/^\p{Lu}/u.test(t) ? c.toUpperCase() : c));
+}
+
 interface NotaRedactada {
+  title?: string;
+  summary?: string;
+  keyPoints?: string[];
+  fbCaption?: string;
   bodyParagraphs: string[];
   sections?: Array<{ heading: string; paragraphs: string[] }>;
   factBox?: Array<{ label: string; value: string }>;
@@ -169,6 +190,7 @@ export function hallazgosDeRedaccion(nota: NotaRedactada): string[] {
   }
   for (const p of [...nota.bodyParagraphs, ...(nota.sections ?? []).flatMap((s) => s.paragraphs)]) {
     for (const o of oraciones(p)) {
+      if (quitarDudaAbsurda(o) !== o) salida.push(`Duda mal puesta: "${o.slice(0, 110)}". Eso sí ocurrió.`);
       if (esRelleno(o)) salida.push(`Frase vacía: "${o.slice(0, 110)}". Quítala o pon un dato.`);
     }
   }
@@ -181,15 +203,19 @@ export function hallazgosDeRedaccion(nota: NotaRedactada): string[] {
 /** Limpieza segura: solo quita. Conserva los mínimos que exige el esquema (2 fichas, un párrafo por sección). */
 export function pulirNota<T extends NotaRedactada>(nota: T): T {
   const limpiar = (p: string): string => {
-    const buenas = oraciones(p).filter((o) => !esRelleno(o));
+    const buenas = oraciones(quitarDudaAbsurda(p)).filter((o) => !esRelleno(o));
     const texto = buenas.join(' ');
     return texto.length >= 40 ? texto : p;
   };
   const fichas = nota.factBox?.filter((f) => !DATO_VACIO.test(sinTildes(f.value).trim()));
   return {
     ...nota,
+    ...(nota.title ? { title: quitarDudaAbsurda(nota.title) } : {}),
+    ...(nota.summary ? { summary: quitarDudaAbsurda(nota.summary) } : {}),
+    ...(nota.keyPoints ? { keyPoints: nota.keyPoints.map(quitarDudaAbsurda) } : {}),
+    ...(nota.fbCaption ? { fbCaption: quitarDudaAbsurda(nota.fbCaption) } : {}),
     bodyParagraphs: nota.bodyParagraphs.map(limpiar),
-    ...(nota.sections ? { sections: nota.sections.map((s) => ({ ...s, paragraphs: s.paragraphs.map(limpiar) })) } : {}),
+    ...(nota.sections ? { sections: nota.sections.map((s) => ({ ...s, heading: quitarDudaAbsurda(s.heading), paragraphs: s.paragraphs.map(limpiar) })) } : {}),
     ...(nota.factBox ? { factBox: fichas && fichas.length >= 2 ? fichas : nota.factBox } : {}),
   };
 }
