@@ -1276,6 +1276,7 @@ export async function resolveVisualsForArticle(input: {
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
       gpsGrounded: Boolean(cuencaRef?.gpsMatched),
+      referenceEsDelTema: Boolean(cuencaRef?.gpsMatched || cuencaRef?.role === 'subject'),
       tier: featuredTier,
     });
     if (aiRes.ok) {
@@ -1310,6 +1311,7 @@ export async function resolveVisualsForArticle(input: {
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
       gpsGrounded: Boolean(cuencaRef?.gpsMatched),
+      referenceEsDelTema: Boolean(cuencaRef?.gpsMatched || cuencaRef?.role === 'subject'),
       tier: 'standard',
     });
     if (aiPrimaryRetry.ok) {
@@ -1400,6 +1402,7 @@ export async function resolveVisualsForArticle(input: {
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
       gpsGrounded: Boolean(cuencaRef?.gpsMatched),
+      referenceEsDelTema: Boolean(cuencaRef?.gpsMatched || cuencaRef?.role === 'subject'),
       tier: 'standard',
     });
     if (aiSec.ok) {
@@ -1432,6 +1435,7 @@ export async function resolveVisualsForArticle(input: {
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
       gpsGrounded: Boolean(cuencaRef?.gpsMatched),
+      referenceEsDelTema: Boolean(cuencaRef?.gpsMatched || cuencaRef?.role === 'subject'),
       tier: 'standard',
     });
     if (aiTert.ok) {
@@ -1665,6 +1669,7 @@ export async function resolveVisualsForArticle(input: {
       referenceVisualCue: cuencaRef?.visualCue,
       relightToDaytime: cuencaRef?.relightToDaytime,
       gpsGrounded: Boolean(cuencaRef?.gpsMatched),
+      referenceEsDelTema: Boolean(cuencaRef?.gpsMatched || cuencaRef?.role === 'subject'),
       tier: 'standard',
     });
     if (aiRescue.ok) {

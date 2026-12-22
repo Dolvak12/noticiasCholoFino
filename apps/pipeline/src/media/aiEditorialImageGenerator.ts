@@ -17,6 +17,14 @@ import {
 } from './incidentDiagramGenerator.js';
 import type { LoadedFonts } from './videoGenerator.js';
 import { verifyImageRelevanceWithVision } from './visionQa.js';
+import {
+  MINIMO_PAPEL_CREMA,
+  construirPromptTinta,
+  encargoEscenaTinta,
+  escenaSirveParaTinta,
+  promptTintaDesdeBanco,
+  proporcionPapelCrema,
+} from './estiloTinta.js';
 
 export interface AiEditorialImageResult {
   ok: boolean;
@@ -377,6 +385,10 @@ export function buildEditorialPrompt(input: {
     }
   }
 
+  if (genre === 'ink_watercolor_editorial') {
+    return construirPromptTinta(scene, input.aspectRatio === '9:16');
+  }
+
   const isCuencaContext =
     /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/i.test(
       `${norm} ${zoneClean}`
@@ -601,7 +613,8 @@ async function tryCloudflareFlux2Reference(
   aspectRatio: AiAspectRatio = '16:9',
   relightToDaytime = false,
   model: CloudflareFlux2Model = '@cf/black-forest-labs/flux-2-klein-4b',
-  gpsGrounded = false
+  gpsGrounded = false,
+  tinta = false
 ): Promise<Buffer | null> {
   const is9b = model === '@cf/black-forest-labs/flux-2-klein-9b';
   const cooldownKeys = is9b
@@ -616,7 +629,7 @@ async function tryCloudflareFlux2Reference(
     : [referenceImagePaths];
   const validPaths = Array.from(
     new Set(rawPaths.map((p) => String(p || '').trim()).filter((p) => p && existsSync(p)))
-  ).slice(0, 2);
+  ).slice(0, tinta ? 1 : 2);
   if (!accountId || !apiToken || validPaths.length === 0) return null;
 
   const refJpegs: Buffer[] = [];
@@ -640,7 +653,9 @@ async function tryCloudflareFlux2Reference(
   const outWidth = aspectRatio === '9:16' ? 576 : 1024;
   const outHeight = aspectRatio === '9:16' ? 1024 : 576;
   let refPrompt: string;
-  if (refJpegs.length >= 2) {
+  if (tinta) {
+    refPrompt = promptTintaDesdeBanco(prompt);
+  } else if (refJpegs.length >= 2) {
     refPrompt = relightToDaytime
       ? `Using the bright natural overcast Andean daylight, everyday Cuenca Ecuador street textures, and unpolished urban setting of image 2, relight and adapt the Cuenca scene from image 1 into full daytime — completely remove night darkness while keeping real Cuenca street grit: ${prompt}`.slice(
           0,
@@ -833,7 +848,7 @@ export function compactPromptForFastDiffusion(prompt: string): string {
   let out = kept.join('. ').trim();
   if (!out) out = cleaned.slice(0, 440).trim();
   if (out.length > 460) out = out.slice(0, 460).replace(/\s+\S*$/, '').trim();
-  if (/\b(?:bus|buses|tram|tranvia|vehicle)\b/i.test(out) && !/\bblank\b/i.test(out)) {
+  if (!/pen-and-ink/i.test(out) && /\b(?:bus|buses|tram|tranvia|vehicle)\b/i.test(out) && !/\bblank\b/i.test(out)) {
     out = `${out}, blank clean painted surfaces, crisp documentary photojournalism`;
   }
   return out;
@@ -1150,6 +1165,22 @@ async function buildDynamicEditorialPrompt(input: {
     summary: input.summary,
     category: input.category,
   });
+  if (genre === 'ink_watercolor_editorial') {
+    const escena = await generateShortEditorialPromptText(
+      encargoEscenaTinta({
+        title: input.title,
+        summary: input.summary,
+        zone: input.locationLabel || input.zone,
+        variante: input.variantAngle,
+        banco: input.referenceVisualCue,
+      }),
+      0.6
+    );
+    return escena && escenaSirveParaTinta(escena)
+      ? construirPromptTinta(escena, input.aspectRatio === '9:16')
+      : buildEditorialPrompt(input);
+  }
+
   const framingNote =
     input.aspectRatio === '9:16'
       ? 'Vertical 9:16 mobile editorial framing, subject centered in the upper-middle band, keeping top 15% and bottom 38% calm and uncluttered for headlines and captions.'
@@ -1252,6 +1283,8 @@ export async function generateAiEditorialImage(input: {
   referenceVisualCue?: string;
   relightToDaytime?: boolean;
   gpsGrounded?: boolean;
+  /** La foto del banco muestra el lugar o el tema de la nota (no una calle cualquiera). */
+  referenceEsDelTema?: boolean;
   tier?: 'standard' | 'featured';
 }): Promise<AiEditorialImageResult> {
   if (isHardNewsSensitiveForAi(input.title, input.category, input.summary || '')) {
@@ -1275,7 +1308,12 @@ export async function generateAiEditorialImage(input: {
         .filter((p) => p && existsSync(p))
     )
   ).slice(0, 2);
-  const canUseFlux2Ref = refPathCandidates.length > 0 && genre !== 'conceptual_press';
+  const esTinta = genre === 'ink_watercolor_editorial';
+  // En tinta, la foto del banco solo sirve si muestra el lugar o el tema de la nota.
+  const canUseFlux2Ref =
+    refPathCandidates.length > 0 &&
+    genre !== 'conceptual_press' &&
+    (!esTinta || Boolean(input.referenceEsDelTema));
   const normZoneTitle = normalizeText(`${input.title} ${input.summary || ''} ${input.locationLabel || ''} ${input.zone || ''}`);
   const isCuencaStory =
     /\b(cuenca|azuay|tomebamba|yanuncay|machangara|etapa|emov|tranvia|ricaurte|banos|turi|sayausi|sinincay|molleturo|el arenal|feria libre|el vergel)\b/.test(
@@ -1285,9 +1323,10 @@ export async function generateAiEditorialImage(input: {
   const canUseCustomLora =
     isCustomLoraEnabledInProduction() &&
     isCuencaStory &&
-    genre !== 'conceptual_press';
+    genre !== 'conceptual_press' &&
+    !esTinta;
   const moeRoute =
-    isCuencaStory && genre !== 'conceptual_press'
+    isCuencaStory && genre !== 'conceptual_press' && !esTinta
       ? routeCuencaVisualExperts({
           title: input.title,
           summary: input.summary,
@@ -1306,7 +1345,7 @@ export async function generateAiEditorialImage(input: {
     locationLabel: input.locationLabel,
     variantAngle: input.variantAngle,
     aspectRatio,
-    referenceVisualCue: input.referenceVisualCue,
+    referenceVisualCue: canUseFlux2Ref || !esTinta ? input.referenceVisualCue : undefined,
   });
 
   const retryPrompt = `${buildEditorialPrompt({
@@ -1316,7 +1355,7 @@ export async function generateAiEditorialImage(input: {
     variantAngle: input.variantAngle === 'primary' ? 'secondary' : 'tertiary',
     aspectRatio,
     referenceVisualCue: input.referenceVisualCue,
-  })} Strictly zero text, zero signs, zero price boards, zero numbers, zero letters.`;
+  })}${esTinta ? '' : ' Strictly zero text, zero signs, zero price boards, zero numbers, zero letters.'}`;
 
   const promptPasses = input.relaxedQa ? [baseDynamicPrompt] : [baseDynamicPrompt, retryPrompt];
   let skipFlux2OnRetry = false;
@@ -1359,7 +1398,8 @@ export async function generateAiEditorialImage(input: {
                   aspectRatio,
                   Boolean(input.relightToDaytime),
                   '@cf/black-forest-labs/flux-2-klein-9b',
-                  Boolean(input.gpsGrounded)
+                  Boolean(input.gpsGrounded),
+                  esTinta
                 ),
             },
           ]
@@ -1375,7 +1415,8 @@ export async function generateAiEditorialImage(input: {
                   aspectRatio,
                   Boolean(input.relightToDaytime),
                   '@cf/black-forest-labs/flux-2-klein-4b',
-                  Boolean(input.gpsGrounded)
+                  Boolean(input.gpsGrounded),
+                  esTinta
                 ),
             },
           ]
@@ -1420,7 +1461,7 @@ export async function generateAiEditorialImage(input: {
       const isNightHeadline = /\b(noche|nocturn\w*|madrugada|anoche|oscuro|oscura)\b/.test(
         normZoneTitle
       );
-      if (isCuencaStory && genre !== 'conceptual_press' && !isNightHeadline) {
+      if (isCuencaStory && genre !== 'conceptual_press' && !esTinta && !isNightHeadline) {
         try {
           outBuf = await applyCuencaLabColorCalibration(outBuf, 0.28);
         } catch {
@@ -1437,11 +1478,25 @@ export async function generateAiEditorialImage(input: {
         continue;
       }
 
+      if (esTinta) {
+        const papel = await proporcionPapelCrema(outBuf);
+        if (papel < MINIMO_PAPEL_CREMA) {
+          console.warn(
+            `[AiImage] No salió en tinta sobre papel crema (${Math.round(papel * 100)} % de fondo); se intenta otra vez`
+          );
+          if (provider === 'cloudflare-flux-2-ref' || provider === 'cloudflare-flux-2-9b-ref') {
+            skipFlux2OnRetry = true;
+          }
+          continue;
+        }
+      }
+
       if (!input.relaxedQa) {
         const qa = await verifyImageRelevanceWithVision(outBuf, {
           title: input.title,
           category: input.category,
           mode: 'ai',
+          tinta: esTinta,
         });
         if (!qa.ok) {
           console.warn(`[AiImage] Vision QA rechazó intento ${passIdx + 1}: ${qa.reason || 'sin detalle'}`);
