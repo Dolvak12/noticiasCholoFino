@@ -11,6 +11,14 @@ import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { EnrichedCluster } from '../ingest/enricher.js';
 import type { EditorialQualityBenchmarkReport } from '../editorial/qualityBenchmark.js';
 import type { LLMProvider } from './provider.js';
+import {
+  REGLAS_REDACCION,
+  bloqueAntecedentes,
+  extensionSegunDossier,
+  hallazgosDeRedaccion,
+  pulirNota,
+  type Antecedente,
+} from '../editorial/redaccion.js';
 
 /**
  * Clamps a stock visual search query cleanly at a word boundary within Zod's max length.
@@ -63,7 +71,9 @@ export const RewrittenArticleSchema = z.object({
 export type RewrittenArticle = z.infer<typeof RewrittenArticleSchema>;
 
 const SYSTEM_PROMPT = `Eres editor jefe de Cholofino, diario digital de Cuenca y Ecuador.
-Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para redactar un reportaje periodístico PROPIO, profundo, estructurado y 100% verificable (apunta a un mínimo de 300 palabras y un rango óptimo de 420-680 palabras totales cuando el dossier tenga suficiente información; nunca rellenes con paja si el dossier es corto).
+Tu trabajo es analizar despachos fuente completos y cobertura de respaldo para redactar un reportaje periodístico PROPIO, profundo, estructurado y 100% verificable (la extensión depende del dossier y se indica en cada encargo; un dossier completo da para 420-680 palabras, uno corto no).
+
+${REGLAS_REDACCION}
 
 REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 1. Escribe en español de Ecuador, tono periodístico claro y directo (pirámide invertida: qué pasó, dónde, quién informa, cifras concretas y qué cambia para la ciudadanía).
@@ -81,8 +91,8 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
    - La versión web ("bodyParagraphs" + "sections") profundiza contexto, cronología, cifras verificadas y servicio ciudadano (420-680 palabras cuando el dossier lo permita). En cambio, "fbCaption" entrega una síntesis escaneable y directa para móvil (260-500 caracteres) sin copiar literalmente el primer párrafo web.
    - "keyPoints": entre 3 y 4 viñetas ancladas en datos duros (cada viñeta debe abrir o apoyarse en una cifra, fecha, entidad, sector o medida concreta).
    - "bodyParagraphs": párrafo inicial de apertura fuerte con los 5W (qué, quién, dónde, cuándo, cuánto) + 3 a 5 párrafos claros con los datos principales (2 a 4 oraciones por párrafo).
-   - "sections": 3 a 4 secciones temáticas con subtítulos H2 descriptivos y concretos propios del hecho (EVITA títulos genéricos repetitivos como "Los hechos principales" o "Contexto y datos verificados"; prefiere títulos específicos como "Qué pasó y a quiénes afecta en el sector", "Las cifras y datos clave del reporte", "Antecedentes y cronología verificada", "Plazos, multas o medidas: qué sigue para la ciudadanía") y 1 a 2 párrafos bien desarrollados cada una.
-   - "factBox": entre 4 y 6 pares clave-valor concretos sacados del dossier (ej. Zona exacta, Entidad / Vocero, Cifra clave, Fecha / Vigencia, Sanción / Impacto o Requisitos, Estado actual).
+   - "sections": 2 a 4 secciones con subtítulos H2 propios de esta noticia y 1 a 2 párrafos cada una. No repitas en ellas lo que ya dice "bodyParagraphs": la web publica las dos partes seguidas.
+   - "factBox": entre 4 y 6 pares clave-valor concretos sacados del dossier (menos si no hay más datos) (ej. Zona exacta, Entidad / Vocero, Cifra clave, Fecha / Vigencia, Sanción / Impacto o Requisitos, Estado actual).
    - "citizenImpact": 1 párrafo breve y práctico explicando qué debe tomar en cuenta la ciudadanía en Cuenca, su barrio o Ecuador (horarios de cierre/corte, vías alternas, plazos o trámites).
    - "locationQuery": (opcional) si la noticia menciona una calle, avenida, barrio, parroquia o cantón específico de Cuenca o Azuay (ej. "Avenida Ordóñez Lasso, Cuenca" o "Vía Cuenca-Girón"), escríbelo limpio aquí para generar el mapa real. Si es noticia nacional sin lugar puntual, omite este campo.
    - Prioriza siempre nombres exactos de calles, barrios, parroquias urbanas/rurales o cantones que aparezcan en el dossier para ofrecer contexto hiperlocal más útil y directo que el de los diarios tradicionales.
@@ -99,10 +109,8 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "keyPoints": ["Dato clave 1", "Dato clave 2", "Dato clave 3"],
   "bodyParagraphs": ["Párrafo de entrada...", "Párrafo 2...", "Párrafo 3...", "Párrafo 4..."],
   "sections": [
-    { "heading": "Qué pasó y a quiénes afecta en la zona", "paragraphs": ["...", "..."] },
-    { "heading": "Las cifras y datos clave del reporte", "paragraphs": ["..."] },
-    { "heading": "Antecedentes y cronología verificada", "paragraphs": ["..."] },
-    { "heading": "Plazos o medidas: qué sigue para la ciudadanía", "paragraphs": ["..."] }
+    { "heading": "<el dato más útil de esta sección, en 4 a 9 palabras>", "paragraphs": ["...", "..."] },
+    { "heading": "<otro dato propio de esta noticia>", "paragraphs": ["..."] }
   ],
   "factBox": [
     { "label": "Zona exacta", "value": "..." },
@@ -378,7 +386,8 @@ function inferCategoryFallback(raw: RawNewsItem): Category {
 export async function paraphraseArticle(
   raw: RawNewsItem,
   provider: LLMProvider,
-  enrichment?: EnrichedCluster
+  enrichment?: EnrichedCluster,
+  antecedentes: Antecedente[] = []
 ): Promise<RewrittenArticle> {
   if (provider.name === 'extractive') {
     return buildExtractiveArticle({
@@ -395,14 +404,18 @@ export async function paraphraseArticle(
 
   const dossier = enrichment?.combinedSummary || raw.rawSummary.slice(0, 2200);
 
+  const extension = extensionSegunDossier(dossier);
+
   const userPrompt = `FUENTES CONSULTADAS: ${sourcesLabel}
 ZONA SUGERIDA: ${inferZoneFallback(raw)}
 CATEGORÍA SUGERIDA: ${inferCategoryFallback(raw)}
 TITULAR INICIAL: ${raw.title}
 DOSSIER VERIFICADO:
 ${dossier}
+${bloqueAntecedentes(antecedentes)}
 
 RECORDATORIO DE CALIDAD:
+- Extensión para este dossier: entre ${extension.min} y ${extension.max} palabras sumando "bodyParagraphs" y "sections", con ${extension.secciones}.
 - Incluye al menos 2 verbos de atribución neutral hacia la entidad/organismo/reporte oficial (sin nombrar medios externos en el cuerpo).
 - Si se trata de un suceso, accidente, operativo, menor o detención, califica los datos iniciales como preliminares o con presunción de inocencia.
 
@@ -442,7 +455,7 @@ function normalizeParsedArticle(
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
-  return RewrittenArticleSchema.parse(parsed);
+  return pulirNota(RewrittenArticleSchema.parse(parsed));
 }
 
 const REVISION_INDICATOR_KEYS = [
@@ -462,7 +475,8 @@ export async function reviseArticleForEditorialQuality(
   report: EditorialQualityBenchmarkReport,
   raw: RawNewsItem,
   provider: LLMProvider,
-  enrichment?: EnrichedCluster
+  enrichment?: EnrichedCluster,
+  antecedentes: Antecedente[] = []
 ): Promise<RewrittenArticle | null> {
   if (provider.name === 'extractive') {
     return article;
@@ -471,7 +485,8 @@ export async function reviseArticleForEditorialQuality(
   const weakNotes = REVISION_INDICATOR_KEYS.filter((k) => report.indicators[k].score < 10).map(
     (k) => `- ${k} (${report.indicators[k].score}/10): ${report.indicators[k].note}`
   );
-  const dossier = (enrichment?.combinedSummary || raw.rawSummary).slice(0, 2200);
+  const dossier = (enrichment?.combinedSummary || raw.rawSummary).slice(0, 5000);
+  const redaccion = hallazgosDeRedaccion(article);
 
   const revisionPrompt = `Revisa y mejora QUIRÚRGICAMENTE el siguiente borrador JSON de noticia para corregir únicamente los hallazgos editoriales listados.
 
@@ -486,9 +501,11 @@ HALLAZGOS A CORREGIR (score actual: ${report.score}/100):
 ${weakNotes.length > 0 ? weakNotes.join('\n') : '- Mejorar rigor y claridad editorial general.'}
 ${report.safetyFlags.length > 0 ? `ALERTAS DE SEGURIDAD:\n${report.safetyFlags.map((f) => `- ${f}`).join('\n')}` : ''}
 ${report.recommendations.length > 0 ? `RECOMENDACIONES:\n${report.recommendations.map((r) => `- ${r}`).join('\n')}` : ''}
+${redaccion.length > 0 ? `REDACCIÓN:\n${redaccion.map((h) => `- ${h}`).join('\n')}` : ''}
 
 DOSSIER ORIGINAL:
 ${dossier}
+${bloqueAntecedentes(antecedentes)}
 
 BORRADOR JSON ACTUAL:
 ${JSON.stringify(article)}

@@ -1,0 +1,204 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import YAML from 'yaml';
+import { isCrimeOrPoliceNews } from '@cholofino/shared';
+
+/**
+ * Cómo se escribe una nota de Cholofino. Vive en un solo lugar porque hay varios caminos que
+ * redactan (portales, YouTube, tema, reel) y cada uno copiaba sus propios subtítulos de ejemplo.
+ */
+export const REGLAS_REDACCION = `CÓMO SE ESCRIBE (manda sobre cualquier otra indicación de extensión o estructura):
+- Cuenta la novedad en la primera oración: quién hizo qué, dónde y cuándo. La segunda dice qué cambia para la gente.
+- Escribe como se lo explicarías a un vecino: verbos concretos y oraciones de menos de 25 palabras. "La EMOV multará", no "se ejecutarán acciones de fiscalización".
+- Cada párrafo trae al menos un dato que no salió antes. Si no hay más datos, la nota termina ahí: corta y completa es mejor que larga.
+- Cada subtítulo dice algo propio de esta noticia ("Multa de $72 y moto retenida siete días"). Nunca uno que sirva para cualquier nota, como "Qué pasó y a quiénes afecta", "Cifras y datos clave", "Antecedentes y cronología", "Contexto", "Qué implica para la ciudadanía" o "Recomendaciones".
+- No escribas lo que falta como si fuera noticia. Un dato pendiente importante se dice una vez, en una oración.
+- No expliques motivos, efectos ni reacciones que no estén en el dossier ("una estrategia común para", "genera expectativa", "responde a la presión de gremios").
+- "factBox" solo lleva datos que existen. Si no hay cifra, no pongas la fila.
+- "citizenImpact" es una acción concreta de esta noticia. Si no la hay, di qué se sabrá y cuándo.
+- Frases prohibidas por vacías: "en el marco de", "con el objetivo de garantizar", "de manera específica", "dicha institución", "la medida genera expectativa", "queda sujeto a los boletines oficiales", "se recomienda circular con precaución".`;
+
+const sinTildes = (t: string): string =>
+  t
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+const contarPalabras = (t: string): number => t.trim().split(/\s+/).filter(Boolean).length;
+
+/** Extensión según lo que trae el dossier: pedir 420 palabras a un reporte de 80 obliga a rellenar. */
+export function extensionSegunDossier(dossier: string): { min: number; max: number; secciones: string } {
+  const n = contarPalabras(dossier);
+  if (n < 150) return { min: 170, max: 240, secciones: '2 secciones de un párrafo' };
+  if (n < 350) return { min: 220, max: 340, secciones: '2 secciones' };
+  if (n < 700) return { min: 320, max: 480, secciones: '2 o 3 secciones' };
+  return { min: 420, max: 680, secciones: '3 o 4 secciones' };
+}
+
+const VACIAS = new Set(
+  'cuenca azuay ecuador para como segun sobre entre desde hasta este esta estos estas tras ante durante luego anuncia anuncio informa nueva nuevo nuevos ciudad provincia centro historico avenida sector'.split(
+    ' '
+  )
+);
+
+function raices(texto: string): Set<string> {
+  return new Set(
+    sinTildes(texto)
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 4 && !VACIAS.has(w))
+      .map((w) => (w.startsWith('moto') ? 'moto' : w.slice(0, 6)))
+  );
+}
+
+export interface Antecedente {
+  slug: string;
+  fecha: string;
+  title: string;
+  summary: string;
+  keyPoints: string[];
+}
+
+/** Notas propias de los últimos días sobre lo mismo, para no contradecirlas ni olvidar lo que ya se contó. */
+export function buscarAntecedentes(
+  repoRoot: string,
+  nota: { title: string; summary?: string },
+  opciones: { ahora?: Date; dias?: number; maximo?: number; minimo?: number } = {}
+): Antecedente[] {
+  const dir = resolve(repoRoot, 'apps/web/src/content/news');
+  if (!existsSync(dir)) return [];
+  const ahora = (opciones.ahora ?? new Date()).getTime();
+  const limite = (opciones.dias ?? 45) * 86_400_000;
+  const titulo = raices(nota.title);
+  const todo = raices(`${nota.title} ${nota.summary ?? ''}`);
+  if (todo.size === 0) return [];
+
+  const recientes: Array<Antecedente & { suTitulo: Set<string>; suTexto: Set<string> }> = [];
+  for (const archivo of readdirSync(dir)) {
+    if (!archivo.endsWith('.md')) continue;
+    try {
+      const fm = YAML.parse(readFileSync(resolve(dir, archivo), 'utf-8').split(/^---$/m)[1] ?? '') as Record<string, unknown>;
+      const fecha = new Date(String(fm.publishedAt ?? ''));
+      const edad = ahora - fecha.getTime();
+      if (!Number.isFinite(edad) || edad < 0 || edad > limite) continue;
+      const title = String(fm.title ?? '');
+      const summary = String(fm.summary ?? '');
+      // Un suceso anterior no es contexto: mezclarlo podría atribuirle a alguien un hecho ajeno.
+      if (isCrimeOrPoliceNews(title, summary)) continue;
+      const keyPoints = Array.isArray(fm.keyPoints) ? fm.keyPoints.map(String).slice(0, 4) : [];
+      recientes.push({
+        slug: String(fm.slug ?? ''),
+        fecha: fecha.toISOString().slice(0, 10),
+        title,
+        summary,
+        keyPoints,
+        suTitulo: raices(title),
+        suTexto: raices([title, summary, ...keyPoints].join(' ')),
+      });
+    } catch {
+      // Una nota ilegible no detiene la redacción.
+    }
+  }
+
+  // Una palabra que sale en pocas notas ("ordenanza", "moto") pesa más que una que sale en todas ("controles").
+  const peso = (w: string): number =>
+    Math.log((recientes.length + 1) / (1 + recientes.filter((r) => r.suTexto.has(w)).length)) + 0.3;
+  return recientes
+    .map(({ suTitulo, suTexto, ...resto }) => {
+      const comunes = [...todo].filter((w) => suTexto.has(w));
+      const temaComun = [...titulo].some((w) => suTitulo.has(w));
+      const puntos = comunes.reduce((n, w) => n + peso(w) * (suTitulo.has(w) && titulo.has(w) ? 1.5 : 1), 0);
+      return { resto, puntos: temaComun && comunes.length >= 3 ? puntos : 0 };
+    })
+    .filter((c) => c.puntos >= (opciones.minimo ?? 15))
+    .sort((a, b) => b.puntos - a.puntos || b.resto.fecha.localeCompare(a.resto.fecha))
+    .slice(0, opciones.maximo ?? 3)
+    .map((c) => c.resto);
+}
+
+export function bloqueAntecedentes(lista: Antecedente[]): string {
+  if (lista.length === 0) return '';
+  const notas = lista
+    .map((a) => `- [${a.fecha}] ${a.title}. ${a.summary}${a.keyPoints.length ? ` Datos: ${a.keyPoints.join(' | ')}` : ''}`)
+    .join('\n');
+  return `
+LO QUE CHOLOFINO YA PUBLICÓ (puede ser de otro hecho parecido: úsalo solo si trata de lo mismo):
+${notas}
+- Si es el mismo tema, da en una oración el antecedente necesario para entender la novedad, con su fecha.
+- No lo contradigas. Si el dossier trae un dato distinto y más reciente, di qué cambió.
+- Si hay una norma o prohibición vigente, dila con claridad: ningún consejo puede invitar a incumplirla.`;
+}
+
+const SUBTITULO_GENERICO =
+  /^(?:que paso y a quien|las? cifras? y (?:datos|alcances)|cifras y (?:datos|alcances)|antecedentes y (?:cronologia|contexto)|plazos,? (?:multas )?o medidas|los hechos principales|contexto y (?:datos|antecedentes|seguimiento|verificacion)|contexto$|que implica para|implicaciones para la ciudadania|recomendaciones y que debe|puntos clave de la transmision|detalles? del operativo y presencia)/;
+
+const RELLENO = [
+  /queda(?:ra|n|ran)? sujet[oa]s? a (?:los )?(?:boletines|comunicados)/,
+  /genera(?:n)? (?:gran )?expectativa/,
+  /se recomienda circular con precaucion/,
+  /evitar contratiempos en los tiempos/,
+  /deben ajustarse a los requerimientos/,
+  /(?:es|resulta) clave para recuperar la confianza/,
+  /en cumplimiento de las facultades/,
+  /responde a las directrices operativas/,
+  /forma(?:n)? parte de las estrategias recurrentes/,
+  /consolidandose como un espacio/,
+  /no incluye un desglose/,
+  /se espera que en los proximos dias se publiquen/,
+];
+
+const DATO_VACIO =
+  /^(?:pendiente|sin (?:detalle|cifra|dato|especificar|informacion)|por confirmar|no (?:especific|detall|dispon|inform|precis)|anuncio reciente|inicio operativo|en ejecucion y|en verificacion|n\/?a\b)/;
+
+interface NotaRedactada {
+  bodyParagraphs: string[];
+  sections?: Array<{ heading: string; paragraphs: string[] }>;
+  factBox?: Array<{ label: string; value: string }>;
+}
+
+const oraciones = (p: string): string[] => p.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡"“])/).filter(Boolean);
+const esRelleno = (s: string): boolean => RELLENO.some((re) => re.test(sinTildes(s)));
+
+/** Qué corregir, en palabras que el redactor pueda aplicar. No cambia el puntaje ni la compuerta de sucesos. */
+export function hallazgosDeRedaccion(nota: NotaRedactada): string[] {
+  const salida: string[] = [];
+  for (const s of nota.sections ?? []) {
+    if (SUBTITULO_GENERICO.test(sinTildes(s.heading).trim())) {
+      salida.push(`Subtítulo de plantilla: "${s.heading}". Cámbialo por el dato principal de esa sección.`);
+    }
+  }
+  for (const p of [...nota.bodyParagraphs, ...(nota.sections ?? []).flatMap((s) => s.paragraphs)]) {
+    for (const o of oraciones(p)) {
+      if (esRelleno(o)) salida.push(`Frase vacía: "${o.slice(0, 110)}". Quítala o pon un dato.`);
+    }
+  }
+  for (const f of nota.factBox ?? []) {
+    if (DATO_VACIO.test(sinTildes(f.value).trim())) salida.push(`Ficha sin dato: "${f.label}: ${f.value}". Quita la fila.`);
+  }
+  return salida;
+}
+
+/** Limpieza segura: solo quita. Conserva los mínimos que exige el esquema (2 fichas, un párrafo por sección). */
+export function pulirNota<T extends NotaRedactada>(nota: T): T {
+  const limpiar = (p: string): string => {
+    const buenas = oraciones(p).filter((o) => !esRelleno(o));
+    const texto = buenas.join(' ');
+    return texto.length >= 40 ? texto : p;
+  };
+  const fichas = nota.factBox?.filter((f) => !DATO_VACIO.test(sinTildes(f.value).trim()));
+  return {
+    ...nota,
+    bodyParagraphs: nota.bodyParagraphs.map(limpiar),
+    ...(nota.sections ? { sections: nota.sections.map((s) => ({ ...s, paragraphs: s.paragraphs.map(limpiar) })) } : {}),
+    ...(nota.factBox ? { factBox: fichas && fichas.length >= 2 ? fichas : nota.factBox } : {}),
+  };
+}
+
+/** Dos párrafos dicen lo mismo si comparten casi todas sus palabras de peso. */
+export function dicenLoMismo(a: string, b: string): boolean {
+  const x = raices(a);
+  const y = raices(b);
+  const menor = Math.min(x.size, y.size);
+  if (menor < 4) return sinTildes(a).trim() === sinTildes(b).trim();
+  return [...x].filter((w) => y.has(w)).length / menor >= 0.6;
+}
