@@ -77,7 +77,7 @@ import {
 } from './editorial/advertorialFilter.js';
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
-import { asegurarCoherencia } from './editorial/coherencia.js';
+import { asegurarCoherencia, mismoHecho } from './editorial/coherencia.js';
 import { cupoDelDia, esHechoDuro, nombreVisibleFuente } from './editorial/hechosDuros.js';
 import { anotarRetenida } from './editorial/revisionAutomatica.js';
 import {
@@ -516,8 +516,8 @@ async function main() {
           const fresh = [...extractNumbers(`${raw.title} ${raw.rawSummary}`)].filter(
             (n) => !existingNumbers.has(n)
           );
-          if (fresh.length > 0) {
-            const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || dup.matchSlug;
+          const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || dup.matchSlug;
+          if (fresh.length > 0 && mismoHecho(titleMatch, raw.title)) {
             const summaryMatch = md.match(/^summary:\s*(.+)$/m)?.[1] || '';
             const body = md.split(/^---\s*$/m).slice(2).join('---');
             try {
@@ -682,7 +682,8 @@ async function main() {
         );
       }
       const coherencia = await asegurarCoherencia(rewritten, antecedentes, llm, (borrador, problemas) =>
-        reviseArticleForEditorialQuality(borrador, scoreDraft(borrador), raw, llm, enrichment, antecedentes, problemas)
+        reviseArticleForEditorialQuality(borrador, scoreDraft(borrador), raw, llm, enrichment, antecedentes, problemas),
+        { title: raw.title, texto: `${raw.rawSummary}\n${enrichment.combinedSummary}` }
       );
       if (!coherencia.publicable) {
         markYoutubeConsumed();
@@ -743,8 +744,8 @@ async function main() {
             const fresh = [...extractNumbers(`${rewritten.title} ${rewritten.summary}`)].filter(
               (n) => !existingNumbers.has(n)
             );
-            if (fresh.length > 0) {
-              const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || postDup.matchSlug;
+            const titleMatch = md.match(/^title:\s*(.+)$/m)?.[1] || postDup.matchSlug;
+            if (fresh.length > 0 && mismoHecho(titleMatch, rewritten.title)) {
               const summaryMatch = md.match(/^summary:\s*(.+)$/m)?.[1] || '';
               const body = md.split(/^---\s*$/m).slice(2).join('---');
               try {
@@ -985,8 +986,16 @@ async function main() {
       console.log(
         `[PriorityTier] ${slug}: ${editorialTier} (reel=${reelEligibility.mode}, score=${clusterPriorityScore})`
       );
+      // Un accidente o un incendio de aquí siempre lleva su video, aunque el ciclo no los pida: el tope diario de
+      // Facebook los apagaba para todo y el incendio de Mollobamba salió solo con foto. En la web se ve igual.
+      const videoDeHechoDuro =
+        isAustroFinal &&
+        !isOtherProvinceLocal &&
+        videosGeneratedThisRun < 2 &&
+        esHechoDuro(rewritten.title, rewritten.summary);
       const videoCandidateRequested =
-        ((args.withVideo && publishedCount === 0 && (args.forceFb || reelEligibility.eligible)) ||
+        (videoDeHechoDuro ||
+          (args.withVideo && publishedCount === 0 && (args.forceFb || reelEligibility.eligible)) ||
           (forceViolenceVideo && videosGeneratedThisRun < 5) ||
           (args.withVideo && reelEligibility.mode === 'priority_immediate' && editorialTier === 'P0' && videosGeneratedThisRun < 3)) &&
         effectivePromoteToSocial;
@@ -1008,7 +1017,7 @@ async function main() {
       const shouldRenderVideo =
         videoCandidateRequested &&
         (args.forceFb || args.deferSocial || fbCapAllowsVideo) &&
-        (args.forceFb || videoFeasibility.feasible);
+        (args.forceFb || videoDeHechoDuro || videoFeasibility.feasible);
       if (videoCandidateRequested && (args.forceFb || args.deferSocial || fbCapAllowsVideo) && !shouldRenderVideo) {
         console.log(
           `[Video Pre-Gate] Omitiendo render MP4 de ${slug} (${videoFeasibility.reason}, espera~${videoFeasibility.estimatedWaitMinutes}m): se publicará como foto/carrusel para no desperdiciar render.`
