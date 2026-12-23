@@ -4773,5 +4773,59 @@
     "publishedAt": "2026-12-23T14:25:03+00:00",
     "firstPublishedAt": "2026-12-23T15:55:51.489Z",
     "summary": "Un usuario reportó una factura duplicada. La entidad estatal explicó que se trata de un ajuste administrativo por un mes no cobrado, no de un error de cálculo."
+  },
+  {
+    "urlHash": "156566320f5e1ea5",
+    "sourceUrl": "https://www.tiktok.com/@cronica_cuenca_/video/7722526810654723329",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados asaltar...",
+    "publishedAt": "2026-12-23T15:48:07.000Z",
+    "firstPublishedAt": "2026-12-23T17:51:16.472Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "171c27f885bc4dc3",
+    "sourceUrl": "https://www.primicias.ec/sociedad/deslizamiento-via-cuenca-molleturo-elempalme-camion-atrapado-140152/",
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "normalizedTitle": "Camión queda atrapado por deslizamiento en la vía Cuenca–Molleturo–El Empalme",
+    "publishedAt": "2026-12-23T09:40:00.000Z",
+    "firstPublishedAt": "2026-12-23T17:52:03.789Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2191f2a9b48f753d",
+    "sourceUrl": "https://periodicoclm.publico.es/region/cuenca/muerto-herido-colision-vehiculos-minglanilla/20261223182101032593.html",
+    "slug": "2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido",
+    "normalizedTitle": "Accidente en la N-3 a la altura de Minglanilla deja un fallecido y un herido",
+    "publishedAt": "2026-12-23T09:21:00.000Z",
+    "firstPublishedAt": "2026-12-23T17:54:44.786Z",
+    "summary": "Una colisión frontal entre dos vehículos en la provincia de Cuenca resultó en la muerte de uno de los conductores y dejó a otra persona herida."
+  },
+  {
+    "urlHash": "f12cd24f30b78250",
+    "sourceUrl": "https://www.youtube.com/watch?v=VbzuHidm6Ys&t=0s",
+    "slug": "2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades",
+    "normalizedTitle": "Cuerpo de Bomberos de Cuenca despliega 412 efectivos por festividades",
+    "publishedAt": "2026-12-23T17:32:24+00:00",
+    "firstPublishedAt": "2026-12-23T17:57:38.831Z",
+    "summary": "La institución activó un plan de contingencia con 212 bomberos de guardia y 200 voluntarios para atender emergencias durante las celebraciones de fin de año."
+  },
+  {
+    "urlHash": "191ce2ae805c64bf",
+    "sourceUrl": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=0s",
+    "slug": "2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero",
+    "normalizedTitle": "EMAC justifica duplicación de facturas por cobro de enero pendiente",
+    "publishedAt": "2026-12-23T14:25:03+00:00",
+    "firstPublishedAt": "2026-12-23T17:57:39.820Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0ebb49fe4dbe4a8c",
+    "sourceUrl": "https://wradio.com.ec/2026/12/23/asamblea-de-ecuador-niega-ampliar-la-licencia-por-maternidad-de-12-a-14-semanas/",
+    "slug": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
+    "normalizedTitle": "Asamblea de Ecuador niega ampliar la licencia por maternidad de 12 a 14 semanas",
+    "publishedAt": "2026-12-23T15:46:00.000Z",
+    "firstPublishedAt": "2026-12-23T17:57:47.684Z",
+    "isUpdate": true
   }
 ]

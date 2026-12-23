@@ -7,6 +7,7 @@ category: negocios
 zone: Cuenca
 badge: Servicios Básicos
 publishedAt: 2026-12-23T14:25:03+00:00
+updatedAt: 2026-12-23T17:57:39.811Z
 author: Redacción Cholofino
 sourceName: W Radio Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=WW4mGXITj0g&t=426s
@@ -67,3 +68,7 @@ El usuario afectado cuestionó por qué, si pagaba al día, le aparecía un dobl
 La EMAC EP recordó a la ciudadanía que cualquier discrepancia en la planilla debe ser reportada al departamento de atención al cliente. El gerente Vicuña enfatizó que la entidad está revisando los casos reportados para evitar confusiones.
 
 Se recomienda a los usuarios conservar sus comprobantes de pago digitales o físicos para facilitar la verificación de sus saldos pendientes ante la empresa municipal.
+
+## Actualización · 12:57
+
+El gerente Juan Vicuña aclaró que la tasa de recolección no depende del consumo de agua y que el cobro pendiente afecta específicamente a los usuarios que pagan a través de ETAPA. Asimismo, se confirmó que la tarifa volverá a la normalidad a partir de febrero. (Fuente: [W Radio Cuenca (YouTube)](https://www.youtube.com/watch?v=WW4mGXITj0g&t=0s))

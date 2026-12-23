@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m/",
-    "mode": "photo",
-    "title": "Décimo tercer sueldo de jubilados del IESS: cuándo se paga y cómo calcular el monto",
-    "caption": "💰 Los jubilados del IESS que acumularon su beneficio recibirán el décimo tercer sueldo junto a la pensión de diciembre.\n\nEl monto se calcula sumando las pensiones ordinarias del año y dividiéndolas para 12, acreditándose de forma automática en la cuenta registrada.\n\n¿Ya revisaste los valores de tu rol de pagos en el portal del Seguro Social?",
-    "tags": [
-      "iess",
-      "ecuador",
-      "jubilados",
-      "economía"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Metro Ecuador / Vistazo / Teleamazonas / El Diario Ecuador",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m-story.jpg",
-    "id": "2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-19T18:12:47.986Z",
-    "updatedAt": "2026-12-20T01:19:06.347Z",
-    "dispatchedAt": "2026-12-20T01:19:05.499Z",
-    "postId": "1540779625777323_122114658069564475",
-    "commentId": "122114658069564475_1499090212361283"
-  },
-  {
     "slug": "2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su",
     "articleUrl": "https://cholofino.com/noticias/2026-12-19-jorge-sampaoli-anuncia-acciones-legales-contra-l-equipe-por-acusacion-sobre-su/",
     "mode": "photo",
@@ -1754,5 +1725,31 @@
     "postId": "1042988054874835",
     "videoUrl": "https://www.facebook.com/reel/1042988054874835/",
     "commentId": "1042988054874835_1230893169599396"
+  },
+  {
+    "slug": "2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades/",
+    "mode": "photo",
+    "title": "Cuerpo de Bomberos de Cuenca despliega 412 efectivos por festividades",
+    "caption": "🚨 El Cuerpo de Bomberos de Cuenca activó un plan de contingencia con 412 efectivos para las festividades. 🚧 Se mantendrán 212 bomberos de guardia y 200 voluntarios listos para actuar ante cualquier emergencia. 🎄 Evita sobrecargar los árboles de Navidad y no dejes velas encendidas sin supervisión para prevenir incendios. ¿Qué medidas de seguridad tomas en casa durante estas celebraciones?",
+    "tags": [
+      "cuenca",
+      "cuerpo de bomberos",
+      "seguridad",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 22,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades-story.jpg",
+    "id": "2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-23T17:57:38.821Z",
+    "updatedAt": "2026-12-23T17:57:38.821Z"
   }
 ]

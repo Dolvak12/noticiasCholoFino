@@ -7,7 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-22T22:18:35+00:00
-updatedAt: 2026-12-23T01:42:04.824Z
+updatedAt: 2026-12-23T17:52:03.682Z
 author: Redacción Cholofino
 sourceName: El Mercurio
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/22/via-cuenca-molleturo-cajas-cerrada/
@@ -55,3 +55,7 @@ Esta nota se corrigió el 22 de diciembre de 2026. La primera versión decía qu
 ## Actualización · 20:42
 
 La vía Cuenca-Molleturo-Naranjal registra nuevos bloqueos adicionales a los reportados anteriormente. (Fuente: [Primicias](https://www.primicias.ec/sociedad/vias-cerradas-ecuador-22y23diciembre-cuenca-molleturo-aloag-manabi-140095/))
+
+## Actualización · 12:52
+
+Un camión niñera quedó atrapado por un deslizamiento de tierra en el kilómetro 90 de la vía Cuenca-Molleturo-El Empalme. (Fuente: [Primicias](https://www.primicias.ec/sociedad/deslizamiento-via-cuenca-molleturo-elempalme-camion-atrapado-140152/))
