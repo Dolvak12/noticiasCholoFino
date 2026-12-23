@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T20:36:50.278Z",
+  "updatedAt": "2026-12-23T21:45:58.192Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -38,30 +38,6 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T20:32:23.284Z",
-      "titulo": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados ",
-      "fuente": "@cronica_cuenca_ (RSSHub)",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-23T20:32:23.409Z",
-      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
-      "fuente": "Crónica Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-23T20:32:24.683Z",
-      "titulo": "Un muerto y un herido en un accidente de tráfico en Minglanilla (Cuenca)",
-      "fuente": "Lanza Digital",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-23T20:32:43.299Z",
-      "titulo": "Derrumbes bloquean la vía Cuenca–Molleturo y dejan un vehículo atrapado",
-      "fuente": "Metro Ecuador on MSN",
-      "resultado": "[Dedup post-redacción] Derrumbes bloquean la vía Cuenca–Molleturo y dejan un vehículo atrapado => Mismo incidente vial reciente (<18h) en \"2026-12-22-cierre-total-en-la-via-cuenca-"
-    },
-    {
       "hora": "2026-12-23T20:32:43.385Z",
       "titulo": "Camión queda atrapado por deslizamiento en la vía Cuenca–Molleturo–El Empalme",
       "fuente": "Primicias",
@@ -77,6 +53,42 @@
       "hora": "2026-12-23T20:32:43.592Z",
       "titulo": "Un muerto y un herido en una colisión entre dos vehículos en la provincia de Cuenca",
       "fuente": "periodicoclm.publico",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-23T21:45:14.202Z",
+      "titulo": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-23T21:45:14.378Z",
+      "titulo": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados ",
+      "fuente": "@cronica_cuenca_ (RSSHub)",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-23T21:45:14.584Z",
+      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
+      "fuente": "Crónica Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-23T21:45:14.701Z",
+      "titulo": "Un muerto y un herido en un accidente de tráfico en Minglanilla (Cuenca)",
+      "fuente": "Lanza Digital",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-23T21:45:28.596Z",
+      "titulo": "Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay",
+      "fuente": "Metro Ecuador",
+      "resultado": "[Dedup post-redacción] Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay => Mismo evento reciente ya cubierto en \"2026-12-23-dos-policias-detenidos-por-pres"
+    },
+    {
+      "hora": "2026-12-23T21:45:28.710Z",
+      "titulo": "Derrumbes bloquean la vía Cuenca–Molleturo y dejan un vehículo atrapado",
+      "fuente": "Metro Ecuador on MSN",
       "resultado": "en cola o ya publicada"
     }
   ],
@@ -94,8 +106,40 @@
         "rawSummary": "El Municipio de Cuenca ha emitido multas contra el contratista encargado de los hospitales municipales de El Valle, Baños y Ricaurte debido a incumplimientos técnicos. En el caso específico de El Valle, se reportó el incumplimiento en la entrega de ambulancias. Las autoridades municipales aseguran que se están subsanando las observaciones pendientes y que los centros de salud continúan operando con normalidad. Lugares: El Valle, Baños, Ricaurte, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Hoy hemos emitido ya las multas respectivas. [00:04] Lo que había respondido de manera técnica al respecto es en relación de que hubo varias observaciones con un oficio del 5 de noviembre. [00:13] A nosotros nos llegó esas observaciones de parte del director del Hospital Municipal, en el cual nos da una lista enorme de observaciones. [00:23] Pero hay que diferenciar lo que pasa en el Valle, lo que pasa en Baños y lo que pasa en Ricaurte. [00:29] Y es en ese sentido del Valle se está subsanando varias cosas, incluso hasta el día de ayer tenían que entregar las ambulancias y no la han entregado. [00:36] Hoy hemos emitido ya las multas respectivas al contratista, porque aquí el responsable es el contratista y el administrador. [00:43] Es lo que nosotros hemos hecho de manera técnica. [00:46] Sin embargo, el Hospital de Baños tenía más menos 113 observaciones en relación de los equipos, pero hasta ahora se han ido subsanando porque así debe ser, nos falta 16. [00:58] Y en esa línea estamos siempre respetuosos al tema técnico, jurídico y aquí hay responsables directos que son es primero el contratista y el administrador. [01:07] Aquí no estamos acusando a nadie, hay observaciones y además nos ha pedido las entidades de control como es Fiscalía, Contraloría, documentos en el cual hemos emitido. [01:17] Nada más, eso es lo que hemos hecho, pero los hospitales siguen funcionando con normalidad porque es plata de los cuencanos, esta obra es de los cuencanos y en esa línea siempre nos mantendremos.",
         "publisherLabel": "Diario El Mercurio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T20:33:30.378Z",
+      "queuedAt": "2026-12-23T21:45:43.696Z",
       "localScore": 10
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¿Viajará a la Sierra por Navidad? Conozca el estado de las vías y las rutas alternas",
+        "link": "https://www.eluniverso.com/comunidad/ecuador/viajara-a-la-sierra-por-navidad-conozca-el-estado-de-las-vias-y-las-rutas-alternas-nota/",
+        "publishedAt": "2026-12-23T09:14:00.000Z",
+        "rawSummary": "- Vía E59, Cuenca - Girón - Pasaje. Tramo: Abdón Calderón - entrada a Santa Isabel. Hundimientos constantes y talud inestable. Se realizan trabajos para dar fluidez al tráfico, sector El Ramal, km 66.",
+        "publisherLabel": "El Universo"
+      },
+      "queuedAt": "2026-12-23T21:45:56.874Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Marisol Peñaloza: “remitimos las multas al contratista” del hospital del El Valle",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/23/alcaldesa-multas-contratista-hospital-elvalle/",
+        "publishedAt": "2026-12-23T21:05:35.000Z",
+        "rawSummary": "Marisol Peñaloza, alcaldesa subrogante de Cuenca, comentó que emitieron multas contra el contratista en cargado de la construcción del Hospital Municipal de El Valle, considerando que no ha entregado la ambulancia. La alcaldesa explicó que el martes, 22 de diciembre de 2026, el consorcio El Valle debía entregar las ambulancias, pero no lo ha hecho... La entrada Marisol Peñaloza: “remitimos las multas al contratista” del hospital del El Valle se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-23T21:45:48.216Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -110,7 +154,7 @@
         "rawSummary": "El concejal Jimmy Flores desmintió que existan irregularidades o supuestos 'suertudos' favorecidos en la entrega de permisos de construcción en Cuenca. Explicó que los proyectos no superan los siete pisos y cuentan con factibilidad de agua potable garantizada por ETAPA para los próximos 20 años. Flores enfatizó que el sector de la construcción genera más de 30.000 empleos anuales y que la Dirección de Control Municipal actúa bajo la normativa vigente. Personas citadas: Jimmy Flores (Concejal de Cuenca). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Nos han hecho conocer una data certificada desde etapa, desde la Dirección de Control Municipal, cómo se están dando los permisos y es totalmente claro que se quiere incrustar una narrativa totalmente desinformada. [00:13] Nos han hecho conocer cómo se están dando los permisos, se están dando con permisos de edificación que no oscilan entre los 15 pisos, como dice la narrativa con la que estoy documentando, más bien está una data más o menos de siete pisos, pero con todos los permisos y funcionamientos que da. [00:29] Hay una narrativa también que la agua potable no va a sustentar en algunos años, hemos conocido que los planes maestros de agua potable establecidos en 1992, efectivamente alcanza a proyectar toda esta situación en todo el ámbito hasta 20 años más. [00:46] Tenemos los planeamientos de agua potable también, una tercera fase, que todo lo va a solventar, es preocupante como un sector muy reducido, un colectivo quiere incrustar una narrativa que no es. [00:57] Es la Cámara de la Construcción y quienes pertenecen al sector dinamizan la economía, más de 30.000 empleos cada año y yo no sé cuál es el objetivo de ellos. [01:08] Han pedido solicitarse, ellos también poder tener un espacio en el Consejo Cantonal, la señora alcaldesa ha dado su anuencia para dentro de las próximas sesiones poder ellos explicar esto a los señores y señoras concejales, porque realmente llama la atención por qué es lo que quieren quitar la producción que se está dándose en este sector de la economía. [01:27] Pero se equivocaron los concejales que dieron a conocer esa información, porque ellos dijeron que habían 20 suertudos quienes estaban justamente adjudicándose esos contratos y sacando los permisos en tiempo récord. [01:39] Entiendo que ellos tienen la preocupación y es entendible, ese es ese es el lo que hace un concejal, pedir la información y ver, pero yo, según lo que hemos visto en la reunión de hoy día, nos han hecho conocer que realmente no existe ningún suertudo, no existe ningún ámbito de que se pueda favorecer a X o Y persona, más bien está todo en un recurso legal. [01:58] Se están dando los plazos del proceso normativo para dar los permisos de los estudios ante proyectos, proyectos que a veces no alcanzan ni a ejecutarse, de 10 ejecutan ocho, realmente está una edificación totalmente bien hecha las cosas, realmente a mí me llama la preocupación constantemente. [02:14] Pero cómo justificar que ellos sacan los permisos en tiempo récord cuando una persona común y corriente tarda seis, ocho meses, un año incluso. [02:21] Esa es la narrativa, he pedido l",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-23T20:33:31.782Z",
+      "queuedAt": "2026-12-23T21:45:49.006Z",
       "localScore": 6
     },
     {
@@ -120,30 +164,46 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Así será el recorrido que hará el Niño Viajero en su gran pase",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/recorrido-nino-viajero-2026/",
-        "publishedAt": "2026-12-23T17:18:43.000Z",
-        "rawSummary": "Este 24 de diciembre, una vez más, más de 50.000 personas se reunirán en el Centro Histórico de Cuenca para acompañar al Niño Viajero en su gran pasada. El evento religioso tendrá varios momentos para sus seguidores. La gran fiesta católica iniciará con el sobrevuelo de la imagen del Niño por Cuenca, si las condiciones... La entrada Así será el recorrido que hará el Niño Viajero en su gran pase se publicó primero en Diario El Mercurio .",
+        "title": "Nueve líneas de buses cambian de rutas por el Pase del Niño Viajero el 24 de diciembre",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/cambio-rutas-buses-cuenca-pase-nino-viajero/",
+        "publishedAt": "2026-12-23T20:38:39.000Z",
+        "rawSummary": "Una total de nueve líneas de buses cambiarán temporalmente de ruta debido al Pase del Niño Viajero previsto para el jueves, 24 de diciembre de 2026, por las calles del centro de Cuenca. La Gran Pasada es una muestra de fe católica que se desarrolla en la ciudad cada año, que se toma casi toda... La entrada Nueve líneas de buses cambian de rutas por el Pase del Niño Viajero el 24 de diciembre se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-23T20:36:50.103Z",
+      "queuedAt": "2026-12-23T21:45:48.776Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "enciendecuenca.com",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Persiste presencia de personas que duermen en carpas y libadores en espacios públicos de Cuenca",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/23/libadores-personas-duermen-espacio-publico-cuenca/",
-        "publishedAt": "2026-12-23T16:41:34.000Z",
-        "rawSummary": "Persiste la presencia de personas que duermen en carpas y libadores en distintos puntos de Cuenca, según contó la Guardia Municipal Ciudadana. Durante un recorrido por la ciudad y luego de denuncias ciudadanas, los agentes de control identificaron la presencia de personas que usaban carpas para dormir en el espacio público. Nuevamente los agentes los... La entrada Persiste presencia de personas que duermen en carpas y libadores en espacios públicos de Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Estival Cuenca publica el vídeo resumen de su decimoquinta edición",
+        "link": "https://www.enciendecuenca.com/2026/12/23/estival-cuenca-publica-el-video-resumen-de-su-decimoquinta-edicion/",
+        "publishedAt": "2026-12-23T09:54:00.000Z",
+        "rawSummary": "Estival Cuenca despide el año 2026 con la publicación del vídeo resumen de su decimoquinta edición, celebrada entre el 9 de junio y el 4 de julio. Realizado por Mario Gómez, el trabajo audiovisual rec ...",
+        "publisherLabel": "enciendecuenca.com"
       },
-      "queuedAt": "2026-12-23T20:36:50.278Z",
+      "queuedAt": "2026-12-23T21:45:56.089Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Consumo navideño en Ecuador: cómo planifican los hogares sus compras para las cenas de fin de año",
+        "link": "https://elnuevotiempo.com/consumo-navideno-en-ecuador-como-planifican-los-hogares-sus-compras-para-las-cenas-de-fin-de-ano/",
+        "publishedAt": "2026-12-23T20:48:57.000Z",
+        "rawSummary": "Con la cercanía de Nochebuena y Fin de Año, la cocina se convierte en el centro de la logística del […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-23T21:45:54.896Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -158,7 +218,7 @@
         "rawSummary": "Como parte de su compromiso con el bienestar y desarrollo de las comunidades, Novopan impulsó durante 2026 proyectos de educación, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T20:36:49.281Z",
+      "queuedAt": "2026-12-23T21:45:57.873Z",
       "localScore": 2
     },
     {
@@ -174,73 +234,40 @@
         "rawSummary": "Durante la temporada navideña, la tienda física vuelve a asumir un papel central en la experiencia de compra. Según las […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T20:36:49.406Z",
+      "queuedAt": "2026-12-23T21:45:58.192Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Generali Ecuador recibe el Premio Leonardo da Vinci tras 85 años de trayectoria en el país",
-        "link": "https://elnuevotiempo.com/generali-ecuador-recibe-el-premio-leonardo-da-vinci-tras-85-anos-de-trayectoria-en-el-pais/",
-        "publishedAt": "2026-12-23T19:02:00.000Z",
-        "rawSummary": "En el año en que cumple 85 años de operaciones en el país, Generali Ecuador recibió el Premio Leonardo da […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T20:36:49.578Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El 37,8 % de las viviendas rurales de Ecuador aún no tiene internet: Puntonet conecta a más de 1.200 estudiantes",
-        "link": "https://elnuevotiempo.com/el-378-de-las-viviendas-rurales-de-ecuador-aun-no-tiene-internet-puntonet-conecta-a-mas-de-1-200-estudiantes/",
-        "publishedAt": "2026-12-23T18:44:14.000Z",
-        "rawSummary": "Mientras el 48,5 % de los hogares urbanos de Ecuador dispone de un computador, en las zonas rurales esta cifra […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T20:36:49.704Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "wradio-cuenca",
-        "sourceName": "W Radio Cuenca",
+        "sourceId": "wradio-cuenca-wp",
+        "sourceName": "W Radio Cuenca (API)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "SRI actualiza la tabla del Impuesto a la Renta para 2027 y eleva la base exenta a USD 12.452",
         "link": "https://wradio.com.ec/2026/12/23/sri-actualiza-la-tabla-del-impuesto-a-la-renta-para-2027-y-eleva-la-base-exenta-a-usd-12-452/",
         "publishedAt": "2026-12-23T15:52:54.000Z",
-        "rawSummary": "Las personas naturales que registren ingresos anuales superiores a USD 12.452, equivalentes a USD 1.037,67 mensuales, deberán considerar el pago del Impuesto a la Renta correspondiente al ejercicio fiscal 2027. El Servicio de Rentas Internas (SRI) publicó la nueva tabla tributaria, que también contempla cambios en los valores exentos para herencias, legados y donaciones. La […]",
-        "publisherLabel": "W Radio Cuenca"
+        "rawSummary": "Las personas naturales que registren ingresos anuales superiores a USD 12.452, equivalentes a USD 1.037,67 mensuales, deberán considerar el pago del Impuesto a la Renta correspondiente al ejercicio fiscal 2027. El Servicio de Rentas Internas (SRI) publicó la nueva tabla tributaria, que también contempla cambios en los valores exentos para herencias, legados y donaciones. La actualización fue difundida el martes 22 de diciembre de 2026 y establece nuevos rangos para calcular el tributo que deberán pagar las personas naturales durante el próximo ejercicio fiscal. La base exenta pasó de USD 12.208 en 2026 a USD 12.452 para 2027, lo que representa un incremento de USD 244 anuales. En términos mensuales, el límite subió de USD 1.017,33 a USD 1.037,67. Esto significa que quienes superen la nueva fracción básica deberán calcular el impuesto sobre sus ingresos gravados, de acuerdo con los rangos y porcentajes establecidos por el organismo tributario. Sin embargo, superar ese valor no significa que necesariamente se deba pagar un monto de impuesto. Para determinar la obligación tributaria se deben considerar la base imponible, las deducciones, las rebajas y las retenciones aplicables a cada contribuyente. ¿Quiénes deberán declarar el Impuesto a la Renta? La tabla establece diferentes porcentajes de acuerdo con los ingresos anuales. El sistema es progresivo, es decir, mientras mayor sea la base imponible, mayor será la tarifa aplicada sobre la fracción excedente de cada rango. Los contribuyentes deberán considerar sus ingresos gravados durante el año, así como los gastos deducibles y otros beneficios tributarios contemplados en la normativa. También es importante diferenciar el ejercicio fiscal de la fecha de declaración. Durante marzo de 2027 se presentarán las declaraciones correspondientes a los ingresos obtenidos en 2026, por lo que se utilizará la tabla vigente para ese período. La nueva tabla de 2027 se aplicará a los ingresos generados durante ese año, cuya declaración corresponderá en 2028. Cambios en el impuesto a las herencias y donaciones El SRI también actualizó la tabla para el pago del Impuesto a las Herencias, Legados y Donaciones. Para 2027, la fracción básica exenta se estableció en USD 80.099, frente a los USD 78.527 correspondientes a 2026. Esto representa un incremento de USD 1.572. Por tanto, los beneficiarios de herencias, legados y donaciones cuyo incremento patrimonial supere ese límite deberán calcular el impuesto conforme a las tarifas progresivas establecidas. La normativa contempla tratamientos especiales y exenciones para determinados beneficiarios, entre ellos los hijos menores de edad o con discapacidad, de acuerdo con las condiciones legales. ¿Por qué cambian las tablas cada año? La actualización de los valores responde a la variación anual del Índice de Precios al Consumidor del área urbana, calculado por el Instituto Nacional de Estadística y Censos (INEC). Este mecanismo permite ajustar los rangos tributarios frente a los cambios de precios y mantener actualizados los límites para el cálculo del impuesto. Con estas nuevas disposiciones, los contribuyentes deberán revisar sus ingresos y obligaciones fiscales de cara al próximo año. El SRI recomienda consultar las tablas oficiales y utilizar los mecanismos de información disponibles en su portal institucional para evitar errores en las declaraciones. La actualización establece los parámetros tributarios que regirán en 2027 y permite anticipar las obligaciones que tendrán trabajadores, profesionales independientes y demás personas naturales sujetas al Impuesto a la Renta. Fuente: Primicias",
+        "publisherLabel": "W Radio Cuenca (API)"
       },
-      "queuedAt": "2026-12-23T20:36:44.112Z",
+      "queuedAt": "2026-12-23T21:45:49.192Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Aumenta la variante PJ.2.1 de COVID-19 en Europa y las Américas: qué protección ofrecen las vacunas actuales",
-        "link": "https://eluniverso.com/larevista/salud/aumenta-la-variante-pj21-de-covid-19-en-europa-y-las-americas-que-proteccion-ofrecen-las-vacunas-actuales-nota/",
-        "publishedAt": "2026-12-23T15:00:00.000Z",
-        "rawSummary": "Las vacunas contra el SARS-CoV-2 siguen ofreciendo una alta protección frente a casos graves y muertes, incluso ante las variantes actuales del virus.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/4SZ5juHu9MUvKSj3lDVeBDiU7Gc=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/4GUTYTRZBZCUDDGJLH3PHAUMC4.jpg"
+        "defaultZone": "Quito",
+        "title": "Aportes al IESS sobre décimos, ¿qué cambia y qué no para 2027?",
+        "link": "https://www.elcomercio.com/actualidad/negocios/aportes-al-iess-sobre-decimos-cambios-2027-2026/",
+        "publishedAt": "2026-12-23T20:58:48.000Z",
+        "rawSummary": "Aportes del IESS sobre décimos rigen desde 2027 para el fondo IVM, sin tocar pensiones ni pagos de diciembre de 2026 en Ecuador.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-23T20:36:44.410Z",
-      "localScore": 2
+      "queuedAt": "2026-12-23T21:45:48.392Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -255,23 +282,7 @@
         "rawSummary": "La Asamblea aprobó la Ley de alivio financiero, que contempla aportes al IESS sobre los décimos, diferimiento de créditos y protección frente a desalojos para los afectados por El Niño.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-23T20:36:43.913Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Asamblea aprobó primera parte de reformas al Código de la Niñez y Adolescencia",
-        "link": "https://www.elcomercio.com/actualidad/politica/asamblea-aprobo-primera-parte-reformas-codigo-ninez-adolescencia/",
-        "publishedAt": "2026-12-23T17:45:07.000Z",
-        "rawSummary": "La Asamblea Nacional aprobó con 150 votos la primera parte de las reformas al Código de la Niñez y Adolescencia. Los cambios incluyen tenencia, pensiones alimenticias y protección frente a la violencia digital",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-23T20:36:49.876Z",
+      "queuedAt": "2026-12-23T21:45:55.178Z",
       "localScore": 0
     }
   ]

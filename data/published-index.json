@@ -4900,5 +4900,33 @@
     "publishedAt": "2026-12-23T14:47:05.000Z",
     "firstPublishedAt": "2026-12-23T20:36:14.691Z",
     "summary": "Usuarios grabaron y encararon a personal de la EMOV EP tras sanciones por estacionar motocicletas en el Centro Histórico. El hecho ocurrió en medio de los operativos de control urbano vigentes."
+  },
+  {
+    "urlHash": "46ec7f33606935c0",
+    "sourceUrl": "https://elmercurio.com.ec/actualidad/2026/12/23/cuenca-dos-policias-detenidos-asalto/",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
+    "publishedAt": "2026-12-23T20:39:09.000Z",
+    "firstPublishedAt": "2026-12-23T21:45:14.202Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6caf7b405f0b3e1a",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/23/dos-policias-reciben-prision-preventiva-tras-robo-a-una-vivienda-en-azuay/",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay",
+    "publishedAt": "2026-12-23T12:52:00.000Z",
+    "firstPublishedAt": "2026-12-23T21:45:28.596Z",
+    "summary": "Dos policías en servicio activo recibieron prisión preventiva tras un robo a una vivienda en Azuay. La instrucción fiscal durará 30 días.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "77b104fa93f43dde",
+    "sourceUrl": "https://www.extra.ec/noticia/justicia/robo-condominio-cuenca-salpica-dos-policias-171784.html",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Robo en condominio de Cuenca salpica a dos policías",
+    "publishedAt": "2026-12-23T08:02:00.000Z",
+    "firstPublishedAt": "2026-12-23T21:45:57.185Z",
+    "isUpdate": true
   }
 ]

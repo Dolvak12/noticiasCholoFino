@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Seguridad
 publishedAt: 2026-12-23T13:28:57.000Z
+updatedAt: 2026-12-23T21:45:28.576Z
 author: Redacción Cholofino
 sourceName: Crónica Cuenca
 sourceUrl: https://cronicacuenca.com/noticias-de-impacto/dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada/
@@ -70,3 +71,7 @@ Durante el operativo de captura, los agentes lograron recuperar una parte del mo
 Los dos policías aprehendidos quedaron a la espera de la audiencia de formulación de cargos para definir su situación jurídica bajo los principios del debido proceso y la presunción de inocencia.
 
 El mando institucional prevé emitir en las próximas horas un pronunciamiento oficial sobre las medidas administrativas y disciplinarias que se adoptarán internamente tras este suceso en Cuenca.
+
+## Actualización · 16:45
+
+Los dos uniformados recibieron prisión preventiva y la instrucción fiscal del caso tendrá una duración de 30 días. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/23/dos-policias-reciben-prision-preventiva-tras-robo-a-una-vivienda-en-azuay/))
