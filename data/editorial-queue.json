@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:35:40.954Z",
+  "updatedAt": "2026-12-23T12:13:33.421Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -29,36 +29,82 @@
   "items": [
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "elDiario.es",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Portada 23 de diciembre de 2026",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/portada-23-de-diciembre-de-2026/",
-        "publishedAt": "2026-12-23T10:00:00.000Z",
-        "rawSummary": "La entrada Portada 23 de diciembre de 2026 se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-OKEI-DIC-23-512x1024.jpg"
+        "title": "IU y Podemos concurrirán juntos a las próximas elecciones municipales con la marca Cuenca en Marcha-IU",
+        "link": "https://www.eldiario.es/castilla-la-mancha/cuenca/iu-concurriran-proximas-elecciones-municipales-marca-cuenca-marcha-iu_1_13755625.html",
+        "publishedAt": "2026-12-23T02:47:00.000Z",
+        "rawSummary": "La coalición mantendrá la línea de trabajo desarrollada durante este mandato, con especial atención a la vivienda, la defensa y mejora de los servicios públicos y el mantenimiento urbano ...",
+        "publisherLabel": "elDiario.es"
       },
-      "queuedAt": "2026-12-23T10:21:48.597Z",
+      "queuedAt": "2026-12-23T12:07:09.087Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-ecuador-nacional",
+        "sourceName": "Primicias",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Narcisa lleva 25 años enviando regalos de Madrid a Ecuador y también prepara los suyos",
+        "link": "https://www.primicias.ec/sociedad/envios-regalos-paquetes-madrid-ecuador-navidad-140096/",
+        "publishedAt": "2026-12-23T02:55:00.000Z",
+        "rawSummary": "Narcisa Aguilar empezó a trabajar en Geomil en 2001, cuando se embalaban cajas enteras de juguetes. Hoy está al frente de la oficina madrileña, donde diciembre sigue siendo el mes de más envíos.",
+        "publisherLabel": "Primicias"
+      },
+      "queuedAt": "2026-12-23T12:07:36.117Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "Primicias",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Intervienen vías para construir el intercambiador de Gapal",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/intervienen-vias-construir-intercambiador-gapal/",
-        "publishedAt": "2026-12-23T10:00:00.000Z",
-        "rawSummary": "La empresa contratada para la construcción del intercambiador de Gapal inició los trabajos preliminares con adecuaciones en la avenida 24 de Mayo y la autopista. Las intervenciones buscan reducir las molestias al tránsito ante el próximo cierre de un carril de la vía rápida. Los obreros del Consorcio Gapal AR ejecutan distintas labores, entre ellas... La entrada Intervienen vías para construir el intercambiador de Gapal se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-3.36.25-PM-1024x682.jpeg"
+        "title": "¿Casi medio millón de empleos adecuados en un mes en Ecuador? Lo que explican los microdatos de la ENEMDU",
+        "link": "https://www.primicias.ec/revistagestion/analisis/empleo-adecuado-microdatos-enemdu-mercado-laboral-ecuador-140069/",
+        "publishedAt": "2026-12-23T02:55:00.000Z",
+        "rawSummary": "La tasa de empleo adecuado subió cinco puntos porcentuales en un año y alcanzó su nivel más alto de 2026. Al abrir los microdatos de la ENEMDU, tres elementos explican por qué el salto luce tan grande ...",
+        "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-23T10:21:49.177Z",
+      "queuedAt": "2026-12-23T12:07:37.176Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Dramática reducción en La Plata: amanece a solo tres centímetros de su nivel de control",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/dramatica-reduccion-en-la-plata-amanece-a-solo-tres-centimetros-de-su-nivel-de-control/",
+        "publishedAt": "2026-12-23T02:44:00.000Z",
+        "rawSummary": "El embalse La Plata quedó a solo tres centímetros de alcanzar su punto de control, al registrar un nivel de 40.53 metros durante la mañana de este miércoles, según el monitoreo diario de la Autoridad ...",
+        "publisherLabel": "Primera Hora"
+      },
+      "queuedAt": "2026-12-23T12:07:38.092Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Arrestan a hombre de 35 años por presunta puñalada durante altercado",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/arrestan-a-hombre-de-35-anos-por-presunta-punalada-durante-altercado/",
+        "publishedAt": "2026-12-23T02:26:00.000Z",
+        "rawSummary": "Un hombre de 35 años fue arrestado en relación con una presunta agresión con arma blanca reportada a las 7:48 p.m. del martes en la calle San Rafael, frente al Hogar Casa Amparo, en San Juan, informó ...",
+        "publisherLabel": "Primera Hora"
+      },
+      "queuedAt": "2026-12-23T12:04:17.377Z",
       "localScore": 2
     },
     {
@@ -74,7 +120,23 @@
         "rawSummary": "En 1926, la venta del primer vehículo Chevrolet por parte de E. Maulme marcó el inicio de una relación que, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T10:26:13.962Z",
+      "queuedAt": "2026-12-23T12:07:38.691Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Independiente on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Emboscada mortal en Rivas: la guerra entre los Cucos y los Milagros se cobra la vida de un joven",
+        "link": "https://www.msn.com/es-es/noticias/other/emboscada-mortal-en-rivas-la-guerra-entre-los-cucos-y-los-milagros-se-cobra-la-vida-de-un-joven/ar-AA2kbvxX",
+        "publishedAt": "2026-12-23T02:03:42.000Z",
+        "rawSummary": "A las 4:44 de la madrugada del pasado martes, un bar de copas y cachimbas ubicado en el número 50 […] ...",
+        "publisherLabel": "El Independiente on MSN"
+      },
+      "queuedAt": "2026-12-23T12:07:39.317Z",
       "localScore": 2
     },
     {
@@ -90,7 +152,7 @@
         "rawSummary": "Hay espacios que van más allá de sus paredes y se convierten en lugares donde nacen historias, se comparten conocimientos […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T10:26:16.419Z",
+      "queuedAt": "2026-12-23T12:07:40.185Z",
       "localScore": 2
     },
     {
@@ -106,7 +168,7 @@
         "rawSummary": "Las celebraciones de diciembre reúnen a familias y amigos alrededor de cenas, actividades recreativas y encuentros sociales. Sin embargo, también […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T10:26:17.320Z",
+      "queuedAt": "2026-12-23T12:07:40.985Z",
       "localScore": 2
     },
     {
@@ -122,7 +184,7 @@
         "rawSummary": "La solidaridad puede expresarse de diferentes maneras, y esta Navidad se convierte en una oportunidad para atender necesidades concretas. Por […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T10:26:18.150Z",
+      "queuedAt": "2026-12-23T12:07:41.703Z",
       "localScore": 2
     },
     {
@@ -139,7 +201,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/FP2PRA2ETNCSZLWG5IWNQJLQCY.png?auth=7700453ed3408843f1d26414b46b91b787ec1342dab2cc5f9c2f7f0afe3aca67&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-23T10:22:39.676Z",
+      "queuedAt": "2026-12-23T12:07:08.377Z",
       "localScore": 0
     },
     {
@@ -155,7 +217,7 @@
         "rawSummary": "El CNE pagará 20 dólares a quienes integraron las Juntas Receptoras del Voto en las elecciones del 29 de noviembre. Conoce cómo registrar tu cuenta bancaria y las otras formas de cobro",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-23T10:31:07.205Z",
+      "queuedAt": "2026-12-23T12:13:33.416Z",
       "localScore": 0
     }
   ]
