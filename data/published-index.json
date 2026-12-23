@@ -4946,5 +4946,23 @@
     "publishedAt": "2026-12-23T09:31:37.000Z",
     "firstPublishedAt": "2026-12-23T22:55:55.386Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "3b0ff666be9c06e8",
+    "sourceUrl": "https://www.primicias.ec/sucesos/policias-detenidos-robo-cuenca-prision-preventiva-investigacion-140196/",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Dos policías son detenidos en Cuenca por su presunta participación en un robo",
+    "publishedAt": "2026-12-23T15:21:00.000Z",
+    "firstPublishedAt": "2026-12-23T23:26:11.874Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "204a70f1f1fe4a0f",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/23/aprehendidos-estado-embriaguez-multas-cuenca/",
+    "slug": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
+    "normalizedTitle": "Cuenca registra 1.752 conductores aprehendidos por embriaguez durante 2026",
+    "publishedAt": "2026-12-23T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-23T23:28:49.216Z",
+    "summary": "La EMOV EP reporta un incremento de casos respecto a 2024, mientras las multas se ajustarán al alza desde enero por el incremento del salario básico."
   }
 ]
