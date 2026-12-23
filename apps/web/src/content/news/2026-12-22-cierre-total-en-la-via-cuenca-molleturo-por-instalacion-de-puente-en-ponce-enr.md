@@ -32,7 +32,6 @@ locationLabel: Vía Cuenca–Molleturo, Azuay
 mapLat: -2.7785
 mapLon: -79.3542
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-map.webp
-youtubeVideoId: npKJ3T8GH1A
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
 tags:
   - cuenca
@@ -51,4 +50,4 @@ El Ministerio no ha dicho cuánto tardará en habilitar el paso. Ya hay personal
 
 ## Corrección
 
-Esta nota se corrigió el 22 de diciembre de 2026. La primera versión decía que la vía estaba cerrada por la instalación de un puente en San Vicente, en Camilo Ponce Enríquez. Eso era incorrecto: el cierre se debe a los dos deslizamientos. El puente es otro tema y no causó el cierre. Cambiamos el titular, el resumen y el texto, y retiramos el audio con el dato equivocado.
+Esta nota se corrigió el 22 de diciembre de 2026. La primera versión decía que la vía estaba cerrada por la instalación de un puente en San Vicente, en Camilo Ponce Enríquez. Eso era incorrecto: el cierre se debe a los dos deslizamientos. El puente es otro tema y no causó el cierre. Cambiamos el titular, el resumen y el texto, y retiramos el audio y el video de la versión anterior.
