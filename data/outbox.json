@@ -1718,10 +1718,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a-story.jpg",
     "id": "2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-23T15:10:10.622Z",
-    "updatedAt": "2026-12-23T15:10:10.622Z"
+    "updatedAt": "2026-12-23T15:16:50.865Z",
+    "dispatchedAt": "2026-12-23T15:16:49.216Z",
+    "postId": "1540779625777323_122115973821564475",
+    "commentId": "122115973821564475_1857317052173419"
   },
   {
     "slug": "2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s",

@@ -37,6 +37,8 @@ mapLon: -79.3594118
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a-map.webp
 youtubeVideoId: cRMZufU96bw
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122115973821564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a.mp3
 tags:
   - cuenca
