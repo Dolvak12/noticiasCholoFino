@@ -4827,5 +4827,23 @@
     "publishedAt": "2026-12-23T15:46:00.000Z",
     "firstPublishedAt": "2026-12-23T17:57:47.684Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e084a38be1eff412",
+    "sourceUrl": "https://www.youtube.com/watch?v=fjg3uC2g1Gg&t=0s",
+    "slug": "2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el",
+    "normalizedTitle": "Concejales de Cuenca proponen prohibir la venta de pirotecnia explosiva en el cantón",
+    "publishedAt": "2026-12-23T17:27:34+00:00",
+    "firstPublishedAt": "2026-12-23T18:35:53.900Z",
+    "summary": "Ante la proximidad de las festividades de fin de año, ediles buscan restringir la comercialización de artefactos peligrosos mediante una resolución municipal."
+  },
+  {
+    "urlHash": "a6b7cfbc786aa2ec",
+    "sourceUrl": "https://unsion.tv/noticias/santa-isabel-solicita-catastro-hidrico-para-avanzar-con-consulta-popular-antiminera/",
+    "slug": "2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027",
+    "normalizedTitle": "Santa Isabel solicita catastro hídrico para avanzar con consulta popular antiminera",
+    "publishedAt": "2026-12-23T17:19:10.000Z",
+    "firstPublishedAt": "2026-12-23T18:36:18.092Z",
+    "isUpdate": true
   }
 ]
