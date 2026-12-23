@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias/",
-    "mode": "photo",
-    "title": "MDEP entrega USD 2,2 millones en maquinaria agrícola a siete provincias",
-    "caption": "🚜 El Gobierno Nacional invirtió USD 2,2 millones para reactivar el campo en siete provincias. 🌾 Se entregaron 30 tractores y 350 bombas de agua para combatir los efectos de El Niño. Azuay y Cañar reciben paquetes tecnológicos para el arroz. ¿Cómo impacta esta maquinaria en la producción de tu cantón?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "agricultura",
-      "elpino",
-      "mdep"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Azuay",
-    "sourceName": "Ministerio de Agricultura y Ganadería",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias-story.jpg",
-    "id": "2026-12-18-mdep-entrega-usd-2-2-millones-en-maquinaria-agricola-a-siete-provincias",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-18T21:50:37.171Z",
-    "updatedAt": "2026-12-19T11:07:15.087Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-18-alcaldia-de-cuenca-analisis-juridico-sobre-situacion-legal-y-desenlaces",
     "articleUrl": "https://cholofino.com/noticias/2026-12-18-alcaldia-de-cuenca-analisis-juridico-sobre-situacion-legal-y-desenlaces/",
     "mode": "photo",
@@ -1750,5 +1722,32 @@
     "postId": "1540779625777323_122115901359564475",
     "commentId": "122115901359564475_1178369881835796",
     "storyId": "1936429260677165"
+  },
+  {
+    "slug": "2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc/",
+    "mode": "video",
+    "title": "Cuenca prohíbe la pirotecnia en el Centro Histórico tras incendio en San Francisco",
+    "caption": "🚨 Prohibida la pirotecnia en el Centro Histórico de Cuenca tras el incendio del árbol en San Francisco. 🎄 La medida municipal busca evitar riesgos en el patrimonio y la seguridad. 🚔 Mientras tanto, el tranvía mantiene un déficit de 2 millones de dólares anuales. 📉 ¿Crees que esta prohibición será suficiente para evitar incidentes en Navidad?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "tranvia",
+      "pirotecnia"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca (API)",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-story.jpg",
+    "id": "2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-23T11:31:59.922Z",
+    "updatedAt": "2026-12-23T11:31:59.922Z"
   }
 ]
