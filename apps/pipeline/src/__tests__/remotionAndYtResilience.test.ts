@@ -39,16 +39,17 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PIPELINE_ROOT = resolve(__dirname, '../..');
 
 describe('VIDEO_ENGINE & Remotion bridge', () => {
-  it('mantiene legacy como motor por defecto y activa remotion solo explícitamente', () => {
+  it('usa el motor nuevo por defecto; el viejo y remotion solo si se piden por su nombre', () => {
     const prev = process.env.VIDEO_ENGINE;
     try {
       delete process.env.VIDEO_ENGINE;
-      assert.equal(resolveVideoEngine(), 'legacy');
-      assert.equal(resolveVideoEngine(''), 'legacy');
-      assert.equal(resolveVideoEngine('other'), 'legacy');
+      assert.equal(resolveVideoEngine(), 'editorial');
+      assert.equal(resolveVideoEngine(''), 'editorial');
+      assert.equal(resolveVideoEngine('other'), 'editorial');
       assert.equal(resolveVideoEngine('editorial'), 'editorial');
       assert.equal(resolveVideoEngine('editorial-lite'), 'editorial');
       assert.equal(resolveVideoEngine('lite'), 'editorial');
+      assert.equal(resolveVideoEngine('legacy'), 'legacy');
       assert.equal(resolveVideoEngine('remotion'), 'remotion');
       assert.equal(resolveVideoEngine(' REMOTION '), 'remotion');
     } finally {

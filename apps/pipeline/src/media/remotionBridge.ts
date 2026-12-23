@@ -56,15 +56,17 @@ export interface RemotionNewsReelProps {
   isUrgent?: boolean;
   outroStartSec?: number;
   logoPath?: string;
+  /** El dibujo inicial ya trae el titular: no se le monta encima el gancho de apertura. */
+  sinGancho?: boolean;
+  /** Línea pequeña bajo el cierre, por ejemplo quién presenta. */
+  notaCierre?: string;
 }
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {
-  const norm = (raw ?? process.env.VIDEO_ENGINE ?? 'legacy').trim().toLowerCase();
-  if (norm === 'remotion') return 'remotion';
-  if (norm === 'editorial' || norm === 'editorial-lite' || norm === 'lite') {
-    return 'editorial';
-  }
-  return 'legacy';
+  // Sin indicación, el motor nuevo: el viejo solo se usa si alguien lo pide por su nombre.
+  const norm = (raw ?? process.env.VIDEO_ENGINE ?? '').trim().toLowerCase();
+  if (norm === 'remotion' || norm === 'legacy') return norm;
+  return 'editorial';
 }
 
 export function extractNumericStatForReel(input: {

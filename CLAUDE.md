@@ -241,6 +241,7 @@ Otros scripts disponibles en `package.json`: `pipeline:cards`, `pipeline:sponsor
 - **Dibujo en tinta sobre papel crema:** todo el estilo vive en `media/estiloTinta.ts`; no mezclarlo con el ADN de foto callejera. Si la foto del banco es del tema o del lugar de la nota, se redibuja en tinta. `proporcionPapelCrema` descarta lo que salga como foto. Aplica a portadas y a escenas verticales de reels.
 - **Reels de sucesos (dibujos):** `media/escenaTinta.ts` dibuja por código, en tinta sobre papel y con movimiento, lo que dicen los puntos clave de la nota (tipo de choque, qué se quemó, color del vehículo). Los fondos oscuros con luces, radares o cuadrículas y las tarjetas de muñequitos están prohibidos por el dueño.
 - **Revisión automática del reel:** `media/revisionReel.ts` mira el video terminado; si encuentra pantalla vacía o congelada lo rearma solo, y si no queda bien no se publica el video (la nota sí).
+- **Resumen diario ("Cuenca en 60 segundos"):** usa el mismo motor que las notas (`media/resumenDiario.ts` + `renderNewsReelEditorialLite`). Elige por importancia, da un dato útil por noticia y se cuenta con dibujos en tinta. El motor viejo ya no es el valor por defecto.
 - **Cronologías:** se publican solo las marcadas a mano en `historias.json`; `npm run historias` propone candidatas.
 - **Worker de Oracle:** activo; toma `main` en cada vuelta, no hay que entrar para actualizar el motor.
 - **Despliegues "CANCELED" en Vercel** de commits que solo tocan `data/`: son normales (`ignoreCommand`).

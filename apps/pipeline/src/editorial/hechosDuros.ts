@@ -17,7 +17,7 @@ const AUSTRO =
   /\b(?:cuenca|azuay|canar|azogues|biblian|deleg|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|ponce enriquez|chordeleg|nabon|sayausi|ricaurte|quingeo|turi|cumbe|challuabamba|el descanso|guangarcucho|gapal|austro)\b/i;
 
 const HECHO =
-  /\b(?:accidente|siniestro (?:vial|de transito)|choca(?:n|ron)?|choque|colision(?:an|aron)?|volcamiento|vuelco|se volco|atropell\w*|incendio|explosion|derrumbe|deslizamiento|deslave|aluvion|desbordamiento|inundacion(?:es)?|via cerrada|cierre (?:vial|de la via)|fallec\w*|muere[n]?|murio|murieron|muerte|muert[oa]s?|cadaver|asesin\w*|homicidio|sicariato|femicidio|balacera|tiroteo|ataque armado|apunal\w*|secuestr\w*|asalt\w*|robo|roban|robaron|extorsion\w*|desaparecid[oa]s?|explot(?:o|a)|se estrell\w*|victimas? mortal(?:es)?|sin vida|persecucion|aprehend\w*|detenid[oa]s?|ahogad[oa]s?|rescat(?:e|an|aron|ad[oa]s?))\b/i;
+  /\b(?:accidente|siniestro (?:vial|de transito)|choca(?:n|ron)?|choques?|colision(?:an|aron)?|volcamiento|vuelco|se volco|atropell\w*|incendio|explosion|derrumbes?|deslizamientos?|deslaves?|aluvion(?:es)?|desbordamiento|inundacion(?:es)?|via cerrada|cierre (?:vial|de la via)|fallec\w*|muere[n]?|murio|murieron|muerte|muert[oa]s?|cadaver|asesin\w*|homicidio|sicariato|femicidio|balacera|tiroteo|ataque armado|apunal\w*|secuestr\w*|asalt\w*|robo|roban|robaron|extorsion\w*|desaparecid[oa]s?|explot(?:o|a)|se estrell\w*|victimas? mortal(?:es)?|sin vida|persecucion|aprehend\w*|detenid[oa]s?|ahogad[oa]s?|rescat(?:e|an|aron|ad[oa]s?))\b/i;
 
 // Estadísticas, campañas, simulacros, deportes o trámites que usan las mismas palabras.
 const NO_ES_HECHO =

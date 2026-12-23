@@ -132,11 +132,10 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
     }
   });
 
-  it('migrates generateDigestVideo.ts to dynamic viral engine with R2 remote support and quotes GitLab flush-outbox', () => {
+  it('arma el resumen diario con el mismo motor de las notas y deja GitLab flush-outbox entre comillas', () => {
     const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
-    assert.ok(digestSrc.includes('composeDynamicBeatsMp4'));
-    assert.ok(digestSrc.includes('resolveDigestPhotoPath'));
-    assert.ok(digestSrc.includes('renderSafeZoneCoverOverlayPng'));
+    assert.ok(digestSrc.includes('renderNewsReelEditorialLite('));
+    assert.equal(digestSrc.includes('composeDynamicBeatsMp4'), false);
     assert.equal(digestSrc.includes('composeBroadcastMp4'), false);
     assert.equal(digestSrc.includes('renderTickerStripPng'), false);
 
@@ -148,16 +147,12 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
     assert.ok(directorSrc.includes('loudnorm=I=-14:TP=-1.2:LRA=7,aresample=48000[aout]'));
   });
 
-  it('uses an opaque Frame-0 cover backdrop, masks baked map headers, and prioritizes coverImage over mapImage in digest video', () => {
+  it('uses an opaque Frame-0 cover backdrop, masks baked map headers', () => {
     const videoGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
     assert.ok(videoGenSrc.includes('radial-gradient(circle at 50% 44%, rgba(18,28,50,1) 0%, rgba(5,8,17,1) 76%)'));
     assert.ok(videoGenSrc.includes('rgba(4,6,10,1) 0%, rgba(4,6,10,0.98) 8.2%'));
     assert.equal(videoGenSrc.includes('rgba(8,13,26,0.62)'), false);
     assert.equal(videoGenSrc.includes('rgba(4,6,10,0.82)'), false);
-
-    const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
-    assert.ok(digestSrc.includes('art.coverImage || art.mapImage'));
-    assert.equal(digestSrc.includes('art.mapImage || art.coverImage'), false);
   });
 
   it('preserves full centered faces on vertical portraits and removes baked map headers from vertical videos', async () => {
@@ -207,9 +202,6 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
     const videoGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
     assert.ok(videoGenSrc.includes('cropTopMapHeaderIfNeeded(srcPhoto, stripTopMapHeader)'));
     assert.match(videoGenSrc, /input\.featuredPerson && b\.sourcePhotoSlot === 1\s*\?\s*'centre'/);
-
-    const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
-    assert.ok(digestSrc.includes('cropTopMapHeaderIfNeeded(resolvedPhotos[i], stripTopMapHeader)'));
 
     const cardGenSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/cardGenerator.ts'), 'utf-8');
     assert.equal(cardGenSrc.includes("resize(1080, targetHeight, { fit: 'cover', position: 'centre' })"), true);
