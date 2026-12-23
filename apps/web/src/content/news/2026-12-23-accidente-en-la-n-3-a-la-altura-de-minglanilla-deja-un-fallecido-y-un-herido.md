@@ -7,7 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Sucesos
 publishedAt: 2026-12-23T09:21:00.000Z
-updatedAt: 2026-12-23T18:56:30.266Z
+updatedAt: 2026-12-23T20:32:24.641Z
 author: Redacción Cholofino
 sourceName: periodicoclm.publico
 sourceUrl: https://periodicoclm.publico.es/region/cuenca/muerto-herido-colision-vehiculos-minglanilla/20261223182101032593.html
@@ -63,3 +63,7 @@ El reporte oficial indicó que las diligencias para esclarecer la dinámica del 
 ## Actualización · 13:56
 
 El siniestro ocurrió específicamente a la altura del kilómetro 223 de la carretera nacional durante la tarde de este miércoles. (Fuente: [El Español on MSN](https://www.msn.com/es-es/noticias/otras/un-conductor-muere-y-otro-resulta-herido-en-un-accidente-entre-dos-coches-en-la-n-iii-a-la-altura-de-minglanilla-cuenca/ar-AA2kdk5C))
+
+## Actualización · 15:32
+
+El fallecido es un hombre de 78 años y el herido es otro varón de 63 años. El accidente ocurrió media hora antes del inicio de la operación salida. (Fuente: [Lanza Digital](https://www.lanzadigital.com/castilla-la-mancha/un-muerto-y-un-herido-en-un-accidente-de-trafico-en-minglanilla-cuenca/))

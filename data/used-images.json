@@ -2368,5 +2368,15 @@
     "key": "pixabay:1868894",
     "usedAt": "2026-12-23T19:19:38.744Z",
     "dhash": "4b4d4b192b1f3317"
+  },
+  {
+    "key": "ai:2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el:primary-retry",
+    "usedAt": "2026-12-23T20:35:16.610Z",
+    "dhash": "133968e0d1e3e039"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_145250",
+    "usedAt": "2026-12-23T20:35:16.610Z",
+    "dhash": "f636737b6da51e8d"
   }
 ]

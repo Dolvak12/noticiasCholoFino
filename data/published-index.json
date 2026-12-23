@@ -4863,5 +4863,42 @@
     "publishedAt": "2026-12-23T14:25:03+00:00",
     "firstPublishedAt": "2026-12-23T19:20:39.584Z",
     "summary": "La EMAC EP confirmó que la construcción de la fase sur del relleno sanitario de Pichacay avanza según el cronograma. La obra permitirá gestionar residuos hasta 2031."
+  },
+  {
+    "urlHash": "8790eb793e44ad93",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/deslizamiento-atrapa-camion-ninera-en-cuenca-molleturo-el-empalme/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Deslizamiento atrapa a un camión niñera en la vía Cuenca-Molleturo-El Empalme",
+    "publishedAt": "2026-12-23T19:27:40.000Z",
+    "firstPublishedAt": "2026-12-23T20:32:23.102Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "3a46d030b34eb0f5",
+    "sourceUrl": "https://www.lanzadigital.com/castilla-la-mancha/un-muerto-y-un-herido-en-un-accidente-de-trafico-en-minglanilla-cuenca/",
+    "slug": "2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido",
+    "normalizedTitle": "Un muerto y un herido en un accidente de tráfico en Minglanilla (Cuenca)",
+    "publishedAt": "2026-12-23T12:00:00.000Z",
+    "firstPublishedAt": "2026-12-23T20:32:24.683Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "afde106d02ba24d9",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/derrumbes-bloquean-la-v%C3%ADa-cuenca-molleturo-y-dejan-un-veh%C3%ADculo-atrapado/ar-AA2kdun4",
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "normalizedTitle": "Derrumbes bloquean la vía Cuenca–Molleturo y dejan un vehículo atrapado",
+    "publishedAt": "2026-12-23T11:20:13.000Z",
+    "firstPublishedAt": "2026-12-23T20:32:43.299Z",
+    "summary": "Derrumbes bloquean la vía Cuenca–Molleturo–El Empalme. El MIT trabaja para retirar un vehículo atrapado. Revisa las restricciones en las rutas alternas.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5bc4d592ca834377",
+    "sourceUrl": "https://www.tiktok.com/@cuenca360ec/video/7722511079363841300",
+    "slug": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
+    "normalizedTitle": "Ciudadanos cuestionan a agentes de la EMOV por controles a motocicletas en el centro de Cuenca",
+    "publishedAt": "2026-12-23T14:47:05.000Z",
+    "firstPublishedAt": "2026-12-23T20:36:14.691Z",
+    "summary": "Usuarios grabaron y encararon a personal de la EMOV EP tras sanciones por estacionar motocicletas en el Centro Histórico. El hecho ocurrió en medio de los operativos de control urbano vigentes."
   }
 ]
