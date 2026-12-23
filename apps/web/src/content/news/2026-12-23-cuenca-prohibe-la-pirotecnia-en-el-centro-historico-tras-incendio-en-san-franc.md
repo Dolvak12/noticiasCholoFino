@@ -36,6 +36,8 @@ mapLat: -2.8981719
 mapLon: -79.0063201
 mapImage: /images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-map.webp
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+fbPublished: true
+fbPostId: 1540779625777323_122115920199564475
 audioUrl: /audio/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc.mp3
 tags:
   - cuenca

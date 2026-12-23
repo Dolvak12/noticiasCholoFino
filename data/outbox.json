@@ -1670,8 +1670,8 @@
   },
   {
     "slug": "2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc/",
-    "mode": "video",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc/",
+    "mode": "photo",
     "title": "Cuenca prohíbe la pirotecnia en el Centro Histórico tras incendio en San Francisco",
     "caption": "🚨 Prohibida la pirotecnia en el Centro Histórico de Cuenca tras el incendio del árbol en San Francisco. 🎄 La medida municipal busca evitar riesgos en el patrimonio y la seguridad. 🚔 Mientras tanto, el tranvía mantiene un déficit de 2 millones de dólares anuales. 📉 ¿Crees que esta prohibición será suficiente para evitar incidentes en Navidad?",
     "tags": [
@@ -1685,16 +1685,18 @@
     "sourceName": "W Radio Cuenca (API)",
     "priorityScore": 19,
     "isBreaking": true,
-    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc-story.jpg",
     "id": "2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-23T11:31:59.922Z",
-    "updatedAt": "2026-12-23T11:33:17.722Z",
-    "lastError": "cooldown-local-26.2m"
+    "updatedAt": "2026-12-23T12:19:11.244Z",
+    "dispatchedAt": "2026-12-23T12:16:04.006Z",
+    "postId": "1540779625777323_122115920199564475",
+    "commentId": "122115920199564475_1414342153932717",
+    "storyId": "4497555633890954"
   },
   {
     "slug": "2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef",
