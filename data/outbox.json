@@ -1748,6 +1748,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T11:31:59.922Z",
-    "updatedAt": "2026-12-23T11:31:59.922Z"
+    "updatedAt": "2026-12-23T11:33:17.722Z",
+    "lastError": "cooldown-local-26.2m"
   }
 ]
