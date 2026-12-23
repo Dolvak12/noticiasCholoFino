@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T07:53:15.118Z",
+  "updatedAt": "2026-12-23T09:12:22.379Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -20,10 +20,10 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T07:33:06.015Z",
+      "hora": "2026-12-23T09:01:17.897Z",
       "titulo": "Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme",
       "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-22T12:00:00.000Z, stale-previous-ecuador-day): Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empa"
+      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-22T12:00:00.000Z, stale-age-hours): Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme"
     }
   ],
   "items": [
@@ -40,7 +40,7 @@
         "rawSummary": "En 1926, la venta del primer vehículo Chevrolet por parte de E. Maulme marcó el inicio de una relación que, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T07:35:03.587Z",
+      "queuedAt": "2026-12-23T09:05:27.252Z",
       "localScore": 2
     },
     {
@@ -56,7 +56,7 @@
         "rawSummary": "Hay espacios que van más allá de sus paredes y se convierten en lugares donde nacen historias, se comparten conocimientos […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T07:35:05.981Z",
+      "queuedAt": "2026-12-23T09:05:27.947Z",
       "localScore": 2
     },
     {
@@ -72,7 +72,7 @@
         "rawSummary": "Las celebraciones de diciembre reúnen a familias y amigos alrededor de cenas, actividades recreativas y encuentros sociales. Sin embargo, también […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T07:35:06.775Z",
+      "queuedAt": "2026-12-23T09:05:28.512Z",
       "localScore": 2
     },
     {
@@ -88,7 +88,7 @@
         "rawSummary": "La solidaridad puede expresarse de diferentes maneras, y esta Navidad se convierte en una oportunidad para atender necesidades concretas. Por […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T07:36:30.274Z",
+      "queuedAt": "2026-12-23T09:05:29.396Z",
       "localScore": 2
     },
     {
@@ -105,7 +105,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/FP2PRA2ETNCSZLWG5IWNQJLQCY.png?auth=7700453ed3408843f1d26414b46b91b787ec1342dab2cc5f9c2f7f0afe3aca67&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-23T07:34:04.685Z",
+      "queuedAt": "2026-12-23T09:04:58.307Z",
       "localScore": 0
     },
     {
@@ -121,7 +121,7 @@
         "rawSummary": "El CNE pagará 20 dólares a quienes integraron las Juntas Receptoras del Voto en las elecciones del 29 de noviembre. Conoce cómo registrar tu cuenta bancaria y las otras formas de cobro",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-23T07:48:22.527Z",
+      "queuedAt": "2026-12-23T09:11:09.791Z",
       "localScore": 0
     }
   ]
