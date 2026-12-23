@@ -5,9 +5,10 @@ import { describe, it } from 'node:test';
 import type { ArticleFrontmatter } from '@cholofino/shared';
 import { esHechoDuro } from '../editorial/hechosDuros.js';
 import { buildDigestOutro, buildExpressDigestScript, selectTopDigestArticles } from '../generateDigestVideo.js';
-import { escenasParaResumen } from '../media/escenaTinta.js';
+import { cifraDestacada, escenaParaFrase, escenasParaResumen } from '../media/escenaTinta.js';
 import { classifyIncidentDiagramArchetype } from '../media/incidentDiagramGenerator.js';
-import { datoUtil, paraVoz, titularHablado } from '../media/resumenDiario.js';
+import { planearReelDibujado, titularHablado } from '../media/reelDibujado.js';
+import { datoUtil, paraVoz } from '../media/resumenDiario.js';
 
 const nota = (hora: string, title: string, summary: string, keyPoints: string[] = [], zone = 'Cuenca') =>
   ({ slug: `2026-12-22-${title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').slice(0, 50)}`, title, summary, keyPoints, zone, publishedAt: `2026-12-22T${hora}:00.000Z` }) as unknown as ArticleFrontmatter;
@@ -66,5 +67,41 @@ describe('Resumen diario con el motor nuevo', () => {
     for (const f of readdirSync(src).filter((x) => x.endsWith('.ts'))) {
       assert.doesNotMatch(readFileSync(resolve(src, f), 'utf-8'), /composeDynamicBeatsMp4|composeBroadcastMp4/, f);
     }
+  });
+
+  it('toda noticia se cuenta con dibujos distintos que cambian con la voz y suman la duración exacta', () => {
+    const keyPoints = ['La alerta ingresó al ECU 911 a las 02:04 de este martes.', 'El fuego destruyó un taller de lubricantes y una carpintería.', 'No se registraron personas heridas.'];
+    const planos = planearReelDibujado({
+      title: incendio.title,
+      summary: incendio.summary,
+      keyPoints,
+      lugar: 'Mollobamba',
+      guion: 'Un incendio destruyó tres talleres en Mollobamba. La alerta entró al ECU 911 a las 02:04 de la madrugada. El fuego consumió un taller de lubricantes y una carpintería. No hay personas heridas. ¿Viste el humo desde tu casa?',
+      duracion: 19,
+    });
+    assert.equal(planos[0]!.escena, 'incendio-casa');
+    assert.equal(planos[0]!.texto, incendio.title);
+    assert.equal(new Set(planos.map((p) => p.escena)).size, planos.length);
+    assert.equal(new Set(planos.map((p) => p.texto)).size, planos.length);
+    assert.ok(Math.abs(planos.reduce((a, p) => a + p.durationSec, 0) - 19) < 0.02);
+    assert.ok(planos.every((p) => p.durationSec <= 9));
+    assert.equal(planos.at(-1)!.texto, '¿Viste el humo desde tu casa?');
+  });
+
+  it('el cartel muestra la cifra que importa, no años, fechas ni kilómetros', () => {
+    assert.equal(cifraDestacada('Gobierno habilita bono para más de 57.000 familias'), '57.000');
+    assert.equal(cifraDestacada('Registra un avance del 27 % desde 2024'), '27%');
+    assert.equal(cifraDestacada('La alerta ingresó al ECU 911 a las 02:04 de este martes 22 de diciembre'), '02:04');
+    assert.equal(cifraDestacada('Ocurrieron en los kilómetros 97 y 103 el 22 de diciembre de 2026'), '');
+  });
+
+  it('un dato que menciona vehículos no dibuja un accidente si la noticia no es de eso', () => {
+    assert.notEqual(escenaParaFrase('Los vehículos de la Guardia recorren el centro', ['patrulla']), 'vehiculo');
+    assert.equal(escenaParaFrase('El vehículo perdió el control', ['choque-poste']), 'vehiculo');
+  });
+
+  it('el motor de las notas arma el video dibujado salvo que se pida la mezcla con tomas', () => {
+    const src = readFileSync(resolve(import.meta.dirname, '../media/videoGenerator.ts'), 'utf-8');
+    assert.match(src, /resolveVideoEngine\(\) === 'editorial' && process\.env\.VIDEO_MEZCLAR_TOMAS !== 'true'/);
   });
 });

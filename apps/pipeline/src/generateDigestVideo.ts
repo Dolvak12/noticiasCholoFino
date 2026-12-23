@@ -5,15 +5,13 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { ArticleFrontmatterSchema, getEcuadorDateKey, type ArticleFrontmatter } from '@cholofino/shared';
-import { renderNewsReelEditorialLite } from './media/editorialLiteRenderer.js';
 import {
   buildProportionalWordTimings,
   mixVoiceAndBedToMp3,
   type RemotionCaptionWord,
-  type RemotionSceneInput,
 } from './media/remotionBridge.js';
-import { datoUtil, escenasDeNota, ordenarPorPeso, paraVoz, titularHablado, type NotaResumen } from './media/resumenDiario.js';
-import { revisarReel } from './media/revisionReel.js';
+import { armarYRevisar, titularHablado, type PlanoDibujado } from './media/reelDibujado.js';
+import { datoUtil, ordenarPorPeso, paraVoz, planosDeNota, type NotaResumen } from './media/resumenDiario.js';
 import {
   ensureMusicBedForTone,
   esNotaDolorosa,
@@ -80,6 +78,9 @@ const REPO_ROOT = resolve(__dirname, '../../..');
 dotenv.config({ path: resolve(REPO_ROOT, '.env') });
 dotenv.config();
 
+/** Así se llama en la voz, en la pantalla y en Facebook. */
+const NOMBRE_PROGRAMA = 'Cuenca en 60 segundos';
+
 const NEWS_DIR = resolve(REPO_ROOT, 'apps/web/src/content/news');
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
 const DIGEST_STATE_PATH = resolve(REPO_ROOT, 'data/digest-state.json');
@@ -112,7 +113,7 @@ export function buildExpressDigestHeadline(
   top3: ReadonlyArray<Pick<ArticleFrontmatter, 'title'>>
 ): string {
   const lead = truncateHeadline(top3[0]?.title || 'Lo clave de Cuenca hoy', 68);
-  return `⚡ ${lead} · Cuenca en 30s`;
+  return `⚡ ${lead} · ${NOMBRE_PROGRAMA}`;
 }
 
 export function buildExpressDigestDescription(top3: readonly NotaResumen[]): string {
@@ -288,7 +289,7 @@ async function main() {
   if (existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
   mkdirSync(workDir, { recursive: true });
 
-  console.log(`Compilando "Cuenca en 30 segundos" con: ${top3.map((a) => a.title).join(' | ')}`);
+  console.log(`Compilando "Cuenca en 60 segundos" con: ${top3.map((a) => a.title).join(' | ')}`);
 
   const fonts = loadFonts();
   const voice = process.env.TTS_VOICE?.trim() || 'es-EC-LuisNeural';
@@ -319,10 +320,15 @@ async function main() {
     return Number((dur + PAUSA).toFixed(3));
   };
 
-  const tiempos: Array<{ duracionTitular: number; duracionDato: number }> = [];
+  // Abre con el nombre del programa sobre la Catedral y el cronómetro.
+  const fecha = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  const planos: PlanoDibujado[] = [
+    { escena: 'portada', texto: NOMBRE_PROGRAMA, etiqueta: fecha.toUpperCase(), durationSec: await decir(`${NOMBRE_PROGRAMA}.`) },
+  ];
   for (let i = 0; i < top3.length; i++) {
     const duracionTitular = await decir(guion[i]!.titular);
-    tiempos.push({ duracionTitular, duracionDato: await decir(guion[i]!.dato) });
+    const duracionDato = await decir(guion[i]!.dato);
+    planos.push(...planosDeNota({ nota: top3[i]!, numero: i + 1, total: top3.length, duracionTitular, duracionDato }));
   }
   const outroStartSec = reloj;
   const outroDur = Number(((await decir(cierre.voz)) + 0.3).toFixed(3));
@@ -367,43 +373,25 @@ async function main() {
   const logoPath = resolve(WEB_PUBLIC_DIR, 'images/cholofino-logo-512.png');
   const sponsor = resolveActiveDigestSponsor(REPO_ROOT);
   const outMp4Path = resolve(videosDir, `${slug}.mp4`);
-  // El motor revisa su propio video. Si algo sale vacío o congelado lo rehace con dibujos sencillos, sin esperar a nadie.
-  const armar = async (sencillo: boolean) => {
-    const scenes: RemotionSceneInput[] = [];
-    for (let i = 0; i < top3.length; i++) {
-      scenes.push(...(await escenasDeNota({ nota: top3[i]!, numero: i + 1, total: top3.length, ...tiempos[i]!, workDir, fonts, sencillo })));
-    }
-    // Bajo el cierre queda el último dibujo: la tarjeta de marca entra deslizándose sobre él.
-    scenes.push({ ...scenes[scenes.length - 1]!, durationSec: outroDur });
-    await renderNewsReelEditorialLite({
-      props: {
-        hook: top3[0]!.title,
-        sinGancho: true,
-        ...(cierre.pregunta ? { closingQuestion: cierre.pregunta } : {}),
-        ...(sponsor ? { notaCierre: `Presentado por ${sponsor.name}` } : {}),
-        scenes,
-        captions,
-        audioPath,
-        badgeLabel: 'Resumen',
-        sourceLabel: 'Lo clave de hoy en Cuenca',
-        outroStartSec,
-        ...(existsSync(logoPath) ? { logoPath } : {}),
-      },
-      workDir,
-      outMp4Path,
-      fonts,
-    });
-    return revisarReel(outMp4Path, outroStartSec);
-  };
-  let fallas = await armar(false);
-  if (fallas.length > 0) {
-    console.warn(`[Resumen] Se rehace solo: ${fallas.map((f) => `${f.tipo} en ${f.segundo}s`).join(', ')}`);
-    fallas = await armar(true);
-  }
-  if (fallas.length > 0) {
-    rmSync(outMp4Path, { force: true });
-    throw new Error(`El resumen no pasó la revisión automática: ${fallas.map((f) => `${f.tipo} en ${f.segundo}s`).join(', ')}`);
-  }
+  await armarYRevisar({
+    planos,
+    textoCompleto: top3.map((n) => `${n.title}. ${n.summary}`).join(' '),
+    props: {
+      hook: top3[0]!.title,
+      ...(cierre.pregunta ? { closingQuestion: cierre.pregunta } : {}),
+      ...(sponsor ? { notaCierre: `Presentado por ${sponsor.name}` } : {}),
+      captions,
+      audioPath,
+      badgeLabel: 'Resumen',
+      sourceLabel: NOMBRE_PROGRAMA,
+      outroStartSec,
+      ...(existsSync(logoPath) ? { logoPath } : {}),
+    },
+    outroDurationSec: outroDur,
+    workDir,
+    outMp4Path,
+    fonts,
+  });
 
   rmSync(workDir, { recursive: true, force: true });
   console.log(`✅ Cuenca en 60 segundos listo (${totalDuration}s, voz=${usedVoiceLabel}): ${outMp4Path}`);
@@ -415,7 +403,7 @@ async function main() {
         title: buildExpressDigestHeadline(top3),
         description: buildExpressDigestDescription(top3),
         articleUrl: `${(process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '')}/resumen-diario/`,
-        tags: ['CuencaEn30s', 'Cuenca', 'Azuay', 'Ecuador'],
+        tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
         dryRun: false,
       });
       if (fbRes.published) {

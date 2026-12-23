@@ -112,7 +112,7 @@ test('PR #117 · Digest Express ~30s reduce duración verbal, personaliza titula
 
   const headline = buildExpressDigestHeadline(top3);
   assert.equal(/Las 3 noticias clave/i.test(headline), false);
-  assert.ok(headline.includes('Cuenca en 30s'));
+  assert.ok(headline.includes('Cuenca en 60 segundos'));
   assert.ok(headline.includes('Molleturo'));
 
   const desc = buildExpressDigestDescription(top3);

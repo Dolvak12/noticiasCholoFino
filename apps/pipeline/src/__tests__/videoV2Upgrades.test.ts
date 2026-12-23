@@ -134,7 +134,7 @@ describe('PR #18 · Video Engine v2 (B-Roll, Word Captions, Tonal Beds & Digest 
 
   it('arma el resumen diario con el mismo motor de las notas y deja GitLab flush-outbox entre comillas', () => {
     const digestSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'), 'utf-8');
-    assert.ok(digestSrc.includes('renderNewsReelEditorialLite('));
+    assert.ok(digestSrc.includes('armarYRevisar('));
     assert.equal(digestSrc.includes('composeDynamicBeatsMp4'), false);
     assert.equal(digestSrc.includes('composeBroadcastMp4'), false);
     assert.equal(digestSrc.includes('renderTickerStripPng'), false);

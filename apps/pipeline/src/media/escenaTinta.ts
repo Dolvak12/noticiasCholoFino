@@ -45,6 +45,19 @@ export type EscenaTinta =
   | 'bus'
   | 'cajas'
   | 'rio'
+  | 'portada'
+  | 'lluvia'
+  | 'cancha'
+  | 'musica'
+  | 'escuela'
+  | 'municipio'
+  | 'obra'
+  | 'foco'
+  | 'navidad'
+  | 'motos'
+  | 'radio'
+  | 'computadora'
+  | 'cifra'
   | 'lugar';
 
 const TINTA = '#231D19';
@@ -115,7 +128,7 @@ function escenaDelDato(dato: string): EscenaTinta | null {
   if (/\b(fiscal\w*|juez|jueza|juzgado|audiencia|sentencia\w*|prision preventiva|tribunal|juicio)\b/.test(t)) return 'juzgado';
   if (/\b(bombero\w*|casaca roja)\b/.test(t)) return 'bomberos';
   if (/\b(herid\w*|lesionad\w*|paramedic\w*|ambulancia|hospital\w*|casa de salud|atencion medica)\b/.test(t)) return 'ambulancia';
-  if (/\b(policia\w*|patruller\w*|detenid\w*|aprehen\w*|captur\w*|operativo\w*|agentes)\b/.test(t)) return 'patrulla';
+  if (/\b(policia\w*|patruller\w*|detenid\w*|aprehen\w*|captur\w*|operativos? (?:de control|policial\w*|conjunto\w*)|agentes)\b/.test(t)) return 'patrulla';
   if (/\b(camara\w*|video|videos|grabacion\w*|grabad\w*)\b/.test(t)) return 'camara';
   if (/\b(desvio\w*|via cerrada|cierre|cerrad\w*|congestion\w*|transito|ruta alterna|circulacion|forma parcial|paso (parcial|restringido)|un carril)\b/.test(t)) return 'desvio';
   if (/\b(vehiculo\w*|automovil|carro|camioneta|conductor\w*|perdi\w+ (el control|pista))\b/.test(t)) return 'vehiculo';
@@ -125,19 +138,37 @@ function escenaDelDato(dato: string): EscenaTinta | null {
 
 /** Temas que no son sucesos: servicios, trámites, votaciones, salud. Del más concreto al más general. */
 const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
-  [/\b(consulta popular|eleccion\w*|votacion\w*|sufragio|referendum|papeleta\w*|urnas?|cne|consejo nacional electoral)\b/, 'urna'],
+  [/\b(consulta popular|eleccion\w*|votacion\w*|sufragio|referendum|papeleta\w*|urnas?|cne|consejo nacional electoral|candidat\w*)\b/, 'urna'],
+  [/\b(futbol|deportivo cuenca|liga ?pro|partido|gol(?:es)?|campeon\w*|deportistas?|olimpiadas?|torneo|hexagonal|arbitraje|entrenador|atletic\w*)\b/, 'cancha'],
+  [/\b(villancico\w*|orquesta|orchestra|musica\w*|concierto\w*|recital|festival|coro|banda)\b/, 'musica'],
   [/\b(agua potable|corte\w* de agua|suspension del servicio de agua|etapa ep|tuberia\w*)\b/, 'grifo'],
   [/\b(donacion\w*|centros? de acopio|damnificad\w*|ayuda humanitaria|viveres|kits?)\b/, 'cajas'],
+  [/\b(desbord\w*|inunda\w*|aluvion\w*)\b/, 'agua'],
+  [/\b(informatic\w*|digital\w*|hacke\w*|aplicacion movil|app|plataforma\w*|portal web|pagina web|internet|servidores|en linea)\b/, 'computadora'],
+  [/\b(lluvias?|tormentas?|inamhi|temporal|precipitacion\w*|granizo|invernal|fenomeno de el nino)\b/, 'lluvia'],
+  [/\b(dos (?:ocupantes|personas) en moto\w*|motocicletas?|motos?|motociclistas?)\b/, 'motos'],
+  [/\b(luces|led|energia|luz electrica|apagon\w*|centrosur|cortes? de luz|planta solar)\b/, 'foco'],
+  [/\bhorarios?\b/, 'calendario'],
+  [/\b(navidad|navide\w*|pase del nino|papa noel|ano nuevo|fin de ano)\b/, 'navidad'],
   [/\b(bus|buses|tranvia|transporte (publico|urbano)|pasajes|(precio|tarifa|valor) del pasaje)\b/, 'bus'],
   [/\b(hospital\w*|centro de salud|clinica|medicamento\w*|pacientes?|vacuna\w*|gastroenter\w*|dengue|farmacia\w*|cirugia\w*)\b/, 'hospital'],
-  [/\b(corte constitucional|corte nacional|dictamen|recusacion)\b/, 'juzgado'],
-  [/\b(dolares|usd|\d+ millones|presupuesto|impuesto\w*|credito\w*|precio\w*|tarifa\w*|sueldo\w*|bono|predio\w*)\b/, 'dinero'],
+  [/\b(corte constitucional|corte nacional|dictamen|recusacion|demandas?|jueces|coip|delitos?|corrupcion|legal(?:es)?|multas?|reformas?)\b/, 'juzgado'],
+  [/\b(escuela\w*|colegio\w*|unidad educativa|estudiant\w*|docente\w*|universidad\w*|clases|aulas?)\b/, 'escuela'],
+  [/\b(radio|radial|medio de comunicacion|periodis\w*|programa radial|prensa)\b/, 'radio'],
+  [/\b(dolares|usd|\d+ millones|presupuesto|impuesto\w*|credito\w*|precio\w*|tarifa\w*|sueldo\w*|bono|predio\w*|decimos?|deuda)\b/, 'dinero'],
+  [/\b(maquinaria|equipos camineros|excavadora\w*|obras?|construccion|avance del|rehabilitacion|asfalta\w*|mantenimiento)\b/, 'obra'],
   [/\b(rios?|cuencas? hidricas?|fuentes? (hidricas?|de agua)|paramos?|quebradas?)\b/, 'rio'],
-  [/\b(via|vias|carretera\w*|asfalta\w*|autopista|puentes?|bache\w*|calzada)\b/, 'desvio'],
+  [/\b(via|vias|carretera\w*|autopista|puentes?|bache\w*|calzada)\b/, 'desvio'],
+  [/\b(alcald\w*|vicealcald\w*|concej\w*|municipi\w*|prefect\w*|gobernador\w*|gobernacion|ordenanza\w*|asamble\w*|ministeri\w*|cabildo)\b/, 'municipio'],
   [/\b(horario\w*|feriado|plazo\w*|calendario|convocatoria|convoque|cronograma|inscripcion\w*|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 20\d\d)\b/, 'calendario'],
 ];
 
 const escenaDeTema = (texto: string): EscenaTinta | null => ESCENA_DE_TEMA.find(([re]) => re.test(plano(texto)))?.[1] ?? null;
+
+const temaSinAccidente = (titulo: string): EscenaTinta | null => {
+  const e = escenaDelDato(titulo);
+  return e && !SOLO_SI_ES_EL_HECHO.includes(e) ? e : null;
+};
 
 /** Dos escenas distintas para contar una nota en el resumen del día: qué pasó y el dato útil. */
 export function escenasParaResumen(input: {
@@ -148,13 +179,49 @@ export function escenasParaResumen(input: {
 }): { hecho: EscenaTinta; dato: EscenaTinta; colorVehiculo: string; volcado: boolean } {
   const hecho = input.archetype
     ? escenaPrincipal(input.archetype, input.textoCompleto)
-    : escenaDeTema(input.title) ?? escenaDelDato(input.title) ?? escenaDeTema(input.textoCompleto) ?? 'lugar';
+    : escenaDeTema(input.title) ?? temaSinAccidente(input.title) ?? (cifraDestacada(input.title) ? 'cifra' : null) ?? 'lugar';
   // "No hubo heridos" no se ilustra con una ambulancia.
   const sinVictimas = /\b(no se (registr|report)\w+|no hubo|sin) (?:\w+ ){0,2}(herid|victima|fallecid|lesionad)/.test(plano(input.dato));
   const respaldo: EscenaTinta = hecho.startsWith('incendio') ? 'bomberos' : 'lugar';
   const propuesta = sinVictimas ? respaldo : escenaDelDato(input.dato) ?? escenaDeTema(input.dato) ?? respaldo;
   const dato = propuesta !== hecho ? propuesta : respaldo !== hecho ? respaldo : 'vecinos';
   return { hecho, dato, colorVehiculo: colorDelVehiculo(input.textoCompleto), volcado: /\bvolc/.test(plano(input.textoCompleto)) };
+}
+
+/** La cifra que vale la pena mostrar en grande. Los años y las fechas no cuentan. */
+export function cifraDestacada(texto: string): string {
+  const limpio = texto
+    .replace(/\b\d{1,2}(?:\s(?:y|o|al)\s\d{1,2})?\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|sept?iembre|octubre|noviembre|diciembre)\b/gi, ' ')
+    .replace(/\b(?:19|20)\d\d\b/g, ' ')
+    .replace(/\b(?:km|kilómetros?)\s?\d+(?:\s(?:y|al|a|o)\s\d+)?/gi, ' ')
+    .replace(/\b(?:ECU|E|artículo|art\.?|avenida|av\.?|calle|zona|línea)\s?\d+\b/gi, ' ');
+  const m = limpio.match(/(\$|USD)?\s?(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,:]\d+)?)\s?(%)?/);
+  if (!m) return '';
+  const cifra = `${m[1] ? '$' : ''}${m[2]}${m[3] ?? ''}`;
+  return cifra.length >= 2 && cifra.length <= 9 ? cifra : '';
+}
+
+/** Estas escenas afirman algo grave: solo salen si la noticia es de eso. */
+const SOLO_SI_ES_EL_HECHO: readonly EscenaTinta[] = ['vehiculo', 'incendio', 'derrumbe', 'cinta', 'robo', 'atropello'];
+
+/** Dibujo para una frase suelta, sin repetir los ya usados en el video. */
+export function escenaParaFrase(frase: string, usadas: readonly EscenaTinta[]): EscenaTinta {
+  const t = plano(frase);
+  const sinVictimas = /\b(no se (registr|report)\w+|no hubo|sin) (?:\w+ ){0,2}(herid|victima|fallecid|lesionad)/.test(t);
+  const deAccidente = usadas[0] === 'vehiculo' || Boolean(usadas[0]?.startsWith('choque'));
+  const delDato = sinVictimas ? null : escenaDelDato(frase);
+  const temas = ESCENA_DE_TEMA.filter(([re]) => re.test(t)).map(([, e]) => e);
+  const candidatas: Array<EscenaTinta | null | false> = [
+    delDato && delDato !== 'vecinos' && (deAccidente || !SOLO_SI_ES_EL_HECHO.includes(delDato)) ? delDato : null,
+    cifraDestacada(frase) && !temas.some((e) => e === 'dinero' || e === 'urna') ? 'cifra' : null,
+    ...temas,
+    /\b(sector|parroquia\w*|barrio|calle|avenida|av|plaza|mercado|canton|provincia|kilometro|km|centro historico|ubicad\w*|sede)\b/.test(t) && 'lugar',
+    /\b(vecin\w*|ciudadan\w*|familias?|personas|usuarios?|poblacion|comunidad|afectad\w*|jovenes|ninos|menores|socios|expertos|participa\w*)\b/.test(t) && 'vecinos',
+    'lugar',
+    'vecinos',
+    'calendario',
+  ];
+  return candidatas.find((e): e is EscenaTinta => Boolean(e) && !usadas.includes(e as EscenaTinta)) ?? usadas[0] ?? 'lugar';
 }
 
 export function elegirEscenaTinta(input: {
@@ -528,6 +595,40 @@ function fondo(l: Lapiz, tipo: FondoTinta, camara = 0, baja = 0, conAguada = tru
 
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** Números trazados a mano, en una caja de 60 por 100. */
+const TRAZOS: Record<string, readonly (readonly P[])[]> = {
+  '0': [[[30, 0], [54, 18], [56, 52], [50, 84], [30, 100], [10, 84], [4, 50], [8, 16], [30, 0]]],
+  '1': [[[12, 22], [34, 0], [34, 100]], [[14, 100], [54, 100]]],
+  '2': [[[6, 24], [16, 4], [40, 0], [54, 20], [46, 46], [6, 100], [56, 100]]],
+  '3': [[[8, 6], [40, 0], [52, 20], [42, 42], [24, 46], [48, 54], [54, 78], [36, 100], [6, 92]]],
+  '4': [[[42, 100], [42, 0], [4, 66], [58, 66]]],
+  '5': [[[52, 0], [14, 0], [10, 42], [38, 38], [54, 62], [44, 92], [22, 100], [6, 90]]],
+  '6': [[[46, 2], [20, 22], [6, 62], [20, 96], [44, 94], [54, 70], [40, 50], [18, 54], [8, 70]]],
+  '7': [[[6, 0], [54, 0], [26, 100]]],
+  '8': [[[30, 46], [10, 28], [22, 2], [44, 6], [48, 28], [30, 46], [8, 68], [16, 96], [42, 98], [54, 74], [30, 46]]],
+  '9': [[[50, 40], [30, 52], [8, 36], [14, 6], [40, 0], [52, 22], [50, 60], [34, 100]]],
+  '%': [[[54, 0], [6, 100]], [[14, 4], [24, 14], [14, 26], [4, 14], [14, 4]], [[46, 74], [56, 86], [46, 98], [36, 86], [46, 74]]],
+  '$': [[[52, 20], [30, 8], [8, 24], [28, 48], [52, 70], [32, 92], [6, 80]], [[30, -8], [30, 108]]],
+  '.': [[[8, 96], [10, 100]]],
+  ',': [[[12, 94], [4, 114]]],
+  ':': [[[10, 34], [12, 38]], [[10, 76], [12, 80]]],
+};
+
+function numeroAMano(l: Lapiz, texto: string, ancho: number, alto: number, avance: number): string {
+  const paso = (c: string) => (/[.,:]/.test(c) ? 30 : 74);
+  const total = [...texto].reduce((a, c) => a + paso(c), 0) - 14;
+  const k = Math.min(ancho / total, alto / 100);
+  let x = (-total * k) / 2;
+  return [...texto]
+    .map((c, i) => {
+      const f = frena(avance * 1.6 - i * 0.14);
+      const g = (TRAZOS[c] ?? []).map((tr) => l.linea(tr.map(([a, b]): P => [x + a * k, (b - 50) * k + (1 - f) * 40]), 15 * Math.max(0.8, Math.min(1.7, k)), TERRACOTA)).join('');
+      x += paso(c) * k;
+      return f > 0 ? `<g opacity="${f.toFixed(2)}">${g}</g>` : '';
+    })
+    .join('');
+}
+
 /** Nubes que pasan detrás de los cerros. */
 function nubes(l: Lapiz, t: number): string {
   const nube = (x: number, y: number, s: number) =>
@@ -565,6 +666,8 @@ export function dibujarEscenaTinta(input: {
   cerca?: boolean;
   /** Segundos que dura: en escenas largas la cámara se acerca a mitad de camino. */
   duracion?: number;
+  /** Número que muestra el cartel de la escena 'cifra'. */
+  cifra?: string;
   /** Altura donde termina el titular: hasta ahí se ve papel limpio. */
   textoHasta?: number;
 }): string {
@@ -874,6 +977,98 @@ export function dibujarEscenaTinta(input: {
         [[300, 40], [640, 54], [830, 34]].map(([x, r], i) => en(x!, 940 + i * 14, roca(l, r!, i * 50))).join('');
       break;
     }
+    case 'computadora':
+      cuerpo =
+        en(540, SUELO + 6, l.forma([[-300, 0], [-350, 42], [350, 42], [300, 0]], '#C9C0AF', { grosor: 8 }) + l.caja(-270, -340, 540, 340, '#38322E', { grosor: 9 }) + l.caja(-240, -312, 480, 284, '#DCE3DC', { grosor: 5 }) +
+          l.caja(-240, -312, 480, 44, TERRACOTA, { grosor: 5 }) + [0, 1, 2, 3].map((i) => { const f = frena(((t * 0.8 + 4 - i * 0.35) % 4) / 0.8); return l.linea([[-206, -228 + i * 48], [-206 + 40 + f * (i % 2 ? 210 : 330), -228 + i * 48]], 13, i === 1 ? OCRE : PIZARRA); }).join('') +
+          en(130 + Math.sin(t * 1.4) * 60, -96 + Math.cos(t * 1.4) * 30, l.forma([[0, 0], [0, 62], [16, 48], [28, 76], [42, 70], [30, 42], [50, 40]], HUESO, { grosor: 6 })));
+      break;
+    case 'cifra':
+      cuerpo =
+        en(540, SUELO - 250 + 30 * (1 - frena(t / 0.5)), l.linea([[-250, 130], [-250, 268]], 14) + l.linea([[250, 130], [250, 268]], 14) + l.caja(-350, -160, 700, 300, HUESO, { grosor: 10 }) + l.caja(-326, -136, 652, 252, '#FBF1DC', { grosor: 4, corrida: 0 }) + (input.cifra ? en(0, -10, numeroAMano(l, input.cifra, 540, 168, t)) : '')) +
+        en(llega(1240, 985, 1.4), SUELO + 18, persona(l, SALVIA, t < 1.4 ? { paso: t * 1.6 } : { brazo: 'alto' }), { escala: 1, espejo: true });
+      break;
+    case 'portada': {
+      const ladrillo = '#C8744E';
+      cuerpo =
+        en(330, SUELO - 10,
+          l.caja(-250, -250, 500, 250, ladrillo, { grosor: 8 }) + [-250, 170].map((x) => l.caja(x, -330, 80, 330, ladrillo, { grosor: 8 })).join('') +
+          [[-120, 0.8], [0, 1.1], [120, 0.8]].map(([x, k]) => en(x!, -250, l.forma([[-62, 0], [-66, -48], [-36, -96], [0, -112], [36, -96], [66, -48], [62, 0]], '#7FB0BC', { suave: true, grosor: 7 }) + l.linea([[0, -112], [0, -146]], 7), { escala: k! })).join('') +
+          l.forma([[-56, 0], [-56, -110], [0, -168], [56, -110], [56, 0]], '#7A5A41', { grosor: 7 }) + [-160, 116].map((x) => l.forma([[x, -70], [x, -150], [x + 22, -178], [x + 44, -150], [x + 44, -70]], '#DCE3DC', { grosor: 5 })).join('') + l.circulo(0, -208, 24, '#DCE3DC', { grosor: 5 })
+        ) +
+        en(800, SUELO - 190, l.caja(-26, -214, 52, 40, '#8A7B6A', { grosor: 6 }) + l.circulo(0, 0, 172, HUESO, { grosor: 11 }) +
+          Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return l.linea([[Math.sin(a) * 132, -Math.cos(a) * 132], [Math.sin(a) * 150, -Math.cos(a) * 150]], i % 3 ? 5 : 10); }).join('') +
+          l.linea([[0, 0], [Math.sin(t * 3.1) * 118, -Math.cos(t * 3.1) * 118]], 11, TERRACOTA) + l.circulo(0, 0, 13, TINTA, { corrida: 0 }));
+      break;
+    }
+    case 'lluvia':
+      cuerpo =
+        [[230, 700, 1.5], [560, 664, 1.9], [880, 706, 1.4]].map(([x, y, k], i) => en(x! + Math.sin(t + i) * 12, y!, l.forma([[-96, 24], [-88, -14], [-44, -22], [-24, -52], [26, -54], [46, -24], [90, -18], [100, 24]], '#8E9AA0', { suave: true, grosor: 5 }), { escala: k! })).join('') +
+        Array.from({ length: 34 }, (_, i) => { const f = (t * (1.1 + azar(i) * 0.5) + azar(i + 7)) % 1; const x = 40 + azar(i + 21) * 1000 - f * 34; const y = 740 + f * 250; return l.linea([[x, y], [x - 9, y + 36]], 6, '#5E8696'); }).join('') +
+        en(500 + Math.min(t, 6) * 22, SUELO + 14, persona(l, OCRE, { paso: t * 1.1 }) + l.linea([[44, -170], [44, -322]], 8) + l.forma([[-84, -308], [-54, -364], [44, -392], [142, -364], [172, -308]], TERRACOTA, { suave: false, grosor: 7 }), { escala: 1.06 });
+      break;
+    case 'cancha': {
+      tipoFondo = 'cerros';
+      const vuelo = entre((t - 0.7) / 0.9);
+      const px = 372 + 420 * frena(vuelo);
+      const py = SUELO - 22 - Math.sin(vuelo * Math.PI * 0.72) * 240;
+      cuerpo =
+        `<rect x="-60" y="900" width="${W + 120}" height="${H}" fill="#7F9A66"/>` + l.linea([[-20, 900], [W + 20, 900]], 7) + l.linea([[-20, 1010], [W + 20, 1010]], 9, HUESO) +
+        en(850, SUELO + 6, l.linea([[-190, 0], [-190, -300], [190, -300], [190, 0]], 15, HUESO) + Array.from({ length: 6 }, (_, i) => l.linea([[-154 + i * 62, -294], [-154 + i * 62, -4]], 3, '#DCE3DC')).join('') + Array.from({ length: 4 }, (_, i) => l.linea([[-184, -236 + i * 64], [184, -236 + i * 64]], 3, '#DCE3DC')).join('')) +
+        en(t < 0.7 ? -60 + 360 * (t / 0.7) : 300, SUELO + 12, persona(l, TERRACOTA, t < 1 ? { paso: t * 2.2 } : { brazo: vuelo >= 1 ? 'alto' : 'abajo' }), { escala: 1.2 }) +
+        en(px, py, l.circulo(0, 0, 31, HUESO) + l.forma([[0, -13], [12, -4], [8, 11], [-8, 11], [-12, -4]], TINTA, { grosor: 0, corrida: 0 }), { giro: t * 380 });
+      break;
+    }
+    case 'musica':
+      cuerpo =
+        [[250, TERRACOTA], [430, SALVIA], [650, OCRE], [830, PIZARRA]].map(([x, c], i) => en(x as number, SUELO + 12 - Math.abs(Math.sin(t * 4 + i)) * 12, persona(l, c as string, i % 2 ? { brazo: 'alto' } : {}), { escala: 1.14 })).join('') +
+        en(540, SUELO + 20, l.linea([[0, 0], [0, -190]], 9) + l.linea([[-34, 0], [34, 0]], 9) + l.circulo(0, -206, 22, '#38322E')) +
+        [0, 1, 2, 3, 4].map((i) => { const f = (t * 0.36 + i / 5) % 1; return en(230 + i * 158 + Math.sin(f * 6 + i) * 24, 760 - f * 140, `<g opacity="${(1 - f ** 3).toFixed(2)}">${l.circulo(0, 0, 17, TINTA, { corrida: 0 }) + l.linea([[15, 0], [15, -68], [46, -56]], 8)}</g>`); }).join('');
+      break;
+    case 'escuela':
+      cuerpo =
+        en(560, SUELO - 14, l.caja(-330, -230, 660, 230, '#E8C98F', { grosor: 8 }) + l.forma([[-110, -230], [-110, -330], [0, -410], [110, -330], [110, -230]], '#E3D3B4', { grosor: 8 }) + l.circulo(0, -308, 34, HUESO) + l.linea([[0, -308], [0, -330]], 6) + l.linea([[0, -308], [16, -300]], 6) +
+          [-270, -170, 116, 216].map((x) => l.caja(x, -170, 62, 72, '#DCE3DC', { grosor: 5 })).join('') + l.caja(-46, -134, 92, 134, '#7A5A41', { grosor: 6 }) + l.linea([[0, -410], [0, -500]], 7) + l.forma([[4, -498], [84 + Math.sin(t * 5) * 7, -486], [4, -452]], OCRE, { grosor: 5 })) +
+        [[-120, TERRACOTA, 1.7], [-280, PIZARRA, 2]].map(([x, c, d]) => en(llega(x as number, (x as number) + 340, d as number), SUELO + 18, persona(l, c as string, t < (d as number) ? { paso: t * 1.8 } : {}), { escala: 0.86 })).join('');
+      break;
+    case 'municipio':
+      cuerpo =
+        en(520, SUELO - 14, l.caja(-340, -260, 680, 260, '#E3D3B4', { grosor: 8 }) + l.caja(-360, -292, 720, 36, HUESO, { grosor: 7 }) + l.caja(-92, -376, 184, 88, HUESO, { grosor: 7 }) + l.circulo(0, -332, 28, '#DCE3DC') + l.linea([[0, -332], [Math.sin(t) * 18, -332 - Math.cos(t) * 18]], 5) +
+          [-292, -196, 134, 230].map((x) => l.caja(x, -220, 58, 78, '#DCE3DC', { grosor: 5 }) + l.linea([[x - 8, -134], [x + 66, -134]], 7)).join('') + [-292, -196, 134, 230].map((x) => l.forma([[x, 0], [x, -76], [x + 29, -106], [x + 58, -76], [x + 58, 0]], '#8A6A4C', { grosor: 5 })).join('') + l.forma([[-56, 0], [-56, -128], [0, -176], [56, -128], [56, 0]], '#7A5A41', { grosor: 7 }) +
+          l.linea([[0, -376], [0, -486]], 7) + [['#E0B23E', 0], ['#3F6E9A', 22], ['#C24530', 34]].map(([c, y]) => l.forma([[4, -482 + (y as number)], [96 + Math.sin(t * 5) * 6, -476 + (y as number)], [96 + Math.sin(t * 5) * 6, -464 + (y as number)], [4, -470 + (y as number)]], c as string, { grosor: 3, corrida: 0 })).join('')) +
+        en(llega(1200, 950, 1.5), SUELO + 18, persona(l, PIZARRA, t < 1.5 ? { paso: t * 1.6 } : {}), { escala: 1.02, espejo: true });
+      break;
+    case 'obra': {
+      const pala = Math.sin(t * 1.5);
+      cuerpo =
+        l.forma([[700, SUELO + 20], [790, 890], [900, 850], [1010, 900], [1120, SUELO + 20]], '#9B7B58', { suave: true, grosor: 7 }) +
+        en(360, SUELO + 12, l.forma([[-190, 0], [-214, -34], [-190, -70], [150, -70], [176, -34], [150, 0]], '#38322E', { grosor: 7 }) + [-140, -60, 20, 100].map((x) => l.circulo(x, -35, 23, '#8A7B6A', { grosor: 5 })).join('') + l.caja(-160, -190, 270, 120, OCRE, { grosor: 8 }) + l.caja(-20, -300, 130, 120, OCRE, { grosor: 8 }) + l.caja(2, -282, 88, 76, '#DCE3DC', { grosor: 5 }) +
+          en(104, -170, l.linea([[0, 0], [130, -190]], 32, TINTA) + l.linea([[0, 0], [130, -190]], 20, OCRE) + en(130, -190, l.linea([[0, 0], [150, 120]], 28, TINTA) + l.linea([[0, 0], [150, 120]], 17, OCRE) + en(150, 120, l.forma([[-26, -10], [34, -16], [58, 46], [6, 66], [-30, 36]], '#8A7B6A', { grosor: 7 }), { giro: pala * 26 }), { giro: pala * 9 }), { giro: pala * 6 })) +
+        en(980, SUELO + 18, persona(l, OCRE, { chaleco: true, brazo: 'alto' }), { escala: 1.04, espejo: true });
+      break;
+    }
+    case 'foco': {
+      const brillo = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2));
+      cuerpo = en(540, 760, Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return l.linea([[Math.sin(a) * 158, -Math.cos(a) * 158], [Math.sin(a) * (178 + brillo * 44), -Math.cos(a) * (178 + brillo * 44)]], 9, OCRE); }).join('') + l.forma([[-52, 118], [-60, 74], [-112, 8], [-94, -84], [0, -126], [94, -84], [112, 8], [60, 74], [52, 118]], '#F3D27A', { suave: true, grosor: 9 }) + l.linea([[-30, 104], [-34, 10], [0, 42], [34, 10], [30, 104]], 7, TERRACOTA) + l.caja(-52, 118, 104, 74, '#8A7B6A', { grosor: 7 }) + [140, 164].map((y) => l.linea([[-48, y], [48, y]], 5)).join(''));
+      break;
+    }
+    case 'navidad':
+      cuerpo =
+        en(540, SUELO + 6, l.caja(-24, -64, 48, 64, '#7A5A41') + [[206, -60, -206], [164, -172, -312], [114, -282, -420]].map(([w, y0, y1]) => l.forma([[-w!, y0!], [0, y1!], [w!, y0!]], '#5F7A52', { grosor: 8 })).join('') +
+          [[-120, -92], [-20, -104], [92, -90], [-70, -204], [54, -214], [-20, -318], [30, -160], [-96, -140]].map(([x, y], i) => l.circulo(x!, y!, 14, Math.floor(t * 3 + i) % 2 ? OCRE : TERRACOTA, { grosor: 4, corrida: 1 })).join('') +
+          en(0, -434, l.forma([[0, -44], [12, -14], [44, -12], [18, 8], [28, 40], [0, 20], [-28, 40], [-18, 8], [-44, -12], [-12, -14]], OCRE, { grosor: 5 }), { escala: 1 + Math.sin(t * 5) * 0.08 })) +
+        [[210, TERRACOTA, 1], [330, SALVIA, 0.74], [860, OCRE, 1.04]].map(([x, c, k], i) => en(x as number, SUELO + 16, persona(l, c as string, { brazo: i === 1 ? 'alto' : 'abajo' }), { escala: k as number })).join('');
+      break;
+    case 'motos':
+      tipoFondo = 'via';
+      cuerpo = en(llega(-320, 520, 1.6), SUELO + 22, en(-66, 0, l.forma([[-40, -128], [-30, -226], [18, -240], [44, -186], [18, -128]], SALVIA, { suave: true, grosor: 6 }) + l.linea([[-8, -128], [30, -100], [18, -46]], 17) + l.circulo(-6, -280, 36, '#7A3524')) + moto(l, giroLlegada(1.6), OCRE), { escala: 1.42 }) +
+        (t > 1.3 ? en(llega(1220, 930, 2.3), SUELO + 16, persona(l, PIZARRA, { chaleco: true, brazo: 'alto', ...(t < 2.3 ? { paso: t * 1.6 } : {}) }), { escala: 1.1, espejo: true }) : '');
+      break;
+    case 'radio':
+      cuerpo =
+        en(540, SUELO + 4, l.caja(-280, -250, 560, 250, '#C8744E', { grosor: 9 }) + l.circulo(-142, -122, 92, '#38322E') + l.circulo(-142, -122, 52 + Math.sin(t * 12) * 5, '#8A7B6A', { grosor: 5 }) + l.caja(-12, -214, 256, 72, HUESO, { grosor: 6 }) + l.linea([[40 + ((t * 26) % 170), -206], [40 + ((t * 26) % 170), -150]], 7, TERRACOTA) + [36, 116, 196].map((x) => l.circulo(x, -72, 26, OCRE, { grosor: 5 })).join('') + l.linea([[210, -250], [300, -420]], 8) + l.circulo(300, -424, 11, TERRACOTA)) +
+        [0, 1, 2].map((i) => { const f = (t * 0.6 + i / 3) % 1; return `<path d="M${840 + f * 60} ${560 + 40 - f * 60}A${60 + f * 90} ${60 + f * 90} 0 0 1 ${840 + f * 60} ${560 + 90 + f * 60}" fill="none" stroke="${TERRACOTA}" stroke-width="8" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('');
+      break;
     case 'lugar':
     default: {
       const cae = frena(t / 0.55);
@@ -970,7 +1165,7 @@ export async function renderDatosTinta(input: { outPath: string; etiqueta: strin
   return true;
 }
 
-const letraDelRotulo = (dato: string) => (dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
+const letraDelRotulo = (dato: string) => (dato.length < 25 ? 104 : dato.length > 118 ? 38 : dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
 
 /** Borde inferior del titular, contando las líneas que ocupa. */
 function finDelRotulo(dato: string): number {
@@ -1085,8 +1280,11 @@ export async function animarEscenaTinta(input: {
   fonts: LoadedFonts;
   outPath: string;
 }): Promise<number> {
-  const { escena, dato, colorVehiculo, volcado, cerca } = input;
-  const duracion = Math.min(9, input.durationSec);
+  const { dato, colorVehiculo, volcado, cerca } = input;
+  const cifra = cifraDestacada(dato);
+  // Un cartel sin número no dice nada.
+  const escena = input.escena === 'cifra' && !cifra ? 'lugar' : input.escena;
+  const duracion = Math.min(12, input.durationSec);
   const cuadros = Math.max(FPS_DIBUJO, Math.ceil(duracion * FPS_DIBUJO));
   const textoHasta = finDelRotulo(dato);
   const rotulo = `${input.outPath}.rotulo.png`;
@@ -1115,7 +1313,7 @@ export async function animarEscenaTinta(input: {
   fin.catch(() => undefined);
   try {
     for (let i = 0; i < cuadros && ff.exitCode === null && !ff.stdin.destroyed; i++) {
-      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t: i / FPS_DIBUJO, colorVehiculo, volcado, cerca, duracion, textoHasta })).render();
+      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t: i / FPS_DIBUJO, colorVehiculo, volcado, cerca, duracion, textoHasta, cifra })).render();
       if (!ff.stdin.write(pixels)) await Promise.race([once(ff.stdin, 'drain').catch(() => undefined), fin]);
     }
     ff.stdin.end();

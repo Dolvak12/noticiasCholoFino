@@ -1,9 +1,8 @@
 import { normalizeForMatch, type ArticleFrontmatter } from '@cholofino/shared';
 import { esHechoDuro } from '../editorial/hechosDuros.js';
-import { animarEscenaTinta, escenasParaResumen, type EscenaTinta } from './escenaTinta.js';
+import { escenasParaResumen } from './escenaTinta.js';
 import { classifyIncidentDiagramArchetype } from './incidentDiagramGenerator.js';
-import type { RemotionSceneInput } from './remotionBridge.js';
-import type { LoadedFonts } from './videoGenerator.js';
+import { titularHablado, type PlanoDibujado } from './reelDibujado.js';
 
 /** Resumen del día: qué notas entran, qué se dice de cada una y con qué dibujo se cuenta. */
 
@@ -42,15 +41,6 @@ export function ordenarPorPeso<T extends NotaResumen>(notas: readonly T[]): T[] 
     (suTema && primeras.some((p) => tema(p) === suTema) ? repetidas : primeras).push(n);
   }
   return [...primeras, ...repetidas];
-}
-
-/** Titular para decir en voz alta: sin "cuál es la ruta alterna" ni "según EMOV", que prometen o estorban.
- *  Nunca se corta a media frase: "la sanción aún no" cambia lo que dijo la nota. */
-export function titularHablado(titulo: string): string {
-  let t = titulo.replace(/\s+/g, ' ').trim();
-  t = t.replace(/:\s*¿?(?:cu[aá]l|qu[eé]|c[oó]mo|d[oó]nde|cu[aá]ndo|qui[eé]n|conozca|conoce|mira|esto|lo que)\b.*$/i, '');
-  t = t.replace(/,\s*seg[uú]n\s+[^,]+$/i, '');
-  return t.replace(/[.,:;]+$/, '');
 }
 
 const raices = (s: string) =>
@@ -103,49 +93,25 @@ export function paraVoz(texto: string): string {
     .trim();
 }
 
-/** Dibuja las dos escenas de una nota: lo que pasó con su titular y el dato útil. */
-export async function escenasDeNota(input: {
-  nota: NotaResumen;
-  numero: number;
-  total: number;
-  duracionTitular: number;
-  duracionDato: number;
-  workDir: string;
-  fonts: LoadedFonts;
-  /** Repetición automática tras una falla: mismo texto, con el dibujo más simple. */
-  sencillo?: boolean;
-}): Promise<RemotionSceneInput[]> {
+/** Los dos planos de una nota: lo que pasó con su titular y el dato útil. */
+export function planosDeNota(input: { nota: NotaResumen; numero: number; total: number; duracionTitular: number; duracionDato: number }): PlanoDibujado[] {
   const { nota, numero } = input;
   const dato = datoUtil(nota);
+  const zona = nota.zone || 'Cuenca';
   const e = escenasParaResumen({
     archetype: classifyIncidentDiagramArchetype(nota.title),
     title: nota.title,
     dato,
     textoCompleto: [nota.title, nota.summary, ...(nota.keyPoints || [])].join('. '),
   });
-  const escena = async (tipo: 'hecho' | 'dato', durationSec: number): Promise<RemotionSceneInput> => {
-    const base = `${input.workDir}/incident_diagram_resumen_${numero}_${tipo}`;
-    const dibujar = (dibujo: EscenaTinta) =>
-      animarEscenaTinta({
-        escena: dibujo,
-        // El lugar ya va en la etiqueta: repetirlo solo alarga el titular.
-        dato: tipo === 'hecho' ? titularHablado(nota.title).replace(new RegExp(` (?:de|en) ${nota.zone || 'Cuenca'}$`), '') : dato,
-        etiqueta: tipo === 'hecho' ? `${numero} DE ${input.total} · ${(nota.zone || 'Cuenca').toUpperCase()}` : 'LO QUE DEBES SABER',
-        colorVehiculo: e.colorVehiculo,
-        volcado: e.volcado,
-        durationSec: durationSec + 0.6,
-        fonts: input.fonts,
-        outPath: `${base}.mp4`,
-      });
-    const videoDurationSec = input.sencillo
-      ? await dibujar('lugar')
-      : await dibujar(tipo === 'hecho' ? e.hecho : e.dato).catch((err: Error) => {
-          console.warn(`[Resumen] Se cambia un dibujo que falló: ${err.message}`);
-          return dibujar('lugar');
-        });
-    return { imagePath: `${base}.jpg`, videoPath: `${base}.mp4`, videoStartSec: 0, videoDurationSec, durationSec };
-  };
-  const salida = [await escena('hecho', dato ? input.duracionTitular : input.duracionTitular + input.duracionDato)];
-  if (dato) salida.push(await escena('dato', input.duracionDato));
-  return salida;
+  return [
+    {
+      escena: e.hecho,
+      // El lugar ya va en la etiqueta: repetirlo solo alarga el titular.
+      texto: titularHablado(nota.title).replace(new RegExp(` (?:de|en) ${zona}$`), ''),
+      etiqueta: `${numero} DE ${input.total} · ${zona.toUpperCase()}`,
+      durationSec: input.duracionTitular + (dato ? 0 : input.duracionDato),
+    },
+    ...(dato ? [{ escena: e.dato, texto: dato, etiqueta: 'LO QUE DEBES SABER', durationSec: input.duracionDato }] : []),
+  ];
 }

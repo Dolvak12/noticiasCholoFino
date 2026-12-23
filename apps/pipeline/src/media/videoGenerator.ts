@@ -14,6 +14,7 @@ import {
 } from './brollLedger.js';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { renderDatosTinta } from './escenaTinta.js';
+import { armarYRevisar, planearReelDibujado } from './reelDibujado.js';
 import { revisarReel } from './revisionReel.js';
 import { fetchPexelsVideoClip, fetchPixabayVideoClip, fetchWikimediaVideoClip } from './pixabayClient.js';
 import { selectCuencaLocalBrollClips } from './cuencaBrollBank.js';
@@ -41,6 +42,7 @@ import {
 import { generateCuencaOsmMap } from './osmMapGenerator.js';
 import {
   buildNewsReelProps,
+  buildProportionalWordTimings,
   mixVoiceAndBedToMp3,
   prepareSceneImageForRemotion,
   renderNewsReelViaRemotion,
@@ -3392,6 +3394,60 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     const lBuf = await sharp(logoPath).resize(240, 240).png().toBuffer();
     logoSmallUri = `data:image/png;base64,${sBuf.toString('base64')}`;
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
+  }
+
+  // Todas las noticias se cuentan con dibujos. La mezcla con tomas de archivo queda disponible con VIDEO_MEZCLAR_TOMAS=true.
+  if (resolveVideoEngine() === 'editorial' && process.env.VIDEO_MEZCLAR_TOMAS !== 'true') {
+    const textoCompleto = [input.title, input.hook, ...input.keyPoints].join('. ');
+    const lugar = esLugarPreciso(input.locationLabel) ? input.locationLabel! : input.zone;
+    const outroDurationSec = Number((outroDuration + 0.4).toFixed(3));
+    const duracionTotal = Number((outroStart + outroDurationSec).toFixed(2));
+    const audioPath = resolve(workDir, 'audio-dibujado.mp3');
+    mixVoiceAndBedToMp3({
+      voicePath: combinedVoiceFile,
+      musicBedPath: ensureMusicBedForTone(input.repoRoot, pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode)),
+      totalDurationSec: duracionTotal,
+      outAudioPath: audioPath,
+      audioConfig: beatPlan.audio,
+    });
+    const pregunta =
+      esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('¿')
+        ? ''
+        : (input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, input.zone)).trim();
+    const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
+    const qaStatus = await armarYRevisar({
+      planos: planearReelDibujado({
+        title: input.title,
+        summary: input.hook,
+        keyPoints: input.keyPoints,
+        lugar,
+        guion: bodyNarration,
+        duracion: outroStart,
+        palabras: bodyWordTimings || undefined,
+      }),
+      textoCompleto,
+      props: {
+        hook: input.title,
+        ...(pregunta ? { closingQuestion: pregunta } : {}),
+        captions: [
+          ...(bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1))),
+          ...buildProportionalWordTimings(outroNarration, outroStart, Math.max(0.8, outroDuration - 0.1)),
+        ],
+        audioPath,
+        badgeLabel: input.badge,
+        sourceLabel: `Cholofino Noticias · ${input.zone}`,
+        isUrgent: Boolean(input.safeIncidentMode),
+        outroStartSec: Number(outroStart.toFixed(2)),
+        ...(existsSync(logoPath) ? { logoPath } : {}),
+      },
+      outroDurationSec,
+      workDir,
+      outMp4Path,
+      fonts,
+    });
+    console.log(`[Video Dibujado] Revisión automática: ${qaStatus === 'repaired' ? 'corregido y aprobado' : 'aprobado'} (${duracionTotal}s)`);
+    rmSync(workDir, { recursive: true, force: true, maxRetries: 6, retryDelay: 80 });
+    return { videoAbsolutePath: outMp4Path, durationSeconds: duracionTotal, voice: usedVoiceLabel, qaStatus, qaNote: 'video dibujado' };
   }
 
   let cleanSlot1: string | undefined;
