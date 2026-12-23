@@ -128,7 +128,8 @@ export async function escenasDeNota(input: {
     const dibujar = (dibujo: EscenaTinta) =>
       animarEscenaTinta({
         escena: dibujo,
-        dato: tipo === 'hecho' ? titularHablado(nota.title) : dato,
+        // El lugar ya va en la etiqueta: repetirlo solo alarga el titular.
+        dato: tipo === 'hecho' ? titularHablado(nota.title).replace(new RegExp(` (?:de|en) ${nota.zone || 'Cuenca'}$`), '') : dato,
         etiqueta: tipo === 'hecho' ? `${numero} DE ${input.total} · ${(nota.zone || 'Cuenca').toUpperCase()}` : 'LO QUE DEBES SABER',
         colorVehiculo: e.colorVehiculo,
         volcado: e.volcado,

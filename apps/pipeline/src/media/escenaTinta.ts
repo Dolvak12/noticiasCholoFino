@@ -1,5 +1,6 @@
-import { execFileSync } from 'node:child_process';
-import { closeSync, openSync, rmSync, writeSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { rmSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
@@ -59,7 +60,8 @@ const W = 1080;
 const H = 1920;
 /** Donde se apoyan las ruedas y los pies: por encima de los subtítulos (y=1025 en adelante). */
 const SUELO = 985;
-const FPS_DIBUJO = 12;
+/** Movimiento a 24 cuadros; el temblor del trazo sigue a 5 por segundo, como en la animación dibujada. */
+const FPS_DIBUJO = 24;
 
 const plano = (s: string) =>
   String(s || '')
@@ -262,6 +264,7 @@ const en = (x: number, y: number, contenido: string, o: { giro?: number; escala?
 
 const entre = (v: number) => Math.max(0, Math.min(1, v));
 const frena = (v: number) => 1 - (1 - entre(v)) ** 3;
+const suaviza = (v: number) => entre(v) ** 2 * (3 - 2 * entre(v));
 const acelera = (v: number) => entre(v) ** 1.6;
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -478,7 +481,7 @@ export type FondoTinta = 'ciudad' | 'via' | 'cerros';
 const aguada = (l: Lapiz) =>
   l.forma([[-40, -40], [W + 40, -40], [W + 40, 262], [860, 288], [640, 266], [420, 292], [190, 270], [-40, 284]], SALVIA, { suave: true, grosor: 0, corrida: 0, fuerza: 2 });
 
-function fondo(l: Lapiz, tipo: FondoTinta, desplaza = 0, baja = 0, conAguada = true): string {
+function fondo(l: Lapiz, tipo: FondoTinta, camara = 0, baja = 0, conAguada = true, vida = ''): string {
   const cerro = (y: number, alto: number, color: string, semilla: number, dx: number) => {
     const pts = Array.from({ length: 9 }, (_, i): P => [-120 + i * 165 + dx, y - alto * (0.35 + 0.65 * azar(semilla + i * 2.7))]);
     return l.forma([[-160, SUELO], ...pts, [W + 160, SUELO]], color, { suave: true, grosor: 5, corrida: 6 });
@@ -491,7 +494,7 @@ function fondo(l: Lapiz, tipo: FondoTinta, desplaza = 0, baja = 0, conAguada = t
             const w = 128 + azar(i + 9) * 34;
             const c = [HUESO, '#E8C98F', '#E3D3B4', '#D9A68A'][i % 4]!;
             return en(
-              x + desplaza * 0.5, 886,
+              x + camara, 886,
               l.caja(-w / 2, -h, w, h, c, { grosor: 5, corrida: 4 }) +
                 l.forma([[-w / 2 - 14, -h], [-w / 2 + 20, -h - 44], [w / 2 - 20, -h - 44], [w / 2 + 14, -h]], TERRACOTA, { grosor: 5, corrida: 4 }) +
                 l.caja(-w / 2 + 20, -h + 26, 26, 34, '#DCE3DC', { grosor: 4, corrida: 1 }) +
@@ -501,21 +504,22 @@ function fondo(l: Lapiz, tipo: FondoTinta, desplaza = 0, baja = 0, conAguada = t
           .join('')
       : tipo === 'via'
         ? [40, 190, 900, 1040]
-            .map((x, i) => en(x + desplaza * 0.5, 890, l.linea([[0, 0], [0, -70]], 9) + l.circulo(0, -104, 44 + azar(i) * 16, SALVIA, { grosor: 5 })))
+            .map((x, i) => en(x + camara, 890, l.linea([[0, 0], [0, -70]], 9) + l.circulo(0, -104, 44 + azar(i) * 16, SALVIA, { grosor: 5 })))
             .join('')
         : '';
   return (
     `<rect width="${W}" height="${H}" fill="${PAPEL}"/>` +
     (conAguada ? aguada(l) : '') +
     `<g transform="translate(0 ${baja})">` +
-    cerro(800, 170, '#C9CDB2', 11, desplaza * 0.15) +
-    cerro(870, 130, SALVIA, 37, desplaza * 0.3) +
+    vida +
+    cerro(800, 170, '#C9CDB2', 11, camara * 0.25) +
+    cerro(870, 130, SALVIA, 37, camara * 0.5) +
     casitas +
     l.forma([[-40, 886], [W + 40, 886], [W + 40, 940], [-40, 940]], '#E3CFA4', { grosor: 6, corrida: 0 }) +
     `<rect y="940" width="${W}" height="${H - 940}" fill="${CALLE}"/>` +
     l.linea([[-20, 940], [W + 20, 940]], 7) +
     Array.from({ length: 7 }, (_, i) => {
-      const x = (((i * 220 + desplaza) % 1540) + 1540) % 1540 - 220;
+      const x = i * 220 - 220;
       return `<rect x="${x.toFixed(1)}" y="1366" width="118" height="15" rx="5" fill="#D9C58F" opacity="0.75"/>`;
     }).join('') +
     '</g>'
@@ -523,6 +527,33 @@ function fondo(l: Lapiz, tipo: FondoTinta, desplaza = 0, baja = 0, conAguada = t
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+
+/** Nubes que pasan detrás de los cerros. */
+function nubes(l: Lapiz, t: number): string {
+  const nube = (x: number, y: number, s: number) =>
+    en(x, y, l.forma([[-96, 14], [-84, -14], [-44, -20], [-24, -46], [22, -48], [44, -22], [86, -18], [98, 14]], HUESO, { suave: true, grosor: 4, corrida: 3 }), { escala: s });
+  return (
+    nube(((180 + t * 16) % 1320) - 100, 668, 0.82) +
+    nube(((880 + t * 10) % 1320) - 100, 640, 0.62)
+  );
+}
+
+/** Pájaros que cruzan aleteando por delante de los cerros. */
+function pajaros(t: number): string {
+  const ave = (x: number, y: number, fase: number) => {
+    const ala = 9 + Math.sin(t * 9 + fase) * 11;
+    return `<path d="M${(x - 26).toFixed(1)} ${(y - ala).toFixed(1)}Q${(x - 11).toFixed(1)} ${(y - ala * 0.7).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Q${(x + 11).toFixed(1)} ${(y - ala * 0.7).toFixed(1)} ${(x + 26).toFixed(1)} ${(y - ala).toFixed(1)}" fill="none" stroke="${TINTA}" stroke-width="5" stroke-linecap="round"/>`;
+  };
+  return [0, 1, 2].map((i) => ave(980 - t * 52 + i * 60, 690 + i * 18 + Math.sin(t * 2 + i) * 8, i * 1.7)).join('');
+}
+
+/** Chispas que suben del fuego. */
+function chispas(l: Lapiz, x: number, y: number, ancho: number, t: number): string {
+  return Array.from({ length: 9 }, (_, i) => {
+    const f = (t * (0.5 + azar(i) * 0.35) + i / 9) % 1;
+    return `<g opacity="${(1 - f * f).toFixed(2)}">${l.circulo(x + (azar(i + 3) - 0.5) * ancho + Math.sin(f * 7 + i) * 22, y - f * 330, 5 + (1 - f) * 5, i % 2 ? '#F0BC4C' : '#D8562B', { grosor: 2, corrida: 0 })}</g>`;
+  }).join('');
+}
 
 /** Un cuadro de la escena en el segundo `t`. */
 export function dibujarEscenaTinta(input: {
@@ -532,6 +563,10 @@ export function dibujarEscenaTinta(input: {
   volcado?: boolean;
   /** Plano cerrado de la misma escena. */
   cerca?: boolean;
+  /** Segundos que dura: en escenas largas la cámara se acerca a mitad de camino. */
+  duracion?: number;
+  /** Altura donde termina el titular: hasta ahí se ve papel limpio. */
+  textoHasta?: number;
 }): string {
   const { t } = input;
   const l = new Lapiz(Math.floor(t * 5) % 3);
@@ -598,14 +633,16 @@ export function dibujarEscenaTinta(input: {
     case 'incendio':
       cuerpo =
         en(560, SUELO - 120, humo(l, t, { cuantos: 8, alto: 330, color: '#7D746B' })) +
-        [[330, 0.8], [470, 1.15], [620, 1.35], [760, 0.95]].map(([x, s], i) => en(x!, SUELO + 6, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('');
+        [[330, 0.8], [470, 1.15], [620, 1.35], [760, 0.95]].map(([x, s], i) => en(x!, SUELO + 6, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('') +
+        chispas(l, 540, SUELO - 60, 520, t);
       break;
     case 'incendio-casa':
       cuerpo =
         en(620, SUELO - 330, humo(l, t, { cuantos: 7, alto: 170, color: '#7D746B' })) +
         en(560, SUELO - 20, casa(l, '#E8C98F', 520, 270)) +
         [[380, 300, 0.72], [560, 318, 0.95], [730, 300, 0.8]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('') +
-        [[402, 0.62], [718, 0.62]].map(([x, s], i) => en(x!, SUELO - 112, llama(l, t, s!, i + 4))).join('');
+        [[402, 0.62], [718, 0.62]].map(([x, s], i) => en(x!, SUELO - 112, llama(l, t, s!, i + 4))).join('') +
+        chispas(l, 560, SUELO - 340, 420, t);
       break;
     case 'incendio-arbol':
       cuerpo =
@@ -615,7 +652,8 @@ export function dibujarEscenaTinta(input: {
           [[190, -60, -190], [150, -160, -290], [104, -262, -392]].map(([w, y0, y1]) => l.forma([[-w!, y0!], [0, y1!], [w!, y0!]], '#5F7A52', { grosor: 7 })).join('') +
           [[-90, -92], [40, -100], [112, -84], [-48, -190], [62, -200], [-10, -290]].map(([x, y], i) => l.circulo(x!, y!, 14, i % 2 ? OCRE : TERRACOTA, { grosor: 4, corrida: 1 })).join('')
         ) +
-        [[450, 40, 0.8], [640, 60, 0.95], [540, 210, 0.75]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.55 + 0.45 * frena(t / 0.6)), i * 2))).join('');
+        [[450, 40, 0.8], [640, 60, 0.95], [540, 210, 0.75]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.55 + 0.45 * frena(t / 0.6)), i * 2))).join('') +
+        chispas(l, 540, SUELO - 260, 240, t);
       break;
     case 'incendio-monte':
       tipoFondo = 'cerros';
@@ -623,17 +661,20 @@ export function dibujarEscenaTinta(input: {
         en(420, 760, humo(l, t, { cuantos: 7, alto: 220, color: '#7D746B' })) +
         en(760, 740, humo(l, t + 1.3, { cuantos: 6, alto: 200, color: '#8E847A' })) +
         [130, 960].map((x) => en(x, 900, l.linea([[0, 0], [0, -80]], 10) + l.circulo(0, -118, 56, '#6C7F5B'))).join('') +
-        [[250, 0.7], [390, 1], [540, 1.2], [690, 1.05], [830, 0.75]].map(([x, s], i) => en(x!, 900, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('');
+        [[250, 0.7], [390, 1], [540, 1.2], [690, 1.05], [830, 0.75]].map(([x, s], i) => en(x!, 900, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('') +
+        chispas(l, 540, 880, 640, t);
       break;
     case 'incendio-auto':
       tipoFondo = 'via';
       cuerpo =
         en(610, SUELO - 260, humo(l, t, { cuantos: 7, alto: 220, color: '#7D746B' })) +
         en(500, SUELO + 18, auto(l, color, 0), { escala: 1.2 }) +
-        [[640, 196, 0.85], [740, 180, 0.7], [540, 300, 0.6]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('');
+        [[640, 196, 0.85], [740, 180, 0.7], [540, 300, 0.6]].map(([x, y, s], i) => en(x!, SUELO - y!, llama(l, t, s! * (0.6 + 0.4 * frena(t / 0.6)), i * 2))).join('') +
+        chispas(l, 640, SUELO - 260, 240, t);
       break;
     case 'derrumbe': {
       tipoFondo = 'cerros';
+      sacude = t > 0.5 && t < 1.5 ? 0.55 * (1.5 - t) : 0;
       const cae = (i: number) => entre((t - 0.15 - i * 0.14) / 0.75);
       cuerpo =
         l.forma([[-60, SUELO + 20], [-60, 520], [120, 540], [250, 640], [360, 800], [520, SUELO + 20]], '#9B7B58', { suave: false, grosor: 7 }) +
@@ -845,7 +886,16 @@ export function dibujarEscenaTinta(input: {
 
   const sx = sacude > 0 ? (azar(t * 97) - 0.5) * 34 * sacude : 0;
   const sy = sacude > 0 ? (azar(t * 53) - 0.5) * 26 * sacude : 0;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g transform="translate(${(sx + W / 2).toFixed(1)} ${(sy + SUELO).toFixed(1)}) scale(${((input.cerca ? 1.3 : 1) + Math.min(t, 6) * 0.012).toFixed(4)}) translate(${-W / 2} ${-SUELO})">${fondo(new Lapiz(0), tipoFondo, 0, 0, false)}${cuerpo}</g>${aguada(new Lapiz(0))}</svg>`;
+  // El papel de arriba se funde sobre la escena: ni llamas ni humo tapan el titular.
+  // Cámara: avance suave y, si la escena es larga y el titular deja sitio, un acercamiento a la mitad.
+  const mitad = input.duracion && input.duracion > 4 ? input.duracion * 0.52 : Infinity;
+  const zoom = (input.cerca ? 1.24 : 1) + Math.min(t, 8) * 0.012 + ((input.textoHasta ?? 0) > 490 ? 0 : 0.09) * suaviza((t - mitad) / 0.7);
+  const camara = 26 - Math.min(t, 8) * 9;
+  const alto = input.textoHasta ? input.textoHasta + 30 - 240 : 0;
+  const papel = alto
+    ? `<defs><linearGradient id="papel" x1="0" y1="0" x2="0" y2="1"><stop offset="${((alto - 34) / alto).toFixed(3)}" stop-color="${PAPEL}"/><stop offset="1" stop-color="${PAPEL}" stop-opacity="0"/></linearGradient></defs><rect y="240" width="${W}" height="${alto}" fill="url(#papel)"/>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g transform="translate(${(sx + W / 2).toFixed(1)} ${(sy + SUELO).toFixed(1)}) scale(${zoom.toFixed(4)}) translate(${-W / 2} ${-SUELO})">${fondo(new Lapiz(0), tipoFondo, camara, 0, false, nubes(l, t))}${pajaros(t)}${cuerpo}</g>${papel}${aguada(new Lapiz(0))}</svg>`;
 }
 
 /** Portada horizontal sin letras: la escena del suceso o, si no es suceso, el paisaje. */
@@ -920,9 +970,16 @@ export async function renderDatosTinta(input: { outPath: string; etiqueta: strin
   return true;
 }
 
+const letraDelRotulo = (dato: string) => (dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
+
+/** Borde inferior del titular, contando las líneas que ocupa. */
+function finDelRotulo(dato: string): number {
+  const size = letraDelRotulo(dato);
+  return 350 + Math.ceil((dato.length * size * 0.46) / 900) * size * 1.14;
+}
+
 async function rotuloPng(dato: string, etiqueta: string, fonts: LoadedFonts): Promise<Buffer> {
-  const largo = dato.length;
-  const size = largo > 96 ? 42 : largo > 70 ? 48 : largo > 44 ? 56 : 66;
+  const size = letraDelRotulo(dato);
   const familia = fonts.serifBold ? 'Playfair Display' : 'Outfit';
   const svg = await satori(
     {
@@ -1003,7 +1060,7 @@ function preparar(input: OpcionesEscena) {
 /** Imagen fija de la escena (la usan los motores sin video y la revisión visual). */
 export async function renderEscenaTintaFija(input: OpcionesEscena): Promise<string> {
   const { escena, dato, colorVehiculo, volcado, cerca } = preparar(input);
-  const base = new Resvg(dibujarEscenaTinta({ escena, t: 2.6, colorVehiculo, volcado, cerca })).render().asPng();
+  const base = new Resvg(dibujarEscenaTinta({ escena, t: 2.6, colorVehiculo, volcado, cerca, textoHasta: finDelRotulo(dato) })).render().asPng();
   await sharp(base)
     .composite([{ input: await rotuloPng(dato, input.etiqueta, input.fonts), left: 0, top: 296 }])
     .jpeg({ quality: 90 })
@@ -1029,32 +1086,42 @@ export async function animarEscenaTinta(input: {
   outPath: string;
 }): Promise<number> {
   const { escena, dato, colorVehiculo, volcado, cerca } = input;
-  const cuadros = Math.max(FPS_DIBUJO, Math.ceil(Math.min(9, input.durationSec) * FPS_DIBUJO));
+  const duracion = Math.min(9, input.durationSec);
+  const cuadros = Math.max(FPS_DIBUJO, Math.ceil(duracion * FPS_DIBUJO));
+  const textoHasta = finDelRotulo(dato);
   const rotulo = `${input.outPath}.rotulo.png`;
-  const crudo = `${input.outPath}.rgba`;
   await sharp(await rotuloPng(dato, input.etiqueta, input.fonts)).toFile(rotulo);
+  // Cada cuadro pasa directo al video, sin acumularse en disco ni en memoria: el servidor puede tardar, pero no pierde calidad.
+  const ff = spawn(
+    'ffmpeg',
+    [
+      '-y', '-loglevel', 'error',
+      '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS_DIBUJO), '-i', 'pipe:0',
+      '-loop', '1', '-framerate', String(FPS_DIBUJO), '-t', (cuadros / FPS_DIBUJO).toFixed(3), '-i', rotulo,
+      // El rótulo entra deslizándose y aparece en un cuarto de segundo.
+      '-filter_complex',
+      `[1:v]format=rgba,fade=t=in:st=0.05:d=0.25:alpha=1[r];[0:v][r]overlay=x='-70*pow(1-min(1,t/0.35),3)':y=296:shortest=1,format=yuv420p[v]`,
+      '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-an', input.outPath,
+    ],
+    { stdio: ['pipe', 'ignore', 'pipe'] }
+  );
+  let error = '';
+  ff.stderr.on('data', (d: Buffer) => (error += d.toString()));
+  ff.stdin.on('error', () => undefined);
+  const fin = new Promise<number | null>((listo, falla) => {
+    ff.on('error', falla);
+    ff.on('close', listo);
+  });
+  fin.catch(() => undefined);
   try {
-    const fd = openSync(crudo, 'w');
-    try {
-      for (let i = 0; i < cuadros; i++) {
-        writeSync(fd, new Resvg(dibujarEscenaTinta({ escena, t: i / FPS_DIBUJO, colorVehiculo, volcado, cerca })).render().pixels);
-      }
-    } finally {
-      closeSync(fd);
+    for (let i = 0; i < cuadros && ff.exitCode === null && !ff.stdin.destroyed; i++) {
+      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t: i / FPS_DIBUJO, colorVehiculo, volcado, cerca, duracion, textoHasta })).render();
+      if (!ff.stdin.write(pixels)) await Promise.race([once(ff.stdin, 'drain').catch(() => undefined), fin]);
     }
-    execFileSync(
-      'ffmpeg',
-      [
-        '-y', '-loglevel', 'error',
-        '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS_DIBUJO), '-i', crudo,
-        '-i', rotulo,
-        '-filter_complex', '[0:v][1:v]overlay=0:296,format=yuv420p[v]',
-        '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-an', input.outPath,
-      ],
-      { stdio: 'pipe', timeout: 120_000 }
-    );
+    ff.stdin.end();
+    if ((await fin) !== 0) throw new Error(`No se pudo animar el dibujo: ${error.slice(-300)}`);
   } finally {
-    rmSync(crudo, { force: true });
+    ff.kill();
     rmSync(rotulo, { force: true });
   }
   return cuadros / FPS_DIBUJO;
