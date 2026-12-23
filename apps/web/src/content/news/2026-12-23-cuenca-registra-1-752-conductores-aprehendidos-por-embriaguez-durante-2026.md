@@ -36,7 +36,7 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: /images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: El Mercurio"
-videoPublished: true
+nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp4
 audioUrl: /audio/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp3
 tags:
   - cuenca
@@ -45,6 +45,7 @@ tags:
   - alcohol
 featured: true
 readingMinutes: 2
+videoPublished: true
 ---
 
 La Empresa Pública Municipal de Movilidad, Tránsito y Transporte de Cuenca (EMOV EP) informó que 1.752 personas han sido aprehendidas por conducir en estado de embriaguez en lo que va de 2026. Esta cifra, con corte al 22 de diciembre, muestra una tendencia estable frente a los 1.854 casos registrados durante todo el año 2025.
