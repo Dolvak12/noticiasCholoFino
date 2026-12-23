@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca/",
-    "mode": "photo",
-    "title": "Tradiciones del Ecuador se exhiben en nacimiento navideño en Cuenca",
-    "caption": "🎄 Las tradiciones de distintas regiones del Ecuador cobran vida en un pesebre montado en una vivienda de Cuenca.\n\n📍 La obra colectiva incluye escenas de pueblos cañaris, saraguros, el Chota, Esmeraldas y el Corpus Christi cuencano.\n\n🏛️ El espacio permanece abierto a los visitantes en las calles Rafael María Arizaga y Padre Aguirre.\n\n¿Qué tradiciones navideñas mantienes vigentes en tu familia?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "navidad",
-      "tradiciones",
-      "cultura"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 10,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca-story.jpg",
-    "id": "2026-12-19-tradiciones-del-ecuador-se-exhiben-en-nacimiento-navideno-en-cuenca",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-19T20:18:50.000Z",
-    "updatedAt": "2026-12-20T11:05:57.631Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el",
     "articleUrl": "https://cholofino.com/noticias/2026-12-19-53-centros-de-acopio-habilitados-en-ecuador-para-apoyar-a-damnificados-por-el/",
     "mode": "photo",
@@ -1750,5 +1722,31 @@
     "attempts": 0,
     "createdAt": "2026-12-23T18:35:53.895Z",
     "updatedAt": "2026-12-23T18:35:53.895Z"
+  },
+  {
+    "slug": "2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031/",
+    "mode": "photo",
+    "title": "EMAC EP: Ampliación de Pichacay avanza para garantizar recolección hasta 2031",
+    "caption": "🚧 La basura de Cuenca tiene nuevo destino. La EMAC EP confirmó que la ampliación de Pichacay avanza según lo planeado. 📅 La obra de 12,6 hectáreas estará lista en agosto de 2027. Esto asegura espacio para 1,3 millones de toneladas antes de que la fase norte se llene. ¿Sabías que la expansión permitirá gestionar los residuos hasta 2031? ¿Confías en la planificación de la EMAC para el aseo de la ciudad?",
+    "tags": [
+      "cuenca",
+      "emac ep",
+      "pichacay",
+      "saneamiento"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca (YouTube)",
+    "priorityScore": 16,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031-story.jpg",
+    "id": "2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-23T19:20:39.500Z",
+    "updatedAt": "2026-12-23T19:20:39.500Z"
   }
 ]
