@@ -6,7 +6,6 @@ import type { ArticleFrontmatter } from '@cholofino/shared';
 import {
   isGenericDigestFillerTitle,
   isTextPlateArticle,
-  pickDistinctCuencaBankPhoto,
   selectTopDigestArticles,
 } from '../generateDigestVideo.js';
 import { buildEditorialPrompt } from '../media/aiEditorialImageGenerator.js';
@@ -129,16 +128,7 @@ describe('PR #84: Nuevo logo, Cuenca en 60s con B-roll y bloqueo de placas azule
     );
   });
 
-  it('selecciona fotos distintas de cuenca-bank y mejora prompts IA para solidaridad y resúmenes', () => {
-    const webPublicDir = resolve(REPO_ROOT, 'apps/web/public');
-    const used = new Set<string>();
-    const p1 = pickDistinctCuencaBankPhoto(webPublicDir, 'nota-a', used);
-    assert.ok(p1);
-    used.add(p1);
-    const p2 = pickDistinctCuencaBankPhoto(webPublicDir, 'nota-a', used);
-    assert.ok(p2);
-    assert.notEqual(p1, p2);
-
+  it('mejora prompts IA para solidaridad y resúmenes', () => {
     const promptSolidarity = buildEditorialPrompt({
       title: 'Acción Social Municipal recepta donaciones para damnificados por el fenómeno El Niño',
       category: 'actualidad',
@@ -165,12 +155,5 @@ describe('PR #84: Nuevo logo, Cuenca en 60s con B-roll y bloqueo de placas azule
     );
     assert.ok(villancicosRaw.includes('/images/cuenca-bank/parque-calderon-cuenca.jpg'));
     assert.equal(villancicosRaw.includes('Placa editorial Cholofino'), false);
-
-    const digestSrc = readFileSync(
-      resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'),
-      'utf-8'
-    );
-    assert.ok(digestSrc.includes('`cuenca-broll:${hit.id}`'));
-    assert.ok(digestSrc.includes('hit.dedupKey'));
   });
 });

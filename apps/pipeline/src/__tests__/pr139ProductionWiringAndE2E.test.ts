@@ -33,7 +33,8 @@ describe('PR #139 — Cableado real en producción, SHA-256 B-roll y prueba E2E 
       resolve(REPO_ROOT, 'apps/pipeline/src/generateDigestVideo.ts'),
       'utf-8'
     );
-    assert.ok(digestSrc.includes('disallowSyntheticForEvidence:'));
+    // El resumen se cuenta con dibujos: no toma clips, así que ninguna escena generada puede pasar por real.
+    assert.equal(digestSrc.includes('selectCuencaLocalBrollClips'), false);
   });
 
   it('prueba E2E simulada P0/P1 encadena priorización → elegibilidad Reel → QA editorial', () => {

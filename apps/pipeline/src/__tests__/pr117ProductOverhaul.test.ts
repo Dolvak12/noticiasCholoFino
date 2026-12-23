@@ -13,7 +13,7 @@ import {
   buildExpressDigestDescription,
   buildExpressDigestHeadline,
   buildExpressDigestScript,
-  compactDigestLine,
+  buildDigestOutro,
 } from '../generateDigestVideo.js';
 import {
   resolveContextualDenunciaPrompt,
@@ -103,18 +103,12 @@ test('PR #117 · Digest Express ~30s reduce duración verbal, personaliza titula
     },
   ];
 
-  const segments = buildExpressDigestScript(top3, '2026-12-17');
-  assert.equal(segments.length, 4);
-  const totalWords = segments.join(' ').split(/\s+/).filter(Boolean).length;
+  const segments = buildExpressDigestScript(top3);
+  assert.equal(segments.length, 3);
+  const cierre = buildDigestOutro(top3);
+  const totalWords = [...segments.flatMap((x) => [x.titular, x.dato]), cierre.voz].join(' ').split(/\s+/).filter(Boolean).length;
   assert.ok(totalWords <= 90, `El guion express debe tener <=90 palabras (actual=${totalWords})`);
-  assert.equal(/Cuenca en sesenta segundos/i.test(segments[0]!), false);
-  assert.match(segments[3]!, /¿Cuál te afecta más hoy\?/);
-
-  const lineClip = compactDigestLine({
-    title: 'Operativo de control y movilidad en la avenida Ordóñez Lasso de Cuenca para el',
-    summary: 'Detalle adicional.',
-  });
-  assert.equal(/\s(?:el|para|de)\.$/.test(lineClip), false);
+  assert.match(cierre.voz, /¿Cuál te afecta más hoy\?/);
 
   const headline = buildExpressDigestHeadline(top3);
   assert.equal(/Las 3 noticias clave/i.test(headline), false);

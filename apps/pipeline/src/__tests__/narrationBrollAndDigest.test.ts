@@ -5,7 +5,6 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { buildExtractiveReelNarration, sanitizeReelOpening } from '../ai/paraphraser.js';
 import { analyzeOutboxHealth } from '../checkHealth.js';
-import { pickDigestIntroPhrase } from '../generateDigestVideo.js';
 import { isOffTopicStockCandidate } from '../media/pixabayClient.js';
 import type { OutboxReceipt } from '../publish/outbox.js';
 
@@ -76,21 +75,10 @@ describe('PR #52 · Variedad narrativa en Reels, filtro B-roll, digest moderno y
     );
   });
 
-  it('pickDigestIntroPhrase rota aperturas por fecha y generateDigestVideo usa marca propia cholofino.com', () => {
-    const phrases = new Set([
-      pickDigestIntroPhrase('2026-12-10'),
-      pickDigestIntroPhrase('2026-12-11'),
-      pickDigestIntroPhrase('2026-12-12'),
-      pickDigestIntroPhrase('2026-12-13'),
-      pickDigestIntroPhrase('2026-12-14'),
-    ]);
-    assert.ok(phrases.size >= 3, `Se esperaban al menos 3 intros distintas, salieron ${phrases.size}`);
-    assert.equal(pickDigestIntroPhrase('2026-12-12'), pickDigestIntroPhrase('2026-12-12'));
-
+  it('generateDigestVideo usa marca propia cholofino.com y reintentos de red', () => {
     const digestSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/generateDigestVideo.ts'), 'utf-8');
     assert.ok(!digestSrc.includes('Fuente: ${art.sourceName}'));
-    assert.ok(digestSrc.includes('Cholofino.com'));
-    assert.ok(digestSrc.includes('LEE TODO EN CHOLOFINO.COM'));
+    assert.ok(digestSrc.includes('Lee todo en cholofino.com'));
     assert.ok(digestSrc.includes('fetchWithRetry'));
   });
 

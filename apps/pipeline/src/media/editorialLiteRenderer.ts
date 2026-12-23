@@ -2062,20 +2062,22 @@ export async function renderNewsReelEditorialLite(input: {
   filterChains.push(`[${currentLabel}][${chromeIdx}:v]overlay=0:0:eof_action=repeat[v_chrome]`);
   currentLabel = 'v_chrome';
 
-  const hookIdx = nextInputIdx++;
-  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookHeroFile);
-  filterChains.push(
-    `[${currentLabel}][${hookIdx}:v]overlay=x=58:y=256:eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'[v_hook]`
-  );
-  currentLabel = 'v_hook';
-
-  if (hookSubFile) {
-    const hookSubIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookSubFile);
+  if (!props.sinGancho) {
+    const hookIdx = nextInputIdx++;
+    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookHeroFile);
     filterChains.push(
-      `[${currentLabel}][${hookSubIdx}:v]overlay=x='if(lt(t-0.18\\,0.24)\\,58-110*(1-(t-0.18)/0.24)*(1-(t-0.18)/0.24)\\,58)':y=636:eof_action=repeat:enable='between(t\\,0.18\\,${hookEndSec.toFixed(3)})'[v_hook_sub]`
+      `[${currentLabel}][${hookIdx}:v]overlay=x=58:y=256:eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'[v_hook]`
     );
-    currentLabel = 'v_hook_sub';
+    currentLabel = 'v_hook';
+
+    if (hookSubFile) {
+      const hookSubIdx = nextInputIdx++;
+      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookSubFile);
+      filterChains.push(
+        `[${currentLabel}][${hookSubIdx}:v]overlay=x='if(lt(t-0.18\\,0.24)\\,58-110*(1-(t-0.18)/0.24)*(1-(t-0.18)/0.24)\\,58)':y=636:eof_action=repeat:enable='between(t\\,0.18\\,${hookEndSec.toFixed(3)})'[v_hook_sub]`
+      );
+      currentLabel = 'v_hook_sub';
+    }
   }
 
   const accentTimesSec: number[] = [];
@@ -2220,6 +2222,40 @@ export async function renderNewsReelEditorialLite(input: {
       `[${currentLabel}][${socIdx}:v]overlay=x='if(lt(t-${st3Str}\\,0.60)\\,100+1040*(1-(t-${st3Str})/0.60)*(1-(t-${st3Str})/0.60)\\,100)':y=${yLogo + 434}:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_osoc]`
     );
     currentLabel = 'v_osoc';
+
+    if (props.notaCierre?.trim()) {
+      const notaFile = 'ed_outro_nota.png';
+      await renderOutfitSvgToPng(
+        {
+          type: 'div',
+          props: {
+            style: {
+              width: '880px',
+              height: '60px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: 'Outfit',
+              fontSize: '30px',
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              color: '#F6ECD6',
+            },
+            children: cleanEditorialText(props.notaCierre).slice(0, 52),
+          },
+        },
+        resolve(workDir, notaFile),
+        fonts,
+        880,
+        60
+      );
+      const notaIdx = nextInputIdx++;
+      ffmpegInputs.push('-i', notaFile);
+      filterChains.push(
+        `[${currentLabel}][${notaIdx}:v]overlay=100:1300:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_onota]`
+      );
+      currentLabel = 'v_onota';
+    }
   }
 
   const capIdx = nextInputIdx++;

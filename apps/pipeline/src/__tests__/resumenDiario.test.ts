@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, it } from 'node:test';
+import type { ArticleFrontmatter } from '@cholofino/shared';
+import { esHechoDuro } from '../editorial/hechosDuros.js';
+import { buildDigestOutro, buildExpressDigestScript, selectTopDigestArticles } from '../generateDigestVideo.js';
+import { escenasParaResumen } from '../media/escenaTinta.js';
+import { classifyIncidentDiagramArchetype } from '../media/incidentDiagramGenerator.js';
+import { datoUtil, paraVoz, titularHablado } from '../media/resumenDiario.js';
+
+const nota = (hora: string, title: string, summary: string, keyPoints: string[] = [], zone = 'Cuenca') =>
+  ({ slug: `2026-12-22-${title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').slice(0, 50)}`, title, summary, keyPoints, zone, publishedAt: `2026-12-22T${hora}:00.000Z` }) as unknown as ArticleFrontmatter;
+
+const via = nota('22:18', 'Dos deslizamientos mantienen cerrada la vía Cuenca-Molleturo: cuál es la ruta alterna', 'El paso está cerrado en los kilómetros 97 y 103.', [
+  'Los dos deslizamientos ocurrieron en los kilómetros 97 y 103.',
+  'La ruta alterna recomendada es Cuenca-Cañar-Zhud-Cochancay.',
+], 'Azuay');
+const cenas = nota('19:05', 'Cuenca: excesos en cenas navideñas disparan las consultas por problemas digestivos', 'Especialistas recomiendan moderación.');
+const consulta = nota('18:06', 'Santa Isabel tendrá consulta popular para prohibir la minería metálica en 2027', 'El proceso busca frenar la minería.', [], 'Azuay');
+const derrumbes = nota('15:22', 'Vías de Azuay operan con paso parcial tras derrumbes preliminares por lluvias', 'Hay deslizamientos en las carreteras.', [], 'Azuay');
+const incendio = nota('15:29', 'Incendio destruyó tres talleres y una vivienda en el sector Mollobamba de Cuenca', 'Un incendio consumió tres talleres. No se registraron personas heridas ni fallecidas tras la emergencia.');
+
+describe('Resumen diario con el motor nuevo', () => {
+  it('escoge por importancia: entra el incendio y queda fuera la nota de cenas, sin repetir derrumbes', () => {
+    const elegidas = selectTopDigestArticles([via, cenas, consulta, derrumbes, incendio], '2026-12-22');
+    assert.deepEqual(elegidas.map((a) => a.slug), [incendio.slug, via.slug, consulta.slug]);
+  });
+
+  it('los plurales también son hechos duros', () => {
+    assert.equal(esHechoDuro('Dos deslizamientos mantienen cerrada la vía Cuenca-Molleturo'), true);
+    assert.equal(esHechoDuro('Vías de Azuay con paso parcial tras derrumbes por lluvias'), true);
+  });
+
+  it('da la ruta alterna en vez de anunciarla, y nunca corta una frase', () => {
+    const [v] = buildExpressDigestScript([via]);
+    assert.equal(v!.titular, 'Dos deslizamientos mantienen cerrada la vía Cuenca-Molleturo.');
+    assert.equal(v!.dato, 'La ruta alterna recomendada es Cuenca, Cañar, Zhud y Cochancay.');
+    assert.equal(
+      titularHablado('Gobernador del Azuay señala que sanción contra el alcalde Cristian Zamora aún no está cumplida'),
+      'Gobernador del Azuay señala que sanción contra el alcalde Cristian Zamora aún no está cumplida'
+    );
+    const largo = `Una frase ${'muy larga '.repeat(20)}que no cabe`;
+    assert.equal(datoUtil({ title: 'Titular cualquiera de la nota', summary: largo }), '');
+    assert.equal(paraVoz('Vía Cuenca-Girón-Pasaje cerrada'), 'Vía Cuenca-Girón-Pasaje cerrada');
+  });
+
+  it('dibuja lo que dice la nota y nada más', () => {
+    const e = (title: string, dato = '') =>
+      escenasParaResumen({ archetype: classifyIncidentDiagramArchetype(title), title, dato, textoCompleto: `${title}. ${dato}` });
+    assert.deepEqual([e(incendio.title, datoUtil(incendio)).hecho, e(incendio.title, datoUtil(incendio)).dato], ['incendio-casa', 'bomberos']);
+    assert.deepEqual([e(via.title, datoUtil(via)).hecho, e(via.title, datoUtil(via)).dato], ['derrumbe', 'desvio']);
+    assert.equal(e(consulta.title).hecho, 'urna');
+    assert.equal(e('Mayancela: Bomberos rescatan perrita y cachorro atrapados en drenaje').hecho, 'bomberos');
+    assert.equal(e('Cuenca: Cierre vial en la calle Bolívar por el Pase del Niño de San Alfonso').hecho, 'desvio');
+    assert.equal(e('Vía Cuenca-Girón-Pasaje: amplían plazo para presentar ofertas').hecho, 'desvio');
+  });
+
+  it('con muertes no pregunta cuál afecta más', () => {
+    assert.equal(buildDigestOutro([nota('10:00', 'Hallan sin vida a un hombre en Cuenca', 'La Policía investiga.')]).pregunta, '');
+    assert.match(buildDigestOutro([via]).voz, /¿Cuál te afecta más hoy\?/);
+  });
+
+  it('ningún programa que publica usa el armador viejo por su cuenta', () => {
+    const src = resolve(import.meta.dirname, '..');
+    for (const f of readdirSync(src).filter((x) => x.endsWith('.ts'))) {
+      assert.doesNotMatch(readFileSync(resolve(src, f), 'utf-8'), /composeDynamicBeatsMp4|composeBroadcastMp4/, f);
+    }
+  });
+});
