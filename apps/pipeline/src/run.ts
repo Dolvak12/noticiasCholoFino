@@ -945,13 +945,13 @@ async function main() {
       // 5. Gate previo de viabilidad de despacho video + Ojos visuales + tarjetas Web/Móvil/FB
       const fbMaxRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
       const fbMaxDaily =
-        fbMaxRaw === '0' ? 0 : Math.max(1, Number.parseInt(fbMaxRaw || '5', 10) || 5);
+        fbMaxRaw === '0' ? 0 : Math.max(1, Number.parseInt(fbMaxRaw || '8', 10) || 8);
       const fbOvfRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
       const fbBreakingOverflowMax =
         fbOvfRaw === '0' ? 0 : Math.max(0, Number.parseInt(fbOvfRaw || '4', 10) || 4);
       const minFbGapMinutes = Math.max(
         15,
-        Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '90', 10) || 90
+        Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '120', 10) || 120
       );
       const breakingMinGapMinutes = Math.max(
         10,

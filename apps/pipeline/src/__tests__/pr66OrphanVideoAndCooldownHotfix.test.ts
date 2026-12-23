@@ -141,19 +141,21 @@ describe('PR #66 — Ignorar videos huérfanos en should_run_video_cycle y aplic
     );
   });
 
-  it('worker-loop.sh migra en caliente valores legados de docker-compose (120/45 -> 90/30/5)', () => {
+  it('worker-loop.sh fija defaults 8/día y 120m regular sin pisar overrides', () => {
     const loopSrc = readFileSync(resolve(REPO_ROOT, 'scripts/worker-loop.sh'), 'utf-8');
-    assert.ok(loopSrc.includes('"${FB_MIN_POST_GAP_MINUTES:-}" = "120"'));
-    assert.ok(loopSrc.includes('export FB_MIN_POST_GAP_MINUTES="90"'));
+    assert.ok(loopSrc.includes('export FB_MAX_DAILY_POSTS="8"'));
+    assert.ok(loopSrc.includes('export FB_MIN_POST_GAP_MINUTES="120"'));
+    assert.ok(!loopSrc.includes('export FB_MIN_POST_GAP_MINUTES="90"'));
     assert.ok(loopSrc.includes('"${FB_BREAKING_MIN_GAP_MINUTES:-}" = "45"'));
     assert.ok(loopSrc.includes('export FB_BREAKING_MIN_GAP_MINUTES="30"'));
     assert.ok(loopSrc.includes('export FB_VIOLENCE_MIN_GAP_MINUTES="5"'));
   });
 
-  it('docker-compose.worker.yml fija los valores por defecto actualizados 2400, 90, 30 y 5', () => {
+  it('docker-compose.worker.yml fija los valores por defecto actualizados 2400, 8, 120, 30 y 5', () => {
     const composeSrc = readFileSync(resolve(REPO_ROOT, 'docker-compose.worker.yml'), 'utf-8');
     assert.ok(composeSrc.includes('PIPELINE_INTERVAL_SECONDS: "${PIPELINE_INTERVAL_SECONDS:-2400}"'));
-    assert.ok(composeSrc.includes('FB_MIN_POST_GAP_MINUTES: "${FB_MIN_POST_GAP_MINUTES:-90}"'));
+    assert.ok(composeSrc.includes('FB_MAX_DAILY_POSTS: "${FB_MAX_DAILY_POSTS:-8}"'));
+    assert.ok(composeSrc.includes('FB_MIN_POST_GAP_MINUTES: "${FB_MIN_POST_GAP_MINUTES:-120}"'));
     assert.ok(composeSrc.includes('FB_BREAKING_MIN_GAP_MINUTES: "${FB_BREAKING_MIN_GAP_MINUTES:-30}"'));
     assert.ok(composeSrc.includes('FB_VIOLENCE_MIN_GAP_MINUTES: "${FB_VIOLENCE_MIN_GAP_MINUTES:-5}"'));
   });

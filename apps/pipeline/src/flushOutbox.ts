@@ -127,13 +127,13 @@ async function main() {
   const force = process.argv.includes('--force') || process.env.npm_config_force === 'true';
   const minFbGapMinutes = Math.max(
     15,
-    Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '90', 10) || 90
+    Number.parseInt(process.env.FB_MIN_POST_GAP_MINUTES || '120', 10) || 120
   );
   const fbMaxDailyRaw = process.env.FB_MAX_DAILY_POSTS?.trim();
   const fbMaxDaily =
     fbMaxDailyRaw === '0'
       ? 0
-      : Math.max(1, Number.parseInt(fbMaxDailyRaw || '5', 10) || 5);
+      : Math.max(1, Number.parseInt(fbMaxDailyRaw || '8', 10) || 8);
   const fbOverflowRaw = process.env.FB_BREAKING_OVERFLOW_MAX?.trim();
   const fbBreakingOverflowMax =
     fbOverflowRaw === '0'
