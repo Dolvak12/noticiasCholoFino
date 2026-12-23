@@ -31,6 +31,8 @@ factBox:
 citizenImpact: Los ciudadanos deben estar atentos a las resoluciones del Concejo Cantonal, ya que la aprobación de esta medida prohibiría la venta de pirotecnia explosiva en todo el cantón, sumándose a la restricción ya vigente en el Centro Histórico.
 youtubeVideoId: fjg3uC2g1Gg
 imageCredit: "Cuenca y Azuay · Archivo fotográfico Cholofino · Fuente: La Voz del Tomebamba (YouTube)"
+fbPublished: true
+fbPostId: 1540779625777323_122116123959564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el.mp3
 tags:
   - cuenca
