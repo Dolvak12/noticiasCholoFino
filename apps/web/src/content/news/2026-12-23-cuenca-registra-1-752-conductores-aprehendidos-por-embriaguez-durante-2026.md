@@ -36,6 +36,7 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: /images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: El Mercurio"
+videoPublished: true
 audioUrl: /audio/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp3
 tags:
   - cuenca
