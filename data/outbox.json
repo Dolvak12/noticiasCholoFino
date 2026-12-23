@@ -1745,9 +1745,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero-story.jpg",
     "id": "2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-23T15:55:51.476Z",
-    "updatedAt": "2026-12-23T15:55:51.476Z"
+    "updatedAt": "2026-12-23T15:57:50.442Z",
+    "dispatchedAt": "2026-12-23T15:58:18.109Z",
+    "postId": "1042988054874835",
+    "videoUrl": "https://www.facebook.com/reel/1042988054874835/",
+    "commentId": "1042988054874835_1230893169599396"
   }
 ]

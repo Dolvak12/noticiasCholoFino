@@ -34,7 +34,10 @@ factBox:
 citizenImpact: Si recibiste una factura con un valor inusualmente alto, revisa si incluye meses anteriores no cobrados. Presenta tus comprobantes de pago en el departamento de atención al cliente de la EMAC EP para verificar tu saldo.
 youtubeVideoId: WW4mGXITj0g
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1042988054874835/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero.mp4
+videoPublished: true
+fbPostId: "1042988054874835"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero.mp3
 tags:
   - cuenca
