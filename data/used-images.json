@@ -2333,5 +2333,20 @@
     "key": "ai:2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s:primary-retry",
     "usedAt": "2026-12-23T15:11:57.346Z",
     "dhash": "94124e46464e4e4e"
+  },
+  {
+    "key": "ai:2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero:primary-retry",
+    "usedAt": "2026-12-23T15:44:41.955Z",
+    "dhash": "446464444c4c6166"
+  },
+  {
+    "key": "ai:2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero:tert",
+    "usedAt": "2026-12-23T15:44:41.955Z",
+    "dhash": "500ff0f0d0e00200"
+  },
+  {
+    "key": "pixabay:4418323",
+    "usedAt": "2026-12-23T15:44:41.955Z",
+    "dhash": "194d3611752c9361"
   }
 ]

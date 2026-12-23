@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c/",
-    "mode": "photo",
-    "title": "Guardia Ciudadana desplegará 276 agentes para control del espacio público en Cuenca",
-    "caption": "🚔 276 agentes de la Guardia Ciudadana vigilarán el espacio público en Cuenca durante las festividades de Navidad y Fin de Año. 🛒 Los operativos se intensificarán en el Centro Histórico, el Mercado 9 de Octubre y El Arenal para ordenar el comercio informal. 📍 El contingente contará con 82 motocicletas y 30 vehículos de patrullaje. ¿Consideras suficientes estas medidas para ordenar las calles del centro?",
-    "tags": [
-      "cuenca",
-      "guardia ciudadana",
-      "espacio publico",
-      "comercio",
-      "navidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c-story.jpg",
-    "id": "2026-12-19-guardia-ciudadana-desplegara-276-agentes-para-control-del-espacio-publico-en-c",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-19T18:10:25.815Z",
-    "updatedAt": "2026-12-20T00:13:58.457Z",
-    "dispatchedAt": "2026-12-20T00:10:52.647Z",
-    "postId": "1540779625777323_122114648181564475",
-    "commentId": "122114648181564475_2195840167680377",
-    "storyId": "1649439389602738"
-  },
-  {
     "slug": "2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m",
     "articleUrl": "https://cholofino.com/noticias/2026-12-19-decimo-tercer-sueldo-de-jubilados-del-iess-cuando-se-paga-y-como-calcular-el-m/",
     "mode": "photo",
@@ -1752,5 +1721,33 @@
     "attempts": 0,
     "createdAt": "2026-12-23T15:13:15.588Z",
     "updatedAt": "2026-12-23T15:13:15.588Z"
+  },
+  {
+    "slug": "2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero/",
+    "mode": "video",
+    "title": "EMAC Cuenca aclara cobro doble de tasa de recolección por ajuste de enero",
+    "caption": "💧 ¿Te llegó una factura de agua más alta de lo normal? La EMAC EP de Cuenca aclaró que algunos usuarios están recibiendo un cobro adicional por la tasa de enero que no se facturó en su momento. 📄 Según el gerente Juan Vicuña, se trata de un ajuste administrativo y no de un error de cálculo. El proceso volverá a ser normal con un solo valor mensual. ¿Tienes dudas sobre tu planilla? Revisa tus comprobantes y contacta a atención al cliente. 💬",
+    "tags": [
+      "cuenca",
+      "emac ep",
+      "tasa de recolección",
+      "servicios"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca (YouTube)",
+    "priorityScore": 20,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero-story.jpg",
+    "id": "2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-23T15:55:51.476Z",
+    "updatedAt": "2026-12-23T15:55:51.476Z"
   }
 ]

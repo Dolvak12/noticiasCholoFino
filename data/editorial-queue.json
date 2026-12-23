@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T15:15:26.682Z",
+  "updatedAt": "2026-12-23T15:56:44.176Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -32,13 +32,93 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T15:07:39.379Z",
+      "hora": "2026-12-23T15:41:53.092Z",
       "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
       "fuente": "Crónica Cuenca",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "centrosur-cuenca",
+        "sourceName": "Empresa Eléctrica Centrosur",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Gobierno Nacional a través de Centrosur fortalece la infraestructura eléctrica en Azuay, Cañar y Morona Santiago",
+        "link": "https://www.centrosur.gob.ec/gobierno-nacional-a-traves-de-centrosur-fortalece-la-infraestructura-electrica-en-azuay-canar-y-morona-santiago/",
+        "publishedAt": "2026-12-23T15:17:37.000Z",
+        "rawSummary": "Cuenca, Ecuador. – Inversiones en subestaciones, redes de distribución y electrificación rural benefician a miles de abonados y comunidades de la región. AZUAY: inversión para fortalecer el servicio eléctrico En Cuenca, se recibieron tableros de protección y control destinados a las subestaciones 08 Turi y 18 Cañar, con una inversión de USD 259.546,00, que beneficia... La entrada Gobierno Nacional a través de Centrosur fortalece la infraestructura eléctrica en Azuay, Cañar y Morona Santiago se publicó primero en Centrosur .",
+        "publisherLabel": "Empresa Eléctrica Centrosur"
+      },
+      "queuedAt": "2026-12-23T15:56:44.176Z",
+      "localScore": 10
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Reclamos de la parroquia Santa Ana por vías, olores y agua potable",
+        "link": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=815s",
+        "publishedAt": "2026-12-23T14:25:03+00:00",
+        "rawSummary": "Habitantes de Santa Ana expresaron preocupación por el estado de las vías, malos olores y problemas de lixiviados cerca del relleno sanitario. La EMAC señaló que los problemas de vías son consecuencia de la obra en curso y que se mantendrán en buen estado. El suministro de agua potable, responsabilidad de ETAPA, se espera restablecer en los primeros días de abril. La EMAC indicó que solo tiene pendiente el control de fauna canina en el relleno. Personas citadas: Juan Vicuña (Gerente EMAC EP). Lugares: Santa Ana, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [13:35] ¿Se aclaró esta situación? [13:36] ¿Qué pasa al respecto? [13:37] El contrato se dio de baja, lo dimos, cancelamos el contrato en el portal de compras públicas y estamos trabajando nuevamente en el nuevo proceso de contratación. [13:47] Importante mencionar, ingeniero, que los habitantes de Santa Ana, ellos en su punto han hecho reclamos por compromisos pendientes y expresan preocupación por los malos olores, el estado de las vías y el manejo de lixiviados también. [13:59] Ingeniero, con nombre y fecha, qué compromisos concretos ya cumplió la MAC y cuáles siguen en deuda con esta parroquia? [14:05] A ver, hemos tenido estos últimos días un poco de reclamos por la vía, obviamente, o sea, en la parroquia de Santa Ana, sobre todo en los alrededores del relleno sanitario. [14:18] Lamentablemente estamos en un proceso constructivo. [14:21] Sí, los procesos constructivos sí generan problemas en las vías. [14:26] Nuestro compromiso es que las vías mantenerlas en el mejor estado posible mientras estamos en el proceso de construcción. [14:32] Luego de eso, el proceso de las vías quedará normal. [14:36] Hemos tenido también reclamos eh sobre el agua potable para la parroquia Santa Ana y sus alrededores. [14:43] Esto es una responsabilidad de etapa, no de la EMAC. [14:47] Sin embargo, no es cierto, eh etapa se encuentra ya trabajando y esperan tener la nueva línea de conducción de agua potable para los primeros días de abril, con lo cual se solucionará bastante el problema del agua potable. [15:02] Y en cuanto a lo que corresponde a la EMAC, ingenieros, tal vez existe ya un cronograma firmado para saldar estos pendientes durante estos días que quedan del año 2026? [15:10] Nosotros prácticamente como EMAC, sí, como empresa EMAC, casi no tenemos pendientes.",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-23T15:56:26.011Z",
+      "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "rsshub-tt-cuenca360",
+        "sourceName": "Cuenca 360 (RSSHub)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Reclaman a agentes de la EMOV por motos estacionadas más de 5 minutos en el centro de Cuenca.😨👇🏼 Ciudadanos encararon y grabaron a agentes d...",
+        "link": "https://www.tiktok.com/@cuenca360ec/video/7722511079363841300",
+        "publishedAt": "2026-12-23T14:47:05.000Z",
+        "rawSummary": "Reclaman a agentes de la EMOV por motos estacionadas más de 5 minutos en el centro de Cuenca.😨👇🏼 Ciudadanos encararon y grabaron a agentes d...",
+        "publisherLabel": "Cuenca 360 (RSSHub) [P1_LOCAL_ALERT]"
+      },
+      "queuedAt": "2026-12-23T15:56:00.104Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "cultura",
+        "defaultZone": "Cuenca",
+        "title": "Monitoreo ambiental del río Quingeo y gestión de lixiviados",
+        "link": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=969s",
+        "publishedAt": "2026-12-23T14:25:03+00:00",
+        "rawSummary": "La EMAC aseguró que realiza monitoreo constante del río Quingeo, tomando muestras antes, durante y después del relleno sanitario para controlar lixiviados. No se han registrado accidentes ambientales y la fase sur se construye bajo normas europeas más exigentes que las americanas. Ante olores o filtraciones, los ciudadanos pueden solicitar inspección al Ministerio de Ambiente. Personas citadas: Juan Vicuña (Gerente EMAC EP). Lugares: Cuenca, Río Quingeo. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [16:09] ¿Qué es lo que pasa? [16:10] El perrito se empieza a volver feral, ¿no es cierto? [16:14] Perro salvaje, ¿cierto? [16:15] Y eso es lo que nos ocasiona problemas. [16:18] Por estamos conversando con el ingeniero, bueno, gerente de la EMAC EP Juan Vicuña, aquí en W Radio, agradecerles la fiel sintonía con ustedes como siempre en esta emisora para consultarle, ingeniero, qué garantías técnicas y legales hay de que los lixiviados de la nueva fase sur no contaminarán el suelo ni las fuentes de agua en Santa Ana. [16:34] Las comunidades tendrán acceso abierto y periódico a los resultados de estos monitoreos ambientales, tal vez? [16:39] A ver, nosotros hacemos desde ahora y desde hace muchos años hacemos el monitorio ambiental del río Quingeo, que es el que colinda con el relleno sanitario. [16:50] Nosotros tomamos muestras antes del relleno sanitario, en el relleno sanitario y posterior al río sanitario, es decir, aguas abajo, ¿no es cierto? [16:59] Y ese monitoreo es constante lo que hace la EMAC. [17:02] Nosotros hasta ahora no hemos tenido accidentes ambientales contra el río Quingeo, ¿sí? [17:07] Nosotros garantizamos que los nuevos procesos o los procesos actuales cumplen las normas de calidad y las normas ambientales. [17:15] Más aún en el en el la fase sur del relleno sanitario que se está construyendo ni siquiera con norma nacional, la estamos construyendo con norma europea, que es mucho más exigente que la norma americana. [17:28] Y por otro lado, si los moradores detectan estos malos olores o algún tipo de filtración, ¿qué canal directo tienen para exigir una inspección independiente? [17:35] Directamente el Ministerio de Ambiente. [17:38] Directamente el Ministerio de Ambiente o a través de eso no estamos totalmente abiertos a que se haga eso. [17:44] Nosotros somos conscientes eh que no estamos provocando daño, o sea, no tenemos derrames de lixiviados hacia el río, ¿ya? [17:53] Los olores, a ver, los olores es un tema complicado, recuerden que es un relleno sanitario, siempre va a oler. [18:01] O sea, yo decirle mañana no va a oler nada y esto va a oler a rosas les estaría mintiendo.",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-23T15:56:26.588Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "negocios",
+        "defaultZone": "Cuenca",
+        "title": "EMAC reporta déficit de $600,000 mensuales tras la salida de la tasa eléctrica",
+        "link": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=547s",
+        "publishedAt": "2026-12-23T14:25:03+00:00",
+        "rawSummary": "El gerente de la EMAC, Ing. Juan Vicuña, informó que la empresa enfrenta un déficit de ingresos de 600,000 dólares mensuales, equivalentes a 7.2 millones anuales, tras la eliminación de la tasa de recolección de la empresa eléctrica. Para cubrir el déficit, la EMAC ha priorizado servicios esenciales como barrido y recolección y ha suspendido nuevas inversiones. Se está trabajando con la Universidad de Cuenca en una nueva ordenanza para mejorar los ingresos. Personas citadas: Juan Vicuña (Gerente EMAC EP). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [09:07] En cifras reales y actualizadas, ingeniero, ¿cuál es hoy el déficit económico de la empresa y cuánto dinero se ha logrado recuperar con el nuevo mecanismo de cobro? [09:15] A ver, a raíz de la salida de la empresa eléctrica de la tasa de recolección, nosotros tenemos un déficit de ingresos de 600.000 dólares anuales, mensuales aproximadamente, ¿no es cierto? [09:27] 600.000 dólares mensuales. [09:29] Mensuales, lo que nos da aproximadamente 7.200.000 al año, es decir, esos son ingresos que no tiene la EMAC. [09:37] Ahora, ¿qué hemos hecho para cubrir, obviamente, estos al no tener ingresos, tiene algo que dejar de hacer? [09:45] Es como exactamente igual que en nuestras casas, ¿no es cierto? [09:48] Si nos falta dinero, ¿qué tenemos que hacer? [09:50] Dejar de hacer algo, dejar de comprar algo, ¿no es cierto? [09:53] Es exactamente igual lo que hemos hecho en la EMAC, ¿sí? [09:56] Hemos dejado de hacer ciertas cosas. [09:59] ¿Qué hemos priorizado? [10:00] Hemos priorizado dentro de la EMAC el servicio público, es decir, barremos normalmente, recolectamos la basura normalmente, cortamos o hacemos el mantenimiento de las áreas verdes de manera normal y hemos dejado de realizar nuevas inversiones. [10:18] Eso es lo que hemos cortado, las nuevas inversiones dentro de la EMAC. [10:22] Tal vez se tiene pensado, ingeniero, algo dentro de la EMAC, una propuesta para enviar al Consejo Cantonal y corregir tal vez este inequidad, este déficit financiero.",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-23T15:56:28.288Z",
+      "localScore": 6
+    },
     {
       "item": {
         "sourceId": "telerama-yt",
@@ -52,89 +132,55 @@
         "rawSummary": "Además de los grafitis, el sector del Puente Roto y otros puntos como el redondel de la Chola Cuencana registran un incremento de personas en situación de calle y mendicidad pernoctando en el espacio público. Esto genera preocupación ciudadana e inseguridad, ya que en algunos casos se ha encontrado a personas con armas blancas y sustancias sujetas a fiscalización. Lugares: Puente Roto, redondel de la Chola Cuencana, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [02:02] ¿Es el único problema? [02:03] Claro que no, porque vamos a dar la vuelta un poquito y nos vamos a dar cuenta que aparte de los grafitis, [02:09] hay otro problema que está creciendo muchísimo en Cuenca, [02:14] y eso ¿qué es? [02:15] La mendicidad. [02:18] Ya no solamente es a orillas de los ríos. [02:22] De hecho, varios espacios patrimoniales, lo hemos visto, por ejemplo, en el redondel de la Chola Cuencana, [02:29] personas en situación de calle pernoctando. [02:30] Y eso a qué nos lleva? [02:31] A que se vuelvan espacios inseguros, [02:35] porque si bien es cierto, no todas las personas son delincuentes, a muchos de ellos sí los han encontrado con armas blancas y diferentes tipos de sustancias. [02:40] Ese es el problema que tenemos y acá incluso hasta más grafitis que nuevamente vuelven a aparecer en este punto tan importante de la ciudad de Cuenca y que obviamente merece ser respetado. [02:54] Las autoridades han anunciado investigaciones, [02:58] pero esperamos que den con los responsables y les caiga todo el peso de la ley y una sanción ejemplar.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-23T15:13:28.294Z",
+      "queuedAt": "2026-12-23T15:56:26.898Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "prefectura-azuay",
-        "sourceName": "Prefectura del Azuay",
-        "sourceType": "official",
-        "defaultCategory": "politica",
-        "defaultZone": "Azuay",
-        "title": "Prefectura del Azuay impulsa una nueva jornada de cirugías gratuitas de labio leporino y paladar hendido",
-        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-impulsa-una-nueva-jornada-de-cirugias-gratuitas-de-labio-leporino-y-paladar-hendido/",
-        "publishedAt": "2026-12-23T12:10:35.000Z",
-        "rawSummary": "La jornada de valoración y selección de pacientes se desarrollará el sábado 23 de enero de 2027, en la Casa […] La entrada Prefectura del Azuay impulsa una nueva jornada de cirugías gratuitas de labio leporino y paladar hendido se publicó primero en Gobierno Provincial del Azuay .",
-        "publisherLabel": "Prefectura del Azuay",
-        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261222-WA0335.jpg-1024x577.jpeg"
-      },
-      "queuedAt": "2026-12-23T15:13:50.201Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "prefectura-azuay",
-        "sourceName": "Prefectura del Azuay",
-        "sourceType": "official",
-        "defaultCategory": "politica",
-        "defaultZone": "Azuay",
-        "title": "Prefectura del Azuay rehabilita 600 metros de la vía a Tutupali Grande",
-        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-rehabilita-600-metros-de-la-via-a-tutupali-grande/",
-        "publishedAt": "2026-12-23T12:02:12.000Z",
-        "rawSummary": "La Prefectura del Azuay inició este sábado 19 de diciembre los trabajos de colocación de carpeta asfáltica en 600 metros […] La entrada Prefectura del Azuay rehabilita 600 metros de la vía a Tutupali Grande se publicó primero en Gobierno Provincial del Azuay .",
-        "publisherLabel": "Prefectura del Azuay",
-        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261221-WA0075.jpg-1024x682.jpeg"
-      },
-      "queuedAt": "2026-12-23T15:13:50.505Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Azuay es la cuarta provincia con más matrimonios del país",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/matrimonios-azuay-ecuador-2026/",
-        "publishedAt": "2026-12-23T14:21:27.000Z",
-        "rawSummary": "Azuay es la cuarta provincia con mayor cantidad de matrimonios a escala nacional, en lo que va de 2026, de acuerdo con información del Registro Civil. La cifra de la provincia, ubicada al sur del país, solo está detrás de Guayas que registró 13.119 registros; Pichincha, con 10.338 y Manabí, con 4.356. En Azuay, entre... La entrada Azuay es la cuarta provincia con más matrimonios del país se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Avance de la ampliación de la fase sur del relleno sanitario de Pichacay",
+        "link": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=667s",
+        "publishedAt": "2026-12-23T14:25:03+00:00",
+        "rawSummary": "La EMAC explicó que la ampliación de la fase sur del relleno sanitario de Pichacay, con 12.6 hectáreas y capacidad de 1.3 millones de toneladas, avanza dentro del cronograma de 10 meses que culminará en agosto del próximo año. La obra está programada para estar operativa antes de que la fase norte alcance su capacidad. Se prevé que la expansión continúe hasta 2031 y que exista espacio adicional para futuros aumentos de residuos. Personas citadas: Juan Vicuña (Gerente EMAC EP). Lugares: Cuenca, Pichacay. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [11:07] Tal vez se corre el riesgo de la continuidad del servicio de barrido, recolección, si no se cierra ese déficit en un corto plazo. [11:13] Todos los servicios están garantizados, los servicios esenciales están garantizados durante todo el tiempo, ¿no es cierto? [11:20] Lo que estamos buscando es cómo retomar las nuevas inversiones que hacemos. [11:24] Tenemos reclamos sí de la ciudadanía, porque el mantenimiento de los parques, la reconstrucción de los parques, crear nuevos parques, eso es lo que hemos dejado de hacer, ¿sí? [11:36] Y eso es lo que queremos volver a retomar, pero para retomar este proceso, necesitamos mejorar los ingresos, definitivamente. [11:44] Se están priorizando, ingeniero, entonces ciertos aspectos. [11:47] Ahora, para ir abordando, entremos en el tema de Pichacay, recordemos, para la gente que se suma en este momento, que se inició la ampliación de la fase sur con 12,6 hectáreas y una capacidad proyectada para alrededor de 1,3 millones. [12:00] millones de toneladas de residuos. [12:02] ¿Cuál es el porcentaje exacto de avance físico frente al avance financiero y en qué fecha ya entrará en funcionamiento esto? [12:07] El contrato eh y tiene una duración, la ampliación o la creación de la fase sur tiene un un plazo de 10 meses. [12:17] Ese plazo vence en agosto del próximo año, ¿no es cierto? [12:21] Porque agosto es una fecha importante para la EMAC y tenemos que hacer cumplir ese plazo de agosto, porque en la fase norte del relleno sanitario tenemos espacio solo para poner la basura hasta agosto. [12:34] Es decir, necesariamente en agosto tiene que comenzar a funcionar la fase sur. [12:40] La obra avanza entonces dentro del cronograma. [12:42] La obra está dentro del cronograma y la mantendremos dentro del cronograma. [12:47] Esta ampliación, ingeniero, se proyecta hasta 2031, pero claro, Cuenca sigue creciendo y generando más desechos. [12:54] ¿Qué pasaría si la ciudad supera esas proyecciones y esa capacidad de 1,3 millones de toneladas y se llena antes de tiempo? [13:00] Por ejemplo, ¿dónde estaría el próximo relleno sanitario? [13:03] A ver, eso hay que hacer un estudio todavía, es un poco complicado. [13:07] Sí, tenemos más espacio dentro del relleno sanitario, es decir, es es decir, no es que llegamos al al 2031 y ya no sabemos dónde colocar la basura, ¿no? [13:16] Tenemos más espacio para ampliar la fase sur del relleno sanitario. [13:21] Todavía hay espacio en Pichacay, sino ahí tendremos que hacer otro proceso constructivo exactamente igual al que lo estamos haciendo ahora. [13:29] También, ingeniero Vicuña, habían",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T15:13:40.480Z",
+      "queuedAt": "2026-12-23T15:55:52.274Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Torneo Cima Continental de Tiro Con Arco en Azuay y premiación a los mejores del 2026",
-        "link": "https://elnuevotiempo.com/torneo-cima-continental-de-tiro-con-arco-en-azuay-y-premiacion-a-los-mejores-del-2026/",
-        "publishedAt": "2026-12-23T14:18:01.000Z",
-        "rawSummary": "Como un 𝐡𝐨𝐦𝐞𝐧𝐚𝐣𝐞 𝐚 𝐥𝐚 𝐬𝐨𝐛𝐫𝐞𝐬𝐚𝐥𝐢𝐞𝐧𝐭𝐞 𝐚𝐜𝐭𝐮𝐚𝐜𝐢ó𝐧 de los arqueros locales en la temporada 2026, en los interiores del histórico […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Reincorporación de personal de barrido tras contrato fallido",
+        "link": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=1196s",
+        "publishedAt": "2026-12-23T14:25:03+00:00",
+        "rawSummary": "De los 92 empleados afectados por un contrato de barrido irregular, 24 fueron reincorporados bajo nuevos contratos. La EMAC está trabajando para estabilizar su fuerza laboral en el sector de aseo. Personas citadas: Juan Vicuña (Gerente EMAC EP). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [19:57] Eh de esas 90 fueron 24 reincorporadas en los nuevos contratos. [20:03] También nos consultan, ingeniero, bueno, por la situación invernal como está actualmente la recolección de basura de la zona costanera en la provincia de la Suai, tal vez están recogiendo los desechos al día que les corresponde. [20:13] A ver, estamos teniendo bastantes problemas en la parte baja del costanera de la provincia por las vías, las inundaciones, eh realmente hay veces que nos ha tocado ir a dar la vuelta por el cañar para regresar a la con el afán de poder cumplir el servicio.",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T15:13:41.280Z",
+      "queuedAt": "2026-12-23T15:56:25.874Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "Minuto Neuquen",
+        "sourceId": "wradio-cuenca-yt-yt",
+        "sourceName": "W Radio Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Condenaron a tres integrantes de una banda de narcomenudeo",
-        "link": "https://www.minutoneuquen.com/neuquen/2026/12/23/condenaron-a-tres-integrantes-de-una-banda-de-narcomenudeo-415718.html",
-        "publishedAt": "2026-12-23T04:00:00.000Z",
-        "rawSummary": "Tres integrantes de una organización dedicada al narcomenudeo en el barrio Cuenca XV de Neuquén fueron condenados mediante un acuerdo pleno. Un hombre recibió seis años de prisión efectiva y dos ...",
-        "publisherLabel": "Minuto Neuquen"
+        "title": "Control de fauna canina en el relleno sanitario de Pichacay",
+        "link": "https://www.youtube.com/watch?v=WW4mGXITj0g&t=910s",
+        "publishedAt": "2026-12-23T14:25:03+00:00",
+        "rawSummary": "La EMAC informó que el único pendiente de la empresa es el control de la fauna canina en el relleno sanitario de Pichacay, para evitar que perros abandonados se alimenten de residuos. Explicó que la basura está cubierta y no disponible para los animales, pero que la proliferación de perros ferales genera problemas. Personas citadas: Juan Vicuña (Gerente EMAC EP). Lugares: Pichacay, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [15:10] Nosotros prácticamente como EMAC, sí, como empresa EMAC, casi no tenemos pendientes. [15:18] Estamos eh el único pendiente tenemos el control de la fauna canina, que es uno de los compromisos eh en el relleno sanitario de Pichacay. [15:27] ¿Por qué? [15:27] Porque a ver, esto no es únicamente solo un problema de la EMAC, es un problema de la ciudad, ¿sí? [15:33] La gente cree que porque existe un relleno sanitario, los que no conocen, que si yo voy voto mi perrito ahí, eso es lo que hacen, abandonan los perritos en el relleno sanitario, el perrito va a tener, porque hay basura, el perrito va a tener que comer. [15:47] Sin embargo, los que no conocen el relleno sanitario o los que conocen el relleno sanitario, saben que la basura no está disponible, o sea, no hay un perrito no va a poderse alimentar en Pichacay, porque la basura apenas llega es cubierta ya con material de cobertura, entonces la basura no está visible ni está disponible para que el perrito se alimente. [16:09] ¿Qué es lo que pasa? [16:10] El perrito se empieza a volver feral, ¿no es cierto?",
+        "publisherLabel": "W Radio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T15:13:50.716Z",
+      "queuedAt": "2026-12-23T15:56:26.209Z",
       "localScore": 4
     },
     {
@@ -151,23 +197,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/4SZ5juHu9MUvKSj3lDVeBDiU7Gc=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/4GUTYTRZBZCUDDGJLH3PHAUMC4.jpg"
       },
-      "queuedAt": "2026-12-23T15:13:28.095Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Piero Hincapie ha firmado un nuevo contrato de larga duración con el Arsenal",
-        "link": "https://elnuevotiempo.com/piero-hincapie-ha-firmado-un-nuevo-contrato-de-larga-duracion-con-el-arsenal/",
-        "publishedAt": "2026-12-23T13:53:18.000Z",
-        "rawSummary": "Nuestro internacional ecuatoriano Piero Hincapié se unió inicialmente a nosotros procedente del Bayer Leverkusen en calidad de cedido por una […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T15:13:49.285Z",
+      "queuedAt": "2026-12-23T15:56:22.597Z",
       "localScore": 2
     },
     {
@@ -183,56 +213,24 @@
         "rawSummary": "Hoy en En Familia nos preparamos para celebrar la unión, la alegría y el espíritu navideño con divertidos juegos, muchas sorpresas y momentos especiales que nos recuerdan que lo más bonito de estas fechas es compartir. ¡Acompáñanos en esta mañana llena de sonrisas, diversión y buena energía! Porque la Navidad es mucho más especial cuando la celebramos En familia. Conéctate con nosotros y sé parte de esta celebración #EnFamiliaUnsion #Navidad2026 #UniónFamiliar #EspírituNavideño #Navidad2026 #Uns",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T15:13:30.179Z",
+      "queuedAt": "2026-12-23T15:56:28.789Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "La Prensa Panamá",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Derrames tóxicos en Chile: jefe de Anglo American declara ante la fiscalía",
-        "link": "https://www.prensa.com/mundo/anglo-american-su-director-ejecutivo-declara-como-imputado-por-derrames-toxicos-en-chile/",
-        "publishedAt": "2026-12-23T06:38:00.000Z",
-        "rawSummary": "El director ejecutivo de la británica Anglo American, Duncan Wanblad, llegó este miércoles a la fiscalía chilena para declarar como imputado por los derrames tóxicos vertidos por una mina de cobre a l ...",
-        "publisherLabel": "La Prensa Panamá"
+        "defaultZone": "Quito",
+        "title": "Asamblea aprueba Ley de alivio financiero que impone aportes sobre los décimos",
+        "link": "https://www.elcomercio.com/actualidad/negocios/asamblea-aprueba-ley-de-alivio-financiero-que-impone-aportes-sobre-los-decimos/",
+        "publishedAt": "2026-12-23T15:31:40.000Z",
+        "rawSummary": "La Asamblea Nacional aprobó este 23 de diciembre de 2026 el Proyecto de Ley Orgánica de Alivio Financiero para las Personas Afectadas por el Fenómeno de El Niño, durante el segundo debate de la propuesta urgente en materia económica que envió el presidente, Daniel Noboa, a inicios de diciembre.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-23T15:14:14.825Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "MARCA",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Golpe al negocio de las camisetas falsas de fútbol: siete detenidos y más de 130.000 equipaciones incautadas",
-        "link": "https://www.marca.com/futbol/2026/12/23/golpe-negocio-camisetas-falsas-futbol-siete-detenidos-130-000-equipaciones-incautadas.html",
-        "publishedAt": "2026-12-23T05:35:00.000Z",
-        "rawSummary": "La Policía Nacional interviene más de 30 toneladas de mercancía falsificada en Valencia y Alicante, cuyo impacto económico para las marcas se estima en 15 millones de euros ...",
-        "publisherLabel": "MARCA"
-      },
-      "queuedAt": "2026-12-23T15:15:24.651Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "LA NACION",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Paquete bomba en YPF: quién es el detenido y qué se sabe del prófugo que armó el explosivo",
-        "link": "https://www.lanacion.com.ar/seguridad/paquete-bomba-en-ypf-quien-es-el-detenido-y-que-se-sabe-del-profugo-que-armo-el-explosivo-nid23122026/",
-        "publishedAt": "2026-12-23T05:32:00.000Z",
-        "rawSummary": "La Justicia federal detuvo a un sospechoso vinculado al paquete bomba enviado contra Horacio Marín, presidente de YPF. Según fuentes judiciales, el acusado se convirtió en el primer detenido en la ...",
-        "publisherLabel": "LA NACION"
-      },
-      "queuedAt": "2026-12-23T15:15:26.487Z",
-      "localScore": 2
+      "queuedAt": "2026-12-23T15:56:43.674Z",
+      "localScore": 0
     }
   ]
 }
