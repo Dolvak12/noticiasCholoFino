@@ -1547,11 +1547,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos-story.jpg",
     "id": "2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos",
-    "status": "pending",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-23T14:44:54.289Z",
-    "updatedAt": "2026-12-23T16:28:32.397Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-23T22:46:44.328Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a",
@@ -1666,7 +1666,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T17:57:38.821Z",
-    "updatedAt": "2026-12-23T17:57:38.821Z"
+    "updatedAt": "2026-12-23T21:46:20.876Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el",
@@ -1692,7 +1693,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T18:35:53.895Z",
-    "updatedAt": "2026-12-23T18:35:53.895Z"
+    "updatedAt": "2026-12-23T21:46:20.684Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031",
@@ -1718,7 +1720,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T19:20:39.500Z",
-    "updatedAt": "2026-12-23T19:20:39.500Z"
+    "updatedAt": "2026-12-23T21:46:21.177Z",
+    "lastError": "fb-daily-cap-6/5"
   },
   {
     "slug": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
@@ -1743,6 +1746,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T20:36:14.688Z",
-    "updatedAt": "2026-12-23T20:36:14.688Z"
+    "updatedAt": "2026-12-23T21:46:21.081Z",
+    "lastError": "fb-daily-cap-6/5"
   }
 ]
