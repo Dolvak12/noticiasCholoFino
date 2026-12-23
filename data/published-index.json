@@ -4628,5 +4628,24 @@
     "publishedAt": "2026-12-22T23:15:00.000Z",
     "firstPublishedAt": "2026-12-22T23:46:51.720Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e82f9e7cd94252d2",
+    "sourceUrl": "https://www.primicias.ec/sociedad/vias-cerradas-ecuador-22y23diciembre-cuenca-molleturo-aloag-manabi-140095/",
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "normalizedTitle": "Ocho vías están cerradas por lluvias y deslizamientos, entre ellas Cuenca-Naranjal",
+    "publishedAt": "2026-12-22T16:26:00.000Z",
+    "firstPublishedAt": "2026-12-23T01:42:04.847Z",
+    "summary": "Los deslizamientos mantienen cerradas ocho carreteras en seis provincias de Ecuador. En Azuay, la vía Cuenca-Molleturo-Naranjal registra nuevos bloqueos, mientras retiro de escombros de la Alóag-Santo ...",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "aabb5dfdf0b14580",
+    "sourceUrl": "https://www.youtube.com/watch?v=rNpRxhsbD0c&t=0s",
+    "slug": "2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio",
+    "normalizedTitle": "Deportivo Cuenca: Socios y directivos alcanzan acuerdos tras reunión institucional",
+    "publishedAt": "2026-12-22T23:52:07+00:00",
+    "firstPublishedAt": "2026-12-23T01:45:20.494Z",
+    "summary": "Representantes del club y sus socios definieron nuevos lineamientos administrativos y deportivos durante un encuentro reciente en la capital azuaya."
   }
 ]

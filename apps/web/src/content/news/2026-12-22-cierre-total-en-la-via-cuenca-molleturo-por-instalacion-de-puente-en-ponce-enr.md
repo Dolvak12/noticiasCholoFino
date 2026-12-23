@@ -7,7 +7,7 @@ category: actualidad
 zone: Azuay
 badge: Vialidad
 publishedAt: 2026-12-22T22:18:35+00:00
-updatedAt: 2026-12-22T23:50:22+00:00
+updatedAt: 2026-12-23T01:42:04.824Z
 author: Redacción Cholofino
 sourceName: El Mercurio
 sourceUrl: https://elmercurio.com.ec/ultimas-noticias/2026/12/22/via-cuenca-molleturo-cajas-cerrada/
@@ -51,3 +51,7 @@ El Ministerio no ha dicho cuánto tardará en habilitar el paso. Ya hay personal
 ## Corrección
 
 Esta nota se corrigió el 22 de diciembre de 2026. La primera versión decía que la vía estaba cerrada por la instalación de un puente en San Vicente, en Camilo Ponce Enríquez. Eso era incorrecto: el cierre se debe a los dos deslizamientos. El puente es otro tema y no causó el cierre. Cambiamos el titular, el resumen y el texto, y retiramos el audio y el video de la versión anterior.
+
+## Actualización · 20:42
+
+La vía Cuenca-Molleturo-Naranjal registra nuevos bloqueos adicionales a los reportados anteriormente. (Fuente: [Primicias](https://www.primicias.ec/sociedad/vias-cerradas-ecuador-22y23diciembre-cuenca-molleturo-aloag-manabi-140095/))
