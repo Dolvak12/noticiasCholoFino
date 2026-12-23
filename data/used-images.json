@@ -2318,5 +2318,20 @@
     "key": "cuenca-bank:cuenca-20261217_152415",
     "usedAt": "2026-12-23T14:41:30.998Z",
     "dhash": "5441c1cbdbf57777"
+  },
+  {
+    "key": "ai:2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a:primary-retry",
+    "usedAt": "2026-12-23T15:08:53.888Z",
+    "dhash": "2f36f5f1fd75fc98"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152330_001",
+    "usedAt": "2026-12-23T15:08:53.888Z",
+    "dhash": "591b199d93965e26"
+  },
+  {
+    "key": "ai:2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s:primary-retry",
+    "usedAt": "2026-12-23T15:11:57.346Z",
+    "dhash": "94124e46464e4e4e"
   }
 ]

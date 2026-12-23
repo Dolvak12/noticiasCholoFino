@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:46:43.792Z",
+  "updatedAt": "2026-12-23T15:15:26.682Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -26,15 +26,15 @@
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-22T12:00:00.000Z, stale-age-hours): Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme"
     },
     {
-      "hora": "2026-12-23T14:39:13.094Z",
-      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
-      "fuente": "Crónica Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
       "hora": "2026-12-23T14:39:13.386Z",
       "titulo": "La noche de este martes 22 de diciembre, un deslizamiento de tierra, lodo y árboles cayó sobre la calzada en el sector Puente de Tamarindo, ",
       "fuente": "Red Informativa Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-23T15:07:39.379Z",
+      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
+      "fuente": "Crónica Cuenca",
       "resultado": "en cola o ya publicada"
     }
   ],
@@ -52,7 +52,7 @@
         "rawSummary": "Además de los grafitis, el sector del Puente Roto y otros puntos como el redondel de la Chola Cuencana registran un incremento de personas en situación de calle y mendicidad pernoctando en el espacio público. Esto genera preocupación ciudadana e inseguridad, ya que en algunos casos se ha encontrado a personas con armas blancas y sustancias sujetas a fiscalización. Lugares: Puente Roto, redondel de la Chola Cuencana, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [02:02] ¿Es el único problema? [02:03] Claro que no, porque vamos a dar la vuelta un poquito y nos vamos a dar cuenta que aparte de los grafitis, [02:09] hay otro problema que está creciendo muchísimo en Cuenca, [02:14] y eso ¿qué es? [02:15] La mendicidad. [02:18] Ya no solamente es a orillas de los ríos. [02:22] De hecho, varios espacios patrimoniales, lo hemos visto, por ejemplo, en el redondel de la Chola Cuencana, [02:29] personas en situación de calle pernoctando. [02:30] Y eso a qué nos lleva? [02:31] A que se vuelvan espacios inseguros, [02:35] porque si bien es cierto, no todas las personas son delincuentes, a muchos de ellos sí los han encontrado con armas blancas y diferentes tipos de sustancias. [02:40] Ese es el problema que tenemos y acá incluso hasta más grafitis que nuevamente vuelven a aparecer en este punto tan importante de la ciudad de Cuenca y que obviamente merece ser respetado. [02:54] Las autoridades han anunciado investigaciones, [02:58] pero esperamos que den con los responsables y les caiga todo el peso de la ley y una sanción ejemplar.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-23T14:42:20.108Z",
+      "queuedAt": "2026-12-23T15:13:28.294Z",
       "localScore": 6
     },
     {
@@ -69,7 +69,7 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261222-WA0335.jpg-1024x577.jpeg"
       },
-      "queuedAt": "2026-12-23T14:45:02.584Z",
+      "queuedAt": "2026-12-23T15:13:50.201Z",
       "localScore": 6
     },
     {
@@ -86,8 +86,24 @@
         "publisherLabel": "Prefectura del Azuay",
         "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261221-WA0075.jpg-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-23T14:45:02.783Z",
+      "queuedAt": "2026-12-23T15:13:50.505Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Azuay es la cuarta provincia con más matrimonios del país",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/matrimonios-azuay-ecuador-2026/",
+        "publishedAt": "2026-12-23T14:21:27.000Z",
+        "rawSummary": "Azuay es la cuarta provincia con mayor cantidad de matrimonios a escala nacional, en lo que va de 2026, de acuerdo con información del Registro Civil. La cifra de la provincia, ubicada al sur del país, solo está detrás de Guayas que registró 13.119 registros; Pichincha, con 10.338 y Manabí, con 4.356. En Azuay, entre... La entrada Azuay es la cuarta provincia con más matrimonios del país se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca"
+      },
+      "queuedAt": "2026-12-23T15:13:40.480Z",
+      "localScore": 4
     },
     {
       "item": {
@@ -102,24 +118,41 @@
         "rawSummary": "Como un 𝐡𝐨𝐦𝐞𝐧𝐚𝐣𝐞 𝐚 𝐥𝐚 𝐬𝐨𝐛𝐫𝐞𝐬𝐚𝐥𝐢𝐞𝐧𝐭𝐞 𝐚𝐜𝐭𝐮𝐚𝐜𝐢ó𝐧 de los arqueros locales en la temporada 2026, en los interiores del histórico […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T14:42:30.975Z",
+      "queuedAt": "2026-12-23T15:13:41.280Z",
       "localScore": 4
     },
     {
       "item": {
         "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "elDiario.es",
+        "sourceName": "Minuto Neuquen",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "IU y Podemos concurrirán juntos a las próximas elecciones municipales con la marca Cuenca en Marcha-IU",
-        "link": "https://www.eldiario.es/castilla-la-mancha/cuenca/iu-concurriran-proximas-elecciones-municipales-marca-cuenca-marcha-iu_1_13755625.html",
-        "publishedAt": "2026-12-23T02:47:00.000Z",
-        "rawSummary": "La coalición mantendrá la línea de trabajo desarrollada durante este mandato, con especial atención a la vivienda, la defensa y mejora de los servicios públicos y el mantenimiento urbano ...",
-        "publisherLabel": "elDiario.es"
+        "title": "Condenaron a tres integrantes de una banda de narcomenudeo",
+        "link": "https://www.minutoneuquen.com/neuquen/2026/12/23/condenaron-a-tres-integrantes-de-una-banda-de-narcomenudeo-415718.html",
+        "publishedAt": "2026-12-23T04:00:00.000Z",
+        "rawSummary": "Tres integrantes de una organización dedicada al narcomenudeo en el barrio Cuenca XV de Neuquén fueron condenados mediante un acuerdo pleno. Un hombre recibió seis años de prisión efectiva y dos ...",
+        "publisherLabel": "Minuto Neuquen"
       },
-      "queuedAt": "2026-12-23T14:46:43.790Z",
+      "queuedAt": "2026-12-23T15:13:50.716Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Aumenta la variante PJ.2.1 de COVID-19 en Europa y las Américas: qué protección ofrecen las vacunas actuales",
+        "link": "https://eluniverso.com/larevista/salud/aumenta-la-variante-pj21-de-covid-19-en-europa-y-las-americas-que-proteccion-ofrecen-las-vacunas-actuales-nota/",
+        "publishedAt": "2026-12-23T15:00:00.000Z",
+        "rawSummary": "Las vacunas contra el SARS-CoV-2 siguen ofreciendo una alta protección frente a casos graves y muertes, incluso ante las variantes actuales del virus.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/4SZ5juHu9MUvKSj3lDVeBDiU7Gc=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/4GUTYTRZBZCUDDGJLH3PHAUMC4.jpg"
+      },
+      "queuedAt": "2026-12-23T15:13:28.095Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -134,7 +167,7 @@
         "rawSummary": "Nuestro internacional ecuatoriano Piero Hincapié se unió inicialmente a nosotros procedente del Bayer Leverkusen en calidad de cedido por una […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T14:45:01.975Z",
+      "queuedAt": "2026-12-23T15:13:49.285Z",
       "localScore": 2
     },
     {
@@ -150,90 +183,56 @@
         "rawSummary": "Hoy en En Familia nos preparamos para celebrar la unión, la alegría y el espíritu navideño con divertidos juegos, muchas sorpresas y momentos especiales que nos recuerdan que lo más bonito de estas fechas es compartir. ¡Acompáñanos en esta mañana llena de sonrisas, diversión y buena energía! Porque la Navidad es mucho más especial cuando la celebramos En familia. Conéctate con nosotros y sé parte de esta celebración #EnFamiliaUnsion #Navidad2026 #UniónFamiliar #EspírituNavideño #Navidad2026 #Uns",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T14:42:21.800Z",
+      "queuedAt": "2026-12-23T15:13:30.179Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "La Prensa Panamá",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Derrames tóxicos en Chile: jefe de Anglo American declara ante la fiscalía",
+        "link": "https://www.prensa.com/mundo/anglo-american-su-director-ejecutivo-declara-como-imputado-por-derrames-toxicos-en-chile/",
+        "publishedAt": "2026-12-23T06:38:00.000Z",
+        "rawSummary": "El director ejecutivo de la británica Anglo American, Duncan Wanblad, llegó este miércoles a la fiscalía chilena para declarar como imputado por los derrames tóxicos vertidos por una mina de cobre a l ...",
+        "publisherLabel": "La Prensa Panamá"
+      },
+      "queuedAt": "2026-12-23T15:14:14.825Z",
       "localScore": 2
     },
     {
       "item": {
         "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Europa Press on MSN",
+        "sourceName": "MARCA",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Detenido por amenazar e intentar herir con un cuchillo a varias personas en el barrio de La Victoria",
-        "link": "https://www.msn.com/es-es/noticias/other/detenido-por-amenazar-e-intentar-herir-con-un-cuchillo-a-varias-personas-en-el-barrio-de-la-victoria/ar-AA2kczOH",
-        "publishedAt": "2026-12-23T04:24:38.000Z",
-        "rawSummary": "VALLADOLID, 23 (EUROPA PRESS) Agentes de la Policía Nacional han detenido en Valladolid a un hombre como presunto autor de un delito de amenazas, después de que supuestamente intimidara con un cuchill ...",
-        "publisherLabel": "Europa Press on MSN"
+        "title": "Golpe al negocio de las camisetas falsas de fútbol: siete detenidos y más de 130.000 equipaciones incautadas",
+        "link": "https://www.marca.com/futbol/2026/12/23/golpe-negocio-camisetas-falsas-futbol-siete-detenidos-130-000-equipaciones-incautadas.html",
+        "publishedAt": "2026-12-23T05:35:00.000Z",
+        "rawSummary": "La Policía Nacional interviene más de 30 toneladas de mercancía falsificada en Valencia y Alicante, cuyo impacto económico para las marcas se estima en 15 millones de euros ...",
+        "publisherLabel": "MARCA"
       },
-      "queuedAt": "2026-12-23T14:45:05.114Z",
+      "queuedAt": "2026-12-23T15:15:24.651Z",
       "localScore": 2
     },
     {
       "item": {
         "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Europa Press on MSN",
+        "sourceName": "LA NACION",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Sucesos.- La Policía Nacional evita la conocida estafa del tocomocho y detiene a tres personas en Estepona",
-        "link": "https://www.msn.com/es-es/noticias/other/sucesos-la-polic%C3%ADa-nacional-evita-la-conocida-estafa-del-tocomocho-y-detiene-a-tres-personas-en-estepona/ar-AA2kcdeV",
-        "publishedAt": "2026-12-23T04:11:48.000Z",
-        "rawSummary": "MÁLAGA, 23 (EUROPA PRESS) La Policía Nacional ha evitado la conocida estafa del tocomocho y ha detenido a los presuntos autores--un hombre y dos mujeres- en Estepona (Málaga), supuestos integrantes de ...",
-        "publisherLabel": "Europa Press on MSN"
+        "title": "Paquete bomba en YPF: quién es el detenido y qué se sabe del prófugo que armó el explosivo",
+        "link": "https://www.lanacion.com.ar/seguridad/paquete-bomba-en-ypf-quien-es-el-detenido-y-que-se-sabe-del-profugo-que-armo-el-explosivo-nid23122026/",
+        "publishedAt": "2026-12-23T05:32:00.000Z",
+        "rawSummary": "La Justicia federal detuvo a un sospechoso vinculado al paquete bomba enviado contra Horacio Marín, presidente de YPF. Según fuentes judiciales, el acusado se convirtió en el primer detenido en la ...",
+        "publisherLabel": "LA NACION"
       },
-      "queuedAt": "2026-12-23T14:45:05.307Z",
+      "queuedAt": "2026-12-23T15:15:26.487Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "Portoviejo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Conductor murió y mujer resultó herida tras atentado a un bus de pasajeros en vía la Santa Ana",
-        "link": "https://www.eldiario.ec/seguridad/conductor-murio-y-mujer-resulto-herida-tras-atentado-a-un-bus-de-pasajeros-en-via-la-santa-ana-portoviejo-23122026/",
-        "publishedAt": "2026-12-23T02:41:47.000Z",
-        "rawSummary": "La Policía informó la aprehensión de dos sospechosos que se desplazaban en motocicleta por el el sector El Guabito.",
-        "publisherLabel": "Portoviejo",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17150F54564940701F151D18524246771C13-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-23T14:45:05.493Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Arrestan a hombre de 35 años por presunta puñalada durante altercado",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/arrestan-a-hombre-de-35-anos-por-presunta-punalada-durante-altercado/",
-        "publishedAt": "2026-12-23T02:26:00.000Z",
-        "rawSummary": "Un hombre de 35 años fue arrestado en relación con una presunta agresión con arma blanca reportada a las 7:48 p.m. del martes en la calle San Rafael, frente al Hogar Casa Amparo, en San Juan, informó ...",
-        "publisherLabel": "Primera Hora"
-      },
-      "queuedAt": "2026-12-23T14:46:14.894Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "metro-ecuador",
-        "sourceName": "Metro Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Buses de Quito se conectarán a centro de monitoreo desde enero, cuando suba el pasaje a USD 0,40",
-        "link": "https://www.metroecuador.com.ec/noticias/2026/12/23/buses-de-quito-se-conectaran-a-centro-de-monitoreo-desde-enero-cuando-suba-el-pasaje-a-usd-040/",
-        "publishedAt": "2026-12-23T02:58:50.000Z",
-        "rawSummary": "Desde el 1 de enero, las operadoras de buses de Quito deberán conectarse al Centro de Monitoreo, cuando el pasaje suba a USD 0,40.",
-        "publisherLabel": "Metro Ecuador",
-        "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/FP2PRA2ETNCSZLWG5IWNQJLQCY.png?auth=7700453ed3408843f1d26414b46b91b787ec1342dab2cc5f9c2f7f0afe3aca67&smart=true&width=1200&height=675"
-      },
-      "queuedAt": "2026-12-23T14:46:43.201Z",
-      "localScore": 0
     }
   ]
 }
