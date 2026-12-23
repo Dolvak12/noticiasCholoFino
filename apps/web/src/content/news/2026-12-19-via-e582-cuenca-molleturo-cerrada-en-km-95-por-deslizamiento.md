@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Vialidad
 publishedAt: 2026-12-19T00:27:11.000Z
-updatedAt: 2026-12-20T01:18:08.146Z
+updatedAt: 2026-12-23T12:44:45.792Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/via-cuenca-molleturo-el-empalme-permanece-cerrada-por-deslizamiento/
@@ -68,3 +68,7 @@ Se recomienda seguir los canales oficiales de información para estar al tanto d
 ## Actualización · 20:18
 
 El balance actualizado a las 14:58 de este sábado 19 de diciembre reporta que las lluvias afectan a 51 vías en Ecuador, mientras que la Secretaría de Gestión de Riesgos contabilizó 97,01 kilómetros dañados. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-51-vias-afectadas-ecuador-19-diciembre-136410/))
+
+## Actualización · 07:44
+
+Hasta las 07:30 de este 23 de diciembre de 2026, el Ministerio de Infraestructura y Transporte (MIT) reportó que la vía continúa cerrada debido a una serie de deslizamientos ocurridos el día anterior en los kilómetros 96 y 103. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/23/cuenca-molleturo-el-empalme-cerrada-2/))

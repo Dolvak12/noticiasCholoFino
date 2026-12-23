@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:13:33.421Z",
+  "updatedAt": "2026-12-23T12:49:10.996Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -29,6 +29,22 @@
   "items": [
     {
       "item": {
+        "sourceId": "radio-vision-cuenca-yt-yt",
+        "sourceName": "Radio Visión Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Entrevista a Lenin Ramírez sobre concurso de Jueces de la Corte Nacional",
+        "link": "https://www.youtube.com/watch?v=L8sTtcNB-zA&t=0s",
+        "publishedAt": "2026-12-23T12:26:31+00:00",
+        "rawSummary": "Diálogo con Lenin Ramírez, Director Provincial de Azuay, acerca del proceso de concurso para la selección de Jueces de la Corte Nacional de Justicia. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] En #DiálogoDirecto conversaremos con Lenin Ramírez, Director Provincial de Azuay, para hablar del concurso para la selección de Jueces de la corte nacional de justicia. 📻 Sintoniza 106.1 FM en #Azuay - #Cañar y en todo el mundo por:🌎 www.radiovisioncuenca.com",
+        "publisherLabel": "Radio Visión Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-23T12:45:02.701Z",
+      "localScore": 4
+    },
+    {
+      "item": {
         "sourceId": "bing-news-cuenca-dinased",
         "sourceName": "elDiario.es",
         "sourceType": "verified-media",
@@ -40,8 +56,57 @@
         "rawSummary": "La coalición mantendrá la línea de trabajo desarrollada durante este mandato, con especial atención a la vivienda, la defensa y mejora de los servicios públicos y el mantenimiento urbano ...",
         "publisherLabel": "elDiario.es"
       },
-      "queuedAt": "2026-12-23T12:07:09.087Z",
+      "queuedAt": "2026-12-23T12:48:45.081Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Portada 23 de diciembre de 2026",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/portada-23-de-diciembre-de-2026/",
+        "publishedAt": "2026-12-23T10:00:00.000Z",
+        "rawSummary": "La entrada Portada 23 de diciembre de 2026 se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-OKEI-DIC-23-512x1024.jpg"
+      },
+      "queuedAt": "2026-12-23T12:45:23.592Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Europa Press on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Detenido por amenazar e intentar herir con un cuchillo a varias personas en el barrio de La Victoria",
+        "link": "https://www.msn.com/es-es/noticias/other/detenido-por-amenazar-e-intentar-herir-con-un-cuchillo-a-varias-personas-en-el-barrio-de-la-victoria/ar-AA2kczOH",
+        "publishedAt": "2026-12-23T04:24:38.000Z",
+        "rawSummary": "VALLADOLID, 23 (EUROPA PRESS) Agentes de la Policía Nacional han detenido en Valladolid a un hombre como presunto autor de un delito de amenazas, después de que supuestamente intimidara con un cuchill ...",
+        "publisherLabel": "Europa Press on MSN"
+      },
+      "queuedAt": "2026-12-23T12:45:24.675Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Europa Press on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Sucesos.- La Policía Nacional evita la conocida estafa del tocomocho y detiene a tres personas en Estepona",
+        "link": "https://www.msn.com/es-es/noticias/other/sucesos-la-polic%C3%ADa-nacional-evita-la-conocida-estafa-del-tocomocho-y-detiene-a-tres-personas-en-estepona/ar-AA2kcdeV",
+        "publishedAt": "2026-12-23T04:11:48.000Z",
+        "rawSummary": "MÁLAGA, 23 (EUROPA PRESS) La Policía Nacional ha evitado la conocida estafa del tocomocho y ha detenido a los presuntos autores--un hombre y dos mujeres- en Estepona (Málaga), supuestos integrantes de ...",
+        "publisherLabel": "Europa Press on MSN"
+      },
+      "queuedAt": "2026-12-23T12:45:25.177Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -56,7 +121,7 @@
         "rawSummary": "Narcisa Aguilar empezó a trabajar en Geomil en 2001, cuando se embalaban cajas enteras de juguetes. Hoy está al frente de la oficina madrileña, donde diciembre sigue siendo el mes de más envíos.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-23T12:07:36.117Z",
+      "queuedAt": "2026-12-23T12:49:07.797Z",
       "localScore": 2
     },
     {
@@ -72,7 +137,7 @@
         "rawSummary": "La tasa de empleo adecuado subió cinco puntos porcentuales en un año y alcanzó su nivel más alto de 2026. Al abrir los microdatos de la ENEMDU, tres elementos explican por qué el salto luce tan grande ...",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-23T12:07:37.176Z",
+      "queuedAt": "2026-12-23T12:49:08.705Z",
       "localScore": 2
     },
     {
@@ -88,7 +153,7 @@
         "rawSummary": "El embalse La Plata quedó a solo tres centímetros de alcanzar su punto de control, al registrar un nivel de 40.53 metros durante la mañana de este miércoles, según el monitoreo diario de la Autoridad ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-23T12:07:38.092Z",
+      "queuedAt": "2026-12-23T12:49:09.780Z",
       "localScore": 2
     },
     {
@@ -104,7 +169,7 @@
         "rawSummary": "Un hombre de 35 años fue arrestado en relación con una presunta agresión con arma blanca reportada a las 7:48 p.m. del martes en la calle San Rafael, frente al Hogar Casa Amparo, en San Juan, informó ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-23T12:04:17.377Z",
+      "queuedAt": "2026-12-23T12:45:25.972Z",
       "localScore": 2
     },
     {
@@ -120,7 +185,7 @@
         "rawSummary": "En 1926, la venta del primer vehículo Chevrolet por parte de E. Maulme marcó el inicio de una relación que, […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T12:07:38.691Z",
+      "queuedAt": "2026-12-23T12:49:10.279Z",
       "localScore": 2
     },
     {
@@ -136,55 +201,7 @@
         "rawSummary": "A las 4:44 de la madrugada del pasado martes, un bar de copas y cachimbas ubicado en el número 50 […] ...",
         "publisherLabel": "El Independiente on MSN"
       },
-      "queuedAt": "2026-12-23T12:07:39.317Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Casa Frida fortalece su aporte a la lectura, la cultura y el encuentro comunitario",
-        "link": "https://elnuevotiempo.com/casa-frida-fortalece-su-aporte-a-la-lectura-la-cultura-y-el-encuentro-comunitario/",
-        "publishedAt": "2026-12-23T01:47:20.000Z",
-        "rawSummary": "Hay espacios que van más allá de sus paredes y se convierten en lugares donde nacen historias, se comparten conocimientos […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T12:07:40.185Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Quemaduras, cortes y caídas: los accidentes que pueden arruinar las celebraciones de diciembre",
-        "link": "https://elnuevotiempo.com/quemaduras-cortes-y-caidas-los-accidentes-que-pueden-arruinar-las-celebraciones-de-diciembre/",
-        "publishedAt": "2026-12-23T01:38:14.000Z",
-        "rawSummary": "Las celebraciones de diciembre reúnen a familias y amigos alrededor de cenas, actividades recreativas y encuentros sociales. Sin embargo, también […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T12:07:40.985Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Navidad para todos, nos convoca a la solidaridad para apoyar a 24 personas con discapacidad",
-        "link": "https://elnuevotiempo.com/navidad-para-todos-nos-convoca-a-la-solidaridad-para-apoyar-a-24-personas-con-discapacidad/",
-        "publishedAt": "2026-12-23T00:34:06.000Z",
-        "rawSummary": "La solidaridad puede expresarse de diferentes maneras, y esta Navidad se convierte en una oportunidad para atender necesidades concretas. Por […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T12:07:41.703Z",
+      "queuedAt": "2026-12-23T12:49:10.995Z",
       "localScore": 2
     },
     {
@@ -201,23 +218,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/FP2PRA2ETNCSZLWG5IWNQJLQCY.png?auth=7700453ed3408843f1d26414b46b91b787ec1342dab2cc5f9c2f7f0afe3aca67&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-23T12:07:08.377Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "CNE recordó que el pago de 20 dólares a los miembros de mesa de las elecciones tiene tres opciones",
-        "link": "https://www.elcomercio.com/actualidad/politica/cne-recordo-que-el-pago-de-20-dolares-a-los-miembros-de-mesa-de-las-elecciones-tiene-tres-opciones/",
-        "publishedAt": "2026-12-23T01:08:44.000Z",
-        "rawSummary": "El CNE pagará 20 dólares a quienes integraron las Juntas Receptoras del Voto en las elecciones del 29 de noviembre. Conoce cómo registrar tu cuenta bancaria y las otras formas de cobro",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-23T12:13:33.416Z",
+      "queuedAt": "2026-12-23T12:48:43.118Z",
       "localScore": 0
     }
   ]
