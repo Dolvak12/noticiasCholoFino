@@ -151,6 +151,7 @@ export interface DiscoverScrapeAtlasOptions {
 
 const DEFAULT_BASE_URL = 'https://api.scrapeatlas.com';
 const DEFAULT_CACHE_TTL_MS = 45 * 60 * 1000;
+const AUTO_PACE_WINDOW_MS = 16 * 60 * 60 * 1000;
 const DEFAULT_DAILY_MAX_CALLS = 36;
 const HARD_MAX_DAILY_CALLS = 200;
 const COOLDOWN_MS = 60 * 60 * 1000;
@@ -210,12 +211,23 @@ function clampDailyMaxCalls(raw: number | string | undefined): number {
   return Math.max(0, Math.min(HARD_MAX_DAILY_CALLS, Math.floor(parsed)));
 }
 
-function resolveCacheTtlMs(override?: number): number {
-  if (typeof override === 'number' && Number.isFinite(override) && override >= 0) {
-    return override;
+export function resolveEffectiveCacheTtlMs(options: {
+  override?: number;
+  dailyMaxCalls?: number;
+  sweepSize?: number;
+} = {}): number {
+  if (typeof options.override === 'number' && Number.isFinite(options.override) && options.override >= 0) {
+    return options.override;
   }
   const envVal = Number.parseInt(process.env.SCRAPEATLAS_CACHE_TTL_MS || '', 10);
   if (Number.isFinite(envVal) && envVal >= 0) return envVal;
+
+  const dailyMax = Math.max(0, Math.floor(options.dailyMaxCalls ?? DEFAULT_DAILY_MAX_CALLS));
+  const sweepSize = Math.max(1, Math.floor(options.sweepSize ?? 1));
+  const sweepsPerDay = Math.floor(dailyMax / sweepSize);
+  if (sweepsPerDay >= 2) {
+    return Math.max(DEFAULT_CACHE_TTL_MS, Math.floor(AUTO_PACE_WINDOW_MS / sweepsPerDay));
+  }
   return DEFAULT_CACHE_TTL_MS;
 }
 
@@ -396,7 +408,7 @@ function loadState(statePath: string, todayEc: string): ScrapeAtlasStateFile {
       dateEc: todayEc,
       callsToday: sameDay && Number.isFinite(parsed.callsToday) ? Math.max(0, Math.floor(parsed.callsToday!)) : 0,
       cooldownUntilMs: Number.isFinite(parsed.cooldownUntilMs) ? parsed.cooldownUntilMs! : 0,
-      lastFetchedAtMs: Number.isFinite(parsed.lastFetchedAtMs) ? parsed.lastFetchedAtMs! : 0,
+      lastFetchedAtMs: sameDay && Number.isFinite(parsed.lastFetchedAtMs) ? parsed.lastFetchedAtMs! : 0,
       rotationCursor:
         typeof parsed.rotationCursor === 'number' && Number.isFinite(parsed.rotationCursor)
           ? Math.max(0, Math.floor(parsed.rotationCursor))
@@ -405,7 +417,7 @@ function loadState(statePath: string, todayEc: string): ScrapeAtlasStateFile {
       lastLatencyMs: typeof parsed.lastLatencyMs === 'number' ? parsed.lastLatencyMs : undefined,
       timeoutsToday: sameDay && Number.isFinite(parsed.timeoutsToday) ? Math.max(0, Math.floor(parsed.timeoutsToday!)) : 0,
       lastError: typeof parsed.lastError === 'string' ? parsed.lastError : undefined,
-      lastItems: Array.isArray(parsed.lastItems) ? parsed.lastItems : [],
+      lastItems: sameDay && Array.isArray(parsed.lastItems) ? parsed.lastItems : [],
     };
   } catch {
     return empty;
@@ -563,15 +575,16 @@ export async function discoverScrapeAtlasNews(
   if (!isAllowedBaseUrl(baseUrl)) return [];
 
   const nowMs = options.nowMs ?? Date.now();
-  const ttlMs = resolveCacheTtlMs(options.ttlMs);
+  const dailyMaxCalls = clampDailyMaxCalls(options.dailyMaxCalls ?? process.env.SCRAPEATLAS_DAILY_MAX_CALLS);
+  const sources = options.sources ?? SCRAPEATLAS_CUENCA_SOURCES;
+  const sweepSize = Math.max(1, selectScrapeAtlasSweepSources(sources, 0).selected.length);
+  const ttlMs = resolveEffectiveCacheTtlMs({ override: options.ttlMs, dailyMaxCalls, sweepSize });
   const timeoutMs = resolveFetchTimeoutMs(options.timeoutMs);
   const retryDelayMs =
     typeof options.retryDelayMs === 'number' && Number.isFinite(options.retryDelayMs) && options.retryDelayMs >= 0
       ? options.retryDelayMs
       : TRANSIENT_RETRY_DELAY_MS;
-  const dailyMaxCalls = clampDailyMaxCalls(options.dailyMaxCalls ?? process.env.SCRAPEATLAS_DAILY_MAX_CALLS);
   const allowNight = options.allowNight ?? process.env.SCRAPEATLAS_ALLOW_NIGHT === 'true';
-  const sources = options.sources ?? SCRAPEATLAS_CUENCA_SOURCES;
   const fetchFn = options.fetchFn ?? fetch;
 
   const todayEc = getEcuadorDateKey(nowMs);
@@ -645,6 +658,7 @@ export async function discoverScrapeAtlasNews(
   const seen = new Set<string>();
   let succeededCount = 0;
   let maxLatencyMs = 0;
+  let rawEntriesTotal = 0;
 
   for (const res of results) {
     maxLatencyMs = Math.max(maxLatencyMs, res.latencyMs);
@@ -657,6 +671,7 @@ export async function discoverScrapeAtlasNews(
     succeededCount += 1;
 
     const entries = extractScrapeAtlasEntries(res.payload, res.source);
+    rawEntriesTotal += entries.length;
     for (const entry of entries) {
       const key = normalizeUrlKey(entry.link);
       if (seen.has(key)) continue;
@@ -719,6 +734,9 @@ export async function discoverScrapeAtlasNews(
     state.lastItems = [];
   }
 
+  console.log(
+    `[ScrapeAtlas] barrido: fuentes=${results.map((r) => r.source.id.replace('scrapeatlas-fb-', '')).join(',')} ok=${succeededCount}/${results.length} raw=${rawEntriesTotal} aceptados=${finalItems.length} calls=${state.callsToday}/${dailyMaxCalls} ttl=${Math.round(ttlMs / 60000)}m maxMs=${maxLatencyMs}`
+  );
   saveState(statePath, state);
   return succeededCount > 0 ? finalItems : [];
 }

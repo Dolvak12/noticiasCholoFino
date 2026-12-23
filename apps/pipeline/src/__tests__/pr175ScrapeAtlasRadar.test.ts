@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import {
   discoverScrapeAtlasNews,
   extractScrapeAtlasEntries,
+  resolveEffectiveCacheTtlMs,
   resolveFetchTimeoutMs,
   SCRAPEATLAS_CUENCA_SOURCES,
   selectScrapeAtlasSweepSources,
@@ -422,6 +423,7 @@ test('PR #177: Opción A rota 1 crédito entre 4 páginas de Azuay/Cañar sin pa
       await discoverScrapeAtlasNews(tempRoot, {
         apiKey: 'sa_test_key',
         sources,
+        ttlMs: 45 * 60 * 1000,
         nowMs: startMs + i * 50 * 60 * 1000,
         dailyMaxCalls: 12,
         fetchFn: async (input) => {
@@ -521,4 +523,85 @@ test('Especialistas EC se consulta un barrido sí y uno no, con los mismos 3 cr�
   assert.equal(cursor, 0);
   assert.ok(vistos.every((id, i) => (id === 'scrapeatlas-fb-especialistasec') === (i % 2 === 0)));
   assert.equal(new Set(vistos).size, 5);
+});
+
+test('PR #178: resolveEffectiveCacheTtlMs reparte las llamadas en 16h diurnas y respeta overrides', () => {
+  const prev = process.env.SCRAPEATLAS_CACHE_TTL_MS;
+  delete process.env.SCRAPEATLAS_CACHE_TTL_MS;
+  try {
+    assert.equal(resolveEffectiveCacheTtlMs({ dailyMaxCalls: 12, sweepSize: 3 }), 240 * 60 * 1000);
+    assert.equal(resolveEffectiveCacheTtlMs({ dailyMaxCalls: 36, sweepSize: 3 }), 80 * 60 * 1000);
+    assert.equal(resolveEffectiveCacheTtlMs({ dailyMaxCalls: 72, sweepSize: 3 }), 45 * 60 * 1000);
+    assert.equal(resolveEffectiveCacheTtlMs({ dailyMaxCalls: 2, sweepSize: 3 }), 45 * 60 * 1000);
+    assert.equal(
+      resolveEffectiveCacheTtlMs({ override: 10 * 60 * 1000, dailyMaxCalls: 12, sweepSize: 3 }),
+      10 * 60 * 1000
+    );
+    process.env.SCRAPEATLAS_CACHE_TTL_MS = '3600000';
+    assert.equal(resolveEffectiveCacheTtlMs({ dailyMaxCalls: 12, sweepSize: 3 }), 3600000);
+  } finally {
+    if (prev !== undefined) process.env.SCRAPEATLAS_CACHE_TTL_MS = prev;
+    else delete process.env.SCRAPEATLAS_CACHE_TTL_MS;
+  }
+});
+
+test('PR #178: auto-espaciado 12/día cubre 06:15–18:30 EC sin agotar créditos antes de la tarde y resetea al día siguiente', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'cholofino-sa-pace-'));
+  const sources = SCRAPEATLAS_CUENCA_SOURCES.filter((s) => !s.cadaDos);
+  const prevTtlEnv = process.env.SCRAPEATLAS_CACHE_TTL_MS;
+  delete process.env.SCRAPEATLAS_CACHE_TTL_MS;
+  const seenPerCall: string[][] = [];
+  let current: string[] = [];
+
+  const runAt = async (isoUtc: string) => {
+    current = [];
+    await discoverScrapeAtlasNews(tempRoot, {
+      apiKey: 'sa_test_key',
+      sources,
+      dailyMaxCalls: 12,
+      nowMs: Date.parse(isoUtc),
+      fetchFn: async (input) => {
+        current.push(decodeURIComponent(String(input)));
+        return jsonResponse({ data: { posts: [] } });
+      },
+    });
+    seenPerCall.push(current);
+  };
+
+  try {
+    // 06:15 EC -> barrido 1 (3 llamadas)
+    await runAt('2026-12-22T11:15:00.000Z');
+    // 08:00 EC -> dentro de 4h -> caché (0 llamadas)
+    await runAt('2026-12-22T13:00:00.000Z');
+    // 10:20 EC -> barrido 2 (3 llamadas)
+    await runAt('2026-12-22T15:20:00.000Z');
+    // 14:25 EC -> barrido 3 (3 llamadas)
+    await runAt('2026-12-22T19:25:00.000Z');
+    // 18:30 EC -> barrido 4 (3 llamadas)
+    await runAt('2026-12-22T23:30:00.000Z');
+
+    assert.equal(seenPerCall[0].length, 3);
+    assert.equal(seenPerCall[1].length, 0, 'A las 08:00 EC debe seguir en caché (TTL 4h)');
+    assert.equal(seenPerCall[2].length, 3);
+    assert.equal(seenPerCall[3].length, 3);
+    assert.equal(seenPerCall[4].length, 3);
+    assert.ok(seenPerCall[0].some((u) => u.includes('troncallive')));
+    assert.ok(seenPerCall[2].some((u) => u.includes('LavozdelAustro')));
+    assert.ok(seenPerCall[3].some((u) => u.includes('RedInformativaCuenca')));
+    assert.ok(seenPerCall[4].some((u) => u.includes('azoguesunido')));
+
+    const statePath = join(tempRoot, 'apps/pipeline/out/cache/scrapeatlas-state.json');
+    const stateDay1 = JSON.parse(readFileSync(statePath, 'utf-8')) as ScrapeAtlasStateFile;
+    assert.equal(stateDay1.callsToday, 12);
+
+    // Día siguiente 06:15 EC -> resetea callsToday y caché, vuelve a barrer (3 llamadas)
+    await runAt('2026-12-23T11:15:00.000Z');
+    assert.equal(seenPerCall[5].length, 3);
+    const stateDay2 = JSON.parse(readFileSync(statePath, 'utf-8')) as ScrapeAtlasStateFile;
+    assert.equal(stateDay2.dateEc, '2026-12-23');
+    assert.equal(stateDay2.callsToday, 3);
+  } finally {
+    if (prevTtlEnv !== undefined) process.env.SCRAPEATLAS_CACHE_TTL_MS = prevTtlEnv;
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
 });

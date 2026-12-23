@@ -14,10 +14,13 @@ if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
   export VIDEO_ENGINE="editorial"
 fi
 
-# Migrar en caliente cooldowns heredados de docker-compose previo (120m/45m -> 90m/30m/5m)
-# sin recrear el contenedor en Oracle; respeta overrides explícitos distintos.
-if [ "${FB_MIN_POST_GAP_MINUTES:-}" = "120" ] || [ -z "${FB_MIN_POST_GAP_MINUTES:-}" ]; then
-  export FB_MIN_POST_GAP_MINUTES="90"
+# Cooldowns por defecto (120m regular / 30m breaking / 5m violencia) y tope diario FB=8;
+# respeta overrides explícitos distintos.
+if [ -z "${FB_MAX_DAILY_POSTS:-}" ]; then
+  export FB_MAX_DAILY_POSTS="8"
+fi
+if [ -z "${FB_MIN_POST_GAP_MINUTES:-}" ]; then
+  export FB_MIN_POST_GAP_MINUTES="120"
 fi
 if [ "${FB_BREAKING_MIN_GAP_MINUTES:-}" = "45" ] || [ -z "${FB_BREAKING_MIN_GAP_MINUTES:-}" ]; then
   export FB_BREAKING_MIN_GAP_MINUTES="30"
@@ -207,7 +210,7 @@ count_published_today_ec() {
 }
 
 should_run_video_cycle() {
-  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));const arr=(Array.isArray(d)?d:[]).filter(x=>x&&x.status!=='failed');const now=Date.now();const hasPlayableVideo=(x)=>{if(typeof x.nativeVideoUrl==='string'&&x.nativeVideoUrl.trim().toLowerCase().startsWith('https://'))return true;const p=typeof x.videoPath==='string'?x.videoPath.trim():'';if(!p)return false;if(fs.existsSync(p))return true;const norm=p.split(String.fromCharCode(92)).join('/');const idx=norm.indexOf('apps/');return idx>=0&&fs.existsSync(norm.slice(idx));};const pendingVids=arr.filter(x=>x.status==='pending'&&x.mode==='video'&&Number.isFinite(Date.parse(x.createdAt||''))&&(now-Date.parse(x.createdAt))<6*3600000&&hasPlayableVideo(x));const disp=arr.filter(x=>['done','posted_needs_comment','posted_needs_story'].includes(x.status)).sort((a,b)=>(Date.parse(b.updatedAt||b.createdAt||'')||0)-(Date.parse(a.updatedAt||a.createdAt||'')||0));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const todayEc=fmt.format(new Date(now));const hourEc=Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Guayaquil',hour:'2-digit',hour12:false}).format(new Date(now)))%24;const fbMax=process.env.FB_MAX_DAILY_POSTS==='0'?0:Math.max(1,Number.parseInt(process.env.FB_MAX_DAILY_POSTS||'5',10)||5);const regToday=disp.filter(x=>!x.breakingOverflowEligible&&!x.videoOnly&&(()=>{const ms=Date.parse(x.updatedAt||x.createdAt||'');return Number.isFinite(ms)&&fmt.format(new Date(ms))===todayEc})()).length;if(fbMax>0&&regToday>=fbMax&&hourEc<19){console.log(0);process.exit(0)}if(fbMax>=3&&regToday>=fbMax-1&&hourEc<18&&pendingVids.length>=1){console.log(0);process.exit(0)}const lastWasVid=disp[0]?.mode==='video';if(pendingVids.length>=2||(pendingVids.length===1&&lastWasVid)){console.log(0);process.exit(0)}console.log(!lastWasVid?1:0)}catch{console.log(process.argv[1]==='0'?1:0)}" "${LAST_WAS_VIDEO:-0}" 2>/dev/null || { [ "${LAST_WAS_VIDEO:-0}" -eq 0 ] && echo 1 || echo 0; }
+  node -e "try{const fs=require('fs');const d=JSON.parse(fs.readFileSync('data/outbox.json','utf8'));const arr=(Array.isArray(d)?d:[]).filter(x=>x&&x.status!=='failed');const now=Date.now();const hasPlayableVideo=(x)=>{if(typeof x.nativeVideoUrl==='string'&&x.nativeVideoUrl.trim().toLowerCase().startsWith('https://'))return true;const p=typeof x.videoPath==='string'?x.videoPath.trim():'';if(!p)return false;if(fs.existsSync(p))return true;const norm=p.split(String.fromCharCode(92)).join('/');const idx=norm.indexOf('apps/');return idx>=0&&fs.existsSync(norm.slice(idx));};const pendingVids=arr.filter(x=>x.status==='pending'&&x.mode==='video'&&Number.isFinite(Date.parse(x.createdAt||''))&&(now-Date.parse(x.createdAt))<6*3600000&&hasPlayableVideo(x));const disp=arr.filter(x=>['done','posted_needs_comment','posted_needs_story'].includes(x.status)).sort((a,b)=>(Date.parse(b.updatedAt||b.createdAt||'')||0)-(Date.parse(a.updatedAt||a.createdAt||'')||0));const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'});const todayEc=fmt.format(new Date(now));const hourEc=Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/Guayaquil',hour:'2-digit',hour12:false}).format(new Date(now)))%24;const fbMax=process.env.FB_MAX_DAILY_POSTS==='0'?0:Math.max(1,Number.parseInt(process.env.FB_MAX_DAILY_POSTS||'8',10)||8);const regToday=disp.filter(x=>!x.breakingOverflowEligible&&!x.videoOnly&&(()=>{const ms=Date.parse(x.updatedAt||x.createdAt||'');return Number.isFinite(ms)&&fmt.format(new Date(ms))===todayEc})()).length;if(fbMax>0&&regToday>=fbMax&&hourEc<19){console.log(0);process.exit(0)}if(fbMax>=3&&regToday>=fbMax-1&&hourEc<18&&pendingVids.length>=1){console.log(0);process.exit(0)}const lastWasVid=disp[0]?.mode==='video';if(pendingVids.length>=2||(pendingVids.length===1&&lastWasVid)){console.log(0);process.exit(0)}console.log(!lastWasVid?1:0)}catch{console.log(process.argv[1]==='0'?1:0)}" "${LAST_WAS_VIDEO:-0}" 2>/dev/null || { [ "${LAST_WAS_VIDEO:-0}" -eq 0 ] && echo 1 || echo 0; }
 }
 
 start_yt_watch

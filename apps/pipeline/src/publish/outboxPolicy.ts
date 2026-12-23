@@ -544,7 +544,7 @@ export function countTelegramSentTodayEc<
 /**
  * Resolves the minimum cooldown gap in minutes before dispatching the next Facebook post.
  * Violent crimes (`videoOnly` / `strictViolenceCrime`) use the shortest window (default 5 min),
- * breaking news uses `breakingMinGapMinutes` (default 30 min), and routine posts use `minFbGapMinutes` (default 90 min).
+ * breaking news uses `breakingMinGapMinutes` (default 30 min), and routine posts use `minFbGapMinutes` (default 120 min).
  */
 export function resolveEffectiveFacebookGapMinutes(params: {
   minFbGapMinutes: number;
