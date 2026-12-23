@@ -1577,7 +1577,7 @@
     "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-23T15:13:15.588Z",
-    "updatedAt": "2026-12-23T23:29:46.964Z",
+    "updatedAt": "2026-12-23T23:35:11.888Z",
     "lastError": "expired-stale-alert-8h"
   },
   {
@@ -1751,6 +1751,7 @@
     "updatedAt": "2026-12-24T01:26:12.982Z",
     "dispatchedAt": "2026-12-23T23:29:46.675Z",
     "commentId": "external-webhook-no-post-id",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp4"
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026.mp4",
+    "lastError": "duplicate-already-on-fb-event-1540779625777323_122116131423564475"
   }
 ]
