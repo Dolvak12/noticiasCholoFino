@@ -1,3 +1,4 @@
+import { normalizarVuelco } from '../editorial/vuelcos.js';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
@@ -693,18 +694,22 @@ export function isSafeIncidentMapOnlyStory(
   category: string,
   summary = ''
 ): boolean {
-  const normTitle = title
+  const normTitle = normalizarVuelco(
+    title
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ')
-    .trim();
-  const normalized = `${title} ${summary}`
+    .trim()
+  );
+  const normalized = normalizarVuelco(
+    `${title} ${summary}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+  );
   if (
     NON_INCIDENT_TOOL_OR_CAMPAIGN_RE.test(normalized) &&
     !/\b(robaron|asaltaron|asesin\w*|homicid\w*|fallecid\w*|muerte\s+violenta|cadaver|choque\s+fatal|atropell\w*|balacer\w*|tiroteo|secuestr\w*|allanamiento)\b/i.test(
@@ -781,12 +786,14 @@ const INSTITUTIONAL_JUDICIAL_RE =
  * when there is no violent crime/robbery/arrest context, while blocking portraits and synthetic AI.
  */
 export function isTrafficOrRoadIncidentStory(title: string, summary = ''): boolean {
-  const norm = `${title} ${summary}`
+  const norm = normalizarVuelco(
+    `${title} ${summary}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+  );
   if (VIOLENT_CRIME_STRICT_RE.test(norm)) {
     return false;
   }

@@ -14,6 +14,8 @@ export interface ScrapeAtlasSource {
   url?: string;
   handle?: string;
   slot?: 'core' | 'rotating';
+  /** Dentro de la rotación, se consulta un barrido sí y uno no. */
+  cadaDos?: boolean;
   crimeFocusOnly?: boolean;
   defaultZone?: 'Cuenca' | 'Azuay';
 }
@@ -22,6 +24,7 @@ export interface ScrapeAtlasSource {
  * Opción A — mismo presupuesto de 3 llamadas/barrido (12/día):
  * - 2 fijas (core): CrónicaCuenca + Azuay 24/7
  * - 1 rotativa por barrido: Troncal Live (Cañar) -> El Azuayo (Austro) -> Red Informativa Cuenca -> Azogues Unido (Cañar)
+ * - Especialistas EC (Paute, Gualaceo y Cuenca) se intercala en esa rotativa: un barrido sí y uno no, sin gastar más
  * Todas enfocadas en crónica roja y emergencias graves (P0_CRIME_EMERGENCY) sin copiar imágenes de terceros.
  */
 export const SCRAPEATLAS_CUENCA_SOURCES: ScrapeAtlasSource[] = [
@@ -42,6 +45,16 @@ export const SCRAPEATLAS_CUENCA_SOURCES: ScrapeAtlasSource[] = [
     slot: 'core',
     crimeFocusOnly: true,
     defaultZone: 'Cuenca',
+  },
+  {
+    id: 'scrapeatlas-fb-especialistasec',
+    platform: 'facebook',
+    sourceName: 'Especialistas EC (ScrapeAtlas)',
+    url: 'https://www.facebook.com/profile.php?id=100086181035933',
+    slot: 'rotating',
+    cadaDos: true,
+    crimeFocusOnly: true,
+    defaultZone: 'Azuay',
   },
   {
     id: 'scrapeatlas-fb-troncallive',
@@ -86,7 +99,12 @@ export function selectScrapeAtlasSweepSources(
   rotationCursor: number
 ): { selected: ScrapeAtlasSource[]; nextCursor: number; usedRotating: boolean } {
   const core = sources.filter((s) => s.slot !== 'rotating');
-  const rotating = sources.filter((s) => s.slot === 'rotating');
+  const seguidas = sources.filter((s) => s.slot === 'rotating' && s.cadaDos);
+  const resto = sources.filter((s) => s.slot === 'rotating' && !s.cadaDos);
+  const rotating =
+    seguidas.length > 0 && resto.length > 0
+      ? resto.flatMap((s, i) => [seguidas[i % seguidas.length], s])
+      : [...seguidas, ...resto];
   if (rotating.length === 0) {
     return { selected: core, nextCursor: 0, usedRotating: false };
   }
