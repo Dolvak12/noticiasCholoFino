@@ -1672,10 +1672,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca-story.jpg",
     "id": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-23T14:07:55.198Z",
-    "updatedAt": "2026-12-23T14:20:10.927Z",
+    "updatedAt": "2026-12-23T14:48:45.191Z",
     "dispatchedAt": "2026-12-23T14:20:39.219Z",
     "postId": "1942110180485414",
     "videoUrl": "https://www.facebook.com/reel/1942110180485414/",
@@ -1705,7 +1705,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T14:10:11.285Z",
-    "updatedAt": "2026-12-23T14:10:11.285Z"
+    "updatedAt": "2026-12-23T14:49:34.538Z",
+    "lastError": "cooldown-local-28.9m"
   },
   {
     "slug": "2026-12-23-nuevos-grafitis-danan-los-arcos-patrimoniales-del-puente-roto-en-cuenca",
@@ -1732,7 +1733,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T14:42:19.275Z",
-    "updatedAt": "2026-12-23T14:42:19.275Z"
+    "updatedAt": "2026-12-23T14:49:34.417Z",
+    "lastError": "cooldown-local-28.9m"
   },
   {
     "slug": "2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos",
@@ -1756,8 +1758,9 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos-story.jpg",
     "id": "2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-23T14:44:54.289Z",
-    "updatedAt": "2026-12-23T14:44:54.289Z"
+    "updatedAt": "2026-12-23T14:49:34.280Z",
+    "lastError": "video-missing-strict-no-photo-fallback"
   }
 ]
