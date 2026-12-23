@@ -975,7 +975,7 @@ const letraDelRotulo = (dato: string) => (dato.length > 96 ? 42 : dato.length > 
 /** Borde inferior del titular, contando las líneas que ocupa. */
 function finDelRotulo(dato: string): number {
   const size = letraDelRotulo(dato);
-  return 350 + Math.ceil((dato.length * size * 0.46) / 900) * size * 1.14;
+  return 350 + Math.ceil((dato.length * size * 0.43) / 900) * size * 1.14;
 }
 
 async function rotuloPng(dato: string, etiqueta: string, fonts: LoadedFonts): Promise<Buffer> {
