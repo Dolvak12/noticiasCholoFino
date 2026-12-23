@@ -1608,11 +1608,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en-story.jpg",
     "id": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-22T18:25:00.218Z",
-    "updatedAt": "2026-12-23T00:07:44.744Z",
-    "lastError": "fb-daily-cap-8/5"
+    "updatedAt": "2026-12-23T02:47:19.692Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
@@ -1745,6 +1745,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T01:45:20.491Z",
-    "updatedAt": "2026-12-23T01:45:20.491Z"
+    "updatedAt": "2026-12-23T01:46:46.590Z",
+    "lastError": "fb-daily-cap-8/5"
   }
 ]
