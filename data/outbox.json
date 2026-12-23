@@ -1635,11 +1635,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-story.jpg",
     "id": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-22T19:21:52.942Z",
-    "updatedAt": "2026-12-23T00:07:44.591Z",
-    "lastError": "fb-daily-cap-8/5"
+    "updatedAt": "2026-12-23T03:28:05.786Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti",
