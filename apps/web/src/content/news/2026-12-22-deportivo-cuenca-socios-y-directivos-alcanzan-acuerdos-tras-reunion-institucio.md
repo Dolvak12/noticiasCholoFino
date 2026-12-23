@@ -29,6 +29,8 @@ factBox:
 citizenImpact: Los socios del club deberán estar atentos a las próximas convocatorias oficiales para conocer los detalles específicos de la ejecución de estos acuerdos en la administración del equipo.
 youtubeVideoId: rNpRxhsbD0c
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122115901359564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio.mp3
 tags:
   - cuenca
