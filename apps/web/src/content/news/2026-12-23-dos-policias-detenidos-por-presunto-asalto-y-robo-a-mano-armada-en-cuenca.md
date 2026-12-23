@@ -37,7 +37,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Crónica Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1942110180485414/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca.mp4
+videoPublished: true
+fbPostId: "1942110180485414"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca.mp3
 tags:
   - cuenca

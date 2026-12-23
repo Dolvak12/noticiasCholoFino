@@ -1667,15 +1667,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef-story.jpg",
     "id": "2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-23T12:01:47.999Z",
-    "updatedAt": "2026-12-23T13:51:42.196Z",
-    "lastError": "cooldown-local-35.2m",
+    "updatedAt": "2026-12-23T14:20:10.098Z",
     "dispatchedAt": "2026-12-23T13:52:10.073Z",
     "postId": "1739915900806262",
     "videoUrl": "https://www.facebook.com/reel/1739915900806262/",
-    "commentId": "1739915900806262_1178029908422626"
+    "commentId": "1739915900806262_1178029908422626",
+    "storyId": "1878716790131473"
   },
   {
     "slug": "2026-12-23-obras-preliminares-para-el-intercambiador-de-gapal-modifican-el-transito-en-la",
@@ -1729,10 +1729,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca-story.jpg",
     "id": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-23T14:07:55.198Z",
-    "updatedAt": "2026-12-23T14:07:55.198Z"
+    "updatedAt": "2026-12-23T14:20:10.927Z",
+    "dispatchedAt": "2026-12-23T14:20:39.219Z",
+    "postId": "1942110180485414",
+    "videoUrl": "https://www.facebook.com/reel/1942110180485414/",
+    "commentId": "1942110180485414_4742819936001761"
   },
   {
     "slug": "2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa",
