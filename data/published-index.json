@@ -4928,5 +4928,23 @@
     "publishedAt": "2026-12-23T08:02:00.000Z",
     "firstPublishedAt": "2026-12-23T21:45:57.185Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e3b624c3da71cc6c",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/dos-polic%C3%ADas-reciben-prisi%C3%B3n-preventiva-tras-robo-a-una-vivienda-en-azuay/ar-AA2kdneZ",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay",
+    "publishedAt": "2026-12-23T12:52:34.000Z",
+    "firstPublishedAt": "2026-12-23T22:54:43.875Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "e0e643c41dc9e7e8",
+    "sourceUrl": "https://www.msn.com/es-es/noticias/other/un-conductor-muere-y-otro-resulta-herido-en-un-accidente-entre-dos-coches-en-la-n-iii-a-la-altura-de-minglanilla-cuenca/ar-AA2kdk5C",
+    "slug": "2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido",
+    "normalizedTitle": "Un conductor muere y otro resulta herido en un accidente entre dos coches en la N-III a la altura de Minglanilla (Cuenca)",
+    "publishedAt": "2026-12-23T09:31:37.000Z",
+    "firstPublishedAt": "2026-12-23T22:55:55.386Z",
+    "isUpdate": true
   }
 ]
