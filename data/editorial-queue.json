@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:45:44.510Z",
+  "updatedAt": "2026-12-23T02:57:11.787Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -8,42 +8,25 @@
       "resultado": "publicada"
     },
     {
-      "hora": "2026-12-23T01:41:53.578Z",
+      "hora": "2026-12-23T02:56:27.180Z",
       "titulo": "Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme",
-      "fuente": "Diario El Mercurio · Cuenca",
+      "fuente": "Diario El Mercurio (Cuenca)",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T01:41:53.703Z",
+      "hora": "2026-12-23T02:56:27.305Z",
       "titulo": "Incendio destruyó tres talleres y un inmueble en el sector de Mollobamba, en Cuenca",
       "fuente": "W Radio Cuenca (API)",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T01:42:04.847Z",
+      "hora": "2026-12-23T02:56:27.496Z",
       "titulo": "Ocho vías están cerradas por lluvias y deslizamientos, entre ellas Cuenca-Naranjal",
       "fuente": "Primicias",
-      "resultado": "[Dedup post-redacción] Ocho vías están cerradas por lluvias y deslizamientos, entre ellas Cuenca-Naranjal => Mismo incidente vial reciente (<18h) en \"2026-12-22-cierre-total-en-la-"
+      "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cuenca: las aguas termales de Baños son las más calientes de Ecuador",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/aguas-termales-banos-cuenca-mas-caliente-ecuador/",
-        "publishedAt": "2026-12-22T22:10:52.000Z",
-        "rawSummary": "Las aguas termales en la parroquia Baños de Cuenca, son las más calientes de Ecuador. Esta característica se debe a que es una zona de gran importancia geológica, particularmente por el movimiento del agua subterránea. Baños es uno de los atractivos turísticos rurales más cercanos de la capital azuaya, considerando que está a solo unos... La entrada Cuenca: las aguas termales de Baños son las más calientes de Ecuador se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Captura-de-pantalla-2026-12-22-162241-1024x652.png"
-      },
-      "queuedAt": "2026-12-23T01:45:44.510Z",
-      "localScore": 8
-    },
     {
       "item": {
         "sourceId": "el-mercurio-yt-yt",
@@ -57,55 +40,58 @@
         "rawSummary": "La Prefectura del Azuay, en alianza con el Hospital Santa Inés, llevará a cabo una jornada de cirugías gratuitas enfocada principalmente en casos de labio leporino y reconstrucciones. El proceso iniciará con un triaje el 23 de enero en la Casa de la Provincia, donde 20 médicos estadounidenses evaluarán a los pacientes. La meta es beneficiar a al menos 120 personas, incluyendo niños, adolescentes y adultos mayores de toda la provincia. Lugares: Azuay, Casa de la Provincia, Hospital Santa Inés. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Nosotros tenemos una meta como mínimo de 120 personas para realizar estas operaciones. [00:07] Bueno, esta es nuestra tercera misión, tenemos el apoyo del Hospital Santa Inés, donde se van a realizar las operaciones en el mes de marzo. [00:16] La Prefectura del Azuay ha tomado esta iniciativa justamente para beneficiar a todas las personas, niños, adolescentes, mujeres y adultos mayores que ya hayan tenido algún tipo de malformación, sobre todo en el tema de labio leporino. [00:30] Lo que queremos es, los médicos quieren hacer una reconstrucción en el caso de que ya hayan habido pues operaciones iniciales, ¿no? [00:38] Entonces, eso es un poco el proyecto que se está manteniendo ahora. [00:42] En el mes de enero, el 23 de enero, justamente va a haber ya un primer encuentro con los usuarios o con los beneficiarios. [00:51] Va a ser aquí en las instalaciones de la Casa de la Provincia, se van a adecuar espacios para que podamos todos, las personas puedan venir con sus familias y podamos hacer ya el primer triaje. [01:01] Para el primer triaje están viniendo 20 médicos de Estados Unidos, donde ellos les harán una evaluación y pues ellos serán los que determinen si es que son o no prospectos para esta operación, ¿no? [01:15] En el tema del triaje son los médicos los que ellos nos dan la última palabra si es que los niños o las personas pueden continuar con el siguiente paso que sería la operación en marzo. [01:26] Tenemos una base de datos bastante amplia, ya se han hecho varias operaciones, hace dos meses tuvimos una operación de hernia, de hernias para niños, más un tema pediátrico, se operaron a 80 niños. [01:38] Entonces, con un link se puede ir llenando la información para que las personas que necesiten de este servicio, pues puedan ellos inscribirse. [01:48] Pueden inscribirse en un link, en un link que la Prefectura vamos a poder informar a través de los medios digitales, a través de números de teléfono donde podremos nosotros ir receptando toda la información de las personas. [02:03] Más bien aprovecho para que hacer una invitación para que podamos a nivel provincial, lo que queremos es que todos los niños, personas de otras parroquias puedan acercarse y que pueda llegar a los lugares más lejanos, ¿no? [02:20] Acá cabe recalcar que las operaciones son totalmente gratuitas, se la va a realizar en el Hospital Santa Inés. [02:28] Nosotros tenemos una meta como mínimo de 120 personas para realizar estas operaciones, considerando obviamente que las operaciones son un poquito más extensas en su tiempo porque son ya cirugías, entonces nosotros aspir",
         "publisherLabel": "Diario El Mercurio Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T01:45:22.095Z",
+      "queuedAt": "2026-12-23T02:56:55.113Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "En Cuenca se realizarán 120 cirugías gratuitas de labio leporino y paladar hendido. ¿Cómo participar?",
         "link": "https://elmercurio.com.ec/cuenca/2026/12/22/cirugias-labio-leporino-cuenca-gratuitas/",
         "publishedAt": "2026-12-22T23:30:00.000Z",
-        "rawSummary": "La Prefectura del Azuay impulsará en Cuenca una nueva misión de cirugías gratuitas para pacientes con labio leporino y paladar hendido, proyecto liderado por la técnica de equidad e inclusión Andrea Tamayo. Esta tercera edición del programa médico se desarrolla en alianza con las fundaciones internacionales Healing Hands y Face of Tomorrow, la organización nacional... La entrada En Cuenca se realizarán 120 cirugías gratuitas de labio leporino y paladar hendido. ¿Cómo participar? se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "rawSummary": "La Prefectura del Azuay impulsará en Cuenca una nueva misión de cirugías gratuitas para pacientes con labio leporino y paladar hendido, proyecto liderado por la técnica de equidad e inclusión Andrea Tamayo. Esta tercera edición del programa médico se desarrolla en alianza con las fundaciones internacionales Healing Hands y Face of Tomorrow, la organización nacional Diaón, la Fundación Reinas de Cuenca y el apoyo del Hospital Santa Inés. La iniciativa está concebida para atender a niños, adolescentes, mujeres y adultos mayores que presenten malformaciones o requieran cirugías de reconstrucción facial tras intervenciones previas. El proceso iniciará el próximo 23 de enero con una jornada de triaje y evaluación médica en la Casa de la Provincia, donde se acondicionarán instalaciones para recibir a los candidatos junto a sus familias. Durante esta fase inicial, un contingente de 20 especialistas procedentes de Estados Unidos examinará individualmente a los asistentes para certificar su aptitud quirúrgica. Posteriormente, en el mes de marzo, un equipo de 40 médicos estadounidenses se sumará para llevar a cabo las intervenciones en el Hospital Santa Inés, con una meta prevista de atender como mínimo a 120 beneficiarios. Las cirugías son completamente gratuitas para los pacientes, asumiendo las familias únicamente el valor de exámenes diagnósticos adicionales en caso de que los especialistas los soliciten durante el triaje. La convocatoria permanece abierta para habitantes de las distintas parroquias del Azuay y de otras provincias del país, quienes pueden registrar sus datos previamente aquí . (I) Más noticias Gobierno transfiere 616 millones de dólares a municipios y prefecturas",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/494521017_1088009470024758_7241798491786574813_n.jpg"
       },
-      "queuedAt": "2026-12-23T01:45:43.821Z",
+      "queuedAt": "2026-12-23T02:57:08.887Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "Pase del Niño Viajero 2026: conozca el recorrido, los cierres viales y puntos de encuentro",
         "link": "https://elmercurio.com.ec/cuenca/2026/12/22/pase-nino-recorrido-2026-cuenca/",
         "publishedAt": "2026-12-22T23:00:00.000Z",
-        "rawSummary": "El Pase del Niño Viajero 2026 recorrerá este jueves 24 de diciembre el Centro Histórico de Cuenca, con un plan operativo y de seguridad que ya está listo. Se estima que unas 90 mil personas participarán en esta tradición, considerada una de las más importantes de los cuencanos. El recorrido comenzará a las 10:00 en... La entrada Pase del Niño Viajero 2026: conozca el recorrido, los cierres viales y puntos de encuentro se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "rawSummary": "El Pase del Niño Viajero 2026 recorrerá este jueves 24 de diciembre el Centro Histórico de Cuenca, con un plan operativo y de seguridad que ya está listo. Se estima que unas 90 mil personas participarán en esta tradición, considerada una de las más importantes de los cuencanos. El recorrido comenzará a las 10:00 en la plaza de San Sebastián. Avanzará en contravía por la calle Simón Bolívar, continuará por Hermano Miguel y Mariscal Sucre, y terminará en el Monasterio del Carmen de la Asunción, en la Plaza de las Flores. La programación se extenderá desde las 00:01 hasta las 18:00 del jueves e incluye el traslado de la imagen del Niño Viajero al aeropuerto y su retorno a la Catedral. Cierres y vías alternas en Cuenca Las calles del recorrido estarán cerradas al tránsito. Los vehículos participantes se encolumnarán en la Mariscal Sucre y Paseo 3 de Noviembre. Para agilizar la movilidad se habilitarán vías de desfogue en las calles Benigno Malo, Luis Cordero, Presidente Borrero y Hermano Miguel, además del sector de la avenida Huayna Cápac. A los conductores se les recomienda evitar las calles del desfile y usar como alternativas la Gran Colombia, Mariano Cueva, Juan Jaramillo, Presidente Córdova y Vargas Machuca. Seguridad y puntos de encuentro El plan contempla salidas de emergencia, una carpa de auxilio, vehículos de monitoreo y de emergencia, y una carpa de la Policía Nacional. Los Bomberos contarán con una estación móvil y un tanquero de hidratación, mientras que la Cruz Roja dispondrá de un punto de encuentro para personas extraviadas. Los puntos de encuentro serán la Plaza del Arte, el parque María Auxiliadora, la Plaza Cívica 9 de Octubre, la plaza Santo Domingo, el parque Calderón, el parque Víctor J. Cuesta y la plaza La Merced. Se recomienda a los asistentes identificar con anticipación estos lugares y las salidas de emergencia, mantener acompañados a niños y adultos mayores, y seguir las indicaciones del personal de seguridad. (I) Más noticias de Cuenca El Niño Viajero tendrá cambio de padrinos este miércoles",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/0c6984a5a1f37655cd5895191335ce1e-scaled.jpg"
       },
-      "queuedAt": "2026-12-23T01:45:21.097Z",
+      "queuedAt": "2026-12-23T02:56:54.817Z",
       "localScore": 6
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
         "title": "Hospital del Río proyecta construir tres torres de consultorios médicos en Cuenca",
         "link": "https://elmercurio.com.ec/cuenca/2026/12/22/hospital-rio-tres-torres-medicas-cuenca-construccion/",
         "publishedAt": "2026-12-23T00:09:00.000Z",
-        "rawSummary": "El Hospital del Río presentó su nuevo Complejo Médico, un proyecto de expansión que prevé levantar tres torres junto a sus instalaciones, en Cuenca. El establecimiento, considerado uno de los principales del sur del Ecuador, incorpora esta propuesta a sus planes de expansión. Las edificaciones estarán destinadas a consultorios para profesionales de distintas especialidades. El... La entrada Hospital del Río proyecta construir tres torres de consultorios médicos en Cuenca se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "rawSummary": "El Hospital del Río presentó su nuevo Complejo Médico, un proyecto de expansión que prevé levantar tres torres junto a sus instalaciones, en Cuenca. El establecimiento, considerado uno de los principales del sur del Ecuador, incorpora esta propuesta a sus planes de expansión. Las edificaciones estarán destinadas a consultorios para profesionales de distintas especialidades. El conjunto también incluirá locales comerciales y parqueaderos, bajo una propuesta innovadora, funcional y accesible. Esta iniciativa forma parte del crecimiento institucional del hospital, que continúa ampliando su capacidad de atención con la próxima apertura del tercer piso de hospitalización. El nuevo complejo busca fortalecer el ecosistema médico de la ciudad, generar nuevas oportunidades para los profesionales de la salud y contribuir al desarrollo económico de la región, consolidando a Cuenca como un referente en el ámbito médico. (I) Más noticias Pase del Niño Viajero 2026: conozca el recorrido, los cierres viales y puntos de encuentro Cuenca: las aguas termales de Baños son las más calientes de Ecuador",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/El-proyecto-incluye-tres-torres-de-consultorios-medicos-junto-a-las-instalaciones-del-Hospital-del-Rio-en-Cuenca.jpg"
       },
-      "queuedAt": "2026-12-23T01:45:38.018Z",
+      "queuedAt": "2026-12-23T02:57:08.001Z",
       "localScore": 4
     },
     {
@@ -121,41 +107,57 @@
         "rawSummary": "El artista puertorriqueño compartió fotografías junto a su bebé y Valeria Alejandra. Una emotiva publicación en redes sociales confirmó una noticia que había mantenido en privado durante varios meses. El cantante puertorriqueño Rauw Alejandro sorprendió a sus millones de seguidores al revelar públicamente una nueva etapa de su vida: la paternidad. A través de sus redes sociales, el intérprete compartió varias fotografías familiares en las que aparece junto a su hijo y Valeria Alejandra, con quien habría mantenido una relación alejada de los reflectores. La publicación, realizada este 22 de diciembre de 2026, generó numerosas reacciones entre sus fanáticos, quienes durante meses habían especulado sobre la posibilidad de que el artista se hubiera convertido en padre por primera vez. Un mensaje lleno de amor para su hijo Junto a las fotografías, Rauw Alejandro publicó un emotivo texto dedicado al pequeño. El mensaje, firmado por mamá y papá, reflexiona sobre el paso del tiempo, los recuerdos y el amor incondicional hacia su hijo. Una de las frases más emotivas de la publicación expresa: «Este amor es por siempre mi niño», acompañada de un saludo navideño para sus seguidores. Las imágenes muestran al cantante compartiendo momentos familiares, dejando ver una faceta mucho más personal y alejada de los escenarios. ¿Quién es Valeria Alejandra? Valeria Alejandra es la joven que aparece junto al artista en las fotografías familiares. Su nombre había comenzado a relacionarse con el cantante meses atrás, cuando surgieron informaciones sobre una posible relación sentimental. Según reportes publicados anteriormente por medios internacionales, ambos habrían mantenido su relación con bastante discreción, lejos de la exposición mediática que caracteriza la carrera del intérprete. Una noticia que sorprendió al mundo del entretenimiento La confirmación de Rauw Alejandro rápidamente despertó comentarios y felicitaciones en las redes sociales. Sus seguidores celebraron este nuevo capítulo en la vida del cantante, quien ha preferido mantener su entorno familiar lejos de la atención pública. Con esta publicación, el artista comparte uno de los momentos más especiales de su vida y sorprende a sus fanáticos justo antes de las celebraciones navideñas. (SG) FUENTE: https://www.ecuavisa.com/musica/rauw-alejandro-confirma-papa-nino-con-valeria-alejandra-20261222-0058.html",
         "publisherLabel": "W Radio Cuenca (API)"
       },
-      "queuedAt": "2026-12-23T01:45:20.789Z",
+      "queuedAt": "2026-12-23T02:56:54.687Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Denuncian vandalismo en el Puente Roto tras proceso de recuperación",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/vandalizan-arco-puente-roto-cuenca/",
-        "publishedAt": "2026-12-22T22:49:59.000Z",
-        "rawSummary": "Unas 720 horas de trabajo le tomó al personal de Áreas Históricas y Patrimoniales del Municipio de Cuenca recuperar el Puente Roto. Pero, este martes, 22 de diciembre de 2026, uno de los arcos amaneció vandalizado. Así se denunció desde la dirección municipal, cuyos funcionarios condenaron el daño a los bienes patrimoniales de la ciudad.... La entrada Denuncian vandalismo en el Puente Roto tras proceso de recuperación se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
+        "title": "Las historias que recorrieron el Ecuador cobran vida en los 100 años de E. Maulme junto a Chevrolet",
+        "link": "https://elnuevotiempo.com/las-historias-que-recorrieron-el-ecuador-cobran-vida-en-los-100-anos-de-e-maulme-junto-a-chevrolet/",
+        "publishedAt": "2026-12-23T02:13:54.000Z",
+        "rawSummary": "En 1926, la venta del primer vehículo Chevrolet por parte de E. Maulme marcó el inicio de una relación que, […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T01:45:44.125Z",
-      "localScore": 4
+      "queuedAt": "2026-12-23T02:57:05.607Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "municipio-gualaceo",
-        "sourceName": "GAD Municipal de Gualaceo",
-        "sourceType": "official",
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
+        "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Azuay",
-        "title": "CONVOCATORIA A SESIÓN EXTRAORDINARIA",
-        "link": "https://gualaceo.gob.ec/convocatoria-a-sesion-extraordinaria/",
-        "publishedAt": "2026-12-22T22:17:54.000Z",
-        "rawSummary": "El GAD Municipal de Gualaceo pone en conocimiento de la ciudadanía la convocatoria a la Sesión Extraordinaria del Ilustre Concejo Cantonal de Gualaceo, que se llevará a cabo el miércoles 23 de diciembre de 2026, a las 10h00, en la Sala de Sesiones del GAD Municipal. En esta sesión se tratarán los puntos del orden […]",
-        "publisherLabel": "GAD Municipal de Gualaceo",
-        "imageUrl": "https://gualaceo.gob.ec/wp-content/uploads/2026/12/CONVOCATORIA-A-SESION-EXTRAORDINARIA-23.12.2026-PARA-REDES-819x1024.jpg"
+        "defaultZone": "Cuenca",
+        "title": "Muere el icónico actor Clint Eastwood a los 96 años",
+        "link": "https://elmercurio.com.ec/temas/2026/12/22/clint-eastwood-muere-actor-cine/",
+        "publishedAt": "2026-12-23T01:49:41.000Z",
+        "rawSummary": "Clint Eastwood, célebre actor estadounidense, falleció este martes 22 de diciembre, según confirmó el New York Times. Eastwood, de 96 años, fue una de las figuras de Hollywood que alcanzó el máximo nivel tanto delante como detrás de la cámara. Se dio a conocer en televisión con la serie Rawhide (1959-1965) y saltó a la fama internacional con la «trilogía del dólar» de Sergio Leone: Por un puñado de dólares (1964), La muerte tenía un precio (1965) y El bueno, el malo y el feo (1966). En 1971 encarnó por primera vez al inspector Harry Callahan en Harry el Sucio, personaje que repitió en cuatro películas más y que consolidó su imagen de hombre duro y lacónico. Ese mismo año debutó como director con Escalofrío en la noche. Desde entonces dirigió unos 40 largometrajes, con fama de rodar rápido, con pocas tomas y sin salirse del presupuesto. Ganó los Óscar a mejor película y mejor director por Los imperdonables (1992) y repitió ambos con Million Dollar Baby (2004). También dirigió Bird, Los puentes de Madison, Río Místico, Cartas desde Iwo Jima, Gran Torino y Francotirador. (I)",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/AFP__20260727__CHLINT_097766__v1__MidRes__LeBonLaBruteEtLeTruandIlBuonoIlBruttoIlCat.jpg"
       },
-      "queuedAt": "2026-12-23T01:45:44.388Z",
-      "localScore": 4
+      "queuedAt": "2026-12-23T02:56:54.508Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Casa Frida fortalece su aporte a la lectura, la cultura y el encuentro comunitario",
+        "link": "https://elnuevotiempo.com/casa-frida-fortalece-su-aporte-a-la-lectura-la-cultura-y-el-encuentro-comunitario/",
+        "publishedAt": "2026-12-23T01:47:20.000Z",
+        "rawSummary": "Hay espacios que van más allá de sus paredes y se convierten en lugares donde nacen historias, se comparten conocimientos […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-23T02:57:05.888Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -170,56 +172,42 @@
         "rawSummary": "Las celebraciones de diciembre reúnen a familias y amigos alrededor de cenas, actividades recreativas y encuentros sociales. Sin embargo, también […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T01:45:43.384Z",
+      "queuedAt": "2026-12-23T02:57:06.274Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Navidad para todos, nos convoca a la solidaridad para apoyar a 24 personas con discapacidad",
-        "link": "https://elnuevotiempo.com/navidad-para-todos-nos-convoca-a-la-solidaridad-para-apoyar-a-24-personas-con-discapacidad/",
-        "publishedAt": "2026-12-23T00:34:06.000Z",
-        "rawSummary": "La solidaridad puede expresarse de diferentes maneras, y esta Navidad se convierte en una oportunidad para atender necesidades concretas. Por […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Ecuador habilita la renovación de la licencia de conducir en línea: conozca el proceso paso a paso",
+        "link": "https://elmercurio.com.ec/nacional/2026/12/22/como-renovar-licencia-en-linea-ecuador/",
+        "publishedAt": "2026-12-23T01:18:18.000Z",
+        "rawSummary": "Como parte de las medidas para modernizar los trámites estatales y reducir los tiempos de gestión para los ciudadanos, el ministro Roberto Luque anunció este 22 de diciembre oficialmente que la renovación de la licencia de conducir ya se puede realizar 100% en línea. A través de su cuenta oficial en X, el funcionario confirmó que el trámite se ha diseñado para completarse de manera fácil y rápida, evitando desplazamientos innecesarios a las agencias físicas. Guía paso a paso para renovar la licencia en línea Para realizar la solicitud se debe contar con una firma electrónica vigente, la cédula de identidad, el certificado de votación, el examen psicosensométrico, la orden de pago y papeleta de pago del valor del trámite y la licencia anterior o la denuncia por robo o pérdida. Con esta documentación, se tiene que: Ingresar a la página oficial de la ANT ( ant.gob.ec ) y seleccionar la opción «Renovación de licencia». Iniciar sesión en la plataforma (o crear una cuenta si es la primera vez), aceptar los términos y condiciones, verificar la identidad mediante la firma electrónica y realizar el reconocimiento facial. Consultar los puntos y multas pendientes, generar la orden de pago y cancelar el valor correspondiente. Subir los requisitos en formato PDF, tomarse la fotografía para el documento y rendir el examen teórico en línea. Elegir la provincia y la agencia física de la ANT donde se desea retirar la licencia impresa. La ANT notificará vía correo electrónico la validación de los documentos junto con la fecha asignada para el retiro del documento físico. Adicionalmente, la licencia digital estará disponible para su visualización inmediata en la aplicación Data 593 Más noticias de Ecuador Aduana detecta 4.993 celulares que pretendían ingresar a Ecuador por contrabando",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Inicio-de-sesión-de-la-Agencia-Nacional-de-Tránsito-1.png"
       },
-      "queuedAt": "2026-12-23T01:45:43.502Z",
+      "queuedAt": "2026-12-23T02:57:06.485Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "el-mercurio-cuenca",
+        "sourceName": "Diario El Mercurio (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "La sentencia por la muerte de Maradona y por qué los condenados siguen libres",
-        "link": "https://www.elcomercio.com/deportes/futbol/maradona-sentencia-muerte-prision-condenados-libres/",
-        "publishedAt": "2026-12-22T20:53:48.000Z",
-        "rawSummary": "La sentencia del juicio por la muerte de Maradona abre una nueva etapa judicial en el camino hacia la prisión de los condenados.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Cuenca",
+        "title": "ImpúlsaT 2027: cómo inscribirse a la nivelación gratuita para institutos superiores públicos",
+        "link": "https://elmercurio.com.ec/_educacion/2026/12/22/impulsat-2027-inscripciones-curso-nivelacion-gratuito/",
+        "publishedAt": "2026-12-23T01:10:00.000Z",
+        "rawSummary": "Los aspirantes a ingresar a institutos y conservatorios superiores públicos del Ecuador tienen hasta el 30 de diciembre de 2026 para inscribirse en ImpúlsaT. Se trata de un programa gratuito de nivelación académica que prepara a los participantes para el proceso de admisión del primer período de 2027. El Ministerio de Educación, Deporte y Cultura informó que más de 73.000 personas están habilitadas para participar. La convocatoria está dirigida a quienes completaron el Registro Nacional y la inscripción a estos centros de educación superior. ¿Cómo inscribirse en ImpúlsaT? El registro se realiza en línea y requiere completar los siguientes pasos: Ingresar a la plataforma siga.institutos.gob.ec . Acceder con el usuario y la contraseña. Seleccionar la opción ImpúlsaT. Completar el formulario con los datos solicitados. El curso está orientado a reforzar los conocimientos en tres áreas que serán evaluadas en la siguiente fase del proceso de admisión: Razonamiento verbal Razonamiento numérico Razonamiento abstracto Estas tres áreas forman parte de la Evaluación de Capacidades y Competencias, que corresponde a la siguiente fase del proceso de admisión para acceder a la educación superior técnica y tecnológica pública. ¿Cuándo empiezan los cursos de nivelación? Las clases se impartirán del 6 al 29 de enero de 2027, bajo las siguientes condiciones: Duración : 72 horas académicas. Distribución : 18 días laborables. Modalidades : presencial, virtual e híbrida. Certificación : quienes cumplan los requisitos establecidos recibirán un certificado de aprobación. El Ministerio precisó que participar en ImpúlsaT no garantiza la obtención de un cupo. La capacitación proporciona preparación académica para la evaluación, pero la asignación de plazas se resuelve en las siguientes etapas del proceso de admisión. Durante 2026, el programa contabilizó 27.360 inscritos, frente a los 9.743 registrados en 2025. La diferencia representa un incremento del 181 % en el número de participantes, según las cifras oficiales. (I) Más noticias Ecuador habilita la renovación de la licencia de conducir en línea: conozca el proceso paso a paso 23 de diciembre inicia el receso judicial ¿qué servicios se mantienen?",
+        "publisherLabel": "Diario El Mercurio (Cuenca)",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/Curso-gratuito-de-nivelacion-ImpulsaT-2027-para-aspirantes-a-institutos-superiores-publicos-de-Ecuador.png"
       },
-      "queuedAt": "2026-12-23T01:45:38.806Z",
+      "queuedAt": "2026-12-23T02:57:06.790Z",
       "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Militares tendrán nuevas reglas de ascenso por aprobación de Ley de Personal de Fuerzas Armadas",
-        "link": "https://www.elcomercio.com/actualidad/seguridad/militares-tendran-nuevas-reglas-de-ascenso-por-aprobacion-de-ley-de-personal-de-fuerzas-armadas/",
-        "publishedAt": "2026-12-22T22:24:30.000Z",
-        "rawSummary": "La Asamblea Nacional aprobó las reformas a la Ley de Personal y Disciplina de las Fuerzas Armadas. Los cambios incluyen nuevas condiciones para los ascensos militares, sanciones disciplinarias, etc.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-23T01:45:44.231Z",
-      "localScore": 0
     }
   ]
 }
