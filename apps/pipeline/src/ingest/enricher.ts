@@ -1,3 +1,4 @@
+import { normalizarVuelco } from '../editorial/vuelcos.js';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Readability } from '@mozilla/readability';
@@ -139,7 +140,7 @@ const RURAL_CUENCA_AND_SAFETY_RE_PART =
  * (ej. rob4do, del!ncuentes, 4rmados, apreh£ndido) sin alterar números de placas ni horas.
  */
 export function deobfuscateSocialCrimeText(text: string): string {
-  return String(text || '')
+  const claro = String(text || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
@@ -157,6 +158,7 @@ export function deobfuscateSocialCrimeText(text: string): string {
     .replace(/\bm£nor([a-z]*)/g, 'menor$1')
     .replace(/\bsecu3str([a-z]*)/g, 'secuestr$1')
     .replace(/\bviol4c([a-z]*)/g, 'violac$1');
+  return normalizarVuelco(claro);
 }
 
 const BREAKING_URGENCY_RE = new RegExp(

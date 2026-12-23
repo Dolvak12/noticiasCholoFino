@@ -1,3 +1,4 @@
+import { normalizarVuelco } from '../editorial/vuelcos.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
@@ -70,7 +71,7 @@ function foldAscii(text: string): string {
 }
 
 function normalizeIncidentForClassification(text: string): string {
-  return foldAscii(text).replace(/([a-zñ])([013457])([a-zñ])/g, (_m, a: string, d: string, b: string) => {
+  return normalizarVuelco(foldAscii(text)).replace(/([a-zñ])([013457])([a-zñ])/g, (_m, a: string, d: string, b: string) => {
     const map: Record<string, string> = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't' };
     return `${a}${map[d] || d}${b}`;
   });

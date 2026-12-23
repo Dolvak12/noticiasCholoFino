@@ -100,6 +100,7 @@ test('PR #175: extrae FB/TikTok, filtra ruido/España/antiguas y fuerza imageUrl
     const items = await discoverScrapeAtlasNews(tempRoot, {
       apiKey: 'sa_test_key',
       nowMs,
+      sources: SCRAPEATLAS_CUENCA_SOURCES.filter((s) => !s.cadaDos),
       fetchFn: async (input, init) => {
         const url = String(input);
         const headers = new Headers(init?.headers);
@@ -413,12 +414,14 @@ test('PR #177: Opción A rota 1 crédito entre 4 páginas de Azuay/Cañar sin pa
   const startMs = Date.parse('2026-12-22T15:00:00.000Z'); // 10:00 EC
   const seenPerSweep: string[][] = [];
   let currentSweep: string[] = [];
+  const sources = SCRAPEATLAS_CUENCA_SOURCES.filter((s) => !s.cadaDos);
 
   try {
     for (let i = 0; i < 4; i += 1) {
       currentSweep = [];
       await discoverScrapeAtlasNews(tempRoot, {
         apiKey: 'sa_test_key',
+        sources,
         nowMs: startMs + i * 50 * 60 * 1000,
         dailyMaxCalls: 12,
         fetchFn: async (input) => {
@@ -441,7 +444,7 @@ test('PR #177: Opción A rota 1 crédito entre 4 páginas de Azuay/Cañar sin pa
     assert.equal(state.callsToday, 12);
     assert.equal(state.rotationCursor, 0);
 
-    const preview = selectScrapeAtlasSweepSources(SCRAPEATLAS_CUENCA_SOURCES, 2);
+    const preview = selectScrapeAtlasSweepSources(sources, 2);
     assert.equal(preview.selected.length, 3);
     assert.equal(preview.selected[2].id, 'scrapeatlas-fb-redinformativacuenca');
   } finally {
@@ -504,4 +507,18 @@ test('PR #177: Cañar P0 de violencia pasa distillBreakingSignal y crimeFocusOnl
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
+});
+
+test('Especialistas EC se consulta un barrido sí y uno no, con los mismos 3 créditos por barrido', () => {
+  const vistos: string[] = [];
+  let cursor = 0;
+  for (let i = 0; i < 8; i += 1) {
+    const { selected, nextCursor } = selectScrapeAtlasSweepSources(SCRAPEATLAS_CUENCA_SOURCES, cursor);
+    assert.equal(selected.length, 3);
+    vistos.push(selected[2].id);
+    cursor = nextCursor;
+  }
+  assert.equal(cursor, 0);
+  assert.ok(vistos.every((id, i) => (id === 'scrapeatlas-fb-especialistasec') === (i % 2 === 0)));
+  assert.equal(new Set(vistos).size, 5);
 });

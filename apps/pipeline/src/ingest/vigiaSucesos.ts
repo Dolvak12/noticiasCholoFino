@@ -4,6 +4,7 @@ import type { NewsSource } from '@cholofino/shared';
 import { OFFICIAL_SOURCES } from '../config/sources.js';
 import { esHechoDuro } from '../editorial/hechosDuros.js';
 import { hashUrl, type StateStore } from '../store/stateStore.js';
+import { loadEditorialTips } from './editorialTipInbox.js';
 import { ingestSource, type RawNewsItem } from './rssIngestor.js';
 
 /** Entre ciclo y ciclo pasan hasta dos horas. Este vigía mira pocas fuentes y despierta al motor si hay un hecho duro nuevo. */
@@ -30,7 +31,11 @@ interface Estado {
 export async function vigilarSucesos(
   repoRoot: string,
   store: Pick<StateStore, 'isDuplicate'>,
-  opciones: { ahora?: number; leer?: (f: NewsSource) => Promise<RawNewsItem[]> } = {}
+  opciones: {
+    ahora?: number;
+    leer?: (f: NewsSource) => Promise<RawNewsItem[]>;
+    alertas?: () => Promise<RawNewsItem[]>;
+  } = {}
 ): Promise<RawNewsItem[]> {
   const ahora = opciones.ahora ?? Date.now();
   const out = resolve(repoRoot, 'apps/pipeline/out');
@@ -64,6 +69,19 @@ export async function vigilarSucesos(
     } catch (err) {
       console.warn(`[Vigía sucesos] ${fuente.id} omitida: ${(err as Error).message.slice(0, 120)}`);
     }
+  }
+
+  // Lo que la redacción manda con /alerta no espera las dos horas del ciclo.
+  const alertas = opciones.alertas ?? (() => loadEditorialTips(repoRoot, { nowMs: ahora }));
+  try {
+    for (const alerta of await alertas()) {
+      const clave = hashUrl(alerta.link);
+      if (vistos.has(clave)) continue;
+      vistos.add(clave);
+      nuevos.push(alerta);
+    }
+  } catch (err) {
+    console.warn(`[Vigía sucesos] Alertas omitidas: ${(err as Error).message.slice(0, 120)}`);
   }
 
   mkdirSync(out, { recursive: true });

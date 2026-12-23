@@ -1,3 +1,4 @@
+import { esVuelco } from '../editorial/vuelcos.js';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { rmSync } from 'node:fs';
@@ -185,7 +186,7 @@ export function escenasParaResumen(input: {
   const respaldo: EscenaTinta = hecho.startsWith('incendio') ? 'bomberos' : 'lugar';
   const propuesta = sinVictimas ? respaldo : escenaDelDato(input.dato) ?? escenaDeTema(input.dato) ?? respaldo;
   const dato = propuesta !== hecho ? propuesta : respaldo !== hecho ? respaldo : 'vecinos';
-  return { hecho, dato, colorVehiculo: colorDelVehiculo(input.textoCompleto), volcado: /\bvolc/.test(plano(input.textoCompleto)) };
+  return { hecho, dato, colorVehiculo: colorDelVehiculo(input.textoCompleto), volcado: esVuelco(input.textoCompleto) };
 }
 
 /** La cifra que vale la pena mostrar en grande. Los años y las fechas no cuentan. */
@@ -1102,7 +1103,7 @@ export async function renderPortadaTinta(input: {
 }): Promise<Buffer> {
   const e = input.archetype ? elegirEscenaTinta({ archetype: input.archetype, title: input.title, paso: 1 }) : null;
   const svg = e
-    ? dibujarEscenaTinta({ escena: e.escena, t: 2.6, colorVehiculo: e.colorVehiculo, volcado: /\bvolc/.test(plano(input.title)) })
+    ? dibujarEscenaTinta({ escena: e.escena, t: 2.6, colorVehiculo: e.colorVehiculo, volcado: esVuelco(input.title) })
     : `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${fondo(new Lapiz(1), 'ciudad')}</svg>`;
   const alto = Math.round((W * input.height) / input.width);
   return sharp(new Resvg(svg, { fitTo: { mode: 'zoom', value: input.width / W } }).render().asPng())
@@ -1247,7 +1248,7 @@ type OpcionesEscena = {
 function preparar(input: OpcionesEscena) {
   const e = elegirEscenaTinta(input);
   const dato = datoParaRotulo(e.escena === 'lugar' && input.locationLabel && !input.keyPoints?.[input.paso - 1] ? input.locationLabel : e.dato);
-  const volcado = /\bvolc/.test(plano(`${input.title} ${(input.keyPoints || []).join(' ')}`));
+  const volcado = esVuelco(`${input.title}. ${(input.keyPoints || []).join('. ')}`);
   const cerca = input.paso === 2 && e.escena === elegirEscenaTinta({ ...input, paso: 1 }).escena;
   return { ...e, dato, volcado, cerca };
 }

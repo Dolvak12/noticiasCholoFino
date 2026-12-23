@@ -5,6 +5,7 @@ import {
   normalizeForMatch,
   type PublishedIndexLike,
 } from '@cholofino/shared';
+import { normalizarVuelco } from './vuelcos.js';
 
 /**
  * Accidentes, incendios, muertes, delitos y cierres en Cuenca, Azuay y Cañar.
@@ -14,7 +15,7 @@ import {
 export const RESERVA_HECHOS_DUROS = 5;
 
 const AUSTRO =
-  /\b(?:cuenca|azuay|canar|azogues|biblian|deleg|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|ponce enriquez|chordeleg|nabon|sayausi|ricaurte|quingeo|turi|cumbe|challuabamba|el descanso|guangarcucho|gapal|austro)\b/i;
+  /\b(?:cuenca|azuay|canar|azogues|biblian|deleg|la troncal|gualaceo|paute|sigsig|giron|santa isabel|molleturo|ponce enriquez|chordeleg|nabon|sayausi|ricaurte|quingeo|turi|cumbe|challuabamba|el descanso|guangarcucho|gapal|tahual|guachapala|sevilla de oro|totoracocha|yanuncay|monay|sinincay|sidcay|llacao|nulti|chaucha|chiquintad|victoria del portete|austro)\b/i;
 
 const HECHO =
   /\b(?:accidente|siniestro (?:vial|de transito)|choca(?:n|ron)?|choques?|colision(?:an|aron)?|volcamiento|vuelco|se volco|atropell\w*|incendio|explosion|derrumbes?|deslizamientos?|deslaves?|aluvion(?:es)?|desbordamiento|inundacion(?:es)?|via cerrada|cierre (?:vial|de la via)|fallec\w*|muere[n]?|murio|murieron|muerte|muert[oa]s?|cadaver|asesin\w*|homicidio|sicariato|femicidio|balacera|tiroteo|ataque armado|apunal\w*|secuestr\w*|asalt\w*|robo|roban|robaron|extorsion\w*|desaparecid[oa]s?|explot(?:o|a)|se estrell\w*|victimas? mortal(?:es)?|sin vida|persecucion|aprehend\w*|detenid[oa]s?|ahogad[oa]s?|rescat(?:e|an|aron|ad[oa]s?))\b/i;
@@ -33,8 +34,8 @@ const SOLO_URGENCIA = /^\W*(?:urgente|ultima hora|alerta|atencion|ahora|de ultim
 
 /** Mira el titular; el resumen ubica el lugar y solo aporta el hecho si el titular es un "urgente" vacío. */
 export function esHechoDuro(titulo: string, resumen = ''): boolean {
-  const t = normalizeForMatch(titulo);
-  const inicio = SOLO_URGENCIA.test(t) ? normalizeForMatch(resumen.slice(0, 160)) : '';
+  const t = normalizarVuelco(normalizeForMatch(titulo));
+  const inicio = SOLO_URGENCIA.test(t) ? normalizarVuelco(normalizeForMatch(resumen.slice(0, 160))) : '';
   if (!HECHO.test(`${t} ${inicio}`) || NO_ES_HECHO.test(`${t} ${inicio}`)) return false;
   return AUSTRO.test(`${t} ${normalizeForMatch(resumen.slice(0, 400))}`);
 }
