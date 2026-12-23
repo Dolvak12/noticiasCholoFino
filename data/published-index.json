@@ -4692,5 +4692,41 @@
     "publishedAt": "2026-12-23T12:38:58.000Z",
     "firstPublishedAt": "2026-12-23T12:44:45.926Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "d4deb273843c9866",
+    "sourceUrl": "https://cronicacuenca.com/noticias-de-impacto/dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada/",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Dos policías detenidos por presunto asalto y robo a mano armada en Cuenca",
+    "publishedAt": "2026-12-23T13:28:57.000Z",
+    "firstPublishedAt": "2026-12-23T14:07:55.214Z",
+    "summary": "Dos uniformados en servicio activo fueron capturados tras un asalto a un departamento en el Paseo Tres de Noviembre."
+  },
+  {
+    "urlHash": "f9a71ec85563f67b",
+    "sourceUrl": "https://www.facebook.com/RedInformativaCuenca/posts/pfbid032VqdhabfvJgqJZoE9T1yMGupqb6DhwKPRQfgg5oVUwZT8o9cvkaU9394UVVxh1jyl",
+    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
+    "normalizedTitle": "La noche de este martes 22 de diciembre, un deslizamiento de tierra, lodo y árboles cayó sobre la calzada en el sector Puente de Tamarindo, en la vía Cuenca-Molleturo-Puerto Inca.",
+    "publishedAt": "2026-12-23T05:03:50.000Z",
+    "firstPublishedAt": "2026-12-23T14:07:55.705Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "a82deb7ae1d7153c",
+    "sourceUrl": "https://cronicacuenca.com/#cd-1798034040",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Dos policías detenidos por presunto asalto y robo a mano armada",
+    "publishedAt": "2026-12-23T13:54:00.000Z",
+    "firstPublishedAt": "2026-12-23T14:08:26.205Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "9227e7fe4bdcc739",
+    "sourceUrl": "https://www.youtube.com/watch?v=L8sTtcNB-zA&t=0s",
+    "slug": "2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa",
+    "normalizedTitle": "Proceso del concurso de jueces de la Corte Nacional genera expectativa",
+    "publishedAt": "2026-12-23T12:26:31+00:00",
+    "firstPublishedAt": "2026-12-23T14:10:11.309Z",
+    "summary": "Lenin Ramírez detalló los avances del concurso para la selección de magistrados en un espacio informativo local."
   }
 ]

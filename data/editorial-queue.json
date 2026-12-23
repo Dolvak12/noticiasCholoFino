@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:49:10.996Z",
+  "updatedAt": "2026-12-23T14:16:34.910Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -24,25 +24,21 @@
       "titulo": "Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-22T12:00:00.000Z, stale-age-hours): Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme"
+    },
+    {
+      "hora": "2026-12-23T14:07:55.216Z",
+      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
+      "fuente": "Crónica Cuenca",
+      "resultado": "publicada"
+    },
+    {
+      "hora": "2026-12-23T14:07:55.705Z",
+      "titulo": "La noche de este martes 22 de diciembre, un deslizamiento de tierra, lodo y árboles cayó sobre la calzada en el sector Puente de Tamarindo, ",
+      "fuente": "Red Informativa Cuenca",
+      "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
-    {
-      "item": {
-        "sourceId": "radio-vision-cuenca-yt-yt",
-        "sourceName": "Radio Visión Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Entrevista a Lenin Ramírez sobre concurso de Jueces de la Corte Nacional",
-        "link": "https://www.youtube.com/watch?v=L8sTtcNB-zA&t=0s",
-        "publishedAt": "2026-12-23T12:26:31+00:00",
-        "rawSummary": "Diálogo con Lenin Ramírez, Director Provincial de Azuay, acerca del proceso de concurso para la selección de Jueces de la Corte Nacional de Justicia. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] En #DiálogoDirecto conversaremos con Lenin Ramírez, Director Provincial de Azuay, para hablar del concurso para la selección de Jueces de la corte nacional de justicia. 📻 Sintoniza 106.1 FM en #Azuay - #Cañar y en todo el mundo por:🌎 www.radiovisioncuenca.com",
-        "publisherLabel": "Radio Visión Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-23T12:45:02.701Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "bing-news-cuenca-dinased",
@@ -56,8 +52,40 @@
         "rawSummary": "La coalición mantendrá la línea de trabajo desarrollada durante este mandato, con especial atención a la vivienda, la defensa y mejora de los servicios públicos y el mantenimiento urbano ...",
         "publisherLabel": "elDiario.es"
       },
-      "queuedAt": "2026-12-23T12:48:45.081Z",
+      "queuedAt": "2026-12-23T14:13:39.988Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Piero Hincapie ha firmado un nuevo contrato de larga duración con el Arsenal",
+        "link": "https://elnuevotiempo.com/piero-hincapie-ha-firmado-un-nuevo-contrato-de-larga-duracion-con-el-arsenal/",
+        "publishedAt": "2026-12-23T13:53:18.000Z",
+        "rawSummary": "Nuestro internacional ecuatoriano Piero Hincapié se unió inicialmente a nosotros procedente del Bayer Leverkusen en calidad de cedido por una […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-23T14:10:29.293Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "La Navidad se vive mejor cuando estamos juntos",
+        "link": "https://www.youtube.com/watch?v=6rlUzyAMo70",
+        "publishedAt": "2026-12-23T13:46:06+00:00",
+        "rawSummary": "Hoy en En Familia nos preparamos para celebrar la unión, la alegría y el espíritu navideño con divertidos juegos, muchas sorpresas y momentos especiales que nos recuerdan que lo más bonito de estas fechas es compartir. ¡Acompáñanos en esta mañana llena de sonrisas, diversión y buena energía! Porque la Navidad es mucho más especial cuando la celebramos En familia. Conéctate con nosotros y sé parte de esta celebración #EnFamiliaUnsion #Navidad2026 #UniónFamiliar #EspírituNavideño #Navidad2026 #Uns",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
+      },
+      "queuedAt": "2026-12-23T14:10:13.096Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -73,7 +101,39 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-OKEI-DIC-23-512x1024.jpg"
       },
-      "queuedAt": "2026-12-23T12:45:23.592Z",
+      "queuedAt": "2026-12-23T14:10:34.299Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "Notimérica",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Madrid celebra el Pase del Niño, tradición ecuatoriana con 26 años de historia",
+        "link": "https://www.notimerica.com/cultura/noticia-madrid-celebra-pase-nino-tradicion-ecuatoriana-26-anos-historia-20261223125919.html",
+        "publishedAt": "2026-12-23T04:59:00.000Z",
+        "rawSummary": "La comunidad ecuatoriana residente en España celebró el pasado domingo en Madrid el tradicional Pase del Niño, una de las manifestaciones religiosas y culturales más representativas de los Andes ...",
+        "publisherLabel": "Notimérica"
+      },
+      "queuedAt": "2026-12-23T14:14:24.234Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Infobae",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Pirotécnicos en fin de año: ¿Cuáles son los más peligrosos y cómo detectar los adulterados?",
+        "link": "https://www.infobae.com/peru/2026/12/23/pirotecnicos-en-fin-de-ano-cuales-son-los-mas-peligrosos-y-como-detectar-los-adulterados/",
+        "publishedAt": "2026-12-23T04:47:00.000Z",
+        "rawSummary": "Sucamec alertó sobre artículos ilegales camuflados con personajes infantiles y explicó qué señales permiten diferenciar los productos formales de aquellos que ponen en riesgo a niños y adultos ...",
+        "publisherLabel": "Infobae"
+      },
+      "queuedAt": "2026-12-23T14:16:33.695Z",
       "localScore": 2
     },
     {
@@ -89,7 +149,7 @@
         "rawSummary": "VALLADOLID, 23 (EUROPA PRESS) Agentes de la Policía Nacional han detenido en Valladolid a un hombre como presunto autor de un delito de amenazas, después de que supuestamente intimidara con un cuchill ...",
         "publisherLabel": "Europa Press on MSN"
       },
-      "queuedAt": "2026-12-23T12:45:24.675Z",
+      "queuedAt": "2026-12-23T14:10:35.117Z",
       "localScore": 2
     },
     {
@@ -105,7 +165,7 @@
         "rawSummary": "MÁLAGA, 23 (EUROPA PRESS) La Policía Nacional ha evitado la conocida estafa del tocomocho y ha detenido a los presuntos autores--un hombre y dos mujeres- en Estepona (Málaga), supuestos integrantes de ...",
         "publisherLabel": "Europa Press on MSN"
       },
-      "queuedAt": "2026-12-23T12:45:25.177Z",
+      "queuedAt": "2026-12-23T14:10:35.893Z",
       "localScore": 2
     },
     {
@@ -121,39 +181,24 @@
         "rawSummary": "Narcisa Aguilar empezó a trabajar en Geomil en 2001, cuando se embalaban cajas enteras de juguetes. Hoy está al frente de la oficina madrileña, donde diciembre sigue siendo el mes de más envíos.",
         "publisherLabel": "Primicias"
       },
-      "queuedAt": "2026-12-23T12:49:07.797Z",
+      "queuedAt": "2026-12-23T14:16:34.907Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Primicias",
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "Portoviejo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "¿Casi medio millón de empleos adecuados en un mes en Ecuador? Lo que explican los microdatos de la ENEMDU",
-        "link": "https://www.primicias.ec/revistagestion/analisis/empleo-adecuado-microdatos-enemdu-mercado-laboral-ecuador-140069/",
-        "publishedAt": "2026-12-23T02:55:00.000Z",
-        "rawSummary": "La tasa de empleo adecuado subió cinco puntos porcentuales en un año y alcanzó su nivel más alto de 2026. Al abrir los microdatos de la ENEMDU, tres elementos explican por qué el salto luce tan grande ...",
-        "publisherLabel": "Primicias"
+        "defaultZone": "Ecuador",
+        "title": "Conductor murió y mujer resultó herida tras atentado a un bus de pasajeros en vía la Santa Ana",
+        "link": "https://www.eldiario.ec/seguridad/conductor-murio-y-mujer-resulto-herida-tras-atentado-a-un-bus-de-pasajeros-en-via-la-santa-ana-portoviejo-23122026/",
+        "publishedAt": "2026-12-23T02:41:47.000Z",
+        "rawSummary": "La Policía informó la aprehensión de dos sospechosos que se desplazaban en motocicleta por el el sector El Guabito.",
+        "publisherLabel": "Portoviejo",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17150F54564940701F151D18524246771C13-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-23T12:49:08.705Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dramática reducción en La Plata: amanece a solo tres centímetros de su nivel de control",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/dramatica-reduccion-en-la-plata-amanece-a-solo-tres-centimetros-de-su-nivel-de-control/",
-        "publishedAt": "2026-12-23T02:44:00.000Z",
-        "rawSummary": "El embalse La Plata quedó a solo tres centímetros de alcanzar su punto de control, al registrar un nivel de 40.53 metros durante la mañana de este miércoles, según el monitoreo diario de la Autoridad ...",
-        "publisherLabel": "Primera Hora"
-      },
-      "queuedAt": "2026-12-23T12:49:09.780Z",
+      "queuedAt": "2026-12-23T14:10:36.894Z",
       "localScore": 2
     },
     {
@@ -169,39 +214,7 @@
         "rawSummary": "Un hombre de 35 años fue arrestado en relación con una presunta agresión con arma blanca reportada a las 7:48 p.m. del martes en la calle San Rafael, frente al Hogar Casa Amparo, en San Juan, informó ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-23T12:45:25.972Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Las historias que recorrieron el Ecuador cobran vida en los 100 años de E. Maulme junto a Chevrolet",
-        "link": "https://elnuevotiempo.com/las-historias-que-recorrieron-el-ecuador-cobran-vida-en-los-100-anos-de-e-maulme-junto-a-chevrolet/",
-        "publishedAt": "2026-12-23T02:13:54.000Z",
-        "rawSummary": "En 1926, la venta del primer vehículo Chevrolet por parte de E. Maulme marcó el inicio de una relación que, […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-23T12:49:10.279Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Independiente on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Emboscada mortal en Rivas: la guerra entre los Cucos y los Milagros se cobra la vida de un joven",
-        "link": "https://www.msn.com/es-es/noticias/other/emboscada-mortal-en-rivas-la-guerra-entre-los-cucos-y-los-milagros-se-cobra-la-vida-de-un-joven/ar-AA2kbvxX",
-        "publishedAt": "2026-12-23T02:03:42.000Z",
-        "rawSummary": "A las 4:44 de la madrugada del pasado martes, un bar de copas y cachimbas ubicado en el número 50 […] ...",
-        "publisherLabel": "El Independiente on MSN"
-      },
-      "queuedAt": "2026-12-23T12:49:10.995Z",
+      "queuedAt": "2026-12-23T14:10:37.976Z",
       "localScore": 2
     },
     {
@@ -218,7 +231,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/FP2PRA2ETNCSZLWG5IWNQJLQCY.png?auth=7700453ed3408843f1d26414b46b91b787ec1342dab2cc5f9c2f7f0afe3aca67&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-23T12:48:43.118Z",
+      "queuedAt": "2026-12-23T14:13:39.379Z",
       "localScore": 0
     }
   ]
