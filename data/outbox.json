@@ -1722,10 +1722,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef-story.jpg",
     "id": "2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-23T12:01:47.999Z",
-    "updatedAt": "2026-12-23T12:01:47.999Z"
+    "updatedAt": "2026-12-23T13:51:42.196Z",
+    "lastError": "cooldown-local-35.2m",
+    "dispatchedAt": "2026-12-23T13:52:10.073Z",
+    "postId": "1739915900806262",
+    "videoUrl": "https://www.facebook.com/reel/1739915900806262/",
+    "commentId": "1739915900806262_1178029908422626"
   },
   {
     "slug": "2026-12-23-obras-preliminares-para-el-intercambiador-de-gapal-modifican-el-transito-en-la",
@@ -1751,6 +1756,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T12:04:07.988Z",
-    "updatedAt": "2026-12-23T12:04:07.988Z"
+    "updatedAt": "2026-12-23T12:51:16.483Z",
+    "lastError": "cooldown-local-35.2m"
   }
 ]

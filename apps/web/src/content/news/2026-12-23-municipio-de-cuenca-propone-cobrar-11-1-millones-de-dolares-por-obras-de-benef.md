@@ -32,7 +32,10 @@ factBox:
     value: Enero de 2027
 citizenImpact: Los propietarios de predios urbanos y rurales en Cuenca deben revisar la actualización de sus avalúos catastrales, ya que la Contribución Especial de Mejoras por las obras municipales se calculará en función de estas valoraciones.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-9b-ref)
+facebookVideoUrl: https://www.facebook.com/reel/1739915900806262/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef.mp4
+videoPublished: true
+fbPostId: "1739915900806262"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef.mp3
 tags:
   - cuenca
