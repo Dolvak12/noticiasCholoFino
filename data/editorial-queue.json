@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:16:34.910Z",
+  "updatedAt": "2026-12-23T14:46:43.792Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -26,19 +26,85 @@
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-22T12:00:00.000Z, stale-age-hours): Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme"
     },
     {
-      "hora": "2026-12-23T14:07:55.216Z",
+      "hora": "2026-12-23T14:39:13.094Z",
       "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
       "fuente": "Crónica Cuenca",
-      "resultado": "publicada"
+      "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T14:07:55.705Z",
+      "hora": "2026-12-23T14:39:13.386Z",
       "titulo": "La noche de este martes 22 de diciembre, un deslizamiento de tierra, lodo y árboles cayó sobre la calzada en el sector Puente de Tamarindo, ",
       "fuente": "Red Informativa Cuenca",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "telerama-yt",
+        "sourceName": "Telerama Digital (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Preocupación por el incremento de la mendicidad y presencia de personas en situación de calle en espacios patrimoniales de Cuenca",
+        "link": "https://www.youtube.com/watch?v=F4smNkujSvg&t=122s",
+        "publishedAt": "2026-12-23T14:17:26+00:00",
+        "rawSummary": "Además de los grafitis, el sector del Puente Roto y otros puntos como el redondel de la Chola Cuencana registran un incremento de personas en situación de calle y mendicidad pernoctando en el espacio público. Esto genera preocupación ciudadana e inseguridad, ya que en algunos casos se ha encontrado a personas con armas blancas y sustancias sujetas a fiscalización. Lugares: Puente Roto, redondel de la Chola Cuencana, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [02:02] ¿Es el único problema? [02:03] Claro que no, porque vamos a dar la vuelta un poquito y nos vamos a dar cuenta que aparte de los grafitis, [02:09] hay otro problema que está creciendo muchísimo en Cuenca, [02:14] y eso ¿qué es? [02:15] La mendicidad. [02:18] Ya no solamente es a orillas de los ríos. [02:22] De hecho, varios espacios patrimoniales, lo hemos visto, por ejemplo, en el redondel de la Chola Cuencana, [02:29] personas en situación de calle pernoctando. [02:30] Y eso a qué nos lleva? [02:31] A que se vuelvan espacios inseguros, [02:35] porque si bien es cierto, no todas las personas son delincuentes, a muchos de ellos sí los han encontrado con armas blancas y diferentes tipos de sustancias. [02:40] Ese es el problema que tenemos y acá incluso hasta más grafitis que nuevamente vuelven a aparecer en este punto tan importante de la ciudad de Cuenca y que obviamente merece ser respetado. [02:54] Las autoridades han anunciado investigaciones, [02:58] pero esperamos que den con los responsables y les caiga todo el peso de la ley y una sanción ejemplar.",
+        "publisherLabel": "Telerama Digital (YouTube)"
+      },
+      "queuedAt": "2026-12-23T14:42:20.108Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Prefectura del Azuay impulsa una nueva jornada de cirugías gratuitas de labio leporino y paladar hendido",
+        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-impulsa-una-nueva-jornada-de-cirugias-gratuitas-de-labio-leporino-y-paladar-hendido/",
+        "publishedAt": "2026-12-23T12:10:35.000Z",
+        "rawSummary": "La jornada de valoración y selección de pacientes se desarrollará el sábado 23 de enero de 2027, en la Casa […] La entrada Prefectura del Azuay impulsa una nueva jornada de cirugías gratuitas de labio leporino y paladar hendido se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261222-WA0335.jpg-1024x577.jpeg"
+      },
+      "queuedAt": "2026-12-23T14:45:02.584Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "prefectura-azuay",
+        "sourceName": "Prefectura del Azuay",
+        "sourceType": "official",
+        "defaultCategory": "politica",
+        "defaultZone": "Azuay",
+        "title": "Prefectura del Azuay rehabilita 600 metros de la vía a Tutupali Grande",
+        "link": "https://www.azuay.gob.ec/prefectura-del-azuay-rehabilita-600-metros-de-la-via-a-tutupali-grande/",
+        "publishedAt": "2026-12-23T12:02:12.000Z",
+        "rawSummary": "La Prefectura del Azuay inició este sábado 19 de diciembre los trabajos de colocación de carpeta asfáltica en 600 metros […] La entrada Prefectura del Azuay rehabilita 600 metros de la vía a Tutupali Grande se publicó primero en Gobierno Provincial del Azuay .",
+        "publisherLabel": "Prefectura del Azuay",
+        "imageUrl": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261221-WA0075.jpg-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-23T14:45:02.783Z",
+      "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Torneo Cima Continental de Tiro Con Arco en Azuay y premiación a los mejores del 2026",
+        "link": "https://elnuevotiempo.com/torneo-cima-continental-de-tiro-con-arco-en-azuay-y-premiacion-a-los-mejores-del-2026/",
+        "publishedAt": "2026-12-23T14:18:01.000Z",
+        "rawSummary": "Como un 𝐡𝐨𝐦𝐞𝐧𝐚𝐣𝐞 𝐚 𝐥𝐚 𝐬𝐨𝐛𝐫𝐞𝐬𝐚𝐥𝐢𝐞𝐧𝐭𝐞 𝐚𝐜𝐭𝐮𝐚𝐜𝐢ó𝐧 de los arqueros locales en la temporada 2026, en los interiores del histórico […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-23T14:42:30.975Z",
+      "localScore": 4
+    },
     {
       "item": {
         "sourceId": "bing-news-cuenca-dinased",
@@ -52,7 +118,7 @@
         "rawSummary": "La coalición mantendrá la línea de trabajo desarrollada durante este mandato, con especial atención a la vivienda, la defensa y mejora de los servicios públicos y el mantenimiento urbano ...",
         "publisherLabel": "elDiario.es"
       },
-      "queuedAt": "2026-12-23T14:13:39.988Z",
+      "queuedAt": "2026-12-23T14:46:43.790Z",
       "localScore": 4
     },
     {
@@ -68,7 +134,7 @@
         "rawSummary": "Nuestro internacional ecuatoriano Piero Hincapié se unió inicialmente a nosotros procedente del Bayer Leverkusen en calidad de cedido por una […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-23T14:10:29.293Z",
+      "queuedAt": "2026-12-23T14:45:01.975Z",
       "localScore": 2
     },
     {
@@ -84,56 +150,7 @@
         "rawSummary": "Hoy en En Familia nos preparamos para celebrar la unión, la alegría y el espíritu navideño con divertidos juegos, muchas sorpresas y momentos especiales que nos recuerdan que lo más bonito de estas fechas es compartir. ¡Acompáñanos en esta mañana llena de sonrisas, diversión y buena energía! Porque la Navidad es mucho más especial cuando la celebramos En familia. Conéctate con nosotros y sé parte de esta celebración #EnFamiliaUnsion #Navidad2026 #UniónFamiliar #EspírituNavideño #Navidad2026 #Uns",
         "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-23T14:10:13.096Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Portada 23 de diciembre de 2026",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/portada-23-de-diciembre-de-2026/",
-        "publishedAt": "2026-12-23T10:00:00.000Z",
-        "rawSummary": "La entrada Portada 23 de diciembre de 2026 se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/1A-OKEI-DIC-23-512x1024.jpg"
-      },
-      "queuedAt": "2026-12-23T14:10:34.299Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Notimérica",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Madrid celebra el Pase del Niño, tradición ecuatoriana con 26 años de historia",
-        "link": "https://www.notimerica.com/cultura/noticia-madrid-celebra-pase-nino-tradicion-ecuatoriana-26-anos-historia-20261223125919.html",
-        "publishedAt": "2026-12-23T04:59:00.000Z",
-        "rawSummary": "La comunidad ecuatoriana residente en España celebró el pasado domingo en Madrid el tradicional Pase del Niño, una de las manifestaciones religiosas y culturales más representativas de los Andes ...",
-        "publisherLabel": "Notimérica"
-      },
-      "queuedAt": "2026-12-23T14:14:24.234Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Infobae",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Pirotécnicos en fin de año: ¿Cuáles son los más peligrosos y cómo detectar los adulterados?",
-        "link": "https://www.infobae.com/peru/2026/12/23/pirotecnicos-en-fin-de-ano-cuales-son-los-mas-peligrosos-y-como-detectar-los-adulterados/",
-        "publishedAt": "2026-12-23T04:47:00.000Z",
-        "rawSummary": "Sucamec alertó sobre artículos ilegales camuflados con personajes infantiles y explicó qué señales permiten diferenciar los productos formales de aquellos que ponen en riesgo a niños y adultos ...",
-        "publisherLabel": "Infobae"
-      },
-      "queuedAt": "2026-12-23T14:16:33.695Z",
+      "queuedAt": "2026-12-23T14:42:21.800Z",
       "localScore": 2
     },
     {
@@ -149,7 +166,7 @@
         "rawSummary": "VALLADOLID, 23 (EUROPA PRESS) Agentes de la Policía Nacional han detenido en Valladolid a un hombre como presunto autor de un delito de amenazas, después de que supuestamente intimidara con un cuchill ...",
         "publisherLabel": "Europa Press on MSN"
       },
-      "queuedAt": "2026-12-23T14:10:35.117Z",
+      "queuedAt": "2026-12-23T14:45:05.114Z",
       "localScore": 2
     },
     {
@@ -165,23 +182,7 @@
         "rawSummary": "MÁLAGA, 23 (EUROPA PRESS) La Policía Nacional ha evitado la conocida estafa del tocomocho y ha detenido a los presuntos autores--un hombre y dos mujeres- en Estepona (Málaga), supuestos integrantes de ...",
         "publisherLabel": "Europa Press on MSN"
       },
-      "queuedAt": "2026-12-23T14:10:35.893Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-ecuador-nacional",
-        "sourceName": "Primicias",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Narcisa lleva 25 años enviando regalos de Madrid a Ecuador y también prepara los suyos",
-        "link": "https://www.primicias.ec/sociedad/envios-regalos-paquetes-madrid-ecuador-navidad-140096/",
-        "publishedAt": "2026-12-23T02:55:00.000Z",
-        "rawSummary": "Narcisa Aguilar empezó a trabajar en Geomil en 2001, cuando se embalaban cajas enteras de juguetes. Hoy está al frente de la oficina madrileña, donde diciembre sigue siendo el mes de más envíos.",
-        "publisherLabel": "Primicias"
-      },
-      "queuedAt": "2026-12-23T14:16:34.907Z",
+      "queuedAt": "2026-12-23T14:45:05.307Z",
       "localScore": 2
     },
     {
@@ -198,7 +199,7 @@
         "publisherLabel": "Portoviejo",
         "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17150F54564940701F151D18524246771C13-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-23T14:10:36.894Z",
+      "queuedAt": "2026-12-23T14:45:05.493Z",
       "localScore": 2
     },
     {
@@ -214,7 +215,7 @@
         "rawSummary": "Un hombre de 35 años fue arrestado en relación con una presunta agresión con arma blanca reportada a las 7:48 p.m. del martes en la calle San Rafael, frente al Hogar Casa Amparo, en San Juan, informó ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-23T14:10:37.976Z",
+      "queuedAt": "2026-12-23T14:46:14.894Z",
       "localScore": 2
     },
     {
@@ -231,7 +232,7 @@
         "publisherLabel": "Metro Ecuador",
         "imageUrl": "https://www.metroecuador.com.ec/resizer/v2/FP2PRA2ETNCSZLWG5IWNQJLQCY.png?auth=7700453ed3408843f1d26414b46b91b787ec1342dab2cc5f9c2f7f0afe3aca67&smart=true&width=1200&height=675"
       },
-      "queuedAt": "2026-12-23T14:13:39.379Z",
+      "queuedAt": "2026-12-23T14:46:43.201Z",
       "localScore": 0
     }
   ]

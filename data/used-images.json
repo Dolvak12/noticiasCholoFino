@@ -2308,5 +2308,15 @@
     "key": "pixabay:7354618",
     "usedAt": "2026-12-23T14:09:07.551Z",
     "dhash": "6b65e0c7d3e8c6e3"
+  },
+  {
+    "key": "ai:2026-12-23-nuevos-grafitis-danan-los-arcos-patrimoniales-del-puente-roto-en-cuenca:primary-retry",
+    "usedAt": "2026-12-23T14:41:30.998Z",
+    "dhash": "4e18735218d4f85c"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_152415",
+    "usedAt": "2026-12-23T14:41:30.998Z",
+    "dhash": "5441c1cbdbf57777"
   }
 ]
