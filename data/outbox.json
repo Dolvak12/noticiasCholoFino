@@ -1694,10 +1694,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1-story.jpg",
     "id": "2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T15:13:07.414Z",
-    "updatedAt": "2026-12-24T15:20:30.118Z",
+    "updatedAt": "2026-12-24T15:48:08.493Z",
     "dispatchedAt": "2026-12-24T15:20:55.664Z",
     "postId": "1415685367143359",
     "videoUrl": "https://www.facebook.com/reel/1415685367143359/",
@@ -1728,7 +1728,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-24T15:16:54.172Z",
-    "updatedAt": "2026-12-24T15:16:54.172Z"
+    "updatedAt": "2026-12-24T15:48:41.997Z",
+    "lastError": "cooldown-local-27.8m"
   },
   {
     "slug": "2026-12-24-el-nino-deja-89-muertos-y-mas-de-357-000-afectados-en-ecuador",
@@ -1756,6 +1757,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-24T15:43:43.684Z",
-    "updatedAt": "2026-12-24T15:43:43.684Z"
+    "updatedAt": "2026-12-24T15:48:41.490Z",
+    "lastError": "cooldown-local-27.8m"
   }
 ]
