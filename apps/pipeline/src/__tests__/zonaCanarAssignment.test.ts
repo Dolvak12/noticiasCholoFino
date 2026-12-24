@@ -129,4 +129,18 @@ describe('Asignación de zona Cañar para La Troncal y cantones cañarenses', ()
       assert.equal(src.defaultZone, 'Cañar', `Se esperaba defaultZone 'Cañar' para ${id}`);
     }
   });
+
+  it('un sector con el mismo nombre en otra ciudad no se vuelve Cuenca', () => {
+    const casos: Array<[string, string]> = [
+      ['Incendio en el Centro Histórico de Quito deja daños', 'Quito'],
+      ['Balacera en Miraflores, Guayaquil, deja dos muertos', 'Guayaquil'],
+      ['Accidente en Baños de Ambato', 'Ecuador'],
+      ['Santa Ana de Manabí sin agua', 'Ecuador'],
+      ['Feria en el Centro Histórico de Azogues', 'Cañar'],
+      ['Aíslan a un menor en Azogues tras captura en Cuenca', 'Cañar'],
+      ['Capturan en Cuenca a sospechoso buscado en Azogues', 'Cuenca'],
+      ['Obras en el intercambiador de Gapal modifican el tránsito', 'Cuenca'],
+    ];
+    for (const [titular, zona] of casos) assert.equal(inferZoneFromText(titular, 'Ecuador'), zona, titular);
+  });
 });

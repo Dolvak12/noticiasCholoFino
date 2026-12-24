@@ -374,6 +374,9 @@ const CUENCA_SECTOR_RE =
 const AZUAY_ZONE_RE =
   /\b(azuay|gualaceo|paute|giron|sigsig|santa isabel|chordeleg|nabon|ona|pucara|san fernando|camilo ponce enriquez|ponce enriquez|el pan|guachapala|sevilla de oro)\b/;
 
+const OTRA_CIUDAD_RE =
+  /\b(quito|pichincha|guayaquil|guayas|duran|samborondon|ambato|tungurahua|manabi|manta|portoviejo|loja|machala|el oro|riobamba|chimborazo|esmeraldas|santo domingo|ibarra|imbabura|latacunga|cotopaxi|babahoyo|los rios|quevedo|santa elena|macas|morona|zamora|napo|pastaza|bolivar|carchi)\b/;
+
 function stripCuencaCorridorFalseCanar(hay: string): string {
   return hay.replace(
     /\b(?:autopista|via|carretera|tramo|ruta|panamericana)\s+cuenca[\s-]+azogues\b/g,
@@ -384,19 +387,24 @@ function stripCuencaCorridorFalseCanar(hay: string): string {
 function detectZoneInLayer(text: string): Zone | null {
   const hay = normalizeGeoText(text)
     .replace(/\bcuenca(?:s)?\s+(?:hidrografic[ao]s?|fluvial(?:es)?|del?\s+rio|alta|media|baja)\b/g, ' ');
-  const hayNoCorridor = stripCuencaCorridorFalseCanar(hay);
-  const hasCuencaSpecific = CUENCA_PARISH_RE.test(hay) || CUENCA_SECTOR_RE.test(hay);
-  const hasCuenca = /\bcuenca\b/.test(hay) || hasCuencaSpecific;
+  // "Congestión en Gapal hacia Azogues": el destino no es el lugar del hecho.
+  const hayNoCorridor = stripCuencaCorridorFalseCanar(hay).replace(/\b(?:hacia|rumbo a|desde)\s+(?:la troncal|azogues|biblian|deleg|el tambo|suscal|canar)\b/g, ' ');
+  // Hay un Centro Histórico en Quito, un Miraflores en Guayaquil y un Baños en Ambato: un sector solo cuenta como
+  // Cuenca si el texto no nombra otra ciudad.
+  const nombraOtraCiudad = OTRA_CIUDAD_RE.test(hay) || CANAR_UNAMBIGUOUS_RE.test(hayNoCorridor);
+  const hasCuencaSpecific = !nombraOtraCiudad && (CUENCA_PARISH_RE.test(hay) || CUENCA_SECTOR_RE.test(hay));
+  const diceAzuay = /\bazuay[oa]?s?\b/.test(hay);
+  // "Prefectura del Azuay… en Molleturo" es una nota de la provincia, no solo de la ciudad.
+  const hasCuenca = /\b(?:cuenca|cuencan[oa]s?)\b/.test(hay) || (hasCuencaSpecific && !diceAzuay);
   const hasCanarUnambiguous = CANAR_UNAMBIGUOUS_RE.test(hayNoCorridor);
-  const hasAzuay = AZUAY_ZONE_RE.test(hay);
+  const hasAzuay = diceAzuay || (!OTRA_CIUDAD_RE.test(hay) && AZUAY_ZONE_RE.test(hay));
 
   if (hasCuenca && !hasCanarUnambiguous) return 'Cuenca';
   if (hasCanarUnambiguous && !hasCuenca) return 'Cañar';
   if (hasCuenca && hasCanarUnambiguous) {
-    if (hasCuencaSpecific || /\ben\s+cuenca\b/.test(hay)) return 'Cuenca';
-    if (/\ben\s+(?:el\s+canton\s+)?(la troncal|azogues|biblian|deleg|el tambo|suscal|canar)\b/.test(hayNoCorridor)) {
-      return 'Cañar';
-    }
+    // Con los dos lugares, manda el primero que diga dónde ocurrió ("en Azogues… tras captura en Cuenca").
+    const donde = hayNoCorridor.match(/\ben\s+(?:el\s+canton\s+)?(cuenca|la troncal|azogues|biblian|deleg|el tambo|suscal|canar)\b/)?.[1];
+    if (donde && donde !== 'cuenca') return 'Cañar';
     return 'Cuenca';
   }
   if (CANAR_STANDALONE_RE.test(hay) && !hasCuenca && !hasAzuay) return 'Cañar';
@@ -419,7 +427,9 @@ export function inferZoneFromText(text: string, fallbackZone: Zone): Zone {
 }
 
 function inferZoneFallback(raw: RawNewsItem, extraText = ''): Zone {
-  return inferZoneFromHeadlineAndBody(raw.title, `${raw.rawSummary} ${extraText}`, raw.defaultZone);
+  // El dossier completo menciona muchos lugares: solo sirve para reconocer Cañar en una fuente de la zona.
+  const zona = inferZoneFromHeadlineAndBody(raw.title, raw.rawSummary, raw.defaultZone);
+  return zona === 'Azuay' && detectZoneInLayer(extraText) === 'Cañar' ? 'Cañar' : zona;
 }
 
 function inferCategoryFallback(raw: RawNewsItem): Category {
