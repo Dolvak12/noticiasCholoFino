@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect/",
-    "mode": "photo",
-    "title": "Casas legislativas de Ecuador son habilitadas como centros de acopio por efectos de El Niño",
-    "caption": "🏛️ Las casas legislativas de todo el país fueron habilitadas como centros de acopio para recibir donaciones destinadas a los afectados por el fenómeno de El Niño. 💧 Se receptan alimentos no perecibles, agua, ropa y productos de higiene personal que serán canalizados a través de la Secretaría de Gestión de Riesgos. 📍 En Azuay, el punto funciona en la Quinta Bolívar en el sector de Gapal. ¿Qué tipo de ayuda consideras más urgente para las familias damnificadas?",
-    "tags": [
-      "ecuador",
-      "asamblea nacional",
-      "gestion de riesgos",
-      "cuenca",
-      "azuay"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Ecuador",
-    "sourceName": "Diario El Universo / El Universo",
-    "priorityScore": 11,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect-story.jpg",
-    "id": "2026-12-20-casas-legislativas-de-ecuador-son-habilitadas-como-centros-de-acopio-por-efect",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-20T03:49:46.373Z",
-    "updatedAt": "2026-12-20T11:05:57.630Z",
-    "dispatchedAt": "2026-12-20T11:02:52.021Z",
-    "postId": "1540779625777323_122114790741564475",
-    "commentId": "122114790741564475_1871765857397964",
-    "storyId": "1482249000774879"
-  },
-  {
     "slug": "2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f/",
     "mode": "photo",
@@ -1757,5 +1726,34 @@
     "attempts": 0,
     "createdAt": "2026-12-24T09:37:47.772Z",
     "updatedAt": "2026-12-24T09:37:47.772Z"
+  },
+  {
+    "slug": "2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad/",
+    "mode": "video",
+    "title": "Deportivo Cuenca busca una alternativa para inscribir al equipo en la temporada 2027",
+    "caption": "⚽ 🚨 Deportivo Cuenca enfrenta contratiempos para asegurar su participación en la temporada 2027. 📋 El presidente Eduardo Álvarez informó que LigaPro descartó la figura planteada por GFI para la inscripción del club. 🚧 La dirigencia trabaja en una alternativa para cumplir los requisitos reglamentarios. ¿Cómo afectará este cambio el futuro del equipo morlaco?",
+    "tags": [
+      "deportivo cuenca",
+      "futbol",
+      "cuenca",
+      "azuay",
+      "futbol ecuatoriano"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad-story.jpg",
+    "id": "2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-24T11:22:28.010Z",
+    "updatedAt": "2026-12-24T11:22:28.010Z"
   }
 ]
