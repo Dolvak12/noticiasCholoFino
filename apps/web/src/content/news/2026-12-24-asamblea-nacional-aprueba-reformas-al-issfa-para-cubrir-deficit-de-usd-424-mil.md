@@ -32,7 +32,10 @@ factBox:
     value: 24 de diciembre de 2026
 citizenImpact: Los pensionistas y militares en servicio activo deben revisar las nuevas escalas de aportes progresivos para salud y los requisitos de años de servicio para su jubilación, los cuales varían según la modalidad de retiro.
 imageCredit: "Placa de alerta ciudadana Cholofino · Fuente: Diario Extra Ecuador"
+facebookVideoUrl: https://www.facebook.com/reel/2252081552386190/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil.mp4
+videoPublished: true
+fbPostId: "2252081552386190"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil.mp3
 tags:
   - ecuador
