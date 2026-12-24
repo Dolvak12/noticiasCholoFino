@@ -2,7 +2,7 @@
 id: 192aeb36a80a2e48
 slug: 2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero
 title: EMAC Cuenca aclara cobro doble de tasa de recolección por ajuste de enero
-summary: Un usuario reportó una factura duplicada. La entidad estatal explicó que se trata de un ajuste administrativo por un mes no cobrado, no de un error de cálculo.
+summary: Un usuario reportó una factura duplicada. La empresa municipal explicó que se trata de un ajuste administrativo por un mes no cobrado, no de un error de cálculo.
 category: negocios
 zone: Cuenca
 badge: Servicios Básicos
@@ -23,7 +23,7 @@ keyPoints:
   - La entidad confirmó que el proceso de facturación volverá a ser normal con un solo valor mensual.
 factBox:
   - label: Entidad
-    value: EMAC EP (Empresa Municipal de Agua Potable y Alcantarillado)
+    value: EMAC EP (Empresa Pública Municipal de Aseo de Cuenca)
   - label: Vocero
     value: Juan Vicuña, Gerente General
   - label: Causa del cobro
@@ -49,11 +49,11 @@ featured: true
 readingMinutes: 2
 ---
 
-Un habitante de Cuenca reportó haber recibido una factura de la Empresa Municipal de Agua Potable y Alcantarillado (EMAC EP) con un valor duplicado. Según el reporte preliminar de W Radio Cuenca, el ciudadano presentó comprobantes de pagos anteriores y solicitó aclaraciones sobre los meses de noviembre y diciembre, que aún figuran como pendientes.
+Un habitante de Cuenca reportó haber recibido una factura de la Empresa Pública Municipal de Aseo de Cuenca (EMAC EP) con un valor duplicado. Según el reporte preliminar de W Radio Cuenca, el ciudadano presentó comprobantes de pagos anteriores y solicitó aclaraciones sobre los meses de noviembre y diciembre, que aún figuran como pendientes.
 
 Juan Vicuña, gerente de la EMAC EP, intervino en la emisión radial para explicar la situación. El directivo precisó que el cobro adicional no es un error de cálculo, sino el ajuste de la tasa correspondiente al mes de enero, la cual no se había facturado en su momento.
 
-La entidad estatal señaló que este caso es una excepción derivada de un problema administrativo interno. Vicuña reiteró que la ciudadanía no es responsable de esta demora y que el proceso de facturación continuará con el valor único mensual habitual.
+La empresa municipal señaló que este caso es una excepción derivada de un problema administrativo interno. Vicuña reiteró que la ciudadanía no es responsable de esta demora y que el proceso de facturación continuará con el valor único mensual habitual.
 
 Para resolver este tipo de incidencias, la EMAC EP indicó que los reclamos deben dirigirse directamente al departamento de atención al cliente, donde se verificarán los comprobantes presentados por los usuarios afectados.
 
@@ -68,6 +68,10 @@ El usuario afectado cuestionó por qué, si pagaba al día, le aparecía un dobl
 La EMAC EP recordó a la ciudadanía que cualquier discrepancia en la planilla debe ser reportada al departamento de atención al cliente. El gerente Vicuña enfatizó que la entidad está revisando los casos reportados para evitar confusiones.
 
 Se recomienda a los usuarios conservar sus comprobantes de pago digitales o físicos para facilitar la verificación de sus saldos pendientes ante la empresa municipal.
+
+## Corrección
+
+Esta nota se corrigió el 24 de diciembre de 2026. La primera versión describía erróneamente a la EMAC EP como «Empresa Municipal de Agua Potable y Alcantarillado» y la llamaba «entidad estatal». Eso era incorrecto: EMAC EP es la Empresa Pública Municipal de Aseo de Cuenca, de carácter municipal. Corregimos el resumen, la ficha y el texto.
 
 ## Actualización · 12:57
 
