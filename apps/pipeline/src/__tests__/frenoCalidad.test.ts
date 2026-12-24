@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { RewrittenArticle } from '../ai/paraphraser.js';
 import { evaluarFrenoCalidad } from '../editorial/frenoCalidad.js';
+import { nombreVisibleFuente } from '../editorial/hechosDuros.js';
+import { OFFICIAL_SOURCES } from '../config/sources.js';
 
 function baseArticle(overrides: Partial<RewrittenArticle> = {}): RewrittenArticle {
   return {
@@ -214,5 +216,14 @@ describe('Freno de calidad previo a publicación', () => {
 
     const res = evaluarFrenoCalidad({ article: urgente, sourceName: 'Diario El Mercurio · Sucesos' });
     assert.equal(res.aprobada, true, res.motivos.join(' | '));
+  });
+
+  it('ninguna fuente configurada queda bloqueada por su propio nombre', () => {
+    const redes = ['CrónicaCuenca (RSSHub)', 'Azuay 24/7 (RSSHub)', 'Bomberos Cuenca (RSSHub)', 'Troncal Live · Cañar (ScrapeAtlas)'];
+    for (const nombre of [...OFFICIAL_SOURCES.map((f) => f.name), ...redes]) {
+      const res = evaluarFrenoCalidad({ article: baseArticle(), sourceName: nombreVisibleFuente(nombre) });
+      assert.equal(res.aprobada, true, `${nombre}: ${res.motivos.join(' | ')}`);
+    }
+    assert.equal(nombreVisibleFuente('Diario El Mercurio · Sucesos (API)'), 'Diario El Mercurio · Sucesos');
   });
 });

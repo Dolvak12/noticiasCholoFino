@@ -24,9 +24,9 @@ const HECHO =
 const NO_ES_HECHO =
   /\b(?:simulacro|campana|prevencion|(?:control|tala|medida|operativo)s? preventiv[oa]s?|taller|capacita\w*|estadistic\w*|en lo que va d|balance|cifras de|aniversario|homenaje|indulto|proyecto|ordenanza|plan de|liga ?pro|campeones|campeonato|copa|futbol|clasico|gol(?:es)?|pelicula|obra de teatro|recital|abono|seguro|prevenir|recomendaciones|resumen|natural de|pase del nino|desfile|procesion|rescate (?:cultural|patrimonial|de tradiciones|del patrimonio))\b/i;
 
-/** "CrónicaCuenca (ScrapeAtlas) [P0_CRIME_EMERGENCY]" → "CrónicaCuenca". */
+/** "CrónicaCuenca (ScrapeAtlas) [P0_CRIME_EMERGENCY]" → "CrónicaCuenca"; "W Radio Cuenca (API)" → "W Radio Cuenca". */
 export function nombreVisibleFuente(nombre: string): string {
-  return nombre.replace(/\s*\(ScrapeAtlas\)/gi, '').replace(/\s*\[P\d[^\]]*\]/g, '').trim();
+  return nombre.replace(/\s*\((?:ScrapeAtlas|API|RSSHub|WP|RSS)\)/gi, '').replace(/\s*\[P\d[^\]]*\]/g, '').trim();
 }
 
 /** Titulares de redes que anuncian urgencia sin decir qué pasó: "URGENTE | Cuenca". */

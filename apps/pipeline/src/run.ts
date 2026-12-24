@@ -941,7 +941,7 @@ async function main() {
 
       const categoryLabel = CATEGORY_LABELS[rewritten.category];
       const publishedLabel = formatDateEc(raw.publishedAt);
-      const combinedSourceLabel = enrichment.sourceNames.join(' / ');
+      const combinedSourceLabel = [...new Set(enrichment.sourceNames.map(nombreVisibleFuente))].join(' / ');
 
       // 4b. Freno de calidad previo a publicación (retiene en cuarentena sin borrar)
       const freno = evaluarFrenoCalidad({
