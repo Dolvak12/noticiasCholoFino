@@ -5300,5 +5300,23 @@
     "publishedAt": "2026-12-24T20:20:20.000Z",
     "firstPublishedAt": "2026-12-24T20:52:38.281Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "d8d63341beae40f7",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/ley-de-alivio-financiero-afectara-al-decimo-de-diciembre-de-2026/",
+    "slug": "2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos",
+    "normalizedTitle": "Ley de alivio financiero: el décimo de diciembre de 2026 no tendrá descuentos",
+    "publishedAt": "2026-12-24T22:15:47.000Z",
+    "firstPublishedAt": "2026-12-24T23:17:26.203Z",
+    "summary": "La normativa aprobada por la Asamblea Nacional establece que los aportes al IESS sobre los décimos sueldos se calcularán únicamente sobre valores devengados desde el 1 de enero de 2027."
+  },
+  {
+    "urlHash": "5428e573779b25c4",
+    "sourceUrl": "https://www.eluniverso.com/politica/asamblea-nacional/seguridad-social-issfa-isspol-policia-nacional-fuerzas-armadas-asamblea-nacional-nota/",
+    "slug": "2026-12-24-asamblea-nacional-aprueba-reformas-a-la-seguridad-social-de-militares-y-polici",
+    "normalizedTitle": "Guía para entender la reforma a la seguridad social de FF. AA. y Policía: años de servicio, aportes y cálculo de pensiones",
+    "publishedAt": "2026-12-24T13:45:00.000Z",
+    "firstPublishedAt": "2026-12-24T23:17:29.706Z",
+    "isUpdate": true
   }
 ]

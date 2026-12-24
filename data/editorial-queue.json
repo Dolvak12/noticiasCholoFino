@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:55:06.674Z",
+  "updatedAt": "2026-12-24T23:20:36.194Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -134,18 +134,6 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:45:37.389Z",
-      "titulo": "🚨DOS POLICÍAS EN SERVICIO ACTIVO FUERON DETENIDOS POR ROBAR UNA CASA EN #CUENCA Dos policías en servicio activo fueron detenidos por su pre",
-      "fuente": "Troncal Live · Cañar",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T20:45:37.572Z",
-      "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
-      "fuente": "Diario El Mercurio · Sucesos",
-      "resultado": "en cola o ya publicada"
-    },
-    {
       "hora": "2026-12-24T20:45:37.793Z",
       "titulo": "Ataque armado en Temazcal deja dos jóvenes muertos; uno habría sido víctima circunstancial",
       "fuente": "El Piñero",
@@ -164,7 +152,19 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:45:38.480Z",
+      "hora": "2026-12-24T23:07:09.609Z",
+      "titulo": "🚨DOS POLICÍAS EN SERVICIO ACTIVO FUERON DETENIDOS POR ROBAR UNA CASA EN #CUENCA Dos policías en servicio activo fueron detenidos por su pre",
+      "fuente": "Troncal Live · Cañar",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T23:07:09.804Z",
+      "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
+      "fuente": "Diario El Mercurio · Sucesos",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T23:07:10.079Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
@@ -184,7 +184,7 @@
         "rawSummary": "El acusado tiene 25 años y fue imputado por comercializar medicamentos sin autorización. Durante el operativo en su vivienda, la Policía de la Ciudad incautó más de 1.500 cajas de productos farmacéuti ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-24T20:52:40.878Z",
+      "queuedAt": "2026-12-24T23:17:37.188Z",
       "localScore": 4
     },
     {
@@ -201,7 +201,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/vRQVQ-_wHR4i3QrZqZWRlm25EZE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIMRO4BCMBHZHFXJQVKV3GEQG4.jpeg"
       },
-      "queuedAt": "2026-12-24T20:52:38.507Z",
+      "queuedAt": "2026-12-24T23:17:38.698Z",
       "localScore": 2
     },
     {
@@ -218,7 +218,55 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/kTQd_mSCdGe_j1vut84tVDa-5Uk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/AVQL3OIR5RHPHDTFMPMVSX5EMQ.jpg"
       },
-      "queuedAt": "2026-12-24T20:52:44.994Z",
+      "queuedAt": "2026-12-24T23:20:26.382Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Elonce.com",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Ofrecía un arma de fuego por WhatsApp y fue detenido tras simular una compra",
+        "link": "https://www.elonce.com/policiales/ofrecia-un-arma-de-fuego-por-whatsapp-y-fue-detenido-tras-simular-una-compra.htm",
+        "publishedAt": "2026-12-24T14:08:00.000Z",
+        "rawSummary": "Un hombre ofrecía un arma de fuego por WhatsApp y fue detenido en Paraná. La Policía simuló una compra y secuestró municiones y un celular.",
+        "publisherLabel": "Elonce.com"
+      },
+      "queuedAt": "2026-12-24T23:17:43.487Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Milenio on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Tesorero de Donato Guerra consigue suspensión tras vinculación a proceso de alcaldesa por peculado",
+        "link": "https://www.msn.com/es-mx/noticias/other/tesorero-de-donato-guerra-consigue-suspensi%C3%B3n-tras-vinculaci%C3%B3n-a-proceso-de-alcaldesa-por-peculado/ar-AA2ki7VV",
+        "publishedAt": "2026-12-24T14:04:30.000Z",
+        "rawSummary": "Con el instrumento evitaría que le fuera cumplimentada una orden de aprehensión durante el tiempo que dure el proceso.",
+        "publisherLabel": "Milenio on MSN"
+      },
+      "queuedAt": "2026-12-24T23:17:43.979Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Semana on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Caso Angie Baquero, del 9S, da un giro: Fiscalía hace nuevas revelaciones que cambian el panorama del policía involucrado",
+        "link": "https://www.msn.com/es-co/noticias/other/caso-angie-baquero-del-9s-da-un-giro-fiscal%C3%ADa-hace-nuevas-revelaciones-que-cambian-el-panorama-del-polic%C3%ADa-involucrado/ar-AA2kiaA1",
+        "publishedAt": "2026-12-24T13:15:21.000Z",
+        "rawSummary": "El caso de Angie Paola Baquero Rojas, la joven que murió durante las protestas del 9 de septiembre de 2020 cerca del CAI de Suba Aures, en el noroccidente de Bogotá, dio un nuevo giro tras una nueva d ...",
+        "publisherLabel": "Semana on MSN"
+      },
+      "queuedAt": "2026-12-24T23:17:44.497Z",
       "localScore": 2
     },
     {
@@ -234,56 +282,40 @@
         "rawSummary": "Katherine “Katie” Timmerman, de 26 años, viajaba desde Washington hacia Utah cuando un agente de Burns se acercó a ella en el estacionamiento de una tienda. Se desconoce qué motivó ese contacto ni las ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-24T20:52:46.383Z",
+      "queuedAt": "2026-12-24T23:17:45.978Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Asesinan a mecánico en Patillas",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/asesinan-a-mecanico-en-patillas/",
-        "publishedAt": "2026-12-24T09:17:00.000Z",
-        "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
-        "publisherLabel": "Primera Hora"
+        "defaultZone": "Quito",
+        "title": "Polonia se interesa en la Selección de Ecuador para un amistoso en 2027",
+        "link": "https://www.elcomercio.com/deportes/futbol/polonia-seleccion-ecuador-amistoso-junio-2027/",
+        "publishedAt": "2026-12-24T22:52:40.000Z",
+        "rawSummary": "La Selección de Ecuador figura entre los posibles rivales de Polonia para un amistoso en la fecha FIFA de junio de 2027.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T20:52:46.878Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T23:20:10.786Z",
+      "localScore": 0
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Tiempo on MSN",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Pelea por una herencia habría desatado el crimen en Medellín: una pareja fue capturada con arma y silenciador mientras huían en carro",
-        "link": "https://www.msn.com/es-co/noticias/other/pelea-por-una-herencia-habr%C3%ADa-desatado-el-crimen-en-medell%C3%ADn-una-pareja-fue-capturada-con-arma-y-silenciador-mientras-hu%C3%ADan-en-carro/ar-AA2kgR8J",
-        "publishedAt": "2026-12-24T07:27:51.000Z",
-        "rawSummary": "Cámaras rastrearon un carro rojo hasta Aranjuez; incautaron pistola Jericó, supresor y un vehículo, y la Fiscalía avanza en audiencias preliminares.",
-        "publisherLabel": "El Tiempo on MSN"
+        "defaultZone": "Quito",
+        "title": "De los décimos a las pensiones militares, las leyes que aprobó la Asamblea Nacional esta semana",
+        "link": "https://www.elcomercio.com/actualidad/politica/decimos-pensiones-militares-leyes-aprobo-asamblea-nacional-esta-semana/",
+        "publishedAt": "2026-12-24T21:48:59.000Z",
+        "rawSummary": "La Asamblea Nacional aprobó ocho iniciativas con cambios en los décimos, la tenencia de los hijos y la jubilación de policías y militares.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T20:54:55.490Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "El Desconcierto",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Cristián Muga presentó escritos para Anglo American mientras presidía ENAP en plena crisis del Mapocho",
-        "link": "https://eldesconcierto.cl/actualidad/cristian-muga-presento-escritos-anglo-american-mientras-presidia-enap-plena-crisis-del-mapocho-n5465221",
-        "publishedAt": "2026-12-24T07:27:00.000Z",
-        "rawSummary": "El abogado ingresó una ampliación de querella por estafa el 4 de diciembre y el 23 acompañó al CEO de la minera ante la Fiscalía, donde declaró como imputado.",
-        "publisherLabel": "El Desconcierto"
-      },
-      "queuedAt": "2026-12-24T20:52:41.388Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T23:17:28.103Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -298,40 +330,7 @@
         "rawSummary": "Revise cómo se repartirá la alimentación escolar en Costa y Galápagos durante los días sin clases al finalizar el año escolar.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T20:54:52.501Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "El Inamhi prevé lluvias fuertes y tormentas en varias provincias durante Navidad",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/namhi-preve-lluvias-fuertes-tormentas-varias-provincias-durante-navidad/",
-        "publishedAt": "2026-12-24T18:31:01.000Z",
-        "rawSummary": "El Inamhi pronostica lluvias fuertes y tormentas en varias provincias de Ecuador durante la noche del 24 y la madrugada del 25 de diciembre de 2026",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-24T20:55:06.672Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "Daniel Noboa firma el Decreto 572 y facilita la transformación de clubes en Sociedades Anónimas Deportivas",
-        "link": "https://studiofutbol.com.ec/2026/12/24/daniel-noboa-firma-el-decreto-572-y-facilita-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas/?utm_source=rss&utm_medium=rss&utm_campaign=daniel-noboa-firma-el-decreto-572-y-facilita-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas",
-        "publishedAt": "2026-12-24T16:29:43.000Z",
-        "rawSummary": "El presidente de la República del Ecuador, Daniel Noboa, firmó el Decreto Ejecutivo 572, una disposición que modifica las reglas de votación para que los clubes deportivos del país puedan convertirse en Sociedades Anónimas Deportivas (SAD). Con esta nueva normativa, el proceso de transición hacia un modelo empresarial con capital privado se simplifica de manera […] La entrada Daniel Noboa firma el Decreto 572 y facilita la transformación de clubes en Sociedades Anónimas Deportivas se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador",
-        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f1ea-1f1e8.png"
-      },
-      "queuedAt": "2026-12-24T20:52:45.291Z",
+      "queuedAt": "2026-12-24T23:20:36.189Z",
       "localScore": 0
     }
   ]

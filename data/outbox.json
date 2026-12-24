@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce/",
-    "mode": "photo",
-    "title": "Alerta sanitaria en Chile tras derrame de solución ácida en la mina Los Bronces",
-    "caption": "🚨 Gobierno chileno decreta alerta sanitaria y suspende operaciones de la mina Los Bronces tras un grave derrame de solución ácida hacia la cuenca del río Mapocho. 💧 El vertimiento afectó el estero San Francisco con altos niveles de contaminación tras fallas hidráulicas acumuladas. ⚠️ ¿Qué medidas de control ambiental se deben aplicar en la gran minería para evitar desastres en las fuentes de agua?",
-    "tags": [
-      "minería",
-      "chile",
-      "ambiente",
-      "anglo american"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "aceroyroca",
-    "priorityScore": 10,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce-story.jpg",
-    "id": "2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-20T21:36:19.621Z",
-    "updatedAt": "2026-12-21T11:19:57.856Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire/",
     "mode": "photo",
@@ -1771,5 +1744,34 @@
     "dispatchedAt": "2026-12-24T21:57:43.542Z",
     "postId": "1540779625777323_122116443435564475",
     "commentId": "122116443435564475_1693356115789557"
+  },
+  {
+    "slug": "2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/negocios/ley-de-alivio-financiero-afectara-al-decimo-de-diciembre-de-2026/",
+    "mode": "video",
+    "title": "Ley de alivio financiero: el décimo de diciembre de 2026 no tendrá descuentos",
+    "caption": "🚨 ¡Atención trabajadores! El décimo tercer sueldo que recibes este 24 de diciembre NO tendrá los nuevos descuentos al IESS. 🎄 La ley aprobada por la Asamblea establece que los aportes sobre remuneraciones adicionales aplicarán recién desde el 1 de enero de 2027. 🗓️ La normativa aún espera su publicación oficial y la emisión del reglamento del IESS. ¿Tienes dudas sobre cómo se calcularán tus beneficios el próximo año?",
+    "tags": [
+      "iess",
+      "ecuador",
+      "ley de alivio financiero",
+      "salarios"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos-story.jpg",
+    "id": "2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-24T23:17:26.299Z",
+    "updatedAt": "2026-12-24T23:17:26.299Z"
   }
 ]
