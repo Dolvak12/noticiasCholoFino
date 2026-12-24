@@ -36,7 +36,10 @@ mapLat: -3.1331748
 mapLon: -78.8454434
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig-map.webp
 imageCredit: "Mapa sectorial: Sigsig, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Sucesos"
+facebookVideoUrl: https://www.facebook.com/reel/2296764320890811/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig.mp4
+videoPublished: true
+fbPostId: "2296764320890811"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig.mp3
 tags:
   - sigsig
