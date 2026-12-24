@@ -245,6 +245,7 @@ Otros scripts disponibles en `package.json`: `pipeline:cards`, `pipeline:sponsor
 - **Resumen diario ("Cuenca en 60 segundos"):** mismo motor; abre con el nombre del programa, elige por importancia y da un dato útil por noticia (`media/resumenDiario.ts`).
 - **Cronologías:** se publican solo las marcadas a mano en `historias.json`; `npm run historias` propone candidatas.
 - **Worker de Oracle:** activo; toma `main` en cada vuelta, no hay que entrar para actualizar el motor.
+- **Dos servidores a la vez:** si Oracle y GitLab guardan la misma noticia, git la une con `scripts/fusionar-estado.mjs` (reglas en `.gitattributes`): vale lo ya publicado y nada vuelve a la cola de Facebook. GitLab no trabaja si Oracle dio señales hace menos de 3,5 h (`utils/turnoDelRespaldo.ts`). Si Oracle no puede subir, avisa por Telegram. No recrear su contenedor con commits sin subir: `/app` no es un volumen.
 - **Despliegues "CANCELED" en Vercel** de commits que solo tocan `data/`: son normales (`ignoreCommand`).
 - **Pendiente externo:** GitHub Actions sigue detenido por facturación. Los cuatro checks se corren en local antes de cada push.
 

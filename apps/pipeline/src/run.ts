@@ -116,6 +116,7 @@ import {
   isAutoReelEligibleByPriority,
 } from './publish/outboxPolicy.js';
 import { publishToTelegramChannel } from './publish/telegramPublisher.js';
+import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -1468,6 +1469,7 @@ const isDirectEntry =
   Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isDirectEntry) {
+  respetarTurnoDelRespaldo('Noticias');
   main().catch((err) => {
     console.error('Fallo fatal del pipeline:', err);
     process.exit(1);

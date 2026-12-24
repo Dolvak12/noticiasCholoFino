@@ -1,1 +1,7 @@
 * text=auto eol=lf
+
+# Oracle y el respaldo de GitLab pueden guardar a la vez: scripts/fusionar-estado.mjs une los dos lados.
+data/*.json merge=cholofino
+apps/web/src/content/news/*.md merge=cholofino
+apps/web/public/images/news/** merge=cholofino
+apps/web/public/audio/** merge=cholofino

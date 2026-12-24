@@ -22,6 +22,7 @@ import {
 } from './media/videoGenerator.js';
 import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
 import { fetchWithRetry } from './utils/retryPolicy.js';
+import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
 export function isTextPlateArticle(art: Pick<ArticleFrontmatter, 'imageCredit'>): boolean {
   return /placa editorial|placa de alerta/i.test(art.imageCredit || '');
@@ -431,6 +432,7 @@ const isDirectEntry =
   Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isDirectEntry) {
+  respetarTurnoDelRespaldo('Resumen del día');
   main().catch((err) => {
     console.error('Error generando Cuenca en 60 segundos:', err);
     process.exit(1);
