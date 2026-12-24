@@ -20,7 +20,11 @@ import {
   probeAudioDuration,
   synthesizeSpeechClip,
 } from './media/videoGenerator.js';
-import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
+import {
+  buildFirstCommentText,
+  postFacebookCommentWithRetry,
+  publishVideoToFacebookPage,
+} from './publish/fbPublisher.js';
 import { fetchWithRetry } from './utils/retryPolicy.js';
 import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
@@ -81,6 +85,12 @@ dotenv.config();
 
 /** Así se llama en la voz, en la pantalla y en Facebook. */
 const NOMBRE_PROGRAMA = 'Cuenca en 60 segundos';
+
+export function resolveDigestSiteUrl(raw?: string): string {
+  const clean = (raw || '').trim().replace(/\/$/, '');
+  if (!clean || /vercel\.app/i.test(clean)) return 'https://cholofino.com';
+  return clean;
+}
 
 const NEWS_DIR = resolve(REPO_ROOT, 'apps/web/src/content/news');
 const WEB_PUBLIC_DIR = resolve(REPO_ROOT, 'apps/web/public');
@@ -399,15 +409,43 @@ async function main() {
 
   if (!skipFb) {
     try {
+      if (await hasDigestPublishedOnFacebookToday(todayStr)) {
+        console.log(
+          `[Cuenca en 60 segundos] Ya apareció un resumen diario publicado hoy en Facebook (${todayStr}) mientras se renderizaba. Omitiendo subida duplicada.`
+        );
+        saveDigestState({ lastDate: todayStr, updatedAt: new Date().toISOString() }, REPO_ROOT);
+        return;
+      }
+      const digestTitle = buildExpressDigestHeadline(top3);
+      const digestArticleUrl = `${resolveDigestSiteUrl(process.env.SITE_URL)}/resumen-diario/`;
       const fbRes = await publishVideoToFacebookPage({
         videoPath: outMp4Path,
-        title: buildExpressDigestHeadline(top3),
+        title: digestTitle,
         description: buildExpressDigestDescription(top3),
-        articleUrl: `${(process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '')}/resumen-diario/`,
+        articleUrl: digestArticleUrl,
         tags: ['CuencaEn60s', 'Cuenca', 'Azuay', 'Ecuador'],
         dryRun: false,
       });
       if (fbRes.published) {
+        if (!fbRes.commentId && !fbRes.commentPermissionDenied && fbRes.videoId) {
+          console.warn(
+            `[Facebook Comentario] Reintentando primer comentario del resumen diario en ${fbRes.videoId}...`
+          );
+          const retryComment = await postFacebookCommentWithRetry(
+            fbRes.videoId,
+            buildFirstCommentText(digestTitle, digestArticleUrl),
+            { initialDelayMs: 25000, maxAttempts: 4 }
+          );
+          if (retryComment.ok && retryComment.commentId) {
+            console.log(
+              `[Facebook Comentario] Primer comentario del resumen diario publicado en 2da ronda: ${retryComment.commentId}`
+            );
+          } else {
+            console.warn(
+              `[Facebook Comentario] No se pudo publicar el primer comentario del resumen diario en ${fbRes.videoId}: ${retryComment.lastError || 'error desconocido'}`
+            );
+          }
+        }
         saveDigestState(
           {
             lastDate: todayStr,
