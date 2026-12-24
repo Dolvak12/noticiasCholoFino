@@ -14,6 +14,7 @@ export interface OutboxReceipt {
   id: string;
   slug: string;
   articleUrl: string;
+  sourceUrl?: string;
   mode: OutboxMode;
   title: string;
   caption: string;
@@ -77,7 +78,16 @@ export function enqueueOutboxItem(
   if (existing) {
     return existing;
   }
-  const dup = findOutboxDuplicateEvent({ slug: item.slug, articleUrl: item.articleUrl, title: item.title }, items);
+  const dup = findOutboxDuplicateEvent(
+    {
+      slug: item.slug,
+      articleUrl: item.articleUrl,
+      sourceUrl: item.sourceUrl,
+      title: item.title,
+      caption: item.caption,
+    },
+    items
+  );
   if (dup.duplicate && dup.matchedSlug) {
     const matched = items.find((i) => i.slug === dup.matchedSlug);
     if (matched) {

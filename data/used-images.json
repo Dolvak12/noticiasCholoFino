@@ -2378,5 +2378,55 @@
     "key": "cuenca-bank:cuenca-20261217_145250",
     "usedAt": "2026-12-23T20:35:16.610Z",
     "dhash": "f636737b6da51e8d"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_150643",
+    "usedAt": "2026-12-24T09:36:39.415Z",
+    "dhash": "62aaa22a2b366631"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_150629",
+    "usedAt": "2026-12-24T09:36:39.415Z",
+    "dhash": "77270796498236c6"
+  },
+  {
+    "key": "ai:2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad",
+    "usedAt": "2026-12-24T11:08:14.890Z",
+    "dhash": "5c183933171b1f0f"
+  },
+  {
+    "key": "pixabay:7876675",
+    "usedAt": "2026-12-24T11:08:14.890Z",
+    "dhash": "e234b2b2b094b5cc"
+  },
+  {
+    "key": "ai:2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027:sec",
+    "usedAt": "2026-12-24T12:14:39.890Z",
+    "dhash": "d3d360410c3ac195"
+  },
+  {
+    "key": "ai:2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-2027-tras-e:primary-retry",
+    "usedAt": "2026-12-24T12:53:38.525Z",
+    "dhash": "1b2b39d3b8b4f0b8"
+  },
+  {
+    "key": "ai:2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "usedAt": "2026-12-24T13:08:44.895Z",
+    "dhash": "0d8d4d6755756b0d"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_153037",
+    "usedAt": "2026-12-24T13:08:44.895Z",
+    "dhash": "4363636363735246"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261223-WA0125.jpg-1024x683.jpeg",
+    "usedAt": "2026-12-24T15:15:17.987Z",
+    "dhash": "3434303235a43834"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261223-WA0148.jpg.jpeg",
+    "usedAt": "2026-12-24T15:15:17.987Z",
+    "dhash": "2c14111067334d35"
   }
 ]

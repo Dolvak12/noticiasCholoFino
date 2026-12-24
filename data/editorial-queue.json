@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:56:00.791Z",
+  "updatedAt": "2026-12-24T15:18:20.688Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -56,201 +56,237 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T21:45:14.701Z",
-      "titulo": "Un muerto y un herido en un accidente de tráfico en Minglanilla (Cuenca)",
-      "fuente": "Lanza Digital",
+      "hora": "2026-12-23T22:54:44.291Z",
+      "titulo": "Derrumbes bloquean la vía Cuenca–Molleturo y dejan un vehículo atrapado",
+      "fuente": "Metro Ecuador on MSN",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T22:54:41.988Z",
-      "titulo": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
-      "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-23T22:54:42.380Z",
-      "titulo": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados ",
-      "fuente": "@cronica_cuenca_ (RSSHub)",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-23T22:54:42.873Z",
-      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
-      "fuente": "Crónica Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-23T22:54:43.875Z",
+      "hora": "2026-12-23T23:57:41.086Z",
       "titulo": "Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay",
       "fuente": "Metro Ecuador on MSN",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-23T22:54:44.291Z",
-      "titulo": "Derrumbes bloquean la vía Cuenca–Molleturo y dejan un vehículo atrapado",
-      "fuente": "Metro Ecuador on MSN",
+      "hora": "2026-12-24T01:08:18.173Z",
+      "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
+      "fuente": "Crónica Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T01:08:18.481Z",
+      "titulo": "Un muerto y un herido en un accidente de tráfico en Minglanilla (Cuenca)",
+      "fuente": "Lanza Digital",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T03:12:40.773Z",
+      "titulo": "Dos policías son detenidos en Cuenca por su presunta participación en un robo",
+      "fuente": "Primicias",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T03:44:03.995Z",
+      "titulo": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados ",
+      "fuente": "@cronica_cuenca_ (RSSHub)",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T04:41:19.777Z",
+      "titulo": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T09:37:49.978Z",
+      "titulo": "EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-23T12:00:00.000Z, stale-age-hours): EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026"
+    },
+    {
+      "hora": "2026-12-24T13:06:53.283Z",
+      "titulo": "Identifican a víctima de sicariato en Azogues",
+      "fuente": "prensamercosur",
+      "resultado": "[Cuarentena Geo] Omitida nota internacional: José A., de 18 años, fue asesinado a tiros en la Plaza Suiza en Azogues"
+    },
+    {
+      "hora": "2026-12-24T13:32:12.790Z",
+      "titulo": "ACCIDENTE | Bomberos Cuenca informa que liberó a dos personas atrapadas en un vehículo tras un ac",
+      "fuente": "NuevoTiempoCuenca (Radar Social)",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T15:13:07.418Z",
+      "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
+      "fuente": "Diario El Mercurio · Sucesos",
+      "resultado": "publicada"
+    },
+    {
+      "hora": "2026-12-24T15:13:07.920Z",
+      "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
+      "fuente": "Unsión TV Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T15:13:08.096Z",
+      "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T15:13:08.290Z",
+      "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
+      "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
     {
       "item": {
-        "sourceId": "el-mercurio-yt-yt",
-        "sourceName": "Diario El Mercurio Cuenca (YouTube)",
+        "sourceId": "el-universo",
+        "sourceName": "Naranjal está cerrada en dos tramos este jueves 24",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Municipio de Cuenca multa a contratista por retrasos en hospitales municipales",
-        "link": "https://www.youtube.com/watch?v=nhvSR88Jj4w&t=0s",
-        "publishedAt": "2026-12-23T18:52:24+00:00",
-        "rawSummary": "El Municipio de Cuenca ha emitido multas contra el contratista encargado de los hospitales municipales de El Valle, Baños y Ricaurte debido a incumplimientos técnicos. En el caso específico de El Valle, se reportó el incumplimiento en la entrega de ambulancias. Las autoridades municipales aseguran que se están subsanando las observaciones pendientes y que los centros de salud continúan operando con normalidad. Lugares: El Valle, Baños, Ricaurte, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Hoy hemos emitido ya las multas respectivas. [00:04] Lo que había respondido de manera técnica al respecto es en relación de que hubo varias observaciones con un oficio del 5 de noviembre. [00:13] A nosotros nos llegó esas observaciones de parte del director del Hospital Municipal, en el cual nos da una lista enorme de observaciones. [00:23] Pero hay que diferenciar lo que pasa en el Valle, lo que pasa en Baños y lo que pasa en Ricaurte. [00:29] Y es en ese sentido del Valle se está subsanando varias cosas, incluso hasta el día de ayer tenían que entregar las ambulancias y no la han entregado. [00:36] Hoy hemos emitido ya las multas respectivas al contratista, porque aquí el responsable es el contratista y el administrador. [00:43] Es lo que nosotros hemos hecho de manera técnica. [00:46] Sin embargo, el Hospital de Baños tenía más menos 113 observaciones en relación de los equipos, pero hasta ahora se han ido subsanando porque así debe ser, nos falta 16. [00:58] Y en esa línea estamos siempre respetuosos al tema técnico, jurídico y aquí hay responsables directos que son es primero el contratista y el administrador. [01:07] Aquí no estamos acusando a nadie, hay observaciones y además nos ha pedido las entidades de control como es Fiscalía, Contraloría, documentos en el cual hemos emitido. [01:17] Nada más, eso es lo que hemos hecho, pero los hospitales siguen funcionando con normalidad porque es plata de los cuencanos, esta obra es de los cuencanos y en esa línea siempre nos mantendremos.",
-        "publisherLabel": "Diario El Mercurio Cuenca (YouTube)"
+        "defaultZone": "Ecuador",
+        "title": "Vía Cuenca– Molleturo",
+        "link": "https://eluniverso.com/comunidad/guayaquil/via-cuenca-molleturo-naranjal-esta-cerrada-en-dos-tramos-este-jueves-24-nota/",
+        "publishedAt": "2026-12-24T14:02:31.000Z",
+        "rawSummary": "El Ministerio de Infraestrtuctura monitorea el estado de las vías.",
+        "publisherLabel": "Naranjal está cerrada en dos tramos este jueves 24",
+        "imageUrl": "https://eluniverso.com/resizer/yKNNWDGwZytA3cPJWmBxxMArRxk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HSEMD522PNFDLMMHWZYQJQLQD4.jpg"
       },
-      "queuedAt": "2026-12-23T22:55:43.789Z",
-      "localScore": 10
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "¿Viajará a la Sierra por Navidad? Conozca el estado de las vías y las rutas alternas",
-        "link": "https://www.eluniverso.com/comunidad/ecuador/viajara-a-la-sierra-por-navidad-conozca-el-estado-de-las-vias-y-las-rutas-alternas-nota/",
-        "publishedAt": "2026-12-23T09:14:00.000Z",
-        "rawSummary": "- Vía E59, Cuenca - Girón - Pasaje. Tramo: Abdón Calderón - entrada a Santa Isabel. Hundimientos constantes y talud inestable. Se realizan trabajos para dar fluidez al tráfico, sector El Ramal, km 66.",
-        "publisherLabel": "El Universo"
-      },
-      "queuedAt": "2026-12-23T22:55:56.594Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Marisol Peñaloza: “remitimos las multas al contratista” del hospital del El Valle",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/23/alcaldesa-multas-contratista-hospital-elvalle/",
-        "publishedAt": "2026-12-23T21:05:35.000Z",
-        "rawSummary": "Marisol Peñaloza, alcaldesa subrogante de Cuenca, comentó que emitieron multas contra el contratista en cargado de la construcción del Hospital Municipal de El Valle, considerando que no ha entregado la ambulancia. La alcaldesa explicó que el martes, 22 de diciembre de 2026, el consorcio El Valle debía entregar las ambulancias, pero no lo ha hecho... La entrada Marisol Peñaloza: “remitimos las multas al contratista” del hospital del El Valle se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-23T22:55:43.078Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Concejal Jimmy Flores descarta irregularidades en permisos de construcción en Cuenca",
-        "link": "https://www.youtube.com/watch?v=yjrREf2Qj-s&t=0s",
-        "publishedAt": "2026-12-23T17:43:31+00:00",
-        "rawSummary": "El concejal Jimmy Flores desmintió que existan irregularidades o supuestos 'suertudos' favorecidos en la entrega de permisos de construcción en Cuenca. Explicó que los proyectos no superan los siete pisos y cuentan con factibilidad de agua potable garantizada por ETAPA para los próximos 20 años. Flores enfatizó que el sector de la construcción genera más de 30.000 empleos anuales y que la Dirección de Control Municipal actúa bajo la normativa vigente. Personas citadas: Jimmy Flores (Concejal de Cuenca). Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Nos han hecho conocer una data certificada desde etapa, desde la Dirección de Control Municipal, cómo se están dando los permisos y es totalmente claro que se quiere incrustar una narrativa totalmente desinformada. [00:13] Nos han hecho conocer cómo se están dando los permisos, se están dando con permisos de edificación que no oscilan entre los 15 pisos, como dice la narrativa con la que estoy documentando, más bien está una data más o menos de siete pisos, pero con todos los permisos y funcionamientos que da. [00:29] Hay una narrativa también que la agua potable no va a sustentar en algunos años, hemos conocido que los planes maestros de agua potable establecidos en 1992, efectivamente alcanza a proyectar toda esta situación en todo el ámbito hasta 20 años más. [00:46] Tenemos los planeamientos de agua potable también, una tercera fase, que todo lo va a solventar, es preocupante como un sector muy reducido, un colectivo quiere incrustar una narrativa que no es. [00:57] Es la Cámara de la Construcción y quienes pertenecen al sector dinamizan la economía, más de 30.000 empleos cada año y yo no sé cuál es el objetivo de ellos. [01:08] Han pedido solicitarse, ellos también poder tener un espacio en el Consejo Cantonal, la señora alcaldesa ha dado su anuencia para dentro de las próximas sesiones poder ellos explicar esto a los señores y señoras concejales, porque realmente llama la atención por qué es lo que quieren quitar la producción que se está dándose en este sector de la economía. [01:27] Pero se equivocaron los concejales que dieron a conocer esa información, porque ellos dijeron que habían 20 suertudos quienes estaban justamente adjudicándose esos contratos y sacando los permisos en tiempo récord. [01:39] Entiendo que ellos tienen la preocupación y es entendible, ese es ese es el lo que hace un concejal, pedir la información y ver, pero yo, según lo que hemos visto en la reunión de hoy día, nos han hecho conocer que realmente no existe ningún suertudo, no existe ningún ámbito de que se pueda favorecer a X o Y persona, más bien está todo en un recurso legal. [01:58] Se están dando los plazos del proceso normativo para dar los permisos de los estudios ante proyectos, proyectos que a veces no alcanzan ni a ejecutarse, de 10 ejecutan ocho, realmente está una edificación totalmente bien hecha las cosas, realmente a mí me llama la preocupación constantemente. [02:14] Pero cómo justificar que ellos sacan los permisos en tiempo récord cuando una persona común y corriente tarda seis, ocho meses, un año incluso. [02:21] Esa es la narrativa, he pedido l",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
-      },
-      "queuedAt": "2026-12-23T22:55:44.282Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Nueve líneas de buses cambian de rutas por el Pase del Niño Viajero el 24 de diciembre",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/23/cambio-rutas-buses-cuenca-pase-nino-viajero/",
-        "publishedAt": "2026-12-23T20:38:39.000Z",
-        "rawSummary": "Un total de nueve líneas de buses cambiarán temporalmente de ruta debido al Pase del Niño Viajero previsto para el jueves, 24 de diciembre de 2026, por las calles del centro de Cuenca. La Gran Pasada es una muestra de fe católica que se desarrolla en la ciudad cada año, que se toma casi toda... La entrada Nueve líneas de buses cambian de rutas por el Pase del Niño Viajero el 24 de diciembre se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-23T22:55:52.276Z",
+      "queuedAt": "2026-12-24T15:16:56.977Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "enciendecuenca.com",
-        "sourceType": "verified-media",
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Estival Cuenca publica el vídeo resumen de su decimoquinta edición",
-        "link": "https://www.enciendecuenca.com/2026/12/23/estival-cuenca-publica-el-video-resumen-de-su-decimoquinta-edicion/",
-        "publishedAt": "2026-12-23T09:54:00.000Z",
-        "rawSummary": "Estival Cuenca despide el año 2026 con la publicación del vídeo resumen de su decimoquinta edición, celebrada entre el 9 de junio y el 4 de julio. Realizado por Mario Gómez, el trabajo audiovisual rec ...",
-        "publisherLabel": "enciendecuenca.com"
+        "title": "¡Felices Fiestas!",
+        "link": "https://www.cuenca.gob.ec/content/felices-fiestas",
+        "publishedAt": "2026-12-24T13:58:01.000Z",
+        "rawSummary": "¡Felices Fiestas! ¡Felices Fiestas! Que la magia de la Navidad ilumine nuestros hogares, fortalezca nuestros corazones y nos inspire a vivir en armonía, solidaridad y esperanza. Que esta época nos recuerde que una sociedad más justa se construye cada día, con empatía, respeto, igualdad y el compromiso de trabajar juntos por el bienestar de todas y todos. Desde la Coordinación de Equidad Social y de Género del GAD de Cuenca, les deseamos una Navidad llena de amor, paz y unión familiar, y un nuevo año con nuevos sueños y oportunidades. #QueCuencaNosUna Marisol Peñaloza Bacuilima - Alcaldesa Subrogante de Cuenca genero Jue, 24/12/2026 - 08:58",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
       },
-      "queuedAt": "2026-12-23T22:55:54.784Z",
+      "queuedAt": "2026-12-24T15:17:04.488Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Consumo navideño en Ecuador: cómo planifican los hogares sus compras para las cenas de fin de año",
-        "link": "https://elnuevotiempo.com/consumo-navideno-en-ecuador-como-planifican-los-hogares-sus-compras-para-las-cenas-de-fin-de-ano/",
-        "publishedAt": "2026-12-23T20:48:57.000Z",
-        "rawSummary": "Con la cercanía de Nochebuena y Fin de Año, la cocina se convierte en el centro de la logística del […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "El pernil de cerdo lidera la demanda en los mercados por las fiestas de diciembre",
+        "link": "https://unsion.tv/noticias/el-pernil-de-cerdo-lidera-la-demanda-en-los-mercados-por-las-fiestas-de-diciembre/",
+        "publishedAt": "2026-12-24T13:35:09.000Z",
+        "rawSummary": "El pernil de cerdo es uno de los productos más buscados en el mercado 9 de Octubre de Cuenca durante las fiestas de diciembre. Su precio, la frescura y la posibilidad de escoger los cortes según el presupuesto familiar influyen en las decisiones de compra. El pavo también forma parte de la oferta, mientras los comerciantes esperan que la demanda se mantenga hasta Año Nuevo. Un equipo de Unsion Televisión recorrió este centro de abasto y recogió las preferencias de compradores.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-23T22:55:58.180Z",
+      "queuedAt": "2026-12-24T15:16:59.082Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Johan Acuña: de interrumpir sus estudios de gastronomía en Venezuela a llevar el pan de jamón y las hallacas a las cenas navideñas de Guayaquil",
+        "link": "https://eluniverso.com/comunidad/guayaquil/johan-acuna-de-interrumpir-sus-estudios-de-gastronomia-en-venezuela-a-llevar-el-pan-de-jamon-y-las-hallacas-a-las-cenas-navidenas-de-guayaquil-nota/",
+        "publishedAt": "2026-12-24T13:03:00.000Z",
+        "rawSummary": "Hoy elabora entre 1.000 y 1.200 panes de jamón en diciembre y prepara más de 2.000 hallacas para las cenas navideñas.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/JkFsdlsMjCqUA7jymEdCFxV3tds=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/THCNW426TNALPL7AO34H22WFFU.jpg"
+      },
+      "queuedAt": "2026-12-24T15:17:04.691Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Nuevo Día",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Novopan fortalece su compromiso social con iniciativas de educación y desarrollo comunitario",
-        "link": "https://elnuevotiempo.com/novopan-fortalece-su-compromiso-social-con-iniciativas-de-educacion-y-desarrollo-comunitario/",
-        "publishedAt": "2026-12-23T19:26:17.000Z",
-        "rawSummary": "Como parte de su compromiso con el bienestar y desarrollo de las comunidades, Novopan impulsó durante 2026 proyectos de educación, […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Municipio de San Juan activa plan especial de seguridad para Nochebuena",
+        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/municipio-de-san-juan-activa-plan-especial-de-seguridad-para-nochebuena/",
+        "publishedAt": "2026-12-24T06:51:00.000Z",
+        "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
+        "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-23T22:55:58.693Z",
+      "queuedAt": "2026-12-24T15:17:06.706Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "En Navidad, cada visita importa: cómo la tecnología ayuda a los retailers a convertir más ventas en tienda",
-        "link": "https://elnuevotiempo.com/en-navidad-cada-visita-importa-como-la-tecnologia-ayuda-a-los-retailers-a-convertir-mas-ventas-en-tienda/",
-        "publishedAt": "2026-12-23T19:21:28.000Z",
-        "rawSummary": "Durante la temporada navideña, la tienda física vuelve a asumir un papel central en la experiencia de compra. Según las […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Asesinan a mecánico en Patillas",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/asesinan-a-mecanico-en-patillas/",
+        "publishedAt": "2026-12-24T05:25:00.000Z",
+        "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
+        "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-23T22:55:59.291Z",
+      "queuedAt": "2026-12-24T15:17:06.903Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Generali Ecuador recibe el Premio Leonardo da Vinci tras 85 años de trayectoria en el país",
-        "link": "https://elnuevotiempo.com/generali-ecuador-recibe-el-premio-leonardo-da-vinci-tras-85-anos-de-trayectoria-en-el-pais/",
-        "publishedAt": "2026-12-23T19:02:00.000Z",
-        "rawSummary": "En el año en que cumple 85 años de operaciones en el país, Generali Ecuador recibió el Premio Leonardo da […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+        "title": "Tres personas enfrentan cargos tras denuncia de delitos sexuales contra menores en Patillas",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/tres-personas-enfrentan-cargos-tras-denuncia-de-delitos-sexuales-contra-menores-en-patillas/",
+        "publishedAt": "2026-12-24T05:25:00.000Z",
+        "rawSummary": "La fiscal Gabriela Torres Rivera, radicó ayer cargos criminales contra Víctor Manuel Díaz Velázquez, de 28 años, por agresión sexual, incesto, corrupción de menores y tres cargos por maltrato de menor ...",
+        "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-23T22:55:59.879Z",
+      "queuedAt": "2026-12-24T15:17:07.176Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Nuevo Día",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Identifican a motociclista fallecido en un accidente en Guaynabo",
+        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/reportan-accidente-fatal-con-motociclista-en-guaynabo/",
+        "publishedAt": "2026-12-24T03:18:00.000Z",
+        "rawSummary": "El informe policíaco indica que, según la investigación preliminar, “el señor Roberto Feliciano Rolón, de 57 años de edad, residente del municipio de Bayamón, conducía una motora marca Harley-Davidson ...",
+        "publisherLabel": "El Nuevo Día"
+      },
+      "queuedAt": "2026-12-24T15:17:07.372Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Muere motociclista esta madrugada en la Martínez Nadal",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/muere-motociclista-esta-madrugada-en-la-martinez-nadal/",
+        "publishedAt": "2026-12-24T02:52:00.000Z",
+        "rawSummary": "Un motociclista murió en un accidente de tránsito reportado esta madrugada en el expreso Martínez Nadal (PR-20), en Guaynabo, informó la Policía de Puerto Rico. Una llamada telefónica alertó a las ...",
+        "publisherLabel": "Primera Hora"
+      },
+      "queuedAt": "2026-12-24T15:18:20.683Z",
       "localScore": 2
     },
     {
@@ -260,29 +296,47 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Quito",
-        "title": "Aportes al IESS sobre décimos, ¿qué cambia y qué no para 2027?",
-        "link": "https://www.elcomercio.com/actualidad/negocios/aportes-al-iess-sobre-decimos-cambios-2027-2026/",
-        "publishedAt": "2026-12-23T20:58:48.000Z",
-        "rawSummary": "Aportes del IESS sobre décimos rigen desde 2027 para el fondo IVM, sin tocar pensiones ni pagos de diciembre de 2026 en Ecuador.",
+        "title": "El Niño deja 89 muertos y más de 357 000 afectados en Ecuador",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/el-nino-deja-89-muertos-y-mas-357-000-afectados-ecuador/",
+        "publishedAt": "2026-12-24T14:09:46.000Z",
+        "rawSummary": "Las inundaciones y los deslizamientos también afectan carreteras, puentes, establecimientos educativos y centros de salud en varias provincias.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-23T22:55:43.389Z",
+      "queuedAt": "2026-12-24T15:16:55.786Z",
       "localScore": 0
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Así serían los descuentos en los décimos con la Ley de alivio financiero; mira cómo calcular",
-        "link": "https://www.elcomercio.com/actualidad/negocios/asi-serian-los-descuentos-en-los-decimos-con-la-ley-de-alivio-financiero-mira-como-calcular/",
-        "publishedAt": "2026-12-23T18:42:41.000Z",
-        "rawSummary": "La Asamblea aprobó la Ley de alivio financiero, que contempla aportes al IESS sobre los décimos, diferimiento de créditos y protección frente a desalojos para los afectados por El Niño.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Ecuador",
+        "title": "IESS: sindicatos y oposición anuncian demandas contra la ley que incluye los décimos",
+        "link": "https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html",
+        "publishedAt": "2026-12-24T14:00:12.000Z",
+        "rawSummary": "Organizaciones sindicales y legisladores buscarán que la Corte Constitucional suspenda las reformas que establecen aportes al IESS sobre los décimos",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29d9c5d663f.png"
       },
-      "queuedAt": "2026-12-23T22:56:00.789Z",
+      "queuedAt": "2026-12-24T15:16:57.590Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Los viajes internacionales de Daniel Noboa apuntalan la agenda comercial y de seguridad de Ecuador",
+        "link": "https://eluniverso.com/politica/ejecutivo/los-viajes-internacionales-de-daniel-noboa-apuntalan-la-agenda-comercial-y-de-seguridad-de-ecuador-nota/",
+        "publishedAt": "2026-12-24T13:01:00.000Z",
+        "rawSummary": "Las visitas a EE. UU., China y Europa fortalecieron la interlocución política y abrieron oportunidades de cooperación, comercio e inversión, según analistas.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/2MwnbBUrms4Okszzia1duE-6C84=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ACB4H4ZYAJEJ3NLB34AZNZYUZQ.jpg"
+      },
+      "queuedAt": "2026-12-24T15:18:19.977Z",
       "localScore": 0
     }
   ]

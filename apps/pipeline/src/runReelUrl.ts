@@ -336,6 +336,7 @@ async function main() {
     enqueueOutboxItem(REPO_ROOT, {
       slug,
       articleUrl,
+      sourceUrl,
       mode: outboxMode,
       title: rewritten.title,
       caption: rewritten.fbCaption,

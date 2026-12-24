@@ -38,6 +38,7 @@ import {
   shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
 } from './publish/outboxPolicy.js';
+import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -72,6 +73,24 @@ function resolveRemoteVideoUrlForItem(repoRoot: string, item: OutboxReceipt): st
     const parsedFm = YAML.parse(m[1]) as { nativeVideoUrl?: unknown };
     if (typeof parsedFm?.nativeVideoUrl === 'string' && parsedFm.nativeVideoUrl.startsWith('https://')) {
       return parsedFm.nativeVideoUrl;
+    }
+  } catch {
+    // ignorar si el markdown no es legible
+  }
+  return undefined;
+}
+
+function resolveSourceUrlForItem(repoRoot: string, item: OutboxReceipt): string | undefined {
+  if (item.sourceUrl?.trim()) return item.sourceUrl.trim();
+  const mdPath = resolve(repoRoot, 'apps/web/src/content/news', `${item.slug}.md`);
+  if (!existsSync(mdPath)) return undefined;
+  try {
+    const raw = readFileSync(mdPath, 'utf-8');
+    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!m?.[1]) return undefined;
+    const parsedFm = YAML.parse(m[1]) as { sourceUrl?: unknown };
+    if (typeof parsedFm?.sourceUrl === 'string' && parsedFm.sourceUrl.trim()) {
+      return parsedFm.sourceUrl.trim();
     }
   } catch {
     // ignorar si el markdown no es legible
@@ -224,7 +243,22 @@ async function main() {
           continue;
         }
 
-        const outboxDup = findOutboxDuplicateEvent(item, items, { onlyDispatched: true });
+        const dedupNowMs = Date.now();
+        const candidateWithSource = {
+          ...item,
+          sourceUrl: resolveSourceUrlForItem(REPO_ROOT, item),
+        };
+        const itemsWithSource = items.map((existing) => {
+          if (existing.slug === item.slug || existing.status === 'failed') return existing;
+          if (!['done', 'posted_needs_comment', 'posted_needs_story'].includes(existing.status)) return existing;
+          const refMs = Date.parse(existing.updatedAt || existing.createdAt || '');
+          if (Number.isFinite(refMs) && dedupNowMs - refMs > 36 * 3600_000) return existing;
+          return { ...existing, sourceUrl: resolveSourceUrlForItem(REPO_ROOT, existing) };
+        });
+        const outboxDup = findOutboxDuplicateEvent(candidateWithSource, itemsWithSource, {
+          onlyDispatched: true,
+          nowMs: dedupNowMs,
+        });
         if (outboxDup.duplicate) {
           item.status = 'failed';
           item.lastError = `${outboxDup.reason || 'duplicate-outbox'}-${(outboxDup.matchedSlug || '').slice(0, 28)}`;
@@ -341,7 +375,7 @@ async function main() {
             console.log(`[Outbox] Cooldown FB activo (${recentFb.minutesAgo}m); esperando próximo ciclo para ${item.slug}.`);
             continue;
           }
-          const liveFbDup = await findDuplicateInRecentFacebookPosts(item.articleUrl, item.title);
+          const liveFbDup = await findDuplicateInRecentFacebookPosts(item.articleUrl, item.title, 10, item.caption);
           if (liveFbDup.duplicate) {
             item.status = 'failed';
             item.lastError = `${liveFbDup.reason || 'duplicate-already-on-fb'}-${liveFbDup.matchedPostId || ''}`;
@@ -636,6 +670,7 @@ const isDirectEntry =
   Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isDirectEntry) {
+  respetarTurnoDelRespaldo('Facebook');
   main().catch((err) => {
     console.error('[Outbox] Error fatal:', err);
     process.exit(1);

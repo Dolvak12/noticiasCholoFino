@@ -365,6 +365,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     enqueueOutboxItem(REPO_ROOT, {
       slug,
       articleUrl,
+      sourceUrl: target.link,
       mode: generatedVideoPath
         ? 'video'
         : enableCarousel && media.carouselAbsolutePaths?.length

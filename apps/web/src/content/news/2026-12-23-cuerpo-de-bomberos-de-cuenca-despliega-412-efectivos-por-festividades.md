@@ -31,6 +31,8 @@ factBox:
 citizenImpact: La ciudadanía debe revisar sus instalaciones eléctricas y evitar el uso de velas sin supervisión. Ante cualquier emergencia, se recuerda que el personal de bomberos está desplegado en todo el cantón para una respuesta inmediata.
 youtubeVideoId: VbzuHidm6Ys
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122116142019564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades.mp3
 tags:
   - cuenca

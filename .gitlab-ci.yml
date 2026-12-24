@@ -54,7 +54,7 @@ cholofino_video_newsroom:
                 }
               }
             }
-          } catch {}
+          } catch (err) { console.error('No pude consultar GitHub: ' + err.message); }
           const site = (process.env.SITE_URL || '').replace(/\/$/, '');
           let hrs = null;
           let publishedToday = 0;
@@ -127,7 +127,7 @@ cholofino_video_newsroom:
       if ! git diff --staged --quiet; then
         git commit -m "chore(gitlab-ci-l2): publicacion automatica Cholofino"
         B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || true
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || git rebase --abort || true
         git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main
       else
         echo "Sin noticias nuevas para subir a GitHub en este ciclo."
@@ -138,11 +138,18 @@ cholofino_video_newsroom:
       if ! git diff --staged --quiet; then
         git commit -m "chore(gitlab-ci-l2): actualizar outbox y estado FB"
         B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || true
+        git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || git rebase --abort || true
         git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main
       fi
     - |
       UTC_HOUR=$(date -u +%H)
       if [ "${RUN_DIGEST:-false}" = "true" ] || [ "$UTC_HOUR" = "00" ] || [ "$UTC_HOUR" = "01" ]; then
         npm run pipeline:digest-video
+        git add data/digest-state.json 2>/dev/null || true
+        if ! git diff --staged --quiet; then
+          git commit -m "chore(gitlab-ci-l2): resumen del dia publicado"
+          B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+          git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" pull --rebase "https://github.com/${GITHUB_REPO}.git" main || git rebase --abort || true
+          git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" push "https://github.com/${GITHUB_REPO}.git" HEAD:main
+        fi
       fi

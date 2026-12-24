@@ -33,6 +33,8 @@ factBox:
 citizenImpact: Los ciudadanos no enfrentarán interrupciones en el servicio de recolección de basura, ya que la nueva fase sur estará operativa antes de que la fase norte alcance su límite de capacidad.
 youtubeVideoId: WW4mGXITj0g
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122116147059564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031.mp3
 tags:
   - cuenca

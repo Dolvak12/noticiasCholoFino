@@ -9,6 +9,13 @@ INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7200}"
 QUIET_UNTIL="${QUIET_UNTIL_HOUR:-6}"
 OUTBOX_MID_INTERVAL_SECONDS="${OUTBOX_MID_INTERVAL_SECONDS:-1800}"
 
+# Techo de heap V8 para VM de 952 MiB en Oracle: fuerza GC a tiempo y evita OOM-kill / swap thrashing
+NODE_HEAP_MB="${NODE_MAX_OLD_SPACE_MB:-448}"
+case "${NODE_OPTIONS:-}" in
+  *--max-old-space-size*) ;;
+  *) export NODE_OPTIONS="${NODE_OPTIONS:+${NODE_OPTIONS} }--max-old-space-size=${NODE_HEAP_MB}" ;;
+esac
+
 # Bloquear formato de video legado ('legacy'): forzar 'editorial' salvo 'remotion' explícito
 if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
   export VIDEO_ENGINE="editorial"
@@ -51,6 +58,12 @@ CYCLE_COUNT=0
 LAST_WAS_VIDEO=0
 
 git config core.fileMode false || true
+# Si GitLab publicó a la vez, git une los dos trabajos con este programa en lugar de detenerse (ver .gitattributes).
+git config merge.cholofino.name "Unir noticias y estado de dos servidores" || true
+git config merge.cholofino.driver "node /app/scripts/fusionar-estado.mjs %O %A %B %P" || true
+
+# Ninguna tarea puede detener al worker: pasado su límite se corta y el ciclo sigue.
+con_limite() { timeout -k 60 "$@"; }
 
 if [ -n "${GITHUB_TOKEN:-}" ]; then
   git config user.name "cholofino-worker[bot]"
@@ -66,6 +79,17 @@ alert() {
         body:JSON.stringify({chat_id:process.env.TELEGRAM_ADMIN_CHAT_ID,text:process.env.ALERT_TEXT})}).catch(()=>{})
     " 2>/dev/null || true
   fi
+}
+
+# El mismo aviso como mucho una vez cada 2 horas.
+alert_espaciada() {
+  local marca="/app/apps/pipeline/out/aviso-$1"
+  if [ -f "$marca" ] && [ $(($(date +%s) - $(cat "$marca" 2>/dev/null || echo 0))) -lt 7200 ]; then
+    echo "[$(date -Iseconds)] ALERTA (ya avisada): $2"
+    return 0
+  fi
+  mkdir -p /app/apps/pipeline/out && date +%s > "$marca" || true
+  alert "$2"
 }
 
 # Devuelve 0 solo si data/outbox.json cambió en campos de publicación reales (no solo updatedAt/lastError/attempts).
@@ -108,7 +132,12 @@ motor_actualizado() {
   local b64_auth
   b64_auth=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
   timeout 60 git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch -q origin main 2>/dev/null || return 1
-  [ -n "$(git diff --name-only HEAD...origin/main -- apps/pipeline/src packages/shared/src scripts/worker-loop.sh 2>/dev/null)" ]
+  [ -n "$(git diff --name-only HEAD...origin/main -- apps/pipeline/src packages/shared/src scripts/worker-loop.sh 2>/dev/null)" ] || return 1
+  # Una versión despierta al worker una sola vez. Si no pudo tomarla, no repite el ciclo cada 5 minutos.
+  local version
+  version=$(git rev-parse origin/main 2>/dev/null || true)
+  [ "$version" != "${VERSION_INTENTADA:-}" ] || return 1
+  VERSION_INTENTADA="$version"
 }
 
 # Duerme hasta N segundos, pero despierta antes si el vigía de YouTube dejó noticias nuevas (out/wake),
@@ -140,14 +169,14 @@ sleep_or_wake() {
         if [ -n "${GITHUB_TOKEN:-}" ]; then
           local b64_auth ahead
           b64_auth=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
-          git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch origin main 2>/dev/null || true
+          timeout 300 git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch origin main 2>/dev/null || true
           ahead=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
           if [ "${ahead:-0}" -eq 0 ]; then
             git merge --ff-only origin/main >/dev/null 2>&1 || true
           fi
         fi
         echo "[$(date -Iseconds)] Revisión intermedia de Outbox ($((OUTBOX_MID_INTERVAL_SECONDS / 60)) min): despachando pendientes/urgentes..."
-        npm run pipeline:flush-outbox || echo "WARN: flush-outbox intermedio devolvio error"
+        con_limite 25m npm run pipeline:flush-outbox || echo "WARN: flush-outbox intermedio devolvio error"
         if outbox_has_meaningful_change || ! git diff --quiet -- apps/web/src/content/news data/published-index.json 2>/dev/null || [ -n "$(git ls-files --others --exclude-standard -- apps/web/src/content/news 2>/dev/null)" ]; then
           for p in apps/web/src/content/news data/outbox.json data/published-index.json; do
             [ -e "$p" ] && git add -- "$p" || true
@@ -185,16 +214,17 @@ push_main_safe() {
   if [ -z "${GITHUB_TOKEN:-}" ]; then
     return 0
   fi
-  local b64_auth
+  local b64_auth choque=""
   b64_auth=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
   local attempt=1
   while [ "$attempt" -le 3 ]; do
-    git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" fetch origin main || true
-    if ! git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" pull --rebase --autostash origin main; then
+    if ! timeout 300 git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" pull --rebase --autostash origin main; then
+      choque=$(git diff --name-only --diff-filter=U 2>/dev/null | head -5 | tr '\n' ' ')
       git rebase --abort 2>/dev/null || true
-      echo "WARN: git pull --rebase fallo ($label, intento $attempt)"
+      echo "WARN: git pull --rebase fallo ($label, intento $attempt): ${choque:-sin conexion}"
     fi
-    if git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" push origin main; then
+    if timeout 300 git -c "http.extraheader=AUTHORIZATION: basic $b64_auth" push origin main; then
+      rm -f /app/apps/pipeline/out/aviso-subida
       return 0
     fi
     echo "WARN: git push fallo ($label, intento $attempt); reintentando..."
@@ -202,6 +232,7 @@ push_main_safe() {
     attempt=$((attempt + 1))
   done
   echo "WARN: git push $label fallo tras 3 intentos"
+  alert_espaciada subida "No puedo subir a GitHub: $(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?') cambios guardados solo en el servidor. ${choque:+Chocan: $choque}No recrees el contenedor: se perderian."
   return 1
 }
 
@@ -226,7 +257,7 @@ while true; do
     OLD_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
     B64_AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
     git rebase --abort 2>/dev/null || true
-    git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main || echo "WARN: git fetch fallo, continuando..."
+    timeout 300 git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main || echo "WARN: git fetch fallo, continuando..."
     AHEAD_COUNT=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
     if [ "${AHEAD_COUNT:-0}" -gt 0 ]; then
       echo "[$(date -Iseconds)] Detectados ${AHEAD_COUNT} commits locales sin subir; intentando rebase y push antes de sincronizar..."
@@ -235,9 +266,9 @@ while true; do
     fi
     if [ "${AHEAD_COUNT:-0}" -gt 0 ]; then
       # Nunca reset --hard con trabajo sin subir: borraría notas, índice y outbox y provocaría republicaciones.
-      alert "No se pudieron subir ${AHEAD_COUNT} commits; se omite el reset para no perder el índice. Revisa conflictos en el VPS."
+      echo "WARN: ${AHEAD_COUNT} commits sin subir; se omite el reset para no perder el índice."
     else
-      git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
+      timeout 300 git -c "http.extraheader=AUTHORIZATION: basic $B64_AUTH" fetch origin main && \
         git reset --hard origin/main || echo "WARN: git sync fallo, continuando..."
     fi
     NEW_LOOP_HASH=$(sha256sum /app/scripts/worker-loop.sh 2>/dev/null | awk '{print $1}' || true)
@@ -255,8 +286,8 @@ while true; do
   if [ "$HOUR" -lt "$QUIET_UNTIL" ]; then
     CYCLE_COUNT=$((CYCLE_COUNT + 1))
     echo "[$(date -Iseconds)] === Nivel 1 (Modo Nocturno · Solo Urgencias) ciclo #$CYCLE_COUNT (${HOUR}:00 ECT) ==="
-    MAX_DAILY_ARTICLES="${MAX_DAILY_ARTICLES:-14}" ENABLE_HOURLY_PACING="true" DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-1}" || echo "WARN: pipeline:run nocturno devolvio error"
-    npm run validate || echo "WARN: validate nocturno devolvio error"
+    MAX_DAILY_ARTICLES="${MAX_DAILY_ARTICLES:-14}" ENABLE_HOURLY_PACING="true" DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="${WEB_NIGHT_LIMIT:-1}" || echo "WARN: pipeline:run nocturno devolvio error"
+    con_limite 5m npm run validate || echo "WARN: validate nocturno devolvio error"
     mkdir -p apps/web/public/audio/news
     for p in apps/web/src/content/news apps/web/public/images/news apps/web/public/audio data/published-index.json data/used-images.json data/outbox.json data/editorial-queue.json data/people-bank.json; do
       [ -e "$p" ] && git add -- "$p" || true
@@ -288,17 +319,18 @@ while true; do
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
   PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(2,Math.ceil((Math.max(0,Math.min(17,h-5))/17)*m))):0)" 2>/dev/null || echo 0)
   RUN_LIMIT="${WEB_MAX_ARTICLES_PER_CYCLE:-2}"
+  VIDEO_RUN_LIMIT="${WEB_VIDEO_MAX_ARTICLES_PER_CYCLE:-1}"
 
   # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
   VIDEO_PUBLISHED_THIS_CYCLE=0
   WANT_VIDEO=$(should_run_video_cycle)
   if [ "$WANT_VIDEO" -eq 1 ]; then
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="$VIDEO_RUN_LIMIT" --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
     if [ "$VIDEO_PUBLISHED_THIS_CYCLE" -eq 1 ]; then
       LAST_WAS_VIDEO=1
     fi
   else
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit="$RUN_LIMIT" || { echo "WARN: pipeline:run devolvio error"; alert "pipeline:run fallo en ciclo #$CYCLE_COUNT"; }
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="$RUN_LIMIT" || { echo "WARN: pipeline:run devolvio error"; alert "pipeline:run fallo en ciclo #$CYCLE_COUNT"; }
     LAST_WAS_VIDEO=0
   fi
 
@@ -313,9 +345,9 @@ while true; do
   # El radar viejo (3 franjas/día, 1 video = 1 nota) solo corre si el vigía v7 está apagado.
   if [ "${YT_WATCH_ENABLED:-true}" = "false" ] && [ -n "$YT_SLOT" ] && [ "$LAST_YT_SLOT" != "${TODAY}-${YT_SLOT}" ]; then
     echo "Ejecutando Radar YouTube/Shorts Cuenca/Ecuador ($TODAY · $YT_SLOT)..."
-    DEFER_SOCIAL_PUBLISH=true npm run pipeline:youtube -- --with-video && LAST_YT_SLOT="${TODAY}-${YT_SLOT}" || echo "WARN: youtube radar fallo"
+    DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:youtube -- --with-video && LAST_YT_SLOT="${TODAY}-${YT_SLOT}" || echo "WARN: youtube radar fallo"
   fi
-  npm run validate || echo "WARN: validate devolvio error"
+  con_limite 5m npm run validate || echo "WARN: validate devolvio error"
   find /app/apps/pipeline/out/videos -type f -name '*.mp4' -mtime +7 -delete 2>/dev/null || true
 
   CYCLE_PUBLISHED=0
@@ -336,7 +368,7 @@ while true; do
   fi
 
   # Despachar Outbox después de subir a GitHub: espera HTTP 200 real en Vercel antes de publicar en FB + 1er comentario garantizado
-  npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
+  con_limite 25m npm run pipeline:flush-outbox || echo "WARN: flush-outbox devolvio error"
   # published-index va también aquí: las actualizaciones anexadas registran su URL en el índice.
   # Siempre [skip ci] para evitar doble despliegue en Vercel tras el commit inicial de la misma nota.
   if outbox_has_meaningful_change || ! git diff --quiet -- apps/web/src/content/news data/published-index.json 2>/dev/null || [ -n "$(git ls-files --others --exclude-standard -- apps/web/src/content/news 2>/dev/null)" ]; then
@@ -351,7 +383,7 @@ while true; do
     echo "[$(date -Iseconds)] Outbox post-ciclo sin cambios de publicación reales; omitiendo commit/push."
   fi
 
-  npm run pipeline:healthcheck || echo "WARN: healthcheck fallo"
+  con_limite 5m npm run pipeline:healthcheck || echo "WARN: healthcheck fallo"
 
   # Agrupar estado diario (pulso, digest e insights) en un único commit+push con [skip ci].
   DAILY_STATE_CHANGED=0
@@ -361,7 +393,7 @@ while true; do
       sleep 300
     fi
     echo "Publicando Pulso Ciudadano de Cuenca ($TODAY)..."
-    npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
+    con_limite 15m npm run pipeline:community-pulse && LAST_PULSE_DATE="$TODAY" || echo "WARN: community-pulse fallo"
     [ -e data/pulse-state.json ] && git add data/pulse-state.json && DAILY_STATE_CHANGED=1 || true
   fi
 
@@ -371,13 +403,13 @@ while true; do
       sleep 480
     fi
     echo "Generando y subiendo Cuenca en 60 segundos ($TODAY)..."
-    npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
+    con_limite 60m npm run pipeline:digest-video && LAST_DIGEST_DATE="$TODAY" || echo "WARN: digest-video fallo"
     [ -e data/digest-state.json ] && git add data/digest-state.json && DAILY_STATE_CHANGED=1 || true
   fi
 
   if [ "$HOUR" -ge 20 ] && [ "$HOUR" -le 22 ] && [ "$LAST_INSIGHTS_DATE" != "$TODAY" ]; then
     echo "Recolectando métricas de retención Reels en Meta ($TODAY)..."
-    npm run pipeline:video-insights && LAST_INSIGHTS_DATE="$TODAY" || echo "WARN: video-insights fallo"
+    con_limite 10m npm run pipeline:video-insights && LAST_INSIGHTS_DATE="$TODAY" || echo "WARN: video-insights fallo"
     [ -e data/video-insights.json ] && git add data/video-insights.json && DAILY_STATE_CHANGED=1 || true
   fi
 
