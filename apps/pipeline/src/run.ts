@@ -22,6 +22,7 @@ import {
   clusterRawItems,
   computeClusterPriorityScore,
   enrichCluster,
+  type EnrichedCluster,
   isAustroViolenceBreakingStory,
   isBreakingHighImpactCluster,
   isCuencaAzuayCriticalBreakingCluster,
@@ -398,8 +399,25 @@ async function main() {
     ultimoMotivo = '';
   };
 
+  const runStartedMs = Date.now();
+  const softDeadlineMinutes = Math.max(
+    10,
+    Number.parseInt(process.env.PIPELINE_SOFT_DEADLINE_MINUTES || '38', 10) || 38
+  );
+  const enrichTimeoutMs = Math.max(
+    15_000,
+    Number.parseInt(process.env.ENRICH_CLUSTER_TIMEOUT_MS || '90000', 10) || 90_000
+  );
+
   for (const cluster of clusters) {
     cerrarPaso();
+    const elapsedMin = (Date.now() - runStartedMs) / 60_000;
+    if (elapsedMin >= softDeadlineMinutes) {
+      console.log(
+        `[Ciclo] Presupuesto de tiempo alcanzado (${elapsedMin.toFixed(1)}m >= ${softDeadlineMinutes}m); cerrando corrida limpiamente para evitar timeout.`
+      );
+      break;
+    }
     if (esDuroReciente(cluster)) {
       enCurso = { titulo: cluster.primary.title, fuente: cluster.primary.sourceName, publicadas: publishedCount };
     }
@@ -594,7 +612,30 @@ async function main() {
         clusterBreakingOverflow || clusterIsBreaking || clusterPriorityScore >= minSocialPriority;
 
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
-      const enrichment = await enrichCluster(cluster, llm, { repoRoot: REPO_ROOT });
+      let enrichTimer: ReturnType<typeof setTimeout> | undefined;
+      const enrichment: EnrichedCluster = await Promise.race([
+        enrichCluster(cluster, llm, { repoRoot: REPO_ROOT }),
+        new Promise<never>((_, reject) => {
+          enrichTimer = setTimeout(
+            () => reject(new Error(`enrichCluster timeout (${enrichTimeoutMs}ms)`)),
+            enrichTimeoutMs
+          );
+        }),
+      ])
+        .catch((err): EnrichedCluster => {
+          console.warn(
+            `[Enrich Timeout] ${raw.title.slice(0, 70)}: ${(err as Error).message}; usando resumen RSS.`
+          );
+          return {
+            cluster,
+            combinedSummary: `DESPACHO PRINCIPAL (${raw.sourceName}):\n${raw.rawSummary.slice(0, 1500)}`,
+            sourceNames: [...cluster.allSourceNames],
+            additionalSources: [],
+          };
+        })
+        .finally(() => {
+          if (enrichTimer) clearTimeout(enrichTimer);
+        });
       if (enrichment.extractedPublishedAt) {
         const htmlFreshness = evaluateFreshnessIso(enrichment.extractedPublishedAt);
         if (!htmlFreshness.fresh) {
