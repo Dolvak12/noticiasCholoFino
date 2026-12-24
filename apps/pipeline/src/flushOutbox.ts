@@ -38,6 +38,7 @@ import {
   shouldPublishFacebookStory,
   shouldReserveLastFacebookSlot,
 } from './publish/outboxPolicy.js';
+import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
@@ -636,6 +637,7 @@ const isDirectEntry =
   Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isDirectEntry) {
+  respetarTurnoDelRespaldo('Facebook');
   main().catch((err) => {
     console.error('[Outbox] Error fatal:', err);
     process.exit(1);
