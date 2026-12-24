@@ -555,6 +555,7 @@ async function main() {
           firstPublishedAt: new Date().toISOString(),
           isUpdate: true,
         });
+        if (!args.dryRun) store.save();
       }
       continue;
     }
@@ -783,6 +784,7 @@ async function main() {
             summary: raw.rawSummary.slice(0, 260),
             isUpdate: true,
           });
+          if (!args.dryRun) store.save();
         }
         continue;
       }
@@ -1247,6 +1249,19 @@ async function main() {
         siteUrl,
       });
 
+      const firstPublishedAtIso = new Date().toISOString();
+      store.recordPublished({
+        urlHash: hashUrl(raw.link),
+        sourceUrl: raw.link,
+        slug,
+        normalizedTitle: rewritten.title,
+        publishedAt: raw.publishedAt,
+        firstPublishedAt: firstPublishedAtIso,
+        summary: rewritten.summary,
+        fbPostId,
+      });
+      if (!args.dryRun) store.save();
+
       if (process.env.DEFER_SEO_PING !== 'true') {
         await pingIndexNow(siteUrl, [articleUrl, `${siteUrl.replace(/\/$/, '')}/`]);
       }
@@ -1276,9 +1291,10 @@ async function main() {
             : enableCarousel && media.carouselAbsolutePaths && media.carouselAbsolutePaths.length >= 2
               ? 'carousel'
               : 'photo';
-          enqueueOutboxItem(REPO_ROOT, {
+          const queued = enqueueOutboxItem(REPO_ROOT, {
             slug,
             articleUrl,
+            sourceUrl: raw.link,
             mode: outboxMode,
             title: rewritten.title,
             caption: rewritten.fbCaption,
@@ -1299,9 +1315,15 @@ async function main() {
             storyCardPath: offloadedMedia.storyCardLocalPath,
             storyImageUrl,
           });
-          console.log(
-            `[Outbox] Encolado ${slug} (${outboxMode}, score=${clusterPriorityScore}, breaking=${clusterIsBreaking}) para publicar en FB solo tras HTTP 200 en producción.`
-          );
+          if (queued.slug === slug) {
+            console.log(
+              `[Outbox] Encolado ${slug} (${outboxMode}, score=${clusterPriorityScore}, breaking=${clusterIsBreaking}) para publicar en FB solo tras HTTP 200 en producción.`
+            );
+          } else {
+            console.log(
+              `[Outbox] Omitido encolado duplicado para ${slug} (ya cubierto por ${queued.slug}).`
+            );
+          }
         }
       } else if (!args.skipFb && !videoPublishedSocial && !fbCooldownActive && !forceViolenceVideo) {
         try {
@@ -1340,6 +1362,19 @@ async function main() {
               sections: rewritten.sections,
               siteUrl,
             });
+            if (fbRes.postId) {
+              store.recordPublished({
+                urlHash: hashUrl(raw.link),
+                sourceUrl: raw.link,
+                slug,
+                normalizedTitle: rewritten.title,
+                publishedAt: raw.publishedAt,
+                firstPublishedAt: firstPublishedAtIso,
+                summary: rewritten.summary,
+                fbPostId: fbRes.postId,
+              });
+              if (!args.dryRun) store.save();
+            }
             console.log(`[Facebook] Publicado post ${fbRes.postId} (comentario ${fbRes.commentId ?? 'N/A'})`);
           } else {
             console.log('[Facebook] Sin FB_PAGE_TOKEN; la nota queda en respaldo automático Nivel 2 (/rss-fallback.xml -> Zapier).');
@@ -1383,17 +1418,6 @@ async function main() {
           console.warn('[Facebook Story] Omitida:', (err as Error).message);
         }
       }
-
-      store.recordPublished({
-        urlHash: hashUrl(raw.link),
-        sourceUrl: raw.link,
-        slug,
-        normalizedTitle: rewritten.title,
-        publishedAt: raw.publishedAt,
-        firstPublishedAt: new Date().toISOString(),
-        summary: rewritten.summary,
-        fbPostId,
-      });
 
       if (!args.deferSocial) {
         try {

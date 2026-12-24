@@ -1,4 +1,9 @@
-import { canonicalizeUrl, computeEventSimilarity } from '../store/stateStore.js';
+import {
+  canonicalizeUrl,
+  computeEventSimilarity,
+  extractFactTokens,
+  hasConflictingLocationAnchor,
+} from '../store/stateStore.js';
 
 const TIME_SENSITIVE_ALERT_RE =
   /(cierre vial|cerrad[oa]|parcialmente habilitad[oa]|corte de agua|corte de luz|deslizamiento|derrumbe|inundacion|desbordamiento|alerta|lluvias)/i;
@@ -564,28 +569,43 @@ export function resolveEffectiveFacebookGapMinutes(params: {
   return Math.max(15, params.minFbGapMinutes);
 }
 
+function stripCaptionBoilerplate(text?: string): string {
+  return String(text || '')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/#[A-Za-z0-9_ÁÉÍÓÚÜÑáéíóúüñ]+/g, ' ')
+    .replace(/📌\s*Fuente:[^\n]*/gi, ' ')
+    .replace(/🔗\s*Lee esta y más noticias[^\n]*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
- * Checks whether a candidate outbox receipt duplicates the canonical URL or event headline
- * of another non-failed item within `windowHours` (default 36h) in `outbox.json`.
+ * Checks whether a candidate outbox receipt duplicates the canonical URL, source URL, event headline,
+ * or caption fact tokens of another non-failed item within `windowHours` (default 36h) in `outbox.json`.
  */
 export function findOutboxDuplicateEvent<
   T extends {
     slug: string;
     articleUrl?: string;
+    sourceUrl?: string;
     title?: string;
+    caption?: string;
     status?: string;
     createdAt?: string;
     updatedAt?: string;
   },
 >(
-  candidate: { slug: string; articleUrl?: string; title?: string },
+  candidate: { slug: string; articleUrl?: string; sourceUrl?: string; title?: string; caption?: string },
   existingItems: T[],
   options?: { windowHours?: number; nowMs?: number; onlyDispatched?: boolean }
 ): { duplicate: boolean; matchedSlug?: string; reason?: string } {
   const windowMs = Math.max(1, options?.windowHours ?? 36) * 3600_000;
   const nowMs = options?.nowMs ?? Date.now();
   const candUrl = candidate.articleUrl ? canonicalizeUrl(candidate.articleUrl) : '';
+  const candSourceUrl = candidate.sourceUrl ? canonicalizeUrl(candidate.sourceUrl) : '';
   const candTitle = String(candidate.title || '').trim();
+  const candCaptionClean = stripCaptionBoilerplate(candidate.caption);
+  const candFacts = candTitle || candCaptionClean ? extractFactTokens(candTitle, candCaptionClean) : new Set<string>();
 
   for (const existing of existingItems) {
     if (!existing || existing.slug === candidate.slug || existing.status === 'failed') continue;
@@ -598,10 +618,27 @@ export function findOutboxDuplicateEvent<
     if (candUrl && existing.articleUrl && canonicalizeUrl(existing.articleUrl) === candUrl) {
       return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-url' };
     }
+    if (candSourceUrl && existing.sourceUrl && canonicalizeUrl(existing.sourceUrl) === candSourceUrl) {
+      return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-source-url' };
+    }
     if (candTitle && existing.title) {
       const sim = computeEventSimilarity(candTitle, existing.title);
       if ((sim.intersection >= 3 && sim.overlap >= 0.55) || (sim.intersection >= 3 && sim.jaccard >= 0.45)) {
         return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
+      }
+    }
+    if (candFacts.size > 0 && !hasConflictingLocationAnchor(candTitle, existing.title || '')) {
+      const existingCaptionClean = stripCaptionBoilerplate(existing.caption);
+      if (existing.title || existingCaptionClean) {
+        const existingFacts = extractFactTokens(existing.title || '', existingCaptionClean);
+        const minFacts = Math.min(candFacts.size, existingFacts.size);
+        if (minFacts > 0) {
+          let shared = 0;
+          for (const tok of candFacts) if (existingFacts.has(tok)) shared++;
+          if ((shared >= 5 && shared / minFacts >= 0.45) || (shared >= 7 && shared / minFacts >= 0.28)) {
+            return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
+          }
+        }
       }
     }
   }
