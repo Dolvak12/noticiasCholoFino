@@ -844,7 +844,10 @@ async function main() {
         console.warn(`[Cuarentena Geo] Omitida nota internacional: ${rewritten.title} -> ${qPath}`);
         continue;
       }
-      const isCuencaAzuayFinal = rewritten.zone === 'Cuenca' || rewritten.zone === 'Azuay';
+      const isCuencaAzuayFinal =
+        rewritten.zone === 'Cuenca' ||
+        rewritten.zone === 'Azuay' ||
+        rewritten.zone === 'Cañar';
       const normRewritten = normalizeForMatch(`${rewritten.title} ${rewritten.summary}`);
       const hasCuencaInRewritten =
         (stripHydrographicCuenca(normRewritten).match(CUENCA_STRONG_TERMS) || []).length > 0;
@@ -864,7 +867,8 @@ async function main() {
       const isAustroFinal =
         rewritten.zone === 'Cuenca' ||
         rewritten.zone === 'Azuay' ||
-        /\b(cuenca|azuay|canar|azogues|biblian|gualaceo|paute|giron|sigsig|molleturo|austro)\b/i.test(
+        rewritten.zone === 'Cañar' ||
+        /\b(cuenca|azuay|canar|azogues|biblian|la troncal|deleg|el tambo|suscal|gualaceo|paute|giron|sigsig|molleturo|austro)\b/i.test(
           normRewritten
         );
       const isStrictViolenceCrime = isStrictVideoOnlyCrimeStory(rewritten.title, rewritten.summary);

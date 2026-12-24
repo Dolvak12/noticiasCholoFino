@@ -13,6 +13,7 @@ const tickerItems = articles.slice(0, 4).map((a) => ({ title: a.title, slug: a.s
 const isCuencaScope = (a: (typeof articles)[number]) =>
   a.zone === 'Cuenca' ||
   a.zone === 'Azuay' ||
+  a.zone === 'Cañar' ||
   /\b(cuenca|azuay|tomebamba|yanuncay|molleturo|gualaceo|paute|giron|tranvia|etapa|emov)\b/i.test(
     `${a.title} ${a.summary} ${(a.tags || []).join(' ')}`
   );

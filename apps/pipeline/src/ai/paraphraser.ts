@@ -122,7 +122,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "citizenImpact": "Qué cambia o qué debe revisar el ciudadano...",
   "locationQuery": "Avenida o sector específico si aplica (ej: Parque Calderón, Cuenca)",
   "category": "actualidad | politica | negocios | deportes | cultura",
-  "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
+  "zone": "Cuenca | Azuay | Cañar | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",
   "tags": ["cuenca", "ecuador"],
   "featuredPeople": ["Nombre Apellido de autoridad o figura ecuatoriana protagonista (máx. 2, omite si no hay persona clave)"],
@@ -357,13 +357,79 @@ export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
   });
 }
 
-function inferZoneFallback(raw: RawNewsItem): Zone {
-  const hay = `${raw.title} ${raw.rawSummary}`.toLowerCase();
-  if (hay.includes('cuenca')) return 'Cuenca';
-  if (hay.includes('azuay')) return 'Azuay';
-  if (hay.includes('guayaquil')) return 'Guayaquil';
-  if (hay.includes('quito')) return 'Quito';
-  return raw.defaultZone;
+function normalizeGeoText(text: string): string {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const CANAR_UNAMBIGUOUS_RE =
+  /\b(la troncal|azogues|biblian|deleg|el tambo|suscal|canton canar|provincia del? canar|subzona canar)\b/;
+const CANAR_STANDALONE_RE = /\bcanar\b/;
+const CUENCA_PARISH_RE =
+  /\b(sayausi|ricaurte|banos|turi|el valle|paccha|tarqui|cumbe|molleturo|chaucha|sinincay|sidcay|nulti|llacao|quingeo|santa ana|checa|chiquintad|octavio cordero|victoria del portete)\b/;
+const CUENCA_SECTOR_RE =
+  /\b(gapal|totoracocha|yanuncay|monay|challuabamba|san joaquin|parque calderon|centro historico|ordonez lasso|feria libre|control sur|narancay|ochoa leon|parque industrial|miraflores|barrial blanco|el batan|el vergel|el arenal|las americas|remigio crespo|solano|huayna capac|san sebastian|san blas|el vecino|misicata)\b/;
+const AZUAY_ZONE_RE =
+  /\b(azuay|gualaceo|paute|giron|sigsig|santa isabel|chordeleg|nabon|ona|pucara|san fernando|camilo ponce enriquez|ponce enriquez|el pan|guachapala|sevilla de oro)\b/;
+
+const OTRA_CIUDAD_RE =
+  /\b(quito|pichincha|guayaquil|guayas|duran|samborondon|ambato|tungurahua|manabi|manta|portoviejo|loja|machala|el oro|riobamba|chimborazo|esmeraldas|santo domingo|ibarra|imbabura|latacunga|cotopaxi|babahoyo|los rios|quevedo|santa elena|macas|morona|zamora|napo|pastaza|bolivar|carchi)\b/;
+
+function stripCuencaCorridorFalseCanar(hay: string): string {
+  return hay.replace(
+    /\b(?:autopista|via|carretera|tramo|ruta|panamericana)\s+cuenca[\s-]+azogues\b/g,
+    ' cuenca '
+  );
+}
+
+function detectZoneInLayer(text: string): Zone | null {
+  const hay = normalizeGeoText(text)
+    .replace(/\bcuenca(?:s)?\s+(?:hidrografic[ao]s?|fluvial(?:es)?|del?\s+rio|alta|media|baja)\b/g, ' ');
+  // "Congestión en Gapal hacia Azogues": el destino no es el lugar del hecho.
+  const hayNoCorridor = stripCuencaCorridorFalseCanar(hay).replace(/\b(?:hacia|rumbo a|desde)\s+(?:la troncal|azogues|biblian|deleg|el tambo|suscal|canar)\b/g, ' ');
+  // Hay un Centro Histórico en Quito, un Miraflores en Guayaquil y un Baños en Ambato: un sector solo cuenta como
+  // Cuenca si el texto no nombra otra ciudad.
+  const nombraOtraCiudad = OTRA_CIUDAD_RE.test(hay) || CANAR_UNAMBIGUOUS_RE.test(hayNoCorridor);
+  const hasCuencaSpecific = !nombraOtraCiudad && (CUENCA_PARISH_RE.test(hay) || CUENCA_SECTOR_RE.test(hay));
+  const diceAzuay = /\bazuay[oa]?s?\b/.test(hay);
+  // "Prefectura del Azuay… en Molleturo" es una nota de la provincia, no solo de la ciudad.
+  const hasCuenca = /\b(?:cuenca|cuencan[oa]s?)\b/.test(hay) || (hasCuencaSpecific && !diceAzuay);
+  const hasCanarUnambiguous = CANAR_UNAMBIGUOUS_RE.test(hayNoCorridor);
+  const hasAzuay = diceAzuay || (!OTRA_CIUDAD_RE.test(hay) && AZUAY_ZONE_RE.test(hay));
+
+  if (hasCuenca && !hasCanarUnambiguous) return 'Cuenca';
+  if (hasCanarUnambiguous && !hasCuenca) return 'Cañar';
+  if (hasCuenca && hasCanarUnambiguous) {
+    // Con los dos lugares, manda el primero que diga dónde ocurrió ("en Azogues… tras captura en Cuenca").
+    const donde = hayNoCorridor.match(/\ben\s+(?:el\s+canton\s+)?(cuenca|la troncal|azogues|biblian|deleg|el tambo|suscal|canar)\b/)?.[1];
+    if (donde && donde !== 'cuenca') return 'Cañar';
+    return 'Cuenca';
+  }
+  if (CANAR_STANDALONE_RE.test(hay) && !hasCuenca && !hasAzuay) return 'Cañar';
+  if (hasAzuay) return 'Azuay';
+  if (/\bguayaquil\b/.test(hay)) return 'Guayaquil';
+  if (/\bquito\b/.test(hay)) return 'Quito';
+  return null;
+}
+
+export function inferZoneFromHeadlineAndBody(
+  primaryText: string,
+  secondaryText: string,
+  fallbackZone: Zone
+): Zone {
+  return detectZoneInLayer(primaryText) ?? detectZoneInLayer(secondaryText) ?? fallbackZone;
+}
+
+export function inferZoneFromText(text: string, fallbackZone: Zone): Zone {
+  return detectZoneInLayer(text) ?? fallbackZone;
+}
+
+function inferZoneFallback(raw: RawNewsItem, extraText = ''): Zone {
+  // El dossier completo menciona muchos lugares: solo sirve para reconocer Cañar en una fuente de la zona.
+  const zona = inferZoneFromHeadlineAndBody(raw.title, raw.rawSummary, raw.defaultZone);
+  return zona === 'Azuay' && detectZoneInLayer(extraText) === 'Cañar' ? 'Cañar' : zona;
 }
 
 function inferCategoryFallback(raw: RawNewsItem): Category {
@@ -406,8 +472,10 @@ export async function paraphraseArticle(
 
   const extension = extensionSegunDossier(dossier);
 
+  const suggestedZone = inferZoneFallback(raw, enrichment?.combinedSummary || '');
+
   const userPrompt = `FUENTES CONSULTADAS: ${sourcesLabel}
-ZONA SUGERIDA: ${inferZoneFallback(raw)}
+ZONA SUGERIDA: ${suggestedZone}
 CATEGORÍA SUGERIDA: ${inferCategoryFallback(raw)}
 TITULAR INICIAL: ${raw.title}
 DOSSIER VERIFICADO:
@@ -427,7 +495,7 @@ Redacta el JSON siguiendo todas las reglas.`;
     { role: 'user', content: userPrompt },
   ]);
 
-  return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+  return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw, suggestedZone);
 }
 
 /** Corta en el límite de una palabra. */
@@ -489,8 +557,27 @@ export function repararForma(
   // El 22 de diciembre un incendio en Mollobamba se perdió porque un solo campo no cabía en el formato.
   const categoria = String(p.category ?? '').toLowerCase().trim();
   r.category = CategorySchema.safeParse(categoria).success ? categoria : (porDefecto.category ?? 'actualidad');
-  const zona = String(p.zone ?? '').trim();
-  r.zone = ZoneSchema.options.find((z) => z.toLowerCase() === zona.toLowerCase()) ?? porDefecto.zone ?? 'Ecuador';
+  const zonaNorm = normalizeGeoText(String(p.zone ?? '').trim());
+  r.zone =
+    ZoneSchema.options.find((z) => normalizeGeoText(z) === zonaNorm) ??
+    porDefecto.zone ??
+    'Ecuador';
+  const factBoxGeo = Array.isArray(r.factBox)
+    ? (r.factBox as Array<{ label?: unknown; value?: unknown }>)
+        .filter((f) => /\b(zona|ubicacion|lugar|canton|provincia)\b/.test(normalizeGeoText(String(f?.label ?? ''))))
+        .map((f) => String(f?.value ?? ''))
+        .join(' ')
+    : '';
+  const primaryGeo = [factBoxGeo, r.locationQuery, r.title]
+    .filter((v) => typeof v === 'string' && v.trim().length > 0)
+    .join(' ');
+  const secondaryGeo = typeof r.summary === 'string' ? r.summary : '';
+  if (
+    (r.zone === 'Azuay' || r.zone === 'Ecuador') &&
+    inferZoneFromHeadlineAndBody(primaryGeo, secondaryGeo, r.zone as Zone) === 'Cañar'
+  ) {
+    r.zone = 'Cañar';
+  }
   const etiqueta = String(p.badge ?? '').replace(/\s+/g, ' ').trim();
   r.badge = etiqueta.length < 2 ? r.zone : etiqueta.length <= 26 ? etiqueta : etiqueta.slice(0, 27).replace(/\s+\S*$/, '').slice(0, 26);
 
@@ -515,9 +602,10 @@ export function repararForma(
 
 function normalizeParsedArticle(
   parsed: Record<string, unknown>,
-  raw: RawNewsItem
+  raw: RawNewsItem,
+  suggestedZone: Zone = inferZoneFallback(raw)
 ): RewrittenArticle {
-  parsed.tags = normalizeTags(parsed.tags, raw.defaultZone, raw.defaultCategory);
+  parsed.tags = normalizeTags(parsed.tags, suggestedZone, raw.defaultCategory);
   if (Array.isArray(parsed.keyPoints)) parsed.keyPoints = parsed.keyPoints.slice(0, 4);
   if (Array.isArray(parsed.factBox)) parsed.factBox = parsed.factBox.slice(0, 6);
   if (parsed.videoScript && typeof parsed.videoScript === 'object') {
@@ -539,7 +627,9 @@ function normalizeParsedArticle(
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
-  return pulirNota(RewrittenArticleSchema.parse(repararForma(parsed, { category: raw.defaultCategory, zone: raw.defaultZone })));
+  return pulirNota(
+    RewrittenArticleSchema.parse(repararForma(parsed, { category: raw.defaultCategory, zone: suggestedZone }))
+  );
 }
 
 const REVISION_INDICATOR_KEYS = [
@@ -603,7 +693,11 @@ Devuelve ÚNICAMENTE el JSON corregido y válido.`;
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: revisionPrompt },
     ]);
-    const revisado = normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+    const revisado = normalizeParsedArticle(
+      JSON.parse(jsonText) as Record<string, unknown>,
+      raw,
+      inferZoneFallback(raw, enrichment?.combinedSummary || '')
+    );
     return revisado && pulirNota(revisado);
   } catch (err) {
     console.warn(

@@ -22,6 +22,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 export const ZoneSchema = z.enum([
   'Cuenca',
   'Azuay',
+  'Cañar',
   'Quito',
   'Guayaquil',
   'Ecuador',

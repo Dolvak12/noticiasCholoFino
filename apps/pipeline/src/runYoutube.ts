@@ -174,7 +174,7 @@ REGLAS ESTRICTAS:
   ],
   "citizenImpact": "Impacto práctico para los ciudadanos en Ecuador...",
   "category": "actualidad",
-  "zone": "Ecuador",
+  "zone": "Cuenca | Azuay | Cañar | Quito | Guayaquil | Ecuador",
   "badge": "Audiovisual",
   "tags": ["ecuador", "noticias"],
   "fbCaption": "Resumen breve para Facebook con 2 o 3 emojis contextuales acordes al hecho (sin URLs ni hashtags)",
