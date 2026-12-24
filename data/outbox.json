@@ -1721,11 +1721,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el-story.jpg",
     "id": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
-    "status": "pending",
+    "status": "failed",
     "attempts": 2,
     "createdAt": "2026-12-23T20:36:14.688Z",
-    "updatedAt": "2026-12-24T03:27:18.148Z",
-    "lastError": "post-not-published"
+    "updatedAt": "2026-12-24T04:44:47.118Z",
+    "lastError": "expired-stale-alert-8h"
   },
   {
     "slug": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
