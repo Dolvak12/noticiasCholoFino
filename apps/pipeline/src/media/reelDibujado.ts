@@ -42,6 +42,14 @@ export function titularHablado(titulo: string): string {
     .replace(/[.,:;]+$/, '');
 }
 
+/** Lo máximo que dura un dibujo. */
+const MAX_PLANO_SEC = 6;
+/** Lo que tarda el papel en abrirse, leerse y arrugarse. */
+const PAPEL_SEC = 3.4;
+
+const esPreguntaSuelta = (t: { frase: string; desde: number; hasta: number }): boolean =>
+  /^¿[^?]+\?$/.test(t.frase) && t.hasta - t.desde >= 0.8 && t.frase.length <= 72;
+
 /** Frases del guion con el segundo en que empieza cada una. */
 export function tramosDelGuion(guion: string, duracion: number, palabras?: readonly WordTiming[]): Array<{ frase: string; desde: number; hasta: number }> {
   const frases = guion.split(/(?<=[.!?…])\s+/).map((f) => f.trim()).filter(Boolean);
@@ -60,16 +68,17 @@ export function tramosDelGuion(guion: string, duracion: number, palabras?: reado
   const juntos: typeof tramos = [];
   for (const t of tramos) {
     const ultimo = juntos[juntos.length - 1];
-    // La pregunta a quien mira siempre tiene su propia pantalla, aunque sea corta.
-    const pregunta = /^¿[^?]+\?$/.test(t.frase) && t.hasta - t.desde >= 1.2 && t.frase.length <= 60;
-    if (ultimo && !pregunta && (t.hasta - t.desde < 2 || ultimo.hasta - ultimo.desde < 2)) {
+    // La pregunta a quien mira siempre tiene su propia pantalla, aunque sea corta. También la que abre el video.
+    const pregunta = esPreguntaSuelta(t);
+    if (ultimo && !pregunta && !esPreguntaSuelta(ultimo) && (t.hasta - t.desde < 2 || ultimo.hasta - ultimo.desde < 2)) {
       ultimo.frase = `${ultimo.frase} ${t.frase}`;
       ultimo.hasta = t.hasta;
     } else juntos.push({ ...t });
   }
-  // Más de siete segundos con el mismo dibujo cansa: se parte en dos.
+  // La gente se va entre el segundo 3 y el 10 (48 reels medidos en diciembre de 2026): el dibujo cambia antes.
+  // Hasta MAX_PLANO_SEC basta con el acercamiento de cámara a la mitad; más largo, se parte en dos dibujos.
   return juntos.flatMap((t) => {
-    if (t.hasta - t.desde <= 7) return [t];
+    if (t.hasta - t.desde <= MAX_PLANO_SEC) return [t];
     const mitad = (t.desde + t.hasta) / 2;
     return [{ ...t, hasta: mitad }, { ...t, desde: mitad }];
   });
@@ -98,18 +107,39 @@ export function planearReelDibujado(input: {
   const usadas: EscenaTinta[] = [];
   const dichos = new Set<string>([titular]);
   const planos: PlanoDibujado[] = [];
-  for (const [i, t] of tramosDelGuion(input.guion, input.duracion, input.palabras).entries()) {
-    const durationSec = Number((t.hasta - t.desde).toFixed(3));
+  const tramos = tramosDelGuion(input.guion, input.duracion, input.palabras);
+  const lugar = input.lugar.toUpperCase().slice(0, 34);
+  const preguntaAlFinal = /\?$/.test(tramos.at(-1)?.frase ?? '');
+  const abreConPregunta = tramos.length > 2 && esPreguntaSuelta(tramos[0]!);
+  const desdeDonde = abreConPregunta ? 2 : 1;
+  // El papel necesita unos tres segundos para abrirse y leerse: usa el primer tramo que se los da o, si no hay, el más largo.
+  const candidatos = tramos.map((t, i) => ({ i, dura: t.hasta - t.desde })).filter(({ i }) => i >= desdeDonde && !/\?$/.test(tramos[i]!.frase));
+  const tramoDelPapel = input.foto
+    ? (candidatos.find((c) => c.dura >= 2.8) ?? candidatos.filter((c) => c.dura >= 2.3).sort((a, b) => b.dura - a.dura)[0])?.i
+    : undefined;
+  for (const [i, t] of tramos.entries()) {
+    let durationSec = Number((t.hasta - t.desde).toFixed(3));
     if (i === 0) {
       usadas.push(principal);
-      planos.push({ escena: principal, texto: titular, etiqueta: input.lugar.toUpperCase().slice(0, 34), durationSec });
+      if (abreConPregunta) dichos.add(t.frase);
+      planos.push({ escena: principal, texto: abreConPregunta ? t.frase : titular, etiqueta: lugar, durationSec });
       continue;
     }
-    // Dicho el titular, la foto: quien mira ya sabe qué va a ver. Necesita tiempo para abrirse y leerse.
-    if (input.foto && !planos.some((p) => p.foto) && durationSec >= 3) {
+    // Abierta la pregunta, el titular la contesta enseguida.
+    if (abreConPregunta && i === 1) {
+      const escena = escenaParaFrase(t.frase, usadas);
+      usadas.push(escena);
+      planos.push({ escena, texto: titular, etiqueta: 'LO QUE PASÓ', durationSec });
+      continue;
+    }
+    // Dicho el titular, la foto: quien mira ya sabe qué va a ver.
+    if (input.foto && i === tramoDelPapel) {
       usadas.push('papel');
       planos.push({ escena: 'papel', texto: (input.foto.lugar || input.lugar.split(',')[0]!).trim().slice(0, 34), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
-      continue;
+      // Si la frase sigue, el papel se arruga a tiempo y lo que queda se cuenta con otro dibujo.
+      if (durationSec < PAPEL_SEC + 1.8) continue;
+      planos[planos.length - 1]!.durationSec = PAPEL_SEC;
+      durationSec = Number((durationSec - PAPEL_SEC).toFixed(3));
     }
     // El rótulo es el dato de la nota que más se parece a lo que se está diciendo.
     const deLaFrase = new Set(raices(t.frase));
@@ -138,7 +168,8 @@ export function planearReelDibujado(input: {
     dichos.add(texto);
     const pos = libres.indexOf(texto);
     if (pos >= 0) libres.splice(pos, 1);
-    const escena = esPregunta ? 'vecinos' : escenaParaFrase(texto, usadas);
+    // Los vecinos se guardan para la pregunta final: dos veces seguidas parecería el mismo dibujo.
+    const escena = esPregunta ? 'vecinos' : escenaParaFrase(texto, preguntaAlFinal ? [...usadas, 'vecinos'] : usadas);
     usadas.push(escena);
     planos.push({ escena, texto, etiqueta: esPregunta ? 'TÚ QUÉ DICES' : texto === titular ? input.lugar.toUpperCase().slice(0, 34) : 'LO QUE DEBES SABER', durationSec });
   }

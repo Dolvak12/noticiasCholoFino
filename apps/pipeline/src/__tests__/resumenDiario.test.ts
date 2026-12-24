@@ -8,7 +8,7 @@ import { buildDigestOutro, buildExpressDigestScript, selectTopDigestArticles } f
 import { cifraDestacada, escenaParaFrase, escenasParaResumen } from '../media/escenaTinta.js';
 import { classifyIncidentDiagramArchetype } from '../media/incidentDiagramGenerator.js';
 import { planearReelDibujado, titularHablado } from '../media/reelDibujado.js';
-import { datoUtil, paraVoz } from '../media/resumenDiario.js';
+import { datoUtil, ordenarPorPeso, paraVoz, planosDeNota } from '../media/resumenDiario.js';
 
 const nota = (hora: string, title: string, summary: string, keyPoints: string[] = [], zone = 'Cuenca') =>
   ({ slug: `2026-12-22-${title.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').slice(0, 50)}`, title, summary, keyPoints, zone, publishedAt: `2026-12-22T${hora}:00.000Z` }) as unknown as ArticleFrontmatter;
@@ -28,6 +28,15 @@ describe('Resumen diario con el motor nuevo', () => {
     assert.deepEqual(elegidas.map((a) => a.slug), [incendio.slug, via.slug, consulta.slug]);
   });
 
+  it('abre con lo grave de Cuenca aunque el titular no nombre la ciudad, y Azogues no se rotula Azuay', () => {
+    const choque = nota('09:21', 'Una persona falleció y tres resultaron heridas en choque en la avenida Los Andes', 'Un choque entre dos vehículos dejó una persona fallecida.');
+    const troncal = nota('17:01', 'Cinco presuntos implicados en extorsión y robo son detenidos en La Troncal', 'Cinco personas fueron aprehendidas.', ['Una motocicleta recuperada y un vehículo interceptado'], 'Azuay');
+    assert.equal(ordenarPorPeso([troncal, choque])[0], choque);
+    const planos = planosDeNota({ nota: troncal, numero: 2, total: 3, duracionTitular: 4, duracionDato: 2 });
+    assert.match(planos[0]!.etiqueta, /CAÑAR/);
+    assert.notEqual(planos[1]?.escena, 'vehiculo');
+  });
+
   it('los plurales también son hechos duros', () => {
     assert.equal(esHechoDuro('Dos deslizamientos mantienen cerrada la vía Cuenca-Molleturo'), true);
     assert.equal(esHechoDuro('Vías de Azuay con paso parcial tras derrumbes por lluvias'), true);
@@ -41,6 +50,8 @@ describe('Resumen diario con el motor nuevo', () => {
       titularHablado('Gobernador del Azuay señala que sanción contra el alcalde Cristian Zamora aún no está cumplida'),
       'Gobernador del Azuay señala que sanción contra el alcalde Cristian Zamora aún no está cumplida'
     );
+    // Solo la primera nota se detiene en su dato; las demás se dicen en una frase.
+    assert.deepEqual(buildExpressDigestScript([via, via]).map((b) => Boolean(b.dato)), [true, false]);
     const largo = `Una frase ${'muy larga '.repeat(20)}que no cabe`;
     assert.equal(datoUtil({ title: 'Titular cualquiera de la nota', summary: largo }), '');
     assert.equal(paraVoz('Vía Cuenca-Girón-Pasaje cerrada'), 'Vía Cuenca-Girón-Pasaje cerrada');
@@ -59,7 +70,7 @@ describe('Resumen diario con el motor nuevo', () => {
 
   it('con muertes no pregunta cuál afecta más', () => {
     assert.equal(buildDigestOutro([nota('10:00', 'Hallan sin vida a un hombre en Cuenca', 'La Policía investiga.')]).pregunta, '');
-    assert.match(buildDigestOutro([via]).voz, /¿Cuál te afecta más hoy\?/);
+    assert.match(buildDigestOutro([via]).voz, /¿Cuál te afecta más: 1, 2 o 3\?/);
   });
 
   it('ningún programa que publica usa el armador viejo por su cuenta', () => {

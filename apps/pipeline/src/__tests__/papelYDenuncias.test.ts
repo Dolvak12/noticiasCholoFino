@@ -4,14 +4,15 @@ import { abrirPreguntas, devolverTildes } from '../editorial/tildes.js';
 import { cifraDestacada } from '../media/escenaTinta.js';
 import { estadoDelPapel } from '../media/papelArrugado.js';
 import { planearReelDibujado } from '../media/reelDibujado.js';
-import { invitaADenunciar } from '../media/videoGenerator.js';
+import { invitaADenunciar, invitacionDenuncias } from '../media/videoGenerator.js';
 
 const base = { title: 'Nuevos grafitis dañan los arcos del Puente Roto en Cuenca', keyPoints: ['Limpiar los arcos exige productos especiales'], lugar: 'Puente Roto, Cuenca', duracion: 16, guion: 'En dos horas mancharon lo que costó dos semanas limpiar. El Puente Roto de Cuenca volvió a ser rayado con grafitis. Limpiarlos exige productos especiales y mucho cuidado. ¿Cómo lo cuidarías tú?' };
 
 it('la foto sale una sola vez, después del titular, y la pregunta tiene su pantalla', () => {
   const p = planearReelDibujado({ ...base, foto: { path: 'x.jpg', credito: 'Foto de archivo' } });
   assert.equal(p[0]!.escena, 'grafiti');
-  assert.deepEqual(p.map((x) => Boolean(x.foto)), [false, true, false, false]);
+  assert.equal(p.filter((x) => x.foto).length, 1);
+  assert.ok(p[1]!.foto);
   assert.equal(p[1]!.texto, 'Puente Roto');
   assert.equal(p.at(-1)!.etiqueta, 'TÚ QUÉ DICES');
   assert.ok(planearReelDibujado(base).every((x) => !x.foto && x.escena !== 'papel'));
@@ -23,7 +24,38 @@ it('el papel llega cerrado, se abre del todo y termina arrugado', () => {
   assert.ok(estadoDelPapel(3.99, 4).abierto < 0.05);
 });
 
-it('invita a Denuncias solo cuando sirve y nunca en una nota dolorosa', () => {
+it('Denuncias sale en todos los videos y el tono cambia con la nota', () => {
+  const casos = [
+    ['Roban luminarias en Totoracocha', 'Cuenca', 'denuncias'],
+    ['Roban luminarias en Paute', 'Azuay', 'denuncias-general'],
+    ['Orquesta ofrece un concierto navideño', 'Cuenca', 'denuncias-general'],
+    ['Asalto deja un fallecido en Cuenca', 'Cuenca', 'denuncias-sobria'],
+  ] as const;
+  for (const [titulo, zona, clave] of casos) {
+    const i = invitacionDenuncias(titulo, zona);
+    assert.equal(i.clave, clave);
+    assert.match(i.voz, /cholofino\.com\/denuncias/);
+  }
+  // Con una muerte de por medio no se le pregunta nada a la gente.
+  assert.doesNotMatch(invitacionDenuncias('Hallan sin vida a un hombre', 'Cuenca').voz, /\?/);
+});
+
+it('si el guion abre con una pregunta, esa va primero y el titular la contesta', () => {
+  const p = planearReelDibujado({
+    title: 'EMAC admite cobros duplicados y ofrece devolver el dinero',
+    keyPoints: ['Los reclamos se reciben en las oficinas de la empresa'],
+    lugar: 'Cuenca',
+    duracion: 15,
+    guion: '¿Por qué te cobraron doble la basura? EMAC admitió cobros duplicados en las planillas de Cuenca. Puedes pedir la devolución en sus oficinas con tu planilla. ¿Te ha pasado?',
+    foto: { path: 'x.jpg', credito: 'Foto de archivo' },
+  });
+  assert.equal(p[0]!.texto, '¿Por qué te cobraron doble la basura?');
+  assert.match(p[1]!.texto, /^EMAC admite/);
+  assert.equal(p.filter((x) => x.foto).length, 1);
+  assert.ok(p.every((x) => x.durationSec <= 6));
+});
+
+it('la invitación completa a denunciar es para hechos de barrio en Cuenca', () => {
   assert.ok(invitaADenunciar('Nuevos grafitis dañan el Puente Roto', 'Cuenca'));
   assert.ok(invitaADenunciar('Roban luminarias en Totoracocha', 'Cuenca'));
   assert.ok(!invitaADenunciar('Asalto deja un fallecido en Cuenca', 'Cuenca'));

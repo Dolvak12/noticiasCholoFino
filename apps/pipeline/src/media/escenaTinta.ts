@@ -65,7 +65,9 @@ export type EscenaTinta =
   | 'papel'
   | 'grafiti'
   | 'limpieza'
-  | 'reportar';
+  | 'reportar'
+  | 'mineria'
+  | 'planilla';
 
 const TINTA = '#231D19';
 const PAPEL = '#F6ECD6';
@@ -149,7 +151,9 @@ function escenaDelDato(dato: string): EscenaTinta | null {
 const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
   [/\b(limpi\w*|limpiez\w*)\b.*\b(grafit\w*|arcos?|muros?|paredes?|fachadas?)\b|\b(solventes?|restaura\w*)\b/, 'limpieza'],
   [/\b(grafit\w*|grafiti\w*|vandal\w*|pintarraje\w*)\b/, 'grafiti'],
+  [/\b(planillas?|facturas?|cobros?|cobraron|tasas? de (?:recoleccion|basura|aseo))\b/, 'planilla'],
   [/\b(consulta popular|eleccion\w*|votacion\w*|sufragio|referendum|papeleta\w*|urnas?|cne|consejo nacional electoral|candidat\w*)\b/, 'urna'],
+  [/\b(mineri\w*|miner[oa]s?|bocamina\w*|motobombas?|extraccion de oro)\b/, 'mineria'],
   [/\b(futbol|deportivo cuenca|liga ?pro|partido|gol(?:es)?|campeon\w*|deportistas?|olimpiadas?|torneo|hexagonal|arbitraje|entrenador|atletic\w*)\b/, 'cancha'],
   [/\b(villancico\w*|orquesta|orchestra|musica\w*|concierto\w*|recital|festival|coro|banda)\b/, 'musica'],
   [/\b(agua potable|corte\w* de agua|suspension del servicio de agua|etapa ep|tuberia\w*)\b/, 'grifo'],
@@ -166,10 +170,10 @@ const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
   [/\b(corte constitucional|corte nacional|dictamen|recusacion|demandas?|jueces|coip|delitos?|corrupcion|legal(?:es)?|multas?|reformas?)\b/, 'juzgado'],
   [/\b(escuela\w*|colegio\w*|unidad educativa|estudiant\w*|docente\w*|universidad\w*|clases|aulas?)\b/, 'escuela'],
   [/\b(radio|radial|medio de comunicacion|periodis\w*|programa radial|prensa)\b/, 'radio'],
-  [/\b(dolares|usd|\d+ millones|presupuesto|impuesto\w*|credito\w*|precio\w*|tarifa\w*|sueldo\w*|bono|predio\w*|decimos?|deuda)\b/, 'dinero'],
+  [/\b(dolares|usd|\d+ millones|presupuesto|impuesto\w*|credito\w*|precio\w*|tarifa\w*|tasas?|cobr(?:o|os|ado|aron|ar)|sueldo\w*|bono|predio\w*|decimos?|deuda)\b/, 'dinero'],
   [/\b(maquinaria|equipos camineros|excavadora\w*|obras?|construccion|avance del|rehabilitacion|asfalta\w*|mantenimiento)\b/, 'obra'],
   [/\b(rios?|cuencas? hidricas?|fuentes? (hidricas?|de agua)|paramos?|quebradas?)\b/, 'rio'],
-  [/\b(via|vias|carretera\w*|autopista|puentes?|bache\w*|calzada)\b/, 'desvio'],
+  [/\b(via|vias|carretera\w*|autopista|puentes?(?! roto)|bache\w*|calzada)\b/, 'desvio'],
   [/\b(alcald\w*|vicealcald\w*|concej\w*|municipi\w*|prefect\w*|gobernador\w*|gobernacion|ordenanza\w*|asamble\w*|ministeri\w*|cabildo)\b/, 'municipio'],
   [/\b(horario\w*|feriado|plazo\w*|calendario|convocatoria|convoque|cronograma|inscripcion\w*|(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 20\d\d)\b/, 'calendario'],
 ];
@@ -194,7 +198,10 @@ export function escenasParaResumen(input: {
   // "No hubo heridos" no se ilustra con una ambulancia.
   const sinVictimas = /\b(no se (registr|report)\w+|no hubo|sin) (?:\w+ ){0,2}(herid|victima|fallecid|lesionad)/.test(plano(input.dato));
   const respaldo: EscenaTinta = hecho.startsWith('incendio') ? 'bomberos' : 'lugar';
-  const propuesta = sinVictimas ? respaldo : escenaDelDato(input.dato) ?? escenaDeTema(input.dato) ?? respaldo;
+  // Un "vehículo interceptado" no es un carro averiado: esas escenas solo salen si la noticia es de eso.
+  const delDato = escenaDelDato(input.dato);
+  const cabe = delDato && (!SOLO_SI_ES_EL_HECHO.includes(delDato) || hecho === 'vehiculo' || hecho.startsWith('choque'));
+  const propuesta = sinVictimas ? respaldo : (cabe ? delDato : null) ?? escenaDeTema(input.dato) ?? respaldo;
   const dato = propuesta !== hecho ? propuesta : respaldo !== hecho ? respaldo : 'vecinos';
   return { hecho, dato, colorVehiculo: colorDelVehiculo(input.textoCompleto), volcado: esVuelco(input.textoCompleto) };
 }
@@ -223,6 +230,8 @@ export function escenaParaFrase(frase: string, usadas: readonly EscenaTinta[]): 
   const delDato = sinVictimas ? null : escenaDelDato(frase);
   const temas = ESCENA_DE_TEMA.filter(([re]) => re.test(t)).map(([, e]) => e);
   const candidatas: Array<EscenaTinta | null | false> = [
+    // En un incendio sin víctimas se muestra a quienes lo apagaron.
+    sinVictimas && Boolean(usadas[0]?.startsWith('incendio')) && 'bomberos',
     delDato && delDato !== 'vecinos' && (deAccidente || !SOLO_SI_ES_EL_HECHO.includes(delDato)) ? delDato : null,
     cifraDestacada(frase) && !temas.some((e) => e === 'dinero' || e === 'urna') ? 'cifra' : null,
     ...temas,
@@ -1136,6 +1145,37 @@ export function dibujarEscenaTinta(input: {
           : '');
       break;
     }
+    case 'planilla': {
+      // La planilla entra, y la lupa baja por los renglones hasta el valor a pagar.
+      const entra = frena(t / 0.45);
+      const y = -360 + 300 * suaviza((t - 0.7) / 1.1);
+      const marca = frena((t - 1.7) / 0.35);
+      cuerpo = en(500, SUELO + 40 + (1 - entra) * 420,
+        l.caja(-215, -510, 430, 510, HUESO, { grosor: 9 }) + l.caja(-215, -510, 430, 84, TERRACOTA, { grosor: 8 }) +
+          l.linea([[-176, -468], [40, -468]], 13, HUESO) +
+          [-370, -314, -258, -202].map((f, i) => l.linea([[-176, f], [-30 + (i % 2) * 40, f]], 9, '#8A7B6A') + l.linea([[96, f], [172, f]], 9, '#8A7B6A')).join('') +
+          l.linea([[-176, -146], [176, -146]], 6) +
+          l.caja(-176, -112, 352, 76, marca > 0 ? OCRE : '#EADFC4', { grosor: 6, corrida: 0 }) +
+          l.linea([[-150, -74], [-30, -74]], 11) +
+          l.linea([[118, -94], [96, -100], [80, -88], [116, -66], [98, -50], [76, -58]], 8, TINTA, true) + l.linea([[98, -106], [98, -44]], 6),
+        { giro: -3 + Math.sin(t * 1.5) * 1.2, escala: 0.88 }) +
+        en(690, SUELO + 40 + y, l.linea([[58, 58], [150, 150]], 34, TINTA) + l.linea([[62, 62], [146, 146]], 20, '#7A5A41') + `<circle r="84" fill="#DCE3DC" fill-opacity="0.45" stroke="${TINTA}" stroke-width="13"/>`, { escala: entra });
+      break;
+    }
+    case 'mineria': {
+      tipoFondo = 'cerros';
+      const bombea = Math.sin(t * 9) * 5;
+      const chorro = (i: number) => ((t * 1.6 + i / 5) % 1);
+      cuerpo =
+        l.forma([[-60, SUELO + 20], [-60, 700], [120, 560], [330, 520], [560, 640], [720, 860], [790, SUELO + 20]], '#9B7B58', { suave: true, grosor: 8 }) +
+        l.linea([[90, 660], [200, 780], [180, 900]], 5) + l.linea([[470, 660], [560, 800]], 5) +
+        en(330, SUELO + 12, l.forma([[-130, 0], [-130, -150], [-70, -230], [70, -230], [130, -150], [130, 0]], '#231D19', { grosor: 9 }) + l.linea([[-140, 0], [-140, -160]], 22, '#7A5A41') + l.linea([[140, 0], [140, -160]], 22, '#7A5A41') + l.linea([[-160, -168], [160, -168]], 24, '#7A5A41')) +
+        l.linea([[380, SUELO - 10], [520, SUELO + 26], [650, SUELO - 30]], 20, '#6B7B80') +
+        en(740, SUELO + 24 + bombea, l.caja(-90, -120, 190, 110, TERRACOTA, { grosor: 8 }) + l.circulo(-30, -66, 34, HUESO, { grosor: 6 }) + l.caja(20, -168, 60, 52, '#8A7B6A', { grosor: 6 })) +
+        Array.from({ length: 5 }, (_, i) => l.circulo(850 + chorro(i) * 170, SUELO - 70 + chorro(i) ** 2 * 110, 13, '#A9B8B4', { grosor: 4, corrida: 1 })).join('') +
+        humo(l, t, { cuantos: 2, alto: 90, color: '#CDB893' });
+      break;
+    }
     case 'reportar': {
       const sube = 1 - frena(t / 0.5);
       const pin = frena((t - 0.75) / 0.4);
@@ -1172,9 +1212,9 @@ export function dibujarEscenaTinta(input: {
   const sx = sacude > 0 ? (azar(t * 97) - 0.5) * 34 * sacude : 0;
   const sy = sacude > 0 ? (azar(t * 53) - 0.5) * 26 * sacude : 0;
   // El papel de arriba se funde sobre la escena: ni llamas ni humo tapan el titular.
-  // Cámara: avance suave y, si la escena es larga y el titular deja sitio, un acercamiento a la mitad.
-  const mitad = input.duracion && input.duracion > 4 ? input.duracion * 0.52 : Infinity;
-  const zoom = (input.cerca ? 1.24 : 1) + Math.min(t, 8) * 0.012 + ((input.textoHasta ?? 0) > 490 ? 0 : 0.09) * suaviza((t - mitad) / 0.7);
+  // Cámara: avance suave y, a mitad del plano, un acercamiento rápido: algo cambia aunque el dibujo siga.
+  const mitad = input.duracion && input.duracion > 2.6 ? input.duracion * 0.52 : Infinity;
+  const zoom = (input.cerca ? 1.24 : 1) + Math.min(t, 8) * 0.012 + ((input.textoHasta ?? 0) > 490 ? 0.05 : 0.1) * suaviza((t - mitad) / 0.28);
   const camara = 26 - Math.min(t, 8) * 9;
   const alto = input.textoHasta ? input.textoHasta + 30 - 240 : 0;
   const papel = alto

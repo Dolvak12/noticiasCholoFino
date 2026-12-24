@@ -99,8 +99,12 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
 7. También redacta "videoScript" para un Reel/video corto de 15-22 segundos en notas estándar y hasta 26-32 segundos solo en sucesos complejos o investigaciones exclusivas (enfoque retención en 0-10s; SIN emojis en ningún campo de videoScript):
    - "hook": frase de apertura directa al ciudadano en los primeros 2 segundos respondiendo qué afecta hoy a Cuenca/Ecuador (ejemplo: "¿Te subió la planilla en Cuenca? EMAC explica" o "¿Viajas hoy a la Costa? Cerraron el km 96 en Molleturo"; máximo 90 caracteres, SIN emojis). PROHIBIDO abrir con titulares institucionales o boletines fríos como "Consumidores cuestionan...", "Autoridades intensifican...", "Se realizó...", "La institución informó...", "Atención en Cuenca", "Última hora en Cuenca", "Hoy en Cuenca", "Atención ciudadanos", "Buenas noticias para Cuenca", "Te contamos", "La Prefectura de...", "El Municipio de..." o "La Alcaldía informó...". Las primeras 6 palabras deben ir directo al bolsillo, vía, seguridad o barrio del ciudadano.
    - "coverTitle": titular corto de 3 a 5 palabras en mayúsculas/directas para la portada del frame 0 dentro de zona segura (ej. "CIERRE EN MOLLETURO KM 96", máx. 46 caracteres, SIN emojis).
-   - "closingQuestion": pregunta concreta y respetuosa para generar debate real en comentarios en Cuenca/Ecuador (cero clickbait ni "dale like"; máximo 9 palabras porque sale en letra gigante a mitad del video, SIN emojis).
-   - "narration": guion hablado natural y ágil para locutor ecuatoriano (34 a 44 palabras en notas diarias, hasta 58 palabras en sucesos complejos, SIN emojis): NUNCA repitas el titular palabra por palabra al 0:00 ni abras con boletines fríos ("Consumidores cuestionan...", "Autoridades intensifican...", "Atención en Cuenca", "Hoy en Cuenca"); abre directo con el ángulo informativo (cifra, sector o pregunta), lanza un segundo dato duro verificable antes del segundo 5 para sostener la retención, incluye justo antes del cierre una pregunta breve natural para Cuenca (5 a 10 palabras, acorde a closingQuestion), sin comillas raras ni URLs largas, cerrando SIEMPRE con: "Para más noticias, visita nuestra página web cholofino.com."
+   - "closingQuestion": pregunta concreta y respetuosa que la gente pueda contestar en una palabra, con sí o no (ej. "¿Te ha pasado con tu planilla?"; cero clickbait ni "dale like"; máximo 9 palabras, SIN emojis). Déjala vacía si hay muertes, violencia sexual o menores de edad.
+   - "narration": guion hablado natural y ágil para locutor ecuatoriano (30 a 40 palabras en notas diarias, hasta 52 palabras en sucesos complejos, SIN emojis), con UNA sola idea; si una frase no aporta un dato, fuera:
+     1) Abre con la pregunta exacta que se haría quien lo ve, con "¿" y "?" y de 5 a 11 palabras (ej. "¿Por qué te cobraron doble la basura?", "¿Qué encontraron los militares en Sígsig?"). Solo preguntas que la nota contesta con datos; nunca insinúes ni exageres. Si hay muertes, violencia sexual o menores de edad, NO preguntes: abre con el hecho, sobrio.
+     2) La segunda frase la contesta de una vez con el hecho y el lugar, en 16 palabras o menos.
+     3) Sigue el dato más útil o la cifra que lo prueba, en una frase corta.
+     4) Termina con la closingQuestion. NUNCA repitas el titular palabra por palabra ni abras con boletines fríos ("Consumidores cuestionan...", "Autoridades intensifican...", "Atención en Cuenca", "Hoy en Cuenca"), sin comillas raras ni URLs largas. No agregues despedida: la marca y Denuncias se graban aparte.
    - "visualQueries": 3 consultas cortas y variadas en inglés para fotos o B-roll real en movimiento distintos entre sí (ej. ["mountain highway traffic rain", "road construction asphalt crew", "city street morning traffic"]).
 8. Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
 {
@@ -130,8 +134,8 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "videoScript": {
     "hook": "Frase de gancho ciudadana en 0-3s sin emojis ni apertura de boletín",
     "coverTitle": "3 A 5 PALABRAS PORTADA",
-    "closingQuestion": "Pregunta natural de debate ciudadano sin engagement bait ni emojis",
-    "narration": "Locución ágil de 34-44 palabras sin emojis con pregunta breve antes de: Para más noticias, visita nuestra página web cholofino.com.",
+    "closingQuestion": "Pregunta breve que se contesta con sí o no, sin emojis",
+    "narration": "Locución ágil de 30-40 palabras sin emojis: ¿pregunta de quien mira? Respuesta. Dato que la prueba. ¿Pregunta de sí o no?",
     "visualQueries": ["query 1", "query 2", "query 3"]
   }
 }`;
