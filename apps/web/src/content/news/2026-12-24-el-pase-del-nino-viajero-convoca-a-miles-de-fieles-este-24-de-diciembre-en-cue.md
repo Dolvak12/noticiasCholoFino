@@ -7,6 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Tradición
 publishedAt: 2026-12-24T11:32:11.000Z
+updatedAt: 2026-12-24T15:13:23.949Z
 author: Redacción Cholofino
 sourceName: W Radio Cuenca (API)
 sourceUrl: https://wradio.com.ec/2026/12/24/cuenca-donde-la-fe-se-hace-historia/
@@ -66,3 +67,7 @@ La Guardia Ciudadana realiza controles en las calles. Los operativos buscan sanc
 El sistema del tranvía opera con subsidios directos del Municipio de Cuenca. Los recursos cubren el déficit de su operación anual.
 
 Autoridades locales indicaron que el financiamiento municipal busca garantizar la continuidad del transporte masivo para los usuarios que se movilizan a diario.
+
+## Actualización · 10:13
+
+La familia Poveda Pulla preparó 10.000 litros de chicha de jora y 5.000 panes para ser repartidos de forma gratuita a la ciudadanía durante la jornada del 24 de diciembre. (Fuente: [Unsión TV Cuenca](https://unsion.tv/noticias/10-000-litros-de-chicha-y-5-000-panes-se-repartiran-en-el-pase-del-nino-viajero/))

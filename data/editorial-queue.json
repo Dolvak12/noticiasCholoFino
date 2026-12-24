@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:37:36.126Z",
+  "updatedAt": "2026-12-24T15:18:20.688Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -110,31 +110,71 @@
       "resultado": "[Cuarentena Geo] Omitida nota internacional: José A., de 18 años, fue asesinado a tiros en la Plaza Suiza en Azogues"
     },
     {
-      "hora": "2026-12-24T13:32:11.795Z",
+      "hora": "2026-12-24T13:32:12.790Z",
+      "titulo": "ACCIDENTE | Bomberos Cuenca informa que liberó a dos personas atrapadas en un vehículo tras un ac",
+      "fuente": "NuevoTiempoCuenca (Radar Social)",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T15:13:07.418Z",
+      "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
+      "fuente": "Diario El Mercurio · Sucesos",
+      "resultado": "publicada"
+    },
+    {
+      "hora": "2026-12-24T15:13:07.920Z",
       "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
       "fuente": "Unsión TV Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T13:32:12.181Z",
+      "hora": "2026-12-24T15:13:08.096Z",
       "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T13:32:12.492Z",
+      "hora": "2026-12-24T15:13:08.290Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T13:32:12.790Z",
-      "titulo": "ACCIDENTE | Bomberos Cuenca informa que liberó a dos personas atrapadas en un vehículo tras un ac",
-      "fuente": "NuevoTiempoCuenca (Radar Social)",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Naranjal está cerrada en dos tramos este jueves 24",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Vía Cuenca– Molleturo",
+        "link": "https://eluniverso.com/comunidad/guayaquil/via-cuenca-molleturo-naranjal-esta-cerrada-en-dos-tramos-este-jueves-24-nota/",
+        "publishedAt": "2026-12-24T14:02:31.000Z",
+        "rawSummary": "El Ministerio de Infraestrtuctura monitorea el estado de las vías.",
+        "publisherLabel": "Naranjal está cerrada en dos tramos este jueves 24",
+        "imageUrl": "https://eluniverso.com/resizer/yKNNWDGwZytA3cPJWmBxxMArRxk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HSEMD522PNFDLMMHWZYQJQLQD4.jpg"
+      },
+      "queuedAt": "2026-12-24T15:16:56.977Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¡Felices Fiestas!",
+        "link": "https://www.cuenca.gob.ec/content/felices-fiestas",
+        "publishedAt": "2026-12-24T13:58:01.000Z",
+        "rawSummary": "¡Felices Fiestas! ¡Felices Fiestas! Que la magia de la Navidad ilumine nuestros hogares, fortalezca nuestros corazones y nos inspire a vivir en armonía, solidaridad y esperanza. Que esta época nos recuerde que una sociedad más justa se construye cada día, con empatía, respeto, igualdad y el compromiso de trabajar juntos por el bienestar de todas y todos. Desde la Coordinación de Equidad Social y de Género del GAD de Cuenca, les deseamos una Navidad llena de amor, paz y unión familiar, y un nuevo año con nuevos sueños y oportunidades. #QueCuencaNosUna Marisol Peñaloza Bacuilima - Alcaldesa Subrogante de Cuenca genero Jue, 24/12/2026 - 08:58",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
+      },
+      "queuedAt": "2026-12-24T15:17:04.488Z",
+      "localScore": 4
+    },
     {
       "item": {
         "sourceId": "unsion-tv",
@@ -142,46 +182,14 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Vestir la tradición: artesanos confeccionan los trajes del Niño Viajero y la Chola Cuencana",
-        "link": "https://unsion.tv/noticias/vestir-la-tradicion-artesanos-confeccionan-los-trajes-del-nino-viajero-y-la-chola-cuencana/",
-        "publishedAt": "2026-12-24T11:46:21.000Z",
-        "rawSummary": "En la temporada de pasadas navideñas, los talleres artesanales de Cuenca intensifican la elaboración de las vestimentas tradicionales que acompañan estas celebraciones. Con casi cuatro décadas de trayectoria, Zoila Chimbo confecciona desde cero y con bordados de precisión los trajes del Niño Viajero y la Chola Cuencana, piezas elaboradas a mano que preservan la identidad cultural azuaya y llegan incluso a otros países.",
+        "title": "El pernil de cerdo lidera la demanda en los mercados por las fiestas de diciembre",
+        "link": "https://unsion.tv/noticias/el-pernil-de-cerdo-lidera-la-demanda-en-los-mercados-por-las-fiestas-de-diciembre/",
+        "publishedAt": "2026-12-24T13:35:09.000Z",
+        "rawSummary": "El pernil de cerdo es uno de los productos más buscados en el mercado 9 de Octubre de Cuenca durante las fiestas de diciembre. Su precio, la frescura y la posibilidad de escoger los cortes según el presupuesto familiar influyen en las decisiones de compra. El pavo también forma parte de la oferta, mientras los comerciantes esperan que la demanda se mantenga hasta Año Nuevo. Un equipo de Unsion Televisión recorrió este centro de abasto y recogió las preferencias de compradores.",
         "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/t4_N8vN0-LI/sddefault.jpg"
+        "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-24T13:37:11.789Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Instalan pasarela metálica provisional en San Vicente, Camilo Ponce Enríquez",
-        "link": "https://www.youtube.com/watch?v=ORSKxwmq1wY&t=0s",
-        "publishedAt": "2026-12-24T02:25:41+00:00",
-        "rawSummary": "La Prefectura del Azuay instaló una pasarela metálica de 36 metros en el sector San Vicente, parroquia El Carmen de Pijilí, para restablecer el paso peatonal y de motocicletas tras los daños causados por las lluvias. La obra tuvo una inversión de 40.000 dólares. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] 🌉 Instalan pasarela metálica provisional para restablecer el paso en el sector San Vicente La Prefectura del Azuay instaló una pasarela metálica provisional de 36 metros de longitud en el sector de San Vicente, parroquia El Carmen de Pijilí, cantón Camilo Ponce Enríquez, con el fin de restablecer el tránsito de las familias que quedaron aisladas a causa de las lluvias y los efectos del fenómeno El Niño. ​ ​Este miércoles 23 de diciembre de 2026, la prefecta del Azuay, Alexandra Quintanilla, acudió al lugar para realizar la entrega de la estructura. La obra demandó una inversión aproximada de 40.000 dólares y permite el paso peatonal y de motocicletas. ​Durante la jornada, la autoridad y un equipo técnico efectúan inspecciones en la zona para evaluar alternativas que permitan la colocación de un puente destinado al tránsito vehicular. ​ ​Personal y maquinaria de la entidad provincial permanecen desplegados en el sitio desde hace varios meses ejecutando labores complementarias, entre las que constan: - ​Enrocado. - ​Encauzamiento del río. - ​Protección de márgenes.",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
-      },
-      "queuedAt": "2026-12-24T13:37:36.124Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "lavoz-tomebamba-yt-yt",
-        "sourceName": "La Voz del Tomebamba (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Llovizna en Cuenca y calles cerradas por Navidad",
-        "link": "https://www.youtube.com/watch?v=ndS9lEAmpdg&t=0s",
-        "publishedAt": "2026-12-24T12:59:25+00:00",
-        "rawSummary": "Reportan llovizna en Cuenca este 24 de diciembre, además de calles cerradas y novedades en la vialidad, en medio de la alerta del Inamhi por lluvias y tormentas. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] #ENVIVO Historias de Navidad. Llovizna en Cuenca en este 24 de diciembre. Calles cerradas. Vialidad. - Diario Extra Ecuador: ¿Lloverá en Navidad? El Inamhi mantiene alerta por tormentas hasta el 25 de diciembre — ¿Lloverá en Navidad? El Inamhi mantiene alerta por tormentas hasta el 25 de diciembre Los puntos claves - Hasta las 16:00 del viernes 25 de diciembre estará vigente la advertencia meteorológica del Inamhi. - Las lluvias de moderada a fuerte intensidad estarán (https://www.extra.ec/noticia/guayaquil/navidad-ecuador-lluvias-inamhi-alerta-tormentas-25-diciembre-2026-171726.html) - Ecuavisa: Asamblea aprueba Ley de Alivio Financiero que incluye descuentos a décimos para aportes al IESS — Súmate al canal Agregar Ecuavisa en EN VIVO El Pleno de la Asamblea Nacional aprobó el proyecto de Ley de Alivio Financiero para los Damnificados del Fenómeno de El Niño, enviado por el presidente de la República, Daniel Noboa, con carácter de económico urgent (https://www.ecuavisa.com/liveblogs/segundo-debate-asamblea-ley-alivio-financiero-fenomeno-el-nino-descuento-decimos-lb202612230001.html) - Diario El Universo: Niña de 5 años muere atropellada por un expreso escolar durante agasajo navideño en unidad educativa del centro de Guayaquil | Gran Guayaquil | Comunidad — Una niña de 5 años falleció la mañana de este miércoles, 23 de diciembre, tras ser atropellada por un expreso escolar en el interior de una unidad educativa ubicada en el centro de Guayaquil. El accidente ocurrió en el plantel situado en las calles Baquerizo M (https://www.eluniverso.com/comunidad/guayaquil/nina-de-cinco-anos-muere-atropellada-por-un-expreso-escolar-durante-agasajo-navideno-en-unidad-educativa-del-centro-de-guayaquil-nota)",
-        "publisherLabel": "La Voz del Tomebamba (YouTube)"
-      },
-      "queuedAt": "2026-12-24T13:32:58.789Z",
+      "queuedAt": "2026-12-24T15:16:59.082Z",
       "localScore": 4
     },
     {
@@ -198,7 +206,23 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/JkFsdlsMjCqUA7jymEdCFxV3tds=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/THCNW426TNALPL7AO34H22WFFU.jpg"
       },
-      "queuedAt": "2026-12-24T13:33:12.083Z",
+      "queuedAt": "2026-12-24T15:17:04.691Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Nuevo Día",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Municipio de San Juan activa plan especial de seguridad para Nochebuena",
+        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/municipio-de-san-juan-activa-plan-especial-de-seguridad-para-nochebuena/",
+        "publishedAt": "2026-12-24T06:51:00.000Z",
+        "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
+        "publisherLabel": "El Nuevo Día"
+      },
+      "queuedAt": "2026-12-24T15:17:06.706Z",
       "localScore": 2
     },
     {
@@ -214,7 +238,23 @@
         "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T13:33:17.691Z",
+      "queuedAt": "2026-12-24T15:17:06.903Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Tres personas enfrentan cargos tras denuncia de delitos sexuales contra menores en Patillas",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/tres-personas-enfrentan-cargos-tras-denuncia-de-delitos-sexuales-contra-menores-en-patillas/",
+        "publishedAt": "2026-12-24T05:25:00.000Z",
+        "rawSummary": "La fiscal Gabriela Torres Rivera, radicó ayer cargos criminales contra Víctor Manuel Díaz Velázquez, de 28 años, por agresión sexual, incesto, corrupción de menores y tres cargos por maltrato de menor ...",
+        "publisherLabel": "Primera Hora"
+      },
+      "queuedAt": "2026-12-24T15:17:07.176Z",
       "localScore": 2
     },
     {
@@ -230,7 +270,7 @@
         "rawSummary": "El informe policíaco indica que, según la investigación preliminar, “el señor Roberto Feliciano Rolón, de 57 años de edad, residente del municipio de Bayamón, conducía una motora marca Harley-Davidson ...",
         "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-24T13:33:18.093Z",
+      "queuedAt": "2026-12-24T15:17:07.372Z",
       "localScore": 2
     },
     {
@@ -246,40 +286,41 @@
         "rawSummary": "Un motociclista murió en un accidente de tránsito reportado esta madrugada en el expreso Martínez Nadal (PR-20), en Guaynabo, informó la Policía de Puerto Rico. Una llamada telefónica alertó a las ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T13:33:18.476Z",
+      "queuedAt": "2026-12-24T15:18:20.683Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Debate",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Muere en la cárcel con 81 años el exjefe de la mafia 'Ndrangheta italiana, Giuseppe Piromalli",
-        "link": "https://www.eldebate.com/internacional/20261224/muere-carcel-81-anos-exjefe-mafia-ndrangheta-italiana-giuseppe-piromalli_495066.html",
-        "publishedAt": "2026-12-24T02:20:00.000Z",
-        "rawSummary": "Gravemente enfermo desde hacía tiempo, según informan este jueves los medios locales, el mafioso ha muerto en la unidad médica de la cárcel ...",
-        "publisherLabel": "El Debate"
+        "defaultZone": "Quito",
+        "title": "El Niño deja 89 muertos y más de 357 000 afectados en Ecuador",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/el-nino-deja-89-muertos-y-mas-357-000-afectados-ecuador/",
+        "publishedAt": "2026-12-24T14:09:46.000Z",
+        "rawSummary": "Las inundaciones y los deslizamientos también afectan carreteras, puentes, establecimientos educativos y centros de salud en varias provincias.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T13:33:18.880Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T15:16:55.786Z",
+      "localScore": 0
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "EMOL",
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Carabinera resulta apuñalada en procedimiento por VIF en Antofagasta: Otro funcionario disparó al atacante",
-        "link": "https://www.emol.com/noticias/Nacional/2026/12/24/1220885/vif-apunalada-carabinero-antofagasta.html",
-        "publishedAt": "2026-12-24T00:40:00.000Z",
-        "rawSummary": "Según los antecedentes entregados por Carabineros, el procedimiento se desarrolló en la intersección de las calles Héroes de la Concepción y Julio Montt Salamanca. Al llegar al lugar, los funcionarios ...",
-        "publisherLabel": "EMOL"
+        "defaultZone": "Ecuador",
+        "title": "IESS: sindicatos y oposición anuncian demandas contra la ley que incluye los décimos",
+        "link": "https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html",
+        "publishedAt": "2026-12-24T14:00:12.000Z",
+        "rawSummary": "Organizaciones sindicales y legisladores buscarán que la Corte Constitucional suspenda las reformas que establecen aportes al IESS sobre los décimos",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29d9c5d663f.png"
       },
-      "queuedAt": "2026-12-24T13:37:12.499Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T15:16:57.590Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -295,39 +336,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/2MwnbBUrms4Okszzia1duE-6C84=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ACB4H4ZYAJEJ3NLB34AZNZYUZQ.jpg"
       },
-      "queuedAt": "2026-12-24T13:34:26.978Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "cronica-loja",
-        "sourceName": "Diario Crónica (Región Sur)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "17 plazas en la Corte Nacional de Justicia, el concurso que convoca al talento jurídico lojano",
-        "link": "https://cronica.com.ec/2026/12/24/17-plazas-en-la-corte-nacional-de-justicia-el-concurso-que-convoca-al-talento-juridico-lojano/",
-        "publishedAt": "2026-12-24T12:26:07.000Z",
-        "rawSummary": "La provincia de Loja tiene una nueva oportunidad para proyectar el talento de sus profesionales del Derecho en el ámbito nacional. El Consejo de la Judicatura convocó a los abogados del país a participar en el concurso para cubrir 17 vacantes de jueces de la Corte Nacional de Justicia, un proceso que busca completar la integración de sus salas y fortalecer la administración de justicia. …",
-        "publisherLabel": "Diario Crónica (Región Sur)"
-      },
-      "queuedAt": "2026-12-24T13:37:10.986Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Daniel Noboa cancela viaje a Mar-a-Lago para atender emergencias por El Niño",
-        "link": "https://www.elcomercio.com/actualidad/daniel-noboa-cancela-viaje-mar-a-lago-atender-emergencias-el-nino-2026/",
-        "publishedAt": "2026-12-24T02:53:05.000Z",
-        "rawSummary": "Revise por qué Daniel Noboa suspendió su asistencia a Estados Unidos, qué rol asumirá Roberto Kury y qué cambia en la agenda.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-24T13:37:34.284Z",
+      "queuedAt": "2026-12-24T15:18:19.977Z",
       "localScore": 0
     }
   ]

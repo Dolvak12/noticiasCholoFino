@@ -2418,5 +2418,15 @@
     "key": "cuenca-bank:cuenca-20261217_153037",
     "usedAt": "2026-12-24T13:08:44.895Z",
     "dhash": "4363636363735246"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261223-WA0125.jpg-1024x683.jpeg",
+    "usedAt": "2026-12-24T15:15:17.987Z",
+    "dhash": "3434303235a43834"
+  },
+  {
+    "key": "https://www.azuay.gob.ec/wp-content/uploads/2026/12/IMG-20261223-WA0148.jpg.jpeg",
+    "usedAt": "2026-12-24T15:15:17.987Z",
+    "dhash": "2c14111067334d35"
   }
 ]
