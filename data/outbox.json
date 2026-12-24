@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f/",
-    "mode": "photo",
-    "title": "Aumentan las reservas de pasajes hacia Cuenca para los feriados de Navidad y Fin de Año",
-    "caption": "🚍 Aumentan las reservas de pasajes desde Guayaquil hacia Cuenca para los feriados de Navidad y Fin de Año.\n\n📊 Cooperativas de transporte proyectan un incremento de hasta el 50 % en la demanda de pasajeros frente a un asueto regular.\n\n💵 El costo del pasaje se mantiene en 15 dólares y se prevé la incorporación de unidades adicionales para cubrir las rutas.\n\n¿Viajarás a Cuenca o visitarás a tu familia en este cierre de año?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "transporte",
-      "feriado",
-      "navidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Universo",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-story.jpg",
-    "storyImageUrl": "https://cholofino.com/images/news/2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f-story.jpg",
-    "id": "2026-12-20-aumentan-las-reservas-de-pasajes-hacia-cuenca-para-los-feriados-de-navidad-y-f",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-20T11:27:18.505Z",
-    "updatedAt": "2026-12-20T12:21:59.224Z",
-    "dispatchedAt": "2026-12-20T12:18:53.349Z",
-    "postId": "1540779625777323_122114812317564475",
-    "commentId": "122114812317564475_29448404748162001",
-    "storyId": "1783267410066340"
-  },
-  {
     "slug": "2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-grace-youth-orchestra-consolida-la-integracion-de-menores-migrantes-en-cuenca/",
     "mode": "video",
@@ -1759,5 +1728,34 @@
     "attempts": 0,
     "createdAt": "2026-12-24T11:22:28.010Z",
     "updatedAt": "2026-12-24T11:22:28.010Z"
+  },
+  {
+    "slug": "2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027/",
+    "mode": "video",
+    "title": "Deportivo Cuenca busca una vía alterna para inscribirse en LigaPro para 2027",
+    "caption": "⚽ 🚨 Deportivo Cuenca busca una alternativa urgente para asegurar su inscripción en la LigaPro para la temporada 2027 tras el rechazo a la figura planteada por GFI. 🚔 💰 El presidente Eduardo Álvarez confirmó que el club descartó el mecanismo del grupo inversor y trabaja en un nuevo camino institucional que exigirá grandes sacrificios. ¿Cómo afectará este cambio al futuro financiero del equipo colorado?",
+    "tags": [
+      "deportivo cuenca",
+      "futbol",
+      "eduardo alvarez",
+      "cuenca",
+      "azuay"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027-story.jpg",
+    "id": "2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-24T12:28:43.291Z",
+    "updatedAt": "2026-12-24T12:28:43.291Z"
   }
 ]
