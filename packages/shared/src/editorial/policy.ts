@@ -14,10 +14,10 @@ export const OTHER_CITY_HYPERLOCAL_REGEX =
   /\b(en quito|a quito|desde quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|amt quito|epmmop|emaseo|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|desde guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|atm guayaquil|segura ep|interagua|suburbio de guayaquil|puerto principal|guayaquilen[oa]s?|quiten[oa]s?|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas|prefectura de pichincha|municipio de pichincha|hospitales de pichincha|en loja|municipio de loja|prefectura de loja|pasaje urbano en loja|universitario de peru|aucas oficializa)\b/i;
 
 export const FOREIGN_CUENCA_SPAIN_REGEX =
-  /\b(guardia civil|castilla[- ]la mancha|junta de comunidades|ayuntamiento de cuenca|diputacion de cuenca|serrania de cuenca|comunidad autonoma|gobierno de espana|audiencia provincial|policia nacional de espana|renfe|ave madrid|el provencio|tarancon|las pedroneras|mota del cuervo|quintanar del rey|san clemente|horcajo de santiago|villanueva de la jara|albacete|toledo|ciudad real|comunidad de madrid|partido popular|(?:ex)?concejala?\s+del\s+pp|\bpsoe\b|\bvox\b|cortes de castilla|subdelegacion del gobierno)\b/i;
+  /\b(guardia civil|castilla[- ]la mancha|junta de comunidades|ayuntamiento de cuenca|diputacion de cuenca|serrania de cuenca|comunidad autonoma|gobierno de espana|audiencia provincial|policia nacional de espana|renfe|ave madrid|el provencio|tarancon|las pedroneras|mota del cuervo|quintanar del rey|san clemente|horcajo de santiago|villanueva de la jara|albacete|toledo|ciudad real|comunidad de madrid|partido popular|(?:ex)?concejala?\s+del\s+pp|\bpsoe\b|\bvox\b|cortes de castilla|subdelegacion del gobierno|minglanilla|motilla del palancar|casasimarro|sisante|villalpardo|landete|honrubia|villares del saz|campillo de altobuey|carboneras de guadazaon|villamayor de santiago|saelices|ucles|beteta|tragacete|valverde de jucar|barajas de melo|casas de fernando alonso|fuentenava|chillaron de cuenca|hoz del huecar|hoces del jucar|rio jucar|casas colgadas|castellano-?manchega?s?|clm|operacion salida|n-?iii|n-3)\b/i;
 
 export const FOREIGN_SPAIN_NEWS_HOST_RE =
-  /(?:^|\.)(?:abc\.es|vocesdecuenca\.com|lasnoticiasdecuenca\.es|encastillalamancha\.es|eldiadigital\.es|europapress\.es|elpais\.com|elmundo\.es|20minutos\.es|clm24\.es|cuencanews\.es)$/i;
+  /(?:^|\.)(?:abc\.es|vocesdecuenca\.com|lasnoticiasdecuenca\.es|lanzadigital\.com|eldigitalcastillalamancha\.es|encastillalamancha\.es|eldiadigital\.es|europapress\.es|elpais\.com|elmundo\.es|20minutos\.es|clm24\.es|cuencanews\.es)$/i;
 
 const ECUADOR_STRONG_ANCHOR_REGEX =
   /\b(ecuador|azuay|austro|tomebamba|yanuncay|etapa\s+ep|emov|guardia ciudadana|centrosur|ecu\s*911|policia nacional del ecuador)\b/i;
@@ -78,7 +78,8 @@ export function isForeignCuencaSpainStory(title: string, summary = '', link = ''
   if (link) {
     try {
       const host = new URL(link).hostname.toLowerCase();
-      if (FOREIGN_SPAIN_NEWS_HOST_RE.test(host)) {
+      // Un medio .es que habla de "Cuenca" sin nombrar Ecuador habla de la Cuenca de España.
+      if (FOREIGN_SPAIN_NEWS_HOST_RE.test(host) || host.endsWith('.es') || /\/es-es\//.test(link)) {
         return true;
       }
     } catch {
