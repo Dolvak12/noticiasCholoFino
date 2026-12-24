@@ -80,6 +80,8 @@ function singularizeSpanishToken(token: string): string {
   if (/^asesin\w*/.test(token)) return 'asesin';
   if (/^entrad\w*/.test(token)) return 'entrad';
   if (/^bolet\w*/.test(token)) return 'bolet';
+  if (/^inscri[bp]\w*/.test(token)) return 'inscrib';
+  if (/^alternat\w*|^altern[oa]s?$/.test(token)) return 'alterna';
   if (token.length >= 5 && token.endsWith('s') && !token.endsWith('ss')) {
     return token.slice(0, -1);
   }
@@ -277,6 +279,7 @@ export class StateStore {
           slug,
           normalizedTitle,
           publishedAt,
+          ...(typeof fm.summary === 'string' && fm.summary.trim() ? { summary: fm.summary.trim() } : {}),
           ...(typeof fm.fbPostId === 'string' ? { fbPostId: fm.fbPostId } : {}),
         });
       } catch {
@@ -284,6 +287,54 @@ export class StateStore {
       }
     }
     return recovered;
+  }
+
+  private reconcileMissingFromMarkdown(): void {
+    const newsDir = resolve(this.repoRoot, 'apps/web/src/content/news');
+    if (!existsSync(newsDir)) return;
+    const knownSlugs = new Set(this.entries.map((e) => e.slug));
+    const knownHashes = new Set(this.entries.map((e) => e.urlHash));
+    const knownCanonUrls = new Set(
+      this.entries.filter((e) => e.sourceUrl).map((e) => canonicalizeUrl(e.sourceUrl))
+    );
+    let reconciled = 0;
+    for (const file of readdirSync(newsDir).filter((f) => f.endsWith('.md'))) {
+      const fileSlug = file.replace(/\.md$/, '');
+      if (knownSlugs.has(fileSlug)) continue;
+      try {
+        const raw = readFileSync(resolve(newsDir, file), 'utf-8');
+        const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        if (!m?.[1]) continue;
+        const fm = YAML.parse(m[1]) as Record<string, unknown>;
+        const slug = String(fm.slug || fileSlug);
+        if (knownSlugs.has(slug)) continue;
+        const sourceUrl = String(fm.sourceUrl || '').trim();
+        if (!sourceUrl) continue;
+        const urlHash = hashUrl(sourceUrl);
+        const canon = canonicalizeUrl(sourceUrl);
+        if (knownHashes.has(urlHash) || knownCanonUrls.has(canon)) continue;
+        this.entries.push({
+          urlHash,
+          sourceUrl,
+          slug,
+          normalizedTitle: String(fm.title || fileSlug),
+          publishedAt: String(fm.publishedAt || ''),
+          ...(typeof fm.summary === 'string' && fm.summary.trim() ? { summary: fm.summary.trim() } : {}),
+          ...(typeof fm.fbPostId === 'string' ? { fbPostId: fm.fbPostId } : {}),
+        });
+        knownSlugs.add(slug);
+        knownHashes.add(urlHash);
+        knownCanonUrls.add(canon);
+        reconciled++;
+      } catch {
+        // Ignorar archivo individual ilegible
+      }
+    }
+    if (reconciled > 0) {
+      console.warn(
+        `[StateStore] Reconciliadas ${reconciled} nota(s) .md presentes en disco que faltaban en published-index.json.`
+      );
+    }
   }
 
   private load(): void {
@@ -295,6 +346,7 @@ export class StateStore {
       const raw = readFileSync(this.indexPath, 'utf-8');
       const parsed = JSON.parse(raw);
       this.entries = Array.isArray(parsed) ? parsed : [];
+      this.reconcileMissingFromMarkdown();
     } catch (err) {
       console.warn(
         `[StateStore] published-index.json corrupto (${(err as Error).message}); reconstruyendo desde notas .md...`
@@ -430,6 +482,26 @@ export class StateStore {
   }
 
   recordPublished(entry: PublishedIndexEntry): void {
+    if (!entry.isUpdate) {
+      const canon = entry.sourceUrl ? canonicalizeUrl(entry.sourceUrl) : '';
+      const existingIdx = this.entries.findIndex(
+        (e) =>
+          !e.isUpdate &&
+          (e.urlHash === entry.urlHash ||
+            (e.slug === entry.slug && canon && e.sourceUrl && canonicalizeUrl(e.sourceUrl) === canon))
+      );
+      if (existingIdx >= 0) {
+        const prev = this.entries[existingIdx];
+        this.entries[existingIdx] = {
+          ...prev,
+          ...entry,
+          firstPublishedAt: prev.firstPublishedAt || entry.firstPublishedAt,
+          fbPostId: entry.fbPostId ?? prev.fbPostId,
+          summary: entry.summary ?? prev.summary,
+        };
+        return;
+      }
+    }
     this.entries.push(entry);
     // Mantener últimos 1000 registros en el índice activo
     if (this.entries.length > 1000) {

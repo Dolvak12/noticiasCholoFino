@@ -4,7 +4,12 @@ import {
   fetchWithRetry,
 } from '../utils/retryPolicy.js';
 import { createTraceId } from '../utils/structuredLogger.js';
-import { canonicalizeUrl, computeEventSimilarity } from '../store/stateStore.js';
+import {
+  canonicalizeUrl,
+  computeEventSimilarity,
+  extractFactTokens,
+  hasConflictingLocationAnchor,
+} from '../store/stateStore.js';
 import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
 
 /**
@@ -604,19 +609,32 @@ export interface LiveFacebookPostSummary {
   message?: string;
 }
 
+function stripSocialBoilerplate(text?: string): string {
+  return String(text || '')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/#[A-Za-z0-9_ÁÉÍÓÚÜÑáéíóúüñ]+/g, ' ')
+    .replace(/📌\s*Fuente:[^\n]*/gi, ' ')
+    .replace(/🔗\s*Lee esta y más noticias[^\n]*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
- * Pure check matching a candidate article URL or headline against live recent Facebook Page posts
- * within `windowHours` (default 36h) to prevent L1/L2 double-posts or same-event spam.
+ * Pure check matching a candidate article URL, headline, or caption fact tokens against live
+ * recent Facebook Page posts within `windowHours` (default 36h) to prevent L1/L2 double-posts or same-event spam.
  */
 export function isDuplicateAgainstLiveFacebookPosts(
   articleUrl: string,
   title: string,
   recentPosts: LiveFacebookPostSummary[],
   nowMs = Date.now(),
-  windowHours = 36
+  windowHours = 36,
+  caption?: string
 ): { duplicate: boolean; matchedPostId?: string; reason?: string } {
   const candUrl = articleUrl ? canonicalizeUrl(articleUrl) : '';
   const candTitle = String(title || '').trim();
+  const cleanCaption = stripSocialBoilerplate(caption);
+  const candFacts = candTitle || cleanCaption ? extractFactTokens(candTitle, cleanCaption) : new Set<string>();
   const windowMs = Math.max(1, windowHours) * 3600_000;
 
   for (const post of recentPosts) {
@@ -642,6 +660,19 @@ export function isDuplicateAgainstLiveFacebookPosts(
         return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-event' };
       }
     }
+
+    const cleanPostMsg = stripSocialBoilerplate(post.message);
+    if (candFacts.size > 0 && cleanPostMsg && !hasConflictingLocationAnchor(candTitle, cleanPostMsg)) {
+      const postFacts = extractFactTokens('', cleanPostMsg);
+      const minFacts = Math.min(candFacts.size, postFacts.size);
+      if (minFacts > 0) {
+        let shared = 0;
+        for (const tok of candFacts) if (postFacts.has(tok)) shared++;
+        if ((shared >= 5 && shared / minFacts >= 0.45) || (shared >= 7 && shared / minFacts >= 0.28)) {
+          return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-event' };
+        }
+      }
+    }
   }
   return { duplicate: false };
 }
@@ -653,7 +684,8 @@ export function isDuplicateAgainstLiveFacebookPosts(
 export async function findDuplicateInRecentFacebookPosts(
   articleUrl: string,
   title: string,
-  lookbackLimit = 10
+  lookbackLimit = 10,
+  caption?: string
 ): Promise<{ duplicate: boolean; matchedPostId?: string; reason?: string }> {
   const pageId = process.env.FB_PAGE_ID?.trim();
   const pageToken = process.env.FB_PAGE_TOKEN?.trim();
@@ -670,7 +702,7 @@ export async function findDuplicateInRecentFacebookPosts(
     );
     if (!res.ok) return { duplicate: false };
     const json = (await res.json()) as { data?: LiveFacebookPostSummary[] };
-    return isDuplicateAgainstLiveFacebookPosts(articleUrl, title, json.data || []);
+    return isDuplicateAgainstLiveFacebookPosts(articleUrl, title, json.data || [], Date.now(), 36, caption);
   } catch {
     return { duplicate: false };
   }
