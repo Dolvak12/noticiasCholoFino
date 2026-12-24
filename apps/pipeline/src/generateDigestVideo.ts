@@ -12,6 +12,7 @@ import { armarYRevisar, titularHablado, type PlanoDibujado } from './media/reelD
 import { datoUtil, ordenarPorPeso, paraVoz, planosDeNota, type NotaResumen } from './media/resumenDiario.js';
 import {
   esNotaDolorosa,
+  invitacionDenuncias,
   loadFonts,
   loadWordTimingsJson,
   probeAudioDuration,
@@ -108,14 +109,17 @@ function truncateHeadline(text: string, maxChars: number): string {
   return sliced || clean.slice(0, maxChars).trim();
 }
 
-/** Un bloque por nota (titular y dato útil) y el cierre. */
+/**
+ * Un bloque por nota. Solo la primera, la más fuerte, lleva su dato útil; los demás datos van en el texto de Facebook.
+ * Los resúmenes de más de 30 segundos se veían unos dos segundos (diciembre de 2026).
+ */
 export function buildExpressDigestScript(top3: readonly NotaResumen[]): Array<{ titular: string; dato: string }> {
-  return top3.slice(0, 3).map((n) => ({ titular: `${paraVoz(titularHablado(n.title))}.`, dato: datoUtil(n) ? `${paraVoz(datoUtil(n))}.` : '' }));
+  return top3.slice(0, 3).map((n, i) => ({ titular: `${paraVoz(titularHablado(n.title))}.`, dato: i === 0 && datoUtil(n) ? `${paraVoz(datoUtil(n))}.` : '' }));
 }
 
 export function buildDigestOutro(top3: readonly NotaResumen[]): { voz: string; pregunta: string } {
   // Con muertes de por medio no se pregunta a la gente cuál le afecta más.
-  const pregunta = top3.some((n) => esNotaDolorosa(n.title)) ? '' : '¿Cuál te afecta más hoy?';
+  const pregunta = top3.some((n) => esNotaDolorosa(n.title)) ? '' : '¿Cuál te afecta más: 1, 2 o 3?';
   return { voz: `${pregunta} Lee todo en cholofino.com.`.trim(), pregunta };
 }
 
@@ -330,16 +334,17 @@ async function main() {
     return Number((dur + PAUSA).toFixed(3));
   };
 
-  // Abre con el nombre del programa sobre la Catedral y el cronómetro.
+  // Abre con la noticia más fuerte. El nombre del programa está siempre arriba, y la fecha acompaña al primer titular.
   const fecha = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  const planos: PlanoDibujado[] = [
-    { escena: 'portada', texto: NOMBRE_PROGRAMA, etiqueta: fecha.toUpperCase(), durationSec: await decir(`${NOMBRE_PROGRAMA}.`) },
-  ];
+  const planos: PlanoDibujado[] = [];
   for (let i = 0; i < top3.length; i++) {
     const duracionTitular = await decir(guion[i]!.titular);
     const duracionDato = await decir(guion[i]!.dato);
-    planos.push(...planosDeNota({ nota: top3[i]!, numero: i + 1, total: top3.length, duracionTitular, duracionDato }));
+    planos.push(...planosDeNota({ nota: top3[i]!, numero: i + 1, total: top3.length, duracionTitular, duracionDato, ...(i === 0 ? { etiqueta: `1 DE ${top3.length} · ${fecha.toUpperCase()}` } : {}) }));
   }
+  // Denuncias sale en todos los videos.
+  const invitacion = invitacionDenuncias(top3.map((n) => n.title).join('. '), '');
+  planos.push({ escena: 'reportar', texto: 'cholofino.com/denuncias', etiqueta: invitacion.etiqueta, durationSec: await decir(invitacion.voz) });
   const outroStartSec = reloj;
   const outroDur = Number(((await decir(cierre.voz)) + 0.3).toFixed(3));
   const totalDuration = Number((outroStartSec + outroDur).toFixed(2));

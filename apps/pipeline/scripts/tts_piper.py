@@ -10,7 +10,9 @@ try:
 except ImportError:
     from piper import PiperVoice, SynthesisConfig  # type: ignore
 
-DEFAULT_VOICE_NAME = "es_MX-ald-medium"
+# La voz de siempre queda solo por si la nueva no carga (decisión del dueño, 24 de diciembre de 2026).
+DEFAULT_VOICE_NAME = "es_MX-claude-high"
+RESPALDO_VOICE_NAME = "es_MX-ald-medium"
 DEFAULT_LENGTH_SCALE = 0.86
 
 
@@ -31,22 +33,33 @@ def ensure_model(model_path: Path, voice_name: str = DEFAULT_VOICE_NAME) -> Path
             voice_name,
         ],
         check=True,
+        timeout=240,
     )
     if not model_path.exists():
         raise FileNotFoundError(f"No se pudo descargar el modelo Piper en {model_path}")
     return model_path
 
 
+def cargar_voz(candidatas: list[Path]):
+    """La primera voz que cargue. Sin red o con una descarga a medias, pasa a la siguiente."""
+    error: Exception | None = None
+    for ruta in candidatas:
+        try:
+            lista = ensure_model(ruta, ruta.stem)
+            return PiperVoice.load(str(lista)), lista
+        except Exception as e:  # noqa: BLE001
+            error = e
+            print(f"Voz {ruta.stem} no disponible: {e}", file=sys.stderr)
+            # Un archivo cortado se quita para bajarlo bien la próxima vez.
+            if len(candidatas) > 1 and ruta.stem == DEFAULT_VOICE_NAME:
+                ruta.unlink(missing_ok=True)
+    raise RuntimeError("Ninguna voz de Piper se pudo cargar") from error
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="TTS neuronal 100% offline con Piper TTS (MIT).")
     parser.add_argument("--text-file", required=True, help="Archivo UTF-8 con el texto a locutar")
-    parser.add_argument(
-        "--model",
-        default=str(
-            Path(__file__).resolve().parents[1] / "assets" / "piper" / f"{DEFAULT_VOICE_NAME}.onnx"
-        ),
-        help="Ruta al archivo .onnx del modelo Piper",
-    )
+    parser.add_argument("--model", help="Ruta al archivo .onnx del modelo Piper; sin ella usa la voz de la casa")
     parser.add_argument(
         "--length-scale",
         type=float,
@@ -64,7 +77,12 @@ def main() -> None:
     if not raw_text:
         raise ValueError("El texto para Piper TTS está vacío")
 
-    model_path = ensure_model(Path(args.model))
+    voces = Path(__file__).resolve().parents[1] / "assets" / "piper"
+    if args.model:
+        candidatas = [Path(args.model)]
+    else:
+        candidatas = [voces / f"{n}.onnx" for n in (DEFAULT_VOICE_NAME, RESPALDO_VOICE_NAME)]
+    voice, model_path = cargar_voz(candidatas)
     out_wav = Path(args.out_wav)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
 
@@ -75,14 +93,13 @@ def main() -> None:
         noise_w_scale=0.80,
     )
 
-    voice = PiperVoice.load(str(model_path))
     with wave.open(str(out_wav), "wb") as wav_file:
         voice.synthesize_wav(raw_text, wav_file, syn_config=syn_cfg)
 
     if not out_wav.exists() or os.path.getsize(out_wav) < 1000:
         raise RuntimeError("Piper TTS generó un archivo WAV vacío o inválido")
 
-    print(f"OK Piper WAV ({os.path.getsize(out_wav)} bytes, scale={clamped_scale}): {out_wav}")
+    print(f"OK Piper WAV voz={model_path.stem} ({os.path.getsize(out_wav)} bytes, scale={clamped_scale}): {out_wav}")
 
 
 if __name__ == "__main__":

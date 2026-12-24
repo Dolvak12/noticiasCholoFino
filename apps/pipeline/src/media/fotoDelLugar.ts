@@ -22,6 +22,12 @@ const BANCO: ReadonlyArray<{ re: RegExp; archivo: string; credito: string; etiqu
   { re: /\b(rio )?tomebamba\b/, archivo: 'puente-roto-cuenca.jpg', credito: 'Foto de archivo: obvio171 · CC BY-SA 2.0' },
 ];
 
+/** Vistas de la ciudad, también revisadas a ojo, para notas de Cuenca que no nombran un lugar. No dicen que el hecho fue ahí. */
+const CIUDAD: ReadonlyArray<{ archivo: string; credito: string; lugar: string }> = [
+  { archivo: 'panoramica-cuenca-turi.jpg', credito: 'Foto de archivo: Mihai · CC BY 2.0', lugar: 'Cuenca, desde Turi' },
+  { archivo: 'parque-calderon-cuenca.jpg', credito: 'Foto de archivo: Martín Vasco · CC BY-SA 4.0', lugar: 'Cuenca, Catedral Nueva' },
+];
+
 const TIPO = 'puente|parque|plaza|plazoleta|mercado|museo|iglesia|bas[ií]lica|santuario|monasterio|estadio|coliseo|mirador|laguna|terminal|aeropuerto|hospital|teatro|universidad|r[ií]o|barranco';
 const NOMBRE = "[A-ZÁÉÍÓÚÑ][a-záéíóúñü']+";
 const LUGAR_NOMBRADO = new RegExp(`(?<![\\p{L}])((?:${TIPO})|(?:${TIPO.replace(/(^|\|)(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase())}))((?:\\s+(?:de\\s+la|de\\s+los|de\\s+las|del|de|la|el|los|las)){0,1}\\s+(?:${NOMBRE}|\\d{1,2}(?=\\s+de\\s+${NOMBRE}))(?:\\s+(?:(?:de\\s+la|de\\s+los|del|de|y)\\s+)?${NOMBRE}){0,3})`, 'u');
@@ -101,6 +107,8 @@ export async function elegirFotoDelLugar(input: {
   locationLabel?: string;
   lugarPreciso: boolean;
   suceso: boolean;
+  /** Zona de la nota. Con "Cuenca", si no hay lugar ni mapa, sale una vista de la ciudad. */
+  zona?: string;
   mapa?: { path: string; credito: string };
   webPublicDir: string;
   workDir: string;
@@ -128,6 +136,12 @@ export async function elegirFotoDelLugar(input: {
       .jpeg({ quality: 92 })
       .toFile(path);
     return { path, credito: input.mapa.credito, etiqueta: 'UBICACIÓN APROXIMADA' };
+  }
+  if (!input.suceso && /^cuenca$/i.test((input.zona ?? '').trim())) {
+    const letras = [...input.title].reduce((a, c) => a + c.charCodeAt(0), 0);
+    const vista = CIUDAD[letras % CIUDAD.length]!;
+    const path = resolve(input.webPublicDir, 'images/cuenca-bank', vista.archivo);
+    if (existsSync(path)) return { path, credito: vista.credito, lugar: vista.lugar, etiqueta: 'FOTO DE ARCHIVO' };
   }
   return undefined;
 }

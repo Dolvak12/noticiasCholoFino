@@ -42,7 +42,7 @@ COPY . .
 
 # Pre-descargar modelo de voz neuronal es_MX-ald-medium dentro de la imagen
 RUN mkdir -p apps/pipeline/assets/piper \
-  && python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
+  && python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-claude-high es_MX-ald-medium
 
 RUN chmod +x scripts/worker-loop.sh scripts/yt-watch-loop.sh
 

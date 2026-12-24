@@ -144,5 +144,10 @@ it('en un suceso no hay foto del lugar: solo el mapa, y si no es preciso, nada',
   assert.equal((await elegirFotoDelLugar({ ...base, mapa, lugarPreciso: true }))?.etiqueta, 'UBICACIÓN APROXIMADA');
   assert.equal(await elegirFotoDelLugar({ ...base, mapa, lugarPreciso: false }), undefined);
   assert.equal(await elegirFotoDelLugar({ ...base, lugarPreciso: true }), undefined);
+  // Una vista de la ciudad solo cuando no es un suceso y la nota es de Cuenca.
+  assert.equal(await elegirFotoDelLugar({ ...base, lugarPreciso: false, zona: 'Cuenca' }), undefined);
+  const cobro = { ...base, title: 'EMAC aclara cobro doble', suceso: false, lugarPreciso: false };
+  assert.equal((await elegirFotoDelLugar({ ...cobro, zona: 'Cuenca' }))?.etiqueta, 'FOTO DE ARCHIVO');
+  assert.equal(await elegirFotoDelLugar({ ...cobro, zona: 'Azuay' }), undefined);
   rmSync(workDir, { recursive: true, force: true });
 });

@@ -233,6 +233,9 @@ export function isAustroViolenceBreakingStory(
 const INSTITUTIONAL_FLUFF_RE =
   /\b(taller(?:es)?|capacitacion(?:es)?|feria artesanal|fomentar el turismo|receso judicial|receso administrativo|firma de convenio|suscribe convenio|mesa tecnica|jornada de socializacion|sesion solemne|rinde homenaje|entrega de certificados|reconocimiento institucional|campana (?:de sensibilizacion|navidena|solidari[oa]|regalazuay)|fortalece lazos)\b/i;
 
+const BOLSILLO_RE =
+  /\b(planillas?|cobros?|tarifas?|tasas?|multas?|facturas?|pasajes?|impuestos?|predios?|predial|estafas?|billetes falsos|alza de precios?|suben? (?:el|los) precios?)\b/i;
+
 function foldPriorityText(cluster: NewsCluster): string {
   return deobfuscateSocialCrimeText(`${cluster.primary.title} ${cluster.primary.rawSummary.slice(0, 320)}`);
 }
@@ -260,6 +263,8 @@ export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now
   const isYoutubeCluster =
     isYoutubeUrl(cluster.primary.link) || String(cluster.primary.sourceId || '').endsWith('-yt');
   const ytFreshBonus = ageHours <= 6 && isYoutubeCluster ? 3 : 0;
+  // Lo que toca el bolsillo es lo que más se ve completo: el video del cobro doble de EMAC retuvo el 70 %.
+  const bolsilloPts = BOLSILLO_RE.test(normText) ? 3 : 0;
   const fluffPenalty = !hasBreakingImpact && INSTITUTIONAL_FLUFF_RE.test(normText) ? -5 : 0;
   const overnightDumpPenalty =
     !hasBreakingImpact &&
@@ -271,7 +276,7 @@ export function computeClusterPriorityScore(cluster: NewsCluster, now = Date.now
 
   return Math.max(
     0,
-    recencyPts + localPts + urgencyPts + consensusPts + ytFreshBonus + fluffPenalty + overnightDumpPenalty
+    recencyPts + localPts + urgencyPts + consensusPts + ytFreshBonus + bolsilloPts + fluffPenalty + overnightDumpPenalty
   );
 }
 

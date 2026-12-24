@@ -108,7 +108,7 @@ test('PR #117 · Digest Express ~30s reduce duración verbal, personaliza titula
   const cierre = buildDigestOutro(top3);
   const totalWords = [...segments.flatMap((x) => [x.titular, x.dato]), cierre.voz].join(' ').split(/\s+/).filter(Boolean).length;
   assert.ok(totalWords <= 90, `El guion express debe tener <=90 palabras (actual=${totalWords})`);
-  assert.match(cierre.voz, /¿Cuál te afecta más hoy\?/);
+  assert.match(cierre.voz, /¿Cuál te afecta más: 1, 2 o 3\?/);
 
   const headline = buildExpressDigestHeadline(top3);
   assert.equal(/Las 3 noticias clave/i.test(headline), false);
@@ -120,11 +120,12 @@ test('PR #117 · Digest Express ~30s reduce duración verbal, personaliza titula
   assert.ok(desc.includes('cholofino.com/denuncias'));
 });
 
-test('PR #117 · paraphraser.ts exige guion ágil de 34-44 palabras y pregunta breve antes del cierre', () => {
+test('PR #117 · paraphraser.ts exige guion ágil de 30-40 palabras que abre con la pregunta de quien mira', () => {
   const src = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/ai/paraphraser.ts'), 'utf-8');
-  assert.ok(src.includes('34 a 44 palabras en notas diarias'));
+  assert.ok(src.includes('30 a 40 palabras en notas diarias'));
   assert.ok(src.includes('Consumidores cuestionan...'));
-  assert.ok(src.includes('incluye justo antes del cierre una pregunta breve natural para Cuenca'));
+  assert.ok(src.includes('Si hay muertes, violencia sexual o menores de edad, NO preguntes'));
+  assert.ok(src.includes('Abre con la pregunta exacta que se haría quien lo ve'));
 });
 
 test('PR #117 · resolveContextualDenunciaPrompt mapea las 5 categorías específicas de Cuenca y fallback válido', () => {

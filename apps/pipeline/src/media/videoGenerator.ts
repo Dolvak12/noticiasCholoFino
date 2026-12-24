@@ -160,6 +160,14 @@ export const INVITACION_DENUNCIAS = '¿Pasa algo así en tu barrio? Repórtalo e
 
 export const CIERRE_CORTO = 'Más noticias en cholofino.com.';
 
+/** Denuncias sale en todos los videos, por decisión del dueño (24 de diciembre de 2026). Cambia el tono, no la mención. */
+export function invitacionDenuncias(texto: string, zona: string): { clave: string; voz: string; etiqueta: string } {
+  if (invitaADenunciar(texto, zona)) return { clave: 'denuncias', voz: INVITACION_DENUNCIAS, etiqueta: '¿PASA ALGO ASÍ EN TU BARRIO? REPÓRTALO EN' };
+  // Con una muerte de por medio no se le pregunta nada a la gente.
+  if (esNotaDolorosa(texto)) return { clave: 'denuncias-sobria', voz: 'Denuncias ciudadanas en cholofino.com/denuncias.', etiqueta: 'DENUNCIAS CIUDADANAS EN' };
+  return { clave: 'denuncias-general', voz: '¿Algo que denunciar? cholofino.com/denuncias.', etiqueta: '¿ALGO QUE DENUNCIAR?' };
+}
+
 export const CHOLOFINO_OUTRO_VARIANTS = [
   'Más en nuestra página web cholofino.com.',
   'Sigue en nuestra página web cholofino.com.',
@@ -1590,11 +1598,11 @@ export async function synthesizeSpeechClip(
   if (opts?.preferredEngine !== 'edge') {
     try {
       const piperWav = resolve(workDir, `piper-${tag}.wav`);
-      execFileSync(
+      const dijo = execFileSync(
         PYTHON_BIN,
         [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--length-scale', '0.94', '--out-wav', piperWav],
         { stdio: 'pipe', env: process.env }
-      );
+      ).toString();
       if (existsSync(piperWav)) {
         execFileSync(
           'ffmpeg',
@@ -1607,7 +1615,7 @@ export async function synthesizeSpeechClip(
           ],
           { stdio: 'pipe' }
         );
-        if (existsSync(synthTarget)) return finalizeClip('piper-tts-offline');
+        if (existsSync(synthTarget)) return finalizeClip(`piper-tts-offline-${dijo.match(/voz=\S*?-([a-z]+)-/)?.[1] ?? 'es'}`);
       }
     } catch {
       // Fallback a SAPI5 local
@@ -3218,9 +3226,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   const outroVariantIdx = outroHash % CHOLOFINO_OUTRO_VARIANTS.length;
   // Todas las noticias se cuentan con dibujos. La mezcla con tomas de archivo queda disponible con VIDEO_MEZCLAR_TOMAS=true.
   const videoDibujado = resolveVideoEngine() === 'editorial' && process.env.VIDEO_MEZCLAR_TOMAS !== 'true';
-  const conDenuncia = invitaADenunciar(`${input.title} ${input.hook}`, input.zone);
+  const invitacion = invitacionDenuncias(`${input.title} ${input.hook}`, input.zone);
   // Después de la invitación, la marca se dice en pocas palabras para no alargar el video.
-  const outroVariantText = conDenuncia && videoDibujado ? CIERRE_CORTO : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
+  const outroVariantText = videoDibujado ? CIERRE_CORTO : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
   const outroCacheDir = resolve(input.repoRoot, 'apps/pipeline/out/audio-beds');
   if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
 
@@ -3283,6 +3291,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   }
 
   // 2. Generar o reutilizar cierre con exactamente el mismo motor + timbre que el cuerpo
+  // En Piper el nombre guardado lleva la voz: el cierre no puede sonar con otra persona que el cuerpo.
+  const vozFija = usedBaseVoiceLabel.startsWith('piper') ? usedBaseVoiceLabel : '';
   const engineKey = usedBaseVoiceLabel.startsWith('piper')
     ? 'piper'
     : usedBaseVoiceLabel.startsWith('edge')
@@ -3290,7 +3300,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   // El cierre y la invitación dicen siempre lo mismo: se graban una vez por voz y se guardan.
   const grabarFijo = async (texto: string, clave: string): Promise<string> => {
-    const guardado = resolve(outroCacheDir, `fijo-v8-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${clave}.wav`);
+    const guardado = resolve(outroCacheDir, `fijo-v8-${rezeApplied ? 'reze-' : ''}${vozFija || engineKey}-${selectedVoice.voiceId}-${clave}.wav`);
     if (existsSync(guardado)) return guardado;
     if (rezeApplied && rvcConfig) {
       const base = resolve(workDir, `${clave}-raw-base.mp3`);
@@ -3310,9 +3320,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     }
     return guardado;
   };
-  copyFileSync(await grabarFijo(outroNarration, conDenuncia && videoDibujado ? 'cierre-corto' : `cierre${outroVariantIdx}`), outroWorkFile);
+  copyFileSync(await grabarFijo(outroNarration, videoDibujado ? 'cierre-corto' : `cierre${outroVariantIdx}`), outroWorkFile);
   // La invitación solo existe en el video dibujado: es una pantalla más antes de la marca.
-  const invitacionFile = conDenuncia && videoDibujado ? await grabarFijo(INVITACION_DENUNCIAS, 'denuncias') : '';
+  const invitacionFile = videoDibujado ? await grabarFijo(invitacion.voz, invitacion.clave) : '';
 
   const bodyDuration = probeAudioDuration(bodyAudioFile);
   const outroDuration = probeAudioDuration(outroWorkFile);
@@ -3409,6 +3419,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         locationLabel: input.locationLabel,
         lugarPreciso: esLugarPreciso(input.locationLabel),
         suceso: Boolean(input.safeIncidentMode) || esNotaDolorosa(`${input.title} ${input.hook}`),
+        ...(esCasoReservado(textoCompleto) ? {} : { zona: input.zone }),
         ...(input.mapImagePath && !esCasoReservado(textoCompleto)
           ? { mapa: { path: input.mapImagePath, credito: `Mapa: © ${input.mapAttribution || 'Esri, World Imagery · OpenStreetMap'}` } }
           : {}),
@@ -3427,7 +3438,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       ...(foto ? { foto } : {}),
     });
     if (invitacionFile) {
-      planos.push({ escena: 'reportar', texto: 'cholofino.com/denuncias', etiqueta: '¿PASA ALGO ASÍ EN TU BARRIO? REPÓRTALO EN', durationSec: invitacionDuration });
+      planos.push({ escena: 'reportar', texto: 'cholofino.com/denuncias', etiqueta: invitacion.etiqueta, durationSec: invitacionDuration });
     }
     const audioPath = resolve(workDir, 'audio-dibujado.wav');
     mezclarSonido({
@@ -3439,20 +3450,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       workDir,
       sale: audioPath,
     });
-    const pregunta =
-      conDenuncia || esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('?')
-        ? ''
-        : (input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, input.zone)).trim();
     const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
     const qaStatus = await armarYRevisar({
       planos,
       textoCompleto,
       props: {
         hook: input.title,
-        ...(pregunta ? { closingQuestion: devolverTildes(pregunta, textoCompleto) } : {}),
         captions: [
           ...(bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1))),
-          ...(invitacionFile ? buildProportionalWordTimings(INVITACION_DENUNCIAS, invitacionStart, invitacionDuration - 0.35) : []),
+          ...(invitacionFile ? buildProportionalWordTimings(invitacion.voz, invitacionStart, invitacionDuration - 0.35) : []),
           ...buildProportionalWordTimings(outroNarration, outroStart, Math.max(0.8, outroDuration - 0.1)),
         ],
         audioPath,
