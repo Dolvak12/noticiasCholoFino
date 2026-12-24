@@ -5180,5 +5180,24 @@
     "publishedAt": "2026-12-24T16:06:36.000Z",
     "firstPublishedAt": "2026-12-24T18:07:51.317Z",
     "summary": "Fuerzas Armadas inutilizaron equipos de extracción en Sígsig tras un operativo en una zona sin detenidos."
+  },
+  {
+    "urlHash": "3095e26b2fb7c2fa",
+    "sourceUrl": "https://www.extra.ec/noticia/ecuador/miles-ecuatorianos-salieron-calles-cuenca-venerar-nino-viajero-171874.html",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "Miles de ecuatorianos salieron a las calles de Cuenca para venerar al Niño Viajero",
+    "publishedAt": "2026-12-24T18:47:20.911Z",
+    "firstPublishedAt": "2026-12-24T18:50:29.896Z",
+    "summary": "Miles de ecuatorianos salieron a las calles de Cuenca para venerar al Niño Viajero",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "ae32395c6083d638",
+    "sourceUrl": "https://eluniverso.com/politica/ejecutivo/gobierno-ajusta-requisitos-para-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas-y-establece-causales-de-acefalia-nota/",
+    "slug": "2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de",
+    "normalizedTitle": "Gobierno ajusta requisitos para transformar clubes en SAD y define causales de acefalía",
+    "publishedAt": "2026-12-24T17:21:42.000Z",
+    "firstPublishedAt": "2026-12-24T18:55:44.589Z",
+    "summary": "El 23‑dic de 2026 el presidente Daniel Noboa aprobó 32 artículos que modifican el reglamento deportivo, clarificando el cuórum, el registro y las causas de acefalía de entidades deportivas."
   }
 ]

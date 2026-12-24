@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en/",
-    "mode": "photo",
-    "title": "Cuenca prepara por primera vez una reserva propia de ayuda humanitaria para enfrentar el fenómeno de El Niño",
-    "caption": "🚧 El Municipio de Cuenca alista por primera vez una reserva propia de ayuda humanitaria valorada en 60.000 dólares ante la llegada de la época más crítica del fenómeno de El Niño. 🌧️ La medida busca atender a familias en presunto riesgo de aislamiento en parroquias como Molleturo y Chaucha. 📦 Acción Social Municipal recibe donaciones de agua y alimentos en el parque La Libertad. ¿Consideras suficientes las medidas preventivas en las vías rurales?",
-    "tags": [
-      "cuenca",
-      "nino-viajero",
-      "clima",
-      "emergencia",
-      "molleturo"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en-story.jpg",
-    "id": "2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-20T19:19:30.122Z",
-    "updatedAt": "2026-12-21T03:37:20.487Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz/",
     "mode": "photo",
@@ -1767,5 +1739,30 @@
     "postId": "2296764320890811",
     "videoUrl": "https://www.facebook.com/reel/2296764320890811/",
     "commentId": "2296764320890811_1660033755132867"
+  },
+  {
+    "slug": "2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de/",
+    "sourceUrl": "https://eluniverso.com/politica/ejecutivo/gobierno-ajusta-requisitos-para-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas-y-establece-causales-de-acefalia-nota/",
+    "mode": "photo",
+    "title": "Gobierno ajusta requisitos para transformar clubes en SAD y define causales de acefalía",
+    "caption": "El 23‑dic de 2026 el presidente Daniel Noboa aprobó 32 artículos que modifican el reglamento deportivo, clarificando el cuórum, el registro y las causas de acefalía de entidades deportivas.\n\nEl Gobierno de Ecuador modificó este 23 de diciembre de 2026, mediante el Decreto Ejecutivo 572, los requisitos para que los clubes deportivos se transformen en sociedades anónimas deportivas (SAD) y estableció nuevas causales de acefalía. El presidente Daniel Noboa expidió 32 artículos de reforma al Reglamento General de la Ley Orgánica del Deporte, la Educación Física y la Recreación. Con la medida se…",
+    "tags": [
+      "ecuador",
+      "actualidad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de-story.jpg",
+    "id": "2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-24T18:55:44.715Z",
+    "updatedAt": "2026-12-24T18:55:44.715Z"
   }
 ]
