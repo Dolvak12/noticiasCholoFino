@@ -30,7 +30,10 @@ factBox:
     value: IESS
 citizenImpact: Los trabajadores no deben preocuparse por descuentos en el décimo de diciembre de 2026. A partir de 2027, deberán estar atentos a la publicación del reglamento del IESS en el Registro Oficial para conocer cómo se aplicarán los aportes según su modalidad de pago.
 imageCredit: "Foto: Daniel Noboa (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Comercio"
+facebookVideoUrl: https://www.facebook.com/reel/1847260303219771/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos.mp4
+videoPublished: true
+fbPostId: "1847260303219771"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos.mp3
 tags:
   - iess

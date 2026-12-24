@@ -1769,9 +1769,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos-story.jpg",
     "id": "2026-12-24-ley-de-alivio-financiero-el-decimo-de-diciembre-de-2026-no-tendra-descuentos",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-24T23:17:26.299Z",
-    "updatedAt": "2026-12-24T23:17:26.299Z"
+    "updatedAt": "2026-12-24T23:22:42.434Z",
+    "dispatchedAt": "2026-12-24T23:23:07.855Z",
+    "postId": "1847260303219771",
+    "videoUrl": "https://www.facebook.com/reel/1847260303219771/",
+    "commentId": "1847260303219771_2011970543111735"
   }
 ]
