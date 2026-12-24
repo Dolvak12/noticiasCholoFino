@@ -46,6 +46,85 @@ const AZUAY_PARISH_ANCHORS = [
   'chordeleg', 'nabon', 'ona', 'pucara', 'san fernando', 'molleturo', 'chaucha',
 ];
 
+const CUENCA_PARISH_ONLY_ANCHORS = [
+  'sayausi', 'ricaurte', 'banos', 'turi', 'el valle', 'paccha', 'tarqui',
+  'cumbe', 'molleturo', 'chaucha',
+];
+
+const CANAR_SPECIFIC_CANTON_ANCHORS = [
+  'la troncal', 'azogues', 'biblian', 'deleg', 'el tambo', 'suscal',
+];
+
+const CANTON_ANCHORS: Array<{ canonical: string; aliases: string[] }> = [
+  // Azuay
+  { canonical: 'cuenca', aliases: ['cuenca'] },
+  { canonical: 'gualaceo', aliases: ['gualaceo'] },
+  { canonical: 'paute', aliases: ['paute'] },
+  { canonical: 'giron', aliases: ['giron'] },
+  { canonical: 'sigsig', aliases: ['sigsig'] },
+  { canonical: 'santa isabel', aliases: ['santa isabel'] },
+  { canonical: 'chordeleg', aliases: ['chordeleg'] },
+  { canonical: 'nabon', aliases: ['nabon'] },
+  { canonical: 'ona', aliases: ['ona'] },
+  { canonical: 'pucara', aliases: ['pucara'] },
+  { canonical: 'san fernando', aliases: ['san fernando'] },
+  { canonical: 'camilo ponce enriquez', aliases: ['camilo ponce enriquez', 'ponce enriquez'] },
+  { canonical: 'el pan', aliases: ['el pan'] },
+  { canonical: 'guachapala', aliases: ['guachapala'] },
+  { canonical: 'sevilla de oro', aliases: ['sevilla de oro'] },
+  // Cañar (el cantón homónimo "canar" se maneja aparte para no chocar con "La Troncal, Cañar")
+  { canonical: 'la troncal', aliases: ['la troncal'] },
+  { canonical: 'azogues', aliases: ['azogues'] },
+  { canonical: 'biblian', aliases: ['biblian'] },
+  { canonical: 'deleg', aliases: ['deleg'] },
+  { canonical: 'el tambo', aliases: ['el tambo'] },
+  { canonical: 'suscal', aliases: ['suscal'] },
+  // Principales ciudades/cantones de Ecuador
+  { canonical: 'quito', aliases: ['quito'] },
+  { canonical: 'guayaquil', aliases: ['guayaquil'] },
+  { canonical: 'machala', aliases: ['machala'] },
+  { canonical: 'loja', aliases: ['loja'] },
+  { canonical: 'ambato', aliases: ['ambato'] },
+  { canonical: 'riobamba', aliases: ['riobamba'] },
+  { canonical: 'manta', aliases: ['manta'] },
+  { canonical: 'portoviejo', aliases: ['portoviejo'] },
+  { canonical: 'esmeraldas', aliases: ['esmeraldas'] },
+  { canonical: 'santo domingo', aliases: ['santo domingo'] },
+  { canonical: 'ibarra', aliases: ['ibarra'] },
+  { canonical: 'latacunga', aliases: ['latacunga'] },
+  { canonical: 'babahoyo', aliases: ['babahoyo'] },
+  { canonical: 'milagro', aliases: ['milagro'] },
+  { canonical: 'duran', aliases: ['duran'] },
+  { canonical: 'quevedo', aliases: ['quevedo'] },
+  { canonical: 'macas', aliases: ['macas'] },
+  { canonical: 'zamora', aliases: ['zamora'] },
+  { canonical: 'pasaje', aliases: ['pasaje'] },
+  { canonical: 'santa rosa', aliases: ['santa rosa'] },
+  { canonical: 'huaquillas', aliases: ['huaquillas'] },
+  { canonical: 'el guabo', aliases: ['el guabo'] },
+  { canonical: 'zaruma', aliases: ['zaruma'] },
+  { canonical: 'pinas', aliases: ['pinas'] },
+];
+
+/**
+ * Tokens genéricos de crónica roja / sucesos (en forma normalizada como sale de `extractEventTokens`)
+ * que por sí solos no identifican un hecho único ni bastan para marcar dos notas como duplicadas.
+ */
+export const GENERIC_CRIME_FACT_TOKENS = new Set([
+  'deten', 'detenido', 'presunto', 'presunta', 'presuntamente',
+  'robo', 'asalt', 'asalto', 'armado', 'armada', 'mano',
+  'aprehend', 'implicado', 'sospechoso', 'policia', 'delito',
+  'operativo', 'persona', 'ciudadano', 'sujeto',
+]);
+
+export function filterSpecificFactTokens(tokens: Set<string>): Set<string> {
+  const out = new Set<string>();
+  for (const tok of tokens) {
+    if (!GENERIC_CRIME_FACT_TOKENS.has(tok)) out.add(tok);
+  }
+  return out;
+}
+
 const EVENT_WINDOW_MS = 18 * 60 * 60 * 1000;
 const STATIC_EVENT_WINDOW_MS = 48 * 60 * 60 * 1000;
 const ROAD_DISRUPTION_RE =
@@ -126,6 +205,36 @@ function setsOverlap(a: Set<string>, b: Set<string>): boolean {
   return false;
 }
 
+export function extractCantonAnchors(text: string): Set<string> {
+  const rawNorm = stripAccentsLower(text)
+    .replace(/\bcuenca(?:s)?\s+(?:hidrografic[ao]s?|fluvial(?:es)?|del?\s+rio|alta|media|baja)\b/g, ' ');
+  const norm = ` ${rawNorm.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()} `;
+  const out = new Set<string>();
+
+  for (const entry of CANTON_ANCHORS) {
+    if (entry.aliases.some((alias) => norm.includes(` ${alias} `))) {
+      out.add(entry.canonical);
+    }
+  }
+
+  for (const parish of CUENCA_PARISH_ONLY_ANCHORS) {
+    if (norm.includes(` ${parish} `)) {
+      out.add('cuenca');
+      break;
+    }
+  }
+
+  const hasSpecificCanarCanton = CANAR_SPECIFIC_CANTON_ANCHORS.some((c) => out.has(c));
+  if (!hasSpecificCanarCanton) {
+    const withoutProvince = norm.replace(/\bprovincia\s+(?:del?\s+)?canar\b/g, ' ');
+    if (withoutProvince.includes(' canar ')) {
+      out.add('canar');
+    }
+  }
+
+  return out;
+}
+
 export function hasConflictingLocationAnchor(a: string, b: string): boolean {
   const kmA = extractKmAnchors(a);
   const kmB = extractKmAnchors(b);
@@ -136,6 +245,12 @@ export function hasConflictingLocationAnchor(a: string, b: string): boolean {
   const placeA = extractParishAnchors(a);
   const placeB = extractParishAnchors(b);
   if (placeA.size > 0 && placeB.size > 0 && !setsOverlap(placeA, placeB)) {
+    return true;
+  }
+
+  const cantonA = extractCantonAnchors(a);
+  const cantonB = extractCantonAnchors(b);
+  if (cantonA.size > 0 && cantonB.size > 0 && !setsOverlap(cantonA, cantonB)) {
     return true;
   }
 

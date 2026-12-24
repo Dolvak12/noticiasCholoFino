@@ -7,7 +7,9 @@ import { createTraceId } from '../utils/structuredLogger.js';
 import {
   canonicalizeUrl,
   computeEventSimilarity,
+  extractEventTokens,
   extractFactTokens,
+  filterSpecificFactTokens,
   hasConflictingLocationAnchor,
 } from '../store/stateStore.js';
 import { uploadVideoToGitHubRelease } from './videoCloudUpload.js';
@@ -634,7 +636,9 @@ export function isDuplicateAgainstLiveFacebookPosts(
   const candUrl = articleUrl ? canonicalizeUrl(articleUrl) : '';
   const candTitle = String(title || '').trim();
   const cleanCaption = stripSocialBoilerplate(caption);
-  const candFacts = candTitle || cleanCaption ? extractFactTokens(candTitle, cleanCaption) : new Set<string>();
+  const candGeoText = `${candTitle} ${cleanCaption}`.trim();
+  const candFacts = candTitle || cleanCaption ? filterSpecificFactTokens(extractFactTokens(candTitle, cleanCaption)) : new Set<string>();
+  const candSpecificTitleTokens = candTitle ? filterSpecificFactTokens(extractEventTokens(candTitle)) : new Set<string>();
   const windowMs = Math.max(1, windowHours) * 3600_000;
 
   for (const post of recentPosts) {
@@ -649,6 +653,11 @@ export function isDuplicateAgainstLiveFacebookPosts(
       return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-url' };
     }
 
+    const cleanPostMsg = stripSocialBoilerplate(post.message);
+    if (hasConflictingLocationAnchor(candGeoText, cleanPostMsg)) {
+      continue;
+    }
+
     const msgHead = post.message
       .replace(/https?:\/\/[^\s]+/gi, ' ')
       .replace(/#[A-Za-z0-9_]+/g, ' ')
@@ -657,13 +666,17 @@ export function isDuplicateAgainstLiveFacebookPosts(
     if (candTitle && msgHead) {
       const sim = computeEventSimilarity(candTitle, msgHead);
       if ((sim.intersection >= 4 && sim.overlap >= 0.55) || (sim.intersection >= 4 && sim.jaccard >= 0.45)) {
-        return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-event' };
+        const msgSpecificTokens = filterSpecificFactTokens(extractEventTokens(msgHead));
+        let specificShared = 0;
+        for (const tok of candSpecificTitleTokens) if (msgSpecificTokens.has(tok)) specificShared++;
+        if (specificShared >= 2) {
+          return { duplicate: true, matchedPostId: post.id, reason: 'duplicate-already-on-fb-event' };
+        }
       }
     }
 
-    const cleanPostMsg = stripSocialBoilerplate(post.message);
-    if (candFacts.size > 0 && cleanPostMsg && !hasConflictingLocationAnchor(candTitle, cleanPostMsg)) {
-      const postFacts = extractFactTokens('', cleanPostMsg);
+    if (candFacts.size > 0 && cleanPostMsg) {
+      const postFacts = filterSpecificFactTokens(extractFactTokens('', cleanPostMsg));
       const minFacts = Math.min(candFacts.size, postFacts.size);
       if (minFacts > 0) {
         let shared = 0;
