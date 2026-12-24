@@ -864,7 +864,8 @@ async function main() {
       const isAustroFinal =
         rewritten.zone === 'Cuenca' ||
         rewritten.zone === 'Azuay' ||
-        /\b(cuenca|azuay|canar|azogues|biblian|gualaceo|paute|giron|sigsig|molleturo|austro)\b/i.test(
+        rewritten.zone === 'Cañar' ||
+        /\b(cuenca|azuay|canar|azogues|biblian|la troncal|deleg|el tambo|suscal|gualaceo|paute|giron|sigsig|molleturo|austro)\b/i.test(
           normRewritten
         );
       const isStrictViolenceCrime = isStrictVideoOnlyCrimeStory(rewritten.title, rewritten.summary);

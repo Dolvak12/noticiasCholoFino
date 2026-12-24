@@ -122,7 +122,7 @@ REGLAS ESTRICTAS DE ESTILO (ANTI-IA, ANTI-COPIA Y CERO CLICKBAIT):
   "citizenImpact": "Qué cambia o qué debe revisar el ciudadano...",
   "locationQuery": "Avenida o sector específico si aplica (ej: Parque Calderón, Cuenca)",
   "category": "actualidad | politica | negocios | deportes | cultura",
-  "zone": "Cuenca | Azuay | Quito | Guayaquil | Ecuador",
+  "zone": "Cuenca | Azuay | Cañar | Quito | Guayaquil | Ecuador",
   "badge": "Etiqueta corta ej: Cuenca, Oficial, Vialidad, Salud",
   "tags": ["cuenca", "ecuador"],
   "featuredPeople": ["Nombre Apellido de autoridad o figura ecuatoriana protagonista (máx. 2, omite si no hay persona clave)"],
@@ -357,13 +357,43 @@ export function buildExtractiveArticle(raw: RawNewsItem): RewrittenArticle {
   });
 }
 
-function inferZoneFallback(raw: RawNewsItem): Zone {
-  const hay = `${raw.title} ${raw.rawSummary}`.toLowerCase();
-  if (hay.includes('cuenca')) return 'Cuenca';
-  if (hay.includes('azuay')) return 'Azuay';
-  if (hay.includes('guayaquil')) return 'Guayaquil';
-  if (hay.includes('quito')) return 'Quito';
-  return raw.defaultZone;
+function normalizeGeoText(text: string): string {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const CANAR_UNAMBIGUOUS_RE =
+  /\b(la troncal|azogues|biblian|deleg|el tambo|suscal|canton canar|provincia del? canar|subzona canar)\b/;
+const CANAR_STANDALONE_RE = /\bcanar\b/;
+const CUENCA_PARISH_RE =
+  /\b(sayausi|ricaurte|banos|turi|el valle|paccha|tarqui|cumbe|molleturo|chaucha)\b/;
+const AZUAY_ZONE_RE =
+  /\b(azuay|gualaceo|paute|giron|sigsig|santa isabel|chordeleg|nabon|ona|pucara|san fernando|camilo ponce enriquez|ponce enriquez|el pan|guachapala|sevilla de oro)\b/;
+
+export function inferZoneFromText(text: string, fallbackZone: Zone): Zone {
+  const hay = normalizeGeoText(text)
+    .replace(/\bcuenca(?:s)?\s+(?:hidrografic[ao]s?|fluvial(?:es)?|del?\s+rio|alta|media|baja)\b/g, ' ');
+  const hasCuenca = /\bcuenca\b/.test(hay) || CUENCA_PARISH_RE.test(hay);
+  const hasAzuay = AZUAY_ZONE_RE.test(hay);
+
+  if (CANAR_UNAMBIGUOUS_RE.test(hay)) return 'Cañar';
+  if (CANAR_STANDALONE_RE.test(hay) && !hasCuenca && !hasAzuay) return 'Cañar';
+  if (hasCuenca) return 'Cuenca';
+  if (hasAzuay) return 'Azuay';
+  if (/\bguayaquil\b/.test(hay)) return 'Guayaquil';
+  if (/\bquito\b/.test(hay)) return 'Quito';
+  return fallbackZone;
+}
+
+function hasUnambiguousCanarLocation(text: string): boolean {
+  const hay = normalizeGeoText(text);
+  return CANAR_UNAMBIGUOUS_RE.test(hay);
+}
+
+function inferZoneFallback(raw: RawNewsItem, extraText = ''): Zone {
+  return inferZoneFromText(`${raw.title} ${raw.rawSummary} ${extraText}`, raw.defaultZone);
 }
 
 function inferCategoryFallback(raw: RawNewsItem): Category {
@@ -406,8 +436,10 @@ export async function paraphraseArticle(
 
   const extension = extensionSegunDossier(dossier);
 
+  const suggestedZone = inferZoneFallback(raw, enrichment?.combinedSummary || '');
+
   const userPrompt = `FUENTES CONSULTADAS: ${sourcesLabel}
-ZONA SUGERIDA: ${inferZoneFallback(raw)}
+ZONA SUGERIDA: ${suggestedZone}
 CATEGORÍA SUGERIDA: ${inferCategoryFallback(raw)}
 TITULAR INICIAL: ${raw.title}
 DOSSIER VERIFICADO:
@@ -427,7 +459,7 @@ Redacta el JSON siguiendo todas las reglas.`;
     { role: 'user', content: userPrompt },
   ]);
 
-  return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+  return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw, suggestedZone);
 }
 
 /** Corta en el límite de una palabra. */
@@ -489,8 +521,27 @@ export function repararForma(
   // El 22 de diciembre un incendio en Mollobamba se perdió porque un solo campo no cabía en el formato.
   const categoria = String(p.category ?? '').toLowerCase().trim();
   r.category = CategorySchema.safeParse(categoria).success ? categoria : (porDefecto.category ?? 'actualidad');
-  const zona = String(p.zone ?? '').trim();
-  r.zone = ZoneSchema.options.find((z) => z.toLowerCase() === zona.toLowerCase()) ?? porDefecto.zone ?? 'Ecuador';
+  const zonaNorm = normalizeGeoText(String(p.zone ?? '').trim());
+  r.zone =
+    ZoneSchema.options.find((z) => normalizeGeoText(z) === zonaNorm) ??
+    porDefecto.zone ??
+    'Ecuador';
+  const factBoxGeo = Array.isArray(r.factBox)
+    ? (r.factBox as Array<{ label?: unknown; value?: unknown }>)
+        .filter((f) => /\b(zona|ubicacion|lugar|canton|provincia)\b/.test(normalizeGeoText(String(f?.label ?? ''))))
+        .map((f) => String(f?.value ?? ''))
+        .join(' ')
+    : '';
+  const geoHintText = [r.title, r.summary, r.locationQuery, factBoxGeo]
+    .filter((v) => typeof v === 'string')
+    .join(' ');
+  if (
+    (r.zone === 'Azuay' || r.zone === 'Ecuador') &&
+    hasUnambiguousCanarLocation(geoHintText) &&
+    inferZoneFromText(geoHintText, r.zone as Zone) === 'Cañar'
+  ) {
+    r.zone = 'Cañar';
+  }
   const etiqueta = String(p.badge ?? '').replace(/\s+/g, ' ').trim();
   r.badge = etiqueta.length < 2 ? r.zone : etiqueta.length <= 26 ? etiqueta : etiqueta.slice(0, 27).replace(/\s+\S*$/, '').slice(0, 26);
 
@@ -515,9 +566,10 @@ export function repararForma(
 
 function normalizeParsedArticle(
   parsed: Record<string, unknown>,
-  raw: RawNewsItem
+  raw: RawNewsItem,
+  suggestedZone: Zone = inferZoneFallback(raw)
 ): RewrittenArticle {
-  parsed.tags = normalizeTags(parsed.tags, raw.defaultZone, raw.defaultCategory);
+  parsed.tags = normalizeTags(parsed.tags, suggestedZone, raw.defaultCategory);
   if (Array.isArray(parsed.keyPoints)) parsed.keyPoints = parsed.keyPoints.slice(0, 4);
   if (Array.isArray(parsed.factBox)) parsed.factBox = parsed.factBox.slice(0, 6);
   if (parsed.videoScript && typeof parsed.videoScript === 'object') {
@@ -539,7 +591,9 @@ function normalizeParsedArticle(
   if (typeof parsed.fbCaption === 'string') {
     parsed.fbCaption = clampFacebookCaption(parsed.fbCaption, 600);
   }
-  return pulirNota(RewrittenArticleSchema.parse(repararForma(parsed, { category: raw.defaultCategory, zone: raw.defaultZone })));
+  return pulirNota(
+    RewrittenArticleSchema.parse(repararForma(parsed, { category: raw.defaultCategory, zone: suggestedZone }))
+  );
 }
 
 const REVISION_INDICATOR_KEYS = [
@@ -603,7 +657,11 @@ Devuelve ÚNICAMENTE el JSON corregido y válido.`;
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: revisionPrompt },
     ]);
-    const revisado = normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw);
+    const revisado = normalizeParsedArticle(
+      JSON.parse(jsonText) as Record<string, unknown>,
+      raw,
+      inferZoneFallback(raw, enrichment?.combinedSummary || '')
+    );
     return revisado && pulirNota(revisado);
   } catch (err) {
     console.warn(
