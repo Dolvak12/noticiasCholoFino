@@ -1764,10 +1764,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos-story.jpg",
     "id": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T20:49:40.186Z",
-    "updatedAt": "2026-12-24T20:57:12.406Z",
-    "lastError": "cooldown-local-30.2m"
+    "updatedAt": "2026-12-24T21:57:45.638Z",
+    "dispatchedAt": "2026-12-24T21:57:43.542Z",
+    "postId": "1540779625777323_122116443435564475",
+    "commentId": "122116443435564475_1693356115789557"
   }
 ]

@@ -32,6 +32,8 @@ factBox:
 citizenImpact: Los barrios interesados deben completar su inscripción antes del 27 de diciembre. Los ciudadanos deben considerar que el recorrido del jurado iniciará a las 18:00 del 31 de diciembre, lo que podría influir en la circulación vehicular en los sectores participantes.
 youtubeVideoId: ITV1F8zYyKA
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122116443435564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos.mp3
 tags:
   - cuenca
