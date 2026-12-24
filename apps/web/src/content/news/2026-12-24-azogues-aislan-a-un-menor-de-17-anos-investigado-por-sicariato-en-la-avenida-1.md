@@ -36,7 +36,10 @@ mapLat: -2.6317291
 mapLon: -78.7008934
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1-map.webp
 imageCredit: "Mapa sectorial: Azogues, Cañar (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Sucesos"
+facebookVideoUrl: https://www.facebook.com/reel/1415685367143359/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1.mp4
+videoPublished: true
+fbPostId: "1415685367143359"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1.mp3
 tags:
   - autopista cuenca azogues

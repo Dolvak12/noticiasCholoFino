@@ -1692,11 +1692,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue-story.jpg",
     "id": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-24T13:09:52.237Z",
-    "updatedAt": "2026-12-24T13:17:24.302Z",
-    "lastError": "cooldown-local-17m"
+    "updatedAt": "2026-12-24T15:20:56.278Z",
+    "lastError": "duplicate-outbox-event-2026-12-23-cuenca-prohibe-la"
   },
   {
     "slug": "2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1",
@@ -1724,10 +1724,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1-story.jpg",
     "id": "2026-12-24-azogues-aislan-a-un-menor-de-17-anos-investigado-por-sicariato-en-la-avenida-1",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-24T15:13:07.414Z",
-    "updatedAt": "2026-12-24T15:13:07.414Z"
+    "updatedAt": "2026-12-24T15:20:30.118Z",
+    "dispatchedAt": "2026-12-24T15:20:55.664Z",
+    "postId": "1415685367143359",
+    "videoUrl": "https://www.facebook.com/reel/1415685367143359/",
+    "commentId": "1415685367143359_3698516086992022"
   },
   {
     "slug": "2026-12-24-prefectura-del-azuay-entrega-pasarela-provisional-en-san-vicente-de-camilo-pon",
