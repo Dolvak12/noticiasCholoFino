@@ -4982,5 +4982,32 @@
     "publishedAt": "2026-12-24T09:21:43.000Z",
     "firstPublishedAt": "2026-12-24T09:37:47.776Z",
     "summary": "Un choque lateral perpendicular entre dos vehículos dejó una persona fallecida y tres heridas en la noche del miércoles 23 de diciembre de 2026."
+  },
+  {
+    "urlHash": "eb5b6fd728c1a364",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/24/lluvias-aislan-comunidades-molleturo-cuenca-fenomeno-nino/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
+    "publishedAt": "2026-12-24T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-24T12:51:12.296Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "ea3c6a1d2bd62195",
+    "sourceUrl": "https://www.facebook.com/NuevoTiempoCuenca/posts/%EF%B8%8Faccidente-bomberos-cuenca-informa-que-liber%C3%B3-a-dos-personas-atrapadas-en-un-veh/1646908494146204",
+    "slug": "2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and",
+    "normalizedTitle": "ACCIDENTE | Bomberos Cuenca informa que liberó a dos personas atrapadas en un vehículo tras un ac",
+    "publishedAt": "2026-12-24T04:03:45.000Z",
+    "firstPublishedAt": "2026-12-24T12:51:12.675Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "65e08921ce4f0fe9",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/24/deportivo-cuenca-inscripcion-ligapro-control-economico-2027/",
+    "slug": "2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-2027-tras-e",
+    "normalizedTitle": "Deportivo Cuenca busca una alternativa para inscribir al equipo en 2027 tras el rechazo de LigaPro a la figura de GFI",
+    "publishedAt": "2026-12-24T10:09:00.000Z",
+    "firstPublishedAt": "2026-12-24T12:55:25.173Z",
+    "summary": "El presidente Eduardo Álvarez informó que LigaPro descartó la inscripción del club bajo la propuesta del grupo inversor y la dirigencia trabaja en una vía alterna."
   }
 ]

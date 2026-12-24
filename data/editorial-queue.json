@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:57:04.802Z",
+  "updatedAt": "2026-12-24T12:56:49.893Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -98,19 +98,60 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T09:37:47.779Z",
-      "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
-      "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "publicada"
-    },
-    {
       "hora": "2026-12-24T09:37:49.978Z",
       "titulo": "EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-23T12:00:00.000Z, stale-age-hours): EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026"
+    },
+    {
+      "hora": "2026-12-24T12:51:12.079Z",
+      "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
+      "fuente": "Unsión TV Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T12:51:12.296Z",
+      "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T12:51:12.474Z",
+      "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T12:51:12.675Z",
+      "titulo": "ACCIDENTE | Bomberos Cuenca informa que liberó a dos personas atrapadas en un vehículo tras un ac",
+      "fuente": "NuevoTiempoCuenca (Radar Social)",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T12:51:22.679Z",
+      "titulo": "Identifican a víctima de sicariato en Azogues",
+      "fuente": "prensamercosur",
+      "resultado": "[Cuarentena Geo] Omitida nota internacional: Un joven de 18 años fue asesinado con ocho disparos en Azogues"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Vestir la tradición: artesanos confeccionan los trajes del Niño Viajero y la Chola Cuencana",
+        "link": "https://unsion.tv/noticias/vestir-la-tradicion-artesanos-confeccionan-los-trajes-del-nino-viajero-y-la-chola-cuencana/",
+        "publishedAt": "2026-12-24T11:46:21.000Z",
+        "rawSummary": "En la temporada de pasadas navideñas, los talleres artesanales de Cuenca intensifican la elaboración de las vestimentas tradicionales que acompañan estas celebraciones. Con casi cuatro décadas de trayectoria, Zoila Chimbo confecciona desde cero y con bordados de precisión los trajes del Niño Viajero y la Chola Cuencana, piezas elaboradas a mano que preservan la identidad cultural azuaya y llegan incluso a otros países.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/t4_N8vN0-LI/sddefault.jpg"
+      },
+      "queuedAt": "2026-12-24T12:56:29.792Z",
+      "localScore": 8
+    },
     {
       "item": {
         "sourceId": "lavoz-tomebamba-yt-yt",
@@ -124,8 +165,24 @@
         "rawSummary": "La Prefectura del Azuay instaló una pasarela metálica de 36 metros en el sector San Vicente, parroquia El Carmen de Pijilí, para restablecer el paso peatonal y de motocicletas tras los daños causados por las lluvias. La obra tuvo una inversión de 40.000 dólares. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] 🌉 Instalan pasarela metálica provisional para restablecer el paso en el sector San Vicente La Prefectura del Azuay instaló una pasarela metálica provisional de 36 metros de longitud en el sector de San Vicente, parroquia El Carmen de Pijilí, cantón Camilo Ponce Enríquez, con el fin de restablecer el tránsito de las familias que quedaron aisladas a causa de las lluvias y los efectos del fenómeno El Niño. ​ ​Este miércoles 23 de diciembre de 2026, la prefecta del Azuay, Alexandra Quintanilla, acudió al lugar para realizar la entrega de la estructura. La obra demandó una inversión aproximada de 40.000 dólares y permite el paso peatonal y de motocicletas. ​Durante la jornada, la autoridad y un equipo técnico efectúan inspecciones en la zona para evaluar alternativas que permitan la colocación de un puente destinado al tránsito vehicular. ​ ​Personal y maquinaria de la entidad provincial permanecen desplegados en el sitio desde hace varios meses ejecutando labores complementarias, entre las que constan: - ​Enrocado. - ​Encauzamiento del río. - ​Protección de márgenes.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-24T09:39:05.100Z",
+      "queuedAt": "2026-12-24T12:56:44.181Z",
       "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "wradio-cuenca-wp",
+        "sourceName": "W Radio Cuenca (API)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cuenca, donde la fe se hace historia",
+        "link": "https://wradio.com.ec/2026/12/24/cuenca-donde-la-fe-se-hace-historia/",
+        "publishedAt": "2026-12-24T11:32:11.000Z",
+        "rawSummary": "Hay ciudades que cuentan su historia en los libros y otras que la escriben en sus calles. Cuenca tiene el privilegio de hacer ambas cosas. Cada 24 de diciembre, el Pase del Niño Viajero transforma a nuestra ciudad en un escenario vivo donde la fe, la cultura y la tradición se abrazan para recordarnos quiénes somos. No es simplemente una procesión. Es una herencia colectiva que atraviesa generaciones, que reúne a familias enteras desde la madrugada y que convierte a nuestros niños en protagonistas de una celebración cuya grandeza ha trascendido las fronteras del Ecuador. Detrás de cada traje bordado, cada carro alegórico, cada mayoral, cada chola cuencana y cada banda de pueblo que abre paso por la calle Bolívar existe una historia de amor por nuestras raíces. Están el olor a sahumerio, las manos de los artesanos, el esfuerzo silencioso de los priostes, la generosidad de las familias que reparten chicha y pan, y la entrega de comunidades que mantienen viva una tradición que no pertenece a una institución, sino a todo un pueblo. El Pase del Niño Viajero es también un puente invisible con quienes emigraron. Porque la distancia podrá separar a los cuencanos de su tierra, pero jamás arrancarles el recuerdo de esa música, la nostalgia de una mañana de diciembre ni la emoción que despierta volver a casa, aunque sea en la memoria. En tiempos en que tantas costumbres se diluyen bajo el peso de la prisa y la modernidad, Cuenca conserva una riqueza que ninguna inversión económica puede comprar: su identidad. Pero admirar esta tradición no basta. Debemos proteger su autenticidad, evitar que el afán comercial o la búsqueda de protagonismo desplacen su esencia y garantizar que las nuevas generaciones comprendan el profundo significado de lo que reciben. Hoy, cuando el Niño Viajero recorra nuestras calles, no solamente contemplaremos una manifestación de fe. Veremos caminar nuestra memoria, nuestras raíces y el carácter de una ciudad que se resiste a olvidar lo que la hace única. Porque mientras Cuenca cuide sus tradiciones, seguirá cuidando lo más valioso que tiene: su espíritu. Pedro La Calle",
+        "publisherLabel": "W Radio Cuenca (API)"
+      },
+      "queuedAt": "2026-12-24T12:55:36.198Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -140,7 +197,7 @@
         "rawSummary": "La empresa cuencana Graiman ha destinado 25 millones de dólares para un proyecto de modernización tecnológica enfocado en la fabricación de cerámicas y porcelanatos de gran formato. La inversión incluye la adquisición de maquinaria italiana y se prevé que la nueva producción inicie entre enero y febrero de 2027. Como parte del proceso, personal de la compañía ha sido capacitado en España, Italia y Brasil para el manejo de los nuevos equipos. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Y es que en novedades acá en la ciudad de Cuenca, Graiman apuesta por la innovación industrial, veamos. [00:07] La industria cuencana continúa apostando por la innovación para fortalecer su competitividad frente a los mercados internacionales. [00:15] Graiman ha destinado cerca de 25 millones de dólares a un proyecto de modernización tecnológica que permitirá fabricar cerámicas y porcelanatos de grandes dimensiones. [00:26] La incorporación de maquinaria italiana busca ampliar su oferta de productos, mejorar la eficiencia de sus procesos y responder a las nuevas tendencias de la arquitectura y la construcción. [00:38] Según información publicada en diciembre, la empresa prevé iniciar esta nueva producción entre enero y febrero de 2027. [00:47] Uno de los aspectos más interesantes de esta transformación es la capacitación del talento humano. [00:53] La compañía ha enviado trabajadores a países como España, Italia y Brasil para adquirir conocimientos especializados en el manejo de los nuevos equipos. [01:03] Además, la industria enfrenta otro desafío estratégico, garantizar la continuidad de sus operaciones mediante alternativas de abastecimiento energético. [01:13] Este proyecto demuestra cómo una empresa ecuatoriana puede incorporar tecnología internacional para desarrollar productos con mayor valor agregado, sin depender exclusivamente de las importaciones. [01:26] Para sectores como la construcción, el diseño de interiores y la arquitectura, esta inversión también representa la posibilidad de acceder a nuevos formatos y acabados fabricados en el país. [01:39] La modernización industrial de Cuenca evidencia que invertir en maquinaria, conocimiento y eficiencia productiva puede ser determinante para competir en mercados cada vez más exigentes.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-24T09:39:07.294Z",
+      "queuedAt": "2026-12-24T12:56:45.379Z",
       "localScore": 6
     },
     {
@@ -156,40 +213,104 @@
         "rawSummary": "Noticia Anterior Gremios de la construcción piden al Concejo de Cuenca una ordenanza para controlar las edificaciones",
         "publisherLabel": "Diario El Mercurio (Cuenca) (Radar Tavily Cuenca)"
       },
-      "queuedAt": "2026-12-24T09:39:08.488Z",
+      "queuedAt": "2026-12-24T12:56:49.773Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
+        "sourceId": "unsion-tv-yt",
+        "sourceName": "Unsión TV Cuenca (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Daniel Noboa no viajará a Estados Unidos por reportes sobre el fenómeno de El Niño",
-        "link": "https://www.extra.ec/noticia/politica/daniel-noboa-no-viajara-estados-unidos-reportes-sobre-fenomeno-nino-171807.html",
-        "publishedAt": "2026-12-24T03:54:34.000Z",
-        "rawSummary": "Daniel Noboa permanecerá en Ecuador para coordinar la respuesta ante los efectos de El Niño. Roberto Kury lo representará en la reunión convocada por Trump",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/23/6b2c956b114da.png"
+        "defaultZone": "Cuenca",
+        "title": "Alerta de lluvias y tormentas eléctricas del Inamhi en Ecuador por Navidad",
+        "link": "https://www.youtube.com/watch?v=921N-4DjIH8&t=0s",
+        "publishedAt": "2026-12-24T11:31:41+00:00",
+        "rawSummary": "El Inamhi mantiene vigente la alerta por lluvias fuertes y tormentas eléctricas en varias zonas del país, incluyendo sectores de la Costa y estribaciones, con vigencia hasta Navidad. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Unsion Noticias Primera Emisión 24 12 2026 Facebook: https://www.facebook.com/UnsionTV X: https://X.com/UNSIONTV Instagram: https://www.instagram.com/unsiontv YouTube: https://www.youtube.com/c/TVUnsion/live TikTok: @unsiontv Web: https://unsion.tv/ En vivo: https://unsion.tv/envivo - Ecuavisa: Clima en Ecuador: ¿dónde lloverá con mayor intensidad este 23 de diciembre? — Súmate al canal Agregar Ecuavisa en El Inamhi pronostica lluvias fuertes en sectores de Los Ríos y Cotopaxi. La alerta por precipitaciones y tormentas eléctricas en la Costa continúa vigente hasta Navidad. El Instituto Nacional de Meteorología e Hidrología (In (https://www.ecuavisa.com/ecuador/clima-lluvias-hoy-23-diciembre-20261223-0006.html) - Diario El Universo: Pliego tarifario eléctrico de 2027: no hay alzas para el sector residencial | Finanzas | Economía — En cumplimiento del Decreto Ejecutivo n.º 557, del 12 de diciembre de 2026, y de la política energética emitida por el Ministerio de Ambiente y Energía, el esquema incorpora un ajuste tarifario de carácter estacional dirigido exclusivamente a los consumidores (https://www.eluniverso.com/economia/finanzas/tarifa-electricidad-sector-residencial-mantiene-tarifa-2027-arconel-gobierno-nacional-ajuste-sector-industrial-ecuador-2026-nota) - Diario Extra Ecuador: ¿Lloverá en Navidad? El Inamhi mantiene alerta por tormentas hasta el 25 de diciembre — ¿Lloverá en Navidad? El Inamhi mantiene alerta por tormentas hasta el 25 de diciembre Las precipitaciones estarán acompañadas de tormentas eléctricas. La Costa, golpeada por el El Niño, estánentre las zonas donde se esperan los mayores aguaceros En Guayaquil, (https://www.extra.ec/noticia/guayaquil/navidad-ecuador-lluvias-inamhi-alerta-tormentas-25-diciembre-2026-171726.html)",
+        "publisherLabel": "Unsión TV Cuenca (YouTube)"
       },
-      "queuedAt": "2026-12-24T09:43:44.409Z",
-      "localScore": 0
+      "queuedAt": "2026-12-24T12:55:26.092Z",
+      "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Jorge Glas sigue hospitalizado y muestra evolución favorable, dice SNAI",
-        "link": "https://www.elcomercio.com/actualidad/seguridad/jorge-glas-hospitalizado-evolucion-favorable-snai-2026/",
-        "publishedAt": "2026-12-24T03:32:34.000Z",
-        "rawSummary": "Conozca qué reportó el certificado médico sobre Jorge Glas, cómo sigue su atención hospitalaria y qué rige sobre su custodia.",
-        "publisherLabel": "Diario El Comercio"
+        "defaultZone": "Cuenca",
+        "title": "Padrinos reciben imagen para Gran Pase del Niño Viajero",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/24/padrinos-reciben-imagen-pase-nino-viajero/",
+        "publishedAt": "2026-12-24T10:00:00.000Z",
+        "rawSummary": "En un carro alegórico que recreará la minga en la producción agrícola participarán hoy los comerciantes de la Plataforma Narancay, durante el Gran Pase del Niño Viajero. Los integrantes de esta plataforma, junto con los Padres de la Orden de los Carmelitas Descalzos y el Ejército Ecuatoriano, son los padrinos de la sagrada imagen este... La entrada Padrinos reciben imagen para Gran Pase del Niño Viajero se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-6.42.11-PM-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-24T09:51:13.832Z",
+      "queuedAt": "2026-12-24T12:55:41.886Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "Metro Ecuador on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Estado de las vías en Ecuador este 24 de diciembre: revisa los cierres y restricciones antes de viajar",
+        "link": "https://www.msn.com/es-xl/noticias/otras/estado-de-las-v%C3%ADas-en-ecuador-este-24-de-diciembre-revisa-los-cierres-y-restricciones-antes-de-viajar/ar-AA2kgHSL",
+        "publishedAt": "2026-12-24T04:41:16.000Z",
+        "rawSummary": "Consulta el estado de las vías en Ecuador este 24 de diciembre, los cierres, horarios, restricciones y rutas alternas para viajar durante Navidad.",
+        "publisherLabel": "Metro Ecuador on MSN"
+      },
+      "queuedAt": "2026-12-24T12:56:41.973Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Primera Hora",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Muere motociclista esta madrugada en la Martínez Nadal",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/muere-motociclista-esta-madrugada-en-la-martinez-nadal/",
+        "publishedAt": "2026-12-24T02:52:00.000Z",
+        "rawSummary": "Un motociclista murió en un accidente de tránsito reportado esta madrugada en el expreso Martínez Nadal (PR-20), en Guaynabo, informó la Policía de Puerto Rico. Una llamada telefónica alertó a las ...",
+        "publisherLabel": "Primera Hora"
+      },
+      "queuedAt": "2026-12-24T12:55:42.311Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Debate",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Muere en la cárcel con 81 años el exjefe de la mafia 'Ndrangheta italiana, Giuseppe Piromalli",
+        "link": "https://www.eldebate.com/internacional/20261224/muere-carcel-81-anos-exjefe-mafia-ndrangheta-italiana-giuseppe-piromalli_495066.html",
+        "publishedAt": "2026-12-24T02:20:00.000Z",
+        "rawSummary": "Gravemente enfermo desde hacía tiempo, según informan este jueves los medios locales, el mafioso ha muerto en la unidad médica de la cárcel ...",
+        "publisherLabel": "El Debate"
+      },
+      "queuedAt": "2026-12-24T12:55:42.506Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "cronica-loja",
+        "sourceName": "Diario Crónica (Región Sur)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "17 plazas en la Corte Nacional de Justicia, el concurso que convoca al talento jurídico lojano",
+        "link": "https://cronica.com.ec/2026/12/24/17-plazas-en-la-corte-nacional-de-justicia-el-concurso-que-convoca-al-talento-juridico-lojano/",
+        "publishedAt": "2026-12-24T12:26:07.000Z",
+        "rawSummary": "La provincia de Loja tiene una nueva oportunidad para proyectar el talento de sus profesionales del Derecho en el ámbito nacional. El Consejo de la Judicatura convocó a los abogados del país a participar en el concurso para cubrir 17 vacantes de jueces de la Corte Nacional de Justicia, un proceso que busca completar la integración de sus salas y fortalecer la administración de justicia. …",
+        "publisherLabel": "Diario Crónica (Región Sur)"
+      },
+      "queuedAt": "2026-12-24T12:56:23.673Z",
       "localScore": 0
     },
     {
@@ -205,91 +326,7 @@
         "rawSummary": "Revise por qué Daniel Noboa suspendió su asistencia a Estados Unidos, qué rol asumirá Roberto Kury y qué cambia en la agenda.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T09:39:03.990Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Daniel Noboa se excusa de la cena de Donald Trump en Florida y delega al canciller Roberto Kury",
-        "link": "https://eluniverso.com/politica/ejecutivo/daniel-noboa-se-excusa-de-la-cena-de-donald-trump-en-florida-y-delega-al-canciller-roberto-kury-nota/",
-        "publishedAt": "2026-12-24T02:40:57.000Z",
-        "rawSummary": "El mandatario permanecerá en Ecuador para coordinar la respuesta ante el fenómeno del Niño.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/8txl9U7NYqrMNxI6ql2o3hfUUE0=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/4NZJGXXWXRDZVGBQNBFPYSPT6U.jpg"
-      },
-      "queuedAt": "2026-12-24T09:51:20.882Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "SNAI informa sobre el estado de salud de Jorge Glas",
-        "link": "https://eluniverso.com/politica/seguridad/snai-informa-sobre-el-estado-de-salud-de-jorge-glas-nota/",
-        "publishedAt": "2026-12-24T02:21:20.000Z",
-        "rawSummary": "El organismo señaló que el exvicepresidente se encuentra clínicamente estable y recibe atención médica especializada y multidisciplinaria.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/UlJ3X269CJBMsoZXPXBwGdIugoE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/QWEFY2BTMJGIHH7WW3FK26O63Q.jpg"
-      },
-      "queuedAt": "2026-12-24T09:50:23.387Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "Alerta roja por lluvias fuertes en cinco cantones de El Oro la noche del 23 de diciembre",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/alerta-roja-lluvias-fuertes-cinco-cantones-el-oro-noche-23-diciembre/",
-        "publishedAt": "2026-12-24T00:47:00.000Z",
-        "rawSummary": "El Inamhi emitió el aviso a corto plazo 78 por aumento de lluvias en cinco cantones de El Oro, entre las 21:30 y las 00:00 del 23 de diciembre",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-24T09:51:30.278Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Abogada de Jorge Glas exige una prueba de vida y acceso a su historia clínica",
-        "link": "https://www.extra.ec/noticia/justicia/abogada-jorge-glas-exige-prueba-vida-acceso-historia-clinica-171798.html",
-        "publishedAt": "2026-12-24T00:38:51.000Z",
-        "rawSummary": "Sonia Vera denuncia que la familia y la defensa no han podido verificar directamente la condición del exvicepresidente. El SNAI dice que “evoluciona bien”",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/23/6b2c68bf42d71.png"
-      },
-      "queuedAt": "2026-12-24T09:51:31.505Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Daniel Noboa anuncia una inversión de $ 15 millones para equipar a la Policía Nacional",
-        "link": "https://eluniverso.com/politica/ejecutivo/daniel-noboa-anuncia-una-inversion-de-15-millones-para-equipar-a-la-policia-nacional-nota/",
-        "publishedAt": "2026-12-24T00:32:19.000Z",
-        "rawSummary": "El presidente informó sobre la entrega de furgones, campamentos para operaciones de campo y radios de comunicación para la Policía.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/HLYRhYTLLg44rQu3kTQfFYYyLyU=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/4RVG2PBQ65G67IFF3QQ4CBDT7I.jpg"
-      },
-      "queuedAt": "2026-12-24T09:50:25.754Z",
+      "queuedAt": "2026-12-24T12:56:42.978Z",
       "localScore": 0
     }
   ]
