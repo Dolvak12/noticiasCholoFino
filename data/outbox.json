@@ -1633,11 +1633,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades-story.jpg",
     "id": "2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades",
-    "status": "failed",
+    "status": "done",
     "attempts": 1,
     "createdAt": "2026-12-23T17:57:38.821Z",
     "updatedAt": "2026-12-24T03:27:17.977Z",
-    "lastError": "expired-stale-alert-8h"
+    "lastError": "expired-stale-alert-8h",
+    "dispatchedAt": "2026-12-24T00:29:24.652Z",
+    "postId": "1540779625777323_122116142019564475",
+    "commentId": "122116142019564475_3862827753858087"
   },
   {
     "slug": "2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el",
