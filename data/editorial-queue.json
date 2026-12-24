@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T01:09:01.020Z",
+  "updatedAt": "2026-12-24T01:40:57.573Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -68,30 +68,6 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T01:08:17.481Z",
-      "titulo": "EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026",
-      "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T01:08:17.678Z",
-      "titulo": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
-      "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T01:08:17.798Z",
-      "titulo": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados ",
-      "fuente": "@cronica_cuenca_ (RSSHub)",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T01:08:17.918Z",
-      "titulo": "Dos policías son detenidos en Cuenca por su presunta participación en un robo",
-      "fuente": "Primicias",
-      "resultado": "en cola o ya publicada"
-    },
-    {
       "hora": "2026-12-24T01:08:18.173Z",
       "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
       "fuente": "Crónica Cuenca",
@@ -101,6 +77,30 @@
       "hora": "2026-12-24T01:08:18.481Z",
       "titulo": "Un muerto y un herido en un accidente de tráfico en Minglanilla (Cuenca)",
       "fuente": "Lanza Digital",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T01:40:01.574Z",
+      "titulo": "EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T01:40:01.693Z",
+      "titulo": "Confirman que implicados en asalto en Cuenca son policías. Recibieron prisión preventiva",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T01:40:01.874Z",
+      "titulo": "🚨 #Cuenca | Dos policías detenidos por presunto asalto a mano armada La madrugada del 22 de diciembre, a las 03:00, cuatro sujetos armados ",
+      "fuente": "@cronica_cuenca_ (RSSHub)",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T01:40:01.994Z",
+      "titulo": "Dos policías son detenidos en Cuenca por su presunta participación en un robo",
+      "fuente": "Primicias",
       "resultado": "en cola o ya publicada"
     }
   ],
@@ -118,8 +118,24 @@
         "rawSummary": "Las comunidades de Pan de Azúcar y Santa Cruz, en la parroquia Molleturo, enfrentan un aislamiento total debido a derrumbes y la pérdida de la mesa de rodadura. La falta de acceso impide el tránsito incluso de motocicletas, afectando el transporte de productos agrícolas, el acceso a salud y la educación. Los habitantes denuncian que no fueron incluidos en los planes de contingencia por el fenómeno de El Niño y exigen una intervención urgente de la Prefectura del Azuay y el Municipio de Cuenca. Lugares: Pan de Azúcar, Santa Cruz, Molleturo, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Derrumbes, pérdida de la mesa de rodadura y pasos de agua destruidos mantienen aisladas a las familias de las comunidades Pandeazúcar y Santa Cruz en la parroquia Molleturo en Cuenca. [00:12] Según los moradores, esta es la única vía de conexión hacia la cabecera parroquial y actualmente ni siquiera permite la circulación de motocicletas. [00:21] Esta situación dificulta el acceso a los servicios de salud y educación, el abastecimiento de productos de primera necesidad y la comercialización de la producción agrícola y ganadera, principal sustento de muchas familias del sector. [00:35] Además, los habitantes cuestionan que estas comunidades no hayan sido incluidas por la Dirección de Gestión de Riesgos del Municipio de Cuenca entre las zonas afectadas por el fenómeno de El Niño. [00:46] En vísperas de Navidad, los moradores aseguran que no esperan agasajos, sino una vía transitable que les permita acceder a los servicios básicos y sostener la economía de sus hogares. [00:58] Por ello, solicitan una intervención urgente de la Prefectura del Azuay y del Municipio de Cuenca.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-24T01:08:18.808Z",
+      "queuedAt": "2026-12-24T01:40:02.281Z",
       "localScore": 8
+    },
+    {
+      "item": {
+        "sourceId": "telerama-yt",
+        "sourceName": "Telerama Digital (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "negocios",
+        "defaultZone": "Cuenca",
+        "title": "Graiman invierte 25 millones de dólares en modernización tecnológica en Cuenca",
+        "link": "https://www.youtube.com/watch?v=8CH4LPwQM_g&t=0s",
+        "publishedAt": "2026-12-24T01:15:33+00:00",
+        "rawSummary": "La empresa cuencana Graiman ha destinado 25 millones de dólares para un proyecto de modernización tecnológica enfocado en la fabricación de cerámicas y porcelanatos de gran formato. La inversión incluye la adquisición de maquinaria italiana y se prevé que la nueva producción inicie entre enero y febrero de 2027. Como parte del proceso, personal de la compañía ha sido capacitado en España, Italia y Brasil para el manejo de los nuevos equipos. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Y es que en novedades acá en la ciudad de Cuenca, Graiman apuesta por la innovación industrial, veamos. [00:07] La industria cuencana continúa apostando por la innovación para fortalecer su competitividad frente a los mercados internacionales. [00:15] Graiman ha destinado cerca de 25 millones de dólares a un proyecto de modernización tecnológica que permitirá fabricar cerámicas y porcelanatos de grandes dimensiones. [00:26] La incorporación de maquinaria italiana busca ampliar su oferta de productos, mejorar la eficiencia de sus procesos y responder a las nuevas tendencias de la arquitectura y la construcción. [00:38] Según información publicada en diciembre, la empresa prevé iniciar esta nueva producción entre enero y febrero de 2027. [00:47] Uno de los aspectos más interesantes de esta transformación es la capacitación del talento humano. [00:53] La compañía ha enviado trabajadores a países como España, Italia y Brasil para adquirir conocimientos especializados en el manejo de los nuevos equipos. [01:03] Además, la industria enfrenta otro desafío estratégico, garantizar la continuidad de sus operaciones mediante alternativas de abastecimiento energético. [01:13] Este proyecto demuestra cómo una empresa ecuatoriana puede incorporar tecnología internacional para desarrollar productos con mayor valor agregado, sin depender exclusivamente de las importaciones. [01:26] Para sectores como la construcción, el diseño de interiores y la arquitectura, esta inversión también representa la posibilidad de acceder a nuevos formatos y acabados fabricados en el país. [01:39] La modernización industrial de Cuenca evidencia que invertir en maquinaria, conocimiento y eficiencia productiva puede ser determinante para competir en mercados cada vez más exigentes.",
+        "publisherLabel": "Telerama Digital (YouTube)"
+      },
+      "queuedAt": "2026-12-24T01:40:16.880Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -134,7 +150,7 @@
         "rawSummary": "Los gremios de la construcción y las cámaras de la producción de Cuenca y Azuay solicitaron al Concejo Cantonal expedir una ordenanza que regule el control de las edificaciones en las zonas urbana y rural del cantón. También pidieron garantizar la seguridad jurídica de quienes cuentan con permisos municipales y sancionar las obras ilegales. El... La entrada Gremios de la construcción piden al Concejo de Cuenca una ordenanza para controlar las edificaciones se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-24T01:08:38.581Z",
+      "queuedAt": "2026-12-24T01:40:22.782Z",
       "localScore": 6
     },
     {
@@ -151,7 +167,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/NUHAUS_Cuenca-San-Joaquin-1024x683.png"
       },
-      "queuedAt": "2026-12-24T01:08:39.575Z",
+      "queuedAt": "2026-12-24T01:40:24.175Z",
       "localScore": 6
     },
     {
@@ -167,7 +183,7 @@
         "rawSummary": "El presidente del Deportivo Cuenca, Eduardo Álvarez, informa sobre las novedades institucionales y deportivas del club en la ciudad de Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] #DCuenca: El presidente Eduardo Álvarez dio a conocer todas las novedades del club. Les contamos.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-24T01:08:34.211Z",
+      "queuedAt": "2026-12-24T01:40:17.091Z",
       "localScore": 6
     },
     {
@@ -183,23 +199,7 @@
         "rawSummary": "El próximo 31 de diciembre varios sectores de Cuenca compartirán su creatividad y humor a través de sus monigotes y escenarios en el concurso de Años Viejos 2026 que organiza Amistad Club y la Unión de Periodistas del Azuay (UPA). Hasta el 22 de diciembre, 20 barrios ya se inscribieron para ser parte del certamen... La entrada Al menos 20 barrios ya se inscribieron para participar en el concurso de Años Viejos 2026 se publicó primero en Diario El Mercurio .",
         "publisherLabel": "Diario El Mercurio · Cuenca"
       },
-      "queuedAt": "2026-12-24T01:08:40.178Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Marisol Peñaloza: “remitimos las multas al contratista” del hospital del El Valle",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/23/alcaldesa-multas-contratista-hospital-elvalle/",
-        "publishedAt": "2026-12-23T21:05:35.000Z",
-        "rawSummary": "Marisol Peñaloza, alcaldesa subrogante de Cuenca, comentó que emitieron multas contra el contratista en cargado de la construcción del Hospital Municipal de El Valle, considerando que no ha entregado la ambulancia. La alcaldesa explicó que el martes, 22 de diciembre de 2026, el consorcio El Valle debía entregar las ambulancias, pero no lo ha hecho... La entrada Marisol Peñaloza: “remitimos las multas al contratista” del hospital del El Valle se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-24T01:09:01.020Z",
+      "queuedAt": "2026-12-24T01:40:32.082Z",
       "localScore": 6
     },
     {
@@ -215,7 +215,7 @@
         "rawSummary": "A propósito del Día Mundial de la Rabia, el Ministerio de Salud Pública (MSP) y Boehringer Ingelheim, a través de […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-24T01:08:58.874Z",
+      "queuedAt": "2026-12-24T01:40:30.776Z",
       "localScore": 2
     },
     {
@@ -231,7 +231,7 @@
         "rawSummary": "La agrupación femenina de tecnocumbia alcanza nuevamente el primer lugar con “Amor Prohibido” y coloca tres canciones entre las diez más populares del país, consolidando su crecimiento en la industria musical ecuatoriana. La música ecuatoriana vive un momento destacado con el ascenso de Las Ñañas, agrupación femenina que vuelve a conquistar el primer lugar del […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-24T01:08:59.005Z",
+      "queuedAt": "2026-12-24T01:40:31.292Z",
       "localScore": 2
     },
     {
@@ -247,7 +247,7 @@
         "rawSummary": "Clint Eastwood no necesitaba levantar la voz para conquistar la eternidad.",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-24T01:08:59.181Z",
+      "queuedAt": "2026-12-24T01:40:56.581Z",
       "localScore": 2
     },
     {
@@ -263,7 +263,7 @@
         "rawSummary": "El cantante ecuatoriano Ronny Ron alcanza un importante reconocimiento en la industria musical al posicionarse en el primer lugar del formato Popular de Monitor Latino Ecuador con su tema “Bohemio y Galán”, superando en audiencia radial a artistas como Jessi Uribe, Paola Jara y Jhonny Rivera. La canción logró una audiencia estimada de 531.670 personas […]",
         "publisherLabel": "W Radio Cuenca"
       },
-      "queuedAt": "2026-12-24T01:09:00.792Z",
+      "queuedAt": "2026-12-24T01:40:57.475Z",
       "localScore": 2
     }
   ]
