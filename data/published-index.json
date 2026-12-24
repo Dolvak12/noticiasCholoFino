@@ -5264,5 +5264,41 @@
     "publishedAt": "2026-12-24T02:05:00.000Z",
     "firstPublishedAt": "2026-12-24T20:22:15.407Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "58608e43d60af75d",
+    "sourceUrl": "https://www.youtube.com/watch?v=ITV1F8zYyKA&t=0s",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "Cuenca: Amistad Club registra 20 barrios para el concurso de Años Viejos",
+    "publishedAt": "2026-12-24T20:22:44+00:00",
+    "firstPublishedAt": "2026-12-24T20:49:40.124Z",
+    "summary": "El tradicional certamen de fin de año en Cuenca mantiene abiertas sus inscripciones hasta el 27 de diciembre. El jurado iniciará su recorrido el 31 de diciembre a las 18:00."
+  },
+  {
+    "urlHash": "34788c501868172d",
+    "sourceUrl": "https://www.youtube.com/watch?v=ITV1F8zYyKA&t=141s",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "Criterios de calificación para el concurso de Años Viejos",
+    "publishedAt": "2026-12-24T20:22:44+00:00",
+    "firstPublishedAt": "2026-12-24T20:49:41.543Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5f5ebcca35ae24c3",
+    "sourceUrl": "https://eluniverso.com/politica/asamblea-nacional/asamblea-nacional-aprueba-leyes-de-seguridad-social-de-las-fuerzas-armadas-y-la-policia-nacional-nota/",
+    "slug": "2026-12-24-asamblea-nacional-aprueba-reformas-a-la-seguridad-social-de-militares-y-polici",
+    "normalizedTitle": "Asamblea Nacional aprueba reformas a la seguridad social de militares y policías",
+    "publishedAt": "2026-12-24T20:23:30.000Z",
+    "firstPublishedAt": "2026-12-24T20:52:27.506Z",
+    "summary": "El Pleno legislativo aprobó las nuevas leyes para el Issfa e Isspol, ajustando requisitos de retiro y aportaciones para garantizar la sostenibilidad financiera de ambos sistemas."
+  },
+  {
+    "urlHash": "c8ece1c799ccaeda",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/entre-lluvias-de-petalos-musica-y-devocion-cuenca-celebra-el-tradicional-pase-del-nino-viajero-nota/",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "Entre lluvias de pétalos, música y devoción, Cuenca celebra el tradicional Pase del Niño Viajero",
+    "publishedAt": "2026-12-24T20:20:20.000Z",
+    "firstPublishedAt": "2026-12-24T20:52:38.281Z",
+    "isUpdate": true
   }
 ]

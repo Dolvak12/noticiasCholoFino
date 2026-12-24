@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:24:52.487Z",
+  "updatedAt": "2026-12-24T20:55:06.674Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -134,39 +134,39 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:09:15.782Z",
+      "hora": "2026-12-24T20:45:37.389Z",
       "titulo": "🚨DOS POLICÍAS EN SERVICIO ACTIVO FUERON DETENIDOS POR ROBAR UNA CASA EN #CUENCA Dos policías en servicio activo fueron detenidos por su pre",
       "fuente": "Troncal Live · Cañar",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:09:16.095Z",
+      "hora": "2026-12-24T20:45:37.572Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:09:16.495Z",
-      "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
-      "fuente": "Diario El Mercurio · Sucesos",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T20:09:16.881Z",
+      "hora": "2026-12-24T20:45:37.793Z",
       "titulo": "Ataque armado en Temazcal deja dos jóvenes muertos; uno habría sido víctima circunstancial",
       "fuente": "El Piñero",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:09:17.491Z",
+      "hora": "2026-12-24T20:45:38.081Z",
       "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T20:09:17.877Z",
+      "hora": "2026-12-24T20:45:38.282Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T20:45:38.480Z",
+      "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
+      "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     }
   ],
@@ -184,7 +184,7 @@
         "rawSummary": "El acusado tiene 25 años y fue imputado por comercializar medicamentos sin autorización. Durante el operativo en su vivienda, la Policía de la Ciudad incautó más de 1.500 cajas de productos farmacéuti ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-24T20:22:14.306Z",
+      "queuedAt": "2026-12-24T20:52:40.878Z",
       "localScore": 4
     },
     {
@@ -201,7 +201,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/vRQVQ-_wHR4i3QrZqZWRlm25EZE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIMRO4BCMBHZHFXJQVKV3GEQG4.jpeg"
       },
-      "queuedAt": "2026-12-24T20:22:11.673Z",
+      "queuedAt": "2026-12-24T20:52:38.507Z",
       "localScore": 2
     },
     {
@@ -218,7 +218,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/kTQd_mSCdGe_j1vut84tVDa-5Uk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/AVQL3OIR5RHPHDTFMPMVSX5EMQ.jpg"
       },
-      "queuedAt": "2026-12-24T20:22:12.185Z",
+      "queuedAt": "2026-12-24T20:52:44.994Z",
       "localScore": 2
     },
     {
@@ -234,7 +234,7 @@
         "rawSummary": "Katherine “Katie” Timmerman, de 26 años, viajaba desde Washington hacia Utah cuando un agente de Burns se acercó a ella en el estacionamiento de una tienda. Se desconoce qué motivó ese contacto ni las ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-24T20:22:16.885Z",
+      "queuedAt": "2026-12-24T20:52:46.383Z",
       "localScore": 2
     },
     {
@@ -250,7 +250,7 @@
         "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T20:22:17.102Z",
+      "queuedAt": "2026-12-24T20:52:46.878Z",
       "localScore": 2
     },
     {
@@ -266,7 +266,7 @@
         "rawSummary": "Cámaras rastrearon un carro rojo hasta Aranjuez; incautaron pistola Jericó, supresor y un vehículo, y la Fiscalía avanza en audiencias preliminares.",
         "publisherLabel": "El Tiempo on MSN"
       },
-      "queuedAt": "2026-12-24T20:24:45.775Z",
+      "queuedAt": "2026-12-24T20:54:55.490Z",
       "localScore": 2
     },
     {
@@ -282,23 +282,7 @@
         "rawSummary": "El abogado ingresó una ampliación de querella por estafa el 4 de diciembre y el 23 acompañó al CEO de la minera ante la Fiscalía, donde declaró como imputado.",
         "publisherLabel": "El Desconcierto"
       },
-      "queuedAt": "2026-12-24T20:22:14.573Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Nuevo Día",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Municipio de San Juan activa plan especial de seguridad para Nochebuena",
-        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/municipio-de-san-juan-activa-plan-especial-de-seguridad-para-nochebuena/",
-        "publishedAt": "2026-12-24T06:51:00.000Z",
-        "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
-        "publisherLabel": "El Nuevo Día"
-      },
-      "queuedAt": "2026-12-24T20:24:47.199Z",
+      "queuedAt": "2026-12-24T20:52:41.388Z",
       "localScore": 2
     },
     {
@@ -314,7 +298,7 @@
         "rawSummary": "Revise cómo se repartirá la alimentación escolar en Costa y Galápagos durante los días sin clases al finalizar el año escolar.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T20:24:34.005Z",
+      "queuedAt": "2026-12-24T20:54:52.501Z",
       "localScore": 0
     },
     {
@@ -330,7 +314,7 @@
         "rawSummary": "El Inamhi pronostica lluvias fuertes y tormentas en varias provincias de Ecuador durante la noche del 24 y la madrugada del 25 de diciembre de 2026",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T20:24:42.189Z",
+      "queuedAt": "2026-12-24T20:55:06.672Z",
       "localScore": 0
     },
     {
@@ -347,7 +331,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f1ea-1f1e8.png"
       },
-      "queuedAt": "2026-12-24T20:22:13.974Z",
+      "queuedAt": "2026-12-24T20:52:45.291Z",
       "localScore": 0
     }
   ]

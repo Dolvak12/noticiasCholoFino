@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada/",
-    "mode": "photo",
-    "title": "Vecinos del sector del Estadio denuncian ruido nocturno hasta la madrugada",
-    "caption": "🔊 Moradores del sector del Estadio denuncian música y actividad hasta las 03:00 en un local de la calle Miguel Cordero.\n\n🚧 La afectación por ruido se repite durante tres noches consecutivas, perjudicando el descanso de las familias de la zona.\n\n📋 Los vecinos solicitan la intervención de las autoridades municipales para verificar permisos y límites de decibeles.\n\n¿Qué medidas deberían aplicar los municipios frente a locales que incumplen los horarios permitidos en zonas residenciales?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "ruido",
-      "vecinos",
-      "estadio"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 12,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada-story.jpg",
-    "id": "2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-20T21:31:58.774Z",
-    "updatedAt": "2026-12-21T11:19:57.856Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-alerta-sanitaria-en-chile-tras-derrame-de-solucion-acida-en-la-mina-los-bronce/",
     "mode": "photo",
@@ -1769,5 +1741,32 @@
     "postId": "2252081552386190",
     "videoUrl": "https://www.facebook.com/reel/2252081552386190/",
     "commentId": "2252081552386190_1164954886296615"
+  },
+  {
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos/",
+    "sourceUrl": "https://www.youtube.com/watch?v=ITV1F8zYyKA&t=0s",
+    "mode": "photo",
+    "title": "Cuenca: Amistad Club registra 20 barrios para el concurso de Años Viejos",
+    "caption": "🎭 ¡La tradición de los Años Viejos se prepara en Cuenca! El Amistad Club confirmó que más de 20 barrios ya están inscritos para el concurso de este año. 🗓️ Tienes hasta el 27 de diciembre para registrar a tu barrio. El jurado recorrerá los diseños el 31 de diciembre desde las 18:00. ¿Ya sabes qué temática tendrá el monigote de tu barrio este año?",
+    "tags": [
+      "cuenca",
+      "años viejos",
+      "tradicion",
+      "ecuador"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio Cuenca (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos-story.jpg",
+    "id": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-24T20:49:40.186Z",
+    "updatedAt": "2026-12-24T20:49:40.186Z"
   }
 ]
