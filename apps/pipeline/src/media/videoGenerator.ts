@@ -3440,7 +3440,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       sale: audioPath,
     });
     const pregunta =
-      conDenuncia || esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('¿')
+      conDenuncia || esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('?')
         ? ''
         : (input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, input.zone)).trim();
     const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);

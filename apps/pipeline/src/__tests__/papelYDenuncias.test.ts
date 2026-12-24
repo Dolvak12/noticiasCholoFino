@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { devolverTildes } from '../editorial/tildes.js';
+import { abrirPreguntas, devolverTildes } from '../editorial/tildes.js';
 import { cifraDestacada } from '../media/escenaTinta.js';
 import { estadoDelPapel } from '../media/papelArrugado.js';
 import { planearReelDibujado } from '../media/reelDibujado.js';
@@ -37,4 +37,16 @@ it('devuelve las tildes que faltan sin tocar lo que está bien', () => {
   assert.equal(devolverTildes('¿Crees que varias calles como tu barrio necesitan luz?'), '¿Crees que varias calles como tu barrio necesitan luz?');
   assert.equal(devolverTildes('El cantón esta en alerta', 'Esta semana está en alerta'), 'El cantón esta en alerta');
   assert.equal(cifraDestacada('Se construyeron entre 1840 y 1850'), '');
+});
+
+it('una pregunta sin "¿" tiene su propia pantalla y no se repite', () => {
+  assert.equal(abrirPreguntas('Destruyeron dos motobombas. Conoces de otras zonas afectadas en Azuay?'), 'Destruyeron dos motobombas. ¿Conoces de otras zonas afectadas en Azuay?');
+  assert.equal(abrirPreguntas('¿Qué opinas? Y tu barrio?'), '¿Qué opinas? ¿Y tu barrio?');
+  for (const igual of ['¿Qué cambiarías primero en tu calle?', 'Y ahora, ¿qué sigue?', 'No hubo detenidos.']) assert.equal(abrirPreguntas(igual), igual);
+  assert.equal(devolverTildes('Como lo cuidarias tu?'), '¿Cómo lo cuidarías tú?');
+
+  const guion = devolverTildes('Militares destruyeron dos motobombas y material de minería ilegal en el sector Infiernillo de Sígsig. El operativo cerró sin personas detenidas, según el reporte militar. Conoces de otras zonas afectadas en Azuay?');
+  const planos = planearReelDibujado({ title: 'Militares destruyen material de minería ilegal en Infiernillo, Sígsig', keyPoints: ['Incautación y destrucción de 2 motobombas y 2 platos de lavado'], lugar: 'Sígsig, Azuay', guion, duracion: 13 });
+  const ultimo = planos.at(-1)!;
+  assert.deepEqual([ultimo.escena, ultimo.etiqueta, ultimo.texto], ['vecinos', 'TÚ QUÉ DICES', '¿Conoces de otras zonas afectadas en Azuay?']);
 });

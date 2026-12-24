@@ -1290,7 +1290,8 @@ export async function renderNewsReelEditorialLite(input: {
   }
 
   // La pregunta solo ocupa la pantalla cuando el locutor la dice; si no, va en el cierre y no tapa la noticia.
-  const preguntaDichaEn = props.closingQuestion?.trim()
+  // En los videos dibujados la pregunta ya tiene su propio dibujo: nunca se tapa con una pantalla oscura.
+  const preguntaDichaEn = !props.sinGancho && props.closingQuestion?.trim()
     ? props.captions.find((c) => c.word.includes('¿') && c.start > hookEndSec + 1 && c.start < maxPreOutroSec - 1.4)?.start
     : undefined;
   const reserveForDebateSec = preguntaDichaEn !== undefined && maxPreOutroSec >= 6.8 ? 2.1 : 0.18;

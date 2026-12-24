@@ -7,6 +7,14 @@ const PREGUNTAS: Record<string, string> = { como: 'cómo', que: 'qué', cual: 'c
 const conCaja = (modelo: string, palabra: string) => (/^[A-ZÁÉÍÓÚÑ]/.test(modelo) ? palabra[0]!.toUpperCase() + palabra.slice(1) : palabra);
 
 /**
+ * Pone el "¿" que falta. El 24 de diciembre de 2026 un guion trajo "Conoces de otras zonas afectadas en Azuay?": el video
+ * no la reconoció como pregunta y la mostró dos veces, una sobre fondo oscuro.
+ */
+export function abrirPreguntas(texto: string): string {
+  return texto.replace(/(^|[.!?…]["»”)]*\s+)([^.!?…¿]*[^.!?…¿\s]\?)/g, (_, antes: string, frase: string) => `${antes}¿${frase}`);
+}
+
+/**
  * El 23 de diciembre de 2026 un video preguntó "Como frenar la delincuencia en la policia". Devuelve las tildes usando
  * las palabras de la propia nota y una lista corta; si una palabra existe de las dos formas, no se toca.
  */
@@ -17,7 +25,7 @@ export function devolverTildes(texto: string, referencia = ''): string {
     const k = sinTilde(p).replace(/ñ/g, 'n');
     formas.set(k, (formas.get(k) ?? new Set()).add(p));
   }
-  return texto
+  return abrirPreguntas(texto)
     .replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g, (p) => {
       if (/[áéíóúüñ]/i.test(p) || p === p.toUpperCase()) return p;
       const f = formas.get(p.toLowerCase());
