@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T17:28:01.294Z",
+  "updatedAt": "2026-12-24T18:11:25.471Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -116,65 +116,49 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T17:27:12.135Z",
+      "hora": "2026-12-24T17:57:39.889Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
-      "resultado": "publicada"
+      "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T17:27:12.483Z",
+      "hora": "2026-12-24T17:57:40.085Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T17:27:12.711Z",
+      "hora": "2026-12-24T17:57:40.277Z",
       "titulo": "2 policías en servicio activo roban una casa en Cuenca",
       "fuente": "Diario La Prensa Riobamba",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T17:27:12.949Z",
-      "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
-      "fuente": "Unsión TV Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T17:27:13.187Z",
+      "hora": "2026-12-24T17:57:40.424Z",
       "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T17:27:13.778Z",
+      "hora": "2026-12-24T17:57:40.600Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T17:27:14.588Z",
+      "hora": "2026-12-24T17:57:40.801Z",
       "titulo": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
       "fuente": "El Universo",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T17:57:40.984Z",
+      "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
+      "fuente": "Unsión TV Cuenca",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-sucesos",
-        "sourceName": "Diario El Mercurio · Sucesos",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Militares destruyen material de minería ilegal en Infiernillo, Sígsig",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/mineria-ilegal-infiernillo-sigsig-azuay-militares/",
-        "publishedAt": "2026-12-24T16:06:36.000Z",
-        "rawSummary": "Militares destruyeron material de minería ilegal en el cantón Sígsig, en el lugar conocido como Infiernillo – Gallos. No hubo personas detenidas. De acuerdo con el informe de seguridad, en este punto de cantón se ejecutó una operación en la que se identificaron indicios de actividades presuntamente relacionadas con la extracción minera no autorizada. Tras... La entrada Militares destruyen material de minería ilegal en Infiernillo, Sígsig se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Sucesos"
-      },
-      "queuedAt": "2026-12-24T17:27:21.493Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "municipio-cuenca",
@@ -189,7 +173,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
       },
-      "queuedAt": "2026-12-24T17:27:53.285Z",
+      "queuedAt": "2026-12-24T18:10:28.174Z",
       "localScore": 4
     },
     {
@@ -206,7 +190,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-24T17:27:51.197Z",
+      "queuedAt": "2026-12-24T18:10:29.293Z",
       "localScore": 4
     },
     {
@@ -222,7 +206,7 @@
         "rawSummary": "Cámaras rastrearon un carro rojo hasta Aranjuez; incautaron pistola Jericó, supresor y un vehículo, y la Fiscalía avanza en audiencias preliminares.",
         "publisherLabel": "El Tiempo on MSN"
       },
-      "queuedAt": "2026-12-24T17:27:58.580Z",
+      "queuedAt": "2026-12-24T18:10:32.980Z",
       "localScore": 2
     },
     {
@@ -238,7 +222,7 @@
         "rawSummary": "El abogado ingresó una ampliación de querella por estafa el 4 de diciembre y el 23 acompañó al CEO de la minera ante la Fiscalía, donde declaró como imputado.",
         "publisherLabel": "El Desconcierto"
       },
-      "queuedAt": "2026-12-24T17:27:59.379Z",
+      "queuedAt": "2026-12-24T18:10:33.498Z",
       "localScore": 2
     },
     {
@@ -254,40 +238,58 @@
         "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
         "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-24T17:28:00.286Z",
+      "queuedAt": "2026-12-24T18:10:34.023Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
-        "sourceType": "verified-media",
+        "sourceId": "salud-ecuador",
+        "sourceName": "Ministerio de Salud Pública",
+        "sourceType": "official",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Asesinan a mecánico en Patillas",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/asesinan-a-mecanico-en-patillas/",
-        "publishedAt": "2026-12-24T05:25:00.000Z",
-        "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
-        "publisherLabel": "Primera Hora"
+        "defaultZone": "Ecuador",
+        "title": "El Gobierno Nacional equipa al Hospital Yerovi Mackuart para que pacientes de Salcedo accedan a rayos X sin salir del cantón",
+        "link": "https://www.salud.gob.ec/el-gobierno-nacional-equipa-al-hospital-yerovi-mackuart-para-que-pacientes-de-salcedo-accedan-a-rayos-x-sin-salir-del-canton/",
+        "publishedAt": "2026-12-24T17:49:49.000Z",
+        "rawSummary": "Salcedo, 24 de diciembre de 2026 El Gobierno Nacional, a través del Ministerio de Salud Pública (MSP), entregó e instaló un equipo de Rayos X en el Hospital Básico Yerovi Mackuart, en el cantón Salcedo, provincia de Cotopaxi. La adquisición demandó una inversión de USD 67.200 y beneficia de forma directa a cerca de 70.856 habitantes de la zona. La… Read more →",
+        "publisherLabel": "Ministerio de Salud Pública"
       },
-      "queuedAt": "2026-12-24T17:28:00.789Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T18:11:17.892Z",
+      "localScore": 0
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Tres personas enfrentan cargos tras denuncia de delitos sexuales contra menores en Patillas",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/tres-personas-enfrentan-cargos-tras-denuncia-de-delitos-sexuales-contra-menores-en-patillas/",
-        "publishedAt": "2026-12-24T05:25:00.000Z",
-        "rawSummary": "La fiscal Gabriela Torres Rivera, radicó ayer cargos criminales contra Víctor Manuel Díaz Velázquez, de 28 años, por agresión sexual, incesto, corrupción de menores y tres cargos por maltrato de menor ...",
-        "publisherLabel": "Primera Hora"
+        "defaultZone": "Ecuador",
+        "title": "Gobierno ajusta requisitos para la transformación de clubes en sociedades anónimas deportivas y establece causales de acefalía",
+        "link": "https://eluniverso.com/politica/ejecutivo/gobierno-ajusta-requisitos-para-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas-y-establece-causales-de-acefalia-nota/",
+        "publishedAt": "2026-12-24T17:21:42.000Z",
+        "rawSummary": "En el Decreto 572, el presidente de la República, Daniel Noboa, expidió 32 artículos de reforma al Reglamento a la Ley del Deporte.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/h0DKMGW6fojJiLefwnJxsf8kHOE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/TOWSZNWEXNCUXGNK3VK2FCUI6Q.jpg"
       },
-      "queuedAt": "2026-12-24T17:28:01.293Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T18:08:07.890Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Piero Hincapié revela cómo fue su primer contacto con Marcelo Gallardo en la selección de Ecuador",
+        "link": "https://eluniverso.com/deportes/futbol/piero-hincapie-revela-como-fue-su-primer-contacto-con-marcelo-gallardo-en-la-seleccion-de-ecuador-nota/",
+        "publishedAt": "2026-12-24T17:08:01.000Z",
+        "rawSummary": "El defensor del Arsenal contó que conoció al entrenador argentino mediante una llamada, debido a una lesión que lo dejó fuera de su primera convocatoria.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/NHQqA7YMpyzfFlvJTeaUElm8W04=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/IOYKVWCXB5GRBN3SAUJAYTDROM.jpg"
+      },
+      "queuedAt": "2026-12-24T18:11:25.297Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -302,7 +304,7 @@
         "rawSummary": "La Ley de alivio financiero, que contempla aportes al IESS sobre los décimos y medidas para los afectados por El Niño, aún debe cumplir el trámite para entrar en vigencia.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T17:27:43.025Z",
+      "queuedAt": "2026-12-24T18:08:09.183Z",
       "localScore": 0
     },
     {
@@ -319,7 +321,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f1ea-1f1e8.png"
       },
-      "queuedAt": "2026-12-24T17:27:44.601Z",
+      "queuedAt": "2026-12-24T18:08:10.591Z",
       "localScore": 0
     },
     {
@@ -336,7 +338,7 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29d9c5d663f.png"
       },
-      "queuedAt": "2026-12-24T17:27:50.777Z",
+      "queuedAt": "2026-12-24T18:10:16.006Z",
       "localScore": 0
     },
     {
@@ -353,7 +355,7 @@
         "publisherLabel": "Diario Extra Ecuador",
         "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29394bdefb8.jpeg"
       },
-      "queuedAt": "2026-12-24T17:27:54.286Z",
+      "queuedAt": "2026-12-24T18:10:31.196Z",
       "localScore": 0
     }
   ]

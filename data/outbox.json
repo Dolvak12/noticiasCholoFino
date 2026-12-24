@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende/",
-    "mode": "photo",
-    "title": "COE Nacional impulsa uso de maquinaria incautada en minería ilegal para atender emergencia invernal",
-    "caption": "🚧🚜 El COE Nacional resolvió impulsar el uso de maquinaria pesada incautada en operativos contra la minería ilegal para atender emergencias viales causadas por el invierno. La medida busca acelerar la recuperación de rutas afectadas en todo el país. ¿Consideras que esta medida ayudará a mejorar la respuesta en las carreteras?",
-    "tags": [
-      "ecuador",
-      "coe nacional",
-      "minería",
-      "clima",
-      "vialidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Metro Ecuador",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende-story.jpg",
-    "id": "2026-12-20-coe-nacional-impulsa-uso-de-maquinaria-incautada-en-mineria-ilegal-para-atende",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-20T15:57:08.115Z",
-    "updatedAt": "2026-12-20T15:58:18.236Z",
-    "dispatchedAt": "2026-12-20T15:58:16.741Z",
-    "postId": "1540779625777323_122114873505564475",
-    "commentId": "122114873505564475_1476485000753117"
-  },
-  {
     "slug": "2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-cuenca-prepara-por-primera-vez-una-reserva-propia-de-ayuda-humanitaria-para-en/",
     "mode": "photo",
@@ -1761,5 +1731,41 @@
     "dispatchedAt": "2026-12-24T16:19:11.763Z",
     "postId": "1540779625777323_122116353975564475",
     "commentId": "122116353975564475_1484880527093342"
+  },
+  {
+    "slug": "2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig/",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/mineria-ilegal-infiernillo-sigsig-azuay-militares/",
+    "mode": "video",
+    "title": "Militares destruyen material de minería ilegal en Infiernillo, Sígsig",
+    "caption": "🚨 Militares destruyeron material de minería ilegal en el sector Infiernillo del cantón Sígsig sin dejar personas detenidas durante el operativo. 🚜 Entre los equipos incinerados constan dos motobombas, mangueras de succión y platos de lavado usados en la extracción no autorizada. ¿Conoces de otros puntos con minería ilegal en Azuay?",
+    "tags": [
+      "sigsig",
+      "azuay",
+      "minería",
+      "seguridad",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Azuay",
+    "sourceName": "Diario El Mercurio · Sucesos",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig-story.jpg",
+    "id": "2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig",
+    "status": "posted_needs_story",
+    "attempts": 1,
+    "createdAt": "2026-12-24T18:07:51.421Z",
+    "updatedAt": "2026-12-24T18:13:31.702Z",
+    "dispatchedAt": "2026-12-24T18:13:57.072Z",
+    "postId": "2296764320890811",
+    "videoUrl": "https://www.facebook.com/reel/2296764320890811/",
+    "commentId": "2296764320890811_1660033755132867"
   }
 ]
