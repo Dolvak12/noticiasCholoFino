@@ -154,9 +154,13 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
   const cAlto = 1080;
   const color = new Uint8Array(cw * S * cAlto * S * 3);
   const prof = new Float32Array(cw * S * cAlto * S);
-  let capa: { rgba: Uint8Array; clave: string } | null = null;
+  const rgba = new Uint8Array(cw * cAlto * 4);
+  /** Cuánto oscurece la sombra cada punto del fondo. Se calcula una vez por postura del papel. */
+  const sombra = new Float32Array(cw * cAlto);
+  let clavePintada = '';
 
-  const dibujar = (t: number, fin: number): Uint8Array => {
+  // Cuentas simples y sin crear objetos por punto: el servidor tiene un solo procesador.
+  const dibujar = (t: number, fin: number): void => {
     const e = estadoDelPapel(t, fin);
     prof.fill(-1e9);
     const [sg, cg] = [Math.sin(e.giro), Math.cos(e.giro)];
@@ -189,7 +193,7 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
       const reves = n[2] < 0;
       const q = reves ? -1 : 1;
       const luz = ((n[0] * -0.46 + n[1] * -0.56 + n[2] * 0.69) / largo) * q;
-      const sombra = Math.max(0.42, Math.min(1.12, 1 + (luz - 0.69) * contraste));
+      const luzCara = Math.max(0.42, Math.min(1.12, 1 + (luz - 0.69) * contraste));
       const area = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]);
       if (Math.abs(area) < 0.5) continue;
       const x0 = Math.max(0, Math.floor(Math.min(A[0], B[0], C[0])));
@@ -197,41 +201,64 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
       const y0 = Math.max(0, Math.floor(Math.min(A[1], B[1], C[1])));
       const y1 = Math.min(HH - 1, Math.ceil(Math.max(A[1], B[1], C[1])));
       const [ta, tb, tc] = [PUNTOS[a]!, PUNTOS[b]!, PUNTOS[c]!];
+      const [ax, ay, az] = A;
+      const [bx, by, bz] = [B[0] - ax, B[1] - ay, B[2]];
+      const [cx, cy, cz] = [C[0] - ax, C[1] - ay, C[2]];
+      const [fa, fb, fc] = [abiertos[a]!, abiertos[b]!, abiertos[c]!];
       for (let y = y0; y <= y1; y++) {
+        const py = y - ay;
         for (let x = x0; x <= x1; x++) {
-          const w1 = ((x - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (y - A[1])) / area;
-          const w2 = ((B[0] - A[0]) * (y - A[1]) - (x - A[0]) * (B[1] - A[1])) / area;
+          const px = x - ax;
+          const w1 = (px * cy - cx * py) / area;
+          if (w1 < -0.001) continue;
+          const w2 = (bx * py - px * by) / area;
           const w0 = 1 - w1 - w2;
-          if (w0 < -0.001 || w1 < -0.001 || w2 < -0.001) continue;
-          const z = A[2] * w0 + B[2] * w1 + C[2] * w2;
+          if (w0 < -0.001 || w2 < -0.001) continue;
+          const z = az * w0 + bz * w1 + cz * w2;
           const k = y * WW + x;
           if (z <= prof[k]!) continue;
           prof[k] = z;
-          let [r, g, bl] = [250, 245, 232];
+          let r = 250;
+          let g = 245;
+          let bl = 232;
           if (!reves) {
-            const fx = Math.max(0, Math.min(tw - 1.001, (ta.u * w0 + tb.u * w1 + tc.u * w2) * tw - 0.5));
-            const fy = Math.max(0, Math.min(th - 1.001, (ta.v * w0 + tb.v * w1 + tc.v * w2) * th - 0.5));
-            const [ix, iy] = [Math.floor(fx), Math.floor(fy)];
-            const [dx, dy] = [fx - ix, fy - iy];
-            const o = (iy * tw + ix) * 3;
-            const m = (s: number) => (tex[o + s]! * (1 - dx) + tex[o + s + 3]! * dx) * (1 - dy) + (tex[o + s + tw * 3]! * (1 - dx) + tex[o + s + 3 + tw * 3]! * dx) * dy;
             // Por fuera de la bola se ve el papel; la foto aparece cuando esa parte se abre.
-            const v = suaviza(((abiertos[a]! * w0 + abiertos[b]! * w1 + abiertos[c]! * w2) - 0.04) / 0.3);
-            [r, g, bl] = [r + (m(0) - r) * v, g + (m(1) - g) * v, bl + (m(2) - bl) * v];
+            const v = suaviza((fa * w0 + fb * w1 + fc * w2 - 0.04) / 0.3);
+            if (v > 0) {
+              const fx = Math.max(0, Math.min(tw - 1.001, (ta.u * w0 + tb.u * w1 + tc.u * w2) * tw - 0.5));
+              const fy = Math.max(0, Math.min(th - 1.001, (ta.v * w0 + tb.v * w1 + tc.v * w2) * th - 0.5));
+              const ix = Math.floor(fx);
+              const iy = Math.floor(fy);
+              const dx = fx - ix;
+              const dy = fy - iy;
+              const o = (iy * tw + ix) * 3;
+              const q = o + tw * 3;
+              const p00 = (1 - dx) * (1 - dy);
+              const p10 = dx * (1 - dy);
+              const p01 = (1 - dx) * dy;
+              const p11 = dx * dy;
+              r += (tex[o]! * p00 + tex[o + 3]! * p10 + tex[q]! * p01 + tex[q + 3]! * p11 - r) * v;
+              g += (tex[o + 1]! * p00 + tex[o + 4]! * p10 + tex[q + 1]! * p01 + tex[q + 4]! * p11 - g) * v;
+              bl += (tex[o + 2]! * p00 + tex[o + 5]! * p10 + tex[q + 2]! * p01 + tex[q + 5]! * p11 - bl) * v;
+            }
           }
-          color[k * 3] = Math.min(255, r * sombra);
-          color[k * 3 + 1] = Math.min(255, g * sombra);
-          color[k * 3 + 2] = Math.min(255, bl * sombra);
+          color[k * 3] = Math.min(255, r * luzCara);
+          color[k * 3 + 1] = Math.min(255, g * luzCara);
+          color[k * 3 + 2] = Math.min(255, bl * luzCara);
         }
       }
     }
-    const rgba = new Uint8Array(cw * cAlto * 4);
+    rgba.fill(0);
     for (let y = 0; y < cAlto; y++) {
       for (let x = 0; x < cw; x++) {
-        let [r, g, b, n] = [0, 0, 0, 0];
+        let r = 0;
+        let g = 0;
+        let b = 0;
+        let n = 0;
+        const k0 = y * S * WW + x * S;
         for (let sy = 0; sy < S; sy++) {
           for (let sx = 0; sx < S; sx++) {
-            const k = (y * S + sy) * WW + x * S + sx;
+            const k = k0 + sy * WW + sx;
             if (prof[k]! <= -1e8) continue;
             r += color[k * 3]!;
             g += color[k * 3 + 1]!;
@@ -247,11 +274,11 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
         rgba[o + 3] = (n * 255) / (S * S);
       }
     }
-    return rgba;
+    sombrear();
   };
 
   /** Sombra suave: la silueta corrida, promediada en una cuadrícula gruesa. */
-  const sombraDe = (rgba: Uint8Array): { s: Float32Array; w: number; h: number; paso: number } => {
+  const sombrear = (): void => {
     const paso = 12;
     const [w, h] = [cw / paso, cAlto / paso];
     let s = new Float32Array(w * h);
@@ -265,37 +292,46 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
       }
       s = d;
     }
-    return { s, w, h, paso };
+    for (let y = 0; y < cAlto; y++) {
+      const fy = Math.max(0, Math.min(h - 1.01, (y - 20) / paso - 0.5));
+      const iy = Math.floor(fy);
+      const dy = fy - iy;
+      for (let x = 0; x < cw; x++) {
+        const fx = Math.max(0, Math.min(w - 1.01, (x - 14) / paso - 0.5));
+        const ix = Math.floor(fx);
+        const dx = fx - ix;
+        const i = iy * w + ix;
+        sombra[y * cw + x] = 1 - 0.36 * ((s[i]! * (1 - dx) + s[i + 1]! * dx) * (1 - dy) + (s[i + w]! * (1 - dx) + s[i + w + 1]! * dx) * dy);
+      }
+    }
   };
 
   return {
     pintar(cuadro, ancho, alto, t, fin) {
       const paso = Math.floor(t * FPS_PAPEL + 1e-6) / FPS_PAPEL;
-      const clave = paso.toFixed(3);
-      if (capa?.clave !== clave) capa = { rgba: dibujar(paso, fin), clave };
-      const { rgba } = capa;
-      const { s, w, h, paso: q } = sombraDe(rgba);
+      const clave = `${paso.toFixed(3)}/${fin}`;
+      if (clavePintada !== clave) dibujar(paso, fin);
+      clavePintada = clave;
       const y0 = CENTRO_Y - cAlto / 2;
-      for (let y = 0; y < cAlto; y++) {
-        const Y = y + y0;
-        if (Y < 0 || Y >= alto) continue;
+      for (let y = Math.max(0, -y0); y < cAlto && y + y0 < alto; y++) {
         for (let x = 0; x < cw && x < ancho; x++) {
-          const o = (Y * ancho + x) * 4;
-          const p = (y * cw + x) * 4;
-          const a = rgba[p + 3]! / 255;
-          if (a < 1) {
-            const fx = Math.max(0, Math.min(w - 1.01, (x - 14) / q - 0.5));
-            const fy = Math.max(0, Math.min(h - 1.01, (y - 20) / q - 0.5));
-            const [ix, iy] = [Math.floor(fx), Math.floor(fy)];
-            const [dx, dy] = [fx - ix, fy - iy];
-            const m = (s[iy * w + ix]! * (1 - dx) + s[iy * w + ix + 1]! * dx) * (1 - dy) + (s[(iy + 1) * w + ix]! * (1 - dx) + s[(iy + 1) * w + ix + 1]! * dx) * dy;
-            const f = 1 - 0.36 * m;
-            for (let c = 0; c < 3; c++) cuadro[o + c] = cuadro[o + c]! * f * (1 - a) + rgba[p + c]! * a;
-          } else {
+          const k = y * cw + x;
+          const o = ((y + y0) * ancho + x) * 4;
+          const p = k * 4;
+          const opaco = rgba[p + 3]!;
+          if (opaco === 255) {
             cuadro[o] = rgba[p]!;
             cuadro[o + 1] = rgba[p + 1]!;
             cuadro[o + 2] = rgba[p + 2]!;
+            continue;
           }
+          const f = sombra[k]!;
+          if (opaco === 0 && f === 1) continue;
+          const a = opaco / 255;
+          const g = f * (1 - a);
+          cuadro[o] = cuadro[o]! * g + rgba[p]! * a;
+          cuadro[o + 1] = cuadro[o + 1]! * g + rgba[p + 1]! * a;
+          cuadro[o + 2] = cuadro[o + 2]! * g + rgba[p + 2]! * a;
         }
       }
     },
