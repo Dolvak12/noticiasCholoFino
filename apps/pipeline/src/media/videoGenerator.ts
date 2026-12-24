@@ -1598,11 +1598,11 @@ export async function synthesizeSpeechClip(
   if (opts?.preferredEngine !== 'edge') {
     try {
       const piperWav = resolve(workDir, `piper-${tag}.wav`);
-      execFileSync(
+      const dijo = execFileSync(
         PYTHON_BIN,
         [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--length-scale', '0.94', '--out-wav', piperWav],
         { stdio: 'pipe', env: process.env }
-      );
+      ).toString();
       if (existsSync(piperWav)) {
         execFileSync(
           'ffmpeg',
@@ -1615,7 +1615,7 @@ export async function synthesizeSpeechClip(
           ],
           { stdio: 'pipe' }
         );
-        if (existsSync(synthTarget)) return finalizeClip('piper-tts-offline');
+        if (existsSync(synthTarget)) return finalizeClip(`piper-tts-offline-${dijo.match(/voz=\S*?-([a-z]+)-/)?.[1] ?? 'es'}`);
       }
     } catch {
       // Fallback a SAPI5 local
@@ -3291,6 +3291,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   }
 
   // 2. Generar o reutilizar cierre con exactamente el mismo motor + timbre que el cuerpo
+  // En Piper el nombre guardado lleva la voz: el cierre no puede sonar con otra persona que el cuerpo.
+  const vozFija = usedBaseVoiceLabel.startsWith('piper') ? usedBaseVoiceLabel : '';
   const engineKey = usedBaseVoiceLabel.startsWith('piper')
     ? 'piper'
     : usedBaseVoiceLabel.startsWith('edge')
@@ -3298,7 +3300,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   // El cierre y la invitación dicen siempre lo mismo: se graban una vez por voz y se guardan.
   const grabarFijo = async (texto: string, clave: string): Promise<string> => {
-    const guardado = resolve(outroCacheDir, `fijo-v8-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${clave}.wav`);
+    const guardado = resolve(outroCacheDir, `fijo-v8-${rezeApplied ? 'reze-' : ''}${vozFija || engineKey}-${selectedVoice.voiceId}-${clave}.wav`);
     if (existsSync(guardado)) return guardado;
     if (rezeApplied && rvcConfig) {
       const base = resolve(workDir, `${clave}-raw-base.mp3`);

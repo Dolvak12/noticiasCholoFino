@@ -110,7 +110,7 @@ cholofino_video_newsroom:
     - python3 -m pip install --no-cache-dir --break-system-packages -q piper-tts "edge-tts>=7.4.2" youtube-transcript-api yt-dlp
     - npm ci
     - mkdir -p apps/pipeline/assets/piper
-    - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-ald-medium
+    - python3 -m piper.download_voices --download-dir apps/pipeline/assets/piper es_MX-claude-high es_MX-ald-medium
     - |
       if [ -n "${R2_ACCOUNT_ID:-}" ] && [ -n "${R2_ACCESS_KEY_ID:-}" ] && [ -n "${R2_SECRET_ACCESS_KEY:-}" ]; then
         DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true npm run pipeline:run -- --limit=1 --with-video
