@@ -9,6 +9,13 @@ INTERVAL="${PIPELINE_INTERVAL_SECONDS:-7200}"
 QUIET_UNTIL="${QUIET_UNTIL_HOUR:-6}"
 OUTBOX_MID_INTERVAL_SECONDS="${OUTBOX_MID_INTERVAL_SECONDS:-1800}"
 
+# Techo de heap V8 para VM de 952 MiB en Oracle: fuerza GC a tiempo y evita OOM-kill / swap thrashing
+NODE_HEAP_MB="${NODE_MAX_OLD_SPACE_MB:-448}"
+case "${NODE_OPTIONS:-}" in
+  *--max-old-space-size*) ;;
+  *) export NODE_OPTIONS="${NODE_OPTIONS:+${NODE_OPTIONS} }--max-old-space-size=${NODE_HEAP_MB}" ;;
+esac
+
 # Bloquear formato de video legado ('legacy'): forzar 'editorial' salvo 'remotion' explícito
 if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
   export VIDEO_ENGINE="editorial"
@@ -312,12 +319,13 @@ while true; do
   PRE_PUBLISHED_TODAY=$(count_published_today_ec)
   PRE_TARGET_BY_HOUR=$(node -e "const h=$HOUR,m=Number('${MAX_DAILY}');console.log(m>0?Math.min(m,Math.max(2,Math.ceil((Math.max(0,Math.min(17,h-5))/17)*m))):0)" 2>/dev/null || echo 0)
   RUN_LIMIT="${WEB_MAX_ARTICLES_PER_CYCLE:-2}"
+  VIDEO_RUN_LIMIT="${WEB_VIDEO_MAX_ARTICLES_PER_CYCLE:-1}"
 
   # Alternancia persistente 1:1 Video/Post basada en outbox.json (inmune a reinicios)
   VIDEO_PUBLISHED_THIS_CYCLE=0
   WANT_VIDEO=$(should_run_video_cycle)
   if [ "$WANT_VIDEO" -eq 1 ]; then
-    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="$RUN_LIMIT" --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
+    DEFER_SEO_PING=true DEFER_SOCIAL_PUBLISH=true con_limite 60m npm run pipeline:run -- --limit="$VIDEO_RUN_LIMIT" --with-video && VIDEO_PUBLISHED_THIS_CYCLE=1 || echo "WARN: pipeline:run --with-video devolvio error"
     if [ "$VIDEO_PUBLISHED_THIS_CYCLE" -eq 1 ]; then
       LAST_WAS_VIDEO=1
     fi

@@ -5,6 +5,8 @@ const lastRequestByHost = new Map<string, number>();
 const etagCache = new Map<string, { etag?: string; lastModified?: string; body: string }>();
 
 const MIN_HOST_DELAY_MS = 1500;
+const MAX_ETAG_CACHE_ENTRIES = 25;
+const MAX_ETAG_CACHE_BODY_CHARS = 512_000;
 
 async function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -73,11 +75,15 @@ export async function politeFetch(url: string, maxRetries = 2): Promise<FetchRes
       }
 
       const body = await res.text();
-      etagCache.set(url, {
-        etag: res.headers.get('etag') ?? undefined,
-        lastModified: res.headers.get('last-modified') ?? undefined,
-        body,
-      });
+      const etag = res.headers.get('etag') ?? undefined;
+      const lastModified = res.headers.get('last-modified') ?? undefined;
+      if ((etag || lastModified) && body.length <= MAX_ETAG_CACHE_BODY_CHARS) {
+        if (etagCache.size >= MAX_ETAG_CACHE_ENTRIES && !etagCache.has(url)) {
+          const oldestKey = etagCache.keys().next().value;
+          if (oldestKey !== undefined) etagCache.delete(oldestKey);
+        }
+        etagCache.set(url, { etag, lastModified, body });
+      }
 
       return { url, status: res.status, body, fromCache: false };
     } catch (err) {
