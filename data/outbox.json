@@ -1731,10 +1731,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig-story.jpg",
     "id": "2026-12-24-militares-destruyen-material-de-mineria-ilegal-en-infiernillo-sigsig",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T18:07:51.421Z",
-    "updatedAt": "2026-12-24T18:13:31.702Z",
+    "updatedAt": "2026-12-24T18:58:32.280Z",
     "dispatchedAt": "2026-12-24T18:13:57.072Z",
     "postId": "2296764320890811",
     "videoUrl": "https://www.facebook.com/reel/2296764320890811/",
@@ -1760,9 +1760,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de-story.jpg",
     "id": "2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T18:55:44.715Z",
-    "updatedAt": "2026-12-24T18:55:44.715Z"
+    "updatedAt": "2026-12-24T18:59:18.978Z",
+    "dispatchedAt": "2026-12-24T18:59:17.311Z",
+    "postId": "1540779625777323_122116389639564475",
+    "commentId": "122116389639564475_1176575208292382"
   }
 ]

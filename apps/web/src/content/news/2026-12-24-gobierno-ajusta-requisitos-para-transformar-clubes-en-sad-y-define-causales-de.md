@@ -27,6 +27,8 @@ factBox:
   - label: Cifra clave
     value: Cuórum según estatuto; 10 días para notificar cambios
 imageCredit: "Foto: Daniel Noboa (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122116389639564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de.mp3
 tags:
   - ecuador
