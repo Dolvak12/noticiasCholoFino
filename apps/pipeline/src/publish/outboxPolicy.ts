@@ -1,7 +1,9 @@
 import {
   canonicalizeUrl,
   computeEventSimilarity,
+  extractEventTokens,
   extractFactTokens,
+  filterSpecificFactTokens,
   hasConflictingLocationAnchor,
 } from '../store/stateStore.js';
 
@@ -605,7 +607,9 @@ export function findOutboxDuplicateEvent<
   const candSourceUrl = candidate.sourceUrl ? canonicalizeUrl(candidate.sourceUrl) : '';
   const candTitle = String(candidate.title || '').trim();
   const candCaptionClean = stripCaptionBoilerplate(candidate.caption);
-  const candFacts = candTitle || candCaptionClean ? extractFactTokens(candTitle, candCaptionClean) : new Set<string>();
+  const candGeoText = `${candTitle} ${candCaptionClean}`.trim();
+  const candFacts = candTitle || candCaptionClean ? filterSpecificFactTokens(extractFactTokens(candTitle, candCaptionClean)) : new Set<string>();
+  const candSpecificTitleTokens = candTitle ? filterSpecificFactTokens(extractEventTokens(candTitle)) : new Set<string>();
 
   for (const existing of existingItems) {
     if (!existing || existing.slug === candidate.slug || existing.status === 'failed') continue;
@@ -621,23 +625,33 @@ export function findOutboxDuplicateEvent<
     if (candSourceUrl && existing.sourceUrl && canonicalizeUrl(existing.sourceUrl) === candSourceUrl) {
       return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-source-url' };
     }
-    if (candTitle && existing.title) {
-      const sim = computeEventSimilarity(candTitle, existing.title);
+
+    const existingTitle = String(existing.title || '').trim();
+    const existingCaptionClean = stripCaptionBoilerplate(existing.caption);
+    const existingGeoText = `${existingTitle} ${existingCaptionClean}`.trim();
+    if (hasConflictingLocationAnchor(candGeoText, existingGeoText)) {
+      continue;
+    }
+
+    if (candTitle && existingTitle) {
+      const sim = computeEventSimilarity(candTitle, existingTitle);
       if ((sim.intersection >= 3 && sim.overlap >= 0.55) || (sim.intersection >= 3 && sim.jaccard >= 0.45)) {
-        return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
+        const existingSpecificTitleTokens = filterSpecificFactTokens(extractEventTokens(existingTitle));
+        let specificShared = 0;
+        for (const tok of candSpecificTitleTokens) if (existingSpecificTitleTokens.has(tok)) specificShared++;
+        if (specificShared >= 2) {
+          return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
+        }
       }
     }
-    if (candFacts.size > 0 && !hasConflictingLocationAnchor(candTitle, existing.title || '')) {
-      const existingCaptionClean = stripCaptionBoilerplate(existing.caption);
-      if (existing.title || existingCaptionClean) {
-        const existingFacts = extractFactTokens(existing.title || '', existingCaptionClean);
-        const minFacts = Math.min(candFacts.size, existingFacts.size);
-        if (minFacts > 0) {
-          let shared = 0;
-          for (const tok of candFacts) if (existingFacts.has(tok)) shared++;
-          if ((shared >= 5 && shared / minFacts >= 0.45) || (shared >= 7 && shared / minFacts >= 0.28)) {
-            return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
-          }
+    if (candFacts.size > 0 && (existingTitle || existingCaptionClean)) {
+      const existingFacts = filterSpecificFactTokens(extractFactTokens(existingTitle, existingCaptionClean));
+      const minFacts = Math.min(candFacts.size, existingFacts.size);
+      if (minFacts > 0) {
+        let shared = 0;
+        for (const tok of candFacts) if (existingFacts.has(tok)) shared++;
+        if ((shared >= 5 && shared / minFacts >= 0.45) || (shared >= 7 && shared / minFacts >= 0.28)) {
+          return { duplicate: true, matchedSlug: existing.slug, reason: 'duplicate-outbox-event' };
         }
       }
     }
