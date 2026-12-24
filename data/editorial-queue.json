@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T15:18:20.688Z",
+  "updatedAt": "2026-12-24T15:46:48.672Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -116,31 +116,53 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:13:07.418Z",
+      "hora": "2026-12-24T15:40:03.186Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
-      "resultado": "publicada"
+      "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:13:07.920Z",
+      "hora": "2026-12-24T15:40:03.587Z",
       "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
       "fuente": "Unsión TV Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:13:08.096Z",
+      "hora": "2026-12-24T15:40:04.084Z",
       "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:13:08.290Z",
+      "hora": "2026-12-24T15:40:04.690Z",
+      "titulo": "2 policías en servicio activo roban una casa en Cuenca",
+      "fuente": "Diario La Prensa Riobamba",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T15:40:05.181Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-parroquias-sucesos",
+        "sourceName": "Naranjal está cerrada en dos tramos este jueves 24",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Vía Cuenca– Molleturo",
+        "link": "https://www.eluniverso.com/comunidad/guayaquil/via-cuenca-molleturo-naranjal-esta-cerrada-en-dos-tramos-este-jueves-24-nota/",
+        "publishedAt": "2026-12-24T06:02:00.000Z",
+        "rawSummary": "En Azuay y Cañar hay tramos viales que registran problemas este jueves 24 de diciembre. El sistema ECU 911 informó que dos tramos de la vía Cuenca–Molleturo–Naranjal (E582) se encuentran cerrados, en ...",
+        "publisherLabel": "Naranjal está cerrada en dos tramos este jueves 24"
+      },
+      "queuedAt": "2026-12-24T15:43:52.807Z",
+      "localScore": 8
+    },
     {
       "item": {
         "sourceId": "el-universo",
@@ -155,7 +177,7 @@
         "publisherLabel": "Naranjal está cerrada en dos tramos este jueves 24",
         "imageUrl": "https://eluniverso.com/resizer/yKNNWDGwZytA3cPJWmBxxMArRxk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HSEMD522PNFDLMMHWZYQJQLQD4.jpg"
       },
-      "queuedAt": "2026-12-24T15:16:56.977Z",
+      "queuedAt": "2026-12-24T15:43:44.431Z",
       "localScore": 4
     },
     {
@@ -172,7 +194,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
       },
-      "queuedAt": "2026-12-24T15:17:04.488Z",
+      "queuedAt": "2026-12-24T15:43:51.875Z",
       "localScore": 4
     },
     {
@@ -189,7 +211,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-24T15:16:59.082Z",
+      "queuedAt": "2026-12-24T15:43:52.093Z",
       "localScore": 4
     },
     {
@@ -206,7 +228,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/JkFsdlsMjCqUA7jymEdCFxV3tds=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/THCNW426TNALPL7AO34H22WFFU.jpg"
       },
-      "queuedAt": "2026-12-24T15:17:04.691Z",
+      "queuedAt": "2026-12-24T15:43:54.610Z",
       "localScore": 2
     },
     {
@@ -222,7 +244,7 @@
         "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
         "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-24T15:17:06.706Z",
+      "queuedAt": "2026-12-24T15:43:56.177Z",
       "localScore": 2
     },
     {
@@ -238,7 +260,7 @@
         "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T15:17:06.903Z",
+      "queuedAt": "2026-12-24T15:43:56.311Z",
       "localScore": 2
     },
     {
@@ -254,7 +276,7 @@
         "rawSummary": "La fiscal Gabriela Torres Rivera, radicó ayer cargos criminales contra Víctor Manuel Díaz Velázquez, de 28 años, por agresión sexual, incesto, corrupción de menores y tres cargos por maltrato de menor ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T15:17:07.176Z",
+      "queuedAt": "2026-12-24T15:43:56.486Z",
       "localScore": 2
     },
     {
@@ -270,7 +292,7 @@
         "rawSummary": "El informe policíaco indica que, según la investigación preliminar, “el señor Roberto Feliciano Rolón, de 57 años de edad, residente del municipio de Bayamón, conducía una motora marca Harley-Davidson ...",
         "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-24T15:17:07.372Z",
+      "queuedAt": "2026-12-24T15:46:25.290Z",
       "localScore": 2
     },
     {
@@ -286,40 +308,23 @@
         "rawSummary": "Un motociclista murió en un accidente de tránsito reportado esta madrugada en el expreso Martínez Nadal (PR-20), en Guaynabo, informó la Policía de Puerto Rico. Una llamada telefónica alertó a las ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T15:18:20.683Z",
+      "queuedAt": "2026-12-24T15:46:26.032Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
         "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "El Niño deja 89 muertos y más de 357 000 afectados en Ecuador",
-        "link": "https://www.elcomercio.com/actualidad/ecuador/el-nino-deja-89-muertos-y-mas-357-000-afectados-ecuador/",
-        "publishedAt": "2026-12-24T14:09:46.000Z",
-        "rawSummary": "Las inundaciones y los deslizamientos también afectan carreteras, puentes, establecimientos educativos y centros de salud en varias provincias.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-24T15:16:55.786Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
+        "defaultCategory": "deportes",
         "defaultZone": "Ecuador",
-        "title": "IESS: sindicatos y oposición anuncian demandas contra la ley que incluye los décimos",
-        "link": "https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html",
-        "publishedAt": "2026-12-24T14:00:12.000Z",
-        "rawSummary": "Organizaciones sindicales y legisladores buscarán que la Corte Constitucional suspenda las reformas que establecen aportes al IESS sobre los décimos",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29d9c5d663f.png"
+        "title": "(VIDEO) Piero Hincapié y sus elogios a Marcelo Gallardo: “Es un gran entrenador, confiamos mucho en él”",
+        "link": "https://studiofutbol.com.ec/2026/12/24/video-piero-hincapie-y-sus-elogios-a-marcelo-gallardo-es-un-gran-entrenador-confiamos-mucho-en-el/?utm_source=rss&utm_medium=rss&utm_campaign=video-piero-hincapie-y-sus-elogios-a-marcelo-gallardo-es-un-gran-entrenador-confiamos-mucho-en-el",
+        "publishedAt": "2026-12-24T15:25:33.000Z",
+        "rawSummary": "El defensor ecuatoriano Piero Hincapié, actual jugador del Arsenal de Inglaterra, dialogó con ESPN sobre el nuevo ciclo que vive la selección de Ecuador bajo el mando de Marcelo Gallardo, quien asumió oficialmente el banquillo tricolor en septiembre de 2026 con contrato hasta el Mundial de 2030. El zaguero reveló los detalles de su primer […] La entrada (VIDEO) Piero Hincapié y sus elogios a Marcelo Gallardo: “Es un gran entrenador, confiamos mucho en él” se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-24T15:16:57.590Z",
+      "queuedAt": "2026-12-24T15:46:18.336Z",
       "localScore": 0
     },
     {
@@ -336,7 +341,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/2MwnbBUrms4Okszzia1duE-6C84=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ACB4H4ZYAJEJ3NLB34AZNZYUZQ.jpg"
       },
-      "queuedAt": "2026-12-24T15:18:19.977Z",
+      "queuedAt": "2026-12-24T15:46:48.596Z",
       "localScore": 0
     }
   ]

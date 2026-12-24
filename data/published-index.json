@@ -5108,5 +5108,23 @@
     "publishedAt": "2026-12-24T14:34:08.000Z",
     "firstPublishedAt": "2026-12-24T15:16:54.701Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "fcba0b4abda41e41",
+    "sourceUrl": "https://laprensa.com.ec/2-policias-en-servicio-activo-roban-casa-en-cuenca/",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "2 policías en servicio activo roban una casa en Cuenca",
+    "publishedAt": "2026-12-24T06:55:00.000Z",
+    "firstPublishedAt": "2026-12-24T15:40:04.684Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "ccb057c65e10ab25",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/el-nino-deja-89-muertos-y-mas-357-000-afectados-ecuador/",
+    "slug": "2026-12-24-el-nino-deja-89-muertos-y-mas-de-357-000-afectados-en-ecuador",
+    "normalizedTitle": "El Niño deja 89 muertos y más de 357 000 afectados en Ecuador",
+    "publishedAt": "2026-12-24T14:09:46.000Z",
+    "firstPublishedAt": "2026-12-24T15:43:43.484Z",
+    "summary": "El último reporte gubernamental detalla los estragos de las lluvias, que acumulan un saldo preliminar de 89 fallecidos y 95 280 familias damnificadas desde la alerta roja de agosto."
   }
 ]
