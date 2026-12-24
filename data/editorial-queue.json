@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T15:46:48.672Z",
+  "updatedAt": "2026-12-24T17:28:01.294Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -116,68 +116,63 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:40:03.186Z",
+      "hora": "2026-12-24T17:27:12.135Z",
+      "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
+      "fuente": "Diario El Mercurio · Sucesos",
+      "resultado": "publicada"
+    },
+    {
+      "hora": "2026-12-24T17:27:12.483Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:40:03.587Z",
-      "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
-      "fuente": "Unsión TV Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T15:40:04.084Z",
-      "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
-      "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T15:40:04.690Z",
+      "hora": "2026-12-24T17:27:12.711Z",
       "titulo": "2 policías en servicio activo roban una casa en Cuenca",
       "fuente": "Diario La Prensa Riobamba",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T15:40:05.181Z",
+      "hora": "2026-12-24T17:27:12.949Z",
+      "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
+      "fuente": "Unsión TV Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T17:27:13.187Z",
+      "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
+      "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T17:27:13.778Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T17:27:14.588Z",
+      "titulo": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
+      "fuente": "El Universo",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
     {
       "item": {
-        "sourceId": "bing-news-cuenca-parroquias-sucesos",
-        "sourceName": "Naranjal está cerrada en dos tramos este jueves 24",
+        "sourceId": "el-mercurio-sucesos",
+        "sourceName": "Diario El Mercurio · Sucesos",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Vía Cuenca– Molleturo",
-        "link": "https://www.eluniverso.com/comunidad/guayaquil/via-cuenca-molleturo-naranjal-esta-cerrada-en-dos-tramos-este-jueves-24-nota/",
-        "publishedAt": "2026-12-24T06:02:00.000Z",
-        "rawSummary": "En Azuay y Cañar hay tramos viales que registran problemas este jueves 24 de diciembre. El sistema ECU 911 informó que dos tramos de la vía Cuenca–Molleturo–Naranjal (E582) se encuentran cerrados, en ...",
-        "publisherLabel": "Naranjal está cerrada en dos tramos este jueves 24"
+        "title": "Militares destruyen material de minería ilegal en Infiernillo, Sígsig",
+        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/mineria-ilegal-infiernillo-sigsig-azuay-militares/",
+        "publishedAt": "2026-12-24T16:06:36.000Z",
+        "rawSummary": "Militares destruyeron material de minería ilegal en el cantón Sígsig, en el lugar conocido como Infiernillo – Gallos. No hubo personas detenidas. De acuerdo con el informe de seguridad, en este punto de cantón se ejecutó una operación en la que se identificaron indicios de actividades presuntamente relacionadas con la extracción minera no autorizada. Tras... La entrada Militares destruyen material de minería ilegal en Infiernillo, Sígsig se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Sucesos"
       },
-      "queuedAt": "2026-12-24T15:43:52.807Z",
-      "localScore": 8
-    },
-    {
-      "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Naranjal está cerrada en dos tramos este jueves 24",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Vía Cuenca– Molleturo",
-        "link": "https://eluniverso.com/comunidad/guayaquil/via-cuenca-molleturo-naranjal-esta-cerrada-en-dos-tramos-este-jueves-24-nota/",
-        "publishedAt": "2026-12-24T14:02:31.000Z",
-        "rawSummary": "El Ministerio de Infraestrtuctura monitorea el estado de las vías.",
-        "publisherLabel": "Naranjal está cerrada en dos tramos este jueves 24",
-        "imageUrl": "https://eluniverso.com/resizer/yKNNWDGwZytA3cPJWmBxxMArRxk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/HSEMD522PNFDLMMHWZYQJQLQD4.jpg"
-      },
-      "queuedAt": "2026-12-24T15:43:44.431Z",
+      "queuedAt": "2026-12-24T17:27:21.493Z",
       "localScore": 4
     },
     {
@@ -194,7 +189,7 @@
         "publisherLabel": "Alcaldía de Cuenca",
         "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
       },
-      "queuedAt": "2026-12-24T15:43:51.875Z",
+      "queuedAt": "2026-12-24T17:27:53.285Z",
       "localScore": 4
     },
     {
@@ -211,24 +206,39 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-24T15:43:52.093Z",
+      "queuedAt": "2026-12-24T17:27:51.197Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Tiempo on MSN",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Johan Acuña: de interrumpir sus estudios de gastronomía en Venezuela a llevar el pan de jamón y las hallacas a las cenas navideñas de Guayaquil",
-        "link": "https://eluniverso.com/comunidad/guayaquil/johan-acuna-de-interrumpir-sus-estudios-de-gastronomia-en-venezuela-a-llevar-el-pan-de-jamon-y-las-hallacas-a-las-cenas-navidenas-de-guayaquil-nota/",
-        "publishedAt": "2026-12-24T13:03:00.000Z",
-        "rawSummary": "Hoy elabora entre 1.000 y 1.200 panes de jamón en diciembre y prepara más de 2.000 hallacas para las cenas navideñas.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/JkFsdlsMjCqUA7jymEdCFxV3tds=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/THCNW426TNALPL7AO34H22WFFU.jpg"
+        "defaultZone": "Cuenca",
+        "title": "Pelea por una herencia habría desatado el crimen en Medellín: una pareja fue capturada con arma y silenciador mientras huían en carro",
+        "link": "https://www.msn.com/es-co/noticias/other/pelea-por-una-herencia-habr%C3%ADa-desatado-el-crimen-en-medell%C3%ADn-una-pareja-fue-capturada-con-arma-y-silenciador-mientras-hu%C3%ADan-en-carro/ar-AA2kgR8J",
+        "publishedAt": "2026-12-24T07:27:51.000Z",
+        "rawSummary": "Cámaras rastrearon un carro rojo hasta Aranjuez; incautaron pistola Jericó, supresor y un vehículo, y la Fiscalía avanza en audiencias preliminares.",
+        "publisherLabel": "El Tiempo on MSN"
       },
-      "queuedAt": "2026-12-24T15:43:54.610Z",
+      "queuedAt": "2026-12-24T17:27:58.580Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "El Desconcierto",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Cristián Muga presentó escritos para Anglo American mientras presidía ENAP en plena crisis del Mapocho",
+        "link": "https://eldesconcierto.cl/actualidad/cristian-muga-presento-escritos-anglo-american-mientras-presidia-enap-plena-crisis-del-mapocho-n5465221",
+        "publishedAt": "2026-12-24T07:27:00.000Z",
+        "rawSummary": "El abogado ingresó una ampliación de querella por estafa el 4 de diciembre y el 23 acompañó al CEO de la minera ante la Fiscalía, donde declaró como imputado.",
+        "publisherLabel": "El Desconcierto"
+      },
+      "queuedAt": "2026-12-24T17:27:59.379Z",
       "localScore": 2
     },
     {
@@ -244,7 +254,7 @@
         "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
         "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-24T15:43:56.177Z",
+      "queuedAt": "2026-12-24T17:28:00.286Z",
       "localScore": 2
     },
     {
@@ -260,7 +270,7 @@
         "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T15:43:56.311Z",
+      "queuedAt": "2026-12-24T17:28:00.789Z",
       "localScore": 2
     },
     {
@@ -276,40 +286,24 @@
         "rawSummary": "La fiscal Gabriela Torres Rivera, radicó ayer cargos criminales contra Víctor Manuel Díaz Velázquez, de 28 años, por agresión sexual, incesto, corrupción de menores y tres cargos por maltrato de menor ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T15:43:56.486Z",
+      "queuedAt": "2026-12-24T17:28:01.293Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Nuevo Día",
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Identifican a motociclista fallecido en un accidente en Guaynabo",
-        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/reportan-accidente-fatal-con-motociclista-en-guaynabo/",
-        "publishedAt": "2026-12-24T03:18:00.000Z",
-        "rawSummary": "El informe policíaco indica que, según la investigación preliminar, “el señor Roberto Feliciano Rolón, de 57 años de edad, residente del municipio de Bayamón, conducía una motora marca Harley-Davidson ...",
-        "publisherLabel": "El Nuevo Día"
+        "defaultZone": "Quito",
+        "title": "Ley de alivio financiero con descuentos a décimos ¿cuándo entra en vigor?",
+        "link": "https://www.elcomercio.com/actualidad/negocios/ley-de-alivio-financiero-con-descuentos-a-decimos-cuando-entra-en-vigor/",
+        "publishedAt": "2026-12-24T17:02:09.000Z",
+        "rawSummary": "La Ley de alivio financiero, que contempla aportes al IESS sobre los décimos y medidas para los afectados por El Niño, aún debe cumplir el trámite para entrar en vigencia.",
+        "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T15:46:25.290Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Muere motociclista esta madrugada en la Martínez Nadal",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/muere-motociclista-esta-madrugada-en-la-martinez-nadal/",
-        "publishedAt": "2026-12-24T02:52:00.000Z",
-        "rawSummary": "Un motociclista murió en un accidente de tránsito reportado esta madrugada en el expreso Martínez Nadal (PR-20), en Guaynabo, informó la Policía de Puerto Rico. Una llamada telefónica alertó a las ...",
-        "publisherLabel": "Primera Hora"
-      },
-      "queuedAt": "2026-12-24T15:46:26.032Z",
-      "localScore": 2
+      "queuedAt": "2026-12-24T17:27:43.025Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -318,30 +312,48 @@
         "sourceType": "verified-media",
         "defaultCategory": "deportes",
         "defaultZone": "Ecuador",
-        "title": "(VIDEO) Piero Hincapié y sus elogios a Marcelo Gallardo: “Es un gran entrenador, confiamos mucho en él”",
-        "link": "https://studiofutbol.com.ec/2026/12/24/video-piero-hincapie-y-sus-elogios-a-marcelo-gallardo-es-un-gran-entrenador-confiamos-mucho-en-el/?utm_source=rss&utm_medium=rss&utm_campaign=video-piero-hincapie-y-sus-elogios-a-marcelo-gallardo-es-un-gran-entrenador-confiamos-mucho-en-el",
-        "publishedAt": "2026-12-24T15:25:33.000Z",
-        "rawSummary": "El defensor ecuatoriano Piero Hincapié, actual jugador del Arsenal de Inglaterra, dialogó con ESPN sobre el nuevo ciclo que vive la selección de Ecuador bajo el mando de Marcelo Gallardo, quien asumió oficialmente el banquillo tricolor en septiembre de 2026 con contrato hasta el Mundial de 2030. El zaguero reveló los detalles de su primer […] La entrada (VIDEO) Piero Hincapié y sus elogios a Marcelo Gallardo: “Es un gran entrenador, confiamos mucho en él” se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador"
+        "title": "Daniel Noboa firma el Decreto 572 y facilita la transformación de clubes en Sociedades Anónimas Deportivas",
+        "link": "https://studiofutbol.com.ec/2026/12/24/daniel-noboa-firma-el-decreto-572-y-facilita-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas/?utm_source=rss&utm_medium=rss&utm_campaign=daniel-noboa-firma-el-decreto-572-y-facilita-la-transformacion-de-clubes-en-sociedades-anonimas-deportivas",
+        "publishedAt": "2026-12-24T16:29:43.000Z",
+        "rawSummary": "El presidente de la República del Ecuador, Daniel Noboa, firmó el Decreto Ejecutivo 572, una disposición que modifica las reglas de votación para que los clubes deportivos del país puedan convertirse en Sociedades Anónimas Deportivas (SAD). Con esta nueva normativa, el proceso de transición hacia un modelo empresarial con capital privado se simplifica de manera […] La entrada Daniel Noboa firma el Decreto 572 y facilita la transformación de clubes en Sociedades Anónimas Deportivas se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador",
+        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f1ea-1f1e8.png"
       },
-      "queuedAt": "2026-12-24T15:46:18.336Z",
+      "queuedAt": "2026-12-24T17:27:44.601Z",
       "localScore": 0
     },
     {
       "item": {
-        "sourceId": "el-universo",
-        "sourceName": "Diario El Universo",
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Ecuador",
-        "title": "Los viajes internacionales de Daniel Noboa apuntalan la agenda comercial y de seguridad de Ecuador",
-        "link": "https://eluniverso.com/politica/ejecutivo/los-viajes-internacionales-de-daniel-noboa-apuntalan-la-agenda-comercial-y-de-seguridad-de-ecuador-nota/",
-        "publishedAt": "2026-12-24T13:01:00.000Z",
-        "rawSummary": "Las visitas a EE. UU., China y Europa fortalecieron la interlocución política y abrieron oportunidades de cooperación, comercio e inversión, según analistas.",
-        "publisherLabel": "Diario El Universo",
-        "imageUrl": "https://eluniverso.com/resizer/2MwnbBUrms4Okszzia1duE-6C84=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ACB4H4ZYAJEJ3NLB34AZNZYUZQ.jpg"
+        "title": "IESS: sindicatos y oposición anuncian demandas contra la ley que incluye los décimos",
+        "link": "https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html",
+        "publishedAt": "2026-12-24T14:00:12.000Z",
+        "rawSummary": "Organizaciones sindicales y legisladores buscarán que la Corte Constitucional suspenda las reformas que establecen aportes al IESS sobre los décimos",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29d9c5d663f.png"
       },
-      "queuedAt": "2026-12-24T15:46:48.596Z",
+      "queuedAt": "2026-12-24T17:27:50.777Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "extra-ecuador",
+        "sourceName": "Diario Extra Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "El Niño en Ecuador: las cifras que deja 2026 y el pronóstico de lluvias para fin de año",
+        "link": "https://www.extra.ec/noticia/ecuador/nino-ecuador-cifras-deja-2026-pronostico-lluvias-ano-171815.html",
+        "publishedAt": "2026-12-24T13:07:42.000Z",
+        "rawSummary": "El Niño deja 89 fallecidos y más de 180.000 damnificados en Ecuador. Las lluvias podrían intensificarse durante los últimos días de diciembre",
+        "publisherLabel": "Diario Extra Ecuador",
+        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29394bdefb8.jpeg"
+      },
+      "queuedAt": "2026-12-24T17:27:54.286Z",
       "localScore": 0
     }
   ]

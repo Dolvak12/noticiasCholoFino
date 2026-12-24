@@ -7,6 +7,7 @@ category: politica
 zone: Cuenca
 badge: Política
 publishedAt: 2026-12-23T10:30:00.000Z
+updatedAt: 2026-12-24T17:27:36.655Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio · Cuenca
 sourceUrl: https://elmercurio.com.ec/cuenca/2026/12/23/municipio-cuenca-obras-beneficio-general/
@@ -72,3 +73,7 @@ Otras intervenciones menores comprenden la readecuación del Centro de Integraci
 En el ámbito de la Empresa de Aseo de Cuenca, los rubros contemplan 116.705,62 dólares por la reconstrucción del parque de la ciudadela Jaime Roldós y 10.951,05 dólares por su fiscalización. A esto se aúna un monto de 130.616,28 dólares por ajustes en intervenciones realizadas en 19 parques urbanos.
 
 La normativa municipal determina que los títulos de crédito por estas contribuciones se emiten en enero de cada año, mientras el concejo define el número de cuotas y plazos de recuperación.
+
+## Actualización · 12:27
+
+El Concejo Cantonal de Cuenca aprobó las Obras de Beneficio General para 2027 por un monto definitivo de 10.463.669,84 dólares, cifra menor al valor inicial previsto por el municipio. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/cuenca/2026/12/24/cuencanos-deben-pagar-obras-2027/))

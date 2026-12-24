@@ -5126,5 +5126,50 @@
     "publishedAt": "2026-12-24T14:09:46.000Z",
     "firstPublishedAt": "2026-12-24T15:43:43.484Z",
     "summary": "El último reporte gubernamental detalla los estragos de las lluvias, que acumulan un saldo preliminar de 89 fallecidos y 95 280 familias damnificadas desde la alerta roja de agosto."
+  },
+  {
+    "urlHash": "47fab8b1982ce0c9",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/cinco-presuntos-extorsionadores-detenidos-latroncal/",
+    "slug": "2026-12-24-cinco-presuntos-implicados-en-extorsion-y-robo-son-detenidos-en-la-troncal",
+    "normalizedTitle": "Cinco presuntos implicados en extorsión y robo son detenidos en La Troncal",
+    "publishedAt": "2026-12-24T17:01:17.000Z",
+    "firstPublishedAt": "2026-12-24T17:27:12.113Z",
+    "summary": "Cinco personas fueron aprehendidas en el cantón La Troncal tras un asalto armado a un local de comida que dejó un panfleto extorsivo."
+  },
+  {
+    "urlHash": "1b5bcd5f78b8ec1b",
+    "sourceUrl": "https://www.eluniverso.com/politica/seguridad/dos-policias-son-investigados-por-caso-de-robo-en-una-vivienda-en-cuenca-nota/",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
+    "publishedAt": "2026-12-24T07:56:00.000Z",
+    "firstPublishedAt": "2026-12-24T17:27:14.580Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "1ca227e8927c5195",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/24/cuencanos-deben-pagar-obras-2027/",
+    "slug": "2026-12-23-municipio-de-cuenca-propone-cobrar-11-1-millones-de-dolares-por-obras-de-benef",
+    "normalizedTitle": "En 2027 cuencanos deben pagar 10,4 millones de dólares por obras",
+    "publishedAt": "2026-12-24T15:05:14.000Z",
+    "firstPublishedAt": "2026-12-24T17:27:36.697Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0a9561ca6e03f2b7",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/habilitada-via-cuenca-molleturo-elempalme/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Se habilita la vía Cuenca – Molleturo – El Empalme",
+    "publishedAt": "2026-12-24T17:09:48.000Z",
+    "firstPublishedAt": "2026-12-24T17:27:42.555Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4d21e94e40cf673e",
+    "sourceUrl": "https://eluniverso.com/comunidad/guayaquil/via-cuenca-molleturo-naranjal-esta-cerrada-en-dos-tramos-este-jueves-24-nota/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Vía Cuenca– Molleturo",
+    "publishedAt": "2026-12-24T14:02:31.000Z",
+    "firstPublishedAt": "2026-12-24T17:27:50.181Z",
+    "isUpdate": true
   }
 ]
