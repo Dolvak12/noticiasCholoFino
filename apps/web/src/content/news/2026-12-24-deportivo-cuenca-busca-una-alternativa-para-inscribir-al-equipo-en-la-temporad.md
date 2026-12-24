@@ -32,7 +32,10 @@ factBox:
     value: Buscando nueva figura de inscripción
 citizenImpact: Los socios e hinchas de Deportivo Cuenca deben estar atentos a los próximos anuncios de la directiva sobre el mecanismo legal y financiero que garantizará la participación del equipo en la temporada 2027.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1172532838514526/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad.mp4
+videoPublished: true
+fbPostId: "1172532838514526"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad.mp3
 tags:
   - deportivo cuenca

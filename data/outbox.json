@@ -1724,10 +1724,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad-story.jpg",
     "id": "2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-24T11:22:28.010Z",
-    "updatedAt": "2026-12-24T11:22:28.010Z"
+    "updatedAt": "2026-12-24T12:59:58.982Z",
+    "dispatchedAt": "2026-12-24T13:00:24.295Z",
+    "postId": "1172532838514526",
+    "videoUrl": "https://www.facebook.com/reel/1172532838514526/",
+    "commentId": "1172532838514526_2672859053160606"
   },
   {
     "slug": "2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027",
