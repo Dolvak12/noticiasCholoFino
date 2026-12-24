@@ -36,6 +36,8 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and-map.webp
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+fbPublished: true
+fbPostId: 1540779625777323_122116290651564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and.mp3
 tags:
   - cuenca

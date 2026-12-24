@@ -1722,10 +1722,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and-story.jpg",
     "id": "2026-12-24-una-persona-fallecio-y-tres-resultaron-heridas-en-choque-en-la-avenida-los-and",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T09:37:47.772Z",
-    "updatedAt": "2026-12-24T09:37:47.772Z"
+    "updatedAt": "2026-12-24T12:07:45.883Z",
+    "dispatchedAt": "2026-12-24T12:04:39.978Z",
+    "postId": "1540779625777323_122116290651564475",
+    "commentId": "122116290651564475_2694549607729061",
+    "storyId": "2929570457428008"
   },
   {
     "slug": "2026-12-24-deportivo-cuenca-busca-una-alternativa-para-inscribir-al-equipo-en-la-temporad",
