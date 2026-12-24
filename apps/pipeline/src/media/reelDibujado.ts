@@ -10,7 +10,7 @@ import type { LoadedFonts, WordTiming } from './videoGenerator.js';
 
 /**
  * Video de noticia contado de principio a fin con dibujos en tinta, por decisión del dueño (22 de diciembre de 2026).
- * Cada dibujo cambia cuando cambia la frase del locutor. No usa clips, fotos ni créditos de imagen.
+ * Cada dibujo cambia cuando cambia la frase del locutor. La única imagen real es la foto o el mapa que sale del papel arrugado, con su crédito.
  */
 
 export interface PlanoDibujado {
@@ -108,7 +108,7 @@ export function planearReelDibujado(input: {
     // Dicho el titular, la foto: quien mira ya sabe qué va a ver. Necesita tiempo para abrirse y leerse.
     if (input.foto && !planos.some((p) => p.foto) && durationSec >= 3) {
       usadas.push('papel');
-      planos.push({ escena: 'papel', texto: input.lugar.split(',')[0]!.trim().slice(0, 34), etiqueta: 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
+      planos.push({ escena: 'papel', texto: (input.foto.lugar || input.lugar.split(',')[0]!).trim().slice(0, 34), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
       continue;
     }
     // El rótulo es el dato de la nota que más se parece a lo que se está diciendo.

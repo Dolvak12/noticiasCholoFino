@@ -1252,7 +1252,8 @@ export async function renderDatosTinta(input: { outPath: string; etiqueta: strin
   return true;
 }
 
-const letraDelRotulo = (dato: string) => (dato.length < 25 ? 104 : dato.length > 118 ? 38 : dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
+/** Una dirección web no se parte en dos líneas: baja de tamaño hasta caber. */
+const letraDelRotulo = (dato: string) => (dato.length > 14 && !dato.includes(' ') ? Math.min(104, Math.floor(1640 / dato.length)) : dato.length < 25 ? 104 : dato.length > 118 ? 38 : dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
 
 /** Borde inferior del titular, contando las líneas que ocupa. */
 function finDelRotulo(dato: string): number {

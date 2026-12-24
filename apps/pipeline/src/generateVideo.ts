@@ -197,6 +197,9 @@ async function main() {
     tertiaryPhotoPath: tertiary,
     ...(extraPhotoPaths.length > 0 ? { extraPhotoPaths } : {}),
     featuredPerson: visuals.featuredPerson,
+    ...(visuals.mapImageRelativePath
+      ? { mapImagePath: resolve(WEB_PUBLIC_DIR, visuals.mapImageRelativePath.replace(/^\/+/, '')), mapAttribution: visuals.mapAttribution }
+      : {}),
     locationLabel: visuals.locationLabel || fm.locationLabel,
     allowThematicBroll: visuals.allowThematicBroll,
     safeIncidentMode: isSafeIncidentMapOnlyStory(fm.title, fm.category, fm.summary),

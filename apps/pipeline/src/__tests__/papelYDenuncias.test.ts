@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import { devolverTildes } from '../editorial/tildes.js';
 import { cifraDestacada } from '../media/escenaTinta.js';
-import { crujido, estadoDelPapel } from '../media/papelArrugado.js';
+import { estadoDelPapel } from '../media/papelArrugado.js';
 import { planearReelDibujado } from '../media/reelDibujado.js';
 import { invitaADenunciar } from '../media/videoGenerator.js';
 
@@ -21,7 +21,6 @@ it('el papel llega cerrado, se abre del todo y termina arrugado', () => {
   assert.equal(estadoDelPapel(0.2, 4).abierto, 0);
   assert.equal(estadoDelPapel(2, 4).abierto, 1);
   assert.ok(estadoDelPapel(3.99, 4).abierto < 0.05);
-  assert.equal(crujido(0.5).length, 24000);
 });
 
 it('invita a Denuncias solo cuando sirve y nunca en una nota dolorosa', () => {

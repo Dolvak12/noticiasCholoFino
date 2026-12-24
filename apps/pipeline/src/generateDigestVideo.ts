@@ -1,25 +1,23 @@
 import dotenv from 'dotenv';
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { ArticleFrontmatterSchema, getEcuadorDateKey, type ArticleFrontmatter } from '@cholofino/shared';
+import { ArticleFrontmatterSchema, getEcuadorDateKey, isForeignCuencaSpainStory, type ArticleFrontmatter } from '@cholofino/shared';
 import {
   buildProportionalWordTimings,
-  mixVoiceAndBedToMp3,
   type RemotionCaptionWord,
 } from './media/remotionBridge.js';
 import { armarYRevisar, titularHablado, type PlanoDibujado } from './media/reelDibujado.js';
 import { datoUtil, ordenarPorPeso, paraVoz, planosDeNota, type NotaResumen } from './media/resumenDiario.js';
 import {
-  ensureMusicBedForTone,
   esNotaDolorosa,
   loadFonts,
   loadWordTimingsJson,
   probeAudioDuration,
   synthesizeSpeechClip,
 } from './media/videoGenerator.js';
+import { mezclarSonido, unirVoces } from './media/sonido.js';
 import { publishVideoToFacebookPage } from './publish/fbPublisher.js';
 import { fetchWithRetry } from './utils/retryPolicy.js';
 
@@ -55,7 +53,8 @@ export function isGenericDigestFillerTitle(
  */
 export function selectTopDigestArticles(articles: ArticleFrontmatter[], hoy = toDigestDateStr()): ArticleFrontmatter[] {
   const recientes = articles
-    .filter((a) => !isGenericDigestFillerTitle(a))
+    // Una nota de Cuenca, España, que se haya publicado por error no se repite en el resumen.
+    .filter((a) => !isGenericDigestFillerTitle(a) && !isForeignCuencaSpainStory(a.title, a.summary, a.sourceUrl))
     .sort(
       (a, b) =>
         Number(isTextPlateArticle(a)) - Number(isTextPlateArticle(b)) ||
@@ -305,7 +304,7 @@ async function main() {
   const decir = async (texto: string): Promise<number> => {
     if (!texto) return 0;
     const id = `frase${audios.length + 1}`;
-    const mp3 = resolve(workDir, `${id}.mp3`);
+    const mp3 = resolve(workDir, `${id}.wav`);
     const marcas = resolve(workDir, `${id}.json`);
     usedVoiceLabel = await synthesizeSpeechClip(texto, voice, workDir, id, mp3, marcas);
     const dur = probeAudioDuration(mp3);
@@ -334,41 +333,10 @@ async function main() {
   const outroDur = Number(((await decir(cierre.voz)) + 0.3).toFixed(3));
   const totalDuration = Number((outroStartSec + outroDur).toFixed(2));
 
-  const vozCompleta = resolve(workDir, 'voz.mp3');
-  execFileSync(
-    'ffmpeg',
-    [
-      '-y',
-      '-loglevel',
-      'error',
-      ...audios.flatMap((a) => ['-i', a]),
-      '-filter_complex',
-      `${audios.map((_, i) => `[${i}:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur=${PAUSA}[a${i}]`).join(';')};${audios.map((_, i) => `[a${i}]`).join('')}concat=n=${audios.length}:v=0:a=1[v]`,
-      '-map',
-      '[v]',
-      '-c:a',
-      'libmp3lame',
-      '-b:a',
-      '128k',
-      vozCompleta,
-    ],
-    { stdio: 'pipe' }
-  );
-  const audioPath = resolve(workDir, 'audio.mp3');
-  mixVoiceAndBedToMp3({
-    voicePath: vozCompleta,
-    musicBedPath: ensureMusicBedForTone(REPO_ROOT, 'city'),
-    totalDurationSec: totalDuration,
-    outAudioPath: audioPath,
-    audioConfig: {
-      enableSidechainDucking: true,
-      bedBaseVolume: 0.18,
-      duckThreshold: 0.03,
-      duckRatio: 6,
-      enableTransitionSfx: false,
-      sfxVolume: 0,
-    },
-  });
+  const vozCompleta = resolve(workDir, 'voz.wav');
+  unirVoces(audios.map((ruta) => ({ ruta, pausa: PAUSA })), vozCompleta);
+  const audioPath = resolve(workDir, 'audio.wav');
+  mezclarSonido({ voz: vozCompleta, planos, duracion: totalDuration, tono: 'city', semilla: slug, workDir, sale: audioPath });
 
   const logoPath = resolve(WEB_PUBLIC_DIR, 'images/cholofino-logo-512.png');
   const sponsor = resolveActiveDigestSponsor(REPO_ROOT);
@@ -382,6 +350,7 @@ async function main() {
       ...(sponsor ? { notaCierre: `Presentado por ${sponsor.name}` } : {}),
       captions,
       audioPath,
+      sonidoListo: true,
       badgeLabel: 'Resumen',
       sourceLabel: NOMBRE_PROGRAMA,
       outroStartSec,

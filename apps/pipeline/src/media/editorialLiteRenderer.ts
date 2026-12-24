@@ -1589,7 +1589,7 @@ export async function renderNewsReelEditorialLite(input: {
                   letterSpacing: '0.03em',
                   color: '#FBBF24',
                 },
-                children: props.enlaceCierre || 'cholofino.com',
+                children: 'cholofino.com',
               },
             },
           ],
@@ -2275,7 +2275,8 @@ export async function renderNewsReelEditorialLite(input: {
   const audioIdx = nextInputIdx++;
   ffmpegInputs.push('-i', props.audioPath);
 
-  const enableSfx = process.env.DISABLE_EDITORIAL_SFX !== 'true';
+  // El sonido de los videos dibujados llega terminado: no se le suma nada más.
+  const enableSfx = !props.sonidoListo && process.env.DISABLE_EDITORIAL_SFX !== 'true';
   let audioMapTarget = `${audioIdx}:a`;
   if (enableSfx) {
     const sfxIdx = nextInputIdx++;
@@ -2322,7 +2323,7 @@ export async function renderNewsReelEditorialLite(input: {
       '-c:a',
       'aac',
       '-b:a',
-      '128k',
+      props.sonidoListo ? '192k' : '128k',
       '-movflags',
       '+faststart',
       '-t',

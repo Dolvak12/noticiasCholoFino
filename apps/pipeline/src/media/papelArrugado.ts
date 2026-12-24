@@ -12,6 +12,10 @@ export interface FotoEnPapel {
   path: string;
   /** Qué es y de quién: "Foto de archivo, 2023: Autor · CC BY-SA 4.0". Siempre se ve. */
   credito: string;
+  /** Nombre del lugar que muestra. Sin indicarlo se usa el de la nota. */
+  lugar?: string;
+  /** Rótulo pequeño sobre el nombre. */
+  etiqueta?: string;
 }
 
 const ANCHO = 920;
@@ -296,26 +300,4 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
       }
     },
   };
-}
-
-/** Crujido del papel como muestras de 24 kHz: chasquidos cortos y secos, sin archivos de terceros. */
-export function crujido(segundos: number): Buffer {
-  const hz = 24000;
-  const n = Math.round(segundos * hz);
-  const pcm = new Float32Array(n);
-  for (let k = 0; k < segundos * 95; k++) {
-    const desde = Math.floor(azar(k * 3.1 + 5) * n);
-    const fuerza = (0.15 + azar(k + 7) ** 3) * Math.sin(Math.PI * (desde / n)) ** 0.6;
-    const largo = 40 + Math.floor(azar(k + 11) * 260);
-    let previo = 0;
-    for (let i = 0; i < largo && desde + i < n; i++) {
-      const r = azar(k * 991 + i) * 2 - 1;
-      // Quita los graves: el papel suena agudo.
-      pcm[desde + i]! += (r - previo * 0.75) * fuerza * Math.exp((-5 * i) / largo);
-      previo = r;
-    }
-  }
-  const sale = Buffer.alloc(n * 2);
-  for (let i = 0; i < n; i++) sale.writeInt16LE(Math.round(Math.max(-1, Math.min(1, pcm[i]! * 0.42)) * 32767), i * 2);
-  return sale;
 }

@@ -1,5 +1,7 @@
 import { devolverTildes } from '../editorial/tildes.js';
-import { crujido, RUIDO_DEL_PAPEL, type FotoEnPapel } from './papelArrugado.js';
+import { elegirFotoDelLugar } from './fotoDelLugar.js';
+import type { FotoEnPapel } from './papelArrugado.js';
+import { ajustarSonoridad, mezclarSonido, unirVoces } from './sonido.js';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -153,8 +155,10 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 export const CHOLOFINO_OUTRO_TEXT =
   'Para más noticias, visita nuestra página web cholofino.com.';
 
-/** Una sola invitación, y útil: qué hacer si te pasa lo mismo. Reemplaza al cierre de siempre, no se suma. */
-export const CHOLOFINO_OUTRO_DENUNCIAS = '¿Pasa algo así en tu barrio? Repórtalo en Cholofino Denuncias.';
+/** Invitación útil: qué hacer si te pasa lo mismo. Va en su propia pantalla, aparte del cierre, que sigue siendo cholofino.com. */
+export const INVITACION_DENUNCIAS = '¿Pasa algo así en tu barrio? Repórtalo en cholofino.com/denuncias.';
+
+export const CIERRE_CORTO = 'Más noticias en cholofino.com.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
   'Más en nuestra página web cholofino.com.',
@@ -363,6 +367,13 @@ export function esNotaDolorosa(texto: string): boolean {
   );
 }
 
+/** Casos en que señalar el lugar puede identificar a la víctima: no se muestra el mapa. */
+function esCasoReservado(texto: string): boolean {
+  return /\b(violaci\w*|violad[oa]\w*|abus\w* sexual\w*|femicid\w*|suicid\w*|violencia (intrafamiliar|de genero)|menor(es)? de edad|adolescente\w*|nin[oa]s?|bebes?)\b/i.test(
+    texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  );
+}
+
 /** "Cuenca, Azuay" pone el pin en el centro de la ciudad y no dice dónde pasó: así el mapa no se muestra como lugar. */
 export function esLugarPreciso(lugar?: string): boolean {
   const l = (lugar || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -404,6 +415,7 @@ export interface VideoGenerateInput {
   mapLat?: number;
   mapLon?: number;
   mapImagePath?: string;
+  mapAttribution?: string;
   featuredPerson?: string;
   locationLabel?: string;
   entityLabel?: string;
@@ -413,7 +425,7 @@ export interface VideoGenerateInput {
   enableBrollVideo?: boolean;
   enableVideoVisualQa?: boolean;
   voice?: string;
-  /** Foto del lugar, propia o con licencia, que sale de una bola de papel. */
+  /** Foto que sale de una bola de papel. Sin indicarla, se elige sola la del lugar o el mapa. */
   fotoReal?: FotoEnPapel;
 }
 
@@ -1009,6 +1021,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 export function toTtsSpokenText(cleanText: string): string {
   return cleanText
+    .replace(/\bcholofino\.com\/denuncias\b/gi, 'Cholo Fino punto com, barra denuncias')
     .replace(/página\s+web\s+(?:cholofino|cholo\s+fino)\.com/gi, 'página web: Cholo Fino, punto com')
     .replace(/\b(?:cholofino|cholo\s+fino)\.com\b/gi, 'Cholo Fino, punto com')
     .replace(/\bcholofino\b/gi, 'Cholo Fino')
@@ -1185,9 +1198,14 @@ export function enhanceBroadcastVoiceMp3(
   inMp3Path: string,
   outMp3Path: string,
   preset: 'broadcast' | 'reze' = 'broadcast',
-  opts?: { trimSilences?: boolean; tempo?: number }
+  opts?: { trimSilences?: boolean; tempo?: number; quitarRuido?: boolean; recortar?: 'bordes' | 'final' }
 ): void {
   const baseFilters: string[] = [];
+  // Quita el silencio sobrante. Con marcas de tiempo por palabra solo se toca el final, para no correrlas.
+  if (opts?.recortar) {
+    const borde = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-46dB';
+    baseFilters.push(...(opts.recortar === 'bordes' ? [borde] : []), 'areverse', borde, 'areverse');
+  }
   if (opts?.trimSilences) {
     baseFilters.push('silenceremove=stop_periods=-1:stop_duration=0.30:stop_threshold=-42dB');
   }
@@ -1203,43 +1221,34 @@ export function enhanceBroadcastVoiceMp3(
       'equalizer=f=3800:t=q:w=1.4:g=-2.5',
       'equalizer=f=6400:t=q:w=2.0:g=-3.8',
       'lowpass=f=10000',
-      'acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=1.8',
-      'loudnorm=I=-16:TP=-1.5:LRA=9',
-      'alimiter=limit=0.95'
+      'acompressor=threshold=-21dB:ratio=2.2:attack=10:release=150:makeup=1.8'
     );
   } else {
     baseFilters.push(
-      'highpass=f=85',
-      'equalizer=f=260:t=q:w=1.2:g=-2.5',
-      'equalizer=f=3200:t=q:w=1.3:g=3.0',
-      'equalizer=f=6600:t=q:w=2.0:g=-3.0',
-      'highshelf=f=7800:g=1.8',
-      'acompressor=threshold=-20dB:ratio=3.0:attack=8:release=140:makeup=2.5',
-      'loudnorm=I=-16:TP=-1.5:LRA=9',
-      'alimiter=limit=0.95'
+      ...(opts?.quitarRuido ? ['afftdn=nr=10:nf=-42:tn=1'] : []),
+      'highpass=f=75',
+      'equalizer=f=250:t=q:w=1.1:g=-1.5',
+      'equalizer=f=3200:t=q:w=1.1:g=2.8',
+      'deesser=i=0.3:m=0.4:f=0.5',
+      'highshelf=f=8000:g=3',
+      // Compresión suave: empareja la voz sin quitarle los énfasis.
+      'acompressor=threshold=-22dB:ratio=2:attack=12:release=180:knee=6'
     );
   }
-  const filterChain = baseFilters.join(',');
-  execFileSync(
-    'ffmpeg',
-    [
-      '-y',
-      '-i',
-      inMp3Path,
-      '-af',
-      filterChain,
-      '-ar',
-      '24000',
-      '-ac',
-      '1',
-      '-c:a',
-      'libmp3lame',
-      '-b:a',
-      '128k',
-      outMp3Path,
-    ],
-    { stdio: 'pipe' }
-  );
+  const tratada = `${outMp3Path}.tratada.wav`;
+  try {
+    execFileSync('ffmpeg', ['-y', '-i', inMp3Path, '-af', baseFilters.join(','), '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', tratada], {
+      stdio: 'pipe',
+    });
+    ajustarSonoridad(tratada, outMp3Path, -16, formatoDeVoz(outMp3Path));
+  } finally {
+    rmSync(tratada, { force: true });
+  }
+}
+
+/** Los pasos intermedios del video van sin comprimir; los audios de las notas salen en MP3. */
+function formatoDeVoz(ruta: string): string[] {
+  return ['-ar', '48000', '-ac', '1', ...(ruta.endsWith('.wav') ? ['-c:a', 'pcm_s16le'] : ['-c:a', 'libmp3lame', '-b:a', '128k'])];
 }
 
 export async function convertSpeechWithRezeRvc(input: {
@@ -1322,6 +1331,10 @@ export async function convertSpeechWithRezeRvc(input: {
   }
 }
 
+/** Cómo debe sonar el locutor. Va como indicación, nunca dentro del texto que se lee. */
+const ESTILO_DEL_LOCUTOR =
+  'Ecuadorian Spanish news presenter from Cuenca: warm, clear and close, like telling a neighbor what happened. Natural pace, slightly brisk, real emphasis on numbers and places, short pauses between sentences. No shouting and no advertising tone.';
+
 async function synthesizeWithGeminiTts(
   pureText: string,
   voiceName: string,
@@ -1334,7 +1347,8 @@ async function synthesizeWithGeminiTts(
   const cleanText = toTtsSpokenText(cleanNarrationForTts(pureText));
   if (!apiKey || !cleanText) return false;
 
-  const ttsModels = ['gemini-2.5-flash-preview-tts'];
+  // El modelo de 2025 queda de respaldo: Google anunció que lo retira. El nuevo lee el texto tal cual y el tono va aparte.
+  const ttsModels = ['gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts'];
   const geminiVoice =
     geminiVoiceOverride || (voiceName === 'es-EC-AndreaNeural' ? 'Aoede' : 'Orus');
 
@@ -1349,7 +1363,12 @@ async function synthesizeWithGeminiTts(
           headers: { 'Content-Type': 'application/json' },
           signal: AbortSignal.timeout(45000),
           body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: cleanText }] }],
+            contents: [
+              {
+                role: 'user',
+                parts: [{ text: cleanText, ...(model.startsWith('gemini-3') ? { speechMetadata: { style: ESTILO_DEL_LOCUTOR } } : {}) }],
+              },
+            ],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: {
@@ -1377,12 +1396,12 @@ async function synthesizeWithGeminiTts(
         const audioBuf = Buffer.from(inline.data, 'base64');
         const mime = (inline.mimeType || '').toLowerCase();
 
-        if (mime.includes('wav')) {
+        if (mime.includes('wav') || audioBuf.subarray(0, 4).toString('latin1') === 'RIFF') {
           const rawWav = resolve(workDir, `raw-gemini-${tag}.wav`);
           writeFileSync(rawWav, audioBuf);
           execFileSync(
             'ffmpeg',
-            ['-y', '-i', rawWav, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
+            ['-y', '-i', rawWav, ...formatoDeVoz(outMp3Path), outMp3Path],
             { stdio: 'pipe' }
           );
           return true;
@@ -1405,14 +1424,7 @@ async function synthesizeWithGeminiTts(
               '1',
               '-i',
               rawPcm,
-              '-ar',
-              '24000',
-              '-ac',
-              '1',
-              '-c:a',
-              'libmp3lame',
-              '-b:a',
-              '128k',
+              ...formatoDeVoz(outMp3Path),
               outMp3Path,
             ],
             { stdio: 'pipe' }
@@ -1454,7 +1466,7 @@ function synthesizeWithWindowsSapi(
   execFileSync('powershell', ['-NoProfile', '-Command', psCommand], { stdio: 'pipe' });
   execFileSync(
     'ffmpeg',
-    ['-y', '-i', rawWav, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3Path],
+    ['-y', '-i', rawWav, ...formatoDeVoz(outMp3Path), outMp3Path],
     { stdio: 'pipe' }
   );
 }
@@ -1481,19 +1493,21 @@ export async function synthesizeSpeechClip(
   const cleanText = cleanNarrationForTts(text);
   const spokenText = toTtsSpokenText(cleanText);
   writeFileSync(scriptPath, spokenText, 'utf-8');
-  const synthTarget = resolve(workDir, `synth-${tag}.mp3`);
+  const synthTarget = resolve(workDir, `synth-${tag}.wav`);
   const finalizeClip = (label: string, extraEnhance?: { trimSilences?: boolean; tempo?: number }): string => {
     if (opts?.skipEnhance) {
-      copyFileSync(synthTarget, outMp3Path);
+      execFileSync('ffmpeg', ['-y', '-i', synthTarget, ...formatoDeVoz(outMp3Path), outMp3Path], { stdio: 'pipe' });
       return label;
     }
     try {
       enhanceBroadcastVoiceMp3(synthTarget, outMp3Path, opts?.enhancePreset ?? 'broadcast', {
         trimSilences: extraEnhance?.trimSilences ?? opts?.trimSilences,
         tempo: extraEnhance?.tempo ?? opts?.tempo,
+        quitarRuido: label.startsWith('piper') || label.startsWith('windows'),
+        recortar: label.startsWith('edge') ? 'final' : 'bordes',
       });
     } catch {
-      copyFileSync(synthTarget, outMp3Path);
+      execFileSync('ffmpeg', ['-y', '-i', synthTarget, ...formatoDeVoz(outMp3Path), outMp3Path], { stdio: 'pipe' });
     }
     return label;
   };
@@ -1529,7 +1543,7 @@ export async function synthesizeSpeechClip(
       if (existsSync(edgeRaw)) {
         execFileSync(
           'ffmpeg',
-          ['-y', '-i', edgeRaw, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', synthTarget],
+          ['-y', '-i', edgeRaw, ...formatoDeVoz(synthTarget), synthTarget],
           { stdio: 'pipe' }
         );
         if (existsSync(synthTarget)) {
@@ -1560,7 +1574,7 @@ export async function synthesizeSpeechClip(
     if (okGemini && existsSync(synthTarget)) {
       return finalizeClip(`gemini-tts-${(opts?.geminiVoice || 'Orus').toLowerCase()}`, {
         trimSilences: opts?.trimSilences ?? true,
-        tempo: opts?.tempo ?? 1.09,
+        tempo: opts?.tempo ?? 1.05,
       });
     }
   }
@@ -1572,13 +1586,13 @@ export async function synthesizeSpeechClip(
     if (edgeLabel) return edgeLabel;
   }
 
-  // 3. Piper TTS offline (respaldo final sin red; acelerado a 0.86 + EQ para mantener vitalidad)
+  // 3. Piper TTS offline (respaldo final sin red; apenas acelerado para que no suene atropellado)
   if (opts?.preferredEngine !== 'edge') {
     try {
       const piperWav = resolve(workDir, `piper-${tag}.wav`);
       execFileSync(
         PYTHON_BIN,
-        [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--length-scale', '0.86', '--out-wav', piperWav],
+        [PIPER_SCRIPT_PATH, '--text-file', scriptPath, '--length-scale', '0.94', '--out-wav', piperWav],
         { stdio: 'pipe', env: process.env }
       );
       if (existsSync(piperWav)) {
@@ -1588,14 +1602,7 @@ export async function synthesizeSpeechClip(
             '-y',
             '-i',
             piperWav,
-            '-ar',
-            '24000',
-            '-ac',
-            '1',
-            '-c:a',
-            'libmp3lame',
-            '-b:a',
-            '128k',
+            ...formatoDeVoz(synthTarget),
             synthTarget,
           ],
           { stdio: 'pipe' }
@@ -3173,27 +3180,6 @@ export function buildSafeContextualBrollQueries(input: {
   return Array.from(new Set((input.visualQueries || []).filter(Boolean)));
 }
 
-/** Suma el crujido del papel al abrirse y al arrugarse, por debajo de la voz. */
-function ponerCrujido(audioPath: string, desde: number, dura: number, workDir: string): void {
-  const sonidos = [
-    { en: desde + RUIDO_DEL_PAPEL.abre, largo: 0.85 },
-    { en: desde + dura - RUIDO_DEL_PAPEL.cierra, largo: 0.45 },
-  ];
-  const mezcla = resolve(workDir, 'audio-papel.mp3');
-  const entradas = sonidos.flatMap((r, i) => {
-    const pcm = resolve(workDir, `papel-${i}.pcm`);
-    writeFileSync(pcm, crujido(r.largo));
-    return ['-f', 's16le', '-ar', '24000', '-ac', '1', '-i', pcm];
-  });
-  const retraso = sonidos.map((r, i) => `[${i + 1}:a]adelay=${Math.round(r.en * 1000)}:all=1[p${i}]`).join(';');
-  execFileSync(
-    'ffmpeg',
-    ['-y', '-loglevel', 'error', '-i', audioPath, ...entradas, '-filter_complex', `${retraso};[0:a][p0][p1]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]`, '-map', '[a]', '-c:a', 'libmp3lame', '-b:a', '160k', mezcla],
-    { stdio: 'pipe' }
-  );
-  copyFileSync(mezcla, audioPath);
-}
-
 const MAX_EDITORIAL_BROLL_CLIPS = 4;
 
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
@@ -3230,10 +3216,11 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     outroHash = (outroHash * 33 + input.slug.charCodeAt(i)) >>> 0;
   }
   const outroVariantIdx = outroHash % CHOLOFINO_OUTRO_VARIANTS.length;
+  // Todas las noticias se cuentan con dibujos. La mezcla con tomas de archivo queda disponible con VIDEO_MEZCLAR_TOMAS=true.
+  const videoDibujado = resolveVideoEngine() === 'editorial' && process.env.VIDEO_MEZCLAR_TOMAS !== 'true';
   const conDenuncia = invitaADenunciar(`${input.title} ${input.hook}`, input.zone);
-  const outroVariantText = conDenuncia
-    ? CHOLOFINO_OUTRO_DENUNCIAS
-    : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
+  // Después de la invitación, la marca se dice en pocas palabras para no alargar el video.
+  const outroVariantText = conDenuncia && videoDibujado ? CIERRE_CORTO : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
   const outroCacheDir = resolve(input.repoRoot, 'apps/pipeline/out/audio-beds');
   if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
 
@@ -3241,10 +3228,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     devolverTildes(input.narration, [input.title, input.hook, ...input.keyPoints].join('. ')),
     outroVariantText
   );
-  const bodyAudioFile = resolve(workDir, 'body.mp3');
+  const bodyAudioFile = resolve(workDir, 'body.wav');
   const bodyTimingsFile = resolve(workDir, 'body-timings.json');
-  const outroWorkFile = resolve(workDir, 'outro.mp3');
-  const combinedVoiceFile = resolve(workDir, 'voice.mp3');
+  const outroWorkFile = resolve(workDir, 'outro.wav');
+  const combinedVoiceFile = resolve(workDir, 'voice.wav');
   const assFile = resolve(workDir, 'subtitles.ass');
 
   // 1. Sintetizar locución con rotación determinista + cadena vocal broadcast o adaptador Reze RVC (TV RCA)
@@ -3301,82 +3288,49 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     : usedBaseVoiceLabel.startsWith('edge')
       ? 'edge'
       : 'gemini';
-  const cachedOutroFile = resolve(
-    outroCacheDir,
-    `outro-v6-cta-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${conDenuncia ? 'denuncias1' : `corto${outroVariantIdx}`}.mp3`
-  );
-  if (!existsSync(cachedOutroFile)) {
+  // El cierre y la invitación dicen siempre lo mismo: se graban una vez por voz y se guardan.
+  const grabarFijo = async (texto: string, clave: string): Promise<string> => {
+    const guardado = resolve(outroCacheDir, `fijo-v8-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${clave}.wav`);
+    if (existsSync(guardado)) return guardado;
     if (rezeApplied && rvcConfig) {
-      const outroRawBase = resolve(workDir, 'outro-raw-base.mp3');
-      await synthesizeSpeechClip(
-        outroNarration,
-        voice,
-        workDir,
-        'outro',
-        outroRawBase,
-        undefined,
-        { geminiVoice: selectedVoice.geminiVoice, preferredEngine: engineKey, skipEnhance: true }
-      );
-      const outroRvcRaw = resolve(workDir, 'outro-reze-raw.mp3');
-      if (await convertSpeechWithRezeRvc({ inputAudioPath: outroRawBase, outMp3Path: outroRvcRaw, config: rvcConfig })) {
-        enhanceBroadcastVoiceMp3(outroRvcRaw, cachedOutroFile, 'reze', { trimSilences: true, tempo: 1.04 });
-      } else {
-        enhanceBroadcastVoiceMp3(outroRawBase, cachedOutroFile, 'broadcast', { trimSilences: true, tempo: 1.04 });
-      }
+      const base = resolve(workDir, `${clave}-raw-base.mp3`);
+      await synthesizeSpeechClip(texto, voice, workDir, clave, base, undefined, {
+        geminiVoice: selectedVoice.geminiVoice,
+        preferredEngine: engineKey,
+        skipEnhance: true,
+      });
+      const convertido = resolve(workDir, `${clave}-reze-raw.mp3`);
+      const listo = await convertSpeechWithRezeRvc({ inputAudioPath: base, outMp3Path: convertido, config: rvcConfig });
+      enhanceBroadcastVoiceMp3(listo ? convertido : base, guardado, listo ? 'reze' : 'broadcast', { trimSilences: true, tempo: 1.04 });
     } else {
-      await synthesizeSpeechClip(
-        outroNarration,
-        voice,
-        workDir,
-        'outro',
-        cachedOutroFile,
-        undefined,
-        {
-          geminiVoice: selectedVoice.geminiVoice,
-          preferredEngine: engineKey,
-        }
-      );
+      await synthesizeSpeechClip(texto, voice, workDir, clave, guardado, undefined, {
+        geminiVoice: selectedVoice.geminiVoice,
+        preferredEngine: engineKey,
+      });
     }
-  }
-  copyFileSync(cachedOutroFile, outroWorkFile);
+    return guardado;
+  };
+  copyFileSync(await grabarFijo(outroNarration, conDenuncia && videoDibujado ? 'cierre-corto' : `cierre${outroVariantIdx}`), outroWorkFile);
+  // La invitación solo existe en el video dibujado: es una pantalla más antes de la marca.
+  const invitacionFile = conDenuncia && videoDibujado ? await grabarFijo(INVITACION_DENUNCIAS, 'denuncias') : '';
 
   const bodyDuration = probeAudioDuration(bodyAudioFile);
   const outroDuration = probeAudioDuration(outroWorkFile);
   const pauseSec = 0.22;
+  const invitacionDuration = invitacionFile ? Number((probeAudioDuration(invitacionFile) + 0.3).toFixed(3)) : 0;
 
-  execFileSync(
-    'ffmpeg',
+  unirVoces(
     [
-      '-y',
-      '-i',
-      bodyAudioFile,
-      '-f',
-      'lavfi',
-      '-t',
-      pauseSec.toFixed(2),
-      '-i',
-      'anullsrc=r=24000:cl=mono',
-      '-i',
-      outroWorkFile,
-      '-filter_complex',
-      '[0:a]aresample=24000[a0];[2:a]aresample=24000[a2];[a0][1:a][a2]concat=n=3:v=0:a=1[aout]',
-      '-map',
-      '[aout]',
-      '-ar',
-      '24000',
-      '-ac',
-      '1',
-      '-c:a',
-      'libmp3lame',
-      '-b:a',
-      '128k',
-      combinedVoiceFile,
+      { ruta: bodyAudioFile, pausa: pauseSec },
+      ...(invitacionFile ? [{ ruta: invitacionFile, pausa: 0.3 }] : []),
+      { ruta: outroWorkFile, pausa: 0 },
     ],
-    { stdio: 'pipe' }
+    combinedVoiceFile
   );
 
   // 3. Plan multi-beat ágil + subtítulos limpios de 1-2 palabras
-  const outroStart = bodyDuration + pauseSec;
+  const invitacionStart = bodyDuration + pauseSec;
+  const outroStart = invitacionStart + invitacionDuration;
   const highlight = extractHighlightData({
     title: input.title,
     hook: input.hook,
@@ -3443,40 +3397,48 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     logoLargeUri = `data:image/png;base64,${lBuf.toString('base64')}`;
   }
 
-  // Todas las noticias se cuentan con dibujos. La mezcla con tomas de archivo queda disponible con VIDEO_MEZCLAR_TOMAS=true.
-  if (resolveVideoEngine() === 'editorial' && process.env.VIDEO_MEZCLAR_TOMAS !== 'true') {
+  if (videoDibujado) {
     const textoCompleto = [input.title, input.hook, ...input.keyPoints].join('. ');
     const lugar = esLugarPreciso(input.locationLabel) ? input.locationLabel! : input.zone;
-    const outroDurationSec = Number((outroDuration + 0.4).toFixed(3));
+    const outroDurationSec = Number((outroDuration + 0.7).toFixed(3));
     const duracionTotal = Number((outroStart + outroDurationSec).toFixed(2));
-    const audioPath = resolve(workDir, 'audio-dibujado.mp3');
-    mixVoiceAndBedToMp3({
-      voicePath: combinedVoiceFile,
-      musicBedPath: ensureMusicBedForTone(input.repoRoot, pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode)),
-      totalDurationSec: duracionTotal,
-      outAudioPath: audioPath,
-      audioConfig: beatPlan.audio,
-    });
+    const foto =
+      input.fotoReal ??
+      (await elegirFotoDelLugar({
+        title: input.title,
+        locationLabel: input.locationLabel,
+        lugarPreciso: esLugarPreciso(input.locationLabel),
+        suceso: Boolean(input.safeIncidentMode) || esNotaDolorosa(`${input.title} ${input.hook}`),
+        ...(input.mapImagePath && !esCasoReservado(textoCompleto)
+          ? { mapa: { path: input.mapImagePath, credito: `Mapa: © ${input.mapAttribution || 'Esri, World Imagery · OpenStreetMap'}` } }
+          : {}),
+        webPublicDir: input.webPublicDir,
+        workDir,
+      }));
+    if (foto) console.log(`[Video Dibujado] En el papel: ${foto.etiqueta || 'foto del lugar'} (${foto.credito})`);
     const planos = planearReelDibujado({
       title: input.title,
       summary: input.hook,
       keyPoints: input.keyPoints,
       lugar,
       guion: bodyNarration,
-      duracion: outroStart,
+      duracion: invitacionStart,
       palabras: bodyWordTimings || undefined,
-      ...(input.fotoReal ? { foto: input.fotoReal } : {}),
+      ...(foto ? { foto } : {}),
     });
-    // Con invitación, el cierre empieza con el celular reportando y la marca entra en la segunda mitad.
-    const esperaMarca = conDenuncia ? Number(Math.min(2.4, outroDurationSec * 0.58).toFixed(3)) : 0;
-    if (conDenuncia) {
-      planos.push({ escena: 'reportar', texto: '¿Pasa algo así en tu barrio?', etiqueta: 'CHOLOFINO DENUNCIAS', durationSec: esperaMarca });
+    if (invitacionFile) {
+      planos.push({ escena: 'reportar', texto: 'cholofino.com/denuncias', etiqueta: '¿PASA ALGO ASÍ EN TU BARRIO? REPÓRTALO EN', durationSec: invitacionDuration });
     }
-    let desde = 0;
-    for (const p of planos) {
-      if (p.foto) ponerCrujido(audioPath, desde, p.durationSec, workDir);
-      desde += p.durationSec;
-    }
+    const audioPath = resolve(workDir, 'audio-dibujado.wav');
+    mezclarSonido({
+      voz: combinedVoiceFile,
+      planos,
+      duracion: duracionTotal,
+      tono: esNotaDolorosa(`${input.title} ${input.hook}`) ? 'duelo' : pickMusicTone(input.categoryLabel, input.title, input.safeIncidentMode),
+      semilla: input.slug,
+      workDir,
+      sale: audioPath,
+    });
     const pregunta =
       conDenuncia || esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('¿')
         ? ''
@@ -3488,19 +3450,20 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       props: {
         hook: input.title,
         ...(pregunta ? { closingQuestion: devolverTildes(pregunta, textoCompleto) } : {}),
-        ...(conDenuncia ? { enlaceCierre: 'cholofino.com/denuncias' } : {}),
         captions: [
           ...(bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1))),
+          ...(invitacionFile ? buildProportionalWordTimings(INVITACION_DENUNCIAS, invitacionStart, invitacionDuration - 0.35) : []),
           ...buildProportionalWordTimings(outroNarration, outroStart, Math.max(0.8, outroDuration - 0.1)),
         ],
         audioPath,
+        sonidoListo: true,
         badgeLabel: input.badge,
         sourceLabel: `Cholofino Noticias · ${input.zone}`,
         isUrgent: Boolean(input.safeIncidentMode),
-        outroStartSec: Number((outroStart + esperaMarca).toFixed(2)),
+        outroStartSec: Number(outroStart.toFixed(2)),
         ...(existsSync(logoPath) ? { logoPath } : {}),
       },
-      outroDurationSec: Number((outroDurationSec - esperaMarca).toFixed(3)),
+      outroDurationSec,
       workDir,
       outMp4Path,
       fonts,

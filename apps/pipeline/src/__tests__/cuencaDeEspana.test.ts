@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
+import type { ArticleFrontmatter } from '@cholofino/shared';
 import { isForeignCuencaSpainStory, isForeignNonEcuadorStory } from '@cholofino/shared';
+import { selectTopDigestArticles } from '../generateDigestVideo.js';
 
 it('las noticias de Cuenca, España, no entran', () => {
   for (const [t, r, l] of [
@@ -23,4 +25,15 @@ it('las noticias de nuestra Cuenca siguen entrando', () => {
     ['Migrante de Cuenca, Ecuador, recibe un premio en Madrid', '', 'https://elpais.com/x'],
     ['Cuenca, Azuay, entre los destinos más buscados', '', 'https://www.hosteltur.es/x'],
   ]) assert.ok(!isForeignCuencaSpainStory(t!, r!, l!), t);
+});
+
+it('una nota de Cuenca, España, tampoco sale en el resumen del día', () => {
+  const nota = (n: number, title: string, sourceUrl = 'https://elmercurio.com.ec/x') =>
+    ({ slug: `2026-12-23-nota-${n}`, title, summary: '', sourceUrl, publishedAt: `2026-12-23T1${n}:00:00.000Z`, keyPoints: [], category: 'actualidad', zone: 'Cuenca' }) as unknown as ArticleFrontmatter;
+  const elegidas = selectTopDigestArticles(
+    [nota(1, 'Cuenca prohíbe la pirotecnia'), nota(2, 'España: un choque en la N-3, en Minglanilla, deja un fallecido', 'https://periodicoclm.publico.es/region/cuenca/x.html'), nota(3, 'Dos policías detenidos en Cuenca'), nota(4, 'Cierre vial en la calle Bolívar')],
+    '2026-12-23'
+  );
+  assert.equal(elegidas.length, 3);
+  assert.ok(elegidas.every((a) => !a.title.startsWith('España')));
 });

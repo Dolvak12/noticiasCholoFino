@@ -47,6 +47,7 @@ export interface ResolvedVisuals {
   allowThematicBroll?: boolean;
   imageCredit: string;
   mapImageRelativePath?: string;
+  mapAttribution?: string;
   mapLat?: number;
   mapLon?: number;
   locationLabel?: string;
@@ -1881,6 +1882,7 @@ export async function resolveVisualsForArticle(input: {
     ...(!strictMapOnlySafeMode ? { allowThematicBroll: true } : {}),
     imageCredit: credit,
     mapImageRelativePath,
+    ...(mapImageRelativePath ? { mapAttribution: mapAttrLabel } : {}),
     ...(typeof mapLat === 'number' && typeof mapLon === 'number' ? { mapLat, mapLon } : {}),
     locationLabel,
     featuredPerson,

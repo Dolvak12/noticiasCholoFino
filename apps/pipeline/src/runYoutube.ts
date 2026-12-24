@@ -322,7 +322,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
         ? { mapLat: visuals.mapLat, mapLon: visuals.mapLon }
         : {}),
       ...(visuals.mapImageRelativePath
-        ? { mapImagePath: resolve(WEB_PUBLIC_DIR, visuals.mapImageRelativePath.replace(/^\/+/, '')) }
+        ? { mapImagePath: resolve(WEB_PUBLIC_DIR, visuals.mapImageRelativePath.replace(/^\/+/, '')), mapAttribution: visuals.mapAttribution }
         : {}),
       featuredPerson: visuals.featuredPerson,
       locationLabel: visuals.locationLabel,
