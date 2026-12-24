@@ -80,6 +80,7 @@ import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
 import { asegurarCoherencia, mismoHecho } from './editorial/coherencia.js';
 import { cupoDelDia, esHechoDuro, nombreVisibleFuente } from './editorial/hechosDuros.js';
+import { evaluarFrenoCalidad } from './editorial/frenoCalidad.js';
 import { anotarRetenida } from './editorial/revisionAutomatica.js';
 import {
   isSafeIncidentMapOnlyStory,
@@ -941,6 +942,29 @@ async function main() {
       const categoryLabel = CATEGORY_LABELS[rewritten.category];
       const publishedLabel = formatDateEc(raw.publishedAt);
       const combinedSourceLabel = enrichment.sourceNames.join(' / ');
+
+      // 4b. Freno de calidad previo a publicación (retiene en cuarentena sin borrar)
+      const freno = evaluarFrenoCalidad({
+        article: rewritten,
+        sourceName: combinedSourceLabel,
+        rawTitle: raw.title,
+        rawSummary: raw.rawSummary,
+      });
+      if (!freno.aprobada) {
+        markYoutubeConsumed();
+        quarantinedCount++;
+        const reason = freno.motivos.join(' | ');
+        const qPath = sendToQuarantine(REPO_ROOT, `calidad-${slug}`, reason, {
+          raw,
+          rewritten,
+          sourceName: combinedSourceLabel,
+        });
+        if (!args.dryRun) {
+          anotarRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, freno.motivos);
+        }
+        console.warn(`[Freno Calidad] Retenida ${slug}: ${reason} -> ${qPath}`);
+        continue;
+      }
 
       const policy = await enforcePipelinePublicationPolicy({
         repoRoot: REPO_ROOT,
