@@ -1,6 +1,5 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
@@ -10,6 +9,7 @@ import {
   type RemotionCaptionWord,
   type RemotionNewsReelProps,
 } from './remotionBridge.js';
+import { armarPorPartes, type CapaParaArmar, type PlanoParaArmar } from './armadoPorPartes.js';
 import { renderFondoTinta } from './escenaTinta.js';
 import { buildEditorialSoundDesignSfxArgs } from './videoDirector.js';
 import type { LoadedFonts } from './videoGenerator.js';
@@ -603,7 +603,7 @@ async function renderOutfitSvgToPng(
       { name: 'Outfit', data: fonts.sansBlack, weight: 900, style: 'normal' },
     ],
   });
-  const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
+  const pngBuf = new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: false } }).render().asPng();
   writeFileSync(outPath, pngBuf);
 }
 
@@ -1937,15 +1937,20 @@ export async function renderNewsReelEditorialLite(input: {
   const captionsManifestName = 'ed_captions.txt';
   writeFileSync(resolve(workDir, captionsManifestName), formatConcatManifest(manifestEntries), 'utf-8');
 
-  // 6. Grafo FFmpeg en 1 pasada ligera
-  const ffmpegInputs: string[] = ['-y'];
-  const filterChains: string[] = [];
+  // 6. Planos y capas: se arman por tramos para que quepan en la memoria del servidor
+  const armado: PlanoParaArmar[] = [];
+  const capas: CapaParaArmar[] = [];
+  /** Imagen fija: se lee una sola vez y ffmpeg repite ese cuadro, en lugar de abrirla en cada cuadro. */
+  const poner = (archivo: string, opciones: string) =>
+    capas.push({ entrada: ['-i', archivo], filtro: (video, capa) => `[${video}][${capa}]overlay=${opciones}` });
 
   const planos = splitScenesIntoShots(scenePlacements);
   const cortes = planos.map((p, i) => (planos[i + 1]?.continua ? Number((1 / fps).toFixed(3)) : i < planos.length - 1 ? xf : 0));
 
   for (let i = 0; i < planos.length; i++) {
     const s = planos[i]!;
+    const agregar = (entrada: string[], filtro: string) =>
+      armado.push({ inicioSec: i === 0 ? 0 : planos[i - 1]!.endSec, finSec: s.endSec, entrada, filtro });
     const isLast = i === planos.length - 1;
     const renderDur = Number((s.durationSec + cortes[i]!).toFixed(3));
     const encuadre = s.cerrado
@@ -1958,15 +1963,15 @@ export async function renderNewsReelEditorialLite(input: {
       const fitsWithoutLoop = hasKnownDur && startSec + renderDur <= s.videoDurationSec! + 0.08;
       if (fitsWithoutLoop) {
         const readDur = Number((renderDur + 0.25).toFixed(3));
-        ffmpegInputs.push('-ss', startSec.toFixed(2), '-t', readDur.toFixed(3), '-i', s.videoPath);
-        filterChains.push(
-          `[${i}:v]trim=duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,${encuadre},fps=${fps},format=yuv420p,settb=AVTB[s${i}]`
+        agregar(
+          ['-ss', startSec.toFixed(2), '-t', readDur.toFixed(3), '-i', s.videoPath],
+          `trim=duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,${encuadre},fps=${fps},format=yuv420p,settb=AVTB`
         );
       } else {
         const feedLimit = Number((startSec + renderDur + 1.0).toFixed(3));
-        ffmpegInputs.push('-stream_loop', '-1', '-t', feedLimit.toFixed(3), '-i', s.videoPath);
-        filterChains.push(
-          `[${i}:v]trim=start=${startSec.toFixed(2)}:duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,${encuadre},fps=${fps},format=yuv420p,settb=AVTB[s${i}]`
+        agregar(
+          ['-stream_loop', '-1', '-t', feedLimit.toFixed(3), '-i', s.videoPath],
+          `trim=start=${startSec.toFixed(2)}:duration=${renderDur.toFixed(3)},setpts=PTS-STARTPTS,${encuadre},fps=${fps},format=yuv420p,settb=AVTB`
         );
       }
       continue;
@@ -2000,83 +2005,47 @@ export async function renderNewsReelEditorialLite(input: {
             ? `max(0,(iw-iw/zoom)*(1-on/${denom}))`
             : 'iw/2-(iw/zoom/2)';
 
-    ffmpegInputs.push('-i', s.imagePath);
-    filterChains.push(
-      `[${i}:v]zoompan=z='${zExpr}':x='${xExpr}':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[s${i}]`
+    agregar(
+      ['-i', s.imagePath],
+      `zoompan=z='${zExpr}':x='${xExpr}':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=${fps},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS`
     );
   }
 
-  let baseVideoLabel = 's0';
   const transitionTimesSec: number[] = [];
-  if (planos.length > 1) {
-    let prevLabel = 's0';
-    for (let i = 0; i < planos.length - 1; i++) {
-      const outLabel = i === planos.length - 2 ? 'basev' : `xf${i + 1}`;
-      const offsetSec = planos[i]!.endSec;
-      const nextScene = planos[i + 1]!;
-      const transitionName = nextScene.continua ? 'fade' : selectEditorialSceneTransition({
-        index: i,
-        nextImagePath: nextScene.imagePath,
-        nextHasVideo: Boolean(nextScene.videoPath),
-        isUrgent: props.isUrgent,
-        isLastCut: i === planos.length - 2,
-      });
-      if (!nextScene.continua) transitionTimesSec.push(offsetSec);
-      filterChains.push(
-        `[${prevLabel}][s${i + 1}]xfade=transition=${transitionName}:duration=${cortes[i]!.toFixed(3)}:offset=${offsetSec.toFixed(3)}[${outLabel}]`
-      );
-      prevLabel = outLabel;
-    }
-    baseVideoLabel = 'basev';
+  for (let i = 0; i < planos.length - 1; i++) {
+    const nextScene = planos[i + 1]!;
+    const nombre = nextScene.continua ? 'fade' : selectEditorialSceneTransition({
+      index: i,
+      nextImagePath: nextScene.imagePath,
+      nextHasVideo: Boolean(nextScene.videoPath),
+      isUrgent: props.isUrgent,
+      isLastCut: i === planos.length - 2,
+    });
+    if (!nextScene.continua) transitionTimesSec.push(planos[i]!.endSec);
+    armado[i]!.transicion = { nombre, duracionSec: cortes[i]! };
   }
 
-  let nextInputIdx = planos.length;
   const totalSecStr = totalDurationSec.toFixed(3);
-  let currentLabel = baseVideoLabel;
 
   const enPapel = scenePlacements
     .filter((s) => /incident_diagram_|editorial_facts_card/i.test(s.imagePath))
     .map((s) => `between(t\\,${s.startSec.toFixed(3)}\\,${s.endSec.toFixed(3)})`);
-  const shadeIdx = nextInputIdx++;
-  ffmpegInputs.push('-i', 'ed_shade.png');
-  filterChains.push(
-    `[${currentLabel}][${shadeIdx}:v]overlay=0:0:eof_action=repeat${enPapel.length > 0 ? `:enable='not(${enPapel.join('+')})'` : ''}[v_shade]`
-  );
-  currentLabel = 'v_shade';
+  poner('ed_shade.png', `0:0:eof_action=repeat${enPapel.length > 0 ? `:enable='not(${enPapel.join('+')})'` : ''}`);
 
   if (outroBrandInfo) {
     const st = outroBrandInfo.startSec;
     const end = outroBrandInfo.endSec;
     const stStr = st.toFixed(3);
     const endStr = end.toFixed(3);
-    const veilIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.veilFile);
-    filterChains.push(
-      `[${currentLabel}][${veilIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.36)\\,1080*(1-(t-${stStr})/0.36)*(1-(t-${stStr})/0.36)\\,0)':y=0:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_veil]`
-    );
-    currentLabel = 'v_veil';
+    poner(outroBrandInfo.veilFile, `x='if(lt(t-${stStr}\\,0.36)\\,1080*(1-(t-${stStr})/0.36)*(1-(t-${stStr})/0.36)\\,0)':y=0:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'`);
   }
-
-  const chromeIdx = nextInputIdx++;
-  ffmpegInputs.push('-i', chromePath);
-  filterChains.push(`[${currentLabel}][${chromeIdx}:v]overlay=0:0:eof_action=repeat[v_chrome]`);
-  currentLabel = 'v_chrome';
+  poner(chromePath, `0:0:eof_action=repeat`);
 
   if (!props.sinGancho) {
-    const hookIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookHeroFile);
-    filterChains.push(
-      `[${currentLabel}][${hookIdx}:v]overlay=x=58:y=256:eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'[v_hook]`
-    );
-    currentLabel = 'v_hook';
+    poner(hookHeroFile, `x=58:y=256:eof_action=repeat:enable='between(t\\,0\\,${hookEndSec.toFixed(3)})'`);
 
     if (hookSubFile) {
-      const hookSubIdx = nextInputIdx++;
-      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', hookSubFile);
-      filterChains.push(
-        `[${currentLabel}][${hookSubIdx}:v]overlay=x='if(lt(t-0.18\\,0.24)\\,58-110*(1-(t-0.18)/0.24)*(1-(t-0.18)/0.24)\\,58)':y=636:eof_action=repeat:enable='between(t\\,0.18\\,${hookEndSec.toFixed(3)})'[v_hook_sub]`
-      );
-      currentLabel = 'v_hook_sub';
+      poner(hookSubFile, `x='if(lt(t-0.18\\,0.24)\\,58-110*(1-(t-0.18)/0.24)*(1-(t-0.18)/0.24)\\,58)':y=636:eof_action=repeat:enable='between(t\\,0.18\\,${hookEndSec.toFixed(3)})'`);
     }
   }
 
@@ -2086,61 +2055,35 @@ export async function renderNewsReelEditorialLite(input: {
     const bnSt = bigNumTimeline.animStartSec.toFixed(3);
     for (let bIdx = 0; bIdx < bigNumTimeline.frames.length; bIdx++) {
       const bf = bigNumTimeline.frames[bIdx]!;
-      const bnInputIdx = nextInputIdx++;
-      const outLbl = `v_bn_${bIdx}`;
-      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', bf.file);
-      filterChains.push(
-        `[${currentLabel}][${bnInputIdx}:v]overlay=x='if(lt(t-${bnSt}\\,0.32)\\,60-140*(1-(t-${bnSt})/0.32)*(1-(t-${bnSt})/0.32)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${bf.startSec.toFixed(3)}\\,${bf.endSec.toFixed(3)})'[${outLbl}]`
-      );
-      currentLabel = outLbl;
+      poner(bf.file, `x='if(lt(t-${bnSt}\\,0.32)\\,60-140*(1-(t-${bnSt})/0.32)*(1-(t-${bnSt})/0.32)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${bf.startSec.toFixed(3)}\\,${bf.endSec.toFixed(3)})'`);
     }
   }
 
   if (mapPulseInfo) {
     accentTimesSec.push(mapPulseInfo.startSec);
-    const mpIdx = nextInputIdx++;
     const mSt = mapPulseInfo.startSec.toFixed(3);
     const mEnd = mapPulseInfo.endSec.toFixed(3);
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', mapPulseInfo.file);
-    filterChains.push(
-      `[${currentLabel}][${mpIdx}:v]overlay=x='if(lt(t-${mSt}\\,0.30)\\,60-96*(1-(t-${mSt})/0.30)*(1-(t-${mSt})/0.30)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${mSt}\\,${mEnd})'[v_mappulse]`
-    );
-    currentLabel = 'v_mappulse';
+    poner(mapPulseInfo.file, `x='if(lt(t-${mSt}\\,0.30)\\,60-96*(1-(t-${mSt})/0.30)*(1-(t-${mSt})/0.30)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${mSt}\\,${mEnd})'`);
   }
 
   if (midBeatInfo) {
     accentTimesSec.push(midBeatInfo.startSec);
-    const mbIdx = nextInputIdx++;
     const mbSt = midBeatInfo.startSec.toFixed(3);
     const mbEnd = midBeatInfo.endSec.toFixed(3);
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', midBeatInfo.file);
-    filterChains.push(
-      `[${currentLabel}][${mbIdx}:v]overlay=x='if(lt(t-${mbSt}\\,0.28)\\,58-120*(1-(t-${mbSt})/0.28)*(1-(t-${mbSt})/0.28)\\,58)':y=292:eof_action=repeat:enable='between(t\\,${mbSt}\\,${mbEnd})'[v_midbeat]`
-    );
-    currentLabel = 'v_midbeat';
+    poner(midBeatInfo.file, `x='if(lt(t-${mbSt}\\,0.28)\\,58-120*(1-(t-${mbSt})/0.28)*(1-(t-${mbSt})/0.28)\\,58)':y=292:eof_action=repeat:enable='between(t\\,${mbSt}\\,${mbEnd})'`);
   }
 
   if (debatePromptInfo) {
     accentTimesSec.push(debatePromptInfo.startSec);
-    const dpIdx = nextInputIdx++;
     const dpSt = debatePromptInfo.startSec.toFixed(3);
     const dpEnd = debatePromptInfo.endSec.toFixed(3);
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', debatePromptInfo.file);
-    filterChains.push(
-      `[${currentLabel}][${dpIdx}:v]overlay=0:0:eof_action=repeat:enable='between(t\\,${dpSt}\\,${dpEnd})'[v_debate]`
-    );
-    currentLabel = 'v_debate';
+    poner(debatePromptInfo.file, `0:0:eof_action=repeat:enable='between(t\\,${dpSt}\\,${dpEnd})'`);
   }
 
   if (lowerThirdInfo) {
-    const ltIdx = nextInputIdx++;
-    ffmpegInputs.push('-i', lowerThirdInfo.file);
     const ltSt = lowerThirdInfo.startSec.toFixed(3);
     const ltEnd = lowerThirdInfo.endSec.toFixed(3);
-    filterChains.push(
-      `[${currentLabel}][${ltIdx}:v]overlay=x='if(lt(t-${ltSt},0.22),60-(1-(t-${ltSt})/0.22)*36,60)':y=1365:eof_action=repeat:enable='between(t,${ltSt},${ltEnd})'[v_lt]`
-    );
-    currentLabel = 'v_lt';
+    poner(lowerThirdInfo.file, `x='if(lt(t-${ltSt},0.22),60-(1-(t-${ltSt})/0.22)*36,60)':y=1365:eof_action=repeat:enable='between(t,${ltSt},${ltEnd})'`);
   }
 
   for (const [k, tag] of [...new Set(scenePlacements.map((e) => e.videoTag).filter((t): t is string => Boolean(t)))].entries()) {
@@ -2172,10 +2115,7 @@ export async function renderNewsReelEditorialLite(input: {
       .filter((e) => e.videoTag === tag)
       .map((e) => `between(t\\,${e.startSec.toFixed(3)}\\,${e.endSec.toFixed(3)})`)
       .join('+');
-    const tagIdx = nextInputIdx++;
-    ffmpegInputs.push('-i', tagFile);
-    filterChains.push(`[${currentLabel}][${tagIdx}:v]overlay=62:1490:eof_action=repeat:enable='${tramos}'[v_tag${k}]`);
-    currentLabel = `v_tag${k}`;
+    poner(tagFile, `62:1490:eof_action=repeat:enable='${tramos}'`);
   }
 
   if (outroBrandInfo) {
@@ -2186,42 +2126,22 @@ export async function renderNewsReelEditorialLite(input: {
 
     const yLogo = outroBrandInfo.questionFile ? 460 : 390;
     if (outroBrandInfo.questionFile) {
-      const qIdx = nextInputIdx++;
-      ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.questionFile);
-      filterChains.push(
-        `[${currentLabel}][${qIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.4)\\,60+1040*(1-(t-${stStr})/0.4)*(1-(t-${stStr})/0.4)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_oq]`
-      );
-      currentLabel = 'v_oq';
+      poner(outroBrandInfo.questionFile, `x='if(lt(t-${stStr}\\,0.4)\\,60+1040*(1-(t-${stStr})/0.4)*(1-(t-${stStr})/0.4)\\,60)':y=292:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'`);
     }
 
     // Las tres capas entran escalonadas y se quedan centradas: con deriva acababan descuadradas entre sí.
     // Plano 1 (Logo Cholofino): revelado horizontal desde la derecha
-    const logoIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.logoFile);
-    filterChains.push(
-      `[${currentLabel}][${logoIdx}:v]overlay=x='if(lt(t-${stStr}\\,0.52)\\,360+780*(1-(t-${stStr})/0.52)*(1-(t-${stStr})/0.52)\\,360)':y=${yLogo}:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'[v_ologo]`
-    );
-    currentLabel = 'v_ologo';
+    poner(outroBrandInfo.logoFile, `x='if(lt(t-${stStr}\\,0.52)\\,360+780*(1-(t-${stStr})/0.52)*(1-(t-${stStr})/0.52)\\,360)':y=${yLogo}:eof_action=repeat:enable='between(t\\,${stStr}\\,${endStr})'`);
 
     // Plano 2 (CHOLOFINO + cholofino.com): escalonado +0.10s
     const st2 = Math.min(end - 0.35, st + 0.10);
     const st2Str = st2.toFixed(3);
-    const brandIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.brandFile);
-    filterChains.push(
-      `[${currentLabel}][${brandIdx}:v]overlay=x='if(lt(t-${st2Str}\\,0.56)\\,100+940*(1-(t-${st2Str})/0.56)*(1-(t-${st2Str})/0.56)\\,100)':y=${yLogo + 268}:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'[v_obrand]`
-    );
-    currentLabel = 'v_obrand';
+    poner(outroBrandInfo.brandFile, `x='if(lt(t-${st2Str}\\,0.56)\\,100+940*(1-(t-${st2Str})/0.56)*(1-(t-${st2Str})/0.56)\\,100)':y=${yLogo + 268}:eof_action=repeat:enable='between(t\\,${st2Str}\\,${endStr})'`);
 
     // Plano 3 (Iconos Facebook · Messenger · Instagram): escalonado +0.20s
     const st3 = Math.min(end - 0.25, st + 0.20);
     const st3Str = st3.toFixed(3);
-    const socIdx = nextInputIdx++;
-    ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', outroBrandInfo.socialsFile);
-    filterChains.push(
-      `[${currentLabel}][${socIdx}:v]overlay=x='if(lt(t-${st3Str}\\,0.60)\\,100+1040*(1-(t-${st3Str})/0.60)*(1-(t-${st3Str})/0.60)\\,100)':y=${yLogo + 434}:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_osoc]`
-    );
-    currentLabel = 'v_osoc';
+    poner(outroBrandInfo.socialsFile, `x='if(lt(t-${st3Str}\\,0.60)\\,100+1040*(1-(t-${st3Str})/0.60)*(1-(t-${st3Str})/0.60)\\,100)':y=${yLogo + 434}:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'`);
 
     if (props.notaCierre?.trim()) {
       const notaFile = 'ed_outro_nota.png';
@@ -2249,38 +2169,26 @@ export async function renderNewsReelEditorialLite(input: {
         880,
         60
       );
-      const notaIdx = nextInputIdx++;
-      ffmpegInputs.push('-i', notaFile);
-      filterChains.push(
-        `[${currentLabel}][${notaIdx}:v]overlay=100:1300:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'[v_onota]`
-      );
-      currentLabel = 'v_onota';
+      poner(notaFile, `100:1300:eof_action=repeat:enable='between(t\\,${st3Str}\\,${endStr})'`);
     }
   }
 
-  const capIdx = nextInputIdx++;
-  ffmpegInputs.push('-f', 'concat', '-safe', '0', '-i', captionsManifestName);
-  filterChains.push(`[${capIdx}:v]fps=${fps},format=rgba,settb=AVTB,setpts=PTS-STARTPTS[capv]`);
-  filterChains.push(
-    `[${currentLabel}][capv]overlay=100:1025:shortest=0:eof_action=pass[v_cap]`
-  );
-  currentLabel = 'v_cap';
-
-  const progIdx = nextInputIdx++;
-  ffmpegInputs.push('-loop', '1', '-framerate', String(fps), '-t', totalSecStr, '-i', 'ed_progress.png');
-  filterChains.push(
-    `[${currentLabel}][${progIdx}:v]overlay=x='-1080+(1080*t/${totalSecStr})':y=1542:eof_action=repeat,format=yuv420p[vout]`
-  );
-
-  const audioIdx = nextInputIdx++;
-  ffmpegInputs.push('-i', props.audioPath);
+  capas.push({
+    entrada: ['-f', 'concat', '-safe', '0', '-i', captionsManifestName],
+    filtro: (video, capa) => `[${capa}]fps=${fps},format=rgba,settb=AVTB,setpts=PTS-STARTPTS[capv];[${video}][capv]overlay=100:1025:shortest=0:eof_action=pass`,
+  });
+  poner('ed_progress.png', `x='-1080+(1080*t/${totalSecStr})':y=1542:eof_action=repeat`);
 
   // El sonido de los videos dibujados llega terminado: no se le suma nada más.
   const enableSfx = !props.sonidoListo && process.env.DISABLE_EDITORIAL_SFX !== 'true';
-  let audioMapTarget = `${audioIdx}:a`;
+  const sonido = {
+    entradas: ['-i', props.audioPath],
+    filtros: [] as string[],
+    salida: '1:a',
+    opciones: ['-c:a', 'aac', '-b:a', props.sonidoListo ? '192k' : '128k'],
+  };
   if (enableSfx) {
-    const sfxIdx = nextInputIdx++;
-    ffmpegInputs.push(
+    sonido.entradas.push(
       ...buildEditorialSoundDesignSfxArgs({
         totalSecStr,
         transitionTimesSec,
@@ -2288,50 +2196,25 @@ export async function renderNewsReelEditorialLite(input: {
         isUrgent: props.isUrgent,
       })
     );
-    filterChains.push(
-      `[${audioIdx}:a]aresample=44100,aformat=channel_layouts=stereo[main_a]`,
-      `[${sfxIdx}:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=180,lowpass=f=3200[sfx_a]`,
+    sonido.filtros.push(
+      `[1:a]aresample=44100,aformat=channel_layouts=stereo[main_a]`,
+      `[2:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=180,lowpass=f=3200[sfx_a]`,
       `[main_a][sfx_a]amix=inputs=2:duration=first:dropout_transition=1:normalize=0,alimiter=limit=0.92:attack=5:release=50[aout]`
     );
-    audioMapTarget = '[aout]';
+    sonido.salida = '[aout]';
   }
 
-  execFileSync(
-    'ffmpeg',
-    [
-      ...ffmpegInputs,
-      '-filter_complex',
-      filterChains.join(';'),
-      '-map',
-      '[vout]',
-      '-map',
-      audioMapTarget,
-      '-c:v',
-      'libx264',
-      '-preset',
-      'veryfast',
-      '-crf',
-      '26',
-      '-maxrate',
-      '3200k',
-      '-bufsize',
-      '6400k',
-      '-threads',
-      '2',
-      '-pix_fmt',
-      'yuv420p',
-      '-c:a',
-      'aac',
-      '-b:a',
-      props.sonidoListo ? '192k' : '128k',
-      '-movflags',
-      '+faststart',
-      '-t',
-      totalSecStr,
-      outMp4Path,
-    ],
-    { cwd: workDir, stdio: 'pipe' }
-  );
+  armarPorPartes({
+    planos: armado,
+    capas,
+    totalSec: totalDurationSec,
+    fps,
+    // Un solo hilo: el servidor tiene un procesador, y cada hilo extra guarda más cuadros en memoria.
+    compresion: ['-preset', 'veryfast', '-crf', '26', '-maxrate', '3200k', '-bufsize', '6400k', '-threads', '1', '-pix_fmt', 'yuv420p'],
+    sonido,
+    workDir,
+    outPath: outMp4Path,
+  });
 
   return {
     outputPath: outMp4Path,

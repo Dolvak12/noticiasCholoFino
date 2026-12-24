@@ -11,6 +11,6 @@ mkdir -p /app/apps/pipeline/out
 
 while true; do
   # flock evita dos vigías en paralelo si worker-loop.sh se recarga con exec.
-  flock -n "$LOCK" npm run --silent pipeline:yt-watch || echo "[$(date -Iseconds)] WARN: yt-watch devolvio error"
+  flock -n "$LOCK" bash /app/scripts/tarea.sh npm run --silent pipeline:yt-watch || echo "[$(date -Iseconds)] WARN: yt-watch devolvio error"
   sleep $((INTERVAL + RANDOM % 25))
 done

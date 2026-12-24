@@ -1,3 +1,4 @@
+import { soltarMemoria } from '../utils/soltarMemoria.js';
 import { prepararPapel, type FotoEnPapel } from './papelArrugado.js';
 import { esVuelco } from '../editorial/vuelcos.js';
 import { spawn } from 'node:child_process';
@@ -81,6 +82,8 @@ const H = 1920;
 const SUELO = 985;
 /** Movimiento a 24 cuadros; el temblor del trazo sigue a 5 por segundo, como en la animación dibujada. */
 const FPS_DIBUJO = 24;
+/** Los dibujos no llevan texto suelto: cargar las fuentes del sistema en cada cuadro era tiempo perdido. */
+const SIN_FUENTES = { font: { loadSystemFonts: false } };
 
 const plano = (s: string) =>
   String(s || '')
@@ -1388,11 +1391,12 @@ export async function animarEscenaTinta(input: {
     [
       '-y', '-loglevel', 'error',
       '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS_DIBUJO), '-i', 'pipe:0',
-      '-loop', '1', '-framerate', String(FPS_DIBUJO), '-t', (cuadros / FPS_DIBUJO).toFixed(3), '-i', rotulo,
+      // Medio segundo alcanza para que aparezca; después se repite el último cuadro sin volver a abrir la imagen.
+      '-loop', '1', '-framerate', String(FPS_DIBUJO), '-t', '0.5', '-i', rotulo,
       // El rótulo entra deslizándose y aparece en un cuarto de segundo.
       '-filter_complex',
-      `[1:v]format=rgba,fade=t=in:st=0.05:d=0.25:alpha=1[r];[0:v][r]overlay=x='-70*pow(1-min(1,t/0.35),3)':y=296:shortest=1,format=yuv420p[v]`,
-      '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-an', input.outPath,
+      `[1:v]format=rgba,fade=t=in:st=0.05:d=0.25:alpha=1[r];[0:v][r]overlay=x='-70*pow(1-min(1,t/0.35),3)':y=296:eof_action=repeat,format=yuv420p[v]`,
+      '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-threads', '1', '-an', input.outPath,
     ],
     { stdio: ['pipe', 'ignore', 'pipe'] }
   );
@@ -1407,8 +1411,10 @@ export async function animarEscenaTinta(input: {
   try {
     for (let i = 0; i < cuadros && ff.exitCode === null && !ff.stdin.destroyed; i++) {
       const t = i / FPS_DIBUJO;
-      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t, colorVehiculo, volcado, cerca, arcos, duracion, textoHasta, cifra })).render();
+      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t, colorVehiculo, volcado, cerca, arcos, duracion, textoHasta, cifra }), SIN_FUENTES).render();
       if (papel) papel.pintar(pixels, W, H, t, input.foto!.hastaSec);
+      // Node no cuenta estos cuadros de 8 MB como suyos, así que no los limpia a tiempo.
+      if (i % FPS_DIBUJO === FPS_DIBUJO - 1) soltarMemoria();
       if (!ff.stdin.write(pixels)) await Promise.race([once(ff.stdin, 'drain').catch(() => undefined), fin]);
     }
     ff.stdin.end();
