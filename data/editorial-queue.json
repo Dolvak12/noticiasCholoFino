@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:11:07.472Z",
+  "updatedAt": "2026-12-24T13:37:36.126Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -104,34 +104,34 @@
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-23T12:00:00.000Z, stale-age-hours): EMOV registra 1.752 aprehendidos por conducir en estado de embriaguez en 2026"
     },
     {
-      "hora": "2026-12-24T13:06:39.203Z",
+      "hora": "2026-12-24T13:06:53.283Z",
+      "titulo": "Identifican a víctima de sicariato en Azogues",
+      "fuente": "prensamercosur",
+      "resultado": "[Cuarentena Geo] Omitida nota internacional: José A., de 18 años, fue asesinado a tiros en la Plaza Suiza en Azogues"
+    },
+    {
+      "hora": "2026-12-24T13:32:11.795Z",
       "titulo": "Joven de 18 años fue asesinado a tiros dentro de un local en Azogues",
       "fuente": "Unsión TV Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T13:06:39.790Z",
+      "hora": "2026-12-24T13:32:12.181Z",
       "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T13:06:40.191Z",
+      "hora": "2026-12-24T13:32:12.492Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T13:06:40.486Z",
+      "hora": "2026-12-24T13:32:12.790Z",
       "titulo": "ACCIDENTE | Bomberos Cuenca informa que liberó a dos personas atrapadas en un vehículo tras un ac",
       "fuente": "NuevoTiempoCuenca (Radar Social)",
       "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T13:06:53.283Z",
-      "titulo": "Identifican a víctima de sicariato en Azogues",
-      "fuente": "prensamercosur",
-      "resultado": "[Cuarentena Geo] Omitida nota internacional: José A., de 18 años, fue asesinado a tiros en la Plaza Suiza en Azogues"
     }
   ],
   "items": [
@@ -149,7 +149,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/t4_N8vN0-LI/sddefault.jpg"
       },
-      "queuedAt": "2026-12-24T13:10:49.901Z",
+      "queuedAt": "2026-12-24T13:37:11.789Z",
       "localScore": 8
     },
     {
@@ -165,88 +165,56 @@
         "rawSummary": "La Prefectura del Azuay instaló una pasarela metálica de 36 metros en el sector San Vicente, parroquia El Carmen de Pijilí, para restablecer el paso peatonal y de motocicletas tras los daños causados por las lluvias. La obra tuvo una inversión de 40.000 dólares. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] 🌉 Instalan pasarela metálica provisional para restablecer el paso en el sector San Vicente La Prefectura del Azuay instaló una pasarela metálica provisional de 36 metros de longitud en el sector de San Vicente, parroquia El Carmen de Pijilí, cantón Camilo Ponce Enríquez, con el fin de restablecer el tránsito de las familias que quedaron aisladas a causa de las lluvias y los efectos del fenómeno El Niño. ​ ​Este miércoles 23 de diciembre de 2026, la prefecta del Azuay, Alexandra Quintanilla, acudió al lugar para realizar la entrega de la estructura. La obra demandó una inversión aproximada de 40.000 dólares y permite el paso peatonal y de motocicletas. ​Durante la jornada, la autoridad y un equipo técnico efectúan inspecciones en la zona para evaluar alternativas que permitan la colocación de un puente destinado al tránsito vehicular. ​ ​Personal y maquinaria de la entidad provincial permanecen desplegados en el sitio desde hace varios meses ejecutando labores complementarias, entre las que constan: - ​Enrocado. - ​Encauzamiento del río. - ​Protección de márgenes.",
         "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-24T13:10:58.808Z",
+      "queuedAt": "2026-12-24T13:37:36.124Z",
       "localScore": 8
     },
     {
       "item": {
-        "sourceId": "telerama-yt",
-        "sourceName": "Telerama Digital (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "negocios",
-        "defaultZone": "Cuenca",
-        "title": "Graiman invierte 25 millones de dólares en modernización tecnológica en Cuenca",
-        "link": "https://www.youtube.com/watch?v=8CH4LPwQM_g&t=0s",
-        "publishedAt": "2026-12-24T01:15:33+00:00",
-        "rawSummary": "La empresa cuencana Graiman ha destinado 25 millones de dólares para un proyecto de modernización tecnológica enfocado en la fabricación de cerámicas y porcelanatos de gran formato. La inversión incluye la adquisición de maquinaria italiana y se prevé que la nueva producción inicie entre enero y febrero de 2027. Como parte del proceso, personal de la compañía ha sido capacitado en España, Italia y Brasil para el manejo de los nuevos equipos. Lugares: Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Y es que en novedades acá en la ciudad de Cuenca, Graiman apuesta por la innovación industrial, veamos. [00:07] La industria cuencana continúa apostando por la innovación para fortalecer su competitividad frente a los mercados internacionales. [00:15] Graiman ha destinado cerca de 25 millones de dólares a un proyecto de modernización tecnológica que permitirá fabricar cerámicas y porcelanatos de grandes dimensiones. [00:26] La incorporación de maquinaria italiana busca ampliar su oferta de productos, mejorar la eficiencia de sus procesos y responder a las nuevas tendencias de la arquitectura y la construcción. [00:38] Según información publicada en diciembre, la empresa prevé iniciar esta nueva producción entre enero y febrero de 2027. [00:47] Uno de los aspectos más interesantes de esta transformación es la capacitación del talento humano. [00:53] La compañía ha enviado trabajadores a países como España, Italia y Brasil para adquirir conocimientos especializados en el manejo de los nuevos equipos. [01:03] Además, la industria enfrenta otro desafío estratégico, garantizar la continuidad de sus operaciones mediante alternativas de abastecimiento energético. [01:13] Este proyecto demuestra cómo una empresa ecuatoriana puede incorporar tecnología internacional para desarrollar productos con mayor valor agregado, sin depender exclusivamente de las importaciones. [01:26] Para sectores como la construcción, el diseño de interiores y la arquitectura, esta inversión también representa la posibilidad de acceder a nuevos formatos y acabados fabricados en el país. [01:39] La modernización industrial de Cuenca evidencia que invertir en maquinaria, conocimiento y eficiencia productiva puede ser determinante para competir en mercados cada vez más exigentes.",
-        "publisherLabel": "Telerama Digital (YouTube)"
-      },
-      "queuedAt": "2026-12-24T13:10:59.543Z",
-      "localScore": 6
-    },
-    {
-      "item": {
-        "sourceId": "tavily-cuenca-radar",
-        "sourceName": "Diario El Mercurio (Cuenca)",
+        "sourceId": "lavoz-tomebamba-yt-yt",
+        "sourceName": "La Voz del Tomebamba (YouTube)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Defunciones 24 de diciembre - Diario El Mercurio",
-        "link": "https://elmercurio.com.ec/servicios/defunciones/2026/12/24/defunciones-24-de-diciembre-4/",
-        "publishedAt": "2026-12-24T00:00:00.000Z",
-        "rawSummary": "Noticia Anterior Gremios de la construcción piden al Concejo de Cuenca una ordenanza para controlar las edificaciones",
-        "publisherLabel": "Diario El Mercurio (Cuenca) (Radar Tavily Cuenca)"
+        "title": "Llovizna en Cuenca y calles cerradas por Navidad",
+        "link": "https://www.youtube.com/watch?v=ndS9lEAmpdg&t=0s",
+        "publishedAt": "2026-12-24T12:59:25+00:00",
+        "rawSummary": "Reportan llovizna en Cuenca este 24 de diciembre, además de calles cerradas y novedades en la vialidad, en medio de la alerta del Inamhi por lluvias y tormentas. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] #ENVIVO Historias de Navidad. Llovizna en Cuenca en este 24 de diciembre. Calles cerradas. Vialidad. - Diario Extra Ecuador: ¿Lloverá en Navidad? El Inamhi mantiene alerta por tormentas hasta el 25 de diciembre — ¿Lloverá en Navidad? El Inamhi mantiene alerta por tormentas hasta el 25 de diciembre Los puntos claves - Hasta las 16:00 del viernes 25 de diciembre estará vigente la advertencia meteorológica del Inamhi. - Las lluvias de moderada a fuerte intensidad estarán (https://www.extra.ec/noticia/guayaquil/navidad-ecuador-lluvias-inamhi-alerta-tormentas-25-diciembre-2026-171726.html) - Ecuavisa: Asamblea aprueba Ley de Alivio Financiero que incluye descuentos a décimos para aportes al IESS — Súmate al canal Agregar Ecuavisa en EN VIVO El Pleno de la Asamblea Nacional aprobó el proyecto de Ley de Alivio Financiero para los Damnificados del Fenómeno de El Niño, enviado por el presidente de la República, Daniel Noboa, con carácter de económico urgent (https://www.ecuavisa.com/liveblogs/segundo-debate-asamblea-ley-alivio-financiero-fenomeno-el-nino-descuento-decimos-lb202612230001.html) - Diario El Universo: Niña de 5 años muere atropellada por un expreso escolar durante agasajo navideño en unidad educativa del centro de Guayaquil | Gran Guayaquil | Comunidad — Una niña de 5 años falleció la mañana de este miércoles, 23 de diciembre, tras ser atropellada por un expreso escolar en el interior de una unidad educativa ubicada en el centro de Guayaquil. El accidente ocurrió en el plantel situado en las calles Baquerizo M (https://www.eluniverso.com/comunidad/guayaquil/nina-de-cinco-anos-muere-atropellada-por-un-expreso-escolar-durante-agasajo-navideno-en-unidad-educativa-del-centro-de-guayaquil-nota)",
+        "publisherLabel": "La Voz del Tomebamba (YouTube)"
       },
-      "queuedAt": "2026-12-24T13:11:01.391Z",
+      "queuedAt": "2026-12-24T13:32:58.789Z",
       "localScore": 4
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Padrinos reciben imagen para Gran Pase del Niño Viajero",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/24/padrinos-reciben-imagen-pase-nino-viajero/",
-        "publishedAt": "2026-12-24T10:00:00.000Z",
-        "rawSummary": "En un carro alegórico que recreará la minga en la producción agrícola participarán hoy los comerciantes de la Plataforma Narancay, durante el Gran Pase del Niño Viajero. Los integrantes de esta plataforma, junto con los Padres de la Orden de los Carmelitas Descalzos y el Ejército Ecuatoriano, son los padrinos de la sagrada imagen este... La entrada Padrinos reciben imagen para Gran Pase del Niño Viajero se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-6.42.11-PM-1024x682.jpeg"
+        "defaultZone": "Ecuador",
+        "title": "Johan Acuña: de interrumpir sus estudios de gastronomía en Venezuela a llevar el pan de jamón y las hallacas a las cenas navideñas de Guayaquil",
+        "link": "https://eluniverso.com/comunidad/guayaquil/johan-acuna-de-interrumpir-sus-estudios-de-gastronomia-en-venezuela-a-llevar-el-pan-de-jamon-y-las-hallacas-a-las-cenas-navidenas-de-guayaquil-nota/",
+        "publishedAt": "2026-12-24T13:03:00.000Z",
+        "rawSummary": "Hoy elabora entre 1.000 y 1.200 panes de jamón en diciembre y prepara más de 2.000 hallacas para las cenas navideñas.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/JkFsdlsMjCqUA7jymEdCFxV3tds=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/THCNW426TNALPL7AO34H22WFFU.jpg"
       },
-      "queuedAt": "2026-12-24T13:10:00.987Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "Metro Ecuador on MSN",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Estado de las vías en Ecuador este 24 de diciembre: revisa los cierres y restricciones antes de viajar",
-        "link": "https://www.msn.com/es-xl/noticias/otras/estado-de-las-v%C3%ADas-en-ecuador-este-24-de-diciembre-revisa-los-cierres-y-restricciones-antes-de-viajar/ar-AA2kgHSL",
-        "publishedAt": "2026-12-24T04:41:16.000Z",
-        "rawSummary": "Consulta el estado de las vías en Ecuador este 24 de diciembre, los cierres, horarios, restricciones y rutas alternas para viajar durante Navidad.",
-        "publisherLabel": "Metro Ecuador on MSN"
-      },
-      "queuedAt": "2026-12-24T13:10:57.215Z",
+      "queuedAt": "2026-12-24T13:33:12.083Z",
       "localScore": 2
     },
     {
       "item": {
         "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Día",
+        "sourceName": "Primera Hora",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Pirotecnia sonora: de cuánto son las multas por usarla",
-        "link": "https://www.eldia.com/informacion-general/pirotecnia-sonora-de-cuanto-son-las-multas-por-usarla-informacion-general_1798112279",
-        "publishedAt": "2026-12-24T03:37:00.000Z",
-        "rawSummary": "La ley bonaerense restringe la venta y el uso de artefactos de estruendo. Qué sanciones establece y qué municipios adhirieron.",
-        "publisherLabel": "El Día"
+        "title": "Asesinan a mecánico en Patillas",
+        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/asesinan-a-mecanico-en-patillas/",
+        "publishedAt": "2026-12-24T05:25:00.000Z",
+        "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
+        "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T13:11:06.782Z",
+      "queuedAt": "2026-12-24T13:33:17.691Z",
       "localScore": 2
     },
     {
@@ -256,13 +224,13 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Reportan accidente fatal con un motociclista en Guaynabo",
+        "title": "Identifican a motociclista fallecido en un accidente en Guaynabo",
         "link": "https://www.elnuevodia.com/noticias/seguridad/notas/reportan-accidente-fatal-con-motociclista-en-guaynabo/",
-        "publishedAt": "2026-12-24T03:14:00.000Z",
+        "publishedAt": "2026-12-24T03:18:00.000Z",
         "rawSummary": "El informe policíaco indica que, según la investigación preliminar, “el señor Roberto Feliciano Rolón, de 57 años de edad, residente del municipio de Bayamón, conducía una motora marca Harley-Davidson ...",
         "publisherLabel": "El Nuevo Día"
       },
-      "queuedAt": "2026-12-24T13:11:07.390Z",
+      "queuedAt": "2026-12-24T13:33:18.093Z",
       "localScore": 2
     },
     {
@@ -278,7 +246,7 @@
         "rawSummary": "Un motociclista murió en un accidente de tránsito reportado esta madrugada en el expreso Martínez Nadal (PR-20), en Guaynabo, informó la Policía de Puerto Rico. Una llamada telefónica alertó a las ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T13:10:02.202Z",
+      "queuedAt": "2026-12-24T13:33:18.476Z",
       "localScore": 2
     },
     {
@@ -294,8 +262,41 @@
         "rawSummary": "Gravemente enfermo desde hacía tiempo, según informan este jueves los medios locales, el mafioso ha muerto en la unidad médica de la cárcel ...",
         "publisherLabel": "El Debate"
       },
-      "queuedAt": "2026-12-24T13:10:02.640Z",
+      "queuedAt": "2026-12-24T13:33:18.880Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "EMOL",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Carabinera resulta apuñalada en procedimiento por VIF en Antofagasta: Otro funcionario disparó al atacante",
+        "link": "https://www.emol.com/noticias/Nacional/2026/12/24/1220885/vif-apunalada-carabinero-antofagasta.html",
+        "publishedAt": "2026-12-24T00:40:00.000Z",
+        "rawSummary": "Según los antecedentes entregados por Carabineros, el procedimiento se desarrolló en la intersección de las calles Héroes de la Concepción y Julio Montt Salamanca. Al llegar al lugar, los funcionarios ...",
+        "publisherLabel": "EMOL"
+      },
+      "queuedAt": "2026-12-24T13:37:12.499Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Los viajes internacionales de Daniel Noboa apuntalan la agenda comercial y de seguridad de Ecuador",
+        "link": "https://eluniverso.com/politica/ejecutivo/los-viajes-internacionales-de-daniel-noboa-apuntalan-la-agenda-comercial-y-de-seguridad-de-ecuador-nota/",
+        "publishedAt": "2026-12-24T13:01:00.000Z",
+        "rawSummary": "Las visitas a EE. UU., China y Europa fortalecieron la interlocución política y abrieron oportunidades de cooperación, comercio e inversión, según analistas.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/2MwnbBUrms4Okszzia1duE-6C84=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/ACB4H4ZYAJEJ3NLB34AZNZYUZQ.jpg"
+      },
+      "queuedAt": "2026-12-24T13:34:26.978Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -310,7 +311,7 @@
         "rawSummary": "La provincia de Loja tiene una nueva oportunidad para proyectar el talento de sus profesionales del Derecho en el ámbito nacional. El Consejo de la Judicatura convocó a los abogados del país a participar en el concurso para cubrir 17 vacantes de jueces de la Corte Nacional de Justicia, un proceso que busca completar la integración de sus salas y fortalecer la administración de justicia. …",
         "publisherLabel": "Diario Crónica (Región Sur)"
       },
-      "queuedAt": "2026-12-24T13:10:48.108Z",
+      "queuedAt": "2026-12-24T13:37:10.986Z",
       "localScore": 0
     },
     {
@@ -326,7 +327,7 @@
         "rawSummary": "Revise por qué Daniel Noboa suspendió su asistencia a Estados Unidos, qué rol asumirá Roberto Kury y qué cambia en la agenda.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T13:10:58.001Z",
+      "queuedAt": "2026-12-24T13:37:34.284Z",
       "localScore": 0
     }
   ]
