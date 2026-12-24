@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:24:02.594Z",
+  "updatedAt": "2026-12-24T20:24:52.487Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -128,92 +128,49 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T19:17:54.903Z",
+      "hora": "2026-12-24T19:19:47.673Z",
+      "titulo": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
+      "fuente": "El Universo",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T20:09:15.782Z",
+      "titulo": "🚨DOS POLICÍAS EN SERVICIO ACTIVO FUERON DETENIDOS POR ROBAR UNA CASA EN #CUENCA Dos policías en servicio activo fueron detenidos por su pre",
+      "fuente": "Troncal Live · Cañar",
+      "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-24T20:09:16.095Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T19:17:55.080Z",
+      "hora": "2026-12-24T20:09:16.495Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T19:19:44.075Z",
+      "hora": "2026-12-24T20:09:16.881Z",
       "titulo": "Ataque armado en Temazcal deja dos jóvenes muertos; uno habría sido víctima circunstancial",
       "fuente": "El Piñero",
-      "resultado": "publicada"
+      "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T19:19:45.376Z",
+      "hora": "2026-12-24T20:09:17.491Z",
       "titulo": "Lluvias aíslan comunidades de Molleturo: derrumbes, inundaciones y vías afectadas",
       "fuente": "Diario El Mercurio · Cuenca",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T19:19:46.296Z",
+      "hora": "2026-12-24T20:09:17.877Z",
       "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
       "fuente": "Diario El Mercurio · Cuenca",
-      "resultado": "en cola o ya publicada"
-    },
-    {
-      "hora": "2026-12-24T19:19:47.673Z",
-      "titulo": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
-      "fuente": "El Universo",
       "resultado": "en cola o ya publicada"
     }
   ],
   "items": [
-    {
-      "item": {
-        "sourceId": "unsion-tv-yt",
-        "sourceName": "Unsión TV Cuenca (YouTube)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "COMPARSAS Y BANDAS ACOMPAÑAN AL NIÑO VIAJERO",
-        "link": "https://www.youtube.com/watch?v=ot66jgn5Weo",
-        "publishedAt": "2026-12-24T19:06:18+00:00",
-        "rawSummary": "Participantes con diferentes vestimentas, agrupaciones de danza y bandas musicales forman parte del Pase del Niño Viajero 2026, que continúa recorriendo las calles de Cuenca. #NiñoViajero #PaseDelNiñoViajero #Cuenca #TradiciónCuencana #UnsiónTV #NavidadEnCuenca",
-        "publisherLabel": "Unsión TV Cuenca (YouTube)"
-      },
-      "queuedAt": "2026-12-24T19:20:04.679Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Corte de agua en cinco calles de Miraflores",
-        "link": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/corte-agua-miraflores-24-diciembre/",
-        "publishedAt": "2026-12-24T17:28:39.000Z",
-        "rawSummary": "Un corte de agua se prevé en cinco calles de Miraflores este jueves, 24 de diciembre de 2026, debido a trabajos que ejecuta la Empresa de Telecomunicaciones, Agua Potable, Alcantarillado y Saneamiento (ETAPA EP). El corte del servicio tendrá lugar hasta las 14:00 en las siguientes calles: De Los Quesitos De Las Quesadillas Del Pulque... La entrada Corte de agua en cinco calles de Miraflores se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-24T19:19:56.095Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "unsion-tv",
-        "sourceName": "Unsión TV Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "El pernil de cerdo lidera la demanda en los mercados por las fiestas de diciembre",
-        "link": "https://unsion.tv/noticias/el-pernil-de-cerdo-lidera-la-demanda-en-los-mercados-por-las-fiestas-de-diciembre/",
-        "publishedAt": "2026-12-24T13:35:09.000Z",
-        "rawSummary": "El pernil de cerdo es uno de los productos más buscados en el mercado 9 de Octubre de Cuenca durante las fiestas de diciembre. Su precio, la frescura y la posibilidad de escoger los cortes según el presupuesto familiar influyen en las decisiones de compra. El pavo también forma parte de la oferta, mientras los comerciantes esperan que la demanda se mantenga hasta Año Nuevo. Un equipo de Unsion Televisión recorrió este centro de abasto y recogió las preferencias de compradores.",
-        "publisherLabel": "Unsión TV Cuenca",
-        "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
-      },
-      "queuedAt": "2026-12-24T19:21:52.883Z",
-      "localScore": 4
-    },
     {
       "item": {
         "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
@@ -227,8 +184,25 @@
         "rawSummary": "El acusado tiene 25 años y fue imputado por comercializar medicamentos sin autorización. Durante el operativo en su vivienda, la Policía de la Ciudad incautó más de 1.500 cajas de productos farmacéuti ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-24T19:21:39.793Z",
+      "queuedAt": "2026-12-24T20:22:14.306Z",
       "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Emelec oficializa el regreso de Ayrton Preciado para la temporada 2027",
+        "link": "https://eluniverso.com/deportes/campeonato-ecuatoriano/emelec-oficializa-el-regreso-de-ayrton-preciado-para-la-temporada-2027-nota/",
+        "publishedAt": "2026-12-24T19:53:19.000Z",
+        "rawSummary": "El extremo ecuatoriano vuelve al Bombillo después de ocho años. En su primera etapa con el club fue campeón nacional en 2017 y marcó 25 goles en 68 partidos.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/vRQVQ-_wHR4i3QrZqZWRlm25EZE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIMRO4BCMBHZHFXJQVKV3GEQG4.jpeg"
+      },
+      "queuedAt": "2026-12-24T20:22:11.673Z",
+      "localScore": 2
     },
     {
       "item": {
@@ -244,7 +218,23 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/kTQd_mSCdGe_j1vut84tVDa-5Uk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/AVQL3OIR5RHPHDTFMPMVSX5EMQ.jpg"
       },
-      "queuedAt": "2026-12-24T19:21:38.076Z",
+      "queuedAt": "2026-12-24T20:22:12.185Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Infobae",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Una joven que viajaba a casa por Navidad murió tras recibir disparos de un agente de policía en Oregón",
+        "link": "https://www.infobae.com/estados-unidos/2026/12/24/una-joven-que-viajaba-a-casa-por-navidad-murio-tras-recibir-disparos-de-un-agente-de-policia-en-oregon/",
+        "publishedAt": "2026-12-24T11:43:00.000Z",
+        "rawSummary": "Katherine “Katie” Timmerman, de 26 años, viajaba desde Washington hacia Utah cuando un agente de Burns se acercó a ella en el estacionamiento de una tienda. Se desconoce qué motivó ese contacto ni las ...",
+        "publisherLabel": "Infobae"
+      },
+      "queuedAt": "2026-12-24T20:22:16.885Z",
       "localScore": 2
     },
     {
@@ -260,7 +250,7 @@
         "rawSummary": "El cadáver de un mecánico con impactos de bala fue hallado esta madrugada en el interior de su automóvil estacionado en la carretera PR-3 cerca de una funeraria en Patillas. Las autoridades fueron ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-24T19:21:55.811Z",
+      "queuedAt": "2026-12-24T20:22:17.102Z",
       "localScore": 2
     },
     {
@@ -276,7 +266,7 @@
         "rawSummary": "Cámaras rastrearon un carro rojo hasta Aranjuez; incautaron pistola Jericó, supresor y un vehículo, y la Fiscalía avanza en audiencias preliminares.",
         "publisherLabel": "El Tiempo on MSN"
       },
-      "queuedAt": "2026-12-24T19:21:56.518Z",
+      "queuedAt": "2026-12-24T20:24:45.775Z",
       "localScore": 2
     },
     {
@@ -292,7 +282,23 @@
         "rawSummary": "El abogado ingresó una ampliación de querella por estafa el 4 de diciembre y el 23 acompañó al CEO de la minera ante la Fiscalía, donde declaró como imputado.",
         "publisherLabel": "El Desconcierto"
       },
-      "queuedAt": "2026-12-24T19:21:56.915Z",
+      "queuedAt": "2026-12-24T20:22:14.573Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Nuevo Día",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Municipio de San Juan activa plan especial de seguridad para Nochebuena",
+        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/municipio-de-san-juan-activa-plan-especial-de-seguridad-para-nochebuena/",
+        "publishedAt": "2026-12-24T06:51:00.000Z",
+        "rawSummary": "El alcalde de San Juan, Miguel Romero, anunció la activación de un plan especial de seguridad y vigilancia preventiva con motivo de la celebración de Nochebuena, dirigido a proteger la vida y procurar ...",
+        "publisherLabel": "El Nuevo Día"
+      },
+      "queuedAt": "2026-12-24T20:24:47.199Z",
       "localScore": 2
     },
     {
@@ -302,13 +308,13 @@
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Quito",
-        "title": "Asamblea Nacional aprueba Ley de seguridad social de Fuerzas Armadas que ajusta pensiones del Issfa",
-        "link": "https://www.elcomercio.com/actualidad/negocios/asamblea-nacional-aprueba-ley-de-seguridad-social-de-fuerzas-armadas-que-ajusta-pensiones-de-militares/",
-        "publishedAt": "2026-12-24T18:45:00.000Z",
-        "rawSummary": "La Asamblea Nacional aprobó este 24 de diciembre de 2026 el proyecto de Ley Orgánica de Régimen Especial de Seguridad Social de las Fuerzas Armadas. El Legislativo dio el visto bueno a la normativa con 85 votos a favor durante la sesión del Pleno 147, realizada en modalidad virtual.",
+        "title": "Alimentación escolar llegará a 1,3 millones de niños al finalizar el año lectivo",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/alimentacion-escolar-llegara-a-13-millones-de-ninos-al-finalizar-el-ano-lectivo/",
+        "publishedAt": "2026-12-24T19:25:04.000Z",
+        "rawSummary": "Revise cómo se repartirá la alimentación escolar en Costa y Galápagos durante los días sin clases al finalizar el año escolar.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T19:21:24.176Z",
+      "queuedAt": "2026-12-24T20:24:34.005Z",
       "localScore": 0
     },
     {
@@ -324,7 +330,7 @@
         "rawSummary": "El Inamhi pronostica lluvias fuertes y tormentas en varias provincias de Ecuador durante la noche del 24 y la madrugada del 25 de diciembre de 2026",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T19:24:02.593Z",
+      "queuedAt": "2026-12-24T20:24:42.189Z",
       "localScore": 0
     },
     {
@@ -341,24 +347,7 @@
         "publisherLabel": "StudioFútbol Ecuador",
         "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f1ea-1f1e8.png"
       },
-      "queuedAt": "2026-12-24T19:21:39.175Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "extra-ecuador",
-        "sourceName": "Diario Extra Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "IESS: sindicatos y oposición anuncian demandas contra la ley que incluye los décimos",
-        "link": "https://www.extra.ec/noticia/ecuador/iess-sindicatos-oposicion-anuncian-demandas-ley-incluye-decimos-171826.html",
-        "publishedAt": "2026-12-24T14:00:12.000Z",
-        "rawSummary": "Organizaciones sindicales y legisladores buscarán que la Corte Constitucional suspenda las reformas que establecen aportes al IESS sobre los décimos",
-        "publisherLabel": "Diario Extra Ecuador",
-        "imageUrl": "https://imagenes.extra.ec/files/og_thumbnail/uploads/2026/12/21/6b29d9c5d663f.png"
-      },
-      "queuedAt": "2026-12-24T19:21:50.891Z",
+      "queuedAt": "2026-12-24T20:22:13.974Z",
       "localScore": 0
     }
   ]

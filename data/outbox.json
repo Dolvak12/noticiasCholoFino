@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz/",
-    "mode": "photo",
-    "title": "UVC Yanuncay en Cuenca registra un avance del 27 % tras casi dos años de paralización",
-    "caption": "🚧 Retoman la construcción de la UVC Yanuncay en Cuenca tras casi dos años de paralización. La obra registra un 27 % de avance y una inversión de USD 7,8 millones. 👮‍♂️ El complejo incluirá áreas administrativas, laboratorios y habitabilidad para 200 uniformados. ¿Cree que esta obra mejorará la seguridad en el sur de la ciudad?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "seguridad",
-      "policia nacional",
-      "yanuncay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz-story.jpg",
-    "id": "2026-12-20-uvc-yanuncay-en-cuenca-registra-un-avance-del-27-tras-casi-dos-anos-de-paraliz",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-20T19:22:14.429Z",
-    "updatedAt": "2026-12-20T19:23:14.289Z",
-    "dispatchedAt": "2026-12-20T19:23:13.188Z",
-    "postId": "1540779625777323_122114920413564475",
-    "commentId": "122114920413564475_2253733435579872"
-  },
-  {
     "slug": "2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada",
     "articleUrl": "https://cholofino.com/noticias/2026-12-20-vecinos-del-sector-del-estadio-denuncian-ruido-nocturno-hasta-la-madrugada/",
     "mode": "photo",
@@ -1767,5 +1736,34 @@
     "dispatchedAt": "2026-12-24T18:59:17.311Z",
     "postId": "1540779625777323_122116389639564475",
     "commentId": "122116389639564475_1176575208292382"
+  },
+  {
+    "slug": "2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil/",
+    "sourceUrl": "https://www.extra.ec/noticia/politica/issfa-cambia-reglas-conozca-reformas-seguridad-social-fuerzas-armadas-171878.html",
+    "mode": "video",
+    "title": "Asamblea Nacional aprueba reformas al Issfa para cubrir déficit de USD 424 millones",
+    "caption": "🚨 La Asamblea Nacional aprobó reformas al Issfa para cubrir un déficit de USD 424 millones. 🏛️ Los cambios incluyen aportes progresivos para salud y un incremento en la pensión de montepío para cónyuges mayores de 65 años. 💰 ¿Cómo afectarán estas nuevas escalas a los aportes de los militares en servicio activo y pasivo?",
+    "tags": [
+      "ecuador",
+      "issfa",
+      "seguridad",
+      "asamblea nacional"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Ecuador",
+    "sourceName": "Diario Extra Ecuador",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil-story.jpg",
+    "id": "2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-24T20:21:55.176Z",
+    "updatedAt": "2026-12-24T20:21:55.176Z"
   }
 ]

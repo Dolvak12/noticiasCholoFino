@@ -5217,5 +5217,52 @@
     "publishedAt": "2026-12-24T18:56:17.000Z",
     "firstPublishedAt": "2026-12-24T19:21:15.485Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "1bad17ca04b136a8",
+    "sourceUrl": "https://www.facebook.com/troncallive/posts/pfbid02zRvkFXBLFKf4h3S9GqjvsqNaxh5a1N8LNzwgUinKVWvWqN1mckNbRCuoFBhaRoDml",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "🚨DOS POLICÍAS EN SERVICIO ACTIVO FUERON DETENIDOS POR ROBAR UNA CASA EN #CUENCA Dos policías en servicio activo fueron detenidos por su presunta participación en el robo a una viv",
+    "publishedAt": "2026-12-24T15:32:12.000Z",
+    "firstPublishedAt": "2026-12-24T20:09:15.696Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "99e2bc34fa0d9a5c",
+    "sourceUrl": "https://www.youtube.com/watch?v=ot66jgn5Weo",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "COMPARSAS Y BANDAS ACOMPAÑAN AL NIÑO VIAJERO",
+    "publishedAt": "2026-12-24T19:06:18+00:00",
+    "firstPublishedAt": "2026-12-24T20:10:15.587Z",
+    "summary": "Participantes con diferentes vestimentas, agrupaciones de danza y bandas musicales forman parte del Pase del Niño Viajero 2026, que continúa recorriendo las calles de Cuenca. #NiñoViajero #PaseDelNiñoViajero #Cuenca #TradiciónCuencana #UnsiónTV #NavidadEnCuenc",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "154da46f3057c9bc",
+    "sourceUrl": "https://www.elcomercio.com/deportes/futbol/decreto-daniel-noboa-emelec-barcelona-sc-sociedades-anonimas-deportivas/",
+    "slug": "2026-12-24-gobierno-ajusta-requisitos-para-transformar-clubes-en-sad-y-define-causales-de",
+    "normalizedTitle": "Decreto de Daniel Noboa abre el camino a Emelec y Barcelona SC para ser SAD",
+    "publishedAt": "2026-12-24T19:35:55.000Z",
+    "firstPublishedAt": "2026-12-24T20:11:04.673Z",
+    "summary": "Las reglas para transformar clubes en SAD se cambiaron a dos días de jornadas decisivas para Barcelona SC y Emelec.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "d7ff06fb79565a46",
+    "sourceUrl": "https://www.extra.ec/noticia/politica/issfa-cambia-reglas-conozca-reformas-seguridad-social-fuerzas-armadas-171878.html",
+    "slug": "2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil",
+    "normalizedTitle": "Asamblea Nacional aprueba reformas al Issfa para cubrir déficit de USD 424 millones",
+    "publishedAt": "2026-12-24T18:43:29.000Z",
+    "firstPublishedAt": "2026-12-24T20:21:55.079Z",
+    "summary": "El Legislativo aprobó cambios en el financiamiento, aportes y cálculo de pensiones de las Fuerzas Armadas para cumplir con una sentencia de la Corte Constitucional."
+  },
+  {
+    "urlHash": "e2fe1c2277cb252d",
+    "sourceUrl": "https://www.vistazo.com/seguridad/2026-12-24-prision-preventiva-policias-robo-vivienda-cuenca-usaron-patrullero-OL11382297",
+    "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
+    "normalizedTitle": "Prisión preventiva para dos policías por robo a una vivienda en Cuenca: usaron un patrullero",
+    "publishedAt": "2026-12-24T02:05:00.000Z",
+    "firstPublishedAt": "2026-12-24T20:22:15.407Z",
+    "isUpdate": true
   }
 ]

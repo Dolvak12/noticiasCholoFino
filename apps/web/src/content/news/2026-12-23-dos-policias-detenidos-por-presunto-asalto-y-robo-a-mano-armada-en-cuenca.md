@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Seguridad
 publishedAt: 2026-12-23T13:28:57.000Z
-updatedAt: 2026-12-23T21:45:28.576Z
+updatedAt: 2026-12-24T20:09:15.481Z
 author: Redacción Cholofino
 sourceName: Crónica Cuenca
 sourceUrl: https://cronicacuenca.com/noticias-de-impacto/dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada/
@@ -75,3 +75,7 @@ El mando institucional prevé emitir en las próximas horas un pronunciamiento o
 ## Actualización · 16:45
 
 Los dos uniformados recibieron prisión preventiva y la instrucción fiscal del caso tendrá una duración de 30 días. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/23/dos-policias-reciben-prision-preventiva-tras-robo-a-una-vivienda-en-azuay/))
+
+## Actualización · 15:09
+
+Los policías detenidos fueron identificados como Jandry B. y Fredy L. Asimismo, las labores policiales para su localización e intervención se activaron tras recibir una alerta del ECU 911. (Fuente: [Troncal Live · Cañar](https://www.facebook.com/troncallive/posts/pfbid02zRvkFXBLFKf4h3S9GqjvsqNaxh5a1N8LNzwgUinKVWvWqN1mckNbRCuoFBhaRoDml))
