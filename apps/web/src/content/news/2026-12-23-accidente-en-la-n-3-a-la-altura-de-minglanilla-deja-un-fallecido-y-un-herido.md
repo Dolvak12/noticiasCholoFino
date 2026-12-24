@@ -1,8 +1,8 @@
 ---
 id: 2191f2a9b48f753d
 slug: 2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido
-title: Accidente en la N-3 a la altura de Minglanilla deja un fallecido y un herido
-summary: Una colisión frontal entre dos vehículos en la provincia de Cuenca resultó en la muerte de uno de los conductores y dejó a otra persona herida.
+title: "España: un choque en la N-3, en Minglanilla, deja un fallecido y un herido"
+summary: Una colisión frontal entre dos vehículos en Minglanilla, provincia de Cuenca, España, resultó en la muerte de uno de los conductores y dejó a otra persona herida.
 category: actualidad
 zone: Ecuador
 badge: Sucesos
@@ -12,39 +12,31 @@ author: Redacción Cholofino
 sourceName: periodicoclm.publico
 sourceUrl: https://periodicoclm.publico.es/region/cuenca/muerto-herido-colision-vehiculos-minglanilla/20261223182101032593.html
 sourceType: verified-media
-coverImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido-cover.webp
-coverImageSm: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido-cover-sm.webp
-fbCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido-fb.jpg
-storyCardImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido-story.jpg
+coverImage: /images/news/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido-corregida.webp
 keyPoints:
-  - El siniestro ocurrió en la carretera N-3, sector de Minglanilla.
+  - El siniestro ocurrió en la carretera N-3, en Minglanilla, España.
   - Un conductor falleció en el lugar del impacto según el reporte preliminar.
   - Una segunda persona resultó herida y recibe atención médica.
 factBox:
   - label: Zona exacta
-    value: Carretera N-3, Minglanilla
+    value: Carretera N-3, Minglanilla (España)
   - label: Fecha
     value: 23 de diciembre de 2026
   - label: Víctimas
     value: 1 fallecido, 1 herido
   - label: Estado actual
     value: En investigación
-citizenImpact: Los conductores que transiten por la N-3 deben circular con precaución, ya que las labores de limpieza y peritaje podrían causar cierres parciales en la vía durante la jornada.
-locationLabel: España, Pucará
-mapLat: -2.8815378
-mapLon: -79.0170296
-mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido-map.webp
-imageCredit: "Mapa sectorial: España, Pucará (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: periodicoclm.publico"
-audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-23-accidente-en-la-n-3-a-la-altura-de-minglanilla-deja-un-fallecido-y-un-herido.mp3
+locationLabel: Minglanilla, España
+imageCredit: Ilustración editorial Cholofino
 tags:
   - transito
   - minglanilla
   - n3
-featured: true
+featured: false
 readingMinutes: 2
 ---
 
-Un accidente de tránsito ocurrido este miércoles 23 de diciembre de 2026 en la carretera N-3, a la altura del municipio de Minglanilla, dejó como saldo una persona fallecida y otra herida. El choque involucró a dos vehículos particulares que circulaban por el sector.
+Un accidente de tránsito ocurrido este miércoles 23 de diciembre de 2026 en la carretera N-3, a la altura del municipio de Minglanilla, en la provincia de Cuenca, España, dejó como saldo una persona fallecida y otra herida. El choque involucró a dos vehículos particulares que circulaban por el sector.
 
 Según el reporte preliminar de las autoridades, el impacto fue frontal y provocó el deceso inmediato de uno de los conductores en el sitio del siniestro. Los equipos de emergencia se desplazaron al lugar para atender a los involucrados y asegurar el área.
 
@@ -59,6 +51,10 @@ El personal de emergencia confirmó que el fallecido era el conductor de uno de 
 ## Investigación sobre el siniestro vial
 
 El reporte oficial indicó que las diligencias para esclarecer la dinámica del accidente continúan en curso. Se espera que en las próximas horas se emita un informe detallado sobre las condiciones en las que se produjo el impacto entre los dos vehículos.
+
+## Corrección
+
+Esta nota se corrigió el 23 de diciembre de 2026. La primera versión no aclaraba que el accidente ocurrió en España, mostraba un mapa de Cuenca, Ecuador, y pedía precaución a los conductores. Eso era incorrecto: Minglanilla pertenece a la provincia de Cuenca, en España, y el hecho no afecta a ninguna vía de Ecuador. Cambiamos el titular y el resumen, y retiramos el mapa, el aviso a conductores y el audio de la versión anterior.
 
 ## Actualización · 13:56
 
