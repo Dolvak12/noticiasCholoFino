@@ -844,7 +844,10 @@ async function main() {
         console.warn(`[Cuarentena Geo] Omitida nota internacional: ${rewritten.title} -> ${qPath}`);
         continue;
       }
-      const isCuencaAzuayFinal = rewritten.zone === 'Cuenca' || rewritten.zone === 'Azuay';
+      const isCuencaAzuayFinal =
+        rewritten.zone === 'Cuenca' ||
+        rewritten.zone === 'Azuay' ||
+        rewritten.zone === 'Cañar';
       const normRewritten = normalizeForMatch(`${rewritten.title} ${rewritten.summary}`);
       const hasCuencaInRewritten =
         (stripHydrographicCuenca(normRewritten).match(CUENCA_STRONG_TERMS) || []).length > 0;

@@ -368,32 +368,58 @@ const CANAR_UNAMBIGUOUS_RE =
   /\b(la troncal|azogues|biblian|deleg|el tambo|suscal|canton canar|provincia del? canar|subzona canar)\b/;
 const CANAR_STANDALONE_RE = /\bcanar\b/;
 const CUENCA_PARISH_RE =
-  /\b(sayausi|ricaurte|banos|turi|el valle|paccha|tarqui|cumbe|molleturo|chaucha)\b/;
+  /\b(sayausi|ricaurte|banos|turi|el valle|paccha|tarqui|cumbe|molleturo|chaucha|sinincay|sidcay|nulti|llacao|quingeo|santa ana|checa|chiquintad|octavio cordero|victoria del portete)\b/;
+const CUENCA_SECTOR_RE =
+  /\b(gapal|totoracocha|yanuncay|monay|challuabamba|san joaquin|parque calderon|centro historico|ordonez lasso|feria libre|control sur|narancay|ochoa leon|parque industrial|miraflores|barrial blanco|el batan|el vergel|el arenal|las americas|remigio crespo|solano|huayna capac|san sebastian|san blas|el vecino|misicata)\b/;
 const AZUAY_ZONE_RE =
   /\b(azuay|gualaceo|paute|giron|sigsig|santa isabel|chordeleg|nabon|ona|pucara|san fernando|camilo ponce enriquez|ponce enriquez|el pan|guachapala|sevilla de oro)\b/;
 
-export function inferZoneFromText(text: string, fallbackZone: Zone): Zone {
+function stripCuencaCorridorFalseCanar(hay: string): string {
+  return hay.replace(
+    /\b(?:autopista|via|carretera|tramo|ruta|panamericana)\s+cuenca[\s-]+azogues\b/g,
+    ' cuenca '
+  );
+}
+
+function detectZoneInLayer(text: string): Zone | null {
   const hay = normalizeGeoText(text)
     .replace(/\bcuenca(?:s)?\s+(?:hidrografic[ao]s?|fluvial(?:es)?|del?\s+rio|alta|media|baja)\b/g, ' ');
-  const hasCuenca = /\bcuenca\b/.test(hay) || CUENCA_PARISH_RE.test(hay);
+  const hayNoCorridor = stripCuencaCorridorFalseCanar(hay);
+  const hasCuencaSpecific = CUENCA_PARISH_RE.test(hay) || CUENCA_SECTOR_RE.test(hay);
+  const hasCuenca = /\bcuenca\b/.test(hay) || hasCuencaSpecific;
+  const hasCanarUnambiguous = CANAR_UNAMBIGUOUS_RE.test(hayNoCorridor);
   const hasAzuay = AZUAY_ZONE_RE.test(hay);
 
-  if (CANAR_UNAMBIGUOUS_RE.test(hay)) return 'Cañar';
+  if (hasCuenca && !hasCanarUnambiguous) return 'Cuenca';
+  if (hasCanarUnambiguous && !hasCuenca) return 'Cañar';
+  if (hasCuenca && hasCanarUnambiguous) {
+    if (hasCuencaSpecific || /\ben\s+cuenca\b/.test(hay)) return 'Cuenca';
+    if (/\ben\s+(?:el\s+canton\s+)?(la troncal|azogues|biblian|deleg|el tambo|suscal|canar)\b/.test(hayNoCorridor)) {
+      return 'Cañar';
+    }
+    return 'Cuenca';
+  }
   if (CANAR_STANDALONE_RE.test(hay) && !hasCuenca && !hasAzuay) return 'Cañar';
-  if (hasCuenca) return 'Cuenca';
   if (hasAzuay) return 'Azuay';
   if (/\bguayaquil\b/.test(hay)) return 'Guayaquil';
   if (/\bquito\b/.test(hay)) return 'Quito';
-  return fallbackZone;
+  return null;
 }
 
-function hasUnambiguousCanarLocation(text: string): boolean {
-  const hay = normalizeGeoText(text);
-  return CANAR_UNAMBIGUOUS_RE.test(hay);
+export function inferZoneFromHeadlineAndBody(
+  primaryText: string,
+  secondaryText: string,
+  fallbackZone: Zone
+): Zone {
+  return detectZoneInLayer(primaryText) ?? detectZoneInLayer(secondaryText) ?? fallbackZone;
+}
+
+export function inferZoneFromText(text: string, fallbackZone: Zone): Zone {
+  return detectZoneInLayer(text) ?? fallbackZone;
 }
 
 function inferZoneFallback(raw: RawNewsItem, extraText = ''): Zone {
-  return inferZoneFromText(`${raw.title} ${raw.rawSummary} ${extraText}`, raw.defaultZone);
+  return inferZoneFromHeadlineAndBody(raw.title, `${raw.rawSummary} ${extraText}`, raw.defaultZone);
 }
 
 function inferCategoryFallback(raw: RawNewsItem): Category {
@@ -532,13 +558,13 @@ export function repararForma(
         .map((f) => String(f?.value ?? ''))
         .join(' ')
     : '';
-  const geoHintText = [r.title, r.summary, r.locationQuery, factBoxGeo]
-    .filter((v) => typeof v === 'string')
+  const primaryGeo = [factBoxGeo, r.locationQuery, r.title]
+    .filter((v) => typeof v === 'string' && v.trim().length > 0)
     .join(' ');
+  const secondaryGeo = typeof r.summary === 'string' ? r.summary : '';
   if (
     (r.zone === 'Azuay' || r.zone === 'Ecuador') &&
-    hasUnambiguousCanarLocation(geoHintText) &&
-    inferZoneFromText(geoHintText, r.zone as Zone) === 'Cañar'
+    inferZoneFromHeadlineAndBody(primaryGeo, secondaryGeo, r.zone as Zone) === 'Cañar'
   ) {
     r.zone = 'Cañar';
   }

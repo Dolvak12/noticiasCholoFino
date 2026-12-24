@@ -1,5 +1,5 @@
 export const ECUADOR_GEO_REGEX =
-  /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|guardia ciudadana|cacm-c|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|quingeo|santa ana|checa|chiquintad|octavio cordero|chaucha|cuencan[oa]s?|registro civil|ant|fiscalia|corte nacional|tce|tribunal contencioso|contraloria|snai|fuerzas armadas|policia nacional|bomberos|sngr|inamhi|revolucion ciudadana|noboa|aquiles alvarez|veronica abad|los rios|santo domingo|santa elena|carchi|imbabura|cotopaxi|chimborazo|bolivar|sucumbios|orellana|napo|pastaza|zamora)\b/i;
+  /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|azogues|la troncal|biblian|deleg|el tambo|suscal|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|guardia ciudadana|cacm-c|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|quingeo|santa ana|checa|chiquintad|octavio cordero|chaucha|cuencan[oa]s?|registro civil|ant|fiscalia|corte nacional|tce|tribunal contencioso|contraloria|snai|fuerzas armadas|policia nacional|bomberos|sngr|inamhi|revolucion ciudadana|noboa|aquiles alvarez|veronica abad|los rios|santo domingo|santa elena|carchi|imbabura|cotopaxi|chimborazo|bolivar|sucumbios|orellana|napo|pastaza|zamora)\b/i;
 
 export const CUENCA_STRONG_TERMS =
   /\b(cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|gualaceo|paute|sigsig|giron|santa isabel|camilo ponce enriquez|ponce enriquez|chordeleg|nabon|ona|san fernando|pucara|guachapala|el pan|sevilla de oro|banos|ricaurte|sayausi|totoracocha|yanuncay|monay|challuabamba|el valle|san joaquin|tarqui|cumbe|nulti|paccha|llacao|sinincay|sidcay|victoria del portete|quingeo|santa ana|checa|chiquintad|octavio cordero|chaucha|turi|parque calderon|cajas|molleturo|cuenca-giron|cuenca-azogues|cuenca-molleturo|austro|tomebamba|machangara|etapa ep|etapa|emov|guardia ciudadana|cacm-c|centrosur|tranvia de cuenca|tranvia|deportivo cuenca|morlaco|ucuenca|universidad de cuenca|uazuay|universidad del azuay|ucacue|ups cuenca|prefectura del azuay|alcaldia de cuenca|remigio crespo|solano|huayna capac|feria libre|el arenal|ordonez lasso|americas)\b/gi;
@@ -143,7 +143,7 @@ export function scoreCuencaAzuayRelevance(text: string, defaultZone?: string): n
   const norm = stripHydrographicCuenca(normalizeForMatch(text));
   const matches = norm.match(CUENCA_STRONG_TERMS);
   let score = matches ? new Set(matches.map((m) => m.toLowerCase())).size * 2 : 0;
-  if (defaultZone === 'Cuenca' || defaultZone === 'Azuay') {
+  if (defaultZone === 'Cuenca' || defaultZone === 'Azuay' || defaultZone === 'Cañar') {
     score += 2;
   }
   return score;

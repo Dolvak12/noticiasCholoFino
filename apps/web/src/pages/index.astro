@@ -16,7 +16,7 @@ const nowMs = Date.now();
 const leadStory =
   articles.find(
     (a) =>
-      (a.zone === 'Cuenca' || a.zone === 'Azuay') &&
+      (a.zone === 'Cuenca' || a.zone === 'Azuay' || a.zone === 'Cañar') &&
       nowMs - Date.parse(a.publishedAt) <= FRESH_LOCAL_MS
   ) ||
   articles.find((a) => a.featured) ||
@@ -258,7 +258,7 @@ const homeCollectionSchema = {
           </div>
 
           <div class="flex items-center gap-1 text-[13px]" role="group" aria-label="Filtrar por zona">
-            {['Todas', 'Cuenca', 'Azuay', 'Ecuador'].map((zone, idx) => (
+            {['Todas', 'Cuenca', 'Azuay', 'Cañar', 'Ecuador'].map((zone, idx) => (
               <button
                 type="button"
                 data-zone-filter={zone}

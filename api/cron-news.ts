@@ -197,7 +197,7 @@ function scoreLocalRelevance(title: string, body: string, defaultZone: string): 
   const norm = stripHydrographicCuenca(normalizeMatch(`${title} ${body.slice(0, 800)}`));
   const matches = norm.match(CUENCA_AZUAY_REGEX);
   let score = matches ? new Set(matches.map((m) => m.toLowerCase())).size * 2 : 0;
-  if (defaultZone === 'Cuenca' || defaultZone === 'Azuay') score += 2;
+  if (defaultZone === 'Cuenca' || defaultZone === 'Azuay' || defaultZone === 'Cañar') score += 2;
   return score;
 }
 
@@ -912,7 +912,7 @@ Texto: ${chosen.body}`;
     const cat = ['actualidad', 'politica', 'negocios', 'deportes', 'cultura'].includes(parsed.category)
       ? parsed.category
       : 'actualidad';
-    const zone = ['Cuenca', 'Azuay', 'Quito', 'Guayaquil', 'Ecuador'].includes(parsed.zone)
+    const zone = ['Cuenca', 'Azuay', 'Cañar', 'Quito', 'Guayaquil', 'Ecuador'].includes(parsed.zone)
       ? parsed.zone
       : 'Cuenca';
 

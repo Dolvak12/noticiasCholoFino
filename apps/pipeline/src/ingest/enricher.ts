@@ -225,6 +225,7 @@ export function isAustroViolenceBreakingStory(
   return (
     zone === 'Cuenca' ||
     zone === 'Azuay' ||
+    zone === 'Cañar' ||
     AUSTRO_REGION_RE.test(stripHydrographicCuenca(norm))
   );
 }
@@ -744,7 +745,9 @@ export async function enrichCluster(
       const geo =
         primary.defaultZone === 'Cuenca' || primary.defaultZone === 'Azuay'
           ? 'Cuenca Ecuador'
-          : 'Ecuador';
+          : primary.defaultZone === 'Cañar'
+            ? 'Cañar Ecuador'
+            : 'Ecuador';
       const hits = await searchOpenNewsEcuador(`${queryWords.join(' ')} ${geo}`, 8);
       const primarySourceLower = primary.sourceName.toLowerCase();
       const primaryTs = Date.parse(primary.publishedAt);

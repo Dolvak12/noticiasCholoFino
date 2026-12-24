@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { ZoneSchema } from '@cholofino/shared';
-import { inferZoneFromText, repararForma } from '../ai/paraphraser.js';
+import { ZoneSchema, isCuencaAzuayOrHighImpact, scoreCuencaAzuayRelevance } from '@cholofino/shared';
+import { inferZoneFromHeadlineAndBody, inferZoneFromText, repararForma } from '../ai/paraphraser.js';
 import { OFFICIAL_SOURCES } from '../config/sources.js';
 
 describe('Asignación de zona Cañar para La Troncal y cantones cañarenses', () => {
@@ -69,6 +69,57 @@ describe('Asignación de zona Cañar para La Troncal y cantones cañarenses', ()
       { category: 'actualidad', zone: 'Azuay' }
     );
     assert.equal(azuayPreservado.zone, 'Azuay');
+  });
+
+  it('policy acepta notas de Cañar con defaultZone "Cañar" sin rechazarlas como internacionales', () => {
+    const score = scoreCuencaAzuayRelevance('Corte de agua programado en Azogues este viernes', 'Cañar');
+    assert.ok(score >= 2, `Se esperaba score >= 2, recibido ${score}`);
+
+    const check = isCuencaAzuayOrHighImpact({
+      title: 'Corte de agua programado en Azogues este viernes',
+      rawSummary: 'La empresa municipal informó la suspensión temporal del servicio en varios sectores.',
+      defaultZone: 'Cañar',
+      sourceType: 'verified-media',
+    });
+    assert.equal(check.accepted, true);
+    assert.ok(check.localScore >= 2);
+  });
+
+  it('el titular y el lugar del hecho mandan sobre menciones sueltas a Azogues o El Tambo', () => {
+    assert.equal(
+      inferZoneFromText('Choque contra poste en autopista Cuenca-Azogues', 'Cuenca'),
+      'Cuenca'
+    );
+    assert.equal(
+      inferZoneFromText('Congestión vehicular en el intercambiador de Gapal hacia Azogues', 'Cuenca'),
+      'Cuenca'
+    );
+    assert.equal(
+      inferZoneFromHeadlineAndBody(
+        'Operativo de control en Cuenca deja tres detenidos',
+        'El vehículo interceptado provenía de El Tambo y pasó previamente por Azogues.',
+        'Azuay'
+      ),
+      'Cuenca'
+    );
+    assert.equal(
+      inferZoneFromHeadlineAndBody(
+        'Corte de agua programado en Azogues este viernes',
+        'Usuarios que viajan a Cuenca deberán tomar previsiones.',
+        'Cañar'
+      ),
+      'Cañar'
+    );
+    const gapalFixed = repararForma(
+      {
+        title: 'Choque contra poste en el intercambiador de Gapal',
+        summary: 'El tránsito hacia Azogues registró congestión durante la mañana.',
+        zone: 'Azuay',
+        category: 'actualidad',
+      },
+      { category: 'actualidad', zone: 'Cuenca' }
+    );
+    assert.equal(gapalFixed.zone, 'Azuay');
   });
 
   it('fuentes específicas de Cañar y Azogues usan defaultZone "Cañar"', () => {
