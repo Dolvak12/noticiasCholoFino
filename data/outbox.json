@@ -1401,11 +1401,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-obras-preliminares-para-el-intercambiador-de-gapal-modifican-el-transito-en-la-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-obras-preliminares-para-el-intercambiador-de-gapal-modifican-el-transito-en-la-story.jpg",
     "id": "2026-12-23-obras-preliminares-para-el-intercambiador-de-gapal-modifican-el-transito-en-la",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-23T12:04:07.988Z",
-    "updatedAt": "2026-12-23T16:28:32.627Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-24T01:26:13.336Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca",
@@ -1465,8 +1465,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T14:10:11.285Z",
-    "updatedAt": "2026-12-23T16:28:32.574Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-24T01:26:13.335Z",
+    "lastError": "cooldown-local-116.4m"
   },
   {
     "slug": "2026-12-23-nuevos-grafitis-danan-los-arcos-patrimoniales-del-puente-roto-en-cuenca",
@@ -1493,8 +1493,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-23T14:42:19.275Z",
-    "updatedAt": "2026-12-23T16:28:32.489Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-24T01:26:13.303Z",
+    "lastError": "cooldown-local-116.4m"
   },
   {
     "slug": "2026-12-23-dos-reos-fugan-de-la-carcel-de-cotopaxi-y-tres-custodios-quedan-detenidos",
@@ -1634,10 +1634,10 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades-story.jpg",
     "id": "2026-12-23-cuerpo-de-bomberos-de-cuenca-despliega-412-efectivos-por-festividades",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-23T17:57:38.821Z",
-    "updatedAt": "2026-12-23T21:46:20.876Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-24T01:26:13.134Z",
+    "lastError": "post-not-published"
   },
   {
     "slug": "2026-12-23-concejales-de-cuenca-proponen-prohibir-la-venta-de-pirotecnia-explosiva-en-el",
@@ -1690,10 +1690,10 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031-story.jpg",
     "id": "2026-12-23-emac-ep-ampliacion-de-pichacay-avanza-para-garantizar-recoleccion-hasta-2031",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-23T19:20:39.500Z",
-    "updatedAt": "2026-12-23T21:46:21.177Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-24T01:26:13.197Z",
+    "lastError": "post-not-published"
   },
   {
     "slug": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
@@ -1716,10 +1716,10 @@
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el-story.jpg",
     "id": "2026-12-23-ciudadanos-cuestionan-a-agentes-de-la-emov-por-controles-a-motocicletas-en-el",
     "status": "pending",
-    "attempts": 0,
+    "attempts": 1,
     "createdAt": "2026-12-23T20:36:14.688Z",
-    "updatedAt": "2026-12-23T21:46:21.081Z",
-    "lastError": "fb-daily-cap-6/5"
+    "updatedAt": "2026-12-24T01:26:13.233Z",
+    "lastError": "post-not-published"
   },
   {
     "slug": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
@@ -1745,10 +1745,10 @@
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-story.jpg",
     "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026-story.jpg",
     "id": "2026-12-23-cuenca-registra-1-752-conductores-aprehendidos-por-embriaguez-durante-2026",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-23T23:28:49.215Z",
-    "updatedAt": "2026-12-23T23:29:44.653Z",
+    "updatedAt": "2026-12-24T01:26:12.982Z",
     "dispatchedAt": "2026-12-23T23:29:46.675Z",
     "commentId": "external-webhook-no-post-id"
   }
