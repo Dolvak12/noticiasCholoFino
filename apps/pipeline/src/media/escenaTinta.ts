@@ -1,3 +1,5 @@
+import { soltarMemoria } from '../utils/soltarMemoria.js';
+import { prepararPapel, type FotoEnPapel } from './papelArrugado.js';
 import { esVuelco } from '../editorial/vuelcos.js';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -59,7 +61,11 @@ export type EscenaTinta =
   | 'radio'
   | 'computadora'
   | 'cifra'
-  | 'lugar';
+  | 'lugar'
+  | 'papel'
+  | 'grafiti'
+  | 'limpieza'
+  | 'reportar';
 
 const TINTA = '#231D19';
 const PAPEL = '#F6ECD6';
@@ -76,6 +82,8 @@ const H = 1920;
 const SUELO = 985;
 /** Movimiento a 24 cuadros; el temblor del trazo sigue a 5 por segundo, como en la animación dibujada. */
 const FPS_DIBUJO = 24;
+/** Los dibujos no llevan texto suelto: cargar las fuentes del sistema en cada cuadro era tiempo perdido. */
+const SIN_FUENTES = { font: { loadSystemFonts: false } };
 
 const plano = (s: string) =>
   String(s || '')
@@ -139,6 +147,8 @@ function escenaDelDato(dato: string): EscenaTinta | null {
 
 /** Temas que no son sucesos: servicios, trámites, votaciones, salud. Del más concreto al más general. */
 const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
+  [/\b(limpi\w*|limpiez\w*)\b.*\b(grafit\w*|arcos?|muros?|paredes?|fachadas?)\b|\b(solventes?|restaura\w*)\b/, 'limpieza'],
+  [/\b(grafit\w*|grafiti\w*|vandal\w*|pintarraje\w*)\b/, 'grafiti'],
   [/\b(consulta popular|eleccion\w*|votacion\w*|sufragio|referendum|papeleta\w*|urnas?|cne|consejo nacional electoral|candidat\w*)\b/, 'urna'],
   [/\b(futbol|deportivo cuenca|liga ?pro|partido|gol(?:es)?|campeon\w*|deportistas?|olimpiadas?|torneo|hexagonal|arbitraje|entrenador|atletic\w*)\b/, 'cancha'],
   [/\b(villancico\w*|orquesta|orchestra|musica\w*|concierto\w*|recital|festival|coro|banda)\b/, 'musica'],
@@ -193,7 +203,7 @@ export function escenasParaResumen(input: {
 export function cifraDestacada(texto: string): string {
   const limpio = texto
     .replace(/\b\d{1,2}(?:\s(?:y|o|al)\s\d{1,2})?\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|sept?iembre|octubre|noviembre|diciembre)\b/gi, ' ')
-    .replace(/\b(?:19|20)\d\d\b/g, ' ')
+    .replace(/\b(?:1[5-9]|20)\d\d\b/g, ' ')
     .replace(/\b(?:km|kilómetros?)\s?\d+(?:\s(?:y|al|a|o)\s\d+)?/gi, ' ')
     .replace(/\b(?:ECU|E|artículo|art\.?|avenida|av\.?|calle|zona|línea)\s?\d+\b/gi, ' ');
   const m = limpio.match(/(\$|USD)?\s?(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,:]\d+)?)\s?(%)?/);
@@ -630,6 +640,42 @@ function numeroAMano(l: Lapiz, texto: string, ancho: number, alto: number, avanc
     .join('');
 }
 
+/** Muro de piedra, con arcos si es un puente, y rayones que aparecen o se borran. */
+function muroRayado(l: Lapiz, arcos: boolean, rayado: number, alReves: boolean): string {
+  const [x0, x1, arriba, base] = [-60, W + 60, 610, SUELO + 8];
+  const piedras = Array.from({ length: 34 }, (_, i) => {
+    const x = x0 + 40 + azar(i + 3) * (x1 - x0 - 80);
+    const y = arriba + 84 + azar(i + 51) * (base - arriba - 110);
+    const r = 13 + azar(i + 21) * 13;
+    return l.forma([[x - r, y], [x - r * 0.5, y - r * 0.7], [x + r * 0.7, y - r * 0.6], [x + r, y + r * 0.2], [x, y + r * 0.7]], i % 3 ? '#A9AFA6' : '#C9B18A', { suave: true, grosor: 3, corrida: 1 });
+  }).join('');
+  const medioPunto = (x: number, r: number) => Array.from({ length: 11 }, (_, i): P => [x - Math.cos((i * Math.PI) / 10) * r, base - 112 - Math.sin((i * Math.PI) / 10) * r]);
+  const huecos = arcos
+    ? [150, 540, 930].map((x) => l.forma([[x - 146, base], ...medioPunto(x, 146), [x + 146, base]], '#D9B98A', { grosor: 5, corrida: 0 }) + l.forma([[x - 122, base], ...medioPunto(x, 122), [x + 122, base]], '#5D5650', { grosor: 8, corrida: 0 })).join('')
+    : '';
+  // Garabatos: no forman letras ni firmas de nadie.
+  const garabatos: Array<[number, number, string, P[]]> = [
+    [90, 846, '#C24530', [[0, 40], [22, -44], [44, 40], [64, -40], [84, 44], [112, -30], [128, 30]]],
+    [300, 742, '#3F6E9A', [[0, 0], [30, -40], [66, -6], [30, 34], [74, 48], [120, -30], [150, 36]]],
+    [486, 868, '#E0B23E', [[0, 30], [10, -46], [52, -30], [18, 2], [62, 34], [96, -44], [128, 30]]],
+    [684, 744, '#C24530', [[0, -30], [40, 40], [74, -44], [104, 38], [140, -20], [160, 24]]],
+    [866, 850, '#3F6E9A', [[0, 30], [36, -46], [66, 34], [98, -36], [140, 36]]],
+  ];
+  const trazos = garabatos.map(([x, y, c, pts], i) => {
+    const mio = entre(rayado * garabatos.length - (alReves ? garabatos.length - 1 - i : i));
+    const n = Math.ceil(mio * pts.length);
+    if (n < 2) return '';
+    const ver = alReves ? pts.slice(pts.length - n) : pts.slice(0, n);
+    return l.linea(ver.map(([a, b]): P => [x + a, y + b]), 17, TINTA, true) + l.linea(ver.map(([a, b]): P => [x + a, y + b]), 10, c, true);
+  }).join('');
+  return (
+    l.caja(x0, arriba + 56, x1 - x0, base - arriba - 56, '#8E938B', { grosor: 8, corrida: 0 }) +
+    l.caja(x0, arriba, x1 - x0, 60, '#C8744E', { grosor: 8, corrida: 0 }) +
+    Array.from({ length: 15 }, (_, i) => l.caja(x0 + 34 + i * 80, arriba + 16, 26, 30, '#7A3524', { grosor: 4, corrida: 0 })).join('') +
+    piedras + huecos + trazos
+  );
+}
+
 /** Nubes que pasan detrás de los cerros. */
 function nubes(l: Lapiz, t: number): string {
   const nube = (x: number, y: number, s: number) =>
@@ -669,6 +715,8 @@ export function dibujarEscenaTinta(input: {
   duracion?: number;
   /** Número que muestra el cartel de la escena 'cifra'. */
   cifra?: string;
+  /** El muro dibujado es un puente de arcos. */
+  arcos?: boolean;
   /** Altura donde termina el titular: hasta ahí se ve papel limpio. */
   textoHasta?: number;
 }): string {
@@ -1070,6 +1118,47 @@ export function dibujarEscenaTinta(input: {
         en(540, SUELO + 4, l.caja(-280, -250, 560, 250, '#C8744E', { grosor: 9 }) + l.circulo(-142, -122, 92, '#38322E') + l.circulo(-142, -122, 52 + Math.sin(t * 12) * 5, '#8A7B6A', { grosor: 5 }) + l.caja(-12, -214, 256, 72, HUESO, { grosor: 6 }) + l.linea([[40 + ((t * 26) % 170), -206], [40 + ((t * 26) % 170), -150]], 7, TERRACOTA) + [36, 116, 196].map((x) => l.circulo(x, -72, 26, OCRE, { grosor: 5 })).join('') + l.linea([[210, -250], [300, -420]], 8) + l.circulo(300, -424, 11, TERRACOTA)) +
         [0, 1, 2].map((i) => { const f = (t * 0.6 + i / 3) % 1; return `<path d="M${840 + f * 60} ${560 + 40 - f * 60}A${60 + f * 90} ${60 + f * 90} 0 0 1 ${840 + f * 60} ${560 + 90 + f * 60}" fill="none" stroke="${TERRACOTA}" stroke-width="8" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('');
       break;
+    case 'papel':
+      break;
+    case 'grafiti':
+    case 'limpieza': {
+      const limpia = input.escena === 'limpieza';
+      // Al rayar, los trazos aparecen de izquierda a derecha; al limpiar, se van en el mismo orden.
+      const avance = entre((t - 0.25) / (limpia ? Math.max(2, (input.duracion ?? 3.6) - 1) : 1.5));
+      cuerpo =
+        muroRayado(l, Boolean(input.arcos), limpia ? 1 - avance : avance, limpia) +
+        en(150 + 760 * avance, SUELO + 30, persona(l, limpia ? SALVIA : PIZARRA, { brazo: 'alto', chaleco: limpia, ...(avance > 0 && avance < 1 ? { paso: t * 1.5 } : {}) }), { escala: 1.08 }) +
+        (avance > 0 && avance < 1
+          ? [0, 1, 2, 3, 4].map((i) => {
+              const f = (t * 2.2 + i / 5) % 1;
+              return l.circulo(262 + 760 * avance + f * 30, SUELO - 312 + (azar(i) - 0.5) * 70 + f * 24, limpia ? 9 + f * 12 : 5 + f * 7, limpia ? HUESO : TERRACOTA, { grosor: limpia ? 3 : 0, corrida: 0 });
+            }).join('')
+          : '');
+      break;
+    }
+    case 'reportar': {
+      const sube = 1 - frena(t / 0.5);
+      const pin = frena((t - 0.75) / 0.4);
+      const enviado = frena((t - 1.35) / 0.35);
+      cuerpo =
+        en(270, SUELO + 24, persona(l, TERRACOTA, { brazo: 'telefono', sombrero: true }), { escala: 1.34 }) +
+        en(690, SUELO + 34 + sube * 520,
+          l.forma([[-150, 0], [-150, -500], [150, -500], [150, 0]], '#38322E', { grosor: 9 }) +
+          l.caja(-128, -468, 256, 420, HUESO, { grosor: 5, corrida: 0 }) +
+          l.linea([[-126, -330], [-30, -350], [126, -300]], 13, '#E3CFA4') +
+          l.linea([[-40, -466], [-20, -340], [-60, -200], [-50, -134]], 13, '#E3CFA4') +
+          l.linea([[60, -466], [70, -320], [126, -220]], 10, '#E3CFA4') +
+          l.linea([[-126, -200], [126, -170]], 13, '#C9D6CF') +
+          (pin > 0 ? en(20, -236 - (1 - pin) * 220, l.forma([[0, 0], [-46, -72], [-40, -116], [0, -138], [40, -116], [46, -72]], TERRACOTA, { suave: true, grosor: 7 }) + l.circulo(0, -88, 18, HUESO, { grosor: 5 })) : '') +
+          l.caja(-104, -118, 208, 58, enviado > 0 ? SALVIA : TERRACOTA, { grosor: 5, corrida: 0 }) +
+          (enviado > 0 ? l.linea([[-22, -90], [-6, -74], [26, -106]], 9, HUESO) : l.linea([[-60, -89], [60, -89]], 8, HUESO))
+        ) +
+        [0, 1, 2].map((i) => {
+          const f = (t * 0.8 + i / 3) % 1;
+          return t > 1.35 ? `<circle cx="690" cy="${SUELO - 300}" r="${(200 + f * 150).toFixed(0)}" fill="none" stroke="${TERRACOTA}" stroke-width="7" opacity="${((1 - f) * 0.5).toFixed(2)}"/>` : '';
+        }).join('');
+      break;
+    }
     case 'lugar':
     default: {
       const cae = frena(t / 0.55);
@@ -1166,7 +1255,8 @@ export async function renderDatosTinta(input: { outPath: string; etiqueta: strin
   return true;
 }
 
-const letraDelRotulo = (dato: string) => (dato.length < 25 ? 104 : dato.length > 118 ? 38 : dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
+/** Una dirección web no se parte en dos líneas: baja de tamaño hasta caber. */
+const letraDelRotulo = (dato: string) => (dato.length > 14 && !dato.includes(' ') ? Math.min(104, Math.floor(1640 / dato.length)) : dato.length < 25 ? 104 : dato.length > 118 ? 38 : dato.length > 96 ? 42 : dato.length > 70 ? 48 : dato.length > 44 ? 56 : 66);
 
 /** Borde inferior del titular, contando las líneas que ocupa. */
 function finDelRotulo(dato: string): number {
@@ -1174,8 +1264,8 @@ function finDelRotulo(dato: string): number {
   return 350 + Math.ceil((dato.length * size * 0.43) / 900) * size * 1.14;
 }
 
-async function rotuloPng(dato: string, etiqueta: string, fonts: LoadedFonts): Promise<Buffer> {
-  const size = letraDelRotulo(dato);
+async function rotuloPng(dato: string, etiqueta: string, fonts: LoadedFonts, tope = 104): Promise<Buffer> {
+  const size = Math.min(tope, letraDelRotulo(dato));
   const familia = fonts.serifBold ? 'Playfair Display' : 'Outfit';
   const svg = await satori(
     {
@@ -1277,30 +1367,36 @@ export async function animarEscenaTinta(input: {
   colorVehiculo?: string;
   volcado?: boolean;
   cerca?: boolean;
+  arcos?: boolean;
+  /** Foto que sale de una bola de papel, y el segundo en que el plano termina. */
+  foto?: FotoEnPapel & { hastaSec: number };
   durationSec: number;
   fonts: LoadedFonts;
   outPath: string;
 }): Promise<number> {
-  const { dato, colorVehiculo, volcado, cerca } = input;
+  const { dato, colorVehiculo, volcado, cerca, arcos } = input;
+  const papel = input.foto ? await prepararPapel(input.foto, input.fonts) : null;
   const cifra = cifraDestacada(dato);
   // Un cartel sin número no dice nada.
   const escena = input.escena === 'cifra' && !cifra ? 'lugar' : input.escena;
   const duracion = Math.min(12, input.durationSec);
   const cuadros = Math.max(FPS_DIBUJO, Math.ceil(duracion * FPS_DIBUJO));
-  const textoHasta = finDelRotulo(dato);
+  const textoHasta = papel ? 440 : finDelRotulo(dato);
   const rotulo = `${input.outPath}.rotulo.png`;
-  await sharp(await rotuloPng(dato, input.etiqueta, input.fonts)).toFile(rotulo);
+  // Con foto, el rótulo va en una línea: la hoja empieza justo debajo.
+  await sharp(await rotuloPng(dato, input.etiqueta, input.fonts, papel ? 62 : undefined)).toFile(rotulo);
   // Cada cuadro pasa directo al video, sin acumularse en disco ni en memoria: el servidor puede tardar, pero no pierde calidad.
   const ff = spawn(
     'ffmpeg',
     [
       '-y', '-loglevel', 'error',
       '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS_DIBUJO), '-i', 'pipe:0',
-      '-loop', '1', '-framerate', String(FPS_DIBUJO), '-t', (cuadros / FPS_DIBUJO).toFixed(3), '-i', rotulo,
+      // Medio segundo alcanza para que aparezca; después se repite el último cuadro sin volver a abrir la imagen.
+      '-loop', '1', '-framerate', String(FPS_DIBUJO), '-t', '0.5', '-i', rotulo,
       // El rótulo entra deslizándose y aparece en un cuarto de segundo.
       '-filter_complex',
-      `[1:v]format=rgba,fade=t=in:st=0.05:d=0.25:alpha=1[r];[0:v][r]overlay=x='-70*pow(1-min(1,t/0.35),3)':y=296:shortest=1,format=yuv420p[v]`,
-      '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-an', input.outPath,
+      `[1:v]format=rgba,fade=t=in:st=0.05:d=0.25:alpha=1[r];[0:v][r]overlay=x='-70*pow(1-min(1,t/0.35),3)':y=296:eof_action=repeat,format=yuv420p[v]`,
+      '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-threads', '1', '-an', input.outPath,
     ],
     { stdio: ['pipe', 'ignore', 'pipe'] }
   );
@@ -1314,7 +1410,11 @@ export async function animarEscenaTinta(input: {
   fin.catch(() => undefined);
   try {
     for (let i = 0; i < cuadros && ff.exitCode === null && !ff.stdin.destroyed; i++) {
-      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t: i / FPS_DIBUJO, colorVehiculo, volcado, cerca, duracion, textoHasta, cifra })).render();
+      const t = i / FPS_DIBUJO;
+      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t, colorVehiculo, volcado, cerca, arcos, duracion, textoHasta, cifra }), SIN_FUENTES).render();
+      if (papel) papel.pintar(pixels, W, H, t, input.foto!.hastaSec);
+      // Node no cuenta estos cuadros de 8 MB como suyos, así que no los limpia a tiempo.
+      if (i % FPS_DIBUJO === FPS_DIBUJO - 1) soltarMemoria();
       if (!ff.stdin.write(pixels)) await Promise.race([once(ff.stdin, 'drain').catch(() => undefined), fin]);
     }
     ff.stdin.end();

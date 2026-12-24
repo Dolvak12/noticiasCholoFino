@@ -85,9 +85,9 @@ test('PR #114 · Reze RVC opera al 50% por defecto, soporta modo secuencial baja
   assert.ok(rezePy.includes('gc.collect()'));
 
   const vgSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/videoGenerator.ts'), 'utf-8');
-  assert.ok(vgSrc.includes('loudnorm=I=-16:TP=-1.5:LRA=9'));
+  assert.ok(vgSrc.includes('ajustarSonoridad(tratada, outMp3Path, -16'));
   assert.ok(vgSrc.includes('silenceremove=stop_periods=-1:stop_duration=0.30:stop_threshold=-42dB'));
-  assert.ok(vgSrc.includes('equalizer=f=6600:t=q:w=2.0:g=-3.0'));
+  assert.ok(vgSrc.includes('deesser='));
   assert.ok(vgSrc.includes('REZE_RVC_ENDPOINT'));
 
   const prevEndpoint = process.env.REZE_RVC_ENDPOINT;

@@ -131,7 +131,7 @@ describe('PR #56 · Voces broadcast mejoradas, Edge/Gemini resilientes y adaptad
 
     const vgSrc = readFileSync(resolve(REPO_ROOT, 'apps/pipeline/src/media/videoGenerator.ts'), 'utf-8');
     assert.ok(vgSrc.includes('enhanceBroadcastVoiceMp3'));
-    assert.ok(vgSrc.includes('outro-v6-cta-'));
+    assert.ok(vgSrc.includes('fijo-v8-'));
     assert.equal(vgSrc.includes('gemini-3.8-flash-lite-tts'), false);
   });
 });

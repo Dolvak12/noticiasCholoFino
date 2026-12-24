@@ -223,7 +223,7 @@ test('PR #110 · la pregunta ocupa la pantalla sin montarse sobre la cifra ni el
   const aiSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/aiEditorialImageGenerator.ts'), 'utf8');
   const diagSrc = readFileSync(resolve(PIPELINE_ROOT, 'src/media/incidentDiagramGenerator.ts'), 'utf8');
 
-  assert.match(edSrc, /\[v_debate\]/);
+  assert.match(edSrc, /poner\(debatePromptInfo\.file, `0:0:eof_action=repeat:enable=/);
   assert.ok(edSrc.includes('renderFullscreenQuestionPng'));
   assert.match(edSrc, /for \(const r of \[\.\.\.blockedTopRanges\]/);
   assert.ok(!edSrc.includes("y=292:eof_action=repeat:enable='between(t\\\\,${dpSt}"));

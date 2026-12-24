@@ -60,6 +60,8 @@ export interface RemotionNewsReelProps {
   sinGancho?: boolean;
   /** Línea pequeña bajo el cierre, por ejemplo quién presenta. */
   notaCierre?: string;
+  /** El audio ya trae voz, música y ruidos mezclados. */
+  sonidoListo?: boolean;
 }
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {

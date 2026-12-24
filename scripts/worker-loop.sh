@@ -16,6 +16,12 @@ case "${NODE_OPTIONS:-}" in
   *) export NODE_OPTIONS="${NODE_OPTIONS:+${NODE_OPTIONS} }--max-old-space-size=${NODE_HEAP_MB}" ;;
 esac
 
+# El video usa memoria de librerías en C y Rust, que por defecto se queda reservada después de usarla. Con esto vuelve
+# al sistema en cuanto se libera, y queda disponible para ffmpeg.
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+export MALLOC_TRIM_THRESHOLD_="${MALLOC_TRIM_THRESHOLD_:-131072}"
+export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
+
 # Bloquear formato de video legado ('legacy'): forzar 'editorial' salvo 'remotion' explícito
 if [ "${VIDEO_ENGINE:-}" = "legacy" ] || [ -z "${VIDEO_ENGINE:-}" ]; then
   export VIDEO_ENGINE="editorial"
@@ -63,7 +69,7 @@ git config merge.cholofino.name "Unir noticias y estado de dos servidores" || tr
 git config merge.cholofino.driver "node /app/scripts/fusionar-estado.mjs %O %A %B %P" || true
 
 # Ninguna tarea puede detener al worker: pasado su límite se corta y el ciclo sigue.
-con_limite() { timeout -k 60 "$@"; }
+con_limite() { timeout -k 60 "$1" bash /app/scripts/tarea.sh "${@:2}"; }
 
 if [ -n "${GITHUB_TOKEN:-}" ]; then
   git config user.name "cholofino-worker[bot]"

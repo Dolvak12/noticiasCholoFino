@@ -18,7 +18,7 @@ test('PR #116 · Reze usa suavizado 2-pass en F0, afftdn espectral, Edge opciona
   assert.ok(vgSrc.includes('afftdn=nr=7:nf=-30:tn=1'));
   assert.ok(vgSrc.includes('VIDEO_PREFER_EDGE_TIMINGS'));
   assert.ok(vgSrc.includes('groqWhisperAuthInvalid'));
-  assert.ok(vgSrc.includes('opts?.tempo ?? 1.09'));
+  assert.ok(vgSrc.includes('opts?.tempo ?? 1.05'));
 });
 
 test('PR #116 · remotionBridge escala hasta 7 escenas en Reels >=24s y mantiene 6 en 20s', () => {
