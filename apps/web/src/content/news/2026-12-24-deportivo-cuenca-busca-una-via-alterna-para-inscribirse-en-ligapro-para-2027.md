@@ -36,7 +36,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027-map.webp
 imageCredit: "Foto: Miguel Ángel Loor (Wikipedia / Wikimedia Commons) · Fuente informativa: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/4420246358285368/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027.mp4
+videoPublished: true
+fbPostId: "4420246358285368"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027.mp3
 tags:
   - deportivo cuenca
