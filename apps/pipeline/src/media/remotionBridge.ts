@@ -60,6 +60,8 @@ export interface RemotionNewsReelProps {
   sinGancho?: boolean;
   /** Línea pequeña bajo el cierre, por ejemplo quién presenta. */
   notaCierre?: string;
+  /** Dirección que muestra el cierre. Sin indicarla, cholofino.com. */
+  enlaceCierre?: string;
 }
 
 export function resolveVideoEngine(raw?: string): VideoEngineMode {

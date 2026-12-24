@@ -1,3 +1,5 @@
+import { devolverTildes } from '../editorial/tildes.js';
+import { crujido, RUIDO_DEL_PAPEL, type FotoEnPapel } from './papelArrugado.js';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -150,6 +152,9 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 
 export const CHOLOFINO_OUTRO_TEXT =
   'Para más noticias, visita nuestra página web cholofino.com.';
+
+/** Una sola invitación, y útil: qué hacer si te pasa lo mismo. Reemplaza al cierre de siempre, no se suma. */
+export const CHOLOFINO_OUTRO_DENUNCIAS = '¿Pasa algo así en tu barrio? Repórtalo en Cholofino Denuncias.';
 
 export const CHOLOFINO_OUTRO_VARIANTS = [
   'Más en nuestra página web cholofino.com.',
@@ -338,6 +343,19 @@ export function pickClosingQuestion(title: string, categoryLabel: string, zone: 
   return `¿Y tú qué opinas?`;
 }
 
+/**
+ * Noticias en las que quien mira puede tener algo igual que reportar. El mapa de Denuncias solo cubre el cantón Cuenca
+ * y nunca se invita en una nota dolorosa.
+ */
+export function invitaADenunciar(texto: string, zona: string): boolean {
+  const t = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return (
+    /^cuenca$/i.test(zona.trim()) &&
+    !esNotaDolorosa(texto) &&
+    /\b(robos?|roba\w*|asalt\w*|grafit\w*|vandal\w*|baches?|luminarias?|alumbrado|basura|escombros|fugas? de agua|cortes? de (agua|luz)|apagon\w*|via cerrada|vias? en mal estado|semaforo\w*|choque\w*|inunda\w*|deslizamiento\w*|inseguridad)\b/i.test(t)
+  );
+}
+
 /** Muertes, violencia sexual y casos de menores: el reel cierra solo con la marca. */
 export function esNotaDolorosa(texto: string): boolean {
   return /\b(muert\w*|muere\w*|murio|murieron|fallec\w*|asesin\w*|homicid\w*|femicid\w*|sicari\w*|cadaver\w*|sin vida|suicid\w*|violacion|violad[oa]\w*|abus\w* sexual\w*|velorio|sepelio|desaparecid\w*)\b/i.test(
@@ -395,6 +413,8 @@ export interface VideoGenerateInput {
   enableBrollVideo?: boolean;
   enableVideoVisualQa?: boolean;
   voice?: string;
+  /** Foto del lugar, propia o con licencia, que sale de una bola de papel. */
+  fotoReal?: FotoEnPapel;
 }
 
 export interface VideoGenerateResult {
@@ -3153,6 +3173,27 @@ export function buildSafeContextualBrollQueries(input: {
   return Array.from(new Set((input.visualQueries || []).filter(Boolean)));
 }
 
+/** Suma el crujido del papel al abrirse y al arrugarse, por debajo de la voz. */
+function ponerCrujido(audioPath: string, desde: number, dura: number, workDir: string): void {
+  const sonidos = [
+    { en: desde + RUIDO_DEL_PAPEL.abre, largo: 0.85 },
+    { en: desde + dura - RUIDO_DEL_PAPEL.cierra, largo: 0.45 },
+  ];
+  const mezcla = resolve(workDir, 'audio-papel.mp3');
+  const entradas = sonidos.flatMap((r, i) => {
+    const pcm = resolve(workDir, `papel-${i}.pcm`);
+    writeFileSync(pcm, crujido(r.largo));
+    return ['-f', 's16le', '-ar', '24000', '-ac', '1', '-i', pcm];
+  });
+  const retraso = sonidos.map((r, i) => `[${i + 1}:a]adelay=${Math.round(r.en * 1000)}:all=1[p${i}]`).join(';');
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-loglevel', 'error', '-i', audioPath, ...entradas, '-filter_complex', `${retraso};[0:a][p0][p1]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]`, '-map', '[a]', '-c:a', 'libmp3lame', '-b:a', '160k', mezcla],
+    { stdio: 'pipe' }
+  );
+  copyFileSync(mezcla, audioPath);
+}
+
 const MAX_EDITORIAL_BROLL_CLIPS = 4;
 
 export async function generateNewsVideo(input: VideoGenerateInput): Promise<VideoGenerateResult> {
@@ -3189,11 +3230,17 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
     outroHash = (outroHash * 33 + input.slug.charCodeAt(i)) >>> 0;
   }
   const outroVariantIdx = outroHash % CHOLOFINO_OUTRO_VARIANTS.length;
-  const outroVariantText = CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
+  const conDenuncia = invitaADenunciar(`${input.title} ${input.hook}`, input.zone);
+  const outroVariantText = conDenuncia
+    ? CHOLOFINO_OUTRO_DENUNCIAS
+    : CHOLOFINO_OUTRO_VARIANTS[outroVariantIdx] || CHOLOFINO_OUTRO_TEXT;
   const outroCacheDir = resolve(input.repoRoot, 'apps/pipeline/out/audio-beds');
   if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
 
-  const { bodyNarration, outroNarration } = splitBodyAndOutro(input.narration, outroVariantText);
+  const { bodyNarration, outroNarration } = splitBodyAndOutro(
+    devolverTildes(input.narration, [input.title, input.hook, ...input.keyPoints].join('. ')),
+    outroVariantText
+  );
   const bodyAudioFile = resolve(workDir, 'body.mp3');
   const bodyTimingsFile = resolve(workDir, 'body-timings.json');
   const outroWorkFile = resolve(workDir, 'outro.mp3');
@@ -3256,7 +3303,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       : 'gemini';
   const cachedOutroFile = resolve(
     outroCacheDir,
-    `outro-v6-cta-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-corto${outroVariantIdx}.mp3`
+    `outro-v6-cta-${rezeApplied ? 'reze-' : ''}${engineKey}-${selectedVoice.voiceId}-${conDenuncia ? 'denuncias1' : `corto${outroVariantIdx}`}.mp3`
   );
   if (!existsSync(cachedOutroFile)) {
     if (rezeApplied && rvcConfig) {
@@ -3410,25 +3457,38 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       outAudioPath: audioPath,
       audioConfig: beatPlan.audio,
     });
+    const planos = planearReelDibujado({
+      title: input.title,
+      summary: input.hook,
+      keyPoints: input.keyPoints,
+      lugar,
+      guion: bodyNarration,
+      duracion: outroStart,
+      palabras: bodyWordTimings || undefined,
+      ...(input.fotoReal ? { foto: input.fotoReal } : {}),
+    });
+    // Con invitación, el cierre empieza con el celular reportando y la marca entra en la segunda mitad.
+    const esperaMarca = conDenuncia ? Number(Math.min(2.4, outroDurationSec * 0.58).toFixed(3)) : 0;
+    if (conDenuncia) {
+      planos.push({ escena: 'reportar', texto: '¿Pasa algo así en tu barrio?', etiqueta: 'CHOLOFINO DENUNCIAS', durationSec: esperaMarca });
+    }
+    let desde = 0;
+    for (const p of planos) {
+      if (p.foto) ponerCrujido(audioPath, desde, p.durationSec, workDir);
+      desde += p.durationSec;
+    }
     const pregunta =
-      esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('¿')
+      conDenuncia || esNotaDolorosa(`${input.title} ${input.hook}`) || bodyNarration.includes('¿')
         ? ''
         : (input.closingQuestion || pickClosingQuestion(input.title, input.categoryLabel, input.zone)).trim();
     const outMp4Path = resolve(videosDir, `${input.slug}.mp4`);
     const qaStatus = await armarYRevisar({
-      planos: planearReelDibujado({
-        title: input.title,
-        summary: input.hook,
-        keyPoints: input.keyPoints,
-        lugar,
-        guion: bodyNarration,
-        duracion: outroStart,
-        palabras: bodyWordTimings || undefined,
-      }),
+      planos,
       textoCompleto,
       props: {
         hook: input.title,
-        ...(pregunta ? { closingQuestion: pregunta } : {}),
+        ...(pregunta ? { closingQuestion: devolverTildes(pregunta, textoCompleto) } : {}),
+        ...(conDenuncia ? { enlaceCierre: 'cholofino.com/denuncias' } : {}),
         captions: [
           ...(bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1))),
           ...buildProportionalWordTimings(outroNarration, outroStart, Math.max(0.8, outroDuration - 0.1)),
@@ -3437,10 +3497,10 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         badgeLabel: input.badge,
         sourceLabel: `Cholofino Noticias · ${input.zone}`,
         isUrgent: Boolean(input.safeIncidentMode),
-        outroStartSec: Number(outroStart.toFixed(2)),
+        outroStartSec: Number((outroStart + esperaMarca).toFixed(2)),
         ...(existsSync(logoPath) ? { logoPath } : {}),
       },
-      outroDurationSec,
+      outroDurationSec: Number((outroDurationSec - esperaMarca).toFixed(3)),
       workDir,
       outMp4Path,
       fonts,

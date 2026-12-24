@@ -1481,8 +1481,8 @@ export async function renderNewsReelEditorialLite(input: {
     const brandOutPath = resolve(workDir, 'ed_outro_brand.png');
     const socialsOutPath = resolve(workDir, 'ed_outro_socials.png');
 
-    // El cierre va sobre el mismo papel de las escenas dibujadas, sin velo oscuro.
-    writeFileSync(veilPath, await renderFondoTinta({ width: 1080, height: 1920, tipo: 'cerros', baja: 90 }));
+    // El cierre va sobre el mismo papel, con los cerros por debajo de la marca para que ninguna línea la cruce.
+    writeFileSync(veilPath, await renderFondoTinta({ width: 1080, height: 1920, tipo: 'cerros', baja: 380 }));
     const conPregunta = Boolean(props.closingQuestion?.trim()) && !debatePromptInfo;
     if (conPregunta) {
       await renderOutroQuestionPng({
@@ -1589,7 +1589,7 @@ export async function renderNewsReelEditorialLite(input: {
                   letterSpacing: '0.03em',
                   color: '#FBBF24',
                 },
-                children: 'cholofino.com',
+                children: props.enlaceCierre || 'cholofino.com',
               },
             },
           ],

@@ -4,6 +4,7 @@ import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
 import { animarEscenaTinta, escenaParaFrase, escenasParaResumen, type EscenaTinta } from './escenaTinta.js';
 import { classifyIncidentDiagramArchetype } from './incidentDiagramGenerator.js';
 import type { RemotionNewsReelProps, RemotionSceneInput } from './remotionBridge.js';
+import type { FotoEnPapel } from './papelArrugado.js';
 import { revisarReel, type FallaReel } from './revisionReel.js';
 import type { LoadedFonts, WordTiming } from './videoGenerator.js';
 
@@ -17,6 +18,8 @@ export interface PlanoDibujado {
   texto: string;
   etiqueta: string;
   durationSec: number;
+  /** Foto real que sale de una bola de papel. */
+  foto?: FotoEnPapel;
 }
 
 const raices = (s: string) =>
@@ -57,7 +60,9 @@ export function tramosDelGuion(guion: string, duracion: number, palabras?: reado
   const juntos: typeof tramos = [];
   for (const t of tramos) {
     const ultimo = juntos[juntos.length - 1];
-    if (ultimo && (t.hasta - t.desde < 2 || ultimo.hasta - ultimo.desde < 2)) {
+    // La pregunta a quien mira siempre tiene su propia pantalla, aunque sea corta.
+    const pregunta = /^¿[^?]+\?$/.test(t.frase) && t.hasta - t.desde >= 1.2 && t.frase.length <= 60;
+    if (ultimo && !pregunta && (t.hasta - t.desde < 2 || ultimo.hasta - ultimo.desde < 2)) {
       ultimo.frase = `${ultimo.frase} ${t.frase}`;
       ultimo.hasta = t.hasta;
     } else juntos.push({ ...t });
@@ -78,6 +83,7 @@ export function planearReelDibujado(input: {
   guion: string;
   duracion: number;
   palabras?: readonly WordTiming[];
+  foto?: FotoEnPapel;
 }): PlanoDibujado[] {
   const titular = titularHablado(input.title);
   const todo = [input.title, input.summary || '', ...input.keyPoints].join('. ');
@@ -97,6 +103,12 @@ export function planearReelDibujado(input: {
     if (i === 0) {
       usadas.push(principal);
       planos.push({ escena: principal, texto: titular, etiqueta: input.lugar.toUpperCase().slice(0, 34), durationSec });
+      continue;
+    }
+    // Dicho el titular, la foto: quien mira ya sabe qué va a ver. Necesita tiempo para abrirse y leerse.
+    if (input.foto && !planos.some((p) => p.foto) && durationSec >= 3) {
+      usadas.push('papel');
+      planos.push({ escena: 'papel', texto: input.lugar.split(',')[0]!.trim().slice(0, 34), etiqueta: 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
       continue;
     }
     // El rótulo es el dato de la nota que más se parece a lo que se está diciendo.
@@ -142,6 +154,7 @@ export async function dibujarPlanos(input: {
   sencillo?: boolean;
 }): Promise<RemotionSceneInput[]> {
   const { colorVehiculo, volcado } = escenasParaResumen({ archetype: null, title: '', dato: '', textoCompleto: input.textoCompleto });
+  const arcos = /\b(puente|arcos)\b/i.test(input.textoCompleto);
   const salida: RemotionSceneInput[] = [];
   for (const [i, p] of input.planos.entries()) {
     const base = `${input.workDir}/incident_diagram_plano_${i + 1}`;
@@ -152,6 +165,8 @@ export async function dibujarPlanos(input: {
         etiqueta: p.etiqueta,
         colorVehiculo,
         volcado,
+        arcos,
+        ...(p.foto && escena === 'papel' ? { foto: { ...p.foto, hastaSec: p.durationSec } } : {}),
         durationSec: p.durationSec + 0.6,
         fonts: input.fonts,
         outPath: `${base}.mp4`,
