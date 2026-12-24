@@ -1728,15 +1728,15 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027-story.jpg",
     "id": "2026-12-24-deportivo-cuenca-busca-una-via-alterna-para-inscribirse-en-ligapro-para-2027",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T12:28:43.291Z",
-    "updatedAt": "2026-12-24T13:38:10.520Z",
-    "lastError": "cooldown-local-17m",
+    "updatedAt": "2026-12-24T14:11:55.337Z",
     "dispatchedAt": "2026-12-24T13:38:35.959Z",
     "postId": "4420246358285368",
     "videoUrl": "https://www.facebook.com/reel/4420246358285368/",
-    "commentId": "4420246358285368_1117995634632797"
+    "commentId": "4420246358285368_1117995634632797",
+    "storyId": "1951442479560817"
   },
   {
     "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
