@@ -1733,10 +1733,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil-story.jpg",
     "id": "2026-12-24-asamblea-nacional-aprueba-reformas-al-issfa-para-cubrir-deficit-de-usd-424-mil",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-24T20:21:55.176Z",
-    "updatedAt": "2026-12-24T20:26:36.972Z",
+    "updatedAt": "2026-12-24T20:56:31.674Z",
     "dispatchedAt": "2026-12-24T20:27:01.343Z",
     "postId": "2252081552386190",
     "videoUrl": "https://www.facebook.com/reel/2252081552386190/",
@@ -1767,6 +1767,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-24T20:49:40.186Z",
-    "updatedAt": "2026-12-24T20:49:40.186Z"
+    "updatedAt": "2026-12-24T20:57:12.406Z",
+    "lastError": "cooldown-local-30.2m"
   }
 ]
