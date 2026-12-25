@@ -64,6 +64,22 @@ export function planearTramos(planos: readonly PlanoParaArmar[], totalSec: numbe
   return tramos;
 }
 
+/**
+ * ¿La capa llega a verse entre esos segundos? Se lee de su propio `enable`. Ante cualquier forma que no se reconozca, se queda.
+ * Sirve para no abrir el logo del cierre en cada tramo: ffmpeg guarda en memoria toda imagen que recibe, salga o no.
+ */
+export function seVe(filtro: string, desdeSec: number, hastaSec: number): boolean {
+  const enable = filtro.match(/enable='((?:[^'\\]|\\.)*)'/)?.[1]?.replace(/\\/g, '');
+  const partes = enable?.match(/^(not\()?((?:\+?between\(t,[\d.]+,[\d.]+\))+)\)?$/);
+  if (!partes) return true;
+  const ventanas = [...partes[2]!.matchAll(/between\(t,([\d.]+),([\d.]+)\)/g)].map((m) => [Number(m[1]), Number(m[2])] as const).sort((a, b) => a[0] - b[0]);
+  if (!partes[1]) return ventanas.some(([a, b]) => a <= hastaSec && b >= desdeSec);
+  // Con `not`, se ve en los huecos: hay que comprobar que las ventanas cubren el tramo entero.
+  let cubierto = desdeSec;
+  for (const [a, b] of ventanas) if (a <= cubierto) cubierto = Math.max(cubierto, b);
+  return cubierto < hastaSec;
+}
+
 /** Entradas y grafo de un tramo. Las capas usan el segundo real del video (`t`), igual que si se armara de una vez. */
 export function grafoDelTramo(planos: readonly PlanoParaArmar[], capas: readonly CapaParaArmar[], tramo: Tramo, fps: number): { entradas: string[]; grafo: string } {
   const usados = planos.slice(tramo.primerPlano, tramo.ultimoPlano + 1);
@@ -84,7 +100,8 @@ export function grafoDelTramo(planos: readonly PlanoParaArmar[], capas: readonly
   }
   cadenas.push(`[${actual}]setpts=PTS-STARTPTS+${cuadroInicial}/${fps}/TB,fps=${fps},trim=start_pts=${tramo.desde}:end_pts=${tramo.hasta}[base]`);
   actual = 'base';
-  capas.forEach((c, i) => {
+  const visibles = capas.filter((c) => seVe(c.filtro('v', 'c'), tramo.desde / fps, tramo.hasta / fps));
+  visibles.forEach((c, i) => {
     entradas.push(...c.entrada);
     cadenas.push(`${c.filtro(actual, `${usados.length + i}:v`)}[c${i}]`);
     actual = `c${i}`;

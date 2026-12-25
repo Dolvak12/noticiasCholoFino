@@ -63,7 +63,7 @@ describe('Resumen diario con el motor nuevo', () => {
     assert.deepEqual([e(incendio.title, datoUtil(incendio)).hecho, e(incendio.title, datoUtil(incendio)).dato], ['incendio-casa', 'bomberos']);
     assert.deepEqual([e(via.title, datoUtil(via)).hecho, e(via.title, datoUtil(via)).dato], ['derrumbe', 'desvio']);
     assert.equal(e(consulta.title).hecho, 'urna');
-    assert.equal(e('Mayancela: Bomberos rescatan perrita y cachorro atrapados en drenaje').hecho, 'bomberos');
+    assert.equal(e('Mayancela: Bomberos rescatan perrita y cachorro atrapados en drenaje').hecho, 'mascota-rescatada');
     assert.equal(e('Cuenca: Cierre vial en la calle Bolívar por el Pase del Niño de San Alfonso').hecho, 'desvio');
     assert.equal(e('Vía Cuenca-Girón-Pasaje: amplían plazo para presentar ofertas').hecho, 'desvio');
   });

@@ -1,5 +1,6 @@
 import { rmSync } from 'node:fs';
 import { normalizeForMatch } from '@cholofino/shared';
+import { ibaManejando } from '../editorial/quienActua.js';
 import { renderNewsReelEditorialLite } from './editorialLiteRenderer.js';
 import { animarEscenaTinta, escenaParaFrase, escenasParaResumen, type EscenaTinta } from './escenaTinta.js';
 import { classifyIncidentDiagramArchetype } from './incidentDiagramGenerator.js';
@@ -127,7 +128,7 @@ export function planearReelDibujado(input: {
     }
     // Abierta la pregunta, el titular la contesta enseguida.
     if (abreConPregunta && i === 1) {
-      const escena = escenaParaFrase(t.frase, usadas);
+      const escena = escenaParaFrase(t.frase, usadas, todo);
       usadas.push(escena);
       planos.push({ escena, texto: titular, etiqueta: 'LO QUE PASÓ', durationSec });
       continue;
@@ -169,7 +170,7 @@ export function planearReelDibujado(input: {
     const pos = libres.indexOf(texto);
     if (pos >= 0) libres.splice(pos, 1);
     // Los vecinos se guardan para la pregunta final: dos veces seguidas parecería el mismo dibujo.
-    const escena = esPregunta ? 'vecinos' : escenaParaFrase(texto, preguntaAlFinal ? [...usadas, 'vecinos'] : usadas);
+    const escena = esPregunta ? 'vecinos' : escenaParaFrase(texto, preguntaAlFinal ? [...usadas, 'vecinos'] : usadas, todo);
     usadas.push(escena);
     planos.push({ escena, texto, etiqueta: esPregunta ? 'TÚ QUÉ DICES' : texto === titular ? input.lugar.toUpperCase().slice(0, 34) : 'LO QUE DEBES SABER', durationSec });
   }
@@ -185,6 +186,7 @@ export async function dibujarPlanos(input: {
   sencillo?: boolean;
 }): Promise<RemotionSceneInput[]> {
   const { colorVehiculo, volcado } = escenasParaResumen({ archetype: null, title: '', dato: '', textoCompleto: input.textoCompleto });
+  const conductor = ibaManejando(input.textoCompleto);
   const arcos = /\b(puente|arcos)\b/i.test(input.textoCompleto);
   const salida: RemotionSceneInput[] = [];
   for (const [i, p] of input.planos.entries()) {
@@ -197,6 +199,7 @@ export async function dibujarPlanos(input: {
         colorVehiculo,
         volcado,
         arcos,
+        conductor,
         ...(p.foto && escena === 'papel' ? { foto: { ...p.foto, hastaSec: p.durationSec } } : {}),
         durationSec: p.durationSec + 0.6,
         fonts: input.fonts,
