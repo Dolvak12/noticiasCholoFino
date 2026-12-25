@@ -6,7 +6,8 @@ import { ACTOS } from '../media/actos.js';
 import { grafoDelTramo, seVe } from '../media/armadoPorPartes.js';
 import { dibujarEscenaTinta, escenaParaFrase, escenasParaResumen, type EscenaTinta } from '../media/escenaTinta.js';
 import { esGente, genteParaFrase } from '../media/gente.js';
-import { DE_PIE, camina, con, esqueleto, paso } from '../media/muneco.js';
+import { Lapiz } from '../media/lapiz.js';
+import { DE_PIE, camina, con, esqueleto, muneco, paso } from '../media/muneco.js';
 
 const acto = (frase: string, nota?: string) => actoDe(frase, nota)?.acto ?? null;
 
@@ -73,6 +74,13 @@ describe('Los muñequitos actúan lo que cuenta la nota', () => {
       assert.notEqual(svg(1), svg(2));
       assert.ok(new Resvg(svg(1.3), { font: { loadSystemFonts: false }, fitTo: { mode: 'width', value: 54 } }).render().pixels.length > 0);
     }
+  });
+
+  it('van sin ojos y el ánimo cambia el dibujo', () => {
+    const cara = (c: 'asustada' | 'tranquila') => muneco(new Lapiz(0, 1), DE_PIE, { ropa: '#000', cara: c });
+    // Los ojos eran círculos rellenos de tinta: ya no hay ninguno.
+    assert.ok(!/<circle[^>]*fill="#231D19"/.test(cara('tranquila')));
+    assert.ok(cara('asustada').length > cara('tranquila').length);
   });
 
   it('los pies pisan el suelo y no patinan al caminar', () => {

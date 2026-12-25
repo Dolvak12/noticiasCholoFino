@@ -78,8 +78,8 @@ export function esqueleto(p: Pose, aire = 0) {
   return armar([0, -10 - Math.max(suelto.pieA[1], suelto.pieF[1]) - aire]);
 }
 
-/** `ojos`: cara dibujada. `signos`: cabeza limpia y el ánimo se lee en marcas de historieta (gota de sudor, rayas de susto, nubarrón). */
-const estiloDeCara = (): 'ojos' | 'signos' => (process.env.VIDEO_CARAS === 'signos' ? 'signos' : 'ojos');
+/** Por decisión del dueño van sin ojos ni boca (`signos`). `VIDEO_CARAS=ojos` recupera la cara dibujada. En `signos`, la cabeza va limpia y el ánimo se lee en marcas de historieta (gota de sudor, rayas de susto, nubarrón). */
+const estiloDeCara = (): 'ojos' | 'signos' => (process.env.VIDEO_CARAS === 'ojos' ? 'ojos' : 'signos');
 
 /** El ánimo sin ojos ni boca. Origen en el centro de la cabeza, de 32 de radio. */
 function signos(l: Lapiz, cara: Cara): string {
