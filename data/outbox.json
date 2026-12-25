@@ -1,36 +1,5 @@
 [
   {
-    "slug": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2/",
-    "mode": "photo",
-    "title": "Cuenca afina los preparativos para el tradicional Pase del Niño Viajero este 24 de diciembre",
-    "caption": "🎄 Las familias cuencanas afinan los últimos detalles de carros alegóricos y comparsas para el tradicional Pase del Niño Viajero. La romería religiosa recorrerá las calles de la ciudad este 24 de diciembre desde las 10:00. 🚧 Ciudadanos preparan vehículos artesanales y coreografías con hasta 50 integrantes para rendir devoción a la imagen. ¿A qué hora tienes previsto sumarte al recorrido este año en Cuenca?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "nino-viajero",
-      "navidad",
-      "cultura"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2-story.jpg",
-    "id": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-21T11:01:22.593Z",
-    "updatedAt": "2026-12-21T11:19:57.854Z",
-    "dispatchedAt": "2026-12-21T11:16:52.031Z",
-    "postId": "1540779625777323_122115110853564475",
-    "commentId": "122115110853564475_4086870018275429",
-    "storyId": "1644820136854308"
-  },
-  {
     "slug": "2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-medio-de-comunicacion-denuncia-ataque-digital-tras-informar-sobre-situa/",
     "mode": "video",
@@ -1779,5 +1748,35 @@
     "dispatchedAt": "2026-12-25T02:28:06.547Z",
     "postId": "1540779625777323_122116481211564475",
     "commentId": "122116481211564475_1156342080511645"
+  },
+  {
+    "slug": "2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl/",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/el-fenomeno-de-el-nino-alcanza-su-etapa-de-madurez-y-se-preve-el-comienzo-de-su-declive-en-febrero-de-2027-nota/",
+    "mode": "video",
+    "title": "El fenómeno de El Niño alcanza su madurez en Ecuador y el Inocar prevé su declive para febrero de 2027",
+    "caption": "🌊 El fenómeno de El Niño se encuentra en su etapa de madurez en Ecuador y el Inocar prevé que su declive comience a partir de febrero de 2027. Las temperaturas preliminares del mar alcanzan hasta 30 °C y Guayas afronta un aguaje máximo con pleamares de hasta 4,68 metros este 26 de diciembre. 🚧",
+    "tags": [
+      "nino-viajero",
+      "inocar",
+      "guayaquil",
+      "ecuador",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl-story.jpg",
+    "id": "2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-25T12:34:13.074Z",
+    "updatedAt": "2026-12-25T12:34:13.074Z"
   }
 ]

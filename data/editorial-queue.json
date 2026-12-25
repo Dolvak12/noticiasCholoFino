@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:14:04.656Z",
+  "updatedAt": "2026-12-25T12:45:40.327Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -184,7 +184,7 @@
         "rawSummary": "La Asociación de Productores Agropecuarios de la parroquia Cumbe inauguró una planta piloto para procesar derivados lácteos. El proyecto, apoyado por la empresa pública municipal, busca comercializar mantequilla, yogur y queso crema bajo la marca Nuna Warmi. La inversión supera los 19,000 dólares e incluye maquinaria y capacitación técnica para fortalecer la economía de las mujeres rurales. Lugares: Cumbe, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Bien, amigos, continuamos con más de nuestro programa. [00:03] Y es que quiero comentarles que una comunidad de Cuenca transforma la producción de leche en una marca comercial. [00:09] Veamos de qué marca estamos hablando. [00:13] En la parroquia Cumbe, perteneciente al cantón Cuenca, una iniciativa productiva busca demostrar que el desarrollo empresarial también puede comenzar desde las comunidades rurales. [00:24] En diciembre se inauguró una planta piloto de procesamiento de derivados lácteos, impulsada por la Asociación de Productores Agropecuarios de Cumbe con el apoyo de la empresa pública municipal de desarrollo económico. [00:38] De este proyecto nace Nuna Warmi, una marca que busca comercializar productos como mantequilla, yogur natural, yogur griego y queso crema. [00:47] La inversión acumulada supera los 19,000 dólares e incluye maquinaria, capacitación y asistencia técnica para mejorar los procesos productivos. [00:57] Desde una perspectiva empresarial, esta iniciativa representa un ejemplo de cómo generar valor agregado a una materia prima. [01:05] En lugar de comercializar únicamente leche, los productores tendrán la posibilidad de transformarla en alimentos elaborados, desarrollar una identidad comercial y acceder a nuevos canales de distribución. [01:17] El proyecto también busca fortalecer la participación económica de las mujeres rurales. [01:22] Una vez obtenidas las correspondientes notificaciones sanitarias, sus productos podrán comercializarse en ferias agroecológicas y otros establecimientos. [01:32] El éxito de este tipo de negocios dependerá de factores como la calidad, la presentación, la capacidad de producción y la construcción de una marca reconocida por los consumidores. [01:43] Esta experiencia demuestra que el crecimiento empresarial no siempre requiere inversiones millonarias, también puede surgir de la organización comunitaria, el conocimiento técnico y la capacidad de transformar los recursos locales.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-25T10:56:56.685Z",
+      "queuedAt": "2026-12-25T12:36:26.279Z",
       "localScore": 6
     },
     {
@@ -201,7 +201,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-24-at-11.35.11-AM-1-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-25T10:55:34.213Z",
+      "queuedAt": "2026-12-25T12:34:13.504Z",
       "localScore": 4
     },
     {
@@ -217,7 +217,7 @@
         "rawSummary": "La minera británica arrojó 241 millones de litros de desechos ácidos sobre la cuenca hídrica que abastece a Santiago tras ahorrar en infraestructura básica ...",
         "publisherLabel": "diario-red.com"
       },
-      "queuedAt": "2026-12-25T10:56:55.086Z",
+      "queuedAt": "2026-12-25T12:36:25.679Z",
       "localScore": 4
     },
     {
@@ -234,7 +234,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/jorge-koko-aguirre-musico-cuenca-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-25T10:55:42.586Z",
+      "queuedAt": "2026-12-25T12:34:17.895Z",
       "localScore": 2
     },
     {
@@ -251,7 +251,39 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-3a-3coles-1024x682.jpg"
       },
-      "queuedAt": "2026-12-25T10:55:43.181Z",
+      "queuedAt": "2026-12-25T12:34:18.475Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Infobae",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Avellaneda: asesinaron a balazos a un hombre de 60 años que se resistió al robo de su moto",
+        "link": "https://www.infobae.com/sociedad/policiales/2026/12/25/avellaneda-asesinaron-a-balazos-a-un-hombre-de-60-anos-que-se-resistio-al-robo-de-su-moto/",
+        "publishedAt": "2026-12-25T03:29:00.000Z",
+        "rawSummary": "El ataque ocurrió durante esta madrugada en el cruce de Hipólito Yrigoyen y Cordero. La víctima cayó herida luego de intentar escapar del asalto ...",
+        "publisherLabel": "Infobae"
+      },
+      "queuedAt": "2026-12-25T12:34:19.199Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Nuevo Día",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "En condición delicada un policía municipal tras accidente grave en Añasco",
+        "link": "https://www.elnuevodia.com/noticias/seguridad/notas/en-condicion-delicada-un-policia-municipal-tras-accidente-grave-en-anasco/",
+        "publishedAt": "2026-12-25T03:12:00.000Z",
+        "rawSummary": "Un agente de la Policía Municipal de Aguadilla se encuentra en condición de cuidado luego de haber sufrido un accidente de tránsito en la madrugada de hoy, viernes, en Añasco. El incidente fue ...",
+        "publisherLabel": "El Nuevo Día"
+      },
+      "queuedAt": "2026-12-25T12:34:19.709Z",
       "localScore": 2
     },
     {
@@ -267,7 +299,7 @@
         "rawSummary": "Kristiyan Georgiev, un hombre controlador y abusivo, fue encarcelado después de que su víctima alertara en secreto a una desconocida sobre su situación durante un día de compras.",
         "publisherLabel": "BBC"
       },
-      "queuedAt": "2026-12-25T10:55:49.076Z",
+      "queuedAt": "2026-12-25T12:34:20.273Z",
       "localScore": 2
     }
   ]

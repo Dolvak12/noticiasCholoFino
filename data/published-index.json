@@ -5345,5 +5345,22 @@
     "publishedAt": "2026-12-24T10:31:00.000Z",
     "firstPublishedAt": "2026-12-25T00:39:03.323Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "7edc825d5d9cf7cd",
+    "sourceUrl": "https://elmercurio.com.ec/columnistas/2026/12/25/el-espejo-de-sofia/",
+    "slug": "2026-12-25-el-valor-de-los-jovenes-y-la-diplomacia-en-los-modelos-de-la-onu-en-cuenca",
+    "normalizedTitle": "El valor de los jóvenes y la diplomacia en los modelos de la ONU en Cuenca",
+    "publishedAt": "2026-12-25T10:30:00.000Z",
+    "summary": "Una reflexión sobre los modelos de las Naciones Unidas en Cuenca, donde la juventud demuestra preparación, idealismo y vocación por la paz."
+  },
+  {
+    "urlHash": "b67b646471f5ec90",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/el-fenomeno-de-el-nino-alcanza-su-etapa-de-madurez-y-se-preve-el-comienzo-de-su-declive-en-febrero-de-2027-nota/",
+    "slug": "2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl",
+    "normalizedTitle": "El fenómeno de El Niño alcanza su madurez en Ecuador y el Inocar prevé su declive para febrero de 2027",
+    "publishedAt": "2026-12-25T11:30:00.000Z",
+    "firstPublishedAt": "2026-12-25T12:34:12.978Z",
+    "summary": "El fenómeno de El Niño atraviesa su etapa de madurez y mantendría temperaturas oceánicas de hasta 30 °C, mientras Guayas se alista para un aguaje máximo."
   }
 ]
