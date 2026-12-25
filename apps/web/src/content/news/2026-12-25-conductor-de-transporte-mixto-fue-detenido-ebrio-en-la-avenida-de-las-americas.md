@@ -36,7 +36,10 @@ mapLat: -2.8955
 mapLon: -79.0185
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas-map.webp
 imageCredit: "Mapa sectorial: Av. De las Américas, Cuenca (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Diario El Mercurio · Cuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1739493160881699/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas.mp4
+videoPublished: true
+fbPostId: "1739493160881699"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas.mp3
 tags:
   - cuenca
