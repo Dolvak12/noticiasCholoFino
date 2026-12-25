@@ -32,6 +32,8 @@ factBox:
     value: Economía Circular y Sostenibilidad
 citizenImpact: Las instituciones públicas interesadas pueden postular sus iniciativas de gestión en las próximas ediciones del concurso enfocado en prácticas estatales.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122116756713564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria.mp3
 tags:
   - ecuador
