@@ -34,6 +34,8 @@ mapLat: -2.9219636
 mapLon: -79.0475149
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp-map.webp
 imageCredit: "Mapa sectorial: Rio Parana, Ciudadela Corcho Cordero (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: Elonce.com"
+fbPublished: true
+fbPostId: 1540779625777323_122116481211564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp.mp3
 tags:
   - parana
