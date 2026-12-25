@@ -424,6 +424,8 @@ export interface VideoGenerateInput {
   voice?: string;
   /** Foto que sale de una bola de papel. Sin indicarla, se elige sola la del lugar o el mapa. */
   fotoReal?: FotoEnPapel;
+  /** Imágenes que la institución publicó con su boletín. */
+  fotosOficiales?: readonly string[];
 }
 
 export interface VideoGenerateResult {
@@ -3412,6 +3414,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         ...(input.mapImagePath && !esCasoReservado(textoCompleto)
           ? { mapa: { path: input.mapImagePath, credito: `Mapa: © ${input.mapAttribution || 'Esri, World Imagery · OpenStreetMap'}` } }
           : {}),
+        nota: { summary: input.hook, keyPoints: input.keyPoints, factBox: input.factBox, fotosOficiales: input.fotosOficiales },
+        reservado: esCasoReservado(textoCompleto),
+        repoRoot: input.repoRoot,
         webPublicDir: input.webPublicDir,
         workDir,
       }));

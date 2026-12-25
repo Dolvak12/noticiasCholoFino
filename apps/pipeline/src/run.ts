@@ -1111,6 +1111,7 @@ async function main() {
         officialImageUrls: enrichment.officialImageUrls,
         visualQueries: rewritten.videoScript?.visualQueries,
         locationQuery: rewritten.locationQuery,
+        datosDelLugar: { keyPoints: rewritten.keyPoints, factBox: rewritten.factBox },
         webPublicDir: WEB_PUBLIC_DIR,
         repoRoot: REPO_ROOT,
         dryRun: args.dryRun,
@@ -1193,6 +1194,7 @@ async function main() {
               rewritten.summary
             ),
             primaryIsTextPlate: visuals.primaryIsTextPlate,
+            fotosOficiales: enrichment.officialImageUrls,
           });
           generatedVideoPath = videoRes.videoAbsolutePath;
           videosGeneratedThisRun++;

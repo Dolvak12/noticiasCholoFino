@@ -1,6 +1,8 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import sharp from 'sharp';
+import type { LugarUbicado } from './lugarDelHecho.js';
+import { prepararMapaDeTinta } from './mapaDeTinta.js';
 import type { LoadedFonts } from './videoGenerator.js';
 
 /**
@@ -16,6 +18,8 @@ export interface FotoEnPapel {
   lugar?: string;
   /** Rótulo pequeño sobre el nombre. */
   etiqueta?: string;
+  /** Mapa que se acerca al lugar mientras el papel está abierto. Sin él se ve la imagen de `path`. */
+  mapa?: LugarUbicado;
 }
 
 const ANCHO = 920;
@@ -27,6 +31,8 @@ const CENTRO_Y = 778;
 const PISO_Y = 925;
 /** El papel se mueve a 12 cuadros por segundo, como animado a mano. */
 const FPS_PAPEL = 12;
+/** Segundo en que el mapa empieza a acercarse. */
+const MAPA_DESDE = 1.05;
 /** Se dibuja al doble y se reduce, para que los bordes salgan limpios. */
 const S = 2;
 
@@ -136,10 +142,11 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
     } as unknown as Parameters<typeof satori>[0],
     { width: tw, height: pie, fonts: [{ name: 'Outfit', data: fonts.sansBold, weight: 700, style: 'normal' }] }
   );
-  const imagen = await sharp(foto.path)
-    .rotate()
-    .resize(tw - margen * 2, th - margen - pie, { fit: 'cover' })
-    .toBuffer();
+  const [iw, ih] = [tw - margen * 2, th - margen - pie];
+  const mapa = foto.mapa ? await prepararMapaDeTinta(foto.mapa, iw, ih, fonts) : null;
+  const imagen = mapa
+    ? await sharp(mapa(0), { raw: { width: iw, height: ih, channels: 3 } }).png().toBuffer()
+    : await sharp(foto.path).rotate().resize(iw, ih, { fit: 'cover' }).toBuffer();
   const tex = await sharp({ create: { width: tw, height: th, channels: 3, background: '#FBF7EC' } })
     .composite([
       { input: imagen, left: margen, top: margen },
@@ -158,6 +165,16 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
   /** Cuánto oscurece la sombra cada punto del fondo. Se calcula una vez por postura del papel. */
   const sombra = new Float32Array(cw * cAlto);
   let clavePintada = '';
+  let avance = 0;
+  /** El mapa avanza desde que el papel está casi abierto hasta poco antes de arrugarse. */
+  const moverMapa = (t: number, fin: number): void => {
+    if (!mapa) return;
+    const f = entre((t - MAPA_DESDE) / Math.max(0.9, Math.min(1.9, fin - 0.42 - 0.75 - MAPA_DESDE)));
+    if (f === avance) return;
+    avance = f;
+    const pintado = mapa(f);
+    for (let y = 0; y < ih; y++) tex.set(pintado.subarray(y * iw * 3, (y + 1) * iw * 3), ((y + margen) * tw + margen) * 3);
+  };
 
   // Cuentas simples y sin crear objetos por punto: el servidor tiene un solo procesador.
   const dibujar = (t: number, fin: number): void => {
@@ -310,7 +327,10 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
     pintar(cuadro, ancho, alto, t, fin) {
       const paso = Math.floor(t * FPS_PAPEL + 1e-6) / FPS_PAPEL;
       const clave = `${paso.toFixed(3)}/${fin}`;
-      if (clavePintada !== clave) dibujar(paso, fin);
+      if (clavePintada !== clave) {
+        moverMapa(paso, fin);
+        dibujar(paso, fin);
+      }
       clavePintada = clave;
       const y0 = CENTRO_Y - cAlto / 2;
       for (let y = Math.max(0, -y0); y < cAlto && y + y0 < alto; y++) {

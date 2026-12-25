@@ -2,11 +2,14 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { buscarFotoDelHecho } from './fotoDelHecho.js';
+import { leerLugar, ubicarLugar, vistaDeCuenca, type LugarUbicado } from './lugarDelHecho.js';
 import type { FotoEnPapel } from './papelArrugado.js';
 
 /**
  * Elige sola la imagen real que sale del papel arrugado: foto del lugar nombrado en la nota o mapa de la zona.
- * En sucesos solo el mapa, para no asociar a nadie con un hecho. Ante la duda no pone nada: el video sigue con dibujos.
+ * En sucesos: la foto oficial del hecho si pasó la revisión; si no, el mapa con la esquina que dice la nota; si la nota no la
+ * dice, la ciudad sin marcar un punto. Nunca una foto de archivo en un suceso, para no asociar a nadie con un hecho.
  */
 
 const plano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -110,9 +113,25 @@ export async function elegirFotoDelLugar(input: {
   /** Zona de la nota. Con "Cuenca", si no hay lugar ni mapa, sale una vista de la ciudad. */
   zona?: string;
   mapa?: { path: string; credito: string };
+  /** Datos de la nota para leer la esquina, y las imágenes que publicó la institución. Sin esto no se busca. */
+  nota?: { summary?: string; keyPoints?: readonly string[]; factBox?: ReadonlyArray<{ label: string; value: string }>; fotosOficiales?: readonly string[] };
+  /** Menores, violencia sexual o suicidio: ni punto ni foto del hecho. */
+  reservado?: boolean;
+  repoRoot?: string;
   webPublicDir: string;
   workDir: string;
 }): Promise<FotoEnPapel | undefined> {
+  const enMapa = (l: LugarUbicado, etiqueta: string): FotoEnPapel => ({ path: '', credito: 'Mapa: © colaboradores de OpenStreetMap', lugar: l.nombre, etiqueta, mapa: l });
+  const conPunto = Boolean(input.nota && input.repoRoot && !input.reservado);
+  if (conPunto && input.nota!.fotosOficiales?.length) {
+    const foto = await buscarFotoDelHecho({ urls: input.nota!.fotosOficiales, titulo: input.title, workDir: input.workDir });
+    if (foto) return foto;
+  }
+  const leido = conPunto ? leerLugar({ title: input.title, ...input.nota! }) : null;
+  if (leido && leido.tipo !== 'sitio') {
+    const l = await ubicarLugar(leido, input.repoRoot!).catch(() => null);
+    if (l) return enMapa(l, !input.suceso ? 'DÓNDE ES' : l.exacto ? 'LUGAR DEL HECHO' : 'ZONA DEL HECHO');
+  }
   if (!input.suceso) {
     const lugar = lugarNombrado(input.title) || lugarNombrado(input.locationLabel || '');
     const enBanco = BANCO.find((b) => b.re.test(plano(input.title)));
@@ -124,6 +143,10 @@ export async function elegirFotoDelLugar(input: {
       const foto = await buscarEnCommons(lugar, input.workDir).catch(() => undefined);
       if (foto) return foto;
     }
+  }
+  if (leido?.tipo === 'sitio') {
+    const l = await ubicarLugar(leido, input.repoRoot!).catch(() => null);
+    if (l) return enMapa(l, input.suceso ? 'ZONA DEL HECHO' : 'DÓNDE ES');
   }
   if (input.mapa && input.lugarPreciso && existsSync(input.mapa.path)) {
     // Recorta alrededor del pin: los letreros del mapa ya van en el rótulo y en el pie de la hoja.
@@ -142,6 +165,11 @@ export async function elegirFotoDelLugar(input: {
     const vista = CIUDAD[letras % CIUDAD.length]!;
     const path = resolve(input.webPublicDir, 'images/cuenca-bank', vista.archivo);
     if (existsSync(path)) return { path, credito: vista.credito, lugar: vista.lugar, etiqueta: 'FOTO DE ARCHIVO' };
+  }
+  // El papel sale siempre: si un suceso de Cuenca no dice dónde fue, se ve la ciudad y se dice que es una vista general.
+  if (input.suceso && conPunto && /^cuenca$/i.test((input.zona ?? '').trim())) {
+    const l = await vistaDeCuenca(input.repoRoot!).catch(() => null);
+    if (l) return enMapa(l, 'VISTA GENERAL · SIN PUNTO EXACTO');
   }
   return undefined;
 }

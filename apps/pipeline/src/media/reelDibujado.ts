@@ -23,6 +23,21 @@ export interface PlanoDibujado {
   foto?: FotoEnPapel;
 }
 
+/** El nombre del lugar entero en una línea. "Av. de las Américas y Francisco Ascázubi" pasa a "Américas y F. Ascázubi" antes que cortarse. */
+export function enUnaLinea(lugar: string, max = 34): string {
+  const s = lugar.replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const via = s.split(/, entre /)[0]!;
+  if (via !== s) return enUnaLinea(via, max);
+  const inicial = s.replace(/(^|\by )(?!(?:Paseo|Calle|Parque|Plaza|Puente|Av|Avenida|Barrio|Sector|Parroquia|Teatro|Universidad)\b)(\p{Lu})\p{Ll}{3,} (?=\p{Lu})/gu, '$1$2. ');
+  if (inicial.length <= max) return inicial;
+  const sinVia = inicial.replace(/\bAv\. (?:de (?:las?|los) )?/g, '');
+  if (sinVia.length <= max) return sinVia;
+  let corte = sinVia.slice(0, max + 1).replace(/[\s,]+\S*$/, '');
+  while (/[\s,]+(?:y|de|del|la|las|los)$/i.test(corte)) corte = corte.replace(/[\s,]+\S+$/, '');
+  return corte;
+}
+
 const raices = (s: string) =>
   normalizeForMatch(s)
     .toLowerCase()
@@ -47,6 +62,8 @@ export function titularHablado(titulo: string): string {
 const MAX_PLANO_SEC = 6;
 /** Lo que tarda el papel en abrirse, leerse y arrugarse. */
 const PAPEL_SEC = 3.4;
+/** Con mapa el papel dura un poco más: hay que alcanzar a ver el barrio, el acercamiento y la esquina marcada. */
+const PAPEL_CON_MAPA_SEC = 4.4;
 
 const esPreguntaSuelta = (t: { frase: string; desde: number; hasta: number }): boolean =>
   /^¿[^?]+\?$/.test(t.frase) && t.hasta - t.desde >= 0.8 && t.frase.length <= 72;
@@ -115,8 +132,12 @@ export function planearReelDibujado(input: {
   const desdeDonde = abreConPregunta ? 2 : 1;
   // El papel necesita unos tres segundos para abrirse y leerse: usa el primer tramo que se los da o, si no hay, el más largo.
   const candidatos = tramos.map((t, i) => ({ i, dura: t.hasta - t.desde })).filter(({ i }) => i >= desdeDonde && !/\?$/.test(tramos[i]!.frase));
+  const delLugar = new Set(raices(input.foto?.lugar ?? '').filter((p) => !/^(?:aveni|calle|parque|plaza|cuenca|entre|sector|desde)$/.test(p)));
+  const nombraElLugar = (frase: string) => delLugar.size > 0 && raices(frase).some((p) => delLugar.has(p));
   const tramoDelPapel = input.foto
-    ? (candidatos.find((c) => c.dura >= 2.8) ?? candidatos.filter((c) => c.dura >= 2.3).sort((a, b) => b.dura - a.dura)[0])?.i
+    ? (// Lo mejor es que se abra cuando la voz nombra el lugar.
+        candidatos.filter((c) => c.dura >= 2.3).find((c) => nombraElLugar(tramos[c.i]!.frase)) ??
+        (input.foto.mapa ? candidatos.find((c) => c.dura >= 4) : undefined) ?? candidatos.find((c) => c.dura >= 2.8) ?? candidatos.filter((c) => c.dura >= 2.3).sort((a, b) => b.dura - a.dura)[0])?.i
     : undefined;
   for (const [i, t] of tramos.entries()) {
     let durationSec = Number((t.hasta - t.desde).toFixed(3));
@@ -136,11 +157,12 @@ export function planearReelDibujado(input: {
     // Dicho el titular, la foto: quien mira ya sabe qué va a ver.
     if (input.foto && i === tramoDelPapel) {
       usadas.push('papel');
-      planos.push({ escena: 'papel', texto: (input.foto.lugar || input.lugar.split(',')[0]!).trim().slice(0, 34), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
+      planos.push({ escena: 'papel', texto: enUnaLinea(input.foto.lugar || input.lugar.split(',')[0]!), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
       // Si la frase sigue, el papel se arruga a tiempo y lo que queda se cuenta con otro dibujo.
-      if (durationSec < PAPEL_SEC + 1.8) continue;
-      planos[planos.length - 1]!.durationSec = PAPEL_SEC;
-      durationSec = Number((durationSec - PAPEL_SEC).toFixed(3));
+      const papelSec = input.foto.mapa ? PAPEL_CON_MAPA_SEC : PAPEL_SEC;
+      if (durationSec < papelSec + 1.8) continue;
+      planos[planos.length - 1]!.durationSec = papelSec;
+      durationSec = Number((durationSec - papelSec).toFixed(3));
     }
     // El rótulo es el dato de la nota que más se parece a lo que se está diciendo.
     const deLaFrase = new Set(raices(t.frase));
