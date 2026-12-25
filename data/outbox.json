@@ -1780,13 +1780,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas-story.jpg",
     "id": "2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-25T17:28:10.772Z",
-    "updatedAt": "2026-12-25T17:45:30.168Z",
+    "updatedAt": "2026-12-25T18:19:23.575Z",
     "dispatchedAt": "2026-12-25T17:45:57.234Z",
     "postId": "1739493160881699",
     "videoUrl": "https://www.facebook.com/reel/1739493160881699/",
-    "commentId": "1739493160881699_2085329778818636"
+    "commentId": "1739493160881699_2085329778818636",
+    "storyId": "1268590715831827"
   }
 ]
