@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T20:03:04.090Z",
+  "updatedAt": "2026-12-25T22:27:01.194Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -168,9 +168,63 @@
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
+    },
+    {
+      "hora": "2026-12-25T22:03:13.614Z",
+      "titulo": "Incendio causa daños materiales en un inmueble, en Cuenca",
+      "fuente": "Diario El Universo",
+      "resultado": "Error al redactar (SyntaxError)"
     }
   ],
   "items": [
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "Chron",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Gobierno de Chile informa que ya no hay descargas tóxicas en mina de Anglo American al río Mapocho",
+        "link": "https://www.chron.com/news/world/article/gobierno-de-chile-informa-que-ya-no-hay-descargas-22597568.php",
+        "publishedAt": "2026-12-25T09:56:00.000Z",
+        "rawSummary": "MONTEVIDEO (AP) — El ministro de Minería de Chile, Daniel Mas, anunció el viernes que ya no hay descargas tóxicas de la mina Los Bronces, operada por Anglo American, hacia la cuenca ...",
+        "publisherLabel": "Chron"
+      },
+      "queuedAt": "2026-12-25T22:13:28.927Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "«Navidad como en casa», la invitación de Publicis Groupe a vivir la Navidad a la ecuatoriana",
+        "link": "https://elnuevotiempo.com/navidad-como-en-casa-la-invitacion-de-publicis-groupe-a-vivir-la-navidad-a-la-ecuatoriana/",
+        "publishedAt": "2026-12-25T17:51:38.000Z",
+        "rawSummary": "Ecuador cuenta con más de 5,4 millones de hogares, según el INEC. En 2024, el 95 % de las familias […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-25T22:09:33.577Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-hoy",
+        "sourceName": "El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Lluvias fuertes se esperan en localidades de cinco provincias entre la noche de este viernes y la madrugada de este sábado, 26 de diciembre",
+        "link": "https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-se-esperan-en-localidades-de-cinco-provincias-entre-la-noche-de-este-viernes-y-la-madrugada-del-sabado-26-de-diciembre-nota/",
+        "publishedAt": "2026-12-25T12:55:00.000Z",
+        "rawSummary": "El pronóstico del Instituto Nacional de Meteorología e Hidrología (Inamhi) señala que entre las 19:00 de hoy y las 07:00 del sábado se prevén precipitaciones fuertes en 27 localidades de la Costa y la ...",
+        "publisherLabel": "El Universo"
+      },
+      "queuedAt": "2026-12-25T22:10:13.414Z",
+      "localScore": 2
+    },
     {
       "item": {
         "sourceId": "el-mercurio-cuenca-local",
@@ -185,7 +239,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/jorge-koko-aguirre-musico-cuenca-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-25T20:02:32.287Z",
+      "queuedAt": "2026-12-25T22:13:52.986Z",
       "localScore": 2
     },
     {
@@ -202,7 +256,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-3a-3coles-1024x682.jpg"
       },
-      "queuedAt": "2026-12-25T20:02:32.882Z",
+      "queuedAt": "2026-12-25T22:13:53.872Z",
       "localScore": 2
     },
     {
@@ -218,56 +272,7 @@
         "rawSummary": "En localidades de siete provincias, en cinco de la Costa y en dos de la Sierra, se esperan tormenta y lluvias fuertes durante la mañana y tarde de este viernes 25 de diciembre, según el pronóstico del ...",
         "publisherLabel": "El Universo"
       },
-      "queuedAt": "2026-12-25T20:02:34.272Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "«Nosotros somos la pareja desaparecida»: Marjorie y el día en que el río Manta entró a su local en el Nuevo Tarqui",
-        "link": "https://www.eldiario.ec/manta/nosotros-somos-la-pareja-desaparecida-marjorie-y-el-dia-en-que-el-rio-manta-entro-a-su-local-en-el-nuevo-tarqui-25122026/",
-        "publishedAt": "2026-12-25T07:46:00.000Z",
-        "rawSummary": "La comerciante y su esposo, a quienes buscaban en redes el viernes 18 de diciembre, estaban en su local de Nuevo Tarqui, rodeados por la creciente del río Manta.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17140F55554947751F141B18524246771716-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-25T19:58:03.359Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Montevideo Portal",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "De La Barra y Goncalvez: quién era y qué se sabe del asesinado a balazos en Punta del Este",
-        "link": "https://www.montevideo.com.uy/Noticias/De-La-Barra-y-Goncalvez-quien-era-y-que-se-sabe-del-asesinado-a-balazos-en-Punta-del-Este-uc986764",
-        "publishedAt": "2026-12-25T06:31:00.000Z",
-        "rawSummary": "El hecho se dio este viernes en la mañana. Además del fallecido, dos jóvenes más fueron heridos por la balacera.",
-        "publisherLabel": "Montevideo Portal"
-      },
-      "queuedAt": "2026-12-25T19:58:04.696Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Primera Hora",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Radican cargos contra pareja por presunto tumbe de tablillas en San Juan",
-        "link": "https://www.primerahora.com/noticias/policia-tribunales/notas/radican-cargos-contra-pareja-por-presunto-tumbe-de-tablillas-en-san-juan/",
-        "publishedAt": "2026-12-25T06:07:00.000Z",
-        "rawSummary": "Una pareja de 21 años enfrenta cargos criminales por presuntamente apropiarse de tablillas de vehículos en distintos sectores de San Juan durante el mes de diciembre, informó la Policía de Puerto Rico ...",
-        "publisherLabel": "Primera Hora"
-      },
-      "queuedAt": "2026-12-25T20:02:41.894Z",
+      "queuedAt": "2026-12-25T22:13:54.680Z",
       "localScore": 2
     },
     {
@@ -283,7 +288,40 @@
         "rawSummary": "Willian Pacho saludó a los ecuatorianos por Navidad. Nilson Angulo y Ángelo Preciado cantaron sus villancicos favoritos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-25T19:58:45.185Z",
+      "queuedAt": "2026-12-25T22:13:39.896Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Más de 40 sectores de Portoviejo enfrentan problemas de cortes de luz por sobrecarga eléctrica",
+        "link": "https://www.eldiario.ec/portoviejo/mas-de-40-sectores-de-portoviejo-enfrentan-problemas-de-cortes-de-luz-por-sobrecarga-electrica-25122026/",
+        "publishedAt": "2026-12-25T10:56:00.000Z",
+        "rawSummary": "El aumento de la demanda, impulsado por el uso de aires acondicionados, pone al límite los transformadores. Ingenieros estiman que se necesitan reemplazar al menos 100 equipos.",
+        "publisherLabel": "El Diario Ecuador"
+      },
+      "queuedAt": "2026-12-25T22:13:44.375Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "INAMHI emite alerta de lluvias para Costa y Galápagos",
+        "link": "https://www.eldiario.ec/ecuador/inamhi-emite-alerta-de-lluvias-para-costa-y-galapagos-25122026/",
+        "publishedAt": "2026-12-25T10:09:00.000Z",
+        "rawSummary": "El informe detalla los cantones con presencia de lluvia este 25 y 26 de diciembre.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17150F55564947781F131618524246781215-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-25T22:13:57.574Z",
       "localScore": 0
     }
   ]

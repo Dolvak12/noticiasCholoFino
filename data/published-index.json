@@ -5453,5 +5453,43 @@
     "publishedAt": "2026-12-25T08:01:00.000Z",
     "firstPublishedAt": "2026-12-25T19:55:49.812Z",
     "summary": "La Policía Nacional entregó el balance de seguridad de la Nochebuena de 2026 en Colombia, destacando una reducción del 22% en homicidios frente al año anterior."
+  },
+  {
+    "urlHash": "4e612806469b10c0",
+    "sourceUrl": "https://www.eltelegrafo.com.ec/noticias/nacionales/210/lluvias-afectan-la-conectividad-vial-en-esmeraldas-manabi-y-azuay",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Lluvias afectan la conectividad vial en Esmeraldas, Manabí y Azuay",
+    "publishedAt": "2026-12-25T13:44:00.000Z",
+    "firstPublishedAt": "2026-12-25T22:04:29.783Z",
+    "summary": "Las intensas lluvias registradas durante las últimas horas provocaron deslizamientos de tierra, cierres de carreteras y restricciones a la circulación vehicular en Esmeraldas, Manabí y Azuay.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "0c4c8ff507c6f9cc",
+    "sourceUrl": "https://www.msn.com/es-co/noticias/other/homicidios-en-colombia-disminuyeron-22-durante-nochebuena-seg%C3%BAn-el-balance-de-seguridad-de-la-polic%C3%ADa-nacional/ar-AA2kloki",
+    "slug": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
+    "normalizedTitle": "Homicidios en Colombia disminuyeron 22% durante Nochebuena, según el balance de seguridad de la Policía Nacional",
+    "publishedAt": "2026-12-25T11:56:27.000Z",
+    "firstPublishedAt": "2026-12-25T22:04:39.006Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "cac57d5355fb9e0b",
+    "sourceUrl": "https://www.cronica.com.mx/mundo/2026/12/25/inundaciones-y-deslaves-causa-el-nino-en-ocho-provincias-de-ecuador-durante-navidad/",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Inundaciones y deslaves causa el Niño en ocho provincias de Ecuador durante Navidad",
+    "publishedAt": "2026-12-25T06:55:00.000Z",
+    "firstPublishedAt": "2026-12-25T22:05:39.585Z",
+    "summary": "Furia de la naturaleza — Autoridades de Ecuador reportaron que las intensas lluvias que azotaron ocho provincias del lunes durante la Nochebuena y la mañana de Navidad provocaron inundaciones, ...",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5a0e95e0f7a9e17d",
+    "sourceUrl": "https://www.milenio.com/policia/procesan-a-dos-presuntos-integrantes-los-vallarta-homicidio-ecatepec",
+    "slug": "2026-12-25-vinculan-a-proceso-a-dos-presuntos-integrantes-de-los-vallarta-en-ecatepec",
+    "normalizedTitle": "Vinculan a proceso a dos presuntos integrantes de Los Vallarta en Ecatepec",
+    "publishedAt": "2026-12-25T05:44:00.000Z",
+    "firstPublishedAt": "2026-12-25T22:09:31.724Z",
+    "summary": "Michell 'N' y Julio Armando 'N' enfrentan un proceso judicial por su presunta participación en un homicidio registrado en Ecatepec."
   }
 ]
