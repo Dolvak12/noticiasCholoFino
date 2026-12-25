@@ -1554,11 +1554,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-prefectura-del-azuay-entrega-pasarela-provisional-en-san-vicente-de-camilo-pon-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-prefectura-del-azuay-entrega-pasarela-provisional-en-san-vicente-de-camilo-pon-story.jpg",
     "id": "2026-12-24-prefectura-del-azuay-entrega-pasarela-provisional-en-san-vicente-de-camilo-pon",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-24T15:16:54.172Z",
-    "updatedAt": "2026-12-24T15:48:41.997Z",
-    "lastError": "cooldown-local-27.8m"
+    "updatedAt": "2026-12-25T03:44:22.092Z",
+    "lastError": "expired-over-12h"
   },
   {
     "slug": "2026-12-24-el-nino-deja-89-muertos-y-mas-de-357-000-afectados-en-ecuador",
