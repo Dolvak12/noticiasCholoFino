@@ -1774,9 +1774,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl-story.jpg",
     "id": "2026-12-25-el-fenomeno-de-el-nino-alcanza-su-madurez-en-ecuador-y-el-inocar-preve-su-decl",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-25T12:34:13.074Z",
-    "updatedAt": "2026-12-25T12:34:13.074Z"
+    "updatedAt": "2026-12-25T12:47:27.671Z",
+    "dispatchedAt": "2026-12-25T12:47:55.073Z",
+    "postId": "1355715603337502",
+    "videoUrl": "https://www.facebook.com/reel/1355715603337502/",
+    "commentId": "1355715603337502_1725931612458406"
   }
 ]
