@@ -5318,5 +5318,32 @@
     "publishedAt": "2026-12-24T13:45:00.000Z",
     "firstPublishedAt": "2026-12-24T23:17:29.706Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "f190736e42866049",
+    "sourceUrl": "https://elnuevotiempo.com/emac-ep-limpia-a-cuenca-tras-el-pase-del-nino-viajero/",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "EMAC EP limpia a Cuenca tras el Pase del Niño Viajero",
+    "publishedAt": "2026-12-24T23:35:34.000Z",
+    "firstPublishedAt": "2026-12-25T00:33:14.515Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "5c4e941e54637377",
+    "sourceUrl": "https://www.elonce.com/policiales/ofrecia-un-arma-de-fuego-por-whatsapp-y-fue-detenido-tras-simular-una-compra.htm",
+    "slug": "2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp",
+    "normalizedTitle": "Detenido en Paraná tras intentar vender un arma de fuego por WhatsApp",
+    "publishedAt": "2026-12-24T14:08:00.000Z",
+    "firstPublishedAt": "2026-12-25T00:36:45.090Z",
+    "summary": "Un hombre fue aprehendido por la Policía tras citar a agentes encubiertos en una plaza para concretar la venta ilegal de una pistola y municiones."
+  },
+  {
+    "urlHash": "f6aa0ae5d1f2b78c",
+    "sourceUrl": "https://www.eloriente.com/section/nacionales",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Lluvias aíslan comunidades de Molleturo y afectan vía a la Costa",
+    "publishedAt": "2026-12-24T10:31:00.000Z",
+    "firstPublishedAt": "2026-12-25T00:39:03.323Z",
+    "isUpdate": true
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:20:36.194Z",
+  "updatedAt": "2026-12-25T00:42:11.972Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -158,13 +158,13 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T23:07:09.804Z",
+      "hora": "2026-12-25T00:33:03.017Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-24T23:07:10.079Z",
+      "hora": "2026-12-25T00:33:03.190Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
@@ -173,18 +173,36 @@
   "items": [
     {
       "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Infobae",
+        "sourceId": "municipio-cuenca",
+        "sourceName": "Alcaldía de Cuenca",
+        "sourceType": "official",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¡Felices Fiestas!",
+        "link": "https://www.cuenca.gob.ec/content/felices-fiestas",
+        "publishedAt": "2026-12-24T13:58:01.000Z",
+        "rawSummary": "¡Felices Fiestas! ¡Felices Fiestas! Que la magia de la Navidad ilumine nuestros hogares, fortalezca nuestros corazones y nos inspire a vivir en armonía, solidaridad y esperanza. Que esta época nos recuerde que una sociedad más justa se construye cada día, con empatía, respeto, igualdad y el compromiso de trabajar juntos por el bienestar de todas y todos. Desde la Coordinación de Equidad Social y de Género del GAD de Cuenca, les deseamos una Navidad llena de amor, paz y unión familiar, y un nuevo año con nuevos sueños y oportunidades. #QueCuencaNosUna Marisol Peñaloza Bacuilima - Alcaldesa Subrogante de Cuenca genero Jue, 24/12/2026 - 08:58",
+        "publisherLabel": "Alcaldía de Cuenca",
+        "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
+      },
+      "queuedAt": "2026-12-25T00:39:12.797Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "unsion-tv",
+        "sourceName": "Unsión TV Cuenca",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Vendía anabólicos y hormonas por Facebook y le allanaron la casa: secuestraron mercadería valuada en más de 20.000 dólares",
-        "link": "https://www.infobae.com/sociedad/policiales/2026/12/24/vendia-anabolicos-y-hormonas-por-facebook-y-le-allanaron-la-casa-secuestraron-mercaderia-valuada-en-mas-de-20000-dolares/",
-        "publishedAt": "2026-12-24T10:40:00.000Z",
-        "rawSummary": "El acusado tiene 25 años y fue imputado por comercializar medicamentos sin autorización. Durante el operativo en su vivienda, la Policía de la Ciudad incautó más de 1.500 cajas de productos farmacéuti ...",
-        "publisherLabel": "Infobae"
+        "title": "El pernil de cerdo lidera la demanda en los mercados por las fiestas de diciembre",
+        "link": "https://unsion.tv/noticias/el-pernil-de-cerdo-lidera-la-demanda-en-los-mercados-por-las-fiestas-de-diciembre/",
+        "publishedAt": "2026-12-24T13:35:09.000Z",
+        "rawSummary": "El pernil de cerdo es uno de los productos más buscados en el mercado 9 de Octubre de Cuenca durante las fiestas de diciembre. Su precio, la frescura y la posibilidad de escoger los cortes según el presupuesto familiar influyen en las decisiones de compra. El pavo también forma parte de la oferta, mientras los comerciantes esperan que la demanda se mantenga hasta Año Nuevo. Un equipo de Unsion Televisión recorrió este centro de abasto y recogió las preferencias de compradores.",
+        "publisherLabel": "Unsión TV Cuenca",
+        "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-24T23:17:37.188Z",
+      "queuedAt": "2026-12-25T00:38:57.411Z",
       "localScore": 4
     },
     {
@@ -201,7 +219,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/vRQVQ-_wHR4i3QrZqZWRlm25EZE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIMRO4BCMBHZHFXJQVKV3GEQG4.jpeg"
       },
-      "queuedAt": "2026-12-24T23:17:38.698Z",
+      "queuedAt": "2026-12-25T00:38:23.673Z",
       "localScore": 2
     },
     {
@@ -218,23 +236,23 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/kTQd_mSCdGe_j1vut84tVDa-5Uk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/AVQL3OIR5RHPHDTFMPMVSX5EMQ.jpg"
       },
-      "queuedAt": "2026-12-24T23:20:26.382Z",
+      "queuedAt": "2026-12-25T00:39:11.282Z",
       "localScore": 2
     },
     {
       "item": {
         "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "Elonce.com",
+        "sourceName": "El Tiempo on MSN",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Ofrecía un arma de fuego por WhatsApp y fue detenido tras simular una compra",
-        "link": "https://www.elonce.com/policiales/ofrecia-un-arma-de-fuego-por-whatsapp-y-fue-detenido-tras-simular-una-compra.htm",
-        "publishedAt": "2026-12-24T14:08:00.000Z",
-        "rawSummary": "Un hombre ofrecía un arma de fuego por WhatsApp y fue detenido en Paraná. La Policía simuló una compra y secuestró municiones y un celular.",
-        "publisherLabel": "Elonce.com"
+        "title": "Presidente Abelardo de la Espriella envía saludo de Navidad a la Fuerza Pública y sus familias: 'Eso es vocación de servicio, eso es patriotismo'",
+        "link": "https://www.msn.com/es-co/noticias/other/presidente-abelardo-de-la-espriella-env%C3%ADa-saludo-de-navidad-a-la-fuerza-p%C3%BAblica-y-sus-familias-eso-es-vocaci%C3%B3n-de-servicio-eso-es-patriotismo/ar-AA2khGRT",
+        "publishedAt": "2026-12-24T14:49:18.000Z",
+        "rawSummary": "El gobernante pidió por el regreso a salvo de los agentes y recordó la difícil entrega que asumen sus seres queridos en estas fechas.",
+        "publisherLabel": "El Tiempo on MSN"
       },
-      "queuedAt": "2026-12-24T23:17:43.487Z",
+      "queuedAt": "2026-12-25T00:39:12.591Z",
       "localScore": 2
     },
     {
@@ -250,7 +268,7 @@
         "rawSummary": "Con el instrumento evitaría que le fuera cumplimentada una orden de aprehensión durante el tiempo que dure el proceso.",
         "publisherLabel": "Milenio on MSN"
       },
-      "queuedAt": "2026-12-24T23:17:43.979Z",
+      "queuedAt": "2026-12-25T00:36:47.612Z",
       "localScore": 2
     },
     {
@@ -266,7 +284,7 @@
         "rawSummary": "El caso de Angie Paola Baquero Rojas, la joven que murió durante las protestas del 9 de septiembre de 2020 cerca del CAI de Suba Aures, en el noroccidente de Bogotá, dio un nuevo giro tras una nueva d ...",
         "publisherLabel": "Semana on MSN"
       },
-      "queuedAt": "2026-12-24T23:17:44.497Z",
+      "queuedAt": "2026-12-25T00:36:48.176Z",
       "localScore": 2
     },
     {
@@ -282,7 +300,7 @@
         "rawSummary": "Katherine “Katie” Timmerman, de 26 años, viajaba desde Washington hacia Utah cuando un agente de Burns se acercó a ella en el estacionamiento de una tienda. Se desconoce qué motivó ese contacto ni las ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-24T23:17:45.978Z",
+      "queuedAt": "2026-12-25T00:38:19.295Z",
       "localScore": 2
     },
     {
@@ -298,23 +316,7 @@
         "rawSummary": "La Selección de Ecuador figura entre los posibles rivales de Polonia para un amistoso en la fecha FIFA de junio de 2027.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T23:20:10.786Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "De los décimos a las pensiones militares, las leyes que aprobó la Asamblea Nacional esta semana",
-        "link": "https://www.elcomercio.com/actualidad/politica/decimos-pensiones-militares-leyes-aprobo-asamblea-nacional-esta-semana/",
-        "publishedAt": "2026-12-24T21:48:59.000Z",
-        "rawSummary": "La Asamblea Nacional aprobó ocho iniciativas con cambios en los décimos, la tenencia de los hijos y la jubilación de policías y militares.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-24T23:17:28.103Z",
+      "queuedAt": "2026-12-25T00:38:11.612Z",
       "localScore": 0
     },
     {
@@ -330,7 +332,7 @@
         "rawSummary": "Revise cómo se repartirá la alimentación escolar en Costa y Galápagos durante los días sin clases al finalizar el año escolar.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-24T23:20:36.189Z",
+      "queuedAt": "2026-12-25T00:39:09.492Z",
       "localScore": 0
     }
   ]

@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire/",
-    "mode": "photo",
-    "title": "Programa radial 'Descubriendo Cuenca' celebra 27 años de trayectoria al aire",
-    "caption": "📻 El programa radial Descubriendo Cuenca celebra 27 años de transmisión continua al servicio de la audiencia local con invitados especiales, música y poesía en vivo. 🎤🎶 Los festejos incluyen la participación de figuras destacadas del arte y la locución regional. ¿Cuál es tu programa radial favorito en Cuenca?",
-    "tags": [
-      "cuenca",
-      "cultura",
-      "radio",
-      "ecuador"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-fb.jpg",
-    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-story.jpg",
-    "storyImageUrl": "https://cholofino.com/images/news/2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire-story.jpg",
-    "id": "2026-12-20-programa-radial-descubriendo-cuenca-celebra-27-anos-de-trayectoria-al-aire",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-20T23:25:58.194Z",
-    "updatedAt": "2026-12-21T11:19:57.855Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-afina-los-preparativos-para-el-tradicional-pase-del-nino-viajero-este-2/",
     "mode": "photo",
@@ -1777,5 +1750,31 @@
     "postId": "1847260303219771",
     "videoUrl": "https://www.facebook.com/reel/1847260303219771/",
     "commentId": "1847260303219771_2011970543111735"
+  },
+  {
+    "slug": "2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp/",
+    "sourceUrl": "https://www.elonce.com/policiales/ofrecia-un-arma-de-fuego-por-whatsapp-y-fue-detenido-tras-simular-una-compra.htm",
+    "mode": "photo",
+    "title": "Detenido en Paraná tras intentar vender un arma de fuego por WhatsApp",
+    "caption": "🚨 Detenido en Paraná tras intentar vender un arma de fuego por WhatsApp. La Policía simuló una compra en el barrio Lomas del Mirador y capturó al sospechoso con una pistola y municiones. 🚔 El hombre quedó a disposición de la Justicia por tenencia ilegal. ⚖️ ¿Sabías que la venta de armas en redes sociales es un delito?",
+    "tags": [
+      "parana",
+      "seguridad",
+      "policia nacional"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Elonce.com",
+    "priorityScore": 10,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp-story.jpg",
+    "id": "2026-12-24-detenido-en-parana-tras-intentar-vender-un-arma-de-fuego-por-whatsapp",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-25T00:36:45.280Z",
+    "updatedAt": "2026-12-25T00:36:45.280Z"
   }
 ]
