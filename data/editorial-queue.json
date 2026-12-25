@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:42:11.972Z",
+  "updatedAt": "2026-12-25T01:26:00.481Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -158,13 +158,13 @@
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-25T00:33:03.017Z",
+      "hora": "2026-12-25T01:21:46.790Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
     },
     {
-      "hora": "2026-12-25T00:33:03.190Z",
+      "hora": "2026-12-25T01:21:46.980Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "en cola o ya publicada"
@@ -173,20 +173,19 @@
   "items": [
     {
       "item": {
-        "sourceId": "municipio-cuenca",
-        "sourceName": "Alcaldía de Cuenca",
-        "sourceType": "official",
-        "defaultCategory": "actualidad",
+        "sourceId": "telerama-yt",
+        "sourceName": "Telerama Digital (YouTube)",
+        "sourceType": "verified-media",
+        "defaultCategory": "negocios",
         "defaultZone": "Cuenca",
-        "title": "¡Felices Fiestas!",
-        "link": "https://www.cuenca.gob.ec/content/felices-fiestas",
-        "publishedAt": "2026-12-24T13:58:01.000Z",
-        "rawSummary": "¡Felices Fiestas! ¡Felices Fiestas! Que la magia de la Navidad ilumine nuestros hogares, fortalezca nuestros corazones y nos inspire a vivir en armonía, solidaridad y esperanza. Que esta época nos recuerde que una sociedad más justa se construye cada día, con empatía, respeto, igualdad y el compromiso de trabajar juntos por el bienestar de todas y todos. Desde la Coordinación de Equidad Social y de Género del GAD de Cuenca, les deseamos una Navidad llena de amor, paz y unión familiar, y un nuevo año con nuevos sueños y oportunidades. #QueCuencaNosUna Marisol Peñaloza Bacuilima - Alcaldesa Subrogante de Cuenca genero Jue, 24/12/2026 - 08:58",
-        "publisherLabel": "Alcaldía de Cuenca",
-        "imageUrl": "https://static.xx.fbcdn.net/images/emoji.php/v9/tf4/1/16/2728.png"
+        "title": "Productores de Cumbe lanzan marca de lácteos Nuna Warmi",
+        "link": "https://www.youtube.com/watch?v=K2THVH3bOYk&t=0s",
+        "publishedAt": "2026-12-25T01:15:14+00:00",
+        "rawSummary": "La Asociación de Productores Agropecuarios de la parroquia Cumbe inauguró una planta piloto para procesar derivados lácteos. El proyecto, apoyado por la empresa pública municipal, busca comercializar mantequilla, yogur y queso crema bajo la marca Nuna Warmi. La inversión supera los 19,000 dólares e incluye maquinaria y capacitación técnica para fortalecer la economía de las mujeres rurales. Lugares: Cumbe, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Bien, amigos, continuamos con más de nuestro programa. [00:03] Y es que quiero comentarles que una comunidad de Cuenca transforma la producción de leche en una marca comercial. [00:09] Veamos de qué marca estamos hablando. [00:13] En la parroquia Cumbe, perteneciente al cantón Cuenca, una iniciativa productiva busca demostrar que el desarrollo empresarial también puede comenzar desde las comunidades rurales. [00:24] En diciembre se inauguró una planta piloto de procesamiento de derivados lácteos, impulsada por la Asociación de Productores Agropecuarios de Cumbe con el apoyo de la empresa pública municipal de desarrollo económico. [00:38] De este proyecto nace Nuna Warmi, una marca que busca comercializar productos como mantequilla, yogur natural, yogur griego y queso crema. [00:47] La inversión acumulada supera los 19,000 dólares e incluye maquinaria, capacitación y asistencia técnica para mejorar los procesos productivos. [00:57] Desde una perspectiva empresarial, esta iniciativa representa un ejemplo de cómo generar valor agregado a una materia prima. [01:05] En lugar de comercializar únicamente leche, los productores tendrán la posibilidad de transformarla en alimentos elaborados, desarrollar una identidad comercial y acceder a nuevos canales de distribución. [01:17] El proyecto también busca fortalecer la participación económica de las mujeres rurales. [01:22] Una vez obtenidas las correspondientes notificaciones sanitarias, sus productos podrán comercializarse en ferias agroecológicas y otros establecimientos. [01:32] El éxito de este tipo de negocios dependerá de factores como la calidad, la presentación, la capacidad de producción y la construcción de una marca reconocida por los consumidores. [01:43] Esta experiencia demuestra que el crecimiento empresarial no siempre requiere inversiones millonarias, también puede surgir de la organización comunitaria, el conocimiento técnico y la capacidad de transformar los recursos locales.",
+        "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-25T00:39:12.797Z",
-      "localScore": 4
+      "queuedAt": "2026-12-25T01:22:02.708Z",
+      "localScore": 6
     },
     {
       "item": {
@@ -202,7 +201,7 @@
         "publisherLabel": "Unsión TV Cuenca",
         "imageUrl": "https://i.ytimg.com/vi/b-QLNXK2Z7E/sddefault.jpg"
       },
-      "queuedAt": "2026-12-25T00:38:57.411Z",
+      "queuedAt": "2026-12-25T01:25:46.686Z",
       "localScore": 4
     },
     {
@@ -219,7 +218,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/vRQVQ-_wHR4i3QrZqZWRlm25EZE=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/PIMRO4BCMBHZHFXJQVKV3GEQG4.jpeg"
       },
-      "queuedAt": "2026-12-25T00:38:23.673Z",
+      "queuedAt": "2026-12-25T01:25:04.696Z",
       "localScore": 2
     },
     {
@@ -236,23 +235,39 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/kTQd_mSCdGe_j1vut84tVDa-5Uk=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/AVQL3OIR5RHPHDTFMPMVSX5EMQ.jpg"
       },
-      "queuedAt": "2026-12-25T00:39:11.282Z",
+      "queuedAt": "2026-12-25T01:25:59.282Z",
       "localScore": 2
     },
     {
       "item": {
         "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "El Tiempo on MSN",
+        "sourceName": "Telediario México on MSN",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Presidente Abelardo de la Espriella envía saludo de Navidad a la Fuerza Pública y sus familias: 'Eso es vocación de servicio, eso es patriotismo'",
-        "link": "https://www.msn.com/es-co/noticias/other/presidente-abelardo-de-la-espriella-env%C3%ADa-saludo-de-navidad-a-la-fuerza-p%C3%BAblica-y-sus-familias-eso-es-vocaci%C3%B3n-de-servicio-eso-es-patriotismo/ar-AA2khGRT",
-        "publishedAt": "2026-12-24T14:49:18.000Z",
-        "rawSummary": "El gobernante pidió por el regreso a salvo de los agentes y recordó la difícil entrega que asumen sus seres queridos en estas fechas.",
-        "publisherLabel": "El Tiempo on MSN"
+        "title": "Detienen en Durango a presunto ladrón de motocicleta con amplio historial delictivo",
+        "link": "https://www.msn.com/es-mx/noticias/other/detienen-en-durango-a-presunto-ladr%C3%B3n-con-amplio-historial-delictivo/ar-AA2kiHSj",
+        "publishedAt": "2026-12-24T16:29:00.000Z",
+        "rawSummary": "El sujeto de 32 años fue interceptado en sentido contrario en el sector centro a bordo de una motocicleta Italika reportada como robada; cuenta con antecedentes penales desde 2012.",
+        "publisherLabel": "Telediario México on MSN"
       },
-      "queuedAt": "2026-12-25T00:39:12.591Z",
+      "queuedAt": "2026-12-25T01:23:00.291Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "El Espectador on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Destruyen campamentos de minería ilegal de las disidencias de Mordisco en Cauca y Valle",
+        "link": "https://www.msn.com/es-co/noticias/other/destruyen-campamentos-de-miner%C3%ADa-ilegal-de-las-disidencias-de-mordisco-en-cauca-y-valle/ar-AA2khT5E",
+        "publishedAt": "2026-12-24T15:01:04.000Z",
+        "rawSummary": "Mensualmente la estructura Jaime Martínez extraía 4.680 gramos de oro.",
+        "publisherLabel": "El Espectador on MSN"
+      },
+      "queuedAt": "2026-12-25T01:26:00.478Z",
       "localScore": 2
     },
     {
@@ -268,7 +283,7 @@
         "rawSummary": "Con el instrumento evitaría que le fuera cumplimentada una orden de aprehensión durante el tiempo que dure el proceso.",
         "publisherLabel": "Milenio on MSN"
       },
-      "queuedAt": "2026-12-25T00:36:47.612Z",
+      "queuedAt": "2026-12-25T01:23:00.695Z",
       "localScore": 2
     },
     {
@@ -284,7 +299,7 @@
         "rawSummary": "El caso de Angie Paola Baquero Rojas, la joven que murió durante las protestas del 9 de septiembre de 2020 cerca del CAI de Suba Aures, en el noroccidente de Bogotá, dio un nuevo giro tras una nueva d ...",
         "publisherLabel": "Semana on MSN"
       },
-      "queuedAt": "2026-12-25T00:36:48.176Z",
+      "queuedAt": "2026-12-25T01:24:57.102Z",
       "localScore": 2
     },
     {
@@ -300,7 +315,7 @@
         "rawSummary": "Katherine “Katie” Timmerman, de 26 años, viajaba desde Washington hacia Utah cuando un agente de Burns se acercó a ella en el estacionamiento de una tienda. Se desconoce qué motivó ese contacto ni las ...",
         "publisherLabel": "Infobae"
       },
-      "queuedAt": "2026-12-25T00:38:19.295Z",
+      "queuedAt": "2026-12-25T01:24:59.504Z",
       "localScore": 2
     },
     {
@@ -316,7 +331,7 @@
         "rawSummary": "La Selección de Ecuador figura entre los posibles rivales de Polonia para un amistoso en la fecha FIFA de junio de 2027.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-25T00:38:11.612Z",
+      "queuedAt": "2026-12-25T01:25:12.936Z",
       "localScore": 0
     },
     {
@@ -332,7 +347,7 @@
         "rawSummary": "Revise cómo se repartirá la alimentación escolar en Costa y Galápagos durante los días sin clases al finalizar el año escolar.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-25T00:39:09.492Z",
+      "queuedAt": "2026-12-25T01:25:58.672Z",
       "localScore": 0
     }
   ]
