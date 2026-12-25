@@ -5390,5 +5390,32 @@
     "publishedAt": "2026-12-25T01:15:14+00:00",
     "firstPublishedAt": "2026-12-25T15:03:05.423Z",
     "summary": "La Asociación de Productores Agropecuarios de Cumbe inauguró una planta piloto de lácteos y lanzó la marca Nuna Warmi."
+  },
+  {
+    "urlHash": "09cd43e43159e2a9",
+    "sourceUrl": "https://www.facebook.com/cronicacuenca/posts/pfbid02RiqczDKPP18rYoJGqk514FM4q8mL7oiagwTK5DXYAVFDTBUiD7UoqmTpnffKn5Ewl",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "Ternura pura en el Pase del Niño Viajero en Cuenca: una niña se durmió y su perrito, bien despierto, se robó todas las miradas.",
+    "publishedAt": "2026-12-25T16:48:07.000Z",
+    "firstPublishedAt": "2026-12-25T17:19:16.114Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "375f93a956ada2ba",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/25/conductor-transporte-mixto-sancionado-alcohol-cuenca/",
+    "slug": "2026-12-25-conductor-de-transporte-mixto-fue-detenido-ebrio-en-la-avenida-de-las-americas",
+    "normalizedTitle": "Conductor de transporte mixto fue detenido ebrio en la avenida De las Américas en Cuenca",
+    "publishedAt": "2026-12-25T16:39:47.000Z",
+    "firstPublishedAt": "2026-12-25T17:28:10.690Z",
+    "summary": "Un chofer de transporte comercial fue sancionado en Cuenca tras registrar 0,42 g/L de alcohol en sangre, cuadruplicando el límite permitido para su categoría."
+  },
+  {
+    "urlHash": "5a3315e5eb8b68c2",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/25/cerrada-via-cuenca-molleturo-3/",
+    "slug": "2026-12-19-via-e582-cuenca-molleturo-cerrada-en-km-95-por-deslizamiento",
+    "normalizedTitle": "Sigue cerrada la vía Cuenca – Molleturo – El Empalme",
+    "publishedAt": "2026-12-25T16:23:46.000Z",
+    "firstPublishedAt": "2026-12-25T17:28:11.762Z",
+    "isUpdate": true
   }
 ]

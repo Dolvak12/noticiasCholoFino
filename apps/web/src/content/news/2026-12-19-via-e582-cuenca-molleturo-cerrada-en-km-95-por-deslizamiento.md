@@ -7,7 +7,7 @@ category: actualidad
 zone: Cuenca
 badge: Vialidad
 publishedAt: 2026-12-19T00:27:11.000Z
-updatedAt: 2026-12-24T17:27:42.548Z
+updatedAt: 2026-12-25T17:28:11.753Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/via-cuenca-molleturo-el-empalme-permanece-cerrada-por-deslizamiento/
@@ -80,3 +80,7 @@ El ECU 9-1-1 confirmó que el cierre de la vía este jueves 24 de diciembre de 2
 ## Actualización · 12:27
 
 El Ministerio de Infraestructura y Tecnología (MIT) confirmó la habilitación de la vía la tarde de este jueves 24 de diciembre de 2026, con un paso controlado a la altura del kilómetro 105. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/ultimas-noticias/2026/12/24/habilitada-via-cuenca-molleturo-elempalme/))
+
+## Actualización · 12:28
+
+La vía continúa cerrada la mañana del viernes 25 de diciembre de 2026, funcionando como la principal conexión entre Cuenca y Guayaquil, según el informe del ECU 9-1-1. (Fuente: [Diario El Mercurio · Cuenca](https://elmercurio.com.ec/ultimas-noticias/2026/12/25/cerrada-via-cuenca-molleturo-3/))
