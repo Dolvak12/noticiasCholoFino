@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T07:26:22.092Z",
+  "updatedAt": "2026-12-25T11:14:04.656Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -184,8 +184,91 @@
         "rawSummary": "La Asociación de Productores Agropecuarios de la parroquia Cumbe inauguró una planta piloto para procesar derivados lácteos. El proyecto, apoyado por la empresa pública municipal, busca comercializar mantequilla, yogur y queso crema bajo la marca Nuna Warmi. La inversión supera los 19,000 dólares e incluye maquinaria y capacitación técnica para fortalecer la economía de las mujeres rurales. Lugares: Cumbe, Cuenca. Lo dicho en el video (transcripción automática; verificar nombres y cifras con otras fuentes antes de afirmar): [00:00] Bien, amigos, continuamos con más de nuestro programa. [00:03] Y es que quiero comentarles que una comunidad de Cuenca transforma la producción de leche en una marca comercial. [00:09] Veamos de qué marca estamos hablando. [00:13] En la parroquia Cumbe, perteneciente al cantón Cuenca, una iniciativa productiva busca demostrar que el desarrollo empresarial también puede comenzar desde las comunidades rurales. [00:24] En diciembre se inauguró una planta piloto de procesamiento de derivados lácteos, impulsada por la Asociación de Productores Agropecuarios de Cumbe con el apoyo de la empresa pública municipal de desarrollo económico. [00:38] De este proyecto nace Nuna Warmi, una marca que busca comercializar productos como mantequilla, yogur natural, yogur griego y queso crema. [00:47] La inversión acumulada supera los 19,000 dólares e incluye maquinaria, capacitación y asistencia técnica para mejorar los procesos productivos. [00:57] Desde una perspectiva empresarial, esta iniciativa representa un ejemplo de cómo generar valor agregado a una materia prima. [01:05] En lugar de comercializar únicamente leche, los productores tendrán la posibilidad de transformarla en alimentos elaborados, desarrollar una identidad comercial y acceder a nuevos canales de distribución. [01:17] El proyecto también busca fortalecer la participación económica de las mujeres rurales. [01:22] Una vez obtenidas las correspondientes notificaciones sanitarias, sus productos podrán comercializarse en ferias agroecológicas y otros establecimientos. [01:32] El éxito de este tipo de negocios dependerá de factores como la calidad, la presentación, la capacidad de producción y la construcción de una marca reconocida por los consumidores. [01:43] Esta experiencia demuestra que el crecimiento empresarial no siempre requiere inversiones millonarias, también puede surgir de la organización comunitaria, el conocimiento técnico y la capacidad de transformar los recursos locales.",
         "publisherLabel": "Telerama Digital (YouTube)"
       },
-      "queuedAt": "2026-12-25T07:20:54.281Z",
+      "queuedAt": "2026-12-25T10:56:56.685Z",
       "localScore": 6
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Un río de fe acompañó al Niño Viajero",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/25/rio-acompana-nino-viajero/",
+        "publishedAt": "2026-12-25T10:00:00.000Z",
+        "rawSummary": "Desde el sector de Yanaturo, Anita Barbecho llegó temprano ayer a los exteriores de la Catedral de Cuenca. En sus manos llevaba una bolsa llena de pétalos de rosas y otras flores. Con ellos formó un camino de honor para el paso de la imagen del Niño Viajero por las calles del Centro Histórico, durante... La entrada Un río de fe acompañó al Niño Viajero se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-24-at-11.35.11-AM-1-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-25T10:55:34.213Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-dinased",
+        "sourceName": "diario-red.com",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El derrame tóxico de Anglo American en Chile desnuda el programa extractivo de José Antonio Kast",
+        "link": "https://www.diario-red.com/america-latina/chile/derrame-toxico-anglo-american-chile-desnuda-programa-extractivo-jose-antonio-kast/20261224025645082573.html",
+        "publishedAt": "2026-12-25T02:00:00.000Z",
+        "rawSummary": "La minera británica arrojó 241 millones de litros de desechos ácidos sobre la cuenca hídrica que abastece a Santiago tras ahorrar en infraestructura básica ...",
+        "publisherLabel": "diario-red.com"
+      },
+      "queuedAt": "2026-12-25T10:56:55.086Z",
+      "localScore": 4
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "¿Por qué se llaman villancicos y cómo llegaron a la Navidad ecuatoriana?",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/25/por-que-se-llaman-villancicos-musica-navidad/",
+        "publishedAt": "2026-12-25T10:00:00.000Z",
+        "rawSummary": "Los villancicos que acompañan las celebraciones navideñas reúnen siglos de intercambio musical entre las tradiciones europeas y los pueblos andinos. En sus melodías conviven ritmos como la tonada, el sanjuanito, el albazo y el pasacalle, además de composiciones en castellano y kichwa. En Ecuador, estas canciones adquirieron características propias y pasaron a formar parte de... La entrada ¿Por qué se llaman villancicos y cómo llegaron a la Navidad ecuatoriana? se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/jorge-koko-aguirre-musico-cuenca-1024x682.jpeg"
+      },
+      "queuedAt": "2026-12-25T10:55:42.586Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-mercurio-cuenca-local",
+        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Los sabores de la Navidad se reinventan",
+        "link": "https://elmercurio.com.ec/cuenca/2026/12/25/los-sabores-de-la-navidad-se-reinventan/",
+        "publishedAt": "2026-12-25T10:00:00.000Z",
+        "rawSummary": "Los buñuelos, el rompope y los turrones son algunas de las golosinas que se comparten en Navidad. Ahora, cada uno se presenta, pero con innovaciones. María Eliza Palacio recuerda como la dulzura del rompope que su abuela elaboraba marcó su vida para siempre. Ahora ella es experta de la gastronomía e innovó el tradicional postre... La entrada Los sabores de la Navidad se reinventan se publicó primero en Diario El Mercurio .",
+        "publisherLabel": "Diario El Mercurio · Cuenca",
+        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-3a-3coles-1024x682.jpg"
+      },
+      "queuedAt": "2026-12-25T10:55:43.181Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "BBC",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "El abusador detenido después de que la víctima hiciera señales a un extraño mientras hacía compras",
+        "link": "https://www.bbc.com/mundo/articles/cmz99xdq2dewo",
+        "publishedAt": "2026-12-25T02:11:00.000Z",
+        "rawSummary": "Kristiyan Georgiev, un hombre controlador y abusivo, fue encarcelado después de que su víctima alertara en secreto a una desconocida sobre su situación durante un día de compras.",
+        "publisherLabel": "BBC"
+      },
+      "queuedAt": "2026-12-25T10:55:49.076Z",
+      "localScore": 2
     }
   ]
 }
