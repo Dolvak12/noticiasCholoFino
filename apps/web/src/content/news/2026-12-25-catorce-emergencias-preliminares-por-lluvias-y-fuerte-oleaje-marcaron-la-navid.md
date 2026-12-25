@@ -37,6 +37,8 @@ mapLat: 0.7343619
 mapLon: -79.3858867
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122116683729564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid.mp3
 tags:
   - ecuador
