@@ -46,7 +46,8 @@ test('editorialLiteRenderer preserves unit suffix on BigNumber and caps bitrate 
   assert.ok(rendererSrc.includes("'3200k'"));
   assert.ok(rendererSrc.includes("'-bufsize'"));
   assert.ok(rendererSrc.includes("'6400k'"));
-  assert.ok(rendererSrc.includes("'26'"));
+  // crf 28 sin adelanto de cuadros da la misma calidad medida que crf 26 con adelanto, y usa 85 MB menos.
+  assert.ok(rendererSrc.includes("'-crf', '28', '-rc-lookahead', '0'"));
 });
 
 test('tryCloudflareFlux caps prompt length safely below Cloudflare 2048 limit', () => {

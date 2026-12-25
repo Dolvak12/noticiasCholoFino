@@ -171,7 +171,8 @@ export function crujido(segundos: number, azar: () => number = dado(7)): Float32
 /** Ruidos de un dibujo: cuándo suenan dentro de su plano y con qué fuerza. Los segundos son los mismos del dibujo. */
 function ruidosDelPlano(p: PlanoDibujado, azar: () => number): Array<readonly [Float32Array, number, number]> {
   const entre = (t: number, a: number, b: number, borde: number) => Math.max(0, Math.min(1, (t - a) / borde, (b - t) / borde));
-  switch (p.escena) {
+  // Las escenas armadas suenan según el gesto, no según quién lo hace.
+  switch (p.escena.split(':').filter((_, i) => i % 2 === 0).slice(0, 2).join(':') || p.escena) {
     case 'papel':
       return [
         [crujido(0.85, azar), RUIDO_DEL_PAPEL.abre, 0.5],
@@ -202,6 +203,26 @@ function ruidosDelPlano(p: PlanoDibujado, azar: () => number): Array<readonly [F
     }
     case 'navidad':
       return [0.1, 0.35, 0.6].map((en) => [juntar([[campana(3136, 0.25), 0, 0.5], [campana(3951, 0.2), 0.01, 0.4]]), en, 0.08] as const);
+    case 'ebrio':
+      // La botella choca con algo y el líquido se mueve.
+      return [
+        ...[0.35, 1.5, 3.2].filter((en) => en < p.durationSec - 0.4).map((en, i) => [juntar([[campana(1870 + i * 90, 0.16), 0, 0.7], [campana(2790 + i * 60, 0.1), 0.012, 0.4]]), en, 0.11] as const),
+        [ruido(0.5, 300, 1500, azar, (t) => entre(t, 0, 0.5, 0.08) * Math.abs(Math.sin(t * 26))), Math.min(2.7, p.durationSec * 0.6), 0.32],
+      ];
+    case 'premio':
+    case 'gente:celebra': {
+      // Aplausos.
+      const dura = Math.min(p.durationSec - 0.3, 2.6);
+      return Array.from({ length: Math.floor(dura * 26) }, (_, i) => [ruido(0.03, 900, 5200, azar, (t) => Math.exp(-130 * t)), 0.25 + (i / 26) + azar() * 0.03, 0.1 + azar() * 0.16] as const);
+    }
+    case 'barrido': {
+      const dura = Math.max(1, p.durationSec - 0.4);
+      return [[ruido(dura, 1400, 7000, azar, (t) => entre(t, 0, dura, 0.1) * Math.max(0, Math.sin(t * 5.4)) ** 1.4), 0.1, 0.34]];
+    }
+    case 'cuadrilla':
+      return [0.8, 1.38, 1.97, 2.56, 3.15].filter((en) => en < p.durationSec - 0.2).map((en) => [juntar([[ruido(0.07, 250, 2200, azar, (t) => Math.exp(-60 * t)), 0, 1], [campana(1240, 0.12), 0, 0.12]]), en, 0.4] as const);
+    case 'llamada-falsa':
+      return [0.1, 0.62].map((en) => [juntar([0, 0.05, 0.1, 0.15, 0.2, 0.25].map((d) => [campana(d % 0.1 < 0.01 ? 1480 : 1760, 0.06), d, 0.5] as const)), en, 0.12] as const);
     default:
       // Trazo de lápiz: el dibujo nuevo "se dibuja".
       return [[ruido(0.34, 1500, 7000, azar, (t) => Math.sin((Math.PI * t) / 0.34) * (0.55 + 0.45 * Math.sin(2 * Math.PI * 17 * t))), 0.02, 0.26]];

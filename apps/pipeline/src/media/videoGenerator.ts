@@ -1,4 +1,5 @@
 import { devolverTildes } from '../editorial/tildes.js';
+import { esCasoReservado, esNotaDolorosa } from '../editorial/sensibles.js';
 import { elegirFotoDelLugar } from './fotoDelLugar.js';
 import type { FotoEnPapel } from './papelArrugado.js';
 import { ajustarSonoridad, mezclarSonido, unirVoces } from './sonido.js';
@@ -154,6 +155,8 @@ export function ensureMusicBedForTone(repoRoot: string, tone: MusicTone): string
 
 export const CHOLOFINO_OUTRO_TEXT =
   'Para más noticias, visita nuestra página web cholofino.com.';
+
+export { esNotaDolorosa };
 
 /** Invitación útil: qué hacer si te pasa lo mismo. Va en su propia pantalla, aparte del cierre, que sigue siendo cholofino.com. */
 export const INVITACION_DENUNCIAS = '¿Pasa algo así en tu barrio? Repórtalo en cholofino.com/denuncias.';
@@ -365,20 +368,6 @@ export function invitaADenunciar(texto: string, zona: string): boolean {
     /^cuenca$/i.test(zona.trim()) &&
     !esNotaDolorosa(texto) &&
     /\b(robos?|roba\w*|asalt\w*|grafit\w*|vandal\w*|baches?|luminarias?|alumbrado|basura|escombros|fugas? de agua|cortes? de (agua|luz)|apagon\w*|via cerrada|vias? en mal estado|semaforo\w*|choque\w*|inunda\w*|deslizamiento\w*|inseguridad)\b/i.test(t)
-  );
-}
-
-/** Muertes, violencia sexual y casos de menores: el reel cierra solo con la marca. */
-export function esNotaDolorosa(texto: string): boolean {
-  return /\b(muert\w*|muere\w*|murio|murieron|fallec\w*|asesin\w*|homicid\w*|femicid\w*|sicari\w*|cadaver\w*|sin vida|suicid\w*|violacion|violad[oa]\w*|abus\w* sexual\w*|velorio|sepelio|desaparecid\w*)\b/i.test(
-    texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-  );
-}
-
-/** Casos en que señalar el lugar puede identificar a la víctima: no se muestra el mapa. */
-function esCasoReservado(texto: string): boolean {
-  return /\b(violaci\w*|violad[oa]\w*|abus\w* sexual\w*|femicid\w*|suicid\w*|violencia (intrafamiliar|de genero)|menor(es)? de edad|adolescente\w*|nin[oa]s?|bebes?)\b/i.test(
-    texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   );
 }
 
