@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T17:43:13.322Z",
+  "updatedAt": "2026-12-25T20:03:04.090Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -173,23 +173,6 @@
   "items": [
     {
       "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "OFICIAL: Richarlison es nuevo jugador de Trabzonspor",
-        "link": "https://studiofutbol.com.ec/2026/12/25/oficial-richarlison-es-nuevo-jugador-de-trabzonspor/?utm_source=rss&utm_medium=rss&utm_campaign=oficial-richarlison-es-nuevo-jugador-de-trabzonspor",
-        "publishedAt": "2026-12-25T16:00:35.000Z",
-        "rawSummary": "Trabzonspor anunció oficialmente que llegó a un acuerdo con Tottenham para concretar el fichaje del delantero brasileño Richarlison. El atacante de 29 años iniciará una nueva etapa en su carrera en el fútbol turco, luego de no contar con la continuidad deseada en el conjunto inglés, que dio luz verde a su salida. El futbolista […] La entrada OFICIAL: Richarlison es nuevo jugador de Trabzonspor se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador",
-        "imageUrl": "https://s.w.org/images/core/emoji/17.0.2/72x72/2764.png"
-      },
-      "queuedAt": "2026-12-25T17:28:57.183Z",
-      "localScore": 2
-    },
-    {
-      "item": {
         "sourceId": "el-mercurio-cuenca-local",
         "sourceName": "Diario El Mercurio · Cuenca",
         "sourceType": "verified-media",
@@ -202,7 +185,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/jorge-koko-aguirre-musico-cuenca-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-25T17:41:35.322Z",
+      "queuedAt": "2026-12-25T20:02:32.287Z",
       "localScore": 2
     },
     {
@@ -219,7 +202,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-3a-3coles-1024x682.jpg"
       },
-      "queuedAt": "2026-12-25T17:41:36.389Z",
+      "queuedAt": "2026-12-25T20:02:32.882Z",
       "localScore": 2
     },
     {
@@ -235,7 +218,40 @@
         "rawSummary": "En localidades de siete provincias, en cinco de la Costa y en dos de la Sierra, se esperan tormenta y lluvias fuertes durante la mañana y tarde de este viernes 25 de diciembre, según el pronóstico del ...",
         "publisherLabel": "El Universo"
       },
-      "queuedAt": "2026-12-25T17:38:51.974Z",
+      "queuedAt": "2026-12-25T20:02:34.272Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "«Nosotros somos la pareja desaparecida»: Marjorie y el día en que el río Manta entró a su local en el Nuevo Tarqui",
+        "link": "https://www.eldiario.ec/manta/nosotros-somos-la-pareja-desaparecida-marjorie-y-el-dia-en-que-el-rio-manta-entro-a-su-local-en-el-nuevo-tarqui-25122026/",
+        "publishedAt": "2026-12-25T07:46:00.000Z",
+        "rawSummary": "La comerciante y su esposo, a quienes buscaban en redes el viernes 18 de diciembre, estaban en su local de Nuevo Tarqui, rodeados por la creciente del río Manta.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17140F55554947751F141B18524246771716-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-25T19:58:03.359Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Montevideo Portal",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "De La Barra y Goncalvez: quién era y qué se sabe del asesinado a balazos en Punta del Este",
+        "link": "https://www.montevideo.com.uy/Noticias/De-La-Barra-y-Goncalvez-quien-era-y-que-se-sabe-del-asesinado-a-balazos-en-Punta-del-Este-uc986764",
+        "publishedAt": "2026-12-25T06:31:00.000Z",
+        "rawSummary": "El hecho se dio este viernes en la mañana. Además del fallecido, dos jóvenes más fueron heridos por la balacera.",
+        "publisherLabel": "Montevideo Portal"
+      },
+      "queuedAt": "2026-12-25T19:58:04.696Z",
       "localScore": 2
     },
     {
@@ -251,23 +267,7 @@
         "rawSummary": "Una pareja de 21 años enfrenta cargos criminales por presuntamente apropiarse de tablillas de vehículos en distintos sectores de San Juan durante el mes de diciembre, informó la Policía de Puerto Rico ...",
         "publisherLabel": "Primera Hora"
       },
-      "queuedAt": "2026-12-25T17:41:38.139Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
-        "sourceName": "BBC",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "La verdadera historia de Nicolas Flamel y la piedra filosofal, una de las mayores leyendas de la química",
-        "link": "https://www.bbc.com/mundo/articles/c39wzq97grnjo",
-        "publishedAt": "2026-12-25T04:31:00.000Z",
-        "rawSummary": "El mito de Nicolás y Pernelle Flamel, parisinos medievales que supuestamente fabricaron oro con una «piedra filosofal», desató una obsesión que duró siglos.",
-        "publisherLabel": "BBC"
-      },
-      "queuedAt": "2026-12-25T17:38:56.077Z",
+      "queuedAt": "2026-12-25T20:02:41.894Z",
       "localScore": 2
     },
     {
@@ -283,24 +283,7 @@
         "rawSummary": "Willian Pacho saludó a los ecuatorianos por Navidad. Nilson Angulo y Ángelo Preciado cantaron sus villancicos favoritos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-25T17:31:22.379Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "LigaPro 2026 cierra con 736 goles y el uruguayo Franco Posse como máximo artillero",
-        "link": "https://www.eldiario.ec/deportes/ligapro-2026-cierra-con-736-goles-y-el-uruguayo-franco-posse-como-maximo-artillero-25122026/",
-        "publishedAt": "2026-12-25T05:30:00.000Z",
-        "rawSummary": "Franco Posse encabezó la tabla de goleadores de la LigaPro 2026 con 18 tantos en un torneo que redujo su registro frente a 2025.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17170F55544941791F151D18524246761711-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-25T17:42:11.294Z",
+      "queuedAt": "2026-12-25T19:58:45.185Z",
       "localScore": 0
     }
   ]

@@ -5417,5 +5417,41 @@
     "publishedAt": "2026-12-25T16:23:46.000Z",
     "firstPublishedAt": "2026-12-25T17:28:11.762Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "7362c8a1afd9a085",
+    "sourceUrl": "https://elnuevotiempo.com/arca-continental-ecuador-recibe-distincion-por-su-contribucion-a-la-sostenibilidad-y-la-economia-circular/",
+    "slug": "2026-12-25-arca-continental-ecuador-recibe-distincion-por-sus-20-anos-de-trayectoria",
+    "normalizedTitle": "Arca Continental Ecuador recibe distinción por sus 20 años de trayectoria",
+    "publishedAt": "2026-12-25T18:00:57.000Z",
+    "firstPublishedAt": "2026-12-25T19:53:44.095Z",
+    "summary": "La corporación empresarial fue reconocida como benefactora por Líderes para Gobernar y participó en el jurado del Concurso Prácticas Ejemplares Ecuador."
+  },
+  {
+    "urlHash": "4ce88d12cc27c010",
+    "sourceUrl": "https://elnuevotiempo.com/cuenca-vivio-una-multitudinaria-manifestacion-de-fe-tradicion-y-cultura-en-el-pase-del-nino-viajero/",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "Cuenca vivió una multitudinaria manifestación de fe, tradición y cultura en el Pase del Niño Viajero",
+    "publishedAt": "2026-12-25T17:26:48.000Z",
+    "firstPublishedAt": "2026-12-25T19:53:53.589Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "56539d91e76dbca9",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/deslizamientos-e-inundaciones-afectan-a-esmeraldas-este-25-de-diciembre/",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Deslizamientos e inundaciones afectan a Esmeraldas este 25 de diciembre",
+    "publishedAt": "2026-12-25T17:18:28.000Z",
+    "firstPublishedAt": "2026-12-25T19:53:53.997Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8e98378367159ab0",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/25/la-policia-nacional-entrego-el-balance-de-navidad-en-colombia-los-homicidios-bajaron-22-el-24-de-diciembre/",
+    "slug": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
+    "normalizedTitle": "Homicidios del 24 de diciembre bajaron 22% en Colombia según la Policía Nacional",
+    "publishedAt": "2026-12-25T08:01:00.000Z",
+    "firstPublishedAt": "2026-12-25T19:55:49.812Z",
+    "summary": "La Policía Nacional entregó el balance de seguridad de la Nochebuena de 2026 en Colombia, destacando una reducción del 22% en homicidios frente al año anterior."
   }
 ]
