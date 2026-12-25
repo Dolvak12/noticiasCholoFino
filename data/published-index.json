@@ -5491,5 +5491,52 @@
     "publishedAt": "2026-12-25T05:44:00.000Z",
     "firstPublishedAt": "2026-12-25T22:09:31.724Z",
     "summary": "Michell 'N' y Julio Armando 'N' enfrentan un proceso judicial por su presunta participación en un homicidio registrado en Ecatepec."
+  },
+  {
+    "urlHash": "cab01b9ef1217132",
+    "sourceUrl": "https://www.elpais.com.co/mundo/fuertes-lluvias-provocan-inundaciones-y-deslizamientos-en-ocho-provincias-de-ecuador-esmeraldas-entre-las-mas-afectadas-2555.html",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Fuertes lluvias provocan inundaciones y deslizamientos en ocho provincias de Ecuador: Esmeraldas, entre las más afectadas",
+    "publishedAt": "2026-12-25T14:19:00.000Z",
+    "firstPublishedAt": "2026-12-25T23:42:58.900Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "f21607c0c199ae0d",
+    "sourceUrl": "https://www.infobae.com/america/america-latina/2026/12/25/al-menos-ocho-muertos-por-aludes-e-inundaciones-en-ecuador-tras-las-lluvias-asociadas-a-el-nino/",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Al menos ocho muertos por aludes e inundaciones en Ecuador tras las lluvias asociadas a El Niño",
+    "publishedAt": "2026-12-25T15:29:00.000Z",
+    "firstPublishedAt": "2026-12-25T23:43:21.383Z",
+    "summary": "Una menor figura entre las víctimas de los desprendimientos de tierra y las crecidas que sepultaron viviendas en la provincia costera, donde continúan las labores para hallar a personas desaparecidas ...",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "87e4aa577bda37ff",
+    "sourceUrl": "https://www.swissinfo.ch/spa/al-menos-ocho-fallecidos-por-afectaciones-derivadas-de-el-ni%c3%b1o-en-el-norte-de-ecuador/92597592",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "ONU: Cinco curiosidades del Palacio de las Naciones de Ginebra",
+    "publishedAt": "2026-12-25T15:23:00.000Z",
+    "firstPublishedAt": "2026-12-25T23:43:32.291Z",
+    "summary": "Quito, 25 dic (EFE).- Al menos ocho personas fallecieron por las inundaciones derivadas del fenómeno climático de El Niño en la provincia costera de Esmeraldas, según confirmaron a EFE fuentes de la P ...",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4de6cd5d5eeed94c",
+    "sourceUrl": "https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-se-esperan-en-localidades-de-cinco-provincias-entre-la-noche-de-este-viernes-y-la-madrugada-del-sabado-26-de-diciembre-nota/",
+    "slug": "2026-12-25-inamhi-emite-nuevo-pronostico-de-lluvias-fuertes-para-cinco-provincias-desde-e",
+    "normalizedTitle": "Inamhi emite nuevo pronóstico de lluvias fuertes para cinco provincias desde esta noche",
+    "publishedAt": "2026-12-25T12:55:00.000Z",
+    "firstPublishedAt": "2026-12-25T23:50:00.893Z",
+    "summary": "El Inamhi advierte precipitaciones intensas en 27 localidades del país entre la noche de este viernes y la madrugada del sábado."
+  },
+  {
+    "urlHash": "e7f4ac9a0d44264d",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/inamhi-emite-alerta-de-lluvias-para-costa-y-galapagos-25122026/",
+    "slug": "2026-12-25-inamhi-emite-nuevo-pronostico-de-lluvias-fuertes-para-cinco-provincias-desde-e",
+    "normalizedTitle": "INAMHI emite alerta de lluvias para Costa y Galápagos",
+    "publishedAt": "2026-12-25T10:09:00.000Z",
+    "firstPublishedAt": "2026-12-25T23:55:14.339Z",
+    "isUpdate": true
   }
 ]

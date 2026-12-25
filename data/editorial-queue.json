@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T22:27:01.194Z",
+  "updatedAt": "2026-12-25T23:55:53.612Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -190,40 +190,8 @@
         "rawSummary": "MONTEVIDEO (AP) — El ministro de Minería de Chile, Daniel Mas, anunció el viernes que ya no hay descargas tóxicas de la mina Los Bronces, operada por Anglo American, hacia la cuenca ...",
         "publisherLabel": "Chron"
       },
-      "queuedAt": "2026-12-25T22:13:28.927Z",
+      "queuedAt": "2026-12-25T23:52:41.095Z",
       "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "«Navidad como en casa», la invitación de Publicis Groupe a vivir la Navidad a la ecuatoriana",
-        "link": "https://elnuevotiempo.com/navidad-como-en-casa-la-invitacion-de-publicis-groupe-a-vivir-la-navidad-a-la-ecuatoriana/",
-        "publishedAt": "2026-12-25T17:51:38.000Z",
-        "rawSummary": "Ecuador cuenta con más de 5,4 millones de hogares, según el INEC. En 2024, el 95 % de las familias […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-25T22:09:33.577Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Lluvias fuertes se esperan en localidades de cinco provincias entre la noche de este viernes y la madrugada de este sábado, 26 de diciembre",
-        "link": "https://www.eluniverso.com/comunidad/ecuador/lluvias-fuertes-se-esperan-en-localidades-de-cinco-provincias-entre-la-noche-de-este-viernes-y-la-madrugada-del-sabado-26-de-diciembre-nota/",
-        "publishedAt": "2026-12-25T12:55:00.000Z",
-        "rawSummary": "El pronóstico del Instituto Nacional de Meteorología e Hidrología (Inamhi) señala que entre las 19:00 de hoy y las 07:00 del sábado se prevén precipitaciones fuertes en 27 localidades de la Costa y la ...",
-        "publisherLabel": "El Universo"
-      },
-      "queuedAt": "2026-12-25T22:10:13.414Z",
-      "localScore": 2
     },
     {
       "item": {
@@ -239,7 +207,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/jorge-koko-aguirre-musico-cuenca-1024x682.jpeg"
       },
-      "queuedAt": "2026-12-25T22:13:52.986Z",
+      "queuedAt": "2026-12-25T23:55:01.375Z",
       "localScore": 2
     },
     {
@@ -256,23 +224,7 @@
         "publisherLabel": "Diario El Mercurio · Cuenca",
         "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-3a-3coles-1024x682.jpg"
       },
-      "queuedAt": "2026-12-25T22:13:53.872Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "bing-news-cuenca-hoy",
-        "sourceName": "El Universo",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Tormenta y lluvias fuertes se esperan en ciudades de siete provincias durante este viernes, 25 de diciembre",
-        "link": "https://www.eluniverso.com/comunidad/ecuador/tormenta-y-lluvias-fuertes-se-esperan-en-ciudades-de-siete-provincias-durante-este-viernes-25-de-diciembre-nota/",
-        "publishedAt": "2026-12-25T08:37:00.000Z",
-        "rawSummary": "En localidades de siete provincias, en cinco de la Costa y en dos de la Sierra, se esperan tormenta y lluvias fuertes durante la mañana y tarde de este viernes 25 de diciembre, según el pronóstico del ...",
-        "publisherLabel": "El Universo"
-      },
-      "queuedAt": "2026-12-25T22:13:54.680Z",
+      "queuedAt": "2026-12-25T23:55:04.590Z",
       "localScore": 2
     },
     {
@@ -288,7 +240,24 @@
         "rawSummary": "Willian Pacho saludó a los ecuatorianos por Navidad. Nilson Angulo y Ángelo Preciado cantaron sus villancicos favoritos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-25T22:13:39.896Z",
+      "queuedAt": "2026-12-25T23:53:16.583Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Willian Pacho, el muro de Quinindé que conquistó Europa e hizo historia para Ecuador en 2026",
+        "link": "https://www.eldiario.ec/deportes/willian-pacho-el-muro-de-quininde-que-conquisto-europa-e-hizo-historia-para-ecuador-en-2026-25122026/",
+        "publishedAt": "2026-12-25T12:19:25.000Z",
+        "rawSummary": "Con 25 años, el defensor del Paris Saint-Germain firmó un año irrepetible: bicampeón de la Champions League, top 20 en el Balón de Oro, finalista de los Globe Soccer Awards y pilar inamovible de la Selección de Ecuador en el Mundial 2026.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17130F55564945781F121618524246791D16-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-25T23:53:18.082Z",
       "localScore": 0
     },
     {
@@ -304,24 +273,7 @@
         "rawSummary": "El aumento de la demanda, impulsado por el uso de aires acondicionados, pone al límite los transformadores. Ingenieros estiman que se necesitan reemplazar al menos 100 equipos.",
         "publisherLabel": "El Diario Ecuador"
       },
-      "queuedAt": "2026-12-25T22:13:44.375Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "INAMHI emite alerta de lluvias para Costa y Galápagos",
-        "link": "https://www.eldiario.ec/ecuador/inamhi-emite-alerta-de-lluvias-para-costa-y-galapagos-25122026/",
-        "publishedAt": "2026-12-25T10:09:00.000Z",
-        "rawSummary": "El informe detalla los cantones con presencia de lluvia este 25 y 26 de diciembre.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17150F55564947781F131618524246781215-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-25T22:13:57.574Z",
+      "queuedAt": "2026-12-25T23:54:55.628Z",
       "localScore": 0
     }
   ]
