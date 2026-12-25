@@ -2453,5 +2453,30 @@
     "key": "pixabay:8107685",
     "usedAt": "2026-12-25T12:26:43.724Z",
     "dhash": "2426464343517169"
+  },
+  {
+    "key": "ai:2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid:primary-retry",
+    "usedAt": "2026-12-25T14:55:29.035Z",
+    "dhash": "46667677777b7913"
+  },
+  {
+    "key": "pixabay:5743713",
+    "usedAt": "2026-12-25T14:55:29.035Z",
+    "dhash": "0000090f675c47c9"
+  },
+  {
+    "key": "ai:2026-12-25-productores-de-cumbe-lanzan-su-marca-de-lacteos-nuna-warmi-en-cuenca:primary-retry",
+    "usedAt": "2026-12-25T15:01:57.706Z",
+    "dhash": "3230b0b0b2b2e871"
+  },
+  {
+    "key": "pixabay:5274989",
+    "usedAt": "2026-12-25T15:01:57.706Z",
+    "dhash": "9f1b193534353333"
+  },
+  {
+    "key": "pixabay:2724241",
+    "usedAt": "2026-12-25T15:01:57.706Z",
+    "dhash": "3858b9997365f994"
   }
 ]
