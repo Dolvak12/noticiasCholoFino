@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca/",
-    "mode": "photo",
-    "title": "Cuenca: Concejo Cantonal solicita informes para definir la situación de la Alcaldía",
-    "caption": "🚨 ¿Quién lidera la Alcaldía de Cuenca? Ocho concejales solicitaron informes oficiales para aclarar el estatus del alcalde Cristian Zamora tras cumplir la sanción de seis meses del TCE. 🏛️ Aunque concluyó el tiempo de suspensión, se requiere la habilitación del Ministerio del Trabajo para reasumir el cargo o tramitar una renuncia. La vicealcaldesa Marisol Peñaloza mantiene la subrogación municipal. ¿Qué opinas sobre el manejo de este proceso institucional?",
-    "tags": [
-      "cuenca",
-      "municipio-de-cuenca",
-      "cristian zamora",
-      "marisol penaloza"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca-story.jpg",
-    "id": "2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-21T14:30:58.280Z",
-    "updatedAt": "2026-12-21T22:38:30.726Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-21-gobierno-cancela-359-77-millones-al-iess-por-deuda-historica-de-2022-y-2023",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-gobierno-cancela-359-77-millones-al-iess-por-deuda-historica-de-2022-y-2023/",
     "mode": "photo",
@@ -1721,11 +1694,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-story.jpg",
     "id": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
-    "status": "pending",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-25T19:55:49.878Z",
-    "updatedAt": "2026-12-26T02:25:47.223Z",
-    "lastError": "video-missing-strict-no-photo-fallback"
+    "updatedAt": "2026-12-26T03:09:50.247Z",
+    "lastError": "fuera-del-enfoque"
   },
   {
     "slug": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
@@ -1784,10 +1757,38 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
     "id": "2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-26T02:10:02.177Z",
-    "updatedAt": "2026-12-26T02:25:46.614Z",
-    "lastError": "cooldown-local-53.4m"
+    "updatedAt": "2026-12-26T03:09:50.246Z",
+    "lastError": "fuera-del-enfoque"
+  },
+  {
+    "slug": "2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/25/que-hacer-cuenca-26-27-diciembre-2026/",
+    "mode": "photo",
+    "title": "Agenda cultural en Cuenca ofrece pesebres y rutas teatrales este 26 y 27 de diciembre",
+    "caption": "🎄 Cuenca activa una variada agenda cultural y recreativa gratuita para este 26 y 27 de diciembre de 2026. 🏛️ Los ciudadanos podrán visitar el pesebre monumental en la Catedral de la Inmaculada y recorrer el circuito de iluminación en el Parque Calderón y la av. Solano. 🎭 Además, el Parque San Sebastián acogerá rutas teatrales sobre cábalas de fin de año. ¿Qué actividad familiar planeas visitar este fin de semana?",
+    "tags": [
+      "cuenca",
+      "navidad",
+      "cultura",
+      "ecuador"
+    ],
+    "categoryLabel": "Cultura",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di-story.jpg",
+    "id": "2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T02:57:45.374Z",
+    "updatedAt": "2026-12-26T03:09:50.229Z",
+    "lastError": "cooldown-fb-82.6m"
   }
 ]
