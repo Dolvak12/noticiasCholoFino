@@ -33,6 +33,8 @@ factBox:
     value: Emergencia activa con 2.214 personas en refugios
 citizenImpact: Las familias damnificadas en 17 provincias pueden consultar la habilitación preliminar de los 76.540 bonos de contingencia del Ministerio de Trabajo, mientras que quienes habitan en zonas de riesgo deben acudir a los alojamientos temporales habilitados en sus localidades.
 imageCredit: "Placa de alerta ciudadana Cholofino · Fuente: Diario El Universo"
+fbPublished: true
+fbPostId: 1540779625777323_122117083833564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-ecuador-registra-106-fallecidos-y-mas-de-186-000-afectados-por-lluvias-de-el-n.mp3
 tags:
   - clima
