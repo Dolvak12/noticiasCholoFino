@@ -63,9 +63,12 @@ import {
 } from './ai/paraphraser.js';
 import {
   evaluateEditorialGuard,
+  FUERA_DEL_ENFOQUE,
   isCuencaAzuayOrHighImpact,
   isOtherCityMunicipalStory,
+  recordarFueraDelEnfoque,
   sendToQuarantine,
+  yaSalioDelEnfoque,
 } from './ai/guard.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
 import {
@@ -475,6 +478,10 @@ async function main() {
       continue;
     }
 
+    if (yaSalioDelEnfoque(REPO_ROOT, raw.link)) {
+      markYoutubeConsumed();
+      continue;
+    }
     const geoCheck = isCuencaAzuayOrHighImpact(raw);
     if (!geoCheck.accepted) {
       markYoutubeConsumed();
@@ -929,6 +936,8 @@ async function main() {
       // 4. Compuerta de seguridad editorial (anti-slop, anti-thin, riesgo legal)
       const guard = evaluateEditorialGuard(raw, rewritten);
       if (!guard.approved) {
+        // Se recuerda la dirección para no volver a redactarla en cada vuelta.
+        if (guard.reason?.startsWith(FUERA_DEL_ENFOQUE)) recordarFueraDelEnfoque(REPO_ROOT, raw.link);
         markYoutubeConsumed();
         quarantinedCount++;
         const qPath = sendToQuarantine(REPO_ROOT, slug, guard.reason || 'Rechazada', {

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { ArticleFrontmatterSchema, getEcuadorDateKey, isForeignCuencaSpainStory, type ArticleFrontmatter } from '@cholofino/shared';
+import { ArticleFrontmatterSchema, esDelEnfoque, getEcuadorDateKey, isForeignCuencaSpainStory, type ArticleFrontmatter } from '@cholofino/shared';
 import {
   buildProportionalWordTimings,
   type RemotionCaptionWord,
@@ -59,8 +59,8 @@ export function isGenericDigestFillerTitle(
  */
 export function selectTopDigestArticles(articles: ArticleFrontmatter[], hoy = toDigestDateStr()): ArticleFrontmatter[] {
   const recientes = articles
-    // Una nota de Cuenca, España, que se haya publicado por error no se repite en el resumen.
-    .filter((a) => !isGenericDigestFillerTitle(a) && !isForeignCuencaSpainStory(a.title, a.summary, a.sourceUrl))
+    // Lo de otras provincias tampoco entra. Una nota de Cuenca, España, que se haya publicado por error no se repite en el resumen.
+    .filter((a) => !isGenericDigestFillerTitle(a) && !isForeignCuencaSpainStory(a.title, a.summary, a.sourceUrl) && esDelEnfoque(a))
     .sort(
       (a, b) =>
         Number(isTextPlateArticle(a)) - Number(isTextPlateArticle(b)) ||
