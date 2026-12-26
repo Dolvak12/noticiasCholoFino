@@ -132,6 +132,13 @@ export interface PapelConFoto {
   pintar(cuadro: Buffer, ancho: number, alto: number, t: number, fin: number): void;
 }
 
+/**
+ * Memoria de trabajo, una sola para todos los papeles del video: son 42 MB y se dibujan de uno en uno. Con una por papel,
+ * dos fotos subían el pico del servidor.
+ * `sombra`: cuánto oscurece cada punto del fondo; se calcula una vez por postura.
+ */
+let mesa: { color: Uint8Array; prof: Float32Array; rgba: Uint8Array; sombra: Float32Array } | undefined;
+
 export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Promise<PapelConFoto> {
   const margen = 26;
   const pie = 46;
@@ -167,16 +174,17 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
   // El lienzo cubre todo el recorrido del papel; más ancho que la hoja porque al abrirse se estira.
   const cw = 1080;
   const cAlto = 1080;
-  const color = new Uint8Array(cw * S * cAlto * S * 3);
-  const prof = new Float32Array(cw * S * cAlto * S);
-  const rgba = new Uint8Array(cw * cAlto * 4);
-  /** Cuánto oscurece la sombra cada punto del fondo. Se calcula una vez por postura del papel. */
-  const sombra = new Float32Array(cw * cAlto);
+  const { color, prof, rgba, sombra } = (mesa ??= {
+    color: new Uint8Array(cw * S * cAlto * S * 3),
+    prof: new Float32Array(cw * S * cAlto * S),
+    rgba: new Uint8Array(cw * cAlto * 4),
+    sombra: new Float32Array(cw * cAlto),
+  });
   let clavePintada = '';
   let avance = 0;
   /** Acercamiento suave de la foto, por interpolación: nunca se amplía más allá de su tamaño real. */
+  const sale = mapa ? new Uint8Array(0) : new Uint8Array(iw * ih * 3);
   const acercarFoto = (f: number): Uint8Array => {
-    const sale = new Uint8Array(iw * ih * 3);
     const k = AIRE + (1 - AIRE) * suaviza(f);
     const [x0, y0] = [(gw - iw * k) / 2, (gh - ih * k) / 2];
     for (let y = 0, o = 0; y < ih; y++) {
