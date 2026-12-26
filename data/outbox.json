@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal/",
-    "mode": "photo",
-    "title": "Ecuador registra inundaciones y deslaves en varias provincias por el temporal",
-    "caption": "🚨 Ecuador enfrenta una emergencia por inundaciones y deslaves en varias provincias del país. 🌧️ La situación climática ha afectado a diversas familias, generando un llamado urgente a la solidaridad ciudadana en estas fechas. 🚧 Se recomienda a la población mantenerse informada por canales oficiales y extremar precauciones en zonas de riesgo. ¿Cómo se encuentra la situación climática en tu sector actualmente?",
-    "tags": [
-      "ecuador",
-      "clima",
-      "emergencia"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Telerama Digital (YouTube)",
-    "priorityScore": 20,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal-story.jpg",
-    "id": "2026-12-21-ecuador-registra-inundaciones-y-deslaves-en-varias-provincias-por-el-temporal",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-21T15:11:36.389Z",
-    "updatedAt": "2026-12-21T15:13:20.554Z",
-    "dispatchedAt": "2026-12-21T15:13:18.989Z",
-    "postId": "1540779625777323_122115185115564475",
-    "commentId": "122115185115564475_1857383265289814"
-  },
-  {
     "slug": "2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-arcsa-clausura-farmacia-en-cuenca-durante-operativos-de-control-nocturno/",
     "mode": "video",
@@ -1799,5 +1771,34 @@
     "videoUrl": "https://www.facebook.com/reel/1482425947339938/",
     "commentId": "1482425947339938_1973599357383331",
     "storyId": "1176826291743957"
+  },
+  {
+    "slug": "2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/26/fondo-recicladores-cuenca-ordenanza/",
+    "mode": "photo",
+    "title": "Concejo Cantonal de Cuenca aprueba en primer debate ordenanza para crear fondo de reciclaje inclusivo",
+    "caption": "♻️ El Concejo Cantonal de Cuenca aprobó en primer debate la ordenanza para crear el Fondo de Reciclaje Inclusivo administrado por la EMAC EP. 📋 La normativa busca dignificar la labor de 236 recicladores identificados y establecer carnetización obligatoria. 🗑️ Los ciudadanos deberán separar los residuos desde el origen. ¿Separaras los materiales en casa?",
+    "tags": [
+      "cuenca",
+      "reciclaje",
+      "emac ep",
+      "ordenanza",
+      "recicladores"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo-story.jpg",
+    "id": "2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T12:58:41.406Z",
+    "updatedAt": "2026-12-26T12:58:41.406Z"
   }
 ]
