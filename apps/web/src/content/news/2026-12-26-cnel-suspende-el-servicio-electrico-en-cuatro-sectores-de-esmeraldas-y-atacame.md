@@ -40,7 +40,10 @@ additionalSources:
   - name: El Diario Ecuador
     url: https://www.eldiario.ec/ecuador/cnel-anuncia-cortes-de-luz-preventivos-en-esmeraldas-y-atacames-por-inundaciones-25122026/
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/2117923862194649/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame.mp4
+videoPublished: true
+fbPostId: "2117923862194649"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame.mp3
 tags:
   - esmeraldas

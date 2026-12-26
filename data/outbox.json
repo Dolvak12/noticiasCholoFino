@@ -1785,9 +1785,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame-story.jpg",
     "id": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-26T01:20:33.456Z",
-    "updatedAt": "2026-12-26T01:20:33.456Z"
+    "updatedAt": "2026-12-26T01:31:54.372Z",
+    "dispatchedAt": "2026-12-26T01:32:20.239Z",
+    "postId": "2117923862194649",
+    "videoUrl": "https://www.facebook.com/reel/2117923862194649/",
+    "commentId": "2117923862194649_3503664783146702"
   }
 ]
