@@ -2538,5 +2538,20 @@
     "key": "ai:2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo:primary-retry",
     "usedAt": "2026-12-26T12:56:50.731Z",
     "dhash": "32b169a9a8b2b2b0"
+  },
+  {
+    "key": "ai:2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues:primary-retry",
+    "usedAt": "2026-12-26T18:06:58.553Z",
+    "dhash": "0f8f0f1b4b4b0b0f"
+  },
+  {
+    "key": "pixabay:60576",
+    "usedAt": "2026-12-26T18:06:58.553Z",
+    "dhash": "1f1f1e9f9dbebeb7"
+  },
+  {
+    "key": "ai:2026-12-26-el-coe-nacional-despliega-asistencia-y-maquinaria-en-azuay-y-la-costa-por-el-n:primary-retry",
+    "usedAt": "2026-12-26T18:14:40.156Z",
+    "dhash": "d331103071d0e8e2"
   }
 ]
