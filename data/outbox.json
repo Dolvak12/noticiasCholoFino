@@ -1694,11 +1694,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona-story.jpg",
     "id": "2026-12-25-homicidios-del-24-de-diciembre-bajaron-22-en-colombia-segun-la-policia-naciona",
-    "status": "pending",
+    "status": "failed",
     "attempts": 1,
     "createdAt": "2026-12-25T19:55:49.878Z",
-    "updatedAt": "2026-12-26T02:25:47.223Z",
-    "lastError": "video-missing-strict-no-photo-fallback"
+    "updatedAt": "2026-12-26T03:09:50.247Z",
+    "lastError": "fuera-del-enfoque"
   },
   {
     "slug": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
@@ -1757,11 +1757,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
     "id": "2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-26T02:10:02.177Z",
-    "updatedAt": "2026-12-26T02:25:46.614Z",
-    "lastError": "cooldown-local-53.4m"
+    "updatedAt": "2026-12-26T03:09:50.246Z",
+    "lastError": "fuera-del-enfoque"
   },
   {
     "slug": "2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di",
@@ -1788,6 +1788,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-26T02:57:45.374Z",
-    "updatedAt": "2026-12-26T02:57:45.374Z"
+    "updatedAt": "2026-12-26T03:09:50.229Z",
+    "lastError": "cooldown-fb-82.6m"
   }
 ]
