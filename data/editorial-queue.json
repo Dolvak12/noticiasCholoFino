@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T01:30:36.108Z",
+  "updatedAt": "2026-12-26T02:24:08.198Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -176,104 +176,5 @@
       "resultado": "Error al redactar (SyntaxError)"
     }
   ],
-  "items": [
-    {
-      "item": {
-        "sourceId": "studiofutbol",
-        "sourceName": "StudioFútbol Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "deportes",
-        "defaultZone": "Ecuador",
-        "title": "(VIDEO) Antonio Valencia sobre Van Gaal: “No me quedó una bonita experiencia”",
-        "link": "https://studiofutbol.com.ec/2026/12/25/video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia/?utm_source=rss&utm_medium=rss&utm_campaign=video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia",
-        "publishedAt": "2026-12-26T00:51:37.000Z",
-        "rawSummary": "Antonio Valencia repasó varios momentos de su trayectoria profesional en una entrevista con Rodrigo Rea, en la que habló sobre su proyecto formativo en Ecuador y recordó algunas de sus experiencias en el Manchester United. El exfutbolista ecuatoriano se refirió especialmente a la difícil etapa que vivió bajo la dirección técnica del neerlandés Louis van […] La entrada (VIDEO) Antonio Valencia sobre Van Gaal: “No me quedó una bonita experiencia” se publicó primero en Studiofutbol .",
-        "publisherLabel": "StudioFútbol Ecuador"
-      },
-      "queuedAt": "2026-12-26T01:20:41.299Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Pronaca e INAEXPO fortalecen el desarrollo productivo y comunitario de la cadena del palmito",
-        "link": "https://elnuevotiempo.com/pronaca-e-inaexpo-fortalecen-el-desarrollo-productivo-y-comunitario-de-la-cadena-del-palmito/",
-        "publishedAt": "2026-12-25T18:08:28.000Z",
-        "rawSummary": "Más de 150 agricultores forman parte del trabajo que INAEXPO mantiene para impulsar el desarrollo productivo de la cadena del […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-26T01:24:44.350Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-nuevo-tiempo",
-        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "«Navidad como en casa», la invitación de Publicis Groupe a vivir la Navidad a la ecuatoriana",
-        "link": "https://elnuevotiempo.com/navidad-como-en-casa-la-invitacion-de-publicis-groupe-a-vivir-la-navidad-a-la-ecuatoriana/",
-        "publishedAt": "2026-12-25T17:51:38.000Z",
-        "rawSummary": "Ecuador cuenta con más de 5,4 millones de hogares, según el INEC. En 2024, el 95 % de las familias […]",
-        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
-      },
-      "queuedAt": "2026-12-26T01:24:46.315Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Mauricio Larriera es el nuevo director técnico de Barcelona SC",
-        "link": "https://www.eldiario.ec/deportes/mauricio-larriera-es-el-nuevo-director-tecnico-de-barcelona-sc-25122026/",
-        "publishedAt": "2026-12-25T13:50:18.000Z",
-        "rawSummary": "Barcelona SC oficializó la contratación del entrenador uruguayo Mauricio Larriera, quien cuenta con experiencia internacional y varios títulos obtenidos durante su etapa al frente de Peñarol.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17130F55594940771F161718524246791D11-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-26T01:24:48.786Z",
-      "localScore": 2
-    },
-    {
-      "item": {
-        "sourceId": "el-comercio",
-        "sourceName": "Diario El Comercio",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Quito",
-        "title": "El mensaje navideño de Willian Pacho y la Selección de Ecuador",
-        "link": "https://www.elcomercio.com/deportes/futbol/willian-pacho-seleccion-ecuador-navidad-villancicos/",
-        "publishedAt": "2026-12-25T15:22:28.000Z",
-        "rawSummary": "Willian Pacho saludó a los ecuatorianos por Navidad. Nilson Angulo y Ángelo Preciado cantaron sus villancicos favoritos.",
-        "publisherLabel": "Diario El Comercio"
-      },
-      "queuedAt": "2026-12-26T01:28:35.099Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Willian Pacho, el muro de Quinindé que conquistó Europa e hizo historia para Ecuador en 2026",
-        "link": "https://www.eldiario.ec/deportes/willian-pacho-el-muro-de-quininde-que-conquisto-europa-e-hizo-historia-para-ecuador-en-2026-25122026/",
-        "publishedAt": "2026-12-25T12:19:25.000Z",
-        "rawSummary": "Con 25 años, el defensor del Paris Saint-Germain firmó un año irrepetible: bicampeón de la Champions League, top 20 en el Balón de Oro, finalista de los Globe Soccer Awards y pilar inamovible de la Selección de Ecuador en el Mundial 2026.",
-        "publisherLabel": "El Diario Ecuador",
-        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17130F55564945781F121618524246791D16-2000x1125.jpg"
-      },
-      "queuedAt": "2026-12-26T01:30:31.988Z",
-      "localScore": 0
-    }
-  ]
+  "items": []
 }

@@ -1,39 +1,5 @@
 [
   {
-    "slug": "2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica/",
-    "mode": "video",
-    "title": "Centro Histórico de Cuenca: investigan muerte de un hombre por posible intoxicación con gas",
-    "caption": "🚨 Un ciudadano fue encontrado sin vida la mañana del 20 de diciembre, cerca de las 08:30, en el interior de un hotel en el Centro Histórico de Cuenca. 🚔 El Cuerpo de Bomberos y la Dinased acudieron tras la alerta al ECU 911 para el levantamiento del cuerpo. 🧪 La Policía Nacional maneja de manera preliminar la hipótesis de una posible intoxicación por Gas Licuado de Petróleo (GLP), la cual será confirmada mediante la autopsia forense. ¿Qué medidas de seguridad revisas en las instalaciones de gas al hospedarte fuera de casa?",
-    "tags": [
-      "cuenca",
-      "centro historico",
-      "policia nacional",
-      "ecu 911",
-      "seguridad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Sucesos",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "videoPath": "/app/apps/pipeline/out/videos/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica.mp4",
-    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica.mp4",
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica-story.jpg",
-    "id": "2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-21T14:27:35.983Z",
-    "updatedAt": "2026-12-21T14:55:45.178Z",
-    "dispatchedAt": "2026-12-21T14:32:44.745Z",
-    "postId": "1486425180348677",
-    "videoUrl": "https://www.facebook.com/reel/1486425180348677/",
-    "commentId": "1486425180348677_29270989249238538"
-  },
-  {
     "slug": "2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-concejo-cantonal-solicita-informes-para-definir-la-situacion-de-la-alca/",
     "mode": "photo",
@@ -1793,5 +1759,33 @@
     "postId": "2117923862194649",
     "videoUrl": "https://www.facebook.com/reel/2117923862194649/",
     "commentId": "2117923862194649_3503664783146702"
+  },
+  {
+    "slug": "2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v/",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/25/video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia/?utm_source=rss&utm_medium=rss&utm_campaign=video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia",
+    "mode": "photo",
+    "title": "Antonio Valencia recuerda su difícil etapa en el Manchester United con Louis van Gaal",
+    "caption": "⚽ El exfutbolista Antonio Valencia recordó los momentos difíciles que vivió bajo la dirección de Louis van Gaal durante sus dos temporadas en el Manchester United. 📉 El exseleccionado tricolor también se refirió a la situación que atravesó su excompañero Ángel Di María. 💬 ¿Recordabas esta etapa del 'Toño' en Inglaterra?",
+    "tags": [
+      "antonio valencia",
+      "manchester united",
+      "louis van gaal",
+      "ecuador",
+      "futbol"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Ecuador",
+    "sourceName": "StudioFútbol Ecuador",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v-story.jpg",
+    "id": "2026-12-26-antonio-valencia-recuerda-su-dificil-etapa-en-el-manchester-united-con-louis-v",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T02:10:02.177Z",
+    "updatedAt": "2026-12-26T02:10:02.177Z"
   }
 ]
