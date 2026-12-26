@@ -144,9 +144,13 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
   );
   const [iw, ih] = [tw - margen * 2, th - margen - pie];
   const mapa = foto.mapa ? await prepararMapaDeTinta(foto.mapa, iw, ih, fonts) : null;
+  // La foto llega con un poco de aire para acercarse despacio: una imagen quieta parece pegada.
+  const AIRE = 1.1;
+  const [gw, gh] = [Math.round(iw * AIRE), Math.round(ih * AIRE)];
+  const grande = mapa ? null : await sharp(foto.path).rotate().resize(gw, gh, { fit: 'cover' }).removeAlpha().raw().toBuffer();
   const imagen = mapa
     ? await sharp(mapa(0), { raw: { width: iw, height: ih, channels: 3 } }).png().toBuffer()
-    : await sharp(foto.path).rotate().resize(iw, ih, { fit: 'cover' }).toBuffer();
+    : await sharp(grande!, { raw: { width: gw, height: gh, channels: 3 } }).resize(iw, ih).png().toBuffer();
   const tex = await sharp({ create: { width: tw, height: th, channels: 3, background: '#FBF7EC' } })
     .composite([
       { input: imagen, left: margen, top: margen },
@@ -166,13 +170,32 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
   const sombra = new Float32Array(cw * cAlto);
   let clavePintada = '';
   let avance = 0;
+  /** Acercamiento suave de la foto, por interpolación: nunca se amplía más allá de su tamaño real. */
+  const acercarFoto = (f: number): Uint8Array => {
+    const sale = new Uint8Array(iw * ih * 3);
+    const k = AIRE + (1 - AIRE) * suaviza(f);
+    const [x0, y0] = [(gw - iw * k) / 2, (gh - ih * k) / 2];
+    for (let y = 0, o = 0; y < ih; y++) {
+      const fy = Math.min(gh - 1.001, y0 + y * k);
+      const iy = fy | 0;
+      const dy = fy - iy;
+      for (let x = 0; x < iw; x++) {
+        const fx = Math.min(gw - 1.001, x0 + x * k);
+        const ix = fx | 0;
+        const dx = fx - ix;
+        const p = (iy * gw + ix) * 3;
+        const q = p + gw * 3;
+        for (let c = 0; c < 3; c++, o++) sale[o] = (grande![p + c]! * (1 - dx) + grande![p + 3 + c]! * dx) * (1 - dy) + (grande![q + c]! * (1 - dx) + grande![q + 3 + c]! * dx) * dy;
+      }
+    }
+    return sale;
+  };
   /** El mapa avanza desde que el papel está casi abierto hasta poco antes de arrugarse. */
   const moverMapa = (t: number, fin: number): void => {
-    if (!mapa) return;
-    const f = entre((t - MAPA_DESDE) / Math.max(0.9, Math.min(1.9, fin - 0.42 - 0.75 - MAPA_DESDE)));
+    const f = mapa ? entre((t - MAPA_DESDE) / Math.max(0.9, Math.min(1.9, fin - 0.42 - 0.75 - MAPA_DESDE))) : entre((t - MAPA_DESDE) / Math.max(1, fin - 0.42 - MAPA_DESDE));
     if (f === avance) return;
     avance = f;
-    const pintado = mapa(f);
+    const pintado = mapa ? mapa(f) : acercarFoto(f);
     for (let y = 0; y < ih; y++) tex.set(pintado.subarray(y * iw * 3, (y + 1) * iw * 3), ((y + margen) * tw + margen) * 3);
   };
 

@@ -70,6 +70,12 @@ export function actoDe(frase: string, notaCompleta = frase): { acto: Acto; suave
     if (duelo && !['alcotest', 'detenido', 'decomiso', 'rescate', 'busqueda', 'protesta', 'vocero'].includes(r.acto)) continue;
     if (reservado && ['detenido', 'decomiso'].includes(r.acto)) continue;
     let hecho = r.acto;
+    // Si a quien rescatan es un animal, no se dibuja a una persona saliendo de un hueco.
+    if (hecho === 'rescate') {
+      const rescatado = plano(notaCompleta).match(/\brescat\w+ (?:a |al |de |del |un |una |dos |tres |el |la |los |las )*(\w+)/)?.[1] ?? '';
+      if (/^(?:perr|cachorr|mascota|can$|canes$|gat[oa])/.test(rescatado)) hecho = 'mascota-rescatada';
+      else if (/^(?:venad|vaca|ganado|ave|aves$|oso|condor|animal|fauna|especie|lob|zorr|caball|llama|alpaca|buho|loro|tortuga|puma)/.test(rescatado)) return null;
+    }
     // El tirón de la cartera solo si se llevaron algo que se lleva encima: a un departamento no se lo asalta así.
     if (hecho === 'asalto' && !LO_QUE_SE_LLEVA_ENCIMA.test(t)) hecho = 'asalto-susto';
     if (hecho === 'asalto-intento' && !LO_QUE_SE_LLEVA_ENCIMA.test(t)) hecho = 'asalto-frustrado';

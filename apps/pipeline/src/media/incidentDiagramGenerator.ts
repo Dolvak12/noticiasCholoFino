@@ -101,7 +101,7 @@ export function classifyIncidentDiagramArchetype(
     return 'community_lynching';
   }
   if (
-    /\b(asesinat\w*|homicidi\w*|intento\s+de\s+homicidio|sicariat\w*|femicid\w*|balacer\w*|tiroteo|dinased|levantamiento\s+de\s+cadaver|hallan\s+sin\s+vida|cuerpo\s+sin\s+vida|muerte\s+violenta|investigan\s+(?:la\s+)?muerte|(?:hallad|encontrad)[oa]s?\s+(?:sin\s+vida|muert[oa]s?))\b/i.test(
+    /\b(asesinat\w*|homicidi\w*|intento\s+de\s+homicidio|sicariat\w*|femicid\w*|balacer\w*|tiroteo|ataque\s+armado|a\s+tiros|impactos?\s+de\s+bala|dinased|levantamiento\s+de\s+cadaver|hallan\s+sin\s+vida|cuerpo\s+sin\s+vida|muerte\s+violenta|investigan\s+(?:la\s+)?muerte|(?:hallad|encontrad)[oa]s?\s+(?:sin\s+vida|muert[oa]s?))\b/i.test(
       folded
     )
   ) {
@@ -121,7 +121,7 @@ export function classifyIncidentDiagramArchetype(
     return 'moto_robbery';
   }
   if (
-    /\b(choque|accidente\s+de\s+transito|siniestro\s+vial|atropell\w*|volcamiento|vuelco)\b/i.test(
+    /\b(choques?|accidentes?\s+(?:de\s+transito|vial(?:es)?)|siniestros?\s+(?:vial(?:es)?|de\s+transito)|atropell\w*|volcamiento|vuelco|se\s+estrell\w+\s+contra|choc(?:a|an|o|aron)\s+(?:contra|con)\s+(?:un|una|el|la|otr[oa]|dos|varios)|colision\w*\s+(?:de|entre|con|contra|multiple|frontal))\b/i.test(
       folded
     )
   ) {

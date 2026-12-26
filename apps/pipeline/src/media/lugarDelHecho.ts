@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { BOT_USER_AGENT } from '../config/sources.js';
+import { callesDeCasa, claseDeVia, guardarCallesDeCuenca, type TramoGuardado } from './callesDeCasa.js';
 import { geocodeCuencaLocation, lookupOfflineEcuadorCoord } from './osmMapGenerator.js';
 
 /**
@@ -106,61 +107,106 @@ export interface LugarUbicado {
   /** Calles que se resaltan. */
   principales: string[];
   calles: CalleDelMapa[];
+  /** Contornos reales de casas y parques, y sitios conocidos que ayudan a ubicarse. */
+  manzana?: Array<{ parque: boolean; pts: Array<[number, number]> }>;
+  sitios?: Array<{ nombre: string; x: number; y: number }>;
   /** Vista general de la ciudad: no marca ningún punto. */
   general?: true;
 }
 
-const VOCAL: Record<string, string> = { a: '[aá]', e: '[eé]', i: '[ií]', o: '[oó]', u: '[uúü]', n: '[nñ]' };
+const SONIDO: ReadonlyArray<readonly [RegExp, string]> = [
+  [/^ll|^y/, '(ll|y|i)'], [/^qu(?=[ei])/, '(qu|k)'], [/^c(?=[ei])|^[sz]/, '[szc]{1,2}'], [/^[ckq]/, '[ckq]'], [/^[bv]/, '[bv]'], [/^g(?=[ei])|^j/, '[gj]'],
+  [/^a/, '[aá]'], [/^e/, '[eé]'], [/^i/, '[iíy]'], [/^o/, '[oó]'], [/^u/, '[uúüw]'], [/^n/, '[nñ]'],
+];
+/** Una palabra como suena: "Yanahurco" encuentra "Yana Urco" y "Ascásubi", "Ascázubi". Muchas calles de Cuenca tienen nombre kichwa y cada quien las escribe distinto. */
+function comoSuena(palabra: string): string {
+  const sale: string[] = [];
+  let resto = palabra.replace(/h/g, '').replace(/ss|zz|nn|cc|tt/g, (d) => d[0]!);
+  while (resto) {
+    const [re, clase] = SONIDO.find(([x]) => x.test(resto)) ?? [/^./, resto[0]!];
+    sale.push(clase);
+    resto = resto.replace(re, '');
+  }
+  return sale.join('[ h-]{0,2}');
+}
 /** El mapa dice "3 de Noviembre" y la nota "Tres de Noviembre", o al revés. */
 const NUMEROS: ReadonlyArray<readonly string[]> = [['1', 'uno', 'primero'], ['2', 'dos'], ['3', 'tres'], ['5', 'cinco'], ['6', 'seis'], ['8', 'ocho'], ['9', 'nueve'], ['10', 'diez'], ['11', 'once'], ['12', 'doce'], ['24', 'veinticuatro']];
 
 /** Busca el nombre sin depender de tildes ni de "Avenida": Overpass distingue ambas cosas. */
 const patron = (s: string) =>
-  plano(nombreDeCalle(s)).replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/).map((p) => { const n = NUMEROS.find((v) => v.includes(p)); return n ? `(${n.join('|')})` : p.replace(/[aeioun]/g, (c) => VOCAL[c]!); }).join('.{1,8}');
+  // Palabras enteras: "Lamar" no es "La Marcela".
+  '(^|[ .])h?' + plano(nombreDeCalle(s)).replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/).map((p) => { const n = NUMEROS.find((v) => v.includes(p)); return n ? `(${n.join('|')})` : comoSuena(p); }).join('.{1,8}h?') + '($|[ ,.])';
 /** "Gabriel García Moreno" puede estar como "García Moreno": se prueba también sin el primer nombre. */
 const variantes = (s: string): string[] => {
   const p = nombreDeCalle(s).split(' ');
   return [patron(s), ...(p.length > 2 && !/^\d/.test(p[0]!) && p[1]!.length > 3 ? [patron(p.slice(1).join(' '))] : [])];
 };
 
+/** Se declara poco tiempo y poca memoria: el servidor acepta antes las preguntas pequeñas. */
+const CABEZA = '[out:json][timeout:15][maxsize:67108864];';
 const RADIO = 430;
 const VIAS = '^(motorway|trunk|primary|secondary|tertiary|residential|unclassified|living_street|pedestrian)$';
 
 export function consultaDelCruce(calles: readonly [string, string], caja: string): string {
   const via = (c: string) => `way["highway"]["name"~"${variantes(c).join('|')}",i](${caja})`;
-  return `[out:json][timeout:25];${via(calles[0])}->.a;${via(calles[1])}->.b;node(w.a)(w.b);out skel 12;`;
+  return `${CABEZA}${via(calles[0])}->.a;${via(calles[1])}->.b;node(w.a)(w.b);out skel 12;`;
 }
+
+/** Las dos calles completas, para cuando se acercan pero en el mapa no comparten un punto. */
+export function consultaDeLasDos(calles: readonly [string, string], caja: string): string {
+  const via = (c: string) => `way["highway"]["name"~"${variantes(c).join('|')}",i](${caja});`;
+  return `${CABEZA}(${via(calles[0])}${via(calles[1])});out tags geom;`;
+}
+
+/** Sin negocios: en un suceso, el nombre de un local en el mapa lo señala sin motivo. */
+const SITIOS = '^(school|university|college|hospital|marketplace|place_of_worship|police|fire_station|bus_station|townhall|theatre|library)$';
 
 export const consultaDeAlrededor = (lat: number, lon: number): string => {
   const cerca = `around:${RADIO},${lat.toFixed(6)},${lon.toFixed(6)}`;
-  return `[out:json][timeout:25];(way(${cerca})["highway"~"${VIAS}"];way(${cerca})["waterway"~"^(river|stream)$"];);out tags geom;`;
+  return `${CABEZA}(way(${cerca})["highway"~"${VIAS}"];way(${cerca})["waterway"~"^(river|stream)$"];);out tags geom;`;
 };
 
-type Elemento = { type: string; lat?: number; lon?: number; tags?: Record<string, string>; geometry?: Array<{ lat: number; lon: number } | null> };
+/** Casas, parques y sitios conocidos de la manzana. Es adorno: si no llega, el mapa sale igual. */
+export const consultaDeLaManzana = (lat: number, lon: number): string => {
+  const en = `${lat.toFixed(6)},${lon.toFixed(6)}`;
+  return (
+    `${CABEZA}(way(around:260,${en})["leisure"~"^(park|pitch|garden|playground)$"];way(around:190,${en})["building"];);out tags geom;` +
+    `nwr(around:190,${en})["amenity"~"${SITIOS}"]["name"];out tags center 12;`
+  );
+};
+
+type Elemento = { type: string; center?: { lat: number; lon: number }; lat?: number; lon?: number; tags?: Record<string, string>; geometry?: Array<{ lat: number; lon: number } | null> };
 
 const SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 
 /** Pregunta al mapa abierto. Cada respuesta queda guardada: la misma esquina no se pide dos veces. */
-async function preguntar(consulta: string, repoRoot: string): Promise<Elemento[] | null> {
+async function preguntar(consulta: string, repoRoot: string, vueltas = 2): Promise<Elemento[] | null> {
   const carpeta = resolve(repoRoot, 'apps/pipeline/out/cache/calles');
   const archivo = resolve(carpeta, `${createHash('sha1').update(consulta).digest('hex')}.json`);
   if (existsSync(archivo)) return JSON.parse(readFileSync(archivo, 'utf-8')) as Elemento[];
+  const datos = await pedir(consulta, vueltas);
+  if (datos) {
+    mkdirSync(carpeta, { recursive: true });
+    writeFileSync(archivo, JSON.stringify(datos));
+  }
+  return datos;
+}
+
+async function pedir(consulta: string, vueltas: number, esperaMs = 12_000): Promise<Elemento[] | null> {
   // Son servidores comunitarios y a veces están llenos: piden esperar unos segundos y volver a probar una vez.
-  for (const [vuelta, servidor] of [...SERVIDORES, ...SERVIDORES].entries()) {
-    if (vuelta === SERVIDORES.length) await new Promise((r) => setTimeout(r, 11_000));
+  for (const [vuelta, servidor] of Array.from({ length: vueltas }, () => SERVIDORES).flat().entries()) {
+    if (vuelta > 0 && vuelta % SERVIDORES.length === 0) await new Promise((r) => setTimeout(r, 11_000));
     try {
       const r = await fetch(servidor, {
         method: 'POST',
         headers: { 'User-Agent': BOT_USER_AGENT, 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: `data=${encodeURIComponent(consulta)}`,
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(esperaMs),
       });
       if (!r.ok || !/json/.test(r.headers.get('content-type') ?? '')) continue;
       const datos = (await r.json()) as { elements?: Elemento[]; remark?: string };
       // Con `remark` la búsqueda se cortó a medias: no se guarda ni se usa.
       if (!datos.elements || datos.remark) continue;
-      mkdirSync(carpeta, { recursive: true });
-      writeFileSync(archivo, JSON.stringify(datos.elements));
       return datos.elements;
     } catch {
       // Se prueba el siguiente servidor.
@@ -184,24 +230,86 @@ export function centroDelCruce(nodos: ReadonlyArray<{ lat?: number; lon?: number
   return n.every((x) => Math.hypot(...metros(x.lat, x.lon, lat, lon)) < 90) ? { lat, lon } : null;
 }
 
+/** Dónde se tocan o casi se tocan dos calles, en metros desde el origen. */
+export function acercamientos(a: readonly CalleDelMapa[], b: readonly CalleDelMapa[], tope = 40): Array<[number, number]> {
+  const sale: Array<[number, number]> = [];
+  const alTramo = (p: readonly [number, number], q: readonly [number, number], r: readonly [number, number]): [number, number] => {
+    const [dx, dy] = [r[0] - q[0], r[1] - q[1]];
+    const f = Math.max(0, Math.min(1, ((p[0] - q[0]) * dx + (p[1] - q[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return [q[0] + dx * f, q[1] + dy * f];
+  };
+  const mirar = (x: readonly CalleDelMapa[], y: readonly CalleDelMapa[]) => {
+    for (const c of x) for (const p of c.pts) for (const d of y) for (let i = 0; i < d.pts.length - 1; i++) {
+      const q = alTramo(p, d.pts[i]!, d.pts[i + 1]!);
+      if (Math.hypot(q[0] - p[0], q[1] - p[1]) <= tope) sale.push([(q[0] + p[0]) / 2, (q[1] + p[1]) / 2]);
+    }
+  };
+  mirar(a, b);
+  mirar(b, a);
+  return sale;
+}
+
 export function callesDelMapa(elementos: readonly Elemento[], lat: number, lon: number): CalleDelMapa[] {
   const sale: CalleDelMapa[] = [];
   for (const e of elementos) {
-    if (e.type !== 'way' || !e.geometry) continue;
+    if (e.type !== 'way' || !e.geometry || (!e.tags?.highway && !e.tags?.waterway)) continue;
     const pts = e.geometry.filter((g): g is { lat: number; lon: number } => Boolean(g)).map((g) => metros(g.lat, g.lon, lat, lon));
     if (pts.length < 2) continue;
-    const h = e.tags?.highway ?? '';
-    const clase = e.tags?.waterway ? 0 : /^(motorway|trunk|primary)$/.test(h) ? 3 : /^(secondary|tertiary)$/.test(h) ? 2 : 1;
-    sale.push({ nombre: e.tags?.name ?? '', clase, pts });
+    sale.push({ nombre: e.tags?.name ?? '', clase: claseDeVia(e.tags), pts });
   }
   return sale;
 }
 
+export const contornos = (elementos: readonly Elemento[], lat: number, lon: number): NonNullable<LugarUbicado['manzana']> =>
+  elementos.flatMap((e) => {
+    const parque = Boolean(e.tags?.leisure);
+    if (e.type !== 'way' || !e.geometry || (!parque && !e.tags?.building) || e.geometry.some((g) => !g)) return [];
+    const pts = e.geometry.map((g) => metros(g!.lat, g!.lon, lat, lon));
+    return pts.length >= 4 ? [{ parque, pts }] : [];
+  }).slice(0, 420);
+
+export const sitiosConocidos = (elementos: readonly Elemento[], lat: number, lon: number): NonNullable<LugarUbicado['sitios']> =>
+  elementos.flatMap((e) => {
+    const [la, lo] = [e.lat ?? e.center?.lat, e.lon ?? e.center?.lon];
+    const nombre = e.tags?.name ?? '';
+    if (nombre.length < 4 || nombre.length > 34) return [];
+    const g = e.tags?.leisure === 'park' ? (e.geometry ?? []).filter((q): q is { lat: number; lon: number } => Boolean(q)) : [];
+    if (g.length > 0) return [{ nombre, x: Math.round(g.reduce((a, q) => a + metros(q.lat, q.lon, lat, lon)[0], 0) / g.length), y: Math.round(g.reduce((a, q) => a + metros(q.lat, q.lon, lat, lon)[1], 0) / g.length) }];
+    if (!e.tags?.amenity || la === undefined || lo === undefined) return [];
+    const [x, y] = metros(la, lo, lat, lon);
+    return [{ nombre, x, y }];
+  }).sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
+
 const corto = (s: string) => limpia(s).replace(/^[Aa]venida\s+/, 'Av. ').replace(/^[Cc]alles?\s+/, '').replace(/^De ([Ll]as?|[Ll]os) /, 'Av. de $1 ').replace(/\bDe (Las?|Los)\b/g, (m) => m.toLowerCase()).replace(/\bde (Las?|Los)\b/g, (m) => m.toLowerCase());
+
+/** Lo guardado en casa, en metros desde un punto; con `radio`, solo lo que pasa cerca. */
+export const enMetros = (tramos: readonly TramoGuardado[], lat: number, lon: number, radio = Infinity): CalleDelMapa[] =>
+  tramos.flatMap(([, nombre, clase, p]) => {
+    const pts: Array<[number, number]> = [];
+    for (let i = 0; i < p.length; i += 2) pts.push(metros(p[i]! / 1e5, p[i + 1]! / 1e5, lat, lon));
+    return pts.some(([x, y]) => Math.hypot(x, y) <= radio) ? [{ nombre, clase, pts }] : [];
+  });
+
+/** La esquina de dos calles: primero donde se tocan; si el mapa no las une (redondel, paso elevado), donde quedan juntas. */
+export function esquinaDe(calles: readonly CalleDelMapa[], a: string, b: string, lat0: number, lon0: number): { lat: number; lon: number } | null {
+  const [unas, otras] = [calles.filter((c) => c.clase > 0 && mismaCalle(a, c.nombre)), calles.filter((c) => c.clase > 0 && mismaCalle(b, c.nombre) && !mismaCalle(a, c.nombre))];
+  const tocan = acercamientos(unas, otras, 3);
+  const juntas = tocan.length > 0 ? tocan : acercamientos(unas, otras);
+  return centroDelCruce(juntas.map(([x, y]) => ({ lat: lat0 - y / METROS, lon: lon0 + x / (METROS * Math.cos((lat0 * Math.PI) / 180)) })));
+}
+
+/** Se llama al terminar la vuelta, cuando ya no hay prisa. */
+export const prepararCallesDeCuenca = (repoRoot: string): Promise<number> => guardarCallesDeCuenca(repoRoot, VIAS, (q) => pedir(q, 1, 70_000));
 
 async function cruzar(a: string, b: string, caja: string, repoRoot: string): Promise<{ lat: number; lon: number } | null> {
   const nodos = await preguntar(consultaDelCruce([a, b], caja), repoRoot);
-  return nodos ? centroDelCruce(nodos) : null;
+  if (!nodos) return null;
+  if (nodos.length > 0) return centroDelCruce(nodos);
+  // Pasa con redondeles y pasos elevados: se ven juntas, pero el mapa no las une.
+  const dos = await preguntar(consultaDeLasDos([a, b], caja), repoRoot);
+  if (!dos?.length) return null;
+  const [lat0, lon0] = [dos[0]!.geometry!.find(Boolean)!.lat, dos[0]!.geometry!.find(Boolean)!.lon];
+  return esquinaDe(callesDelMapa(dos, lat0, lon0), a, b, lat0, lon0);
 }
 
 /** De lo leído en la nota al punto en el mapa, con las calles de alrededor. */
@@ -209,18 +317,21 @@ export async function ubicarLugar(leido: LugarLeido, repoRoot: string): Promise<
   const base = lookupOfflineEcuadorCoord(leido.canton) ?? { lat: -2.9001, lon: -79.0059 };
   const lado = leido.canton === 'cuenca' ? 0.085 : 0.05;
   const caja = [base.lat - lado, base.lon - lado, base.lat + lado, base.lon + lado].map((v) => v.toFixed(3)).join(',');
+  const casa = leido.canton === 'cuenca' ? callesDeCasa(repoRoot) : null;
+  const ciudad = casa && leido.tipo !== 'sitio' ? enMetros(casa, base.lat, base.lon) : [];
+  const esquina = (a: string, b: string) => (casa ? esquinaDe(ciudad, a, b, base.lat, base.lon) : cruzar(a, b, caja, repoRoot));
   let punto: { lat: number; lon: number } | null = null;
   let nombre = '';
   let exacto = true;
   let principales: string[] = [];
   if (leido.tipo === 'cruce') {
-    punto = await cruzar(leido.calles[0], leido.calles[1], caja, repoRoot);
+    punto = await esquina(leido.calles[0], leido.calles[1]);
     nombre = `${corto(leido.calles[0])} y ${corto(leido.calles[1])}`;
     principales = [...leido.calles];
   } else if (leido.tipo === 'tramo') {
     const [via, desde, hasta] = leido.calles;
-    const p = await cruzar(via, desde, caja, repoRoot);
-    const q = await cruzar(via, hasta, caja, repoRoot);
+    const p = await esquina(via, desde);
+    const q = await esquina(via, hasta);
     // Con una sola de las dos esquinas se sabe la zona, no el punto.
     if (p && !q) punto = p;
     if (q && !p) punto = q;
@@ -239,11 +350,10 @@ export async function ubicarLugar(leido: LugarLeido, repoRoot: string): Promise<
     exacto = false;
   }
   if (!punto) return null;
-  const alrededor = await preguntar(consultaDeAlrededor(punto.lat, punto.lon), repoRoot);
-  if (!alrededor) return null;
-  const calles = callesDelMapa(alrededor, punto.lat, punto.lon);
+  const calles = casa ? enMetros(casa, punto.lat, punto.lon, RADIO) : callesDelMapa((await preguntar(consultaDeAlrededor(punto.lat, punto.lon), repoRoot)) ?? [], punto.lat, punto.lon);
   if (calles.filter((c) => c.clase > 0).length < 3) return null;
-  return { ...punto, nombre, exacto, principales, calles };
+  const alrededor = (await preguntar(consultaDeLaManzana(punto.lat, punto.lon), repoRoot, 1)) ?? [];
+  return { ...punto, nombre, exacto, principales, calles, manzana: contornos(alrededor, punto.lat, punto.lon), sitios: sitiosConocidos(alrededor, punto.lat, punto.lon) };
 }
 
 /** ¿Es la misma calle? "Av. De Las Américas" en la nota, "Avenida de las Américas" en el mapa. */
@@ -253,14 +363,13 @@ export function mismaCalle(enNota: string, enMapa: string): boolean {
 
 export const consultaDeCiudad = (lat: number, lon: number): string => {
   const cerca = `around:3600,${lat.toFixed(4)},${lon.toFixed(4)}`;
-  return `[out:json][timeout:25];(way(${cerca})["highway"~"^(motorway|trunk|primary|secondary)$"];way(${cerca})["waterway"="river"];);out tags geom;`;
+  return `${CABEZA}(way(${cerca})["highway"~"^(motorway|trunk|primary|secondary)$"];way(${cerca})["waterway"="river"];);out tags geom;`;
 };
 
 /** Cuando la nota no da un punto: las avenidas y los ríos de Cuenca, sin marcar nada. */
 export async function vistaDeCuenca(repoRoot: string): Promise<LugarUbicado | null> {
   const [lat, lon] = [-2.9012, -79.0052];
-  const elementos = await preguntar(consultaDeCiudad(lat, lon), repoRoot);
-  if (!elementos) return null;
-  const calles = callesDelMapa(elementos, lat, lon);
+  const casa = callesDeCasa(repoRoot)?.filter((t) => t[2] === 0 || t[2] === 3 || (t[2] === 2 && t[1]));
+  const calles = casa ? enMetros(casa, lat, lon, 3600) : callesDelMapa((await preguntar(consultaDeCiudad(lat, lon), repoRoot)) ?? [], lat, lon);
   return calles.length < 12 ? null : { lat, lon, nombre: 'Cuenca', exacto: false, principales: [], calles, general: true };
 }

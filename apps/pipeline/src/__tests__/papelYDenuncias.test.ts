@@ -80,5 +80,6 @@ it('una pregunta sin "¿" tiene su propia pantalla y no se repite', () => {
   const guion = devolverTildes('Militares destruyeron dos motobombas y material de minería ilegal en el sector Infiernillo de Sígsig. El operativo cerró sin personas detenidas, según el reporte militar. Conoces de otras zonas afectadas en Azuay?');
   const planos = planearReelDibujado({ title: 'Militares destruyen material de minería ilegal en Infiernillo, Sígsig', keyPoints: ['Incautación y destrucción de 2 motobombas y 2 platos de lavado'], lugar: 'Sígsig, Azuay', guion, duracion: 13 });
   const ultimo = planos.at(-1)!;
-  assert.deepEqual([ultimo.escena, ultimo.etiqueta, ultimo.texto], ['vecinos', 'TÚ QUÉ DICES', '¿Conoces de otras zonas afectadas en Azuay?']);
+  // Se contesta con sí o no: salen los carteles.
+  assert.deepEqual([ultimo.escena, ultimo.etiqueta, ultimo.texto], ['si-o-no', 'TÚ QUÉ DICES', '¿Conoces de otras zonas afectadas en Azuay?']);
 });

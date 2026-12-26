@@ -27,7 +27,8 @@ describe('vuelcos', () => {
       const archetype = classifyIncidentDiagramArchetype(t);
       assert.equal(archetype, 'traffic_crash', t);
       const e = escenasParaResumen({ archetype, title: t, dato: '', textoCompleto: t });
-      assert.equal(e.hecho, 'vehiculo', t);
+      // Un camión volcado se dibuja como camión, no como un auto cualquiera.
+      assert.equal(e.hecho, /cami[oó]n\b/i.test(t) ? 'camion-parado' : 'vehiculo', t);
       assert.equal(e.volcado, true, t);
     }
   });

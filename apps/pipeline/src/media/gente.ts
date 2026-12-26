@@ -1,5 +1,6 @@
 import { HUESO, Lapiz, OCRE, PIZARRA, SALVIA, SUELO, TERRACOTA, TINTA, azar, en, entre, frena, suaviza, type P } from './lapiz.js';
 import { DE_PIE, camina, cartera, con, esqueleto, gesto, mezclar, muneco, telefono, vivo, type Pose, type Traje } from './muneco.js';
+import { caida, cosaDe, dibujarCosa } from './cosas.js';
 import { esNotaDolorosa } from '../editorial/sensibles.js';
 
 /**
@@ -13,7 +14,7 @@ const plano = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\
 
 const QUIEN: ReadonlyArray<readonly [RegExp, string]> = [
   [/\b(polic\w+|uniformad\w+|guardias?|guardia ciudadana|emov|agentes?)\b/, 'policia'],
-  [/\b(bomber\w+|rescatist\w+|gestion de riesgos|coe)\b/, 'bombero'],
+  [/\b(bomber\w+|rescatist\w+|coe)\b/, 'bombero'],
   [/\b(medic[oa]s?|enfermer\w+|doctor\w*|hospital\w*|veterinari\w+|salud)\b/, 'medico'],
   [/\b(tecnic[oa]s|ingenier\w+|cuadrillas?|obrer\w+|trabajador\w*|etapa|centrosur|emac|obras? (?:de|en|viales?|publicas?|civiles)|maquinaria|mantenimiento)\b/, 'obrero'],
   [/\b(agricult\w+|ganader\w+|campesin\w+|comuner\w+|productor(?:es|as)?|rural\w*)\b/, 'campo'],
@@ -32,17 +33,19 @@ const HACE: ReadonlyArray<readonly [RegExp, string]> = [
   [/\b(disminu\w+|reduc\w+|baj(?:a|an|aron|ara)|caida|descen\w+|men(?:or|os) que)\b/, 'baja'],
   [/\b(suspend\w+|suspension|aplaz\w+|posterg\w+|demor\w+|retras\w+|pendient\w+|espera\w*|en espera|cancel\w+)\b/, 'espera'],
   [/\b(afect\w+|danos?|preocup\w+|riesgos?|alerta\w*|problema\w*|escasez|falta de|perdidas?|emergencia\w*|quejas?|inseguridad|peligro\w*|crisis|deficit|critic\w+)\b/, 'preocupa'],
-  [/\b(celebr\w+|festej\w+|inaugur\w+|gan(?:o|aron|ador\w*)|triunf\w+|logr\w+|festival\w*|fiestas?|conciert\w+)\b/, 'celebra'],
+  [/\b(celebr\w+|festej\w+|inaugur\w+|gan(?:o|aron|ador\w*)|triunf\w+|(?<!\bno (?:se )?)logr\w+|festival\w*|fiestas?|conciert\w+)\b/, 'celebra'],
   [/\b(\d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|horario\w*|plazo\w*|feriado\w*|fecha\w*|cronograma|lunes|martes|miercoles|jueves|viernes|sabado|domingo|\d{1,2}[:h]\d\d|vigencia)\b/, 'fecha'],
   [/\b(revis\w+|inspecc\w+|control\w*|verific\w+|investig\w+|analiz\w+|analisis|estudi(?:o|os|an|a)|inform\w+|document\w+|certificad\w+|ley|leyes|ordenanza\w*|normativa|proces\w+|requisit\w+|contrat\w+|proyecto\w*|plan|planes|evalu\w+|registr\w+|juri\w+|legal\w*)\b/, 'revisa'],
-  [/\b(sector\w*|parroqui\w+|barrio\w*|calles?|avenida|av|plaza|canton\w*|provinci\w+|kilometros?|km|centro historico|ubicad\w+|sede|via|zonas?|norte|sur|cuenca|azuay|ecuador|quito|guayaquil)\b/, 'mapa'],
+  [/\b(sector\w*|parroqui\w+|barrio\w*|calles?|avenida|av|plaza|canton\w*|provinci\w+|kilometros?|km|centro historico|ubicad\w+|sede|via|zonas?|norte|sur)\b/, 'mapa'],
   [/\b(recorr\w+|viaj\w+|asist\w+|acud\w+|visit\w+|lleg\w+|traslad\w+|particip(?:a|an|o|aron|ara|aran))\b/, 'camina'],
 ];
 
-const EN_DUELO = ['llama', 'espera', 'fecha', 'revisa', 'mapa', 'conversa'];
+const EN_DUELO = ['llama', 'espera', 'fecha', 'revisa', 'mapa', 'conversa', 'muestra'];
 const ADENTRO = ['revisa', 'fecha', 'sube', 'baja', 'llama', 'celular'];
-/** Si un gesto ya salió en el video, el siguiente que también le queda a la frase. */
-const DE_RESERVA = ['mapa', 'conversa', 'revisa', 'camina', 'espera'];
+/** Lo que hacen antes que enseñar una cosa: el verbo ya cuenta algo. */
+const ANTES_QUE_LA_COSA = ['llama', 'celular', 'entrega', 'sube', 'baja', 'preocupa', 'celebra'];
+/** Si un gesto ya salió en el video, el siguiente que no afirma nada de más. */
+const DE_RESERVA = ['conversa', 'revisa', 'camina', 'espera'];
 
 const semilla = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -51,13 +54,20 @@ export function genteParaFrase(frase: string, usadas: readonly string[] = [], no
   const t = plano(frase);
   const nota = plano(notaCompleta);
   const duelo = esNotaDolorosa(notaCompleta);
-  const vistos = usadas.filter(esGente).map((e) => e.split(':')[2]);
+  const vistos = usadas.filter(esGente).map((e) => (e.split(':')[2] === 'muestra' ? `muestra-${e.split(':')[5]}` : e.split(':')[2]!));
+  const deLaFrase = cosaDe(frase, duelo);
+  // Si la frase no nombra nada que se pueda dibujar, sirve el asunto del titular, una vez por video.
+  const delTitular = cosaDe(notaCompleta.split(/\. |\n/)[0]!, duelo);
+  const cosa = deLaFrase ?? (delTitular && !vistos.includes(`muestra-${delTitular}`) ? delTitular : null);
   const quien = QUIEN.find(([re]) => re.test(t))?.[1] ?? QUIEN.find(([re]) => re.test(nota))?.[1] ?? 'vecino';
-  const posibles = [...HACE.filter(([re]) => re.test(t)).map(([, g]) => g), ...DE_RESERVA].filter((g) => !duelo || EN_DUELO.includes(g));
-  const hace = posibles.find((g) => !vistos.includes(g)) ?? 'conversa';
+  // De un delito, un robo o una estafa no se festeja nada, aunque la frase diga "logró".
+  const deDelito = /\b(delit\w+|rob(?:o|os|ar|aron)|estaf\w+|fraud\w*|falsific\w+|detenid\w+|preso|narco\w*|droga\w*|extors\w+|corrup\w+|peculado)\b/.test(t);
+  const verbos = HACE.filter(([re, g]) => re.test(t) && !(g === 'celebra' && deDelito)).map(([, g]) => g);
+  const posibles = [...verbos.filter((g) => ANTES_QUE_LA_COSA.includes(g)), ...(deLaFrase ? ['muestra'] : []), ...verbos.filter((g) => !ANTES_QUE_LA_COSA.includes(g)), ...(cosa ? ['muestra'] : []), ...DE_RESERVA].filter((g) => !duelo || EN_DUELO.includes(g));
+  const hace = posibles.find((g) => !vistos.includes(g === 'muestra' ? `muestra-${cosa}` : g)) ?? 'conversa';
   const n = semilla(t);
   const donde = quien === 'campo' ? 'campo' : ADENTRO.includes(hace) ? 'sala' : ['plaza', 'ciudad'][n % 2]!;
-  return `gente:${quien}:${hace}:${donde}:${(n % 9) + (duelo ? 10 : 0)}`;
+  return `gente:${quien}:${hace}:${donde}:${(n % 9) + (duelo ? 10 : 0)}${cosa && ['muestra', 'entrega', 'preocupa'].includes(hace) ? `:${cosa}` : ''}`;
 }
 
 const TELAS = [TERRACOTA, SALVIA, OCRE, PIZARRA, '#A86F52'] as const;
@@ -95,7 +105,7 @@ const hoja = (l: Lapiz, w: number, h: number, renglones: number, avance: number)
 /** Dibuja la escena armada. */
 export function dibujarGente(l: Lapiz, escena: Gente, o: { t: number }): { cuerpo: string; lugar: 'ciudad' | 'plaza' | 'campo' | 'sala' } {
   const { t } = o;
-  const [, quien = 'vecino', hace = 'conversa', lugar = 'plaza', num = '0'] = escena.split(':');
+  const [, quien = 'vecino', hace = 'conversa', lugar = 'plaza', num = '0', cosa = ''] = escena.split(':');
   const duelo = Number(num) >= 10;
   const n = Number(num) % 10;
   const A = vestir(quien, n);
@@ -133,6 +143,18 @@ export function dibujarGente(l: Lapiz, escena: Gente, o: { t: number }): { cuerp
         pone(a.x, muneco(l, a.pose ?? vivo(gesto(t, [[0.9, DE_PIE], [1.25, con({ torso: 4, frente: [100, 14] })], [2.4, con({ torso: 2, frente: [88, 22] })]]), t), { ...A, cara, enFrente: l.linea([[0, 8], [26, -34]], 10, TERRACOTA) }));
       break;
     }
+    case 'muestra': {
+      // La cosa cae en su sitio, rebota, y quien la trae la señala.
+      const f = entre((t - 0.15) / 0.42);
+      const rebote = f >= 1 ? Math.abs(Math.sin((t - 0.57) * 9)) * 34 * Math.exp(-(t - 0.57) * 4.6) : 0;
+      const a = llegaA(258, con({ frente: [80, 10] }), 0.8);
+      const pose = a.pose ?? vivo(gesto(t, [[0.8, con({ frente: [80, 10] })], [1.2, con({ torso: 5, frente: [104, 8] })], [2.5, con({ torso: 2, frente: [66, 44], atras: [-40, 60] })], [3.3, con({ torso: 5, frente: [100, 10] })]]), t);
+      cuerpo =
+        `<ellipse cx="722" cy="${Y - 2}" rx="${(110 + 100 * f).toFixed(0)}" ry="20" fill="${TINTA}" opacity="${(0.22 * f).toFixed(2)}"/>` +
+        en(722, Y - 8 - 620 * (1 - f * f) - rebote, dibujarCosa(l, cosa, t), { escala: 1.36 }) + en(722, Y, caida(l, (t - 0.57) / 0.5)) +
+        pone(a.x, muneco(l, pose, { ...A, cara: duelo ? 'triste' : 'tranquila' }));
+      break;
+    }
     case 'revisa': {
       const x = Math.sin(t * 1.5) * 92;
       const pose = vivo(con({ torso: 7, cabeza: 6, frente: [82 + Math.sin(t * 1.5) * 10, 10], atras: [-18, 40] }), t);
@@ -155,7 +177,7 @@ export function dibujarGente(l: Lapiz, escena: Gente, o: { t: number }): { cuerp
       cuerpo =
         pone(744, muneco(l, vivo(poseB, t, 1), { ...B, cara: da > 0.6 ? alegre : cara }), { espejo: true }) +
         pone(a.x, muneco(l, poseA, { ...A, cara: alegre })) +
-        en(caja[0], caja[1] + 20, l.caja(-62, -76, 124, 88, '#C9A673', { grosor: 7 }) + l.linea([[0, -76], [0, 12]], 13, TERRACOTA) + l.linea([[-60, -46], [60, -46]], 6));
+        (cosa ? en(caja[0], caja[1] + 34, dibujarCosa(l, cosa, t), { escala: 0.5 }) : en(caja[0], caja[1] + 20, l.caja(-62, -76, 124, 88, '#C9A673', { grosor: 7 }) + l.linea([[0, -76], [0, 12]], 13, TERRACOTA) + l.linea([[-60, -46], [60, -46]], 6)));
       break;
     }
     case 'sube':
@@ -175,7 +197,7 @@ export function dibujarGente(l: Lapiz, escena: Gente, o: { t: number }): { cuerp
       const s = Math.sin(t * 2.2);
       const cabeza = con({ torso: 3 + s * 2, cabeza: s * 8, frente: [152, -128], atras: [-152, 128] });
       cuerpo =
-        pone(708, muneco(l, vivo(con({ torso: 7, frente: [72 + s * 8, 40], atras: [-20, 40] }), t, 2), { ...A, cara: 'tranquila' }), { espejo: true }) +
+        (cosa ? en(760, Y - 6, dibujarCosa(l, cosa, t), { escala: 1.12 }) : pone(708, muneco(l, vivo(con({ torso: 7, frente: [72 + s * 8, 40], atras: [-20, 40] }), t, 2), { ...A, cara: 'tranquila' }), { espejo: true })) +
         pone(352, muneco(l, mezclar(DE_PIE, cabeza, suaviza((t - 0.3) / 0.4)), { ...B, sombrero: false, cara: 'triste' })) +
         en(540, 640, l.forma([[0, -84], [82, 56], [-82, 56]], OCRE, { grosor: 9 }) + l.linea([[0, -36], [0, 12]], 15) + l.circulo(0, 35, 6, TINTA, { corrida: 0, grosor: 3 }), { escala: frena((t - 0.5) / 0.35) * (1 + Math.max(0, Math.sin(t * 6)) * 0.06) });
       break;
@@ -248,4 +270,27 @@ export function quienSeAcerca(l: Lapiz, escena: string, t: number, semillaDelCol
   const c = camina({ de: espejo ? 1250 : -170, a: x, desde: 0.3, dura: 0.9, t, escala: 1.36 });
   const pose = c.anda || t < 0.3 ? c.pose : vivo(gesto(t, [[1.2, DE_PIE], [1.6, con({ torso: 3, frente: [100, 12] })], [3, con({ torso: 3, frente: [92, 18] })], [3.5, con({ frente: [30, 60] })]]), t);
   return pone(c.x, muneco(l, pose, vestir('vecino', semillaDelColor)), { espejo, k: 1.36, y: SUELO + 46 });
+}
+
+const LETRA: Record<string, readonly (readonly P[])[]> = {
+  S: [[[52, 14], [34, 0], [12, 8], [10, 32], [34, 48], [54, 64], [48, 92], [24, 100], [6, 86]]],
+  I: [[[30, 0], [30, 100]], [[40, -34], [26, -16]]],
+  N: [[[8, 100], [8, 0], [52, 100], [52, 0]]],
+  O: [[[30, 0], [54, 20], [56, 60], [44, 94], [18, 96], [4, 64], [8, 20], [30, 0]]],
+};
+
+/** Dos vecinos responden la pregunta del final, cada uno con su cartel. Invita a contestar en los comentarios. */
+export function dibujarSiONo(l: Lapiz, t: number, n: number): string {
+  const cartel = (letras: string, color: string) =>
+    l.linea([[0, 60], [0, -30]], 11, '#8A6A4C') + l.caja(-104, -196, 208, 168, HUESO, { grosor: 9 }) + l.caja(-90, -182, 180, 140, color, { grosor: 0, corrida: 0 }) +
+    [...letras].map((c, i) => LETRA[c]!.map((tr) => l.linea(tr.map(([x, y]): P => [(i ? 12 : -78) + x * 1.02, -160 + y * 0.96]), 19, HUESO)).join('')).join('');
+  const lado = (x: number, desde: number, espejo: boolean, letras: string, color: string, i: number) => {
+    const c = camina({ de: desde, a: x, dura: 0.5 + i * 0.1, t, escala: K, llega: DE_PIE });
+    // Se turnan para alzarlo.
+    const alza = c.anda ? 0 : 0.5 + 0.5 * Math.sin(t * 3.2 + i * Math.PI);
+    const pose = c.anda ? c.pose : vivo(con({ torso: alza * 3, frente: [80 + alza * 26, 36 - alza * 6] }), t, i);
+    const m = palma(c.x, esqueleto(pose).manoF, espejo);
+    return pone(c.x, muneco(l, pose, { ...vestir('vecino', n + i * 4), sombrero: i === 1, cara: 'tranquila' }), { espejo }) + (c.anda ? '' : en(m[0], m[1] + 26, cartel(letras, color), { escala: 0.9 * frena((t - 0.45 - i * 0.14) / 0.26), giro: Math.sin(t * 3.2 + i * Math.PI) * 5 }));
+  };
+  return lado(176, -200, false, 'SI', '#7F9A6B', 0) + lado(904, 1290, true, 'NO', TERRACOTA, 1);
 }
