@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:08:19.928Z",
+  "updatedAt": "2026-12-26T03:32:19.720Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -174,6 +174,18 @@
       "titulo": "Incendio causa daños materiales en un inmueble, en Cuenca",
       "fuente": "Diario El Universo",
       "resultado": "Error al redactar (SyntaxError)"
+    },
+    {
+      "hora": "2026-12-26T03:19:09.180Z",
+      "titulo": "ATENCIÓN Dos personas resultaron heridas esta mañana tras un siniestro de tránsito en la vía #Cuenc",
+      "fuente": "NuevoTiempoCuenca (Radar Social)",
+      "resultado": "Error al redactar (ZodError: bodyParagraphs)"
+    },
+    {
+      "hora": "2026-12-26T03:23:34.012Z",
+      "titulo": "GIRÓN ​|| El Cuerpo de Bomberos de Girón informa que atendió un siniestro de tránsito en el sector",
+      "fuente": "Toquilla Digital (Radar Social)",
+      "resultado": "publicada"
     }
   ],
   "items": [
@@ -190,7 +202,7 @@
         "rawSummary": "Más de 150 agricultores forman parte del trabajo que INAEXPO mantiene para impulsar el desarrollo productivo de la cadena del […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-26T03:00:07.787Z",
+      "queuedAt": "2026-12-26T03:27:02.518Z",
       "localScore": 2
     },
     {
@@ -206,7 +218,23 @@
         "rawSummary": "Ecuador cuenta con más de 5,4 millones de hogares, según el INEC. En 2024, el 95 % de las familias […]",
         "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-26T03:00:09.206Z",
+      "queuedAt": "2026-12-26T03:27:03.680Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "Aristegui Noticias on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Un detenido tras explosión de pirotecnia en cortejo fúnebre en la GAM; hay dos heridos",
+        "link": "https://www.msn.com/es-mx/noticias/other/un-detenido-tras-explosi%C3%B3n-de-pirotecnia-en-cortejo-f%C3%BAnebre-en-la-gam-hay-dos-heridos/ar-AA2klWkb",
+        "publishedAt": "2026-12-25T17:16:34.000Z",
+        "rawSummary": "Diagnosticaron al adolescente de 15 años con una quemadura de segundo grado en la pierna derecha y otra de primer grado en un testículo.",
+        "publisherLabel": "Aristegui Noticias on MSN"
+      },
+      "queuedAt": "2026-12-26T03:24:18.096Z",
       "localScore": 2
     },
     {
@@ -222,8 +250,24 @@
         "rawSummary": "Kevin Agustín Quintana Machado está señalado como el presunto autor de los disparos que mataron a un joven de 24 años. Hay dos detenidos y buscan a otro sospechoso.",
         "publisherLabel": "A24 on MSN"
       },
-      "queuedAt": "2026-12-26T02:57:48.306Z",
+      "queuedAt": "2026-12-26T03:24:18.985Z",
       "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Productores de camarón de Ecuador dejarán de sembrar hectáreas en 2027",
+        "link": "https://www.elcomercio.com/actualidad/negocios/productores-camaron-ecuador-dejaran-sembrar-hectareas-2027/",
+        "publishedAt": "2026-12-26T03:00:00.000Z",
+        "rawSummary": "Las exportaciones de camarón de Ecuador crecen en 2026, según los datos del Banco Central; pero, su producción se encareció y el precio de la libra cayó.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-26T03:24:49.024Z",
+      "localScore": 0
     },
     {
       "item": {
@@ -239,7 +283,7 @@
         "publisherLabel": "Diario El Universo",
         "imageUrl": "https://eluniverso.com/resizer/nGzCsJRbXQ_OubsrQmB6-SZSRG0=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/DSP3GD5CZ5DWDD6RSJIPDZEQQM.jpg"
       },
-      "queuedAt": "2026-12-26T02:59:39.684Z",
+      "queuedAt": "2026-12-26T03:24:49.721Z",
       "localScore": 0
     },
     {
@@ -255,7 +299,7 @@
         "rawSummary": "El Instituto Geofísico detalló la profundidad, las coordenadas y la ubicación del epicentro en su informe revisado.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-26T02:59:55.787Z",
+      "queuedAt": "2026-12-26T03:26:48.203Z",
       "localScore": 0
     }
   ]
