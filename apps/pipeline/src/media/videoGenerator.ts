@@ -20,7 +20,8 @@ import {
 } from './brollLedger.js';
 import { generateCleanEditorialBackdrop } from './editorialFallbackCover.js';
 import { renderDatosTinta } from './escenaTinta.js';
-import { armarYRevisar, planearReelDibujado } from './reelDibujado.js';
+import { armarYRevisar, planearReelDibujado, tramosDelGuion } from './reelDibujado.js';
+import { elegirFotosDeContexto } from './fotosDeContexto.js';
 import { revisarReel } from './revisionReel.js';
 import { fetchPexelsVideoClip, fetchPixabayVideoClip, fetchWikimediaVideoClip } from './pixabayClient.js';
 import { selectCuencaLocalBrollClips } from './cuencaBrollBank.js';
@@ -3422,9 +3423,28 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         webPublicDir: input.webPublicDir,
         workDir,
       }));
-    if (foto) console.log(`[Video Dibujado] En el papel: ${foto.etiqueta || 'foto del lugar'} (${foto.credito})`);
     // Los dibujos y los subtítulos van con el mismo reloj: si no, la pregunta sonaba y su pantalla llegaba un segundo tarde.
+    // Cada frase saca su foto: el tranvía cuando se habla del tranvía. En sucesos solo valen la foto oficial y el mapa.
     const relojDeLaVoz = bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1));
+    const enSuceso = Boolean(input.safeIncidentMode) || esNotaDolorosa(textoCompleto) || esCasoReservado(textoCompleto);
+    const contexto = enSuceso
+      ? []
+      : await elegirFotosDeContexto({
+          // Tras la pregunta va el titular; las fotos empiezan en la frase siguiente.
+          frases: tramosDelGuion(bodyNarration, invitacionStart, relojDeLaVoz)
+            .filter((t, i, todos) => i > (/\?$/.test(todos[0]!.frase) && todos.length > 2 ? 1 : 0) && !/\?$/.test(t.frase) && t.hasta - t.desde >= 2.3)
+            .map((t) => t.frase),
+          title: input.title,
+          slug: input.slug,
+          webPublicDir: input.webPublicDir,
+          workDir,
+          repoRoot: input.repoRoot,
+        }).catch((err: Error) => {
+          console.warn(`[Video Dibujado] Sin fotos de contexto: ${err.message}`);
+          return [];
+        });
+    for (const c of contexto) console.log(`[Video Dibujado] Foto para "${c.frase.slice(0, 50)}": ${c.foto.lugar} (${c.foto.credito})`);
+    if (foto) console.log(`[Video Dibujado] En el papel: ${foto.etiqueta || 'foto del lugar'} (${foto.credito})`);
     const planos = planearReelDibujado({
       title: input.title,
       summary: input.hook,
@@ -3433,7 +3453,9 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       guion: bodyNarration,
       duracion: invitacionStart,
       palabras: relojDeLaVoz,
-      ...(foto ? { foto } : {}),
+      // Una vista general o la misma foto repetida cede el lugar a la de la frase.
+      ...(foto && !(contexto.length > 0 && (foto.general || contexto.some((c) => c.foto.lugar === foto.lugar))) ? { foto } : {}),
+      contexto,
     });
     if (invitacionFile) {
       planos.push({ escena: 'reportar', texto: 'cholofino.com/denuncias', etiqueta: invitacion.etiqueta, durationSec: invitacionDuration });
