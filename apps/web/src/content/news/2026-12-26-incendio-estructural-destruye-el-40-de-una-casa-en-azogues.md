@@ -36,7 +36,10 @@ mapLat: -2.6240207
 mapLon: -78.6819577
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1205173545379659/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues.mp4
+videoPublished: true
+fbPostId: "1205173545379659"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues.mp3
 tags:
   - autopista cuenca azogues

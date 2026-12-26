@@ -1773,10 +1773,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues-story.jpg",
     "id": "2026-12-26-incendio-estructural-destruye-el-40-de-una-casa-en-azogues",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-26T18:12:25.122Z",
-    "updatedAt": "2026-12-26T18:12:25.122Z"
+    "updatedAt": "2026-12-26T18:33:37.967Z",
+    "dispatchedAt": "2026-12-26T18:34:05.761Z",
+    "postId": "1205173545379659",
+    "videoUrl": "https://www.facebook.com/reel/1205173545379659/",
+    "commentId": "1205173545379659_1519783953689057"
   },
   {
     "slug": "2026-12-26-el-coe-nacional-despliega-asistencia-y-maquinaria-en-azuay-y-la-costa-por-el-n",
