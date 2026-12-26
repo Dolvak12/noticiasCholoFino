@@ -1,4 +1,4 @@
-import { cupoDelDia, esHechoDuro } from './hechosDuros.js';
+import { cupoDelDia, esHechoDuro, tienePase } from './hechosDuros.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
@@ -41,6 +41,7 @@ export async function enforcePipelinePublicationPolicy(input: {
   dryRun?: boolean;
   publicadasEstaCorrida?: Array<{ firstPublishedAt: string; normalizedTitle: string; summary: string }>;
   hechoDuro?: boolean;
+  pase?: boolean;
   isBreakingOrCritical?: boolean;
   useHourlyPacing?: boolean;
   now?: Date;
@@ -72,6 +73,14 @@ export async function enforcePipelinePublicationPolicy(input: {
     entradas: effectiveEntries,
     topeBase: baseMaxDaily,
     duro: input.hechoDuro ?? esHechoDuro(input.title, input.summary),
+    pase:
+      input.pase ??
+      tienePase({
+        title: input.title,
+        summary: input.summary,
+        zone: (input.rewrittenPayload as Partial<RewrittenArticle> | undefined)?.zone,
+        link: (input.rawPayload as Partial<RawNewsItem> | undefined)?.link,
+      }),
     urgente: Boolean(input.isBreakingOrCritical),
     conRitmo: hourlyPacingActive,
     nocheRutina: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',

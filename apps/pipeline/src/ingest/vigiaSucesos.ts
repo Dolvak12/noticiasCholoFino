@@ -19,6 +19,12 @@ const FUENTES = new Set([
   'wradio-cuenca-wp',
   'telerama-noticias-austro',
   'ecu911',
+  'policia-noticias',
+  'noticias-del-canar',
+  'radar-sucesos-azogues',
+  'radar-sucesos-troncal',
+  'bing-news-cuenca-cronica-roja',
+  'bing-news-cuenca-sucesos',
 ]);
 const CADA_MS = 10 * 60_000;
 const VIGENCIA_MS = 8 * 3600_000;

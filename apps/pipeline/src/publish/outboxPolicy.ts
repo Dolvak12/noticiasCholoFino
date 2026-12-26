@@ -6,6 +6,7 @@ import {
   filterSpecificFactTokens,
   hasConflictingLocationAnchor,
 } from '../store/stateStore.js';
+import { HORAS_DEL_PASE, tienePase } from '../editorial/hechosDuros.js';
 
 const TIME_SENSITIVE_ALERT_RE =
   /(cierre vial|cerrad[oa]|parcialmente habilitad[oa]|corte de agua|corte de luz|deslizamiento|derrumbe|inundacion|desbordamiento|alerta|lluvias)/i;
@@ -155,9 +156,16 @@ export function evaluateOutboxStaleness(
     createdAt: string;
     isBreaking?: boolean;
     breakingOverflowEligible?: boolean;
+    caption?: string;
+    zone?: string;
   },
   nowMs = Date.now()
 ): { stale: boolean; reason?: string } {
+  if (tienePase({ title: item.title, summary: item.caption, zone: item.zone })) {
+    return nowMs - Date.parse(item.createdAt || '') > HORAS_DEL_PASE * 3600_000
+      ? { stale: true, reason: 'expired-pase-20h' }
+      : { stale: false };
+  }
   if (isStaleFromPreviousEcuadorDay(item.createdAt, nowMs)) {
     return { stale: true, reason: 'expired-stale-prev-day' };
   }
@@ -426,7 +434,10 @@ export function evaluateFacebookDailyCap(params: {
   breakingOverflowMax: number;
   breakingOverflowEligible?: boolean;
   overflowDispatchedToday?: number;
+  /** Hecho violento del Austro: sale siempre, por decisión del dueño (25 dic 2026). */
+  pase?: boolean;
 }): { allowed: boolean; isOverflow: boolean; effectiveMax: number } {
+  if (params.pase) return { allowed: true, isOverflow: true, effectiveMax: 0 };
   const {
     dispatchedToday,
     fbMaxDaily,

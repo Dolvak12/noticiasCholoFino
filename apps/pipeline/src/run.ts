@@ -29,7 +29,7 @@ import {
   isStrictVideoOnlyCrimeStory,
 } from './ingest/enricher.js';
 import { extractNumbers, hashUrl, StateStore } from './store/stateStore.js';
-import { sigueRetenida } from './editorial/revisionAutomatica.js';
+import { anotarRetenida, comoCorregir, revisarSuceso, sigueRetenida } from './editorial/revisionAutomatica.js';
 import { writeUpdateParagraph } from './ai/updateWriter.js';
 import { loadYoutubeInbox, consumeYoutubeInbox } from './ingest/youtubeInbox.js';
 import { loadEditorialTips, consumeLocalEditorialTips } from './ingest/editorialTipInbox.js';
@@ -49,7 +49,7 @@ import {
   isArchiveOrPaginationUrl,
   isOpinionOrEditorialColumn,
 } from './ingest/freshnessGuard.js';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   loadEditorialQueue,
   mergeFreshAndQueuedItems,
@@ -84,9 +84,15 @@ import {
 import { evaluateEditorialQuality } from './editorial/qualityBenchmark.js';
 import { buscarAntecedentes, hallazgosDeRedaccion } from './editorial/redaccion.js';
 import { asegurarCoherencia, mismoHecho } from './editorial/coherencia.js';
-import { cupoDelDia, esHechoDuro, nombreVisibleFuente } from './editorial/hechosDuros.js';
+import {
+  cupoDelDia,
+  esHechoDuro,
+  HORAS_DEL_PASE,
+  nombraOtroLugarDelAustro,
+  nombreVisibleFuente,
+  tienePase,
+} from './editorial/hechosDuros.js';
 import { evaluarFrenoCalidad } from './editorial/frenoCalidad.js';
-import { anotarRetenida } from './editorial/revisionAutomatica.js';
 import {
   isSafeIncidentMapOnlyStory,
   resolveVisualsForArticle,
@@ -127,6 +133,9 @@ import { respetarTurnoDelRespaldo } from './utils/turnoDelRespaldo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
+const PASES_POR_VUELTA = 3;
+const NOVEDAD_DE_UN_CASO =
+  /\b(?:detien\w*|detenid[oa]s?|captur\w*|aprehend\w*|identific\w*|a[ií]sla\w*|sentenci\w*|procesad[oa]s?|prisi[oó]n|audiencia|investiga\w*|allana\w*)\b/i;
 const LISTADOS_SIN_FECHA = new Set(OFFICIAL_SOURCES.filter((f) => f.type === 'html-list').map((f) => f.id));
 dotenv.config({ path: resolve(REPO_ROOT, '.env') });
 dotenv.config();
@@ -260,9 +269,8 @@ async function main() {
     publishedTodayEc >= effectiveBreakingMax
   ) {
     console.log(
-      `[Ritmo diario] Tope máximo diario (${publishedTodayEc}/${effectiveBreakingMax} notas) alcanzado hoy. Omitiendo publicación automática para cuidar la calidad editorial.`
+      `[Ritmo diario] Tope máximo diario (${publishedTodayEc}/${effectiveBreakingMax} notas) alcanzado hoy: en esta vuelta solo salen los sucesos con pase.`
     );
-    return;
   }
 
   const store = new StateStore(REPO_ROOT);
@@ -368,9 +376,20 @@ async function main() {
     !tieneFechaDudosa(c.primary, LISTADOS_SIN_FECHA) &&
     esHechoDuro(c.primary.title, c.primary.rawSummary) &&
     Date.now() - Date.parse(c.primary.publishedAt) < 12 * 3600_000;
-  clusters.sort((a, b) => Number(esDuroReciente(b)) - Number(esDuroReciente(a)));
+  // Pase total a los hechos violentos del Austro (decisión del dueño, 25 dic 2026).
+  const conPase = new Set(
+    clusters.filter((c) =>
+      [c.primary, ...c.related].some((m) => tienePase({ title: m.title, summary: m.rawSummary, link: m.link }))
+    )
+  );
+  // Los listados sin fecha van después: suelen traer crímenes de hace meses y no deben gastar el tiempo de los de hoy.
+  const turno = (c: (typeof clusters)[number]) =>
+    conPase.has(c) && !tieneFechaDudosa(c.primary, LISTADOS_SIN_FECHA) ? 2 : conPase.has(c) || esDuroReciente(c) ? 1 : 0;
+  clusters.sort((a, b) => turno(b) - turno(a));
 
   let publishedCount = 0;
+  let publicadasConPase = 0;
+  let quedanConPase = false;
   let videosGeneratedThisRun = 0;
   let nationalPublishedCount = 0;
   let quarantinedCount = 0;
@@ -424,10 +443,15 @@ async function main() {
       );
       break;
     }
-    if (esDuroReciente(cluster)) {
+    const clusterPase = conPase.has(cluster);
+    if (clusterPase || esDuroReciente(cluster)) {
       enCurso = { titulo: cluster.primary.title, fuente: cluster.primary.sourceName, publicadas: publishedCount };
     }
-    const limitReachedForRun = publishedCount >= args.limit;
+    // El límite por corrida cuenta solo las demás notas. Los sucesos van de tres en tres para no llenar la memoria del
+    // servidor: si quedan más, el motor se despierta enseguida y sigue con ellos.
+    const limitReachedForRun = clusterPase
+      ? publicadasConPase >= PASES_POR_VUELTA
+      : publishedCount - publicadasConPase >= args.limit;
     const clusterBreakingPreCheck =
       isCuencaAzuayCriticalBreakingCluster(cluster) || isBreakingHighImpactCluster(cluster);
     const clusterDuro = esHechoDuro(cluster.primary.title, cluster.primary.rawSummary);
@@ -439,12 +463,21 @@ async function main() {
         entradas: [...entradasDelIndice, ...publicadasEstaCorrida],
         topeBase: maxDailyArticles,
         duro: clusterDuro,
+        pase: clusterPase,
         urgente: clusterBreakingPreCheck,
         conRitmo: hourlyPacingEnabled,
         nocheRutina: process.env.ALLOW_NIGHT_ROUTINE_PUBLISH === 'true',
       }).permitido;
 
     const raw = cluster.primary;
+    const vigencia = (iso: string | undefined, horas = HORAS_DEL_PASE) =>
+      evaluateFreshnessIso(iso, clusterPase ? { requireSameEcuadorDayOrLatePrevEvening: false, maxAgeHours: horas } : undefined);
+    // Un suceso que tropezó por la redacción espera la próxima vuelta, aunque su fuente ya no lo muestre.
+    const volverAIntentar = () => {
+      if (clusterPase && !args.dryRun && !tieneFechaDudosa(raw, LISTADOS_SIN_FECHA)) {
+        deferredQueue.push({ item: raw, queuedAt: new Date().toISOString(), localScore: 10 });
+      }
+    };
     const markYoutubeConsumed = () => {
       for (const member of [raw, ...(cluster.related || [])]) {
         if (youtubePool.some((y) => y.link === member.link)) consumedYoutubeLinks.add(member.link);
@@ -462,7 +495,8 @@ async function main() {
     }
     const urlDateIso = extractDateFromUrl(raw.link);
     if (urlDateIso) {
-      const urlFreshness = evaluateFreshnessIso(urlDateIso);
+      // El enlace solo dice el día (cuenta desde las 7:00); la hora la da la fuente.
+      const urlFreshness = vigencia(urlDateIso, HORAS_DEL_PASE + 17);
       if (!urlFreshness.fresh) {
         markYoutubeConsumed();
         console.log(
@@ -471,7 +505,7 @@ async function main() {
         continue;
       }
     }
-    const feedFreshness = evaluateFreshnessIso(raw.publishedAt);
+    const feedFreshness = vigencia(raw.publishedAt);
     if (!feedFreshness.fresh) {
       markYoutubeConsumed();
       console.log(
@@ -481,6 +515,7 @@ async function main() {
     }
 
     if (yaSalioDelEnfoque(REPO_ROOT, raw.link)) {
+      ultimoMotivo = 'Ya descartada: es vieja o no ocurrió en el Austro';
       markYoutubeConsumed();
       continue;
     }
@@ -519,7 +554,8 @@ async function main() {
       continue;
     }
 
-    if (sigueRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length)) {
+    if (sigueRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, clusterPase)) {
+      ultimoMotivo = 'Retenida en una vuelta anterior; espera otra fuente';
       markYoutubeConsumed();
       continue;
     }
@@ -528,6 +564,7 @@ async function main() {
     if (dup.duplicate) {
       markYoutubeConsumed();
       skippedDupCount++;
+      ultimoMotivo = `Ya publicada: ${dup.matchSlug ?? 'mismo enlace'}`;
       // Mismo hecho con datos nuevos => se ANEXA como "Actualización" a la nota existente (no se pierde ni se duplica).
       if (
         !args.dryRun &&
@@ -589,6 +626,8 @@ async function main() {
     }
 
     if (limitReachedForRun || dailyCapReachedForRun) {
+      ultimoMotivo = limitReachedForRun ? 'En cola: límite de esta vuelta' : 'En cola: tope del día';
+      if (clusterPase) quedanConPase = true;
       markYoutubeConsumed();
       // Sin fecha comprobada no ocupa un lugar en la cola: su fuente se vuelve a leer en cada corrida.
       if (tieneFechaDudosa(raw, LISTADOS_SIN_FECHA)) continue;
@@ -607,7 +646,7 @@ async function main() {
     }
 
     const isLocalAzuay = geoCheck.localScore >= 2;
-    if (!isLocalAzuay && nationalPublishedCount >= 1) {
+    if (!isLocalAzuay && !clusterPase && nationalPublishedCount >= 1) {
       markYoutubeConsumed();
       console.log(`[Cuota 80%+ Local] Límite nacional por corrida alcanzado, omitiendo: ${raw.title}`);
       continue;
@@ -619,7 +658,7 @@ async function main() {
       const clusterBreakingOverflow = isCuencaAzuayCriticalBreakingCluster(cluster);
       const minSocialPriority = Number.parseInt(process.env.FB_MIN_PRIORITY_SCORE || '6', 10);
       const promoteToSocial =
-        clusterBreakingOverflow || clusterIsBreaking || clusterPriorityScore >= minSocialPriority;
+        clusterPase || clusterBreakingOverflow || clusterIsBreaking || clusterPriorityScore >= minSocialPriority;
 
       // 2. Ojos de investigación: cruce multi-fuente + HTML + Gemini Vision en infografías oficiales
       let enrichTimer: ReturnType<typeof setTimeout> | undefined;
@@ -647,9 +686,11 @@ async function main() {
           if (enrichTimer) clearTimeout(enrichTimer);
         });
       if (enrichment.extractedPublishedAt) {
-        const htmlFreshness = evaluateFreshnessIso(enrichment.extractedPublishedAt);
+        const htmlFreshness = vigencia(enrichment.extractedPublishedAt);
         if (!htmlFreshness.fresh) {
           markYoutubeConsumed();
+          // Una nota vieja no rejuvenece: se recuerda para no abrirla en cada vuelta.
+          if (!args.dryRun && htmlFreshness.reason !== 'future-date') recordarFueraDelEnfoque(REPO_ROOT, raw.link);
           console.log(
             `[Filtro Vigencia HTML] Omitida nota con fecha original antigua (${enrichment.extractedPublishedAt}, ${htmlFreshness.reason}): ${raw.title}`
           );
@@ -659,6 +700,7 @@ async function main() {
 
       if (tieneFechaDudosa(raw, LISTADOS_SIN_FECHA) && !enrichment.extractedPublishedAt) {
         markYoutubeConsumed();
+        if (!args.dryRun) anotarRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, ['Sin fecha comprobada']);
         console.log(`[Filtro Vigencia] Omitida: no se pudo comprobar la fecha de "${raw.title}"`);
         continue;
       }
@@ -734,6 +776,26 @@ async function main() {
           `[EditorialQA Safety] Alertas en "${rewritten.title.slice(0, 60)}": ${qualityReport.safetyFlags.join(' | ')}`
         );
       }
+      // Un hecho violento que la revisión retendría se rehace antes de perderlo: sin nombres y con quién informó.
+      if (clusterPase && llm.name !== 'extractive') {
+        const pendiente = revisarSuceso(rewritten, raw, enrichment.sourceNames);
+        if (!pendiente.aprobada) {
+          const corregida = await reviseArticleForEditorialQuality(
+            rewritten,
+            qualityReport,
+            raw,
+            llm,
+            enrichment,
+            antecedentes,
+            comoCorregir(pendiente.motivos)
+          );
+          if (corregida && revisarSuceso(corregida, raw, enrichment.sourceNames).motivos.length < pendiente.motivos.length) {
+            rewritten = corregida;
+            qualityReport = scoreDraft(corregida);
+            console.log(`[Pase violencia] Rehecha para poder salir: ${pendiente.motivos.join(' ').slice(0, 160)}`);
+          }
+        }
+      }
       const coherencia = await asegurarCoherencia(rewritten, antecedentes, llm, (borrador, problemas) =>
         reviseArticleForEditorialQuality(borrador, scoreDraft(borrador), raw, llm, enrichment, antecedentes, problemas),
         { title: raw.title, texto: `${raw.rawSummary}\n${enrichment.combinedSummary}` }
@@ -742,6 +804,7 @@ async function main() {
         markYoutubeConsumed();
         quarantinedCount++;
         if (!args.dryRun) anotarRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, coherencia.motivos);
+        volverAIntentar();
         console.warn(`[Coherencia] Retenida "${rewritten.title.slice(0, 70)}": ${coherencia.motivos.join(' ')}`);
         continue;
       }
@@ -764,7 +827,9 @@ async function main() {
         factBox: rewritten.factBox,
         body: rewritten.bodyParagraphs.join('\n\n'),
       });
-      if (staleCopy.stale || deOtroDia) {
+      // "Detienen al sospechoso del crimen del martes" es noticia de hoy sobre un hecho de otro día.
+      const novedadDelCaso = clusterPase && NOVEDAD_DE_UN_CASO.test(raw.title);
+      if ((staleCopy.stale || deOtroDia) && !novedadDelCaso) {
         markYoutubeConsumed();
         quarantinedCount++;
         const qPath = sendToQuarantine(
@@ -846,7 +911,9 @@ async function main() {
         }
         continue;
       }
-      const isForeignFinal = isForeignNonEcuadorStory(rewritten.title, rewritten.summary, raw.link);
+      // El sicariato de Azogues del 24 de diciembre se descartó como extranjero porque la redacción no nombró el lugar.
+      const isForeignFinal =
+        isForeignNonEcuadorStory(rewritten.title, rewritten.summary, raw.link) && !nombraOtroLugarDelAustro(raw.title);
       if (isForeignFinal) {
         quarantinedCount++;
         const qPath = sendToQuarantine(
@@ -897,12 +964,13 @@ async function main() {
         (isCriticalAustroViolence || (isStrictViolenceCrime && isAustroFinal && !isOtherProvinceLocal)) &&
         process.env.FORCE_VIDEO_ON_CRITICAL_CRIME !== 'false';
       const effectiveBreakingOverflow =
-        (clusterBreakingOverflow || isCriticalAustroViolence || forceViolenceVideo) &&
+        (clusterPase || clusterBreakingOverflow || isCriticalAustroViolence || forceViolenceVideo) &&
         isAustroFinal &&
         !isOtherProvinceLocal;
       const socialFreshness = evaluateSocialFreshnessForFacebook({
         publishedAtIso: enrichment.extractedPublishedAt || raw.publishedAt,
-        isBreakingOrViolence: forceViolenceVideo || effectiveBreakingOverflow || clusterIsBreaking,
+        isBreakingOrViolence: clusterPase || forceViolenceVideo || effectiveBreakingOverflow || clusterIsBreaking,
+        ...(clusterPase ? { maxBreakingHours: HORAS_DEL_PASE } : {}),
       });
       const effectivePromoteToSocial =
         promoteToSocial && !isOtherProvinceLocal && socialFreshness.eligible;
@@ -980,6 +1048,7 @@ async function main() {
         });
         if (!args.dryRun) {
           anotarRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, freno.motivos);
+          volverAIntentar();
         }
         console.warn(`[Freno Calidad] Retenida ${slug}: ${reason} -> ${qPath}`);
         continue;
@@ -996,6 +1065,7 @@ async function main() {
         dryRun: args.dryRun,
         publicadasEstaCorrida,
         hechoDuro: clusterDuro || esHechoDuro(rewritten.title, rewritten.summary),
+        pase: clusterPase || tienePase({ title: rewritten.title, summary: rewritten.summary, zone: rewritten.zone, link: raw.link }),
         isBreakingOrCritical: Boolean(effectiveBreakingOverflow || clusterIsBreaking || forceViolenceVideo),
         useHourlyPacing: hourlyPacingEnabled,
       });
@@ -1007,6 +1077,7 @@ async function main() {
           break;
         }
         quarantinedCount++;
+        volverAIntentar();
         continue;
       }
 
@@ -1030,6 +1101,7 @@ async function main() {
         }
         console.log(`  Payload FB:`, JSON.stringify(fbPreview.dryRunPayload, null, 2));
         publishedCount++;
+        if (clusterPase) publicadasConPase++;
         continue;
       }
 
@@ -1063,6 +1135,7 @@ async function main() {
           breakingOverflowMax: fbBreakingOverflowMax,
           breakingOverflowEligible: effectiveBreakingOverflow,
           overflowDispatchedToday: countOverflowDispatchedFacebookTodayEc(outboxSnapshot),
+          pase: clusterPase,
         }).allowed;
       const editorialTier = classifyEditorialPriorityTier({
         title: rewritten.title,
@@ -1082,7 +1155,7 @@ async function main() {
       const videoDeHechoDuro =
         isAustroFinal &&
         !isOtherProvinceLocal &&
-        videosGeneratedThisRun < 2 &&
+        (clusterPase || videosGeneratedThisRun < 2) &&
         esHechoDuro(rewritten.title, rewritten.summary);
       const videoCandidateRequested =
         (videoDeHechoDuro ||
@@ -1532,6 +1605,7 @@ async function main() {
       console.log(`[Web] Publicada nota: ${mdPath}`);
       markYoutubeConsumed();
       publishedCount++;
+      if (clusterPase) publicadasConPase++;
       publicadasEstaCorrida.push({
         firstPublishedAt: new Date().toISOString(),
         normalizedTitle: rewritten.title,
@@ -1542,6 +1616,11 @@ async function main() {
       console.error(`[Error procesando "${raw.title}"]:`, (err as Error).message);
       // Con el nombre del campo se sabe qué falló sin entrar al servidor.
       const campos = ((err as { issues?: Array<{ path?: unknown[] }> }).issues || []).map((i) => (i.path || []).join('.')).filter(Boolean);
+      // Si fallaron todos los proveedores no cuenta como intento: no es culpa de la nota.
+      if (clusterPase && !args.dryRun && !/proveedores IA fallaron/.test((err as Error).message)) {
+        anotarRetenida(REPO_ROOT, raw.link, cluster.allSourceNames.length, [(err as Error).name]);
+      }
+      volverAIntentar();
       ultimoMotivo = `Error al redactar (${(err as Error).name}${campos.length > 0 ? `: ${[...new Set(campos)].slice(0, 4).join(', ')}` : ''})`;
     }
   }
@@ -1549,6 +1628,10 @@ async function main() {
   if (!args.dryRun) {
     cerrarPaso();
     saveEditorialQueue(REPO_ROOT, deferredQueue, 12, Date.now(), 14, pasos);
+    if (quedanConPase) {
+      mkdirSync(resolve(REPO_ROOT, 'apps/pipeline/out'), { recursive: true });
+      writeFileSync(resolve(REPO_ROOT, 'apps/pipeline/out/wake-urgent'), new Date().toISOString(), 'utf-8');
+    }
     // Lo diferido por tope ya vive en la cola editorial; lo decidido (publicado, dup, filtrado) sale del inbox.
     consumeYoutubeInbox(REPO_ROOT, consumedYoutubeLinks);
     consumeLocalEditorialTips(REPO_ROOT, consumedYoutubeLinks);

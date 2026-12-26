@@ -55,8 +55,9 @@ describe('hechos duros', () => {
     assert.equal(cupoDelDia({ ...base, ahora: noche, entradas: blandas.slice(1), duro: false, urgente: true }).permitido, true);
   });
 
-  it('el tope total del día sigue en 17 y de madrugada sigue en 3', () => {
-    const lleno = Array.from({ length: 17 }, (_, i) => nota(`Accidente en Cuenca ${i}`));
+  // Los hechos violentos ya no cuentan en el tope (decisión del dueño, 25 dic 2026): ver paseViolencia.test.ts.
+  it('para los demás hechos duros, el tope del día sigue en 17 y de madrugada en 3', () => {
+    const lleno = Array.from({ length: 17 }, (_, i) => nota(`Deslizamiento en la vía Cuenca-Molleturo ${i}`));
     assert.equal(cupoDelDia({ ...base, entradas: lleno, duro: true, urgente: true }).permitido, false);
     assert.equal(cupoDelDia({ ...base, entradas: lleno.slice(1), duro: true, urgente: true }).permitido, true);
     const madrugada = new Date('2026-12-21T08:00:00Z');
