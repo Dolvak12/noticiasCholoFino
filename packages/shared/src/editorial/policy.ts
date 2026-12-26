@@ -30,11 +30,14 @@ export const NON_NEWS_UTILITY_PAGE_REGEX =
 const SUBJECT_INITIAL_OTHER_CITY_RE =
   /^(?:en\s+|a\s+)?(?:guayaquil|quito|manta|portoviejo|ambato|machala|esmeraldas|riobamba|ibarra|latacunga|santo domingo|milagro|duran|samborondon|babahoyo|quevedo|manabi|santa elena|salinas|otavalo)\b/i;
 
+const STRICT_ECUADOR_NON_GENERIC_REGEX =
+  /\b(ecuador|ecuatorian[oa]s?|cuenca|cuencan[oa]s?|azuay|azuay[oa]s?|quito|guayaquil|loja|canar|azogues|gualaceo|paute|sigsig|giron|santa isabel|ponce enriquez|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|yanuncay|etapa\s+ep|emov|guardia ciudadana|cacm-c|centrosur|ecu\s?911|policia nacional del ecuador|snai|inamhi|ligapro|deportivo cuenca|tranvia|sri|iess)\b/i;
+
 export const FOREIGN_COUNTRY_PRIMARY_REGEX =
-  /\b(chile|chilen[oa]s?|gobierno\s+chileno|region\s+metropolitana|sernageomin|rio\s+mapocho|mapocho|lo\s+barnechea|santiago\s+de\s+chile|carabineros\s+de\s+chile|los\s+bronces|peru|peruan[oa]s?|lima\b|callao|arequipa|cusco|colombia|colombian[oa]s?|bogota|medellin|cali\b|barranquilla|argentina|argentin[oa]s?|buenos\s+aires|cordoba\s+argentina|rosario\s+argentina|mexico|mexican[oa]s?|cdmx|ciudad\s+de\s+mexico|guadalajara|monterrey|bolivia|bolivian[oa]s?|la\s+paz\b|santa\s+cruz\s+de\s+la\s+sierra|cochabamba|brasil|brasilen[oa]s?|sao\s+paulo|rio\s+de\s+janeiro|brasilia|venezuela|venezolan[oa]s?|caracas|maracaibo|paraguay|paraguay[oa]s?|asuncion\b|uruguay|uruguay[oa]s?|montevideo|espana|espanol(?:a|es)?|madrid|barcelona|sevilla|valencia\s+espana|estados\s+unidos|washington\s+d\.?c\.?|nueva\s+york|miami|panama|costa\s+rica|san\s+jose\s+de\s+costa\s+rica|guatemala|honduras|el\s+salvador|nicaragua|cuba|republica\s+dominicana|santo\s+domingo\s+rd)\b/i;
+  /\b(chile|chilen[oa]s?|gobierno\s+chileno|region\s+metropolitana|sernageomin|rio\s+mapocho|mapocho|lo\s+barnechea|santiago\s+de\s+chile|carabineros\s+de\s+chile|los\s+bronces|peru|peruan[oa]s?|lima\b|callao|arequipa|cusco|colombia|colombian[oa]s?|bogota|medellin|cali\b|barranquilla|argentina|argentin[oa]s?|buenos\s+aires|cordoba\s+argentina|rosario\s+argentina|parana|entre\s+rios|mendoza|tucuman|mar\s+del\s+plata|lomas\s+del\s+mirador|mexico|mexican[oa]s?|cdmx|ciudad\s+de\s+mexico|guadalajara|monterrey|bolivia|bolivian[oa]s?|la\s+paz\b|santa\s+cruz\s+de\s+la\s+sierra|cochabamba|brasil|brasilen[oa]s?|sao\s+paulo|rio\s+de\s+janeiro|brasilia|venezuela|venezolan[oa]s?|caracas|maracaibo|paraguay|paraguay[oa]s?|asuncion\b|uruguay|uruguay[oa]s?|montevideo|espana|espanol(?:a|es)?|madrid|barcelona|sevilla|valencia\s+espana|estados\s+unidos|washington\s+d\.?c\.?|nueva\s+york|miami|panama|costa\s+rica|san\s+jose\s+de\s+costa\s+rica|guatemala|honduras|el\s+salvador|nicaragua|cuba|republica\s+dominicana|santo\s+domingo\s+rd)\b/i;
 
 export const FOREIGN_NON_EC_HOST_RE =
-  /(?:^|\.)(?:aceroyroca\.com)\b|\.(?:cl|ar|pe|mx|co|ve|bo|py|uy|es)$/i;
+  /(?:^|\.)(?:aceroyroca\.com|elonce\.com)\b|\.(?:cl|ar|pe|mx|co|ve|bo|py|uy|es)$/i;
 
 export const HYDROGRAPHIC_BASIN_REGEX =
   /\b(?:las?\s+)?cuencas?\s+(?:del?\s+(?:rio|estero|arroyo|lago|valle)\s+[a-z0-9]+|del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula|mapocho|maipo|rimac|magdalena|cauca|parana|plata|orinoco|tomebamba|yanuncay|machangara|paute|tarqui)|hidrograficas?|altas?|medias?|bajas?|fluviales?|mineras?|petroleras?)\b/gi;
@@ -100,7 +103,7 @@ export function isForeignNonEcuadorStory(title: string, summary = '', link = '')
     return true;
   }
   const stripped = stripHydrographicCuenca(normalizeForMatch(`${title} ${summary.slice(0, 1200)}`));
-  const hasEcuadorAnchor = ECUADOR_GEO_REGEX.test(stripped);
+  const hasEcuadorAnchor = STRICT_ECUADOR_NON_GENERIC_REGEX.test(stripped);
   const hasCuencaAnchor = (stripped.match(CUENCA_STRONG_TERMS) || []).length > 0;
   if (hasEcuadorAnchor || hasCuencaAnchor) {
     return false;
@@ -156,6 +159,7 @@ export function isCuencaAzuayOrHighImpact(raw: {
   rawSummary: string;
   defaultZone: string;
   sourceType?: string;
+  link?: string;
 }): { accepted: boolean; localScore: number; reason?: string } {
   const text = `${raw.title} ${raw.rawSummary.slice(0, 900)}`;
   if (isBureaucraticBoilerplate(raw.title, raw.rawSummary)) {
@@ -174,7 +178,7 @@ export function isCuencaAzuayOrHighImpact(raw: {
     };
   }
 
-  if (isForeignNonEcuadorStory(raw.title, raw.rawSummary)) {
+  if (isForeignNonEcuadorStory(raw.title, raw.rawSummary, raw.link)) {
     return {
       accepted: false,
       localScore: 0,
