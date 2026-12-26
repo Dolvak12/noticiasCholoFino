@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T02:24:08.198Z",
+  "updatedAt": "2026-12-26T03:08:19.928Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -176,5 +176,87 @@
       "resultado": "Error al redactar (SyntaxError)"
     }
   ],
-  "items": []
+  "items": [
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Pronaca e INAEXPO fortalecen el desarrollo productivo y comunitario de la cadena del palmito",
+        "link": "https://elnuevotiempo.com/pronaca-e-inaexpo-fortalecen-el-desarrollo-productivo-y-comunitario-de-la-cadena-del-palmito/",
+        "publishedAt": "2026-12-25T18:08:28.000Z",
+        "rawSummary": "Más de 150 agricultores forman parte del trabajo que INAEXPO mantiene para impulsar el desarrollo productivo de la cadena del […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-26T03:00:07.787Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "«Navidad como en casa», la invitación de Publicis Groupe a vivir la Navidad a la ecuatoriana",
+        "link": "https://elnuevotiempo.com/navidad-como-en-casa-la-invitacion-de-publicis-groupe-a-vivir-la-navidad-a-la-ecuatoriana/",
+        "publishedAt": "2026-12-25T17:51:38.000Z",
+        "rawSummary": "Ecuador cuenta con más de 5,4 millones de hogares, según el INEC. En 2024, el 95 % de las familias […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-26T03:00:09.206Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "bing-news-cuenca-policia-fiscalia-turi",
+        "sourceName": "A24 on MSN",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "Crimen en Punta del Este: difundieron la foto del joven de 19 años acusado de ser el autor de los disparos",
+        "link": "https://www.msn.com/es-ar/noticias/other/crimen-en-punta-del-este-difundieron-la-foto-del-joven-de-19-a%C3%B1os-acusado-de-ser-el-autor-de-los-disparos/ar-AA2kl5HO",
+        "publishedAt": "2026-12-25T17:00:00.000Z",
+        "rawSummary": "Kevin Agustín Quintana Machado está señalado como el presunto autor de los disparos que mataron a un joven de 24 años. Hay dos detenidos y buscan a otro sospechoso.",
+        "publisherLabel": "A24 on MSN"
+      },
+      "queuedAt": "2026-12-26T02:57:48.306Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-universo",
+        "sourceName": "Diario El Universo",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Lluvias moderadas y fuertes se esperan en ciudades de 15 provincias durante este sábado, 26 de diciembre",
+        "link": "https://eluniverso.com/comunidad/guayaquil/lluvias-moderadas-y-fuertes-se-esperan-en-ciudades-de-15-provincias-durante-este-sabado-26-de-diciembre-nota/",
+        "publishedAt": "2026-12-26T02:00:17.000Z",
+        "rawSummary": "Las precipitaciones más intensas se prevén en once localidades de El Oro y Loja.",
+        "publisherLabel": "Diario El Universo",
+        "imageUrl": "https://eluniverso.com/resizer/nGzCsJRbXQ_OubsrQmB6-SZSRG0=/cloudfront-us-east-1.images.arcpublishing.com/eluniverso/DSP3GD5CZ5DWDD6RSJIPDZEQQM.jpg"
+      },
+      "queuedAt": "2026-12-26T02:59:39.684Z",
+      "localScore": 0
+    },
+    {
+      "item": {
+        "sourceId": "el-comercio",
+        "sourceName": "Diario El Comercio",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Quito",
+        "title": "Un segundo temblor sacude la Costa de Ecuador este viernes 25 de diciembre",
+        "link": "https://www.elcomercio.com/actualidad/ecuador/un-segundo-temblor-sacude-costa-ecuador-viernes-25-de-diciembre/",
+        "publishedAt": "2026-12-26T00:07:32.000Z",
+        "rawSummary": "El Instituto Geofísico detalló la profundidad, las coordenadas y la ubicación del epicentro en su informe revisado.",
+        "publisherLabel": "Diario El Comercio"
+      },
+      "queuedAt": "2026-12-26T02:59:55.787Z",
+      "localScore": 0
+    }
+  ]
 }
