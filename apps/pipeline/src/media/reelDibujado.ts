@@ -155,6 +155,8 @@ export function planearReelDibujado(input: {
   duracion: number;
   palabras?: readonly WordTiming[];
   foto?: FotoEnPapel;
+  /** Fotos de lo que dice cada frase. */
+  contexto?: ReadonlyArray<{ frase: string; foto: FotoEnPapel }>;
 }): PlanoDibujado[] {
   const titular = titularHablado(input.title);
   const todo = [input.title, input.summary || '', ...input.keyPoints].join('. ');
@@ -177,7 +179,11 @@ export function planearReelDibujado(input: {
   const abreConPregunta = tramos.length > 2 && esPreguntaSuelta(tramos[0]!);
   const desdeDonde = abreConPregunta ? 2 : 1;
   // El papel necesita unos tres segundos para abrirse y leerse: usa el primer tramo que se los da o, si no hay, el más largo.
-  const candidatos = tramos.map((t, i) => ({ i, dura: t.hasta - t.desde })).filter(({ i }) => i >= desdeDonde && !/\?$/.test(tramos[i]!.frase));
+  const deContexto = (t: Tramo) => (t.abre || t.hasta - t.desde < 2.3 ? undefined : input.contexto?.find((c) => c.frase === t.frase)?.foto);
+  const todos = tramos.map((t, i) => ({ i, dura: t.hasta - t.desde })).filter(({ i }) => i >= desdeDonde && !/\?$/.test(tramos[i]!.frase));
+  // La foto de una frase manda en su frase; el papel principal busca otra. Solo si no queda ninguna, la comparte.
+  const sinFoto = todos.filter(({ i }) => !deContexto(tramos[i]!));
+  const candidatos = sinFoto.some((c) => c.dura >= 2.3) || !input.contexto?.length ? sinFoto : input.foto?.mapa ? todos : [];
   const nombraElLugar = (frase: string) => delLugar.size > 0 && raices(frase).some((p) => delLugar.has(p));
   const partido = tramos.findIndex((t) => t.abre);
   const tramoDelPapel = input.foto
@@ -202,11 +208,12 @@ export function planearReelDibujado(input: {
       continue;
     }
     // Dicho el titular, la foto: quien mira ya sabe qué va a ver.
-    if (input.foto && i === tramoDelPapel) {
+    const foto = i === tramoDelPapel ? input.foto : i >= desdeDonde ? deContexto(t) : undefined;
+    if (foto) {
       usadas.push('papel');
-      planos.push({ escena: 'papel', texto: enUnaLinea(input.foto.lugar || input.lugar.split(',')[0]!), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
+      planos.push({ escena: 'papel', texto: enUnaLinea(foto.lugar || input.lugar.split(',')[0]!), etiqueta: foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto });
       // Si la frase sigue, el papel se arruga a tiempo y lo que queda se cuenta con otro dibujo.
-      const papelSec = input.foto.mapa ? PAPEL_CON_MAPA_SEC : PAPEL_SEC;
+      const papelSec = foto.mapa ? PAPEL_CON_MAPA_SEC : PAPEL_SEC;
       if (durationSec < papelSec + 1.8) continue;
       planos[planos.length - 1]!.durationSec = papelSec;
       durationSec = Number((durationSec - papelSec).toFixed(3));

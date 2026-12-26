@@ -260,6 +260,38 @@ export async function fetchPixabayPhotos(options: {
   }
 }
 
+export async function fetchPexelsPhotos(query: string): Promise<Array<{ url: string; creditLabel: string; dedupKey?: string }>> {
+  const key = process.env.PEXELS_API_KEY?.trim();
+  if (!key) return [];
+  try {
+    const res = await fetch(
+      `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=10`,
+      {
+        signal: AbortSignal.timeout(7000),
+        headers: { Authorization: key },
+      }
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      photos?: Array<{ id?: number; src?: { large2x?: string; large?: string }; photographer?: string }>;
+    };
+    const out: Array<{ url: string; creditLabel: string; dedupKey?: string }> = [];
+    for (const p of data.photos || []) {
+      const url = p?.src?.large2x || p?.src?.large;
+      if (!url) continue;
+      const author = p?.photographer || 'Pexels';
+      out.push({
+        url,
+        creditLabel: `Fotografía: ${author} (Pexels)`,
+        ...(p?.id ? { dedupKey: `pexels:${p.id}` } : {}),
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 async function verifyDownloadedBrollClip(options: {
   mp4Path: string;
   duration: number;

@@ -23,7 +23,7 @@ const BANCO: ReadonlyArray<{ re: RegExp; nombre: string; archivo: string; credit
   { re: /\b(?:parque nacional (?:el )?|el |macizo del |via al )cajas\b/, nombre: 'Parque Nacional Cajas', archivo: 'cajas-agua-azuay.jpg', credito: 'Foto de archivo: amalavida.tv · CC BY-SA 2.0' },
   { re: /\bestadio (alejandro )?serrano aguilar\b/, nombre: 'Estadio Serrano Aguilar', archivo: 'estadio-cuenca.jpg', credito: 'Foto de archivo: Qenknorojo · CC BY-SA 4.0' },
   { re: /\btranvia\b/, nombre: 'Tranvía de Cuenca', archivo: 'tranvia-cuenca.jpg', credito: 'Foto de archivo: Jfbeltranr · CC BY-SA 4.0', etiqueta: 'FOTO REAL DE ARCHIVO' },
-  { re: /\brio tomebamba\b|\bpuente roto\b/, nombre: 'Puente Roto y río Tomebamba', archivo: 'puente-roto-cuenca.jpg', credito: 'Foto de archivo: obvio171 · CC BY-SA 2.0' },
+  { re: /\brio tomebamba\b/, nombre: 'Río Tomebamba', archivo: 'puente-roto-cuenca.jpg', credito: 'Foto de archivo: obvio171 · CC BY-SA 2.0' },
 ];
 
 /** Vistas de la ciudad, también revisadas a ojo, para notas de Cuenca que no nombran un lugar. No dicen que el hecho fue ahí. */
@@ -87,7 +87,7 @@ export function fotosQueSirven(paginas: readonly PaginaCommons[], lugar: string)
   return sale.sort((a, b) => b.anio - a.anio);
 }
 
-async function buscarEnCommons(lugar: string, workDir: string): Promise<FotoEnPapel | undefined> {
+export async function buscarEnCommons(lugar: string, workDir: string, archivo = 'foto-del-lugar.jpg'): Promise<FotoEnPapel | undefined> {
   const pide = { headers: { 'User-Agent': BOT_USER_AGENT }, signal: AbortSignal.timeout(9000) };
   const url =
     'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&formatversion=2' +
@@ -98,7 +98,7 @@ async function buscarEnCommons(lugar: string, workDir: string): Promise<FotoEnPa
   for (const f of fotosQueSirven(datos.query?.pages ?? [], lugar).slice(0, 2)) {
     const img = await fetch(f.url, { ...pide, signal: AbortSignal.timeout(15000) });
     if (!img.ok) continue;
-    const path = resolve(workDir, 'foto-del-lugar.jpg');
+    const path = resolve(workDir, archivo);
     writeFileSync(path, await sharp(Buffer.from(await img.arrayBuffer())).rotate().jpeg({ quality: 92 }).toBuffer());
     return { path, credito: f.credito, lugar };
   }
@@ -166,7 +166,7 @@ export async function elegirFotoDelLugar(input: {
     const letras = [...input.title].reduce((a, c) => a + c.charCodeAt(0), 0);
     const vista = CIUDAD[letras % CIUDAD.length]!;
     const path = resolve(input.webPublicDir, 'images/cuenca-bank', vista.archivo);
-    if (existsSync(path)) return { path, credito: vista.credito, lugar: vista.lugar, etiqueta: 'FOTO DE ARCHIVO' };
+    if (existsSync(path)) return { path, credito: vista.credito, lugar: vista.lugar, etiqueta: 'FOTO DE ARCHIVO', general: true };
   }
   // Noticias de otras provincias: el país con el punto, para que quien mira sepa de dónde le hablan.
   if (conPunto && !/^(?:cuenca|azuay)$/i.test((input.zona ?? '').trim()) && !hablaDeOtroPais([input.title, input.nota!.summary ?? '', ...(input.nota!.keyPoints ?? [])].join('. '))) {

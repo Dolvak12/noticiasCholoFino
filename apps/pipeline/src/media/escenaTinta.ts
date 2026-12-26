@@ -927,7 +927,7 @@ export function dibujarEscenaTinta(input: {
         l.linea([[466, SUELO - 312], [400, SUELO - 226], [440, SUELO - 168]], 34, SALVIA) + l.linea([[614, SUELO - 312], [680, SUELO - 226], [640, SUELO - 168]], 34, SALVIA) +
         [[436, -160], [644, -160], [508, 42], [588, 42]].map(([x, dy]) => [-14, 0, 14].map((d) => l.linea([[x!, SUELO + dy!], [x! + d, SUELO + dy! + 34]], 6, OCRE)).join('')).join('') +
         l.linea([[474, SUELO - 330], [622, SUELO - 178]], 30, OCRE) +
-        en(540, SUELO - 340, l.circulo(0, -62, 68, '#E9C9A0', { grosor: 8 }) + l.linea([[-66, -74], [66, -74]], 5) + l.linea([[-34, -34], [0, -18], [34, -34]], 7) + l.forma([[-108, -112], [108, -112], [92, -92], [-92, -92]], '#E3CFA4', { grosor: 7 }) + l.forma([[-58, -112], [-46, -176], [46, -176], [58, -112]], '#E3CFA4', { grosor: 7 }) + l.linea([[-54, -122], [54, -122]], 12, '#38322E'), { giro: cabecea }) +
+        en(540, SUELO - 340, l.circulo(0, -62, 68, '#E9C9A0', { grosor: 8 }) + l.linea([[-66, -74], [66, -74]], 5) + l.forma([[-108, -112], [108, -112], [92, -92], [-92, -92]], '#E3CFA4', { grosor: 7 }) + l.forma([[-58, -112], [-46, -176], [46, -176], [58, -112]], '#E3CFA4', { grosor: 7 }) + l.linea([[-54, -122], [54, -122]], 12, '#38322E'), { giro: cabecea }) +
         [[190, TERRACOTA, 1.1, 0], [322, OCRE, 0.78, 1], [790, PIZARRA, 1.02, 1], [920, SALVIA, 1.12, 0]].map(([x, c, k, i]) => en(x as number, SUELO + 40 - Math.abs(Math.sin(t * 5 + (i as number) * 1.5)) * (i ? 16 : 0), persona(l, c as string, { brazo: i ? 'alto' : 'abajo' }), { escala: k as number, espejo: (x as number) > 540 })).join(''), { escala: 0.84 });
       break;
     }

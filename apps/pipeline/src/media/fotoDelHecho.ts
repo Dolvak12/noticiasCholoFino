@@ -38,7 +38,7 @@ export const preguntaDeRevision = (titulo: string): string =>
 
 export type Revisor = (img: Buffer, pregunta: string) => Promise<{ text: string } | null>;
 
-const REVISORES: readonly Revisor[] = [callGeminiVision, (i, p) => callCloudflareVisionQa(i, p, 32), (i, p) => callSecondaryVisionQa(i, p, 32)];
+export const REVISORES: readonly Revisor[] = [callGeminiVision, (i, p) => callCloudflareVisionQa(i, p, 32), (i, p) => callSecondaryVisionQa(i, p, 32)];
 
 /** Solo un "SI" claro deja pasar. Un "NO" es definitivo: no se pregunta a otro hasta que alguien diga que sí. */
 export async function laAprueba(img: Buffer, titulo: string, revisores: readonly Revisor[] = REVISORES): Promise<boolean> {

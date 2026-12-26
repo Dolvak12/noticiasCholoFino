@@ -20,6 +20,10 @@ export interface FotoEnPapel {
   etiqueta?: string;
   /** Mapa que se acerca al lugar mientras el papel está abierto. Sin él se ve la imagen de `path`. */
   mapa?: LugarUbicado;
+  /** En una foto vertical de un edificio, se recorta desde arriba. */
+  desdeArriba?: boolean;
+  /** Vista general de la ciudad: cede el papel si hay una foto de lo que se está diciendo. */
+  general?: boolean;
 }
 
 const ANCHO = 920;
@@ -147,7 +151,7 @@ export async function prepararPapel(foto: FotoEnPapel, fonts: LoadedFonts): Prom
   // La foto llega con un poco de aire para acercarse despacio: una imagen quieta parece pegada.
   const AIRE = 1.1;
   const [gw, gh] = [Math.round(iw * AIRE), Math.round(ih * AIRE)];
-  const grande = mapa ? null : await sharp(foto.path).rotate().resize(gw, gh, { fit: 'cover' }).removeAlpha().raw().toBuffer();
+  const grande = mapa ? null : await sharp(foto.path).rotate().resize(gw, gh, { fit: 'cover', ...(foto.desdeArriba ? { position: 'top' } : {}) }).removeAlpha().raw().toBuffer();
   const imagen = mapa
     ? await sharp(mapa(0), { raw: { width: iw, height: ih, channels: 3 } }).png().toBuffer()
     : await sharp(grande!, { raw: { width: gw, height: gh, channels: 3 } }).resize(iw, ih).png().toBuffer();
