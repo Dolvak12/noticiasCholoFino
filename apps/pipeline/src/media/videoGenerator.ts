@@ -424,6 +424,8 @@ export interface VideoGenerateInput {
   voice?: string;
   /** Foto que sale de una bola de papel. Sin indicarla, se elige sola la del lugar o el mapa. */
   fotoReal?: FotoEnPapel;
+  /** Imágenes que la institución publicó con su boletín. */
+  fotosOficiales?: readonly string[];
 }
 
 export interface VideoGenerateResult {
@@ -3315,7 +3317,8 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
 
   const bodyDuration = probeAudioDuration(bodyAudioFile);
   const outroDuration = probeAudioDuration(outroWorkFile);
-  const pauseSec = 0.22;
+  // Tras una pregunta se deja un respiro para contestarla; pegar la siguiente frase la desperdicia.
+  const pauseSec = /\?\s*$/.test(bodyNarration) ? 0.7 : 0.22;
   const invitacionDuration = invitacionFile ? Number((probeAudioDuration(invitacionFile) + 0.3).toFixed(3)) : 0;
 
   unirVoces(
@@ -3412,10 +3415,15 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
         ...(input.mapImagePath && !esCasoReservado(textoCompleto)
           ? { mapa: { path: input.mapImagePath, credito: `Mapa: © ${input.mapAttribution || 'Esri, World Imagery · OpenStreetMap'}` } }
           : {}),
+        nota: { summary: input.hook, keyPoints: input.keyPoints, factBox: input.factBox, fotosOficiales: input.fotosOficiales },
+        reservado: esCasoReservado(textoCompleto),
+        repoRoot: input.repoRoot,
         webPublicDir: input.webPublicDir,
         workDir,
       }));
     if (foto) console.log(`[Video Dibujado] En el papel: ${foto.etiqueta || 'foto del lugar'} (${foto.credito})`);
+    // Los dibujos y los subtítulos van con el mismo reloj: si no, la pregunta sonaba y su pantalla llegaba un segundo tarde.
+    const relojDeLaVoz = bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1));
     const planos = planearReelDibujado({
       title: input.title,
       summary: input.hook,
@@ -3423,7 +3431,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       lugar,
       guion: bodyNarration,
       duracion: invitacionStart,
-      palabras: bodyWordTimings || undefined,
+      palabras: relojDeLaVoz,
       ...(foto ? { foto } : {}),
     });
     if (invitacionFile) {
@@ -3446,7 +3454,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
       props: {
         hook: input.title,
         captions: [
-          ...(bodyWordTimings?.length ? bodyWordTimings : buildProportionalWordTimings(bodyNarration, 0.05, Math.max(1, bodyDuration - 0.1))),
+          ...relojDeLaVoz,
           ...(invitacionFile ? buildProportionalWordTimings(invitacion.voz, invitacionStart, invitacionDuration - 0.35) : []),
           ...buildProportionalWordTimings(outroNarration, outroStart, Math.max(0.8, outroDuration - 0.1)),
         ],

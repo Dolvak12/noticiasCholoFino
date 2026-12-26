@@ -23,6 +23,24 @@ export interface PlanoDibujado {
   foto?: FotoEnPapel;
 }
 
+/** "¿Te ha pasado?" se contesta con sí o no; "¿Cuál te afecta más?", no. */
+export const esDeSiONo = (pregunta: string): boolean => !/^¿?\s*(?:y\s+)?(?:a\s+|de\s+|por\s+|para\s+|en\s+|con\s+)?(?:qu[eé]|c[oó]mo|cu[aá]l(?:es)?|cu[aá]nt[oa]s?|d[oó]nde|cu[aá]ndo|qui[eé]n(?:es)?)\b/i.test(pregunta.trim()) && !/\b1,? 2|\bo\b/.test(pregunta);
+
+/** El nombre del lugar entero en una línea. "Av. de las Américas y Francisco Ascázubi" pasa a "Américas y F. Ascázubi" antes que cortarse. */
+export function enUnaLinea(lugar: string, max = 34): string {
+  const s = lugar.replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const via = s.split(/, entre /)[0]!;
+  if (via !== s) return enUnaLinea(via, max);
+  const inicial = s.replace(/(^|\by )(?!(?:Paseo|Calle|Parque|Plaza|Puente|Av|Avenida|Barrio|Sector|Parroquia|Teatro|Universidad)\b)(\p{Lu})\p{Ll}{3,} (?=\p{Lu})/gu, '$1$2. ');
+  if (inicial.length <= max) return inicial;
+  const sinVia = inicial.replace(/\bAv\. (?:de (?:las?|los) )?/g, '');
+  if (sinVia.length <= max) return sinVia;
+  let corte = sinVia.slice(0, max + 1).replace(/[\s,]+\S*$/, '');
+  while (/[\s,]+(?:y|de|del|la|las|los)$/i.test(corte)) corte = corte.replace(/[\s,]+\S+$/, '');
+  return corte;
+}
+
 const raices = (s: string) =>
   normalizeForMatch(s)
     .toLowerCase()
@@ -47,6 +65,8 @@ export function titularHablado(titulo: string): string {
 const MAX_PLANO_SEC = 6;
 /** Lo que tarda el papel en abrirse, leerse y arrugarse. */
 const PAPEL_SEC = 3.4;
+/** Con mapa el papel dura un poco más: hay que alcanzar a ver el barrio, el acercamiento y la esquina marcada. */
+const PAPEL_CON_MAPA_SEC = 4.4;
 
 const esPreguntaSuelta = (t: { frase: string; desde: number; hasta: number }): boolean =>
   /^¿[^?]+\?$/.test(t.frase) && t.hasta - t.desde >= 0.8 && t.frase.length <= 72;
@@ -57,10 +77,15 @@ export function tramosDelGuion(guion: string, duracion: number, palabras?: reado
   const cuantas = frases.map((f) => f.split(/\s+/).length);
   const total = cuantas.reduce((a, b) => a + b, 0) || 1;
   let previas = 0;
-  const inicios = cuantas.map((n) => {
+  const suena = (w: string) => normalizeForMatch(w).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const inicios = cuantas.map((n, i) => {
     const parte = previas / total;
     previas += n;
-    const w = palabras?.length ? palabras[Math.min(palabras.length - 1, Math.round(parte * palabras.length))] : undefined;
+    if (!palabras?.length) return parte * duracion;
+    // La voz no siempre cuenta las palabras igual ("0,42" puede ser una o tres): se busca cerca la que abre la frase.
+    const cerca = Math.min(palabras.length - 1, Math.round(parte * palabras.length));
+    const abre = suena(frases[i]!.split(/\s+/)[0]!);
+    const w = [0, 1, -1, 2, -2, 3, -3, 4, -4].map((d) => palabras[cerca + d]).find((x) => x && abre && suena(x.word) === abre) ?? palabras[cerca];
     return w ? w.start : parte * duracion;
   });
   inicios[0] = 0;
@@ -75,6 +100,13 @@ export function tramosDelGuion(guion: string, duracion: number, palabras?: reado
       ultimo.frase = `${ultimo.frase} ${t.frase}`;
       ultimo.hasta = t.hasta;
     } else juntos.push({ ...t });
+  }
+  // La pregunta final entra un poco antes que la voz: hay que alcanzar a leerla y a pensar la respuesta.
+  const [final, antes] = [juntos.at(-1), juntos.at(-2)];
+  if (final && antes && esPreguntaSuelta(final) && antes.hasta - antes.desde > 3.2) {
+    const adelanto = Math.max(0, Math.min(0.5, 2.6 - (final.hasta - final.desde)));
+    antes.hasta -= adelanto;
+    final.desde -= adelanto;
   }
   // La gente se va entre el segundo 3 y el 10 (48 reels medidos en diciembre de 2026): el dibujo cambia antes.
   // Hasta MAX_PLANO_SEC basta con el acercamiento de cámara a la mitad; más largo, se parte en dos dibujos.
@@ -115,8 +147,12 @@ export function planearReelDibujado(input: {
   const desdeDonde = abreConPregunta ? 2 : 1;
   // El papel necesita unos tres segundos para abrirse y leerse: usa el primer tramo que se los da o, si no hay, el más largo.
   const candidatos = tramos.map((t, i) => ({ i, dura: t.hasta - t.desde })).filter(({ i }) => i >= desdeDonde && !/\?$/.test(tramos[i]!.frase));
+  const delLugar = new Set(raices(input.foto?.lugar ?? '').filter((p) => !/^(?:aveni|calle|parque|plaza|cuenca|entre|sector|desde)$/.test(p)));
+  const nombraElLugar = (frase: string) => delLugar.size > 0 && raices(frase).some((p) => delLugar.has(p));
   const tramoDelPapel = input.foto
-    ? (candidatos.find((c) => c.dura >= 2.8) ?? candidatos.filter((c) => c.dura >= 2.3).sort((a, b) => b.dura - a.dura)[0])?.i
+    ? (// Lo mejor es que se abra cuando la voz nombra el lugar.
+        candidatos.filter((c) => c.dura >= 2.3).find((c) => nombraElLugar(tramos[c.i]!.frase)) ??
+        (input.foto.mapa ? candidatos.find((c) => c.dura >= 4) : undefined) ?? candidatos.find((c) => c.dura >= 2.8) ?? candidatos.filter((c) => c.dura >= 2.3).sort((a, b) => b.dura - a.dura)[0])?.i
     : undefined;
   for (const [i, t] of tramos.entries()) {
     let durationSec = Number((t.hasta - t.desde).toFixed(3));
@@ -136,11 +172,12 @@ export function planearReelDibujado(input: {
     // Dicho el titular, la foto: quien mira ya sabe qué va a ver.
     if (input.foto && i === tramoDelPapel) {
       usadas.push('papel');
-      planos.push({ escena: 'papel', texto: (input.foto.lugar || input.lugar.split(',')[0]!).trim().slice(0, 34), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
+      planos.push({ escena: 'papel', texto: enUnaLinea(input.foto.lugar || input.lugar.split(',')[0]!), etiqueta: input.foto.etiqueta || 'FOTO REAL DEL LUGAR', durationSec, foto: input.foto });
       // Si la frase sigue, el papel se arruga a tiempo y lo que queda se cuenta con otro dibujo.
-      if (durationSec < PAPEL_SEC + 1.8) continue;
-      planos[planos.length - 1]!.durationSec = PAPEL_SEC;
-      durationSec = Number((durationSec - PAPEL_SEC).toFixed(3));
+      const papelSec = input.foto.mapa ? PAPEL_CON_MAPA_SEC : PAPEL_SEC;
+      if (durationSec < papelSec + 1.8) continue;
+      planos[planos.length - 1]!.durationSec = papelSec;
+      durationSec = Number((durationSec - papelSec).toFixed(3));
     }
     // El rótulo es el dato de la nota que más se parece a lo que se está diciendo.
     const deLaFrase = new Set(raices(t.frase));
@@ -170,7 +207,7 @@ export function planearReelDibujado(input: {
     const pos = libres.indexOf(texto);
     if (pos >= 0) libres.splice(pos, 1);
     // Los vecinos se guardan para la pregunta final: dos veces seguidas parecería el mismo dibujo.
-    const escena = esPregunta ? 'vecinos' : escenaParaFrase(texto, preguntaAlFinal ? [...usadas, 'vecinos'] : usadas, todo);
+    const escena = esPregunta ? (esDeSiONo(texto) ? 'si-o-no' : 'vecinos') : escenaParaFrase(texto, preguntaAlFinal ? [...usadas, 'vecinos'] : usadas, todo);
     usadas.push(escena);
     planos.push({ escena, texto, etiqueta: esPregunta ? 'TÚ QUÉ DICES' : texto === titular ? input.lugar.toUpperCase().slice(0, 34) : 'LO QUE DEBES SABER', durationSec });
   }

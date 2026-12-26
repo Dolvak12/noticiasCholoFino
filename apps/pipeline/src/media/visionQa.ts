@@ -300,6 +300,32 @@ function buildVisionPrompt(input: VisionQaInput): string {
   return `Eres editor gráfico estricto de un diario de Ecuador. Estás revisando una foto de archivo referencial para el titular: "${input.title}" (Categoría: ${input.category}). La foto es apoyo temático, PERO debe parecer compatible con Cuenca y el Ecuador andino sin elementos delatores extranjeros. Responde SOLO "SI" o "NO: motivo breve" (máximo 10 palabras). Responde SI si muestra de forma limpia y relacionada el tema/institución (ej. calle o vía urbana sin torres, árboles, bomberos sin texto extranjero, mazo de juez/carpetas/oficina legal, obras) sin ser gráfico. Responde NO si muestra rascacielos o torres de vidrio modernas, palmeras tropicales de playa, buses que no sean rojos (se permite franja o panel trasero blanco en buses rojos de Cuenca; ningún bus amarillo, naranja, celeste, azul, verde o multicolor ajeno a los buses urbanos rojos de Cuenca), sangre, heridos, cadáveres o choques gráficos, si se leen textos, siglas o placas extranjeras en camiones, fachadas o uniformes (ej. "HOUSTON", "LADDER CO", "FIRE DEPT", "FEUERWEHR", "POLIZEI", "FDNY", "NYPD", "US SUPREME COURT"), texto grande superpuesto, marcas de agua, cartoons, animales/aves/caballos/mascotas, iglesias, museos, rostros cortados arriba o algo ajeno al tema.`;
 }
 
+/** Una pregunta de sí o no a Gemini sobre una imagen ya reducida. `null` si no hay clave o ningún modelo contesta. */
+export async function callGeminiVision(imgBuf: Buffer, prompt: string): Promise<{ text: string; model: string } | null> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return null;
+  for (const model of getVisionQaModels()) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        signal: AbortSignal.timeout(9000),
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: imgBuf.toString('base64') } }] }],
+          generationConfig: { temperature: 0, maxOutputTokens: 32 },
+        }),
+      });
+      if (!res.ok) continue;
+      const json = (await res.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+      const text = (json.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+      if (text) return { text, model };
+    } catch {
+      // Se prueba el siguiente modelo.
+    }
+  }
+  return null;
+}
+
 /**
  * Evaluates visual coherence and safety using Gemini Vision across fallback models.
  * Fails closed for unverified stock photography (`mode: 'stock'`) whenever an API key is configured.

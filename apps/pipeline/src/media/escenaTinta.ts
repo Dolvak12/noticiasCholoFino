@@ -1,3 +1,4 @@
+import { dibujarCosa } from './cosas.js';
 import { soltarMemoria } from '../utils/soltarMemoria.js';
 import { prepararPapel, type FotoEnPapel } from './papelArrugado.js';
 import { esVuelco } from '../editorial/vuelcos.js';
@@ -13,7 +14,8 @@ import type { IncidentDiagramArchetype } from './incidentDiagramGenerator.js';
 import type { LoadedFonts } from './videoGenerator.js';
 import { CALLE, HUESO, Lapiz, OCRE, PAPEL, PIZARRA, SALVIA, SUELO, TERRACOTA, TINTA, acelera, azar, en, entre, frena, suaviza, type P } from './lapiz.js';
 import { ACTOS, custodia, esActo, type Acto } from './actos.js';
-import { dibujarGente, esGente, genteParaFrase, quienSeAcerca, type Gente } from './gente.js';
+import { letrero } from './mapaDeTinta.js';
+import { dibujarGente, dibujarSiONo, esGente, genteParaFrase, quienSeAcerca, type Gente } from './gente.js';
 import { persona } from './muneco.js';
 import { auto, casa, cono, furgon, moto, patrulla, poste, rueda, sirena } from './objetos.js';
 
@@ -75,6 +77,8 @@ export type EscenaTinta =
   | 'reportar'
   | 'mineria'
   | 'planilla'
+  | 'si-o-no'
+  | 'camion-parado'
   | Acto
   | Gente;
 
@@ -113,6 +117,7 @@ function escenaPrincipal(archetype: IncidentDiagramArchetype, texto: string): Es
     if (/\b(poste|arbol|muro|pared|parterre|barrera|guardavia)\b/.test(t)) return 'choque-poste';
     if (/\b(moto|motos|motocicleta|motociclista)\b/.test(t)) return 'choque-moto';
     if (/\b(dos|tres|varios) (vehiculos|carros|autos|buses)|choque (entre|multiple|frontal)|colision/.test(t)) return 'choque-dos';
+    if (/\b(camion|camiones|trailer|volqueta|vehiculos? pesados?|vehiculo de carga|tractocamion)\b/.test(t)) return 'camion-parado';
     return 'vehiculo';
   }
   if (archetype === 'fire_rescue') {
@@ -135,7 +140,8 @@ function escenaPrincipal(archetype: IncidentDiagramArchetype, texto: string): Es
 /** Para los pasos 2 y 3 manda el dato que se lee en pantalla. */
 function escenaDelDato(dato: string): EscenaTinta | null {
   const t = plano(dato);
-  if (/\b(fiscal\w*|juez|jueza|juzgado|audiencia|sentencia\w*|prision preventiva|tribunal|juicio)\b/.test(t)) return 'juzgado';
+  // "Periodos fiscales" y "audiencia de escrutinios" no son tribunales.
+  if (/\b(fiscal\w*(?<!(?:periodos?|anos?|ejercicios?|politica|meta) fiscal\w*)|juez|jueza|juzgado|audiencia(?! publica de escrutinio)|sentencia\w*|prision preventiva|tribunal|juicio)\b/.test(t)) return 'juzgado';
   if (/\b(bombero\w*|casaca roja)\b/.test(t)) return 'bomberos';
   if (/\b(herid\w*|lesionad\w*|paramedic\w*|ambulancia|hospital\w*|casa de salud|atencion medica)\b/.test(t)) return 'ambulancia';
   if (/\b(policia\w*|patruller\w*|detenid\w*|aprehen\w*|captur\w*|operativos? (?:de control|policial\w*|conjunto\w*)|agentes)\b/.test(t)) return 'patrulla';
@@ -166,9 +172,9 @@ const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
   [/\b(navidad|navide\w*|pase del nino|papa noel|ano nuevo|fin de ano)\b/, 'navidad'],
   [/\b(bus|buses|tranvia|transporte (publico|urbano)|pasajes|(precio|tarifa|valor) del pasaje)\b/, 'bus'],
   [/\b(hospital\w*|centro de salud|clinica|medicamento\w*|pacientes?|vacuna\w*|gastroenter\w*|dengue|farmacia\w*|cirugia\w*)\b/, 'hospital'],
-  [/\b(corte constitucional|corte nacional|dictamen|recusacion|demandas?|jueces|coip|delitos?|corrupcion|legal(?:es)?|multas?|reformas?)\b/, 'juzgado'],
+  [/\b(corte constitucional|corte nacional|dictamen|recusacion|demandas? (?:contra|de inconstitucionalidad|penal\w*|judicial\w*|laboral\w*|por)|demandad[oa]s?|jueces|coip|delitos?|corrupcion|legal(?:es)?|multas?|reformas?)\b/, 'juzgado'],
   [/\b(escuela\w*|colegio\w*|unidad educativa|estudiant\w*|docente\w*|universidad\w*|clases|aulas?)\b/, 'escuela'],
-  [/\b(radio|radial|medio de comunicacion|periodis\w*|programa radial|prensa)\b/, 'radio'],
+  [/\b(radio|radial|medio de comunicacion|periodis\w*|programa radial|(?:medios de|la) prensa)\b/, 'radio'],
   [/\b(dolares|usd|\d+ millones|presupuesto|impuesto\w*|credito\w*|precio\w*|tarifa\w*|tasas?|cobr(?:o|os|ado|aron|ar)|sueldo\w*|bono|predio\w*|decimos?|deuda)\b/, 'dinero'],
   [/\b(maquinaria|equipos camineros|excavadora\w*|obras?|construccion|avance del|rehabilitacion|asfalta\w*|mantenimiento)\b/, 'obra'],
   [/\b(rios?|cuencas? hidricas?|fuentes? (hidricas?|de agua)|paramos?|quebradas?)\b/, 'rio'],
@@ -205,7 +211,7 @@ export function escenasParaResumen(input: {
   const respaldo: EscenaTinta = hecho.startsWith('incendio') ? 'bomberos' : genteParaFrase(input.dato || input.title, [hecho], input.textoCompleto);
   // Un "vehículo interceptado" no es un carro averiado: esas escenas solo salen si la noticia es de eso.
   const delDato = escenaDelDato(input.dato);
-  const cabe = delDato && (!SOLO_SI_ES_EL_HECHO.includes(delDato) || hecho === 'vehiculo' || hecho.startsWith('choque'));
+  const cabe = delDato && (!SOLO_SI_ES_EL_HECHO.includes(delDato) || hecho === 'vehiculo' || hecho === 'camion-parado' || hecho.startsWith('choque'));
   const actuaElDato = input.dato ? actoDe(input.dato, input.textoCompleto) : null;
   const propuesta = sinVictimas ? respaldo : (actuaElDato && !actuaElDato.suave ? actuaElDato.acto : null) ?? (cabe ? delDato : null) ?? escenaDeTema(input.dato) ?? actuaElDato?.acto ?? respaldo;
   const dato = propuesta !== hecho ? propuesta : respaldo;
@@ -225,14 +231,25 @@ export function cifraDestacada(texto: string): string {
   return cifra.length >= 2 && cifra.length <= 9 ? cifra : '';
 }
 
+/** Qué cuenta la cifra: "19.000 familias" da "FAMILIAS". Vacío si no se lee claro; un número sin unidad es mejor que una unidad falsa. */
+export function unidadDe(texto: string, cifra: string): string {
+  if (!cifra || /[:%]/.test(cifra)) return '';
+  const i = texto.indexOf(cifra.replace('$', ''));
+  const sigue = i < 0 ? '' : texto.slice(i + cifra.replace('$', '').length).trimStart();
+  const m = sigue.match(/^((?:mil|millones|millón)(?:\s+de)?\s+)?(?!(?:de|del|en|a|al|por|para|y|o|que|se|con|desde|hasta|frente|tras|ante|vs|la|el|los|las|horas?)\b)(\p{Ll}{3,})(\s+de\s+(?:trabajo|prisión|cárcel|agua|gas|pólvora|basura|residuos|alcohol|vida|lluvia|largo|altura|cocaína|marihuana))?/u);
+  if (!m) return /^(?:mil|millones)\b/.test(sigue) ? sigue.match(/^\w+/)![0].toUpperCase() : '';
+  const u = `${m[1] ?? ''}${m[2]}${m[3] ?? ''}`.replace(/\s+/g, ' ').toUpperCase();
+  return u.length <= 24 ? u : '';
+}
+
 /** Estas escenas afirman algo grave: solo salen si la noticia es de eso. */
-const SOLO_SI_ES_EL_HECHO: readonly EscenaTinta[] = ['vehiculo', 'incendio', 'derrumbe', 'cinta', 'robo', 'atropello'];
+const SOLO_SI_ES_EL_HECHO: readonly EscenaTinta[] = ['vehiculo', 'camion-parado', 'incendio', 'derrumbe', 'cinta', 'robo', 'atropello'];
 
 /** Dibujo para una frase suelta, sin repetir los ya usados en el video. Si nada concreto le queda, la gente la actúa. */
 export function escenaParaFrase(frase: string, usadas: readonly EscenaTinta[], notaCompleta = frase): EscenaTinta {
   const t = plano(frase);
   const sinVictimas = /\b(no se (registr|report)\w+|no hubo|sin) (?:\w+ ){0,2}(herid|victima|fallecid|lesionad)/.test(t);
-  const deAccidente = usadas[0] === 'vehiculo' || Boolean(usadas[0]?.startsWith('choque'));
+  const deAccidente = usadas[0] === 'vehiculo' || usadas[0] === 'camion-parado' || Boolean(usadas[0]?.startsWith('choque'));
   const delDato = sinVictimas ? null : escenaDelDato(frase);
   const temas = ESCENA_DE_TEMA.filter(([re]) => re.test(t)).map(([, e]) => e);
   const actua = sinVictimas ? null : actoDe(frase, notaCompleta);
@@ -537,6 +554,8 @@ export function dibujarEscenaTinta(input: {
   duracion?: number;
   /** Número que muestra el cartel de la escena 'cifra'. */
   cifra?: string;
+  /** Qué cuenta ese número: "FAMILIAS", "MILLONES DE DÓLARES". */
+  unidad?: { svg: string; ancho: number };
   /** El muro dibujado es un puente de arcos. */
   arcos?: boolean;
   /** Quien actúa iba manejando: su vehículo se queda detrás. */
@@ -596,6 +615,15 @@ export function dibujarEscenaTinta(input: {
         [690, 850, 1000].map((cx, i) => (t > 1 + i * 0.16 ? en(cx, SUELO + 34 - 60 * (1 - frena((t - 1 - i * 0.16) / 0.25)), cono(l)) : '')).join('');
       break;
     }
+    case 'camion-parado':
+      tipoFondo = 'via';
+      cuerpo =
+        (input.volcado
+          ? en(430, SUELO - 318, dibujarCosa(l, 'camion', 0), { escala: 1.6, giro: 175 })
+          : en(430, SUELO + 18, dibujarCosa(l, 'camion', 0), { escala: 1.75, giro: -1.5 })) +
+        en(716, SUELO - 190, humo(l, t, { cuantos: 5, alto: 260 })) +
+        [860, 990].map((cx, i) => (t > 0.35 + i * 0.2 ? en(cx, SUELO + 34 - 60 * (1 - frena((t - 0.35 - i * 0.2) / 0.25)), cono(l), { escala: 1.15 }) : '')).join('');
+      break;
     case 'vehiculo': {
       tipoFondo = 'via';
       cuerpo =
@@ -856,9 +884,13 @@ export function dibujarEscenaTinta(input: {
           l.caja(-240, -312, 480, 44, TERRACOTA, { grosor: 5 }) + [0, 1, 2, 3].map((i) => { const f = frena(((t * 0.8 + 4 - i * 0.35) % 4) / 0.8); return l.linea([[-206, -228 + i * 48], [-206 + 40 + f * (i % 2 ? 210 : 330), -228 + i * 48]], 13, i === 1 ? OCRE : PIZARRA); }).join('') +
           en(130 + Math.sin(t * 1.4) * 60, -96 + Math.cos(t * 1.4) * 30, l.forma([[0, 0], [0, 62], [16, 48], [28, 76], [42, 70], [30, 42], [50, 40]], HUESO, { grosor: 6 })));
       break;
+    case 'si-o-no':
+      tipoFondo = 'plaza';
+      cuerpo = dibujarSiONo(l, t, (input.textoHasta ?? 0) % 7 | 0);
+      break;
     case 'cifra':
       cuerpo =
-        en(540, SUELO - 250 + 30 * (1 - frena(t / 0.5)), l.linea([[-250, 130], [-250, 268]], 14) + l.linea([[250, 130], [250, 268]], 14) + l.caja(-350, -160, 700, 300, HUESO, { grosor: 10 }) + l.caja(-326, -136, 652, 252, '#FBF1DC', { grosor: 4, corrida: 0 }) + (input.cifra ? en(0, -10, numeroAMano(l, input.cifra, 540, 168, t)) : '')) +
+        en(540, SUELO - 250 + 30 * (1 - frena(t / 0.5)), l.linea([[-250, 130], [-250, 268]], 14) + l.linea([[250, 130], [250, 268]], 14) + l.caja(-350, -160, 700, 300, HUESO, { grosor: 10 }) + l.caja(-326, -136, 652, 252, '#FBF1DC', { grosor: 4, corrida: 0 }) + (input.cifra ? en(0, input.unidad ? -44 : -10, numeroAMano(l, input.cifra, 540, input.unidad ? 124 : 168, t)) : '') + (input.unidad && t > 0.35 ? `<g opacity="${entre((t - 0.35) / 0.3).toFixed(2)}">${en(0, 74, `<g transform="translate(${-input.unidad.ancho / 2} -28)">${input.unidad.svg}</g>`, { escala: Math.min(1, 610 / input.unidad.ancho) })}</g>` : '')) +
         en(llega(1240, 985, 1.4), SUELO + 18, persona(l, SALVIA, t < 1.4 ? { paso: t * 1.6 } : { brazo: 'alto' }), { escala: 1, espejo: true });
       break;
     case 'portada': {
@@ -1034,6 +1066,10 @@ export function dibujarEscenaTinta(input: {
   }
 
   cuerpo += quienSeAcerca(l, input.escena, t, color.length + input.escena.length);
+
+  // Con un titular de tres líneas las cabezas quedaban debajo de las letras: la escena se achica desde los pies.
+  const sobra = (esActo(input.escena) || esGente(input.escena) || input.escena === 'si-o-no') && input.textoHasta ? Math.max(0, input.textoHasta - 452) : 0;
+  if (sobra > 0) cuerpo = `<g transform="translate(540 1063) scale(${(1 - sobra / 560).toFixed(3)}) translate(-540 -1063)">${cuerpo}</g>`;
 
   const sx = sacude > 0 ? (azar(t * 97) - 0.5) * 34 * sacude : 0;
   const sy = sacude > 0 ? (azar(t * 53) - 0.5) * 26 * sacude : 0;
@@ -1246,6 +1282,8 @@ export async function animarEscenaTinta(input: {
   const cifra = cifraDestacada(dato);
   // Un cartel sin número no dice nada.
   const escena = input.escena === 'cifra' && !cifra ? 'lugar' : input.escena;
+  const cuenta = escena === 'cifra' ? unidadDe(dato, cifra) : '';
+  const unidad = cuenta ? await letrero(cuenta, true, input.fonts, 52) : undefined;
   const duracion = Math.min(12, input.durationSec);
   const cuadros = Math.max(FPS_DIBUJO, Math.ceil(duracion * FPS_DIBUJO));
   const textoHasta = papel ? 440 : finDelRotulo(dato);
@@ -1264,7 +1302,7 @@ export async function animarEscenaTinta(input: {
       // El rótulo entra deslizándose y aparece en un cuarto de segundo.
       '-filter_complex',
       `[1:v]format=rgba,fade=t=in:st=0.05:d=0.25:alpha=1[r];[0:v][r]overlay=x='-70*pow(1-min(1,t/0.35),3)':y=296:eof_action=repeat,format=yuv420p[v]`,
-      '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-rc-lookahead', '0', '-bf', '0', '-threads', '1', '-an', input.outPath,
+      '-map', '[v]', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '14', '-threads', '1', '-an', input.outPath,
     ],
     { stdio: ['pipe', 'ignore', 'pipe'] }
   );
@@ -1279,7 +1317,7 @@ export async function animarEscenaTinta(input: {
   try {
     for (let i = 0; i < cuadros && ff.exitCode === null && !ff.stdin.destroyed; i++) {
       const t = i / FPS_DIBUJO;
-      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t, colorVehiculo, volcado, cerca, arcos, conductor, duracion, textoHasta, cifra }), SIN_FUENTES).render();
+      const { pixels } = new Resvg(dibujarEscenaTinta({ escena, t, colorVehiculo, volcado, cerca, arcos, conductor, duracion, textoHasta, cifra, unidad }), SIN_FUENTES).render();
       if (papel) papel.pintar(pixels, W, H, t, input.foto!.hastaSec);
       // Node no cuenta estos cuadros de 8 MB como suyos, así que no los limpia a tiempo.
       if (i % 8 === 7) soltarMemoria();

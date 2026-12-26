@@ -28,6 +28,8 @@ import {
 } from './entityPortraitResolver.js';
 import { computeImageDHash, isVisuallyDuplicate } from './imageDedup.js';
 import { analyzeImagePixelsLocally } from './imageQuality.js';
+import { esCasoReservado } from '../editorial/sensibles.js';
+import { hablaDeOtroPais, leerLugar, ubicarLugar } from './lugarDelHecho.js';
 import { generateCuencaOsmMap, geocodeCuencaLocation } from './osmMapGenerator.js';
 import {
   pickCuencaBankReferencePhotos,
@@ -842,6 +844,8 @@ export async function resolveVisualsForArticle(input: {
   officialImageUrls?: string[];
   visualQueries?: string[];
   locationQuery?: string;
+  /** Para marcar en el mapa la esquina que dice la nota. */
+  datosDelLugar?: { keyPoints?: readonly string[]; factBox?: ReadonlyArray<{ label: string; value: string }> };
   webPublicDir: string;
   repoRoot: string;
   dryRun?: boolean;
@@ -1140,9 +1144,19 @@ export async function resolveVisualsForArticle(input: {
     effectiveLocationQueryRaw && !isGenericCountryQuery(effectiveLocationQueryRaw)
       ? effectiveLocationQueryRaw
       : undefined;
-  if (allowMapVisual && effectiveLocationQuery) {
+  const textoDeLaNota = [input.title, input.summary, ...(input.datosDelLugar?.keyPoints ?? []), ...(input.datosDelLugar?.factBox ?? []).map((f) => f.value)].join('. ');
+  const leido = allowMapVisual && input.datosDelLugar && !esCasoReservado(textoDeLaNota) ? leerLugar({ title: input.title, summary: input.summary, ...input.datosDelLugar }) : null;
+  const exacto = leido && leido.tipo !== 'sitio' ? await ubicarLugar(leido, input.repoRoot).catch(() => null) : null;
+  // Una noticia de Colombia o de Ecatepec no va en un mapa de Cuenca aunque aquí haya una calle con ese nombre.
+  const esDeOtroPais = Boolean(input.datosDelLugar) && !exacto && hablaDeOtroPais(textoDeLaNota);
+  if (esDeOtroPais) console.log('[VisualResolver] La nota ocurre fuera del Ecuador: sin mapa local.');
+  if (allowMapVisual && !esDeOtroPais && (exacto || effectiveLocationQuery)) {
+    const lugarDelMapa = exacto?.nombre ?? effectiveLocationQuery!;
+    const punto = exacto ? { lat: exacto.lat, lon: exacto.lon, labelOverride: exacto.nombre } : {};
+    if (exacto) console.log(`[VisualResolver] Punto exacto: ${exacto.nombre} (${exacto.lat.toFixed(5)}, ${exacto.lon.toFixed(5)})`);
     const mapRes = await generateCuencaOsmMap({
-      locationQuery: effectiveLocationQuery,
+      ...punto,
+      locationQuery: lugarDelMapa,
       slug: input.slug,
       webPublicDir: input.webPublicDir,
       repoRoot: input.repoRoot,
@@ -1177,7 +1191,8 @@ export async function resolveVisualsForArticle(input: {
     if (strictMapOnlySafeMode) {
       if (!hasRealSecondary) {
         const osmRes = await generateCuencaOsmMap({
-          locationQuery: effectiveLocationQuery,
+          ...punto,
+          locationQuery: lugarDelMapa,
           slug: `${input.slug}-osm`,
           webPublicDir: input.webPublicDir,
           repoRoot: input.repoRoot,

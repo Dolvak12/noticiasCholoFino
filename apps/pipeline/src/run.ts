@@ -16,6 +16,7 @@ import {
   stripHydrographicCuenca,
   type ArticleFrontmatter,
 } from '@cholofino/shared';
+import { prepararCallesDeCuenca } from './media/lugarDelHecho.js';
 import { OFFICIAL_SOURCES } from './config/sources.js';
 import { ingestSource, tieneFechaDudosa, type RawNewsItem } from './ingest/rssIngestor.js';
 import {
@@ -1111,6 +1112,7 @@ async function main() {
         officialImageUrls: enrichment.officialImageUrls,
         visualQueries: rewritten.videoScript?.visualQueries,
         locationQuery: rewritten.locationQuery,
+        datosDelLugar: { keyPoints: rewritten.keyPoints, factBox: rewritten.factBox },
         webPublicDir: WEB_PUBLIC_DIR,
         repoRoot: REPO_ROOT,
         dryRun: args.dryRun,
@@ -1193,6 +1195,7 @@ async function main() {
               rewritten.summary
             ),
             primaryIsTextPlate: visuals.primaryIsTextPlate,
+            fotosOficiales: enrichment.officialImageUrls,
           });
           generatedVideoPath = videoRes.videoAbsolutePath;
           videosGeneratedThisRun++;
@@ -1551,6 +1554,9 @@ async function main() {
   console.log(
     `\nResumen: publicadas=${publishedCount}, actualizadas=${updatedCount}, duplicadas=${skippedDupCount}, cuarentena=${quarantinedCount}`
   );
+  // Ya sin prisa: deja en casa las calles de Cuenca para ubicar las próximas esquinas sin depender de nadie.
+  // En GitLab no: allí la carpeta se borra en cada vuelta y sería pedirlas en vano.
+  if (!args.dryRun && !process.env.CI) console.log(`[Mapa] Calles de Cuenca guardadas: ${await prepararCallesDeCuenca(REPO_ROOT).catch(() => 0)} de 4 partes.`);
 }
 
 function youtubeIdFromLink(link: string): string | undefined {
