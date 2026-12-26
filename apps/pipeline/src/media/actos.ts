@@ -415,7 +415,7 @@ const fila: Dibujo = (l, { t }) => {
   const f = suaviza(((t % 1.7) - 0.9) / 0.7);
   return (
     l.caja(826, 560, 300, 540, '#E3D3B4', { grosor: 8 }) + l.caja(858, 640, 190, 178, '#DCE3DC', { grosor: 7 }) + l.caja(838, 818, 240, 26, '#A9825C', { grosor: 6 }) +
-    en(962, 816, en(0, 0, l.circulo(0, -92, 46, '#C58A62') + l.forma([[-60, 0], [-52, -42], [52, -42], [60, 0]], PIZARRA, { grosor: 6 }) + `<circle cx="-22" cy="-94" r="6" fill="${TINTA}"/><circle cx="2" cy="-94" r="6" fill="${TINTA}"/>` + l.linea([[-18, -68], [0, -68]], 5))) +
+    en(962, 816, en(0, 0, l.circulo(0, -92, 46, '#C58A62') + l.forma([[-60, 0], [-52, -42], [52, -42], [60, 0]], PIZARRA, { grosor: 6 }) + l.forma([[-47, -98], [-40, -138], [0, -150], [40, -138], [47, -98], [20, -122], [-22, -122]], '#3B3029', { grosor: 5, corrida: 1 }))) +
     [3, 2, 1, 0].map((i) => {
       const n = (i + turno) % 4;
       const x = 716 - (i - f) * 208;

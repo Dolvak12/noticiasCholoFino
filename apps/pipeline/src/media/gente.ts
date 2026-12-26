@@ -30,7 +30,7 @@ const HACE: ReadonlyArray<readonly [RegExp, string]> = [
   [/\b(aplicacion|app|pagina web|portal|en linea|digital\w*|redes sociales|whatsapp|internet|publicacion|video\w*|virtual\w*)\b/, 'celular'],
   [/\b(entreg\w+|don(?:o|a|aron|acion\w*)|reparti\w+|otorg\w+|beneficia\w*|benefici\w+|apoy\w+|ayuda\w*|dotacion|recib(?:e|en|io|ieron|ira|iran))\b/, 'entrega'],
   [/\b(aument\w+|incremento\w*|subi(?:o|eron|ra|da)|crec(?:e|io|imiento)|alza|superan?|duplic\w+)\b/, 'sube'],
-  [/\b(disminu\w+|reduc\w+|baj(?:a|an|aron|ara)|caida|descen\w+|men(?:or|os) que)\b/, 'baja'],
+  [/\b(disminu\w+|reduc\w+|baj(?:a|an|aron|ara)|(?<!riesgo de |riesgo inminente de |peligro de |evitar la |por la )caida(?! de (?:arbol\w*|rocas?|piedras?|material|ceniza|un|una|postes?|ramas?|la noche))|descen\w+|men(?:or|os) que)\b/, 'baja'],
   [/\b(todavia no|aun no|sin hora|no (?:hay|existe|tiene) (?:\w+ )?(?:hora|horario|fecha)|suspend\w+|suspension|aplaz\w+|posterg\w+|demor\w+|retras\w+|pendient\w+|espera\w*|en espera|cancel\w+)\b/, 'espera'],
   [/\b(alejate|alejarse|alejados?|alejese|evit(?:a|ar|e|en)|precaucion\w*|cuidado|no toques?|afect\w+|danos?|preocup\w+|riesgos?|alerta\w*|problema\w*|escasez|falta de|perdidas?|emergencia\w*|quejas?|inseguridad|peligro\w*|crisis|deficit|critic\w+)\b/, 'preocupa'],
   [/\b(celebr\w+|festej\w+|inaugur\w+|gan(?:o|aron|ador\w*)|triunf\w+|(?<!\bno (?:se )?)logr\w+|festival\w*|fiestas?|conciert\w+)\b/, 'celebra'],

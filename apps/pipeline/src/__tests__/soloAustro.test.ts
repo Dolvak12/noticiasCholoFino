@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { alcanceDe, isCuencaAzuayOrHighImpact } from '@cholofino/shared';
+import { cifraDestacada, escenaParaFrase } from '../media/escenaTinta.js';
+import { elegirFotoDelLugar } from '../media/fotoDelLugar.js';
 import { recordarFueraDelEnfoque, yaSalioDelEnfoque } from '../ai/guard.js';
 
 const de = (title: string, summary = '', zone = 'Ecuador', texto?: string) => alcanceDe({ title, summary, zone, texto }).alcance;
@@ -70,5 +72,56 @@ describe('Cholofino es de Cuenca y el Austro', () => {
     assert.equal(yaSalioDelEnfoque(d, 'https://x.ec/1'), false);
     recordarFueraDelEnfoque(d, 'https://x.ec/1');
     assert.equal(yaSalioDelEnfoque(d, 'https://x.ec/1'), true);
+  });
+});
+
+describe('Dibujos propios de aquí', () => {
+  const escena = (f: string) => escenaParaFrase(f, []);
+  it('el tranvía no se dibuja como un bus', () => {
+    assert.equal(escena('El Tranvía de Cuenca suma una parada nueva'), 'tranvia');
+    assert.equal(escena('Los buses urbanos cambian de ruta'), 'bus');
+  });
+  it('el puente se cae en el dibujo solo si se cayó', () => {
+    assert.equal(escena('La crecida destruyó el puente de Sulupali'), 'puente-caido');
+    assert.notEqual(escena('Refuerzan el puente para evitar un colapso'), 'puente-caido');
+    assert.notEqual(escena('Limpian los grafitis del Puente Roto'), 'puente-caido');
+  });
+  it('los años viejos tienen su monigote', () => {
+    assert.equal(escena('Los barrios preparan sus monigotes para el concurso'), 'ano-viejo');
+  });
+  it('un cierre contable no es una vía cerrada ni el SRI una venta', () => {
+    assert.notEqual(escena('Concilie sus facturas antes del cierre quincenal'), 'desvio');
+    assert.notEqual(escena('SRI recuerda la declaración a los emprendedores'), 'venta');
+    assert.equal(escena('Cierre total en la vía Cuenca-Molleturo'), 'desvio');
+    assert.notEqual(escena('Gestión en curso para colocar los puentes Bailey'), 'aula');
+  });
+});
+
+describe('Lo que se vio mal al revisar los videos', () => {
+  it('la edad de una persona no va en un cartel', () => {
+    assert.equal(cifraDestacada('Un adolescente de 17 años fue procesado como presunto implicado'), '');
+    assert.equal(cifraDestacada('Un hombre de 45 años fue detenido'), '');
+    assert.equal(cifraDestacada('La pena va de 22 a 26 años de cárcel') !== '', true);
+    assert.equal(cifraDestacada('Más de 50.000 pasajeros viajaron'), '50.000');
+  });
+  it('en una nota de muertes nadie saluda junto a un número', () => {
+    assert.notEqual(escenaParaFrase('La Policía halló 12 indicios', [], 'Investigan un sicariato en Azogues'), 'cifra');
+  });
+  it('las palabras de dos sentidos se dibujan por lo que quieren decir', () => {
+    const e = (f: string) => escenaParaFrase(f, []);
+    assert.notEqual(e('Tres estudiantes ganaron concursos de música de cámara'), 'camara');
+    assert.notEqual(e('La Cámara de Comercio de Cuenca pide un plazo'), 'camara');
+    assert.equal(e('Las cámaras del ECU 911 registraron el choque'), 'camara');
+    assert.notEqual(e('El dibujante adaptó la obra y permite leerla como cómic'), 'obra');
+    assert.equal(e('La obra vial avanza en la avenida Loja'), 'obra');
+    assert.doesNotMatch(e('Retiran eucaliptos por riesgo de caída'), /:baja:/);
+    assert.match(e('La caída de las ventas preocupa a los comerciantes'), /:baja:|venta/);
+    assert.doesNotMatch(e('Piden mesas técnicas de seguridad alimentaria'), /candado/);
+  });
+  it('la foto del banco lleva el nombre de lo que muestra', async () => {
+    const pide = (title: string, locationLabel?: string) =>
+      elegirFotoDelLugar({ title, locationLabel, lugarPreciso: false, suceso: false, webPublicDir: resolve(import.meta.dirname, '../../../../apps/web/public'), workDir: tmpdir() });
+    assert.equal((await pide('El tranvía suma pasajeros', 'Parque Calderón, Cuenca'))?.lugar, 'Tranvía de Cuenca');
+    assert.doesNotMatch((await pide('Entregan cajas de víveres en la ciudad'))?.lugar ?? '', /Cajas/);
   });
 });
