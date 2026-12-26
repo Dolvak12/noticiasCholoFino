@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import YAML from 'yaml';
-import { isCrimeOrPoliceNews } from '@cholofino/shared';
+import { isCrimeOrPoliceNews, quitarDiaEquivocado } from '@cholofino/shared';
 
 /**
  * Cómo se escribe una nota de Cholofino. Vive en un solo lugar porque hay varios caminos que
@@ -162,7 +162,7 @@ const DUDA_ABSURDA = [
 
 /** Quita la duda de lo que sí ocurrió ("derrumbes preliminares"); la deja en personas, delitos, causas y cifras. */
 export function quitarDudaAbsurda(t: string): string {
-  return DUDA_ABSURDA.reduce((x, re) => x.replace(re, '$1'), t)
+  return DUDA_ABSURDA.reduce((x, re) => x.replace(re, '$1'), quitarDiaEquivocado(t))
     .replace(/\s+de (?:manera|forma) preliminar(?=[\s,.;])/gi, '')
     .replace(/\bun estimado preliminar de (?=\d)/gi, 'unos ')
     .replace(/^\p{Ll}/u, (c) => (/^\p{Lu}/u.test(t) ? c.toUpperCase() : c));
@@ -208,7 +208,7 @@ export function pulirNota<T extends NotaRedactada>(nota: T): T {
     const texto = buenas.join(' ');
     return texto.length >= 40 ? texto : p;
   };
-  const fichas = nota.factBox?.filter((f) => !DATO_VACIO.test(sinTildes(f.value).trim()));
+  const fichas = nota.factBox?.map((f) => ({ ...f, value: quitarDiaEquivocado(f.value) })).filter((f) => !DATO_VACIO.test(sinTildes(f.value).trim()));
   return {
     ...nota,
     ...(nota.title ? { title: quitarDudaAbsurda(nota.title) } : {}),

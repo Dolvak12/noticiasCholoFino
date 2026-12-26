@@ -5,3 +5,4 @@ data/*.json merge=cholofino
 apps/web/src/content/news/*.md merge=cholofino
 apps/web/public/images/news/** merge=cholofino
 apps/web/public/audio/** merge=cholofino
+*.mapa binary

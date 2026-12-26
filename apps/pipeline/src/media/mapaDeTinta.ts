@@ -1,5 +1,6 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import { prepararMapaDelPais } from './mapaDelPais.js';
 import { mismaCalle, type CalleDelMapa, type LugarUbicado } from './lugarDelHecho.js';
 import { HUESO, Lapiz, OCRE, SALVIA, TERRACOTA, TINTA, azar, en, entre, frena, suaviza, type P } from './lapiz.js';
 import type { LoadedFonts } from './videoGenerator.js';
@@ -19,9 +20,9 @@ const GROSOR = [16, 13, 20, 28] as const;
 type Rotulo = { svg: string; ancho: number; x: number; y: number; giro: number; principal: boolean };
 
 export async function letrero(texto: string, principal: boolean, fonts: LoadedFonts, tam = principal ? 26 : 19): Promise<{ svg: string; ancho: number }> {
-  const ancho = Math.ceil(texto.length * tam * 0.55 + 30);
+  const ancho = Math.ceil([...texto].reduce((a, c) => a + (/[A-ZÁÉÍÓÚÑmw]/.test(c) ? 0.68 : /[il.,' ]/.test(c) ? 0.32 : 0.55), 0) * tam + 30);
   const svg = await satori(
-    { type: 'div', props: { style: { width: `${ancho}px`, height: `${Math.max(40, tam * 1.4)}px`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit', fontSize: `${tam}px`, fontWeight: 700, color: principal ? TINTA : '#6A5D50' }, children: texto } } as unknown as Parameters<typeof satori>[0],
+    { type: 'div', props: { style: { width: `${ancho}px`, height: `${Math.max(40, tam * 1.4)}px`, display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap', fontFamily: 'Outfit', fontSize: `${tam}px`, fontWeight: 700, color: principal ? TINTA : '#6A5D50' }, children: texto } } as unknown as Parameters<typeof satori>[0],
     { width: ancho, height: Math.max(40, tam * 1.4), fonts: [{ name: 'Outfit', data: fonts.sansBold, weight: 700, style: 'normal' }] }
   );
   return { svg: svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''), ancho };
@@ -77,8 +78,9 @@ export function arboles(contorno: readonly P[], semilla: number): P[] {
 
 /** Devuelve cómo pintar el mapa en cada momento: `f` va de 0 (el barrio) a 1 (la esquina marcada). */
 export async function prepararMapaDeTinta(lugar: LugarUbicado, ancho: number, alto: number, fonts: LoadedFonts): Promise<(f: number) => Uint8Array> {
-  const lejos = ancho / (lugar.general ? 7000 : 820);
-  const cerca = ancho / (lugar.general ? 5000 : lugar.exacto ? 330 : 460);
+  if (lugar.pais) return prepararMapaDelPais(lugar.pais, ancho, alto, fonts);
+  const lejos = ancho / (lugar.general ? (lugar.anchoM ?? 5000) * 1.4 : 820);
+  const cerca = ancho / (lugar.general ? lugar.anchoM ?? 5000 : lugar.exacto ? 330 : 460);
   const esPrincipal = (n: string) => lugar.principales.some((p) => mismaCalle(p, n));
 
   // Los nombres se colocan una vez, para la vista de cerca.
@@ -120,11 +122,13 @@ export async function prepararMapaDeTinta(lugar: LugarUbicado, ancho: number, al
     // Acercarse parejo a la vista es multiplicar, no sumar.
     const escala = lejos * (cerca / lejos) ** z;
     const k = escala / cerca;
-    const grueso = lugar.general ? 0.42 + 0.1 * z : 0.5 + 0.9 * z;
+    const grueso = lugar.general ? (0.24 + 0.08 * z) * Math.min(2.4, 5000 / (lugar.anchoM ?? 5000)) : 0.5 + 0.9 * z;
     const pasa = (c: CalleDelMapa): P[] => c.pts.map(([x, y]) => [ancho / 2 + x * escala, alto / 2 + y * escala]);
     const capas = [...lugar.calles].sort((a, b) => a.clase - b.clase || Number(esPrincipal(a.nombre)) - Number(esPrincipal(b.nombre)));
     const trazos = capas.map((c) => ({ c, pts: pasa(c), g: GROSOR[c.clase] * grueso, p: esPrincipal(c.nombre) }));
     const calles = trazos.filter((t) => t.c.clase > 0);
+    // De lejos hay cientos de tramos cortos: con el trazo tembloroso parecían gusanos.
+    const via = (pts: readonly P[], g: number, color: string) => lugar.general ? `<path d="M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}" fill="none" stroke="${color}" stroke-width="${g.toFixed(1)}" stroke-linejoin="round" stroke-linecap="round"/>` : l.linea(pts, g, color);
     const marca = lugar.general ? 0 : frena((f - 0.72) / 0.2);
     const cae = lugar.general ? 0 : frena((f - 0.3) / 0.3);
     const aro = 66 * (1 - 0.12 * (1 - marca));
@@ -132,7 +136,7 @@ export async function prepararMapaDeTinta(lugar: LugarUbicado, ancho: number, al
     const largo = aro * 7.6;
     const svg =
       `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 0 ${ancho} ${alto}"><rect width="${ancho}" height="${alto}" fill="${TIERRA}"/>` +
-      (lugar.manzana ?? []).filter((m) => m.parque).map((m) => l.forma(m.pts.map(([x, y]): P => [ancho / 2 + x * escala, alto / 2 + y * escala]), PARQUE, { grosor: 3, corrida: 0, fuerza: 1 })).join('') +
+      (lugar.manzana ?? []).filter((m) => m.parque).map((m) => l.forma(m.pts.map(([x, y]): P => [ancho / 2 + x * escala, alto / 2 + y * escala]), PARQUE, { grosor: m.cortado ? 0 : 3, corrida: 0, fuerza: 1 })).join('') +
       trazos.filter((t) => t.c.clase === 0).map((t) => l.linea(t.pts, t.g * 1.5, RIO, true)).join('') +
       // Las casas de verdad, en tinta fina: la manzana se reconoce de un vistazo.
       (lugar.manzana ?? []).map((m, i) => {
@@ -143,8 +147,8 @@ export async function prepararMapaDeTinta(lugar: LugarUbicado, ancho: number, al
         return `<path d="${traza}" transform="translate(${(5 * z).toFixed(1)} ${(8 * z).toFixed(1)})" fill="#B99B74" stroke="${TINTA}" stroke-width="${(1 + z * 1.4).toFixed(1)}" stroke-linejoin="round"/><path d="${traza}" fill="${CASA[i % 4]}" stroke="${TINTA}" stroke-width="${(1 + z * 1.4).toFixed(1)}" stroke-linejoin="round"/>`;
       }).join('') +
       // Primero todos los bordes y luego todos los rellenos: así las esquinas quedan abiertas, como en un mapa.
-      calles.map((t) => l.linea(t.pts, t.g + 6, TINTA)).join('') +
-      calles.map((t) => l.linea(t.pts, t.g, t.p ? OCRE : HUESO)).join('') +
+      calles.map((t) => via(t.pts, t.g + (lugar.general ? 4 : 6), TINTA)).join('') +
+      calles.map((t) => via(t.pts, t.g, t.p || (lugar.general && !lugar.principales.length && t.c.clase === 3) ? OCRE : HUESO)).join('') +
       (z > 0.55 ? `<g opacity="${entre((z - 0.55) / 0.35).toFixed(2)}">${rotulos.map((r) => { return en(ancho / 2 + (r.x - ancho / 2) * k, alto / 2 + (r.y - alto / 2) * k, (r.principal ? `<rect x="${-r.ancho / 2 + 4}" y="-19" width="${r.ancho - 8}" height="38" rx="8" fill="${HUESO}" stroke="${TINTA}" stroke-width="3"/>` : `<rect x="${-r.ancho / 2 + 8}" y="-13" width="${r.ancho - 16}" height="26" rx="6" fill="${HUESO}" opacity="0.86"/>`) + `<g transform="translate(${-r.ancho / 2} -20)">${r.svg}</g>`, { giro: r.giro }); }).join('')}</g>` : '') +
       (z > 0.7 ? `<g opacity="${entre((z - 0.7) / 0.25).toFixed(2)}">` + referencias.map((q) => { return en(ancho / 2 + (q.x - ancho / 2) * k, alto / 2 + (q.y - alto / 2) * k, l.circulo(0, 0, 9, SALVIA, { grosor: 4, corrida: 1 }) + `<rect x="${-q.ancho / 2 + 6}" y="13" width="${q.ancho - 12}" height="28" rx="7" fill="${HUESO}" opacity="0.9"/><g transform="translate(${-q.ancho / 2} 7)">${q.svg}</g>`); }).join('') + (cincuenta ? en(26, alto - 24, `<rect x="-12" y="-38" width="${(50 * cerca + 24).toFixed(0)}" height="50" rx="9" fill="${HUESO}" opacity="0.96"/>` + l.linea([[0, -8], [0, 0], [50 * cerca, 0], [50 * cerca, -8]], 5) + `<g transform="translate(${25 * cerca - cincuenta.ancho / 2} -36)">${cincuenta.svg}</g>`) : '') + '</g>' : '') +
       (marca > 0 ? `<path d="M${vuelta.map((p, i) => (i ? `${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + (vuelta[i + 1] ?? p)[0]) / 2).toFixed(1)} ${((p[1] + (vuelta[i + 1] ?? p)[1]) / 2).toFixed(1)}` : `${p[0].toFixed(1)} ${p[1].toFixed(1)}Q`)).join(' ')}" fill="none" stroke="${TERRACOTA}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${(largo * marca).toFixed(0)} ${(largo * 2).toFixed(0)}"/>` : '') +
