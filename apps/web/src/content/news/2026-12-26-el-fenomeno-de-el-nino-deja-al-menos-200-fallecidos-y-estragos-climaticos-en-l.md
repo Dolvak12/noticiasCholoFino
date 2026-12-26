@@ -42,6 +42,8 @@ additionalSources:
   - name: La Prensa Panamá
     url: https://www.prensa.com/mundo/el-nino-golpea-a-latinoamerica-con-al-menos-200-muertos/
 imageCredit: "Mapa sectorial: Latinoamerica, El Batán (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles"
+fbPublished: true
+fbPostId: 1540779625777323_122117101437564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l.mp3
 tags:
   - nino-viajero
