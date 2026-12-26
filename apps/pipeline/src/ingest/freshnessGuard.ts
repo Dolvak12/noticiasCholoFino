@@ -163,8 +163,11 @@ export function extractPublishedDateFromHtml(html: string): string | undefined {
   return undefined;
 }
 
+const HORA_EN_QUE_YA_ES_DE_AYER = 6;
+
 /**
- * Validates that a candidate publication ISO timestamp represents fresh current-day (or >=19:00 ECT previous-evening) news.
+ * Solo lo del día, por decisión del dueño (25 dic 2026). Lo de anoche, desde las 19:00, vale únicamente en la madrugada:
+ * al amanecer ya es de ayer.
  */
 export function evaluateFreshnessIso(
   publishedAtIso: string | undefined,
@@ -207,7 +210,7 @@ export function evaluateFreshnessIso(
       const diffDays = Math.round(
         (Date.UTC(ty, tm - 1, td) - Date.UTC(iy, im - 1, id)) / (24 * 60 * 60 * 1000)
       );
-      if (diffDays >= 2 || itemEc.hour < 19) {
+      if (diffDays >= 2 || itemEc.hour < 19 || todayEc.hour >= HORA_EN_QUE_YA_ES_DE_AYER) {
         return { fresh: false, ageHours, reason: 'stale-previous-ecuador-day' };
       }
     }
@@ -441,4 +444,53 @@ export function detectStaleEventDateInArticle(
   }
 
   return { stale: false };
+}
+
+/** El día en Ecuador de una fecha: a las 19:00 de Cuenca en horario universal ya es mañana. */
+export const diaEnEcuador = (iso: string): string => {
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? getEcuadorDateParts(ms).dateKey : iso.slice(0, 10);
+};
+
+const MESES = Object.keys(SPANISH_MONTHS).join('|');
+const ES_ACTUAL = /\b(hoy|ayer|anoche|esta (?:manana|tarde|noche|madrugada)|este (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)|en las ultimas horas)\b/i;
+
+/** Fechas que son el punto de partida de una novedad, no el hecho: "rige desde el 16", "el crimen ocurrido el martes 22". */
+const ES_ANTECEDENTE = /\b(desde|vigencia|pasado|ultimo|antecedente|declarad[oa]|dispuso|ratific\w+|ocurrid[oa]|entre|elecciones|investig\w+|detenid\w+|procesad\w+|denunci\w+)\b/i;
+const esAntecedente = (texto: string, i: number): boolean => ES_ANTECEDENTE.test(foldPlain(texto.slice(Math.max(0, i - 48), i)));
+
+/** Días entre hoy y cada fecha escrita sin año. "Avenida 24 de Mayo" o "9 de Octubre" no son fechas: llevan el mes con mayúscula. */
+function diasDesdeFechasSinAnio(texto: string, nowMs: number): Array<{ dias: number; antecedente: boolean }> {
+  const [y, m, d] = getEcuadorDateParts(nowMs).dateKey.split('-').map(Number) as [number, number, number];
+  const hoy = Date.UTC(y, m - 1, d);
+  const sale: Array<{ dias: number; antecedente: boolean }> = [];
+  for (const x of texto.matchAll(new RegExp(`(?<![\\d.,:])([0-3]?\\d)(?: (?:y|al?|o) ([0-3]?\\d))? de (${MESES})(?! (?:de|del) (?:19|20)\\d{2})\\b`, 'g'))) {
+    if (/\b(?:avenida|av\.|calle|barrio|parque|plaza|mercado|escuela|colegio|unidad educativa|cooperativa|club)\s+$/i.test(texto.slice(Math.max(0, x.index - 20), x.index))) continue;
+    const mes = SPANISH_MONTHS[x[3]!]!;
+    const ms = Date.UTC(y, mes - 1, Number(x[2] ?? x[1]));
+    // "El 4 de enero", leído en diciembre, es el que viene.
+    const dias = Math.round((hoy - ms) / 86_400_000);
+    sale.push({ dias: dias > 300 ? -1 : dias < -300 ? dias + 365 : dias, antecedente: esAntecedente(texto, x.index) });
+  }
+  return sale;
+}
+
+/**
+ * La nota se publicó hoy, pero ¿cuenta algo de hoy? Si todas las fechas que da son de hace tres días o más y nada dice que
+ * haya una novedad, es una noticia vieja con fecha nueva. Un antecedente junto a una fecha reciente no la descarta.
+ */
+export function cuentaAlgoDeOtroDia(
+  nota: { title: string; summary?: string; keyPoints?: readonly string[]; factBox?: ReadonlyArray<{ label: string; value: string }>; body?: string },
+  nowMs = Date.now()
+): boolean {
+  const texto = [nota.title, nota.summary ?? '', ...(nota.keyPoints ?? []), ...(nota.factBox ?? []).map((f) => `${f.label}: ${f.value}`), nota.body ?? ''].join('. ');
+  if (ES_ACTUAL.test(foldPlain(texto))) return false;
+  const [y, m, d] = getEcuadorDateParts(nowMs).dateKey.split('-').map(Number) as [number, number, number];
+  const fechas = [
+    ...findExplicitDatesWithIndices(texto).map((f) => ({ dias: Math.round((Date.UTC(y, m - 1, d) - Date.UTC(f.year, f.month - 1, f.day)) / 86_400_000), antecedente: esAntecedente(texto, f.index) })),
+    ...diasDesdeFechasSinAnio(texto, nowMs),
+  ];
+  // Una sola fecha reciente o futura basta. Más de un mes atrás es historia, no el hecho.
+  if (fechas.some((f) => f.dias < 3)) return false;
+  return fechas.some((f) => !f.antecedente && f.dias <= 31);
 }

@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { noticiasDelEnfoque } from '../../lib/noticias';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CUENCA_SECTORS } from '../../lib/cuencaGeo';
 import { buildMiZonaPayload, MI_ZONA_OTHER } from '../../lib/miZona';
 
-const articles = (await getCollection('news')).map((e) => e.data);
+const articles = (await noticiasDelEnfoque()).map((e) => e.data);
 const payload = buildMiZonaPayload(articles);
 const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 const zones = CUENCA_SECTORS.filter((z) => z !== MI_ZONA_OTHER);

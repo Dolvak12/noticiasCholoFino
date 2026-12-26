@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { noticiasDelEnfoque } from '../lib/noticias';
 import { filterGoogleNewsEntries } from '../lib/googleNewsEligibility';
 
 function escapeXml(str: string): string {
@@ -24,7 +24,7 @@ function resolveImageUrl(baseUrl: string, coverImage: string): string {
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-  const entries = await getCollection('news');
+  const entries = await noticiasDelEnfoque();
   const recent = filterGoogleNewsEntries(
     entries.map((e) => e.data),
     Date.now(),

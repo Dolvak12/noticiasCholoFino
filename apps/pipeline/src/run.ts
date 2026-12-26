@@ -40,7 +40,9 @@ import {
 import { discoverDistilledSidecarNews } from './ingest/sidecarFeedRadar.js';
 import { discoverScrapeAtlasNews } from './ingest/scrapeAtlasRadar.js';
 import {
+  cuentaAlgoDeOtroDia,
   detectStaleEventDateInArticle,
+  diaEnEcuador,
   evaluateFreshnessIso,
   evaluateSocialFreshnessForFacebook,
   extractDateFromUrl,
@@ -755,13 +757,20 @@ async function main() {
         Date.now(),
         2
       );
-      if (staleCopy.stale) {
+      const deOtroDia = cuentaAlgoDeOtroDia({
+        title: rewritten.title,
+        summary: rewritten.summary,
+        keyPoints: rewritten.keyPoints,
+        factBox: rewritten.factBox,
+        body: rewritten.bodyParagraphs.join('\n\n'),
+      });
+      if (staleCopy.stale || deOtroDia) {
         markYoutubeConsumed();
         quarantinedCount++;
         const qPath = sendToQuarantine(
           REPO_ROOT,
           `stale-${slugify(rewritten.title).slice(0, 48)}`,
-          `Nota con fecha histórica (${staleCopy.detectedDate || 'desconocida'}, ${staleCopy.reason || 'stale'})`,
+          `Nota con fecha histórica (${staleCopy.detectedDate || 'desconocida'}, ${staleCopy.reason || 'cuenta algo de otro día'})`,
           { raw, rewritten }
         );
         console.warn(
@@ -898,7 +907,8 @@ async function main() {
       const effectivePromoteToSocial =
         promoteToSocial && !isOtherProvinceLocal && socialFreshness.eligible;
       const baseSlug = slugify(rewritten.title);
-      const datePrefix = raw.publishedAt.slice(0, 10);
+      // El día de aquí: a las 19:00 en Cuenca la hora universal ya marca mañana.
+      const datePrefix = diaEnEcuador(raw.publishedAt);
       const slug = `${datePrefix}-${baseSlug}`.slice(0, 95);
 
       const postAdvertorialCheck = evaluateAdvertorialFilter({

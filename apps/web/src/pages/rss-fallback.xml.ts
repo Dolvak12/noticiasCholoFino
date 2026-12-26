@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { noticiasDelEnfoque } from '../lib/noticias';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
@@ -65,7 +65,7 @@ function buildRssHashtags(tags: string[], category: string, zone: string): strin
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-  const entries = await getCollection('news');
+  const entries = await noticiasDelEnfoque();
   const outboxEntries = loadOutboxEntries();
   const nowMs = Date.now();
   const pending = entries
