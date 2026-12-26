@@ -201,6 +201,9 @@ function ruidosDelPlano(p: PlanoDibujado, azar: () => number): Array<readonly [F
       const dura = Math.min(p.durationSec, 4);
       return [[ruido(dura, 350, 2600, azar, (t) => entre(t, 0, dura, 0.6) * (0.7 + 0.3 * Math.sin(t * 5 + Math.sin(t * 13)))), 0, 0.3]];
     }
+    case 'tranvia':
+      // La campana del tranvía, dos veces.
+      return [0.15, 0.6].map((en) => [juntar([[campana(1047, 0.7), 0, 0.8], [campana(2094, 0.4), 0, 0.3]]), en, 0.13] as const);
     case 'navidad':
       return [0.1, 0.35, 0.6].map((en) => [juntar([[campana(3136, 0.25), 0, 0.5], [campana(3951, 0.2), 0.01, 0.4]]), en, 0.08] as const);
     case 'ebrio':

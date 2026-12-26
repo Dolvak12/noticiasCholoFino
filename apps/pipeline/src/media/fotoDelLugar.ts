@@ -18,12 +18,12 @@ const plano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').
 /**
  * Fotos del banco revisadas a ojo una por una. Los temas del manifiesto no bastan: varios nombran un lugar que la foto no muestra.
  */
-const BANCO: ReadonlyArray<{ re: RegExp; archivo: string; credito: string; etiqueta?: string }> = [
-  { re: /\bcatedral (nueva|de la inmaculada)\b|\bcupulas de la catedral\b/, archivo: 'parque-calderon-cuenca.jpg', credito: 'Foto de archivo: Martín Vasco · CC BY-SA 4.0' },
-  { re: /\b(parque nacional )?(el )?cajas\b/, archivo: 'cajas-agua-azuay.jpg', credito: 'Foto de archivo: amalavida.tv · CC BY-SA 2.0' },
-  { re: /\bestadio (alejandro )?serrano aguilar\b/, archivo: 'estadio-cuenca.jpg', credito: 'Foto de archivo: Qenknorojo · CC BY-SA 4.0' },
-  { re: /\btranvia\b/, archivo: 'tranvia-cuenca.jpg', credito: 'Foto de archivo: Jfbeltranr · CC BY-SA 4.0', etiqueta: 'FOTO REAL DE ARCHIVO' },
-  { re: /\b(rio )?tomebamba\b/, archivo: 'puente-roto-cuenca.jpg', credito: 'Foto de archivo: obvio171 · CC BY-SA 2.0' },
+const BANCO: ReadonlyArray<{ re: RegExp; nombre: string; archivo: string; credito: string; etiqueta?: string }> = [
+  { re: /\bcatedral (nueva|de la inmaculada)\b|\bcupulas de la catedral\b/, nombre: 'Catedral Nueva', archivo: 'parque-calderon-cuenca.jpg', credito: 'Foto de archivo: Martín Vasco · CC BY-SA 4.0' },
+  { re: /\b(?:parque nacional (?:el )?|el |macizo del |via al )cajas\b/, nombre: 'Parque Nacional Cajas', archivo: 'cajas-agua-azuay.jpg', credito: 'Foto de archivo: amalavida.tv · CC BY-SA 2.0' },
+  { re: /\bestadio (alejandro )?serrano aguilar\b/, nombre: 'Estadio Serrano Aguilar', archivo: 'estadio-cuenca.jpg', credito: 'Foto de archivo: Qenknorojo · CC BY-SA 4.0' },
+  { re: /\btranvia\b/, nombre: 'Tranvía de Cuenca', archivo: 'tranvia-cuenca.jpg', credito: 'Foto de archivo: Jfbeltranr · CC BY-SA 4.0', etiqueta: 'FOTO REAL DE ARCHIVO' },
+  { re: /\brio tomebamba\b|\bpuente roto\b/, nombre: 'Puente Roto y río Tomebamba', archivo: 'puente-roto-cuenca.jpg', credito: 'Foto de archivo: obvio171 · CC BY-SA 2.0' },
 ];
 
 /** Vistas de la ciudad, también revisadas a ojo, para notas de Cuenca que no nombran un lugar. No dicen que el hecho fue ahí. */
@@ -138,7 +138,8 @@ export async function elegirFotoDelLugar(input: {
     const enBanco = BANCO.find((b) => b.re.test(plano(input.title)));
     const archivo = enBanco && resolve(input.webPublicDir, 'images/cuenca-bank', enBanco.archivo);
     if (enBanco && archivo && existsSync(archivo)) {
-      return { path: archivo, credito: enBanco.credito, ...(lugar ? { lugar } : {}), ...(enBanco.etiqueta ? { etiqueta: enBanco.etiqueta } : {}) };
+      return { path: archivo, credito: enBanco.credito, // El rótulo dice lo que la foto muestra, no el lugar de la nota: la del tranvía salía como "Parque Calderón".
+        lugar: lugar && enBanco.re.test(plano(lugar)) ? lugar : enBanco.nombre, ...(enBanco.etiqueta ? { etiqueta: enBanco.etiqueta } : {}) };
     }
     if (lugar) {
       const foto = await buscarEnCommons(lugar, input.workDir).catch(() => undefined);

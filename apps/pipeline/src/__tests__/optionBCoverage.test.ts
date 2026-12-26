@@ -61,7 +61,8 @@ describe('Option B · Competitor Coverage, Freshness Ranking, Ecuador Filters & 
         defaultZone: 'Ecuador',
         sourceType: 'verified-media',
       }).accepted,
-      true
+      // 25 dic 2026: Cholofino es de Cuenca y el Austro; un operativo en otras provincias ya no entra.
+      false
     );
 
     assert.equal(

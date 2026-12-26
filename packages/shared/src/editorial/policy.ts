@@ -1,3 +1,5 @@
+import { alcanceDe } from './alcance.js';
+
 export const ECUADOR_GEO_REGEX =
   /\b(cuenca|azuay|ecuador|ecuatorian[oa]s?|quito|guayaquil|loja|canar|azogues|la troncal|biblian|deleg|el tambo|suscal|morona|el oro|manabi|guayas|pichincha|tungurahua|ambato|machala|manta|portoviejo|riobamba|ibarra|esmeraldas|galapagos|austro|tomebamba|etapa|emov|guardia ciudadana|cacm-c|centrosur|sri|iess|cne|cpccs|ecu\s?911|asamblea nacional|presidencia|arcsa|bde|tranvia|deportivo cuenca|ligapro|gualaceo|paute|giron|banos|ricaurte|sayausi|totoracocha|quingeo|santa ana|checa|chiquintad|octavio cordero|chaucha|cuencan[oa]s?|registro civil|ant|fiscalia|corte nacional|tce|tribunal contencioso|contraloria|snai|fuerzas armadas|policia nacional|bomberos|sngr|inamhi|revolucion ciudadana|noboa|aquiles alvarez|veronica abad|los rios|santo domingo|santa elena|carchi|imbabura|cotopaxi|chimborazo|bolivar|sucumbios|orellana|napo|pastaza|zamora)\b/i;
 
@@ -200,21 +202,11 @@ export function isCuencaAzuayOrHighImpact(raw: {
   }
 
   const localScore = scoreCuencaAzuayRelevance(text, raw.defaultZone);
-  if (explicitLocalHits > 0 || localScore >= 2) {
-    return { accepted: true, localScore };
+  // Cuenca y el Austro primero; lo demás, solo si le cambia algo a todo el país.
+  const alcance = alcanceDe({ title: raw.title, summary: raw.rawSummary, zone: raw.defaultZone });
+  if (alcance.alcance === 'fuera') {
+    return { accepted: false, localScore: 0, reason: `Fuera del enfoque: ${alcance.motivo}` };
   }
-
-  if (!isEcuadorRelevant(text) && raw.sourceType !== 'official') {
-    return { accepted: false, localScore, reason: 'Nota internacional fuera de Ecuador' };
-  }
-
-  if (isHighImpactNational(text)) {
-    return { accepted: true, localScore };
-  }
-
-  return {
-    accepted: false,
-    localScore,
-    reason: 'Sin mención directa a Cuenca/Azuay ni impacto nacional prioritario',
-  };
+  // Una nota nacional no cuenta como local aunque la traiga un medio de Cuenca.
+  return { accepted: true, localScore: alcance.alcance === 'austro' ? Math.max(2, localScore) : Math.min(1, localScore) };
 }

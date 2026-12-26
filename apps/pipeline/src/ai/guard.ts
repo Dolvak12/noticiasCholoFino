@@ -1,6 +1,7 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  alcanceDe,
   isBureaucraticBoilerplate,
   isCuencaAzuayOrHighImpact,
   isEcuadorRelevant,
@@ -51,6 +52,9 @@ const FB_ENGAGEMENT_BAIT_PATTERNS: RegExp[] = [
   /etiqueta\s+a\s+un\s+amigo/i,
 ];
 
+/** Así empieza el motivo cuando la nota no es del Austro ni afecta a todo el país. */
+export const FUERA_DEL_ENFOQUE = 'Fuera del enfoque';
+
 export interface GuardResult {
   approved: boolean;
   reason?: string;
@@ -91,6 +95,17 @@ export function evaluateEditorialGuard(
       approved: false,
       reason: 'Nota municipal o hiperlocal de otra ciudad fuera de Cuenca/Azuay',
     };
+  }
+
+  // Con la nota ya escrita se sabe de verdad dónde pasó: es la última revisión de enfoque, igual en todos los caminos.
+  const alcance = alcanceDe({
+    title: article.title,
+    summary: article.summary,
+    zone: article.zone,
+    texto: [...article.bodyParagraphs, ...(article.sections || []).flatMap((s) => s.paragraphs)].join(' '),
+  });
+  if (alcance.alcance === 'fuera') {
+    return { approved: false, reason: `${FUERA_DEL_ENFOQUE}: ${alcance.motivo}` };
   }
 
   for (const pattern of FB_ENGAGEMENT_BAIT_PATTERNS) {
@@ -150,3 +165,24 @@ export function sendToQuarantine(
   );
   return file;
 }
+
+const listaFuera = (repoRoot: string) => resolve(repoRoot, 'apps/pipeline/out/cache/fuera-del-enfoque.json');
+
+function leerFuera(repoRoot: string): string[] {
+  try {
+    const d = JSON.parse(readFileSync(listaFuera(repoRoot), 'utf-8'));
+    return Array.isArray(d) ? d : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Noticias que, ya redactadas, resultaron ser de otra provincia. Guarda las últimas 300. */
+export function recordarFueraDelEnfoque(repoRoot: string, link: string): void {
+  const previas = leerFuera(repoRoot);
+  if (!link || previas.includes(link)) return;
+  mkdirSync(resolve(repoRoot, 'apps/pipeline/out/cache'), { recursive: true });
+  writeFileSync(listaFuera(repoRoot), JSON.stringify([...previas, link].slice(-300)), 'utf-8');
+}
+
+export const yaSalioDelEnfoque = (repoRoot: string, link: string): boolean => leerFuera(repoRoot).includes(link);

@@ -173,6 +173,14 @@ const HIGH_IMPACT_EC_REGEX =
 const OTHER_CITY_LOCAL_REGEX =
   /\b(en quito|a quito|distrito metropolitano de quito|municipio de quito|alcaldia de quito|metro de quito|fiestas de quito|desfile de la confraternidad|parque la carolina|avenida amazonas|en guayaquil|a guayaquil|municipio de guayaquil|alcaldia de guayaquil|metrovia|malecon 2000|en manabi|a manabi|manabi|prefectura de manabi|municipio de manta|en manta|municipio de portoviejo|en portoviejo|chone|jipijapa|montecristi|pedernales|bahia de caraquez|santa elena|salinas|otavalo|latacunga|tulcan|macas|tena|puyo|en ambato|en machala|en santo domingo|en esmeraldas|en ibarra|en riobamba|balzar|colimes|palestina|daule|milagro|babahoyo|quevedo|salitre|yaguachi|duran|samborondon|guayas)\b/i;
 
+/** Copia corta de `packages/shared/src/editorial/alcance.ts`: api/ no importa de otros paquetes. */
+const AUSTRO_CLARO_REGEX =
+  /\b(cuenca|cuencan[oa]s?|azuay[oa]?s?|austro|canar|azogues|biblian|la troncal|suscal|gualaceo|paute|sigsig|chordeleg|nabon|santa isabel|ponce enriquez|molleturo|sayausi|totoracocha|yanuncay|tomebamba|emov|emac|centrosur|tranvia)\b/i;
+const FUERA_DEL_AUSTRO_REGEX =
+  /\b(quito|pichincha|guayaquil|guayas|duran|samborondon|esmeraldas|atacames|manabi|manta|portoviejo|santa elena|los rios|babahoyo|quevedo|el oro|machala|huaquillas|loja|zamora chinchipe|morona santiago|macas|pastaza|napo|orellana|sucumbios|tungurahua|ambato|chimborazo|riobamba|guaranda|cotopaxi|latacunga|imbabura|ibarra|otavalo|carchi|tulcan|santo domingo de los|galapagos|colombia|peru|mexico|argentina|chile|espana|venezuela)\b/i;
+const AFECTA_AL_PAIS_REGEX =
+  /\b(sri|iva|impuestos?|iess|decim[oa]s?|salario basico|jubilad[oa]s?|gasolina|diesel|combustibles?|subsidios?|apagones|cortes? de luz|cenace|estado de excepcion|toque de queda|emergencia nacional|ley|reformas?|elecciones|consulta popular|ano lectivo|feriados?|inamhi|el nino|alerta sanitaria)\b/i;
+
 const HYDROGRAPHIC_BASIN_REGEX =
   /\b(?:la\s+)?cuenca\s+(?:del\s+(?:guayas|daule|babahoyo|jubones|esmeraldas|amazonas|napo|pastaza|mira|santiago|chone|portoviejo|cayambe|vinces|macul|pula)|hidrografica|alta|media|baja|fluvial)\b/gi;
 
@@ -209,9 +217,15 @@ function isCronCandidateAllowed(title: string, body: string, defaultZone: string
   const explicitLocalMatches = normForLocal.match(CUENCA_AZUAY_REGEX);
   const explicitLocalHits = explicitLocalMatches ? explicitLocalMatches.length : 0;
   if (OTHER_CITY_LOCAL_REGEX.test(norm) && explicitLocalHits === 0) return false;
-  if (explicitLocalHits > 0 || scoreLocalRelevance(title, body, defaultZone) >= 2) return true;
+  // Cuenca y el Austro primero (decisión del dueño, 25 dic 2026): si el titular es de otra provincia o país, no entra.
+  const titulo = normalizeMatch(title);
+  const tituloLocal = AUSTRO_CLARO_REGEX.test(stripHydrographicCuenca(titulo));
+  if (!tituloLocal && FUERA_DEL_AUSTRO_REGEX.test(titulo)) return false;
+  if (tituloLocal || AUSTRO_CLARO_REGEX.test(normForLocal)) return true;
+  if (/^(Cuenca|Azuay|Cañar)$/.test(defaultZone) && !/\b(ecuador|nacional|pais)\b/i.test(titulo)) return true;
   if (!isEcuadorRelevant(combined)) return false;
-  return HIGH_IMPACT_EC_REGEX.test(norm);
+  // De lo nacional, solo lo que le cambia algo a cualquiera.
+  return AFECTA_AL_PAIS_REGEX.test(titulo) && HIGH_IMPACT_EC_REGEX.test(norm);
 }
 
 function buildCronAiCoverPrompt(title: string, cat: string, zone: string): string {

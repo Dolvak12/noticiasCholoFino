@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
+import { alcanceDe, ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
 import { evaluateAdvertorialFilter } from './editorial/advertorialFilter.js';
 import { isStrictVideoOnlyCrimeStory } from './ingest/enricher.js';
 import {
@@ -223,6 +223,16 @@ async function main() {
           url: item.articleUrl,
           sourceName: item.sourceName,
         });
+        // Una nota que entró en la cola antes de la regla tampoco sale a redes. En la web no se borra nada.
+        const alcance = alcanceDe({ title: item.title, summary: item.caption, zone: item.zone });
+        if (alcance.alcance === 'fuera') {
+          item.status = 'failed';
+          item.lastError = 'fuera-del-enfoque';
+          item.updatedAt = new Date().toISOString();
+          changed = true;
+          console.warn(`[Outbox Enfoque] ${item.slug} no va a redes: ${alcance.motivo}.`);
+          continue;
+        }
         if (editorialCheck.rejected) {
           item.status = 'failed';
           item.lastError = 'editorial-fluff-filtered';
@@ -600,15 +610,16 @@ async function main() {
         itemMutated = true;
         changed = true;
         const storiesToday = countStoriesPublishedTodayEc(items, Date.now());
+        const delEnfoque = alcanceDe({ title: item.title, summary: item.caption, zone: item.zone }).alcance !== 'fuera';
         const allowStory =
           force ||
-          shouldPublishFacebookStory({
+          (delEnfoque && shouldPublishFacebookStory({
             storiesToday,
             maxDailyStories: fbMaxDailyStories,
             isBreaking: item.isBreaking,
             breakingOverflowEligible: item.breakingOverflowEligible,
             priorityScore: item.priorityScore,
-          });
+          }));
         if (!allowStory) {
           console.log(
             `[Outbox] Historia 9:16 omitida por tope/reserva diaria (${storiesToday}/${fbMaxDailyStories}) para ${item.slug}.`

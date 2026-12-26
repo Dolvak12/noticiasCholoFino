@@ -66,6 +66,9 @@ export type EscenaTinta =
   | 'obra'
   | 'foco'
   | 'apagon'
+  | 'tranvia'
+  | 'puente-caido'
+  | 'ano-viejo'
   | 'navidad'
   | 'motos'
   | 'radio'
@@ -146,8 +149,8 @@ function escenaDelDato(dato: string): EscenaTinta | null {
   if (/\b(bombero\w*|casaca roja)\b/.test(t)) return 'bomberos';
   if (/\b(herid\w*|lesionad\w*|paramedic\w*|ambulancia|hospital\w*|casa de salud|atencion medica)\b/.test(t)) return 'ambulancia';
   if (/\b(policia\w*|patruller\w*|detenid\w*|aprehen\w*|captur\w*|operativos? (?:de control|policial\w*|conjunto\w*)|agentes)\b/.test(t)) return 'patrulla';
-  if (/\b(camara\w*|video|videos|grabacion\w*|grabad\w*)\b/.test(t)) return 'camara';
-  if (/\b(desvio\w*|via cerrada|cierre|cerrad\w*|congestion\w*|transito|ruta alterna|circulacion|forma parcial|paso (parcial|restringido)|un carril)\b/.test(t)) return 'desvio';
+  if (/\b((?<!musica de )camaras?(?! (?:de (?:comercio|industrias?|turismo|la construccion|construccion|transporte|la pequena|agricultura|produccion|compania\w*)|provincial|nacional|cantonal|baja|alta))|video|videos|grabacion\w*|grabad\w*)\b/.test(t)) return 'camara';
+  if (/\b(desvio\w*|via cerrada|cierre(?! (?:\w+ )?(?:de|del) (?:ano|mes|semestre|trimestre|ejercicio|temporada|campana|jornada|inscripcion\w*|convocatoria|2\d{3})| (?:quincenal|mensual|anual|fiscal|contable|de (?:locales|negocios|2\d{3})))|cerrad\w*(?! por vacaciones)|congestion vehicular|congestionamiento|transito(?! peatonal)|ruta alterna|circulacion(?! de (?:billetes|monedas|dinero))|forma parcial|paso (parcial|restringido)|un carril)\b/.test(t)) return 'desvio';
   if (/\b(vehiculo\w*|automovil|carro|camioneta|conductor\w*|perdi\w+ (el control|pista))\b/.test(t)) return 'vehiculo';
   if (/\b(vecin\w*|morador\w*|comuner\w*|ciudadan\w*)\b/.test(t)) return 'vecinos';
   return null;
@@ -155,6 +158,9 @@ function escenaDelDato(dato: string): EscenaTinta | null {
 
 /** Temas que no son sucesos: servicios, trámites, votaciones, salud. Del más concreto al más general. */
 const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
+  // Solo si el puente ya cayó: "riesgo de colapso" o "evitar que caiga" no lo derriban en el dibujo.
+  [/^(?!.*\b(?:riesgo|peligro|evitar?|prevenir|podria|posible|amenaza)\b)(?=.*\b(?:puentes?|pasarelas?)\b(?! roto)).*\b(?:colaps(?:o|ad\w+|aron)|destru(?:id\w+|yo|yeron)|desplom\w+|se (?:cayo|llevo)|arrastr(?:o|ad\w+)|derrumbad\w+)\b/, 'puente-caido'],
+  [/\b(ano viejo|anos viejos|monigotes?|quema de(?:l| los) (?:ano|viejos?))\b/, 'ano-viejo'],
   [/\b(limpi\w*|limpiez\w*)\b.*\b(grafit\w*|arcos?|muros?|paredes?|fachadas?)\b|\b(solventes?|restaura\w*)\b/, 'limpieza'],
   [/\b(grafit\w*|grafiti\w*|vandal\w*|pintarraje\w*)\b/, 'grafiti'],
   [/\b(planillas?|facturas?|cobros?|cobraron|tasas? de (?:recoleccion|basura|aseo))\b/, 'planilla'],
@@ -171,16 +177,18 @@ const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
   [/\b(dos (?:ocupantes|personas) en moto\w*|motocicletas?|motos?|motociclistas?)\b/, 'motos'],
   [/\b(apagon\w*|cortes? (?:\w+ )?de (?:luz|energia)|cortes? electricos?|(?:suspen\w+|interr\w+|cort\w+|sin) (?:\w+ ){0,3}(?:servicio electrico|suministro electrico|electricidad|luz|energia))\b/, 'apagon'],
   [/\b(luces|led|energia|servicio electrico|suministro electrico|electricidad|electrificacion|cnel|luz electrica|apagon\w*|centrosur|cortes? de luz|planta solar)\b/, 'foco'],
-  [/\b(navidad|navide\w*|pase del nino|papa noel|ano nuevo|fin de ano)\b/, 'navidad'],
-  [/\b(bus|buses|tranvia|transporte (publico|urbano)|pasajes|(precio|tarifa|valor) del pasaje)\b/, 'bus'],
+  [/\b(navidad|navide\w*|pase del nino|papa noel)\b/, 'navidad'],
+  [/\b((?:noche|fiestas?|celebracion\w*|feriado) de (?:ano nuevo|fin de ano)|recib\w+ el ano nuevo|despedid\w+ (?:del|de) ano)\b/, 'ano-viejo'],
+  [/\b(tranvia\w*|tranviari\w+)\b/, 'tranvia'],
+  [/\b(bus|buses|transporte (publico|urbano)|pasajes|(precio|tarifa|valor) del pasaje)\b/, 'bus'],
   [/\b(hospital\w*|centro de salud|clinica|medicamento\w*|pacientes?|vacuna\w*|gastroenter\w*|dengue|farmacia\w*|cirugia\w*)\b/, 'hospital'],
   [/\b(corte constitucional|corte nacional|dictamen|recusacion|demandas? (?:contra|de inconstitucionalidad|penal\w*|judicial\w*|laboral\w*|por)|demandad[oa]s?|jueces|coip|delitos?|corrupcion|legal(?:es)?|multas?|reformas?)\b/, 'juzgado'],
   [/\b(escuela\w*|colegio\w*|unidad educativa|estudiant\w*|docente\w*|universidad\w*|clases|aulas?)\b/, 'escuela'],
   [/\b(radio|radial|medio de comunicacion|periodis\w*|programa radial|(?:medios de|la) prensa)\b/, 'radio'],
   [/\b(dolares|usd|\d+ millones|presupuesto|impuesto\w*|credito\w*|precio\w*|tarifa\w*|tasas?|cobr(?:o|os|ado|aron|ar)|sueldo\w*|bono|predio\w*|decimos?|deuda)\b/, 'dinero'],
-  [/\b(maquinaria|equipos camineros|excavadora\w*|obras?|construccion|avance del|rehabilitacion|asfalta\w*|mantenimiento)\b/, 'obra'],
+  [/\b(maquinaria|equipos camineros|excavadora\w*|obras?(?! (?:de teatro|teatral\w*|literari\w*|poetic\w*|musical\w*|pictoric\w*|artistic\w*|navidena|de arte|del (?:autor|escritor|pintor|poeta)))(?!.*\b(?:novela|comic|libro|lector\w*|leerla|escritor\w*|poet\w*|pintor\w*|elenco|escena)\b)|construccion|avance del|rehabilitacion|asfalta\w*|mantenimiento)\b/, 'obra'],
   [/\b(rios?|cuencas? hidricas?|fuentes? (hidricas?|de agua)|paramos?|quebradas?)\b/, 'rio'],
-  [/\b(via|vias|carretera\w*|autopista|puentes?(?! roto)|bache\w*|calzada)\b/, 'desvio'],
+  [/\b(via|vias|carretera\w*|autopista|(?:cierre|cerrad\w*|clausur\w*|paso) (?:\w+ ){0,4}puentes?(?! roto)|bache\w*|calzada)\b/, 'desvio'],
   [/\b(alcald\w*|vicealcald\w*|concej\w*|municipi\w*|prefect\w*|gobernador\w*|gobernacion|ordenanza\w*|asamble\w*|ministeri\w*|cabildo)\b/, 'municipio'],
 ];
 
@@ -223,8 +231,13 @@ export function escenasParaResumen(input: {
 /** La cifra que vale la pena mostrar en grande. Los años y las fechas no cuentan. */
 export function cifraDestacada(texto: string): string {
   const limpio = texto
+    // La edad de alguien no es una cifra para un cartel, y menos la de un menor.
+    .replace(/\b(?:de\s+)?\d{1,3}(?:\s(?:y|a)\s\d{1,3})?\s+años(?=\s+(?:de edad|fue|fueron|murió|falleció|quedó|quien|que|y|investigad|acusad|identificad|procesad|detenid|desaparecid)|[,.;)]|$)/gi, ' ')
+    .replace(/\b((?:menor(?:es)?|adolescentes?|j[oó]ven(?:es)?|niñ[oa]s?|hombre|mujer|ciudadan[oa]|persona|adult[oa] mayor|conductor|estudiante)(?:\s\p{L}+)?\s+de)\s+\d{1,3}(?:\s(?:y|a)\s\d{1,3})?\s+años/giu, '$1')
     .replace(/\b\d{1,2}(?:\s(?:y|o|al)\s\d{1,2})?\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|sept?iembre|octubre|noviembre|diciembre)\b/gi, ' ')
     .replace(/\b(?:1[5-9]|20)\d\d\b/g, ' ')
+    // Los gramos de una receta tampoco.
+    .replace(/\(\d+\s?(?:g|gr|gramos|ml|kg)\)/gi, ' ')
     .replace(/\b(?:km|kilómetros?)\s?\d+(?:\s(?:y|al|a|o)\s\d+)?/gi, ' ')
     .replace(/\b(?:ECU|E|artículo|art\.?|avenida|av\.?|calle|zona|línea)\s?\d+\b/gi, ' ');
   const m = limpio.match(/(\$|USD)?\s?(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,:]\d+)?)\s?(%)?/);
@@ -262,7 +275,7 @@ export function escenaParaFrase(frase: string, usadas: readonly EscenaTinta[], n
     sinVictimas && Boolean(usadas[0]?.startsWith('incendio')) && 'bomberos',
     delDato && delDato !== 'vecinos' && (deAccidente || !SOLO_SI_ES_EL_HECHO.includes(delDato)) ? delDato : null,
     // Un número de víctimas no va en un cartel con alguien saludando.
-    cifraDestacada(frase) && !esNotaDolorosa(frase) && !temas.some((e) => e === 'dinero' || e === 'urna') ? 'cifra' : null,
+    cifraDestacada(frase) && !esNotaDolorosa(notaCompleta) && !temas.some((e) => e === 'dinero' || e === 'urna') ? 'cifra' : null,
     ...temas,
     actua && actua.acto,
   ];
@@ -861,6 +874,63 @@ export function dibujarEscenaTinta(input: {
         ) +
         en(960, SUELO + 14, persona(l, OCRE, { brazo: t > 0.8 ? 'alto' : 'abajo' }), { escala: 1.1, espejo: true });
       break;
+    case 'tranvia': {
+      // Rojo y largo, con su cable y sus rieles; llega a la parada y la gente lo espera.
+      const x = llega(-900, 430, 1.7);
+      const vagon = (dx: number, w: number, punta: -1 | 0 | 1) =>
+        l.forma([[dx - w / 2 - (punta < 0 ? 0 : 0), -58], [dx - w / 2, -262], [dx - w / 2 + (punta < 0 ? 44 : 8), -300], [dx + w / 2 - (punta > 0 ? 74 : 8), -300], [dx + w / 2, punta > 0 ? -196 : -262], [dx + w / 2 + (punta > 0 ? 14 : 0), -58]], TERRACOTA, { grosor: 8 }) +
+        l.caja(dx - w / 2 + 26, -258, w - (punta > 0 ? 104 : 52), 92, '#DCE3DC', { grosor: 6 }) +
+        Array.from({ length: 2 }, (_, i) => l.linea([[dx - w / 2 + 26 + ((w - (punta > 0 ? 104 : 52)) * (i + 1)) / 3, -258], [dx - w / 2 + 26 + ((w - (punta > 0 ? 104 : 52)) * (i + 1)) / 3, -166]], 6)).join('') +
+        l.linea([[dx - w / 2 + 8, -118], [dx + w / 2 - 8, -118]], 11, HUESO) +
+        l.caja(dx - w / 2 + 40, -58, w - 80, 26, '#38322E', { grosor: 5, corrida: 2 });
+      cuerpo =
+        l.linea([[-60, SUELO - 402], [W + 60, SUELO - 402]], 5) +
+        [190, 900].map((px) => l.linea([[px, SUELO - 6], [px, SUELO - 430]], 9) + l.linea([[px, SUELO - 422], [px + 76, SUELO - 402]], 6)).join('') +
+        [28, 50].map((dy) => l.linea([[-60, SUELO + dy], [W + 60, SUELO + dy]], 7)).join('') +
+        Array.from({ length: 13 }, (_, i) => l.linea([[-20 + i * 92, SUELO + 26], [-32 + i * 92, SUELO + 54]], 6)).join('') +
+        en(x, SUELO + 26, l.linea([[-60, -300], [-18, -350], [-52, -428]], 7) + l.linea([[-86, -428], [-18, -428]], 8) + vagon(-262, 250, -1) + vagon(0, 250, 0) + vagon(262, 250, 1) + l.forma([[352, -104], [386, -102], [386, -76], [352, -78]], '#F3D27A', { grosor: 4, corrida: 1 })) +
+        en(948, SUELO + 92, persona(l, OCRE, { brazo: t > 1 ? 'alto' : 'abajo' }), { escala: 1.14, espejo: true });
+      break;
+    }
+    case 'puente-caido': {
+      tipoFondo = 'cerros';
+      // La mitad que falta cedió: cae, golpea el agua y ahí se queda.
+      const cae = Math.min(1, Math.max(0, (t - 0.35) / 0.55)) ** 2;
+      const golpe = Math.max(0, 1 - Math.max(0, t - 0.9) * 1.5);
+      const tablero = (w: number) => l.forma([[0, 0], [w, 0], [w - 14, 22], [w, 44], [0, 44]], '#C9BBA0', { grosor: 8 }) + Array.from({ length: Math.floor(w / 74) }, (_, i) => l.linea([[18 + i * 74, 0], [18 + i * 74, -54]], 7)).join('') + l.linea([[0, -54], [w - 30, -54]], 8);
+      const olas = (dy: number, f: number): P[] => Array.from({ length: 13 }, (_, i): P => [-60 + i * 100, SUELO + 40 + dy + Math.sin(i * 1.4 + t * 5 + f) * 11]);
+      cuerpo =
+        l.forma([[-60, SUELO - 96], [W + 60, SUELO - 96], [W + 60, 1980], [-60, 1980]], '#A9B592', { grosor: 0 }) + l.linea([[330, SUELO - 40], [470, SUELO - 58], [640, SUELO - 38], [830, SUELO - 54]], 5) +
+        l.forma([...olas(0, 0), [W + 60, 1980], [-60, 1980]], '#7C8E90', { suave: true, grosor: 7 }) +
+        en(330, SUELO - 128, tablero(330), { giro: 6 + 21 * cae }) +
+        l.forma([[-60, SUELO - 128], [336, SUELO - 128], [318, SUELO - 40], [350, SUELO + 60], [290, 1980], [-60, 1980]], '#B9A37E', { grosor: 8 }) +
+        l.forma([[W + 60, SUELO - 128], [812, SUELO - 128], [838, SUELO - 50], [800, SUELO + 56], [856, 1980], [W + 60, 1980]], '#B9A37E', { grosor: 8 }) +
+        en(812, SUELO - 128, tablero(96), { espejo: true }) +
+        [[74, 2], [128, 4], [230, 1]].map(([dy, f]) => l.linea(olas(dy!, f!).filter(([x]) => x > 350 && x < 800), 6, HUESO, true)).join('') +
+        (golpe > 0 && t > 0.9 ? [-1, 1].map((s) => l.linea([[600 + s * 40, SUELO + 24], [600 + s * 84, SUELO - 62 * golpe]], 8, HUESO)).join('') : '') +
+        en(150, SUELO - 122, persona(l, SALVIA, { brazo: t > 1.1 ? 'alto' : 'abajo' }), { escala: 1.02 }) +
+        en(968, SUELO - 122, persona(l, OCRE), { escala: 1.02, espejo: true });
+      break;
+    }
+    case 'ano-viejo': {
+      // El monigote sentado, con careta, sombrero y su banda; la gente lo rodea y revientan luces. Sin fuego: no se invita a quemar.
+      const luz = (x: number, y: number, desde: number, color: string) => {
+        const f = ((t - desde) % 2.1) / 0.9;
+        return t < desde || f > 1 ? '' : `<g opacity="${(1 - f * 0.8).toFixed(2)}">${Array.from({ length: 9 }, (_, i) => { const a = (i * Math.PI * 2) / 9; const r = 26 + 74 * frena(f); return l.linea([[x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55], [x + Math.cos(a) * r, y + Math.sin(a) * r]], 8, color); }).join('')}</g>`;
+      };
+      const cabecea = Math.sin(t * 2.2) * 4;
+      cuerpo = en(540 * 0.16, (SUELO + 40) * 0.16,
+        luz(250, 610, 0.2, TERRACOTA) + luz(840, 640, 0.9, OCRE) + luz(560, 540, 1.5, PIZARRA) +
+        l.caja(424, SUELO - 176, 232, 194, '#A97F52', { grosor: 8 }) + l.linea([[424, SUELO - 90], [656, SUELO - 90]], 6) +
+        l.forma([[470, SUELO - 170], [612, SUELO - 170], [636, SUELO - 40], [612, SUELO + 40], [566, SUELO + 40], [550, SUELO - 60], [532, SUELO + 40], [486, SUELO + 40], [446, SUELO - 40]], '#4E5D66', { grosor: 8 }) +
+        l.forma([[462, SUELO - 336], [618, SUELO - 336], [640, SUELO - 160], [440, SUELO - 160]], SALVIA, { grosor: 8 }) +
+        l.linea([[466, SUELO - 312], [400, SUELO - 226], [440, SUELO - 168]], 34, SALVIA) + l.linea([[614, SUELO - 312], [680, SUELO - 226], [640, SUELO - 168]], 34, SALVIA) +
+        [[436, -160], [644, -160], [508, 42], [588, 42]].map(([x, dy]) => [-14, 0, 14].map((d) => l.linea([[x!, SUELO + dy!], [x! + d, SUELO + dy! + 34]], 6, OCRE)).join('')).join('') +
+        l.linea([[474, SUELO - 330], [622, SUELO - 178]], 30, OCRE) +
+        en(540, SUELO - 340, l.circulo(0, -62, 68, '#E9C9A0', { grosor: 8 }) + l.linea([[-66, -74], [66, -74]], 5) + l.linea([[-34, -34], [0, -18], [34, -34]], 7) + l.forma([[-108, -112], [108, -112], [92, -92], [-92, -92]], '#E3CFA4', { grosor: 7 }) + l.forma([[-58, -112], [-46, -176], [46, -176], [58, -112]], '#E3CFA4', { grosor: 7 }) + l.linea([[-54, -122], [54, -122]], 12, '#38322E'), { giro: cabecea }) +
+        [[190, TERRACOTA, 1.1, 0], [322, OCRE, 0.78, 1], [790, PIZARRA, 1.02, 1], [920, SALVIA, 1.12, 0]].map(([x, c, k, i]) => en(x as number, SUELO + 40 - Math.abs(Math.sin(t * 5 + (i as number) * 1.5)) * (i ? 16 : 0), persona(l, c as string, { brazo: i ? 'alto' : 'abajo' }), { escala: k as number, espejo: (x as number) > 540 })).join(''), { escala: 0.84 });
+      break;
+    }
     case 'cajas':
       cuerpo =
         [[330, 0], [540, 0], [750, 0], [435, 1], [645, 1], [540, 2]].map(([x, fila], i) => {
