@@ -5646,5 +5646,32 @@
     "publishedAt": "2026-12-26T10:30:00.000Z",
     "firstPublishedAt": "2026-12-26T12:58:41.305Z",
     "summary": "La iniciativa busca reconocer el aporte económico y ambiental de 236 recicladores de base identificados en el cantón y establecer un fondo administrado por la EMAC EP."
+  },
+  {
+    "urlHash": "30d804d3ff6eb887",
+    "sourceUrl": "https://www.el-carabobeno.com/17-fallecidos-por-afectaciones-derivadas-de-el-nino-en-el-norte-de-ecuador/",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "17 fallecidos por afectaciones derivadas de El Niño en el norte de Ecuador",
+    "publishedAt": "2026-12-26T06:46:00.000Z",
+    "firstPublishedAt": "2026-12-26T15:07:32.095Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2c1ef5e89475d56f",
+    "sourceUrl": "https://www.abc.es/internacional/deslizamientos-tierra-inundaciones-rios-desbordados-dejan-muertos-20261226153559-nt.html",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Deslizamientos de tierra, inundaciones y ríos desbordados dejan 17 muertos en Navidad en Ecuador",
+    "publishedAt": "2026-12-26T06:36:00.000Z",
+    "firstPublishedAt": "2026-12-26T15:07:32.775Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "4974644458aefd6a",
+    "sourceUrl": "https://www.publico.es/internacional/america-latina/ascienden-17-fallecidos-deslizamientos-tierra-derivados-nino-norte-ecuador.html",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "Ascienden a 17 los fallecidos por los deslizamientos de tierra derivados de El Niño en el norte de Ecuador",
+    "publishedAt": "2026-12-26T05:24:00.000Z",
+    "firstPublishedAt": "2026-12-26T15:08:33.189Z",
+    "isUpdate": true
   }
 ]
