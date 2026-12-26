@@ -60,7 +60,7 @@ export function isGenericDigestFillerTitle(
 export function selectTopDigestArticles(articles: ArticleFrontmatter[], hoy = toDigestDateStr()): ArticleFrontmatter[] {
   const recientes = articles
     // Lo de otras provincias tampoco entra. Una nota de Cuenca, España, que se haya publicado por error no se repite en el resumen.
-    .filter((a) => !isGenericDigestFillerTitle(a) && !isForeignCuencaSpainStory(a.title, a.summary, a.sourceUrl) && esDelEnfoque(a))
+    .filter((a) => !isGenericDigestFillerTitle(a) && !isForeignCuencaSpainStory(a.title, a.summary, a.sourceUrl) && esDelEnfoque({ ...a, enlace: a.sourceUrl }))
     .sort(
       (a, b) =>
         Number(isTextPlateArticle(a)) - Number(isTextPlateArticle(b)) ||

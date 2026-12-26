@@ -79,7 +79,7 @@ export function evaluateEditorialGuard(
     return { approved: false, reason: 'Publinota o campaña comercial descartada' };
   }
 
-  if (isForeignCuencaSpainStory(article.title, article.summary)) {
+  if (isForeignCuencaSpainStory(article.title, article.summary, raw.link)) {
     return { approved: false, reason: 'Falso positivo geográfico de Cuenca (España) descartado' };
   }
 
@@ -103,6 +103,7 @@ export function evaluateEditorialGuard(
     title: article.title,
     summary: article.summary,
     zone: article.zone,
+    enlace: raw.link,
     texto: [...article.bodyParagraphs, ...(article.sections || []).flatMap((s) => s.paragraphs)].join(' '),
   });
   if (alcance.alcance === 'fuera') {

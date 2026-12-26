@@ -63,7 +63,7 @@ describe('Cholofino es de Cuenca y el Austro', () => {
     const lee = (f: string) => readFileSync(resolve(raiz, f), 'utf-8');
     assert.match(lee('apps/pipeline/src/ai/guard.ts'), /alcanceDe\(/);
     assert.match(lee('apps/pipeline/src/flushOutbox.ts'), /fuera-del-enfoque/);
-    assert.match(lee('apps/pipeline/src/generateDigestVideo.ts'), /esDelEnfoque\(a\)/);
+    assert.match(lee('apps/pipeline/src/generateDigestVideo.ts'), /esDelEnfoque\(\{ \.\.\.a, enlace/);
     assert.match(lee('api/cron-news.ts'), /FUERA_DEL_AUSTRO_REGEX\.test/);
   });
 

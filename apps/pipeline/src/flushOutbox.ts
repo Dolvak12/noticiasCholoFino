@@ -225,7 +225,7 @@ async function main() {
           sourceName: item.sourceName,
         });
         // Una nota que entró en la cola antes de la regla tampoco sale a redes. En la web no se borra nada.
-        const alcance = alcanceDe({ title: item.title, summary: item.caption, zone: item.zone });
+        const alcance = alcanceDe({ title: item.title, summary: item.caption, zone: item.zone, enlace: resolveSourceUrlForItem(REPO_ROOT, item) });
         if (alcance.alcance === 'fuera') {
           item.status = 'failed';
           item.lastError = 'fuera-del-enfoque';
@@ -612,7 +612,7 @@ async function main() {
         itemMutated = true;
         changed = true;
         const storiesToday = countStoriesPublishedTodayEc(items, Date.now());
-        const delEnfoque = alcanceDe({ title: item.title, summary: item.caption, zone: item.zone }).alcance !== 'fuera';
+        const delEnfoque = alcanceDe({ title: item.title, summary: item.caption, zone: item.zone, enlace: resolveSourceUrlForItem(REPO_ROOT, item) }).alcance !== 'fuera';
         const allowStory =
           force ||
           (delEnfoque && shouldPublishFacebookStory({

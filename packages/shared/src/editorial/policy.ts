@@ -207,7 +207,7 @@ export function isCuencaAzuayOrHighImpact(raw: {
 
   const localScore = scoreCuencaAzuayRelevance(text, raw.defaultZone);
   // Cuenca y el Austro primero; lo demás, solo si le cambia algo a todo el país.
-  const alcance = alcanceDe({ title: raw.title, summary: raw.rawSummary, zone: raw.defaultZone });
+  const alcance = alcanceDe({ title: raw.title, summary: raw.rawSummary, zone: raw.defaultZone, enlace: raw.link });
   if (alcance.alcance === 'fuera') {
     return { accepted: false, localScore: 0, reason: `Fuera del enfoque: ${alcance.motivo}` };
   }
