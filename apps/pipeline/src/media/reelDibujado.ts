@@ -117,6 +117,35 @@ export function tramosDelGuion(guion: string, duracion: number, palabras?: reado
   });
 }
 
+type Tramo = { frase: string; desde: number; hasta: number; abre?: true };
+
+/**
+ * El papel se abre en el momento en que la voz dice la esquina, no una frase después. Parte la frase ahí y, si lo que
+ * queda es poco para ver el mapa, le toma hasta segundo y medio a la siguiente.
+ */
+function abrirAlNombrar(tramos: Tramo[], delLugar: ReadonlySet<string>, palabras?: readonly WordTiming[]): void {
+  for (const [i, t] of tramos.entries()) {
+    if (i === 0 || /\?$/.test(t.frase)) continue;
+    const dichas = t.frase.split(/\s+/);
+    const k = dichas.findIndex((w) => raices(w).some((p) => delLugar.has(p)));
+    if (k < 0) continue;
+    const dicha = palabras?.find((w) => w.start >= t.desde - 0.05 && w.start < t.hasta && raices(w.word).some((p) => delLugar.has(p)));
+    const suena = (dicha?.start ?? t.desde + ((t.hasta - t.desde) * k) / dichas.length) - 0.3;
+    // Con el titular en pantalla hay que dar dos segundos para leerlo. En las demás frases, si el lugar viene pronto,
+    // el papel abre la frase: mientras se despliega, la voz llega a la esquina.
+    const esElTitular = i === 1 && esPreguntaSuelta(tramos[0]!);
+    if (!esElTitular && suena - t.desde < 3.2) return;
+    const corte = Math.max(suena, t.desde + 2);
+    const siguiente = tramos[i + 1];
+    const presta = siguiente && !/\?$/.test(siguiente.frase) ? Math.max(0, Math.min(1.5, siguiente.hasta - siguiente.desde - 2.2)) : 0;
+    const hasta = Math.max(t.hasta, Math.min(t.hasta + presta, corte + 3.6));
+    if (corte - suena > 1.7 || hasta - corte < 3) return;
+    tramos.splice(i, 1, { ...t, hasta: corte }, { frase: t.frase, desde: corte, hasta, abre: true });
+    if (siguiente && hasta > t.hasta) siguiente.desde = hasta;
+    return;
+  }
+}
+
 export function planearReelDibujado(input: {
   title: string;
   summary?: string;
@@ -140,17 +169,20 @@ export function planearReelDibujado(input: {
   const usadas: EscenaTinta[] = [];
   const dichos = new Set<string>([titular]);
   const planos: PlanoDibujado[] = [];
-  const tramos = tramosDelGuion(input.guion, input.duracion, input.palabras);
+  const tramos: Tramo[] = tramosDelGuion(input.guion, input.duracion, input.palabras);
+  const delLugar = new Set(raices(input.foto?.lugar ?? '').filter((p) => !/^(?:aveni|calle|parque|plaza|cuenca|entre|sector|desde)$/.test(p)));
+  if (input.foto?.mapa && delLugar.size > 0) abrirAlNombrar(tramos, delLugar, input.palabras);
   const lugar = input.lugar.toUpperCase().slice(0, 34);
   const preguntaAlFinal = /\?$/.test(tramos.at(-1)?.frase ?? '');
   const abreConPregunta = tramos.length > 2 && esPreguntaSuelta(tramos[0]!);
   const desdeDonde = abreConPregunta ? 2 : 1;
   // El papel necesita unos tres segundos para abrirse y leerse: usa el primer tramo que se los da o, si no hay, el más largo.
   const candidatos = tramos.map((t, i) => ({ i, dura: t.hasta - t.desde })).filter(({ i }) => i >= desdeDonde && !/\?$/.test(tramos[i]!.frase));
-  const delLugar = new Set(raices(input.foto?.lugar ?? '').filter((p) => !/^(?:aveni|calle|parque|plaza|cuenca|entre|sector|desde)$/.test(p)));
   const nombraElLugar = (frase: string) => delLugar.size > 0 && raices(frase).some((p) => delLugar.has(p));
+  const partido = tramos.findIndex((t) => t.abre);
   const tramoDelPapel = input.foto
     ? (// Lo mejor es que se abra cuando la voz nombra el lugar.
+        (partido > 0 ? candidatos.find((c) => c.i === partido) : undefined) ??
         candidatos.filter((c) => c.dura >= 2.3).find((c) => nombraElLugar(tramos[c.i]!.frase)) ??
         (input.foto.mapa ? candidatos.find((c) => c.dura >= 4) : undefined) ?? candidatos.find((c) => c.dura >= 2.8) ?? candidatos.filter((c) => c.dura >= 2.3).sort((a, b) => b.dura - a.dura)[0])?.i
     : undefined;

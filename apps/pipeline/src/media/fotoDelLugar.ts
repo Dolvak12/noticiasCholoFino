@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { BOT_USER_AGENT } from '../config/sources.js';
 import { buscarFotoDelHecho } from './fotoDelHecho.js';
-import { leerLugar, ubicarLugar, vistaDeCuenca, type LugarUbicado } from './lugarDelHecho.js';
+import { hablaDeOtroPais, leerLugar, ubicarLugar, vistaDeCuenca, type LugarUbicado } from './lugarDelHecho.js';
+import { ubicarEnElPais } from './mapaDelPais.js';
 import type { FotoEnPapel } from './papelArrugado.js';
 
 /**
@@ -165,6 +166,11 @@ export async function elegirFotoDelLugar(input: {
     const vista = CIUDAD[letras % CIUDAD.length]!;
     const path = resolve(input.webPublicDir, 'images/cuenca-bank', vista.archivo);
     if (existsSync(path)) return { path, credito: vista.credito, lugar: vista.lugar, etiqueta: 'FOTO DE ARCHIVO' };
+  }
+  // Noticias de otras provincias: el país con el punto, para que quien mira sepa de dónde le hablan.
+  if (conPunto && !/^(?:cuenca|azuay)$/i.test((input.zona ?? '').trim()) && !hablaDeOtroPais([input.title, input.nota!.summary ?? '', ...(input.nota!.keyPoints ?? [])].join('. '))) {
+    const l = ubicarEnElPais(input.title, input.locationLabel ?? '', input.nota!.summary ?? '');
+    if (l) return enMapa(l, input.suceso ? 'DE DÓNDE ES LA NOTICIA' : 'DÓNDE ES');
   }
   // El papel sale siempre: si un suceso de Cuenca no dice dónde fue, se ve la ciudad y se dice que es una vista general.
   if (input.suceso && conPunto && /^cuenca$/i.test((input.zona ?? '').trim())) {

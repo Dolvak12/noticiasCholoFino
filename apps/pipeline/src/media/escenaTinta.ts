@@ -65,6 +65,7 @@ export type EscenaTinta =
   | 'municipio'
   | 'obra'
   | 'foco'
+  | 'apagon'
   | 'navidad'
   | 'motos'
   | 'radio'
@@ -168,7 +169,8 @@ const ESCENA_DE_TEMA: ReadonlyArray<readonly [RegExp, EscenaTinta]> = [
   [/\b(informatic\w*|digital\w*|hacke\w*|aplicacion movil|app|plataforma\w*|portal web|pagina web|internet|servidores|en linea)\b/, 'computadora'],
   [/\b(lluvias?|tormentas?|inamhi|temporal|precipitacion\w*|granizo|invernal|fenomeno de el nino)\b/, 'lluvia'],
   [/\b(dos (?:ocupantes|personas) en moto\w*|motocicletas?|motos?|motociclistas?)\b/, 'motos'],
-  [/\b(luces|led|energia|luz electrica|apagon\w*|centrosur|cortes? de luz|planta solar)\b/, 'foco'],
+  [/\b(apagon\w*|cortes? (?:\w+ )?de (?:luz|energia)|cortes? electricos?|(?:suspen\w+|interr\w+|cort\w+|sin) (?:\w+ ){0,3}(?:servicio electrico|suministro electrico|electricidad|luz|energia))\b/, 'apagon'],
+  [/\b(luces|led|energia|servicio electrico|suministro electrico|electricidad|electrificacion|cnel|luz electrica|apagon\w*|centrosur|cortes? de luz|planta solar)\b/, 'foco'],
   [/\b(navidad|navide\w*|pase del nino|papa noel|ano nuevo|fin de ano)\b/, 'navidad'],
   [/\b(bus|buses|tranvia|transporte (publico|urbano)|pasajes|(precio|tarifa|valor) del pasaje)\b/, 'bus'],
   [/\b(hospital\w*|centro de salud|clinica|medicamento\w*|pacientes?|vacuna\w*|gastroenter\w*|dengue|farmacia\w*|cirugia\w*)\b/, 'hospital'],
@@ -950,6 +952,16 @@ export function dibujarEscenaTinta(input: {
         en(360, SUELO + 12, l.forma([[-190, 0], [-214, -34], [-190, -70], [150, -70], [176, -34], [150, 0]], '#38322E', { grosor: 7 }) + [-140, -60, 20, 100].map((x) => l.circulo(x, -35, 23, '#8A7B6A', { grosor: 5 })).join('') + l.caja(-160, -190, 270, 120, OCRE, { grosor: 8 }) + l.caja(-20, -300, 130, 120, OCRE, { grosor: 8 }) + l.caja(2, -282, 88, 76, '#DCE3DC', { grosor: 5 }) +
           en(104, -170, l.linea([[0, 0], [130, -190]], 32, TINTA) + l.linea([[0, 0], [130, -190]], 20, OCRE) + en(130, -190, l.linea([[0, 0], [150, 120]], 28, TINTA) + l.linea([[0, 0], [150, 120]], 17, OCRE) + en(150, 120, l.forma([[-26, -10], [34, -16], [58, 46], [6, 66], [-30, 36]], '#8A7B6A', { grosor: 7 }), { giro: pala * 26 }), { giro: pala * 9 }), { giro: pala * 6 })) +
         en(980, SUELO + 18, persona(l, OCRE, { chaleco: true, brazo: 'alto' }), { escala: 1.04, espejo: true });
+      break;
+    }
+    case 'apagon': {
+      // Parpadea y se apaga: se entiende sin leer.
+      const seFue = t > 1.15;
+      const prende = !seFue && (t < 0.45 || (t > 0.62 && t < 0.78) || (t > 0.95 && t < 1.05));
+      const rayos = prende ? Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return l.linea([[Math.sin(a) * 158, -Math.cos(a) * 158], [Math.sin(a) * 214, -Math.cos(a) * 214]], 9, OCRE); }).join('') : '';
+      cuerpo =
+        en(540, 760, rayos + l.forma([[-52, 118], [-60, 74], [-112, 8], [-94, -84], [0, -126], [94, -84], [112, 8], [60, 74], [52, 118]], prende ? '#F3D27A' : '#B9B4A8', { suave: true, grosor: 9 }) + l.linea([[-30, 104], [-34, 10], [0, 42], [34, 10], [30, 104]], 7, prende ? TERRACOTA : '#6B645A') + l.caja(-52, 118, 104, 74, '#8A7B6A', { grosor: 7 }) + [140, 164].map((y) => l.linea([[-48, y], [48, y]], 5)).join('') +
+          (seFue ? l.linea([[-150, -150], [-150 + 300 * frena((t - 1.15) / 0.25), -150 + 320 * frena((t - 1.15) / 0.25)]], 20, TERRACOTA) : ''), { giro: seFue ? Math.sin((t - 1.15) * 16) * 3 * Math.max(0, 1 - (t - 1.15) * 1.6) : 0 });
       break;
     }
     case 'foco': {

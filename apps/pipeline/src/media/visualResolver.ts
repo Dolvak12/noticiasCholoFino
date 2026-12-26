@@ -1146,7 +1146,9 @@ export async function resolveVisualsForArticle(input: {
       : undefined;
   const textoDeLaNota = [input.title, input.summary, ...(input.datosDelLugar?.keyPoints ?? []), ...(input.datosDelLugar?.factBox ?? []).map((f) => f.value)].join('. ');
   const leido = allowMapVisual && input.datosDelLugar && !esCasoReservado(textoDeLaNota) ? leerLugar({ title: input.title, summary: input.summary, ...input.datosDelLugar }) : null;
-  const exacto = leido && leido.tipo !== 'sitio' ? await ubicarLugar(leido, input.repoRoot).catch(() => null) : null;
+  // El mismo punto en la nota y en el video. De una avenida entera no hay punto que marcar.
+  const ubicado = leido ? await ubicarLugar(leido, input.repoRoot).catch(() => null) : null;
+  const exacto = ubicado?.general ? null : ubicado;
   // Una noticia de Colombia o de Ecatepec no va en un mapa de Cuenca aunque aquí haya una calle con ese nombre.
   const esDeOtroPais = Boolean(input.datosDelLugar) && !exacto && hablaDeOtroPais(textoDeLaNota);
   if (esDeOtroPais) console.log('[VisualResolver] La nota ocurre fuera del Ecuador: sin mapa local.');

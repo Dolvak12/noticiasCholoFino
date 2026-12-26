@@ -1,3 +1,4 @@
+import { quitarDiaEquivocado } from '@cholofino/shared';
 import { devolverTildes } from '../editorial/tildes.js';
 import { esCasoReservado, esNotaDolorosa } from '../editorial/sensibles.js';
 import { elegirFotoDelLugar } from './fotoDelLugar.js';
@@ -3224,7 +3225,7 @@ export async function generateNewsVideo(input: VideoGenerateInput): Promise<Vide
   if (!existsSync(outroCacheDir)) mkdirSync(outroCacheDir, { recursive: true });
 
   const { bodyNarration, outroNarration } = splitBodyAndOutro(
-    devolverTildes(input.narration, [input.title, input.hook, ...input.keyPoints].join('. ')),
+    devolverTildes(quitarDiaEquivocado(input.narration), [input.title, input.hook, ...input.keyPoints].join('. ')),
     outroVariantText
   );
   const bodyAudioFile = resolve(workDir, 'body.wav');
