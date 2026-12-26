@@ -5538,5 +5538,23 @@
     "publishedAt": "2026-12-25T10:09:00.000Z",
     "firstPublishedAt": "2026-12-25T23:55:14.339Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "e6ca6283593d93ce",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/cnel-anuncia-cortes-luz-cuatro-sectores-esmeraldas-inundaciones/",
+    "slug": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
+    "normalizedTitle": "CNEL suspende el servicio eléctrico en cuatro sectores de Esmeraldas y Atacames por inundaciones",
+    "publishedAt": "2026-12-26T00:57:20.000Z",
+    "firstPublishedAt": "2026-12-26T01:20:33.323Z",
+    "summary": "Las fuertes lluvias obligaron a la Corporación Nacional de Electricidad a interrumpir el suministro de manera preventiva este jueves 25 de diciembre de 2026. No hay una hora establecida para el retorno de la energía."
+  },
+  {
+    "urlHash": "86b01842d6185994",
+    "sourceUrl": "https://caracol.com.co/2026/12/25/un-hombre-murio-y-otros-dos-resultaron-heridos-en-ataque-armado-en-olaya-herrera/",
+    "slug": "2026-12-24-ataque-armado-en-temazcal-deja-dos-personas-fallecidas",
+    "normalizedTitle": "Un hombre murió y otros dos resultaron heridos en ataque armado en Olaya Herrera",
+    "publishedAt": "2026-12-25T06:52:00.000Z",
+    "firstPublishedAt": "2026-12-26T01:22:42.603Z",
+    "isUpdate": true
   }
 ]

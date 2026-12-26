@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T23:55:53.612Z",
+  "updatedAt": "2026-12-26T01:30:36.108Z",
   "hechosDuros": [
     {
       "hora": "2026-12-22T22:31:15.980Z",
@@ -179,52 +179,67 @@
   "items": [
     {
       "item": {
-        "sourceId": "bing-news-cuenca-dinased",
-        "sourceName": "Chron",
+        "sourceId": "studiofutbol",
+        "sourceName": "StudioFútbol Ecuador",
         "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Gobierno de Chile informa que ya no hay descargas tóxicas en mina de Anglo American al río Mapocho",
-        "link": "https://www.chron.com/news/world/article/gobierno-de-chile-informa-que-ya-no-hay-descargas-22597568.php",
-        "publishedAt": "2026-12-25T09:56:00.000Z",
-        "rawSummary": "MONTEVIDEO (AP) — El ministro de Minería de Chile, Daniel Mas, anunció el viernes que ya no hay descargas tóxicas de la mina Los Bronces, operada por Anglo American, hacia la cuenca ...",
-        "publisherLabel": "Chron"
+        "defaultCategory": "deportes",
+        "defaultZone": "Ecuador",
+        "title": "(VIDEO) Antonio Valencia sobre Van Gaal: “No me quedó una bonita experiencia”",
+        "link": "https://studiofutbol.com.ec/2026/12/25/video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia/?utm_source=rss&utm_medium=rss&utm_campaign=video-antonio-valencia-sobre-van-gaal-no-me-quedo-una-bonita-experiencia",
+        "publishedAt": "2026-12-26T00:51:37.000Z",
+        "rawSummary": "Antonio Valencia repasó varios momentos de su trayectoria profesional en una entrevista con Rodrigo Rea, en la que habló sobre su proyecto formativo en Ecuador y recordó algunas de sus experiencias en el Manchester United. El exfutbolista ecuatoriano se refirió especialmente a la difícil etapa que vivió bajo la dirección técnica del neerlandés Louis van […] La entrada (VIDEO) Antonio Valencia sobre Van Gaal: “No me quedó una bonita experiencia” se publicó primero en Studiofutbol .",
+        "publisherLabel": "StudioFútbol Ecuador"
       },
-      "queuedAt": "2026-12-25T23:52:41.095Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "¿Por qué se llaman villancicos y cómo llegaron a la Navidad ecuatoriana?",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/25/por-que-se-llaman-villancicos-musica-navidad/",
-        "publishedAt": "2026-12-25T10:00:00.000Z",
-        "rawSummary": "Los villancicos que acompañan las celebraciones navideñas reúnen siglos de intercambio musical entre las tradiciones europeas y los pueblos andinos. En sus melodías conviven ritmos como la tonada, el sanjuanito, el albazo y el pasacalle, además de composiciones en castellano y kichwa. En Ecuador, estas canciones adquirieron características propias y pasaron a formar parte de... La entrada ¿Por qué se llaman villancicos y cómo llegaron a la Navidad ecuatoriana? se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/jorge-koko-aguirre-musico-cuenca-1024x682.jpeg"
-      },
-      "queuedAt": "2026-12-25T23:55:01.375Z",
+      "queuedAt": "2026-12-26T01:20:41.299Z",
       "localScore": 2
     },
     {
       "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
         "sourceType": "verified-media",
         "defaultCategory": "actualidad",
         "defaultZone": "Cuenca",
-        "title": "Los sabores de la Navidad se reinventan",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/25/los-sabores-de-la-navidad-se-reinventan/",
-        "publishedAt": "2026-12-25T10:00:00.000Z",
-        "rawSummary": "Los buñuelos, el rompope y los turrones son algunas de las golosinas que se comparten en Navidad. Ahora, cada uno se presenta, pero con innovaciones. María Eliza Palacio recuerda como la dulzura del rompope que su abuela elaboraba marcó su vida para siempre. Ahora ella es experta de la gastronomía e innovó el tradicional postre... La entrada Los sabores de la Navidad se reinventan se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-3a-3coles-1024x682.jpg"
+        "title": "Pronaca e INAEXPO fortalecen el desarrollo productivo y comunitario de la cadena del palmito",
+        "link": "https://elnuevotiempo.com/pronaca-e-inaexpo-fortalecen-el-desarrollo-productivo-y-comunitario-de-la-cadena-del-palmito/",
+        "publishedAt": "2026-12-25T18:08:28.000Z",
+        "rawSummary": "Más de 150 agricultores forman parte del trabajo que INAEXPO mantiene para impulsar el desarrollo productivo de la cadena del […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
       },
-      "queuedAt": "2026-12-25T23:55:04.590Z",
+      "queuedAt": "2026-12-26T01:24:44.350Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-nuevo-tiempo",
+        "sourceName": "Diario El Nuevo Tiempo (Cuenca)",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Cuenca",
+        "title": "«Navidad como en casa», la invitación de Publicis Groupe a vivir la Navidad a la ecuatoriana",
+        "link": "https://elnuevotiempo.com/navidad-como-en-casa-la-invitacion-de-publicis-groupe-a-vivir-la-navidad-a-la-ecuatoriana/",
+        "publishedAt": "2026-12-25T17:51:38.000Z",
+        "rawSummary": "Ecuador cuenta con más de 5,4 millones de hogares, según el INEC. En 2024, el 95 % de las familias […]",
+        "publisherLabel": "Diario El Nuevo Tiempo (Cuenca)"
+      },
+      "queuedAt": "2026-12-26T01:24:46.315Z",
+      "localScore": 2
+    },
+    {
+      "item": {
+        "sourceId": "el-diario-ecuador",
+        "sourceName": "El Diario Ecuador",
+        "sourceType": "verified-media",
+        "defaultCategory": "actualidad",
+        "defaultZone": "Ecuador",
+        "title": "Mauricio Larriera es el nuevo director técnico de Barcelona SC",
+        "link": "https://www.eldiario.ec/deportes/mauricio-larriera-es-el-nuevo-director-tecnico-de-barcelona-sc-25122026/",
+        "publishedAt": "2026-12-25T13:50:18.000Z",
+        "rawSummary": "Barcelona SC oficializó la contratación del entrenador uruguayo Mauricio Larriera, quien cuenta con experiencia internacional y varios títulos obtenidos durante su etapa al frente de Peñarol.",
+        "publisherLabel": "El Diario Ecuador",
+        "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17130F55594940771F161718524246791D11-2000x1125.jpg"
+      },
+      "queuedAt": "2026-12-26T01:24:48.786Z",
       "localScore": 2
     },
     {
@@ -240,7 +255,7 @@
         "rawSummary": "Willian Pacho saludó a los ecuatorianos por Navidad. Nilson Angulo y Ángelo Preciado cantaron sus villancicos favoritos.",
         "publisherLabel": "Diario El Comercio"
       },
-      "queuedAt": "2026-12-25T23:53:16.583Z",
+      "queuedAt": "2026-12-26T01:28:35.099Z",
       "localScore": 0
     },
     {
@@ -257,23 +272,7 @@
         "publisherLabel": "El Diario Ecuador",
         "imageUrl": "https://img.eldiario.ec/upload/2026/12/17161D524C42466D17130F55564945781F121618524246791D16-2000x1125.jpg"
       },
-      "queuedAt": "2026-12-25T23:53:18.082Z",
-      "localScore": 0
-    },
-    {
-      "item": {
-        "sourceId": "el-diario-ecuador",
-        "sourceName": "El Diario Ecuador",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Ecuador",
-        "title": "Más de 40 sectores de Portoviejo enfrentan problemas de cortes de luz por sobrecarga eléctrica",
-        "link": "https://www.eldiario.ec/portoviejo/mas-de-40-sectores-de-portoviejo-enfrentan-problemas-de-cortes-de-luz-por-sobrecarga-electrica-25122026/",
-        "publishedAt": "2026-12-25T10:56:00.000Z",
-        "rawSummary": "El aumento de la demanda, impulsado por el uso de aires acondicionados, pone al límite los transformadores. Ingenieros estiman que se necesitan reemplazar al menos 100 equipos.",
-        "publisherLabel": "El Diario Ecuador"
-      },
-      "queuedAt": "2026-12-25T23:54:55.628Z",
+      "queuedAt": "2026-12-26T01:30:31.988Z",
       "localScore": 0
     }
   ]

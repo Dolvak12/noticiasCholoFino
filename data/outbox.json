@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b/",
-    "mode": "photo",
-    "title": "Policía que auxiliaba a víctimas de un deslizamiento fue hallado sin vida en Bolívar",
-    "caption": "🚨🚔 Un policía que se detuvo a auxiliar a víctimas de un deslizamiento en Bolívar fue hallado sin vida tras dos días de búsqueda en la vía Guaranda-Babahoyo. El agente pertenecía al GOE y fue arrastrado por el lodo mientras brindaba ayuda comunitaria. ¿Cómo evalúas la respuesta ante emergencias viales en las carreteras del país?",
-    "tags": [
-      "policia nacional",
-      "bolivar",
-      "vialidad",
-      "ecuador",
-      "guaranda"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Ecuador",
-    "sourceName": "Metro Ecuador / El Universo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b-story.jpg",
-    "id": "2026-12-21-policia-que-auxiliaba-a-victimas-de-un-deslizamiento-fue-hallado-sin-vida-en-b",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-21T13:39:34.593Z",
-    "updatedAt": "2026-12-21T21:52:38.432Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-centro-historico-de-cuenca-investigan-muerte-de-un-hombre-por-posible-intoxica/",
     "mode": "video",
@@ -1787,5 +1759,35 @@
     "attempts": 0,
     "createdAt": "2026-12-25T19:55:49.878Z",
     "updatedAt": "2026-12-25T19:55:49.878Z"
+  },
+  {
+    "slug": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/cnel-anuncia-cortes-luz-cuatro-sectores-esmeraldas-inundaciones/",
+    "mode": "video",
+    "title": "CNEL suspende el servicio eléctrico en cuatro sectores de Esmeraldas y Atacames por inundaciones",
+    "caption": "🚨 CNEL suspendió el servicio eléctrico de forma preventiva en cuatro sectores de Esmeraldas y Atacames por inundaciones este 25 de diciembre de 2026 🌧️. Los cortes alcanzan a Tonsupa, Tonchigüe, La Unión y Lucha de los Pobres ⚡. La empresa no fijó un horario para la reconexión y evaluará los niveles de agua antes de restablecer el servicio de manera paulatina 🚧. ¿Vives en uno de los sectores afectados por el agua?",
+    "tags": [
+      "esmeraldas",
+      "atacames",
+      "cnel",
+      "centrosur",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio / El Diario Ecuador",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame-story.jpg",
+    "id": "2026-12-26-cnel-suspende-el-servicio-electrico-en-cuatro-sectores-de-esmeraldas-y-atacame",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T01:20:33.456Z",
+    "updatedAt": "2026-12-26T01:20:33.456Z"
   }
 ]
