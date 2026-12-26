@@ -1,31 +1,5 @@
 [
   {
-    "slug": "2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d/",
-    "mode": "photo",
-    "title": "Cuenca y Ecuador: Resumen de la jornada informativa según reporte de Telerama Digital",
-    "caption": "🚨 La actualidad de Cuenca y el país fue analizada en la reciente emisión de Telerama Digital. 🎙️ Hernán Samaniego y Andrea Jimbo presentaron los temas más relevantes de la jornada, incluyendo entrevistas y denuncias comunitarias. 🏛️ ¿Qué temas de la ciudad te gustaría que se profundicen en los próximos espacios informativos?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "telerama"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Telerama Digital (YouTube)",
-    "priorityScore": 20,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d-story.jpg",
-    "id": "2026-12-21-cuenca-y-ecuador-resumen-de-la-jornada-informativa-segun-reporte-de-telerama-d",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-21T17:36:39.907Z",
-    "updatedAt": "2026-12-22T01:51:01.988Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale",
     "articleUrl": "https://cholofino.com/noticias/2026-12-21-mit-despliega-20-equipos-camineros-en-la-zona-6-para-atender-emergencias-viale/",
     "mode": "photo",
@@ -1821,5 +1795,32 @@
     "postId": "1900909814370726",
     "videoUrl": "https://www.facebook.com/reel/1900909814370726/",
     "commentId": "1900909814370726_1714208616786372"
+  },
+  {
+    "slug": "2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/mundo/el-nino-golpea-latinoamerica-inundaciones-sequias-temperaturas-record/",
+    "mode": "photo",
+    "title": "El fenómeno de El Niño deja al menos 200 fallecidos y estragos climáticos en Latinoamérica",
+    "caption": "🌧️ El fenómeno de El Niño deja al menos 200 fallecidos y miles de desplazados en Latinoamérica por inundaciones y lluvias torrenciales. 🚨 Un reporte preliminar en Ecuador suma 101 fallecidos, incluidos 17 decesos por deslizamientos en Esmeraldas durante Navidad. 📉 Paraguay reporta 41 000 desplazados y el río Paraguay llegó a 9,03 metros en Asunción. La OMM prevé que los efectos sigan hasta 2027.",
+    "tags": [
+      "nino-viajero",
+      "clima",
+      "ecuador",
+      "latinoamérica"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Comercio / El Universal / La Prensa Panamá",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l-story.jpg",
+    "id": "2026-12-26-el-fenomeno-de-el-nino-deja-al-menos-200-fallecidos-y-estragos-climaticos-en-l",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-26T21:04:51.092Z",
+    "updatedAt": "2026-12-26T21:04:51.092Z"
   }
 ]
