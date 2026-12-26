@@ -117,6 +117,7 @@ async function main() {
         rawSummary: `${v.description} ${tr.fullText.slice(0, 800)}`,
         defaultZone: v.channelId === 'tio-drezz' ? 'Ecuador' : v.defaultZone,
         sourceType: v.sourceType,
+        link: v.link,
       });
       if (!geoCheck.accepted) {
         console.log(`[Radar YouTube] Omitido por filtro Cuenca/Ecuador (${geoCheck.reason}): ${v.title}`);
