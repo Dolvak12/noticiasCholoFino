@@ -69,9 +69,9 @@ export function tienePase(nota: { title: string; summary?: string; zone?: string
   if (!HECHO.test(`${t} ${inicio}`.replace(SIN_VIOLENCIA, ' '))) return false;
   if (NO_ES_VIOLENCIA.test(t) || isForeignCuencaSpainStory(title, summary, link)) return false;
   if (isForeignNonEcuadorStory(title, summary, link) && !nombraOtroLugarDelAustro(title)) return false;
-  const { alcance, motivo } = alcanceDe({ title, summary, zone });
+  const { alcance, motivo } = alcanceDe({ title, summary, zone, enlace: link });
   // Girón, Déleg o El Tambo ya los reconoció la lista de lugares; aquí solo se descarta lo que pasó en otra parte.
-  return alcance === 'austro' || !/^ocurre en otr[ao] (?:provincia|país)$/.test(motivo);
+  return alcance === 'austro' || !/^(?:ocurre en otr[ao] |nada prueba)/.test(motivo);
 }
 
 /** Azogues, Gualaceo o Molleturo no se confunden con la Cuenca de España. */

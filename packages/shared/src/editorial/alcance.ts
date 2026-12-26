@@ -63,6 +63,33 @@ export function nombraElAustro(texto: string): boolean {
   return hay(DEL_AUSTRO, t) || hay(CUENCA, t);
 }
 
+/**
+ * Señas que solo tiene el Ecuador. El 26 de diciembre de 2026 salió "Fiscalía de Oaxaca… elecciones de 2027": el motor
+ * descartaba los países y ciudades de una lista, y Oaxaca no estaba. Ninguna lista los tiene todos, así que ahora es al
+ * revés: la noticia tiene que probar que es de aquí. "Fiscalía", "elecciones", "la Costa" o "Cuenca" no prueban nada.
+ */
+const SENAS_DEL_ECUADOR =
+  /\b(ecuador|ecuatorian[oa]s?|cuencan[oa]s?|azuay[oa]?s?|azogues|biblian|gualaceo|sigsig|chordeleg|nabon|guachapala|molleturo|sayausi|totoracocha|yanuncay|challuabamba|sinincay|chiquintad|quingeo|sidcay|llacao|misicata|narancay|tomebamba|pumapungo|parque calderon|ordonez lasso|fray vicente solano|macizo del cajas|parque nacional (?:el )?cajas|ponce enriquez|quito|quiten[oa]s?|pichincha|guayaquil|guayaquilen[oa]s?|guayas|manabi|portoviejo|machala|riobamba|latacunga|ambato|tungurahua|cotopaxi|chimborazo|imbabura|sucumbios|morona santiago|galapagos|emov|etapa ep|centrosur|elecaustro|inamhi|inocar|cenace|cnel|celec|snai|iess|ecu ?911|servicio de rentas internas|cootad|coip|cpccs|ligapro|noboa|deportivo cuenca|alejandro serrano aguilar)\b/i;
+
+export const tieneSenasDelEcuador = (texto: string): boolean => hay(SENAS_DEL_ECUADOR, plano(texto));
+
+/** Medios del Ecuador sin dominio .ec. Los demás tienen que nombrar el país o un lugar que solo exista aquí. */
+const MEDIOS_DE_AQUI =
+  /(?:^|\.)(?:codigocuenca|cronicacuenca|elcomercio|elnuevotiempo|eluniverso|latidomorlaco|lavozdeltomebamba|noticiasdelcanar|teleamazonas|gynnegocios|ecuavisa|vistazo|tctelevision|elproductor|ecuadorenvivo|radiopichincha|cholofino)\.com$|(?:^|\.)unsion\.tv$|\.ec$/i;
+/** En redes solo se leen cuentas escogidas de aquí. */
+const REDES = /(?:^|\.)(?:facebook|instagram|tiktok|youtube|x|twitter)\.com$|(?:^|\.)youtu\.be$/i;
+
+/** Sin enlace no se sabe, y no se le reprocha a la nota. */
+function vieneDeAfuera(enlace?: string): boolean {
+  if (!enlace) return false;
+  try {
+    const host = new URL(enlace).hostname;
+    return !MEDIOS_DE_AQUI.test(host) && !REDES.test(host);
+  } catch {
+    return false;
+  }
+}
+
 /** Nombres que se confunden con otra provincia: el alcalde Zamora, la plazoleta de Santo Domingo, el parque La Libertad. */
 const deshacerConfusiones = (t: string) =>
   t
@@ -75,8 +102,17 @@ const CUANTAS_PROVINCIAS = /\b(?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|die
 /**
  * `texto` es el cuerpo de la nota, si ya está escrita: sirve para saber si "siete provincias" incluye a Azuay o Cañar.
  * `zone` por sí sola no basta: los medios de Cuenca también publican noticias de otros lados.
+ * `enlace` es la fuente: a un medio de otro país se le exige una seña del Ecuador, aunque escriba "Cuenca".
  */
-export function alcanceDe(nota: { title: string; summary?: string; zone?: string; texto?: string }): DictamenDeAlcance {
+export function alcanceDe(nota: { title: string; summary?: string; zone?: string; texto?: string; enlace?: string }): DictamenDeAlcance {
+  const dictamen = segunElTexto(nota);
+  if (dictamen.alcance === 'fuera' || tieneSenasDelEcuador(`${nota.title}. ${nota.summary ?? ''}. ${nota.texto ?? ''}`)) return dictamen;
+  // Lo nacional ya escrito tiene que nombrar al Ecuador: un medio de aquí también cuenta elecciones de otros países.
+  const sinPrueba = vieneDeAfuera(nota.enlace) || (dictamen.alcance === 'pais' && nota.texto !== undefined);
+  return sinPrueba ? { alcance: 'fuera', motivo: 'nada prueba que sea del Ecuador' } : dictamen;
+}
+
+function segunElTexto(nota: Parameters<typeof alcanceDe>[0]): DictamenDeAlcance {
   const titulo = deshacerConfusiones(plano(nota.title));
   const resumen = deshacerConfusiones(plano(nota.summary ?? '').slice(0, 700));
   const cuerpo = nota.texto === undefined ? undefined : deshacerConfusiones(plano(nota.texto));

@@ -225,7 +225,8 @@ function isCronCandidateAllowed(title: string, body: string, defaultZone: string
   if (/^(Cuenca|Azuay|Cañar)$/.test(defaultZone) && !/\b(ecuador|nacional|pais)\b/i.test(titulo)) return true;
   if (!isEcuadorRelevant(combined)) return false;
   // De lo nacional, solo lo que le cambia algo a cualquiera.
-  return AFECTA_AL_PAIS_REGEX.test(titulo) && HIGH_IMPACT_EC_REGEX.test(norm);
+  // Tiene que nombrar al Ecuador: "elecciones" o "Fiscalía" existen en todas partes (Oaxaca, 26 dic 2026).
+  return AFECTA_AL_PAIS_REGEX.test(titulo) && HIGH_IMPACT_EC_REGEX.test(norm) && /\b(ecuador|ecuatorian[oa]s?|inamhi|cenace|iess|noboa)\b/i.test(norm);
 }
 
 function buildCronAiCoverPrompt(title: string, cat: string, zone: string): string {
