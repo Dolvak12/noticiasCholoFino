@@ -333,14 +333,17 @@ async function generateUniqueCronCover(
   }
 }
 
+const diaEnEcuador = (iso: string): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(new Date(iso));
+
 function clampPublishedIso(rawDate?: string): string {
-  if (!rawDate) return new Date().toISOString();
+  // Sin fecha no se sabe si es de hoy: se deja vieja para que no pase.
+  if (!rawDate) return new Date(0).toISOString();
   const normalized =
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(rawDate.trim())
       ? `${rawDate.trim()}Z`
       : rawDate.trim();
   const ms = new Date(normalized).getTime();
-  if (Number.isNaN(ms)) return new Date().toISOString();
+  if (Number.isNaN(ms)) return new Date(0).toISOString();
   return new Date(Math.min(ms, Date.now())).toISOString();
 }
 
@@ -839,6 +842,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           p.title.length >= 18 &&
           p.link.startsWith('http') &&
           p.body.length >= 160 &&
+          // Solo lo del día (decisión del dueño, 25 dic 2026).
+          diaEnEcuador(p.publishedAt) === diaEnEcuador(new Date().toISOString()) &&
           isCronCandidateAllowed(p.title, p.body, p.defaultZone) &&
           (allowAutoCrime || !isCrimeOrPoliceNews(p.title, p.body))
       )
@@ -850,7 +855,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       });
 
     const chosen = candidates.find((c) => {
-      const datePrefix = c.publishedAt.slice(0, 10);
+      const datePrefix = diaEnEcuador(c.publishedAt);
       const tokenPart = slugify(c.title).split('-').slice(0, 4).join('-');
       return !Array.from(existingNames).some(
         (name) => name.startsWith(datePrefix) && tokenPart && name.includes(tokenPart)
@@ -905,7 +910,7 @@ Texto: ${chosen.body}`;
       tags: string[];
     };
 
-    const slug = `${chosen.publishedAt.slice(0, 10)}-${slugify(parsed.title)}`.slice(0, 95);
+    const slug = `${diaEnEcuador(chosen.publishedAt)}-${slugify(parsed.title)}`.slice(0, 95);
     const finalPolicy = evaluatePublicationPolicy({
       title: parsed.title,
       summary: parsed.summary,

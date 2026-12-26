@@ -31,6 +31,7 @@ import {
 } from '@cholofino/shared';
 import { createLLMProvider } from './ai/provider.js';
 import { RewrittenArticleSchema } from './ai/paraphraser.js';
+import { diaEnEcuador, evaluateFreshnessIso } from './ingest/freshnessGuard.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { searchOpenNewsEcuador } from './ingest/googleNewsRadar.js';
@@ -108,7 +109,7 @@ async function main() {
     const videos = await fetchRecentYoutubeVideos(args.channel);
     const store = new StateStore(REPO_ROOT);
     for (const v of videos) {
-      if (store.isDuplicate(v.link, v.title).duplicate) continue;
+      if (store.isDuplicate(v.link, v.title).duplicate || !evaluateFreshnessIso(v.publishedAt).fresh) continue;
       const tr = fetchYoutubeTranscript(v.videoId);
       if (!tr.ok || tr.count < 4) continue;
       const geoCheck = isCuencaAzuayOrHighImpact({
@@ -234,7 +235,7 @@ Redacta el JSON completo incluyendo "videoChapters".`;
     throw new Error(`Nota de YouTube rechazada por compuerta editorial: ${guard.reason}`);
   }
 
-  const slug = `${target.publishedAt.slice(0, 10)}-${slugify(parsed.title)}`.slice(0, 95);
+  const slug = `${diaEnEcuador(target.publishedAt)}-${slugify(parsed.title)}`.slice(0, 95);
 
   const policy = await enforcePipelinePublicationPolicy({
     repoRoot: REPO_ROOT,

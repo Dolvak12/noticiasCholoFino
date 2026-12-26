@@ -11,6 +11,7 @@ import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { buscarAntecedentes } from './editorial/redaccion.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
+import { diaEnEcuador } from './ingest/freshnessGuard.js';
 import { evaluateEditorialGuard, isCuencaAzuayOrHighImpact } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { fetchYoutubeTranscript } from './ingest/youtubeRadar.js';
@@ -160,7 +161,7 @@ async function main() {
     process.exit(1);
   }
 
-  const slug = `${raw.publishedAt.slice(0, 10)}-${slugify(rewritten.title)}`.slice(0, 95);
+  const slug = `${diaEnEcuador(raw.publishedAt)}-${slugify(rewritten.title)}`.slice(0, 95);
   const categoryLabel = CATEGORY_LABELS[rewritten.category];
 
   const policy = await enforcePipelinePublicationPolicy({

@@ -15,6 +15,7 @@ import { createLLMProvider } from './ai/provider.js';
 import { paraphraseArticle } from './ai/paraphraser.js';
 import { buscarAntecedentes } from './editorial/redaccion.js';
 import { asegurarCoherencia } from './editorial/coherencia.js';
+import { diaEnEcuador, evaluateFreshnessIso } from './ingest/freshnessGuard.js';
 import { evaluateEditorialGuard } from './ai/guard.js';
 import { enforcePipelinePublicationPolicy } from './editorial/gate.js';
 import { EditorialCardGenerator } from './media/cardGenerator.js';
@@ -102,7 +103,13 @@ async function main() {
     return;
   }
 
-  const clusters = clusterRawItems(pool);
+  const deHoy = pool.filter((p) => evaluateFreshnessIso(p.publishedAt).fresh);
+  if (deHoy.length === 0) {
+    console.log('Hay despachos de ese tema, pero ninguno es de hoy.');
+    return;
+  }
+
+  const clusters = clusterRawItems(deHoy);
   const topCluster = clusters[0];
   console.log(
     `Coincidencias encontradas: ${pool.length} despachos (${topCluster.allSourceNames.join(' + ')})`
@@ -127,7 +134,7 @@ async function main() {
     throw new Error(`Nota rechazada por compuerta editorial: ${guard.reason}`);
   }
 
-  const slug = `${topCluster.primary.publishedAt.slice(0, 10)}-${slugify(rewritten.title)}`.slice(0, 95);
+  const slug = `${diaEnEcuador(topCluster.primary.publishedAt)}-${slugify(rewritten.title)}`.slice(0, 95);
   const siteUrl = (process.env.SITE_URL || 'https://cholofino.com').replace(/\/$/, '');
 
   const policy = await enforcePipelinePublicationPolicy({

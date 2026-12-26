@@ -142,7 +142,8 @@ export function isStaleFromPreviousEcuadorDay(createdAtIso: string, nowMs = Date
     (Date.UTC(ty, tm - 1, td) - Date.UTC(iy, im - 1, id)) / (24 * 60 * 60 * 1000)
   );
   if (diffDays >= 2) return true;
-  return getEcuadorHour(createdMs) < 19;
+  // Lo de anoche alcanza a salir a la hora del desayuno; a las 9 ya es noticia de ayer.
+  return getEcuadorHour(createdMs) < 19 || getEcuadorHour(nowMs) >= 9;
 }
 
 /**

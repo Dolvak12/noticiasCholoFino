@@ -66,8 +66,9 @@ describe('PR #62 — Blindaje de vigencia diaria, retratos y zona segura de Stor
     // Hoy 06:00 ECT (11:00Z)
     assert.equal(evaluateFreshnessIso('2026-12-13T11:00:00.000Z', { nowMs: nowMorningEc }).fresh, true);
 
-    // Anoche 20:30 ECT (Dec 13 01:30Z -> 11h de antigüedad)
-    assert.equal(evaluateFreshnessIso('2026-12-13T01:30:00.000Z', { nowMs: nowMorningEc }).fresh, true);
+    // Anoche 20:30: vale en la madrugada; al amanecer ya es de ayer (decisión del dueño, 25 dic 2026).
+    assert.equal(evaluateFreshnessIso('2026-12-13T01:30:00.000Z', { nowMs: Date.parse('2026-12-13T09:00:00.000Z') }).fresh, true);
+    assert.equal(evaluateFreshnessIso('2026-12-13T01:30:00.000Z', { nowMs: nowMorningEc }).fresh, false);
 
     // Ayer 15:00 ECT (Dec 12 20:00Z -> <19:00 ECT día previo, aunque tenga 16.5h)
     const prevDayAfternoon = evaluateFreshnessIso('2026-12-12T20:00:00.000Z', { nowMs: nowMorningEc });

@@ -1,10 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { noticiasDelEnfoque } from '../lib/noticias';
 import { CATEGORY_LABELS } from '@cholofino/shared';
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-  const entries = await getCollection('news');
+  const entries = await noticiasDelEnfoque();
   const recent = entries
     .map((e) => e.data)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())

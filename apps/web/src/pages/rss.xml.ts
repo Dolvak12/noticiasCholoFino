@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { noticiasDelEnfoque } from '../lib/noticias';
 
 function safeCdata(str: string): string {
   return String(str || '').replace(/\]\]>/g, ']]]]><![CDATA[>');
@@ -39,7 +39,7 @@ function buildRssHashtags(tags: string[], category: string, zone: string): strin
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.toString() || 'https://cholofino.com').replace(/\/$/, '');
-  const entries = await getCollection('news');
+  const entries = await noticiasDelEnfoque();
   const sorted = entries
     .map((e) => e.data)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
