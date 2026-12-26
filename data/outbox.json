@@ -1785,10 +1785,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di-story.jpg",
     "id": "2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-26T02:57:45.374Z",
-    "updatedAt": "2026-12-26T03:09:50.229Z",
-    "lastError": "cooldown-fb-82.6m"
+    "updatedAt": "2026-12-26T03:35:26.202Z",
+    "dispatchedAt": "2026-12-26T03:35:24.827Z",
+    "postId": "1540779625777323_122116832565564475",
+    "commentId": "122116832565564475_29643680118619840"
   }
 ]

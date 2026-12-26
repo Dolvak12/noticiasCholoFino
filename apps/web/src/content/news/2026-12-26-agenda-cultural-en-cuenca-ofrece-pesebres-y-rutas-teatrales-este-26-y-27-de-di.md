@@ -30,6 +30,8 @@ factBox:
     value: Gratuito en la mayoría de exposiciones
 citizenImpact: Los asistentes deben planificar sus traslados hacia el Centro Histórico y reservar con anticipación para las funciones teatrales debido a la alta demanda.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-9b-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122116832565564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-agenda-cultural-en-cuenca-ofrece-pesebres-y-rutas-teatrales-este-26-y-27-de-di.mp3
 tags:
   - cuenca
