@@ -1790,9 +1790,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-25-incendio-destruye-una-vivienda-y-deja-cinco-afectados-en-la-parroquia-sidcay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-25-incendio-destruye-una-vivienda-y-deja-cinco-afectados-en-la-parroquia-sidcay-story.jpg",
     "id": "2026-12-25-incendio-destruye-una-vivienda-y-deja-cinco-afectados-en-la-parroquia-sidcay",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-26T07:54:49.038Z",
-    "updatedAt": "2026-12-26T07:54:49.038Z"
+    "updatedAt": "2026-12-26T12:12:15.608Z",
+    "dispatchedAt": "2026-12-26T12:12:43.338Z",
+    "postId": "1482425947339938",
+    "videoUrl": "https://www.facebook.com/reel/1482425947339938/",
+    "commentId": "1482425947339938_1973599357383331"
   }
 ]
