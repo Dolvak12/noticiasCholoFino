@@ -5592,5 +5592,32 @@
     "publishedAt": "2026-12-25T20:10:39.000Z",
     "firstPublishedAt": "2026-12-26T03:23:33.923Z",
     "summary": "Dos pacientes recibieron atención prehospitalaria y fueron trasladados al Hospital de Girón tras un siniestro vial atendido por organismos de socorro."
+  },
+  {
+    "urlHash": "54c509c12f72cb24",
+    "sourceUrl": "https://www.facebook.com/NuevoTiempoCuenca/posts/atenci%C3%B3n-dos-personas-resultaron-heridas-esta-ma%C3%B1ana-tras-un-siniestro-de-tr%C3%A1nsi/1648646143972439",
+    "slug": "2026-12-25-cuerpo-de-bomberos-de-giron-atiende-siniestro-de-transito-con-dos-personas-her",
+    "normalizedTitle": "ATENCIÓN Dos personas resultaron heridas esta mañana tras un siniestro de tránsito en la vía #Cuenc",
+    "publishedAt": "2026-12-25T15:34:23.000Z",
+    "firstPublishedAt": "2026-12-26T04:19:30.888Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "2b874ad543784f83",
+    "sourceUrl": "https://www.swissinfo.ch/spa/ascienden-a-17-los-fallecidos-por-afectaciones-derivadas-de-el-ni%c3%b1o-en-el-norte-de-ecuador/92597648",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "ONU: Cinco curiosidades del Palacio de las Naciones de Ginebra",
+    "publishedAt": "2026-12-25T18:12:00.000Z",
+    "firstPublishedAt": "2026-12-26T04:20:42.591Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "28f6c8e48dd08b6f",
+    "sourceUrl": "https://elnuevodiario.com.do/el-nino-provoca-inundaciones-y-deslizamientos-en-ocho-provincias-de-ecuador-en-navidad/",
+    "slug": "2026-12-25-catorce-emergencias-preliminares-por-lluvias-y-fuerte-oleaje-marcaron-la-navid",
+    "normalizedTitle": "El Niño provoca inundaciones y deslizamientos en ocho provincias de Ecuador en Navidad",
+    "publishedAt": "2026-12-25T10:09:00.000Z",
+    "firstPublishedAt": "2026-12-26T04:21:24.972Z",
+    "isUpdate": true
   }
 ]
