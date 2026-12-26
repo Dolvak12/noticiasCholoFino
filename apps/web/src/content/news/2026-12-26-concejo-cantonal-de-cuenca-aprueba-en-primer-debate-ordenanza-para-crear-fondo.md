@@ -30,6 +30,8 @@ factBox:
     value: Aprobado en primer debate (diciembre 2026)
 citizenImpact: Los habitantes y las empresas de Cuenca deberán separar obligatoriamente sus residuos reciclables desde el origen y entregarlos únicamente a gestores autorizados o recicladores carnetizados.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122116985679564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-concejo-cantonal-de-cuenca-aprueba-en-primer-debate-ordenanza-para-crear-fondo.mp3
 tags:
   - cuenca
