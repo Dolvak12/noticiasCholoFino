@@ -1813,9 +1813,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en-story.jpg",
     "id": "2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-26T20:22:17.829Z",
-    "updatedAt": "2026-12-26T20:22:17.829Z"
+    "updatedAt": "2026-12-26T20:35:14.269Z",
+    "dispatchedAt": "2026-12-26T20:35:41.133Z",
+    "postId": "1900909814370726",
+    "videoUrl": "https://www.facebook.com/reel/1900909814370726/",
+    "commentId": "1900909814370726_1714208616786372"
   }
 ]

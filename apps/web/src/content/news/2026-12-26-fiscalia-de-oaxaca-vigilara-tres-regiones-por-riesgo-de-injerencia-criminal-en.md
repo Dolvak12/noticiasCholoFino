@@ -32,7 +32,10 @@ factBox:
     value: Ejército, Marina, Guardia Nacional y Policía Estatal
 citizenImpact: Los aspirantes a cargos públicos en las regiones señaladas deben reportar cualquier intento de presión o amenaza ante las autoridades competentes para activar los protocolos de protección antes de que inicien las agresiones.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1900909814370726/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en.mp4
+videoPublished: true
+fbPostId: "1900909814370726"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-fiscalia-de-oaxaca-vigilara-tres-regiones-por-riesgo-de-injerencia-criminal-en.mp3
 tags:
   - oaxaca
