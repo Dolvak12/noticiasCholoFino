@@ -54,7 +54,8 @@ export const RewrittenArticleSchema = z.object({
   title: z.string().min(15).max(125),
   summary: z.string().min(45).max(250),
   keyPoints: z.array(z.string().min(12).max(180)).min(2).max(4),
-  bodyParagraphs: z.array(z.string().min(20)).min(4).max(12),
+  // Dos bastan para que un choque contado en tres líneas no se pierda; la compuerta exige aparte un mínimo de palabras.
+  bodyParagraphs: z.array(z.string().min(20)).min(2).max(12),
   sections: z.array(ArticleSectionSchema).min(2).max(4).optional(),
   factBox: z.array(FactBoxItemSchema).min(2).max(6).optional(),
   citizenImpact: z.string().min(30).max(420).optional(),
@@ -494,12 +495,45 @@ RECORDATORIO DE CALIDAD:
 
 Redacta el JSON siguiendo todas las reglas.`;
 
-  const jsonText = await provider.generateJson([
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: userPrompt },
-  ]);
+  // El 25 de diciembre un incendio y un choque se perdieron porque la respuesta llegó cortada o incompleta.
+  let queja = '';
+  for (let intento = 1; ; intento++) {
+    const jsonText = await provider.generateJson([
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: userPrompt + queja },
+    ]);
+    try {
+      return normalizeParsedArticle(leerJson(jsonText), raw, suggestedZone);
+    } catch (err) {
+      if (intento >= INTENTOS_DE_REDACCION) throw err;
+      const campos = ((err as { issues?: Array<{ path?: unknown[] }> }).issues ?? []).map((i) => (i.path ?? []).join('.'));
+      console.warn(`[Redacción] Respuesta incompleta (${(err as Error).name}); se pide otra vez.`);
+      queja = `\n\nTU RESPUESTA ANTERIOR NO SIRVIÓ: ${campos.length > 0 ? `faltó o no cumple ${[...new Set(campos)].slice(0, 5).join(', ')}` : 'el JSON llegó roto o cortado'}. Devuelve el JSON completo y válido, más corto si hace falta, con al menos 4 párrafos en "bodyParagraphs" y sin inventar nada.`;
+    }
+  }
+}
 
-  return normalizeParsedArticle(JSON.parse(jsonText) as Record<string, unknown>, raw, suggestedZone);
+const INTENTOS_DE_REDACCION = 3;
+
+/** Lee el JSON aunque venga con texto alrededor, saltos de línea sin escapar o comas de más. */
+export function leerJson(texto: string): Record<string, unknown> {
+  const limpio = String(texto ?? '').replace(/^\uFEFF/, '').trim();
+  const desde = limpio.indexOf('{');
+  const hasta = limpio.lastIndexOf('}');
+  const nucleo = desde >= 0 && hasta > desde ? limpio.slice(desde, hasta + 1) : limpio;
+  const sinSaltos = nucleo.replace(/"(?:[^"\\]|\\[\s\S])*"/g, (s) =>
+    s.replace(/\r?\n/g, '\\n').replace(/\t/g, '\\t').replace(/[\u0000-\u001f]/g, ' ')
+  );
+  let error: unknown;
+  for (const candidato of [limpio, nucleo, sinSaltos, sinSaltos.replace(/,(\s*[}\]])/g, '$1')]) {
+    try {
+      const leido: unknown = JSON.parse(candidato);
+      if (leido && typeof leido === 'object' && !Array.isArray(leido)) return leido as Record<string, unknown>;
+    } catch (err) {
+      error ??= err;
+    }
+  }
+  throw error ?? new SyntaxError('La respuesta no es un objeto JSON');
 }
 
 /** Corta en el límite de una palabra. */
@@ -698,7 +732,7 @@ Devuelve ÚNICAMENTE el JSON corregido y válido.`;
       { role: 'user', content: revisionPrompt },
     ]);
     const revisado = normalizeParsedArticle(
-      JSON.parse(jsonText) as Record<string, unknown>,
+      leerJson(jsonText),
       raw,
       inferZoneFallback(raw, enrichment?.combinedSummary || '')
     );

@@ -12,6 +12,7 @@ import {
   isPromotionalAdvertorial,
   scoreCuencaAzuayRelevance,
 } from '@cholofino/shared';
+import { tienePase } from '../editorial/hechosDuros.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
 import type { RewrittenArticle } from './paraphraser.js';
 
@@ -120,8 +121,10 @@ export function evaluateEditorialGuard(
   ].join(' ');
   const bodyWords = bodyText.trim().split(/\s+/).filter(Boolean).length;
 
-  if (fullText.length < 180 || bodyWords < 160) {
-    return { approved: false, reason: 'Contenido demasiado corto (<160 palabras, regla anti-thin)' };
+  // Un choque o un asalto recién ocurrido se cuenta en pocas líneas; exigirle más es pedirle relleno.
+  const minimo = tienePase({ title: article.title, summary: article.summary, zone: article.zone, link: raw.link }) ? 70 : 160;
+  if (fullText.length < 180 || bodyWords < minimo) {
+    return { approved: false, reason: `Contenido demasiado corto (<${minimo} palabras, regla anti-thin)` };
   }
 
   if (raw.sourceType !== 'official' && !isEcuadorRelevant(fullText)) {

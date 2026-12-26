@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { HORAS_DEL_PASE, tienePase } from '../editorial/hechosDuros.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
 
 export interface QueuedEditorialItem {
@@ -50,6 +51,9 @@ function isPrevDayPreEveningEc(refMs: number, nowMs: number): boolean {
   return Number.isFinite(hourEc) && hourEc < 19;
 }
 
+const conPase = (e: QueuedEditorialItem): boolean =>
+  tienePase({ title: e.item.title, summary: e.item.rawSummary, link: e.item.link });
+
 function isQueueItemFresh(
   entry: QueuedEditorialItem,
   maxAgeMs: number,
@@ -60,6 +64,7 @@ function isQueueItemFresh(
   const queuedMs = Date.parse(entry.queuedAt || '');
   const refMs = Number.isFinite(pubMs) ? pubMs : queuedMs;
   if (!Number.isFinite(refMs)) return false;
+  if (conPase(entry)) return nowMs - refMs <= HORAS_DEL_PASE * 3600_000;
   if (enforceDailyTurnover && isPrevDayPreEveningEc(refMs, nowMs)) return false;
   return nowMs - refMs <= maxAgeMs;
 }
@@ -127,6 +132,8 @@ export function saveEditorialQueue(
         isQueueItemFresh(entry, maxAgeMs, nowMs, enforceDailyTurnover)
     )
     .sort((a, b) => {
+      const pase = Number(conPase(b)) - Number(conPase(a));
+      if (pase !== 0) return pase;
       if (b.localScore !== a.localScore) return b.localScore - a.localScore;
       return Date.parse(b.item.publishedAt || '') - Date.parse(a.item.publishedAt || '');
     });

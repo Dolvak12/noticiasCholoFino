@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { alcanceDe, ArticleFrontmatterSchema, CATEGORY_LABELS } from '@cholofino/shared';
 import { evaluateAdvertorialFilter } from './editorial/advertorialFilter.js';
+import { tienePase } from './editorial/hechosDuros.js';
 import { isStrictVideoOnlyCrimeStory } from './ingest/enricher.js';
 import {
   buildFirstCommentText,
@@ -326,6 +327,7 @@ async function main() {
               breakingOverflowMax: fbBreakingOverflowMax,
               breakingOverflowEligible: item.breakingOverflowEligible,
               overflowDispatchedToday,
+              pase: tienePase({ title: item.title, summary: item.caption, zone: item.zone }),
             });
             if (!capEval.allowed) {
               if (markOutboxDeferredReason(item, `fb-daily-cap-${totalDispatchedToday}/${capEval.effectiveMax}`)) {

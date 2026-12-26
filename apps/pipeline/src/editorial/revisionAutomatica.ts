@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { RewrittenArticle } from '../ai/paraphraser.js';
 import type { RawNewsItem } from '../ingest/rssIngestor.js';
@@ -50,21 +50,45 @@ export function revisarSuceso(article: Partial<RewrittenArticle>, raw: Partial<R
   return { aprobada: motivos.length === 0, motivos };
 }
 
+/** Traduce lo que retuvo la nota en un encargo para rehacerla: así un hecho violento no se pierde por la redacción. */
+export function comoCorregir(motivos: string[]): string[] {
+  return motivos.map((m) => {
+    if (m.startsWith('Nombra a una persona')) {
+      return 'Quita de toda la nota (titular, claves, cuerpo, ficha, Facebook y guion) los nombres, iniciales y alias de víctimas, detenidos y sospechosos. Di "un hombre de 34 años", "una mujer", "un adolescente".';
+    }
+    if (m.startsWith('No nombra una autoridad')) {
+      return 'Di en el cuerpo qué autoridad informó o investiga (Policía, Fiscalía, ECU 911, Bomberos, EMOV), solo si consta en el dossier. Si no consta, no la inventes: di que falta la versión oficial.';
+    }
+    return m;
+  });
+}
+
 /** En out/ porque es la única carpeta del worker que sobrevive cuando se reconstruye el contenedor. */
 const archivo = (repoRoot: string, link: string) => resolve(repoRoot, 'apps/pipeline/out/revision', `${hashUrl(link)}.json`);
 
 export function anotarRetenida(repoRoot: string, link: string, fuentes: number, motivos: string[]): void {
   mkdirSync(resolve(repoRoot, 'apps/pipeline/out/revision'), { recursive: true });
-  writeFileSync(archivo(repoRoot, link), JSON.stringify({ fecha: new Date().toISOString(), fuentes, motivos }), 'utf-8');
+  const intentos = (leerRetenida(repoRoot, link)?.intentos ?? 0) + 1;
+  writeFileSync(archivo(repoRoot, link), JSON.stringify({ fecha: new Date().toISOString(), fuentes, motivos, intentos }), 'utf-8');
 }
 
-/** Evita gastar IA en cada vuelta: una nota retenida solo se rehace si ahora la cubren más fuentes. */
-export function sigueRetenida(repoRoot: string, link: string, fuentes: number): boolean {
-  const f = archivo(repoRoot, link);
-  if (!existsSync(f)) return false;
+function leerRetenida(repoRoot: string, link: string): { fuentes?: number; intentos?: number } | undefined {
   try {
-    return fuentes <= Number((JSON.parse(readFileSync(f, 'utf-8')) as { fuentes?: number }).fuentes ?? 0);
+    return JSON.parse(readFileSync(archivo(repoRoot, link), 'utf-8')) as { fuentes?: number; intentos?: number };
   } catch {
-    return false;
+    return undefined;
   }
+}
+
+const INTENTOS_CON_PASE = 3;
+
+/**
+ * Evita gastar IA en cada vuelta: una nota retenida solo se rehace si ahora la cubren más fuentes. Un hecho violento con
+ * pase tiene tres oportunidades.
+ */
+export function sigueRetenida(repoRoot: string, link: string, fuentes: number, pase = false): boolean {
+  const previa = leerRetenida(repoRoot, link);
+  if (!previa) return false;
+  if (pase && (previa.intentos ?? 1) < INTENTOS_CON_PASE) return false;
+  return fuentes <= Number(previa.fuentes ?? 0);
 }
