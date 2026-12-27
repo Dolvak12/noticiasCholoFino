@@ -36,7 +36,10 @@ mapLat: -2.8982879866783513
 mapLon: -79.00712804573394
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-una-persona-herida-deja-incendio-por-deflagracion-de-gas-en-el-centro-de-cuenc-map.webp
 imageCredit: "Mapa sectorial: General Torres y Presidente Córdova (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles"
+facebookVideoUrl: https://www.facebook.com/reel/1208704048351388/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-una-persona-herida-deja-incendio-por-deflagracion-de-gas-en-el-centro-de-cuenc.mp4
+videoPublished: true
+fbPostId: "1208704048351388"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-una-persona-herida-deja-incendio-por-deflagracion-de-gas-en-el-centro-de-cuenc.mp3
 tags:
   - cuenca
