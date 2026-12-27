@@ -1840,9 +1840,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre-story.jpg",
     "id": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-27T17:46:11.166Z",
-    "updatedAt": "2026-12-27T17:46:11.166Z"
+    "updatedAt": "2026-12-27T17:56:59.488Z",
+    "dispatchedAt": "2026-12-27T17:57:22.827Z",
+    "postId": "1730138908702807",
+    "videoUrl": "https://www.facebook.com/reel/1730138908702807/",
+    "commentId": "1730138908702807_30753156344287207"
   }
 ]

@@ -39,7 +39,10 @@ additionalSources:
   - name: Teleamazonas
     url: https://www.teleamazonas.com/actualidad/noticias/ecuador/llluvias-ecuador-26-diciembre-inamhi-136940/
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1730138908702807/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre.mp4
+videoPublished: true
+fbPostId: "1730138908702807"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre.mp3
 tags:
   - cuenca
