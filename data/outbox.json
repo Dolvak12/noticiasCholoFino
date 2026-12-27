@@ -1748,7 +1748,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T02:27:34.990Z",
-    "updatedAt": "2026-12-27T02:27:34.990Z"
+    "updatedAt": "2026-12-27T12:09:49.289Z",
+    "lastError": "cooldown-local-40.4m"
   },
   {
     "slug": "2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg",
@@ -1776,7 +1777,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-27T03:21:16.973Z",
-    "updatedAt": "2026-12-27T03:21:16.973Z"
+    "updatedAt": "2026-12-27T12:09:49.197Z",
+    "lastError": "cooldown-local-40.4m"
   },
   {
     "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
@@ -1810,7 +1812,7 @@
   },
   {
     "slug": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
-    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd/",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd/",
     "sourceUrl": "https://eluniverso.com/estados-unidos/estilo-de-vida/limpiar-casas-cuanto-se-paga-en-eeuu-espana-y-ecuador-nota/",
     "mode": "video",
     "title": "Salario básico de 500 dólares para empleadas domésticas en Ecuador regirá desde enero de 2027",
@@ -1830,13 +1832,14 @@
     "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd.mp4",
     "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-fb.jpg",
     "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
-    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
+    "storyImageUrl": "https://cholofino.com/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
     "id": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-27T11:28:12.289Z",
-    "updatedAt": "2026-12-27T11:29:17.411Z",
+    "updatedAt": "2026-12-27T12:09:48.940Z",
     "dispatchedAt": "2026-12-27T11:29:23.962Z",
-    "commentId": "external-webhook-no-post-id"
+    "commentId": "external-webhook-no-post-id",
+    "storyId": "2179377719604341"
   }
 ]
