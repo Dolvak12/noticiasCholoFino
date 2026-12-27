@@ -5808,5 +5808,32 @@
     "publishedAt": "2026-12-27T11:00:01.000Z",
     "firstPublishedAt": "2026-12-27T11:28:12.277Z",
     "summary": "El pago por limpiar casas varía entre los 500 dólares mensuales en Ecuador, los 1.286 euros en España y una mediana de 2.870 dólares en Estados Unidos."
+  },
+  {
+    "urlHash": "5d8f9b1462e85203",
+    "sourceUrl": "https://www.youtube.com/watch?v=So92HDkycmI",
+    "slug": "2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e",
+    "normalizedTitle": "Análisis en Cuenca examina los principales retos y escenarios previstos para el año 2026",
+    "publishedAt": "2026-12-27T12:12:41+00:00",
+    "firstPublishedAt": "2026-12-27T12:50:10.813Z",
+    "summary": "Especialistas debaten en Cuenca sobre los desafíos políticos, económicos y penales proyectados para el año 2026."
+  },
+  {
+    "urlHash": "3dc2e05d6f0adf66",
+    "sourceUrl": "https://www.economicoproductivo.gob.ec/el-gobierno-de-noboa-recibira-usd-200-millones-de-la-caf-para-enfrentar-emergencias-como-el-fenomeno-de-el-nino/",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "EL GOBIERNO DE NOBOA RECIBIRÁ USD 200 MILLONES DE LA CAF PARA ENFRENTAR EMERGENCIAS COMO EL FENÓMENO DE EL NIÑO",
+    "publishedAt": "2026-12-27T12:40:46.000Z",
+    "firstPublishedAt": "2026-12-27T12:50:22.882Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "39b81ea0178b9979",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/ecuador-recibira-185-millones-dolares-enfrentar-efectos-nino/",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "Ecuador recibirá 185 millones de dólares para enfrentar los efectos de El Niño",
+    "publishedAt": "2026-12-27T12:22:45.000Z",
+    "firstPublishedAt": "2026-12-27T12:50:24.183Z",
+    "isUpdate": true
   }
 ]

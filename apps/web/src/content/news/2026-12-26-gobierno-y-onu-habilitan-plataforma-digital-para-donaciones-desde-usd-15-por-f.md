@@ -7,6 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Solidaridad
 publishedAt: 2026-12-27T01:22:30.000Z
+updatedAt: 2026-12-27T12:50:22.861Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/comunidad/ecuador/portal-web-recepta-donaciones-de-alimentos-desde-15-para-familias-damnificadas-por-el-fenomeno-de-el-nino-nota/
@@ -63,3 +64,7 @@ Asimismo, el portal ofrece alternativas de USD 130 y USD 260 para transferencias
 El Programa Mundial de Alimentos precisó que las transacciones se realizan mediante tarjetas de crédito o débito desde cualquier parte del mundo. Cada aportante recibe un correo electrónico de confirmación con el detalle de su contribución.
 
 La organización internacional aclaró que los aportes son de carácter único y no se renuevan de forma mensual. En caso de registrarse inconvenientes con el procesamiento de los pagos, la entidad habilitó la dirección de correo electrónico ecuador.donantes@wfp.org para soporte técnico.
+
+## Actualización · 07:50
+
+El Gobierno Nacional suscribió una línea de crédito contingente por hasta USD 200 millones con el Banco de Desarrollo de América Latina y el Caribe (CAF) para la atención y mitigación de emergencias por desastres naturales. (Fuente: [Ministerio de Economía y Finanzas](https://www.economicoproductivo.gob.ec/el-gobierno-de-noboa-recibira-usd-200-millones-de-la-caf-para-enfrentar-emergencias-como-el-fenomeno-de-el-nino/))
