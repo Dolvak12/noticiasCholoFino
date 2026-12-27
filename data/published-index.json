@@ -5736,5 +5736,41 @@
     "publishedAt": "2026-12-26T20:07:49.000Z",
     "firstPublishedAt": "2026-12-26T23:46:36.013Z",
     "summary": "Un presunto delincuente ingresó a una vivienda en la calle Gustavo Adolfo Bécquer y sustrajo una motocicleta MTI RE 300."
+  },
+  {
+    "urlHash": "81fcb3c83f4a9635",
+    "sourceUrl": "https://www.facebook.com/QueNotasEce/posts/cuenca-choque-m%C3%BAltiple-en-naranca-y-cuatro-veh%C3%ADculos-colisionaron-en-el-sector-d/122304612926076041",
+    "slug": "2026-12-26-un-choque-multiple-entre-cuatro-vehiculos-deja-una-persona-herida-en-narancay",
+    "normalizedTitle": "Un choque múltiple entre cuatro vehículos deja una persona herida en Narancay",
+    "publishedAt": "2026-12-26T17:53:55.000Z",
+    "firstPublishedAt": "2026-12-27T02:22:46.300Z",
+    "summary": "Un siniestro de tránsito por alcance en la Panamericana Sur involucró a un camión tanquero, un SUV rojo, un taxi y una camioneta de transporte mixto."
+  },
+  {
+    "urlHash": "383d629c6b2687de",
+    "sourceUrl": "https://unsion.tv/noticias/concejal-jimmy-flores-niega-favoritismos-en-permisos-de-construccion-en-cuenca/",
+    "slug": "2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue",
+    "normalizedTitle": "Concejal Jimmy Flores descarta favoritismos en permisos de construcción en Cuenca",
+    "publishedAt": "2026-12-27T01:56:12.000Z",
+    "firstPublishedAt": "2026-12-27T02:27:34.172Z",
+    "summary": "El concejal Jimmy Flores rechazó denuncias sobre presuntas irregularidades en permisos inmobiliarios y aseguró que informes técnicos respaldan los plazos legales."
+  },
+  {
+    "urlHash": "185382a480e3c3a9",
+    "sourceUrl": "https://unsion.tv/noticias/mas-de-20-barrios-participaran-en-el-concurso-de-anos-viejos-en-cuenca/",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "Más de 20 barrios participarán en el concurso de Años Viejos en Cuenca",
+    "publishedAt": "2026-12-27T01:56:09.000Z",
+    "firstPublishedAt": "2026-12-27T02:27:36.373Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "6e33c69ed47e783b",
+    "sourceUrl": "https://unsion.tv/noticias/cuenca-vive-el-tradicional-pase-del-nino-viajero-entre-fe-cultura-y-tradicion/",
+    "slug": "2026-12-24-el-pase-del-nino-viajero-convoca-a-miles-de-fieles-este-24-de-diciembre-en-cue",
+    "normalizedTitle": "Cuenca vive el tradicional Pase del Niño Viajero entre fe, cultura y tradición",
+    "publishedAt": "2026-12-27T01:56:08.000Z",
+    "firstPublishedAt": "2026-12-27T02:27:38.607Z",
+    "isUpdate": true
   }
 ]
