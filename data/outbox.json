@@ -1844,9 +1844,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20-story.jpg",
     "id": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-27T22:21:06.978Z",
-    "updatedAt": "2026-12-27T22:21:06.978Z"
+    "updatedAt": "2026-12-27T22:35:11.335Z",
+    "dispatchedAt": "2026-12-27T22:35:35.763Z",
+    "postId": "1883272409579612",
+    "videoUrl": "https://www.facebook.com/reel/1883272409579612/",
+    "commentId": "1883272409579612_40916428104671414"
   }
 ]

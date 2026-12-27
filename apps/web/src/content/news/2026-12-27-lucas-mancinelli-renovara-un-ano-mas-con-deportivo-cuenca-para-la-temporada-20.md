@@ -32,7 +32,10 @@ factBox:
     value: Principio de acuerdo
 citizenImpact: La hinchada del Expreso Austral deberá esperar el comunicado oficial en las redes del club para confirmar la fecha de la presentación formal del capitán.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/1883272409579612/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20.mp4
+videoPublished: true
+fbPostId: "1883272409579612"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20.mp3
 tags:
   - deportivo cuenca
