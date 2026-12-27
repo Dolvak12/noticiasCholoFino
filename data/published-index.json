@@ -5835,5 +5835,23 @@
     "publishedAt": "2026-12-27T12:22:45.000Z",
     "firstPublishedAt": "2026-12-27T12:50:24.183Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "4ace1577dbc61181",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/27/las-lluvias-golpean-a-192-cantones-ninguna-provincia-queda-al-margen/",
+    "slug": "2026-12-27-lluvias-golpean-192-cantones-en-ecuador-y-dejan-108-fallecidos",
+    "normalizedTitle": "Lluvias golpean 192 cantones en Ecuador y dejan 108 fallecidos",
+    "publishedAt": "2026-12-27T15:01:48.000Z",
+    "firstPublishedAt": "2026-12-27T15:19:14.312Z",
+    "summary": "Las precipitaciones acumuladas desde el 29 de agosto de 2026 afectan a 373.815 personas en las 24 provincias del país, según el reporte preliminar oficial."
+  },
+  {
+    "urlHash": "b8f70d000b7a4ef8",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/27/los-barrios-de-cuenca-van-por-usd-8000-con-sus-anos-viejos/",
+    "slug": "2026-12-24-cuenca-amistad-club-registra-20-barrios-para-el-concurso-de-anos-viejos",
+    "normalizedTitle": "Los barrios de Cuenca van por USD 8.000 con sus años viejos",
+    "publishedAt": "2026-12-27T14:40:47.000Z",
+    "firstPublishedAt": "2026-12-27T15:19:20.858Z",
+    "isUpdate": true
   }
 ]

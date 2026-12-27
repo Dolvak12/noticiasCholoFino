@@ -7,7 +7,7 @@ category: cultura
 zone: Cuenca
 badge: Cultura
 publishedAt: 2026-12-24T20:22:44+00:00
-updatedAt: 2026-12-24T20:49:41.539Z
+updatedAt: 2026-12-27T15:19:20.849Z
 author: Redacción Cholofino
 sourceName: Diario El Mercurio Cuenca (YouTube)
 sourceUrl: https://www.youtube.com/watch?v=ITV1F8zYyKA&t=0s
@@ -67,3 +67,7 @@ Se recomienda a los ciudadanos que planeen visitar los barrios participantes que
 ## Actualización · 15:49
 
 Los criterios de calificación incluirán el uso de materiales no contaminantes y la correcta ocupación de la vía pública. Asimismo, la organización ha hecho un llamado a evitar el uso de pirotecnia durante la exhibición de los monigotes. (Fuente: [Diario El Mercurio Cuenca (YouTube)](https://www.youtube.com/watch?v=ITV1F8zYyKA&t=141s))
+
+## Actualización · 10:19
+
+El concurso repartirá USD 8.000 entre cinco ganadores y las inscripciones se extenderán hasta el 28 de diciembre. (Fuente: [Metro Ecuador](https://www.metroecuador.com.ec/noticias/2026/12/27/los-barrios-de-cuenca-van-por-usd-8000-con-sus-anos-viejos/))
