@@ -1826,9 +1826,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-robo-de-motocicleta-en-domicilio-al-sur-de-cuenca-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-robo-de-motocicleta-en-domicilio-al-sur-de-cuenca-story.jpg",
     "id": "2026-12-26-robo-de-motocicleta-en-domicilio-al-sur-de-cuenca",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-26T23:46:36.112Z",
-    "updatedAt": "2026-12-26T23:46:36.112Z"
+    "updatedAt": "2026-12-27T00:01:08.865Z",
+    "dispatchedAt": "2026-12-27T00:01:33.362Z",
+    "postId": "1885538235931906",
+    "videoUrl": "https://www.facebook.com/reel/1885538235931906/",
+    "commentId": "1885538235931906_1093665700436620"
   }
 ]

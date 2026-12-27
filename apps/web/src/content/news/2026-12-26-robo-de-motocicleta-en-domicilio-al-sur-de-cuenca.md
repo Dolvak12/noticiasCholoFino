@@ -35,7 +35,10 @@ mapLat: -2.8974072
 mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-robo-de-motocicleta-en-domicilio-al-sur-de-cuenca-map.webp
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: CrónicaCuenca"
+facebookVideoUrl: https://www.facebook.com/reel/1885538235931906/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-robo-de-motocicleta-en-domicilio-al-sur-de-cuenca.mp4
+videoPublished: true
+fbPostId: "1885538235931906"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-robo-de-motocicleta-en-domicilio-al-sur-de-cuenca.mp3
 tags:
   - cuenca
