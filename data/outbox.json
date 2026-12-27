@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a/",
-    "mode": "photo",
-    "title": "Municipio de Cuenca destina 60.000 dólares para crear reservas de emergencia ante el fenómeno de El Niño",
-    "caption": "🌧️ 60.000 dólares destina el Municipio de Cuenca para crear reservas de emergencia ante el fenómeno de El Niño. 🚧 Los suministros priorizarán a comunidades aisladas como Chaucha y la línea cero durante las lluvias previstas para 2027. 📦 ¿Cómo se prepara tu sector para la temporada invernal?",
-    "tags": [
-      "cuenca",
-      "nino-viajero",
-      "clima",
-      "gestion de riesgos"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a-story.jpg",
-    "id": "2026-12-22-municipio-de-cuenca-destina-60-000-dolares-para-crear-reservas-de-emergencia-a",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-22T15:48:33.899Z",
-    "updatedAt": "2026-12-23T00:07:44.689Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-vias-de-azuay-operan-con-paso-parcial-tras-derrumbes-preliminares-por-lluvias/",
     "mode": "photo",
@@ -1842,5 +1815,34 @@
     "postId": "1540779625777323_122117289045564475",
     "commentId": "122117289045564475_1740866220820131",
     "storyId": "2061269211180785"
+  },
+  {
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre/",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/inamhi-pronostica-lluvias-fuertes-el-oro-loja-canar-27-diciembre/",
+    "mode": "video",
+    "title": "Inamhi advierte lluvias fuertes en Cañar, El Oro y Loja este 27 de diciembre",
+    "caption": "🌧️ Lluvias fuertes en Cañar, El Oro y Loja este domingo 27 de diciembre. El Inamhi advierte precipitaciones intensas que pueden prolongarse. 🚧 En Azuay y Pichincha, la lluvia será constante. ¿Viajas por la Sierra sur hoy? Revisa el estado de la vía antes de salir. #Cuenca #Clima #Inamhi",
+    "tags": [
+      "cuenca",
+      "cañar",
+      "clima",
+      "ecuador"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cañar",
+    "sourceName": "Diario El Comercio / Teleamazonas",
+    "priorityScore": 9,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre-story.jpg",
+    "id": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T17:46:11.166Z",
+    "updatedAt": "2026-12-27T17:46:11.166Z"
   }
 ]

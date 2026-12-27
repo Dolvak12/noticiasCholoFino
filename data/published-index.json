@@ -5853,5 +5853,43 @@
     "publishedAt": "2026-12-27T14:40:47.000Z",
     "firstPublishedAt": "2026-12-27T15:19:20.858Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "982ab5e21ee4c3ff",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/27/ecuador-accedera-a-credito-de-hasta-usd-200-millones-para-enfrentar-el-nino-cuando-llegara-el-dinero/",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "Ecuador accederá a crédito de hasta USD 200 millones para enfrentar El Niño: ¿cuándo llegará el dinero?",
+    "publishedAt": "2026-12-27T16:12:53.000Z",
+    "firstPublishedAt": "2026-12-27T17:35:27.475Z",
+    "summary": "Ecuador suscribió un crédito de hasta USD 200 millones con la CAF para enfrentar emergencias por El Niño. Se prevén USD 50 millones antes de finalizar 2026",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "724df74cb81f0e6f",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/el-nino-en-ecuador-108-personas-fallecidas-y-dos-extraviadas-se-registran-tras-los-eventos-adversos-causados-por-las-lluvias-nota/",
+    "slug": "2026-12-27-lluvias-golpean-192-cantones-en-ecuador-y-dejan-108-fallecidos",
+    "normalizedTitle": "El Niño en Ecuador: 108 personas fallecidas y dos extraviadas se registran por los eventos adversos causados por las lluvias",
+    "publishedAt": "2026-12-27T13:48:35.000Z",
+    "firstPublishedAt": "2026-12-27T17:35:58.981Z",
+    "summary": "En el último informe de la Secretaría Nacional de Gestión de Riesgos se reportan 187.452 afectados y 186.363 damnificados en el país.",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "b82fc1e6fb5bd6b2",
+    "sourceUrl": "https://eluniverso.com/politica/ejecutivo/vicepresidencia-de-la-republica-ecuador-fenomeno-de-el-nino-nota/",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "Gobierno moviliza donaciones para familias damnificadas por el fenómeno de El Niño en la Costa",
+    "publishedAt": "2026-12-27T16:18:42.000Z",
+    "firstPublishedAt": "2026-12-27T17:36:47.285Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "dd52547757d63f52",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/inamhi-pronostica-lluvias-fuertes-el-oro-loja-canar-27-diciembre/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Inamhi advierte lluvias fuertes en Cañar, El Oro y Loja este 27 de diciembre",
+    "publishedAt": "2026-12-27T15:51:19.000Z",
+    "firstPublishedAt": "2026-12-27T17:46:10.983Z",
+    "summary": "El Instituto Nacional de Meteorología e Hidrología pronostica precipitaciones intensas en el sur del país y constantes en Azuay durante la jornada dominical."
   }
 ]
