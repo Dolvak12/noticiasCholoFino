@@ -1714,11 +1714,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue-story.jpg",
     "id": "2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-27T02:27:34.990Z",
-    "updatedAt": "2026-12-27T12:09:49.289Z",
-    "lastError": "cooldown-local-40.4m"
+    "updatedAt": "2026-12-27T14:07:06.572Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg",
@@ -1743,11 +1743,11 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg-story.jpg",
     "id": "2026-12-26-socavon-en-el-kilometro-30-de-la-via-granda-centeno-en-molleturo-pone-en-riesg",
-    "status": "pending",
+    "status": "failed",
     "attempts": 0,
     "createdAt": "2026-12-27T03:21:16.973Z",
-    "updatedAt": "2026-12-27T12:09:49.197Z",
-    "lastError": "cooldown-local-40.4m"
+    "updatedAt": "2026-12-27T14:07:06.518Z",
+    "lastError": "expired-stale-prev-day"
   },
   {
     "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
