@@ -7,6 +7,7 @@ category: actualidad
 zone: Cañar
 badge: Clima
 publishedAt: 2026-12-27T15:51:19.000Z
+updatedAt: 2026-12-27T20:04:33.080Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio / Teleamazonas
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/inamhi-pronostica-lluvias-fuertes-el-oro-loja-canar-27-diciembre/
@@ -72,3 +73,7 @@ En El Oro, la atención se centra en los cantones costeros y serranos listados p
 A diferencia de las lluvias fuertes del sur, en Azuay y Pichincha el fenómeno será constante pero de intensidad variable. Para el ciudadano de Cuenca, esto implica que el paraguas será necesario toda la jornada, aunque el riesgo de inundaciones repentinas sea menor que en Cañar.
 
 El Inamhi precisó que estas condiciones se mantendrán durante la jornada dominical, sin que se reporten tormentas eléctricas severas en el reporte preliminar para estas provincias específicas.
+
+## Actualización · 15:04
+
+Las precipitaciones más intensas se prevén en localidades de Zamora Chinchipe y se extienden entre la noche de este domingo y la madrugada del lunes 28 de diciembre, abarcando ciudades de 18 provincias. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-moderadas-se-esperan-en-ciudades-de-18-provincias-entre-la-noche-de-este-domingo-y-la-madrugada-del-lunes-28-de-diciembre-nota/))

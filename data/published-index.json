@@ -5891,5 +5891,41 @@
     "publishedAt": "2026-12-27T15:51:19.000Z",
     "firstPublishedAt": "2026-12-27T17:46:10.983Z",
     "summary": "El Instituto Nacional de Meteorología e Hidrología pronostica precipitaciones intensas en el sur del país y constantes en Azuay durante la jornada dominical."
+  },
+  {
+    "urlHash": "c8e5e32c4a86d161",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-moderadas-se-esperan-en-ciudades-de-18-provincias-entre-la-noche-de-este-domingo-y-la-madrugada-del-lunes-28-de-diciembre-nota/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Lluvias fuertes y moderadas se esperan en ciudades de 18 provincias entre la noche de este domingo y la madrugada del lunes, 28 de diciembre",
+    "publishedAt": "2026-12-27T19:39:37.000Z",
+    "firstPublishedAt": "2026-12-27T20:04:33.428Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "94d242d3e27d9308",
+    "sourceUrl": "https://www.msn.com/es-xl/noticias/otras/ecuador-acceder%C3%A1-a-cr%C3%A9dito-de-hasta-usd-200-millones-para-enfrentar-el-ni%C3%B1o-cu%C3%A1ndo-llegar%C3%A1-el-dinero/ar-AA2kqen3",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "Ecuador accederá a crédito de hasta USD 200 millones para enfrentar El Niño: ¿cuándo llegará el dinero?",
+    "publishedAt": "2026-12-27T08:12:53.000Z",
+    "firstPublishedAt": "2026-12-27T20:05:14.903Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "67ca7ce5d94772ae",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/ecuador-recibira-sus-primeros-50-millones-de-caf-por-el-nino-como-se-repartira-el-resto-de-la-ayuda-27122026/",
+    "slug": "2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni",
+    "normalizedTitle": "Ecuador recibirá sus primeros $ 50 millones de CAF antes de fin de año por El Niño",
+    "publishedAt": "2026-12-27T06:00:00.000Z",
+    "firstPublishedAt": "2026-12-27T20:09:38.490Z",
+    "summary": "El Gobierno nacional anunció la llegada de los primeros recursos de un crédito contingente para mitigar los estragos del fenómeno de El Niño."
+  },
+  {
+    "urlHash": "8492d521fbf17cc7",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/27/miguel-atre-artista-cuencano-cabezones-caricaturas/",
+    "slug": "2026-12-27-el-artista-cuencano-miguel-atre-impulsa-la-tradicion-de-los-anos-viejos-con-ca",
+    "normalizedTitle": "El artista cuencano Miguel Atre impulsa la tradición de los Años Viejos con cabezones y títeres artesanales",
+    "publishedAt": "2026-12-27T10:00:00.000Z",
+    "firstPublishedAt": "2026-12-27T20:18:17.183Z",
+    "summary": "El creador local detalla su trayectoria en la elaboración de muñecos gigantes y caricaturas hechas a mano para preservar las costumbres festivas de Cuenca."
   }
 ]
