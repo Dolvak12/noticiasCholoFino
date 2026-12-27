@@ -39,7 +39,10 @@ additionalSources:
   - name: 360cuencaec (Radar Social)
     url: https://www.facebook.com/360cuencaec/posts/choque-m%C3%BAltiple-en-la-panamericana-sur-sector-narancay-cuatro-veh%C3%ADculos-involucr/1229102509458415
 imageCredit: Archivo propio · Cholofino Cuenca · Cholofino Noticias
+facebookVideoUrl: https://www.facebook.com/reel/1175128525438150/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-26-un-choque-multiple-entre-cuatro-vehiculos-deja-una-persona-herida-en-narancay.mp4
+videoPublished: true
+fbPostId: "1175128525438150"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-un-choque-multiple-entre-cuatro-vehiculos-deja-una-persona-herida-en-narancay.mp3
 tags:
   - cuenca

@@ -1806,10 +1806,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-26-un-choque-multiple-entre-cuatro-vehiculos-deja-una-persona-herida-en-narancay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-un-choque-multiple-entre-cuatro-vehiculos-deja-una-persona-herida-en-narancay-story.jpg",
     "id": "2026-12-26-un-choque-multiple-entre-cuatro-vehiculos-deja-una-persona-herida-en-narancay",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-27T02:22:46.393Z",
-    "updatedAt": "2026-12-27T02:22:46.393Z"
+    "updatedAt": "2026-12-27T02:43:07.297Z",
+    "dispatchedAt": "2026-12-27T02:43:32.834Z",
+    "postId": "1175128525438150",
+    "videoUrl": "https://www.facebook.com/reel/1175128525438150/",
+    "commentId": "1175128525438150_1526653779403218"
   },
   {
     "slug": "2026-12-26-concejal-jimmy-flores-descarta-favoritismos-en-permisos-de-construccion-en-cue",
