@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027/",
-    "mode": "photo",
-    "title": "Santa Isabel tendrá consulta popular para prohibir la minería metálica en 2027",
-    "caption": "🚨 Santa Isabel tendrá consulta popular para prohibir la minería metálica. La Corte Constitucional aprobó el proceso que incluye 12 preguntas sobre la protección de las tres cuencas hídricas del cantón. 🚧 La alcaldesa Anabel Lalabay espera que el CNE convoque a las urnas en marzo de 2027. ¿Considera que esta medida es suficiente para proteger el agua en su cantón?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "minería",
-      "santa isabel"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "sourceName": "La Voz del Tomebamba (YouTube) / El Mercurio",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "breakingOverflowEligible": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027-story.jpg",
-    "id": "2026-12-22-santa-isabel-tendra-consulta-popular-para-prohibir-la-mineria-metalica-en-2027",
-    "status": "done",
-    "attempts": 6,
-    "createdAt": "2026-12-22T18:21:56.189Z",
-    "updatedAt": "2026-12-22T21:22:48.475Z",
-    "dispatchedAt": "2026-12-22T21:22:46.862Z",
-    "postId": "1540779625777323_122115702489564475",
-    "commentId": "122115702489564475_1875261753489540"
-  },
-  {
     "slug": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en/",
     "mode": "photo",
@@ -1848,5 +1818,35 @@
     "dispatchedAt": "2026-12-27T20:23:37.704Z",
     "postId": "1540779625777323_122117394141564475",
     "commentId": "122117394141564475_1512500521064139"
+  },
+  {
+    "slug": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20/",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/27/se-queda-el-capitan-lucas-mancinelli-renovara-por-un-ano-mas-con-d-cuenca/?utm_source=rss&utm_medium=rss&utm_campaign=se-queda-el-capitan-lucas-mancinelli-renovara-por-un-ano-mas-con-d-cuenca",
+    "mode": "video",
+    "title": "Lucas Mancinelli renovará un año más con Deportivo Cuenca para la temporada 2027",
+    "caption": "⚽ Lucas Mancinelli seguirá vistiendo la camiseta del Deportivo Cuenca tras alcanzar un principio de acuerdo para renovar su contrato por una temporada más.\n\nEl capitán argentino, que llegó al club en 2020, extendió su vínculo de cara a la campaña 2027.\n\nEl mediocampista ya superó los 100 partidos oficiales en la LigaPro con el Expreso Austral.\n\n¿Te parece un acierto la renovación del capitán morlaco?",
+    "tags": [
+      "deportivo cuenca",
+      "lucas mancinelli",
+      "futbol",
+      "cuenca",
+      "ecuador"
+    ],
+    "categoryLabel": "Deportes",
+    "zone": "Cuenca",
+    "sourceName": "StudioFútbol Ecuador",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20-story.jpg",
+    "id": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T22:21:06.978Z",
+    "updatedAt": "2026-12-27T22:21:06.978Z"
   }
 ]
