@@ -1841,9 +1841,12 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni-story.jpg",
     "id": "2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-27T20:09:38.581Z",
-    "updatedAt": "2026-12-27T20:09:38.581Z"
+    "updatedAt": "2026-12-27T20:23:39.297Z",
+    "dispatchedAt": "2026-12-27T20:23:37.704Z",
+    "postId": "1540779625777323_122117394141564475",
+    "commentId": "122117394141564475_1512500521064139"
   }
 ]

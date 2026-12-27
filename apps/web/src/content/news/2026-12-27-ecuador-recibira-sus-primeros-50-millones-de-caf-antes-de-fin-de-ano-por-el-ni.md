@@ -32,6 +32,8 @@ factBox:
     value: Recursos en proceso de asignación a través de la SNGR
 citizenImpact: Las personas ubicadas en zonas vulnerables o comunidades afectadas por el temporal deben mantenerse informadas a través de los canales oficiales de la Secretaría Nacional de Gestión de Riesgos sobre la llegada de asistencia humanitaria y la habilitación de vías.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117394141564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-ecuador-recibira-sus-primeros-50-millones-de-caf-antes-de-fin-de-ano-por-el-ni.mp3
 tags:
   - ecuador
