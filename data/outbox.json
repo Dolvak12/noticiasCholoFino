@@ -1,35 +1,5 @@
 [
   {
-    "slug": "2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca/",
-    "mode": "photo",
-    "title": "Unidad Educativa Ausubel gana el VIII Festival de Villancicos de Cuenca",
-    "caption": "🎵🎄 La Unidad Educativa Ausubel se quedó con el primer lugar del VIII Festival de Villancicos de Cuenca tras una reñida final que reunió a cerca de 700 estudiantes de 19 planteles de Azuay. El evento repartió incentivos económicos y destacó la interpretación del tradicional Villancico Morlaco. ¿Cuál es tu coro navideño favorito en la ciudad?",
-    "tags": [
-      "cuenca",
-      "azuay",
-      "villancicos",
-      "concurso",
-      "educacion"
-    ],
-    "categoryLabel": "Cultura",
-    "zone": "Cuenca",
-    "sourceName": "Diario El Mercurio · Cuenca",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca-story.jpg",
-    "id": "2026-12-22-unidad-educativa-ausubel-gana-el-viii-festival-de-villancicos-de-cuenca",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-22T14:27:16.019Z",
-    "updatedAt": "2026-12-22T15:22:41.474Z",
-    "dispatchedAt": "2026-12-22T15:22:39.537Z",
-    "postId": "1540779625777323_122115583023564475",
-    "commentId": "122115583023564475_1487460656890681"
-  },
-  {
     "slug": "2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-azuay-habilita-cinco-centros-de-acopio-para-apoyar-a-los-damnificados-de-san-v/",
     "mode": "photo",
@@ -1837,5 +1807,34 @@
     "dispatchedAt": "2026-12-27T03:38:38.363Z",
     "postId": "1540779625777323_122117157405564475",
     "commentId": "122117157405564475_2466587970541140"
+  },
+  {
+    "slug": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
+    "articleUrl": "https://cholofino-noticias.vercel.app/noticias/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd/",
+    "sourceUrl": "https://eluniverso.com/estados-unidos/estilo-de-vida/limpiar-casas-cuanto-se-paga-en-eeuu-espana-y-ecuador-nota/",
+    "mode": "video",
+    "title": "Salario básico de 500 dólares para empleadas domésticas en Ecuador regirá desde enero de 2027",
+    "caption": "💵 ¿Cuánto pagan por limpiar casas en Ecuador, EE. UU. y España? Desde el 1 de enero de 2027, una trabajadora del hogar en Ecuador percibirá un salario básico de 500 dólares al mes.\n\n🇺🇸 En Estados Unidos, la mediana por la misma labor llega a 17,07 dólares por hora, lo que equivale a unos 2.870 dólares mensuales.\n\n🇪🇸 En España, el salario mínimo interprofesional se fijará en 1.286 euros al mes para el próximo año.\n\n¿Cuánto consideras que debería costar esta labor?",
+    "tags": [
+      "ecuador",
+      "empleo",
+      "salarios",
+      "estados unidos",
+      "espana"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Universo",
+    "priorityScore": 14,
+    "isBreaking": true,
+    "videoPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/pipeline/out/videos/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd.mp4",
+    "fbCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-fb.jpg",
+    "storyCardPath": "/builds/antonioalvar500/noticias-cholo-fino/apps/web/public/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
+    "storyImageUrl": "https://cholofino-noticias.vercel.app/images/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd-story.jpg",
+    "id": "2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-27T11:28:12.289Z",
+    "updatedAt": "2026-12-27T11:28:12.289Z"
   }
 ]
