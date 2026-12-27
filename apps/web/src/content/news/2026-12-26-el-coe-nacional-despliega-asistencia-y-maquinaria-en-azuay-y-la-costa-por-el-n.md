@@ -36,6 +36,8 @@ mapLat: -2.7785
 mapLon: -79.3542
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-26-el-coe-nacional-despliega-asistencia-y-maquinaria-en-azuay-y-la-costa-por-el-n-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+fbPublished: true
+fbPostId: 1540779625777323_122117142099564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-26-el-coe-nacional-despliega-asistencia-y-maquinaria-en-azuay-y-la-costa-por-el-n.mp3
 tags:
   - azuay
