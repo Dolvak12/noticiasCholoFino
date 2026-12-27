@@ -32,6 +32,7 @@ factBox:
     value: 22,66 dólares por hora
 citizenImpact: Las familias y trabajadoras en Ecuador deben revisar que el pago mensual por jornada completa no sea inferior a 500 dólares desde enero de 2027, o su cálculo proporcional si la labor es por horas.
 imageCredit: "Cuenca y Azuay · Archivo fotográfico Cholofino · Fuente: Diario El Universo"
+videoPublished: true
 audioUrl: /audio/news/2026-12-27-salario-basico-de-500-dolares-para-empleadas-domesticas-en-ecuador-regira-desd.mp3
 tags:
   - ecuador
