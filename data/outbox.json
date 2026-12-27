@@ -1834,9 +1834,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e-story.jpg",
     "id": "2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-27T12:50:10.987Z",
-    "updatedAt": "2026-12-27T12:50:10.987Z"
+    "updatedAt": "2026-12-27T13:06:46.179Z",
+    "dispatchedAt": "2026-12-27T13:03:39.678Z",
+    "postId": "1540779625777323_122117289045564475",
+    "commentId": "122117289045564475_1740866220820131",
+    "storyId": "2061269211180785"
   }
 ]

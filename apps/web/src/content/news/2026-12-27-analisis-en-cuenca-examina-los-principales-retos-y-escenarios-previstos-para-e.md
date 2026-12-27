@@ -33,6 +33,8 @@ factBox:
 citizenImpact: La ciudadanía debe revisar las proyecciones económicas y normativas analizadas por los especialistas para planificar su economía doméstica y conocer los cambios previstos en el ámbito legal para el año 2026.
 youtubeVideoId: So92HDkycmI
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117289045564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-analisis-en-cuenca-examina-los-principales-retos-y-escenarios-previstos-para-e.mp3
 tags:
   - cuenca
