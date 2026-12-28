@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en/",
-    "mode": "photo",
-    "title": "Reformas al COIP endurecen sanciones por conducir bajo efectos del alcohol en Ecuador",
-    "caption": "🚨 ¡Atención conductores! La Asamblea Nacional endureció las penas por conducir bajo efectos del alcohol. 🚔 Las nuevas reformas al COIP eliminan las conciliaciones en siniestros y establecen multas de hasta 3 salarios básicos. 🚧 Además, el transporte público y escolar enfrenta retención de vehículos por 24 horas. ¿Consideras que estas medidas reducirán los accidentes en las vías de Azuay? ⚖️",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "coip",
-      "transito"
-    ],
-    "categoryLabel": "Política",
-    "zone": "Ecuador",
-    "sourceName": "W Radio Cuenca (YouTube)",
-    "priorityScore": 18,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en-story.jpg",
-    "id": "2026-12-22-reformas-al-coip-endurecen-sanciones-por-conducir-bajo-efectos-del-alcohol-en",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-22T18:25:00.218Z",
-    "updatedAt": "2026-12-23T02:47:19.692Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad/",
     "mode": "photo",
@@ -1853,5 +1826,33 @@
     "videoUrl": "https://www.facebook.com/reel/1883272409579612/",
     "commentId": "1883272409579612_40916428104671414",
     "storyId": "1145032251683408"
+  },
+  {
+    "slug": "2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc/",
+    "sourceUrl": "https://www.primicias.ec/internacional/panama-ayuda-ecuador-peru-paraguay-emergencias-fenomeno-nino-140368/",
+    "mode": "photo",
+    "title": "Panamá gestionará ayuda humanitaria para Ecuador, Perú y Paraguay ante emergencias por El Niño",
+    "caption": "🚨 Panamá gestionará ayuda humanitaria para Ecuador, Perú y Paraguay ante las graves emergencias provocadas por el fenómeno de El Niño. 🌧️ El presidente panameño instruyó la coordinación de asistencia este domingo. 📊 En Ecuador se registran 108 fallecidos preliminares y más de 373.000 afectados por las precipitaciones a nivel nacional. ¿Cómo evalúas la respuesta regional ante esta emergencia?",
+    "tags": [
+      "ecuador",
+      "peru",
+      "paraguay",
+      "panama",
+      "clima"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "Primicias / El Nuevo Diario / SWI swissinfo.ch / Ecuavisa",
+    "priorityScore": 7,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc-story.jpg",
+    "id": "2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T00:24:17.606Z",
+    "updatedAt": "2026-12-28T00:24:17.606Z"
   }
 ]

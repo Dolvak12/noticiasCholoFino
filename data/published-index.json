@@ -5945,5 +5945,32 @@
     "publishedAt": "2026-12-27T20:10:15.000Z",
     "firstPublishedAt": "2026-12-27T22:21:06.627Z",
     "summary": "El capitán y volante argentino alcanzó un principio de acuerdo con la dirigencia para extender su contrato un año más con el Expreso Austral."
+  },
+  {
+    "urlHash": "806ce05223f1f125",
+    "sourceUrl": "https://www.primicias.ec/internacional/panama-ayuda-ecuador-peru-paraguay-emergencias-fenomeno-nino-140368/",
+    "slug": "2026-12-27-panama-gestionara-ayuda-humanitaria-para-ecuador-peru-y-paraguay-ante-emergenc",
+    "normalizedTitle": "Panamá gestionará ayuda humanitaria para Ecuador, Perú y Paraguay ante emergencias por El Niño",
+    "publishedAt": "2026-12-27T15:24:00.000Z",
+    "firstPublishedAt": "2026-12-28T00:24:17.415Z",
+    "summary": "El Gobierno de Panamá anunció este domingo la coordinación de asistencia internacional preliminar para los tres países afectados por lluvias e inundaciones."
+  },
+  {
+    "urlHash": "2b0b72a0cb790831",
+    "sourceUrl": "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-anio-nuevo-inamhi-ecuador-137000/",
+    "slug": "2026-12-27-inamhi-advierte-lluvias-fuertes-en-canar-el-oro-y-loja-este-27-de-diciembre",
+    "normalizedTitle": "Inamhi alerta lluvias y tormentas en Ecuador del 28 de diciembre al 1 de enero de 2027",
+    "publishedAt": "2026-12-27T10:18:00.000Z",
+    "firstPublishedAt": "2026-12-28T00:29:52.004Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "971fc9eb8b6b59ec",
+    "sourceUrl": "https://elmercurio.com.ec/deportes/2026/12/27/guerrero-una-familia-de-lucha/",
+    "slug": "2026-12-27-esteban-guerrero-gana-combate-en-cuenca-y-apunta-a-la-seleccion-de-ecuador",
+    "normalizedTitle": "Esteban Guerrero gana combate en Cuenca y apunta a la selección de Ecuador",
+    "publishedAt": "2026-12-27T08:59:00.000Z",
+    "firstPublishedAt": "2026-12-28T00:33:01.608Z",
+    "summary": "El deportista azuayo de 16 años venció en el Campeonato Interclubes bajo la guía de su padre y entrenador, René Guerrero."
   }
 ]

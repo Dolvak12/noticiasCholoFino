@@ -7,7 +7,7 @@ category: actualidad
 zone: Cañar
 badge: Clima
 publishedAt: 2026-12-27T15:51:19.000Z
-updatedAt: 2026-12-27T20:04:33.080Z
+updatedAt: 2026-12-28T00:29:51.307Z
 author: Redacción Cholofino
 sourceName: Diario El Comercio / Teleamazonas
 sourceUrl: https://www.elcomercio.com/actualidad/ecuador/inamhi-pronostica-lluvias-fuertes-el-oro-loja-canar-27-diciembre/
@@ -77,3 +77,7 @@ El Inamhi precisó que estas condiciones se mantendrán durante la jornada domin
 ## Actualización · 15:04
 
 Las precipitaciones más intensas se prevén en localidades de Zamora Chinchipe y se extienden entre la noche de este domingo y la madrugada del lunes 28 de diciembre, abarcando ciudades de 18 provincias. (Fuente: [Diario El Universo](https://eluniverso.com/comunidad/ecuador/lluvias-fuertes-y-moderadas-se-esperan-en-ciudades-de-18-provincias-entre-la-noche-de-este-domingo-y-la-madrugada-del-lunes-28-de-diciembre-nota/))
+
+## Actualización · 19:29
+
+El Inamhi emitió la Advertencia Meteorológica N.º 95, que extiende el pronóstico de lluvias moderadas a fuertes con tormentas ocasionales hasta el 1 de enero de 2027. (Fuente: [Teleamazonas](https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-anio-nuevo-inamhi-ecuador-137000/))
