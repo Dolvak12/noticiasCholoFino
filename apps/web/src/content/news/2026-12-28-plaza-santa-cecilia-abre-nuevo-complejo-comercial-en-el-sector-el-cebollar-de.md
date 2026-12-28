@@ -35,6 +35,8 @@ additionalSources:
   - name: Unsión TV Cuenca (YouTube)
     url: https://www.youtube.com/watch?v=SGEiIOMnbu8&t=0s
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117717079564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-plaza-santa-cecilia-abre-nuevo-complejo-comercial-en-el-sector-el-cebollar-de.mp3
 tags:
   - cuenca
