@@ -5972,5 +5972,23 @@
     "publishedAt": "2026-12-27T08:59:00.000Z",
     "firstPublishedAt": "2026-12-28T00:33:01.608Z",
     "summary": "El deportista azuayo de 16 años venció en el Campeonato Interclubes bajo la guía de su padre y entrenador, René Guerrero."
+  },
+  {
+    "urlHash": "3fc536b28b4f497b",
+    "sourceUrl": "https://www.youtube.com/watch?v=6PGSCEfzpus&t=0s",
+    "slug": "2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre",
+    "normalizedTitle": "Vecinos denuncian ruido de discoteca hasta las 03:30 en la avenida Roberto Crespo",
+    "publishedAt": "2026-12-28T00:19:41+00:00",
+    "firstPublishedAt": "2026-12-28T01:14:42.018Z",
+    "summary": "Moradores de la avenida Roberto Crespo y Alfonso Cordero reportan música a alto volumen y vibraciones nocturnas hasta la madrugada, afectando su descanso incluso entre semana."
+  },
+  {
+    "urlHash": "d44f512e8f9ec5d2",
+    "sourceUrl": "https://confirmado.net/caf-185-millones-ecuador-emergencia-el-nino/",
+    "slug": "2026-12-26-gobierno-y-onu-habilitan-plataforma-digital-para-donaciones-desde-usd-15-por-f",
+    "normalizedTitle": "CAF anuncia USD 185 millones para Ecuador ante un fenómeno de El Niño que deja 108 muertos",
+    "publishedAt": "2026-12-27T06:50:00.000Z",
+    "firstPublishedAt": "2026-12-28T01:19:58.847Z",
+    "isUpdate": true
   }
 ]

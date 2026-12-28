@@ -7,7 +7,7 @@ category: actualidad
 zone: Ecuador
 badge: Solidaridad
 publishedAt: 2026-12-27T01:22:30.000Z
-updatedAt: 2026-12-27T12:50:22.861Z
+updatedAt: 2026-12-28T01:19:58.709Z
 author: Redacción Cholofino
 sourceName: Diario El Universo
 sourceUrl: https://eluniverso.com/comunidad/ecuador/portal-web-recepta-donaciones-de-alimentos-desde-15-para-familias-damnificadas-por-el-fenomeno-de-el-nino-nota/
@@ -68,3 +68,7 @@ La organización internacional aclaró que los aportes son de carácter único y
 ## Actualización · 07:50
 
 El Gobierno Nacional suscribió una línea de crédito contingente por hasta USD 200 millones con el Banco de Desarrollo de América Latina y el Caribe (CAF) para la atención y mitigación de emergencias por desastres naturales. (Fuente: [Ministerio de Economía y Finanzas](https://www.economicoproductivo.gob.ec/el-gobierno-de-noboa-recibira-usd-200-millones-de-la-caf-para-enfrentar-emergencias-como-el-fenomeno-de-el-nino/))
+
+## Actualización · 20:19
+
+El Banco de Desarrollo de América Latina y el Caribe (CAF) anunció un financiamiento de USD 185 millones y USD 300.000 en ayuda humanitaria para Ecuador, en el contexto del fenómeno climático que ha dejado 108 fallecidos. (Fuente: [Confirmado.net](https://confirmado.net/caf-185-millones-ecuador-emergencia-el-nino/))

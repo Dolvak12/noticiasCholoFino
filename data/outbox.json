@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad/",
-    "mode": "photo",
-    "title": "EMOV EP en Cuenca: horarios de atención para trámites y SERT en Navidad",
-    "caption": "🚧 La EMOV EP ajusta sus horarios por Navidad en Cuenca. El 25 de diciembre no habrá atención en ningún servicio. 🚔 El jueves 24, los centros de revisión y el SERT atenderán hasta las 17:00 y 16:00 respectivamente. 🗓️ El sábado 26, la matriculación funcionará de 08:00 a 12:00, pero sin revisión técnica. ¿Tiene algún trámite pendiente para esta semana?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "transito",
-      "navidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Metro Ecuador",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad-story.jpg",
-    "id": "2026-12-22-emov-ep-en-cuenca-horarios-de-atencion-para-tramites-y-sert-en-navidad",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-22T19:21:52.942Z",
-    "updatedAt": "2026-12-23T03:28:05.786Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti/",
     "mode": "photo",
@@ -1857,5 +1830,34 @@
     "dispatchedAt": "2026-12-28T00:38:30.040Z",
     "postId": "1540779625777323_122117440119564475",
     "commentId": "122117440119564475_1166769596248163"
+  },
+  {
+    "slug": "2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre/",
+    "sourceUrl": "https://www.youtube.com/watch?v=6PGSCEfzpus&t=0s",
+    "mode": "video",
+    "title": "Vecinos denuncian ruido de discoteca hasta las 03:30 en la avenida Roberto Crespo",
+    "caption": "🔊 Vecinos de la av. Roberto Crespo y Alfonso Cordero denuncian música a alto volumen y bajos que retumban hasta las 03:30 en una discoteca local. 🚨 El problema afecta el descanso incluso entre semana. 🏛️ Los moradores exigen controles municipales de permisos y decibeles. ¿Cuentas con controles de ruido efectivos en tu barrio?",
+    "tags": [
+      "cuenca",
+      "ruido",
+      "ordenanza",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "La Voz del Tomebamba (YouTube)",
+    "priorityScore": 15,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre-story.jpg",
+    "id": "2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T01:14:42.174Z",
+    "updatedAt": "2026-12-28T01:14:42.174Z"
   }
 ]

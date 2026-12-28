@@ -2658,5 +2658,20 @@
     "key": "ai:2026-12-27-esteban-guerrero-gana-combate-en-cuenca-y-apunta-a-la-seleccion-de-ecuador:primary-retry",
     "usedAt": "2026-12-28T00:31:47.225Z",
     "dhash": "8d781909d9d81c18"
+  },
+  {
+    "key": "ai:2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre:primary-retry",
+    "usedAt": "2026-12-28T01:07:28.101Z",
+    "dhash": "949890711a020207"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_150617",
+    "usedAt": "2026-12-28T01:07:28.101Z",
+    "dhash": "869813709b694609"
+  },
+  {
+    "key": "cuenca-bank:cuenca-20261217_150553",
+    "usedAt": "2026-12-28T01:07:28.101Z",
+    "dhash": "e0e8d871335303de"
   }
 ]
