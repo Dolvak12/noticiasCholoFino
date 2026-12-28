@@ -1,297 +1,246 @@
 {
-  "updatedAt": "2026-12-28T12:22:56.335Z",
+  "updatedAt": "2026-12-28T13:33:50.702Z",
   "hechosDuros": [
     {
-      "hora": "2026-12-28T11:57:18.490Z",
+      "hora": "2026-12-28T13:26:40.081Z",
+      "titulo": "Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en Cuenca",
+      "fuente": "Diario El Mercurio · Sucesos",
+      "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-24T12:00:00.000Z, stale-age-hours): Una persona falleció tras choque entre dos vehículos en la avenida Los Andes, en"
+    },
+    {
+      "hora": "2026-12-28T13:26:40.374Z",
       "titulo": "Dos policías son investigados por caso de robo en una vivienda en Cuenca",
       "fuente": "El Universo",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-24T07:56:00.000Z, stale-age-hours): Dos policías son investigados por caso de robo en una vivienda en Cuenca"
     },
     {
-      "hora": "2026-12-28T11:57:18.612Z",
+      "hora": "2026-12-28T13:26:40.589Z",
       "titulo": "Dos policías detenidos por presunto asalto y robo a mano armada",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-23T13:28:57.000Z, stale-age-hours): Dos policías detenidos por presunto asalto y robo a mano armada"
     },
     {
-      "hora": "2026-12-28T11:57:18.805Z",
-      "titulo": "Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay",
-      "fuente": "Metro Ecuador on MSN",
-      "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-12-23T12:52:34.000Z, stale-age-hours): Dos policías reciben prisión preventiva tras robo a una vivienda en Azuay"
-    },
-    {
-      "hora": "2026-12-28T11:57:19.181Z",
+      "hora": "2026-12-28T13:26:40.879Z",
       "titulo": "Cuenca: 26 motos retenidas y seis aprehendidos en operativo",
       "fuente": "Diario El Mercurio · Sucesos (API)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-18T12:00:00.000Z, stale-age-hours): Cuenca: 26 motos retenidas y seis aprehendidos en operativo"
     },
     {
-      "hora": "2026-12-28T11:57:19.384Z",
+      "hora": "2026-12-28T13:26:41.085Z",
       "titulo": "Cuenca: cámaras captan una ola de asaltos cometidos por dos sujetos en moto",
       "fuente": "Diario El Mercurio · Sucesos (API)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-16T12:00:00.000Z, stale-age-hours): Cuenca: cámaras captan una ola de asaltos cometidos por dos sujetos en moto"
     },
     {
-      "hora": "2026-12-28T11:57:19.580Z",
+      "hora": "2026-12-28T13:26:41.200Z",
       "titulo": "Dos personas en moto asaltan a una menor en Huizhil, Cuenca",
       "fuente": "Diario El Mercurio · Sucesos (API)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-15T12:00:00.000Z, stale-age-hours): Dos personas en moto asaltan a una menor en Huizhil, Cuenca"
     },
     {
-      "hora": "2026-12-28T11:57:19.718Z",
+      "hora": "2026-12-28T13:26:41.376Z",
       "titulo": "Mujer muere atropellada por camión en San Pedro del Cebollar",
       "fuente": "Diario El Mercurio (Cuenca)",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-07T12:00:00.000Z, stale-age-hours): Mujer muere atropellada por camión en San Pedro del Cebollar"
     },
     {
-      "hora": "2026-12-28T11:57:19.899Z",
+      "hora": "2026-12-28T13:26:41.693Z",
       "titulo": "Ministro del Interior llega a Cuenca para combatir al crimen organizado y, en Pucará, asesinan a un adulto mayor durante un asalto",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-11-13T21:48:32.000Z, stale-age-hours): Ministro del Interior llega a Cuenca para combatir al crimen organizado y, en Pucará, asesinan a"
     },
     {
-      "hora": "2026-12-28T11:57:20.019Z",
+      "hora": "2026-12-28T13:26:41.992Z",
       "titulo": "Quinta muerte en la cárcel de Turi en una semana: familiares exigen respuestas al SNAI",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-10-25T15:20:11.000Z, stale-age-hours): Quinta muerte en la cárcel de Turi en una semana: familiares exigen respuestas al SNAI"
     },
     {
-      "hora": "2026-12-28T11:57:20.215Z",
+      "hora": "2026-12-28T13:26:42.290Z",
       "titulo": "Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca",
       "fuente": "Crónica Cuenca",
       "resultado": "[Filtro Vigencia] Omitida nota antigua (2026-08-04T00:27:54.000Z, stale-age-hours): Horas de angustia: pareja fue víctima de secuestro exprés en Cuenca"
     },
     {
-      "hora": "2026-12-28T11:57:20.389Z",
+      "hora": "2026-12-28T13:26:42.583Z",
       "titulo": "Cinco presuntos extorsionadores están detenidos en La Troncal",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-24T12:00:00.000Z, stale-age-hours): Cinco presuntos extorsionadores están detenidos en La Troncal"
     },
     {
-      "hora": "2026-12-28T11:57:20.578Z",
+      "hora": "2026-12-28T13:26:42.873Z",
       "titulo": "Detienen a sospechoso de sicariato en Azogues. Es un menor de edad",
       "fuente": "Diario El Mercurio · Sucesos",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-24T12:00:00.000Z, stale-age-hours): Detienen a sospechoso de sicariato en Azogues. Es un menor de edad"
     },
     {
-      "hora": "2026-12-28T11:57:20.704Z",
+      "hora": "2026-12-28T13:26:43.089Z",
       "titulo": "Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos personas fueron detenidas",
       "fuente": "Telerama Noticias · Austro",
       "resultado": "[Filtro Vigencia URL] Omitida nota por fecha en enlace (2026-12-07T12:00:00.000Z, stale-age-hours): Fiscalía allana el Cuerpo de Bomberos de Cañar por presunto peculado; dos person"
     },
     {
-      "hora": "2026-12-28T11:57:20.911Z",
+      "hora": "2026-12-28T13:26:43.610Z",
       "titulo": "Al menos cuatro presos hallados muertos en la cárcel de Turi de Cuenca tras enfrentamientos",
       "fuente": "Teleamazonas · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:21.107Z",
+      "hora": "2026-12-28T13:26:44.018Z",
       "titulo": "Nueve personas fueron detenidas en operativos antidrogas en Azuay",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:21.473Z",
+      "hora": "2026-12-28T13:26:46.093Z",
       "titulo": "Robo en condominio de Cuenca salpica a dos policías",
       "fuente": "Diario Extra · Cuenca",
       "resultado": "Ya publicada: 2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca"
     },
     {
-      "hora": "2026-12-28T11:57:21.608Z",
+      "hora": "2026-12-28T13:26:46.675Z",
       "titulo": "Esto se sabe de la chiva que se volcó en Azogues y dejó personas heridas",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:21.883Z",
+      "hora": "2026-12-28T13:26:47.987Z",
       "titulo": "Controlan incendio forestal cerca de viviendas en Cruz Loma, Azuay",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:22.127Z",
+      "hora": "2026-12-28T13:26:48.782Z",
       "titulo": "Un muerto y un herido por choque de dos vehículos en la vía Cuenca-Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:22.382Z",
+      "hora": "2026-12-28T13:26:50.073Z",
       "titulo": "Dos muertos y 13 heridos deja accidente de bus en la autopista Cuenca-Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:22.526Z",
+      "hora": "2026-12-28T13:26:51.079Z",
       "titulo": "Dos policías son detenidos en Cuenca por su presunta participación en un robo",
       "fuente": "Primicias · Cuenca",
       "resultado": "Ya publicada: 2026-12-23-dos-policias-detenidos-por-presunto-asalto-y-robo-a-mano-armada-en-cuenca"
     },
     {
-      "hora": "2026-12-28T11:57:22.817Z",
+      "hora": "2026-12-28T13:26:51.589Z",
       "titulo": "Condenan a 26 años de prisión a hombre por el femicidio de su pareja embarazada en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:22.997Z",
+      "hora": "2026-12-28T13:26:52.475Z",
       "titulo": "Conmoción en Azogues por la muerte de una mujer de 83 años brutalmente agredida en su casa",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:23.281Z",
+      "hora": "2026-12-28T13:26:53.593Z",
       "titulo": "Cinco fallecidos y 10 heridos deja accidente de tránsito en Biblián, provincia de Cañar, según el ECU 911",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:23.709Z",
+      "hora": "2026-12-28T13:26:54.586Z",
       "titulo": "Dos muertos dejan caída de volqueta en La Maná y choque de tráiler en Biblián",
       "fuente": "Primicias · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:24.173Z",
-      "titulo": "Bus con estudiantes se vuelca en Azogues; una niña de 13 años y el chofer fallecieron",
-      "fuente": "Primicias · Azogues",
-      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
-    },
-    {
-      "hora": "2026-12-28T11:57:24.880Z",
+      "hora": "2026-12-28T13:26:55.989Z",
       "titulo": "Video | Así fue el aparatoso accidente de una 'chiva' repleta de jóvenes en Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:25.596Z",
+      "hora": "2026-12-28T13:26:56.781Z",
+      "titulo": "Bus con estudiantes se vuelca en Azogues; una niña de 13 años y el chofer fallecieron",
+      "fuente": "Primicias · Azogues",
+      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
+    },
+    {
+      "hora": "2026-12-28T13:26:57.186Z",
       "titulo": "Comunidad JOVEN DE APROXIMADAMENTE 19 AÑOS FALLECE EN PRESUNTO ATAQUE SICARIAL EN AZOGUES Nuevos detalles se conocen sobre el hecho violento",
       "fuente": "Troncal Stereo FM · La Troncal",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:26.091Z",
+      "hora": "2026-12-28T13:26:57.586Z",
       "titulo": "Operativo en La Troncal deja ocho allanamientos y siete detenidos: investigan tráfico de drogas",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:26.795Z",
+      "hora": "2026-12-28T13:26:57.984Z",
       "titulo": "Pedidos de justicia en La Troncal: un joven está desaparecido y su padre fue asesinado",
       "fuente": "Diario Extra · Cañar",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:27.472Z",
+      "hora": "2026-12-28T13:26:58.391Z",
       "titulo": "Decisión judicial en Cañar: Proceso por abuso y muerte de adulta mayor en Tribunal",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:27.893Z",
+      "hora": "2026-12-28T13:26:58.785Z",
       "titulo": "Ataque armado en mercado de Azogues deja dos mujeres muertas",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:28.378Z",
+      "hora": "2026-12-28T13:26:59.286Z",
       "titulo": "Crimen en Déleg: Prisión preventiva para sospechoso de asesinar a adulta mayor",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:28.801Z",
+      "hora": "2026-12-28T13:27:00.788Z",
       "titulo": "Masacre en Ponce Enríquez: Uno de los asesinados fue llevado a Esmeraldas",
       "fuente": "Diario Extra · Camilo Ponce Enríquez",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:29.114Z",
-      "titulo": "Autoridades investigan atentado contra director de la cárcel de Turi, en Cuenca",
-      "fuente": "Primicias · Cárcel de Turi",
-      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
-    },
-    {
-      "hora": "2026-12-28T11:57:29.583Z",
+      "hora": "2026-12-28T13:27:01.283Z",
       "titulo": "Tres presos murieron en la cárcel de Turi, Cuenca, desde el lunes 19 de octubre",
       "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:30.173Z",
-      "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
-      "fuente": "Teleamazonas · Azogues",
+      "hora": "2026-12-28T13:27:01.786Z",
+      "titulo": "Autoridades investigan atentado contra director de la cárcel de Turi, en Cuenca",
+      "fuente": "Primicias · Cárcel de Turi",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:30.574Z",
+      "hora": "2026-12-28T13:27:02.390Z",
       "titulo": "Familiares de José Luis Barrera exigen investigación tras hallar su cuerpo sin vida en Azogues",
       "fuente": "Teleamazonas · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:31.076Z",
+      "hora": "2026-12-28T13:27:03.074Z",
+      "titulo": "Tres personas fueron asesinadas en un ataque armado en la terminal terrestre de Azogues",
+      "fuente": "Teleamazonas · Azogues",
+      "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
+    },
+    {
+      "hora": "2026-12-28T13:27:03.482Z",
       "titulo": "Ataque armado se registra en la terminal terrestre de Azogues",
       "fuente": "Primicias · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     },
     {
-      "hora": "2026-12-28T11:57:31.390Z",
+      "hora": "2026-12-28T13:27:03.993Z",
       "titulo": "Madre y sus dos hijas fueron asesinadas mientras esperaban un bus en Azogues",
       "fuente": "Diario Extra · Azogues",
       "resultado": "Ya descartada: es vieja o no ocurrió en el Austro"
     }
   ],
-  "items": [
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Día de Inocentes: cuando en Cuenca se permitían bromas sin resentimientos",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/28/dia-inocentes-mascaradas-cuenca-bromas/",
-        "publishedAt": "2026-12-28T10:07:00.000Z",
-        "rawSummary": "En Cuenca, del 28 de diciembre al 6 de enero, se solían permitir las bromas y tomaduras de pelo. Ahora se vive con las Mascaradas. Hubo una época en Cuenca en la que en cierto momento del año estaban permitidas todo tipo de bromas. Nadie se resentía, no estaba permitido enojarse e incluso los más... La entrada Día de Inocentes: cuando en Cuenca se permitían bromas sin resentimientos se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/2-2a-3coles.jpg"
-      },
-      "queuedAt": "2026-12-28T12:08:37.578Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Dos proyectos para controlar la población de mascotas",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/28/dos-proyectos-para-controlar-la-poblacion-de-mascotas/",
-        "publishedAt": "2026-12-28T10:00:00.000Z",
-        "rawSummary": "A partir de 2027, dos proyectos importantes se pondrán en marcha en el cantón Cuenca para controlar la sobrepoblación de mascotas. Según los registros de la Comisión de Gestión Ambiental (CGA) del Municipio de Cuenca, en el cantón, donde residen más de 600.000 personas, existen alrededor de 268.000 mascotas, entre perros y gatos. Esta cifra... La entrada Dos proyectos para controlar la población de mascotas se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca",
-        "imageUrl": "https://elmercurio.com.ec/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-26-at-3.02.04-PM-2-1-768x1024.jpeg"
-      },
-      "queuedAt": "2026-12-28T12:08:37.988Z",
-      "localScore": 4
-    },
-    {
-      "item": {
-        "sourceId": "el-mercurio-cuenca-local",
-        "sourceName": "Diario El Mercurio · Cuenca",
-        "sourceType": "verified-media",
-        "defaultCategory": "actualidad",
-        "defaultZone": "Cuenca",
-        "title": "Salud mental en fin de año",
-        "link": "https://elmercurio.com.ec/cuenca/2026/12/28/salud-mental-celebraciones-fin-ano-cuenca/",
-        "publishedAt": "2026-12-28T10:07:00.000Z",
-        "rawSummary": "Las celebraciones pueden provocar malestar emocional por distintos factores. Expertos recomiendan alternativas para reconocer señales de alerta. No todos la pasan bien durante las fiestas de fin de año. Presiones económicas, soledad, angustia y tensiones familiares podrían afectar a muchas personas, incluso cercanas. Según expertos, aprender a escucharlas sin invalidar es clave para apoyarlos. Un... La entrada Salud mental en fin de año se publicó primero en Diario El Mercurio .",
-        "publisherLabel": "Diario El Mercurio · Cuenca"
-      },
-      "queuedAt": "2026-12-28T12:08:48.285Z",
-      "localScore": 2
-    }
-  ]
+  "items": []
 }

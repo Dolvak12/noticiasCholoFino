@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen/",
-    "mode": "photo",
-    "title": "Incendio destruyó tres talleres y una vivienda en el sector Mollobamba de Cuenca",
-    "caption": "🚨 Incendio de gran magnitud destruyó tres talleres y una vivienda en el sector Mollobamba, en la autopista Azogues-Cuenca. La emergencia ocurrió a las 02:04 de este martes 22 de diciembre. 🚒 Bomberos de Cuenca controlaron las llamas y confirmaron que no existen personas heridas. 🏠 Acción Social Municipal coordina la ayuda para los afectados. ¿Conoces las medidas de seguridad para prevenir incendios en talleres?",
-    "tags": [
-      "cuenca",
-      "incendio",
-      "cuerpo de bomberos",
-      "ecuador"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "W Radio Cuenca / Diario El Mercurio · Cuenca / El Mercurio / FM Mundo",
-    "priorityScore": 14,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen-story.jpg",
-    "id": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-22T22:33:15.786Z",
-    "updatedAt": "2026-12-23T11:06:53.683Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio/",
     "mode": "photo",
@@ -1875,5 +1848,33 @@
     "videoUrl": "https://www.facebook.com/reel/1867259974308848/",
     "commentId": "1867259974308848_1855965612282491",
     "storyId": "1042547542239158"
+  },
+  {
+    "slug": "2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/dia-inocentes-mascaradas-cuenca-bromas/",
+    "mode": "photo",
+    "title": "Mascaradas 2027 en Cuenca: el desfile de Inocentes se realizará el 6 de enero en la avenida Huayna Cápac",
+    "caption": "🎭 El tradicional desfile de Mascaradas en Cuenca se realizará el miércoles 6 de enero de 2027 a partir de las 18:00 en la avenida Huayna Cápac. 📝 Las inscripciones están abiertas en el Amistad Club hasta el 5 de enero para categorías institucional, comparsas, familiar, infantil e individual. 🏆 En esta edición se entregará la Máscara Dorada a la mejor representación cultural de la jornada. ¿Qué personaje o suceso crees que ridiculizarán este año en las comparsas?",
+    "tags": [
+      "cuenca",
+      "mascaradas",
+      "inocentes",
+      "amistad club",
+      "azuay"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 12,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-story.jpg",
+    "id": "2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T13:33:41.397Z",
+    "updatedAt": "2026-12-28T13:33:41.397Z"
   }
 ]
