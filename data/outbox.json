@@ -1890,9 +1890,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay-story.jpg",
     "id": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
-    "status": "pending",
-    "attempts": 0,
+    "status": "posted_needs_story",
+    "attempts": 1,
     "createdAt": "2026-12-28T20:22:44.390Z",
-    "updatedAt": "2026-12-28T20:22:44.390Z"
+    "updatedAt": "2026-12-28T20:26:02.075Z",
+    "dispatchedAt": "2026-12-28T20:26:28.307Z",
+    "postId": "1047852531707284",
+    "videoUrl": "https://www.facebook.com/reel/1047852531707284/",
+    "commentId": "1047852531707284_1546318157348413"
   }
 ]

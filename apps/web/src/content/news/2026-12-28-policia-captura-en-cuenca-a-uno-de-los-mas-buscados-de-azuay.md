@@ -34,7 +34,10 @@ mapLat: -2.8879837
 mapLon: -79.0062794
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay-map.webp
 imageCredit: "Mapa sectorial: Avenida Héroes de Verdeloma, Bellavista (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles"
+facebookVideoUrl: https://www.facebook.com/reel/1047852531707284/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay.mp4
+videoPublished: true
+fbPostId: "1047852531707284"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay.mp3
 tags:
   - cuenca
