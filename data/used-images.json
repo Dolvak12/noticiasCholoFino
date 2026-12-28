@@ -2673,5 +2673,20 @@
     "key": "cuenca-bank:cuenca-20261217_150553",
     "usedAt": "2026-12-28T01:07:28.101Z",
     "dhash": "e0e8d871335303de"
+  },
+  {
+    "key": "ai:2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque:primary-retry",
+    "usedAt": "2026-12-28T03:10:36.105Z",
+    "dhash": "a4c9f1c9c9c90113"
+  },
+  {
+    "key": "pixabay:1281632",
+    "usedAt": "2026-12-28T03:10:36.105Z",
+    "dhash": "990585a2b0010503"
+  },
+  {
+    "key": "pixabay:410324",
+    "usedAt": "2026-12-28T03:10:36.105Z",
+    "dhash": "bcb4a4b4b68d9b88"
   }
 ]

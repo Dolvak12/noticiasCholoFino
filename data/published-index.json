@@ -5990,5 +5990,32 @@
     "publishedAt": "2026-12-27T06:50:00.000Z",
     "firstPublishedAt": "2026-12-28T01:19:58.847Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "8a2588f90a6e19d8",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/27/registro-civil-del-ecuador-sufrio-ataque-cibernetico-suspenden-temporalmente-emision-de-cedulas-y-pasaportes/?utm_source=rss&utm_medium=rss&utm_campaign=registro-civil-del-ecuador-sufrio-ataque-cibernetico-suspenden-temporalmente-emision-de-cedulas-y-pasaportes",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Registro Civil suspende emisión de cédulas y pasaportes en Ecuador por ataque cibernético",
+    "publishedAt": "2026-12-28T00:58:09.000Z",
+    "firstPublishedAt": "2026-12-28T03:11:35.198Z",
+    "summary": "La infraestructura tecnológica sufrió un ataque digital durante la madrugada del sábado 26 de diciembre. La entidad extendió la vigencia de los documentos caducados hasta el 31 de enero de 2027."
+  },
+  {
+    "urlHash": "10bc33ce953e72ee",
+    "sourceUrl": "https://eluniverso.com/comunidad/ecuador/ataque-cibernetico-al-registro-civil-deja-suspendidos-los-tramites-de-cedulas-y-pasaportes-en-ecuador-nota/",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Ataque cibernético al Registro Civil deja suspendidos los trámites de cédulas y pasaportes en Ecuador",
+    "publishedAt": "2026-12-28T00:51:12.000Z",
+    "firstPublishedAt": "2026-12-28T03:11:36.491Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "106b5522560d1b8d",
+    "sourceUrl": "https://www.eldiario.ec/ecuador/registro-civil-de-ecuador-suspende-emision-de-cedulas-y-pasaportes-tras-ataque-cibernetico-27122026/",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Registro Civil de Ecuador suspende emisión de cédulas y pasaportes tras ataque cibernético",
+    "publishedAt": "2026-12-27T14:35:01.000Z",
+    "firstPublishedAt": "2026-12-28T03:18:51.720Z",
+    "isUpdate": true
   }
 ]

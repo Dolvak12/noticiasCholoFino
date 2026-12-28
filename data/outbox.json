@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti/",
-    "mode": "photo",
-    "title": "Cuenca: excesos en cenas navideñas disparan las consultas por problemas digestivos",
-    "caption": "🚨 ¡Cuidado con los excesos! Las consultas por problemas digestivos aumentan en Cuenca debido a las cenas de diciembre. 🍽️ El gastroenterólogo José Guzmán recomienda masticar 30 veces cada bocado y evitar comer todo en una sola sentada. 🩺 ¿Has sentido molestias estomacales tras las reuniones de esta semana?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "salud",
-      "navidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Unsión TV Cuenca",
-    "priorityScore": 17,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti-story.jpg",
-    "id": "2026-12-22-cuenca-excesos-en-cenas-navidenas-disparan-las-consultas-por-problemas-digesti",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-22T20:46:39.688Z",
-    "updatedAt": "2026-12-23T11:06:53.682Z",
-    "lastError": "expired-stale-prev-day"
-  },
-  {
     "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr/",
     "mode": "photo",
@@ -1864,5 +1837,33 @@
     "postId": "1688240272987880",
     "videoUrl": "https://www.facebook.com/reel/1688240272987880/",
     "commentId": "1688240272987880_2295414357703996"
+  },
+  {
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque/",
+    "sourceUrl": "https://studiofutbol.com.ec/2026/12/27/registro-civil-del-ecuador-sufrio-ataque-cibernetico-suspenden-temporalmente-emision-de-cedulas-y-pasaportes/?utm_source=rss&utm_medium=rss&utm_campaign=registro-civil-del-ecuador-sufrio-ataque-cibernetico-suspenden-temporalmente-emision-de-cedulas-y-pasaportes",
+    "mode": "photo",
+    "title": "Registro Civil suspende emisión de cédulas y pasaportes en Ecuador por ataque cibernético",
+    "caption": "🚨 El Registro Civil de Ecuador suspendió la emisión de cédulas y pasaportes tras sufrir un ataque cibernético en su infraestructura tecnológica durante la madrugada del sábado 26 de diciembre. 🛑 La Agencia Virtual está inhabilitada y los sistemas presentan cortes a nivel nacional y en consulados. 📄 Como medida de alivio, la vigencia de las cédulas caducadas se extendió hasta el 31 de enero de 2027, mientras que nacimientos y defunciones se atienden con normalidad. ¿Pudiste realizar tu trámite este fin de semana?",
+    "tags": [
+      "ecuador",
+      "registro civil",
+      "cédulas",
+      "pasaportes",
+      "seguridad"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Ecuador",
+    "sourceName": "StudioFútbol Ecuador / El Diario Ecuador / Primicias / Diario La Hora",
+    "priorityScore": 7,
+    "isBreaking": false,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque-story.jpg",
+    "id": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T03:11:35.595Z",
+    "updatedAt": "2026-12-28T03:11:35.595Z"
   }
 ]
