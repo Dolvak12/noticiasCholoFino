@@ -30,7 +30,10 @@ factBox:
     value: 1 al 7 de enero de 2027
 citizenImpact: Los propietarios deben considerar que el sistema de matriculación estará inhabilitado la primera semana de enero. A partir del 8 de enero, deberán incluir el nuevo rubro del 1% en su presupuesto anual de matriculación al ingresar al portal del SRI.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux)
+facebookVideoUrl: https://www.facebook.com/reel/2287279768809854/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1.mp4
+videoPublished: true
+fbPostId: "2287279768809854"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1.mp3
 tags:
   - matriculacion
