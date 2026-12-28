@@ -36,6 +36,8 @@ mapLat: -2.9165605
 mapLon: -79.0335459
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu-map.webp
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117722773564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-guardia-ciudadana-intensifica-operativos-de-control-en-espacios-publicos-de-cu.mp3
 tags:
   - cuenca
