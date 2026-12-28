@@ -6124,5 +6124,23 @@
     "publishedAt": "2026-12-28T17:55:23.000Z",
     "firstPublishedAt": "2026-12-28T18:49:15.277Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "3a892b6bb4d0448d",
+    "sourceUrl": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=210s",
+    "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
+    "normalizedTitle": "Cuenca: Hoteleros denuncian competencia desleal de 2,600 alojamientos informales",
+    "publishedAt": "2026-12-28T18:52:34+00:00",
+    "firstPublishedAt": "2026-12-28T19:15:00.794Z",
+    "summary": "La Asociación Hotelera del Azuay reporta una fuga del 25% de la demanda turística hacia plataformas digitales que ofrecen tarifas desde 8 dólares."
+  },
+  {
+    "urlHash": "2571f6879559e499",
+    "sourceUrl": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=420s",
+    "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
+    "normalizedTitle": "Fenómeno del Niño y cierres viales impactan negativamente al turismo en Cuenca",
+    "publishedAt": "2026-12-28T18:52:34+00:00",
+    "firstPublishedAt": "2026-12-28T19:15:03.104Z",
+    "isUpdate": true
   }
 ]

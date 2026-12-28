@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa/",
-    "mode": "photo",
-    "title": "Proceso del concurso de jueces de la Corte Nacional genera expectativa",
-    "caption": "📻 Lenin Ramírez detalló el proceso del concurso para jueces de la Corte Nacional de Justicia en un espacio de diálogo informativo. ⚖️ El funcionario explicó las fases de evaluación y los plazos previstos para la renovación de magistrados. ¿Cómo evalúa el sistema de justicia actual en el país?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "jueces",
-      "actualidad"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "Radio Visión Cuenca (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa-story.jpg",
-    "id": "2026-12-23-proceso-del-concurso-de-jueces-de-la-corte-nacional-genera-expectativa",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-23T14:10:11.285Z",
-    "updatedAt": "2026-12-24T03:27:18.165Z",
-    "lastError": "expired-over-12h"
-  },
-  {
     "slug": "2026-12-23-nuevos-grafitis-danan-los-arcos-patrimoniales-del-puente-roto-en-cuenca",
     "articleUrl": "https://cholofino.com/noticias/2026-12-23-nuevos-grafitis-danan-los-arcos-patrimoniales-del-puente-roto-en-cuenca/",
     "mode": "photo",
@@ -1888,5 +1861,32 @@
     "attempts": 0,
     "createdAt": "2026-12-28T18:49:06.229Z",
     "updatedAt": "2026-12-28T18:49:06.229Z"
+  },
+  {
+    "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale/",
+    "sourceUrl": "https://www.youtube.com/watch?v=bnfY8zzx3HE&t=210s",
+    "mode": "photo",
+    "title": "Cuenca: Hoteleros denuncian competencia desleal de 2,600 alojamientos informales",
+    "caption": "🚨 Hoteleros en Cuenca denuncian competencia desleal por parte de 2,600 alojamientos informales en plataformas digitales. 🏨 El gremio reporta que el 25% de la demanda turística ha migrado hacia estos espacios que ofrecen tarifas desde 8 dólares. 📉 Los hoteles formales exigen regularización inmediata para competir bajo las mismas condiciones tributarias. ¿Has utilizado estas plataformas para hospedarte en la ciudad?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "hoteles",
+      "turismo"
+    ],
+    "categoryLabel": "Política",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca (YouTube)",
+    "priorityScore": 25,
+    "isBreaking": true,
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale-story.jpg",
+    "id": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T19:15:01.076Z",
+    "updatedAt": "2026-12-28T19:15:01.076Z"
   }
 ]
