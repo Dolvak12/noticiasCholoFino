@@ -32,7 +32,10 @@ factBox:
     value: En debate público
 citizenImpact: Los ciudadanos deben revisar los canales oficiales y las exigencias de transparencia sobre el uso de suelo, licencias de construcción y el impacto ambiental en las zonas de recarga hídrica de Cuenca.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (cloudflare-flux-2-ref)
+facebookVideoUrl: https://www.facebook.com/reel/1867259974308848/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc.mp4
+videoPublished: true
+fbPostId: "1867259974308848"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc.mp3
 tags:
   - cuenca
