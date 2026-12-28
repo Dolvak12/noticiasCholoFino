@@ -1796,8 +1796,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T17:50:57.872Z",
-    "updatedAt": "2026-12-28T17:57:42.375Z",
-    "lastError": "waiting-vercel-200"
+    "updatedAt": "2026-12-28T19:16:17.021Z",
+    "lastError": "cooldown-local-24.3m"
   },
   {
     "slug": "2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce",
@@ -1826,10 +1826,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce-story.jpg",
     "id": "2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T18:43:12.072Z",
-    "updatedAt": "2026-12-28T18:51:36.254Z",
+    "updatedAt": "2026-12-28T19:15:36.174Z",
     "dispatchedAt": "2026-12-28T18:52:01.954Z",
     "postId": "4520668178150801",
     "videoUrl": "https://www.facebook.com/reel/4520668178150801/",
@@ -1860,7 +1860,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T18:49:06.229Z",
-    "updatedAt": "2026-12-28T18:49:06.229Z"
+    "updatedAt": "2026-12-28T19:16:17.285Z",
+    "lastError": "cooldown-local-24.3m"
   },
   {
     "slug": "2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale",
@@ -1887,6 +1888,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T19:15:01.076Z",
-    "updatedAt": "2026-12-28T19:15:01.076Z"
+    "updatedAt": "2026-12-28T19:16:16.913Z",
+    "lastError": "cooldown-local-24.2m"
   }
 ]
