@@ -31,6 +31,8 @@ factBox:
 citizenImpact: Los turistas y propietarios de inmuebles deben estar atentos a futuras regulaciones municipales que podrían exigir permisos de funcionamiento y el pago de tasas turísticas para alojamientos en plataformas digitales.
 youtubeVideoId: bnfY8zzx3HE
 imageCredit: "Foto: Engin_Akyurt (Pixabay) · Archivo visual Cholofino"
+fbPublished: true
+fbPostId: 1540779625777323_122117707449564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-cuenca-hoteleros-denuncian-competencia-desleal-de-2-600-alojamientos-informale.mp3
 tags:
   - cuenca
