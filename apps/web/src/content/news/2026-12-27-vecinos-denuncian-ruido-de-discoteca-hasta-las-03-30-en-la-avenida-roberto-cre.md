@@ -33,7 +33,10 @@ factBox:
 citizenImpact: Los residentes de zonas residenciales con locales nocturnos pueden reportar excesos de ruido y solicitar inspecciones de uso de suelo a través de los canales de atención ciudadana del Municipio de Cuenca.
 youtubeVideoId: 6PGSCEfzpus
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1688240272987880/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre.mp4
+videoPublished: true
+fbPostId: "1688240272987880"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre.mp3
 tags:
   - cuenca
