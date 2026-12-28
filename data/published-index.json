@@ -6097,5 +6097,32 @@
     "publishedAt": "2026-12-28T16:45:49.000Z",
     "firstPublishedAt": "2026-12-28T17:50:57.773Z",
     "summary": "Agentes municipales refuerzan la vigilancia en zonas turísticas y orillas de ríos ante las festividades de fin de año."
+  },
+  {
+    "urlHash": "b7cbc34ad1c01d8d",
+    "sourceUrl": "https://www.youtube.com/watch?v=UwDudYmKwZQ&t=0s",
+    "slug": "2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce",
+    "normalizedTitle": "Gobernación del Azuay investiga a banda presuntamente dedicada al robo de accesorios en Cuenca",
+    "publishedAt": "2026-12-28T18:19:18+00:00",
+    "firstPublishedAt": "2026-12-28T18:43:11.991Z",
+    "summary": "La Policía Nacional y la Dinased indagan a una red delictiva señalada por el robo sistemático de autopartes en Cuenca. Las autoridades piden denuncias formales para evitar liberaciones."
+  },
+  {
+    "urlHash": "872e33d0017d56a5",
+    "sourceUrl": "https://www.centrosur.gob.ec/centrosur-lleva-sus-servicios-directamente-a-las-comunidades/",
+    "slug": "2026-12-28-empresa-electrica-centrosur-desplaza-su-oficina-movil-a-zonas-rurales-de-azuay",
+    "normalizedTitle": "Empresa Eléctrica Centrosur desplaza su oficina móvil a zonas rurales de Azuay y Cañar",
+    "publishedAt": "2026-12-28T16:48:34.000Z",
+    "firstPublishedAt": "2026-12-28T18:49:06.096Z",
+    "summary": "La unidad itinerante de Centrosur recorre barrios y comunidades para facilitar trámites eléctricos sin que los usuarios deban acudir a las agencias."
+  },
+  {
+    "urlHash": "50e4ca1845dda1fa",
+    "sourceUrl": "https://eluniverso.com/deportes/campeonato-ecuatoriano/lucas-mancinelli-tiene-todo-acordado-para-renovar-por-una-temporada-mas-con-deportivo-cuenca-nota/",
+    "slug": "2026-12-27-lucas-mancinelli-renovara-un-ano-mas-con-deportivo-cuenca-para-la-temporada-20",
+    "normalizedTitle": "Lucas Mancinelli tiene todo acordado para renovar por una temporada más con Deportivo Cuenca",
+    "publishedAt": "2026-12-28T17:55:23.000Z",
+    "firstPublishedAt": "2026-12-28T18:49:15.277Z",
+    "isUpdate": true
   }
 ]
