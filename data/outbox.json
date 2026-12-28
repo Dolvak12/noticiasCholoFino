@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a/",
-    "mode": "photo",
-    "title": "Bus de la cooperativa Cuenca Express realiza arriesgado rebasamiento en vía a Uchucay",
-    "caption": "🚧 Bus realiza arriesgado rebasamiento en curva de tierra en la vía a Uchucay, sector Santa Isabel. 🚗 Conductor de camioneta frenó bruscamente para evitar impacto. 📋 Ciudadanía pide control a la Comisión de Tránsito del Ecuador. ¿Sueles presenciar imprudencias en vías rurales?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "santa isabel",
-      "transito"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 22,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a-story.jpg",
-    "id": "2026-12-23-bus-de-la-cooperativa-cuenca-express-realiza-arriesgado-rebasamiento-en-via-a",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-23T15:10:10.622Z",
-    "updatedAt": "2026-12-23T15:16:50.865Z",
-    "dispatchedAt": "2026-12-23T15:16:49.216Z",
-    "postId": "1540779625777323_122115973821564475",
-    "commentId": "122115973821564475_1857317052173419"
-  },
-  {
     "slug": "2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s",
     "articleUrl": "https://cholofino.com/noticias/2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s/",
     "mode": "photo",
@@ -1892,5 +1863,36 @@
     "attempts": 0,
     "createdAt": "2026-12-28T19:52:01.676Z",
     "updatedAt": "2026-12-28T19:52:01.676Z"
+  },
+  {
+    "slug": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay/",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/28/capturan-mas-buscados-azuay-cuenca/",
+    "mode": "video",
+    "title": "Policía captura en Cuenca a uno de los Más Buscados de Azuay",
+    "caption": "🚨 Capturan en Cuenca a uno de los Más Buscados de Azuay. La Policía Nacional detuvo a Jonnathan Ch. O. la noche del domingo tras una denuncia ciudadana sobre un vehículo sospechoso en la avenida Héroes de Verdeloma. 🚔 El sujeto tenía una boleta de captura vigente desde marzo de 2025 por un presunto delito de robo. ⚖️ El detenido ya fue puesto a órdenes de la justicia para continuar con su proceso legal. ¿Conoces de algún otro hecho sospechoso en tu sector?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "seguridad",
+      "policia nacional"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 19,
+    "isBreaking": true,
+    "breakingOverflowEligible": true,
+    "videoOnly": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay-story.jpg",
+    "id": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T20:22:44.390Z",
+    "updatedAt": "2026-12-28T20:22:44.390Z"
   }
 ]
