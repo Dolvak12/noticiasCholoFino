@@ -34,7 +34,10 @@ factBox:
 citizenImpact: Los habitantes del barrio Libertadores y zonas aledañas en Yanuncay deben tomar precauciones por el movimiento de maquinaria pesada y personal de construcción en los alrededores del predio de la UPC.
 youtubeVideoId: Ja2DN0wp1cw
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+facebookVideoUrl: https://www.facebook.com/reel/1202053382375594/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay.mp4
+videoPublished: true
+fbPostId: "1202053382375594"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay.mp3
 tags:
   - cuenca
