@@ -1,32 +1,5 @@
 [
   {
-    "slug": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr/",
-    "mode": "photo",
-    "title": "Dos deslizamientos mantienen cerrada la vía Cuenca-Molleturo: cuál es la ruta alterna",
-    "caption": "🚧 Cierre total en la vía Cuenca-Molleturo. Este martes 22 de diciembre, el paso vehicular está suspendido por la instalación de un puente en el sector de San Vicente, en Ponce Enríquez. 🚨 La medida es parte de la emergencia de 60 días decretada por la Prefectura del Azuay para atender la infraestructura y a las familias afectadas por las lluvias. 🌧️ ¿Tienes previsto viajar por esta zona hoy?",
-    "tags": [
-      "cuenca",
-      "ecuador",
-      "vialidad",
-      "azuay"
-    ],
-    "categoryLabel": "Actualidad",
-    "zone": "Azuay",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr-story.jpg",
-    "id": "2026-12-22-cierre-total-en-la-via-cuenca-molleturo-por-instalacion-de-puente-en-ponce-enr",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-22T22:31:15.973Z",
-    "updatedAt": "2026-12-22T23:50:22.000Z",
-    "lastError": "retirada-por-el-editor-causa-incorrecta"
-  },
-  {
     "slug": "2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen",
     "articleUrl": "https://cholofino.com/noticias/2026-12-22-incendio-destruyo-tres-talleres-y-una-vivienda-en-el-sector-mollobamba-de-cuen/",
     "mode": "photo",
@@ -1867,5 +1840,35 @@
     "dispatchedAt": "2026-12-28T04:22:47.570Z",
     "postId": "1540779625777323_122117478003564475",
     "commentId": "122117478003564475_2407867136629956"
+  },
+  {
+    "slug": "2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc/",
+    "sourceUrl": "https://wradio.com.ec/2026/12/28/el-comunicado-que-lo-cubre-todo-en-abstracto/",
+    "mode": "video",
+    "title": "Comunicado gremial en Cuenca exige control urbano y desata debate sobre licencias",
+    "caption": "🏛️ Gremios y cámaras de Cuenca emitieron un comunicado de siete puntos sobre planificación, agua y seguridad jurídica. 🚧 El pronunciamiento genera debate sobre la necesidad de abrir archivos municipales y mostrar registros georreferenciados de construcciones. ¿Crees que falta transparencia en las autorizaciones de obras?",
+    "tags": [
+      "cuenca",
+      "ecuador",
+      "urbanismo",
+      "gremios",
+      "planificacion"
+    ],
+    "categoryLabel": "Actualidad",
+    "zone": "Cuenca",
+    "sourceName": "W Radio Cuenca",
+    "priorityScore": 14,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-story.jpg",
+    "id": "2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T12:08:36.230Z",
+    "updatedAt": "2026-12-28T12:08:36.230Z"
   }
 ]
