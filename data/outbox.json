@@ -1,33 +1,5 @@
 [
   {
-    "slug": "2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s/",
-    "mode": "photo",
-    "title": "Pharmacy’s trae a Cuenca su séptima edición temática junto a Disney en la Av. Solano",
-    "caption": "🎁✨ Pharmacy's trajo por primera vez a Cuenca su experiencia temática junto a Disney en su local de la Av. Solano y Remigio Crespo. 🛍️ Desde el 14 de diciembre hay bolsos de regalo por compras de USD 25 y sorteos navideños. ¿Qué personaje de Disney te gustaba más de niño?",
-    "tags": [
-      "cuenca",
-      "farmacys",
-      "disney",
-      "ecuador",
-      "navidad"
-    ],
-    "categoryLabel": "Negocios",
-    "zone": "Cuenca",
-    "sourceName": "Telerama Noticias (Cuenca y Azuay)",
-    "priorityScore": 19,
-    "isBreaking": true,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s-story.jpg",
-    "id": "2026-12-23-pharmacy-s-trae-a-cuenca-su-septima-edicion-tematica-junto-a-disney-en-la-av-s",
-    "status": "failed",
-    "attempts": 0,
-    "createdAt": "2026-12-23T15:13:15.588Z",
-    "updatedAt": "2026-12-23T23:35:11.888Z",
-    "lastError": "expired-stale-alert-8h"
-  },
-  {
     "slug": "2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero",
     "articleUrl": "https://cholofino.com/noticias/2026-12-23-emac-cuenca-aclara-cobro-doble-de-tasa-de-recoleccion-por-ajuste-de-enero/",
     "mode": "video",
@@ -1903,5 +1875,34 @@
     "postId": "1047852531707284",
     "videoUrl": "https://www.facebook.com/reel/1047852531707284/",
     "commentId": "1047852531707284_1546318157348413"
+  },
+  {
+    "slug": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1/",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/matriculacion-vehicular-nueva-contribucion-2027/",
+    "mode": "video",
+    "title": "Matriculación vehicular 2027: propietarios pagarán una nueva contribución del 1%",
+    "caption": "🚧 A partir del 8 de enero de 2027, los dueños de vehículos a gasolina y diésel deberán pagar una nueva contribución del 1% sobre el valor de su matrícula. 💰 Este rubro financiará el Fondo de Inversión de Eficiencia Energética. ⚠️ Toma en cuenta que el SRI suspenderá sus servicios de impuestos vehiculares del 1 al 7 de enero. ¿Estás al tanto de este nuevo requisito para tu vehículo?",
+    "tags": [
+      "matriculacion",
+      "ecuador",
+      "sri",
+      "ant"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Ecuador",
+    "sourceName": "Diario El Mercurio · Cuenca",
+    "priorityScore": 17,
+    "isBreaking": true,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1-story.jpg",
+    "id": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T22:28:32.279Z",
+    "updatedAt": "2026-12-28T22:28:32.279Z"
   }
 ]

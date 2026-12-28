@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:18:55.303Z",
+  "updatedAt": "2026-12-28T22:18:24.079Z",
   "people": {
     "accion social municipal": {
       "name": "Acción Social Municipal",
@@ -17,6 +17,18 @@
           "sourcePage": "https://www.cuenca.gob.ec/content/accion-social-municipal-brinda-asistencia-humanitaria-familias-afectadas-por-incendios-en",
           "caption": "La Alcaldía de Cuenca, a través de Acción Social Municipal, brindó asistencia humanitaria a dos familias, conformadas por siete personas, afectadas por incendios estructurales registrados el viernes 2",
           "addedAt": "2026-12-28T15:18:54.896Z"
+        }
+      ]
+    },
+    "anos viejos": {
+      "name": "Años Viejos",
+      "photos": [
+        {
+          "url": "https://www.cuenca.gob.ec/sites/default/files/noticias/iBdMXJvs.jpg",
+          "credit": "Foto: Años Viejos · cuenca.gob.ec",
+          "sourcePage": "https://www.cuenca.gob.ec/content/anos-viejos-y-mascaradas-cuenca-mantiene-viva-una-tradicion-de-cinco-decadas",
+          "caption": "El ingenio, la sátira y la creatividad popular volverán a tomarse las calles de Cuenca con el tradicional Concurso de Años Viejos y el Desfile de Mascaradas, dos expresiones culturales que, desde hace",
+          "addedAt": "2026-12-28T22:18:24.079Z"
         }
       ]
     }

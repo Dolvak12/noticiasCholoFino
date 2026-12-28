@@ -6233,5 +6233,59 @@
     "publishedAt": "2026-12-28T19:28:18.000Z",
     "firstPublishedAt": "2026-12-28T20:22:44.224Z",
     "summary": "Jonnathan Ch. O. fue detenido la noche del domingo tras un operativo policial en el sector de la avenida Héroes de Verdeloma."
+  },
+  {
+    "urlHash": "1f9e5f982b13e44f",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/28/cuenca-alerta-sobre-un-vehiculo-termina-con-la-captura-de-uno-de-los-mas-buscados-de-azuay/",
+    "slug": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
+    "normalizedTitle": "Cuenca: Alerta sobre un vehículo termina con la captura de uno de los más buscados de Azuay",
+    "publishedAt": "2026-12-28T22:00:55.000Z",
+    "firstPublishedAt": "2026-12-28T22:17:25.882Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "7b09af1d00097364",
+    "sourceUrl": "https://elmercurio.com.ec/ultimas-noticias/2026/12/28/banda-robo-accesorios-vehiculos-cuenca/",
+    "slug": "2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce",
+    "normalizedTitle": "Una banda estaría detrás de los robos de accesorios a vehículos en Cuenca",
+    "publishedAt": "2026-12-28T20:29:29.000Z",
+    "firstPublishedAt": "2026-12-28T22:19:24.485Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "8947413d61a2f8ed",
+    "sourceUrl": "https://elmercurio.com.ec/cuenca/2026/12/28/matriculacion-vehicular-nueva-contribucion-2027/",
+    "slug": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "normalizedTitle": "Matriculación vehicular 2027: propietarios pagarán una nueva contribución del 1%",
+    "publishedAt": "2026-12-28T21:52:06.000Z",
+    "firstPublishedAt": "2026-12-28T22:28:32.125Z",
+    "summary": "A partir del 8 de enero de 2027, los dueños de vehículos a combustión deberán cancelar un rubro adicional destinado al Fondo de Inversión de Eficiencia Energética."
+  },
+  {
+    "urlHash": "43a57d821d99704e",
+    "sourceUrl": "https://www.elcomercio.com/actualidad/ecuador/matriculacion-vehicular-2027-tendra-cobro-adicional-autos-gasolina-diesel/",
+    "slug": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "normalizedTitle": "Matriculación vehicular 2027 tendrá un cobro adicional del 1% para autos a gasolina y diésel",
+    "publishedAt": "2026-12-28T19:37:10.000Z",
+    "firstPublishedAt": "2026-12-28T22:28:35.600Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "7512ba9b8cddd68c",
+    "sourceUrl": "https://www.metroecuador.com.ec/noticias/2026/12/28/matriculacion-vehicular-2027-asi-se-calculara-la-contribucion-adicional-del-1-para-vehiculos-particulares/",
+    "slug": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
+    "normalizedTitle": "Matriculación vehicular 2027: así se calculará la contribución adicional del 1 % para vehículos particulares",
+    "publishedAt": "2026-12-28T19:15:51.000Z",
+    "firstPublishedAt": "2026-12-28T22:29:43.575Z",
+    "isUpdate": true
+  },
+  {
+    "urlHash": "bec0eb41adee3ca4",
+    "sourceUrl": "https://elmercurio.com.ec/region/2026/12/28/escuela-inundo-pucara-azuay/",
+    "slug": "2026-12-28-deslizamiento-bloquea-via-tendales-san-rafael-en-pucara-azuay",
+    "normalizedTitle": "Escuela se inundó en Pucará, en Azuay, tras desbordamiento de una quebrada",
+    "publishedAt": "2026-12-28T05:12:00.000Z",
+    "firstPublishedAt": "2026-12-28T22:31:02.979Z",
+    "isUpdate": true
   }
 ]
