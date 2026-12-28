@@ -1877,13 +1877,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-story.jpg",
     "id": "2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T15:27:48.013Z",
-    "updatedAt": "2026-12-28T15:46:54.616Z",
+    "updatedAt": "2026-12-28T16:20:41.053Z",
     "dispatchedAt": "2026-12-28T15:47:21.449Z",
     "postId": "1202053382375594",
     "videoUrl": "https://www.facebook.com/reel/1202053382375594/",
-    "commentId": "1202053382375594_1818744525867010"
+    "commentId": "1202053382375594_1818744525867010",
+    "storyId": "1749075899883296"
   }
 ]
