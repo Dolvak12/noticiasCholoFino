@@ -37,7 +37,10 @@ mapLon: -79.0041726
 mapImage: https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce-map.webp
 youtubeVideoId: UwDudYmKwZQ
 imageCredit: "Mapa sectorial: Cuenca, Azuay (Esri · World Imagery · Hybrid) · Cobertura preventiva sin imágenes sensibles · Fuente: La Voz del Tomebamba (YouTube)"
+facebookVideoUrl: https://www.facebook.com/reel/4520668178150801/
 nativeVideoUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce.mp4
+videoPublished: true
+fbPostId: "4520668178150801"
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-gobernacion-del-azuay-investiga-a-banda-presuntamente-dedicada-al-robo-de-acce.mp3
 tags:
   - cuenca
