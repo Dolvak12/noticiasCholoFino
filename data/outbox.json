@@ -1828,11 +1828,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre-story.jpg",
     "id": "2026-12-27-vecinos-denuncian-ruido-de-discoteca-hasta-las-03-30-en-la-avenida-roberto-cre",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T01:14:42.174Z",
-    "updatedAt": "2026-12-28T02:30:50.822Z",
-    "lastError": "cooldown-local-51.9m",
+    "updatedAt": "2026-12-28T03:21:14.165Z",
     "dispatchedAt": "2026-12-28T02:31:14.188Z",
     "postId": "1688240272987880",
     "videoUrl": "https://www.facebook.com/reel/1688240272987880/",
@@ -1864,6 +1863,7 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T03:11:35.595Z",
-    "updatedAt": "2026-12-28T03:11:35.595Z"
+    "updatedAt": "2026-12-28T03:22:10.876Z",
+    "lastError": "cooldown-local-50.9m"
   }
 ]
