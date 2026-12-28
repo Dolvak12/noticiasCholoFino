@@ -1839,7 +1839,8 @@
     "status": "pending",
     "attempts": 0,
     "createdAt": "2026-12-28T19:52:01.676Z",
-    "updatedAt": "2026-12-28T19:52:01.676Z"
+    "updatedAt": "2026-12-28T23:08:34.912Z",
+    "lastError": "cooldown-local-35.8m"
   },
   {
     "slug": "2026-12-28-policia-captura-en-cuenca-a-uno-de-los-mas-buscados-de-azuay",
@@ -1900,10 +1901,10 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1-story.jpg",
     "id": "2026-12-28-matriculacion-vehicular-2027-propietarios-pagaran-una-nueva-contribucion-del-1",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T22:28:32.279Z",
-    "updatedAt": "2026-12-28T22:32:18.349Z",
+    "updatedAt": "2026-12-28T23:08:34.434Z",
     "dispatchedAt": "2026-12-28T22:32:45.023Z",
     "postId": "2287279768809854",
     "videoUrl": "https://www.facebook.com/reel/2287279768809854/",
