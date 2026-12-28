@@ -1,34 +1,5 @@
 [
   {
-    "slug": "2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio",
-    "articleUrl": "https://cholofino.com/noticias/2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio/",
-    "mode": "photo",
-    "title": "Deportivo Cuenca: Socios y directivos alcanzan acuerdos tras reunión institucional",
-    "caption": "⚽ Socios y directivos del Deportivo Cuenca definieron nuevos acuerdos institucionales en una reunión clave para el futuro del club. Los compromisos buscan fortalecer la administración y la planificación deportiva del equipo para el 2027. ¿Qué expectativas tienes sobre el desempeño del club para la próxima temporada? 🔴⚫",
-    "tags": [
-      "cuenca",
-      "deportivo cuenca",
-      "deportes"
-    ],
-    "categoryLabel": "Deportes",
-    "zone": "Cuenca",
-    "sourceName": "La Voz del Tomebamba (YouTube)",
-    "priorityScore": 17,
-    "isBreaking": false,
-    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio-fb.jpg",
-    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio-story.jpg",
-    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio-story.jpg",
-    "id": "2026-12-22-deportivo-cuenca-socios-y-directivos-alcanzan-acuerdos-tras-reunion-institucio",
-    "status": "done",
-    "attempts": 2,
-    "createdAt": "2026-12-23T01:45:20.491Z",
-    "updatedAt": "2026-12-23T11:10:10.824Z",
-    "dispatchedAt": "2026-12-23T11:07:04.899Z",
-    "postId": "1540779625777323_122115901359564475",
-    "commentId": "122115901359564475_1178369881835796",
-    "storyId": "1936429260677165"
-  },
-  {
     "slug": "2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc",
     "articleUrl": "https://cholofino.com/noticias/2026-12-23-cuenca-prohibe-la-pirotecnia-en-el-centro-historico-tras-incendio-en-san-franc/",
     "mode": "photo",
@@ -1880,5 +1851,35 @@
     "postId": "1540779625777323_122117617917564475",
     "commentId": "122117617917564475_2065495317467180",
     "storyId": "1186898520373226"
+  },
+  {
+    "slug": "2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay",
+    "articleUrl": "https://cholofino.com/noticias/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay/",
+    "sourceUrl": "https://www.youtube.com/watch?v=Ja2DN0wp1cw&t=0s",
+    "mode": "video",
+    "title": "Retoman construcción de la UPC en el barrio Libertadores en Yanuncay",
+    "caption": "🚧 Retoman la construcción de la UPC en el barrio Libertadores en Yanuncay, una obra valorada en 7 millones de dólares que se encontraba suspendida desde diciembre de 2024 por problemas de financiamiento. 👮‍♂️ El proyecto contempla albergar a 200 policías en dos bloques principales y prevé su inauguración para el año 2027. ¿Qué opinas de esta reactivación en el sur de Cuenca?",
+    "tags": [
+      "cuenca",
+      "yanuncay",
+      "policia nacional",
+      "seguridad",
+      "obras"
+    ],
+    "categoryLabel": "Negocios",
+    "zone": "Cuenca",
+    "sourceName": "Telerama Digital (YouTube)",
+    "priorityScore": 17,
+    "isBreaking": false,
+    "videoPath": "/app/apps/pipeline/out/videos/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay.mp4",
+    "nativeVideoUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/videos/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay.mp4",
+    "fbCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-fb.jpg",
+    "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-story.jpg",
+    "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay-story.jpg",
+    "id": "2026-12-28-retoman-construccion-de-la-upc-en-el-barrio-libertadores-en-yanuncay",
+    "status": "pending",
+    "attempts": 0,
+    "createdAt": "2026-12-28T15:27:48.013Z",
+    "updatedAt": "2026-12-28T15:27:48.013Z"
   }
 ]

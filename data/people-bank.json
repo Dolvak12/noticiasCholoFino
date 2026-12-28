@@ -1,0 +1,24 @@
+{
+  "updatedAt": "2026-12-28T15:18:55.303Z",
+  "people": {
+    "accion social municipal": {
+      "name": "Acción Social Municipal",
+      "photos": [
+        {
+          "url": "https://www.cuenca.gob.ec/sites/default/files/noticias/d4Y8ah8_.jpg",
+          "credit": "Foto: Acción Social Municipal · cuenca.gob.ec",
+          "sourcePage": "https://www.cuenca.gob.ec/content/accion-social-municipal-brinda-asistencia-humanitaria-ante-nuevas-emergencias-en-la-zona",
+          "caption": "La Alcaldía de Cuenca, a través de Acción Social Municipal, continúa brindando asistencia humanitaria a las familias afectadas por los eventos adversos registrados a consecuencia de las fuertes precip",
+          "addedAt": "2026-12-28T15:18:55.303Z"
+        },
+        {
+          "url": "https://www.cuenca.gob.ec/sites/default/files/noticias/Emu0m3R9.jpg",
+          "credit": "Foto: Acción Social Municipal · cuenca.gob.ec",
+          "sourcePage": "https://www.cuenca.gob.ec/content/accion-social-municipal-brinda-asistencia-humanitaria-familias-afectadas-por-incendios-en",
+          "caption": "La Alcaldía de Cuenca, a través de Acción Social Municipal, brindó asistencia humanitaria a dos familias, conformadas por siete personas, afectadas por incendios estructurales registrados el viernes 2",
+          "addedAt": "2026-12-28T15:18:54.896Z"
+        }
+      ]
+    }
+  }
+}
