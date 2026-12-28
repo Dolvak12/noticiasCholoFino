@@ -32,6 +32,8 @@ factBox:
     value: 5 de enero de 2027
 citizenImpact: Los ciudadanos que deseen participar deben completar su inscripción presencial o virtual en el Amistad Club hasta el 5 de enero, mientras que los asistentes generales deben prever cierres viales en la avenida Huayna Cápac desde las 18:00 del 6 de enero.
 imageCredit: Ilustración editorial Cholofino · Archivo referencial (huggingface-flux)
+fbPublished: true
+fbPostId: 1540779625777323_122117617917564475
 audioUrl: https://cholofino-media-cdn.antonioalvar500.workers.dev/audio/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e.mp3
 tags:
   - cuenca

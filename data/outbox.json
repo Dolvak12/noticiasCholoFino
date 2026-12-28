@@ -1872,9 +1872,13 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e-story.jpg",
     "id": "2026-12-28-mascaradas-2027-en-cuenca-el-desfile-de-inocentes-se-realizara-el-6-de-enero-e",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T13:33:41.397Z",
-    "updatedAt": "2026-12-28T13:33:41.397Z"
+    "updatedAt": "2026-12-28T14:15:36.318Z",
+    "dispatchedAt": "2026-12-28T14:12:28.626Z",
+    "postId": "1540779625777323_122117617917564475",
+    "commentId": "122117617917564475_2065495317467180",
+    "storyId": "1186898520373226"
   }
 ]
