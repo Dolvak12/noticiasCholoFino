@@ -6017,5 +6017,23 @@
     "publishedAt": "2026-12-27T14:35:01.000Z",
     "firstPublishedAt": "2026-12-28T03:18:51.720Z",
     "isUpdate": true
+  },
+  {
+    "urlHash": "4b086667364c5aa5",
+    "sourceUrl": "https://www.extra.ec/noticia/servicios-y-tramites/impuesto-renta-2027-ecuador-cuanto-debes-ganar-pagar-sri-172039.html",
+    "slug": "2026-12-27-impuesto-a-la-renta-en-ecuador-sri-fija-la-fraccion-basica-exenta-en-12-452-do",
+    "normalizedTitle": "Impuesto a la renta en Ecuador: SRI fija la fracción básica exenta en 12.452 dólares para 2027",
+    "publishedAt": "2026-12-27T19:33:43.000Z",
+    "firstPublishedAt": "2026-12-28T04:59:30.756Z",
+    "summary": "El Servicio de Rentas Internas actualizó el monto mínimo de ingresos anuales para tributar desde el próximo periodo fiscal."
+  },
+  {
+    "urlHash": "b10599b512d982d1",
+    "sourceUrl": "https://www.extra.ec/noticia/servicios-y-tramites/ataque-cibernetico-registro-civil-tramites-estan-suspendidos-ecuador-172060.html",
+    "slug": "2026-12-27-registro-civil-suspende-emision-de-cedulas-y-pasaportes-en-ecuador-por-ataque",
+    "normalizedTitle": "Ataque cibernético al Registro Civil: ¿qué trámites están suspendidos en Ecuador?",
+    "publishedAt": "2026-12-28T02:41:35.000Z",
+    "firstPublishedAt": "2026-12-28T05:01:15.967Z",
+    "isUpdate": true
   }
 ]
