@@ -1866,13 +1866,14 @@
     "storyCardPath": "/app/apps/pipeline/out/r2-staged/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-story.jpg",
     "storyImageUrl": "https://cholofino-media-cdn.antonioalvar500.workers.dev/news/2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc-story.jpg",
     "id": "2026-12-28-comunicado-gremial-en-cuenca-exige-control-urbano-y-desata-debate-sobre-licenc",
-    "status": "posted_needs_story",
-    "attempts": 1,
+    "status": "done",
+    "attempts": 2,
     "createdAt": "2026-12-28T12:08:36.230Z",
-    "updatedAt": "2026-12-28T12:25:06.879Z",
+    "updatedAt": "2026-12-28T12:58:59.684Z",
     "dispatchedAt": "2026-12-28T12:25:36.981Z",
     "postId": "1867259974308848",
     "videoUrl": "https://www.facebook.com/reel/1867259974308848/",
-    "commentId": "1867259974308848_1855965612282491"
+    "commentId": "1867259974308848_1855965612282491",
+    "storyId": "1042547542239158"
   }
 ]
